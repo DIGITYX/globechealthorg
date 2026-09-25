@@ -114,6 +114,17 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="student-new-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-person-badge me-2"></i>
+                                                new student documents
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="institutes-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -739,6 +750,9 @@
                                     </div>
                                     <div class="academics-22-26-document-fee-view" style="display:none;">
                                         @include('components.academics-22-26-document-fee')
+                                    </div>
+                                    <div class="academics-new-document-fee-view" style="display:none;">
+                                        @include('components.academics-new-document-fee')
                                     </div>
                                     <div class="academics-22-26-department-add-view" style="display:none;">
                                         @include('components.academics-22-26-department-add')
@@ -3669,6 +3683,501 @@
                                         </div>
                                     </div>
 
+                                    {{-- ═══ NEW STUDENT DOCUMENT FLOWS (mirror of 22-26) ═══ --}}
+                                    {{-- New Student Transcript (request / pending / approved) --}}
+                                    <div class="nav-student-new-transcript-view" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-file-earmark-text me-2"></i>New Student Transcript</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="tnew-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="tnewTranscriptTabs" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="tnew-request-tab" data-bs-toggle="tab" data-bs-target="#tnew-request-pane" type="button" role="tab">request</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="tnew-pending-tab" data-bs-toggle="tab" data-bs-target="#tnew-pending-pane" type="button" role="tab">pending</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="tnew-approved-tab" data-bs-toggle="tab" data-bs-target="#tnew-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content">
+                                                <div class="tab-pane fade show active" id="tnew-request-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Eligibility</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-request-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-request-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No new-student transcript requests.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="tnew-pending-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Hours Filled</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sent On</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-pending-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-pending-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No transcripts awaiting review.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="tnew-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Transcript No</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Issue Date</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved new-student transcripts yet.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- New Student LOR (request / approved) --}}
+                                    <div class="nav-student-new-lor-view" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-envelope-paper me-2"></i>New Student LOR (Letter of Recommendation)</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="tnew-lor-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="tnewLorTabs" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="tnew-lor-request-tab" data-bs-toggle="tab" data-bs-target="#tnew-lor-request-pane" type="button" role="tab">request</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="tnew-lor-approved-tab" data-bs-toggle="tab" data-bs-target="#tnew-lor-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content">
+                                                <div class="tab-pane fade show active" id="tnew-lor-request-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Eligibility</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-lor-request-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-lor-request-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No new-student LOR requests.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="tnew-lor-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">LOR No</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-lor-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-lor-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved new-student LORs yet.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- New Student MOI (request / approved) --}}
+                                    <div class="nav-student-new-moi-view" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-translate me-2"></i>New Student MOI (Medium of Instruction)</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="tnew-moi-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="tnewMoiTabs" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="tnew-moi-request-tab" data-bs-toggle="tab" data-bs-target="#tnew-moi-request-pane" type="button" role="tab">request</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="tnew-moi-approved-tab" data-bs-toggle="tab" data-bs-target="#tnew-moi-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content">
+                                                <div class="tab-pane fade show active" id="tnew-moi-request-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Eligibility</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-moi-request-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-moi-request-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No new-student MOI requests.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="tnew-moi-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">MOI No</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-moi-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-moi-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved new-student MOIs yet.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- New Student Migration Card (request / approved) --}}
+                                    <div class="nav-student-new-migration-view" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-box-arrow-right me-2"></i>New Student Migration Card</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="tnew-mig-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="tnewMigTabs" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="tnew-mig-request-tab" data-bs-toggle="tab" data-bs-target="#tnew-mig-request-pane" type="button" role="tab">request</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="tnew-mig-approved-tab" data-bs-toggle="tab" data-bs-target="#tnew-mig-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content">
+                                                <div class="tab-pane fade show active" id="tnew-mig-request-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Eligibility</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-mig-request-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-mig-request-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No new-student Migration Card requests.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="tnew-mig-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Migration No</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-mig-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-mig-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved new-student Migration Cards yet.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- New Student Consolidated Marksheet (request / approved) --}}
+                                    <div class="nav-student-new-consolidated-view" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-file-earmark-ruled me-2"></i>New Student Consolidated Marksheet</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="tnew-cons-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="tnewConsTabs" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="tnew-cons-request-tab" data-bs-toggle="tab" data-bs-target="#tnew-cons-request-pane" type="button" role="tab">request</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="tnew-cons-approved-tab" data-bs-toggle="tab" data-bs-target="#tnew-cons-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content">
+                                                <div class="tab-pane fade show active" id="tnew-cons-request-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Eligibility</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-cons-request-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-cons-request-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No new-student Consolidated Marksheet requests.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="tnew-cons-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Consolidated No</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-cons-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-cons-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved new-student Consolidated Marksheets yet.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- New Student Duplicate Documents (pending / approved) --}}
+                                    <div class="nav-student-new-duplicate-view" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-files me-2"></i>New Student Duplicate Documents</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="tnew-dup-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="tnewDupTabs" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="tnew-dup-pending-tab" data-bs-toggle="tab" data-bs-target="#tnew-dup-pending-pane" type="button" role="tab">pending</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="tnew-dup-approved-tab" data-bs-toggle="tab" data-bs-target="#tnew-dup-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content">
+                                                <div class="tab-pane fade show active" id="tnew-dup-pending-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Total Fee</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-dup-pending-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-dup-pending-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No new-student duplicate applications pending.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="tnew-dup-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tnew-dup-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="tnew-dup-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved new-student duplicate applications yet.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     {{-- Old Student Transcript (request / pending / approved) --}}
                                     <div class="nav-old-student-transcript-view" style="display:none;">
                                         <div class="container-fluid">
@@ -3944,6 +4453,76 @@
                                                 </div>
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- New Student Duplicate Approve Modal --}}
+                                    <div class="modal fade" id="tnewDupApproveModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-check-circle me-2"></i>Approve New-Student Duplicate Application</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="result-tnewdup-approve mb-2"></div>
+                                                    <p class="fze text-muted mb-2">Eligibility and the institute wallet are re-checked before approval. Enter the <b>date of issue</b> for each individual duplicate document (dd/mm/yyyy).</p>
+                                                    <table class="table table-bordered mb-0">
+                                                        <thead>
+                                                            <tr><th class="fze">Document</th><th class="fze">Fee</th><th class="fze">Date of Issue</th></tr>
+                                                        </thead>
+                                                        <tbody id="tnewdup-approve-docs"></tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="button" class="btn fze text-white" id="tnewdup-approve-confirm-btn" style="background-color:#7a0202;"><i class="bi bi-check-lg me-1"></i>Approve & Issue Duplicates</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- New Student Transcript Hours View Modal (admin, read-only) --}}
+                                    <div class="modal fade" id="tnewHoursViewModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-clock-history me-2"></i>Subject Hours Entered by Institute</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="tnew-hours-view-info fze main-font mb-2"></div>
+                                                    <div id="tnew-hours-view-body"></div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- New Student Transcript Final Approve Modal --}}
+                                    <div class="modal fade" id="tnewFinalModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-check-circle me-2"></i>Approve Transcript</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="result-tnew-final mb-2"></div>
+                                                    <input type="hidden" id="tnew-final-id">
+                                                    <div class="mb-2">
+                                                        <label class="form-label fze main-font text-capitalize">Date of Issue (dd/mm/yyyy) <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control shadow-none fze main-font datepicker" id="tnew-final-date" placeholder="dd/mm/yyyy" maxlength="10" value="{{ date('d/m/Y') }}">
+                                                        <small class="text-muted fze">Transcript No will be generated as RAHSC/TR/{year}/{5 random digits}.</small>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="button" class="btn text-white fze px-4" id="tnew-final-confirm-btn" style="background-color:#7a0202;"><i class="bi bi-check-lg me-1"></i>Approve</button>
                                                 </div>
                                             </div>
                                         </div>

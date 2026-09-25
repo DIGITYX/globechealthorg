@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOI_{{ trim(preg_replace('/[^A-Za-z0-9]+/', '_', ($moi->enrollment_no ?? '') . '_' . ($moi->student_name ?? '')), '_') }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            background: #eef0f4;
+            min-height: 100vh;
+            padding: 24px 12px;
+        }
+        .toolbar {
+            max-width: 210mm; margin: 0 auto 14px; display: flex;
+            justify-content: space-between; align-items: center;
+            background: #1f2430; border-radius: 10px; padding: 10px 16px;
+        }
+        .toolbar .t { color: #fff; font-size: 13px; letter-spacing: .4px; }
+        .toolbar .btn-print {
+            background: #2f81f7; color: #fff; border: 0; border-radius: 8px;
+            padding: 8px 16px; font-size: 13px; cursor: pointer;
+        }
+        .sheet {
+            width: 210mm; min-height: 297mm; margin: 0 auto;
+            background: #ffffff; padding: 16mm 15mm;
+            box-shadow: 0 2px 18px rgba(0,0,0,.14);
+            display: flex; flex-direction: column;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .toolbar, .action-footer { display: none !important; }
+            .sheet { box-shadow: none; margin: 0; width: auto; min-height: auto; padding: 12mm 14mm; }
+            @page { size: A4; margin: 0; }
+        }
+        .brand { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #9a2d2d; padding-bottom: 10px; }
+        .brand img { height: 62px; width: auto; }
+        .brand .title { font-size: 17px; font-weight: bold; color: #7a0202; line-height: 1.25; }
+        .brand .sub { font-size: 10.5px; color: #555; font-style: italic; }
+
+        .doc-title { text-align: center; margin: 22px 0 4px; }
+        .doc-title span {
+            display: inline-block; font-size: 21px; font-weight: bold; letter-spacing: 2.5px;
+            color: #7a0202; border-bottom: 2.5px solid #9a2d2d; padding: 0 22px 6px;
+        }
+        .doc-sub { text-align: center; font-size: 11px; color: #777; margin-bottom: 18px; letter-spacing: 1px; }
+
+        .certify {
+            font-size: 14.5px; line-height: 2.05; text-align: justify; color: #222;
+            margin: 8px 0 18px; text-indent: 34px;
+        }
+        .certify b { color: #7a0202; }
+
+        table.info { width: 100%; border-collapse: collapse; margin: 4px 0 16px; font-size: 13px; }
+        table.info td { border: 1px solid #b9b9c4; padding: 7px 11px; }
+        table.info td.k { width: 32%; background: #faf6f6; color: #444; font-weight: bold; white-space: nowrap; }
+
+        .body-block { font-size: 13.5px; line-height: 1.9; text-align: justify; margin-bottom: 14px; color: #333; }
+        .body-block ul { margin: 6px 0 0 22px; }
+        .body-block li { margin-bottom: 4px; }
+
+        .sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: 26px; }
+        .issue { font-size: 12px; color: #444; }
+        .issue .email { color: #777; font-size: 11px; }
+        .sign-box { text-align: center; }
+        .sign-box img { height: 54px; width: auto; mix-blend-mode: multiply; }
+        .sign-box .n { font-size: 12.5px; font-weight: bold; color: #222; border-top: 1px solid #999; padding-top: 3px; margin-top: 2px; }
+        .sign-box .o { font-size: 10.5px; color: #666; }
+
+        .ids-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-top: 20px; }
+        .id-box { font-size: 11px; color: #333; }
+        .id-box .lbl { color: #7a0202; font-weight: bold; letter-spacing: .5px; }
+        .id-box img.barcode { height: 44px; width: 190px; mix-blend-mode: multiply; }
+        .qr-wrap img { height: 74px; width: 74px; }
+
+        .action-footer { max-width: 210mm; margin: 14px auto 0; display: flex; gap: 10px; justify-content: center; }
+        .action-footer button, .action-footer a {
+            border-radius: 8px; padding: 9px 18px; font-size: 13px; cursor: pointer; text-decoration: none;
+            border: 1px solid #c9ccd6; background: #fff; color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar no-print">
+        <span class="t">Medium of Instruction — {{ $moi->student_name }} ({{ $moi->enrollment_no }})</span>
+        <button class="btn-print" id="downloadPdfBtn">&#11015; Download PDF</button>
+    </div>
+
+    <div class="action-footer no-print">
+        <button onclick="printMoi()">&#128424;&#65039; print</button>
+        <a href="{{ url()->previous() }}">&larr; back</a>
+    </div>
+
+    @php
+        $svc = null; // new-student blades resolve the student directly
+        $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', (string) $moi->enrollment_no)->first();
+        $studentName = strtoupper(trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')) ?: $moi->student_name);
+        $fatherName  = $student->applicant_father_name ?? '';
+        $sex         = ucfirst(strtolower($student->applicant_gender ?? ''));
+        $relWord     = strtolower($sex) === 'female' ? 'D/O' : 'S/O';
+        $salut       = strtolower($sex) === 'female' ? 'Ms.' : 'Mr.';
+        $dob         = $student->applicant_dob ?? '';
+        $courseName  = $moi->course;
+        $duration    = \App\Models\CreateCourse::where('academic_course_name', $moi->course)
+            ->whereNotNull('course_hours')->where('course_hours', '!=', '')->value('course_hours') ?? '';
+        $shownDate   = $moi->issue_date ? \Carbon\Carbon::parse($moi->issue_date)->format('d-m-Y') : '';
+        $logo        = asset('assets/images/old-logo.webp');
+        $signImg     = asset('assets/images/old-sign.png');
+        $pdfName     = 'MOI_' . trim(preg_replace('/[^A-Za-z0-9]+/', '_',
+                        ($moi->enrollment_no ?? '') . '_' . ($moi->student_name ?? '')), '_');
+
+        // Barcode + QR (inline PNG, same mechanism as the transcript/certificate)
+        $barcodeImg = null;
+        try {
+            $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                (string) $moi->barcode,
+                \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                2, 44
+            ));
+        } catch (\Throwable $e) { $barcodeImg = null; }
+
+        $qrText = 'NAME: ' . ($moi->student_name ?? '') . ', ENROLLMENT NO: ' . ($moi->enrollment_no ?? '') .
+            ', COURSE: ' . ($moi->course ?? '') . ', MOI NO: ' . ($moi->moi_no ?? '') .
+            ', DATE OF ISSUE: ' . $shownDate;
+        $qrSrc = 'https://quickchart.io/qr?text=' . urlencode($qrText);
+    @endphp
+
+    <div class="sheet" id="moiSheet">
+        <div class="brand">
+            <div><img src="{{ $logo }}" alt="RAHSC" onerror="this.style.display='none'"></div>
+            <div>
+                <div class="title">Rural Allied Healthcare Skill Council of India</div>
+                <div class="sub">(An Autonomous Institution, Recognized by the Government of India)</div>
+            </div>
+        </div>
+
+        <div class="doc-title"><span>MEDIUM OF INSTRUCTION</span></div>
+        <div class="doc-sub">MOI NO: {{ $moi->moi_no }} &nbsp;|&nbsp; SR. NO: {{ $moi->serial_no }}</div>
+
+        <div class="certify">
+            This is to certify that {{ $salut }} <b>{{ $studentName }}</b>
+            @if($fatherName) ({{ $relWord }} Mr. <b>{{ strtoupper($fatherName) }}</b>) @endif
+            bearing Enrollment No. <b>{{ $moi->enrollment_no }}</b> was a bona fide student of this institution
+            and has successfully completed the <b>{{ $courseName }}</b> Course @if($duration) of {{ $duration }} duration @endif.
+            @if($sex) The candidate is {{ strtolower($sex) === 'female' ? 'a female' : 'a male' }} candidate @endif
+            @if($dob) born on <b>{{ $dob }}</b>. @endif
+        </div>
+
+        <table class="info">
+            <tr>
+                <td class="k">STUDENT NAME</td>
+                <td>{{ $studentName }}</td>
+                <td class="k">ENROLLMENT NO.</td>
+                <td>{{ $moi->enrollment_no }}</td>
+            </tr>
+            <tr>
+                <td class="k">FATHER'S/HUSBAND'S NAME</td>
+                <td>{{ strtoupper($fatherName) }}</td>
+                <td class="k">DATE OF BIRTH</td>
+                <td>{{ $dob }}</td>
+            </tr>
+            <tr>
+                <td class="k">COURSE NAME</td>
+                <td>{{ $courseName }}</td>
+                <td class="k">DURATION</td>
+                <td>{{ $duration ?: '—' }}</td>
+            </tr>
+            <tr>
+                <td class="k">INSTITUTE/COLLEGE NAME</td>
+                <td>{{ $moi->institute_name }}</td>
+                <td class="k">DATE OF ISSUE</td>
+                <td>{{ $shownDate ?: '—' }}</td>
+            </tr>
+        </table>
+
+        <div class="body-block">
+            <p>It is further certified that the <b>Medium of Instruction</b> for the above-mentioned programme,
+            including all theory lectures, practical sessions, internal assessments and examinations conducted
+            during the course of study, was <b>ENGLISH</b>.</p>
+            <ul>
+                <li>All written examinations and assessments were conducted in English;</li>
+                <li>Study materials, practical records and course documentation were provided in English;</li>
+                <li>The medium of instruction and examination remained unchanged for the entire duration of the programme.</li>
+            </ul>
+            <p style="margin-top:8px;">This certificate is issued at the request of the candidate for submission
+            to the concerned authority. Any alteration renders this certificate invalid.</p>
+        </div>
+
+        <div class="ids-row">
+            <div class="id-box">
+                <span class="lbl">BARCODE</span><br>
+                @if($barcodeImg)
+                    <img class="barcode" src="data:image/png;base64,{{ $barcodeImg }}" alt="barcode">
+                @else
+                    {{ $moi->barcode }}
+                @endif
+            </div>
+            <div class="qr-wrap">
+                <img src="{{ $qrSrc }}" alt="qr" style="height: 74px; width: 74px;">
+            </div>
+        </div>
+
+        <div class="sign-row">
+            <div class="issue">
+                @if($shownDate)Date of Issue: {{ $shownDate }}<br>@endif
+                <span class="email">Email- info.rahscindia@gmail.com</span>
+            </div>
+            <div class="sign-box">
+                <img src="{{ $signImg }}" alt="" onerror="this.style.display='none'">
+                <div class="n">Controller of Examination</div>
+                <div class="o">Rural Allied Healthcare Skill Council of India</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.printMoi = function () { document.getElementById('downloadPdfBtn').click(); };
+        document.getElementById('downloadPdfBtn').addEventListener('click', function () {
+            var original = document.title;
+            document.title = '{{ $pdfName }}';
+            window.addEventListener('afterprint', function restore() {
+                document.title = original;
+                window.removeEventListener('afterprint', restore);
+            });
+            setTimeout(function () { window.print(); }, 60);
+        });
+    </script>
+</body>
+</html>

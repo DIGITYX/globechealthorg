@@ -337,7 +337,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu').hide();
+        $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -355,6 +355,7 @@
         Shownavsubmenubar('#students-nav', '#students-navsubmenu');
         Shownavsubmenubar('#old-students-nav', '#old-students-navsubmenu');
         Shownavsubmenubar('#student-22-26-nav', '#student-22-26-navsubmenu');
+        Shownavsubmenubar('#student-new-nav', '#student-new-navsubmenu');
         Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
         Shownavsubmenubar('#passout-students-nav', '#passout-students-navsubmenu');
         Shownavsubmenubar('#wallet-nav', '#wallet-navsubmenu');
@@ -373,6 +374,7 @@
         Hideonclick('#academics-old-navsubmenu');
         Hideonclick('#academics-22-26-navsubmenu');
         Hideonclick('#student-22-26-navsubmenu');
+        Hideonclick('#student-new-navsubmenu');
 
         $('#dashboard #admin-submenus .list-group-item').on('mouseover', function() {
             $(this).css({
@@ -926,6 +928,34 @@
             {
                 nav: '.nav-student-226-duplicate',
                 view: '.nav-student-226-duplicate-view'
+            },
+            {
+                nav: '.nav-student-new-transcript',
+                view: '.nav-student-new-transcript-view'
+            },
+            {
+                nav: '.nav-student-new-lor',
+                view: '.nav-student-new-lor-view'
+            },
+            {
+                nav: '.nav-student-new-moi',
+                view: '.nav-student-new-moi-view'
+            },
+            {
+                nav: '.nav-student-new-migration',
+                view: '.nav-student-new-migration-view'
+            },
+            {
+                nav: '.nav-student-new-consolidated',
+                view: '.nav-student-new-consolidated-view'
+            },
+            {
+                nav: '.nav-student-new-duplicate',
+                view: '.nav-student-new-duplicate-view'
+            },
+            {
+                nav: '.nav-student-new-document-fee',
+                view: '.academics-new-document-fee-view'
             },
             {
                 nav: '.nav-old-student-duplicate',
@@ -18994,6 +19024,592 @@ function dsFormatDisplay(dateStr) {
                 loadAdmin226Duplicates(t226DupActiveTab);
             }).fail(function (xhr) {
                 showLiveToast('danger', 'Student 22-26 Duplicate', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // NEW STUDENT — TRANSCRIPT (admin: request / pending / approved)
+        // Mirror of the 22-26 admin transcript flow.
+        // ═══════════════════════════════════════════════════════════════════════
+        var tnewActiveTab = 'request';
+
+        function loadAdminNewTranscripts(tab, page) {
+            page = page || 1;
+            tnewActiveTab = tab;
+            var institute = $('#tnew-institute-filter').val() || '';
+            var tbodyMap = { request: '#tnew-request-tbody', pending: '#tnew-pending-tbody', approved: '#tnew-approved-tbody' };
+            var emptyMap = { request: '#tnew-request-empty', pending: '#tnew-pending-empty', approved: '#tnew-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+            $.get('{{ route("admin-new-transcripts") }}', { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { loadAdminNewTranscripts(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (t, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var eligHtml = '<span class="badge bg-secondary fze">Student not found</span>';
+                        var canApprove = false;
+                        if (t.checks) {
+                            eligHtml = '';
+                            canApprove = true;
+                            t.checks.forEach(function (c) {
+                                var color = c.ok ? 'bg-success' : 'bg-danger';
+                                var mark = c.ok ? '✓' : '✗';
+                                eligHtml += '<span class="badge ' + color + ' fze me-1" title="' + c.message + '">' + c.label + ' ' + mark + '</span>';
+                                if (!c.ok) canApprove = false;
+                            });
+                        }
+                        if (!t.fee_configured) canApprove = false;
+                        if (t.has_approved_transcript) canApprove = false;
+                        var feeTxt = t.fee_configured ? Number(t.fee).toFixed(2) : '<span class="text-danger fze">Not set</span>';
+                        var approveTitle = (!t.eligible || !t.fee_configured || t.has_approved_transcript) ? 'Cannot approve — check eligibility/fee above.' : 'Approve request, check eligibility and debit wallet';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.requested_at || '-') + '</td>' +
+                            '<td class="fze">' + eligHtml + '</td>' +
+                            '<td class="fze text-center">' + feeTxt + '</td>' +
+                            '<td class="text-center">' +
+                            '<button class="btn btn-sm btn-success fze me-1 tnew-approve-req" data-id="' + t.id + '" ' + (canApprove ? '' : 'disabled') + ' title="' + approveTitle + '"><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                            '<button class="btn btn-sm btn-warning fze tnew-reject" data-id="' + t.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                            '</td></tr>';
+                    } else if (tab === 'pending') {
+                        var isSubmitted = t.status === 'submitted';
+                        var pStatus, pAction;
+                        if (isSubmitted) {
+                            pStatus = '<span class="badge bg-primary fze">Sent for approval</span>' +
+                                (t.rejection_reason ? ' <small class="text-danger fze d-block">' + t.rejection_reason + '</small>' : '');
+                            pAction = '<button class="btn btn-sm btn-success fze me-1 tnew-final-approve" data-id="' + t.id + '"><i class="bi bi-check-circle me-1"></i>Final Approve</button>' +
+                                '<button class="btn btn-sm btn-warning fze me-1 tnew-reject" data-id="' + t.id + '"><i class="bi bi-arrow-counterclockwise me-1"></i>Send Back</button>' +
+                                '<button class="btn btn-sm btn-info fze me-1 tnew-view-hours" data-id="' + t.id + '"><i class="bi bi-eye me-1"></i>View</button>';
+                        } else {
+                            pStatus = '<span class="badge bg-info text-dark fze">Waiting for institute hours</span>';
+                            pAction = '<button class="btn btn-sm btn-info fze me-1 tnew-view-hours" data-id="' + t.id + '"><i class="bi bi-eye me-1"></i>View</button>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="text-center">' + pStatus + '</td>' +
+                            '<td class="fze text-center">' + (t.hours_filled || 0) + ' / ' + (t.hours_total || 0) + '</td>' +
+                            '<td class="fze text-center">' + (t.hours_submitted_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="text-center">' + pAction + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("admin/new-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $(document).on('click', '.nav-student-new-transcript', function () {
+            loadAdminNewTranscripts('request');
+        });
+        $('button[data-bs-target="#tnew-request-pane"]').on('shown.bs.tab', function () { loadAdminNewTranscripts('request'); });
+        $('button[data-bs-target="#tnew-pending-pane"]').on('shown.bs.tab', function () { loadAdminNewTranscripts('pending'); });
+        $('button[data-bs-target="#tnew-approved-pane"]').on('shown.bs.tab', function () { loadAdminNewTranscripts('approved'); });
+        $('#tnew-institute-filter').on('change', function () {
+            loadAdminNewTranscripts(tnewActiveTab);
+        });
+
+        // Approve new-student request → eligibility + wallet debit
+        $(document).on('click', '.tnew-approve-req', function () {
+            var id = $(this).data('id');
+            var btn = $(this);
+            if (!confirm('Approve this new-student transcript request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The document fee will be debited from the institute wallet.')) return;
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.post('{{ route("admin-new-transcript-approve-request") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+                showLiveToast('success', 'New Student Transcript', res.message || 'Request approved.');
+                loadAdminNewTranscripts('request');
+                loadAdminNewTranscripts('pending');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                showLiveToast('danger', 'New Student Transcript', msg);
+                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            });
+        });
+
+        // Reject / send back
+        $(document).on('click', '.tnew-reject', function () {
+            var id = $(this).data('id');
+            var reason = prompt('Reason for rejection / send-back:');
+            if (!reason || !reason.trim()) return;
+            $.post('{{ route("admin-new-transcript-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                showLiveToast('success', 'New Student Transcript', res.message || 'Done.');
+                loadAdminNewTranscripts('request');
+                loadAdminNewTranscripts('pending');
+            }).fail(function (xhr) {
+                showLiveToast('danger', 'New Student Transcript', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+            });
+        });
+
+        // View hours the institute entered (read-only modal)
+        $(document).on('click', '.tnew-view-hours', function () {
+            var id = $(this).data('id');
+            $('.tnew-hours-view-info').html('');
+            $('#tnew-hours-view-body').html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading hours...</p>');
+            new bootstrap.Modal(document.getElementById('tnewHoursViewModal')).show();
+
+            $.get('{{ url("admin/new-transcript/hours") }}/' + id, { _t: Date.now() }, function (res) {
+                var d = res.data;
+                var statusBadge = d.status === 'submitted'
+                    ? '<span class="badge bg-primary fze">Sent for approval</span>'
+                    : '<span class="badge bg-warning text-dark fze">Waiting for institute hours</span>';
+                $('.tnew-hours-view-info').html('<strong>' + d.student_name + '</strong> — ' + d.enrollment_no + ' &nbsp;|&nbsp; ' + d.course + ' &nbsp;|&nbsp; ' + statusBadge);
+                var body = '';
+                d.years.forEach(function (yr) {
+                    body += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + yr.year + '</h6>';
+                    body += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                        '<thead><tr>' +
+                        '<th class="fze">Subject Code</th>' +
+                        '<th class="fze">Subject</th>' +
+                        '<th class="fze text-center">Max Marks (T/P)</th>' +
+                        '<th class="fze text-center">Obtained (T/P)</th>' +
+                        '<th class="fze text-center">Grade</th>' +
+                        '<th class="fze text-center">Course Hours (T/P)</th>' +
+                        '<th class="fze text-center">Theory Hours</th>' +
+                        '<th class="fze text-center">Practical Hours</th>' +
+                        '</tr></thead><tbody>';
+                    yr.rows.forEach(function (r) {
+                        body += '<tr>' +
+                            '<td class="fze">' + (r.subject_code || '-') + '</td>' +
+                            '<td class="fze">' + r.subject_name + '</td>' +
+                            '<td class="fze text-center">' + (r.theory_max_marks || 0) + ' / ' + (r.practical_max_marks || 0) + '</td>' +
+                            '<td class="fze text-center">' + (r.theory_marks || 0) + ' / ' + (r.practical_marks || 0) + '</td>' +
+                            '<td class="fze text-center">' + (r.grade || '-') + '</td>' +
+                            '<td class="fze text-center fw-bold">' + (r.course_theory_hours != null ? r.course_theory_hours : '-') + ' / ' + (r.course_practical_hours != null ? r.course_practical_hours : '-') + '</td>' +
+                            '<td class="fze text-center">' + (r.theory_hours != null ? r.theory_hours : '-') + '</td>' +
+                            '<td class="fze text-center">' + (r.practical_hours != null ? r.practical_hours : '-') + '</td>' +
+                            '</tr>';
+                    });
+                    body += '</tbody></table></div>';
+                });
+                if (!d.years.length) body = '<p class="text-muted fze">No subjects found for this transcript.</p>';
+                $('#tnew-hours-view-body').html(body);
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load hours.';
+                $('#tnew-hours-view-body').html('<div class="alert alert-danger fze py-2">' + msg + '</div>');
+            });
+        });
+
+        // Final approval modal (date of issue input)
+        $(document).on('click', '.tnew-final-approve', function () {
+            $('#tnew-final-id').val($(this).data('id'));
+            $('.result-tnew-final').html('');
+            var today = new Date();
+            var dd = ('0' + today.getDate()).slice(-2);
+            var mm = ('0' + (today.getMonth() + 1)).slice(-2);
+            $('#tnew-final-date').val(dd + '/' + mm + '/' + today.getFullYear());
+            new bootstrap.Modal(document.getElementById('tnewFinalModal')).show();
+        });
+
+        $('#tnew-final-confirm-btn').on('click', function () {
+            var btn = $(this);
+            var id = $('#tnew-final-id').val();
+            var dateStr = $('#tnew-final-date').val().trim();
+            if (!/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) {
+                $('.result-tnew-final').html('<div class="alert alert-danger fze py-2 mb-2">Please enter the date of issue in dd/mm/yyyy format.</div>');
+                return;
+            }
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
+            $.post('{{ route("admin-new-transcript-final-approve") }}', { _token: '{{ csrf_token() }}', id: id, issue_date: dateStr }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve');
+                bootstrap.Modal.getInstance(document.getElementById('tnewFinalModal')).hide();
+                showLiveToast('success', 'New Student Transcript', res.message || 'Approved.');
+                loadAdminNewTranscripts('pending');
+                loadAdminNewTranscripts('approved');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                $('.result-tnew-final').html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // NEW STUDENT — LOR / MOI / MIGRATION / CONSOLIDATED (shared loader)
+        // ═══════════════════════════════════════════════════════════════════════
+        var tnewDocConfig = {
+            lor: {
+                filter: '#tnew-lor-institute-filter', tbodyReq: '#tnew-lor-request-tbody', tbodyApp: '#tnew-lor-approved-tbody',
+                emptyReq: '#tnew-lor-request-empty', emptyApp: '#tnew-lor-approved-empty',
+                tabs: '#tnew-lor-request-pane|#tnew-lor-approved-pane', nav: '.nav-student-new-lor',
+                listUrl: '{{ route("admin-new-lors") }}', approveUrl: '{{ route("admin-new-lor-approve") }}', rejectUrl: '{{ route("admin-new-lor-reject") }}',
+                viewBase: '{{ url("admin/new-lor/view") }}', docNoKey: 'doc_no', heading: 'New Student LOR'
+            },
+            moi: {
+                filter: '#tnew-moi-institute-filter', tbodyReq: '#tnew-moi-request-tbody', tbodyApp: '#tnew-moi-approved-tbody',
+                emptyReq: '#tnew-moi-request-empty', emptyApp: '#tnew-moi-approved-empty',
+                tabs: '#tnew-moi-request-pane|#tnew-moi-approved-pane', nav: '.nav-student-new-moi',
+                listUrl: '{{ route("admin-new-mois") }}', approveUrl: '{{ route("admin-new-moi-approve") }}', rejectUrl: '{{ route("admin-new-moi-reject") }}',
+                viewBase: '{{ url("admin/new-moi/view") }}', docNoKey: 'doc_no', heading: 'New Student MOI'
+            },
+            migration: {
+                filter: '#tnew-mig-institute-filter', tbodyReq: '#tnew-mig-request-tbody', tbodyApp: '#tnew-mig-approved-tbody',
+                emptyReq: '#tnew-mig-request-empty', emptyApp: '#tnew-mig-approved-empty',
+                tabs: '#tnew-mig-request-pane|#tnew-mig-approved-pane', nav: '.nav-student-new-migration',
+                listUrl: '{{ route("admin-new-migrations") }}', approveUrl: '{{ route("admin-new-migration-approve") }}', rejectUrl: '{{ route("admin-new-migration-reject") }}',
+                viewBase: '{{ url("admin/new-migration/view") }}', docNoKey: 'doc_no', heading: 'New Student Migration Card'
+            },
+            consolidated: {
+                filter: '#tnew-cons-institute-filter', tbodyReq: '#tnew-cons-request-tbody', tbodyApp: '#tnew-cons-approved-tbody',
+                emptyReq: '#tnew-cons-request-empty', emptyApp: '#tnew-cons-approved-empty',
+                tabs: '#tnew-cons-request-pane|#tnew-cons-approved-pane', nav: '.nav-student-new-consolidated',
+                listUrl: '{{ route("admin-new-consolidateds") }}', approveUrl: '{{ route("admin-new-consolidated-approve") }}', rejectUrl: '{{ route("admin-new-consolidated-reject") }}',
+                viewBase: '{{ url("admin/new-consolidated/view") }}', docNoKey: 'doc_no', heading: 'New Student Consolidated Marksheet'
+            }
+        };
+        var tnewDocActiveTab = {};
+
+        function loadAdminNewDocs(type, tab, page) {
+            page = page || 1;
+            tab = tab || 'request';
+            tnewDocActiveTab[type] = tab;
+            var cfg = tnewDocConfig[type];
+            var institute = $(cfg.filter).val() || '';
+            var tbody = tab === 'approved' ? cfg.tbodyApp : cfg.tbodyReq;
+            var empty = tab === 'approved' ? cfg.emptyApp : cfg.emptyReq;
+            $(tbody).html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(empty).hide();
+
+            $.get(cfg.listUrl, { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbody, pg, function (p) { loadAdminNewDocs(type, tab, p); });
+                if (!rows.length) {
+                    $(tbody).html('');
+                    $(empty).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (l, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var eligHtml = '<span class="badge bg-secondary fze">Student not found</span>';
+                        var canApprove = false;
+                        if (l.checks) {
+                            eligHtml = '';
+                            canApprove = true;
+                            l.checks.forEach(function (c) {
+                                var color = c.ok ? 'bg-success' : 'bg-danger';
+                                var mark = c.ok ? '✓' : '✗';
+                                eligHtml += '<span class="badge ' + color + ' fze me-1" title="' + c.message + '">' + c.label + ' ' + mark + '</span>';
+                                if (!c.ok) canApprove = false;
+                            });
+                        }
+                        if (!l.fee_configured) canApprove = false;
+                        var feeTxt = l.fee_configured ? Number(l.fee).toFixed(2) : '<span class="text-danger fze">Not set</span>';
+                        var approveTitle = (!l.eligible || !l.fee_configured) ? 'Cannot approve — check eligibility/fee above.' : 'Approve request, check eligibility and debit wallet';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + l.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (l.requested_at || '-') + '</td>' +
+                            '<td class="fze">' + eligHtml + '</td>' +
+                            '<td class="fze text-center">' + feeTxt + '</td>' +
+                            '<td class="text-center">' +
+                            '<button class="btn btn-sm btn-success fze me-1 tnewdoc-approve" data-type="' + type + '" data-id="' + l.id + '" ' + (canApprove ? '' : 'disabled') + ' title="' + approveTitle + '"><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                            '<button class="btn btn-sm btn-warning fze tnewdoc-reject" data-type="' + type + '" data-id="' + l.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                            '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + l.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
+                            '<td class="fze">' + (l[cfg.docNoKey] || '-') + '</td>' +
+                            '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
+                            '<td class="fze text-center">' + (l.amount !== null && l.amount !== undefined ? Number(l.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="text-center"><a href="' + cfg.viewBase + '/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $(tbody).html(html);
+                $(empty).hide();
+            }).fail(function () {
+                $(tbody).html('');
+                $(empty).show();
+            });
+        }
+
+        Object.keys(tnewDocConfig).forEach(function (type) {
+            var cfg = tnewDocConfig[type];
+            $(document).on('click', cfg.nav, function () { loadAdminNewDocs(type, 'request'); });
+            var panes = cfg.tabs.split('|');
+            $('button[data-bs-target="' + panes[0] + '"]').on('shown.bs.tab', function () { loadAdminNewDocs(type, 'request'); });
+            $('button[data-bs-target="' + panes[1] + '"]').on('shown.bs.tab', function () { loadAdminNewDocs(type, 'approved'); });
+            $(cfg.filter).on('change', function () { loadAdminNewDocs(type, tnewDocActiveTab[type] || 'request'); });
+        });
+
+        // Approve a simple new-student document request
+        $(document).on('click', '.tnewdoc-approve', function () {
+            var type = $(this).data('type');
+            var id = $(this).data('id');
+            var btn = $(this);
+            var cfg = tnewDocConfig[type];
+            if (!confirm('Approve this new-student ' + type.toUpperCase() + ' request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The fee will be debited from the institute wallet.')) return;
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.post(cfg.approveUrl, { _token: '{{ csrf_token() }}', id: id }, function (res) {
+                showLiveToast('success', cfg.heading, res.message || 'Approved.');
+                loadAdminNewDocs(type, 'request');
+                loadAdminNewDocs(type, 'approved');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                showLiveToast('danger', cfg.heading, msg);
+                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            });
+        });
+
+        // Reject a simple new-student document request
+        $(document).on('click', '.tnewdoc-reject', function () {
+            var type = $(this).data('type');
+            var id = $(this).data('id');
+            var cfg = tnewDocConfig[type];
+            var reason = prompt('Reason for rejection:');
+            if (!reason || !reason.trim()) return;
+            $.post(cfg.rejectUrl, { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                showLiveToast('success', cfg.heading, res.message || 'Rejected.');
+                loadAdminNewDocs(type, 'request');
+            }).fail(function (xhr) {
+                showLiveToast('danger', cfg.heading, (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // NEW STUDENT — DUPLICATE DOCUMENTS (admin: pending / approved)
+        // ═══════════════════════════════════════════════════════════════════════
+        var tnewDupActiveTab = 'pending';
+        var tnewDupDocsStore = {};
+
+        function loadAdminNewDuplicates(tab, page) {
+            page = page || 1;
+            tnewDupActiveTab = tab;
+            var institute = $('#tnew-dup-institute-filter').val() || '';
+            var tbody = tab === 'pending' ? '#tnew-dup-pending-tbody' : '#tnew-dup-approved-tbody';
+            var empty = tab === 'pending' ? '#tnew-dup-pending-empty' : '#tnew-dup-approved-empty';
+            $(tbody).html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(empty).hide();
+            $.get('{{ route("admin-new-duplicates") }}', { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbody, pg, function (p) { loadAdminNewDuplicates(tab, p); });
+                if (!rows.length) {
+                    $(tbody).html('');
+                    $(empty).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (a, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'pending') {
+                        tnewDupDocsStore[a.id] = a.documents || [];
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + (a.documents || []).map(function (d) { return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>'; }).join('') + '</td>' +
+                            '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="fze text-center">' + (a.requested_at || '-') + '</td>' +
+                            '<td class="text-center">' +
+                            '<button class="btn btn-sm btn-success fze me-1 tnewdup-approve" data-id="' + a.id + '" title="Check eligibility + wallet, then approve"><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                            '<button class="btn btn-sm btn-warning fze tnewdup-reject" data-id="' + a.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                            '</td></tr>';
+                    } else {
+                        var docBadges = (a.documents || []).map(function (d) {
+                            return '<span class="badge bg-warning text-dark fze d-inline-block me-1 mb-1">' + d.label + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                        }).join('');
+                        var docBtns = (a.documents || []).map(function (d) {
+                            return '<a href="{{ url("admin/new-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
+                        }).join('');
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + docBadges + '</td>' +
+                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
+                            '<td class="text-center">' + docBtns + '</td></tr>';
+                    }
+                });
+                $(tbody).html(html);
+                $(empty).hide();
+            }).fail(function () {
+                $(tbody).html('');
+                $(empty).show();
+            });
+        }
+
+        $(document).on('click', '.nav-student-new-duplicate', function () {
+            loadAdminNewDuplicates('pending');
+        });
+        $('button[data-bs-target="#tnew-dup-pending-pane"]').on('shown.bs.tab', function () { loadAdminNewDuplicates('pending'); });
+        $('button[data-bs-target="#tnew-dup-approved-pane"]').on('shown.bs.tab', function () { loadAdminNewDuplicates('approved'); });
+        $('#tnew-dup-institute-filter').on('change', function () {
+            loadAdminNewDuplicates(tnewDupActiveTab);
+        });
+
+        function tnewDupToday() {
+            var t = new Date();
+            return ('0' + t.getDate()).slice(-2) + '/' + ('0' + (t.getMonth() + 1)).slice(-2) + '/' + t.getFullYear();
+        }
+
+        // Approve — modal with a date-of-issue input per individual document
+        $(document).on('click', '.tnewdup-approve', function () {
+            var appId = $(this).data('id');
+            var docs = tnewDupDocsStore[appId] || [];
+            var rows = '';
+            docs.forEach(function (d) {
+                rows += '<tr><td class="fze">' + d.label + '</td><td class="fze">Rs ' + Number(d.fee).toFixed(2) + '</td><td><input type="text" class="form-control form-control-sm fze tnewdup-date" data-doc-id="' + d.id + '" value="' + tnewDupToday() + '" placeholder="dd/mm/yyyy"></td></tr>';
+            });
+            $('#tnewdup-approve-docs').html(rows);
+            $('#tnewdup-approve-confirm-btn').data('app-id', appId);
+            $('.result-tnewdup-approve').html('');
+            new bootstrap.Modal(document.getElementById('tnewDupApproveModal')).show();
+        });
+
+        $('#tnewdup-approve-confirm-btn').on('click', function () {
+            var btn = $(this);
+            var appId = btn.data('app-id');
+            var dates = {};
+            var bad = false;
+            $('.tnewdup-date').each(function () {
+                var v = $(this).val().trim();
+                if (!/^\d{2}\/\d{2}\/\d{4}$/.test(v)) { bad = true; return; }
+                dates[$(this).data('doc-id')] = v;
+            });
+            if (bad) {
+                $('.result-tnewdup-approve').html('<div class="alert alert-danger fze py-2 mb-2">Every document needs a valid date in dd/mm/yyyy format.</div>');
+                return;
+            }
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
+            $.post('{{ route("admin-new-duplicate-approve") }}', { _token: '{{ csrf_token() }}', id: appId, dates: dates }, function (res) {
+                bootstrap.Modal.getInstance(document.getElementById('tnewDupApproveModal')).hide();
+                showLiveToast('success', 'New Student Duplicate', res.message || 'Approved.');
+                loadAdminNewDuplicates('pending');
+                loadAdminNewDuplicates('approved');
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve & Issue Duplicates');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                $('.result-tnewdup-approve').html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve & Issue Duplicates');
+            });
+        });
+
+        // Reject with a reason
+        $(document).on('click', '.tnewdup-reject', function () {
+            var appId = $(this).data('id');
+            var reason = prompt('Reason for rejecting this duplicate application:');
+            if (reason === null) return;
+            reason = (reason || '').trim();
+            if (!reason) {
+                showLiveToast('warning', 'New Student Duplicate', 'Please enter a reason.');
+                return;
+            }
+            $.post('{{ route("admin-new-duplicate-reject") }}', { _token: '{{ csrf_token() }}', id: appId, reason: reason }, function (res) {
+                showLiveToast('success', 'New Student Duplicate', res.message || 'Rejected.');
+                loadAdminNewDuplicates(tnewDupActiveTab);
+            }).fail(function (xhr) {
+                showLiveToast('danger', 'New Student Duplicate', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // NEW STUDENT — DOCUMENT FEE screen
+        // ═══════════════════════════════════════════════════════════════════════
+        var docfeenewRows = [
+            { key: 'transcript',   label: 'Transcript' },
+            { key: 'marksheet',    label: 'Marksheet', noNew: true },
+            { key: 'certificate',  label: 'Certificate', noNew: true },
+            { key: 'lor',          label: 'LOR (Letter of Recommendation)' },
+            { key: 'moi',          label: 'MOI (Medium of Instruction)' },
+            { key: 'consolidated', label: 'Consolidated Marksheet' },
+            { key: 'migration',    label: 'Migration Card' }
+        ];
+
+        function loadNewDocumentFees() {
+            $('#docfeenew-tbody').html('<tr><td colspan="3" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $.get('{{ route("admin-new-document-fees") }}', { _t: Date.now() }, function (feeRes) {
+                var f = (feeRes.data && feeRes.data[0]) ? feeRes.data[0] : {};
+                var rows = '';
+                docfeenewRows.forEach(function (d) {
+                    var dv = (f[d.key + '_duplicate_fee'] !== undefined && f[d.key + '_duplicate_fee'] !== null) ? f[d.key + '_duplicate_fee'] : 0;
+                    var newCell;
+                    if (d.noNew) {
+                        // Marksheet/certificate: issued through their own flows — no new fee.
+                        newCell = '<td class="text-center fze text-muted">— <small class="d-block text-muted" style="font-size:11px;">no new fee (issued via own flow)</small></td>';
+                    } else {
+                        var nv = (f[d.key + '_new_fee'] !== undefined && f[d.key + '_new_fee'] !== null) ? f[d.key + '_new_fee'] : 0;
+                        newCell = '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-new" min="0" step="0.01" value="' + nv + '"></td>';
+                    }
+                    rows += '<tr>' +
+                        '<td class="fze main-font">' + d.label + '</td>' +
+                        newCell +
+                        '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-dup" min="0" step="0.01" value="' + dv + '"></td>' +
+                        '</tr>';
+                });
+                $('#docfeenew-tbody').html(rows);
+            }).fail(function () {
+                $('#docfeenew-tbody').html('<tr><td colspan="3" class="text-center fze text-danger py-3">Failed to load new-student document fees.</td></tr>');
+            });
+        }
+
+        $(document).on('click', '.nav-student-new-document-fee', function () {
+            loadNewDocumentFees();
+        });
+
+        $(document).on('click', '.docfeenew-save', function () {
+            var btn = $(this);
+            var payload = { _token: '{{ csrf_token() }}' };
+            docfeenewRows.forEach(function (d) {
+                if (d.noNew) {
+                    payload[d.key + '_duplicate_fee'] = $('.docfeenew-' + d.key + '-dup').val() || 0;
+                    return; // marksheet/certificate have no new fee
+                }
+                payload[d.key + '_new_fee'] = $('.docfeenew-' + d.key + '-new').val() || 0;
+                payload[d.key + '_duplicate_fee'] = $('.docfeenew-' + d.key + '-dup').val() || 0;
+            });
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Saving...');
+            $.post('{{ route("admin-new-document-fee-save") }}', payload, function (res) {
+                showLiveToast('success', 'New Student Document Fee', res.message || 'Saved successfully.');
+                btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save All Fees');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Save failed.';
+                showLiveToast('danger', 'New Student Document Fee', msg);
+                btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save All Fees');
             });
         });
 

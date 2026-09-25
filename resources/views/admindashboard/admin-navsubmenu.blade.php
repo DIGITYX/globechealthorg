@@ -117,6 +117,18 @@
         </ul>
     </div>
 
+    <div id="student-new-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-transcript"><i class="bi bi-file-earmark-text me-2"></i>transcript</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-lor"><i class="bi bi-envelope-paper me-2"></i>lor</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-moi"><i class="bi bi-translate me-2"></i>moi</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-migration"><i class="bi bi-box-arrow-right me-2"></i>migration</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-consolidated"><i class="bi bi-file-earmark-ruled me-2"></i>consolidated marksheet</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-duplicate"><i class="bi bi-files me-2"></i>duplicate</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-document-fee"><i class="bi bi-cash-coin me-2"></i>document fee</li>
+        </ul>
+    </div>
+
     <div id="institutes-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-add"><i class="bi bi-building-add me-2"></i>add institute</li>

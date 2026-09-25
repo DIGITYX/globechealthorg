@@ -6794,4 +6794,1065 @@ class InstituteController extends Controller
 
         abort(404, 'Unknown duplicate document type.');
     }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // NEW STUDENT — TRANSCRIPT
+    // Exact mirror of the 22-26 transcript flow: request → admin approve
+    // (eligibility + fee + wallet) → pending (hours) → submitted → approved.
+    // Rows live in the SHARED old_transcripts tables with section='new'.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Resolve the new-student record for the logged-in institute.
+     */
+    private function newStudentFor(string $enrollmentNo)
+    {
+        return \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)
+            ->where('institute_name', Auth::guard('center')->user()->institute_name)
+            ->first();
+    }
+
+    public function InstituteNewRequestTranscript(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = $this->newStudentFor($enrollmentNo);
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No new student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\OldTranscript::hasApprovedTranscript($enrollmentNo, 'new')) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A transcript is already approved for this student. Duplicate transcripts are not allowed.',
+                ], 422);
+            }
+
+            if (\App\Models\OldTranscript::hasActiveRequest($enrollmentNo, 'new')) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A transcript request for this student is already in progress.',
+                ], 422);
+            }
+
+            // Re-request after rejection: revive the SAME rejected row.
+            $rejected = \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('section', 'new')
+                ->where('status', \App\Models\OldTranscript::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('section', 'new')
+                    ->where('status', \App\Models\OldTranscript::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = \App\Models\OldTranscript::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Transcript request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
+            $transcript = \App\Models\OldTranscript::create([
+                'section' => 'new',
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')),
+                'course' => $student->applicant_course ?? '',
+                'department' => $student->applicant_course_department ?? null,
+                'status' => \App\Models\OldTranscript::STATUS_REQUEST,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript request sent to admin for approval.',
+                'id' => $transcript->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function InstituteNewTranscriptLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\OldTranscript::where('institute_id', $institute->id)
+                ->where('section', 'new');
+            if ($tab === 'request') {
+                $query->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_REQUEST,
+                    \App\Models\OldTranscript::STATUS_REJECTED,
+                ]);
+            } elseif ($tab === 'pending') {
+                $query->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_PENDING,
+                    \App\Models\OldTranscript::STATUS_SUBMITTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\OldTranscript::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($t) {
+                return [
+                    'id' => $t->id,
+                    'enrollment_no' => $t->enrollment_no,
+                    'student_name' => $t->student_name,
+                    'course' => $t->course,
+                    'status' => $t->status,
+                    'transcript_no' => $t->transcript_no,
+                    'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
+                    'amount' => $t->amount !== null ? (float) $t->amount : null,
+                    'rejection_reason' => $t->rejection_reason,
+                    'requested_at' => $t->requested_at ? $t->requested_at->format('d-m-Y h:i A') : null,
+                    'request_approved_at' => $t->request_approved_at ? $t->request_approved_at->format('d-m-Y h:i A') : null,
+                    'hours_submitted_at' => $t->hours_submitted_at ? $t->hours_submitted_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $t->approved_at ? $t->approved_at->format('d-m-Y h:i A') : null,
+                    'subjects_count' => $t->subjects()->count(),
+                    'hours_missing' => $t->subjects()
+                        ->whereNull('theory_hours')
+                        ->orWhereNull('practical_hours')
+                        ->count(),
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function FetchInstituteNewTranscriptSubjects($transcriptId)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('id', $transcriptId)
+                ->where('institute_id', $institute->id)
+                ->where('section', 'new')
+                ->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_PENDING,
+                    \App\Models\OldTranscript::STATUS_SUBMITTED,
+                ])
+                ->firstOrFail();
+
+            $years = [];
+            foreach ($transcript->subjects->groupBy('syllabus_year') as $year => $rows) {
+                $years[] = [
+                    'year' => $year,
+                    'rows' => $rows->values()->map(function ($s) {
+                        return [
+                            'subject_id' => $s->id,
+                            'subject_code' => $s->subject_code,
+                            'subject_name' => $s->subject_name,
+                            'theory_max_marks' => $s->theory_max_marks,
+                            'practical_max_marks' => $s->practical_max_marks,
+                            'theory_marks' => $s->theory_marks,
+                            'practical_marks' => $s->practical_marks,
+                            'grade' => $s->grade,
+                            'theory_hours' => $s->theory_hours,
+                            'practical_hours' => $s->practical_hours,
+                            'course_theory_hours' => $s->course_theory_hours,
+                            'course_practical_hours' => $s->course_practical_hours,
+                        ];
+                    }),
+                ];
+            }
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'transcript_id' => $transcript->id,
+                    'enrollment_no' => $transcript->enrollment_no,
+                    'student_name' => $transcript->student_name,
+                    'course' => $transcript->course,
+                    'status' => $transcript->status,
+                    'editable' => $transcript->status === \App\Models\OldTranscript::STATUS_PENDING,
+                    'rejection_reason' => $transcript->rejection_reason,
+                    'years' => $years,
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function SaveInstituteNewTranscriptHours(Request $request)
+    {
+        $request->validate([
+            'transcript_id' => 'required|integer',
+            'subjects' => 'required|array|min:1',
+            'subjects.*.subject_id' => 'required|integer',
+            'subjects.*.theory_hours' => 'required|integer|min:0|max:5000',
+            'subjects.*.practical_hours' => 'required|integer|min:0|max:5000',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $transcript = \App\Models\OldTranscript::where('id', $request->transcript_id)
+                ->where('institute_id', $institute->id)
+                ->where('section', 'new')
+                ->firstOrFail();
+
+            if ($transcript->status !== \App\Models\OldTranscript::STATUS_PENDING) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Hours can only be edited while the transcript is pending with the institute.',
+                ], 422);
+            }
+
+            foreach ($request->subjects as $entry) {
+                $subject = $transcript->subjects()
+                    ->where('id', $entry['subject_id'])
+                    ->first();
+                if (!$subject) {
+                    continue;
+                }
+                $subject->update([
+                    'theory_hours' => (int) $entry['theory_hours'],
+                    'practical_hours' => (int) $entry['practical_hours'],
+                ]);
+            }
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Subject hours saved. Click “Send for Approval” when you are done.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function SubmitNewTranscriptForApproval(Request $request)
+    {
+        $request->validate(['transcript_id' => 'required|integer']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('id', $request->transcript_id)
+                ->where('institute_id', $institute->id)
+                ->where('section', 'new')
+                ->firstOrFail();
+
+            if ($transcript->status !== \App\Models\OldTranscript::STATUS_PENDING) {
+                return response()->json(['status' => 422, 'message' => 'This transcript is not pending with the institute.'], 422);
+            }
+
+            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            if ($missing) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Please fill theory and practical hours for every subject before sending for approval.',
+                ], 422);
+            }
+
+            $transcript->status = \App\Models\OldTranscript::STATUS_SUBMITTED;
+            $transcript->rejection_reason = null;
+            $transcript->hours_submitted_at = now();
+            $transcript->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript sent to admin for final approval.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function InstituteNewViewTranscript($transcriptId)
+    {
+        $institute = Auth::guard('center')->user();
+        $transcript = \App\Models\OldTranscript::with('subjects')
+            ->where('id', $transcriptId)
+            ->where('institute_id', $institute->id)
+            ->where('section', 'new')
+            ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+            ->firstOrFail();
+
+        $data = (new \App\Services\TranscriptNewService())->buildTranscriptViewData($transcript);
+        $data['sign'] = \App\Models\AddSign::first();
+
+        return view('institute.institute-transcript-view', $data);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // NEW STUDENT — LOR / MOI / MIGRATION / CONSOLIDATED MARKSHEET
+    // Simplified flow (identical to the 22-26 documents): institute sends a
+    // request → admin approves (eligibility + wallet debit) → institute views
+    // the approved document. No hours stage. Rejected rows revive on retry.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Shared generic request handler for the four simple new-student documents.
+     */
+    private function newDocRequest(Request $request, string $type)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = $this->newStudentFor($enrollmentNo);
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No new student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            $model = match ($type) {
+                'lor' => \App\Models\LorNew::class,
+                'moi' => \App\Models\MoiNew::class,
+                'migration' => \App\Models\MigrationNew::class,
+                'consolidated' => \App\Models\ConsolidatedMarksheetNew::class,
+            };
+            $label = match ($type) {
+                'lor' => 'LOR',
+                'moi' => 'MOI',
+                'migration' => 'Migration Card',
+                'consolidated' => 'Consolidated Marksheet',
+            };
+
+            if ($model::hasActiveRequest($enrollmentNo)) {
+                $approved = $model::where('enrollment_no', $enrollmentNo)->where('status', $model::STATUS_APPROVED)->exists();
+                if ($approved) {
+                    return response()->json([
+                        'status' => 422,
+                        'message' => 'A ' . $label . ' is already approved for this student.',
+                    ], 422);
+                }
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A ' . $label . ' request for this student is already in progress.',
+                ], 422);
+            }
+
+            // Re-request after rejection: revive the SAME rejected row.
+            $rejected = $model::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('status', $model::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                $model::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('status', $model::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = $model::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => $label . ' request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
+            $doc = $model::create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')),
+                'course' => $student->applicant_course ?? '',
+                'department' => $student->applicant_course_department ?? null,
+                'status' => $model::STATUS_REQUEST,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => $label . ' request sent to admin for approval.',
+                'id' => $doc->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Shared generic list handler for the four simple new-student documents.
+     */
+    private function newDocLists(Request $request, string $type)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $model = match ($type) {
+                'lor' => \App\Models\LorNew::class,
+                'moi' => \App\Models\MoiNew::class,
+                'migration' => \App\Models\MigrationNew::class,
+                'consolidated' => \App\Models\ConsolidatedMarksheetNew::class,
+            };
+
+            $query = $model::where('institute_id', $institute->id);
+            if ($tab === 'request') {
+                $query->whereIn('status', [$model::STATUS_REQUEST, $model::STATUS_REJECTED]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', $model::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $docNoColumn = match ($type) {
+                'lor' => 'lor_no',
+                'moi' => 'moi_no',
+                'migration' => 'migration_no',
+                'consolidated' => 'consolidated_no',
+            };
+
+            $rows = $paged->getCollection()->map(function ($m) use ($docNoColumn) {
+                return [
+                    'id' => $m->id,
+                    'enrollment_no' => $m->enrollment_no,
+                    'student_name' => $m->student_name,
+                    'course' => $m->course,
+                    'status' => $m->status,
+                    'doc_no' => $m->{$docNoColumn},
+                    'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
+                    'amount' => $m->amount !== null ? (float) $m->amount : null,
+                    'rejection_reason' => $m->rejection_reason,
+                    'requested_at' => $m->requested_at ? $m->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $m->approved_at ? $m->approved_at->format('d-m-Y h:i A') : null,
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Shared generic approved-document view for the four simple documents.
+     */
+    private function newDocView(string $type, $id)
+    {
+        $institute = Auth::guard('center')->user();
+
+        [$model, $view, $idColumn] = match ($type) {
+            'lor' => [\App\Models\LorNew::class, 'institute.new-lor-view', 'lorId'],
+            'moi' => [\App\Models\MoiNew::class, 'institute.new-moi-view', 'moiId'],
+            'migration' => [\App\Models\MigrationNew::class, 'institute.new-migration-view', 'migrationId'],
+            'consolidated' => [\App\Models\ConsolidatedMarksheetNew::class, 'institute.new-consolidated-view', 'consolidatedId'],
+        };
+
+        $doc = $model::where('id', $id)
+            ->where('institute_id', $institute->id)
+            ->where('status', $model::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view($view, [str_replace('-view', '', (string) $type) => $doc]);
+    }
+
+    public function InstituteNewRequestLor(Request $request) { return $this->newDocRequest($request, 'lor'); }
+    public function InstituteNewLorLists(Request $request) { return $this->newDocLists($request, 'lor'); }
+    public function InstituteNewViewLor($lorId) { return $this->newDocView('lor', $lorId); }
+
+    public function InstituteNewRequestMoi(Request $request) { return $this->newDocRequest($request, 'moi'); }
+    public function InstituteNewMoiLists(Request $request) { return $this->newDocLists($request, 'moi'); }
+    public function InstituteNewViewMoi($moiId) { return $this->newDocView('moi', $moiId); }
+
+    public function InstituteNewRequestMigration(Request $request) { return $this->newDocRequest($request, 'migration'); }
+    public function InstituteNewMigrationLists(Request $request) { return $this->newDocLists($request, 'migration'); }
+    public function InstituteNewViewMigration($migrationId) { return $this->newDocView('migration', $migrationId); }
+
+    public function InstituteNewRequestConsolidated(Request $request) { return $this->newDocRequest($request, 'consolidated'); }
+    public function InstituteNewConsolidatedLists(Request $request) { return $this->newDocLists($request, 'consolidated'); }
+    public function InstituteNewViewConsolidated($consolidatedId) { return $this->newDocView('consolidated', $consolidatedId); }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // NEW STUDENT — DUPLICATE DOCUMENTS
+    // Mirror of the 22-26 duplicate flow: lookup with per-document eligibility
+    // + generation counts + fees, apply (checkbox selection incl. per-semester
+    // marksheets), paginated request/approved lists, approved-document view.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * The generated documents a new-student duplicate can be issued for.
+     */
+    private function newDuplicateOptions(object $student): array
+    {
+        $enrollmentNo = (string) $student->applicant_enrollment_no;
+        $svc = new \App\Services\TranscriptNewService();
+
+        // Transcript: an approved new-section transcript must exist.
+        $transcript = \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+            ->where('section', 'new')
+            ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+            ->orderByDesc('id')
+            ->first();
+        $transcriptCount = \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, 'transcript');
+        $transcriptFee = \App\Models\DocumentFeeNew::resolveTranscriptFee(true);
+        $transcript = [
+            'type' => 'transcript',
+            'enabled' => (bool) $transcript,
+            'reason' => $transcript
+                ? null
+                : 'No transcript has been generated for this student yet — apply under Transcript first.',
+            'fee' => $transcriptFee,
+            'count' => $transcriptCount,
+        ];
+
+        // Marksheet: every approved semester is a separately selectable copy.
+        $marksheetFee = \App\Models\DocumentFeeNew::resolveMarksheetDuplicateFee();
+        $sems = [];
+        if ($svc->allMarksheetsApproved($student)) {
+            $sems = \App\Models\MarksheetSemester::where('enrollment_no', $enrollmentNo)
+                ->where('marksheet_status', 'approved')
+                ->orderBy('id')
+                ->get(['id', 'syllabus_year', 'semester_label', 'enrollment_no'])
+                ->map(function ($s) use ($marksheetFee, $enrollmentNo) {
+                    return [
+                        'id' => $s->id,
+                        'label' => $s->semester_label ?: $s->syllabus_year,
+                        'fee' => $marksheetFee,
+                        'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, 'marksheet'),
+                    ];
+                })
+                ->values()
+                ->toArray();
+        }
+        $marksheet = [
+            'type' => 'marksheet',
+            'enabled' => count($sems) > 0,
+            'reason' => count($sems) > 0
+                ? null
+                : 'Duplicate marksheet is issued only for approved course marksheets.',
+            'fee' => $marksheetFee,
+            'semesters' => $sems,
+            'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, 'marksheet'),
+        ];
+
+        // Certificate: a certificate document must have been issued.
+        $certOk = $svc->certificateExists($student);
+        $certificate = [
+            'type' => 'certificate',
+            'enabled' => $certOk,
+            'reason' => $certOk
+                ? null
+                : 'Duplicate certificate is issued only for generated certificates.',
+            'fee' => \App\Models\DocumentFeeNew::resolveCertificateDuplicateFee(),
+            'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, 'certificate'),
+        ];
+
+        // LOR / MOI / Migration / Consolidated: approved document must exist.
+        $simple = [];
+        foreach (
+            [
+                'lor' => [\App\Models\LorNew::class, 'resolveLorFee'],
+                'moi' => [\App\Models\MoiNew::class, 'resolveMoiFee'],
+                'migration' => [\App\Models\MigrationNew::class, 'resolveMigrationFee'],
+                'consolidated' => [\App\Models\ConsolidatedMarksheetNew::class, 'resolveConsolidatedFee'],
+            ] as $type => [$model, $feeResolver]
+        ) {
+            $approved = $model::where('enrollment_no', $enrollmentNo)
+                ->where('status', $model::STATUS_APPROVED)
+                ->orderByDesc('id')
+                ->first();
+            $simple[$type] = [
+                'type' => $type,
+                'enabled' => (bool) $approved,
+                'reason' => $approved ? null : 'No approved ' . strtoupper($type) . ' document found for this student.',
+                'fee' => \App\Models\DocumentFeeNew::$feeResolver(true),
+                'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, $type),
+            ];
+        }
+
+        return [
+            'transcript' => $transcript,
+            'marksheet' => $marksheet,
+            'certificate' => $certificate,
+            'lor' => $simple['lor'],
+            'moi' => $simple['moi'],
+            'migration' => $simple['migration'],
+            'consolidated' => $simple['consolidated'],
+        ];
+    }
+
+    public function InstituteNewDuplicateLookup(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $enrollmentNo = trim((string) $request->enrollment_no);
+            $student = $this->newStudentFor($enrollmentNo);
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No new student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'enrollment_no' => $enrollmentNo,
+                    'student_name' => trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')),
+                    'course' => $student->applicant_course,
+                    'options' => $this->newDuplicateOptions($student),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function InstituteNewApplyDuplicate(Request $request)
+    {
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'doc_types' => 'required|array|min:1',
+            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+            $docTypes = array_values(array_unique($request->doc_types));
+
+            $student = $this->newStudentFor($enrollmentNo);
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No new student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            // Marksheet selection read early — the document signature needs it.
+            $marksheetIds = [];
+            if (in_array(\App\Models\DuplicateNewDocument::TYPE_MARKSHEET, $docTypes, true)) {
+                $marksheetIds = array_values(array_unique(array_map('intval', (array) ($request->marksheet_ids ?? []))));
+            }
+
+            if (\App\Models\DuplicateNewApplication::hasPendingFor($enrollmentNo, $docTypes)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A duplicate application for one of the selected documents is already waiting for admin approval. Please wait until it is processed.',
+                ], 422);
+            }
+
+            // Re-request after rejection: when the requested document set matches
+            // a rejected application, revive the SAME row instead of stacking.
+            $sigOf = function (array $types, array $msIds): string {
+                sort($types);
+                $msIds = array_map('intval', $msIds);
+                sort($msIds);
+                return implode('|', array_unique($types)) . '#' . implode(',', $msIds);
+            };
+            $requestedSig = $sigOf($docTypes, $marksheetIds);
+
+            $rejectedApps = \App\Models\DuplicateNewApplication::with('documents')
+                ->where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('status', \App\Models\DuplicateNewApplication::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->get();
+
+            $revive = $rejectedApps->first(function ($r) use ($sigOf, $requestedSig) {
+                $types = $r->documents->pluck('doc_type')->unique()->values()->all();
+                $msIds = $r->documents->where('doc_type', \App\Models\DuplicateNewDocument::TYPE_MARKSHEET)
+                    ->pluck('source_id')->map(fn ($v) => (int) $v)->all();
+                return $sigOf($types, $msIds) === $requestedSig;
+            });
+            if ($revive) {
+                $revive->status = \App\Models\DuplicateNewApplication::STATUS_REQUEST;
+                $revive->rejection_reason = null;
+                $revive->requested_at = now();
+                $revive->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Duplicate application resubmitted to admin. Total fee Rs ' . number_format((float) $revive->total_amount, 2) . ' will be debited from the institute wallet on approval.',
+                    'id' => $revive->id,
+                    'revived' => true,
+                ]);
+            }
+
+            $svc = new \App\Services\TranscriptNewService();
+            $options = $this->newDuplicateOptions($student);
+
+            // Marksheet: institute may pick WHICH approved semesters to duplicate.
+            // ($marksheetIds already parsed above for the signature check.)
+            if (in_array(\App\Models\DuplicateNewDocument::TYPE_MARKSHEET, $docTypes, true)) {
+                $eligibleIds = \App\Models\MarksheetSemester::where('enrollment_no', $enrollmentNo)
+                    ->where('marksheet_status', 'approved')->pluck('id')->all();
+                if (!count($marksheetIds)) {
+                    return response()->json(['status' => 422, 'message' => 'Select at least one marksheet (semester) to duplicate.'], 422);
+                }
+                if (array_diff($marksheetIds, $eligibleIds)) {
+                    return response()->json(['status' => 422, 'message' => 'Invalid marksheet selection.'], 422);
+                }
+            }
+
+            $docsToCreate = [];
+            $total = 0.0;
+            foreach ($docTypes as $type) {
+                $opt = $options[$type] ?? null;
+                if (!$opt || !$opt['enabled']) {
+                    return response()->json([
+                        'status' => 422,
+                        'message' => ucfirst($type) . ' is not eligible: ' . ($opt['reason'] ?? 'Not eligible.'),
+                    ], 422);
+                }
+                $copies = $type === \App\Models\DuplicateNewDocument::TYPE_MARKSHEET
+                    ? count($marksheetIds)
+                    : 1;
+                $fee = (float) $opt['fee'];
+                $total += $fee * max(1, $copies);
+                $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee];
+            }
+
+            $app = \App\Models\DuplicateNewApplication::create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')),
+                'course' => $student->applicant_course ?? '',
+                'department' => $student->applicant_course_department ?? null,
+                'status' => \App\Models\DuplicateNewApplication::STATUS_REQUEST,
+                'total_amount' => $total,
+                'requested_at' => now(),
+            ]);
+
+            foreach ($docTypes as $type) {
+                $meta = $docsToCreate[$type];
+                if ($type === \App\Models\DuplicateNewDocument::TYPE_MARKSHEET) {
+                    foreach (\App\Models\MarksheetSemester::where('enrollment_no', $enrollmentNo)
+                        ->where('marksheet_status', 'approved')->orderBy('id')->get() as $sem) {
+                        if (!in_array((int) $sem->id, $marksheetIds, true)) {
+                            continue;
+                        }
+                        $app->documents()->create([
+                            'doc_type' => 'marksheet',
+                            'source_id' => $sem->id,
+                            'doc_label' => $sem->semester_label ?: $sem->syllabus_year,
+                            'fee' => $meta['fee'],
+                        ]);
+                    }
+                } else {
+                    $sourceId = null;
+                    if ($type === \App\Models\DuplicateNewDocument::TYPE_TRANSCRIPT) {
+                        $original = \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                            ->where('section', 'new')
+                            ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+                            ->orderByDesc('id')
+                            ->first();
+                        $sourceId = $original?->id;
+                    } elseif ($type === \App\Models\DuplicateNewDocument::TYPE_LOR) {
+                        $sourceId = \App\Models\LorNew::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    } elseif ($type === \App\Models\DuplicateNewDocument::TYPE_MOI) {
+                        $sourceId = \App\Models\MoiNew::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    } elseif ($type === \App\Models\DuplicateNewDocument::TYPE_MIGRATION) {
+                        $sourceId = \App\Models\MigrationNew::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    } elseif ($type === \App\Models\DuplicateNewDocument::TYPE_CONSOLIDATED) {
+                        $sourceId = \App\Models\ConsolidatedMarksheetNew::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    }
+                    $app->documents()->create([
+                        'doc_type' => $type,
+                        'source_id' => $sourceId,
+                        'doc_label' => null,
+                        'fee' => $meta['fee'],
+                    ]);
+                }
+            }
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Duplicate application submitted to admin. Total fee Rs ' . number_format($total, 2) . ' will be debited from the institute wallet on approval.',
+                'id' => $app->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute new-student duplicate lists: request (incl. rejected) and approved.
+     */
+    public function InstituteNewDuplicateLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+            $query = \App\Models\DuplicateNewApplication::with('documents')
+                ->where('institute_id', $institute->id);
+
+            if ($tab === 'request') {
+                $query->whereIn('status', [
+                    \App\Models\DuplicateNewApplication::STATUS_REQUEST,
+                    \App\Models\DuplicateNewApplication::STATUS_REJECTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\DuplicateNewApplication::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($app) {
+                return [
+                    'id' => $app->id,
+                    'enrollment_no' => $app->enrollment_no,
+                    'student_name' => $app->student_name,
+                    'course' => $app->course,
+                    'status' => $app->status,
+                    'rejection_reason' => $app->rejection_reason,
+                    'total_amount' => $app->total_amount !== null ? (float) $app->total_amount : null,
+                    'requested_at' => $app->requested_at ? $app->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $app->approved_at ? $app->approved_at->format('d-m-Y h:i A') : null,
+                    'documents' => $app->documents->map(function ($d) {
+                        return [
+                            'id' => $d->id,
+                            'doc_type' => $d->doc_type,
+                            'source_id' => $d->source_id,
+                            'label' => $d->doc_type === 'marksheet'
+                                ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
+                                : ucfirst($d->doc_type),
+                            'fee' => (float) $d->fee,
+                            'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
+                            'duplicate_no' => $d->duplicate_no,
+                        ];
+                    })->values(),
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function InstituteNewViewDuplicate($dupId)
+    {
+        $institute = Auth::guard('center')->user();
+        $doc = \App\Models\DuplicateNewDocument::with('application')->findOrFail($dupId);
+        if ($doc->application->institute_id !== $institute->id
+            || $doc->application->status !== \App\Models\DuplicateNewApplication::STATUS_APPROVED) {
+            abort(404, 'Duplicate document not found.');
+        }
+
+        return $this->renderNewDuplicate($doc);
+    }
+
+    /**
+     * Shared new-student duplicate renderer (institute + admin).
+     */
+    private function renderNewDuplicate(\App\Models\DuplicateNewDocument $doc)
+    {
+        $svc = new \App\Services\TranscriptNewService();
+
+        if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_TRANSCRIPT) {
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('section', 'new')
+                ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+                ->findOrFail($doc->source_id);
+            $data = $svc->buildTranscriptViewData($transcript, $doc);
+            return view('admindashboard.old-student-transcript', $data);
+        }
+
+        if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_LOR) {
+            $lor = \App\Models\LorNew::findOrFail($doc->source_id);
+            return view('institute.new-lor-view', ['lor' => $lor, 'dupDoc' => $doc]);
+        }
+
+        if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_MOI) {
+            $moi = \App\Models\MoiNew::findOrFail($doc->source_id);
+            return view('institute.new-moi-view', ['moi' => $moi, 'dupDoc' => $doc]);
+        }
+
+        if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_MIGRATION) {
+            $migration = \App\Models\MigrationNew::findOrFail($doc->source_id);
+            return view('institute.new-migration-view', ['migration' => $migration, 'dupDoc' => $doc]);
+        }
+
+        if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_CONSOLIDATED) {
+            $consolidated = \App\Models\ConsolidatedMarksheetNew::findOrFail($doc->source_id);
+            return view('institute.new-consolidated-view', ['consolidated' => $consolidated, 'dupDoc' => $doc]);
+        }
+
+        // Duplicate MARKSHEET — the same official front design as the approved
+        // original semester marksheet (marksheet-semester-view-approved), with
+        // the duplicate's own unique number as serial + barcode/QR — same rule
+        // as the 22-26 duplicate marksheet.
+        if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_MARKSHEET) {
+            $semSem = \App\Models\MarksheetSemester::findOrFail($doc->source_id);
+            $enrollmentNo = (string) $semSem->enrollment_no;
+
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->firstOrFail();
+
+            $marks = \App\Models\MarksheetSubmit::where('enrollment_no', $enrollmentNo)
+                ->where('syllabus_year', $semSem->syllabus_year)
+                ->get();
+
+            $sign = \App\Models\AddSign::first() ?: new \App\Models\AddSign();
+
+            // Duplicate identity: the duplicate's own number replaces the
+            // original serial. Render-only stand-in (never persisted) so the
+            // approved design renders it in place of the original document.
+            $dupNo = (string) $doc->duplicate_no;
+            $document = new \App\Models\StudentDocument([
+                'serial_no' => $dupNo,
+                'barcode_value' => $dupNo,
+            ]);
+            $document->qr_token = $dupNo !== '' ? $dupNo : (string) \Illuminate\Support\Str::uuid();
+
+            $documentService = app(\App\Services\StudentDocumentService::class);
+            $documentBarcode = $documentService->barcodeImage($document);
+            $documentQr = $documentService->qrImagePng($document);
+
+            $syllabusYear = $semSem->syllabus_year;
+
+            return view('admindashboard.marksheet-semester-view-approved', compact(
+                'marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'
+            ));
+        }
+
+        // Duplicate CERTIFICATE — the same official design as the original
+        // institute-student certificate, with the duplicate's own number as
+        // serial + certificate no and the duplicate's issue date — same rule
+        // as the 22-26 duplicate certificate.
+        if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_CERTIFICATE) {
+            $enrollmentNo = (string) $doc->application->enrollment_no;
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->firstOrFail();
+
+            $documentService = app(\App\Services\StudentDocumentService::class);
+
+            // The original certificate identity (always present for a live
+            // certificate; duplicates are only offered for issued ones) — used
+            // for the frozen sign snapshot, falling back to the duplicate's
+            // own number when the original row was revoked.
+            $original = \App\Models\StudentDocument::where('enrollment_no', $enrollmentNo)
+                ->where('student_type', 'institute')
+                ->where('document_type', 'certificate')
+                ->whereNull('revoked_at')
+                ->orderByDesc('id')
+                ->first();
+
+            $dupNo = (string) $doc->duplicate_no;
+            $serial = $original?->serial_no ?: $dupNo;
+
+            $document = new \App\Models\StudentDocument([
+                'serial_no' => $serial,
+                'barcode_value' => $original?->barcode_value ?: $dupNo,
+            ]);
+            $document->qr_token = $original?->qr_token ?: (string) \Illuminate\Support\Str::uuid();
+
+            $sign = \App\Models\AddSign::first() ?: new \App\Models\AddSign();
+            if ($original) {
+                $documentService->freezeSigns($original);
+                foreach ($documentService->signPaths($original) as $field => $path) {
+                    $sign->{$field} = $path;
+                }
+            }
+
+            // Certificate no = the duplicate number itself (22-26 rule).
+            $certificateNo = $dupNo;
+
+            // DATE line shows the duplicate's own issue date — passed as a
+            // stand-in because the blade reads approved_at through a ?? chain.
+            $dates = (object) [
+                'date_of_issue' => null,
+                'approved_at' => $doc->date_of_issue
+                    ? $doc->date_of_issue->format('Y-m-d H:i:s')
+                    : now()->toDateTimeString(),
+            ];
+
+            return view('admindashboard.institute-student-certificate', compact(
+                'student', 'document', 'sign', 'dates', 'certificateNo'
+            ));
+        }
+
+        abort(404, 'Unknown duplicate document type.');
+    }
+
+    /**
+     * Public bridge for the admin duplicate approve — re-uses the same
+     * eligibility options table the institute lookup builds.
+     */
+    public function InstituteNewDuplicateOptionsPublic(object $student): array
+    {
+        return $this->newDuplicateOptions($student);
+    }
+
+    /**
+     * Public bridge for the admin duplicate view renderer.
+     */
+    public function renderNewDuplicatePublic(\App\Models\DuplicateNewDocument $doc)
+    {
+        return $this->renderNewDuplicate($doc);
+    }
 }

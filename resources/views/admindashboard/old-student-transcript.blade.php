@@ -175,7 +175,9 @@
                     // for this enrollment.
                     $dupCount = $dup instanceof \App\Models\Duplicate226Document
                         ? \App\Models\Duplicate226Application::generationFor($dup)
-                        : \App\Models\OldDuplicateApplication::duplicateGenerationFor($dup);
+                        : ($dup instanceof \App\Models\DuplicateNewDocument
+                            ? \App\Models\DuplicateNewApplication::generationFor($dup)
+                            : \App\Models\OldDuplicateApplication::duplicateGenerationFor($dup));
                 @endphp
                 <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
             @endif

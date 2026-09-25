@@ -177,7 +177,13 @@ class UniqueDocumentNumberService
      */
     public static function issueCertificatePairIfNeeded(string $studentTable, string $marksheetTable, string $semesterTable, string $enrollmentNo, callable $expectedTerms): void
     {
-        $student = DB::table($studentTable)->where('enrollment_no', $enrollmentNo)->first();
+        // clg_admission (new students) keys its rows by enrollment_number and
+        // names its certificate columns differently — resolve per-table.
+        $isClgAdmission = $studentTable === 'clg_admission';
+        $enrollmentColumn = $isClgAdmission ? 'enrollment_number' : 'enrollment_no';
+        $barcodeColumn = $isClgAdmission ? 'certificate_barcode_serial_no' : 'certificate_barcode';
+
+        $student = DB::table($studentTable)->where($enrollmentColumn, $enrollmentNo)->first();
         if (!$student) {
             return;
         }
@@ -207,10 +213,10 @@ class UniqueDocumentNumberService
             if ($legacySerial !== '' || $legacyBar !== '') {
                 $update = ['certificate_serial_no' => $legacySerial !== '' ? $legacySerial : null];
                 if ($legacyBar !== '') {
-                    $update['certificate_barcode'] = $legacyBar;
+                    $update[$barcodeColumn] = $legacyBar;
                 }
                 DB::table($studentTable)
-                    ->where('enrollment_no', $enrollmentNo)
+                    ->where($enrollmentColumn, $enrollmentNo)
                     ->update($update);
                 return;
             }
@@ -238,7 +244,7 @@ class UniqueDocumentNumberService
         [$serial, $bar] = self::generatePair();
 
         DB::table($studentTable)
-            ->where('enrollment_no', $enrollmentNo)
-            ->update(['certificate_serial_no' => $serial, 'certificate_barcode' => $bar]);
+            ->where($enrollmentColumn, $enrollmentNo)
+            ->update(['certificate_serial_no' => $serial, $barcodeColumn => $bar]);
     }
 }

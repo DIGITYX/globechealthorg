@@ -159,6 +159,12 @@
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-datesheet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-datesheet-view" type="button" role="tab" aria-controls="v-pills-institute-datesheet-view" aria-selected="false"><i class="bi bi-calendar2-week me-1"></i>datesheet</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-admit-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-admit-card-view" type="button" role="tab" aria-controls="v-pills-admit-card-view" aria-selected="false"><i class="bi bi-person-vcard me-1"></i>admit card</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-id-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-id-card-view" type="button" role="tab" aria-controls="v-pills-id-card-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-transcript-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-transcript-view" type="button" role="tab" aria-controls="v-pills-new-transcript-view" aria-selected="false">transcript</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-lor-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-lor-view" type="button" role="tab" aria-controls="v-pills-new-lor-view" aria-selected="false">lor</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-moi-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-moi-view" type="button" role="tab" aria-controls="v-pills-new-moi-view" aria-selected="false">moi</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-migration-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-migration-view" type="button" role="tab" aria-controls="v-pills-new-migration-view" aria-selected="false">migration</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-consolidated-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-consolidated-view" type="button" role="tab" aria-controls="v-pills-new-consolidated-view" aria-selected="false">consolidated marksheet</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-duplicate-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-duplicate-view" type="button" role="tab" aria-controls="v-pills-new-duplicate-view" aria-selected="false">duplicate</button>
                         </div>
                     </div>
 
@@ -3901,6 +3907,432 @@
                         </div>
                     </div>
 
+                    {{-- ═══ NEW STUDENT DOCUMENT FLOWS (mirror of 22-26) ═══ --}}
+                    {{-- New Student Transcript --}}
+                    <div class="tab-pane fade" id="v-pills-new-transcript-view" role="tabpanel" aria-labelledby="v-pills-new-transcript-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-file-earmark-text me-2"></i>New Student Transcript</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your new student to request a transcript. After admin approval you will fill the subject hours here, then send it back for final approval.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="instNewTranscriptTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="inst-new-t-request-tab" data-bs-toggle="tab" data-bs-target="#inst-new-t-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-new-t-pending-tab" data-bs-toggle="tab" data-bs-target="#inst-new-t-pending-pane" type="button" role="tab">pending</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-new-t-approved-tab" data-bs-toggle="tab" data-bs-target="#inst-new-t-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-new-t-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-new-t-enrollment" placeholder="e.g. G274550387">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-t-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="result-inst-new-t-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-t-request-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-t-request-empty" class="text-center text-muted fze py-4" style="display:none;">No transcript requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-new-t-pending-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Fee Paid (₹)</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sent On</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-t-pending-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-t-pending-empty" class="text-center text-muted fze py-4" style="display:none;">No transcripts pending hours entry.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-new-t-approved-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze" style="color:#7a0202;">Transcript No</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-t-approved-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-t-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved transcripts yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- New Student LOR --}}
+                    <div class="tab-pane fade" id="v-pills-new-lor-view" role="tabpanel" aria-labelledby="v-pills-new-lor-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-envelope-paper me-2"></i>New Student LOR (Letter of Recommendation)</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your new student to request an LOR. Once the admin approves it (eligibility and wallet are checked), it will appear in the approved tab ready to view, download and print.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="instNewLorTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="inst-new-l-request-tab" data-bs-toggle="tab" data-bs-target="#inst-new-l-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-new-l-approved-tab" data-bs-toggle="tab" data-bs-target="#inst-new-l-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-new-l-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-new-l-enrollment" placeholder="e.g. G274550387">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-l-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="result-inst-new-l-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-l-request-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-l-request-empty" class="text-center text-muted fze py-4" style="display:none;">No LOR requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-new-l-approved-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">LOR No</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-l-approved-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-l-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved LORs yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- New Student MOI --}}
+                    <div class="tab-pane fade" id="v-pills-new-moi-view" role="tabpanel" aria-labelledby="v-pills-new-moi-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-translate me-2"></i>New Student MOI (Medium of Instruction)</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your new student to request an MOI. Once the admin approves it, it will appear in the approved tab ready to view, download and print.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="instNewMoiTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="inst-new-m-request-tab" data-bs-toggle="tab" data-bs-target="#inst-new-m-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-new-m-approved-tab" data-bs-toggle="tab" data-bs-target="#inst-new-m-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-new-m-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-new-m-enrollment" placeholder="e.g. G274550387">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-m-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="result-inst-new-m-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-m-request-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-m-request-empty" class="text-center text-muted fze py-4" style="display:none;">No MOI requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-new-m-approved-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">MOI No</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-m-approved-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-m-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved MOIs yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- New Student Migration --}}
+                    <div class="tab-pane fade" id="v-pills-new-migration-view" role="tabpanel" aria-labelledby="v-pills-new-migration-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-box-arrow-right me-2"></i>New Student Migration Card</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your new student to request a Migration Card. Once the admin approves it, it will appear in the approved tab ready to view, download and print.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="instNewMigrationTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="inst-new-mg-request-tab" data-bs-toggle="tab" data-bs-target="#inst-new-mg-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-new-mg-approved-tab" data-bs-toggle="tab" data-bs-target="#inst-new-mg-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-new-mg-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-new-mg-enrollment" placeholder="e.g. G274550387">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-mg-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="result-inst-new-mg-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-mg-request-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-mg-request-empty" class="text-center text-muted fze py-4" style="display:none;">No Migration Card requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-new-mg-approved-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Migration No</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-mg-approved-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-mg-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved Migration Cards yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- New Student Consolidated Marksheet --}}
+                    <div class="tab-pane fade" id="v-pills-new-consolidated-view" role="tabpanel" aria-labelledby="v-pills-new-consolidated-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-journals me-2"></i>New Student Consolidated Marksheet</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your new student to request a Consolidated Marksheet. Once the admin approves it, it will appear in the approved tab ready to view, download and print.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="instNewConsolidatedTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="inst-new-c-request-tab" data-bs-toggle="tab" data-bs-target="#inst-new-c-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-new-c-approved-tab" data-bs-toggle="tab" data-bs-target="#inst-new-c-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-new-c-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-new-c-enrollment" placeholder="e.g. G274550387">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-c-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="result-inst-new-c-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-c-request-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-c-request-empty" class="text-center text-muted fze py-4" style="display:none;">No Consolidated Marksheet requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-new-c-approved-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Consolidated No</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-c-approved-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-c-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved Consolidated Marksheets yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- New Student Duplicate Documents --}}
+                    <div class="tab-pane fade" id="v-pills-new-duplicate-view" role="tabpanel" aria-labelledby="v-pills-new-duplicate-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-header" style="background-color:#ffcbc8;">
+                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-files me-2"></i>New Student Duplicate Document</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p class="main-font fze mb-2">Enter the enrollment number of your new student to request duplicate copies of generated documents.</p>
+                                    <div class="row g-2">
+                                        <div class="col-md-8">
+                                            <input type="text" class="form-control main-font fze shadow-none" id="inst-new-d-enrollment" placeholder="Enter Enrollment Number">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button class="btn web-btn-2 w-100 fze" id="inst-new-d-check-btn"><i class="bi bi-search me-1"></i>Check Eligibility</button>
+                                        </div>
+                                    </div>
+                                    <div class="result-inst-new-d-lookup mt-2"></div>
+                                    <div id="inst-new-d-docs-wrap" style="display:none;">
+                                        <hr>
+                                        <p class="main-font fze mb-1"><b>Select the document(s) you want a duplicate of:</b></p>
+                                        <div id="inst-new-d-docs-list"></div>
+                                        <p class="fze mt-2 mb-1"><b>Total Fee (debited from your wallet on approval): <span id="inst-new-d-total">Rs 0.00</span></b></p>
+                                        <div class="result-inst-new-d-apply mt-1"></div>
+                                        <button class="btn text-white fze mt-1" id="inst-new-d-apply-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Apply for Duplicate</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="instNewDupTabs" role="tablist">
+                                <li class="nav-item"><button class="nav-link active fze main-font text-capitalize" id="inst-new-d-req-tab" data-bs-toggle="tab" data-bs-target="#inst-new-d-req-pane" type="button" role="tab">requested</button></li>
+                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" id="inst-new-d-app-tab" data-bs-toggle="tab" data-bs-target="#inst-new-d-app-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content" id="instNewDupTabContent">
+                                <div class="tab-pane fade show active" id="inst-new-d-req-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Total Fee</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-d-req-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-d-req-empty" class="text-center text-muted fze py-4" style="display:none;">No duplicate requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-new-d-app-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Duplicate No.</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-d-app-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-d-app-empty" class="text-center text-muted fze py-4" style="display:none;">No approved duplicates yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     {{-- 22-26 Transcript Hours Entry Modal (institute) --}}
                     <div class="modal fade" id="inst226THoursModal" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-xl">
@@ -3919,6 +4351,29 @@
                                     <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
                                     <button type="button" class="btn web-btn-2 fze px-3" id="inst-226-t-save-hours-btn"><i class="bi bi-save me-1"></i>Save Hours</button>
                                     <button type="button" class="btn text-white fze px-3" id="inst-226-t-send-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- New Student Transcript Hours Entry Modal (institute) --}}
+                    <div class="modal fade" id="instNewTHoursModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                            <div class="modal-content border-0 shadow">
+                                <div class="modal-header" style="background-color:#7a0202;">
+                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-clock-history me-2"></i>Enter Subject Hours</h5>
+                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="result-inst-new-t-hours mb-2"></div>
+                                    <input type="hidden" id="inst-new-t-hours-id">
+                                    <div class="inst-new-t-hours-info fze main-font mb-2"></div>
+                                    <div id="inst-new-t-hours-body"></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                    <button type="button" class="btn web-btn-2 fze px-3" id="inst-new-t-save-hours-btn"><i class="bi bi-save me-1"></i>Save Hours</button>
+                                    <button type="button" class="btn text-white fze px-3" id="inst-new-t-send-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
                                 </div>
                             </div>
                         </div>

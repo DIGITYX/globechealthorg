@@ -395,6 +395,44 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/226-duplicate/approve", "Approve226Duplicate")->name("admin-226-duplicate-approve");
         Route::post("admin/226-duplicate/reject", "Reject226Duplicate")->name("admin-226-duplicate-reject");
         Route::get("admin/226-duplicate/view/{dupId}", "AdminView226Duplicate")->name("admin-226-duplicate-view");
+
+        // New-student document flows (mirror of the 22-26 admin routes)
+        Route::get("admin/new-transcripts", "FetchNewTranscripts")->name("admin-new-transcripts");
+        Route::post("admin/new-transcript/approve-request", "ApproveNewTranscriptRequest")->name("admin-new-transcript-approve-request");
+        Route::post("admin/new-transcript/reject", "RejectNewTranscript")->name("admin-new-transcript-reject");
+        Route::post("admin/new-transcript/final-approve", "ApproveNewTranscriptFinal")->name("admin-new-transcript-final-approve");
+        Route::get("admin/new-transcript/hours/{transcriptId}", "FetchNewTranscriptHours")->name("admin-new-transcript-hours");
+        Route::get("admin/new-transcript/view/{transcriptId}", "ViewNewTranscript")->name("admin-new-transcript-view");
+
+        Route::get("admin/new-lors", "FetchNewLors")->name("admin-new-lors");
+        Route::post("admin/new-lor/approve", "ApproveNewLor")->name("admin-new-lor-approve");
+        Route::post("admin/new-lor/reject", "RejectNewLor")->name("admin-new-lor-reject");
+        Route::get("admin/new-lor/view/{lorId}", "ViewNewLor")->name("admin-new-lor-view");
+
+        Route::get("admin/new-mois", "FetchNewMoi")->name("admin-new-mois");
+        Route::post("admin/new-moi/approve", "ApproveNewMoi")->name("admin-new-moi-approve");
+        Route::post("admin/new-moi/reject", "RejectNewMoi")->name("admin-new-moi-reject");
+        Route::get("admin/new-moi/view/{moiId}", "ViewNewMoi")->name("admin-new-moi-view");
+
+        Route::get("admin/new-migrations", "FetchNewMigration")->name("admin-new-migrations");
+        Route::post("admin/new-migration/approve", "ApproveNewMigration")->name("admin-new-migration-approve");
+        Route::post("admin/new-migration/reject", "RejectNewMigration")->name("admin-new-migration-reject");
+        Route::get("admin/new-migration/view/{migrationId}", "ViewNewMigration")->name("admin-new-migration-view");
+
+        Route::get("admin/new-consolidateds", "FetchNewConsolidated")->name("admin-new-consolidateds");
+        Route::post("admin/new-consolidated/approve", "ApproveNewConsolidated")->name("admin-new-consolidated-approve");
+        Route::post("admin/new-consolidated/reject", "RejectNewConsolidated")->name("admin-new-consolidated-reject");
+        Route::get("admin/new-consolidated/view/{consolidatedId}", "ViewNewConsolidated")->name("admin-new-consolidated-view");
+
+        Route::get("admin/new-duplicates", "FetchNewDuplicates")->name("admin-new-duplicates");
+        Route::post("admin/new-duplicate/approve", "ApproveNewDuplicate")->name("admin-new-duplicate-approve");
+        Route::post("admin/new-duplicate/reject", "RejectNewDuplicate")->name("admin-new-duplicate-reject");
+        Route::get("admin/new-duplicate/view/{dupId}", "AdminViewNewDuplicate")->name("admin-new-duplicate-view");
+
+        // New-student document fee screen
+        Route::get("admin/new-document-fees", "FetchNewDocumentFees")->name("admin-new-document-fees");
+        Route::post("admin/new-document-fee/save", "SaveNewDocumentFee")->name("admin-new-document-fee-save");
+
         Route::get("admin/old-transcripts", "FetchAdminTranscripts")->name("admin-old-transcripts");
         Route::post("admin/old-transcript/approve-request", "ApproveTranscriptRequest")->name("admin-old-transcript-approve-request");
         Route::post("admin/old-transcript/reject", "RejectTranscriptRequest")->name("admin-old-transcript-reject");
@@ -1071,6 +1109,35 @@ Route::middleware("auth:center")->group(function () {
             Route::post("institute/old-duplicate/apply", "InstituteApplyDuplicate")->name("institute-old-duplicate-apply");
             Route::get("institute/old-duplicates", "InstituteDuplicateLists")->name("institute-old-duplicates");
             Route::get("institute/old-duplicate/view/{dupId}", "InstituteViewDuplicate")->name("institute-old-duplicate-view");
+
+            // New-student document flows (mirror of the 22-26 flows)
+            Route::post("institute/new-transcript/request", "InstituteNewRequestTranscript")->name("institute-new-transcript-request");
+            Route::get("institute/new-transcripts", "InstituteNewTranscriptLists")->name("institute-new-transcripts");
+            Route::get("institute/new-transcript/subjects/{transcriptId}", "FetchInstituteNewTranscriptSubjects")->name("institute-new-transcript-subjects");
+            Route::post("institute/new-transcript/hours", "SaveInstituteNewTranscriptHours")->name("institute-new-transcript-hours");
+            Route::post("institute/new-transcript/submit", "SubmitNewTranscriptForApproval")->name("institute-new-transcript-submit");
+            Route::get("institute/new-transcript/view/{transcriptId}", "InstituteNewViewTranscript")->name("institute-new-transcript-view");
+
+            Route::post("institute/new-lor/request", "InstituteNewRequestLor")->name("institute-new-lor-request");
+            Route::get("institute/new-lors", "InstituteNewLorLists")->name("institute-new-lors");
+            Route::get("institute/new-lor/view/{lorId}", "InstituteNewViewLor")->name("institute-new-lor-view");
+
+            Route::post("institute/new-moi/request", "InstituteNewRequestMoi")->name("institute-new-moi-request");
+            Route::get("institute/new-mois", "InstituteNewMoiLists")->name("institute-new-mois");
+            Route::get("institute/new-moi/view/{moiId}", "InstituteNewViewMoi")->name("institute-new-moi-view");
+
+            Route::post("institute/new-migration/request", "InstituteNewRequestMigration")->name("institute-new-migration-request");
+            Route::get("institute/new-migrations", "InstituteNewMigrationLists")->name("institute-new-migrations");
+            Route::get("institute/new-migration/view/{migrationId}", "InstituteNewViewMigration")->name("institute-new-migration-view");
+
+            Route::post("institute/new-consolidated/request", "InstituteNewRequestConsolidated")->name("institute-new-consolidated-request");
+            Route::get("institute/new-consolidateds", "InstituteNewConsolidatedLists")->name("institute-new-consolidateds");
+            Route::get("institute/new-consolidated/view/{consolidatedId}", "InstituteNewViewConsolidated")->name("institute-new-consolidated-view");
+
+            Route::get("institute/new-duplicate/lookup", "InstituteNewDuplicateLookup")->name("institute-new-duplicate-lookup");
+            Route::post("institute/new-duplicate/apply", "InstituteNewApplyDuplicate")->name("institute-new-duplicate-apply");
+            Route::get("institute/new-duplicates", "InstituteNewDuplicateLists")->name("institute-new-duplicates");
+            Route::get("institute/new-duplicate/view/{dupId}", "InstituteNewViewDuplicate")->name("institute-new-duplicate-view");
 
             Route::get("institute/student/lookup/{identifier}", "LookupStudent");
 

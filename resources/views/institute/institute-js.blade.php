@@ -6392,4 +6392,982 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 btn.prop('disabled', false).html('<i class="bi bi-arrow-clockwise me-1"></i>Request Again');
             });
         });
+
+        // ═════════════════════════════════════════════════════════════════
+        // NEW STUDENT TRANSCRIPT (institute) — request / pending / approved
+        // Mirror of the 22-26 flow; course hours come from clg_subject
+        // (matched by course name only).
+        // ═════════════════════════════════════════════════════════════════
+        var instNewTActiveTab = 'request';
+
+        function instNewTMsg(sel, type, msg) {
+            var icon = type === 'success' ? 'bi-check-circle' : (type === 'warning' ? 'bi-exclamation-triangle' : 'bi-x-circle');
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-2"><i class="bi ' + icon + ' me-2"></i>' + msg + '</div>');
+        }
+
+        function instNewTRenderTab(tab, page) {
+            page = page || 1;
+            instNewTActiveTab = tab;
+            var tbodyMap = { request: '#inst-new-t-request-tbody', pending: '#inst-new-t-pending-tbody', approved: '#inst-new-t-approved-tbody' };
+            var emptyMap = { request: '#inst-new-t-request-empty', pending: '#inst-new-t-pending-empty', approved: '#inst-new-t-approved-empty' };
+            var spanMap = { request: 7, pending: 8, approved: 7 };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="' + spanMap[tab] + '" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+            $.get('{{ route("institute-new-transcripts") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { instNewTRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (t, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusBadge, actionHtml = '—';
+                        if (t.status === 'rejected') {
+                            statusBadge = '<span class="badge bg-danger fze" title="' + (t.rejection_reason || '') + '">Rejected</span> ' +
+                                '<small class="text-danger fze d-block">' + (t.rejection_reason || '') + '</small>';
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-new-t-retry" data-enrollment="' + t.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusBadge = '<span class="badge bg-warning text-dark fze">Waiting for admin approval</span>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.requested_at || '-') + '</td>' +
+                            '<td class="fze">' + statusBadge + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
+                    } else if (tab === 'pending') {
+                        var isSubmitted = t.status === 'submitted';
+                        var pStatus, pAction;
+                        if (isSubmitted) {
+                            pStatus = '<span class="badge bg-primary fze">Sent for approval</span>' +
+                                (t.rejection_reason ? ' <small class="text-danger fze d-block">' + t.rejection_reason + '</small>' : '');
+                            pAction = '<span class="text-muted fze">Waiting for admin</span>';
+                        } else {
+                            pStatus = '<span class="badge bg-info text-dark fze">Enter subject hours</span>' +
+                                (t.rejection_reason ? ' <small class="text-danger fze d-block">Admin: ' + t.rejection_reason + '</small>' : '');
+                            pAction = '<button class="btn btn-sm btn-success fze inst-new-t-hours" data-id="' + t.id + '"><i class="bi bi-clock-history me-1"></i>Enter Hours</button>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="text-center">' + pStatus + '</td>' +
+                            '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.hours_submitted_at || '-') + '</td>' +
+                            '<td class="text-center">' + pAction + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/new-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $('#v-pills-new-transcript-tab').on('shown.bs.tab', function () {
+            instNewTRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-new-t-request-pane"]').on('shown.bs.tab', function () { instNewTRenderTab('request'); });
+        $('button[data-bs-target="#inst-new-t-pending-pane"]').on('shown.bs.tab', function () { instNewTRenderTab('pending'); });
+        $('button[data-bs-target="#inst-new-t-approved-pane"]').on('shown.bs.tab', function () { instNewTRenderTab('approved'); });
+
+        // Retry a rejected new-student transcript request — revives the SAME row
+        $(document).on('click', '.inst-new-t-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewTMsg('.result-inst-new-t-request', 'success', res.message || 'Request re-sent.');
+                instNewTRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewTMsg('.result-inst-new-t-request', 'danger', msg);
+            });
+        });
+
+        // Send transcript request to admin
+        $('#inst-new-t-request-btn').on('click', function () {
+            var enroll = $('#inst-new-t-enrollment').val().trim();
+            if (!enroll) {
+                instNewTMsg('.result-inst-new-t-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                instNewTMsg('.result-inst-new-t-request', 'success', res.message || 'Request sent.');
+                $('#inst-new-t-enrollment').val('');
+                instNewTRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                instNewTMsg('.result-inst-new-t-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
+
+        // Open the hours-entry modal for a pending new-student transcript
+        function instNewTLoadHoursModal(id) {
+            $('#inst-new-t-hours-id').val(id);
+            $('.result-inst-new-t-hours').html('');
+            $('#inst-new-t-hours-body').html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading subjects...</p>');
+            $('#inst-new-t-save-hours-btn').prop('disabled', true);
+            $('#inst-new-t-send-btn').prop('disabled', true);
+            new bootstrap.Modal(document.getElementById('instNewTHoursModal')).show();
+
+            $.get('{{ url("institute/new-transcript/subjects") }}/' + id, { _t: Date.now() }, function (res) {
+                var data = res.data;
+                $('#inst-new-t-hours-info').html('<strong>' + data.student_name + '</strong> — ' + data.enrollment_no + ' &nbsp;|&nbsp; ' + data.course +
+                    (data.rejection_reason ? ' &nbsp;<span class="text-danger">Note: ' + data.rejection_reason + '</span>' : ''));
+                var body = '';
+                data.years.forEach(function (yr) {
+                    body += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + yr.year + '</h6>';
+                    body += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                        '<thead><tr>' +
+                        '<th class="fze">Subject Code</th>' +
+                        '<th class="fze">Subject</th>' +
+                        '<th class="fze text-center">Max Marks (T/P)</th>' +
+                        '<th class="fze text-center">Obtained (T/P)</th>' +
+                        '<th class="fze text-center">Grade</th>' +
+                        '<th class="fze text-center">Course Hours (T/P)</th>' +
+                        '<th class="fze text-center">Theory Hours</th>' +
+                        '<th class="fze text-center">Practical Hours</th>' +
+                        '</tr></thead><tbody>';
+                    yr.rows.forEach(function (r) {
+                        var thVal = r.theory_hours != null ? r.theory_hours : '';
+                        var phVal = r.practical_hours != null ? r.practical_hours : '';
+                        var cth = r.course_theory_hours != null ? parseInt(r.course_theory_hours, 10) : null;
+                        var cph = r.course_practical_hours != null ? parseInt(r.course_practical_hours, 10) : null;
+                        var chTxt = (cth != null ? cth : '-') + ' / ' + (cph != null ? cph : '-');
+                        var thAttrs = 'type="number" min="0" class="form-control form-control-sm fze text-center inst-new-t-th" data-sid="' + r.subject_id + '" value="' + thVal + '"';
+                        var phAttrs = 'type="number" min="0" class="form-control form-control-sm fze text-center inst-new-t-ph" data-sid="' + r.subject_id + '" value="' + phVal + '"';
+                        if (cth != null) thAttrs += ' max="' + cth + '"';
+                        if (cph != null) phAttrs += ' max="' + cph + '"';
+                        if (!data.editable) { thAttrs += ' disabled'; phAttrs += ' disabled'; }
+                        body += '<tr>' +
+                            '<td class="fze">' + (r.subject_code || '-') + '</td>' +
+                            '<td class="fze">' + r.subject_name + '</td>' +
+                            '<td class="fze text-center">' + (r.theory_max_marks || 0) + ' / ' + (r.practical_max_marks || 0) + '</td>' +
+                            '<td class="fze text-center">' + (r.theory_marks || 0) + ' / ' + (r.practical_marks || 0) + '</td>' +
+                            '<td class="fze text-center">' + (r.grade || '-') + '</td>' +
+                            '<td class="fze text-center fw-bold">' + chTxt + '</td>' +
+                            '<td class="text-center"><input ' + thAttrs + '></td>' +
+                            '<td class="text-center"><input ' + phAttrs + '></td>' +
+                            '</tr>';
+                    });
+                    body += '</tbody></table></div>';
+                });
+                if (!data.years.length) body = '<p class="text-muted fze">No approved-year subjects found for this student.</p>';
+                $('#inst-new-t-hours-body').html(body);
+                if (data.editable) {
+                    $('#inst-new-t-hours-info').append(' <span class="badge bg-secondary fze">Course hours are shown from the syllabus — entered hours cannot exceed them.</span>');
+                }
+                if (!data.editable) {
+                    $('#inst-new-t-save-hours-btn').prop('disabled', true);
+                    $('#inst-new-t-send-btn').prop('disabled', true);
+                    $('#inst-new-t-hours-info').append(' &nbsp;<span class="badge bg-primary fze">Sent for approval — read only</span>');
+                }
+                // Empty fields start as invalid — send stays disabled until all filled.
+                instNewTRefreshHoursState();
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load subjects.';
+                $('#inst-new-t-hours-body').html('<div class="alert alert-danger fze py-2">' + msg + '</div>');
+            });
+        }
+
+        // Frontend validation: first error message ('' when all filled & within course hours)
+        function instNewTHoursError() {
+            var err = '';
+            var hasEmpty = false;
+            $('#inst-new-t-hours-body tr').each(function () {
+                var $tr = $(this);
+                var $th = $tr.find('.inst-new-t-th');
+                var $ph = $tr.find('.inst-new-t-ph');
+                if (!$th.length || $th.prop('disabled')) return;
+                var name = $tr.find('td').eq(1).text().trim();
+                var thVal = $th.val();
+                var phVal = $ph.val();
+                if (thVal === '' || phVal === '') hasEmpty = true;
+                var thMax = parseFloat($th.attr('max'));
+                var phMax = parseFloat($ph.attr('max'));
+                if (!err && thVal !== '' && !isNaN(thMax) && parseFloat(thVal) > thMax) {
+                    err = 'Theory hours for ' + name + ' cannot exceed the course hours (' + thMax + ').';
+                }
+                if (!err && phVal !== '' && !isNaN(phMax) && parseFloat(phVal) > phMax) {
+                    err = 'Practical hours for ' + name + ' cannot exceed the course hours (' + phMax + ').';
+                }
+            });
+            if (!err && hasEmpty) err = 'Please fill theory and practical hours for every subject.';
+            return err;
+        }
+
+        function instNewTRefreshHoursState() {
+            var $first = $('#inst-new-t-hours-body .inst-new-t-th').first();
+            var editable = $first.length && !$first.prop('disabled');
+            $('#inst-new-t-hours-body .inst-new-t-th, #inst-new-t-hours-body .inst-new-t-ph').each(function () {
+                var max = parseFloat($(this).attr('max'));
+                var over = !isNaN(max) && $(this).val() !== '' && parseFloat($(this).val()) > max;
+                $(this).toggleClass('is-invalid', over);
+            });
+            if (editable) {
+                $('#inst-new-t-send-btn').prop('disabled', instNewTHoursError() !== '');
+            }
+        }
+
+        $(document).on('input', '.inst-new-t-th, .inst-new-t-ph', function () {
+            instNewTRefreshHoursState();
+        });
+
+        $(document).on('click', '.inst-new-t-hours', function () {
+            instNewTLoadHoursModal($(this).data('id'));
+        });
+
+        function instNewTCollectHours() {
+            var id = $('#inst-new-t-hours-id').val();
+            var subjects = [];
+            $('#inst-new-t-hours-body .inst-new-t-th').each(function () {
+                var sid = $(this).data('sid');
+                var ph = $(this).closest('tr').find('.inst-new-t-ph').val();
+                subjects.push({ subject_id: sid, theory_hours: $(this).val(), practical_hours: ph });
+            });
+            return { transcript_id: id, subjects: subjects };
+        }
+
+        function instNewTSaveHours(cb, cbErr) {
+            var payload = instNewTCollectHours();
+            if (!payload.subjects.length) {
+                instNewTMsg('.result-inst-new-t-hours', 'danger', 'No subjects to save.');
+                return;
+            }
+            var overMsg = instNewTHoursError();
+            if (overMsg) {
+                instNewTMsg('.result-inst-new-t-hours', 'danger', overMsg);
+                instNewTRefreshHoursState();
+                if (cbErr) cbErr();
+                return;
+            }
+            $.post('{{ route("institute-new-transcript-hours") }}', $.extend({ _token: '{{ csrf_token() }}' }, payload), function (res) {
+                instNewTMsg('.result-inst-new-t-hours', 'success', res.message || 'Hours saved.');
+                if (cb) cb();
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Save failed.';
+                instNewTMsg('.result-inst-new-t-hours', 'danger', msg);
+                if (cbErr) cbErr();
+            });
+        }
+
+        $('#inst-new-t-save-hours-btn').on('click', function () {
+            instNewTSaveHours(null, null);
+        });
+
+        $('#inst-new-t-send-btn').on('click', function () {
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            instNewTSaveHours(function () {
+                var id = $('#inst-new-t-hours-id').val();
+                $.post('{{ route("institute-new-transcript-submit") }}', { _token: '{{ csrf_token() }}', transcript_id: id }, function (res) {
+                    instNewTMsg('.result-inst-new-t-hours', 'success', res.message || 'Sent for approval.');
+                    btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                    bootstrap.Modal.getInstance(document.getElementById('instNewTHoursModal')).hide();
+                    instNewTRenderTab('pending');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Submit failed.';
+                    btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                    instNewTMsg('.result-inst-new-t-hours', 'danger', msg);
+                });
+            }, function () {
+                btn.html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                btn.prop('disabled', instNewTHoursError() !== '');
+            });
+        });
+
+        // ═════════════════════════════════════════════════════════════════
+        // NEW STUDENT — LOR (Letter of Recommendation)
+        // ═════════════════════════════════════════════════════════════════
+        var instNewLActiveTab = 'request';
+
+        function instNewLMsg(sel, type, msg) {
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+            setTimeout(function () { $(sel).html(''); }, 8000);
+        }
+
+        function instNewLRenderTab(tab, page) {
+            page = page || 1;
+            instNewLActiveTab = tab;
+            var tbodyMap = { request: '#inst-new-l-request-tbody', approved: '#inst-new-l-approved-tbody' };
+            var emptyMap = { request: '#inst-new-l-request-empty', approved: '#inst-new-l-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("institute-new-lors") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { instNewLRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (l, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusHtml, actionHtml = '—';
+                        if (l.status === 'rejected') {
+                            statusHtml = '<span class="badge bg-danger fze" title="' + (l.rejection_reason || '') + '">Rejected</span>' +
+                                (l.rejection_reason ? ' <small class="text-danger fze d-block">' + l.rejection_reason + '</small>' : '');
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-new-l-retry" data-enrollment="' + l.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusHtml = '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + l.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (l.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + statusHtml + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + l.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
+                            '<td class="fze">' + (l.doc_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/new-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $('#v-pills-new-lor-tab').on('shown.bs.tab', function () {
+            instNewLRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-new-l-request-pane"]').on('shown.bs.tab', function () { instNewLRenderTab('request'); });
+        $('button[data-bs-target="#inst-new-l-approved-pane"]').on('shown.bs.tab', function () { instNewLRenderTab('approved'); });
+
+        // Retry a rejected LOR request — revives the SAME row
+        $(document).on('click', '.inst-new-l-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-lor-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewLMsg('.result-inst-new-l-request', 'success', res.message || 'Request re-sent.');
+                instNewLRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewLMsg('.result-inst-new-l-request', 'danger', msg);
+            });
+        });
+
+        $('#inst-new-l-request-btn').on('click', function () {
+            var enroll = $('#inst-new-l-enrollment').val().trim();
+            if (!enroll) {
+                instNewLMsg('.result-inst-new-l-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-lor-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                instNewLMsg('.result-inst-new-l-request', 'success', res.message || 'Request sent.');
+                $('#inst-new-l-enrollment').val('');
+                instNewLRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                instNewLMsg('.result-inst-new-l-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
+
+        // ═════════════════════════════════════════════════════════════════
+        // NEW STUDENT — MOI (Medium of Instruction)
+        // ═════════════════════════════════════════════════════════════════
+        var instNewMActiveTab = 'request';
+
+        function instNewMMsg(sel, type, msg) {
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+            setTimeout(function () { $(sel).html(''); }, 8000);
+        }
+
+        function instNewMRenderTab(tab, page) {
+            page = page || 1;
+            instNewMActiveTab = tab;
+            var tbodyMap = { request: '#inst-new-m-request-tbody', approved: '#inst-new-m-approved-tbody' };
+            var emptyMap = { request: '#inst-new-m-request-empty', approved: '#inst-new-m-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("institute-new-mois") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { instNewMRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (m, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusHtml, actionHtml = '—';
+                        if (m.status === 'rejected') {
+                            statusHtml = '<span class="badge bg-danger fze" title="' + (m.rejection_reason || '') + '">Rejected</span>' +
+                                (m.rejection_reason ? ' <small class="text-danger fze d-block">' + m.rejection_reason + '</small>' : '');
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-new-m-retry" data-enrollment="' + m.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusHtml = '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + statusHtml + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze">' + (m.doc_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/new-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $('#v-pills-new-moi-tab').on('shown.bs.tab', function () {
+            instNewMRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-new-m-request-pane"]').on('shown.bs.tab', function () { instNewMRenderTab('request'); });
+        $('button[data-bs-target="#inst-new-m-approved-pane"]').on('shown.bs.tab', function () { instNewMRenderTab('approved'); });
+
+        // Retry a rejected MOI request — revives the SAME row
+        $(document).on('click', '.inst-new-m-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-moi-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewMMsg('.result-inst-new-m-request', 'success', res.message || 'Request re-sent.');
+                instNewMRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewMMsg('.result-inst-new-m-request', 'danger', msg);
+            });
+        });
+
+        $('#inst-new-m-request-btn').on('click', function () {
+            var enroll = $('#inst-new-m-enrollment').val().trim();
+            if (!enroll) {
+                instNewMMsg('.result-inst-new-m-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-moi-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                instNewMMsg('.result-inst-new-m-request', 'success', res.message || 'Request sent.');
+                $('#inst-new-m-enrollment').val('');
+                instNewMRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                instNewMMsg('.result-inst-new-m-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
+
+        // ═════════════════════════════════════════════════════════════════
+        // NEW STUDENT — MIGRATION CARD
+        // ═════════════════════════════════════════════════════════════════
+        var instNewMgActiveTab = 'request';
+
+        function instNewMgMsg(sel, type, msg) {
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+            setTimeout(function () { $(sel).html(''); }, 8000);
+        }
+
+        function instNewMgRenderTab(tab, page) {
+            page = page || 1;
+            instNewMgActiveTab = tab;
+            var tbodyMap = { request: '#inst-new-mg-request-tbody', approved: '#inst-new-mg-approved-tbody' };
+            var emptyMap = { request: '#inst-new-mg-request-empty', approved: '#inst-new-mg-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("institute-new-migrations") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { instNewMgRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (m, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusHtml, actionHtml = '—';
+                        if (m.status === 'rejected') {
+                            statusHtml = '<span class="badge bg-danger fze" title="' + (m.rejection_reason || '') + '">Rejected</span>' +
+                                (m.rejection_reason ? ' <small class="text-danger fze d-block">' + m.rejection_reason + '</small>' : '');
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-new-mg-retry" data-enrollment="' + m.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusHtml = '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + statusHtml + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze">' + (m.doc_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/new-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $('#v-pills-new-migration-tab').on('shown.bs.tab', function () {
+            instNewMgRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-new-mg-request-pane"]').on('shown.bs.tab', function () { instNewMgRenderTab('request'); });
+        $('button[data-bs-target="#inst-new-mg-approved-pane"]').on('shown.bs.tab', function () { instNewMgRenderTab('approved'); });
+
+        // Retry a rejected Migration request — revives the SAME row
+        $(document).on('click', '.inst-new-mg-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-migration-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewMgMsg('.result-inst-new-mg-request', 'success', res.message || 'Request re-sent.');
+                instNewMgRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewMgMsg('.result-inst-new-mg-request', 'danger', msg);
+            });
+        });
+
+        $('#inst-new-mg-request-btn').on('click', function () {
+            var enroll = $('#inst-new-mg-enrollment').val().trim();
+            if (!enroll) {
+                instNewMgMsg('.result-inst-new-mg-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-migration-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                instNewMgMsg('.result-inst-new-mg-request', 'success', res.message || 'Request sent.');
+                $('#inst-new-mg-enrollment').val('');
+                instNewMgRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                instNewMgMsg('.result-inst-new-mg-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
+
+        // ═════════════════════════════════════════════════════════════════
+        // NEW STUDENT — CONSOLIDATED MARKSHEET
+        // ═════════════════════════════════════════════════════════════════
+        var instNewCActiveTab = 'request';
+
+        function instNewCMsg(sel, type, msg) {
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+            setTimeout(function () { $(sel).html(''); }, 8000);
+        }
+
+        function instNewCRenderTab(tab, page) {
+            page = page || 1;
+            instNewCActiveTab = tab;
+            var tbodyMap = { request: '#inst-new-c-request-tbody', approved: '#inst-new-c-approved-tbody' };
+            var emptyMap = { request: '#inst-new-c-request-empty', approved: '#inst-new-c-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("institute-new-consolidateds") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { instNewCRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (m, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusHtml, actionHtml = '—';
+                        if (m.status === 'rejected') {
+                            statusHtml = '<span class="badge bg-danger fze" title="' + (m.rejection_reason || '') + '">Rejected</span>' +
+                                (m.rejection_reason ? ' <small class="text-danger fze d-block">' + m.rejection_reason + '</small>' : '');
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-new-c-retry" data-enrollment="' + m.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusHtml = '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + statusHtml + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze">' + (m.doc_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/new-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $('#v-pills-new-consolidated-tab').on('shown.bs.tab', function () {
+            instNewCRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-new-c-request-pane"]').on('shown.bs.tab', function () { instNewCRenderTab('request'); });
+        $('button[data-bs-target="#inst-new-c-approved-pane"]').on('shown.bs.tab', function () { instNewCRenderTab('approved'); });
+
+        // Retry a rejected Consolidated request — revives the SAME row
+        $(document).on('click', '.inst-new-c-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-consolidated-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewCMsg('.result-inst-new-c-request', 'success', res.message || 'Request re-sent.');
+                instNewCRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instNewCMsg('.result-inst-new-c-request', 'danger', msg);
+            });
+        });
+
+        $('#inst-new-c-request-btn').on('click', function () {
+            var enroll = $('#inst-new-c-enrollment').val().trim();
+            if (!enroll) {
+                instNewCMsg('.result-inst-new-c-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-new-consolidated-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                instNewCMsg('.result-inst-new-c-request', 'success', res.message || 'Request sent.');
+                $('#inst-new-c-enrollment').val('');
+                instNewCRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                instNewCMsg('.result-inst-new-c-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // NEW STUDENT DUPLICATE DOCUMENT (institute)
+        // ═══════════════════════════════════════════════════════════
+        var instNewDEnrollment = '';
+
+        function instNewDMsg(sel, type, msg) {
+            var icon = type === 'success' ? 'bi-check-circle' : (type === 'warning' ? 'bi-exclamation-triangle' : 'bi-x-circle');
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-2"><i class="bi ' + icon + ' me-2"></i>' + msg + '</div>');
+        }
+
+        $('#inst-new-d-check-btn').on('click', function () {
+            var enroll = $('#inst-new-d-enrollment').val().trim();
+            instNewDMsg('.result-inst-new-d-lookup', 'warning', '');
+            if (!enroll) {
+                instNewDMsg('.result-inst-new-d-lookup', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            $('#inst-new-d-docs-wrap').hide();
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.get('{{ route("institute-new-duplicate-lookup") }}', { enrollment_no: enroll, _t: Date.now() }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-search me-1"></i>Check Eligibility');
+                instNewDMsg('.result-inst-new-d-lookup', '', '');
+                if (res.status !== 200) {
+                    instNewDMsg('.result-inst-new-d-lookup', 'danger', res.message || 'Lookup failed.');
+                    return;
+                }
+                var d = res.data;
+                instNewDEnrollment = d.enrollment_no;
+                // Options arrive as a keyed object — keep the canonical order.
+                var optKeys = ['transcript', 'marksheet', 'certificate', 'lor', 'moi', 'migration', 'consolidated'];
+                var list = '';
+                optKeys.forEach(function (k) {
+                    var opt = (d.options || {})[k];
+                    if (!opt) return;
+                    var genTxt = opt.count > 0 ? '<small class="text-muted fze d-block mt-1">Duplicate generated ' + opt.count + ' time' + (opt.count > 1 ? 's' : '') + ' so far.</small>' : '';
+                    if (opt.type === 'marksheet' && opt.enabled && (opt.semesters || []).length) {
+                        // One selectable row PER semester marksheet — no parent checkbox
+                        list += '<div class="border rounded p-2 mb-2 bg-light">' +
+                            '<div class="d-flex align-items-start justify-content-between">' +
+                            '<label class="form-check-label fze main-font"><b>Marksheet</b>' + genTxt + '</label>' +
+                            '<small class="fze">Rs ' + Number(opt.fee || 0).toFixed(2) + ' per marksheet — ' +
+                            '<a href="javascript:void(0)" class="inst-new-d-sem-all">Select all</a> / ' +
+                            '<a href="javascript:void(0)" class="inst-new-d-sem-none">Clear</a>' +
+                            '</small>' +
+                            '</div>';
+                        opt.semesters.forEach(function (s) {
+                            list += '<div class="form-check border-top pt-2 mt-2">' +
+                                '<label class="form-check-label fze d-flex justify-content-between align-items-center">' +
+                                '<span><input class="form-check-input me-2 inst-new-d-chk" type="checkbox" data-type="marksheet" data-fee="' + Number(s.fee || 0) + '" data-copies="1" data-sem-id="' + s.id + '">' +
+                                (s.label || ('Semester #' + s.id)) + '</span>' +
+                                '<small class="fze text-muted">Rs ' + Number(s.fee || 0).toFixed(2) + '</small>' +
+                                '</label></div>';
+                        });
+                        list += '</div>';
+                        return;
+                    }
+                    var check = opt.enabled
+                        ? '<input class="form-check-input me-2 inst-new-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + Number(opt.fee || 0) + '" data-copies="1" data-label="' + opt.type + '">'
+                        : '<input class="form-check-input me-2" type="checkbox" disabled>';
+                    var helper = opt.enabled
+                        ? 'Rs ' + Number(opt.fee || 0).toFixed(2)
+                        : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
+                    var optLabel = opt.type === 'transcript' ? 'Transcript'
+                        : (opt.type === 'certificate' ? 'Certificate'
+                        : (opt.type === 'lor' ? 'LOR'
+                        : (opt.type === 'moi' ? 'MOI'
+                        : (opt.type === 'migration' ? 'Migration Card'
+                        : (opt.type === 'consolidated' ? 'Consolidated Marksheet' : opt.type)))));
+                    list += '<div class="form-check border rounded p-2 mb-2 bg-light">' +
+                        '<div class="d-flex align-items-start justify-content-between">' +
+                        '<label class="form-check-label fze main-font">' + check + '<b>' + optLabel + '</b>' + genTxt + '</label>' +
+                        '<small class="fze">' + helper + '</small>' +
+                        '</div></div>';
+                });
+                $('#inst-new-d-docs-list').html(list);
+                $(document).off('change.dupdocNew').on('change.dupdocNew', '.inst-new-d-chk', instNewDTotal);
+                $('.inst-new-d-sem-all').off('click').on('click', function () { $('.inst-new-d-chk[data-type="marksheet"]').prop('checked', true); instNewDTotal(); });
+                $('.inst-new-d-sem-none').off('click').on('click', function () { $('.inst-new-d-chk[data-type="marksheet"]').prop('checked', false); instNewDTotal(); });
+                $('.result-inst-new-d-lookup').html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-2"></i>Student: <b>' + (d.student_name || '') + '</b> (' + d.enrollment_no + ') — Course: <b>' + (d.course || '') + '</b></div>');
+                $('#inst-new-d-docs-wrap').show();
+                $('#inst-new-d-total').text('Rs 0.00');
+                $('.result-inst-new-d-apply').html('');
+            }).fail(function (xhr) {
+                btn.prop('disabled', false).html('<i class="bi bi-search me-1"></i>Check Eligibility');
+                instNewDMsg('.result-inst-new-d-lookup', 'danger', (xhr.responseJSON && xhr.responseJSON.message) || 'Lookup failed.');
+            });
+        });
+
+        function instNewDTotal() {
+            var total = 0;
+            $('.inst-new-d-chk:checked').each(function () {
+                total += Number($(this).data('fee')) * Number($(this).data('copies'));
+            });
+            $('#inst-new-d-total').text('Rs ' + total.toFixed(2));
+        }
+
+        $('#inst-new-d-apply-btn').on('click', function () {
+            var docTypes = [];
+            var semIds = [];
+            $('.inst-new-d-chk:checked').each(function () {
+                docTypes.push($(this).data('type'));
+                if ($(this).data('type') === 'marksheet') { semIds.push(String($(this).data('sem-id'))); }
+            });
+            docTypes = docTypes.filter(function (v, i, a) { return a.indexOf(v) === i; });
+            if (!docTypes.length) {
+                instNewDMsg('.result-inst-new-d-apply', 'danger', 'Select at least one document to request a duplicate of.');
+                return;
+            }
+            var payload = { _token: '{{ csrf_token() }}', enrollment_no: instNewDEnrollment, doc_types: docTypes };
+            if (semIds.length) {
+                payload.marksheet_ids = semIds;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Applying...');
+            $.post('{{ route("institute-new-duplicate-apply") }}', payload, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Apply for Duplicate');
+                instNewDMsg('.result-inst-new-d-apply', 'success', res.message || 'Application submitted.');
+                $('#inst-new-d-docs-wrap').hide();
+                $('#inst-new-d-enrollment').val('');
+                loadInstNewDuplicates('request');
+            }).fail(function (xhr) {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Apply for Duplicate');
+                instNewDMsg('.result-inst-new-d-apply', 'danger', (xhr.responseJSON && xhr.responseJSON.message) || 'Apply failed.');
+            });
+        });
+
+        function loadInstNewDuplicates(tab, page) {
+            page = page || 1;
+            var tbody = tab === 'approved' ? '#inst-new-d-app-tbody' : '#inst-new-d-req-tbody';
+            var empty = tab === 'approved' ? '#inst-new-d-app-empty' : '#inst-new-d-req-empty';
+            $(tbody).html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(empty).hide();
+            $.get('{{ route("institute-new-duplicates") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbody, pg, function (p) { loadInstNewDuplicates(tab, p); });
+                if (!rows.length) {
+                    $(tbody).html('');
+                    $(empty).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (a, i) {
+                    var sr = srBase + i + 1;
+                    var badges = (a.documents || []).map(function (d) {
+                        return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>';
+                    }).join('');
+                    if (tab === 'approved') {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + badges + '</td>' +
+                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.duplicate_no || '-'; }).join('<br>') || '-') + '</td>' +
+                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
+                            '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
+                    } else {
+                        var statusBadge = a.status === 'rejected'
+                            ? '<span class="badge bg-danger fze">Rejected</span>'
+                            : '<span class="badge bg-warning text-dark fze">Waiting for admin</span>';
+                        var reasonLine = a.status === 'rejected' && a.rejection_reason
+                            ? '<div class="text-danger fze mt-1" style="max-width:260px;"><i class="bi bi-x-circle me-1"></i>' + a.rejection_reason + '</div>'
+                            : '';
+                        // Request Again — re-apply the SAME document set on the SAME
+                        // application row (backend revives it, no duplicate stacking).
+                        var retryTypes = [];
+                        var retryMarksheetIds = [];
+                        (a.documents || []).forEach(function (d) {
+                            if (retryTypes.indexOf(d.doc_type) === -1) { retryTypes.push(d.doc_type); }
+                            if (d.doc_type === 'marksheet' && d.source_id) { retryMarksheetIds.push(d.source_id); }
+                        });
+                        var retryBtn = a.status === 'rejected'
+                            ? '<button type="button" class="btn btn-sm btn-outline-warning fze mt-1 inst-new-dup-retry" data-enroll="' + a.enrollment_no + '" data-types=\'' + JSON.stringify(retryTypes) + '\' data-msids=\'' + JSON.stringify(retryMarksheetIds) + '\'><i class="bi bi-arrow-clockwise me-1"></i>Request Again</button>'
+                            : '';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + badges + '</td>' +
+                            '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="fze text-center">' + statusBadge + reasonLine + '</td>' +
+                            '<td class="fze text-center">' + (a.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + (retryBtn || '<span class="badge bg-secondary fze">Pending with admin</span>') + '</td></tr>';
+                    }
+                });
+                $(tbody).html(html);
+                $(empty).hide();
+            }).fail(function () {
+                $(tbody).html('');
+                $(empty).show();
+            });
+        }
+
+        $('#v-pills-new-duplicate-tab').on('shown.bs.tab', function () {
+            loadInstNewDuplicates('request');
+            loadInstNewDuplicates('approved');
+        });
+        $('button[data-bs-target="#inst-new-d-req-pane"]').on('shown.bs.tab', function () { loadInstNewDuplicates('request'); });
+        $('button[data-bs-target="#inst-new-d-app-pane"]').on('shown.bs.tab', function () { loadInstNewDuplicates('approved'); });
+
+        // Request Again — resubmit the SAME document set; the backend revives the
+        // SAME rejected application row (no duplicate stacking).
+        $(document).on('click', '.inst-new-dup-retry', function () {
+            var btn = $(this);
+            var payload = {
+                _token: '{{ csrf_token() }}',
+                enrollment_no: btn.data('enroll'),
+                doc_types: btn.data('types') || [],
+                _t: Date.now()
+            };
+            var msIds = btn.data('msids') || [];
+            if (msIds.length) { payload.marksheet_ids = msIds; }
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Sending...');
+            $.post('{{ route("institute-new-duplicate-apply") }}', payload, function (res) {
+                if (window.showToast) { showToast(res.message || 'Request resubmitted.', 'success'); }
+                loadInstNewDuplicates('request');
+            }).fail(function (xhr) {
+                var msg = 'Could not resubmit the request.';
+                try { msg = xhr.responseJSON.message || msg; } catch (e) {}
+                if (window.showToast) { showToast(msg, 'danger'); }
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-clockwise me-1"></i>Request Again');
+            });
+        });
 </script>

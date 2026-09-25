@@ -1,3 +1,12 @@
+@section('pagemeta')
+    {{-- SEO meta tags — course_img_tags is keyword/alt-tag data for search engines, not page copy --}}
+    <meta name="description" content="{{ \Illuminate\Support\Str::of(strip_tags(html_entity_decode($course->course_description ?: $course->about_course)))->limit(160) }}">
+    <meta name="keywords" content="{{ $course->course_img_tags }}">
+    <meta property="og:title" content="{{ $course->course_img_tags }} | {{ config('app.name') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{{ asset('storage/' . $course->course_img) }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+@endsection
 <x-DefaultLayout>
     <x-Navbar />
     <section id="course-detail" class="py-5">
@@ -5,7 +14,7 @@
             <div class="card border-0 py-2 shadow-sm mb-4" style="background-color: #7a0202;">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h2 class="fw-bold fze-4 second-font text-capitalize">{{ $course->course_img_tags ?? 'course details' }}</h2>
+                        <h2 class="fw-bold fze-4 second-font text-capitalize">course details</h2>
                         <a href="{{ route('all-courses') }}" class="btn web-btn-2 fze font-500"><i class="bi bi-arrow-left me-1"></i>Back to Courses</a>
                     </div>
                 </div>
@@ -18,7 +27,7 @@
                     </div>
                     <div class="col-md-6 d-flex align-items-center" style="background-color: #fff3e3;">
                         <div class="card-body p-5">
-                            <h3 class="main-font fw-bold fze-3 text-capitalize mb-3">{{ $course->course_img_tags }}</h3>
+                            <h3 class="main-font fw-bold fze-3 text-capitalize mb-3">about the course</h3>
                             <div class="mb-4" style="height: 4px; width: 80px; background-color: #7a0202;"></div>
                             <p class="main-font fze-1 mb-4" style="line-height: 1.8;">{{ $course->about_course }}</p>
                             <div class="d-flex gap-3">

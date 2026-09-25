@@ -7,7 +7,7 @@
             <div class="card-body">
                 <div class="alert fze main-font py-2" style="background-color:#fff3cd; border-left:4px solid #856404;">
                     <i class="bi bi-info-circle me-2" style="color:#856404;"></i>
-                    Fees for the <strong>22-26 academic documents</strong> — each document has a <strong>new</strong> fee (first issue) and a <strong>duplicate</strong> fee (re-issue). LOR = Letter of Recommendation, MOI = Medium of Instruction.
+                    Fees for the <strong>22-26 academic documents</strong> — each document has a <strong>new</strong> fee (first issue) and a <strong>duplicate</strong> fee (re-issue). Marksheets and the certificate are issued through their own flows, so they only have a duplicate fee. LOR = Letter of Recommendation, MOI = Medium of Instruction.
                 </div>
                 <div class="table-responsive">
                     <table class="table table-bordered table-striped table-hover mb-0">

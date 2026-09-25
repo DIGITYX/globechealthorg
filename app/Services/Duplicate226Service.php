@@ -84,15 +84,14 @@ class Duplicate226Service
         }
 
         // ── Certificate: certificate identity must resolve. ──
-        $certificateFee = (float) $fees->marksheet_duplicate_fee > 0
-            ? (float) $fees->marksheet_duplicate_fee
-            : 0.0;
-        // The certificate duplicate has its OWN fee column? No — the 22-26 fee
-        // table has no certificate_duplicate column; the marksheet_duplicate_fee
-        // is per-copy for both marksheets and certificates here. Read the
-        // dedicated column when it exists, else fall back to the marksheet fee.
-        $certificateFee = property_exists($fees, 'certificate_duplicate_fee')
-            ? (float) ($fees->certificate_duplicate_fee ?: $fees->marksheet_duplicate_fee)
+        // The certificate duplicate has its OWN fee column in the 22-26 fee
+        // table. Until the admin saves a value there (default 0), keep the
+        // legacy fallback to the marksheet_duplicate_fee.
+        $certCol = array_key_exists('certificate_duplicate_fee', $fees->getAttributes())
+            ? (float) $fees->certificate_duplicate_fee
+            : null;
+        $certificateFee = ($certCol !== null && $certCol > 0)
+            ? $certCol
             : (float) $fees->marksheet_duplicate_fee;
         $certGenerated = (new Transcript226Service())->certificateExists($student);
         $certificate = [

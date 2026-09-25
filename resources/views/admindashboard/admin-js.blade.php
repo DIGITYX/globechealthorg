@@ -17686,7 +17686,8 @@ function dsFormatDisplay(dateStr) {
         // ═══ Academic 22-26 Document Fee (transcript + LOR/MOI/Consolidated/Migration) ═══
         var docfee226Rows = [
             { key: 'transcript',   label: 'Transcript' },
-            { key: 'marksheet',    label: 'Marksheet', noNew: true },
+            { key: 'marksheet',    label: 'Marksheet', noNew: true, note: 'no new fee (issued via exam flow)' },
+            { key: 'certificate',  label: 'Certificate', noNew: true, note: 'no new fee (issued via own flow)' },
             { key: 'lor',          label: 'LOR (Letter of Recommendation)' },
             { key: 'moi',          label: 'MOI (Medium of Instruction)' },
             { key: 'consolidated', label: 'Consolidated Marksheet' },
@@ -17702,8 +17703,8 @@ function dsFormatDisplay(dateStr) {
                     var dv = (f[d.key + '_duplicate_fee'] !== undefined && f[d.key + '_duplicate_fee'] !== null) ? f[d.key + '_duplicate_fee'] : 0;
                     var newCell;
                     if (d.noNew) {
-                        // Marksheet: issued only through the exam/approval flow — no new fee.
-                        newCell = '<td class="text-center fze text-muted">— <small class="d-block text-muted" style="font-size:11px;">no new fee (issued via exam flow)</small></td>';
+                        // Marksheet/certificate: issued through their own flows — no new fee.
+                        newCell = '<td class="text-center fze text-muted">— <small class="d-block text-muted" style="font-size:11px;">' + (d.note || 'no new fee') + '</small></td>';
                     } else {
                         var nv = (f[d.key + '_new_fee'] !== undefined && f[d.key + '_new_fee'] !== null) ? f[d.key + '_new_fee'] : 0;
                         newCell = '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee226-' + d.key + '-new" min="0" step="0.01" value="' + nv + '"></td>';
@@ -17729,8 +17730,8 @@ function dsFormatDisplay(dateStr) {
             var payload = { _token: '{{ csrf_token() }}' };
             docfee226Rows.forEach(function (d) {
                 if (d.noNew) {
-                    payload['marksheet_duplicate_fee'] = $('.docfee226-' + d.key + '-dup').val() || 0;
-                    return; // marksheet has no new fee
+                    payload[d.key + '_duplicate_fee'] = $('.docfee226-' + d.key + '-dup').val() || 0;
+                    return; // marksheet/certificate have no new fee
                 }
                 payload[d.key + '_new_fee'] = $('.docfee226-' + d.key + '-new').val() || 0;
                 payload[d.key + '_duplicate_fee'] = $('.docfee226-' + d.key + '-dup').val() || 0;

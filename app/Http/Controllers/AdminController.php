@@ -15133,6 +15133,7 @@ class AdminController extends Controller
             'transcript_new_fee'         => 'required|numeric|min:0',
             'transcript_duplicate_fee'   => 'required|numeric|min:0',
             'marksheet_duplicate_fee'    => 'required|numeric|min:0',
+            'certificate_duplicate_fee'  => 'required|numeric|min:0',
             'lor_new_fee'                => 'required|numeric|min:0',
             'lor_duplicate_fee'          => 'required|numeric|min:0',
             'moi_new_fee'                => 'required|numeric|min:0',

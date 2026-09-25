@@ -726,6 +726,33 @@
 
                 populateBatchMonths('#applicant-CHcourse', '#applicant-CSession', '#applicant-CHMonths');
 
+                // ── Deep-link prefill (department-courses page → Apply Now) ──
+                // ?department=…&course=… select the department (which AJAX-loads
+                // its courses), then select the course and fire its change handler
+                // so the fee/eligibility panel renders immediately.
+                var urlParams = new URLSearchParams(window.location.search);
+                var prefillDept = urlParams.get('department');
+                var prefillCourse = urlParams.get('course');
+                if (prefillDept) {
+                    $('#applicant-CD').val(prefillDept).trigger('change');
+                    if (prefillCourse) {
+                        // Wait for the department's AJAX course list to populate first.
+                        var prefillAttempts = 0;
+                        var prefillTimer = setInterval(function() {
+                            prefillAttempts++;
+                            var $opt = $('#applicant-CHcourse option').filter(function() {
+                                return $(this).val() === prefillCourse;
+                            });
+                            if ($opt.length) {
+                                clearInterval(prefillTimer);
+                                $('#applicant-CHcourse').val(prefillCourse).trigger('change');
+                            } else if (prefillAttempts > 50) {
+                                clearInterval(prefillTimer); // give up after ~5s
+                            }
+                        }, 100);
+                    }
+                }
+
             // ── Department Visibility → Show/Hide Institute ──
             var departmentVisibility = {
                 @foreach($allDepartments as $dept)

@@ -7,6 +7,7 @@ use App\Models\TestimonialContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\CreateCourse;
+use App\Models\CreateDepartment;
 use App\Models\LandingContents;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
@@ -159,6 +160,58 @@ class HomeController extends Controller
     {
         $courses = CourseContent::orderBy("id", "desc")->get();
         return view('all-courses', compact('courses'));
+    }
+
+    /**
+     * Public "department courses" page — opened from the navbar Academics →
+     * department links. Shows every course of one department in the same
+     * table layout as the admin Academics → View Course screen (sl. no.,
+     * course name, short name, eligibility, duration, duration hours,
+     * sem/year, count, total fees) with an Apply Now action per row and a
+     * course-duration filter on top. Courses are ordered by duration like
+     * the admin screen (1 Month → 3 Months → …).
+     */
+    public function DepartmentCourses(string $department)
+    {
+        // Laravel already URL-decodes route parameters — use as-is.
+        $departmentName = $department;
+        $departmentRow = CreateDepartment::where('academic_department_name', $departmentName)->firstOrFail();
+
+        $query = CreateCourse::where('department', $departmentName);
+
+        // Optional course-duration filter (?duration=3%20Months).
+        $duration = trim((string) request()->query('duration', ''));
+        if ($duration !== '') {
+            $query->where('choose_duration', $duration);
+        }
+
+        // Same duration-aware ordering as the admin view-course screen:
+        // 1 Month → 3 Months → 6 Months → 1 Year → 2 Years …
+        $courses = $query->orderByRaw(
+            "CASE " .
+            "WHEN choose_duration LIKE '%year%' AND choose_duration LIKE '%month%' " .
+            "  THEN CAST(choose_duration AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(choose_duration, ' ', -2), ' ', 1) AS UNSIGNED) " .
+            "WHEN choose_duration LIKE '%year%' " .
+            "  THEN CAST(choose_duration AS UNSIGNED) * 12 " .
+            "WHEN choose_duration LIKE '%month%' " .
+            "  THEN CAST(choose_duration AS UNSIGNED) " .
+            "ELSE 999999 END ASC"
+        )->orderBy('academic_course_name')->get();
+
+        // Filter dropdown options — every duration offered in this department.
+        $durations = CreateCourse::where('department', $departmentName)
+            ->select('choose_duration')->distinct()->orderByRaw(
+                "CASE " .
+                "WHEN choose_duration LIKE '%year%' AND choose_duration LIKE '%month%' " .
+                "  THEN CAST(choose_duration AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(choose_duration, ' ', -2), ' ', 1) AS UNSIGNED) " .
+                "WHEN choose_duration LIKE '%year%' " .
+                "  THEN CAST(choose_duration AS UNSIGNED) * 12 " .
+                "WHEN choose_duration LIKE '%month%' " .
+                "  THEN CAST(choose_duration AS UNSIGNED) " .
+                "ELSE 999999 END ASC"
+            )->pluck('choose_duration');
+
+        return view('department-courses', compact('departmentRow', 'courses', 'durations', 'duration'));
     }
 
     public function AllPartners()

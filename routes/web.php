@@ -785,6 +785,7 @@ Route::get("blogs", [HomeController::class, "BlogsListing"])->name("blogs-listin
 Route::get("blog/{id}", [HomeController::class, "BlogDetail"])->name("blog-detail");
 Route::get("courses", [HomeController::class, "AllCourses"])->name("all-courses");
 Route::get("course/{id}", [HomeController::class, "CourseDetail"])->name("course-detail");
+Route::get("department-courses/{department}", [HomeController::class, "DepartmentCourses"])->name("department-courses");
 Route::get("partners", [HomeController::class, "AllPartners"])->name("all-partners");
 
 // Public passout document routes

@@ -101,15 +101,11 @@
                             academics
                         </a>
                         <x-Navmenu :menuitems="array_merge(
-                            [
-                                ['linkName' => 'programs & courses', 'linkAddress' => 'javascript:void(0)'],
-                            ],
                             $academicDepartments->map(fn($dept) => [
                                 'linkName' => $dept->academic_department_name,
-                                'linkAddress' => route('all-courses'),
+                                'linkAddress' => route('department-courses', $dept->academic_department_name),
                             ])->values()->all(),
                             [
-                                ['linkName' => 'NSDC courses', 'linkAddress' => 'javascript:void(0)'],
                                 ['linkName' => 'admission process', 'linkAddress' => route('online-application')],
                                 ['linkName' => 'Internationalization Strategy', 'linkAddress' => route('online-application')],
                                 ['linkName' => 'faculty & mentors', 'linkAddress' => 'javascript:void(0)'],
@@ -120,7 +116,7 @@
                                 ['linkName' => 'certifications & examinations', 'linkAddress' => 'javascript:void(0)'],
                                 ['linkName' => 'alumni network', 'linkAddress' => 'javascript:void(0)'],
                             ]
-                        )" />
+                        )" wide-first-column />
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">

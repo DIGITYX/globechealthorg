@@ -212,6 +212,11 @@
             object-fit: cover;
         }
 
+        /* Widens the first link column of a nav dropdown (used by academics) */
+        .navbar .nav-menu-first-col {
+            flex: 1.5 1 0%;
+        }
+
         footer .web-font-2 {
             color: #FBD13A;
         }

@@ -41,6 +41,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     {{--toastr css cdn--}}
 
+    {{--page meta tags (description / keywords / open graph) — SEO, never rendered--}}
+    @yield('pagemeta')
+    {{--page meta tags--}}
+
     {{--extra css cdns--}}
     @yield('extracsscdns')
     {{--extra css cdns--}}
@@ -234,16 +238,6 @@
             padding-block: 8px;
         }
 
-        #all-courses-pannel-area ._all-courses-pannel {
-            background-color: #FBD13A;
-            width: 50%;
-            position: absolute;
-            top: 23.5%;
-            left: 27.5%;
-            z-index: 999999;
-            height: 70vh;
-        }
-
         /* loginPannel start */
         #loginPannel .modal-content {
             background-color: #F9EFC8;
@@ -329,27 +323,6 @@
     {{--js--}}
     <script>
         $(document).ready(function() {
-            $('._all-courses-pannel').hide();
-            $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
-                $('._all-courses-pannel').show();
-                $('.navbar-expand-lg').find('._customdropdown-menu').hide();
-            });
-
-            $('._all-courses-pannel').find('._close').on('click', function() {
-                $('._all-courses-pannel').hide();
-            });
-
-            $('.navbar-expand-lg').find('.nav-link[role="button"]').on('mouseover', function() {
-                $('._all-courses-pannel').hide();
-            });
-
-            let WindoValue = $(document).scrollTop();
-
-            $(window).scroll(function() {
-                if (WindoValue <= 20) {
-                    $('._all-courses-pannel').hide();
-                }
-            });
             $('._customdropdown-menu').hide();
             $(document).on('click', '._customdropdown', function() {
                 $(this).find('._customdropdown-menu').toggle();

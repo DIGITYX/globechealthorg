@@ -26,6 +26,7 @@ class Duplicate226Document extends Model
         'source_id',
         'doc_label',
         'fee',
+        'mode',
         'date_of_issue',
         'duplicate_no',
     ];

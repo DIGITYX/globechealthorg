@@ -23,6 +23,7 @@ class OldTranscript extends Model
         'course',
         'department',
         'status',
+        'mode',
         'transcript_no',
         'issue_date',
         'amount',

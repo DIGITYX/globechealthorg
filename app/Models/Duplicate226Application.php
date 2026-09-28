@@ -26,6 +26,7 @@ class Duplicate226Application extends Model
         'course',
         'department',
         'status',
+        'mode',
         'total_amount',
         'wallet_txn_id',
         'rejection_reason',

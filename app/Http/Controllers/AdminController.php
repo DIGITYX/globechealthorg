@@ -15160,6 +15160,19 @@ class AdminController extends Controller
             'consolidated_duplicate_fee' => 'required|numeric|min:0',
             'migration_new_fee'          => 'required|numeric|min:0',
             'migration_duplicate_fee'    => 'required|numeric|min:0',
+            // Express mode fees (0 = express not offered for that document)
+            'transcript_new_fee_express'         => 'required|numeric|min:0',
+            'transcript_duplicate_fee_express'   => 'required|numeric|min:0',
+            'marksheet_duplicate_fee_express'    => 'required|numeric|min:0',
+            'certificate_duplicate_fee_express'  => 'required|numeric|min:0',
+            'lor_new_fee_express'                => 'required|numeric|min:0',
+            'lor_duplicate_fee_express'          => 'required|numeric|min:0',
+            'moi_new_fee_express'                => 'required|numeric|min:0',
+            'moi_duplicate_fee_express'          => 'required|numeric|min:0',
+            'consolidated_new_fee_express'       => 'required|numeric|min:0',
+            'consolidated_duplicate_fee_express' => 'required|numeric|min:0',
+            'migration_new_fee_express'          => 'required|numeric|min:0',
+            'migration_duplicate_fee_express'    => 'required|numeric|min:0',
         ], [
             'transcript_new_fee.required' => 'Transcript new fee is required.',
             'lor_new_fee.required'        => 'LOR new fee is required.',
@@ -15188,6 +15201,11 @@ class AdminController extends Controller
             'transcript_duplicate_fee' => 'required|numeric|min:0',
             'marksheet_duplicate_fee'  => 'required|numeric|min:0',
             'certificate_duplicate_fee' => 'required|numeric|min:0',
+            // Express mode fees (0 = express not offered for that document)
+            'transcript_new_fee_express'     => 'required|numeric|min:0',
+            'transcript_duplicate_fee_express' => 'required|numeric|min:0',
+            'marksheet_duplicate_fee_express'  => 'required|numeric|min:0',
+            'certificate_duplicate_fee_express' => 'required|numeric|min:0',
         ], [
             'transcript_new_fee.required' => 'Transcript new fee is required.',
             'transcript_duplicate_fee.required' => 'Transcript duplicate fee is required.',
@@ -15202,6 +15220,10 @@ class AdminController extends Controller
                 'transcript_duplicate_fee' => $validated['transcript_duplicate_fee'],
                 'marksheet_duplicate_fee'  => $validated['marksheet_duplicate_fee'],
                 'certificate_duplicate_fee' => $validated['certificate_duplicate_fee'],
+                'transcript_new_fee_express'      => $validated['transcript_new_fee_express'],
+                'transcript_duplicate_fee_express' => $validated['transcript_duplicate_fee_express'],
+                'marksheet_duplicate_fee_express'  => $validated['marksheet_duplicate_fee_express'],
+                'certificate_duplicate_fee_express' => $validated['certificate_duplicate_fee_express'],
             ]);
 
             return response()->json([
@@ -15292,7 +15314,7 @@ class AdminController extends Controller
                 if ($tab === 'request' || $tab === 'pending') {
                     $student = $service->studentFor($t->enrollment_no);
                     $checks = $student ? $service->eligibilityChecks($student) : null;
-                    $fee = \App\Models\DocumentFee::resolveTranscriptFee($t->course);
+                    $fee = \App\Models\DocumentFee::resolveTranscriptFee($t->course, false, $t->mode ?? 'normal');
                     $row['eligible'] = $checks
                         ? collect($checks)->every(fn ($c) => $c['ok'])
                         : false;
@@ -15414,7 +15436,7 @@ class AdminController extends Controller
             }
 
             // 2. Document fee configured.
-            $fee = \App\Models\DocumentFee::resolveTranscriptFee($transcript->course);
+            $fee = \App\Models\DocumentFee::resolveTranscriptFee($transcript->course, false, $transcript->mode ?? 'normal');
             if ($fee <= 0) {
                 return response()->json([
                     'status' => 422,
@@ -15682,7 +15704,7 @@ class AdminController extends Controller
                 if ($tab === 'request' || $tab === 'pending') {
                     $student = $service->studentFor($t->enrollment_no);
                     $checks = $student ? $service->eligibilityChecks($student) : null;
-                    $fee = \App\Models\DocumentFee226::resolveTranscriptFee(false);
+                    $fee = \App\Models\DocumentFee226::resolveTranscriptFee(false, $t->mode ?? 'normal');
                     $row['eligible'] = $checks
                         ? collect($checks)->every(fn ($c) => $c['ok'])
                         : false;
@@ -15751,7 +15773,7 @@ class AdminController extends Controller
                 return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
             }
 
-            $fee = \App\Models\DocumentFee226::resolveTranscriptFee(false);
+            $fee = \App\Models\DocumentFee226::resolveTranscriptFee(false, $transcript->mode ?? 'normal');
             if ($fee <= 0) {
                 return response()->json(['status' => 'fee_not_configured', 'message' => 'Transcript fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
             }
@@ -16307,7 +16329,7 @@ class AdminController extends Controller
                 if ($tab === 'request') {
                     $student = $service->studentFor($l->enrollment_no);
                     $checks = $student ? $service->eligibilityChecks($student) : null;
-                    $fee = \App\Models\DocumentFee226::resolveLorFee(false);
+                    $fee = \App\Models\DocumentFee226::resolveLorFee(false, $m->mode ?? 'normal');
                     $row['eligible'] = $checks
                         ? collect($checks)->every(fn ($c) => $c['ok'])
                         : false;
@@ -16367,7 +16389,7 @@ class AdminController extends Controller
                 return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
             }
 
-            $fee = \App\Models\DocumentFee226::resolveLorFee(false);
+            $fee = \App\Models\DocumentFee226::resolveLorFee(false, $lor->mode ?? 'normal');
             if ($fee <= 0) {
                 return response()->json(['status' => 'fee_not_configured', 'message' => 'LOR fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
             }
@@ -16530,7 +16552,7 @@ class AdminController extends Controller
                 if ($tab === 'request') {
                     $student = $service->studentFor($m->enrollment_no);
                     $checks = $student ? $service->eligibilityChecks($student) : null;
-                    $fee = \App\Models\DocumentFee226::resolveMoiFee(false);
+                    $fee = \App\Models\DocumentFee226::resolveMoiFee(false, $m->mode ?? 'normal');
                     $row['eligible'] = $checks
                         ? collect($checks)->every(fn ($c) => $c['ok'])
                         : false;
@@ -16590,7 +16612,7 @@ class AdminController extends Controller
                 return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
             }
 
-            $fee = \App\Models\DocumentFee226::resolveMoiFee(false);
+            $fee = \App\Models\DocumentFee226::resolveMoiFee(false, $moi->mode ?? 'normal');
             if ($fee <= 0) {
                 return response()->json(['status' => 'fee_not_configured', 'message' => 'MOI fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
             }
@@ -16753,7 +16775,7 @@ class AdminController extends Controller
                 if ($tab === 'request') {
                     $student = $service->studentFor($m->enrollment_no);
                     $checks = $student ? $service->eligibilityChecks($student) : null;
-                    $fee = \App\Models\DocumentFee226::resolveMigrationFee(false);
+                    $fee = \App\Models\DocumentFee226::resolveMigrationFee(false, $m->mode ?? 'normal');
                     $row['eligible'] = $checks
                         ? collect($checks)->every(fn ($c) => $c['ok'])
                         : false;
@@ -16813,7 +16835,7 @@ class AdminController extends Controller
                 return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
             }
 
-            $fee = \App\Models\DocumentFee226::resolveMigrationFee(false);
+            $fee = \App\Models\DocumentFee226::resolveMigrationFee(false, $migration->mode ?? 'normal');
             if ($fee <= 0) {
                 return response()->json(['status' => 'fee_not_configured', 'message' => 'Migration fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
             }
@@ -16978,7 +17000,7 @@ class AdminController extends Controller
                 if ($tab === 'request') {
                     $student = $service->studentFor($m->enrollment_no);
                     $checks = $student ? $service->eligibilityChecks($student) : null;
-                    $fee = \App\Models\DocumentFee226::resolveConsolidatedFee(false);
+                    $fee = \App\Models\DocumentFee226::resolveConsolidatedFee(false, $m->mode ?? 'normal');
                     $row['eligible'] = $checks
                         ? collect($checks)->every(fn ($c) => $c['ok'])
                         : false;
@@ -17039,7 +17061,7 @@ class AdminController extends Controller
                 return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
             }
 
-            $fee = \App\Models\DocumentFee226::resolveConsolidatedFee(false);
+            $fee = \App\Models\DocumentFee226::resolveConsolidatedFee(false, $consolidated->mode ?? 'normal');
             if ($fee <= 0) {
                 return response()->json(['status' => 'fee_not_configured', 'message' => 'Consolidated Marksheet fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
             }
@@ -17431,7 +17453,7 @@ class AdminController extends Controller
                 if ($tab === 'request' || $tab === 'pending') {
                     $student = $service->studentFor($t->enrollment_no);
                     $checks = $student ? $service->eligibilityChecks($student) : null;
-                    $fee = \App\Models\DocumentFeeNew::resolveTranscriptFee(false);
+                    $fee = \App\Models\DocumentFeeNew::resolveTranscriptFee(false, $t->mode ?? 'normal');
                     $row['eligible'] = $checks
                         ? collect($checks)->every(fn ($c) => $c['ok'])
                         : false;
@@ -17495,7 +17517,7 @@ class AdminController extends Controller
                 return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
             }
 
-            $fee = \App\Models\DocumentFeeNew::resolveTranscriptFee(false);
+            $fee = \App\Models\DocumentFeeNew::resolveTranscriptFee(false, $transcript->mode ?? 'normal');
             if ($fee <= 0) {
                 return response()->json(['status' => 'fee_not_configured', 'message' => 'Transcript fee is not configured in the New Student Document Fee screen. Set it first.'], 422);
             }
@@ -17813,11 +17835,12 @@ class AdminController extends Controller
                 if ($tab === 'request') {
                     $student = $service->studentFor($m->enrollment_no);
                     $checks = $student ? $service->eligibilityChecks($student) : null;
-                    $fee = \App\Models\DocumentFeeNew::$feeResolver(false);
+                    $fee = \App\Models\DocumentFeeNew::$feeResolver(false, $m->mode ?? 'normal');
                     $row['eligible'] = $checks ? collect($checks)->every(fn ($c) => $c['ok']) : false;
                     $row['checks'] = $checks ? array_values($checks) : null;
                     $row['fee'] = $fee;
                     $row['fee_configured'] = $fee > 0;
+                    $row['mode'] = $m->mode ?? 'normal';
                 }
 
                 return $row;
@@ -17879,7 +17902,7 @@ class AdminController extends Controller
                 return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
             }
 
-            $fee = \App\Models\DocumentFeeNew::$feeResolver(false);
+            $fee = \App\Models\DocumentFeeNew::$feeResolver(false, $doc->mode ?? 'normal');
             if ($fee <= 0) {
                 return response()->json(['status' => 'fee_not_configured', 'message' => $label . ' fee is not configured in the New Student Document Fee screen. Set it first.'], 422);
             }
@@ -18301,6 +18324,19 @@ class AdminController extends Controller
             'consolidated_duplicate_fee' => 'required|numeric|min:0',
             'migration_new_fee'          => 'required|numeric|min:0',
             'migration_duplicate_fee'    => 'required|numeric|min:0',
+            // Express mode fees (0 = express not offered for that document)
+            'transcript_new_fee_express'         => 'required|numeric|min:0',
+            'transcript_duplicate_fee_express'   => 'required|numeric|min:0',
+            'marksheet_duplicate_fee_express'    => 'required|numeric|min:0',
+            'certificate_duplicate_fee_express'  => 'required|numeric|min:0',
+            'lor_new_fee_express'                => 'required|numeric|min:0',
+            'lor_duplicate_fee_express'          => 'required|numeric|min:0',
+            'moi_new_fee_express'                => 'required|numeric|min:0',
+            'moi_duplicate_fee_express'          => 'required|numeric|min:0',
+            'consolidated_new_fee_express'       => 'required|numeric|min:0',
+            'consolidated_duplicate_fee_express' => 'required|numeric|min:0',
+            'migration_new_fee_express'          => 'required|numeric|min:0',
+            'migration_duplicate_fee_express'    => 'required|numeric|min:0',
         ], [
             'transcript_new_fee.required' => 'Transcript new fee is required.',
             'lor_new_fee.required'        => 'LOR new fee is required.',

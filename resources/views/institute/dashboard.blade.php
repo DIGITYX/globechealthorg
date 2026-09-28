@@ -7501,6 +7501,27 @@
             color: #7a0202 !important;
         }
 
+        /* ── Document mode pickers (Normal/Express) + doc checkboxes ──
+           Bootstrap's default float layout inside the duplicate-option cards:
+           the input floats left with a small left offset, label text wraps
+           beside it with breathing room. */
+        #inst-old-d-docs-list .form-check .form-check-input,
+        #inst-226-d-docs-list .form-check .form-check-input,
+        #inst-new-d-docs-list .form-check .form-check-input,
+        #inst-old-d-docs-list .inst-d-mode-group .form-check-input,
+        #inst-226-d-docs-list .inst-d-mode-group .form-check-input,
+        #inst-new-d-docs-list .inst-d-mode-group .form-check-input,
+        .inst-mode-picker .form-check-input {
+            float: left;
+            margin-left: 0.5em;
+            margin-right: 0.5em;
+        }
+        #inst-old-d-docs-list .form-check,
+        #inst-226-d-docs-list .form-check,
+        #inst-new-d-docs-list .form-check {
+            padding-left: 0;
+        }
+
         /* Sidebar pills — theme colors, no Bootstrap blue */
         #v-pills-tab.nav-pills .nav-link {
             color: #7a0202;

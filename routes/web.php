@@ -1120,6 +1120,9 @@ Route::middleware("auth:center")->group(function () {
             Route::get("institute/226-consolidateds", "Institute226ConsolidatedLists")->name("institute-226-consolidateds");
             Route::get("institute/226-consolidated/view/{consolidatedId}", "Institute226ViewConsolidated")->name("institute-226-consolidated-view");
 
+            // Document fee mode config (Normal/Express fees for all sections)
+            Route::get("institute/document-mode-fees", "InstituteDocumentModeFees")->name("institute-document-mode-fees");
+
             // 22-26 Duplicate Documents
             Route::get("institute/226-duplicate/lookup", "Institute226DuplicateLookup")->name("institute-226-duplicate-lookup");
             Route::post("institute/226-duplicate/apply", "Institute226ApplyDuplicate")->name("institute-226-duplicate-apply");

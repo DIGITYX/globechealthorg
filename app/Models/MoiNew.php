@@ -20,6 +20,7 @@ class MoiNew extends Model
         'course',
         'department',
         'status',
+        'mode',
         'amount',
         'wallet_txn_id',
         'moi_no',

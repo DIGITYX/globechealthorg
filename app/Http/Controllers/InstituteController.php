@@ -4838,7 +4838,10 @@ class InstituteController extends Controller
      */
     public function InstituteRequestTranscript(Request $request)
     {
-        $request->validate(['enrollment_no' => 'required|string']);
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
         try {
             $institute = Auth::guard('center')->user();
             $enrollmentNo = trim((string) $request->enrollment_no);
@@ -4911,6 +4914,7 @@ class InstituteController extends Controller
                 $rejected->status = \App\Models\OldTranscript::STATUS_REQUEST;
                 $rejected->rejection_reason = null;
                 $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFee::sanitizeMode($request->mode ?? 'normal');
                 $rejected->save();
 
                 return response()->json([
@@ -4928,6 +4932,7 @@ class InstituteController extends Controller
                 'course' => $student->old_course ?? $student->course ?? '',
                 'department' => $student->old_course_department ?? null,
                 'status' => \App\Models\OldTranscript::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFee::sanitizeMode($request->mode ?? 'normal'),
                 'requested_at' => now(),
             ]);
 
@@ -5215,7 +5220,10 @@ class InstituteController extends Controller
      */
     public function Institute226RequestTranscript(Request $request)
     {
-        $request->validate(['enrollment_no' => 'required|string']);
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
 
         try {
             $institute = Auth::guard('center')->user();
@@ -5267,6 +5275,7 @@ class InstituteController extends Controller
                 $rejected->status = \App\Models\OldTranscript::STATUS_REQUEST;
                 $rejected->rejection_reason = null;
                 $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal');
                 $rejected->save();
 
                 return response()->json([
@@ -5285,6 +5294,7 @@ class InstituteController extends Controller
                 'course' => $student->old_course ?? '',
                 'department' => $student->old_course_department ?? null,
                 'status' => \App\Models\OldTranscript::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal'),
                 'requested_at' => now(),
             ]);
 
@@ -5603,18 +5613,68 @@ class InstituteController extends Controller
     /**
      * Institute submits the duplicate application for the checked document(s).
      */
+    /**
+     * Normal/Express fee config for every first-issuable document across all
+     * three sections — powers the mode picker on the institute request forms.
+     * Express fee 0 = express not offered for that document.
+     */
+    public function InstituteDocumentModeFees(Request $request)
+    {
+        $old = \App\Models\DocumentFee::globalRow();
+        $s226 = \App\Models\DocumentFee226::globalRow();
+        $new = \App\Models\DocumentFeeNew::globalRow();
+
+        return response()->json([
+            'status' => 200,
+            'data' => [
+                'old' => [
+                    'transcript_new'         => (float) $old->transcript_new_fee,
+                    'transcript_new_express' => (float) $old->transcript_new_fee_express,
+                ],
+                '226' => [
+                    'transcript_new'         => (float) $s226->transcript_new_fee,
+                    'transcript_new_express' => (float) $s226->transcript_new_fee_express,
+                    'lor_new'                => (float) $s226->lor_new_fee,
+                    'lor_new_express'        => (float) $s226->lor_new_fee_express,
+                    'moi_new'                => (float) $s226->moi_new_fee,
+                    'moi_new_express'        => (float) $s226->moi_new_fee_express,
+                    'migration_new'          => (float) $s226->migration_new_fee,
+                    'migration_new_express'  => (float) $s226->migration_new_fee_express,
+                    'consolidated_new'       => (float) $s226->consolidated_new_fee,
+                    'consolidated_new_express' => (float) $s226->consolidated_new_fee_express,
+                ],
+                'new' => [
+                    'transcript_new'         => (float) $new->transcript_new_fee,
+                    'transcript_new_express' => (float) $new->transcript_new_fee_express,
+                    'lor_new'                => (float) $new->lor_new_fee,
+                    'lor_new_express'        => (float) $new->lor_new_fee_express,
+                    'moi_new'                => (float) $new->moi_new_fee,
+                    'moi_new_express'        => (float) $new->moi_new_fee_express,
+                    'migration_new'          => (float) $new->migration_new_fee,
+                    'migration_new_express'  => (float) $new->migration_new_fee_express,
+                    'consolidated_new'       => (float) $new->consolidated_new_fee,
+                    'consolidated_new_express' => (float) $new->consolidated_new_fee_express,
+                ],
+            ],
+        ]);
+    }
+
     public function InstituteApplyDuplicate(Request $request)
     {
         $request->validate([
             'enrollment_no' => 'required|string',
             'doc_types' => 'required|array|min:1',
             'doc_types.*' => 'required|in:transcript,marksheet,certificate',
+            // Mode per document type: 'normal' (default) or 'express'
+            'modes' => 'nullable|array',
+            'modes.*' => 'nullable|in:normal,express',
         ]);
 
         try {
             $institute = Auth::guard('center')->user();
             $enrollmentNo = trim((string) $request->enrollment_no);
             $docTypes = array_values(array_unique($request->doc_types));
+            $modesIn = (array) ($request->modes ?? []);
 
             // Ownership + re-compute eligibility exactly like the lookup screen.
             $lookup = $this->duplicateLookupInternal($institute, $enrollmentNo);
@@ -5654,6 +5714,7 @@ class InstituteController extends Controller
 
             $docsToCreate = [];
             $total = 0.0;
+            $anyExpress = false;
             foreach ($docTypes as $type) {
                 $opt = $options[$type] ?? null;
                 if (!$opt || !$opt['enabled']) {
@@ -5662,12 +5723,25 @@ class InstituteController extends Controller
                         'message' => ucfirst($type) . ' is not eligible: ' . ($opt['reason'] ?? 'Not eligible.'),
                     ], 422);
                 }
+                // Mode chosen beside the document's checkbox (default normal).
+                $mode = \App\Models\DocumentFee::sanitizeMode($modesIn[$type] ?? 'normal');
+                $fee = (float) ($mode === 'express'
+                    ? ($opt['fee_express'] ?? 0)
+                    : ($opt['fee'] ?? 0));
+                if ($mode === 'express' && $fee <= 0) {
+                    return response()->json([
+                        'status' => 422,
+                        'message' => 'Express mode is not configured for ' . ucfirst($type) . '. Please choose Normal.',
+                    ], 422);
+                }
                 $copies = $type === \App\Models\OldDuplicateDocument::TYPE_MARKSHEET
                     ? count($marksheetIds)
                     : (int) $opt['copies'];
-                $fee = (float) $opt['fee'];
                 $total += $fee * max(1, $copies);
-                $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee];
+                if ($mode === 'express') {
+                    $anyExpress = true;
+                }
+                $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee, 'mode' => $mode];
             }
 
             $app = \App\Models\OldDuplicateApplication::create([
@@ -5678,6 +5752,7 @@ class InstituteController extends Controller
                 'course' => $course,
                 'department' => null,
                 'status' => \App\Models\OldDuplicateApplication::STATUS_REQUEST,
+                'mode' => $anyExpress ? 'express' : 'normal',
                 'total_amount' => $total,
                 'requested_at' => now(),
             ]);
@@ -5694,6 +5769,7 @@ class InstituteController extends Controller
                             'source_id' => $sem->id,
                             'doc_label' => $sem->syllabus_year,
                             'fee' => $meta['fee'],
+                            'mode' => $meta['mode'],
                         ]);
                     }
                 } elseif ($type === \App\Models\OldDuplicateDocument::TYPE_TRANSCRIPT) {
@@ -5707,6 +5783,7 @@ class InstituteController extends Controller
                         'source_id' => $original?->id,
                         'doc_label' => null,
                         'fee' => $meta['fee'],
+                        'mode' => $meta['mode'],
                     ]);
                 } else {
                     $app->documents()->create([
@@ -5714,6 +5791,7 @@ class InstituteController extends Controller
                         'source_id' => null,
                         'doc_label' => null,
                         'fee' => $meta['fee'],
+                        'mode' => $meta['mode'],
                     ]);
                 }
             }
@@ -5875,7 +5953,10 @@ class InstituteController extends Controller
      */
     public function Institute226RequestLor(Request $request)
     {
-        $request->validate(['enrollment_no' => 'required|string']);
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
 
         try {
             $institute = Auth::guard('center')->user();
@@ -5925,6 +6006,7 @@ class InstituteController extends Controller
                 $rejected->status = \App\Models\Lor226::STATUS_REQUEST;
                 $rejected->rejection_reason = null;
                 $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal');
                 $rejected->save();
 
                 return response()->json([
@@ -5942,6 +6024,7 @@ class InstituteController extends Controller
                 'course' => $student->old_course ?? '',
                 'department' => $student->old_course_department ?? null,
                 'status' => \App\Models\Lor226::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal'),
                 'requested_at' => now(),
             ]);
 
@@ -6034,7 +6117,10 @@ class InstituteController extends Controller
      */
     public function Institute226RequestMoi(Request $request)
     {
-        $request->validate(['enrollment_no' => 'required|string']);
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
 
         try {
             $institute = Auth::guard('center')->user();
@@ -6084,6 +6170,7 @@ class InstituteController extends Controller
                 $rejected->status = \App\Models\Moi226::STATUS_REQUEST;
                 $rejected->rejection_reason = null;
                 $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal');
                 $rejected->save();
 
                 return response()->json([
@@ -6101,6 +6188,7 @@ class InstituteController extends Controller
                 'course' => $student->old_course ?? '',
                 'department' => $student->old_course_department ?? null,
                 'status' => \App\Models\Moi226::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal'),
                 'requested_at' => now(),
             ]);
 
@@ -6193,7 +6281,10 @@ class InstituteController extends Controller
      */
     public function Institute226RequestMigration(Request $request)
     {
-        $request->validate(['enrollment_no' => 'required|string']);
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
 
         try {
             $institute = Auth::guard('center')->user();
@@ -6243,6 +6334,7 @@ class InstituteController extends Controller
                 $rejected->status = \App\Models\Migration226::STATUS_REQUEST;
                 $rejected->rejection_reason = null;
                 $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal');
                 $rejected->save();
 
                 return response()->json([
@@ -6260,6 +6352,7 @@ class InstituteController extends Controller
                 'course' => $student->old_course ?? '',
                 'department' => $student->old_course_department ?? null,
                 'status' => \App\Models\Migration226::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal'),
                 'requested_at' => now(),
             ]);
 
@@ -6353,7 +6446,10 @@ class InstituteController extends Controller
      */
     public function Institute226RequestConsolidated(Request $request)
     {
-        $request->validate(['enrollment_no' => 'required|string']);
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
 
         try {
             $institute = Auth::guard('center')->user();
@@ -6403,6 +6499,7 @@ class InstituteController extends Controller
                 $rejected->status = \App\Models\ConsolidatedMarksheet226::STATUS_REQUEST;
                 $rejected->rejection_reason = null;
                 $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal');
                 $rejected->save();
 
                 return response()->json([
@@ -6420,6 +6517,7 @@ class InstituteController extends Controller
                 'course' => $student->old_course ?? '',
                 'department' => $student->old_course_department ?? null,
                 'status' => \App\Models\ConsolidatedMarksheet226::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal'),
                 'requested_at' => now(),
             ]);
 
@@ -6556,12 +6654,16 @@ class InstituteController extends Controller
             'enrollment_no' => 'required|string',
             'doc_types' => 'required|array|min:1',
             'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated',
+            // Mode per document type: 'normal' (default) or 'express'
+            'modes' => 'nullable|array',
+            'modes.*' => 'nullable|in:normal,express',
         ]);
 
         try {
             $institute = Auth::guard('center')->user();
             $enrollmentNo = trim((string) $request->enrollment_no);
             $docTypes = array_values(array_unique($request->doc_types));
+            $modesIn = (array) ($request->modes ?? []);
 
             $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)
                 ->where('old_centre', $institute->institute_name)
@@ -6642,6 +6744,7 @@ class InstituteController extends Controller
 
             $docsToCreate = [];
             $total = 0.0;
+            $anyExpress = false;
             foreach ($docTypes as $type) {
                 $opt = $options[$type] ?? null;
                 if (!$opt || !$opt['enabled']) {
@@ -6650,12 +6753,25 @@ class InstituteController extends Controller
                         'message' => ucfirst($type) . ' is not eligible: ' . ($opt['reason'] ?? 'Not eligible.'),
                     ], 422);
                 }
+                // Mode chosen beside the document's checkbox (default normal).
+                $mode = \App\Models\DocumentFee226::sanitizeMode($modesIn[$type] ?? 'normal');
+                $fee = (float) ($mode === 'express'
+                    ? ($opt['fee_express'] ?? 0)
+                    : ($opt['fee'] ?? 0));
+                if ($mode === 'express' && $fee <= 0) {
+                    return response()->json([
+                        'status' => 422,
+                        'message' => 'Express mode is not configured for ' . ucfirst($type) . '. Please choose Normal.',
+                    ], 422);
+                }
                 $copies = $type === \App\Models\Duplicate226Document::TYPE_MARKSHEET
                     ? count($marksheetIds)
                     : (int) $opt['copies'];
-                $fee = (float) $opt['fee'];
                 $total += $fee * max(1, $copies);
-                $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee];
+                if ($mode === 'express') {
+                    $anyExpress = true;
+                }
+                $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee, 'mode' => $mode];
             }
 
             $app = \App\Models\Duplicate226Application::create([
@@ -6666,6 +6782,7 @@ class InstituteController extends Controller
                 'course' => (string) ($student->old_course ?? ''),
                 'department' => $student->old_course_department ?? null,
                 'status' => \App\Models\Duplicate226Application::STATUS_REQUEST,
+                'mode' => $anyExpress ? 'express' : 'normal',
                 'total_amount' => $total,
                 'requested_at' => now(),
             ]);
@@ -6682,6 +6799,7 @@ class InstituteController extends Controller
                             'source_id' => $sem->id,
                             'doc_label' => $sem->syllabus_year,
                             'fee' => $meta['fee'],
+                            'mode' => $meta['mode'],
                         ]);
                     }
                 } else {
@@ -6707,6 +6825,7 @@ class InstituteController extends Controller
                         'source_id' => $sourceId,
                         'doc_label' => null,
                         'fee' => $meta['fee'],
+                        'mode' => $meta['mode'],
                     ]);
                 }
             }
@@ -6854,7 +6973,10 @@ class InstituteController extends Controller
 
     public function InstituteNewRequestTranscript(Request $request)
     {
-        $request->validate(['enrollment_no' => 'required|string']);
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
 
         try {
             $institute = Auth::guard('center')->user();
@@ -6900,6 +7022,7 @@ class InstituteController extends Controller
                 $rejected->status = \App\Models\OldTranscript::STATUS_REQUEST;
                 $rejected->rejection_reason = null;
                 $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFeeNew::sanitizeMode($request->mode ?? 'normal');
                 $rejected->save();
 
                 return response()->json([
@@ -6918,6 +7041,7 @@ class InstituteController extends Controller
                 'course' => $student->applicant_course ?? '',
                 'department' => $student->applicant_course_department ?? null,
                 'status' => \App\Models\OldTranscript::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFeeNew::sanitizeMode($request->mode ?? 'normal'),
                 'requested_at' => now(),
             ]);
 
@@ -7170,7 +7294,10 @@ class InstituteController extends Controller
      */
     private function newDocRequest(Request $request, string $type)
     {
-        $request->validate(['enrollment_no' => 'required|string']);
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
 
         try {
             $institute = Auth::guard('center')->user();
@@ -7227,6 +7354,7 @@ class InstituteController extends Controller
                 $rejected->status = $model::STATUS_REQUEST;
                 $rejected->rejection_reason = null;
                 $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFeeNew::sanitizeMode($request->mode ?? 'normal');
                 $rejected->save();
 
                 return response()->json([
@@ -7244,6 +7372,7 @@ class InstituteController extends Controller
                 'course' => $student->applicant_course ?? '',
                 'department' => $student->applicant_course_department ?? null,
                 'status' => $model::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFeeNew::sanitizeMode($request->mode ?? 'normal'),
                 'requested_at' => now(),
             ]);
 
@@ -7392,11 +7521,13 @@ class InstituteController extends Controller
                 ? null
                 : 'No transcript has been generated for this student yet — apply under Transcript first.',
             'fee' => $transcriptFee,
+            'fee_express' => \App\Models\DocumentFeeNew::resolveTranscriptFee(true, 'express'),
             'count' => $transcriptCount,
         ];
 
         // Marksheet: every approved semester is a separately selectable copy.
         $marksheetFee = \App\Models\DocumentFeeNew::resolveMarksheetDuplicateFee();
+        $marksheetFeeExpress = \App\Models\DocumentFeeNew::resolveMarksheetDuplicateFee('express');
         $sems = [];
         if ($svc->allMarksheetsApproved($student)) {
             $sems = \App\Models\MarksheetSemester::where('enrollment_no', $enrollmentNo)
@@ -7421,6 +7552,7 @@ class InstituteController extends Controller
                 ? null
                 : 'Duplicate marksheet is issued only for approved course marksheets.',
             'fee' => $marksheetFee,
+            'fee_express' => $marksheetFeeExpress,
             'semesters' => $sems,
             'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, 'marksheet'),
         ];
@@ -7434,6 +7566,7 @@ class InstituteController extends Controller
                 ? null
                 : 'Duplicate certificate is issued only for generated certificates.',
             'fee' => \App\Models\DocumentFeeNew::resolveCertificateDuplicateFee(),
+            'fee_express' => \App\Models\DocumentFeeNew::resolveCertificateDuplicateFee('express'),
             'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, 'certificate'),
         ];
 
@@ -7456,6 +7589,7 @@ class InstituteController extends Controller
                 'enabled' => (bool) $approved,
                 'reason' => $approved ? null : 'No approved ' . strtoupper($type) . ' document found for this student.',
                 'fee' => \App\Models\DocumentFeeNew::$feeResolver(true),
+                'fee_express' => \App\Models\DocumentFeeNew::$feeResolver(true, 'express'),
                 'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, $type),
             ];
         }
@@ -7505,12 +7639,16 @@ class InstituteController extends Controller
             'enrollment_no' => 'required|string',
             'doc_types' => 'required|array|min:1',
             'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated',
+            // Mode per document type: 'normal' (default) or 'express'
+            'modes' => 'nullable|array',
+            'modes.*' => 'nullable|in:normal,express',
         ]);
 
         try {
             $institute = Auth::guard('center')->user();
             $enrollmentNo = trim((string) $request->enrollment_no);
             $docTypes = array_values(array_unique($request->doc_types));
+            $modesIn = (array) ($request->modes ?? []);
 
             $student = $this->newStudentFor($enrollmentNo);
             if (!$student) {
@@ -7588,6 +7726,7 @@ class InstituteController extends Controller
 
             $docsToCreate = [];
             $total = 0.0;
+            $anyExpress = false;
             foreach ($docTypes as $type) {
                 $opt = $options[$type] ?? null;
                 if (!$opt || !$opt['enabled']) {
@@ -7596,12 +7735,25 @@ class InstituteController extends Controller
                         'message' => ucfirst($type) . ' is not eligible: ' . ($opt['reason'] ?? 'Not eligible.'),
                     ], 422);
                 }
+                // Mode chosen beside the document's checkbox (default normal).
+                $mode = \App\Models\DocumentFeeNew::sanitizeMode($modesIn[$type] ?? 'normal');
+                $fee = (float) ($mode === 'express'
+                    ? ($opt['fee_express'] ?? 0)
+                    : ($opt['fee'] ?? 0));
+                if ($mode === 'express' && $fee <= 0) {
+                    return response()->json([
+                        'status' => 422,
+                        'message' => 'Express mode is not configured for ' . ucfirst($type) . '. Please choose Normal.',
+                    ], 422);
+                }
                 $copies = $type === \App\Models\DuplicateNewDocument::TYPE_MARKSHEET
                     ? count($marksheetIds)
                     : 1;
-                $fee = (float) $opt['fee'];
                 $total += $fee * max(1, $copies);
-                $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee];
+                if ($mode === 'express') {
+                    $anyExpress = true;
+                }
+                $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee, 'mode' => $mode];
             }
 
             $app = \App\Models\DuplicateNewApplication::create([
@@ -7612,6 +7764,7 @@ class InstituteController extends Controller
                 'course' => $student->applicant_course ?? '',
                 'department' => $student->applicant_course_department ?? null,
                 'status' => \App\Models\DuplicateNewApplication::STATUS_REQUEST,
+                'mode' => $anyExpress ? 'express' : 'normal',
                 'total_amount' => $total,
                 'requested_at' => now(),
             ]);
@@ -7629,6 +7782,7 @@ class InstituteController extends Controller
                             'source_id' => $sem->id,
                             'doc_label' => $sem->semester_label ?: $sem->syllabus_year,
                             'fee' => $meta['fee'],
+                            'mode' => $meta['mode'],
                         ]);
                     }
                 } else {
@@ -7654,6 +7808,7 @@ class InstituteController extends Controller
                         'source_id' => $sourceId,
                         'doc_label' => null,
                         'fee' => $meta['fee'],
+                        'mode' => $meta['mode'],
                     ]);
                 }
             }

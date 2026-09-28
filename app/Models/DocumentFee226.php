@@ -17,35 +17,77 @@ class DocumentFee226 extends Model
 
     protected $fillable = [
         'transcript_new_fee',
+        'transcript_new_fee_express',
         'transcript_duplicate_fee',
+        'transcript_duplicate_fee_express',
         'marksheet_duplicate_fee',
+        'marksheet_duplicate_fee_express',
         'certificate_duplicate_fee',
+        'certificate_duplicate_fee_express',
         'lor_new_fee',
+        'lor_new_fee_express',
         'lor_duplicate_fee',
+        'lor_duplicate_fee_express',
         'moi_new_fee',
+        'moi_new_fee_express',
         'moi_duplicate_fee',
+        'moi_duplicate_fee_express',
         'consolidated_new_fee',
+        'consolidated_new_fee_express',
         'consolidated_duplicate_fee',
+        'consolidated_duplicate_fee_express',
         'migration_new_fee',
+        'migration_new_fee_express',
         'migration_duplicate_fee',
+        'migration_duplicate_fee_express',
     ];
 
     protected function casts(): array
     {
         return [
             'transcript_new_fee'         => 'decimal:2',
+            'transcript_new_fee_express' => 'decimal:2',
             'transcript_duplicate_fee'   => 'decimal:2',
+            'transcript_duplicate_fee_express' => 'decimal:2',
             'marksheet_duplicate_fee'    => 'decimal:2',
+            'marksheet_duplicate_fee_express'  => 'decimal:2',
             'certificate_duplicate_fee'  => 'decimal:2',
+            'certificate_duplicate_fee_express' => 'decimal:2',
             'lor_new_fee'                => 'decimal:2',
+            'lor_new_fee_express'        => 'decimal:2',
             'lor_duplicate_fee'          => 'decimal:2',
+            'lor_duplicate_fee_express'  => 'decimal:2',
             'moi_new_fee'                => 'decimal:2',
+            'moi_new_fee_express'        => 'decimal:2',
             'moi_duplicate_fee'          => 'decimal:2',
+            'moi_duplicate_fee_express'  => 'decimal:2',
             'consolidated_new_fee'       => 'decimal:2',
+            'consolidated_new_fee_express' => 'decimal:2',
             'consolidated_duplicate_fee' => 'decimal:2',
+            'consolidated_duplicate_fee_express' => 'decimal:2',
             'migration_new_fee'          => 'decimal:2',
+            'migration_new_fee_express'  => 'decimal:2',
             'migration_duplicate_fee'    => 'decimal:2',
+            'migration_duplicate_fee_express' => 'decimal:2',
         ];
+    }
+
+    /** Processing modes: NORMAL is the default; EXPRESS costs the *_express_fee. */
+    public const MODES = ['normal', 'express'];
+
+    /** Sanitize a requested mode — anything else falls back to normal. */
+    public static function sanitizeMode(?string $mode): string
+    {
+        return in_array(strtolower((string) $mode), self::MODES, true) ? strtolower($mode) : 'normal';
+    }
+
+    /** True when the express fee is configured (> 0) for the given fee column. */
+    public static function expressConfigured(string $feeColumn): bool
+    {
+        $row = self::globalRow();
+        $col = $feeColumn . '_express';
+
+        return isset($row->$col) && (float) $row->$col > 0;
     }
 
     /** The single global 22-26 fee row (auto-created on first use). */
@@ -55,52 +97,67 @@ class DocumentFee226 extends Model
     }
 
     /**
-     * Transcript fee for a 22-26 student — new (first issue) or duplicate.
+     * Transcript fee for a 22-26 student — new (first issue) or duplicate, in
+     * the requested processing mode (normal | express).
      */
-    public static function resolveTranscriptFee(bool $duplicate = false): float
+    public static function resolveTranscriptFee(bool $duplicate = false, string $mode = 'normal'): float
     {
         $row = self::globalRow();
 
-        return (float) ($duplicate ? $row->transcript_duplicate_fee : $row->transcript_new_fee);
+        return (float) ($duplicate
+            ? ($mode === 'express' ? $row->transcript_duplicate_fee_express : $row->transcript_duplicate_fee)
+            : ($mode === 'express' ? $row->transcript_new_fee_express : $row->transcript_new_fee));
     }
 
     /**
-     * LOR (Letter of Recommendation) fee — new (first issue) or duplicate.
+     * LOR (Letter of Recommendation) fee — new (first issue) or duplicate, in
+     * the requested processing mode.
      */
-    public static function resolveLorFee(bool $duplicate = false): float
+    public static function resolveLorFee(bool $duplicate = false, string $mode = 'normal'): float
     {
         $row = self::globalRow();
 
-        return (float) ($duplicate ? $row->lor_duplicate_fee : $row->lor_new_fee);
+        return (float) ($duplicate
+            ? ($mode === 'express' ? $row->lor_duplicate_fee_express : $row->lor_duplicate_fee)
+            : ($mode === 'express' ? $row->lor_new_fee_express : $row->lor_new_fee));
     }
 
     /**
-     * MOI (Medium of Instruction) fee — new (first issue) or duplicate.
+     * MOI (Medium of Instruction) fee — new (first issue) or duplicate, in the
+     * requested processing mode.
      */
-    public static function resolveMoiFee(bool $duplicate = false): float
+    public static function resolveMoiFee(bool $duplicate = false, string $mode = 'normal'): float
     {
         $row = self::globalRow();
 
-        return (float) ($duplicate ? $row->moi_duplicate_fee : $row->moi_new_fee);
+        return (float) ($duplicate
+            ? ($mode === 'express' ? $row->moi_duplicate_fee_express : $row->moi_duplicate_fee)
+            : ($mode === 'express' ? $row->moi_new_fee_express : $row->moi_new_fee));
     }
 
     /**
-     * Consolidated Marksheet fee — new (first issue) or duplicate.
+     * Consolidated Marksheet fee — new (first issue) or duplicate, in the
+     * requested processing mode.
      */
-    public static function resolveConsolidatedFee(bool $duplicate = false): float
+    public static function resolveConsolidatedFee(bool $duplicate = false, string $mode = 'normal'): float
     {
         $row = self::globalRow();
 
-        return (float) ($duplicate ? $row->consolidated_duplicate_fee : $row->consolidated_new_fee);
+        return (float) ($duplicate
+            ? ($mode === 'express' ? $row->consolidated_duplicate_fee_express : $row->consolidated_duplicate_fee)
+            : ($mode === 'express' ? $row->consolidated_new_fee_express : $row->consolidated_new_fee));
     }
 
     /**
-     * Migration Card fee — new (first issue) or duplicate.
+     * Migration Card fee — new (first issue) or duplicate, in the requested
+     * processing mode.
      */
-    public static function resolveMigrationFee(bool $duplicate = false): float
+    public static function resolveMigrationFee(bool $duplicate = false, string $mode = 'normal'): float
     {
         $row = self::globalRow();
 
-        return (float) ($duplicate ? $row->migration_duplicate_fee : $row->migration_new_fee);
+        return (float) ($duplicate
+            ? ($mode === 'express' ? $row->migration_duplicate_fee_express : $row->migration_duplicate_fee)
+            : ($mode === 'express' ? $row->migration_new_fee_express : $row->migration_new_fee));
     }
 }

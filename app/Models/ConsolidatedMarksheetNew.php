@@ -22,6 +22,7 @@ class ConsolidatedMarksheetNew extends Model
         'course',
         'department',
         'status',
+        'mode',
         'amount',
         'wallet_txn_id',
         'consolidated_no',

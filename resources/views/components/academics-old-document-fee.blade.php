@@ -7,16 +7,20 @@
             <div class="card-body">
                 <div class="alert fze main-font py-2" style="background-color:#fff3cd; border-left:4px solid #856404;">
                     <i class="bi bi-info-circle me-2" style="color:#856404;"></i>
-                    These fees apply to <strong>all courses</strong> — transcript new fee (first issue), transcript duplicate fee, marksheet duplicate fee &amp; certificate duplicate fee.
+                    These fees apply to <strong>all courses</strong> — every fee has a <strong>Normal</strong> and an <strong>Express</strong> amount. The institute picks the mode per document while applying; Express fee 0 means express is not offered for that document.
                 </div>
                 <div class="table-responsive">
                     <table class="table table-bordered table-striped table-hover mb-0">
                         <thead style="background-color:#ffcbc8;">
                             <tr>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript New Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript Duplicate Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Marksheet Duplicate Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Certificate Duplicate Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript Normal Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript Express Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript Dup. Normal Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript Dup. Express Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Marksheet Dup. Normal Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Marksheet Dup. Express Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Certificate Dup. Normal Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Certificate Dup. Express Fee (₹)</th>
                                 <th class="fze text-capitalize text-center" style="color:#7a0202;width:120px;">Action</th>
                             </tr>
                         </thead>

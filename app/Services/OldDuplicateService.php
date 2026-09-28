@@ -46,8 +46,11 @@ class OldDuplicateService
         $enrollment = (string) ($student->enrollment_no ?? '');
 
         $transcriptFee = DocumentFee::duplicateFeeFor($course, 'transcript');
+        $transcriptFeeExpress = DocumentFee::duplicateFeeFor($course, 'transcript', 'express');
         $marksheetFee = DocumentFee::duplicateFeeFor($course, 'marksheet');
+        $marksheetFeeExpress = DocumentFee::duplicateFeeFor($course, 'marksheet', 'express');
         $certificateFee = DocumentFee::duplicateFeeFor($course, 'certificate');
+        $certificateFeeExpress = DocumentFee::duplicateFeeFor($course, 'certificate', 'express');
 
         // Transcript: original must have been generated already.
         $transcriptOk = OldTranscript::hasApprovedTranscript($enrollment);
@@ -55,6 +58,7 @@ class OldDuplicateService
             'type' => 'transcript',
             'enabled' => $transcriptOk && $transcriptFee > 0,
             'fee' => $transcriptFee,
+            'fee_express' => $transcriptFeeExpress,
             'copies' => 1,
             'label' => 'Transcript',
             'reason' => '',
@@ -73,6 +77,7 @@ class OldDuplicateService
             'type' => 'marksheet',
             'enabled' => false,
             'fee' => $marksheetFee,
+            'fee_express' => $marksheetFeeExpress,
             'copies' => 0,
             'label' => 'Marksheet',
             'reason' => '',
@@ -107,6 +112,7 @@ class OldDuplicateService
             'type' => 'certificate',
             'enabled' => false,
             'fee' => $certificateFee,
+            'fee_express' => $certificateFeeExpress,
             'copies' => 1,
             'label' => 'Certificate',
             'reason' => '',

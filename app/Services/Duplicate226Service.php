@@ -47,6 +47,7 @@ class Duplicate226Service
             'type' => 'transcript',
             'enabled' => $transcriptOk && $transcriptFee > 0,
             'fee' => $transcriptFee,
+            'fee_express' => (float) $fees->transcript_duplicate_fee_express,
             'copies' => 1,
             'label' => 'Transcript',
             'reason' => '',
@@ -65,6 +66,7 @@ class Duplicate226Service
             'type' => 'marksheet',
             'enabled' => false,
             'fee' => $marksheetFee,
+            'fee_express' => (float) $fees->marksheet_duplicate_fee_express,
             'copies' => 0,
             'label' => 'Marksheet',
             'reason' => '',
@@ -98,6 +100,9 @@ class Duplicate226Service
             'type' => 'certificate',
             'enabled' => false,
             'fee' => $certificateFee,
+            'fee_express' => $certCol !== null
+                ? (float) $fees->certificate_duplicate_fee_express
+                : (float) $fees->marksheet_duplicate_fee_express,
             'copies' => 1,
             'label' => 'Certificate',
             'reason' => '',
@@ -115,24 +120,28 @@ class Duplicate226Service
         $singleDocChecks = [
             'lor' => [
                 'fee' => (float) $fees->lor_duplicate_fee,
+                'fee_express' => (float) $fees->lor_duplicate_fee_express,
                 'exists' => fn () => Lor226::where('enrollment_no', $enrollment)
                     ->where('status', Lor226::STATUS_APPROVED)->exists(),
                 'label' => 'LOR',
             ],
             'moi' => [
                 'fee' => (float) $fees->moi_duplicate_fee,
+                'fee_express' => (float) $fees->moi_duplicate_fee_express,
                 'exists' => fn () => Moi226::where('enrollment_no', $enrollment)
                     ->where('status', Moi226::STATUS_APPROVED)->exists(),
                 'label' => 'MOI',
             ],
             'migration' => [
                 'fee' => (float) $fees->migration_duplicate_fee,
+                'fee_express' => (float) $fees->migration_duplicate_fee_express,
                 'exists' => fn () => Migration226::where('enrollment_no', $enrollment)
                     ->where('status', Migration226::STATUS_APPROVED)->exists(),
                 'label' => 'Migration Card',
             ],
             'consolidated' => [
                 'fee' => (float) $fees->consolidated_duplicate_fee,
+                'fee_express' => (float) $fees->consolidated_duplicate_fee_express,
                 'exists' => fn () => ConsolidatedMarksheet226::where('enrollment_no', $enrollment)
                     ->where('status', ConsolidatedMarksheet226::STATUS_APPROVED)->exists(),
                 'label' => 'Consolidated Marksheet',
@@ -144,6 +153,7 @@ class Duplicate226Service
                 'type' => $type,
                 'enabled' => false,
                 'fee' => $cfg['fee'],
+                'fee_express' => $cfg['fee_express'] ?? 0.0,
                 'copies' => 1,
                 'label' => $cfg['label'],
                 'reason' => '',

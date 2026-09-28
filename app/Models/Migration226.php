@@ -20,6 +20,7 @@ class Migration226 extends Model
         'course',
         'department',
         'status',
+        'mode',
         'amount',
         'wallet_txn_id',
         'migration_no',

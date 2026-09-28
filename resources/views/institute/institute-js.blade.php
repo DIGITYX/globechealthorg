@@ -4988,6 +4988,64 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $('button[data-bs-target="#inst-old-t-pending-pane"]').on('shown.bs.tab', function () { instOldTRenderTab('pending'); });
         $('button[data-bs-target="#inst-old-t-approved-pane"]').on('shown.bs.tab', function () { instOldTRenderTab('approved'); });
 
+        // ═══════════════════════════════════════════════════════════════
+        // DOCUMENT MODE PICKERS (Normal / Express) for all first-issue
+        // request forms. Express fee 0 = express not offered for that doc.
+        // ═══════════════════════════════════════════════════════════════
+        var instModeFees = null;
+        $.get('{{ route("institute-document-mode-fees") }}', { _t: Date.now() }, function (res) {
+            if (res.status === 200) {
+                instModeFees = res.data;
+            }
+        });
+
+        function instModePickerHtml(section, docKey, radioName) {
+            var fees = (instModeFees || {})[section] || {};
+            var normal = Number(fees[docKey + '_new'] || 0);
+            var express = Number(fees[docKey + '_new_express'] || 0);
+            var offered = express > 0;
+            var html = '<div class="inst-mode-picker ms-1 mt-2 mb-1 d-flex align-items-center gap-3 flex-wrap">' +
+                '<span class="fze text-muted main-font">Processing mode:</span>' +
+                '<label class="fze main-font mb-0"><input class="form-check-input position-static me-2" type="radio" name="' + radioName + '" value="normal" checked> Normal' + (normal > 0 ? ' — Rs ' + normal.toFixed(2) : '') + '</label>' +
+                '<label class="fze main-font mb-0' + (offered ? '' : ' text-muted') + '">';
+            if (offered) {
+                html += '<input class="form-check-input position-static me-2" type="radio" name="' + radioName + '" value="express"> Express — Rs ' + express.toFixed(2);
+            } else {
+                html += '<input class="form-check-input position-static me-2" type="radio" disabled> Express — not offered';
+            }
+            html += '</label></div>';
+            return html;
+        }
+
+        // Inject a mode picker after each first-request enrollment input.
+        // radioName must match the one read in the request handler.
+        (function () {
+            var pickers = [
+                // [input id, section, doc key, radio name]
+                ['#inst-old-t-enrollment',  'old', 'transcript_new', 'mode-old-transcript-new'],
+                ['#inst-226-t-enrollment',  '226', 'transcript_new', 'mode-226-transcript-new'],
+                ['#inst-226-l-enrollment',  '226', 'lor_new',        'mode-226-lor-new'],
+                ['#inst-226-m-enrollment',  '226', 'moi_new',        'mode-226-moi-new'],
+                ['#inst-226-mig-enrollment','226', 'migration_new',  'mode-226-migration-new'],
+                ['#inst-226-c-enrollment',  '226', 'consolidated_new','mode-226-consolidated-new'],
+                ['#inst-new-t-enrollment',  'new', 'transcript_new', 'mode-new-transcript-new'],
+                ['#inst-new-l-enrollment',  'new', 'lor_new',        'mode-new-lor-new'],
+                ['#inst-new-m-enrollment',  'new', 'moi_new',        'mode-new-moi-new'],
+                ['#inst-new-mg-enrollment', 'new', 'migration_new',  'mode-new-migration-new'],
+                ['#inst-new-c-enrollment',  'new', 'consolidated_new','mode-new-consolidated-new'],
+            ];
+            function inject() {
+                if (!instModeFees) { setTimeout(inject, 400); return; }
+                pickers.forEach(function (p) {
+                    var $input = $(p[0]);
+                    if (!$input.length || $input.closest('.row, .d-flex').find('.inst-mode-picker').length) return;
+                    var $row = $input.closest('.col-md-8, .col, div').first();
+                    $row.after(instModePickerHtml(p[1], p[2], p[3]));
+                });
+            }
+            $(inject);
+        })();
+
         // Ask permission — creates the transcript request
         $('#inst-old-t-request-btn').on('click', function () {
             var btn = $(this);
@@ -4996,8 +5054,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 instOldTMsg('.result-inst-old-t-request', 'danger', 'Please enter an enrollment number.');
                 return;
             }
+            var mode = $('input[name="mode-old-transcript-new"]:checked').val() || 'normal';
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-old-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+            $.post('{{ route("institute-old-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment, mode: mode }, function (res) {
                 btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Ask Permission');
                 $('#inst-old-t-enrollment').val('');
                 instOldTMsg('.result-inst-old-t-request', 'success', res.message || 'Request sent.');
@@ -5013,8 +5072,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(document).on('click', '.inst-old-t-retry', function () {
             var enrollment = $(this).data('enrollment');
             var btn = $(this);
+            var mode = $(this).data('mode') || 'normal';
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-old-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+            $.post('{{ route("institute-old-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment, mode: mode }, function (res) {
                 btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
                 instOldTMsg('.result-inst-old-t-request', 'success', res.message || 'Request sent.');
                 instOldTRenderTab('request');
@@ -5251,41 +5311,63 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 var list = '';
                 (d.options || []).forEach(function (opt) {
                     var genTxt = opt.generated > 0 ? '<small class="text-muted fze d-block mt-1">Duplicate generated ' + opt.generated + ' time' + (opt.generated > 1 ? 's' : '') + ' so far.</small>' : '';
+                    // Normal + Express fee pair shown beside EVERY document — the
+                    // institute must pick one mode per selected document.
+                    var feeNormal = Number(opt.fee || 0);
+                    var feeExpress = Number(opt.fee_express || 0);
+                    var expressOffered = feeExpress > 0;
+                    var modeHtml = '';
+                    if (opt.enabled) {
+                        modeHtml =
+                            '<div class="inst-d-mode-group d-flex flex-wrap align-items-center gap-3 mt-2 ps-1" data-type="' + opt.type + '">' +
+                            '<label class="fze mb-0"><input class="form-check-input position-static me-2 inst-d-mode" type="radio" name="mode-old-' + opt.type + '" value="normal" data-type="' + opt.type + '" checked> Normal — Rs ' + feeNormal.toFixed(2) + '</label>' +
+                            '<label class="fze mb-0' + (expressOffered ? '' : ' text-muted') + '">';
+                        if (expressOffered) {
+                            modeHtml += '<input class="form-check-input position-static me-2 inst-d-mode" type="radio" name="mode-old-' + opt.type + '" value="express" data-type="' + opt.type + '"> Express — Rs ' + feeExpress.toFixed(2);
+                        } else {
+                            modeHtml += '<input class="form-check-input position-static me-2" type="radio" disabled> Express — not offered';
+                        }
+                        modeHtml += '</label></div>';
+                    }
                     if (opt.type === 'marksheet' && opt.enabled && (opt.semesters || []).length) {
-                        // One selectable row PER semester marksheet — no parent checkbox
+                        // One selectable row PER semester marksheet — no parent checkbox.
+                        // Mode applies to ALL selected semester copies.
                         list += '<div class="border rounded p-2 mb-2 bg-light">' +
                             '<div class="d-flex align-items-start justify-content-between">' +
-                            '<label class="form-check-label fze main-font"><b>Marksheet</b>' + genTxt + '</label>' +
-                            '<small class="fze">Rs ' + Number(opt.fee || 0).toFixed(2) + ' per marksheet — ' +
+                            '<label class="form-check-label fze main-font mb-0"><b>Marksheet</b></label>' +
+                            '<small class="fze">Rs ' + feeNormal.toFixed(2) + ' / Rs ' + feeExpress.toFixed(2) + ' (N/E) per marksheet — ' +
                             '<a href="javascript:void(0)" class="inst-old-d-sem-all">Select all</a> / ' +
                             '<a href="javascript:void(0)" class="inst-old-d-sem-none">Clear</a>' +
                             '</small>' +
                             '</div>';
+                        if (genTxt) { list += genTxt; }
                         opt.semesters.forEach(function (s) {
                             list += '<div class="form-check border-top pt-2 mt-2">' +
                                 '<label class="form-check-label fze d-flex justify-content-between align-items-center">' +
-                                '<span><input class="form-check-input me-2 inst-old-d-chk" type="checkbox" data-type="marksheet" data-fee="' + Number(opt.fee || 0) + '" data-copies="1" data-sem-id="' + s.id + '">' +
+                                '<span><input class="form-check-input position-static me-2 inst-old-d-chk" type="checkbox" data-type="marksheet" data-fee="' + feeNormal + '" data-fee-express="' + feeExpress + '" data-copies="1" data-sem-id="' + s.id + '">' +
                                 (s.label || ('Semester #' + s.id)) + '</span>' +
-                                '<small class="fze text-muted">Rs ' + Number(opt.fee || 0).toFixed(2) + '</small>' +
+                                '<small class="fze text-muted">N Rs ' + feeNormal.toFixed(2) + ' / E Rs ' + feeExpress.toFixed(2) + '</small>' +
                                 '</label></div>';
                         });
+                        list += modeHtml;
                         list += '</div>';
                         return;
                     }
                     var check = opt.enabled
-                        ? '<input class="form-check-input me-2 inst-old-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + Number(opt.fee || 0) + '" data-copies="' + (opt.copies || 1) + '" data-label="' + opt.label + '">'
+                        ? '<input class="form-check-input position-static me-2 inst-old-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + feeNormal + '" data-fee-express="' + feeExpress + '" data-copies="' + (opt.copies || 1) + '" data-label="' + opt.label + '">'
                         : '<input class="form-check-input me-2" type="checkbox" disabled>';
                     var helper = opt.enabled
-                        ? 'Rs ' + Number(opt.fee || 0).toFixed(2)
+                        ? 'Normal Rs ' + feeNormal.toFixed(2) + (expressOffered ? ' / Express Rs ' + feeExpress.toFixed(2) : '')
                         : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
                     list += '<div class="form-check border rounded p-2 mb-2 bg-light">' +
                         '<div class="d-flex align-items-start justify-content-between">' +
                         '<label class="form-check-label fze main-font">' + check + '<b>' + opt.label + '</b>' + genTxt + '</label>' +
                         '<small class="fze">' + helper + '</small>' +
-                        '</div></div>';
+                        '</div>' + modeHtml +
+                        '</div>';
                 });
                 $('#inst-old-d-docs-list').html(list);
-                $(document).off('change.dupdoc').on('change.dupdoc', '.inst-old-d-chk', instOldDTotal);
+                $(document).off('change.dupdoc').on('change.dupdoc', '.inst-old-d-chk, .inst-d-mode', instOldDTotal);
                 $('.inst-old-d-sem-all').off('click').on('click', function () { $('.inst-old-d-chk[data-type="marksheet"]').prop('checked', true); instOldDTotal(); });
                 $('.inst-old-d-sem-none').off('click').on('click', function () { $('.inst-old-d-chk[data-type="marksheet"]').prop('checked', false); instOldDTotal(); });
                 $('.result-inst-old-d-lookup').html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-2"></i>Student: <b>' + (d.student_name || '') + '</b> (' + d.enrollment_no + ') — Course: <b>' + (d.course || '') + '</b></div>');
@@ -5301,7 +5383,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         function instOldDTotal() {
             var total = 0;
             $('.inst-old-d-chk:checked').each(function () {
-                total += Number($(this).data('fee')) * Number($(this).data('copies'));
+                var express = $('.inst-d-mode[data-type="' + $(this).data('type') + '"][value="express"]').is(':checked');
+                var fee = express ? Number($(this).data('fee-express') || 0) : Number($(this).data('fee') || 0);
+                total += fee * Number($(this).data('copies'));
             });
             $('#inst-old-d-total').text('Rs ' + total.toFixed(2));
         }
@@ -5309,16 +5393,21 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $('#inst-old-d-apply-btn').on('click', function () {
             var docTypes = [];
             var semIds = [];
+            var modes = {};
             $('.inst-old-d-chk:checked').each(function () {
-                docTypes.push($(this).data('type'));
-                if ($(this).data('type') === 'marksheet') { semIds.push(String($(this).data('sem-id'))); }
+                var type = $(this).data('type');
+                docTypes.push(type);
+                if (type === 'marksheet') { semIds.push(String($(this).data('sem-id'))); }
+                // Mode chosen per document (Normal default) — one value per type.
+                var m = $('.inst-d-mode[data-type="' + type + '"]:checked').val() || 'normal';
+                modes[type] = m;
             });
             docTypes = docTypes.filter(function (v, i, a) { return a.indexOf(v) === i; });
             if (!docTypes.length) {
                 instOldDMsg('.result-inst-old-d-apply', 'danger', 'Select at least one document to request a duplicate of.');
                 return;
             }
-            var payload = { _token: '{{ csrf_token() }}', enrollment_no: instOldDEnrollment, doc_types: docTypes };
+            var payload = { _token: '{{ csrf_token() }}', enrollment_no: instOldDEnrollment, doc_types: docTypes, modes: modes };
             if (semIds.length) {
                 payload.marksheet_ids = semIds;
             }
@@ -5533,9 +5622,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 inst226TMsg('.result-inst-226-t-request', 'danger', 'Please enter an enrollment number.');
                 return;
             }
+            var mode = $('input[name="mode-226-transcript-new"]:checked').val() || 'normal';
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-226-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-226-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: mode }, function (res) {
                 inst226TMsg('.result-inst-226-t-request', 'success', res.message || 'Request sent.');
                 $('#inst-226-t-enrollment').val('');
                 inst226TRenderTab('request');
@@ -5818,9 +5908,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 inst226LMsg('.result-inst-226-l-request', 'danger', 'Please enter an enrollment number.');
                 return;
             }
+            var mode = $('input[name="mode-226-lor-new"]:checked').val() || 'normal';
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-226-lor-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-226-lor-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: mode }, function (res) {
                 inst226LMsg('.result-inst-226-l-request', 'success', res.message || 'Request sent.');
                 $('#inst-226-l-enrollment').val('');
                 inst226LRenderTab('request');
@@ -5930,7 +6021,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-226-moi-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-226-moi-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: $('input[name="mode-226-moi-new"]:checked').val() || 'normal' }, function (res) {
                 inst226MMsg('.result-inst-226-m-request', 'success', res.message || 'Request sent.');
                 $('#inst-226-m-enrollment').val('');
                 inst226MRenderTab('request');
@@ -6040,7 +6131,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-226-migration-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-226-migration-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: $('input[name="mode-226-migration-new"]:checked').val() || 'normal' }, function (res) {
                 inst226MigMsg('.result-inst-226-mig-request', 'success', res.message || 'Request sent.');
                 $('#inst-226-mig-enrollment').val('');
                 inst226MigRenderTab('request');
@@ -6150,7 +6241,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-226-consolidated-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-226-consolidated-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: $('input[name="mode-226-consolidated-new"]:checked').val() || 'normal' }, function (res) {
                 inst226CMsg('.result-inst-226-c-request', 'success', res.message || 'Request sent.');
                 $('#inst-226-c-enrollment').val('');
                 inst226CRenderTab('request');
@@ -6194,41 +6285,63 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 var list = '';
                 (d.options || []).forEach(function (opt) {
                     var genTxt = opt.generated > 0 ? '<small class="text-muted fze d-block mt-1">Duplicate generated ' + opt.generated + ' time' + (opt.generated > 1 ? 's' : '') + ' so far.</small>' : '';
+                    // Normal + Express fee pair shown beside EVERY document — the
+                    // institute must pick one mode per selected document.
+                    var feeNormal = Number(opt.fee || 0);
+                    var feeExpress = Number(opt.fee_express || 0);
+                    var expressOffered = feeExpress > 0;
+                    var modeHtml = '';
+                    if (opt.enabled) {
+                        modeHtml =
+                            '<div class="inst-d-mode-group d-flex flex-wrap align-items-center gap-3 mt-2 ps-1" data-type="' + opt.type + '">' +
+                            '<label class="fze mb-0"><input class="form-check-input position-static me-2 inst-d-mode226" type="radio" name="mode-226-' + opt.type + '" value="normal" data-type="' + opt.type + '" checked> Normal — Rs ' + feeNormal.toFixed(2) + '</label>' +
+                            '<label class="fze mb-0' + (expressOffered ? '' : ' text-muted') + '">';
+                        if (expressOffered) {
+                            modeHtml += '<input class="form-check-input position-static me-2 inst-d-mode226" type="radio" name="mode-226-' + opt.type + '" value="express" data-type="' + opt.type + '"> Express — Rs ' + feeExpress.toFixed(2);
+                        } else {
+                            modeHtml += '<input class="form-check-input position-static me-2" type="radio" disabled> Express — not offered';
+                        }
+                        modeHtml += '</label></div>';
+                    }
                     if (opt.type === 'marksheet' && opt.enabled && (opt.semesters || []).length) {
-                        // One selectable row PER semester marksheet — no parent checkbox
+                        // One selectable row PER semester marksheet — no parent checkbox.
+                        // Mode applies to ALL selected semester copies.
                         list += '<div class="border rounded p-2 mb-2 bg-light">' +
                             '<div class="d-flex align-items-start justify-content-between">' +
-                            '<label class="form-check-label fze main-font"><b>Marksheet</b>' + genTxt + '</label>' +
-                            '<small class="fze">Rs ' + Number(opt.fee || 0).toFixed(2) + ' per marksheet — ' +
+                            '<label class="form-check-label fze main-font mb-0"><b>Marksheet</b></label>' +
+                            '<small class="fze">Rs ' + feeNormal.toFixed(2) + ' / Rs ' + feeExpress.toFixed(2) + ' (N/E) per marksheet — ' +
                             '<a href="javascript:void(0)" class="inst-226-d-sem-all">Select all</a> / ' +
                             '<a href="javascript:void(0)" class="inst-226-d-sem-none">Clear</a>' +
                             '</small>' +
                             '</div>';
+                        if (genTxt) { list += genTxt; }
                         opt.semesters.forEach(function (s) {
                             list += '<div class="form-check border-top pt-2 mt-2">' +
                                 '<label class="form-check-label fze d-flex justify-content-between align-items-center">' +
-                                '<span><input class="form-check-input me-2 inst-226-d-chk" type="checkbox" data-type="marksheet" data-fee="' + Number(opt.fee || 0) + '" data-copies="1" data-sem-id="' + s.id + '">' +
+                                '<span><input class="form-check-input position-static me-2 inst-226-d-chk" type="checkbox" data-type="marksheet" data-fee="' + feeNormal + '" data-fee-express="' + feeExpress + '" data-copies="1" data-sem-id="' + s.id + '">' +
                                 (s.label || ('Semester #' + s.id)) + '</span>' +
-                                '<small class="fze text-muted">Rs ' + Number(opt.fee || 0).toFixed(2) + '</small>' +
+                                '<small class="fze text-muted">N Rs ' + feeNormal.toFixed(2) + ' / E Rs ' + feeExpress.toFixed(2) + '</small>' +
                                 '</label></div>';
                         });
+                        list += modeHtml;
                         list += '</div>';
                         return;
                     }
                     var check = opt.enabled
-                        ? '<input class="form-check-input me-2 inst-226-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + Number(opt.fee || 0) + '" data-copies="' + (opt.copies || 1) + '" data-label="' + opt.label + '">'
-                        : '<input class="form-check-input me-2" type="checkbox" disabled>';
+                        ? '<input class="form-check-input position-static me-2 inst-226-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + feeNormal + '" data-fee-express="' + feeExpress + '" data-copies="' + (opt.copies || 1) + '" data-label="' + opt.label + '">'
+                        : '<input class="form-check-input position-static me-2" type="checkbox" disabled>';
                     var helper = opt.enabled
-                        ? 'Rs ' + Number(opt.fee || 0).toFixed(2)
+                        ? 'Normal Rs ' + feeNormal.toFixed(2) + (expressOffered ? ' / Express Rs ' + feeExpress.toFixed(2) : '')
                         : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
                     list += '<div class="form-check border rounded p-2 mb-2 bg-light">' +
                         '<div class="d-flex align-items-start justify-content-between">' +
                         '<label class="form-check-label fze main-font">' + check + '<b>' + opt.label + '</b>' + genTxt + '</label>' +
                         '<small class="fze">' + helper + '</small>' +
-                        '</div></div>';
+                        '</div>' + modeHtml +
+                        '</div>';
                 });
                 $('#inst-226-d-docs-list').html(list);
-                $(document).off('change.dupdoc226').on('change.dupdoc226', '.inst-226-d-chk', inst226DTotal);
+                $(document).off('change.dupdoc226').on('change.dupdoc226', '.inst-226-d-chk, .inst-d-mode226', inst226DTotal);
                 $('.inst-226-d-sem-all').off('click').on('click', function () { $('.inst-226-d-chk[data-type="marksheet"]').prop('checked', true); inst226DTotal(); });
                 $('.inst-226-d-sem-none').off('click').on('click', function () { $('.inst-226-d-chk[data-type="marksheet"]').prop('checked', false); inst226DTotal(); });
                 $('.result-inst-226-d-lookup').html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-2"></i>Student: <b>' + (d.student_name || '') + '</b> (' + d.enrollment_no + ') — Course: <b>' + (d.course || '') + '</b></div>');
@@ -6244,7 +6357,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         function inst226DTotal() {
             var total = 0;
             $('.inst-226-d-chk:checked').each(function () {
-                total += Number($(this).data('fee')) * Number($(this).data('copies'));
+                var express = $('.inst-d-mode226[data-type="' + $(this).data('type') + '"][value="express"]').is(':checked');
+                var fee = express ? Number($(this).data('fee-express') || 0) : Number($(this).data('fee') || 0);
+                total += fee * Number($(this).data('copies'));
             });
             $('#inst-226-d-total').text('Rs ' + total.toFixed(2));
         }
@@ -6252,16 +6367,21 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $('#inst-226-d-apply-btn').on('click', function () {
             var docTypes = [];
             var semIds = [];
+            var modes = {};
             $('.inst-226-d-chk:checked').each(function () {
-                docTypes.push($(this).data('type'));
-                if ($(this).data('type') === 'marksheet') { semIds.push(String($(this).data('sem-id'))); }
+                var type = $(this).data('type');
+                docTypes.push(type);
+                if (type === 'marksheet') { semIds.push(String($(this).data('sem-id'))); }
+                // Mode chosen per document (Normal default) — one value per type.
+                var m = $('.inst-d-mode226[data-type="' + type + '"]:checked').val() || 'normal';
+                modes[type] = m;
             });
             docTypes = docTypes.filter(function (v, i, a) { return a.indexOf(v) === i; });
             if (!docTypes.length) {
                 inst226DMsg('.result-inst-226-d-apply', 'danger', 'Select at least one document to request a duplicate of.');
                 return;
             }
-            var payload = { _token: '{{ csrf_token() }}', enrollment_no: inst226DEnrollment, doc_types: docTypes };
+            var payload = { _token: '{{ csrf_token() }}', enrollment_no: inst226DEnrollment, doc_types: docTypes, modes: modes };
             if (semIds.length) {
                 payload.marksheet_ids = semIds;
             }
@@ -6527,7 +6647,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-new-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-new-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: $('input[name="mode-new-transcript-new"]:checked').val() || 'normal' }, function (res) {
                 instNewTMsg('.result-inst-new-t-request', 'success', res.message || 'Request sent.');
                 $('#inst-new-t-enrollment').val('');
                 instNewTRenderTab('request');
@@ -6812,7 +6932,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-new-lor-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-new-lor-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: $('input[name="mode-new-lor-new"]:checked').val() || 'normal' }, function (res) {
                 instNewLMsg('.result-inst-new-l-request', 'success', res.message || 'Request sent.');
                 $('#inst-new-l-enrollment').val('');
                 instNewLRenderTab('request');
@@ -6922,7 +7042,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-new-moi-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-new-moi-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: $('input[name="mode-new-moi-new"]:checked').val() || 'normal' }, function (res) {
                 instNewMMsg('.result-inst-new-m-request', 'success', res.message || 'Request sent.');
                 $('#inst-new-m-enrollment').val('');
                 instNewMRenderTab('request');
@@ -7032,7 +7152,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-new-migration-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-new-migration-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: $('input[name="mode-new-migration-new"]:checked').val() || 'normal' }, function (res) {
                 instNewMgMsg('.result-inst-new-mg-request', 'success', res.message || 'Request sent.');
                 $('#inst-new-mg-enrollment').val('');
                 instNewMgRenderTab('request');
@@ -7142,7 +7262,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("institute-new-consolidated-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+            $.post('{{ route("institute-new-consolidated-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: $('input[name="mode-new-consolidated-new"]:checked').val() || 'normal' }, function (res) {
                 instNewCMsg('.result-inst-new-c-request', 'success', res.message || 'Request sent.');
                 $('#inst-new-c-enrollment').val('');
                 instNewCRenderTab('request');
@@ -7190,32 +7310,53 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var opt = (d.options || {})[k];
                     if (!opt) return;
                     var genTxt = opt.count > 0 ? '<small class="text-muted fze d-block mt-1">Duplicate generated ' + opt.count + ' time' + (opt.count > 1 ? 's' : '') + ' so far.</small>' : '';
+                    // Normal + Express fee pair shown beside EVERY document — the
+                    // institute must pick one mode per selected document.
+                    var feeNormal = Number(opt.fee || 0);
+                    var feeExpress = Number(opt.fee_express || 0);
+                    var expressOffered = feeExpress > 0;
+                    var modeHtml = '';
+                    if (opt.enabled) {
+                        modeHtml =
+                            '<div class="inst-d-mode-group d-flex flex-wrap align-items-center gap-3 mt-2 ps-1" data-type="' + opt.type + '">' +
+                            '<label class="fze mb-0"><input class="form-check-input position-static me-2 inst-d-modeNew" type="radio" name="mode-new-' + opt.type + '" value="normal" data-type="' + opt.type + '" checked> Normal — Rs ' + feeNormal.toFixed(2) + '</label>' +
+                            '<label class="fze mb-0' + (expressOffered ? '' : ' text-muted') + '">';
+                        if (expressOffered) {
+                            modeHtml += '<input class="form-check-input position-static me-2 inst-d-modeNew" type="radio" name="mode-new-' + opt.type + '" value="express" data-type="' + opt.type + '"> Express — Rs ' + feeExpress.toFixed(2);
+                        } else {
+                            modeHtml += '<input class="form-check-input position-static me-2" type="radio" disabled> Express — not offered';
+                        }
+                        modeHtml += '</label></div>';
+                    }
                     if (opt.type === 'marksheet' && opt.enabled && (opt.semesters || []).length) {
-                        // One selectable row PER semester marksheet — no parent checkbox
+                        // One selectable row PER semester marksheet — no parent checkbox.
+                        // Mode applies to ALL selected semester copies.
                         list += '<div class="border rounded p-2 mb-2 bg-light">' +
                             '<div class="d-flex align-items-start justify-content-between">' +
-                            '<label class="form-check-label fze main-font"><b>Marksheet</b>' + genTxt + '</label>' +
-                            '<small class="fze">Rs ' + Number(opt.fee || 0).toFixed(2) + ' per marksheet — ' +
+                            '<label class="form-check-label fze main-font mb-0"><b>Marksheet</b></label>' +
+                            '<small class="fze">Rs ' + feeNormal.toFixed(2) + ' / Rs ' + feeExpress.toFixed(2) + ' (N/E) per marksheet — ' +
                             '<a href="javascript:void(0)" class="inst-new-d-sem-all">Select all</a> / ' +
                             '<a href="javascript:void(0)" class="inst-new-d-sem-none">Clear</a>' +
                             '</small>' +
                             '</div>';
+                        if (genTxt) { list += genTxt; }
                         opt.semesters.forEach(function (s) {
                             list += '<div class="form-check border-top pt-2 mt-2">' +
                                 '<label class="form-check-label fze d-flex justify-content-between align-items-center">' +
-                                '<span><input class="form-check-input me-2 inst-new-d-chk" type="checkbox" data-type="marksheet" data-fee="' + Number(s.fee || 0) + '" data-copies="1" data-sem-id="' + s.id + '">' +
+                                '<span><input class="form-check-input position-static me-2 inst-new-d-chk" type="checkbox" data-type="marksheet" data-fee="' + Number(s.fee || 0) + '" data-fee-express="' + Number(opt.fee_express || 0) + '" data-copies="1" data-sem-id="' + s.id + '">' +
                                 (s.label || ('Semester #' + s.id)) + '</span>' +
-                                '<small class="fze text-muted">Rs ' + Number(s.fee || 0).toFixed(2) + '</small>' +
+                                '<small class="fze text-muted">N Rs ' + Number(s.fee || 0).toFixed(2) + ' / E Rs ' + Number(opt.fee_express || 0).toFixed(2) + '</small>' +
                                 '</label></div>';
                         });
+                        list += modeHtml;
                         list += '</div>';
                         return;
                     }
                     var check = opt.enabled
-                        ? '<input class="form-check-input me-2 inst-new-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + Number(opt.fee || 0) + '" data-copies="1" data-label="' + opt.type + '">'
-                        : '<input class="form-check-input me-2" type="checkbox" disabled>';
+                        ? '<input class="form-check-input position-static me-2 inst-new-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + Number(opt.fee || 0) + '" data-fee-express="' + Number(opt.fee_express || 0) + '" data-copies="1" data-label="' + opt.type + '">'
+                        : '<input class="form-check-input position-static me-2" type="checkbox" disabled>';
                     var helper = opt.enabled
-                        ? 'Rs ' + Number(opt.fee || 0).toFixed(2)
+                        ? 'Normal Rs ' + Number(opt.fee || 0).toFixed(2) + (feeExpress > 0 ? ' / Express Rs ' + feeExpress.toFixed(2) : '')
                         : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
                     var optLabel = opt.type === 'transcript' ? 'Transcript'
                         : (opt.type === 'certificate' ? 'Certificate'
@@ -7227,10 +7368,11 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         '<div class="d-flex align-items-start justify-content-between">' +
                         '<label class="form-check-label fze main-font">' + check + '<b>' + optLabel + '</b>' + genTxt + '</label>' +
                         '<small class="fze">' + helper + '</small>' +
-                        '</div></div>';
+                        '</div>' + modeHtml +
+                        '</div>';
                 });
                 $('#inst-new-d-docs-list').html(list);
-                $(document).off('change.dupdocNew').on('change.dupdocNew', '.inst-new-d-chk', instNewDTotal);
+                $(document).off('change.dupdocNew').on('change.dupdocNew', '.inst-new-d-chk, .inst-d-modeNew', instNewDTotal);
                 $('.inst-new-d-sem-all').off('click').on('click', function () { $('.inst-new-d-chk[data-type="marksheet"]').prop('checked', true); instNewDTotal(); });
                 $('.inst-new-d-sem-none').off('click').on('click', function () { $('.inst-new-d-chk[data-type="marksheet"]').prop('checked', false); instNewDTotal(); });
                 $('.result-inst-new-d-lookup').html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-2"></i>Student: <b>' + (d.student_name || '') + '</b> (' + d.enrollment_no + ') — Course: <b>' + (d.course || '') + '</b></div>');
@@ -7246,7 +7388,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         function instNewDTotal() {
             var total = 0;
             $('.inst-new-d-chk:checked').each(function () {
-                total += Number($(this).data('fee')) * Number($(this).data('copies'));
+                var express = $('.inst-d-modeNew[data-type="' + $(this).data('type') + '"][value="express"]').is(':checked');
+                var fee = express ? Number($(this).data('fee-express') || 0) : Number($(this).data('fee') || 0);
+                total += fee * Number($(this).data('copies'));
             });
             $('#inst-new-d-total').text('Rs ' + total.toFixed(2));
         }
@@ -7254,16 +7398,21 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $('#inst-new-d-apply-btn').on('click', function () {
             var docTypes = [];
             var semIds = [];
+            var modes = {};
             $('.inst-new-d-chk:checked').each(function () {
-                docTypes.push($(this).data('type'));
-                if ($(this).data('type') === 'marksheet') { semIds.push(String($(this).data('sem-id'))); }
+                var type = $(this).data('type');
+                docTypes.push(type);
+                if (type === 'marksheet') { semIds.push(String($(this).data('sem-id'))); }
+                // Mode chosen per document (Normal default) — one value per type.
+                var m = $('.inst-d-modeNew[data-type="' + type + '"]:checked').val() || 'normal';
+                modes[type] = m;
             });
             docTypes = docTypes.filter(function (v, i, a) { return a.indexOf(v) === i; });
             if (!docTypes.length) {
                 instNewDMsg('.result-inst-new-d-apply', 'danger', 'Select at least one document to request a duplicate of.');
                 return;
             }
-            var payload = { _token: '{{ csrf_token() }}', enrollment_no: instNewDEnrollment, doc_types: docTypes };
+            var payload = { _token: '{{ csrf_token() }}', enrollment_no: instNewDEnrollment, doc_types: docTypes, modes: modes };
             if (semIds.length) {
                 payload.marksheet_ids = semIds;
             }

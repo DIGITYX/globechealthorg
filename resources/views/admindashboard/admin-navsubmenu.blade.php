@@ -85,6 +85,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-pledge-pending"><i class="bi bi-hourglass-split me-2"></i>pledge pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-pledge-approved"><i class="bi bi-patch-check me-2"></i>pledge approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-pledge-rejected"><i class="bi bi-x-circle me-2"></i>pledge rejected</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-pledge-amount"><i class="bi bi-currency-rupee me-2"></i>pledge amount</li>
         </ul>
     </div>
 

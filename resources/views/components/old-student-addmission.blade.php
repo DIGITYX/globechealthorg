@@ -97,6 +97,7 @@
                                 <select id="old-course" name="old-course" class="form-select shadow-none main-font fze">
                                     <option value="" class="main-font fze text-capitalize">Choose Department First</option>
                                 </select>
+                                <input type="hidden" id="old-course-duration" name="old-course-duration" value="">
                             </div>
                             <div class="col-md-6 pe-1 mb-2">
                                 <select id="old-session" name="old-session" class="form-select shadow-none main-font fze">

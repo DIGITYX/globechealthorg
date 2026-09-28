@@ -3951,7 +3951,8 @@ class AdminController extends Controller
         if ($institute) {
             $courseFees = \App\Models\OldCenterFee::resolveForAdmission(
                 $institute,
-                $student->old_course
+                $student->old_course,
+                $student->old_duration ?? null
             );
 
             if ($courseFees > 0) {
@@ -4964,6 +4965,7 @@ class AdminController extends Controller
         $validated = $request->validate([
             'department'     => 'required|string',
             'course'         => 'required|string',
+            'duration'       => 'nullable|string',
             'center_fee1'    => 'required|numeric|min:0',
             'center_fee2'    => 'required|numeric|min:0',
             'center_fee3'    => 'required|numeric|min:0',
@@ -4979,8 +4981,10 @@ class AdminController extends Controller
             'consultant_fee.required' => 'Consultant fee is required.',
         ]);
 
+        // Fees are unique per (department, course, DURATION) — several courses
+        // share a name across durations with different course ids.
         $fee = \App\Models\CenterFee::updateOrCreate(
-            ['department' => $validated['department'], 'course' => $validated['course']],
+            ['department' => $validated['department'], 'course' => $validated['course'], 'duration' => $validated['duration'] ?? ''],
             [
                 'center_fee1'    => $validated['center_fee1'],
                 'center_fee2'    => $validated['center_fee2'],
@@ -5026,6 +5030,7 @@ class AdminController extends Controller
         $validated = $request->validate([
             'department'     => 'required|string',
             'course'         => 'required|string',
+            'duration'       => 'nullable|string',
             'old_fee1'       => 'required|numeric|min:0',
             'old_fee2'       => 'required|numeric|min:0',
             'old_fee3'       => 'required|numeric|min:0',
@@ -5039,8 +5044,10 @@ class AdminController extends Controller
             'consultant_fee.required' => 'Consultant fee is required.',
         ]);
 
+        // Fees are unique per (department, course, DURATION) — several courses
+        // share a name across durations with different course ids.
         $fee = \App\Models\OldCenterFee::updateOrCreate(
-            ['department' => $validated['department'], 'course' => $validated['course']],
+            ['department' => $validated['department'], 'course' => $validated['course'], 'duration' => $validated['duration'] ?? ''],
             [
                 'old_fee1'       => $validated['old_fee1'],
                 'old_fee2'       => $validated['old_fee2'],
@@ -5815,6 +5822,7 @@ class AdminController extends Controller
                 "old-blood-grp" => "required",
                 "old-course-department" => "required",
                 "old-course" => "required",
+                "old-course-duration" => "nullable",
                 "old-session" => "required",
                 "old-months" => "required",
                 "year" => "required",
@@ -5940,6 +5948,7 @@ class AdminController extends Controller
             "old_blood_grp" => $request["old-blood-grp"],
             "old_course_department" => $request["old-course-department"],
             "old_course" => $request["old-course"],
+            "old_duration" => $request["old-course-duration"] ?? null,
             "old_session" => $request["old-session"],
             "old_months" => $request["old-months"],
             "year" => $request["year"] ?? null,
@@ -6018,7 +6027,7 @@ class AdminController extends Controller
         // (The record is saved in both cases so it can be approved later.)
         $institute = \App\Models\AddInstitute::where('institute_name', $matchData['old_centre'])->first();
         $courseFees = $institute
-            ? \App\Models\OldCenterFee::resolveForAdmission($institute, $matchData['old_course'])
+            ? \App\Models\OldCenterFee::resolveForAdmission($institute, $matchData['old_course'], $matchData['old_duration'] ?? null)
             : 0;
 
         $walletWarning = null;
@@ -6082,8 +6091,9 @@ class AdminController extends Controller
     public function ResolveOldFeeAdmin(Request $request)
     {
         $request->validate([
-            'course' => 'required|string',
-            'centre' => 'nullable|string',
+            'course'   => 'required|string',
+            'centre'   => 'nullable|string',
+            'duration' => 'nullable|string',
         ]);
 
         $institute = $request->centre
@@ -6099,7 +6109,7 @@ class AdminController extends Controller
             ]);
         }
 
-        $info = \App\Models\OldCenterFee::resolveInfo($institute, $request->course);
+        $info = \App\Models\OldCenterFee::resolveInfo($institute, $request->course, $request->duration ?? null);
 
         return response()->json([
             'status'        => 200,
@@ -6631,7 +6641,8 @@ class AdminController extends Controller
             $courseFees = \App\Models\CenterFee::resolveForAdmission(
                 $institute,
                 $status->applicant_course,
-                $status->applicant_course_session ?? null
+                $status->applicant_course_session ?? null,
+                $status->applicant_course_duration ?? null
             );
 
             if ($courseFees > 0) {
@@ -14237,6 +14248,7 @@ class AdminController extends Controller
         $validated = $request->validate([
             'department'     => 'required|string',
             'course'         => 'required|string',
+            'duration'       => 'nullable|string',
             'old_fee1'       => 'required|numeric|min:0',
             'old_fee2'       => 'required|numeric|min:0',
             'old_fee3'       => 'required|numeric|min:0',
@@ -14252,8 +14264,10 @@ class AdminController extends Controller
             'consultant_fee.required' => 'Consultant fee is required.',
         ]);
 
+        // Fees are unique per (department, course, DURATION) — several courses
+        // share a name across durations with different course ids.
         $fee = OldCenterFee226::updateOrCreate(
-            ['department' => $validated['department'], 'course' => $validated['course']],
+            ['department' => $validated['department'], 'course' => $validated['course'], 'duration' => $validated['duration'] ?? ''],
             [
                 'old_fee1'       => $validated['old_fee1'],
                 'old_fee2'       => $validated['old_fee2'],
@@ -14373,6 +14387,7 @@ class AdminController extends Controller
             'old_blood_grp' => $request['s226-blood-grp'],
             'old_course_department' => $request['s226-course-department'],
             'old_course' => $request['s226-course'],
+            'old_duration' => $request['s226-course-duration'] ?? null,
             'old_session' => $request['s226-session'],
             'old_months' => $request['s226-months'],
             'year' => $request['year'] ?? null,
@@ -14428,7 +14443,7 @@ class AdminController extends Controller
         //     institute's allotted 22-26 tier (fee_226_type → old_center_fees_22_26)
         $institute = \App\Models\AddInstitute::where('institute_name', $matchData['old_centre'])->first();
         $courseFees = $institute
-            ? \App\Models\OldCenterFee226::resolveForAdmission($institute, $matchData['old_course'], $matchData['old_session'] ?? null)
+            ? \App\Models\OldCenterFee226::resolveForAdmission($institute, $matchData['old_course'], $matchData['old_session'] ?? null, $matchData['old_duration'] ?? null)
             : 0;
 
         $walletWarning = null;
@@ -14708,7 +14723,8 @@ class AdminController extends Controller
             ? \App\Models\OldCenterFee226::resolveForAdmission(
                 $institute,
                 $student->old_course,
-                $student->old_session ?? null
+                $student->old_session ?? null,
+                $student->old_duration ?? null
             )
             : 0;
 
@@ -14800,9 +14816,10 @@ class AdminController extends Controller
     public function Resolve226FeeAdmin(Request $request)
     {
         $request->validate([
-            'course'  => 'required|string',
-            'centre'  => 'nullable|string',
-            'session' => 'nullable|string',
+            'course'   => 'required|string',
+            'centre'   => 'nullable|string',
+            'session'  => 'nullable|string',
+            'duration' => 'nullable|string',
         ]);
 
         $institute = $request->centre
@@ -14822,7 +14839,8 @@ class AdminController extends Controller
         $info = \App\Models\OldCenterFee226::resolveInfo(
             $institute,
             $request->course,
-            $request->session ?? null
+            $request->session ?? null,
+            $request->duration ?? null
         );
 
         return response()->json([
@@ -18434,5 +18452,72 @@ class AdminController extends Controller
         $pledge->delete();
 
         return response()->json(['status' => 200, 'message' => 'Pledge deleted successfully!']);
+    }
+
+    /**
+     * Get the global pledge amount (admin view).
+     */
+    public function GetPledgeSetting(Request $request)
+    {
+        return response()->json([
+            'status' => 200,
+            'pledge_amount' => \App\Models\PledgeSetting::amount(),
+        ]);
+    }
+
+    /**
+     * Save the global pledge amount shown on the public pledge form.
+     */
+    public function SavePledgeSetting(Request $request)
+    {
+        $validated = $request->validate(
+            ['pledge_amount' => 'required|numeric|min:0|max:99999999.99'],
+            [
+                'pledge_amount.required' => 'Please enter the pledge amount.',
+                'pledge_amount.numeric' => 'Pledge amount must be a number.',
+                'pledge_amount.min' => 'Pledge amount cannot be negative.',
+                'pledge_amount.max' => 'Pledge amount is too large.',
+            ],
+        );
+
+        \App\Models\PledgeSetting::globalRow()->update([
+            'pledge_amount' => $validated['pledge_amount'],
+        ]);
+
+        return response()->json(['status' => 200, 'message' => 'Pledge amount saved successfully! It is now shown on the public pledge form.']);
+    }
+
+    /**
+     * Admin downloads a pledge certificate PDF (approved pledges only) —
+     * same PDF as the public download, opened in a new tab.
+     */
+    public function AdminPledgeCertificate($id)
+    {
+        $pledge = \App\Models\Pledge::where('id', $id)->where('status', 'approved')->first();
+        if (!$pledge) {
+            abort(404, 'Approved pledge not found.');
+        }
+
+        $logoBase64 = 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('assets/images/logo.png')));
+
+        $photoBase64 = null;
+        if ($pledge->profile_picture && Storage::disk('public')->exists($pledge->profile_picture)) {
+            $ext = strtolower(pathinfo($pledge->profile_picture, PATHINFO_EXTENSION));
+            $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : $ext;
+            $photoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents(Storage::disk('public')->path($pledge->profile_picture)));
+        }
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('studentsupport.pledge-certificate-pdf', [
+            'pledge' => $pledge,
+            'logoBase64' => $logoBase64,
+            'photoBase64' => $photoBase64,
+            'currentDate' => date('d-m-Y'),
+        ]);
+        $pdf->setPaper('A4', 'portrait');
+
+        return response($pdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="pledge-certificate-' . $pledge->pledge_no . '.pdf"',
+        ]);
     }
 }

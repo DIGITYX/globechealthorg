@@ -1768,6 +1768,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             if (!courseValue) {
                 $('#course-fees-display').hide();
             }
+            // Track the selected course's duration — fees are unique per course + duration
+            $('#applicant-course-duration').val($(this).find('option:selected').data('duration') || '');
             // Fee preview updates when session is also selected
             const session = $('#applicant-session').val();
             if (session) fetchFeePreview();
@@ -1796,6 +1798,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             $('#old-course').html('<option value="">Choose Course</option>');
             $('#old-months').html('<option value="">Choose Months</option>');
             $('#old-fee-preview').hide();
+            $('#old-course-duration').val('');
             if (!val) return;
             $.ajax({
                 url: "{{ route('institute-old-courses-fetch') }}",
@@ -1806,7 +1809,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         $('#old-course').html('<option value="">Choose Course</option>');
                         $.each(response.course, function(index, value) {
                             $('#old-course').append(`
-                                    <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
+                                    <option value="${value.course}" data-duration="${value.duration || ''}" class="text-capitalize main-font fze">${value.course}</option>
                                 `);
                         });
                     } else {
@@ -1853,11 +1856,12 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         function fetchOldFeePreview() {
             const course = $('#old-course').val();
             const session = $('#old-session').val();
+            const duration = $('#old-course-duration').val() || '';
             if (!course || !session) {
                 $('#old-fee-preview').hide();
                 return;
             }
-            $.get("{{ route('institute-resolve-old-fee') }}", { course: course, session: session }, function(res) {
+            $.get("{{ route('institute-resolve-old-fee') }}", { course: course, session: session, duration: duration }, function(res) {
                 if (res.status === 200) {
                     const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                     // Show only the money amount — NOT the allotted fee tier text
@@ -1882,6 +1886,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             loadOldBatchMonths();
         });
         $(document).on('change', '#old-course', function() {
+            // Track the selected course's duration — fees are unique per course + duration
+            $('#old-course-duration').val($(this).find('option:selected').data('duration') || '');
             _instOldSessionDates = {};
             loadOldBatchMonths();
             fetchOldFeePreview();
@@ -2657,11 +2663,12 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     function fetchFeePreview() {
         const course  = $('#applicant-course').val();
         const session = $('#applicant-session').val();
+        const duration = $('#applicant-course-duration').val() || '';
         if (!course || !session) {
             $('#inst-fee-preview').hide();
             return;
         }
-        $.get("{{ route('institute-resolve-fee') }}", { course: course, session: session }, function (res) {
+        $.get("{{ route('institute-resolve-fee') }}", { course: course, session: session, duration: duration }, function (res) {
             if (res.status === 200) {
                 const amount = '₹' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                 const alertClass = res.is_current_session ? 'alert-success' : 'alert-warning';
@@ -3720,12 +3727,13 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         $('#s226-course').html('<option value="">Choose Course</option>');
                         $.each(response.course, function(index, value) {
                             $('#s226-course').append(`
-                                    <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
+                                    <option value="${value.course}" data-duration="${value.duration || ''}" class="text-capitalize main-font fze">${value.course}</option>
                                 `);
                         });
                     } else {
                         $('#s226-course').html('<option value="" class="text-capitalize main-font fze">No course found</option>');
                     }
+                    $('#s226-course-duration').val('');
                 }
             });
         });
@@ -3767,11 +3775,12 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         function fetchS226FeePreview() {
             const course = $('#s226-course').val();
             const session = $('#s226-session').val();
+            const duration = $('#s226-course-duration').val() || '';
             if (!course || !session) {
                 $('#s226-fee-preview').hide();
                 return;
             }
-            $.get("{{ route('institute-resolve-226-fee') }}", { course: course, session: session }, function(res) {
+            $.get("{{ route('institute-resolve-226-fee') }}", { course: course, session: session, duration: duration }, function(res) {
                 if (res.status === 200) {
                     const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                     // Show only the money amount — NOT the allotted fee tier text
@@ -3796,6 +3805,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             loadS226BatchMonths();
         });
         $(document).on('change', '#s226-course', function() {
+            // Track the selected course's duration — fees are unique per course + duration
+            $('#s226-course-duration').val($(this).find('option:selected').data('duration') || '');
             _instS226SessionDates = {};
             loadS226BatchMonths();
             fetchS226FeePreview();

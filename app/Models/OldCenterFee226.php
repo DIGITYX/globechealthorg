@@ -14,6 +14,7 @@ class OldCenterFee226 extends Model
     protected $fillable = [
         'department',
         'course',
+        'duration',
         'old_fee1',
         'old_fee2',
         'old_fee3',
@@ -71,6 +72,27 @@ class OldCenterFee226 extends Model
     }
 
     /**
+     * Fetch the fee row for a course, matching by (course, duration) when the
+     * duration is known — several courses share the same name across durations
+     * (e.g. "Diploma in Optometry" as 1 Year and 2 Years). Falls back to a
+     * name-only match for legacy rows/students without a stored duration.
+     */
+    public static function feeRowFor(string $courseName, ?string $duration = null): ?self
+    {
+        $query = self::where('course', $courseName);
+
+        if ($duration !== null && trim((string) $duration) !== '') {
+            $row = (clone $query)->where('duration', $duration)->first();
+            if ($row) {
+                return $row;
+            }
+        }
+
+        // Fallback: name-only (picks the single row, or the first for legacy data)
+        return $query->first();
+    }
+
+    /**
      * Resolve the fee for a 22-26 student admission based on the session + the
      * institute's allotted 22-26 fee tier (fee_226_type → old_center_fees_22_26).
      *
@@ -81,9 +103,9 @@ class OldCenterFee226 extends Model
      * Falls back to the course-level 22-26 fees when the fee row or the allotted
      * tier is missing.
      */
-    public static function resolveForAdmission(AddInstitute $institute, string $courseName, ?string $sessionName = null): float
+    public static function resolveForAdmission(AddInstitute $institute, string $courseName, ?string $sessionName = null, ?string $duration = null): float
     {
-        $feeRow = self::where('course', $courseName)->first();
+        $feeRow = self::feeRowFor($courseName, $duration);
         $isCurrent = self::isCurrent226Session($sessionName);
         $feeType = $institute->fee_226_type;
 
@@ -109,9 +131,9 @@ class OldCenterFee226 extends Model
     /**
      * Structured fee info for the 22-26 admission form fee preview.
      */
-    public static function resolveInfo(AddInstitute $institute, string $courseName, ?string $sessionName = null): array
+    public static function resolveInfo(AddInstitute $institute, string $courseName, ?string $sessionName = null, ?string $duration = null): array
     {
-        $feeRow = self::where('course', $courseName)->first();
+        $feeRow = self::feeRowFor($courseName, $duration);
         $isCurrent = self::isCurrent226Session($sessionName);
         $feeType = $institute->fee_226_type;
 

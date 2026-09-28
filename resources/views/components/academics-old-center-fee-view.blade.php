@@ -60,6 +60,7 @@
             <div class="modal-body">
                 <div class="result-ocf-edit mb-2"></div>
                 <input type="hidden" id="ocf-edit-id">
+                <input type="hidden" id="ocf-edit-duration">
                 <div class="mb-3">
                     <label class="form-label fze main-font text-capitalize fw-bold">Course</label>
                     <p class="fze main-font mb-0 text-capitalize" id="ocf-edit-course-name" style="font-size:1rem; color:#7a0202;"></p>

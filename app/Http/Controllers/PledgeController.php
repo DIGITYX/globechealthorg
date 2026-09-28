@@ -17,8 +17,9 @@ class PledgeController extends Controller
     public function index()
     {
         $bankDetails = \App\Models\BankDetail::first();
+        $pledgeAmount = \App\Models\PledgeSetting::amount();
 
-        return view('studentsupport.pledge', compact('bankDetails'));
+        return view('studentsupport.pledge', compact('bankDetails', 'pledgeAmount'));
     }
 
     /**
@@ -245,12 +246,12 @@ class PledgeController extends Controller
     }
 
     /**
-     * Generate a unique pledge number: PLD + 8 random digits.
+     * Generate a unique pledge number: PLD + 7 random digits (10 characters total).
      */
     private function uniquePledgeNo(): string
     {
         do {
-            $no = 'PLD' . random_int(10000000, 99999999);
+            $no = 'PLD' . random_int(1000000, 9999999);
         } while (Pledge::where('pledge_no', $no)->exists());
 
         return $no;

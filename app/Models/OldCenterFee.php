@@ -14,6 +14,7 @@ class OldCenterFee extends Model
     protected $fillable = [
         'department',
         'course',
+        'duration',
         'old_fee1',
         'old_fee2',
         'old_fee3',
@@ -47,6 +48,27 @@ class OldCenterFee extends Model
     }
 
     /**
+     * Fetch the fee row for a course, matching by (course, duration) when the
+     * duration is known — several courses share the same name across durations
+     * (e.g. "Diploma in Optometry" as 1 Year and 2 Years). Falls back to a
+     * name-only match for legacy rows/students without a stored duration.
+     */
+    public static function feeRowFor(string $courseName, ?string $duration = null): ?self
+    {
+        $query = self::where('course', $courseName);
+
+        if ($duration !== null && trim((string) $duration) !== '') {
+            $row = (clone $query)->where('duration', $duration)->first();
+            if ($row) {
+                return $row;
+            }
+        }
+
+        // Fallback: name-only (picks the single row, or the first for legacy data)
+        return $query->first();
+    }
+
+    /**
      * Resolve the fee for an OLD-student admission based on the institute's
      * allotted old fee tier (old_center_fee_type) — NOT session based.
      *
@@ -55,9 +77,9 @@ class OldCenterFee extends Model
      * Falls back to the course's clg_skill_development old fee when the fee row
      * or the allotted tier is missing.
      */
-    public static function resolveForAdmission(AddInstitute $institute, string $courseName): float
+    public static function resolveForAdmission(AddInstitute $institute, string $courseName, ?string $duration = null): float
     {
-        $feeRow = self::where('course', $courseName)->first();
+        $feeRow = self::feeRowFor($courseName, $duration);
         $feeType = $institute->old_center_fee_type;
 
         if ($feeRow && $feeType && in_array($feeType, self::FEE_TYPES, true)) {
@@ -72,9 +94,9 @@ class OldCenterFee extends Model
     /**
      * Structured fee info for the old-student admission form fee preview.
      */
-    public static function resolveInfo(AddInstitute $institute, string $courseName): array
+    public static function resolveInfo(AddInstitute $institute, string $courseName, ?string $duration = null): array
     {
-        $fee = self::resolveForAdmission($institute, $courseName);
+        $fee = self::resolveForAdmission($institute, $courseName, $duration);
         $feeType = $institute->old_center_fee_type;
 
         return [

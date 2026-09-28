@@ -2045,6 +2045,32 @@
                                             </div>
                                         </div>
                                     </div>
+                                    {{-- Pledge: Amount setting --}}
+                                    <div class="nav-pledge-amount-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-currency-rupee me-2"></i>Pledge Amount</h5>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="card border-0 shadow-sm">
+                                                            <div class="card-body">
+                                                                <div class="show-result-pledge-amount mb-2"></div>
+                                                                <label class="form-label fze main-font font-500">Amount to Pay (₹) <span class="text-danger">*</span></label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text shadow-none fze main-font">₹</span>
+                                                                    <input type="number" class="form-control shadow-none fze main-font" id="pledge-amount-input" min="0" step="0.01" placeholder="Enter pledge amount">
+                                                                </div>
+                                                                <small class="text-muted fze main-font small">This amount is displayed on the public pledge form as the amount the pledger has to pay.</small>
+                                                                <div class="mt-3">
+                                                                    <button type="button" class="btn web-btn-2 fze font-500 px-4" id="save-pledge-amount-btn"><i class="bi bi-check2 me-1"></i>Save Amount</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <x-courses-add :department-view="$allDepartments" :course-view="$courseView" />
                                     <x-department-add :department-view="$allDepartments" />
                                     <x-add-eligibility />

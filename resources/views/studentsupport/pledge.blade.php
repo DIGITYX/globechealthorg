@@ -190,6 +190,12 @@
                                             </div>
 
                                             <h6 class="main-font fw-bold fze text-uppercase mt-3 mb-2" style="color:#7a0202;">Payment Details</h6>
+                                            @if($pledgeAmount > 0)
+                                            <div class="alert fze main-font mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background-color:#f9f0c9; border:1px solid #f1e4b0;">
+                                                <span><i class="bi bi-cash-coin me-2" style="color:#7a0202;"></i>You have to pay the pledge amount of</span>
+                                                <span class="fw-bold" style="color:#7a0202; font-size:1.15rem;">₹{{ number_format($pledgeAmount, 2) }}</span>
+                                            </div>
+                                            @endif
                                             <div class="row g-3 mb-3">
                                                 <div class="col-md-6">
                                                     <div class="card border-0 shadow-sm h-100 pledge-payment-option" id="pledge-qr-card" style="cursor:pointer; border:2px solid transparent; transition:0.3s;" onclick="selectPledgePayment('qr')">

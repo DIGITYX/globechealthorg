@@ -97,6 +97,7 @@
                                 <select id="s226-course" name="s226-course" class="form-select shadow-none main-font fze">
                                     <option value="" class="main-font fze text-capitalize">Choose Department First</option>
                                 </select>
+                                <input type="hidden" id="s226-course-duration" name="s226-course-duration">
                             </div>
                             <div class="col-md-6 pe-1 mb-2">
                                 <select id="s226-session" name="s226-session" class="form-select shadow-none main-font fze">

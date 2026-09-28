@@ -764,6 +764,7 @@
             <div class="modal-body">
                 <div class="result-cf-edit mb-2"></div>
                 <input type="hidden" id="cf-edit-id">
+                <input type="hidden" id="cf-edit-duration">
                 <div class="mb-3">
                     <label class="form-label fze main-font text-capitalize fw-bold">Course</label>
                     <p class="fze main-font mb-0 text-capitalize" id="cf-edit-course-name" style="font-size:1rem; color:#7a0202;"></p>
@@ -996,6 +997,7 @@
         </div>
       </div>
       <div class="modal-footer">
+        <a id="pledge-view-cert-btn" href="" target="_blank" class="btn btn-success fze px-4" style="display:none;"><i class="bi bi-file-earmark-pdf me-1"></i>Certificate</a>
         <button type="button" class="btn btn-secondary fze px-4" data-bs-dismiss="modal">Close</button>
         <button type="button" class="btn btn-success fze px-4" id="pledge-view-approve-btn" style="display:none;"><i class="fa-solid fa-check me-1"></i> Approve</button>
         <button type="button" class="btn btn-warning fze px-4" id="pledge-view-reject-btn" style="display:none;"><i class="fa-solid fa-xmark me-1"></i> Reject</button>

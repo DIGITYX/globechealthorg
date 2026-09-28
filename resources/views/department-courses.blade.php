@@ -21,23 +21,33 @@
             <div class="card border-0 shadow bg-light w-100 mb-4">
                 <div class="card-body">
                     {{-- Course-duration filter — same select styling as the admin view-course screen --}}
-                    <form method="GET" action="{{ route('department-courses', $departmentRow->academic_department_name) }}" id="duration-filter-form" class="d-flex flex-column flex-md-row gap-2 mb-3">
-                        <select class="form-select shadow-none fze main-font text-capitalize" id="duration-filter" name="duration" style="max-width: 260px;">
-                            <option value="">All Durations</option>
-                            @forelse($durations as $d)
-                                <option value="{{ $d }}" @selected($d === $duration)>{{ $d }}</option>
-                            @empty
-                                <option value="">No durations available</option>
-                            @endforelse
-                        </select>
-                        <noscript><button type="submit" class="btn web-btn-2 fze font-500">Filter</button></noscript>
-                    </form>
+                    <div class="row g-2 align-items-center mb-3">
+                        <div class="col-md-4">
+                            <form method="GET" action="{{ route('department-courses', $departmentRow->academic_department_name) }}" id="duration-filter-form">
+                                <select class="form-select shadow-none fze main-font text-capitalize" id="duration-filter" name="duration" style="max-width: 260px;">
+                                    <option value="">All Durations</option>
+                                    @forelse($durations as $d)
+                                        <option value="{{ $d }}" @selected($d === $duration)>{{ $d }}</option>
+                                    @empty
+                                        <option value="">No durations available</option>
+                                    @endforelse
+                                </select>
+                                <noscript><button type="submit" class="btn web-btn-2 fze font-500">Filter</button></noscript>
+                            </form>
+                        </div>
+                        <div class="col-md-4 ms-auto">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0 shadow-none fze"><i class="bi bi-search"></i></span>
+                                <input type="text" class="form-control border-start-0 shadow-none fze main-font" id="course-search" placeholder="Search course..." autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="table-responsive">
                         <table class="table table-bordered table-hover table-striped">
                             <thead>
                                 <tr>
-                                    <th scope="col" class="text-capitalize main-font fze text-start">sl. no.</th>
+                                    <th scope="col" class="text-capitalize main-font fze text-center">sl. no.</th>
                                     <th scope="col" class="text-capitalize main-font fze text-center">course name</th>
                                     <th scope="col" class="text-capitalize main-font fze text-center">short name</th>
                                     <th scope="col" class="text-capitalize main-font fze text-center">eligibility</th>
@@ -52,15 +62,15 @@
                             <tbody id="department-courses-table">
                                 @forelse($courses as $course)
                                     <tr>
-                                        <th scope="row" class="text-capitalize main-font fze text-start">{{ $loop->iteration }}</th>
-                                        <td class="text-capitalize main-font fze">{{ $course->academic_course_name }}</td>
-                                        <td class="text-capitalize main-font fze">{{ $course->academic_course_short_name }}</td>
-                                        <td class="text-capitalize main-font fze">{{ $course->choose_eligibility }}</td>
-                                        <td class="text-capitalize main-font fze">{{ $course->choose_duration }}</td>
-                                        <td class="text-capitalize main-font fze">{{ $course->course_hours ?: '—' }}</td>
-                                        <td class="text-capitalize main-font fze">{{ $course->choose_sem_or_year }}</td>
-                                        <td class="text-capitalize main-font fze">{{ $course->choose_sem_or_year_count }}</td>
-                                        <td class="text-capitalize main-font fze">₹{{ number_format((float) $course->academic_total_fees, 2) }}</td>
+                                        <th scope="row" class="text-capitalize main-font fze text-center">{{ $loop->iteration }}</th>
+                                        <td class="text-capitalize main-font fze text-center">{{ $course->academic_course_name }}</td>
+                                        <td class="text-capitalize main-font fze text-center">{{ $course->academic_course_short_name }}</td>
+                                        <td class="text-capitalize main-font fze text-center">{{ $course->choose_eligibility }}</td>
+                                        <td class="text-capitalize main-font fze text-center">{{ $course->choose_duration }}</td>
+                                        <td class="text-capitalize main-font fze text-center">{{ $course->course_hours ?: '—' }}</td>
+                                        <td class="text-capitalize main-font fze text-center">{{ $course->choose_sem_or_year }}</td>
+                                        <td class="text-capitalize main-font fze text-center">{{ $course->choose_sem_or_year_count }}</td>
+                                        <td class="text-capitalize main-font fze text-center">₹{{ number_format((float) $course->academic_total_fees, 2) }}</td>
                                         <td class="text-capitalize main-font fze text-center">
                                             <a href="{{ route('online-application') }}?department={{ urlencode($course->department) }}&course={{ urlencode($course->academic_course_name) }}"
                                                 class="btn btn-primary shadow-none border-0 fze font-500">Apply Now</a>
@@ -86,6 +96,16 @@
         $(document).ready(function() {
             $('#duration-filter').on('change', function() {
                 $('#duration-filter-form').submit();
+            });
+
+            // Live course search — filters table rows as you type
+            $('#course-search').on('input', function() {
+                var q = $(this).val().trim().toLowerCase();
+                $('#department-courses-table tr').each(function() {
+                    var $row = $(this);
+                    if ($row.find('td[colspan]').length) return; // keep empty-state row as is
+                    $row.toggle($row.text().toLowerCase().indexOf(q) !== -1);
+                });
             });
         });
     </script>

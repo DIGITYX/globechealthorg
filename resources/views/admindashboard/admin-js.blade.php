@@ -748,6 +748,10 @@
                 view: '.nav-pledge-rejected-view'
             },
             {
+                nav: '.nav-pledge-amount',
+                view: '.nav-pledge-amount-view'
+            },
+            {
                 nav: '.nav-old-students',
                 view: '.nav-old-students-view'
             },
@@ -4594,13 +4598,18 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     var courses = (response && response.courses) ? response.courses : [];
                     if (courses.length) {
                         $.each(courses, function(i, c) {
-                            $('#s226-course').append('<option value="' + c.course + '" class="text-capitalize main-font fze">' + c.course + '</option>');
+                            $('#s226-course').append('<option value="' + c.course + '" data-duration="' + (c.duration || '') + '" class="text-capitalize main-font fze">' + c.course + '</option>');
                         });
                     } else {
                         $('#s226-course').html('<option value="">No course found</option>');
                     }
+                    $('#s226-course-duration').val($('#s226-course').find('option:selected').data('duration') || '');
                 }
             });
+        });
+
+        $(document).on('change', '#s226-course', function() {
+            $('#s226-course-duration').val($(this).find('option:selected').data('duration') || '');
         });
 
         // ── Fee preview (session based — current session → new fee, else allotted old tier) ──
@@ -4608,11 +4617,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const course = $('#s226-course').val();
             const session = $('#s226-session').val();
             const centre = $('#s226-centre').val();
+            const duration = $('#s226-course-duration').val() || '';
             if (!course || !centre) {
                 $('#admin-226-fee-preview').hide();
                 return;
             }
-            $.get("{{ route('admin-student-226-resolve-fee') }}", { course: course, session: session, centre: centre }, function(res) {
+            $.get("{{ route('admin-student-226-resolve-fee') }}", { course: course, session: session, centre: centre, duration: duration }, function(res) {
                 if (res.status === 200) {
                     const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                     $('#admin-226-fee-preview-amount').text(amount);
@@ -8255,6 +8265,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let val = $(this).val();
             $('#old-course').html('<option value="">Choose Course</option>');
             $('#old-months').html('<option value="">Choose Months</option>');
+            $('#old-course-duration').val('');
             if (!val) return;
             $.ajax({
                 url: "{{ route('academics-old-fetch-courses-by-dept') }}",
@@ -8268,7 +8279,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         $('#old-course').html('<option value="">Choose Course</option>');
                         $.each(response.courses, function(index, value) {
                             $('#old-course').append(`
-                                    <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
+                                    <option value="${value.course}" data-duration="${value.duration || ''}" class="text-capitalize main-font fze">${value.course}</option>
                                 `);
                         });
                     } else {
@@ -8327,18 +8338,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
         $(document).on('change', '#old-session', function() { loadAdminOldBatchMonths(); populateYearFromSessionSelect('#old-session', '#old-year'); });
         $(document).on('change', '#old-year', function() { loadAdminOldBatchMonths(); });
-        $(document).on('change', '#old-course', function() { loadAdminOldBatchMonths(); });
+        $(document).on('change', '#old-course', function() {
+            // Track the selected course's duration — fees are unique per course + duration
+            $('#old-course-duration').val($(this).find('option:selected').data('duration') || '');
+            loadAdminOldBatchMonths();
+        });
 
         // Admin old student admission — show the old center fee allotted to the selected
         // institute (old_center_fee_type → old_center_fees), not session based.
         function fetchAdminOldFeePreview() {
             const course = $('#old-course').val();
             const centre = $('#old-centre').val();
+            const duration = $('#old-course-duration').val() || '';
             if (!course || !centre) {
                 $('#admin-old-fee-preview').hide();
                 return;
             }
-            $.get("{{ route('admin-old-student-resolve-fee') }}", { course: course, centre: centre }, function(res) {
+            $.get("{{ route('admin-old-student-resolve-fee') }}", { course: course, centre: centre, duration: duration }, function(res) {
                 if (res.status === 200 && res.has_center_fee) {
                     const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                     $('#admin-old-fee-preview-amount').text(amount);
@@ -10701,8 +10717,8 @@ function dsFormatDisplay(dateStr) {
         // Add Center Fee state: selected dept, saved fees (fetched once per dept),
         // and any unsaved edits captured when navigating between pages.
         let lastCfAddDept = '';
-        let cfAddFeesCache = {};        // dept -> { course: feeRow }
-        let cfAddPendingEdit = {};      // dept -> { course: {fee1, fee2, fee3, old, consultant} }
+        let cfAddFeesCache = {};        // dept -> { course||duration: feeRow }
+        let cfAddPendingEdit = {};      // dept -> { course||duration: {fee1, fee2, fee3, old, consultant} }
 
         // Capture any unsaved fee inputs on the current page before it is re-rendered.
         function cacheCfAddPageEdits(dept) {
@@ -10710,7 +10726,10 @@ function dsFormatDisplay(dateStr) {
             $('#cf-add-tbody tr').each(function () {
                 const course = $(this).data('course');
                 if (!course) return;
-                cfAddPendingEdit[dept][course] = {
+                // Key includes duration — same-name courses with different durations
+                // must cache their edits independently.
+                const duration = $(this).data('duration') || '';
+                cfAddPendingEdit[dept][course + '||' + duration] = {
                     fee1: $(this).find('.cf-fee1').val(),
                     fee2: $(this).find('.cf-fee2').val(),
                     fee3: $(this).find('.cf-fee3').val(),
@@ -10731,11 +10750,13 @@ function dsFormatDisplay(dateStr) {
             // Live search term (server-side filtering)
             const search = ($('#cf-add-search').val() || '').trim();
 
-            // Fetch existing fees once per department to pre-fill inputs
+            // Fetch existing fees once per department to pre-fill inputs.
+            // Keyed by course + '||' + duration because several courses share a
+            // name across durations (each duration has its own fee row).
             const fetchFees = function (feeRes) {
                 const existingFees = {};
                 if (feeRes.data) {
-                    feeRes.data.forEach(f => { existingFees[f.course] = f; });
+                    feeRes.data.forEach(f => { existingFees[f.course + '||' + (f.duration || '')] = f; });
                 }
                 cfAddFeesCache[dept] = existingFees;
                 renderCfAddPage(dept, page, search);
@@ -10779,16 +10800,18 @@ function dsFormatDisplay(dateStr) {
                     let rows = '';
                     courses.forEach(function (c, index) {
                         const courseName = c.academic_course_name;
-                        const existing = existingFees[courseName] || {};
+                        const cfDuration = c.choose_duration || '';
+                        const cfFeeKey = courseName + '||' + cfDuration;
+                        const existing = existingFees[cfFeeKey] || {};
                         // Pending (unsaved) edits override the saved fee values
-                        const pending = pendingEdits[courseName] || {};
+                        const pending = pendingEdits[cfFeeKey] || {};
                         const v1 = pending.fee1 !== undefined ? pending.fee1 : (existing.center_fee1 ?? 0);
                         const v2 = pending.fee2 !== undefined ? pending.fee2 : (existing.center_fee2 ?? 0);
                         const v3 = pending.fee3 !== undefined ? pending.fee3 : (existing.center_fee3 ?? 0);
                         const vo = pending.old !== undefined ? pending.old : (existing.old_fee ?? 0);
                         const vc = pending.consultant !== undefined ? pending.consultant : (existing.consultant_fee ?? 0);
                         rows += `
-                            <tr data-course="${courseName}" data-department="${dept}">
+                            <tr data-course="${courseName}" data-duration="${cfDuration}" data-department="${dept}">
                                 <td class="fze text-center align-middle">${startFrom + index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
                                 <td class="fze main-font text-center align-middle">${c.choose_duration || '—'}</td>
@@ -10798,7 +10821,7 @@ function dsFormatDisplay(dateStr) {
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee text-center" min="0" step="0.01" value="${vo}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-consultant-fee text-center" min="0" step="0.01" value="${vc}" placeholder="0"></td>
                                 <td class="text-center align-middle">
-                                    <button class="btn btn-sm text-white fze cf-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-dept="${dept}">
+                                    <button class="btn btn-sm text-white fze cf-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-duration="${cfDuration}" data-dept="${dept}">
                                         <i class="bi bi-save me-1"></i>Save
                                     </button>
                                 </td>
@@ -10868,7 +10891,8 @@ function dsFormatDisplay(dateStr) {
         // feeData: { fee1, fee2, fee3, old, consultant }
         // btn: optional row button for per-row visual feedback (null during Save All).
         // onComplete(ok, errorMsg): called once the request finishes.
-        function saveCenterFeeData(dept, course, feeData, btn, onComplete, silent) {
+        function saveCenterFeeData(dept, course, feeData, btn, onComplete, silent, duration) {
+            duration = duration === undefined ? '' : duration;
             if (btn) btn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i>');
 
             $.ajax({
@@ -10878,6 +10902,7 @@ function dsFormatDisplay(dateStr) {
                     _token: '{{ csrf_token() }}',
                     department: dept,
                     course: course,
+                    duration: duration,
                     center_fee1: feeData.fee1,
                     center_fee2: feeData.fee2,
                     center_fee3: feeData.fee3,
@@ -10886,8 +10911,9 @@ function dsFormatDisplay(dateStr) {
                 },
                 success: function () {
                     // Saved values are now durable, so drop the pending-edit cache entry
-                    if (cfAddPendingEdit[dept] && cfAddPendingEdit[dept][course]) {
-                        delete cfAddPendingEdit[dept][course];
+                    const savedKey = course + '||' + duration;
+                    if (cfAddPendingEdit[dept] && cfAddPendingEdit[dept][savedKey]) {
+                        delete cfAddPendingEdit[dept][savedKey];
                     }
                     if (btn) {
                         btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Saved');
@@ -10915,6 +10941,7 @@ function dsFormatDisplay(dateStr) {
             const row = btn.closest('tr');
             const dept = row.data('department');
             const course = row.data('course');
+            const duration = row.data('duration') || '';
             const feeData = {
                 fee1: row.find('.cf-fee1').val(),
                 fee2: row.find('.cf-fee2').val(),
@@ -10922,7 +10949,7 @@ function dsFormatDisplay(dateStr) {
                 old: row.find('.cf-old-fee').val(),
                 consultant: row.find('.cf-consultant-fee').val()
             };
-            saveCenterFeeData(dept, course, feeData, btn, null, false);
+            saveCenterFeeData(dept, course, feeData, btn, null, false, duration);
         });
 
         // Save All — persists every course that has unsaved edits across ALL
@@ -10950,8 +10977,12 @@ function dsFormatDisplay(dateStr) {
             let failed = 0;
             let firstError = '';
 
-            courses.forEach(function (course) {
-                const data = pending[course];
+            courses.forEach(function (courseKey) {
+                const data = pending[courseKey];
+                // Pending-edit keys are 'course||duration'
+                const sep = courseKey.indexOf('||');
+                const course = sep === -1 ? courseKey : courseKey.slice(0, sep);
+                const duration = sep === -1 ? '' : courseKey.slice(sep + 2);
                 saveCenterFeeData(lastCfAddDept, course, data, null, function (ok, errMsg) {
                     completed++;
                     if (!ok) {
@@ -10966,7 +10997,7 @@ function dsFormatDisplay(dateStr) {
                             showLiveToast('success', 'Center Fee', 'Saved ' + courses.length + ' course(s) successfully.');
                         }
                     }
-                }, true);
+                }, true, duration);
             });
         });
 
@@ -10976,7 +11007,7 @@ function dsFormatDisplay(dateStr) {
 
         // View Center Fee state: selected dept, cached fee records, current page
         let lastCfViewDept = '';
-        let cfViewFeesCache = {};   // dept -> { course: feeRow }
+        let cfViewFeesCache = {};   // dept -> { course||duration: feeRow }
         let currentCfViewPage = 1;
 
         // Load ALL courses of the department (paginated) and merge in saved fees.
@@ -10998,7 +11029,9 @@ function dsFormatDisplay(dateStr) {
                 if (dept !== lastCfViewDept) return;
                 const feeMap = {};
                 if (feeRes.data) {
-                    feeRes.data.forEach(f => { feeMap[f.course] = f; });
+                    // Key includes duration — same-name courses across durations
+                    // each have their own fee row.
+                    feeRes.data.forEach(f => { feeMap[f.course + '||' + (f.duration || '')] = f; });
                 }
                 cfViewFeesCache[dept] = feeMap;
                 renderCfViewPage(dept, page, search);
@@ -11047,13 +11080,15 @@ function dsFormatDisplay(dateStr) {
                     let rows = '';
                     courses.forEach(function (c, index) {
                         const courseName = c.academic_course_name;
-                        const f = feeMap[courseName];
+                        const cfViewDuration = c.choose_duration || '';
+                        const f = feeMap[courseName + '||' + cfViewDuration];
                         const hasFee = !!f;
                         const money = function (v) { return '₹' + (parseFloat(v) || 0).toFixed(2); };
                         const actions = hasFee
                             ? `<button class="btn btn-sm btn-primary fze cf-view-edit-btn me-1"
                                     data-id="${f.id}"
                                     data-course="${courseName}"
+                                    data-duration="${cfViewDuration}"
                                     data-fee1="${f.center_fee1}"
                                     data-fee2="${f.center_fee2}"
                                     data-fee3="${f.center_fee3}"
@@ -11061,7 +11096,7 @@ function dsFormatDisplay(dateStr) {
                                     data-con="${f.consultant_fee}">
                                     <i class="bi bi-pencil"></i> Edit
                                 </button>
-                                <button class="btn btn-sm btn-danger fze cf-view-delete-btn" data-id="${f.id}" data-course="${courseName}">
+                                <button class="btn btn-sm btn-danger fze cf-view-delete-btn" data-id="${f.id}" data-course="${courseName}" data-duration="${cfViewDuration}">
                                     <i class="bi bi-trash"></i> Delete
                                 </button>`
                             : '<span class="text-muted fze small">Not set</span>';
@@ -11140,9 +11175,9 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             $('#cf-edit-id').val(btn.data('id'));
             $('#cf-edit-course-name').text(btn.data('course'));
-            // Read-only duration: taken from the row's Course Duration cell
-            const duration = $('#cf-view-tbody tr[data-id="' + btn.data('id') + '"] td:nth-child(3)').text().trim() || '—';
-            $('#cf-edit-course-duration').text(duration);
+            // Duration lives on the fee row now — use it directly
+            $('#cf-edit-course-duration').text(btn.data('duration') || '—');
+            $('#cf-edit-duration').val(btn.data('duration') || '');
             $('#cf-edit-fee1').val(btn.data('fee1'));
             $('#cf-edit-fee2').val(btn.data('fee2'));
             $('#cf-edit-fee3').val(btn.data('fee3'));
@@ -11157,6 +11192,7 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             const id      = $('#cf-edit-id').val();
             const course  = $('#cf-edit-course-name').text();
+            const duration = $('#cf-edit-duration').val() || '';
             const dept    = $('#cf-view-department').val();
             const fee1    = $('#cf-edit-fee1').val();
             const fee2    = $('#cf-edit-fee2').val();
@@ -11173,6 +11209,7 @@ function dsFormatDisplay(dateStr) {
                     _token: '{{ csrf_token() }}',
                     department: dept,
                     course: course,
+                    duration: duration,
                     center_fee1: fee1,
                     center_fee2: fee2,
                     center_fee3: fee3,
@@ -11237,8 +11274,8 @@ function dsFormatDisplay(dateStr) {
         // Add Old Center Fee state: selected dept, saved fees (fetched once per dept),
         // and any unsaved edits captured when navigating between pages.
         let lastOcfAddDept = '';
-        let ocfAddFeesCache = {};        // dept -> { course: feeRow }
-        let ocfAddPendingEdit = {};      // dept -> { course: {old1, old2, old3, consultant} }
+        let ocfAddFeesCache = {};        // dept -> { course||duration: feeRow }
+        let ocfAddPendingEdit = {};      // dept -> { course||duration: {old1, old2, old3, consultant} }
         let ocfAddCourses = [];          // courses of the current dept (cached for pagination)
         let ocfAddPage = 1;              // current page (1-based)
         let ocfAddLoadToken = 0;         // guards against stale AJAX responses
@@ -11250,7 +11287,10 @@ function dsFormatDisplay(dateStr) {
             $('#ocf-add-tbody tr').each(function () {
                 const course = $(this).data('course');
                 if (!course) return;
-                ocfAddPendingEdit[dept][course] = {
+                // Key includes duration — same-name courses with different durations
+                // must cache their edits independently.
+                const duration = $(this).data('duration') || '';
+                ocfAddPendingEdit[dept][course + '||' + duration] = {
                     old1: $(this).find('.ocf-old-fee1').val(),
                     old2: $(this).find('.ocf-old-fee2').val(),
                     old3: $(this).find('.ocf-old-fee3').val(),
@@ -11332,11 +11372,13 @@ function dsFormatDisplay(dateStr) {
                 });
             };
 
-            // Fetch existing fees once per department to pre-fill inputs
+            // Fetch existing fees once per department to pre-fill inputs.
+            // Keyed by course + '||' + duration because several courses share a
+            // name across durations (each duration has its own fee row).
             const fetchFees = function (feeRes) {
                 const existingFees = {};
                 if (feeRes.data) {
-                    feeRes.data.forEach(f => { existingFees[f.course] = f; });
+                    feeRes.data.forEach(f => { existingFees[f.course + '||' + (f.duration || '')] = f; });
                 }
                 ocfAddFeesCache[dept] = existingFees;
                 fetchOcfAddCourses(dept);
@@ -11383,15 +11425,17 @@ function dsFormatDisplay(dateStr) {
             pageCourses.forEach(function (c, idx) {
                 const index = start + idx + 1; // continuous serial across pages
                 const courseName = c.course;
-                const existing = existingFees[courseName] || {};
+                const ocfDuration = c.duration || '';
+                const ocfFeeKey = courseName + '||' + ocfDuration;
+                const existing = existingFees[ocfFeeKey] || {};
                 // Pending (unsaved) edits override the saved fee values
-                const pending = pendingEdits[courseName] || {};
+                const pending = pendingEdits[ocfFeeKey] || {};
                 const v1 = pending.old1 !== undefined ? pending.old1 : (existing.old_fee1 ?? 0);
                 const v2 = pending.old2 !== undefined ? pending.old2 : (existing.old_fee2 ?? 0);
                 const v3 = pending.old3 !== undefined ? pending.old3 : (existing.old_fee3 ?? 0);
                 const vc = pending.consultant !== undefined ? pending.consultant : (existing.consultant_fee ?? 0);
                 rows += `
-                            <tr data-course="${courseName}" data-department="${dept}">
+                            <tr data-course="${courseName}" data-duration="${ocfDuration}" data-department="${dept}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
                                 <td class="fze main-font text-center align-middle">${c.duration || '—'}</td>
@@ -11400,7 +11444,7 @@ function dsFormatDisplay(dateStr) {
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-consultant-fee text-center" min="0" step="0.01" value="${vc}" placeholder="0"></td>
                                 <td class="text-center align-middle">
-                                    <button class="btn btn-sm text-white fze ocf-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-dept="${dept}">
+                                    <button class="btn btn-sm text-white fze ocf-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-duration="${ocfDuration}" data-dept="${dept}">
                                         <i class="bi bi-save me-1"></i>Save
                                     </button>
                                 </td>
@@ -11418,10 +11462,13 @@ function dsFormatDisplay(dateStr) {
         $(document).on('input', '#ocf-add-tbody .ocf-old-fee1, #ocf-add-tbody .ocf-old-fee2, #ocf-add-tbody .ocf-old-fee3, #ocf-add-tbody .ocf-consultant-fee', function () {
             const row = $(this).closest('tr');
             const course = row.data('course');
+            const duration = row.data('duration') || '';
             const dept = row.data('department');
             if (!course || !dept) return;
             if (!ocfAddPendingEdit[dept]) ocfAddPendingEdit[dept] = {};
-            ocfAddPendingEdit[dept][course] = {
+            // Key includes duration — same-name courses with different durations
+            // must cache their edits independently.
+            ocfAddPendingEdit[dept][course + '||' + duration] = {
                 old1: row.find('.ocf-old-fee1').val(),
                 old2: row.find('.ocf-old-fee2').val(),
                 old3: row.find('.ocf-old-fee3').val(),
@@ -11472,7 +11519,8 @@ function dsFormatDisplay(dateStr) {
 
         // Low-level save routine shared by row save and Save All.
         // feeData: { old1, old2, old3, consultant }
-        function saveOcfFeeData(dept, course, feeData, btn, onComplete, silent) {
+        function saveOcfFeeData(dept, course, feeData, btn, onComplete, silent, duration) {
+            duration = duration === undefined ? '' : duration;
             if (btn) btn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i>');
 
             $.ajax({
@@ -11482,19 +11530,21 @@ function dsFormatDisplay(dateStr) {
                     _token: '{{ csrf_token() }}',
                     department: dept,
                     course: course,
+                    duration: duration,
                     old_fee1: feeData.old1,
                     old_fee2: feeData.old2,
                     old_fee3: feeData.old3,
                     consultant_fee: feeData.consultant
                 },
                 success: function () {
-                    if (ocfAddPendingEdit[dept] && ocfAddPendingEdit[dept][course]) {
-                        delete ocfAddPendingEdit[dept][course];
+                    const savedKey = course + '||' + duration;
+                    if (ocfAddPendingEdit[dept] && ocfAddPendingEdit[dept][savedKey]) {
+                        delete ocfAddPendingEdit[dept][savedKey];
                     }
                     // Keep the fees cache fresh so a re-render (e.g. after paging)
                     // shows the just-saved values.
                     if (!ocfAddFeesCache[dept]) ocfAddFeesCache[dept] = {};
-                    ocfAddFeesCache[dept][course] = {
+                    ocfAddFeesCache[dept][savedKey] = {
                         old_fee1: feeData.old1,
                         old_fee2: feeData.old2,
                         old_fee3: feeData.old3,
@@ -11526,13 +11576,14 @@ function dsFormatDisplay(dateStr) {
             const row = btn.closest('tr');
             const dept = row.data('department');
             const course = row.data('course');
+            const duration = row.data('duration') || '';
             const feeData = {
                 old1: row.find('.ocf-old-fee1').val(),
                 old2: row.find('.ocf-old-fee2').val(),
                 old3: row.find('.ocf-old-fee3').val(),
                 consultant: row.find('.ocf-consultant-fee').val()
             };
-            saveOcfFeeData(dept, course, feeData, btn, null, false);
+            saveOcfFeeData(dept, course, feeData, btn, null, false, duration);
         });
 
         // Save All — persists every course that has unsaved edits
@@ -11557,8 +11608,12 @@ function dsFormatDisplay(dateStr) {
             let failed = 0;
             let firstError = '';
 
-            courses.forEach(function (course) {
-                const data = pending[course];
+            courses.forEach(function (courseKey) {
+                const data = pending[courseKey];
+                // Pending-edit keys are 'course||duration'
+                const sep = courseKey.indexOf('||');
+                const course = sep === -1 ? courseKey : courseKey.slice(0, sep);
+                const duration = sep === -1 ? '' : courseKey.slice(sep + 2);
                 saveOcfFeeData(lastOcfAddDept, course, data, null, function (ok, errMsg) {
                     completed++;
                     if (!ok) {
@@ -11573,7 +11628,7 @@ function dsFormatDisplay(dateStr) {
                             showLiveToast('success', 'Old Center Fee', 'Saved ' + courses.length + ' course(s) successfully.');
                         }
                     }
-                }, true);
+                }, true, duration);
             });
         });
 
@@ -11626,7 +11681,9 @@ function dsFormatDisplay(dateStr) {
                 if (dept !== lastOcfViewDept) return;
                 const feeMap = {};
                 if (feeRes.data) {
-                    feeRes.data.forEach(f => { feeMap[f.course] = f; });
+                    // Key includes duration — same-name courses across durations
+                    // each have their own fee row.
+                    feeRes.data.forEach(f => { feeMap[f.course + '||' + (f.duration || '')] = f; });
                 }
                 ocfViewFeesCache[dept] = feeMap;
                 fetchOcfViewCourses(dept);
@@ -11676,20 +11733,22 @@ function dsFormatDisplay(dateStr) {
             pageCourses.forEach(function (c, idx) {
                 const index = start + idx + 1; // continuous serial across pages
                 const courseName = c.course;
-                const f = feeMap[courseName];
+                const ocfViewDuration = c.duration || '';
+                const f = feeMap[courseName + '||' + ocfViewDuration];
                 const hasFee = !!f;
                 const money = function (v) { return '₹' + (parseFloat(v) || 0).toFixed(2); };
                 const actions = hasFee
                     ? `<button class="btn btn-sm btn-primary fze ocf-view-edit-btn me-1"
                                     data-id="${f.id}"
                                     data-course="${courseName}"
+                                    data-duration="${ocfViewDuration}"
                                     data-old1="${f.old_fee1}"
                                     data-old2="${f.old_fee2}"
                                     data-old3="${f.old_fee3}"
                                     data-con="${f.consultant_fee}">
                                     <i class="bi bi-pencil"></i> Edit
                                 </button>
-                                <button class="btn btn-sm btn-danger fze ocf-view-delete-btn" data-id="${f.id}" data-course="${courseName}">
+                                <button class="btn btn-sm btn-danger fze ocf-view-delete-btn" data-id="${f.id}" data-course="${courseName}" data-duration="${ocfViewDuration}">
                                     <i class="bi bi-trash"></i> Delete
                                 </button>`
                     : '<span class="text-muted fze small">Not set</span>';
@@ -11752,9 +11811,9 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             $('#ocf-edit-id').val(btn.data('id'));
             $('#ocf-edit-course-name').text(btn.data('course'));
-            // Read-only duration: resolved from the cached course list
-            const editCourseRow = ocfViewCourses.find(x => x.course === btn.data('course'));
-            $('#ocf-edit-course-duration').text(editCourseRow ? (editCourseRow.duration || '—') : '—');
+            // Duration lives on the fee row now — use it directly
+            $('#ocf-edit-course-duration').text(btn.data('duration') || '—');
+            $('#ocf-edit-duration').val(btn.data('duration') || '');
             $('#ocf-edit-old-fee1').val(btn.data('old1'));
             $('#ocf-edit-old-fee2').val(btn.data('old2'));
             $('#ocf-edit-old-fee3').val(btn.data('old3'));
@@ -11767,6 +11826,7 @@ function dsFormatDisplay(dateStr) {
         $('#ocf-edit-save-btn').on('click', function () {
             const btn = $(this);
             const course  = $('#ocf-edit-course-name').text();
+            const duration = $('#ocf-edit-duration').val() || '';
             const dept    = $('#ocf-view-department').val();
             const old1    = $('#ocf-edit-old-fee1').val();
             const old2    = $('#ocf-edit-old-fee2').val();
@@ -11782,6 +11842,7 @@ function dsFormatDisplay(dateStr) {
                     _token: '{{ csrf_token() }}',
                     department: dept,
                     course: course,
+                    duration: duration,
                     old_fee1: old1,
                     old_fee2: old2,
                     old_fee3: old3,
@@ -15190,11 +15251,13 @@ function dsFormatDisplay(dateStr) {
                 });
             };
 
-            // Fetch existing fees once per department to pre-fill inputs
+            // Fetch existing fees once per department to pre-fill inputs.
+            // Keyed by course + '||' + duration because several courses share a
+            // name across durations (each duration has its own fee row).
             const fetchFees = function (feeRes) {
                 const existingFees = {};
                 if (feeRes.data) {
-                    feeRes.data.forEach(f => { existingFees[f.course] = f; });
+                    feeRes.data.forEach(f => { existingFees[f.course + '||' + (f.duration || '')] = f; });
                 }
                 ocf226AddFeesCache[dept] = existingFees;
                 fetchOcf226AddCourses(dept);
@@ -15241,16 +15304,18 @@ function dsFormatDisplay(dateStr) {
             pageCourses.forEach(function (c, idx) {
                 const index = start + idx + 1; // continuous serial across pages
                 const courseName = c.course;
-                const existing = existingFees[courseName] || {};
+                const duration226 = c.duration || '';
+                const feeKey226 = courseName + '||' + duration226;
+                const existing = existingFees[feeKey226] || {};
                 // Pending (unsaved) edits override the saved fee values
-                const pending = pendingEdits[courseName] || {};
+                const pending = pendingEdits[feeKey226] || {};
                 const v1 = pending.old1 !== undefined ? pending.old1 : (existing.old_fee1 ?? 0);
                 const v2 = pending.old2 !== undefined ? pending.old2 : (existing.old_fee2 ?? 0);
                 const v3 = pending.old3 !== undefined ? pending.old3 : (existing.old_fee3 ?? 0);
                 const vn = pending.newfee !== undefined ? pending.newfee : (existing.new_fee ?? 0);
                 const vc = pending.consultant !== undefined ? pending.consultant : (existing.consultant_fee ?? 0);
                 rows += `
-                            <tr data-course="${courseName}" data-department="${dept}">
+                            <tr data-course="${courseName}" data-duration="${duration226}" data-department="${dept}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
                                 <td class="fze main-font text-center align-middle">${c.duration || '—'}</td>
@@ -15260,7 +15325,7 @@ function dsFormatDisplay(dateStr) {
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-new-fee text-center" min="0" step="0.01" value="${vn}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-consultant-fee text-center" min="0" step="0.01" value="${vc}" placeholder="0"></td>
                                 <td class="text-center align-middle">
-                                    <button class="btn btn-sm text-white fze ocf226-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-dept="${dept}">
+                                    <button class="btn btn-sm text-white fze ocf226-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-duration="${duration226}" data-dept="${dept}">
                                         <i class="bi bi-save me-1"></i>Save
                                     </button>
                                 </td>
@@ -15278,10 +15343,13 @@ function dsFormatDisplay(dateStr) {
         $(document).on('input', '#ocf226-add-tbody .ocf226-old-fee1, #ocf226-add-tbody .ocf226-old-fee2, #ocf226-add-tbody .ocf226-old-fee3, #ocf226-add-tbody .ocf226-new-fee, #ocf226-add-tbody .ocf226-consultant-fee', function () {
             const row = $(this).closest('tr');
             const course = row.data('course');
+            const duration = row.data('duration') || '';
             const dept = row.data('department');
             if (!course || !dept) return;
             if (!ocf226AddPendingEdit[dept]) ocf226AddPendingEdit[dept] = {};
-            ocf226AddPendingEdit[dept][course] = {
+            // Key includes duration — same-name courses with different durations
+            // must cache their edits independently.
+            ocf226AddPendingEdit[dept][course + '||' + duration] = {
                 old1: row.find('.ocf226-old-fee1').val(),
                 old2: row.find('.ocf226-old-fee2').val(),
                 old3: row.find('.ocf226-old-fee3').val(),
@@ -15333,7 +15401,8 @@ function dsFormatDisplay(dateStr) {
 
         // Low-level save routine shared by row save and Save All.
         // feeData: { old1, old2, old3, newfee, consultant }
-        function saveOcf226FeeData(dept, course, feeData, btn, onComplete, silent) {
+        function saveOcf226FeeData(dept, course, feeData, btn, onComplete, silent, duration) {
+            duration = duration === undefined ? '' : duration;
             if (btn) btn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i>');
 
             $.ajax({
@@ -15343,6 +15412,7 @@ function dsFormatDisplay(dateStr) {
                     _token: '{{ csrf_token() }}',
                     department: dept,
                     course: course,
+                    duration: duration,
                     old_fee1: feeData.old1,
                     old_fee2: feeData.old2,
                     old_fee3: feeData.old3,
@@ -15350,13 +15420,14 @@ function dsFormatDisplay(dateStr) {
                     consultant_fee: feeData.consultant
                 },
                 success: function () {
-                    if (ocf226AddPendingEdit[dept] && ocf226AddPendingEdit[dept][course]) {
-                        delete ocf226AddPendingEdit[dept][course];
+                    const savedKey = course + '||' + duration;
+                    if (ocf226AddPendingEdit[dept] && ocf226AddPendingEdit[dept][savedKey]) {
+                        delete ocf226AddPendingEdit[dept][savedKey];
                     }
                     // Keep the fees cache fresh so a re-render (e.g. after paging)
                     // shows the just-saved values.
                     if (!ocf226AddFeesCache[dept]) ocf226AddFeesCache[dept] = {};
-                    ocf226AddFeesCache[dept][course] = {
+                    ocf226AddFeesCache[dept][savedKey] = {
                         old_fee1: feeData.old1,
                         old_fee2: feeData.old2,
                         old_fee3: feeData.old3,
@@ -15389,6 +15460,7 @@ function dsFormatDisplay(dateStr) {
             const row = btn.closest('tr');
             const dept = row.data('department');
             const course = row.data('course');
+            const duration = row.data('duration') || '';
             const feeData = {
                 old1: row.find('.ocf226-old-fee1').val(),
                 old2: row.find('.ocf226-old-fee2').val(),
@@ -15396,7 +15468,7 @@ function dsFormatDisplay(dateStr) {
                 newfee: row.find('.ocf226-new-fee').val(),
                 consultant: row.find('.ocf226-consultant-fee').val()
             };
-            saveOcf226FeeData(dept, course, feeData, btn, null, false);
+            saveOcf226FeeData(dept, course, feeData, btn, null, false, duration);
         });
 
         // Save All — persists every course that has unsaved edits
@@ -15421,8 +15493,12 @@ function dsFormatDisplay(dateStr) {
             let failed = 0;
             let firstError = '';
 
-            courses.forEach(function (course) {
-                const data = pending[course];
+            courses.forEach(function (courseKey) {
+                const data = pending[courseKey];
+                // Pending-edit keys are 'course||duration'
+                const sep = courseKey.indexOf('||');
+                const course = sep === -1 ? courseKey : courseKey.slice(0, sep);
+                const duration = sep === -1 ? '' : courseKey.slice(sep + 2);
                 saveOcf226FeeData(lastOcf226AddDept, course, data, null, function (ok, errMsg) {
                     completed++;
                     if (!ok) {
@@ -15437,7 +15513,7 @@ function dsFormatDisplay(dateStr) {
                             showLiveToast('success', 'Old Center Fee', 'Saved ' + courses.length + ' course(s) successfully.');
                         }
                     }
-                }, true);
+                }, true, duration);
             });
         });
 
@@ -15490,7 +15566,9 @@ function dsFormatDisplay(dateStr) {
                 if (dept !== lastOcf226ViewDept) return;
                 const feeMap = {};
                 if (feeRes.data) {
-                    feeRes.data.forEach(f => { feeMap[f.course] = f; });
+                    // Key includes duration — same-name courses across durations
+                    // each have their own fee row.
+                    feeRes.data.forEach(f => { feeMap[f.course + '||' + (f.duration || '')] = f; });
                 }
                 ocf226ViewFeesCache[dept] = feeMap;
                 fetchOcf226ViewCourses(dept);
@@ -15540,13 +15618,15 @@ function dsFormatDisplay(dateStr) {
             pageCourses.forEach(function (c, idx) {
                 const index = start + idx + 1; // continuous serial across pages
                 const courseName = c.course;
-                const f = feeMap[courseName];
+                const duration = c.duration || '';
+                const f = feeMap[courseName + '||' + duration];
                 const hasFee = !!f;
                 const money = function (v) { return '₹' + (parseFloat(v) || 0).toFixed(2); };
                 const actions = hasFee
                     ? `<button class="btn btn-sm btn-primary fze ocf226-view-edit-btn me-1"
                                     data-id="${f.id}"
                                     data-course="${courseName}"
+                                    data-duration="${duration}"
                                     data-old1="${f.old_fee1}"
                                     data-old2="${f.old_fee2}"
                                     data-old3="${f.old_fee3}"
@@ -15554,18 +15634,18 @@ function dsFormatDisplay(dateStr) {
                                     data-con="${f.consultant_fee}">
                                     <i class="bi bi-pencil"></i> Edit
                                 </button>
-                                <button class="btn btn-sm btn-danger fze ocf226-view-delete-btn" data-id="${f.id}" data-course="${courseName}">
+                                <button class="btn btn-sm btn-danger fze ocf226-view-delete-btn" data-id="${f.id}" data-course="${courseName}" data-duration="${duration}">
                                     <i class="bi bi-trash"></i> Delete
                                 </button>`
                     : '<span class="text-muted fze small">Not set</span>';
 
                 // Duration lives on the course record (read-only display)
-                const duration = c.duration || '—';
+                const durationLabel = duration || '—';
                 rows += `
                             <tr data-id="${f ? f.id : ''}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
-                                <td class="fze main-font text-center align-middle">${duration}</td>
+                                <td class="fze main-font text-center align-middle">${durationLabel}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee1 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee2 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee3 : 0)}</td>
@@ -15618,9 +15698,9 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             $('#ocf226-edit-id').val(btn.data('id'));
             $('#ocf226-edit-course-name').text(btn.data('course'));
-            // Read-only duration: resolved from the cached course list
-            const editCourseRow = ocf226ViewCourses.find(x => x.course === btn.data('course'));
-            $('#ocf226-edit-course-duration').text(editCourseRow ? (editCourseRow.duration || '—') : '—');
+            // Duration is stored on the fee row now — use it directly
+            $('#ocf226-edit-course-duration').text(btn.data('duration') || '—');
+            $('#ocf226-edit-duration').val(btn.data('duration') || '');
             $('#ocf226-edit-old-fee1').val(btn.data('old1'));
             $('#ocf226-edit-old-fee2').val(btn.data('old2'));
             $('#ocf226-edit-old-fee3').val(btn.data('old3'));
@@ -15634,6 +15714,7 @@ function dsFormatDisplay(dateStr) {
         $('#ocf226-edit-save-btn').on('click', function () {
             const btn = $(this);
             const course  = $('#ocf226-edit-course-name').text();
+            const duration = $('#ocf226-edit-duration').val() || '';
             const dept    = $('#ocf226-view-department').val();
             const old1    = $('#ocf226-edit-old-fee1').val();
             const old2    = $('#ocf226-edit-old-fee2').val();
@@ -15650,6 +15731,7 @@ function dsFormatDisplay(dateStr) {
                     _token: '{{ csrf_token() }}',
                     department: dept,
                     course: course,
+                    duration: duration,
                     old_fee1: old1,
                     old_fee2: old2,
                     old_fee3: old3,
@@ -19670,6 +19752,7 @@ function dsFormatDisplay(dateStr) {
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze me-1 pledge-view-btn" data-id="' + p.id + '"><i class="bi bi-eye"></i></button>';
                     if (status === 'approved') {
+                        html += '<a href="{{ url("pledge-certificate") }}/' + p.id + '" target="_blank" class="btn btn-sm btn-success fze me-1" title="Download Certificate"><i class="bi bi-file-earmark-pdf"></i> Certificate</a>';
                         html += '<button class="btn btn-sm btn-danger fze pledge-delete-btn" data-id="' + p.id + '"><i class="fa-solid fa-trash"></i></button>';
                     }
                     html += '</td>';
@@ -19735,11 +19818,16 @@ function dsFormatDisplay(dateStr) {
             } else {
                 $('#pledge-view-rejection-block').hide();
             }
-            // Approve/Reject buttons in modal footer only for pending pledges
+            // Approve/Reject buttons in modal footer only for pending pledges;
+            // Certificate download only for approved pledges
             $('#pledge-view-approve-btn, #pledge-view-reject-btn').hide();
+            $('#pledge-view-cert-btn').hide();
             if (p.status === 'pending') {
                 $('#pledge-view-approve-btn').data('id', p.id).show();
                 $('#pledge-view-reject-btn').data('id', p.id).show();
+            }
+            if (p.status === 'approved') {
+                $('#pledge-view-cert-btn').attr('href', '{{ url("pledge-certificate") }}/' + p.id).show();
             }
             $('#pledgeViewModal').modal('show');
         });
@@ -19815,6 +19903,44 @@ function dsFormatDisplay(dateStr) {
                 try { msg = xhr.responseJSON.message || msg; } catch(e) {}
                 $('.show-result-pledge-reject').html('<div class="alert alert-danger fze">' + msg + '</div>');
                 $btn.prop('disabled', false).text('Save changes');
+            }
+        });
+    });
+
+    // ─── Pledge amount setting ───
+    window.loadPledgeAmount = function() {
+        $.get('{{ route("fetch-pledge-setting") }}', function(resp) {
+            if (resp.status === 200) {
+                $('#pledge-amount-input').val(resp.pledge_amount > 0 ? resp.pledge_amount : '');
+            }
+        });
+    };
+
+    $(document).on('click', '.nav-pledge-amount', function() { window.loadPledgeAmount(); });
+
+    $('#save-pledge-amount-btn').on('click', function() {
+        var amount = $('#pledge-amount-input').val();
+        if (amount === '' || parseFloat(amount) < 0) {
+            $('.show-result-pledge-amount').html('<div class="alert alert-danger fze">Please enter a valid amount.</div>');
+            return;
+        }
+        var $btn = $(this);
+        $btn.prop('disabled', true);
+        $.post({
+            url: '{{ route("save-pledge-setting") }}',
+            data: { pledge_amount: amount, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status === 200) {
+                    $('.show-result-pledge-amount').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    showLiveToast('success', 'Saved', response.message);
+                }
+                $btn.prop('disabled', false);
+            },
+            error: function(xhr) {
+                var msg = 'Something went wrong.';
+                try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                $('.show-result-pledge-amount').html('<div class="alert alert-danger fze">' + msg + '</div>');
+                $btn.prop('disabled', false);
             }
         });
     });

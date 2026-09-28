@@ -15,6 +15,7 @@ class CenterFee extends Model
     protected $fillable = [
         'department',
         'course',
+        'duration',
         'center_fee1',
         'center_fee2',
         'center_fee3',
@@ -80,11 +81,29 @@ class CenterFee extends Model
     }
 
     /**
+     * Fetch the fee row for a course, matching by (course, duration) when the
+     * duration is known. Falls back to a name-only match for legacy data.
+     */
+    public static function feeRowFor(string $courseName, ?string $duration = null): ?self
+    {
+        $query = self::where('course', $courseName);
+
+        if ($duration !== null && trim((string) $duration) !== '') {
+            $row = (clone $query)->where('duration', $duration)->first();
+            if ($row) {
+                return $row;
+            }
+        }
+
+        return $query->first();
+    }
+
+    /**
      * Resolve the applicable fee for a given institute and session.
      */
-    public static function resolveForAdmission(AddInstitute $institute, string $courseName, ?string $sessionName = null): float
+    public static function resolveForAdmission(AddInstitute $institute, string $courseName, ?string $sessionName = null, ?string $duration = null): float
     {
-        $feeRow = self::where('course', $courseName)->first();
+        $feeRow = self::feeRowFor($courseName, $duration);
         if (!$feeRow) {
             return (float) (CreateCourse::where('academic_course_name', $courseName)->value('academic_total_fees') ?? 0);
         }
@@ -106,9 +125,9 @@ class CenterFee extends Model
      * Return structured fee info for a given institute + course + session.
      * Used by the ResolveFee API for the live fee preview in the admission form.
      */
-    public static function resolveInfo(AddInstitute $institute, string $courseName, ?string $sessionName = null): array
+    public static function resolveInfo(AddInstitute $institute, string $courseName, ?string $sessionName = null, ?string $duration = null): array
     {
-        $feeRow      = self::where('course', $courseName)->first();
+        $feeRow      = self::feeRowFor($courseName, $duration);
         $fallbackFee = (float) (CreateCourse::where('academic_course_name', $courseName)->value('academic_total_fees') ?? 0);
 
         if (!$feeRow) {

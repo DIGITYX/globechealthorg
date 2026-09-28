@@ -473,6 +473,9 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("approve-pledge", "ApprovePledge")->name("approve-pledge");
         Route::post("reject-pledge", "RejectPledge")->name("reject-pledge");
         Route::post("delete-pledge", "DeletePledge")->name("delete-pledge");
+        Route::get("fetch-pledge-setting", "GetPledgeSetting")->name("fetch-pledge-setting");
+        Route::post("save-pledge-setting", "SavePledgeSetting")->name("save-pledge-setting");
+        Route::get("pledge-certificate/{id}", "AdminPledgeCertificate")->name("admin-pledge-certificate");
 
         Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
         // Career Path

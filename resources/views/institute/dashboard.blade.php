@@ -1269,11 +1269,7 @@
 
 
 
-                                                            <div class="col-md-6 ps-1">
-
-
-
-                                                                <select id="applicant-course" name="applicant-course" class="form-select shadow-none main-font fze">
+                                                            <div class="col-md-6 ps-1">                                                                <select id="applicant-course" name="applicant-course" class="form-select shadow-none main-font fze">
 
 
 
@@ -1284,6 +1280,8 @@
                                                                 </select>
 
 
+
+                                                                <input type="hidden" id="applicant-course-duration" name="applicant-course-duration" value="">
 
                                                                 <small class="fze main-font text-muted" id="course-fees-display" style="display:none;"></small>
 

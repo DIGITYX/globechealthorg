@@ -161,7 +161,8 @@ class InstituteController extends Controller
                 try {
                     $oldStudentsDue += \App\Models\OldCenterFee::resolveForAdmission(
                         $institute,
-                        $student->old_course
+                        $student->old_course,
+                        $student->old_duration ?? null
                     );
                 } catch (\Throwable $e) {
                 }
@@ -177,7 +178,8 @@ class InstituteController extends Controller
                     $students226Due += \App\Models\OldCenterFee226::resolveForAdmission(
                         $institute,
                         $student->old_course,
-                        $student->old_session ?? null
+                        $student->old_session ?? null,
+                        $student->old_duration ?? null
                     );
                 } catch (\Throwable $e) {
                 }
@@ -692,6 +694,7 @@ class InstituteController extends Controller
             'old-blood-grp' => 'nullable',
             'old-course-department' => 'required',
             'old-course' => 'required',
+            'old-course-duration' => 'nullable',
             'old-session' => 'required',
             'old-year' => 'required',
             'old-months' => 'required',
@@ -733,6 +736,7 @@ class InstituteController extends Controller
             'old_blood_grp' => $validated['old-blood-grp'],
             'old_course_department' => $validated['old-course-department'],
             'old_course' => $validated['old-course'],
+            'old_duration' => $validated['old-course-duration'] ?? null,
             'old_session' => $validated['old-session'],
             'year' => $validated['old-year'],
             'old_months' => $validated['old-months'],
@@ -919,6 +923,7 @@ class InstituteController extends Controller
             'old_blood_grp' => $request['s226-blood-grp'],
             'old_course_department' => $request['s226-course-department'],
             'old_course' => $request['s226-course'],
+            'old_duration' => $request['s226-course-duration'] ?? null,
             'old_session' => $request['s226-session'],
             'old_months' => $request['s226-months'],
             'year' => $request['year'] ?? null,
@@ -970,7 +975,8 @@ class InstituteController extends Controller
         $feeInfo = \App\Models\OldCenterFee226::resolveInfo(
             $institute,
             $request['s226-course'],
-            $request['s226-session'] ?? null
+            $request['s226-session'] ?? null,
+            $request['s226-course-duration'] ?? null
         );
         if ($feeInfo['fee'] > 0 && !$this->walletService->hasSufficientBalance($institute->id, $feeInfo['fee'])) {
             $currentBalance = $this->walletService->getOrCreateWallet($institute->id)->balance;
@@ -1041,10 +1047,21 @@ class InstituteController extends Controller
         }
         $students = $query->orderByDesc('id')->get();
 
-        // Attach course durations (read-only) from the 22-26 course table (clg_skill_development_22_26)
-        $s226Durations = \App\Models\ClgSkillDevelopment226::pluck('duration', 'course');
-        $students->each(function ($s) use ($s226Durations) {
-            $s->course_duration = $s->old_course ? ($s226Durations[$s->old_course] ?? null) : null;
+        // Attach course durations (read-only). Prefer the duration stored on the
+        // admission row (old_duration — set at application time); fall back to the
+        // course table only for legacy rows, and only when the name maps to a
+        // single duration.
+        $s226DurationMap = \App\Models\ClgSkillDevelopment226::where('deleted', 0)
+            ->get(['course', 'duration'])
+            ->groupBy('course')
+            ->map(fn ($g) => $g->pluck('duration')->filter()->unique()->values());
+        $students->each(function ($s) use ($s226DurationMap) {
+            if (!empty($s->old_duration)) {
+                $s->course_duration = $s->old_duration;
+                return;
+            }
+            $d = $s->old_course ? ($s226DurationMap[$s->old_course] ?? collect()) : collect();
+            $s->course_duration = $d->count() === 1 ? $d->first() : null;
         });
 
         return response()->json($students);
@@ -1378,6 +1395,7 @@ class InstituteController extends Controller
             'old_blood_grp' => $validated['s226-blood-grp'],
             'old_course_department' => $validated['s226-course-department'],
             'old_course' => $validated['s226-course'],
+            'old_duration' => $validated['s226-course-duration'] ?? $student->old_duration ?? null,
             'old_session' => $validated['s226-session'],
             'year' => $validated['s226-year'],
             'old_months' => $validated['s226-months'],
@@ -1446,7 +1464,7 @@ class InstituteController extends Controller
             })
             ->orderByRaw($this->durationSortSql('duration'))
             ->orderBy('course')
-            ->get(['id', 'course', 'short_name']);
+            ->get(['id', 'course', 'short_name', 'duration']);
 
         // Level-of-Courses restriction (course-name prefix match); no levels
         // assigned → all courses remain visible (fallback).
@@ -1511,15 +1529,17 @@ class InstituteController extends Controller
     public function Resolve226Fee(Request $request)
     {
         $request->validate([
-            'course'  => 'required|string',
-            'session' => 'nullable|string',
+            'course'   => 'required|string',
+            'session'  => 'nullable|string',
+            'duration' => 'nullable|string',
         ]);
 
         $institute = Auth::guard('center')->user();
         $info = \App\Models\OldCenterFee226::resolveInfo(
             $institute,
             $request->course,
-            $request->session ?? null
+            $request->session ?? null,
+            $request->duration ?? null
         );
 
         return response()->json([
@@ -1840,6 +1860,7 @@ class InstituteController extends Controller
                 'applicant-blood-grp' => 'required',
                 'applicant-course-department' => 'required',
                 'applicant-course' => 'required',
+                'applicant-course-duration' => 'nullable',
                 'applicant-months' => 'required',
                 'applicant-year' => 'required',
                 'applicant-session' => 'required',
@@ -1934,6 +1955,7 @@ class InstituteController extends Controller
             'applicant_blood_grp' => $getData['applicant-blood-grp'],
             'applicant_course_department' => $getData['applicant-course-department'],
             'applicant_course' => $getData['applicant-course'],
+            'applicant_course_duration' => $getData['applicant-course-duration'] ?? null,
             'applicant_course_month' => $getData['applicant-months'],
             'applicant_course_session' => $getData['applicant-session'],
             'applicant_course_year' => $getData['applicant-year'] ?? null,
@@ -1968,7 +1990,8 @@ class InstituteController extends Controller
         $courseFees = \App\Models\CenterFee::resolveForAdmission(
             $currentInstitute,
             $getData['applicant-course'],
-            $getData['applicant-session'] ?? null
+            $getData['applicant-session'] ?? null,
+            $getData['applicant-course-duration'] ?? null
         );
 
         if ($courseFees > 0) {
@@ -2708,7 +2731,7 @@ class InstituteController extends Controller
             })
             ->orderByRaw($this->durationSortSql('duration'))
             ->orderBy('course')
-            ->get(['id', 'course', 'short_name']);
+            ->get(['id', 'course', 'short_name', 'duration']);
 
         // Level-of-Courses restriction (course-name prefix match); no levels
         // assigned → all courses remain visible (fallback).
@@ -2772,14 +2795,15 @@ class InstituteController extends Controller
     public function ResolveOldFee(Request $request)
     {
         $request->validate([
-            'course'  => 'required|string',
-            'session' => 'nullable|string',
+            'course'   => 'required|string',
+            'session'  => 'nullable|string',
+            'duration' => 'nullable|string',
         ]);
 
         // Old student fee is based on the institute's allotted old fee tier
         // (old_center_fee_type → old_center_fees), NOT on the session.
         $institute = Auth::guard('center')->user();
-        $info = \App\Models\OldCenterFee::resolveInfo($institute, $request->course);
+        $info = \App\Models\OldCenterFee::resolveInfo($institute, $request->course, $request->duration ?? null);
 
         return response()->json([
             'status'             => 200,
@@ -2806,6 +2830,7 @@ class InstituteController extends Controller
             'old-blood-grp' => 'required',
             'old-course-department' => 'required',
             'old-course' => 'required',
+            'old-course-duration' => 'nullable',
             'old-session' => 'required',
             'old-months' => 'required',
             'year' => 'required',
@@ -2917,6 +2942,7 @@ class InstituteController extends Controller
             'old_blood_grp' => $request['old-blood-grp'],
             'old_course_department' => $request['old-course-department'],
             'old_course' => $request['old-course'],
+            'old_duration' => $request['old-course-duration'] ?? null,
             'old_session' => $request['old-session'],
             'old_months' => $request['old-months'],
             'year' => $request['year'] ?? null,
@@ -2973,7 +2999,7 @@ class InstituteController extends Controller
         // Still warn the institute up front if its wallet can't cover this course.
         $walletWarning = null;
         $institute = Auth::guard('center')->user();
-        $feeInfo = \App\Models\OldCenterFee::resolveInfo($institute, $request['old-course']);
+        $feeInfo = \App\Models\OldCenterFee::resolveInfo($institute, $request['old-course'], $request['old-course-duration'] ?? null);
         if ($feeInfo['fee'] > 0 && !$this->walletService->hasSufficientBalance($institute->id, $feeInfo['fee'])) {
             $currentBalance = $this->walletService->getOrCreateWallet($institute->id)->balance;
             $walletWarning = "Your institute wallet balance is insufficient for this course (Balance: ₹{$currentBalance}, Required: ₹{$feeInfo['fee']}). The application has been submitted, but approval will be blocked until you top up your wallet.";
@@ -4245,12 +4271,13 @@ class InstituteController extends Controller
     public function ResolveFee(Request $request)
     {
         $request->validate([
-            'course'  => 'required|string',
-            'session' => 'nullable|string',
+            'course'   => 'required|string',
+            'session'  => 'nullable|string',
+            'duration' => 'nullable|string',
         ]);
 
         $institute = Auth::guard('center')->user();
-        $info = \App\Models\CenterFee::resolveInfo($institute, $request->course, $request->session);
+        $info = \App\Models\CenterFee::resolveInfo($institute, $request->course, $request->session, $request->duration ?? null);
 
         return response()->json([
             'status'             => 200,
@@ -4278,9 +4305,6 @@ class InstituteController extends Controller
             ->pluck('choose_duration', 'academic_course_name');
         $oldDurations = \App\Models\ClgSkillDevelopment::where('department', $request->department)
             ->pluck('duration', 'course');
-        $s226Durations = \App\Models\ClgSkillDevelopment226::where('department', $request->department)
-            ->where('deleted', 0)
-            ->pluck('duration', 'course');
 
         // New student fees — the institute's allotted center tier applies to the
         // current session, concluded sessions use the course's old fee.
@@ -4290,7 +4314,11 @@ class InstituteController extends Controller
             ->map(function ($row) use ($institute, $newDurations) {
                 return [
                     'course'      => $row->course,
-                    'duration'    => $newDurations[$row->course] ?? null,
+                    // Fee rows carry their own duration now; fall back to the
+                    // course table for legacy rows.
+                    'duration'    => ($row->duration !== null && $row->duration !== '')
+                        ? $row->duration
+                        : ($newDurations[$row->course] ?? null),
                     'current_fee' => match ($institute->center_fee_type) {
                         'center1' => (float) $row->center_fee1,
                         'center2' => (float) $row->center_fee2,
@@ -4309,7 +4337,11 @@ class InstituteController extends Controller
                 $type = $institute->old_center_fee_type;
                 return [
                     'course'   => $row->course,
-                    'duration' => $oldDurations[$row->course] ?? null,
+                    // Fee rows carry their own duration now; fall back to the
+                    // course table for legacy rows.
+                    'duration' => ($row->duration !== null && $row->duration !== '')
+                        ? $row->duration
+                        : ($oldDurations[$row->course] ?? null),
                     'fee'      => in_array($type, \App\Models\OldCenterFee::FEE_TYPES, true)
                         ? (float) $row->{$type}
                         : null,
@@ -4317,15 +4349,16 @@ class InstituteController extends Controller
             });
 
         // 22-26 student fees — current session uses the new fee, other sessions
-        // use the institute's allotted 22-26 tier.
+        // use the institute's allotted 22-26 tier. Duration comes from the fee row
+        // itself (fees are unique per course + duration).
         $s226Fees = \App\Models\OldCenterFee226::where('department', $request->department)
             ->orderBy('course')
             ->get()
-            ->map(function ($row) use ($institute, $s226Durations) {
+            ->map(function ($row) use ($institute) {
                 $type = $institute->fee_226_type;
                 return [
                     'course'      => $row->course,
-                    'duration'    => $s226Durations[$row->course] ?? null,
+                    'duration'    => $row->duration !== '' && $row->duration !== null ? $row->duration : null,
                     'current_fee' => $row->new_fee !== null ? (float) $row->new_fee : null,
                     'old_fee'     => in_array($type, \App\Models\OldCenterFee226::FEE_TYPES, true)
                         ? (float) $row->{$type}

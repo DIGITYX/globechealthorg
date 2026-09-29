@@ -434,6 +434,15 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/new-consolidated/reject", "RejectNewConsolidated")->name("admin-new-consolidated-reject");
         Route::get("admin/new-consolidated/view/{consolidatedId}", "ViewNewConsolidated")->name("admin-new-consolidated-view");
 
+        // New-student certificate documents (provisional/character/bonafide/transfer/course-completion/attendance)
+        foreach (["provisional", "character", "bonafide", "transfer", "course-completion", "attendance"] as $certKey) {
+            $docKey = str_replace("-", "_", $certKey);
+            Route::get("admin/new-{$certKey}s", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\AdminController::class)->FetchNewCerts($r, "{$docKey}"))->name("admin-new-{$certKey}s");
+            Route::post("admin/new-{$certKey}/approve", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\AdminController::class)->ApproveNewCert($r, "{$docKey}"))->name("admin-new-{$certKey}-approve");
+            Route::post("admin/new-{$certKey}/reject", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\AdminController::class)->RejectNewCert($r, "{$docKey}"))->name("admin-new-{$certKey}-reject");
+            Route::get("admin/new-{$certKey}/view/{certId}", fn (\Illuminate\Http\Request $r, $certId) => app(\App\Http\Controllers\AdminController::class)->ViewNewCert($r, "{$docKey}", $certId))->name("admin-new-{$certKey}-view");
+        }
+
         Route::get("admin/new-duplicates", "FetchNewDuplicates")->name("admin-new-duplicates");
         Route::post("admin/new-duplicate/approve", "ApproveNewDuplicate")->name("admin-new-duplicate-approve");
         Route::post("admin/new-duplicate/reject", "RejectNewDuplicate")->name("admin-new-duplicate-reject");
@@ -1151,6 +1160,14 @@ Route::middleware("auth:center")->group(function () {
             Route::get("institute/old-duplicate/view/{dupId}", "InstituteViewDuplicate")->name("institute-old-duplicate-view");
 
             // New-student document flows (mirror of the 22-26 flows)
+            // New-student certificate documents (provisional/character/bonafide/transfer/course-completion/attendance)
+            foreach (["provisional", "character", "bonafide", "transfer", "course-completion", "attendance"] as $certKey) {
+                $docKey = str_replace("-", "_", $certKey);
+                Route::post("institute/new-{$certKey}/request", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\InstituteController::class)->InstituteNewRequestCert($r, "{$docKey}"))->name("institute-new-{$certKey}-request");
+                Route::get("institute/new-{$certKey}s", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\InstituteController::class)->InstituteNewCertLists($r, "{$docKey}"))->name("institute-new-{$certKey}s");
+                Route::get("institute/new-{$certKey}/view/{certId}", fn (\Illuminate\Http\Request $r, $certId) => app(\App\Http\Controllers\InstituteController::class)->InstituteNewViewCert($r, "{$docKey}", $certId))->name("institute-new-{$certKey}-view");
+            }
+
             Route::post("institute/new-transcript/request", "InstituteNewRequestTranscript")->name("institute-new-transcript-request");
             Route::get("institute/new-transcripts", "InstituteNewTranscriptLists")->name("institute-new-transcripts");
             Route::get("institute/new-transcript/subjects/{transcriptId}", "FetchInstituteNewTranscriptSubjects")->name("institute-new-transcript-subjects");

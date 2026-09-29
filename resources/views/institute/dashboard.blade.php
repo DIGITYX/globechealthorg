@@ -164,6 +164,9 @@
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-moi-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-moi-view" type="button" role="tab" aria-controls="v-pills-new-moi-view" aria-selected="false">moi</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-migration-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-migration-view" type="button" role="tab" aria-controls="v-pills-new-migration-view" aria-selected="false">migration</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-consolidated-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-consolidated-view" type="button" role="tab" aria-controls="v-pills-new-consolidated-view" aria-selected="false">consolidated marksheet</button>
+                            @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-cert-{{ $certKey }}-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-cert-{{ $certKey }}-view" type="button" role="tab" aria-controls="v-pills-new-cert-{{ $certKey }}-view" aria-selected="false">{{ $certLabel }}</button>
+                            @endforeach
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-duplicate-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-duplicate-view" type="button" role="tab" aria-controls="v-pills-new-duplicate-view" aria-selected="false">duplicate</button>
                         </div>
                     </div>
@@ -4456,6 +4459,83 @@
                             </div>
                         </div>
                     </div>
+
+                    {{-- ═══ NEW STUDENT CERTIFICATE DOCUMENTS (mirror of 22-26) ═══ --}}
+                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+                    @php $certPane = 'inst-new-cert-' . $certKey; @endphp
+                    <div class="tab-pane fade" id="v-pills-new-cert-{{ $certKey }}-view" role="tabpanel" aria-labelledby="v-pills-new-cert-{{ $certKey }}-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-award me-2"></i>New Student {{ $certLabel }}</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your new student to request a {{ strtolower($certLabel) }}. Once the admin approves it (eligibility and wallet are checked), it will appear in the approved tab ready to view, download and print.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="{{ $certPane }}Tabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="{{ $certPane }}-request-tab" data-bs-toggle="tab" data-bs-target="#{{ $certPane }}-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="{{ $certPane }}-approved-tab" data-bs-toggle="tab" data-bs-target="#{{ $certPane }}-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="{{ $certPane }}-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="{{ $certPane }}-enrollment" placeholder="e.g. G274550387">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="{{ $certPane }}-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="result-{{ $certPane }}-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-body p-0">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="{{ $certPane }}-request-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="{{ $certPane }}-request-empty" class="text-center text-muted fze py-4" style="display:none;">No {{ strtolower($certLabel) }} requests.</div>
+                                </div>
+                                <div class="tab-pane fade" id="{{ $certPane }}-approved-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-body p-0">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Certificate No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="{{ $certPane }}-approved-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="{{ $certPane }}-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved {{ strtolower($certLabel) }}s yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
 
                     <div class="tab-pane fade" id="v-pills-old-duplicate-view" role="tabpanel" aria-labelledby="v-pills-old-duplicate-tab" tabindex="0">
                         <div class="container-fluid py-3">

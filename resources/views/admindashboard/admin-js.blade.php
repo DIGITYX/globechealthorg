@@ -996,6 +996,30 @@
                 view: '.nav-student-new-duplicate-view'
             },
             {
+                nav: '.nav-student-new-cert-provisional',
+                view: '.nav-student-new-cert-provisional-view'
+            },
+            {
+                nav: '.nav-student-new-cert-character',
+                view: '.nav-student-new-cert-character-view'
+            },
+            {
+                nav: '.nav-student-new-cert-bonafide',
+                view: '.nav-student-new-cert-bonafide-view'
+            },
+            {
+                nav: '.nav-student-new-cert-transfer',
+                view: '.nav-student-new-cert-transfer-view'
+            },
+            {
+                nav: '.nav-student-new-cert-course-completion',
+                view: '.nav-student-new-cert-course-completion-view'
+            },
+            {
+                nav: '.nav-student-new-cert-attendance',
+                view: '.nav-student-new-cert-attendance-view'
+            },
+            {
                 nav: '.nav-student-new-document-fee',
                 view: '.academics-new-document-fee-view'
             },
@@ -18231,7 +18255,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
-                            '<td class="fze">' + (a.documents || []).map(function (d) { return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>'; }).join('') + '</td>' +
+                            '<td class="fze">' + (a.documents || []).map(function (d) { return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-secondary') + ' fze me-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '</span>'; }).join('') + '</td>' +
                             '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
                             '<td class="fze text-center">' + (a.requested_at || '-') + '</td>' +
                             '<td class="text-center">' +
@@ -18240,7 +18264,7 @@ function dsFormatDisplay(dateStr) {
                             '</td></tr>';
                     } else {
                         var docBadges = (a.documents || []).map(function (d) {
-                            return '<span class="badge bg-warning text-dark fze d-inline-block me-1 mb-1">' + d.label + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
                         }).join('');
                         var docBtns = (a.documents || []).map(function (d) {
                             return '<a href="{{ url("admin/old-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
@@ -18279,7 +18303,7 @@ function dsFormatDisplay(dateStr) {
             var docs = oldDupDocsStore[appId] || [];
             var rows = '';
             docs.forEach(function (d) {
-                rows += '<tr><td class="fze">' + d.label + '</td><td class="fze">Rs ' + Number(d.fee).toFixed(2) + '</td><td><input type="text" class="form-control form-control-sm fze olddup-date" data-doc-id="' + d.id + '" value="' + oldDupToday() + '" placeholder="dd/mm/yyyy"></td></tr>';
+                rows += '<tr><td class="fze">' + d.label + (d.mode === 'express' ? ' <span class="badge bg-warning text-dark ms-1 fze">Express</span>' : ' <span class="badge bg-secondary ms-1 fze">Normal</span>') + '</td><td class="fze">Rs ' + Number(d.fee).toFixed(2) + '</td><td><input type="text" class="form-control form-control-sm fze olddup-date" data-doc-id="' + d.id + '" value="' + oldDupToday() + '" placeholder="dd/mm/yyyy"></td></tr>';
             });
             $('#olddup-approve-docs').html(rows);
             $('#olddup-approve-confirm-btn').data('app-id', appId);
@@ -19202,7 +19226,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
-                            '<td class="fze">' + (a.documents || []).map(function (d) { return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>'; }).join('') + '</td>' +
+                            '<td class="fze">' + (a.documents || []).map(function (d) { return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-secondary') + ' fze me-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '</span>'; }).join('') + '</td>' +
                             '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
                             '<td class="fze text-center">' + (a.requested_at || '-') + '</td>' +
                             '<td class="text-center">' +
@@ -19211,7 +19235,7 @@ function dsFormatDisplay(dateStr) {
                             '</td></tr>';
                     } else {
                         var docBadges = (a.documents || []).map(function (d) {
-                            return '<span class="badge bg-warning text-dark fze d-inline-block me-1 mb-1">' + d.label + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
                         }).join('');
                         var docBtns = (a.documents || []).map(function (d) {
                             return '<a href="{{ url("admin/226-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
@@ -19250,7 +19274,7 @@ function dsFormatDisplay(dateStr) {
             var docs = t226DupDocsStore[appId] || [];
             var rows = '';
             docs.forEach(function (d) {
-                rows += '<tr><td class="fze">' + d.label + '</td><td class="fze">Rs ' + Number(d.fee).toFixed(2) + '</td><td><input type="text" class="form-control form-control-sm fze t226dup-date" data-doc-id="' + d.id + '" value="' + t226DupToday() + '" placeholder="dd/mm/yyyy"></td></tr>';
+                rows += '<tr><td class="fze">' + d.label + (d.mode === 'express' ? ' <span class="badge bg-warning text-dark ms-1 fze">Express</span>' : ' <span class="badge bg-secondary ms-1 fze">Normal</span>') + '</td><td class="fze">Rs ' + Number(d.fee).toFixed(2) + '</td><td><input type="text" class="form-control form-control-sm fze t226dup-date" data-doc-id="' + d.id + '" value="' + t226DupToday() + '" placeholder="dd/mm/yyyy"></td></tr>';
             });
             $('#t226dup-approve-docs').html(rows);
             $('#t226dup-approve-confirm-btn').data('app-id', appId);
@@ -19685,6 +19709,138 @@ function dsFormatDisplay(dateStr) {
         // ═══════════════════════════════════════════════════════════════════════
         // NEW STUDENT — DUPLICATE DOCUMENTS (admin: pending / approved)
         // ═══════════════════════════════════════════════════════════════════════
+        // ═══════════════════════════════════════════════════
+        // NEW STUDENT — CERTIFICATE DOCUMENTS (admin)
+        // Provisional / Character / Bonafide / Transfer / Course Completion /
+        // Attendance — one config-driven implementation for all six. Mirror
+        // of the 22-26 cert admin block.
+        // ═══════════════════════════════════════════════════
+        var certNewAdminDocs = [
+            { key: 'provisional',       pane: 'tnew-cert-provisional' },
+            { key: 'character',         pane: 'tnew-cert-character' },
+            { key: 'bonafide',          pane: 'tnew-cert-bonafide' },
+            { key: 'transfer',          pane: 'tnew-cert-transfer' },
+            { key: 'course-completion', pane: 'tnew-cert-course-completion' },
+            { key: 'attendance',        pane: 'tnew-cert-attendance' }
+        ];
+
+        certNewAdminDocs.forEach(function (cd) {
+            var pane = cd.pane;
+
+            function loadAdminNewCert(tab, page) {
+                page = page || 1;
+                var institute = $('#' + pane + '-institute-filter').val() || '';
+                var tbodyMap = { request: '#' + pane + '-request-tbody', approved: '#' + pane + '-approved-tbody' };
+                var emptyMap = { request: '#' + pane + '-request-empty', approved: '#' + pane + '-approved-empty' };
+                var $tbody = $(tbodyMap[tab]);
+                $tbody.html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+                $(emptyMap[tab]).hide();
+
+                $.get('{{ url("admin/new-") }}' + cd.key + 's', { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
+                    var rows = res.data || [];
+                    var pg = res.pagination || null;
+                    var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                    renderTablePager(tbodyMap[tab], pg, function (p) { loadAdminNewCert(tab, p); });
+                    if (!rows.length) {
+                        $tbody.html('');
+                        $(emptyMap[tab]).show();
+                        return;
+                    }
+                    var html = '';
+                    rows.forEach(function (c, i) {
+                        var sr = srBase + i + 1;
+                        if (tab === 'request') {
+                            var eligHtml = '<span class="badge bg-secondary fze">Student not found</span>';
+                            var canApprove = false;
+                            if (c.checks) {
+                                eligHtml = '';
+                                canApprove = true;
+                                c.checks.forEach(function (ch) {
+                                    var color = ch.ok ? 'bg-success' : 'bg-danger';
+                                    var mark = ch.ok ? '✓' : '✗';
+                                    eligHtml += '<span class="badge ' + color + ' fze me-1" title="' + ch.message + '">' + ch.label + ' ' + mark + '</span>';
+                                    if (!ch.ok) canApprove = false;
+                                });
+                            }
+                            if (!c.fee_configured) canApprove = false;
+                            if (c.has_approved) canApprove = false;
+                            var modeBadge = c.mode === 'express' ? '<span class="badge bg-dark fze me-1">EXPRESS</span>' : '';
+                            var feeTxt = c.fee_configured ? Number(c.fee).toFixed(2) : '<span class="text-danger fze">Not set</span>';
+                            html += '<tr>' +
+                                '<td class="text-center fze">' + sr + '</td>' +
+                                '<td class="fze">' + c.enrollment_no + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.institute_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.requested_at || '-') + '</td>' +
+                                '<td class="fze">' + modeBadge + eligHtml + '</td>' +
+                                '<td class="fze text-center">' + feeTxt + '</td>' +
+                                '<td class="text-center">' +
+                                '<button class="btn btn-sm btn-success fze me-1 ' + pane + '-approve" data-id="' + c.id + '" ' + (canApprove ? '' : 'disabled') + '><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                                '<button class="btn btn-sm btn-warning fze ' + pane + '-reject" data-id="' + c.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                                '</td></tr>';
+                        } else {
+                            html += '<tr>' +
+                                '<td class="text-center fze">' + sr + '</td>' +
+                                '<td class="fze">' + c.enrollment_no + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.institute_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
+                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.amount !== null && c.amount !== undefined ? Number(c.amount).toFixed(2) : '-') + '</td>' +
+                                '<td class="text-center"><a href="{{ url("admin/new-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                        }
+                    });
+                    $tbody.html(html);
+                    $(emptyMap[tab]).hide();
+                }).fail(function () {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                });
+            }
+
+            $(document).on('click', '.nav-student-new-cert-' + cd.key, function () {
+                loadAdminNewCert('request');
+            });
+            $('button[data-bs-target="#' + pane + '-request-pane"]').on('shown.bs.tab', function () { loadAdminNewCert('request'); });
+            $('button[data-bs-target="#' + pane + '-approved-pane"]').on('shown.bs.tab', function () { loadAdminNewCert('approved'); });
+            $('#' + pane + '-institute-filter').on('change', function () {
+                var target = $('.nav-link.active', $('#' + pane + 'Tabs')).attr('data-bs-target') || '';
+                loadAdminNewCert(target.indexOf('request') !== -1 ? 'request' : 'approved');
+            });
+
+            // Approve request
+            $(document).on('click', '.' + pane + '-approve', function () {
+                var id = $(this).data('id');
+                var btn = $(this);
+                if (!confirm('Approve this new-student certificate document request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The fee will be debited from the institute wallet.')) return;
+                btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+                $.post('{{ url("admin/new-") }}' + cd.key + '/approve', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+                    showLiveToast('success', 'New Student Certificate', res.message || 'Approved.');
+                    loadAdminNewCert('request');
+                    loadAdminNewCert('approved');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                    showLiveToast('danger', 'New Student Certificate', msg);
+                    btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+                });
+            });
+
+            // Reject request
+            $(document).on('click', '.' + pane + '-reject', function () {
+                var id = $(this).data('id');
+                var reason = prompt('Reason for rejection:');
+                if (!reason || !reason.trim()) return;
+                $.post('{{ url("admin/new-") }}' + cd.key + '/reject', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                    showLiveToast('success', 'New Student Certificate', res.message || 'Rejected.');
+                    loadAdminNewCert('request');
+                }).fail(function (xhr) {
+                    showLiveToast('danger', 'New Student Certificate', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+                });
+            });
+        });
+
         var tnewDupActiveTab = 'pending';
         var tnewDupDocsStore = {};
 
@@ -19717,7 +19873,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
-                            '<td class="fze">' + (a.documents || []).map(function (d) { return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>'; }).join('') + '</td>' +
+                            '<td class="fze">' + (a.documents || []).map(function (d) { return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-secondary') + ' fze me-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '</span>'; }).join('') + '</td>' +
                             '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
                             '<td class="fze text-center">' + (a.requested_at || '-') + '</td>' +
                             '<td class="text-center">' +
@@ -19726,7 +19882,7 @@ function dsFormatDisplay(dateStr) {
                             '</td></tr>';
                     } else {
                         var docBadges = (a.documents || []).map(function (d) {
-                            return '<span class="badge bg-warning text-dark fze d-inline-block me-1 mb-1">' + d.label + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
                         }).join('');
                         var docBtns = (a.documents || []).map(function (d) {
                             return '<a href="{{ url("admin/new-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
@@ -19770,7 +19926,7 @@ function dsFormatDisplay(dateStr) {
             var docs = tnewDupDocsStore[appId] || [];
             var rows = '';
             docs.forEach(function (d) {
-                rows += '<tr><td class="fze">' + d.label + '</td><td class="fze">Rs ' + Number(d.fee).toFixed(2) + '</td><td><input type="text" class="form-control form-control-sm fze tnewdup-date" data-doc-id="' + d.id + '" value="' + tnewDupToday() + '" placeholder="dd/mm/yyyy"></td></tr>';
+                rows += '<tr><td class="fze">' + d.label + (d.mode === 'express' ? ' <span class="badge bg-warning text-dark ms-1 fze">Express</span>' : ' <span class="badge bg-secondary ms-1 fze">Normal</span>') + '</td><td class="fze">Rs ' + Number(d.fee).toFixed(2) + '</td><td><input type="text" class="form-control form-control-sm fze tnewdup-date" data-doc-id="' + d.id + '" value="' + tnewDupToday() + '" placeholder="dd/mm/yyyy"></td></tr>';
             });
             $('#tnewdup-approve-docs').html(rows);
             $('#tnewdup-approve-confirm-btn').data('app-id', appId);
@@ -19834,7 +19990,13 @@ function dsFormatDisplay(dateStr) {
             { key: 'lor',          label: 'LOR (Letter of Recommendation)' },
             { key: 'moi',          label: 'MOI (Medium of Instruction)' },
             { key: 'consolidated', label: 'Consolidated Marksheet' },
-            { key: 'migration',    label: 'Migration Card' }
+            { key: 'migration',    label: 'Migration Card' },
+            { key: 'provisional',     label: 'Provisional Certificate' },
+            { key: 'character',       label: 'Character Certificate' },
+            { key: 'bonafide',        label: 'Bonafide Certificate' },
+            { key: 'transfer',        label: 'Transfer Certificate' },
+            { key: 'course_completion', label: 'Course Completion Certificate' },
+            { key: 'attendance',      label: 'Attendance Certificate' }
         ];
 
         function loadNewDocumentFees() {

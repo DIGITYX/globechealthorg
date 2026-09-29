@@ -136,8 +136,11 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-moi"><i class="bi bi-translate me-2"></i>moi</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-migration"><i class="bi bi-box-arrow-right me-2"></i>migration</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-consolidated"><i class="bi bi-file-earmark-ruled me-2"></i>consolidated marksheet</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-duplicate"><i class="bi bi-files me-2"></i>duplicate</li>
+            @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-cert-{{ $certKey }}"><i class="bi bi-award me-2"></i>{{ $certLabel }}</li>
+            @endforeach
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-document-fee"><i class="bi bi-cash-coin me-2"></i>document fee</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-duplicate"><i class="bi bi-files me-2"></i>duplicate</li>
         </ul>
     </div>
 

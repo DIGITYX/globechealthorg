@@ -79,7 +79,7 @@
 </head>
 <body>
     <div class="toolbar">
-        <span class="t">RAHSC — {{ $docLabel }} (22-26 Batch)</span>
+        <span class="t">RAHSC — {{ $docLabel }} ({{ $batchText ?? '22-26 Batch' }})</span>
         <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
     </div>
 
@@ -93,7 +93,7 @@
         </div>
 
         <div class="doc-title"><span>{{ strtoupper($docLabel) }}</span></div>
-        <div class="doc-sub">STUDENT 22-26 · CERTIFICATE NO: {{ $cert->certificate_no }}</div>
+        <div class="doc-sub">{{ $sectionText ?? 'STUDENT 22-26' }} · CERTIFICATE NO: {{ $cert->certificate_no }}</div>
 
         <div class="certify">
             This is to certify that <span class="hl">{{ $cert->student_name }}</span>,

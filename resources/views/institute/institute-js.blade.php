@@ -5041,6 +5041,12 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 ['#inst-new-m-enrollment',  'new', 'moi_new',        'mode-new-moi-new'],
                 ['#inst-new-mg-enrollment', 'new', 'migration_new',  'mode-new-migration-new'],
                 ['#inst-new-c-enrollment',  'new', 'consolidated_new','mode-new-consolidated-new'],
+                ['#inst-new-cert-provisional-enrollment',       'new', 'provisional_new',      'mode-new-cert-provisional-new'],
+                ['#inst-new-cert-character-enrollment',         'new', 'character_new',        'mode-new-cert-character-new'],
+                ['#inst-new-cert-bonafide-enrollment',          'new', 'bonafide_new',         'mode-new-cert-bonafide-new'],
+                ['#inst-new-cert-transfer-enrollment',          'new', 'transfer_new',         'mode-new-cert-transfer-new'],
+                ['#inst-new-cert-course-completion-enrollment', 'new', 'course_completion_new','mode-new-cert-course-completion-new'],
+                ['#inst-new-cert-attendance-enrollment',        'new', 'attendance_new',       'mode-new-cert-attendance-new'],
             ];
             function inject() {
                 if (!instModeFees) { setTimeout(inject, 400); return; }
@@ -5453,7 +5459,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 rows.forEach(function (a, i) {
                     var sr = srBase + i + 1;
                     var badges = (a.documents || []).map(function (d) {
-                        return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>';
+                        return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-secondary') + ' fze me-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '</span>';
                     }).join('');
                     if (tab === 'approved') {
                         html += '<tr>' +
@@ -6557,7 +6563,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 rows.forEach(function (a, i) {
                     var sr = srBase + i + 1;
                     var badges = (a.documents || []).map(function (d) {
-                        return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>';
+                        return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-secondary') + ' fze me-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '</span>';
                     }).join('');
                     if (tab === 'approved') {
                         html += '<tr>' +
@@ -7415,6 +7421,137 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         // ═══════════════════════════════════════════════════════════
         // NEW STUDENT DUPLICATE DOCUMENT (institute)
         // ═══════════════════════════════════════════════════════════
+        // ═══════════════════════════════════════════════════
+        // NEW STUDENT — CERTIFICATE DOCUMENTS (institute)
+        // Provisional / Character / Bonafide / Transfer / Course Completion /
+        // Attendance — one config-driven implementation for all six. Mirror
+        // of the 22-26 cert block; mode comes from the shared mode picker.
+        // ═══════════════════════════════════════════════════
+        var certNewDocs = [
+            { key: 'provisional',       pane: 'inst-new-cert-provisional' },
+            { key: 'character',         pane: 'inst-new-cert-character' },
+            { key: 'bonafide',          pane: 'inst-new-cert-bonafide' },
+            { key: 'transfer',          pane: 'inst-new-cert-transfer' },
+            { key: 'course-completion', pane: 'inst-new-cert-course-completion' },
+            { key: 'attendance',        pane: 'inst-new-cert-attendance' }
+        ];
+
+        certNewDocs.forEach(function (cd) {
+            var pane = cd.pane;
+
+            function certNewMsg(sel, type, msg) {
+                $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+                setTimeout(function () { $(sel).html(''); }, 8000);
+            }
+
+            function certNewRenderTab(tab, page) {
+                page = page || 1;
+                var tbodyMap = { request: '#' + pane + '-request-tbody', approved: '#' + pane + '-approved-tbody' };
+                var emptyMap = { request: '#' + pane + '-request-empty', approved: '#' + pane + '-approved-empty' };
+                var $tbody = $(tbodyMap[tab]);
+                $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+                $(emptyMap[tab]).hide();
+
+                $.get('{{ url("institute/new-") }}' + cd.key + 's', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                    var rows = res.data || [];
+                    var pg = res.pagination || null;
+                    var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                    renderTablePager(tbodyMap[tab], pg, function (p) { certNewRenderTab(tab, p); });
+                    if (!rows.length) {
+                        $tbody.html('');
+                        $(emptyMap[tab]).show();
+                        return;
+                    }
+                    var html = '';
+                    rows.forEach(function (c, i) {
+                        var sr = srBase + i + 1;
+                        var statusHtml = c.status === 'approved'
+                            ? '<span class="badge bg-success fze">approved</span>'
+                            : (c.status === 'rejected'
+                                ? '<span class="badge bg-danger fze" title="' + (c.rejection_reason || '') + '">rejected</span>'
+                                : '<span class="badge bg-warning text-dark fze">request</span>');
+                        var actionHtml = '';
+                        if (tab === 'request') {
+                            if (c.status === 'rejected') {
+                                actionHtml = '<button class="btn btn-sm btn-outline-primary fze ' + pane + '-retry" data-enrollment="' + c.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                            } else {
+                                actionHtml = '<span class="text-muted fze">Waiting for admin approval</span>';
+                            }
+                        } else {
+                            actionHtml = '<a href="{{ url("institute/new-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>';
+                        }
+                        if (tab === 'request') {
+                            html += '<tr>' +
+                                '<td class="text-center fze">' + sr + '</td>' +
+                                '<td class="fze">' + c.enrollment_no + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.requested_at || '-') + '</td>' +
+                                '<td class="fze text-center">' + statusHtml + '</td>' +
+                                '<td class="text-center">' + actionHtml + '</td></tr>';
+                        } else {
+                            html += '<tr>' +
+                                '<td class="text-center fze">' + sr + '</td>' +
+                                '<td class="fze">' + c.enrollment_no + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
+                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
+                                '<td class="text-center">' + actionHtml + '</td></tr>';
+                        }
+                    });
+                    $tbody.html(html);
+                    $(emptyMap[tab]).hide();
+                }).fail(function () {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                });
+            }
+
+            $('button[data-bs-target="#' + pane + '-request-pane"]').on('shown.bs.tab', function () { certNewRenderTab('request'); });
+            $('button[data-bs-target="#' + pane + '-approved-pane"]').on('shown.bs.tab', function () { certNewRenderTab('approved'); });
+            $(document).on('click', '#v-pills-new-cert-' + cd.key + '-tab', function () { certNewRenderTab('request'); });
+
+            // Retry a rejected request — revives the SAME row
+            $(document).on('click', '.' + pane + '-retry', function () {
+                var enrollment = $(this).data('enrollment');
+                var btn = $(this);
+                var mode = $('input[name="mode-new-cert-' + cd.key + '-new"]:checked').val() || 'normal';
+                btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+                $.post('{{ url("institute/new-") }}' + cd.key + '/request', { _token: '{{ csrf_token() }}', enrollment_no: enrollment, mode: mode }, function (res) {
+                    btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                    certNewMsg('.result-' + pane + '-request', 'success', res.message || 'Request re-sent.');
+                    certNewRenderTab('request');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                    btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                    certNewMsg('.result-' + pane + '-request', 'danger', msg);
+                });
+            });
+
+            // Send request to admin
+            $('#' + pane + '-request-btn').on('click', function () {
+                var enroll = $('#' + pane + '-enrollment').val().trim();
+                if (!enroll) {
+                    certNewMsg('.result-' + pane + '-request', 'danger', 'Please enter an enrollment number.');
+                    return;
+                }
+                var mode = $('input[name="mode-new-cert-' + cd.key + '-new"]:checked').val() || 'normal';
+                var btn = $(this);
+                btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+                $.post('{{ url("institute/new-") }}' + cd.key + '/request', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: mode }, function (res) {
+                    certNewMsg('.result-' + pane + '-request', 'success', res.message || 'Request sent.');
+                    $('#' + pane + '-enrollment').val('');
+                    certNewRenderTab('request');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                    certNewMsg('.result-' + pane + '-request', 'danger', msg);
+                }).always(function () {
+                    btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+                });
+            });
+        });
+
         var instNewDEnrollment = '';
 
         function instNewDMsg(sel, type, msg) {
@@ -7442,7 +7579,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 var d = res.data;
                 instNewDEnrollment = d.enrollment_no;
                 // Options arrive as a keyed object — keep the canonical order.
-                var optKeys = ['transcript', 'marksheet', 'certificate', 'lor', 'moi', 'migration', 'consolidated'];
+                var optKeys = ['transcript', 'marksheet', 'certificate', 'lor', 'moi', 'migration', 'consolidated', 'provisional', 'character', 'bonafide', 'transfer', 'course_completion', 'attendance'];
                 var list = '';
                 optKeys.forEach(function (k) {
                     var opt = (d.options || {})[k];
@@ -7496,12 +7633,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var helper = opt.enabled
                         ? 'Normal Rs ' + Number(opt.fee || 0).toFixed(2) + (feeExpress > 0 ? ' / Express Rs ' + feeExpress.toFixed(2) : '')
                         : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
-                    var optLabel = opt.type === 'transcript' ? 'Transcript'
-                        : (opt.type === 'certificate' ? 'Certificate'
-                        : (opt.type === 'lor' ? 'LOR'
-                        : (opt.type === 'moi' ? 'MOI'
-                        : (opt.type === 'migration' ? 'Migration Card'
-                        : (opt.type === 'consolidated' ? 'Consolidated Marksheet' : opt.type)))));
+                    var labelMap = { transcript: 'Transcript', certificate: 'Certificate', lor: 'LOR', moi: 'MOI', migration: 'Migration Card', consolidated: 'Consolidated Marksheet', provisional: 'Provisional Certificate', character: 'Character Certificate', bonafide: 'Bonafide Certificate', transfer: 'Transfer Certificate', course_completion: 'Course Completion Certificate', attendance: 'Attendance Certificate' };
+                    var optLabel = labelMap[opt.type] || opt.type;
                     list += '<div class="form-check border rounded p-2 mb-2 bg-light">' +
                         '<div class="d-flex align-items-start justify-content-between">' +
                         '<label class="form-check-label fze main-font">' + check + '<b>' + optLabel + '</b>' + genTxt + '</label>' +
@@ -7588,7 +7721,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 rows.forEach(function (a, i) {
                     var sr = srBase + i + 1;
                     var badges = (a.documents || []).map(function (d) {
-                        return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>';
+                        return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-secondary') + ' fze me-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '</span>';
                     }).join('');
                     if (tab === 'approved') {
                         html += '<tr>' +

@@ -5669,6 +5669,21 @@ class InstituteController extends Controller
                     'migration_new_express'  => (float) $new->migration_new_fee_express,
                     'consolidated_new'       => (float) $new->consolidated_new_fee,
                     'consolidated_new_express' => (float) $new->consolidated_new_fee_express,
+                    // Six certificate documents (provisional/character/bonafide/
+                    // transfer/course-completion/attendance) — same normal +
+                    // express pair on the mode picker.
+                    'provisional_new'          => (float) $new->provisional_new_fee,
+                    'provisional_new_express'  => (float) $new->provisional_new_fee_express,
+                    'character_new'            => (float) $new->character_new_fee,
+                    'character_new_express'    => (float) $new->character_new_fee_express,
+                    'bonafide_new'             => (float) $new->bonafide_new_fee,
+                    'bonafide_new_express'     => (float) $new->bonafide_new_fee_express,
+                    'transfer_new'             => (float) $new->transfer_new_fee,
+                    'transfer_new_express'     => (float) $new->transfer_new_fee_express,
+                    'course_completion_new'        => (float) $new->course_completion_new_fee,
+                    'course_completion_new_express'=> (float) $new->course_completion_new_fee_express,
+                    'attendance_new'           => (float) $new->attendance_new_fee,
+                    'attendance_new_express'   => (float) $new->attendance_new_fee_express,
                 ],
             ],
         ]);
@@ -5869,6 +5884,7 @@ class InstituteController extends Controller
                                 : ($certKey !== null
                                     ? \App\Models\Cert226::cfg($certKey)['label']
                                     : ucfirst($d->doc_type)),
+                            'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
                             'duplicate_no' => $d->duplicate_no,
@@ -7090,6 +7106,7 @@ class InstituteController extends Controller
                                 : ($certKey !== null
                                     ? \App\Models\Cert226::cfg($certKey)['label']
                                     : ucfirst($d->doc_type)),
+                            'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
                             'duplicate_no' => $d->duplicate_no,
@@ -7803,6 +7820,27 @@ class InstituteController extends Controller
             ];
         }
 
+        // Six new-student certificate documents: approved original must exist.
+        foreach (\App\Models\DuplicateNewDocument::CERT_TYPES as $certType) {
+            $cfg = \App\Models\CertNew::cfg($certType);
+            $approved = \App\Models\CertNew::for($certType)->newQuery()
+                ->where('enrollment_no', $enrollmentNo)
+                ->where('status', \App\Models\CertNew::STATUS_APPROVED)
+                ->orderByDesc('id')
+                ->first();
+            $fee = \App\Models\CertNew::resolveFee($certType, true);
+            $simple[$certType] = [
+                'type' => $certType,
+                'enabled' => (bool) $approved,
+                'reason' => $approved
+                    ? null
+                    : 'The ' . $cfg['label'] . ' has not been generated for this student yet.',
+                'fee' => $fee,
+                'fee_express' => \App\Models\CertNew::resolveFee($certType, true, 'express'),
+                'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, $certType),
+            ];
+        }
+
         return [
             'transcript' => $transcript,
             'marksheet' => $marksheet,
@@ -7811,6 +7849,12 @@ class InstituteController extends Controller
             'moi' => $simple['moi'],
             'migration' => $simple['migration'],
             'consolidated' => $simple['consolidated'],
+            'provisional' => $simple['provisional'],
+            'character' => $simple['character'],
+            'bonafide' => $simple['bonafide'],
+            'transfer' => $simple['transfer'],
+            'course_completion' => $simple['course_completion'],
+            'attendance' => $simple['attendance'],
         ];
     }
 
@@ -7847,7 +7891,7 @@ class InstituteController extends Controller
         $request->validate([
             'enrollment_no' => 'required|string',
             'doc_types' => 'required|array|min:1',
-            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated',
+            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance',
             // Mode per document type: 'normal' (default) or 'express'
             'modes' => 'nullable|array',
             'modes.*' => 'nullable|in:normal,express',
@@ -8011,6 +8055,12 @@ class InstituteController extends Controller
                         $sourceId = \App\Models\MigrationNew::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
                     } elseif ($type === \App\Models\DuplicateNewDocument::TYPE_CONSOLIDATED) {
                         $sourceId = \App\Models\ConsolidatedMarksheetNew::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    } elseif (($certKey = \App\Models\DuplicateNewDocument::certKeyFor($type)) !== null) {
+                        // Six certificate documents: source = the approved original cert.
+                        $sourceId = \App\Models\CertNew::for($certKey)->newQuery()
+                            ->where('enrollment_no', $enrollmentNo)
+                            ->where('status', 'approved')
+                            ->orderByDesc('id')->value('id');
                     }
                     $app->documents()->create([
                         'doc_type' => $type,
@@ -8080,6 +8130,7 @@ class InstituteController extends Controller
                                 : ($certKey !== null
                                     ? \App\Models\Cert226::cfg($certKey)['label']
                                     : ucfirst($d->doc_type)),
+                            'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
                             'duplicate_no' => $d->duplicate_no,
@@ -8192,6 +8243,12 @@ class InstituteController extends Controller
         // institute-student certificate, with the duplicate's own number as
         // serial + certificate no and the duplicate's issue date — same rule
         // as the 22-26 duplicate certificate.
+        // Six certificate documents — shared cert design, duplicate-stamped.
+        if (($certKey = \App\Models\DuplicateNewDocument::certKeyFor($doc->doc_type)) !== null) {
+            $data = $this->certNewDuplicateViewData($doc);
+            return view('institute.226-cert-view', $data);
+        }
+
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_CERTIFICATE) {
             $enrollmentNo = (string) $doc->application->enrollment_no;
             $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->firstOrFail();
@@ -8261,5 +8318,216 @@ class InstituteController extends Controller
     public function renderNewDuplicatePublic(\App\Models\DuplicateNewDocument $doc)
     {
         return $this->renderNewDuplicate($doc);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    // NEW STUDENT — CERTIFICATE DOCUMENTS
+    // Provisional / Character / Bonafide / Transfer / Course Completion /
+    // Attendance — exact mirror of the 22-26 certificate flow: institute
+    // request (normal/express mode) → admin approve (eligibility + wallet)
+    // → approved. One config-driven implementation for all six.
+    // ═══════════════════════════════════════════════════════════════════
+
+    /**
+     * Institute requests one of the six new-student certificate documents.
+     */
+    public function InstituteNewRequestCert(Request $request, string $docKey)
+    {
+        $cfg = \App\Models\CertNew::cfg($docKey);
+
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = $this->newStudentFor($enrollmentNo);
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No new student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\CertNew::hasApproved($docKey, $enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A ' . $cfg['label'] . ' is already approved for this student.',
+                ], 422);
+            }
+
+            if (\App\Models\CertNew::hasActiveRequest($docKey, $enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A ' . $cfg['label'] . ' request for this student is already in progress.',
+                ], 422);
+            }
+
+            // Re-request after rejection: revive the SAME rejected row.
+            $model = \App\Models\CertNew::for($docKey);
+            $rejected = $model->newQuery()
+                ->where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('status', \App\Models\CertNew::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                $model->newQuery()
+                    ->where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('status', \App\Models\CertNew::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = \App\Models\CertNew::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFeeNew::sanitizeMode($request->mode ?? 'normal');
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => $cfg['label'] . ' request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
+            $cert = $model->newQuery()->create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')),
+                'course' => $student->applicant_course ?? '',
+                'department' => $student->applicant_course_department ?? null,
+                'status' => \App\Models\CertNew::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFeeNew::sanitizeMode($request->mode ?? 'normal'),
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => $cfg['label'] . ' request sent to admin for approval.',
+                'id' => $cert->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute new-student certificate lists per tab (request / approved).
+     */
+    public function InstituteNewCertLists(Request $request, string $docKey)
+    {
+        $cfg = \App\Models\CertNew::cfg($docKey);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\CertNew::for($docKey)->newQuery()
+                ->where('institute_id', $institute->id);
+            if ($tab === 'request') {
+                $query->whereIn('status', [\App\Models\CertNew::STATUS_REQUEST, \App\Models\CertNew::STATUS_REJECTED]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\CertNew::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($c) use ($cfg) {
+                return [
+                    'id' => $c->id,
+                    'enrollment_no' => $c->enrollment_no,
+                    'student_name' => $c->student_name,
+                    'course' => $c->course,
+                    'status' => $c->status,
+                    'mode' => $c->mode ?? 'normal',
+                    'certificate_no' => $c->certificate_no,
+                    'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
+                    'amount' => $c->amount !== null ? (float) $c->amount : null,
+                    'rejection_reason' => $c->rejection_reason,
+                    'requested_at' => $c->requested_at ? $c->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $c->approved_at ? $c->approved_at->format('d-m-Y h:i A') : null,
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'label' => $cfg['label'],
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute views the approved new-student certificate document.
+     */
+    public function InstituteNewViewCert(Request $request, string $docKey, $certId)
+    {
+        $cfg = \App\Models\CertNew::cfg($docKey);
+        $institute = Auth::guard('center')->user();
+        $cert = \App\Models\CertNew::for($docKey)->newQuery()
+            ->where('id', $certId)
+            ->where('institute_id', $institute->id)
+            ->where('status', \App\Models\CertNew::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-cert-view', [
+            'cert' => $cert,
+            'docLabel' => $cfg['label'],
+            'docKey' => $docKey,
+            'batchText' => 'New Student',
+            'sectionText' => 'NEW STUDENT',
+        ]);
+    }
+
+    /**
+     * Data for a new-student six-certificate duplicate page — same shared
+     * cert design, duplicate-stamped (mirror of Duplicate226Service::
+     * certDuplicateViewData).
+     */
+    public function certNewDuplicateViewData(\App\Models\DuplicateNewDocument $dupDoc): array
+    {
+        $certKey = \App\Models\DuplicateNewDocument::certKeyFor($dupDoc->doc_type);
+        $cfg = \App\Models\CertNew::cfg((string) $certKey);
+
+        $cert = \App\Models\CertNew::for((string) $certKey)->newQuery()->findOrFail($dupDoc->source_id);
+
+        $dupNo = (string) $dupDoc->duplicate_no;
+        $issueDate = $dupDoc->date_of_issue
+            ? $dupDoc->date_of_issue->format('d-m-Y')
+            : ($cert->issue_date ? \Carbon\Carbon::parse($cert->issue_date)->format('d-m-Y') : '');
+
+        $cert = clone $cert;
+        $cert->certificate_no = $dupNo;
+        $cert->issue_date = $dupDoc->date_of_issue ?: $cert->issue_date;
+        $cert->serial_no = $dupNo;
+
+        return [
+            'cert' => $cert,
+            'docLabel' => $cfg['label'],
+            'docKey' => (string) $certKey,
+            'dupDoc' => $dupDoc,
+            'isDuplicate' => true,
+            'issueDateOverride' => $issueDate,
+            'batchText' => 'New Student',
+            'sectionText' => 'NEW STUDENT',
+        ];
     }
 }

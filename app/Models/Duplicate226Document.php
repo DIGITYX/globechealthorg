@@ -19,6 +19,28 @@ class Duplicate226Document extends Model
     public const TYPE_MOI = 'moi';
     public const TYPE_MIGRATION = 'migration';
     public const TYPE_CONSOLIDATED = 'consolidated';
+    public const TYPE_PROVISIONAL = 'provisional';
+    public const TYPE_CHARACTER = 'character';
+    public const TYPE_BONAFIDE = 'bonafide';
+    public const TYPE_TRANSFER = 'transfer';
+    public const TYPE_COURSE_COMPLETION = 'course_completion';
+    public const TYPE_ATTENDANCE = 'attendance';
+
+    /** The six 22-26 certificate documents (duplicate keys of Cert226::DOCS). */
+    public const CERT_TYPES = [
+        self::TYPE_PROVISIONAL,
+        self::TYPE_CHARACTER,
+        self::TYPE_BONAFIDE,
+        self::TYPE_TRANSFER,
+        self::TYPE_COURSE_COMPLETION,
+        self::TYPE_ATTENDANCE,
+    ];
+
+    /** Map a duplicate doc_type to the Cert226 doc key (identical here). */
+    public static function certKeyFor(string $docType): ?string
+    {
+        return in_array($docType, self::CERT_TYPES, true) ? $docType : null;
+    }
 
     protected $fillable = [
         'application_id',

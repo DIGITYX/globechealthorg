@@ -376,6 +376,15 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/226-lor/reject", "Reject226Lor")->name("admin-226-lor-reject");
         Route::get("admin/226-lor/view/{lorId}", "View226Lor")->name("admin-226-lor-view");
 
+        // 22-26 certificate documents (provisional/character/bonafide/transfer/course-completion/attendance)
+        foreach (["provisional", "character", "bonafide", "transfer", "course-completion", "attendance"] as $certKey) {
+            $docKey = str_replace("-", "_", $certKey);
+            Route::get("admin/226-{$certKey}s", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\AdminController::class)->Fetch226Certs($r, "{$docKey}"))->name("admin-226-{$certKey}s");
+            Route::post("admin/226-{$certKey}/approve", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\AdminController::class)->Approve226Cert($r, "{$docKey}"))->name("admin-226-{$certKey}-approve");
+            Route::post("admin/226-{$certKey}/reject", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\AdminController::class)->Reject226Cert($r, "{$docKey}"))->name("admin-226-{$certKey}-reject");
+            Route::get("admin/226-{$certKey}/view/{certId}", fn (\Illuminate\Http\Request $r, $certId) => app(\App\Http\Controllers\AdminController::class)->View226Cert($r, "{$docKey}", $certId))->name("admin-226-{$certKey}-view");
+        }
+
         Route::get("admin/226-mois", "Fetch226Moi")->name("admin-226-mois");
         Route::post("admin/226-moi/approve", "Approve226Moi")->name("admin-226-moi-approve");
         Route::post("admin/226-moi/reject", "Reject226Moi")->name("admin-226-moi-reject");
@@ -1107,6 +1116,14 @@ Route::middleware("auth:center")->group(function () {
             Route::post("institute/226-lor/request", "Institute226RequestLor")->name("institute-226-lor-request");
             Route::get("institute/226-lors", "Institute226LorLists")->name("institute-226-lors");
             Route::get("institute/226-lor/view/{lorId}", "Institute226ViewLor")->name("institute-226-lor-view");
+
+            // 22-26 certificate documents (provisional/character/bonafide/transfer/course-completion/attendance)
+            foreach (["provisional", "character", "bonafide", "transfer", "course-completion", "attendance"] as $certKey) {
+                $docKey = str_replace("-", "_", $certKey);
+                Route::post("institute/226-{$certKey}/request", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\InstituteController::class)->Institute226RequestCert($r, "{$docKey}"))->name("institute-226-{$certKey}-request");
+                Route::get("institute/226-{$certKey}s", fn (\Illuminate\Http\Request $r) => app(\App\Http\Controllers\InstituteController::class)->Institute226CertLists($r, "{$docKey}"))->name("institute-226-{$certKey}s");
+                Route::get("institute/226-{$certKey}/view/{certId}", fn (\Illuminate\Http\Request $r, $certId) => app(\App\Http\Controllers\InstituteController::class)->Institute226ViewCert($r, "{$docKey}", $certId))->name("institute-226-{$certKey}-view");
+            }
 
             Route::post("institute/226-moi/request", "Institute226RequestMoi")->name("institute-226-moi-request");
             Route::get("institute/226-mois", "Institute226MoiLists")->name("institute-226-mois");

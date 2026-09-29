@@ -15160,6 +15160,32 @@ class AdminController extends Controller
             'consolidated_duplicate_fee' => 'required|numeric|min:0',
             'migration_new_fee'          => 'required|numeric|min:0',
             'migration_duplicate_fee'    => 'required|numeric|min:0',
+            // Six certificate documents (provisional/character/bonafide/transfer/
+            // course-completion/attendance) — same normal + express fee pair
+            'provisional_new_fee'                => 'required|numeric|min:0',
+            'provisional_duplicate_fee'          => 'required|numeric|min:0',
+            'character_new_fee'                  => 'required|numeric|min:0',
+            'character_duplicate_fee'            => 'required|numeric|min:0',
+            'bonafide_new_fee'                   => 'required|numeric|min:0',
+            'bonafide_duplicate_fee'             => 'required|numeric|min:0',
+            'transfer_new_fee'                   => 'required|numeric|min:0',
+            'transfer_duplicate_fee'             => 'required|numeric|min:0',
+            'course_completion_new_fee'          => 'required|numeric|min:0',
+            'course_completion_duplicate_fee'    => 'required|numeric|min:0',
+            'attendance_new_fee'                 => 'required|numeric|min:0',
+            'attendance_duplicate_fee'           => 'required|numeric|min:0',
+            'provisional_new_fee_express'        => 'required|numeric|min:0',
+            'provisional_duplicate_fee_express'  => 'required|numeric|min:0',
+            'character_new_fee_express'          => 'required|numeric|min:0',
+            'character_duplicate_fee_express'    => 'required|numeric|min:0',
+            'bonafide_new_fee_express'           => 'required|numeric|min:0',
+            'bonafide_duplicate_fee_express'     => 'required|numeric|min:0',
+            'transfer_new_fee_express'           => 'required|numeric|min:0',
+            'transfer_duplicate_fee_express'     => 'required|numeric|min:0',
+            'course_completion_new_fee_express'       => 'required|numeric|min:0',
+            'course_completion_duplicate_fee_express' => 'required|numeric|min:0',
+            'attendance_new_fee_express'         => 'required|numeric|min:0',
+            'attendance_duplicate_fee_express'   => 'required|numeric|min:0',
             // Express mode fees (0 = express not offered for that document)
             'transcript_new_fee_express'         => 'required|numeric|min:0',
             'transcript_duplicate_fee_express'   => 'required|numeric|min:0',
@@ -16070,12 +16096,15 @@ class AdminController extends Controller
 
             $rows = $paged->getCollection()->map(function ($app) {
                 $docs = $app->documents->map(function ($d) {
+                    $certKey = \App\Models\Duplicate226Document::certKeyFor($d->doc_type);
                     return [
                         'id' => $d->id,
                         'doc_type' => $d->doc_type,
                         'label' => $d->doc_type === 'marksheet'
                             ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
-                            : ucfirst($d->doc_type),
+                            : ($certKey !== null
+                                ? \App\Models\Cert226::cfg($certKey)['label']
+                                : ucfirst($d->doc_type)),
                         'fee' => (float) $d->fee,
                         'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
                         'duplicate_no' => $d->duplicate_no,
@@ -16495,6 +16524,242 @@ class AdminController extends Controller
             ->firstOrFail();
 
         return view('institute.226-lor-view', ['lor' => $lor]);
+    }
+
+    // ═════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — CERTIFICATE DOCUMENTS (Provisional / Character /
+    // Bonafide / Transfer / Course Completion / Attendance)
+    // Same LOR-style flow, config-driven by Cert226::DOCS.
+    // ═════════════════════════════════════════════════════════════════
+
+    /**
+     * Admin list per tab (request / approved) for one certificate type.
+     */
+    public function Fetch226Certs(Request $request, string $docKey)
+    {
+        $cfg = \App\Models\Cert226::cfg($docKey);
+        $service = new \App\Services\Transcript226Service();
+
+        try {
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\Cert226::for($docKey)->newQuery();
+            if ($tab === 'request') {
+                // Same as Migration: pending tab shows ONLY awaiting-approval
+                // rows. Rejected rows leave the admin panel; the institute's
+                // request tab still shows them (rejected badge + reason) and
+                // "Request Again" revives the SAME row back into this tab.
+                $query->where('status', \App\Models\Cert226::STATUS_REQUEST);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Cert226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($c) use ($tab, $service, $docKey) {
+                $row = [
+                    'id' => $c->id,
+                    'institute_name' => $c->institute_name,
+                    'enrollment_no' => $c->enrollment_no,
+                    'student_name' => $c->student_name,
+                    'course' => $c->course,
+                    'status' => $c->status,
+                    'mode' => $c->mode ?? 'normal',
+                    'certificate_no' => $c->certificate_no,
+                    'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
+                    'amount' => $c->amount !== null ? (float) $c->amount : null,
+                    'rejection_reason' => $c->rejection_reason,
+                    'requested_at' => $c->requested_at ? $c->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $c->approved_at ? $c->approved_at->format('d-m-Y h:i A') : null,
+                ];
+
+                // Live eligibility + fee preview for the request tab.
+                if ($tab === 'request') {
+                    $student = $service->studentFor($c->enrollment_no);
+                    $checks = $student ? $service->eligibilityChecks($student) : null;
+                    $fee = \App\Models\Cert226::resolveFee($docKey, false, $c->mode ?? 'normal');
+                    $row['eligible'] = $checks
+                        ? collect($checks)->every(fn ($ch) => $ch['ok'])
+                        : false;
+                    $row['checks'] = $checks ? array_values($checks) : null;
+                    $row['fee'] = $fee;
+                    $row['fee_configured'] = $fee > 0;
+                    $row['has_approved'] = \App\Models\Cert226::hasApproved($docKey, $c->enrollment_no);
+                }
+
+                return $row;
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'label' => $cfg['label'],
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin approve — eligibility + fee + wallet checked, then the doc number,
+     * serial and barcode are minted and the row is finalized.
+     */
+    public function Approve226Cert(Request $request, string $docKey)
+    {
+        $cfg = \App\Models\Cert226::cfg($docKey);
+        $request->validate(['id' => 'required|integer']);
+
+        try {
+            $cert = \App\Models\Cert226::for($docKey)->newQuery()->findOrFail($request->id);
+
+            if ($cert->status !== \App\Models\Cert226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This ' . $cfg['label'] . ' request is not awaiting approval.'], 422);
+            }
+
+            if (\App\Models\Cert226::hasApproved($docKey, $cert->enrollment_no)) {
+                return response()->json(['status' => 422, 'message' => 'A ' . $cfg['label'] . ' is already approved for this student.'], 422);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+            $student = $service->studentFor($cert->enrollment_no);
+            if (!$student) {
+                return response()->json(['status' => 422, 'message' => '22-26 student not found for this enrollment.'], 422);
+            }
+
+            $checks = $service->eligibilityChecks($student);
+            $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+            if (count($failing) > 0) {
+                $labels = array_map(fn ($c) => $c['label'] . ': ' . $c['message'], $failing);
+                return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
+            }
+
+            $fee = \App\Models\Cert226::resolveFee($docKey, false, $cert->mode ?? 'normal');
+            if ($fee <= 0) {
+                return response()->json(['status' => 'fee_not_configured', 'message' => $cfg['label'] . ' fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
+            }
+
+            $institute = \App\Models\AddInstitute::find($cert->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this request.'], 422);
+            }
+
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $fee)) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Please top-up first.",
+                ], 422);
+            }
+
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $fee,
+                    $cfg['purpose'],
+                    $cert->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    '22-26 ' . $cfg['label'] . ' fee for ' . $cert->student_name . ' (' . $cert->enrollment_no . ')'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Approval was not saved.",
+                ], 422);
+            }
+
+            // Unique doc number: {prefix}{year}/{5 random digits}.
+            do {
+                $certNo = $cfg['prefix'] . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            } while (\App\Models\Cert226::for($docKey)->newQuery()->where('certificate_no', $certNo)->exists());
+
+            // Site-wide-unique serial + barcode (same discipline as every document).
+            $pair = \App\Services\UniqueDocumentNumberService::generatePair();
+
+            $cert->status = \App\Models\Cert226::STATUS_APPROVED;
+            $cert->amount = $fee;
+            $cert->wallet_txn_id = $txn->id;
+            $cert->certificate_no = $certNo;
+            $cert->serial_no = $pair[0];
+            $cert->barcode = $pair[1];
+            $cert->issue_date = now()->toDateString();
+            $cert->approved_at = now();
+            $cert->rejection_reason = null;
+            $cert->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => $cfg['label'] . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Certificate No: ' . $certNo,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => $cfg['label'] . ' request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin reject with a reason (visible to the institute).
+     */
+    public function Reject226Cert(Request $request, string $docKey)
+    {
+        $cfg = \App\Models\Cert226::cfg($docKey);
+        $request->validate([
+            'id' => 'required|integer',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $cert = \App\Models\Cert226::for($docKey)->newQuery()->findOrFail($request->id);
+
+            if ($cert->status !== \App\Models\Cert226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'Only pending ' . $cfg['label'] . ' requests can be rejected.'], 422);
+            }
+
+            $cert->status = \App\Models\Cert226::STATUS_REJECTED;
+            $cert->rejection_reason = $request->reason;
+            $cert->save();
+
+            return response()->json(['status' => 200, 'message' => $cfg['label'] . ' request rejected.']);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => $cfg['label'] . ' request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin views the approved certificate document.
+     */
+    public function View226Cert(Request $request, string $docKey, $certId)
+    {
+        $cfg = \App\Models\Cert226::cfg($docKey);
+        $cert = \App\Models\Cert226::for($docKey)->newQuery()
+            ->where('id', $certId)
+            ->where('status', \App\Models\Cert226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-cert-view', [
+            'cert' => $cert,
+            'docLabel' => $cfg['label'],
+            'docKey' => $docKey,
+        ]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -17206,12 +17471,15 @@ class AdminController extends Controller
 
             $rows = $paged->getCollection()->map(function ($app) {
                 $docs = $app->documents->map(function ($d) {
+                    $certKey = \App\Models\Duplicate226Document::certKeyFor($d->doc_type);
                     return [
                         'id' => $d->id,
                         'doc_type' => $d->doc_type,
                         'label' => $d->doc_type === 'marksheet'
                             ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
-                            : ucfirst($d->doc_type),
+                            : ($certKey !== null
+                                ? \App\Models\Cert226::cfg($certKey)['label']
+                                : ucfirst($d->doc_type)),
                         'fee' => (float) $d->fee,
                         'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
                         'duplicate_no' => $d->duplicate_no,
@@ -17388,6 +17656,12 @@ class AdminController extends Controller
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_CERTIFICATE) {
             $data = $svc->certificateData($doc->application->enrollment_no, $doc);
             return view('admindashboard.226-institute-certificate', $data);
+        }
+
+        // Six certificate documents — shared cert design, duplicate-stamped.
+        if (($certKey = \App\Models\Duplicate226Document::certKeyFor($doc->doc_type)) !== null) {
+            $data = $svc->certDuplicateViewData($doc);
+            return view('institute.226-cert-view', $data);
         }
 
         abort(404, 'Unknown duplicate document type.');

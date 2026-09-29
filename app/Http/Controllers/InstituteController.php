@@ -5642,6 +5642,21 @@ class InstituteController extends Controller
                     'migration_new_express'  => (float) $s226->migration_new_fee_express,
                     'consolidated_new'       => (float) $s226->consolidated_new_fee,
                     'consolidated_new_express' => (float) $s226->consolidated_new_fee_express,
+                    // Six certificate documents (provisional/character/bonafide/
+                    // transfer/course-completion/attendance) — same normal +
+                    // express pair on the mode picker.
+                    'provisional_new'          => (float) $s226->provisional_new_fee,
+                    'provisional_new_express'  => (float) $s226->provisional_new_fee_express,
+                    'character_new'            => (float) $s226->character_new_fee,
+                    'character_new_express'    => (float) $s226->character_new_fee_express,
+                    'bonafide_new'             => (float) $s226->bonafide_new_fee,
+                    'bonafide_new_express'     => (float) $s226->bonafide_new_fee_express,
+                    'transfer_new'             => (float) $s226->transfer_new_fee,
+                    'transfer_new_express'     => (float) $s226->transfer_new_fee_express,
+                    'course_completion_new'        => (float) $s226->course_completion_new_fee,
+                    'course_completion_new_express'=> (float) $s226->course_completion_new_fee_express,
+                    'attendance_new'           => (float) $s226->attendance_new_fee,
+                    'attendance_new_express'   => (float) $s226->attendance_new_fee_express,
                 ],
                 'new' => [
                     'transcript_new'         => (float) $new->transcript_new_fee,
@@ -5844,13 +5859,16 @@ class InstituteController extends Controller
                     'requested_at' => $app->requested_at ? $app->requested_at->format('d-m-Y h:i A') : null,
                     'approved_at' => $app->approved_at ? $app->approved_at->format('d-m-Y h:i A') : null,
                     'documents' => $app->documents->map(function ($d) {
+                        $certKey = \App\Models\Duplicate226Document::certKeyFor($d->doc_type);
                         return [
                             'id' => $d->id,
                             'doc_type' => $d->doc_type,
                             'source_id' => $d->source_id,
                             'label' => $d->doc_type === 'marksheet'
                                 ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
-                                : ucfirst($d->doc_type),
+                                : ($certKey !== null
+                                    ? \App\Models\Cert226::cfg($certKey)['label']
+                                    : ucfirst($d->doc_type)),
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
                             'duplicate_no' => $d->duplicate_no,
@@ -6103,6 +6121,182 @@ class InstituteController extends Controller
             ->firstOrFail();
 
         return view('institute.226-lor-view', ['lor' => $lor]);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — CERTIFICATE DOCUMENTS (Provisional / Character /
+    // Bonafide / Transfer / Course Completion / Attendance)
+    // Same LOR-style flow, config-driven by Cert226::DOCS.
+    // ═══════════════════════════════════════════════════════════════════
+
+    /**
+     * Institute requests a 22-26 certificate document.
+     */
+    public function Institute226RequestCert(Request $request, string $docKey)
+    {
+        $cfg = \App\Models\Cert226::cfg($docKey);
+
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode'          => 'nullable|in:normal,express',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No 22-26 student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\Cert226::hasApproved($docKey, $enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A ' . $cfg['label'] . ' is already approved for this student.',
+                ], 422);
+            }
+
+            if (\App\Models\Cert226::hasActiveRequest($docKey, $enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A ' . $cfg['label'] . ' request for this student is already in progress.',
+                ], 422);
+            }
+
+            // Re-request after rejection: revive the SAME rejected row.
+            $model = \App\Models\Cert226::for($docKey);
+            $rejected = $model->newQuery()
+                ->where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('status', \App\Models\Cert226::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                $model->newQuery()
+                    ->where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('status', \App\Models\Cert226::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = \App\Models\Cert226::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->mode = \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal');
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => $cfg['label'] . ' request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
+            $cert = $model->newQuery()->create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? '',
+                'course' => $student->old_course ?? '',
+                'department' => $student->old_course_department ?? null,
+                'status' => \App\Models\Cert226::STATUS_REQUEST,
+                'mode' => \App\Models\DocumentFee226::sanitizeMode($request->mode ?? 'normal'),
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => $cfg['label'] . ' request sent to admin for approval.',
+                'id' => $cert->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute certificate document lists per tab (request / approved).
+     */
+    public function Institute226CertLists(Request $request, string $docKey)
+    {
+        $cfg = \App\Models\Cert226::cfg($docKey);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\Cert226::for($docKey)->newQuery()
+                ->where('institute_id', $institute->id);
+            if ($tab === 'request') {
+                $query->whereIn('status', [\App\Models\Cert226::STATUS_REQUEST, \App\Models\Cert226::STATUS_REJECTED]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Cert226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($c) use ($cfg) {
+                return [
+                    'id' => $c->id,
+                    'enrollment_no' => $c->enrollment_no,
+                    'student_name' => $c->student_name,
+                    'course' => $c->course,
+                    'status' => $c->status,
+                    'mode' => $c->mode ?? 'normal',
+                    'certificate_no' => $c->certificate_no,
+                    'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
+                    'amount' => $c->amount !== null ? (float) $c->amount : null,
+                    'rejection_reason' => $c->rejection_reason,
+                    'requested_at' => $c->requested_at ? $c->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $c->approved_at ? $c->approved_at->format('d-m-Y h:i A') : null,
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'label' => $cfg['label'],
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute views the approved certificate document.
+     */
+    public function Institute226ViewCert(Request $request, string $docKey, $certId)
+    {
+        $cfg = \App\Models\Cert226::cfg($docKey);
+        $institute = Auth::guard('center')->user();
+        $cert = \App\Models\Cert226::for($docKey)->newQuery()
+            ->where('id', $certId)
+            ->where('institute_id', $institute->id)
+            ->where('status', \App\Models\Cert226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-cert-view', [
+            'cert' => $cert,
+            'docLabel' => $cfg['label'],
+            'docKey' => $docKey,
+        ]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -6653,7 +6847,7 @@ class InstituteController extends Controller
         $request->validate([
             'enrollment_no' => 'required|string',
             'doc_types' => 'required|array|min:1',
-            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated',
+            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance',
             // Mode per document type: 'normal' (default) or 'express'
             'modes' => 'nullable|array',
             'modes.*' => 'nullable|in:normal,express',
@@ -6819,6 +7013,12 @@ class InstituteController extends Controller
                         $sourceId = \App\Models\Migration226::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
                     } elseif ($type === \App\Models\Duplicate226Document::TYPE_CONSOLIDATED) {
                         $sourceId = \App\Models\ConsolidatedMarksheet226::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    } elseif (($certKey = \App\Models\Duplicate226Document::certKeyFor($type)) !== null) {
+                        // Six certificate documents: source = the approved original cert.
+                        $sourceId = \App\Models\Cert226::for($certKey)->newQuery()
+                            ->where('enrollment_no', $enrollmentNo)
+                            ->where('status', 'approved')
+                            ->orderByDesc('id')->value('id');
                     }
                     $app->documents()->create([
                         'doc_type' => $type,
@@ -6880,13 +7080,16 @@ class InstituteController extends Controller
                     'requested_at' => $app->requested_at ? $app->requested_at->format('d-m-Y h:i A') : null,
                     'approved_at' => $app->approved_at ? $app->approved_at->format('d-m-Y h:i A') : null,
                     'documents' => $app->documents->map(function ($d) {
+                        $certKey = \App\Models\Duplicate226Document::certKeyFor($d->doc_type);
                         return [
                             'id' => $d->id,
                             'doc_type' => $d->doc_type,
                             'source_id' => $d->source_id,
                             'label' => $d->doc_type === 'marksheet'
                                 ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
-                                : ucfirst($d->doc_type),
+                                : ($certKey !== null
+                                    ? \App\Models\Cert226::cfg($certKey)['label']
+                                    : ucfirst($d->doc_type)),
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
                             'duplicate_no' => $d->duplicate_no,
@@ -6949,6 +7152,12 @@ class InstituteController extends Controller
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_CERTIFICATE) {
             $data = $svc->certificateData($doc->application->enrollment_no, $doc);
             return view('admindashboard.226-institute-certificate', $data);
+        }
+
+        // Six certificate documents — shared cert design, duplicate-stamped.
+        if (($certKey = \App\Models\Duplicate226Document::certKeyFor($doc->doc_type)) !== null) {
+            $data = $svc->certDuplicateViewData($doc);
+            return view('institute.226-cert-view', $data);
         }
 
         abort(404, 'Unknown duplicate document type.');
@@ -7861,13 +8070,16 @@ class InstituteController extends Controller
                     'requested_at' => $app->requested_at ? $app->requested_at->format('d-m-Y h:i A') : null,
                     'approved_at' => $app->approved_at ? $app->approved_at->format('d-m-Y h:i A') : null,
                     'documents' => $app->documents->map(function ($d) {
+                        $certKey = \App\Models\Duplicate226Document::certKeyFor($d->doc_type);
                         return [
                             'id' => $d->id,
                             'doc_type' => $d->doc_type,
                             'source_id' => $d->source_id,
                             'label' => $d->doc_type === 'marksheet'
                                 ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
-                                : ucfirst($d->doc_type),
+                                : ($certKey !== null
+                                    ? \App\Models\Cert226::cfg($certKey)['label']
+                                    : ucfirst($d->doc_type)),
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
                             'duplicate_no' => $d->duplicate_no,

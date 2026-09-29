@@ -5001,8 +5001,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
         function instModePickerHtml(section, docKey, radioName) {
             var fees = (instModeFees || {})[section] || {};
-            var normal = Number(fees[docKey + '_new'] || 0);
-            var express = Number(fees[docKey + '_new_express'] || 0);
+            // docKey arrives as the full endpoint key, e.g. 'transcript_new' —
+            // the express pair is the same key + '_express' (transcript_new_express).
+            var normal = Number(fees[docKey] || 0);
+            var express = Number(fees[docKey + '_express'] || 0);
             var offered = express > 0;
             var html = '<div class="inst-mode-picker ms-1 mt-2 mb-1 d-flex align-items-center gap-3 flex-wrap">' +
                 '<span class="fze text-muted main-font">Processing mode:</span>' +
@@ -5028,6 +5030,12 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 ['#inst-226-m-enrollment',  '226', 'moi_new',        'mode-226-moi-new'],
                 ['#inst-226-mig-enrollment','226', 'migration_new',  'mode-226-migration-new'],
                 ['#inst-226-c-enrollment',  '226', 'consolidated_new','mode-226-consolidated-new'],
+                ['#inst-226-cert-provisional-enrollment',       '226', 'provisional_new',      'mode-226-cert-provisional-new'],
+                ['#inst-226-cert-character-enrollment',         '226', 'character_new',        'mode-226-cert-character-new'],
+                ['#inst-226-cert-bonafide-enrollment',          '226', 'bonafide_new',         'mode-226-cert-bonafide-new'],
+                ['#inst-226-cert-transfer-enrollment',          '226', 'transfer_new',         'mode-226-cert-transfer-new'],
+                ['#inst-226-cert-course-completion-enrollment', '226', 'course_completion_new','mode-226-cert-course-completion-new'],
+                ['#inst-226-cert-attendance-enrollment',        '226', 'attendance_new',       'mode-226-cert-attendance-new'],
                 ['#inst-new-t-enrollment',  'new', 'transcript_new', 'mode-new-transcript-new'],
                 ['#inst-new-l-enrollment',  'new', 'lor_new',        'mode-new-lor-new'],
                 ['#inst-new-m-enrollment',  'new', 'moi_new',        'mode-new-moi-new'],
@@ -6256,6 +6264,136 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         // ═══════════════════════════════════════════════════════════
         // STUDENT 22-26 DUPLICATE DOCUMENT (institute)
         // ═══════════════════════════════════════════════════════════
+        // ═══════════════════════════════════════════════════
+        // STUDENT 22-26 — CERTIFICATE DOCUMENTS (institute)
+        // Provisional / Character / Bonafide / Transfer / Course Completion /
+        // Attendance — one config-driven implementation for all six.
+        // ═══════════════════════════════════════════════════
+        var cert226Docs = [
+            { key: 'provisional',       pane: 'inst-226-cert-provisional' },
+            { key: 'character',         pane: 'inst-226-cert-character' },
+            { key: 'bonafide',          pane: 'inst-226-cert-bonafide' },
+            { key: 'transfer',          pane: 'inst-226-cert-transfer' },
+            { key: 'course-completion', pane: 'inst-226-cert-course-completion' },
+            { key: 'attendance',        pane: 'inst-226-cert-attendance' }
+        ];
+
+        cert226Docs.forEach(function (cd) {
+            var pane = cd.pane;
+
+            function certMsg(sel, type, msg) {
+                $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+                setTimeout(function () { $(sel).html(''); }, 8000);
+            }
+
+            function certRenderTab(tab, page) {
+                page = page || 1;
+                var tbodyMap = { request: '#' + pane + '-request-tbody', approved: '#' + pane + '-approved-tbody' };
+                var emptyMap = { request: '#' + pane + '-request-empty', approved: '#' + pane + '-approved-empty' };
+                var $tbody = $(tbodyMap[tab]);
+                $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+                $(emptyMap[tab]).hide();
+
+                $.get('{{ url("institute/226-") }}' + cd.key + 's', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                    var rows = res.data || [];
+                    var pg = res.pagination || null;
+                    var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                    renderTablePager(tbodyMap[tab], pg, function (p) { certRenderTab(tab, p); });
+                    if (!rows.length) {
+                        $tbody.html('');
+                        $(emptyMap[tab]).show();
+                        return;
+                    }
+                    var html = '';
+                    rows.forEach(function (c, i) {
+                        var sr = srBase + i + 1;
+                        var statusHtml = c.status === 'approved'
+                            ? '<span class="badge bg-success fze">approved</span>'
+                            : (c.status === 'rejected'
+                                ? '<span class="badge bg-danger fze" title="' + (c.rejection_reason || '') + '">rejected</span>'
+                                : '<span class="badge bg-warning text-dark fze">request</span>');
+                        var actionHtml = '';
+                        if (tab === 'request') {
+                            if (c.status === 'rejected') {
+                                actionHtml = '<button class="btn btn-sm btn-outline-primary fze ' + pane + '-retry" data-enrollment="' + c.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                            } else {
+                                actionHtml = '<span class="text-muted fze">Waiting for admin approval</span>';
+                            }
+                        } else {
+                            actionHtml = '<a href="{{ url("institute/226-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>';
+                        }
+                        if (tab === 'request') {
+                            html += '<tr>' +
+                                '<td class="text-center fze">' + sr + '</td>' +
+                                '<td class="fze">' + c.enrollment_no + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.requested_at || '-') + '</td>' +
+                                '<td class="fze text-center">' + statusHtml + '</td>' +
+                                '<td class="text-center">' + actionHtml + '</td></tr>';
+                        } else {
+                            html += '<tr>' +
+                                '<td class="text-center fze">' + sr + '</td>' +
+                                '<td class="fze">' + c.enrollment_no + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
+                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
+                                '<td class="text-center">' + actionHtml + '</td></tr>';
+                        }
+                    });
+                    $tbody.html(html);
+                    $(emptyMap[tab]).hide();
+                }).fail(function () {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                });
+            }
+
+            $('button[data-bs-target="#' + pane + '-request-pane"]').on('shown.bs.tab', function () { certRenderTab('request'); });
+            $('button[data-bs-target="#' + pane + '-approved-pane"]').on('shown.bs.tab', function () { certRenderTab('approved'); });
+            $(document).on('click', '#v-pills-student-226-cert-' + cd.key + '-tab', function () { certRenderTab('request'); });
+
+            // Retry a rejected request — revives the SAME row
+            $(document).on('click', '.' + pane + '-retry', function () {
+                var enrollment = $(this).data('enrollment');
+                var btn = $(this);
+                var mode = $('input[name="mode-226-cert-' + cd.key + '-new"]:checked').val() || 'normal';
+                btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+                $.post('{{ url("institute/226-") }}' + cd.key + '/request', { _token: '{{ csrf_token() }}', enrollment_no: enrollment, mode: mode }, function (res) {
+                    btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                    certMsg('.result-' + pane + '-request', 'success', res.message || 'Request re-sent.');
+                    certRenderTab('request');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                    btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                    certMsg('.result-' + pane + '-request', 'danger', msg);
+                });
+            });
+
+            // Send request to admin
+            $('#' + pane + '-request-btn').on('click', function () {
+                var enroll = $('#' + pane + '-enrollment').val().trim();
+                if (!enroll) {
+                    certMsg('.result-' + pane + '-request', 'danger', 'Please enter an enrollment number.');
+                    return;
+                }
+                var mode = $('input[name="mode-226-cert-' + cd.key + '-new"]:checked').val() || 'normal';
+                var btn = $(this);
+                btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+                $.post('{{ url("institute/226-") }}' + cd.key + '/request', { _token: '{{ csrf_token() }}', enrollment_no: enroll, mode: mode }, function (res) {
+                    certMsg('.result-' + pane + '-request', 'success', res.message || 'Request sent.');
+                    $('#' + pane + '-enrollment').val('');
+                    certRenderTab('request');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                    certMsg('.result-' + pane + '-request', 'danger', msg);
+                }).always(function () {
+                    btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+                });
+            });
+        });
+
         var inst226DEnrollment = '';
 
         function inst226DMsg(sel, type, msg) {

@@ -944,6 +944,30 @@
                 view: '.nav-student-226-consolidated-view'
             },
             {
+                nav: '.nav-student-226-cert-provisional',
+                view: '.nav-student-226-cert-provisional-view'
+            },
+            {
+                nav: '.nav-student-226-cert-character',
+                view: '.nav-student-226-cert-character-view'
+            },
+            {
+                nav: '.nav-student-226-cert-bonafide',
+                view: '.nav-student-226-cert-bonafide-view'
+            },
+            {
+                nav: '.nav-student-226-cert-transfer',
+                view: '.nav-student-226-cert-transfer-view'
+            },
+            {
+                nav: '.nav-student-226-cert-course-completion',
+                view: '.nav-student-226-cert-course-completion-view'
+            },
+            {
+                nav: '.nav-student-226-cert-attendance',
+                view: '.nav-student-226-cert-attendance-view'
+            },
+            {
                 nav: '.nav-student-226-duplicate',
                 view: '.nav-student-226-duplicate-view'
             },
@@ -17795,7 +17819,13 @@ function dsFormatDisplay(dateStr) {
             { key: 'lor',          label: 'LOR (Letter of Recommendation)' },
             { key: 'moi',          label: 'MOI (Medium of Instruction)' },
             { key: 'consolidated', label: 'Consolidated Marksheet' },
-            { key: 'migration',    label: 'Migration Card' }
+            { key: 'migration',    label: 'Migration Card' },
+            { key: 'provisional',     label: 'Provisional Certificate' },
+            { key: 'character',       label: 'Character Certificate' },
+            { key: 'bonafide',        label: 'Bonafide Certificate' },
+            { key: 'transfer',        label: 'Transfer Certificate' },
+            { key: 'course_completion', label: 'Course Completion Certificate' },
+            { key: 'attendance',      label: 'Attendance Certificate' }
         ];
 
         function load226DocumentFees() {
@@ -19004,6 +19034,137 @@ function dsFormatDisplay(dateStr) {
         // ═══════════════════════════════════════════════════════════════════
         // STUDENT 22-26 — DUPLICATE DOCUMENTS (pending / approved)
         // ═══════════════════════════════════════════════════════════════════
+        // ═════════════════════════════════════════════════════════════════
+        // STUDENT 22-26 — CERTIFICATE DOCUMENTS (admin)
+        // Provisional / Character / Bonafide / Transfer / Course Completion /
+        // Attendance — one config-driven implementation for all six.
+        // ═════════════════════════════════════════════════════════════════
+        var cert226AdminDocs = [
+            { key: 'provisional',       pane: 't226-cert-provisional' },
+            { key: 'character',         pane: 't226-cert-character' },
+            { key: 'bonafide',          pane: 't226-cert-bonafide' },
+            { key: 'transfer',          pane: 't226-cert-transfer' },
+            { key: 'course-completion', pane: 't226-cert-course-completion' },
+            { key: 'attendance',        pane: 't226-cert-attendance' }
+        ];
+
+        cert226AdminDocs.forEach(function (cd) {
+            var pane = cd.pane;
+
+            function loadAdmin226Cert(tab, page) {
+                page = page || 1;
+                var institute = $('#' + pane + '-institute-filter').val() || '';
+                var tbodyMap = { request: '#' + pane + '-request-tbody', approved: '#' + pane + '-approved-tbody' };
+                var emptyMap = { request: '#' + pane + '-request-empty', approved: '#' + pane + '-approved-empty' };
+                var $tbody = $(tbodyMap[tab]);
+                $tbody.html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+                $(emptyMap[tab]).hide();
+
+                $.get('{{ url("admin/226-") }}' + cd.key + 's', { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
+                    var rows = res.data || [];
+                    var pg = res.pagination || null;
+                    var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                    renderTablePager(tbodyMap[tab], pg, function (p) { loadAdmin226Cert(tab, p); });
+                    if (!rows.length) {
+                        $tbody.html('');
+                        $(emptyMap[tab]).show();
+                        return;
+                    }
+                    var html = '';
+                    rows.forEach(function (c, i) {
+                        var sr = srBase + i + 1;
+                        if (tab === 'request') {
+                            var eligHtml = '<span class="badge bg-secondary fze">Student not found</span>';
+                            var canApprove = false;
+                            if (c.checks) {
+                                eligHtml = '';
+                                canApprove = true;
+                                c.checks.forEach(function (ch) {
+                                    var color = ch.ok ? 'bg-success' : 'bg-danger';
+                                    var mark = ch.ok ? '✓' : '✗';
+                                    eligHtml += '<span class="badge ' + color + ' fze me-1" title="' + ch.message + '">' + ch.label + ' ' + mark + '</span>';
+                                    if (!ch.ok) canApprove = false;
+                                });
+                            }
+                            if (!c.fee_configured) canApprove = false;
+                            if (c.has_approved) canApprove = false;
+                            var modeBadge = c.mode === 'express' ? '<span class="badge bg-dark fze me-1">EXPRESS</span>' : '';
+                            var feeTxt = c.fee_configured ? Number(c.fee).toFixed(2) : '<span class="text-danger fze">Not set</span>';
+                            html += '<tr>' +
+                                '<td class="text-center fze">' + sr + '</td>' +
+                                '<td class="fze">' + c.enrollment_no + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.institute_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.requested_at || '-') + '</td>' +
+                                '<td class="fze">' + modeBadge + eligHtml + '</td>' +
+                                '<td class="fze text-center">' + feeTxt + '</td>' +
+                                '<td class="text-center">' +
+                                '<button class="btn btn-sm btn-success fze me-1 ' + pane + '-approve" data-id="' + c.id + '" ' + (canApprove ? '' : 'disabled') + '><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                                '<button class="btn btn-sm btn-warning fze ' + pane + '-reject" data-id="' + c.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                                '</td></tr>';
+                        } else {
+                            html += '<tr>' +
+                                '<td class="text-center fze">' + sr + '</td>' +
+                                '<td class="fze">' + c.enrollment_no + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.institute_name || '-') + '</td>' +
+                                '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
+                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
+                                '<td class="fze text-center">' + (c.amount !== null && c.amount !== undefined ? Number(c.amount).toFixed(2) : '-') + '</td>' +
+                                '<td class="text-center"><a href="{{ url("admin/226-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                        }
+                    });
+                    $tbody.html(html);
+                    $(emptyMap[tab]).hide();
+                }).fail(function () {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                });
+            }
+
+            $(document).on('click', '.nav-student-226-cert-' + cd.key, function () {
+                loadAdmin226Cert('request');
+            });
+            $('button[data-bs-target="#' + pane + '-request-pane"]').on('shown.bs.tab', function () { loadAdmin226Cert('request'); });
+            $('button[data-bs-target="#' + pane + '-approved-pane"]').on('shown.bs.tab', function () { loadAdmin226Cert('approved'); });
+            $('#' + pane + '-institute-filter').on('change', function () {
+                var target = $('.nav-link.active', $('#' + pane + 'Tabs')).attr('data-bs-target') || '';
+                loadAdmin226Cert(target.indexOf('request') !== -1 ? 'request' : 'approved');
+            });
+
+            // Approve request
+            $(document).on('click', '.' + pane + '-approve', function () {
+                var id = $(this).data('id');
+                var btn = $(this);
+                if (!confirm('Approve this 22-26 certificate document request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The fee will be debited from the institute wallet.')) return;
+                btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+                $.post('{{ url("admin/226-") }}' + cd.key + '/approve', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+                    showLiveToast('success', 'Student 22-26 Certificate', res.message || 'Approved.');
+                    loadAdmin226Cert('request');
+                    loadAdmin226Cert('approved');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                    showLiveToast('danger', 'Student 22-26 Certificate', msg);
+                    btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+                });
+            });
+
+            // Reject request
+            $(document).on('click', '.' + pane + '-reject', function () {
+                var id = $(this).data('id');
+                var reason = prompt('Reason for rejection:');
+                if (!reason || !reason.trim()) return;
+                $.post('{{ url("admin/226-") }}' + cd.key + '/reject', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                    showLiveToast('success', 'Student 22-26 Certificate', res.message || 'Rejected.');
+                    loadAdmin226Cert('request');
+                }).fail(function (xhr) {
+                    showLiveToast('danger', 'Student 22-26 Certificate', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+                });
+            });
+        });
+
         var t226DupActiveTab = 'pending';
         var t226DupDocsStore = {};
 

@@ -169,6 +169,36 @@ class Duplicate226Service
             $options[$type] = $opt;
         }
 
+        // ── Six 22-26 certificate documents: the ORIGINAL must be approved. ──
+        // (provisional / character / bonafide / transfer / course_completion /
+        // attendance) — same eligibility shape as LOR/MOI/Migration above.
+        foreach (\App\Models\Duplicate226Document::CERT_TYPES as $certType) {
+            $cfg = \App\Models\Cert226::cfg($certType);
+            $exists = \App\Models\Cert226::for($certType)->newQuery()
+                ->where('enrollment_no', $enrollment)
+                ->where('status', \App\Models\Cert226::STATUS_APPROVED)
+                ->exists();
+            $fee = (float) $fees->{$cfg['fee'] . '_duplicate_fee'};
+            $opt = [
+                'type' => $certType,
+                'enabled' => false,
+                'fee' => $fee,
+                'fee_express' => (float) $fees->{$cfg['fee'] . '_duplicate_fee_express'},
+                'copies' => 1,
+                'label' => $cfg['label'],
+                'reason' => '',
+                'generated' => Duplicate226Application::duplicateCount($enrollment, $certType),
+            ];
+            if (!$exists) {
+                $opt['reason'] = 'The ' . $cfg['label'] . ' has not been generated for this student yet.';
+            } elseif ($fee <= 0) {
+                $opt['reason'] = $cfg['label'] . ' duplicate fee is not configured in the 22-26 Document Fee screen.';
+            } else {
+                $opt['enabled'] = true;
+            }
+            $options[$certType] = $opt;
+        }
+
         return [
             'transcript' => $transcript,
             'marksheet' => $marksheet,
@@ -177,6 +207,12 @@ class Duplicate226Service
             'moi' => $options['moi'],
             'migration' => $options['migration'],
             'consolidated' => $options['consolidated'],
+            'provisional' => $options['provisional'],
+            'character' => $options['character'],
+            'bonafide' => $options['bonafide'],
+            'transfer' => $options['transfer'],
+            'course_completion' => $options['course_completion'],
+            'attendance' => $options['attendance'],
         ];
     }
 
@@ -228,6 +264,12 @@ class Duplicate226Service
             Duplicate226Document::TYPE_MOI => 'MOD',
             Duplicate226Document::TYPE_MIGRATION => 'MDG',
             Duplicate226Document::TYPE_CONSOLIDATED => 'CMD',
+            Duplicate226Document::TYPE_PROVISIONAL => 'DPV',
+            Duplicate226Document::TYPE_CHARACTER => 'DCH',
+            Duplicate226Document::TYPE_BONAFIDE => 'DBN',
+            Duplicate226Document::TYPE_TRANSFER => 'DTC',
+            Duplicate226Document::TYPE_COURSE_COMPLETION => 'DCC',
+            Duplicate226Document::TYPE_ATTENDANCE => 'DAT',
             default => 'DUP',
         };
 
@@ -268,6 +310,20 @@ class Duplicate226Service
                         ->exists();
                     if (!$stillApproved) {
                         return 'Marksheet (' . ($doc->doc_label ?: 'Semester') . ') is no longer approved.';
+                    }
+                }
+            }
+
+            // Six certificate documents: the ORIGINAL cert must still be approved.
+            if (Duplicate226Document::certKeyFor($type) !== null) {
+                $certKey = Duplicate226Document::certKeyFor($type);
+                foreach ($app->documents->where('doc_type', $type) as $doc) {
+                    $stillApproved = \App\Models\Cert226::for($certKey)->newQuery()
+                        ->where('id', $doc->source_id)
+                        ->where('status', \App\Models\Cert226::STATUS_APPROVED)
+                        ->exists();
+                    if (!$stillApproved) {
+                        return \App\Models\Cert226::cfg($certKey)['label'] . ' is no longer approved.';
                     }
                 }
             }
@@ -633,5 +689,40 @@ class Duplicate226Service
             'division', 'qualitativeValue', 'overallGrade', 'overallGradePoint',
             'studentName', 'fatherName', 'courseName', 'dupDoc',
         );
+    }
+
+    /**
+     * Data for a six-certificate duplicate page — wraps the same shared
+     * institute.226-cert-view design used for approved ORIGINAL certificates,
+     * with the duplicate's own number + date of issue in place of the
+     * original's (same discipline as certificateData / marksheetFrontData).
+     */
+    public function certDuplicateViewData(Duplicate226Document $dupDoc): array
+    {
+        $certKey = Duplicate226Document::certKeyFor($dupDoc->doc_type);
+        $cfg = \App\Models\Cert226::cfg((string) $certKey);
+
+        // The re-issued ORIGINAL (source of this duplicate copy).
+        $cert = \App\Models\Cert226::for((string) $certKey)->newQuery()->findOrFail($dupDoc->source_id);
+
+        $dupNo = (string) $dupDoc->duplicate_no;
+        $issueDate = $dupDoc->date_of_issue
+            ? $dupDoc->date_of_issue->format('d-m-Y')
+            : ($cert->issue_date ? \Carbon\Carbon::parse($cert->issue_date)->format('d-m-Y') : '');
+
+        // Present the original with the duplicate's own identity stamped on it.
+        $cert = clone $cert;
+        $cert->certificate_no = $dupNo;
+        $cert->issue_date = $dupDoc->date_of_issue ?: $cert->issue_date;
+        $cert->serial_no = $dupNo;
+
+        return [
+            'cert' => $cert,
+            'docLabel' => $cfg['label'],
+            'docKey' => (string) $certKey,
+            'dupDoc' => $dupDoc,
+            'isDuplicate' => true,
+            'issueDateOverride' => $issueDate,
+        ];
     }
 }

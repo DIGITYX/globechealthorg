@@ -18150,10 +18150,10 @@ function dsFormatDisplay(dateStr) {
                         '<thead><tr>' +
                         '<th class="fze">Subject Code</th>' +
                         '<th class="fze">Subject</th>' +
-                        '<th class="fze text-center">Max Marks (T/P)</th>' +
-                        '<th class="fze text-center">Obtained (T/P)</th>' +
+                        '<th class="fze text-center">Max Marks (TH/PR)</th>' +
+                        '<th class="fze text-center">Obtained (TH/PR)</th>' +
                         '<th class="fze text-center">Grade</th>' +
-                        '<th class="fze text-center">Course Hours (T/P)</th>' +
+                        '<th class="fze text-center">Course Hours (TH/PR)</th>' +
                         '<th class="fze text-center">Theory Hours</th>' +
                         '<th class="fze text-center">Practical Hours</th>' +
                         '</tr></thead><tbody>';
@@ -18521,10 +18521,10 @@ function dsFormatDisplay(dateStr) {
                         '<thead><tr>' +
                         '<th class="fze">Subject Code</th>' +
                         '<th class="fze">Subject</th>' +
-                        '<th class="fze text-center">Max Marks (T/P)</th>' +
-                        '<th class="fze text-center">Obtained (T/P)</th>' +
+                        '<th class="fze text-center">Max Marks (TH/PR)</th>' +
+                        '<th class="fze text-center">Obtained (TH/PR)</th>' +
                         '<th class="fze text-center">Grade</th>' +
-                        '<th class="fze text-center">Course Hours (T/P)</th>' +
+                        '<th class="fze text-center">Course Hours (TH/PR)</th>' +
                         '<th class="fze text-center">Theory Hours</th>' +
                         '<th class="fze text-center">Practical Hours</th>' +
                         '</tr></thead><tbody>';
@@ -19492,10 +19492,10 @@ function dsFormatDisplay(dateStr) {
                         '<thead><tr>' +
                         '<th class="fze">Subject Code</th>' +
                         '<th class="fze">Subject</th>' +
-                        '<th class="fze text-center">Max Marks (T/P)</th>' +
-                        '<th class="fze text-center">Obtained (T/P)</th>' +
+                        '<th class="fze text-center">Max Marks (TH/PR)</th>' +
+                        '<th class="fze text-center">Obtained (TH/PR)</th>' +
                         '<th class="fze text-center">Grade</th>' +
-                        '<th class="fze text-center">Course Hours (T/P)</th>' +
+                        '<th class="fze text-center">Course Hours (TH/PR)</th>' +
                         '<th class="fze text-center">Theory Hours</th>' +
                         '<th class="fze text-center">Practical Hours</th>' +
                         '</tr></thead><tbody>';

@@ -2852,7 +2852,11 @@
                                                             </span>
                                                         @endforeach
                                                     @else
+                                                        @if(in_array($student->applicant_course_department, $noMarksheetDepts ?? []))
+                                                        <span class="badge bg-secondary fze"><i class="bi bi-file-earmark-x me-1"></i>No marksheet needed — certificate issued</span>
+                                                        @else
                                                         <span class="badge bg-secondary fze">No semesters yet</span>
+                                                        @endif
                                                     @endif
                                                 </td>
                                                 <td class="fze text-capitalize main-font text-center">
@@ -2926,7 +2930,11 @@
                                                     @endforeach
                                                     </div>
                                                 @else
+                                                    @if(in_array($student->applicant_course_department, $noMarksheetDepts ?? []))
+                                                    <span class="text-muted fze"><i class="bi bi-file-earmark-x me-1"></i>No marksheet needed — certificate issued</span>
+                                                    @else
                                                     <span class="text-muted fze">No marksheets yet</span>
+                                                    @endif
                                                 @endif
                                             </td>
                                         </tr>

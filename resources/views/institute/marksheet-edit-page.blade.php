@@ -38,7 +38,18 @@
                 </div>
                 @endif
 
+                @if(!empty($noMarksheet))
+                <div class="alert alert-warning fze d-flex align-items-center gap-2">
+                    <i class="bi bi-file-earmark-x fs-5"></i>
+                    <div>
+                        <strong>This department does not have a marksheet.</strong><br>
+                        Students of this department receive a different certificate, so marksheets cannot be entered or submitted for approval.
+                    </div>
+                </div>
+                @endif
+
                 <!-- Bulk Action Buttons -->
+                @if(empty($noMarksheet))
                 <div class="d-flex gap-2 mb-3 flex-wrap">
                     <button class="btn btn-primary shadow-none px-4 py-2 fze text-capitalize" id="btn-save-all-semesters">
                         <i class="bi bi-save me-1"></i> Save All Semesters
@@ -48,6 +59,7 @@
                     </button>
                     <div id="bulk-action-progress" class="w-100 mt-2" style="display:none;"></div>
                 </div>
+                @endif
 
                 @forelse($courses as $semester => $subjects)
                 @php
@@ -70,6 +82,7 @@
                     $canSubmit = $canEdit;
                     $semTimeline = $timelineInfo['semesters'][$semester] ?? null;
                     $timelineOk = $semTimeline['can_submit'] ?? true;
+                    $noMarksheet = $noMarksheet ?? false;
                 @endphp
                 <div class="card border-0 shadow-sm mb-4 semester-card" data-semester="{{ $semester }}">
                     <div class="card-header d-flex justify-content-between align-items-center flex-wrap py-3"
@@ -119,8 +132,8 @@
                                     <td><input type="text" class="form-control shadow-none text-capitalize fze main-font text-center subject-name" value="{{ $subject->subject_name }}" readonly></td>
                                     <td><input type="text" class="form-control shadow-none fze main-font text-center theory-max" value="{{ $subject->theory_max_marks }}" readonly></td>
                                     <td><input type="text" class="form-control shadow-none fze main-font text-center practical-max" value="{{ $subject->practical_max_marks }}" readonly></td>
-                                    <td><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" class="form-control shadow-none fze main-font text-center theory-marks" value="{{ $existingMark->theory_marks ?? '' }}" {{ $canEdit ? '' : 'readonly' }}></td>
-                                    <td><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" class="form-control shadow-none fze main-font text-center practical-marks" value="{{ $existingMark->practical_marks ?? '' }}" {{ $canEdit ? '' : 'readonly' }}></td>
+                                    <td><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" class="form-control shadow-none fze main-font text-center theory-marks" value="{{ $existingMark->theory_marks ?? '' }}" {{ ($canEdit && empty($noMarksheet)) ? '' : 'readonly' }}></td>
+                                    <td><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" class="form-control shadow-none fze main-font text-center practical-marks" value="{{ $existingMark->practical_marks ?? '' }}" {{ ($canEdit && empty($noMarksheet)) ? '' : 'readonly' }}></td>
                                     <td><input type="text" class="form-control shadow-none fze main-font text-center total-marks" value="{{ $existingMark->total_marks ?? '' }}" readonly></td>
                                     <td><input type="text" class="form-control shadow-none fze main-font text-center result-field" value="{{ $existingMark->result ?? '' }}" readonly></td>
                                     <td><input type="text" class="form-control shadow-none fze main-font text-center grade-field" value="{{ $existingMark->grade ?? '' }}" readonly></td>
@@ -131,13 +144,13 @@
                         </table>
 
                         <div class="d-flex gap-2 flex-wrap mt-3">
-                            @if($canEdit)
+                            @if($canEdit && empty($noMarksheet))
                             <button class="btn btn-outline-success shadow-none px-4 py-2 fze text-capitalize btn-save-semester"
                                     data-semester="{{ $semester }}">
                                 <i class="bi bi-save me-1"></i> Save {{ $semester }}
                             </button>
                             @endif
-                            @if($canSubmit)
+                            @if($canSubmit && empty($noMarksheet))
                             <button class="btn btn-primary shadow-none px-4 py-2 fze text-capitalize btn-submit-semester"
                                     data-semester="{{ $semester }}">
                                 <i class="bi bi-send me-1"></i> Send for Approval

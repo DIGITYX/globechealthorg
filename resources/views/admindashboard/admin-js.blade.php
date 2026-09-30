@@ -6023,6 +6023,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let isVisible = $(this).data('visible');
             let hasSyllabus = $(this).data('has-syllabus');
             let fullPayment = $(this).data('full-payment');
+            let noMarksheet = $(this).data('no-marksheet');
 
             $(document).find('#edit-department-form #department-name').val(departmentName);
             $(document).find('#edit-department-form #department-description').val(departmentDes);
@@ -6030,6 +6031,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $(document).find('#edit-department-form #department-is-visible').prop('checked', isVisible == 1);
             $(document).find('#edit-department-form #department-has-syllabus').prop('checked', hasSyllabus == 1);
             $(document).find('#edit-department-form #department-full-payment').prop('checked', fullPayment == 1);
+            $(document).find('#edit-department-form #department-no-marksheet').prop('checked', noMarksheet == 1);
         });
 
         $(this).on('submit', '#edit-department-form', function(e) {

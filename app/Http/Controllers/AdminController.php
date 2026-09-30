@@ -164,10 +164,14 @@ class AdminController extends Controller
             ->values();
         $clgAdmissions = ClgAdmission::paginate(15);
         $signdata = AddSign::all();
+        // Departments whose students receive a different certificate (no marksheet)
+        // — those students are excluded from the admin marks-entry list.
+        $noMarksheetDepartments = CreateDepartment::where('no_marksheet', true)->pluck('academic_department_name')->all();
         $institutestudents = InstituteStudentPersonalDetails::with('semesterStatuses')
             ->where('status', 'approved')
             ->get()
             ->filter(fn ($s) => $s->hasPendingMarksheets())
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noMarksheetDepartments))
             ->values();
         // Flag students who came from online admission
         $onlineEnrollments = OnlineApplication::whereNotNull('online_applicant_enrollment_no')
@@ -2944,6 +2948,7 @@ class AdminController extends Controller
             "is_visible" => $request->has('academic-department-visibility') ? 1 : 0,
             "has_syllabus" => $request->has('academic-department-has-syllabus') ? 1 : 0,
             "full_payment" => $request->has('academic-department-full-payment') ? 1 : 0,
+            "no_marksheet" => $request->has('academic-department-no-marksheet') ? 1 : 0,
         ];
 
         $result = CreateDepartment::create($matchData);
@@ -2981,6 +2986,7 @@ class AdminController extends Controller
                 "is_visible" => $request->has('department-is-visible') ? 1 : 0,
                 "has_syllabus" => $request->has('department-has-syllabus') ? 1 : 0,
                 "full_payment" => $request->has('department-full-payment') ? 1 : 0,
+                "no_marksheet" => $request->has('department-no-marksheet') ? 1 : 0,
             ],
         );
         if ($department) {

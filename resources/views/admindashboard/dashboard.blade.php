@@ -289,6 +289,7 @@
                                     <div class="audit-log-center-view-data" style="display:none;">
                                         <p class="text-muted text-center fze py-5"><i class="bi bi-hourglass-split me-2"></i>Loading audit logs...</p>
                                     </div>
+                                    <div class="about-content-main-view" style="display:none;"></div>
                                     <div class="landing-content-view-data">
                                         <div class="container-fluid">
                                             <div class="d-flex justify-content-center align-items-center w-100">

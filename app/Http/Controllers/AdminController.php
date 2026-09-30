@@ -164,10 +164,14 @@ class AdminController extends Controller
             ->values();
         $clgAdmissions = ClgAdmission::paginate(15);
         $signdata = AddSign::all();
+        // Departments whose students receive a different certificate (no marksheet)
+        // — those students are excluded from the admin marks-entry list.
+        $noMarksheetDepartments = CreateDepartment::where('no_marksheet', true)->pluck('academic_department_name')->all();
         $institutestudents = InstituteStudentPersonalDetails::with('semesterStatuses')
             ->where('status', 'approved')
             ->get()
             ->filter(fn ($s) => $s->hasPendingMarksheets())
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noMarksheetDepartments))
             ->values();
         // Flag students who came from online admission
         $onlineEnrollments = OnlineApplication::whereNotNull('online_applicant_enrollment_no')
@@ -422,6 +426,131 @@ class AdminController extends Controller
                 ],
                 500,
             );
+        }
+    }
+
+    /**
+     * Render the About Us content-management pane for one page (or the hub
+     * listing all pages). Used by the admin panel's About Us submenu.
+     */
+    public function AboutContentPage(Request $request)
+    {
+        $pages = \App\Models\AboutUsContent::pages();
+        $page = $request->get('page');
+        if ($page && !isset($pages[$page])) {
+            abort(404);
+        }
+
+        return view('admindashboard.about-content', [
+            'pages' => $pages,
+            'page' => $page,
+            'cfg' => $page ? $pages[$page] : null,
+            // mapRaw: only what was actually saved (drives the customized/
+            // default badges). map: saved merged over the design defaults so
+            // the form always shows every slot in order, filled with what is
+            // live on the website right now.
+            'saved' => $page ? \App\Models\AboutUsContent::mapRaw($page) : [],
+            'data' => $page ? \App\Models\AboutUsContent::map($page) : [],
+        ]);
+    }
+
+    /**
+     * Upsert one section of one About Us page. The admin form posts the
+     * section key plus the fields defined for that section in the model map.
+     */
+    public function SaveAboutContent(Request $request)
+    {
+        $pages = \App\Models\AboutUsContent::pages();
+
+        try {
+            $data = $request->validate([
+                'page' => 'required|string',
+                'section' => 'required|string',
+                'title' => 'nullable|string|max:500',
+                'subtitle' => 'nullable|string|max:500',
+                'body' => 'nullable|string|max:20000',
+                'items' => 'nullable|array',
+                'items.*.title' => 'nullable|string|max:500',
+                'items.*.value' => 'nullable|string|max:100',
+                'items.*.text' => 'nullable|string|max:10000',
+                'items.*.body' => 'nullable|string|max:10000',
+            ]);
+
+            $page = $data['page'];
+            if (!isset($pages[$page]['sections'][$data['section']])) {
+                return response()->json(['status' => 422, 'message' => 'Unknown section.'], 422);
+            }
+
+            // Keep the posted positions: items arrive as items[0][..],
+            // items[1][..], ... and slot 0 must stay slot 0 so each saved
+            // row keeps updating the same card/tile on the website.
+            $items = null;
+            if (array_key_exists('items', $data)) {
+                $items = [];
+                foreach ($data['items'] as $item) {
+                    $items[] = array_filter($item ?? [], fn ($v) => $v !== null && trim((string) $v) !== '');
+                }
+            }
+
+            \App\Models\AboutUsContent::updateOrCreate(
+                ['page' => $page, 'section' => $data['section']],
+                [
+                    'title' => $data['title'] ?? null,
+                    'subtitle' => $data['subtitle'] ?? null,
+                    'body' => $data['body'] ?? null,
+                    'items' => $items,
+                ]
+            );
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Section saved. The website page now shows this content.',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Saved content for one page — the admin preview and the frontend both
+     * consume the same payload shape (section => {title, subtitle, body, items}).
+     */
+    public function FetchAboutContent($page)
+    {
+        $pages = \App\Models\AboutUsContent::pages();
+        if (!isset($pages[$page])) {
+            return response()->json(['status' => 422, 'message' => 'Unknown page.'], 422);
+        }
+
+        return response()->json([
+            'status' => 200,
+            'data' => \App\Models\AboutUsContent::map($page),
+        ]);
+    }
+
+    /**
+     * Delete a saved section override — the frontend falls back to the
+     * hardcoded defaults again.
+     */
+    public function ResetAboutSection(Request $request)
+    {
+        try {
+            $data = $request->validate([
+                'page' => 'required|string',
+                'section' => 'required|string',
+            ]);
+
+            \App\Models\AboutUsContent::query()
+                ->where('page', $data['page'])
+                ->where('section', $data['section'])
+                ->delete();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Section reset. The page now shows the original static content.',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
         }
     }
 
@@ -2819,6 +2948,7 @@ class AdminController extends Controller
             "is_visible" => $request->has('academic-department-visibility') ? 1 : 0,
             "has_syllabus" => $request->has('academic-department-has-syllabus') ? 1 : 0,
             "full_payment" => $request->has('academic-department-full-payment') ? 1 : 0,
+            "no_marksheet" => $request->has('academic-department-no-marksheet') ? 1 : 0,
         ];
 
         $result = CreateDepartment::create($matchData);
@@ -2856,6 +2986,7 @@ class AdminController extends Controller
                 "is_visible" => $request->has('department-is-visible') ? 1 : 0,
                 "has_syllabus" => $request->has('department-has-syllabus') ? 1 : 0,
                 "full_payment" => $request->has('department-full-payment') ? 1 : 0,
+                "no_marksheet" => $request->has('department-no-marksheet') ? 1 : 0,
             ],
         );
         if ($department) {

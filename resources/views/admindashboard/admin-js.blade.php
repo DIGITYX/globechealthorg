@@ -369,6 +369,7 @@
         }
 
         Hideonclick('#home-navsubmenu');
+        Hideonclick('#about-navsubmenu');
         Hideonclick('#pledge-navsubmenu');
         Hideonclick('#passout-students-navsubmenu');
         Hideonclick('#wallet-navsubmenu');
@@ -506,6 +507,46 @@
             {
                 nav: '.nav-landing-content',
                 view: '.landing-content-view-data'
+            },
+            {
+                nav: '.nav-about-who-we-are',
+                view: '.about-content-main-view'
+            },
+            {
+                nav: '.nav-about-our-vision-mission',
+                view: '.about-content-main-view'
+            },
+            {
+                nav: '.nav-about-director-message',
+                view: '.about-content-main-view'
+            },
+            {
+                nav: '.nav-about-why-choose-us',
+                view: '.about-content-main-view'
+            },
+            {
+                nav: '.nav-about-accreditations-affiliations',
+                view: '.about-content-main-view'
+            },
+            {
+                nav: '.nav-about-students-success-story',
+                view: '.about-content-main-view'
+            },
+            {
+                nav: '.nav-about-our-facilites',
+                view: '.about-content-main-view'
+            },
+            {
+                nav: '.nav-about-quality-policy',
+                view: '.about-content-main-view'
+            },
+            {
+                nav: '.nav-about-social-responsibility',
+                view: '.about-content-main-view'
+            },
+            {
+                nav: '.nav-about-carrier-opportunites',
+                view: '.about-content-main-view'
             },
             {
                 nav: '.nav-campus-images-content',
@@ -1033,6 +1074,63 @@
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
+        });
+
+        // ── About Us content management ──
+        // Clicking any About Us page in the submenu loads its section forms
+        // into the shared .about-content-main-view container.
+        $(document).on('click', '[class*="nav-about-"]', function () {
+            var cls = $(this).attr('class').match(/nav-about-([a-z0-9-]+)/);
+            if (!cls) return;
+            var page = cls[1];
+            $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
+                $('.about-content-main-view').html(html);
+            }).fail(function () {
+                $('.about-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load About Us page content.</div>');
+            });
+        });
+
+        // Save one section (upsert).
+        $(document).on('submit', '.about-content-form', function (e) {
+            e.preventDefault();
+            var form = $(this);
+            var result = form.find('.about-form-result');
+            $.post('{{ route("save-about-content") }}', form.serialize(), function (res) {
+                if (res.status === 200) {
+                    result.html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-1"></i>' + res.message + '</div>');
+                    // Reload the pane so badges + saved preview refresh.
+                    var page = form.data('page');
+                    $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
+                        $('.about-content-main-view').html(html);
+                    });
+                } else {
+                    result.html('<div class="alert alert-danger fze py-2 mb-2">' + (res.message || 'Save failed.') + '</div>');
+                }
+            }).fail(function (xhr) {
+                var msg = 'Save failed.';
+                if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                else if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                result.html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
+            });
+        });
+
+        // Reset one section back to the static defaults.
+        $(document).on('click', '.about-section-reset', function () {
+            if (!confirm('Reset this section to the original website content?')) return;
+            var btn = $(this);
+            $.post('{{ route("reset-about-section") }}', {
+                _token: '{{ csrf_token() }}',
+                page: btn.data('page'),
+                section: btn.data('section')
+            }, function (res) {
+                if (res.status === 200) {
+                    $.get('{{ route("about-content-page") }}', { page: btn.data('page'), _t: Date.now() }, function (html) {
+                        $('.about-content-main-view').html(html);
+                    });
+                }
+            }).fail(function () {
+                alert('Reset failed.');
+            });
         });
 
         // ── Students Multiple Courses ──
@@ -5925,6 +6023,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let isVisible = $(this).data('visible');
             let hasSyllabus = $(this).data('has-syllabus');
             let fullPayment = $(this).data('full-payment');
+            let noMarksheet = $(this).data('no-marksheet');
 
             $(document).find('#edit-department-form #department-name').val(departmentName);
             $(document).find('#edit-department-form #department-description').val(departmentDes);
@@ -5932,6 +6031,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $(document).find('#edit-department-form #department-is-visible').prop('checked', isVisible == 1);
             $(document).find('#edit-department-form #department-has-syllabus').prop('checked', hasSyllabus == 1);
             $(document).find('#edit-department-form #department-full-payment').prop('checked', fullPayment == 1);
+            $(document).find('#edit-department-form #department-no-marksheet').prop('checked', noMarksheet == 1);
         });
 
         $(this).on('submit', '#edit-department-form', function(e) {

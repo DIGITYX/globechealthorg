@@ -15,6 +15,7 @@ class CreateDepartment extends Model
         'is_visible',
         'has_syllabus',
         'full_payment',
+        'no_marksheet',
     ];
 
     protected $casts = [

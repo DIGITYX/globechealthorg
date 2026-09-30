@@ -34,6 +34,10 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("create-campus-content", "CreateCampusContent")->name(
             "create-campus-content",
         );
+        Route::get("about-content-page", "AboutContentPage")->name("about-content-page");
+        Route::post("save-about-content", "SaveAboutContent")->name("save-about-content");
+        Route::get("fetch-about-content/{page}", "FetchAboutContent")->name("fetch-about-content");
+        Route::post("reset-about-section", "ResetAboutSection")->name("reset-about-section");
         Route::get("fetch-campus-content", "FetchCampusContent")->name(
             "fetch-campus-content",
         );

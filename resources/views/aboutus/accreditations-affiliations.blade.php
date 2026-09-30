@@ -1,4 +1,5 @@
 <x-DefaultLayout subheading="Accreditations and Affiliations">
+    @php($aa = \App\Models\AboutUsContent::map('accreditations-affiliations'))
     <x-Navbar />
     {{--Accreditations and Affiliations Start--}}
     <main id="accreditations-affiliations">
@@ -28,21 +29,15 @@
                     <img src="https://img.freepik.com/free-photo/people-writing-new-project_23-2147656739.jpg?t=st=1742896784~exp=1742900384~hmac=f5808f9caad2ecbdf1f43055cbea5f068868fa7d69bc06f18a1edd30c675522a&w=996" alt="accre-img" class="row-img rounded-3">
                 </div>
                 <div class="col-md-6 pt-lg-0 pt-3 ps-lg-5">
-                    <h1 class="main-font fw-bold fze-4">Recognitions & Approvals</h1>
-                    <p class="main-font my-3 fze">Globe Allied Healthcare Skill Council (GAHSC) is recognized and approved by leading authorities. We are empowering healthcare professionals with authentic and industry-recognized certifications. Our programs meet industry standards and regulatory requirements.</p>
+                    <h1 class="main-font fw-bold fze-4">{{ $aa['intro']['title'] ?? 'Recognitions & Approvals' }}</h1>
+                    <p class="main-font my-3 fze">{{ $aa['intro']['body'] ?? 'Globe Allied Healthcare Skill Council (GAHSC) is recognized and approved by leading authorities. We are empowering healthcare professionals with authentic and industry-recognized certifications. Our programs meet industry standards and regulatory requirements.' }}</p>
                     <div class="row pe-lg-0 pe-5">
+                        @foreach(($aa['stats']['items'] ?? []) as $aaStat)
                         <div class="col-md-4">
-                            <h1 class="main-font text-center fze-4">100+</h1>
-                            <p class="main-font text-center fze">Partner Healthcare Institutions</p>
+                            <h1 class="main-font text-center fze-4">{{ $aaStat['value'] ?? '' }}</h1>
+                            <p class="main-font text-center fze">{{ $aaStat['title'] ?? '' }}</p>
                         </div>
-                        <div class="col-md-4">
-                            <h1 class="main-font text-center fze-4">5000+</h1>
-                            <p class="main-font text-center fze">Skilled Professionals Trained</p>
-                        </div>
-                        <div class="col-md-4">
-                            <h1 class="main-font text-center fze-4">80%</h1>
-                            <p class="main-font text-center fze">Successful Placement Rate</p>
-                        </div>
+                        @endforeach
                         <div class="col-md-3 my-3">
                             <a class="btn web-btn-3 rounded-pill fze py-2 px-lg-2 px-3 text-capitalize d-flex align-items-center justify-content-between" href="javascript:void(0)">
                                 view more
@@ -77,71 +72,17 @@
             </div>
             <div class="container-fluid d-flex justify-content-center align-items-center">
                 <div class="row shadow-sm mb-4 w-75 rounded-2" style="background-color: #Fff;">
+                    @foreach(($aa['groups']['items'] ?? []) as $aaGroup)
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Government & Regulatory Recognitions</h1>
-                            <p class="main-font fze">Approved by relevant Government Bodies. Compliant with applicable National Skill Development Guidelines. Recognized under Healthcare Education & Training Regulations.</p>
+                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ {{ $aaGroup['title'] ?? '' }}</h1>
+                            <p class="main-font fze">{{ $aaGroup['text'] ?? '' }}</p>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
                     </div>
-                    <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
-                        <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Affiliations & Collaborations
-                            </h1>
-                            <p class="main-font fze">Associated with National/International Healthcare Councils. Partnership with Hospitals, Medical Colleges, and Training Centers. Industry tie-ups with Leading Healthcare Brands.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
-                    </div>
-                    <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
-                        <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ International Recognitions</h1>
-                            <p class="main-font fze">Certified by Global Healthcare Organizations. Compliance with WHO, ISO, and Other International Standards. Global acceptance of our certifications.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
-                    </div>
-                    <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
-                        <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Accreditations & Certifications</h1>
-                            <p class="main-font fze">Certified Skill Development Partner. Quality-Assured Certification Standards. Recognized under vocational and skill-based education initiatives.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
-                    </div>
-                    <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
-                        <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Memberships & Alliances</h1>
-                            <p class="main-font fze">Member of Healthcare Training Networks. Collaboration with Vocational Training & Skill Development Boards. Partnership with Government & Private Skill Development Organizations.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
-                    </div>
-                    <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
-                        <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Hospitals & Healthcare Centers</h1>
-                            <p class="main-font fze">Our affiliations with leading hospitals and healthcare centers provide students with hands-on practical exposure and internships.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
-                    </div>
-                    <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
-                        <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Development & Training Partners</h1>
-                            <p class="main-font fze">GAHSC is associated with multiple skill development partners, ensuring the best training resources and methodologies.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>

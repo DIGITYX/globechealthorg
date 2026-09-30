@@ -382,6 +382,12 @@
               <i class="bi bi-cash-coin me-1"></i> Full Payment Only
             </label>
           </div>
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="department-no-marksheet" name="department-no-marksheet" value="1">
+            <label class="form-check-label main-font fze text-capitalize" for="department-no-marksheet">
+              <i class="bi bi-file-earmark-x me-1"></i> No Marksheet — different certificate
+            </label>
+          </div>
           <button type="submit" class="btn btn-success shadow-none border-0 px-4 py-2">Submit</button>
         </form>
       </div>

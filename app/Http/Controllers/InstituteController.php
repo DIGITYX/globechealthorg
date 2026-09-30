@@ -213,9 +213,15 @@ class InstituteController extends Controller
         $instituteDepartments = CreateDepartment::whereIn('academic_department_name', $enrolledDepts)->get();
         $instituteStudents = $currentInstitute->instituteStudents()->with('semesterStatuses')->get();
 
-        // Marks entry list: only approved students with pending marksheets
+        // Departments whose students receive a different certificate (no marksheet)
+        $noMarksheetDepts = CreateDepartment::where('no_marksheet', true)->pluck('academic_department_name')->all();
+
+        // Marks entry list: only approved students with pending marksheets.
+        // Students of "No Marksheet" departments are excluded — there is no
+        // marksheet to enter for them.
         $instituteMarksEntryStudents = $instituteStudents
             ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noMarksheetDepts))
             ->values();
         // Affiliation details selected for this institute (grouped by field)
         $instituteAffiliations = $currentInstitute->affiliations->groupBy('field_type')->map->pluck('value');
@@ -409,7 +415,7 @@ class InstituteController extends Controller
         $bankDetails = \App\Models\BankDetail::first();
 
         return view('institute.dashboard', compact(
-            'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'instituteMarksEntryStudents', 'instituteResultStudents', 'oldstudents',
+            'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'instituteMarksEntryStudents', 'instituteResultStudents', 'noMarksheetDepts', 'oldstudents',
             'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'noSyllabusDepartments',
             'oldInstituteDepartments',
             'oldDepartments', 'oldSessions', 'oldDepartments226', 'oldSessions226', 'student226Students',
@@ -1186,11 +1192,14 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
         // Departments set as "No Syllabus" (has_syllabus = 0) have no marks entry flow
         $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+        // Departments whose students receive a different certificate (no marksheet)
+        $noMarksheetDepts = \App\Models\CreateDepartment::where('no_marksheet', true)->pluck('academic_department_name')->all();
         $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
             ->with('semesterStatuses')
             ->get()
             ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
             ->filter(fn ($s) => !in_array($s->applicant_course_department, $noSyllabusDepts))
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noMarksheetDepts))
             ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
             ->values();
 
@@ -1230,6 +1239,10 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
         // Departments set as "No Syllabus" (has_syllabus = 0) have no result flow
         $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+        // Departments whose students receive a different certificate (no marksheet) —
+        // these students STAY in the result list, flagged so the UI can show
+        // "No marksheet needed" instead of semester chips.
+        $noMarksheetDepts = \App\Models\CreateDepartment::where('no_marksheet', true)->pluck('academic_department_name')->all();
         $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
             ->with('semesterStatuses')
             ->get()
@@ -1243,6 +1256,8 @@ class InstituteController extends Controller
                 'applicant_course'         => $s->applicant_course,
                 'applicant_course_year'    => $s->applicant_course_year,
                 'applicant_course_month'   => $s->applicant_course_month,
+                'applicant_course_department' => $s->applicant_course_department,
+                'no_marksheet'             => in_array($s->applicant_course_department, $noMarksheetDepts),
                 'semester_statuses'        => $s->semesterStatuses->map(fn ($sem) => [
                     'syllabus_year'   => $sem->syllabus_year,
                     'marksheet_status' => $sem->marksheet_status,
@@ -2132,6 +2147,7 @@ class InstituteController extends Controller
     public function EditMarksheetInstitute(string $enrollmentno)
     {
         $data          = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->firstOrFail();
+        $noMarksheet   = $this->departmentHasNoMarksheet($data);
         $previousResult = $data->marksheets;
         // Guard against a missing course relationship (e.g. course renamed/deleted)
         $courses = $data->course
@@ -2141,7 +2157,7 @@ class InstituteController extends Controller
             : collect();
         $semesterStatuses = $data->semesterStatuses->keyBy('syllabus_year');
         $timelineInfo = $this->getCourseTimeline($data);
-        return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'timelineInfo'));
+        return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'timelineInfo', 'noMarksheet'));
     }
 
     public function Institutemarksheet($enrollmentno)
@@ -2198,6 +2214,11 @@ class InstituteController extends Controller
         $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
         if ($student && $student->marksheet_status === 'approved') {
             return redirect()->back()->with('error', 'Cannot edit marksheet - it has been approved by admin.');
+        }
+
+        // Department without marksheet (different certificate): legacy entry is blocked.
+        if ($this->departmentHasNoMarksheet($student)) {
+            return redirect()->back()->with('error', 'This department does not have a marksheet (students receive a different certificate).');
         }
 
         $courseName      = $request->input('edit-student-course-name');
@@ -2280,6 +2301,22 @@ class InstituteController extends Controller
     }
 
     /**
+     * True when the student's course belongs to a department flagged
+     * "No Marksheet" — those students receive a different certificate, so
+     * institutes cannot enter or submit marksheets for them.
+     */
+    private function departmentHasNoMarksheet($student): bool
+    {
+        if (!$student || !$student->course || !$student->course->department) {
+            return false;
+        }
+
+        return CreateDepartment::where('academic_department_name', $student->course->department)
+            ->where('no_marksheet', 1)
+            ->exists();
+    }
+
+    /**
      * AJAX: Save marks for one specific semester
      */
     public function SaveSemesterMarks(Request $request)
@@ -2290,6 +2327,11 @@ class InstituteController extends Controller
         $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
         if (!$student) {
             return response()->json(['status' => 404, 'message' => 'Student not found.'], 404);
+        }
+
+        // Department without marksheet (different certificate): marks entry is blocked.
+        if ($this->departmentHasNoMarksheet($student)) {
+            return response()->json(['status' => 403, 'message' => 'This department does not have a marksheet (students receive a different certificate). Marks entry is not available.'], 403);
         }
 
         $semSem = MarksheetSemester::firstOrNew([
@@ -2408,6 +2450,11 @@ class InstituteController extends Controller
         $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
         if (!$student) {
             return response()->json(['status' => 404, 'message' => 'Student not found.'], 404);
+        }
+
+        // Department without marksheet (different certificate): submission is blocked.
+        if ($this->departmentHasNoMarksheet($student)) {
+            return response()->json(['status' => 403, 'message' => 'This department does not have a marksheet (students receive a different certificate). Submission for approval is not available.'], 403);
         }
 
         $semSem = MarksheetSemester::where('enrollment_no', $enrollmentNo)

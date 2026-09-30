@@ -19,10 +19,6 @@
         </ul>
     </div>
 
-    <div id="about-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
-        about
-    </div>
-
     <div id="academics-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-department">add department</li>
@@ -103,6 +99,14 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-certificate"><i class="bi bi-file-earmark-medical me-2"></i>certificate</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-transcript"><i class="bi bi-file-earmark-text me-2"></i>transcript</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-duplicate"><i class="bi bi-files me-2"></i>duplicate application</li>
+        </ul>
+    </div>
+
+    <div id="about-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            @foreach(\App\Models\AboutUsContent::pages() as $aboutPageSlug => $aboutPageCfg)
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-about-{{ $aboutPageSlug }}"><i class="bi bi-info-square me-2"></i>{{ $aboutPageCfg['nav'] }}</li>
+            @endforeach
         </ul>
     </div>
 

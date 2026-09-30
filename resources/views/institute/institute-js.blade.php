@@ -4414,6 +4414,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 }
                             });
                             html += '</div>';
+                        } else if (s.no_marksheet) {
+                            html += '<span class="text-muted fze"><i class="bi bi-file-earmark-x me-1"></i>No marksheet needed — certificate issued</span>';
                         } else {
                             html += '<span class="text-muted fze">No marksheets yet</span>';
                         }

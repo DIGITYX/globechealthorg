@@ -1,4 +1,5 @@
 <x-DefaultLayout subheading="Our Vision Mission">
+    @php($ovm = \App\Models\AboutUsContent::map('our-vision-mission'))
     <x-Navbar />
     <div id="our-vision-mision">
         <div class="container-fluid px-0" style="height: 100vh;">
@@ -16,11 +17,11 @@
             </div>
         </div>
     </div>
-    <div class="card position-absolute w-75 main-font border-0 shadow-sm py-3" style="left: 30vh; top: 90vh;background-color: #F9EFC8;">
+    <div class="card position-absolute w-75 main-font border-0 shadow-sm py-3" style="left: 30vh; top: 75vh;background-color: #F9EFC8;">
         <div class="card-body main-font">
-            <h1 class="text-center main-font fw-bold mb-2">Globe Allied Healthcare Skill Council</h1>
+            <h1 class="text-center main-font fw-bold mb-2">{{ $ovm['intro']['title'] ?? 'Globe Allied Healthcare Skill Council' }}</h1>
             <center>
-                <p class="text-center w-75">Globe Allied Healthcare Skill Council (GAHSC) is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.</p>
+                <p class="text-center w-75">{{ $ovm['intro']['body'] ?? 'Globe Allied Healthcare Skill Council (GAHSC) is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.' }}</p>
             </center>
             <center>
                 <button class="btn shadow-none border-0 fze" style="color: #E6B031;"><i class="fa-solid fa-angle-down"></i>
@@ -37,8 +38,8 @@
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
-                    <h2 class="text-center fze-1 font-600">Our Mission</h2>
-                    <p class="text-center fze font-500 main-font mission-vision-text">We strive to develop a skilled workforce equipped with practical knowledge and hands-on experience in various healthcare domains. Our programs focus on producing competent professionals ready to contribute effectively to hospitals, clinics, and healthcare institutions.</p>
+                    <h2 class="text-center fze-1 font-600">{{ $ovm['top_cards']['items'][0]['title'] ?? 'Our Mission' }}</h2>
+                    <p class="text-center fze font-500 main-font mission-vision-text">{{ $ovm['top_cards']['items'][0]['text'] ?? 'We strive to develop a skilled workforce equipped with practical knowledge and hands-on experience in various healthcare domains. Our programs focus on producing competent professionals ready to contribute effectively to hospitals, clinics, and healthcare institutions.' }}</p>
                     <center class="mt-2">
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
@@ -51,8 +52,8 @@
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
-                    <h2 class="fze-1 text-center font-600">Our Mission Goals</h2>
-                    <p class="card-text fze text-center font-500 mission-vision-text">Innovative Learning Approach – To integrate modern technology, research-driven curricula, and digital learning methodologies. Healthcare Accessibility – To contribute to the healthcare sector by producing highly skilled professionals who can serve in hospitals, clinics, and community healthcare settings.</p>
+                    <h2 class="fze-1 text-center font-600">{{ $ovm['top_cards']['items'][1]['title'] ?? 'Our Mission Goals' }}</h2>
+                    <p class="card-text fze text-center font-500 mission-vision-text">{{ $ovm['top_cards']['items'][1]['text'] ?? 'Innovative Learning Approach – To integrate modern technology, research-driven curricula, and digital learning methodologies. Healthcare Accessibility – To contribute to the healthcare sector by producing highly skilled professionals who can serve in hospitals, clinics, and community healthcare settings.' }}</p>
                     <center class="mt-2">
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
@@ -65,8 +66,8 @@
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
-                    <h2 class="fze-1 text-center font-600">Our Vision</h2>
-                    <p class="fze text-center font-500 mission-vision-text">To be a globally recognized leader in healthcare skill development, empowering individuals with industry-relevant expertise, fostering innovation in medical education, and bridging the gap between demand and skilled professionals. Our vision is to create a sustainable ecosystem where healthcare professionals are equipped with the necessary competencies to enhance patient care, promote well-being, and contribute to the global healthcare sector.</p>
+                    <h2 class="fze-1 text-center font-600">{{ $ovm['top_cards']['items'][2]['title'] ?? 'Our Vision' }}</h2>
+                    <p class="fze text-center font-500 mission-vision-text">{{ $ovm['top_cards']['items'][2]['text'] ?? 'To be a globally recognized leader in healthcare skill development, empowering individuals with industry-relevant expertise, fostering innovation in medical education, and bridging the gap between demand and skilled professionals. Our vision is to create a sustainable ecosystem where healthcare professionals are equipped with the necessary competencies to enhance patient care, promote well-being, and contribute to the global healthcare sector.' }}</p>
                     <center>
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
@@ -83,8 +84,8 @@
                 <div class="card border-0 shadow-sm h-100" style="background-color: #fff;">
                     <div class="card-body text-center">
                         <i class="fa-solid fa-graduation-cap fze-4 mb-3" style="color: #F8CC39;"></i>
-                        <h5 class="main-font fw-bold fze">Quality Skill Development</h5>
-                        <p class="fze main-font">To provide world-class skill training in healthcare, ensuring competency-based education and hands-on practice for aspiring professionals.</p>
+                        <h5 class="main-font fw-bold fze">{{ $ovm['pillars']['items'][0]['title'] ?? 'Quality Skill Development' }}</h5>
+                        <p class="fze main-font">{{ $ovm['pillars']['items'][0]['text'] ?? 'To provide world-class skill training in healthcare, ensuring competency-based education and hands-on practice for aspiring professionals.' }}</p>
                     </div>
                 </div>
             </div>
@@ -92,8 +93,8 @@
                 <div class="card border-0 shadow-sm h-100" style="background-color: #fff;">
                     <div class="card-body text-center">
                         <i class="fa-solid fa-handshake fze-4 mb-3" style="color: #F8CC39;"></i>
-                        <h5 class="main-font fw-bold fze">Industry Collaboration</h5>
-                        <p class="fze main-font">To establish strong industry partnerships that facilitate real-world learning, internship opportunities, and employment placements.</p>
+                        <h5 class="main-font fw-bold fze">{{ $ovm['pillars']['items'][1]['title'] ?? 'Industry Collaboration' }}</h5>
+                        <p class="fze main-font">{{ $ovm['pillars']['items'][1]['text'] ?? 'To establish strong industry partnerships that facilitate real-world learning, internship opportunities, and employment placements.' }}</p>
                     </div>
                 </div>
             </div>
@@ -101,8 +102,8 @@
                 <div class="card border-0 shadow-sm h-100" style="background-color: #fff;">
                     <div class="card-body text-center">
                         <i class="fa-solid fa-lightbulb fze-4 mb-3" style="color: #F8CC39;"></i>
-                        <h5 class="main-font fw-bold fze">Innovative Learning Approach</h5>
-                        <p class="fze main-font">To integrate modern technology, research-driven curricula, and digital learning methodologies for comprehensive skill enhancement.</p>
+                        <h5 class="main-font fw-bold fze">{{ $ovm['pillars']['items'][2]['title'] ?? 'Innovative Learning Approach' }}</h5>
+                        <p class="fze main-font">{{ $ovm['pillars']['items'][2]['text'] ?? 'To integrate modern technology, research-driven curricula, and digital learning methodologies for comprehensive skill enhancement.' }}</p>
                     </div>
                 </div>
             </div>
@@ -110,8 +111,8 @@
                 <div class="card border-0 shadow-sm h-100" style="background-color: #fff;">
                     <div class="card-body text-center">
                         <i class="fa-solid fa-hospital fze-4 mb-3" style="color: #F8CC39;"></i>
-                        <h5 class="main-font fw-bold fze">Healthcare Accessibility</h5>
-                        <p class="fze main-font">To contribute to the healthcare sector by producing highly skilled professionals who can serve in hospitals, clinics, and community healthcare settings.</p>
+                        <h5 class="main-font fw-bold fze">{{ $ovm['pillars']['items'][3]['title'] ?? 'Healthcare Accessibility' }}</h5>
+                        <p class="fze main-font">{{ $ovm['pillars']['items'][3]['text'] ?? 'To contribute to the healthcare sector by producing highly skilled professionals who can serve in hospitals, clinics, and community healthcare settings.' }}</p>
                     </div>
                 </div>
             </div>
@@ -119,8 +120,8 @@
                 <div class="card border-0 shadow-sm h-100" style="background-color: #fff;">
                     <div class="card-body text-center">
                         <i class="fa-solid fa-globe fze-4 mb-3" style="color: #F8CC39;"></i>
-                        <h5 class="main-font fw-bold fze">Global Standards</h5>
-                        <p class="fze main-font">To align with international healthcare education standards and certifications, making skilled professionals globally competitive.</p>
+                        <h5 class="main-font fw-bold fze">{{ $ovm['pillars']['items'][4]['title'] ?? 'Global Standards' }}</h5>
+                        <p class="fze main-font">{{ $ovm['pillars']['items'][4]['text'] ?? 'To align with international healthcare education standards and certifications, making skilled professionals globally competitive.' }}</p>
                     </div>
                 </div>
             </div>
@@ -128,8 +129,8 @@
                 <div class="card border-0 shadow-sm h-100" style="background-color: #fff;">
                     <div class="card-body text-center">
                         <i class="fa-solid fa-users fze-4 mb-3" style="color: #F8CC39;"></i>
-                        <h5 class="main-font fw-bold fze">Inclusive Education</h5>
-                        <p class="fze main-font">To promote accessible learning opportunities for students from diverse backgrounds, including rural and underprivileged communities.</p>
+                        <h5 class="main-font fw-bold fze">{{ $ovm['pillars']['items'][5]['title'] ?? 'Inclusive Education' }}</h5>
+                        <p class="fze main-font">{{ $ovm['pillars']['items'][5]['text'] ?? 'To promote accessible learning opportunities for students from diverse backgrounds, including rural and underprivileged communities.' }}</p>
                     </div>
                 </div>
             </div>
@@ -137,8 +138,8 @@
                 <div class="card border-0 shadow-sm h-100" style="background-color: #fff;">
                     <div class="card-body text-center">
                         <i class="fa-solid fa-chart-line fze-4 mb-3" style="color: #F8CC39;"></i>
-                        <h5 class="main-font fw-bold fze">Sustainable Growth</h5>
-                        <p class="fze main-font">To continuously upgrade our training programs based on industry trends and healthcare advancements, ensuring long-term career growth for professionals.</p>
+                        <h5 class="main-font fw-bold fze">{{ $ovm['pillars']['items'][6]['title'] ?? 'Sustainable Growth' }}</h5>
+                        <p class="fze main-font">{{ $ovm['pillars']['items'][6]['text'] ?? 'To continuously upgrade our training programs based on industry trends and healthcare advancements, ensuring long-term career growth for professionals.' }}</p>
                     </div>
                 </div>
             </div>

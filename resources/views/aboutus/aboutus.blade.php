@@ -1,15 +1,22 @@
 <x-DefaultLayout>
+    @php($wwa = \App\Models\AboutUsContent::map('who-we-are'))
     <x-Navbar />
     <section id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh; padding-top: 15vh;">
             <div class="step-1 d-flex justify-content-center align-items-center">
                 <h1 class="text-uppercase fw-bold main-heading" style="color: #1b6f1b; font-size: 120px;">Who We Are </h1>
             </div>
+            @if(isset($wwa['intro']['title']) && trim((string) $wwa['intro']['title']) !== '')
+            <div style="height: 12%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
+                <h2 class="fw-bold text-uppercase fze-4">{{ $wwa['intro']['title'] }}</h2>
+            </div>
+            @else
             @foreach($headline as $line)
             <div style="height: 12%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
                 <h2 class="fw-bold text-uppercase fze-4">{{ $line->landing_headline }}</h2>
             </div>
             @endforeach
+            @endif
         </div>
         <div class="row pt-5 align-items-center" style="background-color: #f9f0c9b0;">
             <div class="col-md-4 ps-2 d-lg-flex">
@@ -111,7 +118,7 @@
 
         <div class="py-3 our-courses-section" style="background-color: #f9f0c9b0;">
             <div>
-                <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
+                <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">{{ $wwa['courses_heading']['title'] ?? 'Our Courses' }}</h1>
             </div>
             <center>
                 <div class="courses-bottom-line" style="height: 1vh; width: 33%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
@@ -121,64 +128,64 @@
                     <div class="col px-4">
                         <div class="card rounded-5">
                             <div class="card-body">
-                                <h5 class="card-title main-font fw-bold">Diploma in Medical Laboratory Technology (DMLT)h5>
-                                <p class="card-text">Comprehensive training in medical laboratory techniques and diagnostics.</p>
+                                <h5 class="card-title main-font fw-bold">{{ $wwa['courses']['items'][0]['title'] ?? '' }}</h5>
+                                <p class="card-text">{{ $wwa['courses']['items'][0]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="col">
                         <div class="card rounded-5">
                             <div class="card-body">
-                                <h5 class="card-title main-font fw-bold"> B.Voc in Medical Image Technology</h5>
-                                <p class="card-text">Advanced training in medical imaging and radiology technology.</p>
+                                <h5 class="card-title main-font fw-bold">{{ $wwa['courses']['items'][1]['title'] ?? '' }}</h5>
+                                <p class="card-text">{{ $wwa['courses']['items'][1]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="col px-4">
                         <div class="card rounded-5">
                             <div class="card-body">
-                                <h5 class="card-title main-font fw-bold"> B.Voc in Pharmaceutical Chemistry</h5>
-                                <p class="card-text">Specialized education in pharmaceutical sciences and chemistry.</p>
+                                <h5 class="card-title main-font fw-bold">{{ $wwa['courses']['items'][2]['title'] ?? '' }}</h5>
+                                <p class="card-text">{{ $wwa['courses']['items'][2]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="col">
                         <div class="card rounded-5">
                             <div class="card-body">
-                                <h5 class="card-title main-font fw-bold">Nursing Assistant Training</h5>
-                                <p class="card-text">Professional training for nursing assistants in healthcare settings.</p>
+                                <h5 class="card-title main-font fw-bold">{{ $wwa['courses']['items'][3]['title'] ?? '' }}</h5>
+                                <p class="card-text">{{ $wwa['courses']['items'][3]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="col px-4">
                         <div class="card rounded-5">
                             <div class="card-body">
-                                <h5 class="card-title main-font fw-bold">Diploma in Cardiology Technician</h5>
-                                <p class="card-text">Specialized training in cardiac care and technology.</p>
+                                <h5 class="card-title main-font fw-bold">{{ $wwa['courses']['items'][4]['title'] ?? '' }}</h5>
+                                <p class="card-text">{{ $wwa['courses']['items'][4]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="col">
                         <div class="card rounded-5">
                             <div class="card-body">
-                                <h5 class="card-title main-font fw-bold">Diploma in ICU Technician</h5>
-                                <p class="card-text">Intensive care unit technology and patient management training.</p>
+                                <h5 class="card-title main-font fw-bold">{{ $wwa['courses']['items'][5]['title'] ?? '' }}</h5>
+                                <p class="card-text">{{ $wwa['courses']['items'][5]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="col px-4">
                         <div class="card rounded-5">
                             <div class="card-body">
-                                <h5 class="card-title main-font fw-bold">Diploma in Health & Sanitary Inspector</h5>
-                                <p class="card-text">Training in health inspection and sanitation management.</p>
+                                <h5 class="card-title main-font fw-bold">{{ $wwa['courses']['items'][6]['title'] ?? '' }}</h5>
+                                <p class="card-text">{{ $wwa['courses']['items'][6]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="col">
                         <div class="card rounded-5">
                             <div class="card-body">
-                                <h5 class="card-title main-font fw-bold">And many more...</h5>
-                                <p class="card-text">Explore our full range of healthcare programs.</p>
+                                <h5 class="card-title main-font fw-bold">{{ $wwa['courses']['items'][7]['title'] ?? '' }}</h5>
+                                <p class="card-text">{{ $wwa['courses']['items'][7]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
@@ -187,7 +194,7 @@
         </div>
         <div class="py-3 our-services-section" style="background-color: #f9f0c9b0;">
             <div>
-                <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Why Choose Us?</h1>
+                <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">{{ $wwa['why2_heading']['title'] ?? 'Why Choose Us?' }}</h1>
             </div>
             <center>
                 <div class="services-bottom-line" style="height: 1vh; width: 30%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
@@ -200,8 +207,8 @@
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title text-center main-font fw-bold fze-1">Industry-Oriented<br>Training</h5>
-                                <p class="text-center fze main-font">Curriculum aligned with industry standards.</p>
+                                <h5 class="card-title text-center main-font fw-bold fze-1">{!! $wwa['why2']['items'][0]['title'] ?? '' !!}</h5>
+                                <p class="text-center fze main-font">{{ $wwa['why2']['items'][0]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
@@ -211,8 +218,8 @@
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title text-center main-font fw-bold fze-1">Practical<br>Exposure</h5>
-                                <p class="text-center fze main-font">Hands-on training in well-equipped labs and hospitals.</p>
+                                <h5 class="card-title text-center main-font fw-bold fze-1">{!! $wwa['why2']['items'][1]['title'] ?? '' !!}</h5>
+                                <p class="text-center fze main-font">{{ $wwa['why2']['items'][1]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
@@ -222,8 +229,8 @@
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title text-center main-font fw-bold fze-1">Expert<br>Faculty</h5>
-                                <p class="text-center fze main-font">Experienced professionals from the healthcare sector.</p>
+                                <h5 class="card-title text-center main-font fw-bold fze-1">{!! $wwa['why2']['items'][2]['title'] ?? '' !!}</h5>
+                                <p class="text-center fze main-font">{{ $wwa['why2']['items'][2]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
@@ -233,8 +240,8 @@
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title text-center main-font fw-bold fze-1">Recognized<br>Certification</h5>
-                                <p class="text-center fze main-font">Enhancing employability and career growth.</p>
+                                <h5 class="card-title text-center main-font fw-bold fze-1">{!! $wwa['why2']['items'][3]['title'] ?? '' !!}</h5>
+                                <p class="text-center fze main-font">{{ $wwa['why2']['items'][3]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
@@ -244,8 +251,8 @@
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title text-center main-font fw-bold fze-1">Placement<br>Support</h5>
-                                <p class="text-center fze main-font">Guidance for internships and job opportunities.</p>
+                                <h5 class="card-title text-center main-font fw-bold fze-1">{!! $wwa['why2']['items'][4]['title'] ?? '' !!}</h5>
+                                <p class="text-center fze main-font">{{ $wwa['why2']['items'][4]['text'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
@@ -255,7 +262,7 @@
 
         <div class="py-3 our-services-section" style="background-color: #f9f0c9b0;">
             <div>
-                <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Services</h1>
+                <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">{{ $wwa['services_heading']['title'] ?? 'Our Services' }}</h1>
             </div>
             <center>
                 <div class="services-bottom-line" style="height: 1vh; width: 30%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
@@ -268,7 +275,7 @@
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title text-center main-font fw-bold fze-1">Skill-Based<br>Certification Programs</h5>
+                                <h5 class="card-title text-center main-font fw-bold fze-1">{!! $wwa['services']['items'][0]['title'] ?? '' !!}</h5>
                             </div>
                         </div>
                     </div>
@@ -278,7 +285,7 @@
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title text-center main-font fw-bold fze-1">Career Counseling<br>& Guidance</h5>
+                                <h5 class="card-title text-center main-font fw-bold fze-1">{!! $wwa['services']['items'][1]['title'] ?? '' !!}</h5>
                             </div>
                         </div>
                     </div>
@@ -288,7 +295,7 @@
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title text-center main-font fw-bold fze-1">Workshops<br>& Seminars</h5>
+                                <h5 class="card-title text-center main-font fw-bold fze-1">{!! $wwa['services']['items'][2]['title'] ?? '' !!}</h5>
                             </div>
                         </div>
                     </div>
@@ -298,7 +305,7 @@
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title text-center main-font fw-bold fze-1">Internship<br>& Placement Assistance</h5>
+                                <h5 class="card-title text-center main-font fw-bold fze-1">{!! $wwa['services']['items'][3]['title'] ?? '' !!}</h5>
                             </div>
                         </div>
                     </div>

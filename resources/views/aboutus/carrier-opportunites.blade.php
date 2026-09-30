@@ -1,4 +1,5 @@
 <x-DefaultLayout subheading="Career Opportunites">
+    @php($co = \App\Models\AboutUsContent::map('carrier-opportunites'))
     <x-Navbar />
     {{--Career Opportunites Start--}}
     <main id="career-opportunites">
@@ -21,30 +22,16 @@
         <div class="container-fluid">
             <div class="row p-lg-5">
                 <div class="col-md-6 p-lg-5 p-4">
-                    <div class="card border border-1 border-top-0 border-start-0 border-end-0 mb-2" style="border-color: #7a0202 !important;">
+                    @foreach(($co['cards']['items'] ?? []) as $coCard)
+                    <div class="card {{ !$loop->last ? 'mb-2' : '' }} border border-1 border-top-0 border-start-0 border-end-0" style="border-color: #7a0202 !important;">
                         <div class="card-body">
-                            <p class="p-2 main-font fw-bold">Lorem ipsum</p>
-                            <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
-                            <p class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?
+                            <p class="p-2 main-font fw-bold">{{ $coCard['value'] ?? 'Lorem ipsum' }}</p>
+                            <h2 class="main-font py-2" style="font-weight: 500;">{{ $coCard['title'] ?? 'Lorem ipsum dolor sit amet.' }}</h2>
+                            <p class="main-font py-2" style="font-weight: 500;">{{ $coCard['text'] ?? 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?' }}
                             </p>
                         </div>
                     </div>
-                    <div class="card mb-2 border border-1 border-top-0 border-start-0 border-end-0" style="border-color: #7a0202 !important;">
-                        <div class="card-body">
-                            <p class="p-2 main-font fw-bold">Lorem ipsum</p>
-                            <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
-                            <p class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?
-                            </p>
-                        </div>
-                    </div>
-                    <div class="card border border-1 border-top-0 border-start-0 border-end-0" style="border-color: #7a0202 !important;">
-                        <div class="card-body">
-                            <p class="p-2 main-font fw-bold">Lorem ipsum</p>
-                            <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
-                            <p class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?
-                            </p>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
                 <div class="col-md-6 plg-5 p-4">
                     <div class="card shadow-sm border-0">
@@ -75,8 +62,8 @@
                     <i class="fa-solid fa-star" style="color: orangered;"></i>
                 </div>
             </div>
-            <h2 class="main-font fw-bold text-center py-3">Lorem ipsum dolor sit amet consectetur</h2>
-            <p class="main-font text-center" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad quasi neque nostrum necessitatibus veniam quo, <br> nesciunt recusandae dolores iure expedita culpa, vel maxime maiores voluptas minus nulla fugit temporibus nemo!</p>
+            <h2 class="main-font fw-bold text-center py-3">{{ $co['cta']['title'] ?? 'Lorem ipsum dolor sit amet consectetur' }}</h2>
+            <p class="main-font text-center" style="font-weight: 500;">{{ $co['cta']['body'] ?? 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad quasi neque nostrum necessitatibus veniam quo, nesciunt recusandae dolores iure expedita culpa, vel maxime maiores voluptas minus nulla fugit temporibus nemo!' }}</p>
             <center class="pt-2"><button type="button" class="btn btn-danger">Danger</button></center>
         </div>
     </section>

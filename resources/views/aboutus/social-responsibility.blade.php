@@ -1,4 +1,5 @@
 <x-DefaultLayout subheading="Social Responsibility">
+    @php($sr = \App\Models\AboutUsContent::map('social-responsibility'))
     <x-Navbar />
     {{--Social-responsibility Start--}}
     <main id="social-responsibility">
@@ -30,15 +31,19 @@
                 <div class="col-md-6 ps-lg-5 px-lg-0 px-3">
                     <div class="card border-0 rounded-4 bg-transparent">
                         <div class="card-body p-4">
-                            <p class="main-font fw-bold fze mb-3">hjjhjjkkklk<br>
-                                Effective Date: [Insert Date]</p>
-                            <h2 class="main-font fw-bold fze-3 mb-3">Build a Meaningful Career in Holistic Healthcare & Wellness</h2>
-                            <p class="main-font fze mb-3" style="font-weight: 500;">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Totam repellat officia cumque voluptas quaerat quisquam accusamus temporibus, fugiat dolor alias!</p>
+                            <p class="main-font fw-bold fze mb-3">{{ $sr['main']['subtitle'] ?? 'hjjhjjkkklk' }}<br>
+                                {{ $sr['main']['title'] ?? 'Effective Date: [Insert Date]' }}</p>
+                            <h2 class="main-font fw-bold fze-3 mb-3">{{ $sr['main']['body'] ?? 'Build a Meaningful Career in Holistic Healthcare & Wellness' }}</h2>
+                            @php($srParas = preg_split('/\n\s*\n/', trim($sr['points']['body'] ?? '')))
+                            @foreach($srParas as $srIdx => $srPara)
+                            @if($loop->first)
+                            <p class="main-font fze mb-3" style="font-weight: 500;">{{ $srPara }}</p>
+                            @endif
+                            @endforeach
                             <ul class="main-font" style="font-weight: 600;">
-                                <li class="mb-1">ipsum dolor sit, amet consectetur</li>
-                                <li class="mb-1">ipsum dolor sit, amet consectetur.</li>
-                                <li class="mb-1">ipsum dolor sit,</li>
-                                <li class="mb-1">ipsum dolor sit,</li>
+                                @foreach(($sr['points']['items'] ?? []) as $srPoint)
+                                <li class="mb-1">{{ $srPoint['text'] ?? '' }}</li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
@@ -50,46 +55,18 @@
     <section id="social-content">
         <div class="container">
             <div class="row py-lg-5">
+                @foreach(($sr['mini_cards']['items'] ?? []) as $srMini)
                 <div class="col-md-3 ps-lg-5 px-3 px-lg-0">
                     <div class="card border-0 shadow-sm rounded-4 bg-transparent">
                         <div class="card-body p-4">
                             <div class="d-flex">
-                                <p>lorem</p>
-                                <p>lorem ipsum</p>
+                                <p>{{ $srMini['value'] ?? 'lorem' }}</p>
+                                <p>{{ $srMini['title'] ?? 'lorem ipsum' }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 ps-lg-5 px-lg-0 px-3">
-                    <div class="card border-0 rounded-4 bg-transparent shadow-sm">
-                        <div class="card-body p-4">
-                            <div class="d-flex">
-                                <p>lorem</p>
-                                <p>lorem ipsum</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 ps-lg-5 px-3 px-lg-0">
-                    <div class="card border-0 shadow-sm rounded-4 bg-transparent">
-                        <div class="card-body p-4">
-                            <div class="d-flex">
-                                <p>lorem ipsum</p>
-                                <p>lorem ipsum</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 ps-lg-5 px-lg-0 px-3">
-                    <div class="card border-0 rounded-4 bg-transparent shadow-sm">
-                        <div class="card-body p-4">
-                            <div class="d-flex">
-                                <p>lorem</p>
-                                <p>lorem ipsum</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -97,45 +74,20 @@
     <section class="social-details">
         <div class="container-fluid">
             <div class="row p-5">
+                @foreach(($sr['progress_cards']['items'] ?? []) as $srProg)
                 <div class="col-md-4 p-3">
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/photorealistic-portrait-non-traditional-family-structure_23-2151295370.jpg?t=st=1747032792~exp=1747036392~hmac=352cba613464ee7123afdbed9bd08a91e6694aa9bbf70e6f48008392d903e402&w=996" alt="img-2" class="img-2">
-                            <p class="p-2">Lorem ipsum dolor sit amet.</p>
+                            <p class="p-2">{{ $srProg['title'] ?? 'Lorem ipsum dolor sit amet.' }}</p>
                             <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
                                 <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
-                                    <div class="progress-bar w-75"></div>
+                                    <div class="progress-bar {{ $srProg['value'] ?? 'w-75' }}"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 p-3">
-                    <div class="card border-0 shadow-sm bg-transparent">
-                        <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/portrait-male-friends-sharing-affectionate-moment-friendship_23-2151310371.jpg?t=st=1747032621~exp=1747036221~hmac=6db7b1352ae8e158e07c1c295a1247ce906b986c2778e4b88ed0aa08e12f3c1c&w=900" alt="img-2" class="img-3">
-                            <p class="p-2">Lorem ipsum dolor sit amet.</p>
-                            <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
-                                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                                    <div class="progress-bar w-50"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 p-3">
-                    <div class="card border shadow-sm bg-transparent">
-                        <div class="card-body p-0">
-                            <img src="https://img.freepik.com/premium-photo/group-kids-creating-upcycled-fashion-designs_198067-121102.jpg?w=996" alt="img-2" class="img-2">
-                            <p class="p-2">Lorem ipsum dolor sit amet.</p>
-                            <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
-                                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                                    <div class="progress-bar w-75"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -192,36 +144,18 @@
     <section class="last-part">
         <div class="container-fluid">
             <div class="row p-5">
+                @foreach(($sr['quotes']['items'] ?? []) as $srQuote)
                 <div class="col-md-4 p-3">
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
                             <div class="d-flex justify-content-center align-items-center">
                                 <div class="rounded-circle p-2 d-flex justify-content-center align-items-center" style="background-color: #7a0202; width: 50px; height: 50px;"><i class="fa-solid fa-quote-right text-light"></i></div>
                             </div>
-                            <p class="main-font fze p-4" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!</p>
+                            <p class="main-font fze p-4" style="font-weight: 500;">{{ $srQuote['text'] ?? '' }}</p>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 p-3">
-                    <div class="card border-0 shadow-sm bg-transparent">
-                        <div class="card-body p-0">
-                            <div class="d-flex justify-content-center align-items-center">
-                                <div class="rounded-circle p-2 d-flex justify-content-center align-items-center" style="background-color: #7a0202; width: 50px; height: 50px;"><i class="fa-solid fa-quote-right text-light"></i></div>
-                            </div>
-                            <p class="main-font fze p-4" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 p-3">
-                    <div class="card border-0 shadow-sm bg-transparent">
-                        <div class="card-body p-0">
-                            <div class="d-flex justify-content-center align-items-center">
-                                <div class="rounded-circle p-2 d-flex justify-content-center align-items-center" style="background-color: #7a0202; width: 50px; height: 50px;"><i class="fa-solid fa-quote-right text-light"></i></div>
-                            </div>
-                            <p class="main-font fze p-4" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!</p>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>

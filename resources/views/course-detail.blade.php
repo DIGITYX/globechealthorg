@@ -22,7 +22,7 @@
 
             <div class="card border-0 shadow-lg overflow-hidden">
                 <div class="row g-0 align-items-stretch">
-                    <div class="col-md-6">
+                    <div class="col-md-6 d-flex align-items-center">
                         <img src="{{ asset('storage/' . $course->course_img) }}" class="w-100" alt="{{ $course->course_img_tags }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="object-fit: contain; max-height: 350px;">
                     </div>
                     <div class="col-md-6 d-flex align-items-center" style="background-color: #fff3e3;">

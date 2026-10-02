@@ -12,6 +12,7 @@ class AboutUsContent extends Model
         'title',
         'subtitle',
         'body',
+        'description',
         'items',
         'sort_order',
     ];
@@ -321,6 +322,784 @@ class AboutUsContent extends Model
     }
 
     /**
+     * Footer content (separate from the About Us pages so it gets its own
+     * admin menu). Same config shape as pages(), stored in the same table
+     * with page = 'footer'.
+     *
+     * Every footer link is a real internal content page now: the footer's
+     * Quick Links list links to its fixed route, the page renders the shared
+     * fixed shell (aboutus/footer-content-page.blade.php — hero, TOC, card,
+     * print button) around the admin-editable Description (HTML), and the
+     * admin form shows only the Description box (title/URL are fixed, hence
+     * not editable fields).
+     */
+    public static function footerPages(): array
+    {
+        // NOTE (Digital Library): this link previously pointed straight at the
+        // external NDL site (https://ndl.iitkgp.ac.in/). It now opens an
+        // internal /digital-library page whose body content links out to the
+        // NDL resource, so footer click-through changes from "immediately
+        // leave the site" to "show our page first".
+        $links = [
+            'digital-library' => ['Digital Library', '/digital-library'],
+            'students-welfare' => ["Student's Welfare", '/students-welfare'],
+            'privacy-policy' => ['Privacy Policy', '/privacy-policy'],
+            'disclaimer' => ['Disclaimer', '/disclaimer'],
+            'certification-verification' => ['Certification Verification', '/certification-verification'],
+            'code-of-conduct' => ['Code of Conduct', '/code-of-conduct'],
+            'policies-guidelines' => ['Policies & Guidelines', '/policies-guidelines'],
+            'terms-conditions' => ['Terms & Conditions', '/terms-conditions'],
+            'faqs-support' => ['FAQs & Support', '/faqs-support'],
+            'refund-cancellation-policy' => ['Refund & Cancellation Policy', '/refund-cancellation-policy'],
+        ];
+
+        $pages = [];
+        foreach ($links as $slug => [$label, $url]) {
+            $pages['footer-' . $slug] = [
+                'nav' => $label,
+                'sections' => [
+                    'link' => ['type' => 'single', 'label' => $label . ' — Footer Link', 'defaults' => [
+                        'title' => $label,
+                        'body' => $url,
+                        // The Description (HTML) key is what flips the admin
+                        // form into rich-text-only mode (no Title/Paragraph
+                        // inputs). Empty for pages with no content yet — the
+                        // admin writes those; we don't invent legal text.
+                        'description' => '',
+                    ]],
+                ],
+            ];
+        }
+
+        // Seeded starting content for the pages that have real content today:
+        // Privacy Policy (the original policy text) plus Student's Welfare and
+        // Digital Library (their existing page content, converted to plain
+        // semantic HTML — Quill-safe: h2/h3/p/ul/ol/a/strong only). These
+        // render until the admin saves their own version and come back on
+        // "reset to default".
+        $pages['footer-privacy-policy']['sections']['link']['defaults']['description'] =
+            \App\Support\PolicyTextFormatter::toHtml(self::defaultPrivacyPolicyText())['html'];
+        $pages['footer-students-welfare']['sections']['link']['defaults']['description'] =
+            self::defaultStudentsWelfareDescription();
+        $pages['footer-digital-library']['sections']['link']['defaults']['description'] =
+            self::defaultDigitalLibraryDescription();
+
+        return $pages;
+    }
+
+    /**
+     * Student's Welfare's original page content (20 support services, the
+     * grievance steps and the contact block) converted to plain semantic HTML
+     * as the starting Description. Only the presentation changed — the old
+     * bespoke hero/masonry/stepper layout was retired in favour of the shared
+     * fixed shell; every sentence and list item is preserved.
+     */
+    private static function defaultStudentsWelfareDescription(): string
+    {
+        return <<<'HTML'
+<h2>About Student Welfare at GAHSC</h2>
+<p>At Globe Allied Healthcare Skill Council (GAHSC), we believe that student development goes beyond classroom education. A successful healthcare professional needs not only academic knowledge and technical skills but also proper guidance, practical exposure, career support, a safe learning environment, emotional well-being, and opportunities for personal and professional growth.</p>
+<p>Our Student Welfare Programme is designed to support learners throughout their academic journey and help them become confident, skilled, responsible, and employable healthcare professionals.</p>
+<p>We are committed to creating a supportive and inclusive academic environment where every student can learn, develop, participate, raise concerns, and prepare for a successful career in the healthcare sector.</p>
+
+<h2>1. Academic Guidance &amp; Support</h2>
+<ul>
+<li>Course and programme orientation</li>
+<li>Academic counselling</li>
+<li>Subject-related guidance</li>
+<li>Examination guidance</li>
+<li>Practical learning support</li>
+<li>Attendance and academic progress guidance</li>
+<li>Study planning</li>
+<li>Learning resources and digital resources</li>
+<li>Guidance regarding assignments and academic activities</li>
+<li>Support for academic-related queries</li>
+</ul>
+<p><strong>Students are encouraged to approach the concerned academic team or authorised study centre whenever they require academic assistance.</strong></p>
+
+<h2>2. Career Guidance &amp; Counselling</h2>
+<ul>
+<li>Career opportunities in allied healthcare</li>
+<li>Different healthcare job roles</li>
+<li>Employment sectors</li>
+<li>Skill requirements for specific positions</li>
+<li>Internship opportunities</li>
+<li>Professional development pathways</li>
+<li>Higher education opportunities</li>
+<li>Interview preparation</li>
+<li>Resume/CV preparation</li>
+<li>Workplace communication and professional behaviour</li>
+</ul>
+<p><strong>Students are encouraged to understand their interests, skills and career objectives before choosing their professional pathway.</strong></p>
+
+<h2>3. Internship &amp; Practical Training Support</h2>
+<p>Healthcare education requires practical exposure along with theoretical knowledge.</p>
+<p>Where applicable and subject to programme requirements and institutional arrangements, students may receive guidance regarding:</p>
+<ul>
+<li>Clinical/practical training</li>
+<li>Hospital exposure</li>
+<li>Laboratory exposure</li>
+<li>Healthcare facility-based learning</li>
+<li>Internship opportunities</li>
+<li>Practical skill development</li>
+<li>Workplace discipline</li>
+<li>Professional ethics</li>
+<li>Patient-care related professional conduct</li>
+</ul>
+<p><strong>The availability, duration and eligibility for internship or practical training may vary according to the programme, applicable academic requirements and institutional arrangements.</strong></p>
+
+<h2>4. Placement &amp; Employment Support</h2>
+<ul>
+<li>Job opportunity updates</li>
+<li>Career counselling</li>
+<li>Resume/CV guidance</li>
+<li>Interview preparation</li>
+<li>Employer interaction</li>
+<li>Recruitment drives</li>
+<li>Industry interaction</li>
+<li>Job-related information</li>
+<li>Guidance on professional communication</li>
+<li>Employment-oriented skill development</li>
+</ul>
+<p><strong>Placement assistance does not mean a guaranteed job. Selection and employment depend on the eligibility, skills, performance and recruitment requirements of the respective employer.</strong></p>
+<p><em>Our website currently highlights placement support and maintains training/placement partner relationships as part of its student-focused ecosystem.</em></p>
+
+<h2>5. Earn While You Learn</h2>
+<p>Students may be guided towards suitable opportunities that can help them gain practical exposure while continuing their education.</p>
+<p>The initiative may include:</p>
+<ul>
+<li>Skill-based opportunities</li>
+<li>Internship opportunities</li>
+<li>Part-time learning-related opportunities</li>
+<li>Practical exposure</li>
+<li>Industry interaction</li>
+<li>Career-oriented projects</li>
+<li>Professional skill development</li>
+</ul>
+<p><strong>Any such opportunity will be subject to eligibility, availability, institutional arrangements and applicable terms and conditions.</strong></p>
+
+<h2>6. Scholarships &amp; Financial Assistance</h2>
+<p>We understand that financial circumstances may sometimes create challenges for students pursuing education.</p>
+<p>Where applicable, students may receive information and guidance regarding:</p>
+<ul>
+<li>Available scholarship opportunities</li>
+<li>Merit-based assistance</li>
+<li>Need-based assistance</li>
+<li>Government scholarship schemes</li>
+<li>Educational support schemes</li>
+<li>Fee-related guidance</li>
+<li>Financial assistance opportunities available through relevant authorities or institutions</li>
+</ul>
+<p><strong>Scholarship or financial assistance is subject to the eligibility criteria, documentation requirements and approval of the concerned authority/institution.</strong></p>
+
+<h2>7. Student Health &amp; Well-being</h2>
+<p>The health and well-being of our students are important aspects of a healthy learning environment.</p>
+<p>Students are encouraged to maintain:</p>
+<ul>
+<li>Physical health</li>
+<li>Mental and emotional well-being</li>
+<li>Healthy study habits</li>
+<li>Proper work-life balance</li>
+<li>Safe and responsible behaviour</li>
+<li>Healthy communication</li>
+<li>Professional conduct</li>
+</ul>
+<p><strong>Where appropriate, students may be guided towards relevant health and wellness resources or professional support services.</strong></p>
+<p><em>Emergency medical situations should always be addressed by contacting appropriate emergency medical services or the nearest healthcare facility.</em></p>
+
+<h2>8. Anti-Ragging &amp; Safe Learning Environment</h2>
+<p>Globe Allied Healthcare Skill Council is committed to maintaining a safe, respectful and dignified learning environment.</p>
+<p>Ragging, bullying, harassment, intimidation, threats, discrimination or any form of inappropriate behaviour is not acceptable within the academic environment.</p>
+<p>Students are encouraged to immediately report any such incident through the appropriate grievance/reporting mechanism.</p>
+<p>Complaints will be handled according to applicable institutional policies and procedures.</p>
+
+<h2>9. Student Grievance Redressal</h2>
+<p>Every student has the right to raise a genuine academic, administrative or student-related concern.</p>
+<p>Students may submit grievances relating to matters such as:</p>
+<ul>
+<li>Academic issues</li>
+<li>Examination-related matters</li>
+<li>Certification-related concerns</li>
+<li>Admission-related issues</li>
+<li>Study centre-related concerns</li>
+<li>Internship/practical training concerns</li>
+<li>Fee-related issues</li>
+<li>Behavioural concerns</li>
+<li>Harassment or discrimination</li>
+<li>Student services</li>
+<li>Administrative difficulties</li>
+<li>Other legitimate student concerns</li>
+</ul>
+
+<h2>10. Student Portal &amp; Digital Services</h2>
+<p>Students can use the available digital facilities to access relevant academic and student services.</p>
+<p>Depending on programme and system availability, digital services may include:</p>
+<ul>
+<li>Student login</li>
+<li>Academic information</li>
+<li>Examination-related information</li>
+<li>Notices and announcements</li>
+<li>Certification/enrollment verification</li>
+<li>Digital learning resources</li>
+<li>Online academic support</li>
+<li>Important student updates</li>
+</ul>
+<p><strong>The website currently provides a dedicated Student Login/Student Portal within its student-support structure.</strong></p>
+
+<h2>11. Enrollment &amp; Certification Verification</h2>
+<p>Students, institutions and other authorised stakeholders may verify relevant enrollment or certification information through the applicable verification facility.</p>
+<p>Students are advised to ensure that:</p>
+<ul>
+<li>Their personal details are correct.</li>
+<li>Their enrollment information is accurate.</li>
+<li>Name, date of birth and other academic records are properly maintained.</li>
+<li>Any discrepancy is reported promptly.</li>
+</ul>
+<p><strong>For verification-related assistance, students should use the prescribed verification/support channel.</strong></p>
+
+<h2>12. Examination Support</h2>
+<p>Students may receive guidance regarding examination-related academic processes, including:</p>
+<ul>
+<li>Examination notifications</li>
+<li>Examination schedules</li>
+<li>Examination forms</li>
+<li>Eligibility requirements</li>
+<li>Practical examinations</li>
+<li>Internal/academic requirements</li>
+<li>Examination preparation</li>
+<li>Result-related information</li>
+<li>Examination-related queries</li>
+</ul>
+<p><strong>Students should regularly check official notifications and remain in contact with their concerned academic/study centre for important examination updates.</strong></p>
+
+<h2>13. Digital Library &amp; Learning Resources</h2>
+<p>Access to appropriate learning resources is an important part of academic development.</p>
+<p>Students may be encouraged to use:</p>
+<ul>
+<li>Digital learning materials</li>
+<li>Academic reference resources</li>
+<li>E-books</li>
+<li>Journals and publications</li>
+<li>Educational videos</li>
+<li>Online learning resources</li>
+<li>Subject-related reference materials</li>
+</ul>
+<p><strong>The GAHSC website also provides a Digital Library link as part of its student resources.</strong></p>
+
+<h2>14. Student Counselling &amp; Personal Guidance</h2>
+<p>Students may sometimes require guidance beyond academics.</p>
+<p>Our student-support approach encourages students to seek appropriate guidance regarding:</p>
+<ul>
+<li>Academic difficulties</li>
+<li>Career decisions</li>
+<li>Course progression</li>
+<li>Professional development</li>
+<li>Internship concerns</li>
+<li>Workplace preparation</li>
+<li>Communication skills</li>
+<li>Personal challenges affecting academic progress</li>
+</ul>
+<p><strong>Students are encouraged to communicate their concerns at an early stage rather than allowing difficulties to affect their academic journey.</strong></p>
+
+<h2>15. Equal Opportunity &amp; Inclusive Education</h2>
+<p>We believe that every learner should have a fair opportunity to pursue education and develop professional skills.</p>
+<p>We promote an environment based on:</p>
+<ul>
+<li>Respect</li>
+<li>Equality</li>
+<li>Dignity</li>
+<li>Inclusion</li>
+<li>Non-discrimination</li>
+<li>Professional behaviour</li>
+<li>Academic integrity</li>
+</ul>
+<p><strong>Students are expected to respect the rights, dignity and diversity of fellow students, faculty members, staff and healthcare professionals.</strong></p>
+
+<h2>16. Student Safety &amp; Professional Ethics</h2>
+<p>Healthcare professionals work in environments where responsibility, confidentiality, discipline and ethical conduct are extremely important.</p>
+<p>Students are therefore encouraged to develop:</p>
+<ul>
+<li>Professional discipline</li>
+<li>Punctuality</li>
+<li>Appropriate communication</li>
+<li>Respectful behaviour</li>
+<li>Patient dignity</li>
+<li>Confidentiality awareness</li>
+<li>Workplace safety awareness</li>
+<li>Teamwork</li>
+<li>Responsibility</li>
+<li>Ethical professional conduct</li>
+</ul>
+<p><strong>These qualities are important for building a successful career in the healthcare sector.</strong></p>
+
+<h2>17. Student Feedback</h2>
+<p>Student feedback helps us understand the learning experience and identify areas requiring improvement.</p>
+<p>Students may provide feedback regarding:</p>
+<ul>
+<li>Teaching and academic support</li>
+<li>Practical training</li>
+<li>Study centre facilities</li>
+<li>Student services</li>
+<li>Digital services</li>
+<li>Examination support</li>
+<li>Internship experience</li>
+<li>Placement support</li>
+<li>Administrative services</li>
+</ul>
+<p><strong>Students are encouraged to provide constructive and factual feedback so that appropriate improvements can be considered.</strong></p>
+
+<h2>18. Student Responsibilities</h2>
+<p>Student welfare is a shared responsibility.</p>
+<p>Every student is expected to:</p>
+<ul>
+<li>Attend classes and practical sessions regularly.</li>
+<li>Maintain required attendance.</li>
+<li>Follow academic instructions.</li>
+<li>Complete assignments and academic activities on time.</li>
+<li>Follow examination rules.</li>
+<li>Maintain discipline.</li>
+<li>Respect faculty, staff and fellow students.</li>
+<li>Follow safety guidelines.</li>
+<li>Protect institutional property.</li>
+<li>Maintain professional behaviour.</li>
+<li>Provide accurate information and documents.</li>
+<li>Keep their contact information updated.</li>
+<li>Regularly check official notices and communications.</li>
+<li>Report genuine concerns through the appropriate channels.</li>
+</ul>
+
+<h2>19. Important Student Communication</h2>
+<p>Students should regularly check the official communication channels of Globe Allied Healthcare Skill Council for:</p>
+<ul>
+<li>Admission updates</li>
+<li>Academic notices</li>
+<li>Class schedules</li>
+<li>Examination notifications</li>
+<li>Fee-related notices</li>
+<li>Internship information</li>
+<li>Placement opportunities</li>
+<li>Important announcements</li>
+<li>Student welfare updates</li>
+<li>Policy updates</li>
+</ul>
+<p><strong>Students should not rely solely on unofficial social media messages or information circulated by third parties.</strong></p>
+
+<h2>20. Student Support: Our Commitment</h2>
+<p>At Globe Allied Healthcare Skill Council, student welfare is an integral part of our educational approach.</p>
+<ul>
+<li>Learn → Practise → Develop Skills → Receive Guidance → Build Confidence → Prepare for Careers</li>
+</ul>
+<p><strong>We remain committed to supporting our students throughout their educational journey through academic guidance, career support, practical exposure, student services and a safe and respectful learning environment.</strong></p>
+
+<h2>How to Raise a Grievance</h2>
+<ol>
+<li>Clearly describe the issue.</li>
+<li>Provide relevant details such as student/enrollment number, programme, study centre and supporting documents, where applicable.</li>
+<li>Submit the grievance through the prescribed grievance mechanism.</li>
+<li>Keep the acknowledgement/reference number for future communication.</li>
+<li>Allow reasonable time for review and response.</li>
+</ol>
+<p><strong>Students are encouraged to provide accurate information and supporting evidence while submitting a grievance.</strong></p>
+
+<h2>Need Help? Contact Student Support</h2>
+<p>If you are a student and need assistance regarding your academic programme, examination, internship, placement, certification, student portal, grievance or any other student-related matter, please contact the appropriate department or authorised study centre.</p>
+<p><strong>Student Support</strong><br>Globe Allied Healthcare Skill Council<br>Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India</p>
+<p>Phone: <a href="tel:+919432719713">+91 9432 719 713</a><br>Email: <a href="mailto:globechealth@gmail.com">globechealth@gmail.com</a><br>Student Portal: Available through the official website.</p>
+HTML;
+    }
+
+    /**
+     * Digital Library's starting Description. The footer link used to point
+     * straight at the external NDL site; now it opens this internal page,
+     * which preserves that external resource as a link inside the body.
+     */
+    private static function defaultDigitalLibraryDescription(): string
+    {
+        return <<<'HTML'
+<h2>About the Digital Library</h2>
+<p>Access to appropriate learning resources is an important part of academic development at Globe Allied Healthcare Skill Council (GAHSC). The Digital Library brings together digital learning materials and online references that students can use alongside their academic programme.</p>
+
+<h2>What You Will Find</h2>
+<ul>
+<li>Digital learning materials</li>
+<li>Academic reference resources</li>
+<li>E-books</li>
+<li>Journals and publications</li>
+<li>Educational videos</li>
+<li>Online learning resources</li>
+<li>Subject-related reference materials</li>
+</ul>
+
+<h2>National Digital Library of India (NDL)</h2>
+<p>GAHSC also directs students to the National Digital Library of India — a national repository of learning resources covering a wide range of disciplines and education levels.</p>
+<p>Visit the NDL at <a href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener">https://ndl.iitkgp.ac.in/</a>.</p>
+HTML;
+    }
+
+    /**
+     * The original Privacy Policy text, converted to HTML once as the
+     * starting value for the admin's "Description" box (and the fallback
+     * if that box is ever cleared). See app/Support/PolicyTextFormatter.
+     */
+    private static function defaultPrivacyPolicyText(): string
+    {
+        return <<<'TEXT'
+Effective Date: 30 September 2026
+At Globe Allied Healthcare Skill Council (GAHSC), we respect the privacy of our students, applicants, learners, parents/guardians, visitors, employees, partners and other users of our website.
+This Privacy Policy explains how we collect, use, store, protect and handle information when you visit or use our website:
+https://globechealth.ac.in/
+By accessing or using our website and voluntarily submitting your information through our forms, applications, enquiry channels or other services, you acknowledge that you have read and understood this Privacy Policy.
+
+1. About Globe Allied Healthcare Skill Council
+Globe Allied Healthcare Skill Council (GAHSC) provides educational, training, skill-development, academic-support and related services in the allied healthcare and vocational education sector.
+For the purpose of this Privacy Policy, references to:
+
+* "GAHSC"
+* "we"
+* "us"
+* "our"
+
+mean Globe Allied Healthcare Skill Council.
+References to:
+
+* "you"
+* "user"
+* "student"
+* "learner"
+
+mean any person accessing or using our website or voluntarily providing information to us.
+
+2. Information We May Collect
+Depending on the services or features you use, we may collect information such as:
+A. Personal Information
+
+* Full name
+* Date of birth
+* Gender, where required
+* Father's/Mother's/Guardian's name
+* Residential address
+* Email address
+* Mobile/telephone number
+* Photograph
+* Identification/document details where required
+* Educational qualifications
+* Academic records
+* Enrollment/application information
+
+B. Student & Academic Information
+For students and learners, we may collect:
+
+* Enrollment/application number
+* Course/programme details
+* Admission information
+* Study centre information
+* Attendance information
+* Examination-related information
+* Academic records
+* Internship/practical training information
+* Certification-related information
+* Student communication records
+
+C. Documents
+Where required for admission, verification, examination, certification or other legitimate academic purposes, we may receive copies of documents such as:
+
+* Educational certificates
+* Mark sheets
+* Identity documents
+* Photographs
+* Address proof
+* Application forms
+* Other supporting documents
+
+Users should provide only the documents and information that are required for the relevant purpose.
+
+3. Information Collected Through Website Forms
+When you submit information through our website, including:
+
+* Admission enquiry forms
+* Contact forms
+* Course enquiry forms
+* Student support forms
+* Grievance forms
+* Application forms
+* Other online forms
+
+we may collect the information you voluntarily provide.
+This information may include your name, mobile number, email address, course of interest, message and other details necessary to respond to your request.
+
+4. Information Automatically Collected
+When you visit our website, certain technical information may be automatically collected through standard web technologies.
+This may include:
+
+* IP address
+* Browser type
+* Device type
+* Operating system
+* Website pages visited
+* Date and time of access
+* Referring website
+* Approximate usage information
+* Technical/log information
+
+Such information may be used for website operation, security, troubleshooting, analytics and improvement of our services.
+
+5. How We Use Your Information
+We may use collected information for legitimate educational, administrative, operational and service-related purposes, including:
+Admission & Enquiry
+
+* Processing admission enquiries
+* Responding to course enquiries
+* Contacting applicants
+* Providing course information
+* Processing applications
+
+Academic Administration
+
+* Student enrollment
+* Maintaining academic records
+* Providing student services
+* Examination-related activities
+* Certification-related activities
+* Internship/practical training coordination
+* Student verification
+
+Communication
+We may use your contact details to communicate with you regarding:
+
+* Admission
+* Classes
+* Examinations
+* Fees
+* Academic activities
+* Important notices
+* Student services
+* Certificates
+* Internship opportunities
+* Placement-related information
+* Other services you have requested
+
+Website & Security
+Information may also be used to:
+
+* Maintain website functionality
+* Detect technical problems
+* Prevent misuse
+* Protect website security
+* Investigate suspicious activity
+* Improve website performance
+* Understand website usage
+
+6. Legal Basis / Consent
+Where consent is required, we will seek consent in an appropriate manner before processing personal information for the relevant purpose.
+Where permitted by applicable law, information may also be processed for legitimate purposes connected with services requested by the individual, contractual or administrative requirements, legal obligations, security, fraud prevention or other lawful purposes.
+The Digital Personal Data Protection Act, 2023 provides for processing personal data for lawful purposes based on consent or certain legitimate uses.
+
+7. Use of Information for Communication
+If you submit an enquiry or request information about a course or service, our authorised representatives may contact you using the contact details provided by you.
+Communication may take place through:
+
+* Telephone
+* SMS
+* Email
+* WhatsApp
+* Other communication channels provided by you
+
+Such communication may relate to your enquiry, admission, academic services or other information requested by you.
+
+8. Cookies
+Our website may use cookies and similar technologies to improve website functionality and user experience.
+Cookies may be used for:
+
+* Essential website functionality
+* Security
+* User preferences
+* Website analytics
+* Performance monitoring
+* Improving website experience
+
+You may configure your browser to block or delete cookies. However, disabling certain cookies may affect the functionality of some website features.
+
+9. Third-Party Services
+Our website may use third-party services or technologies for purposes such as:
+
+* Website hosting
+* Website analytics
+* Security
+* Communication
+* Payment processing, where applicable
+* Maps
+* Embedded content
+* Social media
+* Technical support
+
+Such third-party services may process information in accordance with their respective privacy policies and terms.
+We recommend that users review the privacy policies of third-party services before providing information through such services.
+
+10. Data Sharing
+We do not intend to sell or commercially trade personal information submitted through our website.
+Information may, however, be shared with authorised persons, service providers, institutions, authorities or other parties where reasonably necessary for:
+
+* Admission processing
+* Academic administration
+* Examination
+* Certification
+* Student verification
+* Internship/practical training
+* Placement-related services
+* Website/IT services
+* Legal compliance
+* Government or regulatory requirements
+* Fraud prevention and security
+* Services specifically requested by the user
+
+Information will be shared only to the extent reasonably necessary for the relevant purpose or as permitted/required by applicable law.
+
+11. Student and Academic Records
+Student and academic information may need to be retained for legitimate academic, administrative, verification, certification, regulatory or record-keeping purposes.
+Such records may include:
+
+* Admission records
+* Enrollment information
+* Academic records
+* Examination records
+* Certification records
+* Internship records
+* Communication records
+* Supporting documents
+
+Retention periods may vary depending on the nature of the record and applicable requirements.
+
+12. Data Security
+We take reasonable measures to protect personal information against:
+
+* Unauthorised access
+* Unauthorised disclosure
+* Accidental loss
+* Misuse
+* Alteration
+* Destruction
+
+Security measures may include appropriate administrative, technical and organisational safeguards.
+However, no internet transmission or electronic storage system can be guaranteed to be completely secure.
+Therefore, users should avoid sending unnecessary sensitive information through unsecured communication channels.
+
+13. Data Retention
+We retain information only for as long as reasonably necessary for the purpose for which it was collected, or for legitimate academic, administrative, legal, regulatory, security or record-keeping requirements.
+When information is no longer reasonably required, it may be deleted, anonymised or otherwise handled in accordance with applicable requirements.
+
+14. Accuracy of Information
+Users are responsible for providing accurate and complete information.
+Students and applicants should promptly inform us if there is any change or error in their:
+
+* Name
+* Date of birth
+* Address
+* Mobile number
+* Email address
+* Educational information
+* Other relevant records
+
+We may request supporting documents where necessary to verify or correct information.
+
+15. Children's / Minor's Information
+Our services may involve students who are minors or otherwise require parental/guardian involvement.
+Where applicable, personal information relating to a child will be handled in accordance with applicable law and appropriate consent or authorisation requirements.
+Parents or lawful guardians may contact us regarding information relating to a minor where they are legally entitled to do so.
+
+16. Your Rights
+Subject to applicable law and the applicable implementation of the relevant data-protection framework, individuals may have rights relating to their personal data, including rights concerning:
+
+* Access to information
+* Correction/update of information
+* Withdrawal of consent where consent is the basis for processing
+* Grievance redressal
+* Deletion/erasure where applicable
+* Other rights provided under applicable law
+
+The DPDP framework specifically provides mechanisms relating to consent, withdrawal of consent and data-principal rights.
+Requests may be submitted using the contact details provided below.
+
+17. Withdrawal of Consent
+Where processing is based on consent, you may request withdrawal of your consent, subject to applicable law and legitimate requirements for which processing may continue.
+Withdrawal of consent will not necessarily affect processing that was lawfully carried out before the withdrawal.
+Requests may be made through our official contact channels.
+
+18. Grievance / Privacy Complaint
+If you have any concern regarding the collection or use of your personal information, you may contact us.
+Please include:
+
+* Your full name
+* Contact details
+* Nature of the concern
+* Relevant student/application/enrollment number, where applicable
+* Supporting documents, if necessary
+
+We will review the grievance and take appropriate action in accordance with applicable policies and law.
+
+19. External Links
+Our website may contain links to external websites, portals, institutions, organisations or third-party services.
+We are not responsible for the privacy practices, content, security or policies of external websites.
+Users should review the privacy policy of any external website before submitting personal information.
+
+20. Social Media
+We may maintain official social media pages or provide links to social media platforms.
+Information shared publicly on social media platforms may be visible to others and may be governed by the privacy policies of those platforms.
+Users should exercise appropriate caution before publicly sharing personal information.
+
+21. Email & Electronic Communication
+When you communicate with us through email or other electronic channels, we may retain the communication and related information for:
+
+* Responding to your enquiry
+* Providing requested services
+* Maintaining records
+* Resolving complaints
+* Administrative purposes
+* Legal or regulatory requirements
+
+22. Changes to This Privacy Policy
+We may update this Privacy Policy from time to time to reflect:
+
+* Changes in our services
+* Changes in website functionality
+* Changes in technology
+* Changes in applicable laws or regulations
+* Changes in our data-processing practices
+
+The updated version will be published on this page with the revised Effective Date.
+Users are encouraged to periodically review this Privacy Policy.
+
+23. No Guarantee of Absolute Security
+Although we take reasonable security measures, no website, server, electronic communication or data transmission over the internet can be guaranteed to be completely secure.
+Accordingly, users should exercise reasonable caution when sharing information online.
+
+24. Contact Us
+For questions, requests, corrections or privacy-related concerns, please contact:
+Globe Allied Healthcare Skill Council
+Address:
+Ground Floor, Right Side Block,
+[4 No. Debinibas Road](https://www.google.com/maps/search/4+No.+Debinibas+Road?entry=gmail&source=g), Motijheel,
+Telipukur, Dumdum, Kolkata – 700074,
+West Bengal, India
+Email: [globechealth@gmail.com](mailto:globechealth@gmail.com)
+Phone: [+91 94327 19713](tel:+91%2094327%2019713)
+Website:
+[globechealth.ac.in](https://globechealth.ac.in/?utm_source=chatgpt.com)
+
+25. Acceptance of This Privacy Policy
+By accessing and using our website, submitting an enquiry, registering for a programme or voluntarily providing information to us, you acknowledge that you have read and understood this Privacy Policy.
+Where applicable, specific consent or additional notices may be provided at the point of data collection.
+TEXT;
+    }
+
+    /**
+     * Every editable page config: About Us pages plus the footer.
+     */
+    public static function allPages(): array
+    {
+        return self::pages() + self::footerPages();
+    }
+
+    /**
      * Saved-or-defaults view of a page, keyed by section. This is what the
      * website pages render: a saved section's fields override the defaults
      * one-for-one, and item lists are merged by position so the design's
@@ -329,7 +1108,7 @@ class AboutUsContent extends Model
      */
     public static function map(string $page): array
     {
-        $sections = self::pages()[$page]['sections'] ?? [];
+        $sections = self::allPages()[$page]['sections'] ?? [];
 
         $rows = self::query()
             ->where('page', $page)
@@ -362,6 +1141,7 @@ class AboutUsContent extends Model
                 'title' => $row->title ?? ($defaults['title'] ?? null),
                 'subtitle' => $row->subtitle ?? ($defaults['subtitle'] ?? null),
                 'body' => $row->body ?? ($defaults['body'] ?? null),
+                'description' => $row->description ?? ($defaults['description'] ?? null),
                 'items' => $items,
             ];
         }
@@ -391,6 +1171,7 @@ class AboutUsContent extends Model
                 'title' => $row->title,
                 'subtitle' => $row->subtitle,
                 'body' => $row->body,
+                'description' => $row->description,
                 'items' => $items,
             ];
         }

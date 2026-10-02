@@ -34,7 +34,7 @@
                             <div class="fze main-font fw-bold mb-2">Sr.No {{ $loop->iteration }}</div>
                             @foreach($sectionCfg['fields'] as $field)
                             <div class="mb-2">
-                                <label class="form-label fze main-font font-500 mb-1 text-capitalize">{{ $field === 'value' ? 'Stat value' : $field }}</label>
+                                <label class="form-label fze main-font font-500 mb-1 text-capitalize">{{ $field === 'value' ? 'Stat value' : ($field === 'url' ? 'Link URL' : $field) }}</label>
                                 <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $loop->parent->index }}][{{ $field }}]" value="{{ $item[$field] ?? '' }}">
                             </div>
                             @endforeach
@@ -42,6 +42,14 @@
                         @endforeach
                     </div>
                     @elseif($sectionCfg['type'] === 'single')
+                    @php($hasDescription = array_key_exists('description', $sectionCfg['defaults'] ?? []) || isset($s['description']))
+                    {{-- Title/Subtitle/Paragraph are only editable when there's no
+                         Description field. A section with a Description is a content
+                         page (e.g. a footer link's target page) whose title and link
+                         URL are fixed/static — only its Description is meant to change,
+                         so those inputs are hidden; the fixed values still flow through
+                         from $sectionCfg['defaults'] exactly as before. --}}
+                    @unless($hasDescription)
                     <div class="mb-3">
                         <label class="form-label fze main-font font-500">Title</label>
                         <input type="text" class="form-control shadow-none fze main-font" name="title" value="{{ $s['title'] ?? $sectionCfg['defaults']['title'] ?? '' }}">
@@ -58,6 +66,14 @@
                         <textarea class="form-control shadow-none fze main-font" name="body" rows="4">{{ $s['body'] ?? $sectionCfg['defaults']['body'] ?? '' }}</textarea>
                     </div>
                     @endif
+                    @endunless
+                    @if($hasDescription)
+                    <div class="mb-3">
+                        <label class="form-label fze main-font font-500">Description</label>
+                        <div class="about-description-editor" id="about-description-editor-{{ $sectionKey }}" style="min-height: 250px; background:#fff;"></div>
+                        <input type="hidden" class="about-description-input" name="description" id="about-description-input-{{ $sectionKey }}" value="{{ $s['description'] ?? $sectionCfg['defaults']['description'] ?? '' }}">
+                    </div>
+                    @endif
                     @else
                     <div class="about-items-wrap">
                         @foreach(($s['items'] ?? $sectionCfg['defaults']['items'] ?? []) as $item)
@@ -65,7 +81,7 @@
                             <div class="fze main-font fw-bold mb-2">Sr.No {{ $loop->iteration }}</div>
                             @foreach($sectionCfg['fields'] as $field)
                             <div class="mb-2">
-                                <label class="form-label fze main-font font-500 mb-1 text-capitalize">{{ $field === 'value' ? 'Stat value' : $field }}</label>
+                                <label class="form-label fze main-font font-500 mb-1 text-capitalize">{{ $field === 'value' ? 'Stat value' : ($field === 'url' ? 'Link URL' : $field) }}</label>
                                 @if($field === 'text' || $field === 'body')
                                 <textarea class="form-control shadow-none fze main-font" name="items[{{ $loop->parent->index }}][{{ $field }}]" rows="2">{{ $item[$field] ?? '' }}</textarea>
                                 @else

@@ -71,17 +71,13 @@
                         <div>
                             <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Quick Links</h4>
                             <ul class="ps-0">
-                                <li class="fze text-capitalize mb-2"><a href="https://ndl.iitkgp.ac.in/" target="_blank" class="text-light">digital library</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Student's Welfare</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Privacy Policy</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Disclaimer</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Certification Verification</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Code of Conduct</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Policies & Guidelines</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Terms & Conditions</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">FAQs & Support</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Latest News & Updates</a></li>
-                                <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">Refund & Cancellation Policy</a></li>
+                                @php($footerLinkPages = \App\Models\AboutUsContent::footerPages())
+                                @foreach($footerLinkPages as $footerSlug => $footerCfg)
+                                @php($footerLink = \App\Models\AboutUsContent::map($footerSlug)['link'] ?? [])
+                                <li class="fze text-capitalize {{ $loop->last ? '' : 'mb-2' }}">
+                                    <a href="{{ trim((string) ($footerLink['body'] ?? '')) !== '' ? $footerLink['body'] : 'javascript:void(0)' }}" @if(trim((string) ($footerLink['body'] ?? '')) !== '') target="_blank" @endif class="text-light">{{ $footerLink['title'] ?? $footerCfg['nav'] }}</a>
+                                </li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>

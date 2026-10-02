@@ -1,4 +1,19 @@
 <div id="admin-submenus">
+    <div id="footer-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-digital-library"><i class="bi bi-link-45deg me-2"></i>digital library</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-students-welfare"><i class="bi bi-link-45deg me-2"></i>student's welfare</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-privacy-policy"><i class="bi bi-link-45deg me-2"></i>privacy policy</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-disclaimer"><i class="bi bi-link-45deg me-2"></i>disclaimer</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-certification-verification"><i class="bi bi-link-45deg me-2"></i>certification verification</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-code-of-conduct"><i class="bi bi-link-45deg me-2"></i>code of conduct</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-policies-guidelines"><i class="bi bi-link-45deg me-2"></i>policies & guidelines</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-terms-conditions"><i class="bi bi-link-45deg me-2"></i>terms & conditions</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-faqs-support"><i class="bi bi-link-45deg me-2"></i>faqs & support</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-refund-cancellation-policy"><i class="bi bi-link-45deg me-2"></i>refund & cancellation policy</li>
+        </ul>
+    </div>
+
     <div id="home-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>

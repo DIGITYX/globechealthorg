@@ -435,7 +435,7 @@ class AdminController extends Controller
      */
     public function AboutContentPage(Request $request)
     {
-        $pages = \App\Models\AboutUsContent::pages();
+        $pages = \App\Models\AboutUsContent::allPages();
         $page = $request->get('page');
         if ($page && !isset($pages[$page])) {
             abort(404);
@@ -460,7 +460,7 @@ class AdminController extends Controller
      */
     public function SaveAboutContent(Request $request)
     {
-        $pages = \App\Models\AboutUsContent::pages();
+        $pages = \App\Models\AboutUsContent::allPages();
 
         try {
             $data = $request->validate([
@@ -469,11 +469,13 @@ class AdminController extends Controller
                 'title' => 'nullable|string|max:500',
                 'subtitle' => 'nullable|string|max:500',
                 'body' => 'nullable|string|max:20000',
+                'description' => 'nullable|string|max:200000',
                 'items' => 'nullable|array',
                 'items.*.title' => 'nullable|string|max:500',
                 'items.*.value' => 'nullable|string|max:100',
                 'items.*.text' => 'nullable|string|max:10000',
                 'items.*.body' => 'nullable|string|max:10000',
+                'items.*.url' => 'nullable|string|max:2000',
             ]);
 
             $page = $data['page'];
@@ -498,6 +500,7 @@ class AdminController extends Controller
                     'title' => $data['title'] ?? null,
                     'subtitle' => $data['subtitle'] ?? null,
                     'body' => $data['body'] ?? null,
+                    'description' => $data['description'] ?? null,
                     'items' => $items,
                 ]
             );
@@ -517,7 +520,7 @@ class AdminController extends Controller
      */
     public function FetchAboutContent($page)
     {
-        $pages = \App\Models\AboutUsContent::pages();
+        $pages = \App\Models\AboutUsContent::allPages();
         if (!isset($pages[$page])) {
             return response()->json(['status' => 422, 'message' => 'Unknown page.'], 422);
         }

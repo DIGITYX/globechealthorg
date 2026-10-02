@@ -802,6 +802,20 @@ Route::controller(AuthenticationController::class)->group(function () {
 
 Route::controller(AboutUsController::class)->group(function () {
     Route::get("who-we-are", "WhoWeAre")->name("who-we-are");
+
+    // Footer Quick Links content pages — every footer link opens one of
+    // these fixed-design pages (hero + client-side TOC + print) whose body
+    // is the admin-editable Description (HTML) from AboutUsContent.
+    Route::get("digital-library", "DigitalLibrary")->name("digital-library");
+    Route::get("students-welfare", "StudentsWelfare")->name("students-welfare");
+    Route::get("privacy-policy", "PrivacyPolicy")->name("privacy-policy");
+    Route::get("disclaimer", "Disclaimer")->name("disclaimer");
+    Route::get("certification-verification", "CertificationVerification")->name("certification-verification");
+    Route::get("code-of-conduct", "CodeOfConduct")->name("code-of-conduct");
+    Route::get("policies-guidelines", "PoliciesGuidelines")->name("policies-guidelines");
+    Route::get("terms-conditions", "TermsConditions")->name("terms-conditions");
+    Route::get("faqs-support", "FaqsSupport")->name("faqs-support");
+    Route::get("refund-cancellation-policy", "RefundCancellationPolicy")->name("refund-cancellation-policy");
     Route::get("our-vision-mission", "OurVissionMission");
     Route::get("director-message", "DirecterMessage");
     Route::get("why-choose-us", "WhyChooseUs");

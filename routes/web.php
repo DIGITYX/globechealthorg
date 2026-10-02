@@ -802,6 +802,50 @@ Route::controller(AuthenticationController::class)->group(function () {
 
 Route::controller(AboutUsController::class)->group(function () {
     Route::get("who-we-are", "WhoWeAre")->name("who-we-are");
+
+    // Footer Quick Links content pages — every footer link opens one of
+    // these fixed-design pages (hero + client-side TOC + print) whose body
+    // is the admin-editable Description (HTML) from AboutUsContent.
+    Route::get("digital-library", "DigitalLibrary")->name("digital-library");
+    Route::get("students-welfare", "StudentsWelfare")->name("students-welfare");
+    Route::get("privacy-policy", "PrivacyPolicy")->name("privacy-policy");
+    Route::get("disclaimer", "Disclaimer")->name("disclaimer");
+    Route::get("certification-verification", "CertificationVerification")->name("certification-verification");
+    Route::get("code-of-conduct", "CodeOfConduct")->name("code-of-conduct");
+    Route::get("policies-guidelines", "PoliciesGuidelines")->name("policies-guidelines");
+    Route::get("terms-conditions", "TermsConditions")->name("terms-conditions");
+    Route::get("faqs-support", "FaqsSupport")->name("faqs-support");
+    Route::get("refund-cancellation-policy", "RefundCancellationPolicy")->name("refund-cancellation-policy");
+
+    // Footer Activities content pages — same fixed-design shell and
+    // admin-editable Description as the Quick Links above, as a parallel
+    // 'activity-' group (see AboutUsContent::activityPages()).
+    Route::get("workshops-training", "WorkshopsTraining")->name("workshops-training");
+    Route::get("seminars-webinars", "SeminarsWebinars")->name("seminars-webinars");
+    Route::get("industry-collaborations", "IndustryCollaborations")->name("industry-collaborations");
+    Route::get("research-innovation", "ResearchInnovation")->name("research-innovation");
+    Route::get("community-outreach-programs", "CommunityOutreachPrograms")->name("community-outreach-programs");
+    Route::get("social-welfare-activities", "SocialWelfareActivities")->name("social-welfare-activities");
+    Route::get("skill-development-camps", "SkillDevelopmentCamps")->name("skill-development-camps");
+    Route::get("cultural-sports-activities", "CulturalSportsActivities")->name("cultural-sports-activities");
+    Route::get("awareness-programs", "AwarenessPrograms")->name("awareness-programs");
+    Route::get("annual-events-celebrations", "AnnualEventsCelebrations")->name("annual-events-celebrations");
+
+    // Navbar Academics dropdown content pages — same fixed-design shell and
+    // admin-editable Description as the footer pages above, as a parallel
+    // 'navbar-' group (see AboutUsContent::navbarPages()).
+    // NOTE: navbar "Research & Innovation" uses /researchinnovation because
+    // /research-innovation is already taken by the footer Activities page.
+    Route::get("admission-process", "AdmissionProcess")->name("admission-process");
+    Route::get("internationalization-strategy", "InternationalizationStrategy")->name("internationalization-strategy");
+    Route::get("faculty-mentors", "FacultyMentors")->name("faculty-mentors");
+    Route::get("global-connect", "GlobalConnect")->name("global-connect");
+    Route::get("internships-practical-training", "InternshipsPracticalTraining")->name("internships-practical-training");
+    Route::get("researchinnovation", "NavbarResearchInnovation")->name("researchinnovation");
+    Route::get("student-resources", "StudentResources")->name("student-resources");
+    Route::get("certifications-examinations", "CertificationsExaminations")->name("certifications-examinations");
+    Route::get("alumni-network", "AlumniNetwork")->name("alumni-network");
+
     Route::get("our-vision-mission", "OurVissionMission");
     Route::get("director-message", "DirecterMessage");
     Route::get("why-choose-us", "WhyChooseUs");

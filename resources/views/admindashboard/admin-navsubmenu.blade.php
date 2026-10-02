@@ -1,4 +1,49 @@
 <div id="admin-submenus">
+    <div id="footer-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-digital-library"><i class="bi bi-link-45deg me-2"></i>digital library</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-students-welfare"><i class="bi bi-link-45deg me-2"></i>student's welfare</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-privacy-policy"><i class="bi bi-link-45deg me-2"></i>privacy policy</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-disclaimer"><i class="bi bi-link-45deg me-2"></i>disclaimer</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-certification-verification"><i class="bi bi-link-45deg me-2"></i>certification verification</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-code-of-conduct"><i class="bi bi-link-45deg me-2"></i>code of conduct</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-policies-guidelines"><i class="bi bi-link-45deg me-2"></i>policies & guidelines</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-terms-conditions"><i class="bi bi-link-45deg me-2"></i>terms & conditions</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-faqs-support"><i class="bi bi-link-45deg me-2"></i>faqs & support</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-refund-cancellation-policy"><i class="bi bi-link-45deg me-2"></i>refund & cancellation policy</li>
+
+            {{-- Activities group — parallel to the Quick Links above, same
+                 admin behavior, page = 'activity-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-activity me-2"></i>activities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-workshops-training"><i class="bi bi-activity me-2"></i>workshops & training</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-seminars-webinars"><i class="bi bi-activity me-2"></i>seminars & webinars</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-industry-collaborations"><i class="bi bi-activity me-2"></i>industry collaborations</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-research-innovation"><i class="bi bi-activity me-2"></i>research & innovation</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-community-outreach-programs"><i class="bi bi-activity me-2"></i>community outreach programs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-social-welfare-activities"><i class="bi bi-activity me-2"></i>social welfare activities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-skill-development-camps"><i class="bi bi-activity me-2"></i>skill development camps</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-cultural-sports-activities"><i class="bi bi-activity me-2"></i>cultural & sports activities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-awareness-programs"><i class="bi bi-activity me-2"></i>awareness programs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-annual-events-celebrations"><i class="bi bi-activity me-2"></i>annual events & celebrations</li>
+        </ul>
+    </div>
+
+    <div id="navbar-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        {{-- Navbar Academics dropdown content pages — parallel to the footer
+             panel above, page = 'navbar-<slug>' in AboutUsContent. --}}
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-admission-process"><i class="bi bi-link-45deg me-2"></i>admission process</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-internationalization-strategy"><i class="bi bi-link-45deg me-2"></i>internationalization strategy</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-faculty-mentors"><i class="bi bi-link-45deg me-2"></i>faculty & mentors</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-global-connect"><i class="bi bi-link-45deg me-2"></i>global connect</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-internships-practical-training"><i class="bi bi-link-45deg me-2"></i>internships & practical training</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-researchinnovation"><i class="bi bi-link-45deg me-2"></i>research & innovation</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-student-resources"><i class="bi bi-link-45deg me-2"></i>student resources</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-certifications-examinations"><i class="bi bi-link-45deg me-2"></i>certifications & examinations</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-alumni-network"><i class="bi bi-link-45deg me-2"></i>alumni network</li>
+        </ul>
+    </div>
+
     <div id="home-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>

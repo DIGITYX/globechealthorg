@@ -71,17 +71,13 @@
                         <div>
                             <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Quick Links</h4>
                             <ul class="ps-0">
-                                <li class="fze text-capitalize mb-2"><a href="https://ndl.iitkgp.ac.in/" target="_blank" class="text-light">digital library</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Student's Welfare</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Privacy Policy</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Disclaimer</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Certification Verification</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Code of Conduct</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Policies & Guidelines</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Terms & Conditions</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">FAQs & Support</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Latest News & Updates</a></li>
-                                <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">Refund & Cancellation Policy</a></li>
+                                @php($footerLinkPages = \App\Models\AboutUsContent::footerPages())
+                                @foreach($footerLinkPages as $footerSlug => $footerCfg)
+                                @php($footerLink = \App\Models\AboutUsContent::map($footerSlug)['link'] ?? [])
+                                <li class="fze text-capitalize {{ $loop->last ? '' : 'mb-2' }}">
+                                    <a href="{{ trim((string) ($footerLink['body'] ?? '')) !== '' ? $footerLink['body'] : 'javascript:void(0)' }}" @if(trim((string) ($footerLink['body'] ?? '')) !== '') target="_blank" @endif class="text-light">{{ $footerLink['title'] ?? $footerCfg['nav'] }}</a>
+                                </li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
@@ -93,16 +89,13 @@
                         <div>
                             <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Activities</h4>
                             <ul class="ps-0">
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Workshops & Training</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Seminars & Webinars</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Industry Collaborations</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Research & Innovation</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Community Outreach Programs</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Social Welfare Activities</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Skill Development Camps</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Cultural & Sports Activities</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Awareness Programs</a></li>
-                                <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">Annual Events & Celebrations</a></li>
+                                @php($activityPages = \App\Models\AboutUsContent::activityPages())
+                                @foreach($activityPages as $activityPageKey => $activityCfg)
+                                @php($activityLink = \App\Models\AboutUsContent::map($activityPageKey)['link'] ?? [])
+                                <li class="fze text-capitalize {{ $loop->last ? '' : 'mb-2' }}">
+                                    <a href="{{ trim((string) ($activityLink['body'] ?? '')) !== '' ? $activityLink['body'] : 'javascript:void(0)' }}" @if(trim((string) ($activityLink['body'] ?? '')) !== '') target="_blank" @endif class="text-light">{{ $activityLink['title'] ?? $activityCfg['nav'] }}</a>
+                                </li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>

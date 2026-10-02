@@ -37,6 +37,28 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="footer-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-link-45deg me-2"></i>
+                                                footer
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="navbar-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-list-ul me-2"></i>
+                                                navbar
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="about-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -290,6 +312,8 @@
                                         <p class="text-muted text-center fze py-5"><i class="bi bi-hourglass-split me-2"></i>Loading audit logs...</p>
                                     </div>
                                     <div class="about-content-main-view" style="display:none;"></div>
+                                    <div class="footer-content-main-view" style="display:none;"></div>
+                                    <div class="navbar-content-main-view" style="display:none;"></div>
                                     <div class="landing-content-view-data">
                                         <div class="container-fluid">
                                             <div class="d-flex justify-content-center align-items-center w-100">

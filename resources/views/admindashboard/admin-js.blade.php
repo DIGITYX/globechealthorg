@@ -337,7 +337,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
+        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -348,6 +348,8 @@
         }
 
         Shownavsubmenubar('#home-nav', '#home-navsubmenu');
+        Shownavsubmenubar('#footer-nav', '#footer-navsubmenu');
+        Shownavsubmenubar('#navbar-nav', '#navbar-navsubmenu');
         Shownavsubmenubar('#about-nav', '#about-navsubmenu');
         Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
         Shownavsubmenubar('#academics-old-nav', '#academics-old-navsubmenu');
@@ -369,6 +371,8 @@
         }
 
         Hideonclick('#home-navsubmenu');
+        Hideonclick('#footer-navsubmenu');
+        Hideonclick('#navbar-navsubmenu');
         Hideonclick('#about-navsubmenu');
         Hideonclick('#pledge-navsubmenu');
         Hideonclick('#passout-students-navsubmenu');
@@ -503,6 +507,126 @@
         const navItems = [{
                 nav: '#dasboard-nav',
                 view: '.dashboard-view-data'
+            },
+            {
+                nav: '.nav-footer-digital-library',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-footer-students-welfare',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-footer-privacy-policy',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-footer-disclaimer',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-footer-certification-verification',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-footer-code-of-conduct',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-footer-policies-guidelines',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-footer-terms-conditions',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-footer-faqs-support',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-footer-refund-cancellation-policy',
+                view: '.footer-content-main-view'
+            },
+            // Footer → Activities group: parallel to the Quick Links above,
+            // rendered into the same Footer menu view.
+            {
+                nav: '.nav-activity-workshops-training',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-seminars-webinars',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-industry-collaborations',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-research-innovation',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-community-outreach-programs',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-social-welfare-activities',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-skill-development-camps',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-cultural-sports-activities',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-awareness-programs',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-annual-events-celebrations',
+                view: '.footer-content-main-view'
+            },
+            // Navbar → Academics dropdown content pages: parallel to the
+            // footer groups above, rendered into their own Navbar menu view.
+            {
+                nav: '.nav-navbar-admission-process',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-internationalization-strategy',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-faculty-mentors',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-global-connect',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-internships-practical-training',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-researchinnovation',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-student-resources',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-certifications-examinations',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-alumni-network',
+                view: '.navbar-content-main-view'
             },
             {
                 nav: '.nav-landing-content',
@@ -1077,6 +1201,42 @@
         });
 
         // ── About Us content management ──
+        // Any section whose defaults include a "description" field gets a
+        // Quill editor (same toolbar as Blog Content) instead of a plain
+        // textarea. Because the about-content forms are re-rendered via AJAX
+        // every time a page/section is opened (not created once like the
+        // blog modal), editors are (re)initialized after every such load —
+        // this scans for any not-yet-initialized .about-description-editor
+        // in the given container and wires one up for each.
+        function initAboutDescriptionEditors(container) {
+            $(container).find('.about-description-editor').each(function () {
+                var $editorDiv = $(this);
+                if ($editorDiv.data('quill')) return; // already initialized
+                var $hidden = $('#' + this.id.replace('editor', 'input'));
+                var quill = new Quill(this, {
+                    theme: 'snow',
+                    placeholder: 'Enter content...',
+                    modules: {
+                        toolbar: [
+                            [{ 'header': [1, 2, 3, false] }],
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'color': [] }, { 'background': [] }],
+                            [{ 'align': [] }],
+                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                            [{ 'indent': '-1'}, { 'indent': '+1' }],
+                            ['link', 'image'],
+                            ['clean']
+                        ]
+                    }
+                });
+                // dangerouslyPasteHTML (not root.innerHTML=) because Quill
+                // isn't fully settled on the same tick as `new Quill(...)` —
+                // a direct innerHTML assignment here gets silently dropped.
+                quill.clipboard.dangerouslyPasteHTML($hidden.val() || '');
+                $editorDiv.data('quill', quill);
+            });
+        }
+
         // Clicking any About Us page in the submenu loads its section forms
         // into the shared .about-content-main-view container.
         $(document).on('click', '[class*="nav-about-"]', function () {
@@ -1085,8 +1245,49 @@
             var page = cls[1];
             $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                 $('.about-content-main-view').html(html);
+                initAboutDescriptionEditors('.about-content-main-view');
             }).fail(function () {
                 $('.about-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load About Us page content.</div>');
+            });
+        });
+
+        // Footer submenu: each footer link has its own page of section forms.
+        // (Each submenu will later get its own dedicated form.)
+        $(document).on('click', '[class*="nav-footer-"]', function () {
+            var cls = $(this).attr('class').match(/nav-footer-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'footer-' + cls[1], _t: Date.now() }, function (html) {
+                $('.footer-content-main-view').html(html);
+                initAboutDescriptionEditors('.footer-content-main-view');
+            }).fail(function () {
+                $('.footer-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load footer content.</div>');
+            });
+        });
+
+        // Footer → Activities group: same behavior as the Quick Links pages
+        // above, but the pages are the parallel 'activity-' group and render
+        // into the same Footer menu view.
+        $(document).on('click', '[class*="nav-activity-"]', function () {
+            var cls = $(this).attr('class').match(/nav-activity-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'activity-' + cls[1], _t: Date.now() }, function (html) {
+                $('.footer-content-main-view').html(html);
+                initAboutDescriptionEditors('.footer-content-main-view');
+            }).fail(function () {
+                $('.footer-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load activity content.</div>');
+            });
+        });
+
+        // Navbar submenu: each navbar Academics dropdown link has its own
+        // page of section forms, rendered into the Navbar menu view.
+        $(document).on('click', '[class*="nav-navbar-"]', function () {
+            var cls = $(this).attr('class').match(/nav-navbar-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'navbar-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load navbar content.</div>');
             });
         });
 
@@ -1095,13 +1296,22 @@
             e.preventDefault();
             var form = $(this);
             var result = form.find('.about-form-result');
+            // Sync each Quill editor's HTML into its hidden input before the
+            // form is serialized, so the posted "description" field is current.
+            form.find('.about-description-editor').each(function () {
+                var quill = $(this).data('quill');
+                if (quill) $('#' + this.id.replace('editor', 'input')).val(quill.root.innerHTML);
+            });
             $.post('{{ route("save-about-content") }}', form.serialize(), function (res) {
                 if (res.status === 200) {
                     result.html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-1"></i>' + res.message + '</div>');
-                    // Reload the pane so badges + saved preview refresh.
+                    // Reload the pane so badges + saved preview refresh — into
+                    // whichever container this form actually came from.
                     var page = form.data('page');
+                    var target = (typeof page === 'string' && page.indexOf('navbar-') === 0) ? '.navbar-content-main-view' : ((typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
-                        $('.about-content-main-view').html(html);
+                        $(target).html(html);
+                        initAboutDescriptionEditors(target);
                     });
                 } else {
                     result.html('<div class="alert alert-danger fze py-2 mb-2">' + (res.message || 'Save failed.') + '</div>');
@@ -1124,8 +1334,11 @@
                 section: btn.data('section')
             }, function (res) {
                 if (res.status === 200) {
-                    $.get('{{ route("about-content-page") }}', { page: btn.data('page'), _t: Date.now() }, function (html) {
-                        $('.about-content-main-view').html(html);
+                    var page = btn.data('page');
+                    var target = (typeof page === 'string' && page.indexOf('navbar-') === 0) ? '.navbar-content-main-view' : ((typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view');
+                    $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
+                        $(target).html(html);
+                        initAboutDescriptionEditors(target);
                     });
                 }
             }).fail(function () {

@@ -816,6 +816,21 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get("terms-conditions", "TermsConditions")->name("terms-conditions");
     Route::get("faqs-support", "FaqsSupport")->name("faqs-support");
     Route::get("refund-cancellation-policy", "RefundCancellationPolicy")->name("refund-cancellation-policy");
+
+    // Footer Activities content pages — same fixed-design shell and
+    // admin-editable Description as the Quick Links above, as a parallel
+    // 'activity-' group (see AboutUsContent::activityPages()).
+    Route::get("workshops-training", "WorkshopsTraining")->name("workshops-training");
+    Route::get("seminars-webinars", "SeminarsWebinars")->name("seminars-webinars");
+    Route::get("industry-collaborations", "IndustryCollaborations")->name("industry-collaborations");
+    Route::get("research-innovation", "ResearchInnovation")->name("research-innovation");
+    Route::get("community-outreach-programs", "CommunityOutreachPrograms")->name("community-outreach-programs");
+    Route::get("social-welfare-activities", "SocialWelfareActivities")->name("social-welfare-activities");
+    Route::get("skill-development-camps", "SkillDevelopmentCamps")->name("skill-development-camps");
+    Route::get("cultural-sports-activities", "CulturalSportsActivities")->name("cultural-sports-activities");
+    Route::get("awareness-programs", "AwarenessPrograms")->name("awareness-programs");
+    Route::get("annual-events-celebrations", "AnnualEventsCelebrations")->name("annual-events-celebrations");
+
     Route::get("our-vision-mission", "OurVissionMission");
     Route::get("director-message", "DirecterMessage");
     Route::get("why-choose-us", "WhyChooseUs");

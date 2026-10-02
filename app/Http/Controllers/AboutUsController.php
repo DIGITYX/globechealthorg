@@ -83,6 +83,64 @@ class AboutUsController extends Controller
         return view("aboutus.refund-cancellation-policy");
     }
 
+    /**
+     * Footer Activities content pages — same fixed-design shell and
+     * admin-editable Description as the Quick Links pages above, kept as a
+     * parallel 'activity-' group (see AboutUsContent::activityPages()).
+     * The views are thin wrappers around
+     * aboutus/footer-content-page.blade.php; the wrapper only picks the
+     * activity page key.
+     */
+    public function WorkshopsTraining()
+    {
+        return view("aboutus.workshops-training");
+    }
+
+    public function SeminarsWebinars()
+    {
+        return view("aboutus.seminars-webinars");
+    }
+
+    public function IndustryCollaborations()
+    {
+        return view("aboutus.industry-collaborations");
+    }
+
+    public function ResearchInnovation()
+    {
+        return view("aboutus.research-innovation");
+    }
+
+    public function CommunityOutreachPrograms()
+    {
+        return view("aboutus.community-outreach-programs");
+    }
+
+    public function SocialWelfareActivities()
+    {
+        return view("aboutus.social-welfare-activities");
+    }
+
+    public function SkillDevelopmentCamps()
+    {
+        return view("aboutus.skill-development-camps");
+    }
+
+    public function CulturalSportsActivities()
+    {
+        return view("aboutus.cultural-sports-activities");
+    }
+
+    public function AwarenessPrograms()
+    {
+        return view("aboutus.awareness-programs");
+    }
+
+    public function AnnualEventsCelebrations()
+    {
+        return view("aboutus.annual-events-celebrations");
+    }
+
     public function DirecterMessage()
     {
         return view("aboutus.directormessage");

@@ -89,16 +89,13 @@
                         <div>
                             <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Activities</h4>
                             <ul class="ps-0">
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Workshops & Training</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Seminars & Webinars</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Industry Collaborations</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Research & Innovation</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Community Outreach Programs</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Social Welfare Activities</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Skill Development Camps</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Cultural & Sports Activities</a></li>
-                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Awareness Programs</a></li>
-                                <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">Annual Events & Celebrations</a></li>
+                                @php($activityPages = \App\Models\AboutUsContent::activityPages())
+                                @foreach($activityPages as $activityPageKey => $activityCfg)
+                                @php($activityLink = \App\Models\AboutUsContent::map($activityPageKey)['link'] ?? [])
+                                <li class="fze text-capitalize {{ $loop->last ? '' : 'mb-2' }}">
+                                    <a href="{{ trim((string) ($activityLink['body'] ?? '')) !== '' ? $activityLink['body'] : 'javascript:void(0)' }}" @if(trim((string) ($activityLink['body'] ?? '')) !== '') target="_blank" @endif class="text-light">{{ $activityLink['title'] ?? $activityCfg['nav'] }}</a>
+                                </li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>

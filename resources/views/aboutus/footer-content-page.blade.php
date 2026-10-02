@@ -14,7 +14,8 @@
      types into Admin Panel → Footer → <page> → Description. See
      AboutUsContent::footerPages() for the starting/default HTML of each page. --}}
 @php($heroSub = $heroSub ?? '')
-@php($fp = \App\Models\AboutUsContent::map('footer-' . $footerSlug))
+@php($pageKey = $pageKey ?? ('footer-' . $footerSlug))
+@php($fp = \App\Models\AboutUsContent::map($pageKey))
 @php($pageTitle = $fp['link']['title'] ?? $footerSlug)
 @php($descriptionHtml = $fp['link']['description'] ?? '')
 

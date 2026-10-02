@@ -388,6 +388,52 @@ class AboutUsContent extends Model
     }
 
     /**
+     * Footer "Activities" content — a parallel group to footerPages() above
+     * (same config shape, same table, page = 'activity'). Each activity is a
+     * real internal content page: the footer's Activities list links to its
+     * fixed route, the page renders the same shared fixed shell
+     * (aboutus/footer-content-page.blade.php) around the admin-editable
+     * Description (HTML), and the admin form shows only the Description box
+     * (title/URL are fixed, hence not editable fields).
+     */
+    public static function activityPages(): array
+    {
+        $links = [
+            'workshops-training' => 'Workshops & Training',
+            'seminars-webinars' => 'Seminars & Webinars',
+            'industry-collaborations' => 'Industry Collaborations',
+            'research-innovation' => 'Research & Innovation',
+            'community-outreach-programs' => 'Community Outreach Programs',
+            'social-welfare-activities' => 'Social Welfare Activities',
+            'skill-development-camps' => 'Skill Development Camps',
+            'cultural-sports-activities' => 'Cultural & Sports Activities',
+            'awareness-programs' => 'Awareness Programs',
+            'annual-events-celebrations' => 'Annual Events & Celebrations',
+        ];
+
+        $pages = [];
+        foreach ($links as $slug => $label) {
+            $pages['activity-' . $slug] = [
+                'nav' => $label,
+                'sections' => [
+                    'link' => ['type' => 'single', 'label' => $label . ' — Activity', 'defaults' => [
+                        'title' => $label,
+                        // The activity's own fixed internal route.
+                        'body' => '/' . $slug,
+                        // The Description (HTML) key is what flips the admin
+                        // form into rich-text-only mode (no Title/Paragraph
+                        // inputs). Empty for pages with no content yet — the
+                        // admin writes these; we don't invent activity copy.
+                        'description' => '',
+                    ]],
+                ],
+            ];
+        }
+
+        return $pages;
+    }
+
+    /**
      * Student's Welfare's original page content (20 support services, the
      * grievance steps and the contact block) converted to plain semantic HTML
      * as the starting Description. Only the presentation changed — the old
@@ -1092,11 +1138,12 @@ TEXT;
     }
 
     /**
-     * Every editable page config: About Us pages plus the footer.
+     * Every editable page config: About Us pages plus the footer Quick
+     * Links and the footer Activities (parallel group, see activityPages()).
      */
     public static function allPages(): array
     {
-        return self::pages() + self::footerPages();
+        return self::pages() + self::footerPages() + self::activityPages();
     }
 
     /**

@@ -11,6 +11,20 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-terms-conditions"><i class="bi bi-link-45deg me-2"></i>terms & conditions</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-faqs-support"><i class="bi bi-link-45deg me-2"></i>faqs & support</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-refund-cancellation-policy"><i class="bi bi-link-45deg me-2"></i>refund & cancellation policy</li>
+
+            {{-- Activities group — parallel to the Quick Links above, same
+                 admin behavior, page = 'activity-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-activity me-2"></i>activities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-workshops-training"><i class="bi bi-activity me-2"></i>workshops & training</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-seminars-webinars"><i class="bi bi-activity me-2"></i>seminars & webinars</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-industry-collaborations"><i class="bi bi-activity me-2"></i>industry collaborations</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-research-innovation"><i class="bi bi-activity me-2"></i>research & innovation</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-community-outreach-programs"><i class="bi bi-activity me-2"></i>community outreach programs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-social-welfare-activities"><i class="bi bi-activity me-2"></i>social welfare activities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-skill-development-camps"><i class="bi bi-activity me-2"></i>skill development camps</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-cultural-sports-activities"><i class="bi bi-activity me-2"></i>cultural & sports activities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-awareness-programs"><i class="bi bi-activity me-2"></i>awareness programs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-annual-events-celebrations"><i class="bi bi-activity me-2"></i>annual events & celebrations</li>
         </ul>
     </div>
 

@@ -4,6 +4,5 @@
      seeded Description default in AboutUsContent::footerPages() and is now
      admin-editable like every other footer page. --}}
 @php($footerSlug = 'students-welfare')
-@php($heroSub = 'Empowering Students Beyond Education')
 
 @include('aboutus.footer-content-page')

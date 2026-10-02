@@ -546,6 +546,48 @@
                 nav: '.nav-footer-refund-cancellation-policy',
                 view: '.footer-content-main-view'
             },
+            // Footer → Activities group: parallel to the Quick Links above,
+            // rendered into the same Footer menu view.
+            {
+                nav: '.nav-activity-workshops-training',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-seminars-webinars',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-industry-collaborations',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-research-innovation',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-community-outreach-programs',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-social-welfare-activities',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-skill-development-camps',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-cultural-sports-activities',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-awareness-programs',
+                view: '.footer-content-main-view'
+            },
+            {
+                nav: '.nav-activity-annual-events-celebrations',
+                view: '.footer-content-main-view'
+            },
             {
                 nav: '.nav-landing-content',
                 view: '.landing-content-view-data'
@@ -1182,6 +1224,20 @@
             });
         });
 
+        // Footer → Activities group: same behavior as the Quick Links pages
+        // above, but the pages are the parallel 'activity-' group and render
+        // into the same Footer menu view.
+        $(document).on('click', '[class*="nav-activity-"]', function () {
+            var cls = $(this).attr('class').match(/nav-activity-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'activity-' + cls[1], _t: Date.now() }, function (html) {
+                $('.footer-content-main-view').html(html);
+                initAboutDescriptionEditors('.footer-content-main-view');
+            }).fail(function () {
+                $('.footer-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load activity content.</div>');
+            });
+        });
+
         // Save one section (upsert).
         $(document).on('submit', '.about-content-form', function (e) {
             e.preventDefault();
@@ -1199,7 +1255,7 @@
                     // Reload the pane so badges + saved preview refresh — into
                     // whichever container this form actually came from.
                     var page = form.data('page');
-                    var target = (typeof page === 'string' && page.indexOf('footer-') === 0) ? '.footer-content-main-view' : '.about-content-main-view';
+                    var target = (typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view';
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $(target).html(html);
                         initAboutDescriptionEditors(target);
@@ -1226,7 +1282,7 @@
             }, function (res) {
                 if (res.status === 200) {
                     var page = btn.data('page');
-                    var target = (typeof page === 'string' && page.indexOf('footer-') === 0) ? '.footer-content-main-view' : '.about-content-main-view';
+                    var target = (typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view';
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $(target).html(html);
                         initAboutDescriptionEditors(target);

@@ -141,6 +141,63 @@ class AboutUsController extends Controller
         return view("aboutus.annual-events-celebrations");
     }
 
+    /**
+     * Navbar Academics content pages — same fixed-design shell and
+     * admin-editable Description as the footer pages above, kept as a
+     * parallel 'navbar-' group (see AboutUsContent::navbarPages()).
+     * The views are thin wrappers around
+     * aboutus/footer-content-page.blade.php; the wrapper only picks the
+     * navbar page key. NOTE: Researchinnovation uses /researchinnovation
+     * because /research-innovation is taken by the footer Activities page.
+     */
+    public function AdmissionProcess()
+    {
+        return view("aboutus.admission-process");
+    }
+
+    public function InternationalizationStrategy()
+    {
+        return view("aboutus.internationalization-strategy");
+    }
+
+    public function FacultyMentors()
+    {
+        return view("aboutus.faculty-mentors");
+    }
+
+    public function GlobalConnect()
+    {
+        return view("aboutus.global-connect");
+    }
+
+    public function InternshipsPracticalTraining()
+    {
+        return view("aboutus.internships-practical-training");
+    }
+
+    // NOTE: named NavbarResearchInnovation, not Researchinnovation, because
+    // PHP method names are case-insensitive and would collide with the
+    // footer Activities ResearchInnovation() above.
+    public function NavbarResearchInnovation()
+    {
+        return view("aboutus.researchinnovation");
+    }
+
+    public function StudentResources()
+    {
+        return view("aboutus.student-resources");
+    }
+
+    public function CertificationsExaminations()
+    {
+        return view("aboutus.certifications-examinations");
+    }
+
+    public function AlumniNetwork()
+    {
+        return view("aboutus.alumni-network");
+    }
+
     public function DirecterMessage()
     {
         return view("aboutus.directormessage");

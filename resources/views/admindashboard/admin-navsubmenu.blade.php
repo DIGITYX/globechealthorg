@@ -28,6 +28,22 @@
         </ul>
     </div>
 
+    <div id="navbar-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        {{-- Navbar Academics dropdown content pages — parallel to the footer
+             panel above, page = 'navbar-<slug>' in AboutUsContent. --}}
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-admission-process"><i class="bi bi-link-45deg me-2"></i>admission process</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-internationalization-strategy"><i class="bi bi-link-45deg me-2"></i>internationalization strategy</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-faculty-mentors"><i class="bi bi-link-45deg me-2"></i>faculty & mentors</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-global-connect"><i class="bi bi-link-45deg me-2"></i>global connect</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-internships-practical-training"><i class="bi bi-link-45deg me-2"></i>internships & practical training</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-researchinnovation"><i class="bi bi-link-45deg me-2"></i>research & innovation</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-student-resources"><i class="bi bi-link-45deg me-2"></i>student resources</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-certifications-examinations"><i class="bi bi-link-45deg me-2"></i>certifications & examinations</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-alumni-network"><i class="bi bi-link-45deg me-2"></i>alumni network</li>
+        </ul>
+    </div>
+
     <div id="home-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>

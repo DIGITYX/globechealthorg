@@ -831,6 +831,21 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get("awareness-programs", "AwarenessPrograms")->name("awareness-programs");
     Route::get("annual-events-celebrations", "AnnualEventsCelebrations")->name("annual-events-celebrations");
 
+    // Navbar Academics dropdown content pages — same fixed-design shell and
+    // admin-editable Description as the footer pages above, as a parallel
+    // 'navbar-' group (see AboutUsContent::navbarPages()).
+    // NOTE: navbar "Research & Innovation" uses /researchinnovation because
+    // /research-innovation is already taken by the footer Activities page.
+    Route::get("admission-process", "AdmissionProcess")->name("admission-process");
+    Route::get("internationalization-strategy", "InternationalizationStrategy")->name("internationalization-strategy");
+    Route::get("faculty-mentors", "FacultyMentors")->name("faculty-mentors");
+    Route::get("global-connect", "GlobalConnect")->name("global-connect");
+    Route::get("internships-practical-training", "InternshipsPracticalTraining")->name("internships-practical-training");
+    Route::get("researchinnovation", "NavbarResearchInnovation")->name("researchinnovation");
+    Route::get("student-resources", "StudentResources")->name("student-resources");
+    Route::get("certifications-examinations", "CertificationsExaminations")->name("certifications-examinations");
+    Route::get("alumni-network", "AlumniNetwork")->name("alumni-network");
+
     Route::get("our-vision-mission", "OurVissionMission");
     Route::get("director-message", "DirecterMessage");
     Route::get("why-choose-us", "WhyChooseUs");

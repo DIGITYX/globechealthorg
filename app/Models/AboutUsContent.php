@@ -434,6 +434,55 @@ class AboutUsContent extends Model
     }
 
     /**
+     * Navbar "Academics" dropdown content — parallel group to footerPages()
+     * and activityPages() above (same config shape, same table, page =
+     * 'navbar'). Each link is a real internal content page: the navbar
+     * Academics dropdown links to its fixed route, the page renders the same
+     * shared fixed shell (aboutus/footer-content-page.blade.php) around the
+     * admin-editable Description (HTML), and the admin form shows only the
+     * Description box (title/URL are fixed, hence not editable fields).
+     *
+     * NOTE: "Research & Innovation" already exists as a footer Activities
+     * page (/research-innovation), so this navbar page deliberately uses the
+     * free route path /researchinnovation instead.
+     */
+    public static function navbarPages(): array
+    {
+        $links = [
+            'admission-process' => 'admission process',
+            'internationalization-strategy' => 'Internationalization Strategy',
+            'faculty-mentors' => 'faculty & mentors',
+            'global-connect' => 'Global Connect',
+            'internships-practical-training' => 'internships & practical training',
+            'researchinnovation' => 'Research & Innovation',
+            'student-resources' => 'Student Resources',
+            'certifications-examinations' => 'certifications & examinations',
+            'alumni-network' => 'alumni network',
+        ];
+
+        $pages = [];
+        foreach ($links as $slug => $label) {
+            $pages['navbar-' . $slug] = [
+                'nav' => $label,
+                'sections' => [
+                    'link' => ['type' => 'single', 'label' => $label . ' — Navbar Link', 'defaults' => [
+                        'title' => $label,
+                        // The page's own fixed internal route.
+                        'body' => '/' . $slug,
+                        // The Description (HTML) key is what flips the admin
+                        // form into rich-text-only mode (no Title/Paragraph
+                        // inputs). Empty for pages with no content yet — the
+                        // admin writes these; we don't invent navbar copy.
+                        'description' => '',
+                    ]],
+                ],
+            ];
+        }
+
+        return $pages;
+    }
+
+    /**
      * Student's Welfare's original page content (20 support services, the
      * grievance steps and the contact block) converted to plain semantic HTML
      * as the starting Description. Only the presentation changed — the old
@@ -1139,11 +1188,12 @@ TEXT;
 
     /**
      * Every editable page config: About Us pages plus the footer Quick
-     * Links and the footer Activities (parallel group, see activityPages()).
+     * Links, footer Activities and navbar Academics (parallel groups, see
+     * footerPages()/activityPages()/navbarPages()).
      */
     public static function allPages(): array
     {
-        return self::pages() + self::footerPages() + self::activityPages();
+        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages();
     }
 
     /**

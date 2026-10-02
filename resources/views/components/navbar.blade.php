@@ -100,22 +100,26 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             academics
                         </a>
+                        @php
+                            // Navbar Academics content pages — built from
+                            // AboutUsContent::navbarPages() so each dropdown
+                            // link targets its admin-editable content page
+                            // (same pattern as the footer columns).
+                            $navbarAcademics = [];
+                            foreach (\App\Models\AboutUsContent::navbarPages() as $navbarPageKey => $navbarCfg) {
+                                $navbarLink = \App\Models\AboutUsContent::map($navbarPageKey)['link'] ?? [];
+                                $navbarAcademics[] = [
+                                    'linkName' => $navbarLink['title'] ?? $navbarCfg['nav'],
+                                    'linkAddress' => trim((string) ($navbarLink['body'] ?? '')) !== '' ? $navbarLink['body'] : 'javascript:void(0)',
+                                ];
+                            }
+                        @endphp
                         <x-Navmenu :menuitems="array_merge(
                             $academicDepartments->map(fn($dept) => [
                                 'linkName' => $dept->academic_department_name,
                                 'linkAddress' => route('department-courses', $dept->academic_department_name),
                             ])->values()->all(),
-                            [
-                                ['linkName' => 'admission process', 'linkAddress' => route('online-application')],
-                                ['linkName' => 'Internationalization Strategy', 'linkAddress' => route('online-application')],
-                                ['linkName' => 'faculty & mentors', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'Global Connect ', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'internships & practical training', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'Research & Innovation ', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'Student Resources  ', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'certifications & examinations', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'alumni network', 'linkAddress' => 'javascript:void(0)'],
-                            ]
+                            $navbarAcademics
                         )" wide-first-column />
                     </li>
                     <li class="nav-item _customdropdown">

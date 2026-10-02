@@ -337,7 +337,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #footer-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
+        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -349,6 +349,7 @@
 
         Shownavsubmenubar('#home-nav', '#home-navsubmenu');
         Shownavsubmenubar('#footer-nav', '#footer-navsubmenu');
+        Shownavsubmenubar('#navbar-nav', '#navbar-navsubmenu');
         Shownavsubmenubar('#about-nav', '#about-navsubmenu');
         Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
         Shownavsubmenubar('#academics-old-nav', '#academics-old-navsubmenu');
@@ -371,6 +372,7 @@
 
         Hideonclick('#home-navsubmenu');
         Hideonclick('#footer-navsubmenu');
+        Hideonclick('#navbar-navsubmenu');
         Hideonclick('#about-navsubmenu');
         Hideonclick('#pledge-navsubmenu');
         Hideonclick('#passout-students-navsubmenu');
@@ -587,6 +589,44 @@
             {
                 nav: '.nav-activity-annual-events-celebrations',
                 view: '.footer-content-main-view'
+            },
+            // Navbar → Academics dropdown content pages: parallel to the
+            // footer groups above, rendered into their own Navbar menu view.
+            {
+                nav: '.nav-navbar-admission-process',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-internationalization-strategy',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-faculty-mentors',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-global-connect',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-internships-practical-training',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-researchinnovation',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-student-resources',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-certifications-examinations',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-navbar-alumni-network',
+                view: '.navbar-content-main-view'
             },
             {
                 nav: '.nav-landing-content',
@@ -1238,6 +1278,19 @@
             });
         });
 
+        // Navbar submenu: each navbar Academics dropdown link has its own
+        // page of section forms, rendered into the Navbar menu view.
+        $(document).on('click', '[class*="nav-navbar-"]', function () {
+            var cls = $(this).attr('class').match(/nav-navbar-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'navbar-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load navbar content.</div>');
+            });
+        });
+
         // Save one section (upsert).
         $(document).on('submit', '.about-content-form', function (e) {
             e.preventDefault();
@@ -1255,7 +1308,7 @@
                     // Reload the pane so badges + saved preview refresh — into
                     // whichever container this form actually came from.
                     var page = form.data('page');
-                    var target = (typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view';
+                    var target = (typeof page === 'string' && page.indexOf('navbar-') === 0) ? '.navbar-content-main-view' : ((typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $(target).html(html);
                         initAboutDescriptionEditors(target);
@@ -1282,7 +1335,7 @@
             }, function (res) {
                 if (res.status === 200) {
                     var page = btn.data('page');
-                    var target = (typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view';
+                    var target = (typeof page === 'string' && page.indexOf('navbar-') === 0) ? '.navbar-content-main-view' : ((typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $(target).html(html);
                         initAboutDescriptionEditors(target);

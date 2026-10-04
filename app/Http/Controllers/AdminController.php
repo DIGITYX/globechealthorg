@@ -9251,14 +9251,28 @@ class AdminController extends Controller
             ? $legacyCertNo
             : ($serialNo ? 'CERT/' . date('Y') . '/' . $serialNo : '');
 
+        // The LAST marksheet (final course year) drives both the issue date and
+        // the exam month/year below. A student with 2–4 marksheets each has its
+        // own date_of_issue; the certificate must show the FINAL marksheet's,
+        // not whichever row happened to come first out of the database (the
+        // marksheets226 relation has no explicit ordering). Sorted by
+        // syllabus_year — the same ordering the exam month/year relies on.
+        $lastMarksheet = $marksheets->sortBy('syllabus_year')->last();
+
         // ── Issue date ──
-        // Priority: (1) real date_of_issue recorded on the marksheet,
-        // (2) earliest date_of_issue/approved_at from semester statuses,
-        // (3) last resort: batch start month + admission year (month-level only).
+        // Priority: (1) date_of_issue from the LAST marksheet (falling back to
+        // the most recent earlier marksheet that has one), (2) latest
+        // date_of_issue/approved_at from semester statuses, (3) last resort:
+        // batch start month + admission year (month-level only).
         $issueDate = null;
-        $marksheetDoi = $marksheets
-            ->map(fn ($m) => trim((string) $m->getRawOriginal('date_of_issue')))
-            ->first(fn ($v) => $v !== '');
+        $marksheetDoi = trim((string) ($lastMarksheet?->getRawOriginal('date_of_issue') ?? ''));
+        if ($marksheetDoi === '') {
+            // Last marksheet has no issue date — walk back newest → oldest.
+            $marksheetDoi = $marksheets
+                ->sortByDesc('syllabus_year')
+                ->map(fn ($m) => trim((string) $m->getRawOriginal('date_of_issue')))
+                ->first(fn ($v) => $v !== '') ?? '';
+        }
         if ($marksheetDoi) {
             try {
                 $issueDate = \Carbon\Carbon::createFromFormat('d-m-Y', $marksheetDoi);
@@ -9268,10 +9282,10 @@ class AdminController extends Controller
         }
         $batchMonth = $student->old_months ?? null;
         $admissionYear = $student->year ?: ($student->old_session ?? null);
-        // Fallback: earliest date_of_issue from approved semesters
+        // Fallback: latest date_of_issue from approved semesters
         if (!$issueDate) {
             $semStatuses = $student->semesterStatuses226;
-            $dates = $semStatuses->sortBy('approved_at')->first() ?: $semStatuses->first();
+            $dates = $semStatuses->sortByDesc('approved_at')->first() ?: $semStatuses->last();
             if ($dates && $dates->date_of_issue) {
                 try { $issueDate = \Carbon\Carbon::parse($dates->date_of_issue); } catch (\Throwable $e) {}
             }
@@ -9308,9 +9322,9 @@ class AdminController extends Controller
         }
 
         // Exam month/year shown on the certificate body — from the LAST marksheet
-        // (course end exam), not the first (mid-course exam).
+        // (course end exam), not the first (mid-course exam). $lastMarksheet is
+        // computed once above and shared with the issue-date logic.
         $examMonthYear = '';
-        $lastMarksheet = $marksheets->sortBy('syllabus_year')->last();
         $examDate = $lastMarksheet?->getRawOriginal('main_examheld')
             ?: $lastMarksheet?->getRawOriginal('exam_held_date')
             ?: ($lastMarksheet?->exam_held_date ?? '');

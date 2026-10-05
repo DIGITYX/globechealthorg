@@ -6105,7 +6105,19 @@ class AdminController extends Controller
         }
         if (!$studentPersonalDetails) { abort(404, 'Student not found.'); }
         if (!$studentPersonalDetails->course) { abort(404, 'Course not found.'); }
-        $studentDetails = $studentPersonalDetails->marksheets->first();
+        // The certificate reflects the FINAL marksheet (its serial_no,
+        // main_examheld and main_dateofissue), NOT whichever row came first out
+        // of the DB — the marksheets relation has no ordering, and a student
+        // with 2+ marksheets each carries its own date of issue. New-student
+        // marksheets label the final year "Final" (highest rank); numbered
+        // years sort by number; "General" ranks lowest. Falls back to the
+        // first row only when nothing ranks.
+        $marksheets = $studentPersonalDetails->marksheets;
+        $studentDetails = $marksheets
+            ->sortBy(fn ($m) => strtolower(trim((string) $m->syllabus_year)) === 'final'
+                ? PHP_INT_MAX
+                : $this->oldMarksheetYearNumber($m->syllabus_year))
+            ->last() ?: $marksheets->first();
         $sign = AddSign::first();
         $dates = $studentDetails;
         return view(

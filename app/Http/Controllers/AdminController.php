@@ -16249,7 +16249,13 @@ class AdminController extends Controller
     {
         $data = (new \App\Services\OldTranscriptService())->buildTranscriptViewData($transcript);
 
-        return view('admindashboard.old-student-transcript', $data);
+        // Never cache the transcript page. The print layout is CSS-only, so a
+        // browser-cached copy makes "Download PDF" print the OLD layout (wrong
+        // page count / white border / toolbar visible) even after a code fix.
+        return response(view('admindashboard.old-student-transcript', $data))
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', '0');
     }
 
     /* ───────────────────────────────────────────────────────────────────

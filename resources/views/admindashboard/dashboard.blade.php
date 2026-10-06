@@ -5054,7 +5054,7 @@
                                                     <div class="mb-2">
                                                         <label class="form-label fze main-font text-capitalize">Date of Issue (dd/mm/yyyy) <span class="text-danger">*</span></label>
                                                         <input type="text" class="form-control shadow-none fze main-font datepicker" id="oldt-final-date" placeholder="dd/mm/yyyy" maxlength="10" value="{{ date('d/m/Y') }}">
-                                                        <small class="text-muted fze">Transcript No will be generated as RAHSC/TR/{year}/{5 random digits}.</small>
+                                                        <small class="text-muted fze">Transcript No will be generated as TR/{year of admission}/{5 random digits}.</small>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">

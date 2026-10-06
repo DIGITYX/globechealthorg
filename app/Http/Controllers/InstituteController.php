@@ -824,7 +824,6 @@ class InstituteController extends Controller
             's226-nationality' => 'required',
             's226-centre' => 'required',
             's226-dob' => 'required|date',
-            's226-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:300',
             's226-aadhaar-img' => 'required|mimes:pdf',
             's226-village' => 'required',
             's226-post' => 'required',
@@ -886,6 +885,11 @@ class InstituteController extends Controller
             's226-zip.digits' => 'Pin code must be 6 digits long.',
             's226-state.required' => 'Please Enter Students State',
         ]);
+
+        // Class 10th mandatory + all-or-nothing 12th/professional sections (shared rule)
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 's226')) {
+            return response()->json($academicError, 422);
+        }
 
         // Minimum age validation: student must be at least 16 years old
         $dob = $request['s226-dob'];
@@ -2946,6 +2950,11 @@ class InstituteController extends Controller
             'old-zip.digits' => 'Pin code must be 6 digits long.',
             'old-state.required' => 'Please Enter Students State',
         ]);
+
+        // Class 10th mandatory + all-or-nothing 12th/professional sections (shared rule)
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 'old')) {
+            return response()->json($academicError, 422);
+        }
 
         // Minimum age validation: student must be at least 16 years old
         $dob = $request['old-dob'];

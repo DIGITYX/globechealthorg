@@ -6040,6 +6040,11 @@ class AdminController extends Controller
             ],
         );
 
+        // Class 10th mandatory + all-or-nothing 12th/professional sections (shared rule)
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, "old")) {
+            return response()->json($academicError, 422);
+        }
+
         // Minimum age validation: student must be at least 16 years old
         $dob = $request["old-dob"];
         if ($dob) {
@@ -14508,6 +14513,11 @@ class AdminController extends Controller
             's226-class-twmarksobtained' => 'nullable',
             's226-class-twsupporteddocument' => 'nullable|mimes:pdf',
         ]);
+
+        // Class 10th mandatory + all-or-nothing 12th/professional sections (shared rule)
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 's226')) {
+            return response()->json($academicError, 422);
+        }
 
         // Minimum age validation: student must be at least 16 years old
         $dob = $request['s226-dob'];

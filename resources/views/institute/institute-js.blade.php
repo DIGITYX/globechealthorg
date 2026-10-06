@@ -1906,7 +1906,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             const $tenthDoc     = $('#old-class-tensupporteddocument')[0].files[0];
             const $tenthFilled  = $tenthSchool || $tenthBoard || $tenthFull || $tenthMarks || $tenthDoc;
             if ($tenthFilled) {
-                if (!$tenthSchool || !$tenthBoard || !$tenthFull || !$tenthMarks) {
+                if (!$tenthSchool || !$tenthBoard || !$tenthFull || !$tenthMarks || !$tenthDoc) {
                     form.find('.result-old-student-admission').html(`
                         <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
                             <strong>Class 10th details are incomplete.</strong> If you start filling 10th details, all fields are required.
@@ -1919,7 +1919,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             } else {
                 form.find('.result-old-student-admission').html(`
                     <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
-                        <strong>Class 10th details are required.</strong> Please fill at least the school/institution name.
+                        <strong>Class 10th details are required.</strong> Please fill all Class 10th fields (school, board, full marks, marks obtained, document).
                         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 `);
@@ -4343,15 +4343,28 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             let form = $(this);
 
             // ── Academic details validation ───────────────────────────────
-            // Class 10th: always required
+            // Class 10th: mandatory — and if any field is filled, all are required
             const $tenthSchool  = $('#s226-class-tenschoolorinstitution').val().trim();
             const $tenthBoard   = $('#s226-class-tenboardorcouncil').val().trim();
             const $tenthFull    = $('#s226-class-tenfullmarks').val().trim();
             const $tenthMarks   = $('#s226-class-tenmarksobtained').val().trim();
-            if (!$tenthSchool && !$tenthBoard && !$tenthFull && !$tenthMarks) {
+            const $tenthDoc     = $('#s226-class-tensupporteddocument')[0].files[0];
+            const $tenthFilled  = $tenthSchool || $tenthBoard || $tenthFull || $tenthMarks || $tenthDoc;
+            if ($tenthFilled) {
+                if (!$tenthSchool || !$tenthBoard || !$tenthFull || !$tenthMarks || !$tenthDoc) {
+                    form.find('.result-student-226-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Class 10th details are incomplete.</strong> If you start filling 10th details, all fields are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Class 10th details are incomplete.');
+                    return;
+                }
+            } else {
                 form.find('.result-student-226-admission').html(`
                     <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
-                        <strong>Class 10th details are required.</strong> Please fill at least the school/institution name.
+                        <strong>Class 10th details are required.</strong> Please fill all Class 10th fields (school, board, full marks, marks obtained, document).
                         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 `);

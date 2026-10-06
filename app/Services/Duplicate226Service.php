@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\AttendanceRecord;
 use App\Models\ClgSubject;
 use App\Models\DocumentFee226;
 use App\Models\Duplicate226Application;
@@ -199,6 +200,30 @@ class Duplicate226Service
             $options[$certType] = $opt;
         }
 
+        // ── Attendance RECORD (subject-wise, hours only) ──
+        // Takes part in this flow exactly like the transcript: the original
+        // record must already have been issued and approved.
+        $recordFee = (float) $fees->attendance_record_duplicate_fee;
+        $recordOk = AttendanceRecord::where('enrollment_no', $enrollment)
+            ->where('section', '22_26')
+            ->where('status', AttendanceRecord::STATUS_APPROVED)
+            ->exists();
+        $attendanceRecord = [
+            'type' => 'attendance_record',
+            'enabled' => $recordOk && $recordFee > 0,
+            'fee' => $recordFee,
+            'fee_express' => (float) $fees->attendance_record_duplicate_fee_express,
+            'copies' => 1,
+            'label' => 'Attendance Record',
+            'reason' => '',
+            'generated' => Duplicate226Application::duplicateCount($enrollment, 'attendance_record'),
+        ];
+        if (!$recordOk) {
+            $attendanceRecord['reason'] = 'No attendance record has been generated for this student yet — apply under Attendance first.';
+        } elseif ($recordFee <= 0) {
+            $attendanceRecord['reason'] = 'Attendance Record duplicate fee is not configured in the 22-26 Document Fee screen.';
+        }
+
         return [
             'transcript' => $transcript,
             'marksheet' => $marksheet,
@@ -212,7 +237,10 @@ class Duplicate226Service
             'bonafide' => $options['bonafide'],
             'transfer' => $options['transfer'],
             'course_completion' => $options['course_completion'],
-            'attendance' => $options['attendance'],
+            // 'attendance' (Attendance Certificate) is intentionally excluded from the
+            // duplicate list — the duplicateable attendance document is the Attendance
+            // Record (subject-wise, hours + auto %), returned below as attendance_record.
+            'attendance_record' => $attendanceRecord,
         ];
     }
 

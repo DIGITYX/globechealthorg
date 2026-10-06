@@ -2250,6 +2250,525 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             if (typeof window.loadRenewalInfo === 'function') window.loadRenewalInfo();
         });
 
+        // ═══════════════════════════════════════════════════════════════════
+        // ATTENDANCE RECORD (22-26 + new) — transcript flow without marks.
+        // One generic module; `cfg` supplies the per-cohort routes/ids so the
+        // two cohorts can never drift apart.
+        // ═══════════════════════════════════════════════════════════════════
+        (function () {
+            var CSRF = '{{ csrf_token() }}';
+
+            var COHORTS = {
+                '22_26': {
+                    key: '226',
+                    section: '22_26',
+                    label: '22-26',
+                    listUrl: '{{ route("institute-226-attendance-records") }}',
+                    requestUrl: '{{ route("institute-226-attendance-record-request") }}',
+                    subjectsUrl: '{{ url("institute/226-attendance-record/subjects") }}',
+                    saveUrl: '{{ route("institute-226-attendance-record-hours") }}',
+                    submitUrl: '{{ route("institute-226-attendance-record-submit") }}',
+                    printUrl: '{{ url("institute/226-attendance-record/print") }}',
+                    enrollmentInput: '#inst-226-a-enrollment',
+                    modeRadio: 'mode-226-attendance-record-new',
+                    requestBtn: '#inst-226-a-request-btn',
+                    requestResult: '.result-inst-226-a-request',
+                    modeNote: '#inst-226-a-mode-note',
+                    hoursModal: 'inst226AHoursModal',
+                    hoursId: '#inst-226-a-hours-id',
+                    hoursInfo: '.inst-226-a-hours-info',
+                    hoursBody: '#inst-226-a-hours-body',
+                    hoursResult: '.result-inst-226-a-hours',
+                    saveBtn: '#inst-226-a-save-hours-btn',
+                    sendBtn: '#inst-226-a-send-btn',
+                    tabButton: '#v-pills-student-226-cert-attendance-tab'
+                },
+                new: {
+                    key: 'new',
+                    section: 'new',
+                    label: 'new student',
+                    listUrl: '{{ route("institute-new-attendance-records") }}',
+                    requestUrl: '{{ route("institute-new-attendance-record-request") }}',
+                    subjectsUrl: '{{ url("institute/new-attendance-record/subjects") }}',
+                    saveUrl: '{{ route("institute-new-attendance-record-hours") }}',
+                    submitUrl: '{{ route("institute-new-attendance-record-submit") }}',
+                    printUrl: '{{ url("institute/new-attendance-record/print") }}',
+                    enrollmentInput: '#inst-new-a-enrollment',
+                    modeRadio: 'mode-new-attendance-record-new',
+                    requestBtn: '#inst-new-a-request-btn',
+                    requestResult: '.result-inst-new-a-request',
+                    modeNote: '#inst-new-a-mode-note',
+                    hoursModal: 'instNewAHoursModal',
+                    hoursId: '#inst-new-a-hours-id',
+                    hoursInfo: '.inst-new-a-hours-info',
+                    hoursBody: '#inst-new-a-hours-body',
+                    hoursResult: '.result-inst-new-a-hours',
+                    saveBtn: '#inst-new-a-save-hours-btn',
+                    sendBtn: '#inst-new-a-send-btn',
+                    tabButton: '#v-pills-new-cert-attendance-tab'
+                }
+            };
+
+            function esc(v) {
+                if (v === null || v === undefined) { return '-'; }
+                return String(v);
+            }
+
+            function pct(v) {
+                return (v === null || v === undefined) ? '-' : Number(v).toFixed(2) + '%';
+            }
+
+            function hours(v) {
+                return (v === null || v === undefined || v === '') ? '-' : String(Number(v));
+            }
+
+            function statusBadge(status) {
+                var map = {
+                    request:   ['bg-warning text-dark', 'Awaiting Admin'],
+                    pending:   ['bg-info', 'Enter Hours'],
+                    submitted: ['bg-primary', 'With Admin'],
+                    approved:  ['bg-success', 'Approved'],
+                    rejected:  ['bg-danger', 'Rejected']
+                };
+                var m = map[status] || ['bg-secondary', status];
+                return '<span class="badge ' + m[0] + ' fze">' + m[1] + '</span>';
+            }
+
+            function flash(sel, ok, msg) {
+                $(sel).html('<div class="alert alert-' + (ok ? 'success' : 'danger') + ' fze py-2">' + msg + '</div>');
+            }
+
+            // ── Lists ────────────────────────────────────────────────
+            function loadAttendanceList(section, tab) {
+                var c = COHORTS[section];
+                var k = c.key;
+                var $body = $('#inst-' + k + '-a-' + tab + '-tbody');
+                if (!$body.length) { return; }
+
+                $.get(c.listUrl, { tab: tab, _t: Date.now() }, function (res) {
+                    var rows = res.data || [];
+                    $body.html('');
+                    $('#inst-' + k + '-a-' + tab + '-empty').toggle(rows.length === 0);
+                    if (!rows.length) { return; }
+
+                    rows.forEach(function (r, i) {
+                        var actions = '';
+                        var pctCell = (r.total_percentage !== null && r.total_percentage !== undefined)
+                            ? '<span class="badge bg-success fze">' + Number(r.total_percentage).toFixed(2) + '%</span>'
+                            : '<span class="text-muted">-</span>';
+
+                        if (tab === 'request') {
+                            actions = r.status === 'rejected'
+                                ? '<button class="btn btn-sm text-white fze inst-a-re-request" style="background-color:#7a0202;" data-id="' + r.id + '" data-enrollment="' + esc(r.enrollment_no) + '" data-mode="' + esc(r.mode || 'normal') + '" data-section="' + section + '" ' + (r.status === 'rejected' ? '' : 'disabled') + '>Re-request</button>'
+                                : '<span class="text-muted fze">Awaiting admin approval</span>';
+                            if (r.rejection_reason) {
+                                actions += '<div class="fze text-danger mt-1" style="font-size:11px;">' + r.rejection_reason + '</div>';
+                            }
+                            var cols = '<td class="fze text-center">' + (i + 1) + '</td>' +
+                                '<td class="fze">' + esc(r.enrollment_no) + '</td>' +
+                                '<td class="fze">' + esc(r.student_name) + '</td>' +
+                                '<td class="fze">' + esc(r.course) + '</td>' +
+                                '<td class="fze text-center">' + esc(r.requested_at) + '</td>' +
+                                '<td class="fze text-center">' + statusBadge(r.status) + '</td>' +
+                                '<td class="fze text-center">' + actions + '</td>';
+                            $body.append('<tr>' + cols + '</tr>');
+                            return;
+                        }
+
+                        if (tab === 'pending') {
+                            var canEnter = r.status === 'pending';
+                            actions = canEnter
+                                ? '<button class="btn btn-sm text-white fze inst-a-enter" style="background-color:#7a0202;" data-id="' + r.id + '" data-section="' + section + '"><i class="bi bi-pencil me-1"></i>Enter Hours</button>'
+                                : '<span class="text-muted fze">Awaiting admin approval</span>';
+                            var filled = r.subjects_count > 0 ? (r.subjects_count - r.hours_missing) + '/' + r.subjects_count : '0/0';
+                            var cols2 = '<td class="fze text-center">' + (i + 1) + '</td>' +
+                                '<td class="fze">' + esc(r.enrollment_no) + '</td>' +
+                                '<td class="fze">' + esc(r.student_name) + '</td>' +
+                                '<td class="fze">' + esc(r.course) + '</td>' +
+                                '<td class="fze text-center">' + statusBadge(r.status) + '</td>' +
+                                '<td class="fze text-center">' + (r.amount !== null ? Number(r.amount).toFixed(2) : '-') + '</td>' +
+                                '<td class="fze text-center">' + filled + '</td>' +
+                                '<td class="fze text-center">' + pctCell + '</td>' +
+                                '<td class="fze text-center">' + actions + '</td>';
+                            $body.append('<tr>' + cols2 + '</tr>');
+                            return;
+                        }
+
+                        // approved
+                        var cols3 = '<td class="fze text-center">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + esc(r.enrollment_no) + '</td>' +
+                            '<td class="fze">' + esc(r.student_name) + '</td>' +
+                            '<td class="fze">' + esc(r.course) + '</td>' +
+                            '<td class="fze">' + esc(r.attendance_no) + '</td>' +
+                            '<td class="fze text-center">' + pctCell + '</td>' +
+                            '<td class="fze text-center">' + esc(r.issue_date) + '</td>' +
+                            '<td class="fze text-center">' +
+                                '<button class="btn btn-sm btn-outline-primary fze inst-a-view" data-id="' + r.id + '" data-section="' + section + '"><i class="bi bi-eye me-1"></i>View</button> ' +
+                                '<a href="' + COHORTS[section].printUrl + '/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm text-white fze" style="background-color:#7a0202;"><i class="bi bi-printer me-1"></i>Print</a>' +
+                            '</td>';
+                        $body.append('<tr>' + cols3 + '</tr>');
+                    });
+                }).fail(function () {
+                    $body.html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load attendance records.</td></tr>');
+                });
+            }
+
+            // ── Request ───────────────────────────────────────────────
+            function submitAttendanceRequest(section) {
+                var c = COHORTS[section];
+                var enrollment = $(c.enrollmentInput).val().trim();
+                if (!enrollment) {
+                    flash(c.requestResult, false, 'Please enter an enrollment number.');
+                    return;
+                }
+                var btn = $(c.requestBtn).prop('disabled', true);
+                // Normal / Express picker lives just after the enrollment input;
+                // default to normal so the server always receives a valid mode.
+                var mode = $('input[name="' + c.modeRadio + '"]:checked').val() || 'normal';
+                $.post(c.requestUrl, { _token: CSRF, enrollment_no: enrollment, mode: mode }, function (res) {
+                    flash(c.requestResult, true, res.message || 'Request sent.');
+                    $(c.enrollmentInput).val('');
+                    loadAttendanceList(section, 'request');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                    flash(c.requestResult, false, msg);
+                }).always(function () { btn.prop('disabled', false); });
+            }
+
+            // ── Hours entry ──────────────────────────────────────────
+            function loadAttendanceHours(section, id) {
+                var c = COHORTS[section];
+                $(c.hoursId).val(id);
+                $(c.hoursResult).html('');
+                $(c.hoursBody).html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading subjects...</p>');
+                $(c.saveBtn, c.sendBtn).prop('disabled', true);
+                // Show this cohort's modal only (the instance is cached so repeated
+                // clicks reuse it instead of stacking a second backdrop).
+                var $m = $('#' + c.hoursModal);
+                var inst = bootstrap.Modal.getInstance($m[0]) || new bootstrap.Modal($m[0]);
+                inst.show();
+
+                $.get(c.subjectsUrl + '/' + id, { _t: Date.now() }, function (res) {
+                    var d = res.data;
+                    $(c.hoursInfo).html('<strong>' + esc(d.student_name) + '</strong> — ' + esc(d.enrollment_no)
+                        + ' &nbsp;|&nbsp; ' + esc(d.course)
+                        + (d.rejection_reason ? ' &nbsp;<span class="text-danger">Note: ' + d.rejection_reason + '</span>' : ''));
+
+                    var body = '';
+                    (d.years || []).forEach(function (yr) {
+                        body += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + esc(yr.year) + '</h6>';
+                        body += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                            '<thead><tr>' +
+                            '<th class="fze">Subject Code</th>' +
+                            '<th class="fze">Subject</th>' +
+                            '<th class="fze text-center">Total Subject Hours (TH/PR)</th>' +
+                            '<th class="fze text-center">Hours Conducted (TH/PR)</th>' +
+                            '<th class="fze text-center">Percentage (TH/PR)</th>' +
+                            '</tr></thead><tbody>';
+                        yr.rows.forEach(function (r) {
+                            var cth = r.course_theory_hours !== null && r.course_theory_hours !== undefined ? Number(r.course_theory_hours) : null;
+                            var cph = r.course_practical_hours !== null && r.course_practical_hours !== undefined ? Number(r.course_practical_hours) : null;
+                            var thAttrs = 'type="number" min="0" step="0.5" class="form-control form-control-sm fze text-center inst-a-th" data-sid="' + r.subject_id + '" data-max="' + (cth === null ? '' : cth) + '" value="' + hours(r.theory_hours) + '"';
+                            var phAttrs = 'type="number" min="0" step="0.5" class="form-control form-control-sm fze text-center inst-a-ph" data-sid="' + r.subject_id + '" data-max="' + (cph === null ? '' : cph) + '" value="' + hours(r.practical_hours) + '"';
+                            if (cth !== null) { thAttrs += ' max="' + cth + '"'; }
+                            if (cph !== null) { phAttrs += ' max="' + cph + '"'; }
+                            if (!d.editable) { thAttrs += ' disabled'; phAttrs += ' disabled'; }
+
+                            body += '<tr>' +
+                                '<td class="fze">' + esc(r.subject_code) + '</td>' +
+                                '<td class="fze">' + esc(r.subject_name) + '</td>' +
+                                '<td class="fze text-center fw-bold">' + (cth === null ? '-' : cth) + ' / ' + (cph === null ? '-' : cph) + '</td>' +
+                                '<td class="text-center" style="white-space:nowrap;">' +
+                                    '<input ' + thAttrs + ' style="width:80px;display:inline-block;"> / ' +
+                                    '<input ' + phAttrs + ' style="width:80px;display:inline-block;">' +
+                                '</td>' +
+                                '<td class="fze text-center inst-a-pct" data-sid="' + r.subject_id + '">' +
+                                    pct(r.theory_percentage) + ' / ' + pct(r.practical_percentage) +
+                                '</td>' +
+                                '</tr>';
+                        });
+                        body += '</tbody></table></div>';
+                    });
+
+                    if (!(d.years || []).length) {
+                        body = '<p class="text-muted fze">No approved-year subjects found for this student.</p>';
+                    }
+                    $(c.hoursBody).html(body);
+
+                    if (d.editable) {
+                        $(c.hoursInfo).append(' <span class="badge bg-secondary fze">Total subject hours come from the syllabus — conducted hours cannot exceed them. Percentages update as you type.</span>');
+                    } else {
+                        $(c.hoursInfo).append(' <span class="badge bg-primary fze">Sent to admin — read only.</span>');
+                    }
+                    refreshAttendancePercentages();
+                    refreshAttendanceHoursState();
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load subjects.';
+                    $(c.hoursBody).html('<div class="alert alert-danger fze">' + msg + '</div>');
+                });
+            }
+
+            // The attendance-hours modal that is currently open (per cohort).
+            function openHoursModal(section) {
+                return $('#' + COHORTS[section].hoursModal);
+            }
+
+            // Live per-subject percentages, using the same rule as the server.
+            function refreshAttendancePercentages() {
+                var $modal = $('.modal.show');
+                $modal.find('.inst-a-pct').each(function () {
+                    var $cell = $(this);
+                    var sid = $cell.data('sid');
+                    var $row = $cell.closest('tr');
+                    var $th = $row.find('.inst-a-th[data-sid="' + sid + '"]');
+                    var $ph = $row.find('.inst-a-ph[data-sid="' + sid + '"]');
+                    var thMax = $th.data('max'), phMax = $ph.data('max');
+                    var thVal = $th.val(), phVal = $ph.val();
+
+                    var calc = function (val, max) {
+                        if (val === '' || val === null || val === undefined) { return '-'; }
+                        if (max === '' || max === null || max === undefined) { return '-'; }
+                        var m = Number(max);
+                        if (!(m > 0)) { return '-'; }
+                        return (Number(val) / m * 100).toFixed(2) + '%';
+                    };
+                    $cell.text(calc(thVal, thMax) + ' / ' + calc(phVal, phMax));
+                });
+                refreshAttendanceHoursState();
+            }
+
+            // Frontend validation: first error message ('' when all filled & within course hours).
+            // Mirrors the transcript flow so the institute never submits over-ceiling hours.
+            function attendanceHoursError(section) {
+                var $body = openHoursModal(section).find('.modal-body');
+                var err = '';
+                var hasEmpty = false;
+                $body.find('.inst-a-th').each(function () {
+                    var $th = $(this);
+                    var sid = $th.data('sid');
+                    if ($th.prop('disabled')) return;
+                    var $row = $th.closest('tr');
+                    var $ph = $row.find('.inst-a-ph[data-sid="' + sid + '"]');
+                    if (!$ph.length) return;
+                    var name = $row.find('td').eq(1).text().trim();
+                    var thVal = $th.val(), phVal = $ph.val();
+                    if (thVal === '' || phVal === '') hasEmpty = true;
+                    var thMax = parseFloat($th.data('max'));
+                    var phMax = parseFloat($ph.data('max'));
+                    if (!err && thVal !== '' && !isNaN(thMax) && parseFloat(thVal) > thMax) {
+                        err = 'Theory hours for ' + name + ' cannot exceed the total subject hours (' + thMax + ').';
+                    }
+                    if (!err && phVal !== '' && !isNaN(phMax) && parseFloat(phVal) > phMax) {
+                        err = 'Practical hours for ' + name + ' cannot exceed the total subject hours (' + phMax + ').';
+                    }
+                });
+                if (!err && hasEmpty) err = 'Please fill theory and practical hours for every subject.';
+                return err;
+            }
+
+            function refreshAttendanceHoursState() {
+                // Scope to the currently-open attendance-hours modal so both cohorts
+                // work without a global 'c' reference.
+                var $modal = $('.modal.show').find('#inst226AHoursModal, #instNewAHoursModal');
+                if (!$modal.length) return;
+                var $body = $modal.find('.modal-body');
+                var $first = $body.find('.inst-a-th').first();
+                var editable = $first.length && !$first.prop('disabled');
+                $body.find('.inst-a-th, .inst-a-ph').each(function () {
+                    var $el = $(this);
+                    var max = parseFloat($el.data('max'));
+                    var over = !isNaN(max) && $el.val() !== '' && parseFloat($el.val()) > max;
+                    $el.toggleClass('is-invalid', over);
+                });
+                if (editable) {
+                    var section = $modal.attr('id') === 'inst226AHoursModal' ? '22_26' : 'new';
+                    $modal.find('.modal-footer .btn:not(.btn-secondary)').prop('disabled', attendanceHoursError(section) !== '');
+                }
+            }
+
+            $(document).on('input', '.inst-a-th, .inst-a-ph', function () {
+                refreshAttendancePercentages();
+                refreshAttendanceHoursState();
+            });
+
+            // (inst-a-enter is bound once with data-section after the wiring loop;
+            // re-validation after the modal body renders happens in loadAttendanceHours.)
+
+            // Collect entered hours for the save / save-and-send payload.
+            function collectAttendancePayload(section) {
+                var c = COHORTS[section];
+                var subjects = [];
+                $(c.hoursBody).find('.inst-a-th').each(function () {
+                    var $th = $(this);
+                    var sid = $th.data('sid');
+                    var $ph = $(c.hoursBody).find('.inst-a-ph[data-sid="' + sid + '"]');
+                    subjects.push({
+                        subject_id: sid,
+                        theory_hours: $th.val() === '' ? 0 : Number($th.val()),
+                        practical_hours: $ph.val() === '' ? 0 : Number($ph.val())
+                    });
+                });
+                return subjects;
+            }
+
+            function saveAttendanceHours(section, thenSend) {
+                var c = COHORTS[section];
+                var id = $(c.hoursId).val();
+                var subjects = collectAttendancePayload(section);
+                if (!subjects.length) {
+                    flash(c.hoursResult, false, 'There are no subjects to save.');
+                    return;
+                }
+
+                // Frontend validation (same as the transcript flow): block save /
+                // send while any hour is empty or exceeds the subject's total
+                // hours, and highlight the offending inputs.
+                var overMsg = attendanceHoursError(section);
+                if (overMsg) {
+                    flash(c.hoursResult, false, overMsg);
+                    refreshAttendanceHoursState();
+                    return;
+                }
+
+                var payload = { _token: CSRF, record_id: id, subjects: subjects };
+                if (thenSend) {
+                    payload.send = 1;
+                }
+
+                $(c.saveBtn, c.sendBtn).prop('disabled', true);
+                $.post(c.saveUrl, payload, function (res) {
+                    if (!thenSend) {
+                        flash(c.hoursResult, true, (res.message || 'Hours saved.')
+                            + (res.total_percentage !== null && res.total_percentage !== undefined
+                                ? ' Overall attendance: ' + Number(res.total_percentage).toFixed(2) + '%' : ''));
+                        loadAttendanceList(section, 'pending');
+                        $(c.saveBtn, c.sendBtn).prop('disabled', false);
+                        return;
+                    }
+                    // Save then hand off to the submit endpoint.
+                    $.post(c.submitUrl, { _token: CSRF, record_id: id }, function (sub) {
+                        flash(c.hoursResult, true, sub.message || 'Sent for approval.');
+                        bootstrap.Modal.getInstance(document.getElementById(c.hoursModal)).hide();
+                        loadAttendanceList(section, 'pending');
+                    }).fail(function (xhr) {
+                        var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Could not send for approval.';
+                        flash(c.hoursResult, false, msg);
+                        $(c.saveBtn, c.sendBtn).prop('disabled', false);
+                    });
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Could not save hours.';
+                    flash(c.hoursResult, false, msg);
+                    $(c.saveBtn, c.sendBtn).prop('disabled', false);
+                });
+            }
+
+            // ── View modal (shared by both cohorts) ───────────────────
+            function openAttendanceView(id, section) {
+                $('.result-inst-a-view').html('');
+                $('#inst-a-view-body').html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
+                var printUrl = COHORTS[section].printUrl + '/' + id;
+                $('.inst-a-print-btn').attr('href', printUrl);
+                new bootstrap.Modal(document.getElementById('instAttendanceViewModal')).show();
+
+                $.get('{{ route("institute-attendance-record-view-data") }}', { id: id, section: section, _t: Date.now() }, function (res) {
+                    var d = res.data;
+                    var head = '<div class="fze main-font mb-2"><strong>' + esc(d.student_name) + '</strong> — ' + esc(d.enrollment_no)
+                        + ' &nbsp;|&nbsp; ' + esc(d.course)
+                        + (d.attendance_no ? ' &nbsp;|&nbsp; <strong>' + d.attendance_no + '</strong>' : '')
+                        + (d.issue_date ? ' &nbsp;|&nbsp; Issue: ' + d.issue_date : '')
+                        + '</div>';
+                    var overall = (d.total_percentage !== null && d.total_percentage !== undefined)
+                        ? '<div class="alert alert-success fze py-2"><strong>Overall Attendance: ' + Number(d.total_percentage).toFixed(2) + '%</strong></div>'
+                        : '<div class="alert alert-secondary fze py-2">Overall attendance not calculated yet.</div>';
+
+                    var body = head + overall;
+                    (d.years || []).forEach(function (yr) {
+                        body += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + esc(yr.year) + '</h6>';
+                        body += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                            '<thead><tr><th class="fze">Subject Code</th><th class="fze">Subject</th>' +
+                            '<th class="fze text-center">Total Hours (TH/PR)</th>' +
+                            '<th class="fze text-center">Conducted (TH/PR)</th>' +
+                            '<th class="fze text-center">Percentage (TH/PR)</th></tr></thead><tbody>';
+                        yr.rows.forEach(function (r) {
+                            body += '<tr><td class="fze">' + esc(r.subject_code) + '</td><td class="fze">' + esc(r.subject_name) + '</td>' +
+                                '<td class="fze text-center">' + hours(r.course_theory_hours) + ' / ' + hours(r.course_practical_hours) + '</td>' +
+                                '<td class="fze text-center">' + hours(r.theory_hours) + ' / ' + hours(r.practical_hours) + '</td>' +
+                                '<td class="fze text-center">' + pct(r.theory_percentage) + ' / ' + pct(r.practical_percentage) + '</td></tr>';
+                        });
+                        body += '</tbody></table></div>';
+                    });
+                    if (!(d.years || []).length) { body += '<p class="text-muted fze">No subjects recorded.</p>'; }
+                    $('#inst-a-view-body').html(body);
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load record.';
+                    $('#inst-a-view-body').html('<div class="alert alert-danger fze">' + msg + '</div>');
+                });
+            }
+
+            // ── Wiring ────────────────────────────────────────────────
+            Object.keys(COHORTS).forEach(function (section) {
+                var c = COHORTS[section];
+
+                $(c.requestBtn).on('click', function () { submitAttendanceRequest(section); });
+                $(c.enrollmentInput).on('keyup', function (e) { if (e.key === 'Enter') { submitAttendanceRequest(section); } });
+
+                $(c.saveBtn).on('click', function () { saveAttendanceHours(section, false); });
+                $(c.sendBtn).on('click', function () { saveAttendanceHours(section, true); });
+
+                $(c.tabButton).on('shown.bs.tab', function () {
+                    loadAttendanceList(section, 'request');
+                    loadAttendanceList(section, 'pending');
+                    loadAttendanceList(section, 'approved');
+                });
+
+                // Row actions are delegated so re-rendered rows keep working.
+                // NOTE: inst-a-enter / inst-a-re-request carry data-section and are
+                // bound ONCE after this loop — binding them inside the cohort loop
+                // would fire the handler once per cohort (two modals / two posts).
+            });
+
+            // Row actions carry data-section and are bound ONCE (not per cohort),
+            // so a single click opens exactly one modal / posts exactly once.
+            $(document).on('click', '.inst-a-enter', function () {
+                loadAttendanceHours($(this).data('section'), $(this).data('id'));
+            });
+
+            $(document).on('click', '.inst-a-re-request', function () {
+                var $btn = $(this);
+                var section = $btn.data('section');
+                var c = COHORTS[section];
+                $btn.prop('disabled', true);
+                // Re-request always goes with the mode the original request was
+                // made in (normal stays normal, express stays express).
+                $.post(c.requestUrl, { _token: CSRF, enrollment_no: $btn.data('enrollment'), mode: $btn.data('mode') || 'normal' }, function (res) {
+                    flash(c.requestResult, true, res.message || 'Re-sent for approval.');
+                    loadAttendanceList(section, 'request');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Could not re-send.';
+                    flash(c.requestResult, false, msg);
+                }).always(function () { $btn.prop('disabled', false); });
+            });
+
+            // View is cohort-agnostic, so it is bound once.
+            $(document).on('click', '.inst-a-view', function () {
+                openAttendanceView($(this).data('id'), $(this).data('section'));
+            });
+
+            // Live percentage recalculation while typing hours.
+            $(document).on('input', '.inst-a-th, .inst-a-ph', refreshAttendancePercentages);
+
+            // Load lists when their inner tab is opened, without refetching on
+            // every switch if the tab was already populated.
+            ['request', 'pending', 'approved'].forEach(function (tab) {
+                $('#inst-226-a-' + tab + '-tab, #inst-new-a-' + tab + '-tab').on('shown.bs.tab', function () {
+                    var id = this.id;
+                    var section = id.indexOf('226') !== -1 ? '22_26' : 'new';
+                    var which = id.indexOf('-request-') !== -1 ? 'request' : (id.indexOf('-pending-') !== -1 ? 'pending' : 'approved');
+                    loadAttendanceList(section, which);
+                });
+            });
+        })();
+
         // ─── Wallet JS ──────────────────────────────────────────
         (function() {
             function loadWalletData() {
@@ -2285,27 +2804,25 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                             <th class="fze main-font text-capitalize text-center">reference</th>
                                             <th class="fze main-font text-capitalize text-center">balance after</th>
                                         </tr></thead><tbody>`;
-                                    var purposeLabels = {
-                                        'old_student_admission_institute': 'Old Student Admission',
-                                        'old_student_admission_admin': 'Old Student Admission',
-                                        'student_226_admission_institute': '22-26 Student Admission',
-                                        'student_226_admission_admin': '22-26 Student Admission',
-                                        'student_admission_institute': 'Student Admission',
-                                        'student_admission_admin': 'Student Admission',
-                                        'admin_topup': 'Admin Top-up',
-                                        'credit_request_approved': 'Credit Request Approved',
-                                        'online_admission_approved': 'Online Admission Approved',
-                                        'institute_renewal': 'Institute Renewal'
-                                    };
+                                    // Purpose labels come resolved from the server so every
+                                    // purpose reads correctly (e.g. "22-26 Student Transcript",
+                                    // never "student 226 transcript").
                                     slice.forEach(function(txn) {
                                         var typeLabel = txn.type.charAt(0).toUpperCase() + txn.type.slice(1);
-                                        var purposeLabel = purposeLabels[txn.purpose] || txn.purpose.replace(/_/g, ' ');
+                                        var purposeLabel = txn.purpose_label || txn.purpose.replace(/_/g, ' ');
+                                        // Normal / Express badge — only single-document debits have
+                                        // a mode. Duplicate applications never get one.
+                                        var modeBadge = '';
+                                        if (txn.shows_mode_badge && txn.document_mode) {
+                                            var isExpress = txn.document_mode === 'express';
+                                            modeBadge = ' <span class="badge ' + (isExpress ? 'bg-warning text-dark' : 'bg-secondary') + ' fze">' + (isExpress ? 'Express' : 'Normal') + '</span>';
+                                        }
                                         txnHtml += `<tr>
                                             <td class="fze main-font">${txn.created_at}</td>
                                             <td class="fze main-font text-center"><span class="badge ${txn.type === 'credit' ? 'bg-success' : 'bg-danger'}">${typeLabel}</span></td>
                                             <td class="fze main-font text-center fw-bold">${txn.amount}</td>
-                                            <td class="fze main-font text-center text-capitalize">${purposeLabel}</td>
-                                            <td class="fze main-font text-center">${txn.reference_id || 'N/A'}</td>
+                                            <td class="fze main-font text-center text-capitalize">${purposeLabel}${modeBadge}</td>
+                                            <td class="fze main-font text-center">${txn.reference_label || txn.reference_id || 'N/A'}</td>
                                             <td class="fze main-font text-center">${txn.balance_after}</td>
                                         </tr>`;
                                     });
@@ -2348,10 +2865,17 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                             <th class="fze main-font text-capitalize text-center">mode</th>
                                             <th class="fze main-font text-capitalize text-center">payment date</th>
                                             <th class="fze main-font text-capitalize text-center">status</th>
+                                            <th class="fze main-font text-capitalize text-center">note / rejection reason</th>
                                         </tr></thead><tbody>`;
                                     slice.forEach(function(req) {
                                         let statusBadge = req.status === 'approved' ? 'bg-success' : (req.status === 'rejected' ? 'bg-danger' : 'bg-warning');
                                         let statusLabel = req.status.charAt(0).toUpperCase() + req.status.slice(1);
+                                        // The admin writes a mandatory reason on every rejection and an
+                                        // optional note on approval — show whichever came back.
+                                        let noteText = req.admin_note || '-';
+                                        let noteClass = req.admin_note
+                                            ? (req.status === 'rejected' ? 'text-danger' : 'text-muted')
+                                            : 'text-muted';
                                         reqHtml += `<tr>
                                             <td class="fze main-font">${req.requested_at}</td>
                                             <td class="fze main-font text-center fw-bold">${req.requested_amount}</td>
@@ -2359,6 +2883,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                             <td class="fze main-font text-center">${req.payment_mode || 'N/A'}</td>
                                             <td class="fze main-font text-center">${req.payment_date || 'N/A'}</td>
                                             <td class="fze main-font text-center"><span class="badge ${statusBadge}">${statusLabel}</span></td>
+                                            <td class="fze main-font text-center ${noteClass}">${noteText}</td>
                                         </tr>`;
                                     });
                                     reqHtml += '</tbody></table></div>';
@@ -5037,7 +5562,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 ['#inst-226-cert-bonafide-enrollment',          '226', 'bonafide_new',         'mode-226-cert-bonafide-new'],
                 ['#inst-226-cert-transfer-enrollment',          '226', 'transfer_new',         'mode-226-cert-transfer-new'],
                 ['#inst-226-cert-course-completion-enrollment', '226', 'course_completion_new','mode-226-cert-course-completion-new'],
-                ['#inst-226-cert-attendance-enrollment',        '226', 'attendance_new',       'mode-226-cert-attendance-new'],
+                // Subject-wise attendance RECORD — same normal/express picker
+                // as every other document, reading its own fee columns.
+                ['#inst-226-a-enrollment',  '226', 'attendance_record_new_fee', 'mode-226-attendance-record-new'],
                 ['#inst-new-t-enrollment',  'new', 'transcript_new', 'mode-new-transcript-new'],
                 ['#inst-new-l-enrollment',  'new', 'lor_new',        'mode-new-lor-new'],
                 ['#inst-new-m-enrollment',  'new', 'moi_new',        'mode-new-moi-new'],
@@ -5048,7 +5575,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 ['#inst-new-cert-bonafide-enrollment',          'new', 'bonafide_new',         'mode-new-cert-bonafide-new'],
                 ['#inst-new-cert-transfer-enrollment',          'new', 'transfer_new',         'mode-new-cert-transfer-new'],
                 ['#inst-new-cert-course-completion-enrollment', 'new', 'course_completion_new','mode-new-cert-course-completion-new'],
-                ['#inst-new-cert-attendance-enrollment',        'new', 'attendance_new',       'mode-new-cert-attendance-new'],
+                // New-student twin of the attendance record picker.
+                ['#inst-new-a-enrollment',  'new', 'attendance_record_new_fee', 'mode-new-attendance-record-new'],
             ];
             function inject() {
                 if (!instModeFees) { setTimeout(inject, 400); return; }
@@ -6283,7 +6811,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             { key: 'bonafide',          pane: 'inst-226-cert-bonafide' },
             { key: 'transfer',          pane: 'inst-226-cert-transfer' },
             { key: 'course-completion', pane: 'inst-226-cert-course-completion' },
-            { key: 'attendance',        pane: 'inst-226-cert-attendance' }
         ];
 
         cert226Docs.forEach(function (cd) {
@@ -7435,7 +7962,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             { key: 'bonafide',          pane: 'inst-new-cert-bonafide' },
             { key: 'transfer',          pane: 'inst-new-cert-transfer' },
             { key: 'course-completion', pane: 'inst-new-cert-course-completion' },
-            { key: 'attendance',        pane: 'inst-new-cert-attendance' }
         ];
 
         certNewDocs.forEach(function (cd) {
@@ -7581,7 +8107,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 var d = res.data;
                 instNewDEnrollment = d.enrollment_no;
                 // Options arrive as a keyed object — keep the canonical order.
-                var optKeys = ['transcript', 'marksheet', 'certificate', 'lor', 'moi', 'migration', 'consolidated', 'provisional', 'character', 'bonafide', 'transfer', 'course_completion', 'attendance'];
+                var optKeys = ['transcript', 'marksheet', 'certificate', 'lor', 'moi', 'migration', 'consolidated', 'provisional', 'character', 'bonafide', 'transfer', 'course_completion', 'attendance', 'attendance_record'];
                 var list = '';
                 optKeys.forEach(function (k) {
                     var opt = (d.options || {})[k];
@@ -7635,7 +8161,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var helper = opt.enabled
                         ? 'Normal Rs ' + Number(opt.fee || 0).toFixed(2) + (feeExpress > 0 ? ' / Express Rs ' + feeExpress.toFixed(2) : '')
                         : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
-                    var labelMap = { transcript: 'Transcript', certificate: 'Certificate', lor: 'LOR', moi: 'MOI', migration: 'Migration Card', consolidated: 'Consolidated Marksheet', provisional: 'Provisional Certificate', character: 'Character Certificate', bonafide: 'Bonafide Certificate', transfer: 'Transfer Certificate', course_completion: 'Course Completion Certificate', attendance: 'Attendance Certificate' };
+                    var labelMap = { transcript: 'Transcript', certificate: 'Certificate', lor: 'LOR', moi: 'MOI', migration: 'Migration Card', consolidated: 'Consolidated Marksheet', provisional: 'Provisional Certificate', character: 'Character Certificate', bonafide: 'Bonafide Certificate', transfer: 'Transfer Certificate', course_completion: 'Course Completion Certificate', attendance: 'Attendance Certificate', attendance_record: 'Attendance Record' };
                     var optLabel = labelMap[opt.type] || opt.type;
                     list += '<div class="form-check border rounded p-2 mb-2 bg-light">' +
                         '<div class="d-flex align-items-start justify-content-between">' +

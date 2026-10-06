@@ -8733,7 +8733,11 @@ class AdminController extends Controller
                     'balance_before' => (float) $txn->balance_before,
                     'balance_after' => (float) $txn->balance_after,
                     'purpose' => $txn->purpose,
+                    'purpose_label' => \App\Support\WalletPurpose::label($txn->purpose),
+                    'shows_mode_badge' => \App\Support\WalletPurpose::showsModeBadge($txn->purpose),
+                    'document_mode' => $txn->document_mode,
                     'reference_id' => $txn->reference_id,
+                    'reference_label' => $txn->referenceLabel(),
                     'note' => $txn->note,
                     'performed_by_type' => $txn->performed_by_type,
                     'created_at' => $txn->created_at ? $txn->created_at->format('d-m-Y H:i') : '',
@@ -15332,8 +15336,6 @@ class AdminController extends Controller
             'transfer_duplicate_fee'             => 'required|numeric|min:0',
             'course_completion_new_fee'          => 'required|numeric|min:0',
             'course_completion_duplicate_fee'    => 'required|numeric|min:0',
-            'attendance_new_fee'                 => 'required|numeric|min:0',
-            'attendance_duplicate_fee'           => 'required|numeric|min:0',
             'provisional_new_fee_express'        => 'required|numeric|min:0',
             'provisional_duplicate_fee_express'  => 'required|numeric|min:0',
             'character_new_fee_express'          => 'required|numeric|min:0',
@@ -15344,8 +15346,14 @@ class AdminController extends Controller
             'transfer_duplicate_fee_express'     => 'required|numeric|min:0',
             'course_completion_new_fee_express'       => 'required|numeric|min:0',
             'course_completion_duplicate_fee_express' => 'required|numeric|min:0',
-            'attendance_new_fee_express'         => 'required|numeric|min:0',
-            'attendance_duplicate_fee_express'   => 'required|numeric|min:0',
+            // The attendance document is now the subject-wise Attendance Record
+            // (hours + auto %), priced under attendance_record_*. The old
+            // attendance-certificate fee fields (attendance_new_fee etc.) are not
+            // offered any more and are not required here.
+            'attendance_record_new_fee'         => 'required|numeric|min:0',
+            'attendance_record_new_fee_express' => 'required|numeric|min:0',
+            'attendance_record_duplicate_fee'         => 'required|numeric|min:0',
+            'attendance_record_duplicate_fee_express' => 'required|numeric|min:0',
             // Express mode fees (0 = express not offered for that document)
             'transcript_new_fee_express'         => 'required|numeric|min:0',
             'transcript_duplicate_fee_express'   => 'required|numeric|min:0',
@@ -15359,7 +15367,8 @@ class AdminController extends Controller
             'consolidated_duplicate_fee_express' => 'required|numeric|min:0',
             'migration_new_fee_express'          => 'required|numeric|min:0',
             'migration_duplicate_fee_express'    => 'required|numeric|min:0',
-        ], [
+        ],
+        [
             'transcript_new_fee.required' => 'Transcript new fee is required.',
             'lor_new_fee.required'        => 'LOR new fee is required.',
             'moi_new_fee.required'        => 'MOI new fee is required.',
@@ -15653,7 +15662,8 @@ class AdminController extends Controller
                     $transcript->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'Transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')'
+                    'Transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')',
+                    $transcript->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -15986,7 +15996,8 @@ class AdminController extends Controller
                     $transcript->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')'
+                    '22-26 transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')',
+                    $transcript->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -16363,7 +16374,8 @@ class AdminController extends Controller
                     $app->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'Duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')'
+                    'Duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')',
+                    $app->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $balance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -16606,7 +16618,8 @@ class AdminController extends Controller
                     $lor->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 LOR fee for ' . $lor->student_name . ' (' . $lor->enrollment_no . ')'
+                    '22-26 LOR fee for ' . $lor->student_name . ' (' . $lor->enrollment_no . ')',
+                    $lor->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -16835,7 +16848,8 @@ class AdminController extends Controller
                     $cert->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 ' . $cfg['label'] . ' fee for ' . $cert->student_name . ' (' . $cert->enrollment_no . ')'
+                    '22-26 ' . $cfg['label'] . ' fee for ' . $cert->student_name . ' (' . $cert->enrollment_no . ')',
+                    $cert->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -17065,7 +17079,8 @@ class AdminController extends Controller
                     $moi->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 MOI fee for ' . $moi->student_name . ' (' . $moi->enrollment_no . ')'
+                    '22-26 MOI fee for ' . $moi->student_name . ' (' . $moi->enrollment_no . ')',
+                    $moi->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -17288,7 +17303,8 @@ class AdminController extends Controller
                     $migration->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 Migration Card fee for ' . $migration->student_name . ' (' . $migration->enrollment_no . ')'
+                    '22-26 Migration Card fee for ' . $migration->student_name . ' (' . $migration->enrollment_no . ')',
+                    $migration->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -17514,7 +17530,8 @@ class AdminController extends Controller
                     $consolidated->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 Consolidated Marksheet fee for ' . $consolidated->student_name . ' (' . $consolidated->enrollment_no . ')'
+                    '22-26 Consolidated Marksheet fee for ' . $consolidated->student_name . ' (' . $consolidated->enrollment_no . ')',
+                    $consolidated->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -17727,7 +17744,8 @@ class AdminController extends Controller
                     $app->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')'
+                    '22-26 duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')',
+                    $app->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $balance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -17824,6 +17842,17 @@ class AdminController extends Controller
         if (($certKey = \App\Models\Duplicate226Document::certKeyFor($doc->doc_type)) !== null) {
             $data = $svc->certDuplicateViewData($doc);
             return view('institute.226-cert-view', $data);
+        }
+
+        // Subject-wise attendance record — same printable page as the original,
+        // stamped as a duplicate.
+        if ($doc->doc_type === 'attendance_record') {
+            $record = \App\Models\AttendanceRecord::with('subjects')
+                ->where('section', '22_26')
+                ->findOrFail($doc->source_id);
+            $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+            $data['duplicate'] = $doc;
+            return view('attendance.record-print', $data);
         }
 
         abort(404, 'Unknown duplicate document type.');
@@ -17980,7 +18009,8 @@ class AdminController extends Controller
                     $transcript->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'New student transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')'
+                    'New student transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')',
+                    $transcript->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -18365,7 +18395,8 @@ class AdminController extends Controller
                     $doc->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'New student ' . $label . ' fee for ' . $doc->student_name . ' (' . $doc->enrollment_no . ')'
+                    'New student ' . $label . ' fee for ' . $doc->student_name . ' (' . $doc->enrollment_no . ')',
+                    $doc->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -18637,7 +18668,8 @@ class AdminController extends Controller
                     $cert->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'New student ' . $cfg['label'] . ' fee for ' . $cert->student_name . ' (' . $cert->enrollment_no . ')'
+                    'New student ' . $cfg['label'] . ' fee for ' . $cert->student_name . ' (' . $cert->enrollment_no . ')',
+                    $cert->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -18867,7 +18899,8 @@ class AdminController extends Controller
                     $app->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'New student duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')'
+                    'New student duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')',
+                    $app->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -19015,8 +19048,6 @@ class AdminController extends Controller
             'transfer_duplicate_fee'             => 'required|numeric|min:0',
             'course_completion_new_fee'          => 'required|numeric|min:0',
             'course_completion_duplicate_fee'    => 'required|numeric|min:0',
-            'attendance_new_fee'                 => 'required|numeric|min:0',
-            'attendance_duplicate_fee'           => 'required|numeric|min:0',
             'provisional_new_fee_express'        => 'required|numeric|min:0',
             'provisional_duplicate_fee_express'  => 'required|numeric|min:0',
             'character_new_fee_express'          => 'required|numeric|min:0',
@@ -19027,8 +19058,14 @@ class AdminController extends Controller
             'transfer_duplicate_fee_express'     => 'required|numeric|min:0',
             'course_completion_new_fee_express'       => 'required|numeric|min:0',
             'course_completion_duplicate_fee_express' => 'required|numeric|min:0',
-            'attendance_new_fee_express'         => 'required|numeric|min:0',
-            'attendance_duplicate_fee_express'   => 'required|numeric|min:0',
+            // The attendance document is now the subject-wise Attendance Record
+            // (hours + auto %), priced under attendance_record_*. The old
+            // attendance-certificate fee fields (attendance_new_fee etc.) are not
+            // offered any more and are not required here.
+            'attendance_record_new_fee'         => 'required|numeric|min:0',
+            'attendance_record_new_fee_express' => 'required|numeric|min:0',
+            'attendance_record_duplicate_fee'         => 'required|numeric|min:0',
+            'attendance_record_duplicate_fee_express' => 'required|numeric|min:0',
             // Express mode fees (0 = express not offered for that document)
             'transcript_new_fee_express'         => 'required|numeric|min:0',
             'transcript_duplicate_fee_express'   => 'required|numeric|min:0',
@@ -19042,7 +19079,8 @@ class AdminController extends Controller
             'consolidated_duplicate_fee_express' => 'required|numeric|min:0',
             'migration_new_fee_express'          => 'required|numeric|min:0',
             'migration_duplicate_fee_express'    => 'required|numeric|min:0',
-        ], [
+        ],
+        [
             'transcript_new_fee.required' => 'Transcript new fee is required.',
             'lor_new_fee.required'        => 'LOR new fee is required.',
             'moi_new_fee.required'        => 'MOI new fee is required.',
@@ -19260,5 +19298,386 @@ class AdminController extends Controller
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'inline; filename="pledge-certificate-' . $pledge->pledge_no . '.pdf"',
         ]);
+    }
+    // ═══════════════════════════════════════════════════════════════════
+    // ATTENDANCE RECORDS (22-26 + new) — admin side of the transcript flow.
+    // ═══════════════════════════════════════════════════════════════════
+
+    /** Admin attendance lists per tab (both cohorts via ?section=). */
+    public function FetchAttendanceRecords(Request $request)
+    {
+        $request->validate(['section' => 'required|in:22_26,new']);
+        $section = $request->section;
+
+        try {
+            $tab = $request->get('tab', 'request');
+            $service = new \App\Services\AttendanceRecordService();
+
+            $query = \App\Models\AttendanceRecord::where('section', $section);
+            if ($tab === 'request') {
+                $query->where('status', \App\Models\AttendanceRecord::STATUS_REQUEST);
+            } elseif ($tab === 'pending') {
+                $query->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_PENDING,
+                    \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($r) use ($tab, $service) {
+                $row = [
+                    'id' => $r->id,
+                    'section' => $r->section,
+                    'section_label' => $r->sectionLabel(),
+                    'institute_id' => $r->institute_id,
+                    'institute_name' => $r->institute_name,
+                    'enrollment_no' => $r->enrollment_no,
+                    'student_name' => $r->student_name,
+                    'course' => $r->course,
+                    'status' => $r->status,
+                    'attendance_no' => $r->attendance_no,
+                    'issue_date' => $r->issue_date ? \Carbon\Carbon::parse($r->issue_date)->format('d-m-Y') : null,
+                    'amount' => $r->amount !== null ? (float) $r->amount : null,
+                    'total_percentage' => $r->total_percentage !== null ? (float) $r->total_percentage : null,
+                    'rejection_reason' => $r->rejection_reason,
+                    'requested_at' => $r->requested_at ? $r->requested_at->format('d-m-Y h:i A') : null,
+                    'request_approved_at' => $r->request_approved_at ? $r->request_approved_at->format('d-m-Y h:i A') : null,
+                    'attendance_submitted_at' => $r->attendance_submitted_at ? $r->attendance_submitted_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $r->approved_at ? $r->approved_at->format('d-m-Y h:i A') : null,
+                    'subjects_count' => $r->subjects()->count(),
+                    'hours_filled' => $r->subjects()
+                        ->whereNotNull('theory_hours')->whereNotNull('practical_hours')->count(),
+                ];
+
+                // Live eligibility + fee preview for the request / pending tabs,
+                // so admin sees the blockers before clicking approve.
+                if ($tab === 'request' || $tab === 'pending') {
+                    $student = $service->studentFor($r->enrollment_no, $r->section);
+                    $checks = $student ? $service->transcriptServiceFor($r->section)->eligibilityChecks($student) : null;
+                    $fee = $service->resolveFee($r->section, $r->mode ?? 'normal');
+                    $row['eligible'] = $checks ? collect($checks)->every(fn ($c) => $c['ok']) : false;
+                    $row['checks'] = $checks ? array_values($checks) : null;
+                    $row['fee'] = $fee;
+                    $row['fee_configured'] = $fee > 0;
+                    $row['has_approved_record'] = \App\Models\AttendanceRecord::hasApproved($r->enrollment_no, $r->section);
+                }
+
+                return $row;
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Approve an attendance REQUEST: eligibility, fee, wallet debit, then freeze
+     * the subject rows (with syllabus hour ceilings) for the institute's entry.
+     */
+    public function ApproveAttendanceRequest(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        try {
+            $record = \App\Models\AttendanceRecord::findOrFail($request->id);
+
+            if ($record->status !== \App\Models\AttendanceRecord::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record request is not awaiting approval.'], 422);
+            }
+
+            if (\App\Models\AttendanceRecord::hasApproved($record->enrollment_no, $record->section)) {
+                return response()->json(['status' => 422, 'message' => 'An attendance record is already approved for this student (duplicates are not allowed).'], 422);
+            }
+
+            if (\App\Models\AttendanceRecord::where('enrollment_no', $record->enrollment_no)
+                ->where('section', $record->section)
+                ->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_REQUEST,
+                    \App\Models\AttendanceRecord::STATUS_PENDING,
+                    \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+                ])
+                ->where('id', '!=', $record->id)
+                ->exists()) {
+                return response()->json(['status' => 422, 'message' => 'Another attendance record request for this student is already in progress.'], 422);
+            }
+
+            $service = new \App\Services\AttendanceRecordService();
+            $student = $service->studentFor($record->enrollment_no, $record->section);
+            if (!$student) {
+                return response()->json(['status' => 422, 'message' => 'Student not found for this enrollment.'], 422);
+            }
+
+            $checks = $service->transcriptServiceFor($record->section)->eligibilityChecks($student);
+            $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+            if (count($failing) > 0) {
+                $labels = array_map(fn ($c) => $c['label'] . ': ' . $c['message'], $failing);
+                return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
+            }
+
+            $fee = $service->resolveFee($record->section, $record->mode ?? 'normal');
+            if ($fee <= 0) {
+                return response()->json([
+                    'status' => 'fee_not_configured',
+                    'message' => 'Attendance record fee is not configured in the '
+                        . ($record->section === 'new' ? 'New Student' : '22-26')
+                        . ' Document Fee screen. Set it first.',
+                ], 422);
+            }
+
+            $institute = \App\Models\AddInstitute::find($record->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this request.'], 422);
+            }
+
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $fee)) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Please top-up first.",
+                ], 422);
+            }
+
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $fee,
+                    $service->purposeFor($record->section),
+                    $record->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    $service->documentLabel($record->section) . ' fee for '
+                        . $record->student_name . ' (' . $record->enrollment_no . ')',
+                    $record->mode ?? 'normal'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Approval was not saved.",
+                ], 422);
+            }
+
+            // Freeze the subjects + their syllabus hour ceilings. The institute
+            // can now enter hours against those ceilings.
+            $created = $service->snapshotSubjects($record, $record->enrollment_no, $record->section);
+            if ($created === 0) {
+                // No approved-year subjects means there is nothing to record;
+                // roll the debit back rather than approve an empty document.
+                $walletService->credit(
+                    $institute->id,
+                    $fee,
+                    $service->purposeFor($record->section),
+                    'Refund: attendance record had no subjects to record',
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    (string) $record->id
+                );
+                \App\Models\WalletTransaction::where('id', $txn->id)->delete();
+
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'This student has no approved-year subjects yet, so there is nothing to record attendance against. Approval was not saved and the fee was refunded.',
+                ], 422);
+            }
+
+            $record->status = \App\Models\AttendanceRecord::STATUS_PENDING;
+            $record->amount = $fee;
+            $record->wallet_txn_id = $txn->id;
+            $record->request_approved_at = now();
+            $record->rejection_reason = null;
+            $record->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Attendance record request approved. Fee Rs ' . number_format($fee, 2)
+                    . ' debited from the institute wallet. The institute can now enter subject hours.',
+                'subjects' => $created,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject an attendance request outright, or send a submitted record back to
+     * the institute with a reason — same two-way semantics as the transcript.
+     */
+    public function RejectAttendanceRecord(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $record = \App\Models\AttendanceRecord::findOrFail($request->id);
+
+            if (!in_array($record->status, [
+                \App\Models\AttendanceRecord::STATUS_REQUEST,
+                \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+            ], true)) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record cannot be rejected.'], 422);
+            }
+
+            if ($record->status === \App\Models\AttendanceRecord::STATUS_SUBMITTED) {
+                $record->status = \App\Models\AttendanceRecord::STATUS_PENDING;
+                $record->rejection_reason = $request->reason;
+                $record->save();
+                $message = 'Attendance record sent back to the institute with the rejection reason.';
+            } else {
+                $record->status = \App\Models\AttendanceRecord::STATUS_REJECTED;
+                $record->rejection_reason = $request->reason;
+                $record->save();
+                $message = 'Attendance record request rejected.';
+            }
+
+            return response()->json(['status' => 200, 'message' => $message]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Final approval: mints the unique attendance number
+     * (RAHSC/ATT/{year}/{5 digits}) and the date of issue.
+     */
+    public function ApproveAttendanceFinal(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'required|string',
+        ]);
+
+        try {
+            $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $request->issue_date);
+        } catch (\Throwable $e) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
+
+        try {
+            $record = \App\Models\AttendanceRecord::with('subjects')->findOrFail($request->id);
+
+            if ($record->status !== \App\Models\AttendanceRecord::STATUS_SUBMITTED) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record is not waiting for final approval (the institute must fill the hours and send it first).'], 422);
+            }
+
+            // Re-run eligibility defensively before final approval.
+            $service = new \App\Services\AttendanceRecordService();
+            $student = $service->studentFor($record->enrollment_no, $record->section);
+            if ($student) {
+                $checks = $service->transcriptServiceFor($record->section)->eligibilityChecks($student);
+                $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+                if (count($failing) > 0) {
+                    $labels = array_map(fn ($c) => $c['message'], $failing);
+                    return response()->json(['status' => 422, 'message' => 'Eligibility no longer holds: ' . implode(' ', $labels)], 422);
+                }
+            }
+
+            if ($record->subjects->isEmpty()) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record has no subjects.'], 422);
+            }
+
+            if ($service->hasMissingHours($record)) {
+                return response()->json(['status' => 422, 'message' => 'Some subjects are missing theory/practical hours. Ask the institute to fill them.'], 422);
+            }
+
+            do {
+                $attendanceNo = 'RAHSC/ATT/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            } while (\App\Models\AttendanceRecord::where('attendance_no', $attendanceNo)->exists());
+
+            // Recalculate so the approved percentages always match the approved hours.
+            $service->recalculate($record);
+
+            $record->attendance_no = $attendanceNo;
+            $record->issue_date = $issueDate->format('Y-m-d');
+            $record->status = \App\Models\AttendanceRecord::STATUS_APPROVED;
+            $record->approved_at = now();
+            $record->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Attendance record approved successfully. Attendance No: ' . $attendanceNo,
+                'attendance_no' => $attendanceNo,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Admin read-only view of the hours the institute entered. */
+    public function FetchAttendanceHours($id)
+    {
+        try {
+            $record = \App\Models\AttendanceRecord::with('subjects')
+                ->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_PENDING,
+                    \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+                    \App\Models\AttendanceRecord::STATUS_APPROVED,
+                ])
+                ->findOrFail($id);
+
+            $service = new \App\Services\AttendanceRecordService();
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'enrollment_no' => $record->enrollment_no,
+                    'student_name' => $record->student_name,
+                    'course' => $record->course,
+                    'institute_name' => $record->institute_name,
+                    'section_label' => $record->sectionLabel(),
+                    'status' => $record->status,
+                    'total_percentage' => $record->total_percentage !== null ? (float) $record->total_percentage : null,
+                    'attendance_submitted_at' => $record->attendance_submitted_at
+                        ? $record->attendance_submitted_at->format('d-m-Y h:i A')
+                        : null,
+                    'years' => $service->subjectsByYear($record),
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Admin printable attendance record page (approved records only). */
+    public function AdminAttendancePrint($id)
+    {
+        $record = \App\Models\AttendanceRecord::with('subjects')
+            ->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED)
+            ->findOrFail($id);
+
+        $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+
+        return view('attendance.record-print', $data);
     }
 }

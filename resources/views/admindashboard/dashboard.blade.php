@@ -3752,8 +3752,10 @@
                                         </div>
                                     </div>
 
-                                    {{-- 22-26 certificate documents (provisional/character/bonafide/transfer/course-completion/attendance) --}}
-                                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+                                    {{-- 22-26 certificate documents (provisional/character/bonafide/transfer/course-completion).
+                                         NOTE: 'attendance' is deliberately excluded — that submenu entry now hosts the
+                                         subject-wise Attendance Record rendered further down as .nav-attendance-record-view. --}}
+                                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate'] as $certKey => $certLabel)
                                     @php $certPane = 't226-cert-' . $certKey; @endphp
                                     <div class="nav-student-226-cert-{{ $certKey }}-view" style="display:none;">
                                         <div class="container-fluid">
@@ -4329,8 +4331,8 @@
                                     </div>
 
                                     {{-- New Student Duplicate Documents (pending / approved) --}}
-                                    {{-- New-student certificate documents (provisional/character/bonafide/transfer/course-completion/attendance) --}}
-                                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+                                    {{-- New-student certificate documents. Same exclusion as 22-26: the attendance entry is the record. --}}
+                                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate'] as $certKey => $certLabel)
                                     @php $certPane = 'tnew-cert-' . $certKey; @endphp
                                     <div class="nav-student-new-cert-{{ $certKey }}-view" style="display:none;">
                                         <div class="container-fluid">
@@ -4761,6 +4763,164 @@
                                                 </div>
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- ═══ ATTENDANCE RECORD (22-26 + new) — one view, reached from the existing
+                                         "attendance" submenu entry in each cohort. Hours only, no marks. ═══ --}}
+                                    <div class="nav-attendance-record-view" data-att-section="22_26" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-calendar-check me-2"></i>Attendance Record</h5>
+                                                </div>
+                                                <div class="card-body fze text-muted">
+                                                    Approve the institute's attendance record request (eligibility and the institute wallet are checked), then review the subject hours and overall percentage they entered and give final approval.
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">student group</label>
+                                                    <select class="form-select shadow-none fze main-font" id="att-rec-section">
+                                                        <option value="22_26">Student 22-26</option>
+                                                        <option value="new">New Student</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="att-rec-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="attRecTabs" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="att-rec-request-tab" data-bs-toggle="tab" data-bs-target="#att-rec-request-pane" type="button" role="tab">request</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="att-rec-pending-tab" data-bs-toggle="tab" data-bs-target="#att-rec-pending-pane" type="button" role="tab">pending</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="att-rec-approved-tab" data-bs-toggle="tab" data-bs-target="#att-rec-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content">
+                                                <div class="tab-pane fade show active" id="att-rec-request-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Eligibility</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="att-rec-request-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="att-rec-request-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No attendance record requests.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="att-rec-pending-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Hours Filled</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Overall %</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sent On</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="att-rec-pending-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="att-rec-pending-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No attendance records awaiting review.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="att-rec-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Attendance No</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Overall %</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Issue Date</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="att-rec-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="att-rec-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved attendance records.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Attendance Record Hours View Modal (admin, read-only) --}}
+                                    <div class="modal fade" id="attRecHoursViewModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-clock-history me-2"></i>Subject Hours Entered by Institute</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="att-rec-hours-info fze main-font mb-2"></div>
+                                                    <div id="att-rec-hours-body"></div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Attendance Record Final Approve Modal (date of issue) --}}
+                                    <div class="modal fade" id="attRecApproveModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-check-circle me-2"></i>Approve Attendance Record</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="result-att-rec-approve mb-2"></div>
+                                                    <p class="fze text-muted mb-2">An attendance number will be generated on approval. Enter the <b>date of issue</b> (dd/mm/yyyy).</p>
+                                                    <label class="form-label fze main-font text-capitalize">date of issue</label>
+                                                    <input type="text" class="form-control fze main-font" id="att-rec-approve-date" placeholder="dd/mm/yyyy">
+                                                    <input type="hidden" id="att-rec-approve-id">
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="button" class="btn fze text-white px-4" id="att-rec-approve-confirm-btn" style="background-color:#7a0202;"><i class="bi bi-check-lg me-1"></i>Approve &amp; Issue</button>
                                                 </div>
                                             </div>
                                         </div>

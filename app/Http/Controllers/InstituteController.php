@@ -4021,7 +4021,11 @@ class InstituteController extends Controller
                     'balance_before' => (float) $txn->balance_before,
                     'balance_after' => (float) $txn->balance_after,
                     'purpose' => $txn->purpose,
+                    'purpose_label' => \App\Support\WalletPurpose::label($txn->purpose),
+                    'shows_mode_badge' => \App\Support\WalletPurpose::showsModeBadge($txn->purpose),
+                    'document_mode' => $txn->document_mode,
                     'reference_id' => $txn->reference_id,
+                    'reference_label' => $txn->referenceLabel(),
                     'note' => $txn->note,
                     'created_at' => $txn->created_at ? $txn->created_at->format('d-m-Y H:i') : '',
                 ];
@@ -5704,6 +5708,10 @@ class InstituteController extends Controller
                     'course_completion_new_express'=> (float) $s226->course_completion_new_fee_express,
                     'attendance_new'           => (float) $s226->attendance_new_fee,
                     'attendance_new_express'   => (float) $s226->attendance_new_fee_express,
+                    // Subject-wise attendance RECORD — its own fee pair, so the
+                    // Normal/Express picker can show the real amount.
+                    'attendance_record_new_fee'         => (float) $s226->attendance_record_new_fee,
+                    'attendance_record_new_fee_express' => (float) $s226->attendance_record_new_fee_express,
                 ],
                 'new' => [
                     'transcript_new'         => (float) $new->transcript_new_fee,
@@ -5731,6 +5739,9 @@ class InstituteController extends Controller
                     'course_completion_new_express'=> (float) $new->course_completion_new_fee_express,
                     'attendance_new'           => (float) $new->attendance_new_fee,
                     'attendance_new_express'   => (float) $new->attendance_new_fee_express,
+                    // Subject-wise attendance RECORD — new-student fee pair.
+                    'attendance_record_new_fee'         => (float) $new->attendance_record_new_fee,
+                    'attendance_record_new_fee_express' => (float) $new->attendance_record_new_fee_express,
                 ],
             ],
         ]);
@@ -6910,7 +6921,7 @@ class InstituteController extends Controller
         $request->validate([
             'enrollment_no' => 'required|string',
             'doc_types' => 'required|array|min:1',
-            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance',
+            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance_record',
             // Mode per document type: 'normal' (default) or 'express'
             'modes' => 'nullable|array',
             'modes.*' => 'nullable|in:normal,express',
@@ -7082,6 +7093,12 @@ class InstituteController extends Controller
                             ->where('enrollment_no', $enrollmentNo)
                             ->where('status', 'approved')
                             ->orderByDesc('id')->value('id');
+                    } elseif ($type === 'attendance_record') {
+                        // Source = the approved subject-wise attendance record.
+                        $sourceId = \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+                            ->where('section', '22_26')
+                            ->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED)
+                            ->orderByDesc('id')->value('id');
                     }
                     $app->documents()->create([
                         'doc_type' => $type,
@@ -7222,6 +7239,16 @@ class InstituteController extends Controller
         if (($certKey = \App\Models\Duplicate226Document::certKeyFor($doc->doc_type)) !== null) {
             $data = $svc->certDuplicateViewData($doc);
             return view('institute.226-cert-view', $data);
+        }
+
+        // Subject-wise attendance record — same printable page, duplicate-stamped.
+        if ($doc->doc_type === 'attendance_record') {
+            $record = \App\Models\AttendanceRecord::with('subjects')
+                ->where('section', '22_26')
+                ->findOrFail($doc->source_id);
+            $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+            $data['duplicate'] = $doc;
+            return view('attendance.record-print', $data);
         }
 
         abort(404, 'Unknown duplicate document type.');
@@ -7888,6 +7915,23 @@ class InstituteController extends Controller
             ];
         }
 
+        // Attendance RECORD: an approved record must already have been issued.
+        $approvedRecord = \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+            ->where('section', 'new')
+            ->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED)
+            ->orderByDesc('id')
+            ->first();
+        $attendanceRecord = [
+            'type' => 'attendance_record',
+            'enabled' => (bool) $approvedRecord,
+            'reason' => $approvedRecord
+                ? null
+                : 'No attendance record has been generated for this student yet — apply under Attendance first.',
+            'fee' => \App\Models\DocumentFeeNew::resolveAttendanceRecordFee(true),
+            'fee_express' => \App\Models\DocumentFeeNew::resolveAttendanceRecordFee(true, 'express'),
+            'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, 'attendance_record'),
+        ];
+
         return [
             'transcript' => $transcript,
             'marksheet' => $marksheet,
@@ -7901,7 +7945,10 @@ class InstituteController extends Controller
             'bonafide' => $simple['bonafide'],
             'transfer' => $simple['transfer'],
             'course_completion' => $simple['course_completion'],
-            'attendance' => $simple['attendance'],
+            // 'attendance' (Attendance Certificate) is intentionally excluded from the
+            // duplicate list — the duplicateable attendance document is the Attendance
+            // Record (subject-wise, hours + auto %), returned below as attendance_record.
+            'attendance_record' => $attendanceRecord,
         ];
     }
 
@@ -7938,7 +7985,7 @@ class InstituteController extends Controller
         $request->validate([
             'enrollment_no' => 'required|string',
             'doc_types' => 'required|array|min:1',
-            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance',
+            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance_record',
             // Mode per document type: 'normal' (default) or 'express'
             'modes' => 'nullable|array',
             'modes.*' => 'nullable|in:normal,express',
@@ -8108,6 +8155,12 @@ class InstituteController extends Controller
                             ->where('enrollment_no', $enrollmentNo)
                             ->where('status', 'approved')
                             ->orderByDesc('id')->value('id');
+                    } elseif ($type === 'attendance_record') {
+                        // Source = the approved subject-wise attendance record.
+                        $sourceId = \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+                            ->where('section', 'new')
+                            ->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED)
+                            ->orderByDesc('id')->value('id');
                     }
                     $app->documents()->create([
                         'doc_type' => $type,
@@ -8232,6 +8285,17 @@ class InstituteController extends Controller
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_LOR) {
             $lor = \App\Models\LorNew::findOrFail($doc->source_id);
             return view('institute.new-lor-view', ['lor' => $lor, 'dupDoc' => $doc]);
+        }
+
+        // Subject-wise attendance record — same printable page as the original,
+        // stamped as a duplicate.
+        if ($doc->doc_type === 'attendance_record') {
+            $record = \App\Models\AttendanceRecord::with('subjects')
+                ->where('section', 'new')
+                ->findOrFail($doc->source_id);
+            $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+            $data['duplicate'] = $doc;
+            return view('attendance.record-print', $data);
         }
 
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_MOI) {
@@ -8576,5 +8640,467 @@ class InstituteController extends Controller
             'batchText' => 'New Student',
             'sectionText' => 'NEW STUDENT',
         ];
+    }
+    // ═══════════════════════════════════════════════════════════════════
+    // ATTENDANCE RECORDS (22-26 + new) — the transcript flow without marks.
+    // Both cohorts share one implementation; only the section differs.
+    // ═══════════════════════════════════════════════════════════════════
+
+    /** Locate an attendance record this institute owns in the given section. */
+    protected function findOwnAttendanceRecord($institute, string $section, $id, array $statuses = null)
+    {
+        $query = \App\Models\AttendanceRecord::where('id', $id)
+            ->where('institute_id', $institute->id)
+            ->where('section', $section);
+
+        if ($statuses !== null) {
+            $query->whereIn('status', $statuses);
+        }
+
+        return $query->firstOrFail();
+    }
+
+    /** Institute raises an attendance record request (22-26). */
+    public function Institute226RequestAttendance(Request $request)
+    {
+        return $this->storeAttendanceRequest($request, '22_26');
+    }
+
+    /** Institute raises an attendance record request (new student). */
+    public function InstituteNewRequestAttendance(Request $request)
+    {
+        return $this->storeAttendanceRequest($request, 'new');
+    }
+
+    /**
+     * Shared "raise an attendance record request" handler. Mirrors the
+     * transcript request: block if one is already approved or in flight, and
+     * revive a previously rejected row rather than stacking duplicates.
+     */
+    protected function storeAttendanceRequest(Request $request, string $section)
+    {
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode' => 'nullable|in:normal,express',
+        ]);
+
+        $service = new \App\Services\AttendanceRecordService();
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+            $mode = $service->sanitizeMode($request->mode ?? 'normal');
+
+            $student = $service->studentFor($enrollmentNo, $section);
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No ' . ($section === 'new' ? 'new' : '22-26')
+                        . ' student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\AttendanceRecord::hasApproved($enrollmentNo, $section)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'An attendance record is already approved for this student. Duplicate records are not allowed.',
+                ], 422);
+            }
+
+            if (\App\Models\AttendanceRecord::hasActiveRequest($enrollmentNo, $section)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'An attendance record request for this student is already in progress.',
+                ], 422);
+            }
+
+            // Re-request after rejection: revive the same row so the rejected
+            // badge does not linger in the institute's request tab.
+            $rejected = \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('section', $section)
+                ->where('status', \App\Models\AttendanceRecord::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+
+            if ($rejected) {
+                \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('section', $section)
+                    ->where('status', \App\Models\AttendanceRecord::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                // Re-request keeps the mode the original request was made with
+                // (express stays express, normal stays normal).
+                $rejected->status = \App\Models\AttendanceRecord::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Attendance record request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
+            $record = \App\Models\AttendanceRecord::create([
+                'section' => $section,
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? ($student->applicant_first_name ?? ''),
+                'course' => $student->old_course ?? ($student->applicant_course ?? ''),
+                'department' => $student->old_course_department ?? ($student->applicant_course_department ?? null),
+                'status' => \App\Models\AttendanceRecord::STATUS_REQUEST,
+                'mode' => $mode,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Attendance record request sent to admin for approval.',
+                'id' => $record->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Institute attendance lists per tab — 22-26. */
+    public function Institute226AttendanceLists(Request $request)
+    {
+        return $this->attendanceLists($request, '22_26');
+    }
+
+    /** Institute attendance lists per tab — new student. */
+    public function InstituteNewAttendanceLists(Request $request)
+    {
+        return $this->attendanceLists($request, 'new');
+    }
+
+    /** Shared list endpoint for the institute attendance tabs. */
+    protected function attendanceLists(Request $request, string $section)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\AttendanceRecord::where('institute_id', $institute->id)
+                ->where('section', $section);
+
+            if ($tab === 'request') {
+                $query->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_REQUEST,
+                    \App\Models\AttendanceRecord::STATUS_REJECTED,
+                ]);
+            } elseif ($tab === 'pending') {
+                $query->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_PENDING,
+                    \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($r) {
+                return [
+                    'id' => $r->id,
+                    'enrollment_no' => $r->enrollment_no,
+                    'student_name' => $r->student_name,
+                    'course' => $r->course,
+                    'status' => $r->status,
+                    'mode' => $r->mode ?? 'normal',
+                    'attendance_no' => $r->attendance_no,
+                    'issue_date' => $r->issue_date ? \Carbon\Carbon::parse($r->issue_date)->format('d-m-Y') : null,
+                    'amount' => $r->amount !== null ? (float) $r->amount : null,
+                    'total_percentage' => $r->total_percentage !== null ? (float) $r->total_percentage : null,
+                    'rejection_reason' => $r->rejection_reason,
+                    'requested_at' => $r->requested_at ? $r->requested_at->format('d-m-Y h:i A') : null,
+                    'request_approved_at' => $r->request_approved_at ? $r->request_approved_at->format('d-m-Y h:i A') : null,
+                    'attendance_submitted_at' => $r->attendance_submitted_at ? $r->attendance_submitted_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $r->approved_at ? $r->approved_at->format('d-m-Y h:i A') : null,
+                    'subjects_count' => $r->subjects()->count(),
+                    'hours_missing' => $r->subjects()
+                        ->where(fn ($q) => $q->whereNull('theory_hours')->orWhereNull('practical_hours'))
+                        ->count(),
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Subjects + syllabus hour ceilings for a pending record — 22-26. */
+    public function FetchInstitute226AttendanceSubjects($id)
+    {
+        return $this->attendanceSubjects($id, '22_26');
+    }
+
+    /** Subjects + syllabus hour ceilings for a pending record — new student. */
+    public function FetchInstituteNewAttendanceSubjects($id)
+    {
+        return $this->attendanceSubjects($id, 'new');
+    }
+
+    /**
+     * Subjects of a pending/submitted record, grouped by year, each carrying
+     * the frozen syllabus hours that cap what the institute may enter.
+     */
+    protected function attendanceSubjects($id, string $section)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $record = $this->findOwnAttendanceRecord($institute, $section, $id, [
+                \App\Models\AttendanceRecord::STATUS_PENDING,
+                \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+            ])->load('subjects');
+
+            $service = new \App\Services\AttendanceRecordService();
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'record_id' => $record->id,
+                    'enrollment_no' => $record->enrollment_no,
+                    'student_name' => $record->student_name,
+                    'course' => $record->course,
+                    'status' => $record->status,
+                    'editable' => $record->status === \App\Models\AttendanceRecord::STATUS_PENDING,
+                    'rejection_reason' => $record->rejection_reason,
+                    'total_percentage' => $record->total_percentage !== null ? (float) $record->total_percentage : null,
+                    'years' => $service->subjectsByYear($record),
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Save entered hours — 22-26. */
+    public function SaveInstitute226AttendanceHours(Request $request)
+    {
+        return $this->saveAttendanceHours($request, '22_26');
+    }
+
+    /** Save entered hours — new student. */
+    public function SaveInstituteNewAttendanceHours(Request $request)
+    {
+        return $this->saveAttendanceHours($request, 'new');
+    }
+
+    /**
+     * Save the hours the institute conducted per subject and recalculate the
+     * percentages.
+     *
+     * Hours may not exceed the frozen syllabus totals — the server enforces
+     * this even though the entry form also caps the inputs, so a crafted
+     * request cannot over-report attendance.
+     */
+    protected function saveAttendanceHours(Request $request, string $section)
+    {
+        $request->validate([
+            'record_id' => 'required|integer',
+            'subjects' => 'required|array|min:1',
+            'subjects.*.subject_id' => 'required|integer',
+            'subjects.*.theory_hours' => 'required|numeric|min:0',
+            'subjects.*.practical_hours' => 'required|numeric|min:0',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $record = $this->findOwnAttendanceRecord($institute, $section, $request->record_id);
+
+            if ($record->status !== \App\Models\AttendanceRecord::STATUS_PENDING) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Hours can only be edited while the attendance record is pending with the institute.',
+                ], 422);
+            }
+
+            foreach ($request->subjects as $entry) {
+                $subject = $record->subjects()->where('id', $entry['subject_id'])->first();
+                if (!$subject) {
+                    continue;
+                }
+
+                $theory = (float) $entry['theory_hours'];
+                $practical = (float) $entry['practical_hours'];
+
+                $checks = [
+                    [$theory, $subject->course_theory_hours, 'theory'],
+                    [$practical, $subject->course_practical_hours, 'practical'],
+                ];
+                foreach ($checks as [$entered, $ceiling, $part]) {
+                    // A null ceiling means the syllabus carries no figure for
+                    // that part, so there is nothing to exceed.
+                    if ($ceiling !== null && $entered > (float) $ceiling) {
+                        return response()->json([
+                            'status' => 422,
+                            'message' => 'Subject "' . $subject->subject_name . '": ' . $part
+                                . ' hours entered (' . $entered . ') exceed the total subject hours (' . $ceiling . ').',
+                        ], 422);
+                    }
+                }
+
+                $subject->theory_hours = $theory;
+                $subject->practical_hours = $practical;
+                $subject->recalculatePercentages();
+                $subject->save();
+            }
+
+            $overall = (new \App\Services\AttendanceRecordService())->recalculate($record);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Subject hours saved. Click "Send for Approval" when you are done.',
+                'total_percentage' => $overall,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Send the record for final approval — 22-26. */
+    public function Submit226AttendanceForApproval(Request $request)
+    {
+        return $this->submitAttendanceForApproval($request, '22_26');
+    }
+
+    /** Send the record for final approval — new student. */
+    public function SubmitNewAttendanceForApproval(Request $request)
+    {
+        return $this->submitAttendanceForApproval($request, 'new');
+    }
+
+    /** pending → submitted, once every subject has hours filled in. */
+    protected function submitAttendanceForApproval(Request $request, string $section)
+    {
+        $request->validate(['record_id' => 'required|integer']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $record = $this->findOwnAttendanceRecord($institute, $section, $request->record_id)->load('subjects');
+
+            if ($record->status !== \App\Models\AttendanceRecord::STATUS_PENDING) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record is not pending with the institute.'], 422);
+            }
+
+            $service = new \App\Services\AttendanceRecordService();
+            if ($record->subjects->isEmpty()) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record has no subjects to submit.'], 422);
+            }
+
+            if ($service->hasMissingHours($record)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Please fill theory and practical hours for every subject before sending for approval.',
+                ], 422);
+            }
+
+            // Freeze the percentages as submitted so the admin sees exactly what
+            // the institute sent.
+            $service->recalculate($record);
+
+            $record->status = \App\Models\AttendanceRecord::STATUS_SUBMITTED;
+            $record->rejection_reason = null;
+            $record->attendance_submitted_at = now();
+            $record->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Attendance record sent to admin for final approval.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Read-only record data for the institute view modal. */
+    public function InstituteAttendanceViewData(Request $request)
+    {
+        $request->validate(['id' => 'required|integer', 'section' => 'required|in:22_26,new']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $record = $this->findOwnAttendanceRecord($institute, $request->section, $request->id)
+                ->load('subjects');
+
+            $service = new \App\Services\AttendanceRecordService();
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'id' => $record->id,
+                    'attendance_no' => $record->attendance_no,
+                    'enrollment_no' => $record->enrollment_no,
+                    'student_name' => $record->student_name,
+                    'course' => $record->course,
+                    'institute_name' => $record->institute_name,
+                    'section_label' => $record->sectionLabel(),
+                    'status' => $record->status,
+                    'issue_date' => $record->issue_date ? \Carbon\Carbon::parse($record->issue_date)->format('d-m-Y') : null,
+                    'amount' => $record->amount !== null ? (float) $record->amount : null,
+                    'total_percentage' => $record->total_percentage !== null ? (float) $record->total_percentage : null,
+                    'years' => $service->subjectsByYear($record),
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Printable attendance record page (22-26). */
+    public function Institute226AttendancePrint($id)
+    {
+        return $this->attendancePrint($id, '22_26');
+    }
+
+    /** Printable attendance record page (new student). */
+    public function InstituteNewAttendancePrint($id)
+    {
+        return $this->attendancePrint($id, 'new');
+    }
+
+    /** Renders the printable page; only approved records are printable. */
+    protected function attendancePrint($id, string $section)
+    {
+        $institute = Auth::guard('center')->user();
+        $record = $this->findOwnAttendanceRecord(
+            $institute,
+            $section,
+            $id,
+            [\App\Models\AttendanceRecord::STATUS_APPROVED]
+        )->load('subjects');
+
+        $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+
+        return view('attendance.record-print', $data);
     }
 }

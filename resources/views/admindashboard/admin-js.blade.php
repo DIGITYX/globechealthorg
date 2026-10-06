@@ -1129,8 +1129,10 @@
                 view: '.nav-student-226-cert-course-completion-view'
             },
             {
+                // The existing 22-26 "attendance" submenu entry now opens the
+                // subject-wise Attendance Record (hours only, no marks).
                 nav: '.nav-student-226-cert-attendance',
-                view: '.nav-student-226-cert-attendance-view'
+                view: '.nav-attendance-record-view'
             },
             {
                 nav: '.nav-student-226-duplicate',
@@ -1181,8 +1183,9 @@
                 view: '.nav-student-new-cert-course-completion-view'
             },
             {
+                // New-student twin of the entry above — same shared view.
                 nav: '.nav-student-new-cert-attendance',
-                view: '.nav-student-new-cert-attendance-view'
+                view: '.nav-attendance-record-view'
             },
             {
                 nav: '.nav-student-new-document-fee',
@@ -1198,6 +1201,29 @@
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
+        });
+
+        // The subject-wise Attendance Record is a single shared view reached
+        // from both the 22-26 and new-student "attendance" submenu entries.
+        // Whichever cohort was clicked decides which section the view loads.
+        // loadAdminAttendanceRecords() takes a TAB (request / pending /
+        // approved), NOT a section, so reload the tab that is currently open
+        // rather than passing the cohort through as a tab.
+        function setAttendanceRecordSection(section) {
+            $('.nav-attendance-record-view').attr('data-att-section', section);
+            $('#att-rec-section').val(section);
+
+            var target = $('#attRecTabs .nav-link.active').attr('data-bs-target') || '';
+            var tab = target.replace('#att-rec-', '').replace('-pane', '');
+            if (!tab || !$('#att-rec-' + tab + '-tbody').length) { tab = 'request'; }
+
+            loadAdminAttendanceRecords(tab);
+        }
+        $('.nav-student-226-cert-attendance').on('click', function () {
+            setAttendanceRecordSection('22_26');
+        });
+        $('.nav-student-new-cert-attendance').on('click', function () {
+            setAttendanceRecordSection('new');
         });
 
         // ── About Us content management ──
@@ -10542,7 +10568,16 @@ function dsFormatDisplay(dateStr) {
                         }
                         var html = '<table class="table table-bordered table-hover table-striped"><thead><tr><th class="fze main-font text-capitalize">#</th><th class="fze main-font text-capitalize text-center">date</th><th class="fze main-font text-capitalize text-center">type</th><th class="fze main-font text-capitalize text-center">amount</th><th class="fze main-font text-capitalize text-center">purpose</th><th class="fze main-font text-capitalize text-center">reference</th><th class="fze main-font text-capitalize text-center">balance after</th></tr></thead><tbody>';
                         data.transactions.forEach(function(txn, i) {
-                            html += '<tr><th class="fze main-font">' + (i + 1) + '</th><td class="fze main-font text-center">' + txn.created_at + '</td><td class="fze main-font text-center"><span class="badge ' + (txn.type === 'credit' ? 'bg-success' : 'bg-danger') + '">' + txn.type + '</span></td><td class="fze main-font text-center fw-bold">' + txn.amount + '</td><td class="fze main-font text-center text-capitalize">' + txn.purpose.replace(/_/g, ' ') + '</td><td class="fze main-font text-center">' + (txn.reference_id || 'N/A') + '</td><td class="fze main-font text-center">' + txn.balance_after + '</td></tr>';
+                            // Purpose label comes resolved from the server (e.g. "22-26 Student
+                            // Transcript"). Single-document rows also carry a Normal/Express badge;
+                            // duplicate applications never get one.
+                            var purposeLabel = txn.purpose_label || txn.purpose.replace(/_/g, ' ');
+                            var modeBadge = '';
+                            if (txn.shows_mode_badge && txn.document_mode) {
+                                var isExpress = txn.document_mode === 'express';
+                                modeBadge = ' <span class="badge ' + (isExpress ? 'bg-warning text-dark' : 'bg-secondary') + ' fze">' + (isExpress ? 'Express' : 'Normal') + '</span>';
+                            }
+                            html += '<tr><th class="fze main-font">' + (i + 1) + '</th><td class="fze main-font text-center">' + txn.created_at + '</td><td class="fze main-font text-center"><span class="badge ' + (txn.type === 'credit' ? 'bg-success' : 'bg-danger') + '">' + txn.type + '</span></td><td class="fze main-font text-center fw-bold">' + txn.amount + '</td><td class="fze main-font text-center text-capitalize">' + purposeLabel + modeBadge + '</td><td class="fze main-font text-center">' + (txn.reference_label || txn.reference_id || 'N/A') + '</td><td class="fze main-font text-center">' + txn.balance_after + '</td></tr>';
                         });
                         html += '</tbody></table>';
                         $('.wallet-transactions-table').html(html);
@@ -18162,7 +18197,10 @@ function dsFormatDisplay(dateStr) {
             { key: 'bonafide',        label: 'Bonafide Certificate' },
             { key: 'transfer',        label: 'Transfer Certificate' },
             { key: 'course_completion', label: 'Course Completion Certificate' },
-            { key: 'attendance',      label: 'Attendance Certificate' }
+            // The 'attendance' submenu entry now issues the subject-wise
+            // Attendance Record (hours only, no marks), replacing the old simple
+            // Attendance Certificate fee row.
+            { key: 'attendance_record', label: 'Attendance Record (subject-wise)' }
         ];
 
         function load226DocumentFees() {
@@ -18186,8 +18224,10 @@ function dsFormatDisplay(dateStr) {
                     rows += '<tr>' +
                         '<td class="fze main-font">' + d.label + '</td>' +
                         newCell +
-                        '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee226-' + d.key + '-dup" min="0" step="0.01" value="' + dv + '"></td>' +
-                        '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee226-' + d.key + '-dup-express" min="0" step="0.01" value="' + dve + '"></td>' +
+                        (d.noDup
+                            ? '<td colspan="2" class="text-center fze text-muted">— <small class="d-block text-muted" style="font-size:11px;">' + (d.dupNote || 'n/a') + '</small></td>'
+                            : '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee226-' + d.key + '-dup" min="0" step="0.01" value="' + dv + '"></td>' +
+                              '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee226-' + d.key + '-dup-express" min="0" step="0.01" value="' + dve + '"></td>') +
                         '</tr>';
                 });
                 $('#docfee226-tbody').html(rows);
@@ -18211,6 +18251,7 @@ function dsFormatDisplay(dateStr) {
                 }
                 payload[d.key + '_new_fee'] = $('.docfee226-' + d.key + '-new').val() || 0;
                 payload[d.key + '_new_fee_express'] = $('.docfee226-' + d.key + '-new-express').val() || 0;
+                if (d.noDup) { return; } // first-issue only — no duplicate fee inputs
                 payload[d.key + '_duplicate_fee'] = $('.docfee226-' + d.key + '-dup').val() || 0;
                 payload[d.key + '_duplicate_fee_express'] = $('.docfee226-' + d.key + '-dup-express').val() || 0;
             });
@@ -19382,7 +19423,6 @@ function dsFormatDisplay(dateStr) {
             { key: 'bonafide',          pane: 't226-cert-bonafide' },
             { key: 'transfer',          pane: 't226-cert-transfer' },
             { key: 'course-completion', pane: 't226-cert-course-completion' },
-            { key: 'attendance',        pane: 't226-cert-attendance' }
         ];
 
         cert226AdminDocs.forEach(function (cd) {
@@ -20034,7 +20074,6 @@ function dsFormatDisplay(dateStr) {
             { key: 'bonafide',          pane: 'tnew-cert-bonafide' },
             { key: 'transfer',          pane: 'tnew-cert-transfer' },
             { key: 'course-completion', pane: 'tnew-cert-course-completion' },
-            { key: 'attendance',        pane: 'tnew-cert-attendance' }
         ];
 
         certNewAdminDocs.forEach(function (cd) {
@@ -20309,7 +20348,10 @@ function dsFormatDisplay(dateStr) {
             { key: 'bonafide',        label: 'Bonafide Certificate' },
             { key: 'transfer',        label: 'Transfer Certificate' },
             { key: 'course_completion', label: 'Course Completion Certificate' },
-            { key: 'attendance',      label: 'Attendance Certificate' }
+            // The 'attendance' submenu entry now issues the subject-wise
+            // Attendance Record (hours only, no marks), replacing the old simple
+            // Attendance Certificate fee row.
+            { key: 'attendance_record', label: 'Attendance Record (subject-wise)' }
         ];
 
         function loadNewDocumentFees() {
@@ -20333,8 +20375,10 @@ function dsFormatDisplay(dateStr) {
                     rows += '<tr>' +
                         '<td class="fze main-font">' + d.label + '</td>' +
                         newCell +
-                        '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-dup" min="0" step="0.01" value="' + dv + '"></td>' +
-                        '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-dup-express" min="0" step="0.01" value="' + dve + '"></td>' +
+                        (d.noDup
+                            ? '<td colspan="2" class="text-center fze text-muted">— <small class="d-block text-muted" style="font-size:11px;">' + (d.dupNote || 'n/a') + '</small></td>'
+                            : '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-dup" min="0" step="0.01" value="' + dv + '"></td>' +
+                              '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-dup-express" min="0" step="0.01" value="' + dve + '"></td>') +
                         '</tr>';
                 });
                 $('#docfeenew-tbody').html(rows);
@@ -20358,6 +20402,7 @@ function dsFormatDisplay(dateStr) {
                 }
                 payload[d.key + '_new_fee'] = $('.docfeenew-' + d.key + '-new').val() || 0;
                 payload[d.key + '_new_fee_express'] = $('.docfeenew-' + d.key + '-new-express').val() || 0;
+                if (d.noDup) { return; } // first-issue only — no duplicate fee inputs
                 payload[d.key + '_duplicate_fee'] = $('.docfeenew-' + d.key + '-dup').val() || 0;
                 payload[d.key + '_duplicate_fee_express'] = $('.docfeenew-' + d.key + '-dup-express').val() || 0;
             });
@@ -20624,5 +20669,231 @@ function dsFormatDisplay(dateStr) {
             }
         });
     });
+
+        // ═══════════════════════════════════════════════════════════════════
+        // ATTENDANCE RECORD (22-26 + new) — admin side, transcript flow.
+        // ═══════════════════════════════════════════════════════════════════
+        window.loadAdminAttendanceRecords = function (tab) {
+            var section = $('#att-rec-section').val() || '22_26';
+            var institute = $('#att-rec-institute-filter').val() || '';
+            var $body = $('#att-rec-' + tab + '-tbody');
+            if (!$body.length) { return; }
+
+            $body.html('<tr><td colspan="10" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+
+            $.get('{{ route("admin-attendance-records") }}', {
+                section: section, tab: tab, institute: institute, _t: Date.now()
+            }, function (res) {
+                var rows = res.data || [];
+                $body.html('');
+                $('#att-rec-' + tab + '-empty').toggle(rows.length === 0);
+                if (!rows.length) { return; }
+
+                var esc = function (v) { return (v === null || v === undefined) ? '-' : String(v); };
+                var badge = function (status) {
+                    var m = {
+                        request:   ['bg-warning text-dark', 'Awaiting Approval'],
+                        pending:   ['bg-info', 'Institute Entering'],
+                        submitted: ['bg-primary', 'With Admin'],
+                        approved:  ['bg-success', 'Approved'],
+                        rejected:  ['bg-danger', 'Rejected']
+                    }[status] || ['bg-secondary', status];
+                    return '<span class="badge ' + m[0] + ' fze">' + m[1] + '</span>';
+                };
+                var pctCell = function (v) {
+                    return (v === null || v === undefined)
+                        ? '<span class="text-muted">-</span>'
+                        : '<span class="badge bg-success fze">' + Number(v).toFixed(2) + '%</span>';
+                };
+
+                rows.forEach(function (r, i) {
+                    var html = '<tr>';
+                    html += '<td class="fze text-center">' + (i + 1) + '</td>';
+                    html += '<td class="fze">' + esc(r.enrollment_no) + '</td>';
+                    html += '<td class="fze">' + esc(r.student_name) + '</td>';
+                    html += '<td class="fze">' + esc(r.institute_name) + '</td>';
+
+                    if (tab === 'request') {
+                        html += '<td class="fze">' + esc(r.course) + '</td>';
+                        html += '<td class="fze text-center">' + esc(r.requested_at) + '</td>';
+                        html += '<td class="fze">'
+                            + (r.eligible
+                                ? '<span class="badge bg-success fze">Eligible</span>'
+                                : '<span class="badge bg-danger fze">Not Eligible</span>')
+                            + (r.has_approved_record ? ' <span class="badge bg-warning text-dark fze">Already approved</span>' : '')
+                            + '</td>';
+                        html += '<td class="fze text-center">' + (r.fee !== undefined ? Number(r.fee).toFixed(2) : '-')
+                            + (r.fee_configured ? '' : ' <small class="text-danger">(not configured)</small>') + '</td>';
+
+                        var blocked = !r.eligible || r.has_approved_record || !r.fee_configured;
+                        html += '<td class="fze text-center">'
+                            + '<button class="btn btn-sm btn-success fze att-rec-approve-req" data-id="' + r.id + '"' + (blocked ? ' disabled' : '') + '><i class="bi bi-check-circle me-1"></i>Approve</button> '
+                            + '<button class="btn btn-sm btn-danger fze att-rec-reject" data-id="' + r.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>'
+                            + '</td>';
+                        html += '</tr>';
+                        $body.append(html);
+                        return;
+                    }
+
+                    if (tab === 'pending') {
+                        var filled = (r.subjects_count > 0)
+                            ? (r.subjects_count - (r.subjects_count - r.hours_filled)) + '/' + r.subjects_count
+                            : '0/0';
+                        filled = r.hours_filled + '/' + r.subjects_count;
+                        html += '<td class="fze text-center">' + badge(r.status) + '</td>';
+                        html += '<td class="fze text-center">' + filled + '</td>';
+                        html += '<td class="fze text-center">' + pctCell(r.total_percentage) + '</td>';
+                        html += '<td class="fze text-center">' + esc(r.attendance_submitted_at) + '</td>';
+                        html += '<td class="fze text-center">' + (r.amount !== null ? Number(r.amount).toFixed(2) : '-') + '</td>';
+                        html += '<td class="fze text-center">'
+                            + '<button class="btn btn-sm btn-outline-primary fze att-rec-hours" data-id="' + r.id + '"><i class="bi bi-eye me-1"></i>Hours</button> ';
+                        if (r.status === 'submitted') {
+                            html += '<button class="btn btn-sm btn-success fze att-rec-final" data-id="' + r.id + '"><i class="bi bi-check-lg me-1"></i>Approve</button> '
+                                  + '<button class="btn btn-sm btn-danger fze att-rec-reject" data-id="' + r.id + '"><i class="bi bi-arrow-return-left me-1"></i>Send Back</button>';
+                        }
+                        html += '</td></tr>';
+                        $body.append(html);
+                        return;
+                    }
+
+                    html += '<td class="fze">' + esc(r.course) + '</td>';
+                    html += '<td class="fze">' + esc(r.attendance_no) + '</td>';
+                    html += '<td class="fze text-center">' + pctCell(r.total_percentage) + '</td>';
+                    html += '<td class="fze text-center">' + esc(r.issue_date) + '</td>';
+                    html += '<td class="fze text-center">'
+                        + '<button class="btn btn-sm btn-outline-primary fze att-rec-hours" data-id="' + r.id + '"><i class="bi bi-eye me-1"></i>View</button> '
+                        + '<a href="{{ url("admin/attendance-record/print") }}/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm text-white fze" style="background-color:#7a0202;"><i class="bi bi-printer me-1"></i>Print</a>'
+                        + '</td></tr>';
+                    $body.append(html);
+                });
+            }).fail(function () {
+                $body.html('<tr><td colspan="10" class="text-center text-danger fze">Failed to load attendance records.</td></tr>');
+            });
+        };
+
+        // Approve the request: eligibility + wallet + subject snapshot.
+        $(document).on('click', '.att-rec-approve-req', function () {
+            var id = $(this).data('id');
+            var btn = $(this);
+            if (!confirm('Approve this attendance record request?\n\nEligibility and the institute wallet will be checked. The document fee will be debited from the institute wallet, and the institute can then enter the subject hours.')) { return; }
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.post('{{ route("admin-attendance-record-approve-request") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+                showLiveToast('success', 'Attendance Record', res.message || 'Request approved.');
+                window.loadAdminAttendanceRecords('request');
+                window.loadAdminAttendanceRecords('pending');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                showLiveToast('danger', 'Attendance Record', msg);
+                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            });
+        });
+
+        // Reject the request outright, or send a submitted record back.
+        $(document).on('click', '.att-rec-reject', function () {
+            var id = $(this).data('id');
+            var reason = prompt('Reason for rejection / send-back:');
+            if (!reason || !reason.trim()) { return; }
+            $.post('{{ route("admin-attendance-record-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                showLiveToast('success', 'Attendance Record', res.message || 'Done.');
+                window.loadAdminAttendanceRecords('request');
+                window.loadAdminAttendanceRecords('pending');
+            }).fail(function (xhr) {
+                showLiveToast('danger', 'Attendance Record', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+            });
+        });
+
+        // Read-only hours + percentages the institute entered.
+        $(document).on('click', '.att-rec-hours', function () {
+            var id = $(this).data('id');
+            $('.att-rec-hours-info').html('');
+            $('#att-rec-hours-body').html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
+            new bootstrap.Modal(document.getElementById('attRecHoursViewModal')).show();
+
+            $.get('{{ url("admin/attendance-record/hours") }}/' + id, { _t: Date.now() }, function (res) {
+                var d = res.data;
+                var esc = function (v) { return (v === null || v === undefined) ? '-' : String(v); };
+                var pct = function (v) { return (v === null || v === undefined) ? '-' : Number(v).toFixed(2) + '%'; };
+                var hrs = function (v) { return (v === null || v === undefined || v === '') ? '-' : String(Number(v)); };
+
+                var infoHtml = '<strong>' + esc(d.student_name) + '</strong> — ' + esc(d.enrollment_no)
+                    + ' &nbsp;|&nbsp; ' + esc(d.course)
+                    + ' &nbsp;|&nbsp; ' + esc(d.institute_name)
+                    + ' &nbsp;|&nbsp; ' + esc(d.section_label)
+                    + (d.attendance_submitted_at ? ' &nbsp;|&nbsp; Sent: ' + d.attendance_submitted_at : '')
+                    + '<br><span class="badge bg-success fze mt-1">Overall: '
+                    + (d.total_percentage !== null && d.total_percentage !== undefined ? Number(d.total_percentage).toFixed(2) + '%' : '-')
+                    + '</span>';
+                $('.att-rec-hours-info').html(infoHtml);
+
+                // Body starts fresh — reusing the header string here would render
+                // the student info + overall badge a second time.
+                var html = '';
+
+                (d.years || []).forEach(function (yr) {
+                    html += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + esc(yr.year) + '</h6>';
+                    html += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                        '<thead><tr><th class="fze">Subject Code</th><th class="fze">Subject</th>' +
+                        '<th class="fze text-center">Total Subject Hours (TH/PR)</th>' +
+                        '<th class="fze text-center">Hours Conducted (TH/PR)</th>' +
+                        '<th class="fze text-center">Percentage (TH/PR)</th></tr></thead><tbody>';
+                    yr.rows.forEach(function (r) {
+                        html += '<tr><td class="fze">' + esc(r.subject_code) + '</td><td class="fze">' + esc(r.subject_name) + '</td>' +
+                            '<td class="fze text-center fw-bold">' + hrs(r.course_theory_hours) + ' / ' + hrs(r.course_practical_hours) + '</td>' +
+                            '<td class="fze text-center">' + hrs(r.theory_hours) + ' / ' + hrs(r.practical_hours) + '</td>' +
+                            '<td class="fze text-center">' + pct(r.theory_percentage) + ' / ' + pct(r.practical_percentage) + '</td></tr>';
+                    });
+                    html += '</tbody></table></div>';
+                });
+                if (!(d.years || []).length) { html += '<p class="text-muted fze">No subjects recorded.</p>'; }
+                $('#att-rec-hours-body').html(html);
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load.';
+                $('#att-rec-hours-body').html('<div class="alert alert-danger fze">' + msg + '</div>');
+            });
+        });
+
+        // Final approval — ask for the date of issue, then mint the number.
+        $(document).on('click', '.att-rec-final', function () {
+            $('#att-rec-approve-id').val($(this).data('id'));
+            $('.result-att-rec-approve').html('');
+            var today = new Date();
+            var d = String(today.getDate()).padStart(2, '0') + '/' + String(today.getMonth() + 1).padStart(2, '0') + '/' + today.getFullYear();
+            $('#att-rec-approve-date').val(d);
+            new bootstrap.Modal(document.getElementById('attRecApproveModal')).show();
+        });
+
+        $(document).on('click', '#att-rec-approve-confirm-btn', function () {
+            var id = $('#att-rec-approve-id').val();
+            var dateStr = $('#att-rec-approve-date').val().trim();
+            if (!dateStr) {
+                $('.result-att-rec-approve').html('<div class="alert alert-danger fze py-2">Please enter the date of issue.</div>');
+                return;
+            }
+            var btn = $(this).prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
+            $.post('{{ route("admin-attendance-record-final-approve") }}', { _token: '{{ csrf_token() }}', id: id, issue_date: dateStr }, function (res) {
+                showLiveToast('success', 'Attendance Record', res.message || 'Approved.');
+                bootstrap.Modal.getInstance(document.getElementById('attRecApproveModal')).hide();
+                window.loadAdminAttendanceRecords('pending');
+                window.loadAdminAttendanceRecords('approved');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                $('.result-att-rec-approve').html('<div class="alert alert-danger fze py-2">' + msg + '</div>');
+            }).always(function () { btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve &amp; Issue'); });
+        });
+
+        // Refetch when the cohort / institute filter or the inner tab changes.
+        $('#att-rec-section, #att-rec-institute-filter').on('change', function () {
+            window.loadAdminAttendanceRecords('request');
+            window.loadAdminAttendanceRecords('pending');
+            window.loadAdminAttendanceRecords('approved');
+        });
+        $('#att-rec-request-tab').on('shown.bs.tab', function () { window.loadAdminAttendanceRecords('request'); });
+        $('#att-rec-pending-tab').on('shown.bs.tab', function () { window.loadAdminAttendanceRecords('pending'); });
+        $('#att-rec-approved-tab').on('shown.bs.tab', function () { window.loadAdminAttendanceRecords('approved'); });
+
+        // Either submenu entry opens the same view, preselected to its cohort.
+        $(document).on('click', '.nav-attendance-record', function () {
+            $('#att-rec-section').val($(this).data('att-section') || '22_26');
+        });
 
 </script>

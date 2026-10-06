@@ -467,6 +467,14 @@ Route::middleware("auth:admin")->group(function () {
             Route::post("admin/226-transcript/final-approve", "Approve226TranscriptFinal")->name("admin-226-transcript-final-approve");
             Route::get("admin/226-transcript/hours/{transcriptId}", "Fetch226TranscriptHours")->name("admin-226-transcript-hours");
             Route::get("admin/226-transcript/view/{transcriptId}", "View226Transcript")->name("admin-226-transcript-view");
+
+        // Attendance records (22-26 + new) — transcript flow without marks
+        Route::get("admin/attendance-records", "FetchAttendanceRecords")->name("admin-attendance-records");
+        Route::post("admin/attendance-record/approve-request", "ApproveAttendanceRequest")->name("admin-attendance-record-approve-request");
+        Route::post("admin/attendance-record/reject", "RejectAttendanceRecord")->name("admin-attendance-record-reject");
+        Route::post("admin/attendance-record/final-approve", "ApproveAttendanceFinal")->name("admin-attendance-record-final-approve");
+        Route::get("admin/attendance-record/hours/{id}", "FetchAttendanceHours")->name("admin-attendance-record-hours");
+        Route::get("admin/attendance-record/print/{id}", "AdminAttendancePrint")->name("admin-attendance-record-print");
         Route::get("admin/old-duplicates", "FetchOldDuplicateApplications")->name("admin-old-duplicates");
         Route::post("admin/old-duplicate/approve", "ApproveOldDuplicateApplication")->name("admin-old-duplicate-approve");
         Route::post("admin/old-duplicate/reject", "RejectOldDuplicateApplication")->name("admin-old-duplicate-reject");
@@ -1168,6 +1176,15 @@ Route::middleware("auth:center")->group(function () {
             Route::post("institute/226-transcript/hours", "SaveInstitute226TranscriptHours")->name("institute-226-transcript-hours");
             Route::post("institute/226-transcript/submit", "Submit226TranscriptForApproval")->name("institute-226-transcript-submit");
             Route::get("institute/226-transcript/view/{transcriptId}", "Institute226ViewTranscript")->name("institute-226-transcript-view");
+            // Attendance RECORD (subject-wise). Distinct from the attendance
+            // certificate above, which already owns institute/226-attendance/*.
+            Route::post("institute/226-attendance-record/request", "Institute226RequestAttendance")->name("institute-226-attendance-record-request");
+            Route::get("institute/226-attendance-records", "Institute226AttendanceLists")->name("institute-226-attendance-records");
+            Route::get("institute/226-attendance-record/subjects/{id}", "FetchInstitute226AttendanceSubjects")->name("institute-226-attendance-record-subjects");
+            Route::post("institute/226-attendance-record/hours", "SaveInstitute226AttendanceHours")->name("institute-226-attendance-record-hours");
+            Route::post("institute/226-attendance-record/submit", "Submit226AttendanceForApproval")->name("institute-226-attendance-record-submit");
+            Route::get("institute/226-attendance-record/print/{id}", "Institute226AttendancePrint")->name("institute-226-attendance-record-print");
+            Route::get("institute/attendance-record/view-data", "InstituteAttendanceViewData")->name("institute-attendance-record-view-data");
 
             // 22-26 LOR (Letter of Recommendation)
             Route::post("institute/226-lor/request", "Institute226RequestLor")->name("institute-226-lor-request");
@@ -1222,6 +1239,13 @@ Route::middleware("auth:center")->group(function () {
             Route::post("institute/new-transcript/hours", "SaveInstituteNewTranscriptHours")->name("institute-new-transcript-hours");
             Route::post("institute/new-transcript/submit", "SubmitNewTranscriptForApproval")->name("institute-new-transcript-submit");
             Route::get("institute/new-transcript/view/{transcriptId}", "InstituteNewViewTranscript")->name("institute-new-transcript-view");
+            // Attendance RECORD (subject-wise) — see the 22-26 note above.
+            Route::post("institute/new-attendance-record/request", "InstituteNewRequestAttendance")->name("institute-new-attendance-record-request");
+            Route::get("institute/new-attendance-records", "InstituteNewAttendanceLists")->name("institute-new-attendance-records");
+            Route::get("institute/new-attendance-record/subjects/{id}", "FetchInstituteNewAttendanceSubjects")->name("institute-new-attendance-record-subjects");
+            Route::post("institute/new-attendance-record/hours", "SaveInstituteNewAttendanceHours")->name("institute-new-attendance-record-hours");
+            Route::post("institute/new-attendance-record/submit", "SubmitNewAttendanceForApproval")->name("institute-new-attendance-record-submit");
+            Route::get("institute/new-attendance-record/print/{id}", "InstituteNewAttendancePrint")->name("institute-new-attendance-record-print");
 
             Route::post("institute/new-lor/request", "InstituteNewRequestLor")->name("institute-new-lor-request");
             Route::get("institute/new-lors", "InstituteNewLorLists")->name("institute-new-lors");

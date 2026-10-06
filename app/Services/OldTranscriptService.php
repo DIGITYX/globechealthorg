@@ -14,7 +14,7 @@ class OldTranscriptService
     /**
      * Resolve the old student record (institute-sourced first, admin-sourced fallback).
      */
-    public function studentFor(string $enrollmentNo): ?object
+    public static function studentFor(string $enrollmentNo): ?object
     {
         $student = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentNo)->first()
             ?: OldStudentfromNew::where('enrollment_no', $enrollmentNo)->first();
@@ -26,7 +26,7 @@ class OldTranscriptService
             return $student;
         }
 
-        return $this->legacyCertificateStudent($enrollmentNo);
+        return (new self())->legacyCertificateStudent($enrollmentNo);
     }
 
     /**
@@ -379,6 +379,239 @@ class OldTranscriptService
     }
 
     /**
+     * Admission year for the transcript number + date-of-admission fallback.
+     *
+     * Rules (no migrations; uses existing DB fields only):
+     *   - New-old-student admission (OldStudentfromInstituteNew / OldStudentfromNew):
+     *       use the `year` column first; fall back to `old_session` when `year`
+     *       is empty; then the current year.
+     *   - Legacy old-student (row carries legacy_clg_admission_id → clg_admission_old):
+     *       use clg_admission_old.session (session_session) as the admission-year
+     *       cue; fall back to the legacy admission_date year; then the current year.
+     */
+    public function admissionYearFor(object $student): int
+    {
+        if (!empty($student->legacy_clg_admission_id)) {
+            return $this->admissionYearFromLegacy($student);
+        }
+
+        return $this->admissionYearFromNewAdmission($student);
+    }
+
+    /**
+     * Formatted date-of-admission for the transcript design (the DATE OF
+     * ADMISSION row on the certificate).
+     *
+     *   - Legacy student (legacy_clg_admission_id → clg_admission_old):
+     *       prefer clg_admission_old.admission_date; when that is blank/zero,
+     *       fall back to clg_admission_old.session (the admission session/year
+     *       held on the legacy admissions row) — that is the best available
+     *       admission cue for legacy students.
+     *   - New-old-student admission (OldStudentfromInstituteNew / OldStudentfromNew):
+     *       there is no admission_date column on the student table
+     *       (oldstudents_fromnew_institute has no such field), so fall back to
+     *       the admission-year cue used for the transcript number — the student
+     *       row's `year` column first, then `old_session`. Returns empty only
+     *       when no cue is available.
+     */
+    public function admissionDateFor(object $student): string
+    {
+        if (!empty($student->legacy_clg_admission_id)) {
+            $legacyDate = $this->legacyAdmissionDate($student);
+            if ($legacyDate !== null) {
+                return $legacyDate->format('d-m-Y');
+            }
+
+            // Legacy row with a blank/zero admission_date: fall back to the
+            // legacy session (admission session/year on clg_admission_old).
+            $legacySession = $this->legacySession($student);
+            if ($legacySession !== null && $legacySession !== '') {
+                return $legacySession;
+            }
+        }
+
+        // New admission: no admission_date column on the student table.
+        $cue = $this->admissionCueFor($student);
+        if ($cue !== null) {
+            return $cue;
+        }
+
+        return '';
+    }
+
+    /**
+     * Legacy admission session/year string from clg_admission_old.session
+     * (session_session). Used as the date-of-admission display fallback when
+     * the legacy admission_date is blank.
+     */
+    private function legacySession(object $student): ?string
+    {
+        $legacyId = $student->legacy_clg_admission_id;
+        if (empty($legacyId)) {
+            return null;
+        }
+
+        $session = DB::table('clg_admission_old')
+            ->where('id', $legacyId)
+            ->value('session');
+
+        if ($session === null || $session === '') {
+            return null;
+        }
+
+        $year = $this->yearFromSessionValue($session);
+        return $year !== null ? (string) $year : trim((string) $session);
+    }
+
+    /**
+     * Admission year for a legacy old-student from clg_admission_old.session
+     * (session_session). Falls back to the legacy admission_date year, then
+     * the current year.
+     */
+    private function admissionYearFromLegacy(object $student): int
+    {
+        $legacyId = (int) $student->legacy_clg_admission_id;
+
+        $session = DB::table('clg_admission_old')
+            ->where('id', $legacyId)
+            ->value('session');
+
+        if ($session !== null && $session !== '') {
+            $year = $this->yearFromSessionValue($session);
+            if ($year !== null) {
+                return $year;
+            }
+        }
+
+        $legacyDate = $this->legacyAdmissionDate($student);
+        if ($legacyDate !== null) {
+            return (int) $legacyDate->format('Y');
+        }
+
+        return (int) now()->format('Y');
+    }
+
+    /**
+     * Admission year for a new-old-student admission. Uses the student row's
+     * `year` column first, then `old_session`, then the current year.
+     */
+    private function admissionYearFromNewAdmission(object $student): int
+    {
+        if (!empty($student->year)) {
+            $year = $this->yearFromSessionValue($student->year);
+            if ($year !== null) {
+                return $year;
+            }
+        }
+
+        if (!empty($student->old_session)) {
+            $year = $this->yearFromSessionValue($student->old_session);
+            if ($year !== null) {
+                return $year;
+            }
+        }
+
+        return (int) now()->format('Y');
+    }
+
+    /**
+     * Admission-year cue string used as the date-of-admission display fallback
+     * for new admissions (no admission_date column on the student table).
+     * Prefers `year`, then `old_session`.
+     */
+    private function admissionCueFor(object $student): ?string
+    {
+        if (!empty($student->year)) {
+            return trim((string) $student->year);
+        }
+
+        if (!empty($student->old_session)) {
+            return trim((string) $student->old_session);
+        }
+
+        return null;
+    }
+
+    /**
+     * Legacy admission date from clg_admission_old when the student carries a
+     * legacy_clg_admission_id (imported / old-module students backed by the
+     * legacy admissions table).
+     */
+    public function legacyAdmissionDate(object $student): ?\Carbon\Carbon
+    {
+        $legacyId = $student->legacy_clg_admission_id;
+        if (empty($legacyId)) {
+            return null;
+        }
+
+        $legacy = DB::table('clg_admission_old')
+            ->where('id', $legacyId)
+            ->value('admission_date');
+
+        if (empty($legacy)) {
+            return null;
+        }
+
+        try {
+            return \Carbon\Carbon::parse($legacy);
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Extract a 4-digit year from a session-style value such as "2016",
+     * "2016-2017", "2019-20", or "2019".
+     */
+    private function yearFromSessionValue(mixed $value): ?int
+    {
+        if ($value === '' || $value === null) {
+            return null;
+        }
+
+        $digits = preg_replace('/\D/', '', (string) $value);
+        if ($digits === '') {
+            return null;
+        }
+
+        // Take the first 4-digit block if the raw string has more than 4 digits
+        // (e.g. "20162017" from a concatenated session).
+        if (strlen($digits) >= 4) {
+            $digits = substr($digits, 0, 4);
+        }
+
+        $year = (int) $digits;
+        if ($year >= 1900 && $year <= 2100) {
+            return $year;
+        }
+
+        return null;
+    }
+
+    /**
+     * Admission year to use for a duplicate transcript of the given enrollment.
+     *
+     * Same flow as the ORIGINAL transcript number:
+     *   - new-old-student admission (OldStudentfromInstituteNew / OldStudentfromNew):
+     *       student row's `year` field first, then `old_session`, then current year.
+     *   - legacy old-student (legacy_clg_admission_id → clg_admission_old):
+     *       clg_admission_old.session (session_session) first, then admission_date
+     *       year, then current year.
+     *
+     * The duplicate transcript gets its OWN unique TR/{year}/5digits — it does
+     * NOT copy the original transcript_no.
+     */
+    public static function duplicateTranscriptYear(string $enrollmentNo): int
+    {
+        $student = self::studentFor($enrollmentNo);
+        if ($student) {
+            return (new self())->admissionYearFor($student);
+        }
+
+        return (int) now()->format('Y');
+    }
+
+    /**
      * Build the data array shared by the admin + institute transcript design page.
      */
     public function buildTranscriptViewData(\App\Models\OldTranscript $transcript, ?\App\Models\OldDuplicateDocument $dupDoc = null): array
@@ -469,10 +702,14 @@ class OldTranscriptService
 
         $institute = \App\Models\AddInstitute::find($transcript->institute_id);
 
+        $admissionDate = $this->admissionDateFor($student);
+        $admissionYear = $this->admissionYearFor($student);
+
         return compact(
             'transcript', 'student', 'yearData', 'grandFull', 'grandObtained',
             'grandTheoryHours', 'grandPracticalHours', 'overallGrade', 'percentage',
             'barcodeImg', 'qrText', 'institute', 'originalTranscriptNo', 'dupDoc',
+            'admissionDate', 'admissionYear',
         );
     }
 }

@@ -60,7 +60,7 @@
         .sheet.first .page-body { padding-top: 205px; }
         .pb-inner { transform-origin: top center; }  /* JS shrinks this to fit long tables on one A4 */
 
-        .doc-title { text-align: center; font-weight: 700; font-size: 37px; line-height: 1; color: var(--tmaroon); text-transform: uppercase; }
+        .doc-title { text-align: center; font-weight: 700; font-size: 37px; line-height: 1; color: var(--tmaroon); text-transform: uppercase; margin-bottom: 8px; }
         .doc-title span { display: inline-block; border-bottom: 3px solid var(--tmaroon); padding-bottom: 3px; }
 
         /* ---- info grid ---- */
@@ -103,6 +103,20 @@
 
         /* duplicate overlay */
         .dup-band { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--maroon); color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 3px; padding: 7px 27px; border-radius: 0 0 6px 6px; z-index: 210; }
+        /* duplicate note — in normal flow, between the title and the info table
+           (not an overlay on top), so the rest of the layout is unchanged */
+        .dup-note { position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #a93226;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    padding: 6px 22px;
+    border-radius: 0 0 6px 6px;
+    z-index: 61;
+};
 
         @media print {
             @page { size: A4 portrait; margin: 0; }
@@ -151,7 +165,11 @@
         $dob         = $student->old_dob ?? '';
         $courseName  = $transcript->course;
         $duration    = \App\Models\ClgSkillDevelopment::where('course', $transcript->course)->where('deleted', 0)->value('duration') ?? '';
-        $admission   = $student->old_admission_date ?? ($student->admission_date ?? '');
+        $admissionDate = $admissionDate ?? $student->old_admission_date ?? ($student->admission_date ?? '');
+        $admission     = $admissionDate;
+        $transcriptNo  = $dupDoc && $dupDoc->duplicate_no
+            ? (string) $dupDoc->duplicate_no
+            : (string) ($transcript->transcript_no ?? '');
         $commence    = $student->old_course_start ?? '';
         $completion  = $student->old_course_end ?? '';
         $pctText     = $percentage !== null ? $percentage . '%' : '';
@@ -179,7 +197,7 @@
                             ? \App\Models\DuplicateNewApplication::generationFor($dup)
                             : \App\Models\OldDuplicateApplication::duplicateGenerationFor($dup));
                 @endphp
-                <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
+                
             @endif
 
             @if($yi === 0)
@@ -192,7 +210,9 @@
 
             <div class="page-body"><div class="pb-inner">
                 <div class="doc-title"><span>Transcript Statement</span></div>
-
+                @if($dup)
+                <div class="dup-note">DUPLICATE DOCUMENT {{ $dupCount }}</div>
+                @endif
                 <table class="info">
                     <tr>
                         <td class="left whole">NAME: {{ $studentName }}</td>
@@ -216,7 +236,11 @@
                     </tr>
                     <tr>
                         <td class="left"><span class="k">DATE OF ADMISSION:</span> <span class="v">{{ $admission }}</span></td>
-                        <td class="whole">GRADE SECURED: {{ $overallGrade }}</td>
+                        <td><span class="k">TRANSCRIPT NO:</span> <span class="v">{{ $transcriptNo ?: '—' }}</span></td>
+                    </tr>
+                    <tr>
+                        <td class="left whole">GRADE SECURED: {{ $overallGrade }}</td>
+                        <td class="whole"></td>
                     </tr>
                 </table>
 

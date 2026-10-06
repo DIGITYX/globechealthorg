@@ -15811,10 +15811,15 @@ class AdminController extends Controller
                 return response()->json(['status' => 422, 'message' => 'Some subjects are missing theory/practical hours. Ask the institute to fill them.'], 422);
             }
 
-            // Unique transcript number: RAHSC/TR/{approval year}/5 random digits.
+            // Unique transcript number: TR/{year of admission}/5 random digits,
+            // unique across the whole project (old + 22-26 + new student sections).
+            $transcriptService = new \App\Services\OldTranscriptService();
+            $yearOfAdmission = $transcriptService->admissionYearFor($student);
             do {
-                $transcriptNo = 'RAHSC/TR/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
-            } while (\App\Models\OldTranscript::where('transcript_no', $transcriptNo)->exists());
+                $core = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+                $transcriptNo = 'TR/' . $yearOfAdmission . '/' . $core;
+            } while (\App\Services\UniqueDocumentNumberService::serialTaken($core)
+                || \App\Models\OldTranscript::where('transcript_no', $transcriptNo)->exists());
 
             $transcript->transcript_no = $transcriptNo;
             $transcript->issue_date = $issueDate->format('Y-m-d');
@@ -16404,7 +16409,12 @@ class AdminController extends Controller
                 }
                 $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $date);
                 $doc->date_of_issue = $issueDate->format('Y-m-d');
-                $doc->duplicate_no = $service->generateDuplicateNo($doc->doc_type, (int) $issueDate->format('Y'));
+
+                $doc->duplicate_no = $service->generateDuplicateNo(
+                    $doc->doc_type,
+                    (int) $issueDate->format('Y'),
+                    $app->enrollment_no,
+                );
                 $doc->save();
             }
 
@@ -17774,7 +17784,12 @@ class AdminController extends Controller
                 }
                 $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $date);
                 $doc->date_of_issue = $issueDate->format('Y-m-d');
-                $doc->duplicate_no = $service->generateDuplicateNo($doc->doc_type, (int) $issueDate->format('Y'));
+
+                $doc->duplicate_no = $service->generateDuplicateNo(
+                    $doc->doc_type,
+                    (int) $issueDate->format('Y'),
+                    $app->enrollment_no,
+                );
                 $doc->save();
             }
 
@@ -18932,10 +18947,16 @@ class AdminController extends Controller
 
                 $year = $issueDate->format('Y');
                 if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_TRANSCRIPT) {
-                    $prefix = 'RAHSC/TRD/' . $year . '/';
+                    $studentYear = \App\Services\OldTranscriptService::duplicateTranscriptYear($app->enrollment_no);
+                    $year = $studentYear;
+
                     do {
-                        $dupNo = $prefix . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
-                    } while (\App\Models\DuplicateNewDocument::where('duplicate_no', $dupNo)->exists());
+                        $core = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+                        $dupNo = 'TR/' . $year . '/' . $core;
+                    } while (
+                        \App\Models\DuplicateNewDocument::where('duplicate_no', $dupNo)->exists()
+                        || \App\Services\UniqueDocumentNumberService::serialTaken($core)
+                    );
                 } elseif ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_MARKSHEET) {
                     $prefix = 'DM/' . $year . '/';
                     do {

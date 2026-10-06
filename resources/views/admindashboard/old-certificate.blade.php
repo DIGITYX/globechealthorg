@@ -106,17 +106,6 @@
 
 <div class="cert" id="printableArea">
 
-  @if(!empty($dupDoc))
-    @php
-        // Generation number: 1st, 2nd, 3rd… copy of THIS document for this
-        // enrollment.
-        $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dupDoc);
-    @endphp
-    <style>
-      .dup-band { position: absolute; top: 50; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 3px; padding: 6px 22px; border-radius: 0 0 6px 6px; z-index: 61; }
-    </style>
-    <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
-  @endif
 
   <div class="abs sr-no">SR. NO. {{ $studentData->serial_no ?? 'N/A' }}</div>
 
@@ -194,6 +183,19 @@
   <div class="abs sub-heading">An Autonomous Institution Recognized by Government of India</div>
 
   <div class="abs certificate-title"><span>CERTIFICATE</span></div>
+
+  
+  @if(!empty($dupDoc))
+    @php
+        // Generation number: 1st, 2nd, 3rd… copy of THIS document for this
+        // enrollment.
+        $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dupDoc);
+    @endphp
+    <style>
+      .dup-band { position: absolute; top: 412px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 3px; padding: 6px 22px; border-radius: 0 0 6px 6px; z-index: 61; }
+    </style>
+    <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
+  @endif
 
   <div class="abs recommend-line script">Upon the recommendation of the Central Examination Board of Council,</div>
 

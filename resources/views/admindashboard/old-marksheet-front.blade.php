@@ -109,6 +109,7 @@
             letter-spacing: 0.5px;
             text-transform: uppercase;
             font-weight: bold;
+            margin-bottom: 15px;
         }
 
         .photo-container {
@@ -560,17 +561,7 @@
 </head>
 <body>
     <div class="certificate-container" id="printableArea">
-        @if(!empty($dupDoc))
-            @php
-                // Generation number: 1st, 2nd, 3rd… copy of THIS document for
-                // this enrollment (per semester for marksheets).
-                $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dupDoc);
-            @endphp
-            <style>
-                .dup-band { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 3px; padding: 5px 26px; border-radius: 0 0 6px 6px; z-index: 61; }
-            </style>
-            <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
-        @endif
+        
         <!-- Background image layer (real <img> = visible in browser, print & JPG) -->
         <img class="bg-layer" src="{{ asset('assets/images/' . rawurlencode('old student front.jpg')) }}" alt="Marksheet Background">
 
@@ -588,6 +579,18 @@
                 <div class="header-title">
                     <div class="main-title">Rural Allied Healthcare Skill Council of India</div>
                     <div class="sub-title">(An Autonomous Institution, Recognized by the Government of India)</div>
+
+                    @if(!empty($dupDoc))
+            @php
+                // Generation number: 1st, 2nd, 3rd… copy of THIS document for
+                // this enrollment (per semester for marksheets).
+                $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dupDoc);
+            @endphp
+            <style>
+                .dup-band { position: absolute; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 3px; padding: 5px 26px; border-radius: 0 0 6px 6px; z-index: 61; }
+            </style>
+            <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
+        @endif
                 </div>
 
                 <div class="photo-container">

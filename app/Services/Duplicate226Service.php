@@ -262,24 +262,43 @@ class Duplicate226Service
      * against EVERY serial stored across all sections (serialTaken), and the
      * full number is checked against previously issued duplicate numbers.
      *
-     *  - Transcript:   RAHSC/TRD/{year}/5 digits
+     *  - Transcript:   TR/{year of admission}/5 digits — its OWN unique number,
+     *                  not a copy of the original transcript_no. The year comes
+     *                  from the student's admission cues (year field first, then
+     *                  old_session, then current year) via the same flow used for
+     *                  the original transcript number.
      *  - Marksheet:    DM/{issue year}/6 random digits
      *  - Certificate:  CD/{issue year}/6 random digits
      *  - LOR:          LD/{issue year}/6 random digits
      *  - MOI:          MOD/{issue year}/6 random digits
      *  - Migration:    MDG/{issue year}/6 random digits
      *  - Consolidated: CMD/{issue year}/6 random digits
+     *
+     * @param string $docType
+     * @param int|null $issueYear year of the date of issue (fallback for
+     *        transcript when no student record can be resolved)
+     * @param string|null $enrollmentNo the student's enrollment_no — used to
+     *        resolve the duplicate-transcript year from the student record
+     *        (year / old_session / legacy session), same as the original
+     * @return string
      */
-    public function generateDuplicateNo(string $docType, ?int $issueYear = null): string
+    public function generateDuplicateNo(string $docType, ?int $issueYear = null, ?string $enrollmentNo = null): string
     {
         $year = $issueYear ?: (int) now()->format('Y');
 
         if ($docType === Duplicate226Document::TYPE_TRANSCRIPT) {
+            if ($enrollmentNo !== null && trim($enrollmentNo) !== '') {
+                $studentYear = \App\Services\OldTranscriptService::duplicateTranscriptYear($enrollmentNo);
+                $year = $studentYear;
+            }
+
             do {
-                $no = 'RAHSC/TRD/' . $year . '/' . rand(10000, 99999);
+                $core = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+                $no = 'TR/' . $year . '/' . $core;
             } while (
                 Duplicate226Document::where('duplicate_no', $no)->exists()
                 || OldDuplicateDocument::where('duplicate_no', $no)->exists()
+                || \App\Services\UniqueDocumentNumberService::serialTaken($core)
             );
 
             return $no;
@@ -307,7 +326,7 @@ class Duplicate226Service
         } while (
             Duplicate226Document::where('duplicate_no', $no)->exists()
             || OldDuplicateDocument::where('duplicate_no', $no)->exists()
-            || UniqueDocumentNumberService::serialTaken($digits)
+            || \App\Services\UniqueDocumentNumberService::serialTaken($digits)
         );
 
         return $no;

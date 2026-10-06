@@ -97,6 +97,32 @@ class UniqueDocumentNumberService
     }
 
     /**
+     * Admission / transcript year embedded in a transcript number.
+     *
+     * Recognises exactly the transcript-family forms used on this site:
+     *   - new:          TR/{year}/5digits
+     *   - legacy old:   RAHSC/TR/{year}/5digits
+     *   - legacy dup:   RAHSC/TRD/{year}/5digits
+     *
+     * Returns the embedded year when the number is well-formed, or null for
+     * any other document number (marksheet / certificate / LOR / MOI / …).
+     */
+    public static function transcriptYear(string $transcriptNo): ?int
+    {
+        $matched = preg_match('#^(?:RAHSC/)?(?:TR|TRD)/(\d{4})/\d{5}$#', $transcriptNo, $m);
+        if (!$matched) {
+            return null;
+        }
+
+        $year = (int) $m[1];
+        if ($year >= 1900 && $year <= 2100) {
+            return $year;
+        }
+
+        return null;
+    }
+
+    /**
      * Generate a unique (serial, barcode) pair — 5-digit serial + 8-char
      * alphanumeric barcode, the same style the legacy marksheet data used.
      *

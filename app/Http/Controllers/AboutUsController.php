@@ -231,4 +231,111 @@ class AboutUsController extends Controller
     {
         return view("aboutus.carrier-opportunites");
     }
+
+    /**
+     * Navbar Student Support dropdown content pages — same fixed-design shell
+     * and admin-editable Description as the navbar Academics pages above,
+     * kept as a parallel 'support-' group (see
+     * AboutUsContent::supportPages()). The views are thin wrappers around
+     * aboutus/footer-content-page.blade.php; the wrapper only picks the
+     * support page key. Each page lives under the /student-support/<slug>
+     * prefix so its slugs never collide with any other group.
+     */
+    public function StudentSupportAcademicGuidance()
+    {
+        return view("aboutus.academic-guidance-career-advisor");
+    }
+
+    public function StudentSupportEarnWhileYouLearn()
+    {
+        return view("aboutus.earn-while-you-learn");
+    }
+
+    public function StudentSupportInternshipsPlacements()
+    {
+        return view("aboutus.internships-placements");
+    }
+
+    public function StudentSupportScholarshipsFinancialAid()
+    {
+        return view("aboutus.scholarships-financial-aid");
+    }
+
+    public function StudentSupportAntiRaggingPolicy()
+    {
+        return view("aboutus.anti-ragging-policy");
+    }
+
+    public function StudentSupportHealthWellbeingServices()
+    {
+        return view("aboutus.health-wellbeing-services");
+    }
+
+    public function StudentSupportGrievances()
+    {
+        return view("aboutus.grievances");
+    }
+
+    public function StudentSupportFaqsHelpCenter()
+    {
+        return view("aboutus.faqs-help-center");
+    }
+
+    /**
+     * Navbar Media dropdown content pages — same fixed-design shell (with the
+     * activity image gallery) and admin-editable Description as the footer
+     * Activities pages, kept as a parallel 'media-' group (see
+     * AboutUsContent::mediaPages()). The views are thin wrappers around
+     * aboutus/footer-content-page.blade.php; each page lives under the
+     * /media/<slug> prefix so its slugs never collide with another group.
+     */
+    public function MediaLatestNewsAnnouncements()
+    {
+        return view("aboutus.latest-news-announcements");
+    }
+
+    public function MediaVideoGallery()
+    {
+        return view("aboutus.video-gallery");
+    }
+
+    public function MediaPhotoGallery()
+    {
+        return view("aboutus.photo-gallery");
+    }
+
+    public function MediaPressMediaCoverage()
+    {
+        return view("aboutus.press-media-coverage");
+    }
+
+    public function MediaLiveEventsWebinars()
+    {
+        return view("aboutus.live-events-webinars");
+    }
+
+    public function MediaPublicNoticesCirculars()
+    {
+        return view("aboutus.public-notices-circulars");
+    }
+
+    public function MediaPublicationsResearchPapers()
+    {
+        return view("aboutus.publications-research-papers");
+    }
+
+    public function MediaSocialMediaHighlights()
+    {
+        return view("aboutus.social-media-highlights");
+    }
+
+    public function MediaInfographicsReports()
+    {
+        return view("aboutus.infographics-reports");
+    }
+
+    public function MediaStudentAlumniSpotlight()
+    {
+        return view("aboutus.student-alumni-spotlight");
+    }
 }

@@ -8,6 +8,12 @@
         color: #212529; background-color: #fff; border: 1px solid #ced4da; border-radius: .375rem;
     }
     .dataTables_filter input:focus { border-color: #7a0202; box-shadow: 0 0 0 .2rem rgba(122, 2, 2, .12); outline: 0; }
+
+    /* Activity image thumbnails + delete badge in the admin content form */
+    .activity-image-item { position: relative; display: inline-block; }
+    .activity-img-thumb { display: block; width: 120px; height: 100px; object-fit: cover; border-radius: 6px; cursor: pointer; }
+    .activity-delete-image { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; background: #dc3545; border: 2px solid #fff; }
+    .activity-delete-image i { font-size: 11px; color: #fff; }
 </style>
 <script>
     // Global toast helper (declared at top-level scope so all blocks — inside and
@@ -626,6 +632,83 @@
             },
             {
                 nav: '.nav-navbar-alumni-network',
+                view: '.navbar-content-main-view'
+            },
+            // Navbar → Student Support dropdown content pages: parallel to the
+            // Academics pages above, rendered into the same Navbar menu view.
+            {
+                nav: '.nav-support-academic-guidance-career-advisor',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-earn-while-you-learn',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-internships-placements',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-scholarships-financial-aid',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-anti-ragging-policy',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-health-wellbeing-services',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-grievances',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-faqs-help-center',
+                view: '.navbar-content-main-view'
+            },
+            // Navbar → Media dropdown content pages: parallel to the Student
+            // Support pages above (Description + image upload), rendered into
+            // the same Navbar menu view.
+            {
+                nav: '.nav-media-latest-news-announcements',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-video-gallery',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-photo-gallery',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-press-media-coverage',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-live-events-webinars',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-public-notices-circulars',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-publications-research-papers',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-social-media-highlights',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-infographics-reports',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-student-alumni-spotlight',
                 view: '.navbar-content-main-view'
             },
             {
@@ -1317,7 +1400,75 @@
             });
         });
 
-        // Save one section (upsert).
+        // Navbar → Media dropdown content pages: parallel to the Student
+        // Support pages above (Description + image upload), rendered into the
+        // same Navbar menu view.
+        $(document).on('click', '[class*="nav-media-"]', function () {
+            var cls = $(this).attr('class').match(/nav-media-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'media-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load media content.</div>');
+            });
+        });
+
+        // Navbar → Student Support dropdown content pages: parallel to the
+        // Academics pages above, rendered into the same Navbar menu view.
+        $(document).on('click', '[class*="nav-support-"]', function () {
+            var cls = $(this).attr('class').match(/nav-support-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'support-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load student support content.</div>');
+            });
+        });
+
+        // Activity image delete button — standalone AJAX delete so the
+        // preview thumbnail is removed immediately without re-serializing the
+        // whole form (the hidden existing_images field is updated below).
+        $(document).on('click', '.activity-delete-image', function (e) {
+            e.preventDefault();
+            const $btn = $(this);
+            const imagePath = decodeURIComponent($btn.data('image-path'));
+            const page = $btn.data('page');
+            const section = $btn.data('section');
+
+            $.ajax({
+                // Path is sent in the body (not the URL) so the "/" in
+                // "activity-images/xxx.jpg" never has to survive URL-encoding
+                // through the router.
+                url: "{{ route('activity-delete-image') }}",
+                type: 'DELETE',
+                data: { _token: '{{ csrf_token() }}', image_path: imagePath },
+                success: function (r) {
+                    if (r.status === 200) {
+                        // Remove the thumbnail from the preview area
+                        $btn.closest('.activity-image-item').remove();
+
+                        // Update the hidden existing_images field
+                        const $hidden = $('#existing-images-' + section);
+                        let images = [];
+                        try { images = JSON.parse($hidden.val() || '[]'); } catch (_) { images = []; }
+                        images = images.filter(function (p) { return p !== imagePath; });
+                        $hidden.val(JSON.stringify(images));
+
+                        showLiveToast('success', 'Image deleted', 'The image was removed.');
+                    } else {
+                        showLiveToast('error', 'Delete failed', r.message || 'Could not delete image.');
+                    }
+                },
+                error: function (xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    showLiveToast('error', 'Delete failed', msg);
+                }
+            });
+        });
+
         $(document).on('submit', '.about-content-form', function (e) {
             e.preventDefault();
             var form = $(this);
@@ -20870,6 +21021,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             var btn = $(this).prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
+            var $btn = $(this);
             $.post('{{ route("admin-attendance-record-final-approve") }}', { _token: '{{ csrf_token() }}', id: id, issue_date: dateStr }, function (res) {
                 showLiveToast('success', 'Attendance Record', res.message || 'Approved.');
                 bootstrap.Modal.getInstance(document.getElementById('attRecApproveModal')).hide();
@@ -20894,6 +21046,119 @@ function dsFormatDisplay(dateStr) {
         // Either submenu entry opens the same view, preselected to its cohort.
         $(document).on('click', '.nav-attendance-record', function () {
             $('#att-rec-section').val($(this).data('att-section') || '22_26');
+        });
+
+
+        // ── Activity image upload (single or multiple, max 100KB each) ──
+        $(document).on('click', '.activity-image-upload-btn', function () {
+            var $btn = $(this);
+            var sectionKey = $btn.data('section-key');
+            var $fileInput = $('#activity-images-' + sectionKey);
+            var $status = $('#activity-image-upload-status-' + sectionKey);
+            var $existingHidden = $('#existing-images-' + sectionKey);
+
+            // Trigger the native file picker.
+            $fileInput.click();
+        });
+
+        // After the user picks files, upload them via AJAX.
+        $(document).on('change', 'input[type=file][id^="activity-images-"]', function () {
+            var $input = $(this);
+            var sectionKey = $input.attr('id').replace('activity-images-', '');
+            var $fileInput = $('#activity-images-' + sectionKey);
+            var $status = $('#activity-image-upload-status-' + sectionKey);
+            var $existingHidden = $('#existing-images-' + sectionKey);
+
+            if (!$fileInput.val()) {
+                $status.text('No file selected.');
+                return;
+            }
+
+            var files = Array.prototype.slice.call($fileInput[0].files);
+            var page = $fileInput.closest('form.about-content-form').data('page');
+            var section = sectionKey;
+            var maxKb = parseInt($fileInput.data('max-kb') || 100, 10);
+
+            // Validate file sizes before uploading (100 KB default; larger for
+            // video-enabled sections such as the Video Gallery).
+            for (var i = 0; i < files.length; i++) {
+                if (files[i].size > maxKb * 1024) {
+                    $status.text('Error: ' + files[i].name + ' exceeds ' + maxKb + ' KB max.');
+                    var btn = $fileInput.siblings('.activity-image-upload-btn');
+                    btn.prop('disabled', false).html('<i class="fa-solid fa-cloud-upload-alt me-1"></i>Upload Images');
+                    $fileInput.val('');
+                    return;
+                }
+            }
+
+            var formData = new FormData();
+            formData.append('_token', '{{ csrf_token() }}');
+            formData.append('page', page);
+            formData.append('section', section);
+            for (var j = 0; j < files.length; j++) {
+                formData.append('activity_images[]', files[j]);
+            }
+
+            $btn = $fileInput.siblings('.activity-image-upload-btn');
+            $btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin me-1"></i>Uploading...');
+            $status.text('Uploading ' + files.length + ' file(s)...');
+
+            $.ajax({
+                url: '{{ route('activity-upload-image') }}',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (r) {
+                    if (r.status === 200) {
+                        // Update the hidden existing_images field with the merged list.
+                        $existingHidden.val(JSON.stringify(r.images || []));
+
+                        // Reload the preview thumbnails from the merged list.
+                        var container = $fileInput.siblings('.activity-images-preview');
+                        if (!container.length) {
+                            container = $('<div class="activity-images-preview mt-2" id="activity-images-preview-' + sectionKey + '"></div>');
+                            $fileInput.after(container);
+                        }
+                        container.empty();
+                        var assetRoot = $('<div />').html('{{ asset("/") }}').text();
+                        $.each(r.images || [], function (idx, imgPath) {
+                            var imgUrl = assetRoot + 'storage/' + imgPath;
+                            var mediaHtml = /\.mp4$/i.test(imgPath)
+                                ? '<video src="' + imgUrl + '" class="activity-img-thumb img-thumbnail" style="width:120px;height:100px;object-fit:cover;" muted playsinline preload="metadata" controls></video>'
+                                : '<img src="' + imgUrl + '" alt="Activity image" class="activity-img-thumb img-thumbnail" style="width:120px;height:100px;object-fit:cover;">';
+                            var item = $('<div class="activity-image-item d-inline-block me-2 mb-2 position-relative">' +
+                                mediaHtml +
+                                '<button type="button" class="btn btn-sm btn-danger btn-circle mt-1 activity-delete-image" data-image-path="' + encodeURIComponent(imgPath) + '" data-section="' + sectionKey + '" data-page="' + page + '" title="Delete image">' +
+                                '<i class="fa-solid fa-xmark"></i></button></div>');
+                            container.append(item);
+                        });
+
+                        showLiveToast('success', 'Images uploaded',
+                            (r.images || []).length + ' image(s) uploaded successfully.');
+                        $status.text('Uploaded ' + (r.images || []).length + ' file(s).');
+                    } else {
+                        showLiveToast('error', 'Upload failed', r.message || 'Server error.');
+                        $status.text('Upload failed.');
+                    }
+                },
+                error: function (xhr) {
+                    var msg = 'Upload failed.';
+                    if (xhr.responseJSON && xhr.responseJSON.errors && xhr.responseJSON.errors.activity_images) {
+                        msg = (xhr.responseJSON.errors.activity_images.join && xhr.responseJSON.errors.activity_images.join('<br>')) || xhr.responseJSON.errors.activity_images;
+                    } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                        msg = xhr.responseJSON.message;
+                    }
+                    showLiveToast('error', 'Upload failed', msg);
+                    $status.text('Upload failed. Check file size (max ' + maxKb + ' KB).');
+                },
+                complete: function () {
+                    $fileInput.siblings('.activity-image-upload-btn').prop('disabled', false)
+                        .html('<i class="fa-solid fa-cloud-upload-alt me-1"></i>Upload Images');
+                    // Reset the file input so the same file can be re-selected if needed.
+                    $fileInput.val('');
+                }
+            });
         });
 
 </script>

@@ -75,9 +75,6 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link main-font font-500 text-capitalize fze" id="_all-courses-dropdown" href="{{ url('/') }}#trending-courses"><i class="bi bi-columns-gap me-2"></i>All courses</a>
-                    </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             about us
@@ -126,18 +123,23 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Student Support
                         </a>
-                        <x-Navmenu :menuitems="[
-                            ['linkName' => 'academic guidance & career advisor', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'earn while you learn', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'internships & placements', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'scholarships & financial aid', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'student portal', 'linkAddress' => route('Studentlogin')],
-                            ['linkName' => 'anti ragging policy', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'health & wellbeing services', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'grievances', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'enrollment verification', 'linkAddress' => route('online-application-status-check')],
-                            ['linkName' => 'faqs & help center', 'linkAddress' => 'javascript:void(0)'],
-                        ]" />
+                        @php
+                            // Navbar Student Support content pages — built from
+                            // AboutUsContent::supportPages() so each dropdown
+                            // link targets its admin-editable content page
+                            // (same pattern as the Academics dropdown above).
+                            $studentSupport = [];
+                            foreach (\App\Models\AboutUsContent::supportPages() as $supportPageKey => $supportCfg) {
+                                $supportLink = \App\Models\AboutUsContent::map($supportPageKey)['link'] ?? [];
+                                $studentSupport[] = [
+                                    'linkName' => $supportLink['title'] ?? $supportCfg['nav'],
+                                    'linkAddress' => trim((string) ($supportLink['body'] ?? '')) !== '' ? $supportLink['body'] : 'javascript:void(0)',
+                                ];
+                            }
+                            $studentSupport[] = ['linkName' => 'student portal', 'linkAddress' => route('Studentlogin')];
+                            $studentSupport[] = ['linkName' => 'enrollment verification', 'linkAddress' => route('online-application-status-check')];
+                        @endphp
+                        <x-Navmenu :menuitems="$studentSupport" />
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -154,6 +156,22 @@
                             ['linkName' => 'industry collaborations', 'linkAddress' => 'javascript:void(0)'],
                             ['linkName' => 'innovation & incubation center', 'linkAddress' => 'javascript:void(0)'],
                             ['linkName' => 'events & conferences', 'linkAddress' => 'javascript:void(0)'],
+                        ]" />
+                    </li>
+                    <li class="nav-item _customdropdown">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            membership
+                        </a>
+                        <x-Navmenu :menuitems="[
+                            ['linkName' => 'Become a Member', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Membership Benefits', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Member Engagement', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Awards & Recognition', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Award Nomination', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Honorary Awards', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Volunteer With Us', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Social & Community Engagement', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Join as a Consultant', 'linkAddress' => 'javascript:void(0)'],
                         ]" />
                     </li>
                     <li class="nav-item _customdropdown">
@@ -179,18 +197,21 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             media
                         </a>
-                        <x-Navmenu :menuitems="[
-                            ['linkName' => 'Latest News & Announcements', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'video gallery', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'photo gallery', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'press & media coverage', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'live events & webinars', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'public notices & circulars', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'publications & research papers', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'social media highlights', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Infographics & Reports', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Student & Alumni Spotlight', 'linkAddress' => 'javascript:void(0)'],
-                        ]" />
+                        @php
+                            // Navbar Media content pages — built from
+                            // AboutUsContent::mediaPages() so each dropdown
+                            // link targets its admin-editable content page
+                            // (same pattern as the Academics dropdown above).
+                            $mediaMenuItems = [];
+                            foreach (\App\Models\AboutUsContent::mediaPages() as $mediaPageKey => $mediaCfg) {
+                                $mediaLink = \App\Models\AboutUsContent::map($mediaPageKey)['link'] ?? [];
+                                $mediaMenuItems[] = [
+                                    'linkName' => $mediaLink['title'] ?? $mediaCfg['nav'],
+                                    'linkAddress' => trim((string) ($mediaLink['body'] ?? '')) !== '' ? $mediaLink['body'] : 'javascript:void(0)',
+                                ];
+                            }
+                        @endphp
+                        <x-Navmenu :menuitems="$mediaMenuItems" />
                     </li>
                     <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="{{ route('blogs-listing') }}" role="button">

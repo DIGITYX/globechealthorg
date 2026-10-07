@@ -41,6 +41,33 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-student-resources"><i class="bi bi-link-45deg me-2"></i>student resources</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-certifications-examinations"><i class="bi bi-link-45deg me-2"></i>certifications & examinations</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-alumni-network"><i class="bi bi-link-45deg me-2"></i>alumni network</li>
+
+            {{-- Student Support group — parallel to the Academics pages above,
+                 same admin behavior, page = 'support-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-life-preserver me-2"></i>student support</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-academic-guidance-career-advisor"><i class="bi bi-compass me-2"></i>academic guidance & career advisor</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-earn-while-you-learn"><i class="bi bi-cash-coin me-2"></i>earn while you learn</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-internships-placements"><i class="bi bi-briefcase me-2"></i>internships & placements</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-scholarships-financial-aid"><i class="bi bi-mortarboard me-2"></i>scholarships & financial aid</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-anti-ragging-policy"><i class="bi bi-shield-check me-2"></i>anti ragging policy</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-health-wellbeing-services"><i class="bi bi-heart-pulse me-2"></i>health & wellbeing services</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-grievances"><i class="bi bi-chat-left-dots me-2"></i>grievances</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-faqs-help-center"><i class="bi bi-question-circle me-2"></i>faqs & help center</li>
+
+            {{-- Media group — parallel to the Student Support pages above,
+                 same admin behavior (Description + image upload),
+                 page = 'media-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-image me-2"></i>media</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-latest-news-announcements"><i class="bi bi-megaphone me-2"></i>latest news & announcements</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-video-gallery"><i class="bi bi-camera-video me-2"></i>video gallery</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-photo-gallery"><i class="bi bi-images me-2"></i>photo gallery</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-press-media-coverage"><i class="bi bi-newspaper me-2"></i>press & media coverage</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-live-events-webinars"><i class="bi bi-broadcast me-2"></i>live events & webinars</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-public-notices-circulars"><i class="bi bi-clipboard-check me-2"></i>public notices & circulars</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-publications-research-papers"><i class="bi bi-journal-text me-2"></i>publications & research papers</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-social-media-highlights"><i class="bi bi-share me-2"></i>social media highlights</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-infographics-reports"><i class="bi bi-bar-chart-line me-2"></i>infographics & reports</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-student-alumni-spotlight"><i class="bi bi-person-star me-2"></i>student & alumni spotlight</li>
         </ul>
     </div>
 

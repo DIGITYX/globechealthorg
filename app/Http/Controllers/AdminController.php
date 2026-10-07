@@ -476,6 +476,9 @@ class AdminController extends Controller
                 'items.*.text' => 'nullable|string|max:10000',
                 'items.*.body' => 'nullable|string|max:10000',
                 'items.*.url' => 'nullable|string|max:2000',
+                // Activity images — handled separately via file upload.
+                'images' => 'nullable|array',
+                'existing_images' => 'nullable|string',
             ]);
 
             $page = $data['page'];
@@ -494,6 +497,21 @@ class AdminController extends Controller
                 }
             }
 
+            // Handle activity image uploads (for activity-* pages).
+            $existingImagesRaw = $data['existing_images'] ?? '[]';
+            $images = is_string($existingImagesRaw)
+                ? json_decode($existingImagesRaw, true)
+                : $existingImagesRaw;
+            $images = is_array($images) ? $images : [];
+            if ($request->hasFile('activity_images') && in_array($page, array_keys($pages))) {
+                $pageCfg = $pages[$page];
+                if (isset($pageCfg['sections'][$data['section']])) {
+                    foreach ($request->file('activity_images') as $imageFile) {
+                        $images[] = $imageFile->store('activity-images', 'public');
+                    }
+                }
+            }
+
             \App\Models\AboutUsContent::updateOrCreate(
                 ['page' => $page, 'section' => $data['section']],
                 [
@@ -502,6 +520,7 @@ class AdminController extends Controller
                     'body' => $data['body'] ?? null,
                     'description' => $data['description'] ?? null,
                     'items' => $items,
+                    'images' => $images,
                 ]
             );
 

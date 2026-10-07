@@ -16239,7 +16239,7 @@ class AdminController extends Controller
 
         $data = (new \App\Services\Transcript226Service())->buildTranscriptViewData($transcript);
 
-        return view('admindashboard.old-student-transcript', $data);
+        return view('admindashboard.student-226-transcript', $data);
     }
 
     /**
@@ -17856,7 +17856,7 @@ class AdminController extends Controller
                 ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
                 ->findOrFail($doc->source_id);
             $data = (new \App\Services\Transcript226Service())->buildTranscriptViewData($transcript, $doc);
-            return view('admindashboard.old-student-transcript', $data);
+            return view('admindashboard.student-226-transcript', $data);
         }
 
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MARKSHEET) {
@@ -18254,7 +18254,7 @@ class AdminController extends Controller
 
         $data = (new \App\Services\TranscriptNewService())->buildTranscriptViewData($transcript);
 
-        return view('admindashboard.old-student-transcript', $data);
+        return view('admindashboard.new-student-transcript', $data);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -19038,7 +19038,7 @@ class AdminController extends Controller
 
         $controller = new \App\Http\Controllers\InstituteController();
 
-        return $controller->renderNewDuplicatePublic($doc);
+        return $controller->renderNewDuplicatePublic($doc, true);
     }
 
     /**

@@ -8277,8 +8277,10 @@ class InstituteController extends Controller
 
     /**
      * Shared new-student duplicate renderer (institute + admin).
+     * $asAdmin=true (admin panel only) renders the transcript duplicate on the
+     * admin 22-26/new-student design; the institute side keeps its own view.
      */
-    private function renderNewDuplicate(\App\Models\DuplicateNewDocument $doc)
+    private function renderNewDuplicate(\App\Models\DuplicateNewDocument $doc, bool $asAdmin = false)
     {
         $svc = new \App\Services\TranscriptNewService();
 
@@ -8288,7 +8290,7 @@ class InstituteController extends Controller
                 ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
                 ->findOrFail($doc->source_id);
             $data = $svc->buildTranscriptViewData($transcript, $doc);
-            return view('admindashboard.old-student-transcript', $data);
+            return view($asAdmin ? 'admindashboard.new-student-transcript' : 'admindashboard.old-student-transcript', $data);
         }
 
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_LOR) {
@@ -8435,9 +8437,9 @@ class InstituteController extends Controller
     /**
      * Public bridge for the admin duplicate view renderer.
      */
-    public function renderNewDuplicatePublic(\App\Models\DuplicateNewDocument $doc)
+    public function renderNewDuplicatePublic(\App\Models\DuplicateNewDocument $doc, bool $asAdmin = false)
     {
-        return $this->renderNewDuplicate($doc);
+        return $this->renderNewDuplicate($doc, $asAdmin);
     }
 
     // ═══════════════════════════════════════════════════════════════════

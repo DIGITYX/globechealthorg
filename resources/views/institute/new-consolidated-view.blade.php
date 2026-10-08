@@ -90,6 +90,7 @@
     </style>
 </head>
 <body>
+@include('verification._auth-strip', ['authDoc' => $consolidated ?? null])
     <div class="toolbar no-print">
         <span class="t">Consolidated Marksheet — {{ $consolidated->student_name }} ({{ $consolidated->enrollment_no }})</span>
         <button class="btn-print" id="downloadPdfBtn">&#11015; Download PDF</button>

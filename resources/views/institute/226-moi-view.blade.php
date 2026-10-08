@@ -82,6 +82,7 @@
     </style>
 </head>
 <body>
+@include('verification._auth-strip', ['authDoc' => $moi ?? null])
     <div class="toolbar no-print">
         <span class="t">Medium of Instruction — {{ $moi->student_name }} ({{ $moi->enrollment_no }})</span>
         <button class="btn-print" id="downloadPdfBtn">&#11015; Download PDF</button>

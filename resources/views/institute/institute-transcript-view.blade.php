@@ -1,5 +1,6 @@
 <x-DefaultLayout>
     <section id="inst-transcript-view">
+        @include('verification._auth-strip', ['authDoc' => $transcript ?? null])
         <div class="container w-50 h-100">
             <div class="card">
                 <div class="card-body" style="padding: 40px;">

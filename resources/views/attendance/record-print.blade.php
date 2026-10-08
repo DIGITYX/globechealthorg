@@ -71,6 +71,7 @@
     </style>
 </head>
 <body>
+@include('verification._auth-strip', ['authDoc' => $record ?? null])
     <div class="toolbar">
         <button type="button" onclick="window.print()">Print / Save as PDF</button>
         <a href="{{ url()->previous() }}">Back</a>

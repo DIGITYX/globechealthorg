@@ -82,6 +82,7 @@
     </style>
 </head>
 <body>
+@include('verification._auth-strip', ['authDoc' => $migration ?? null])
     <div class="toolbar no-print">
         <span class="t">Migration Card — {{ $migration->student_name }} ({{ $migration->enrollment_no }})</span>
         <button class="btn-print" id="downloadPdfBtn">&#11015; Download PDF</button>

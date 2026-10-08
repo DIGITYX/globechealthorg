@@ -743,6 +743,13 @@ Route::middleware("auth:admin")->group(function () {
 });
 Route::get('verify/document/{token}', [DocumentVerificationController::class, 'show'])->name('document-verify');
 Route::get('verify/institute-document/{token}', [DocumentVerificationController::class, 'showInstitute'])->name('institute-document-verify');
+// PUBLIC Authentication-No verification (Document Auth system Phase 2) —
+// registry driven, additive. Registered AFTER the legacy token routes above
+// (which use two path segments) so they remain untouched.
+Route::get('verify', [DocumentVerificationController::class, 'authLanding'])->name('verify-landing');
+Route::get('verify/{authNo}', [DocumentVerificationController::class, 'verifyByAuthNo'])
+    ->where('authNo', '[A-Za-z0-9]{12}')
+    ->name('verify-auth');
 Route::controller(AuthenticationController::class)->group(function () {
     Route::get("admin-login", "Adminlogin")->name("Adminlogin");
     Route::get("employee-login", "Employeelogin")->name("Employeelogin");

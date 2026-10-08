@@ -15846,6 +15846,10 @@ class AdminController extends Controller
             $transcript->approved_at = now();
             $transcript->save();
 
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated transcript. The section column carries old/22_26/new.
+            $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
+
             return response()->json([
                 'status' => 200,
                 'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
@@ -16180,6 +16184,10 @@ class AdminController extends Controller
             $transcript->approved_at = now();
             $transcript->save();
 
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated transcript. The section column carries old/22_26/new.
+            $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
+
             return response()->json([
                 'status' => 200,
                 'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
@@ -16444,6 +16452,7 @@ class AdminController extends Controller
             }
 
             $app->status = \App\Models\OldDuplicateApplication::STATUS_APPROVED;
+            $this->registerDuplicateAuth($app);
             $app->wallet_txn_id = $txn->id;
             $app->rejection_reason = null;
             $app->approved_at = now();
@@ -16500,6 +16509,13 @@ class AdminController extends Controller
         if ($doc->application->status !== \App\Models\OldDuplicateApplication::STATUS_APPROVED) {
             abort(404, 'Duplicate not approved.');
         }
+
+        // Print the DUPLICATE's own DP Authentication No. (not the original's).
+        // The _auth-strip prefers this shared registry row over the source doc.
+        \Illuminate\Support\Facades\View::share(
+            'authOverride',
+            app(\App\Services\DocumentAuthenticationService::class)->forSource($doc->getTable(), (int) $doc->getKey(), 'DP')
+        );
 
         if ($doc->doc_type === \App\Models\OldDuplicateDocument::TYPE_TRANSCRIPT) {
             $transcript = \App\Models\OldTranscript::with('subjects')
@@ -16692,6 +16708,10 @@ class AdminController extends Controller
             $lor->approved_at = now();
             $lor->rejection_reason = null;
             $lor->save();
+
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated LOR (idempotent — never re-codes an existing document).
+            $this->registerDocumentAuth($lor, '22_26', 'LR');
 
             return response()->json([
                 'status' => 200,
@@ -16922,6 +16942,11 @@ class AdminController extends Controller
             $cert->approved_at = now();
             $cert->rejection_reason = null;
             $cert->save();
+
+            // Document Authentication: mint the public Auth No. for this new
+            // 22-26 certificate document (PC/CC/BC/TC/CT/AT by type).
+            $certDocCodes = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'];
+            $this->registerDocumentAuth($cert, '22_26', $certDocCodes[$docKey] ?? 'PC');
 
             return response()->json([
                 'status' => 200,
@@ -17154,6 +17179,9 @@ class AdminController extends Controller
             $moi->rejection_reason = null;
             $moi->save();
 
+            // Document Authentication: mint the public Auth No. for this new MOI.
+            $this->registerDocumentAuth($moi, '22_26', 'MI');
+
             return response()->json([
                 'status' => 200,
                 'message' => 'MOI request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. MOI No: ' . $moiNo,
@@ -17377,6 +17405,9 @@ class AdminController extends Controller
             $migration->approved_at = now();
             $migration->rejection_reason = null;
             $migration->save();
+
+            // Document Authentication: mint the public Auth No. for this new Migration Card.
+            $this->registerDocumentAuth($migration, '22_26', 'MG');
 
             return response()->json([
                 'status' => 200,
@@ -17609,6 +17640,9 @@ class AdminController extends Controller
             $consolidated->rejection_reason = null;
             $consolidated->save();
 
+            // Document Authentication: mint the public Auth No. for this new Consolidated Marksheet.
+            $this->registerDocumentAuth($consolidated, '22_26', 'CM');
+
             return response()->json([
                 'status' => 200,
                 'message' => 'Consolidated Marksheet request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Consolidated No: ' . $consolidatedNo,
@@ -17819,6 +17853,7 @@ class AdminController extends Controller
             }
 
             $app->status = \App\Models\Duplicate226Application::STATUS_APPROVED;
+            $this->registerDuplicateAuth($app);
             $app->wallet_txn_id = $txn->id;
             $app->rejection_reason = null;
             $app->approved_at = now();
@@ -18202,6 +18237,10 @@ class AdminController extends Controller
             $transcript->approved_at = now();
             $transcript->save();
 
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated transcript. The section column carries old/22_26/new.
+            $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
+
             return response()->json([
                 'status' => 200,
                 'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
@@ -18501,6 +18540,15 @@ class AdminController extends Controller
 
             $doc->save();
 
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated new-student document.
+            $this->registerDocumentAuth($doc, 'new', match ($type) {
+                'lor' => 'LR',
+                'moi' => 'MI',
+                'migration' => 'MG',
+                'consolidated' => 'CM',
+            });
+
             return response()->json([
                 'status' => 200,
                 'message' => $label . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. No: ' . $docNo,
@@ -18509,6 +18557,112 @@ class AdminController extends Controller
             return response()->json(['status' => 404, 'message' => 'Request not found.'], 404);
         } catch (\Exception $e) {
             return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Register a freshly generated document in the central Authentication
+     * registry (docs/DOCUMENT_AUTHENTICATION_SYSTEM.md).
+     *
+     * ADDITIVE + idempotent: call only where a NEW document's codes are minted
+     * (i.e. at approval). It never re-codes or alters an already-generated row;
+     * issue() simply returns the existing registry row if one is present.
+     */
+    private function registerDocumentAuth($row, string $section, string $docCode, array $extra = []): void
+    {
+        try {
+            app(\App\Services\DocumentAuthenticationService::class)->issue(
+                $section,
+                $row->enrollment_no ?? $row->enrollment_number ?? null,
+                $docCode,
+                $row->getTable(),
+                (int) $row->getKey(),
+                array_merge([
+                    'student_name' => $row->student_name ?? null,
+                    'student_id' => $row->enrollment_no ?? null,
+                    'course' => $row->course ?? null,
+                    'session' => $row->session ?? null,
+                    'issue_date' => $row->issue_date ?? null,
+                ], $extra),
+                $row->issue_date ? (int) date('Y', strtotime((string) $row->issue_date)) : (int) date('Y')
+            );
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Document authentication issue failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Register the Authentication No. for every copy in a just-approved
+     * duplicate application. Each copy gets a DP-coded Auth No.; when the
+     * ORIGINAL document has a registry row the duplicate is linked to it via
+     * original_auth_no (status Duplicate). The original is never touched.
+     */
+    private function registerDuplicateAuth($app): void
+    {
+        try {
+            $section = match (get_class($app)) {
+                \App\Models\Duplicate226Application::class => '22_26',
+                \App\Models\DuplicateNewApplication::class => 'new',
+                \App\Models\OldDuplicateApplication::class => 'old',
+                default => null,
+            };
+            if ($section === null) {
+                return;
+            }
+
+            // The logical key is exactly the student_section value (old/22_26/new).
+            $sectionKey = $section;
+
+            $service = app(\App\Services\DocumentAuthenticationService::class);
+
+            $codes = [
+                'transcript' => 'TR',
+                'certificate' => 'PC',
+                'provisional' => 'PC',
+                'character' => 'CC',
+                'bonafide' => 'BC',
+                'transfer' => 'TC',
+                'course_completion' => 'CT',
+                'attendance' => 'AT',
+                'attendance_record' => 'AT',
+                'lor' => 'LR',
+                'moi' => 'MI',
+                'migration' => 'MG',
+                'consolidated' => 'CM',
+            ];
+
+            foreach ($app->documents as $doc) {
+                $code = $codes[$doc->doc_type] ?? null;
+                $original = $code
+                    ? \App\Models\DocumentAuthentication::where('student_section', $sectionKey)
+                        ->where('enrollment_no', $app->enrollment_no)
+                        ->where('document_code', $code)
+                        ->where('document_version', 1)
+                        ->first()
+                    : null;
+
+                $snapshot = [
+                    'enrollment_no' => $app->enrollment_no,
+                    'student_name' => $app->student_name ?? null,
+                    'course' => $app->course ?? null,
+                    'session' => $app->session ?? null,
+                    'issue_date' => $doc->date_of_issue ?? null,
+                ];
+
+                if ($original) {
+                    $service->issueDuplicate($original->auth_no, null, $snapshot, $doc->getTable(), (int) $doc->getKey());
+                } else {
+                    // Original predates the registry (already-generated doc). The
+                    // duplicate still gets its own DP identity, status Duplicate.
+                    $row = $service->issue($section, $app->enrollment_no, 'DP', $doc->getTable(), (int) $doc->getKey(), $snapshot, (int) date('Y'));
+                    if ($row->status !== \App\Models\DocumentAuthentication::STATUS_DUPLICATE) {
+                        $row->status = \App\Models\DocumentAuthentication::STATUS_DUPLICATE;
+                        $row->save();
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Document authentication (duplicate) issue failed: ' . $e->getMessage());
         }
     }
 
@@ -18747,6 +18901,11 @@ class AdminController extends Controller
             $cert->approved_at = now();
             $cert->rejection_reason = null;
             $cert->save();
+
+            // Document Authentication: mint the public Auth No. for this new
+            // New-student certificate document (PC/CC/BC/TC/CT/AT by type).
+            $certDocCodes = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'];
+            $this->registerDocumentAuth($cert, 'new', $certDocCodes[$docKey] ?? 'PC');
 
             return response()->json([
                 'status' => 200,
@@ -19016,6 +19175,7 @@ class AdminController extends Controller
             }
 
             $app->status = \App\Models\DuplicateNewApplication::STATUS_APPROVED;
+            $this->registerDuplicateAuth($app);
             $app->wallet_txn_id = $txn->id;
             $app->approved_at = now();
             $app->save();
@@ -19675,6 +19835,10 @@ class AdminController extends Controller
             $record->status = \App\Models\AttendanceRecord::STATUS_APPROVED;
             $record->approved_at = now();
             $record->save();
+
+            // Document Authentication: mint the public Auth No. for this new
+            // Attendance Certificate (section carries old/22_26/new).
+            $this->registerDocumentAuth($record, $record->section, 'AT');
 
             return response()->json([
                 'status' => 200,

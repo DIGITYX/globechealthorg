@@ -7225,6 +7225,13 @@ class InstituteController extends Controller
     {
         $svc = new \App\Services\Duplicate226Service();
 
+        // Print the DUPLICATE's own DP Authentication No. (not the original's).
+        // The _auth-strip prefers this shared registry row over the source doc.
+        \Illuminate\Support\Facades\View::share(
+            'authOverride',
+            app(\App\Services\DocumentAuthenticationService::class)->forSource($doc->getTable(), (int) $doc->getKey(), 'DP')
+        );
+
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_TRANSCRIPT) {
             $transcript = \App\Models\OldTranscript::with('subjects')
                 ->where('section', '22_26')
@@ -8283,6 +8290,13 @@ class InstituteController extends Controller
     private function renderNewDuplicate(\App\Models\DuplicateNewDocument $doc, bool $asAdmin = false)
     {
         $svc = new \App\Services\TranscriptNewService();
+
+        // Print the DUPLICATE's own DP Authentication No. (not the original's).
+        // The _auth-strip prefers this shared registry row over the source doc.
+        \Illuminate\Support\Facades\View::share(
+            'authOverride',
+            app(\App\Services\DocumentAuthenticationService::class)->forSource($doc->getTable(), (int) $doc->getKey(), 'DP')
+        );
 
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_TRANSCRIPT) {
             $transcript = \App\Models\OldTranscript::with('subjects')

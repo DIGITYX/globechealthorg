@@ -82,6 +82,7 @@
     </style>
 </head>
 <body>
+@include('verification._auth-strip', ['authDoc' => $lor ?? null])
     <div class="toolbar no-print">
         <span class="t">Letter of Recommendation — {{ $lor->student_name }} ({{ $lor->enrollment_no }})</span>
         <button class="btn-print" id="downloadPdfBtn">&#11015; Download PDF</button>

@@ -78,6 +78,7 @@
     </style>
 </head>
 <body>
+@include('verification._auth-strip', ['authDoc' => $cert ?? null])
     <div class="toolbar">
         <span class="t">RAHSC — {{ $docLabel }} ({{ $batchText ?? '22-26 Batch' }})</span>
         <button class="btn-print" onclick="window.print()">Print / Save PDF</button>

@@ -1,6 +1,21 @@
 <x-DefaultLayout>
     <section id="inst-transcript-view">
         @include('verification._auth-strip', ['authDoc' => $transcript ?? null])
+        @php
+            // Display-only (§14): legacy transcript_no is shown ONLY for the old
+            // (RA) section. 22_26 / new show the registry Document Serial No.
+            $__section = $transcript->section ?? null;
+            $__isOld = $__section === 'old' || $__section === null;
+            $__serial = null;
+            if (!$__isOld) {
+                try {
+                    $__serial = app(\App\Services\DocumentAuthenticationService::class)
+                        ->serialFor($transcript, 'TR');
+                } catch (\Throwable $e) {
+                    $__serial = null;
+                }
+            }
+        @endphp
         <div class="container w-50 h-100">
             <div class="card">
                 <div class="card-body" style="padding: 40px;">
@@ -31,8 +46,10 @@
                     {{-- Title --}}
                     <div style="text-align: center; margin: 25px 0;">
                         <h2 style="font-size: 32px; color: #9a2d2d; font-weight: normal;">TRANSCRIPT</h2>
-                        @if(!empty($transcript->transcript_no))
+                        @if(!empty($transcript->transcript_no) && $__isOld)
                         <p style="font-size: 15px; color: #9a2d2d; margin-top: 8px; font-weight: 600;">TRANSCRIPT NO : {{ $transcript->transcript_no }}</p>
+                        @elseif(!$__isOld)
+                        <p style="font-size: 15px; color: #9a2d2d; margin-top: 8px; font-weight: 600;">SERIAL NO : {{ $__serial ?: '—' }}</p>
                         @endif
                     </div>
 

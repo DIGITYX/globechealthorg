@@ -122,7 +122,7 @@
         } catch (\Throwable $e) { $barcodeImg = null; }
 
         $qrText = 'NAME: ' . ($lor->student_name ?? '') . ', ENROLLMENT NO: ' . ($lor->enrollment_no ?? '') .
-            ', COURSE: ' . ($lor->course ?? '') . ', LOR NO: ' . ($lor->lor_no ?? '') .
+            ', COURSE: ' . ($lor->course ?? '') .
             ', DATE OF ISSUE: ' . $shownDate;
         $qrSrc = 'https://quickchart.io/qr?text=' . urlencode($qrText);
     @endphp
@@ -137,7 +137,14 @@
         </div>
 
         <div class="doc-title"><span>LETTER OF RECOMMENDATION</span></div>
-        <div class="doc-sub">LOR NO: {{ $lor->lor_no }} &nbsp;|&nbsp; SR. NO: {{ $lor->serial_no }}</div>
+        @php
+            try {
+                $__ds = (isset($authOverride) && $authOverride) ? $authOverride
+                    : app(\App\Services\DocumentAuthenticationService::class)->forSource($lor->getTable(), (int) $lor->getKey());
+                $docSerial = (string) ($__ds?->document_serial_no ?? '');
+            } catch (\Throwable $e) { $docSerial = ''; }
+        @endphp
+        <div class="doc-sub">SR. NO: {{ $docSerial ?: '—' }}</div>
 
         <div class="certify">
             This is to certify that {{ $salut }} <b>{{ $studentName }}</b>

@@ -15913,7 +15913,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service) {
+            // 22-26 display rule: show the registry Document Serial No., never the
+            // legacy transcript_no (docs/DOCUMENT_AUTHENTICATION_SYSTEM.md §14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'TR');
+
+            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $t->id,
                     'institute_id' => $t->institute_id,
@@ -15922,7 +15927,7 @@ class AdminController extends Controller
                     'student_name' => $t->student_name,
                     'course' => $t->course,
                     'status' => $t->status,
-                    'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -16186,12 +16191,14 @@ class AdminController extends Controller
 
             // Document Authentication: mint the public Auth No. for this newly
             // generated transcript. The section column carries old/22_26/new.
-            $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
+            $docAuth = $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
 
+            // Display rule (§14): 22-26 / new show the registry Document Serial
+            // No. in the toast/response — never the legacy transcript_no.
             return response()->json([
                 'status' => 200,
-                'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
-                'transcript_no' => $transcriptNo,
+                'message' => 'Transcript approved successfully. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
+                'document_serial_no' => $docAuth?->document_serial_no,
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
@@ -16572,7 +16579,11 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($l) use ($tab, $service) {
+            // 22-26 display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'LR');
+
+            $rows = $paged->getCollection()->map(function ($l) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $l->id,
                     'institute_name' => $l->institute_name,
@@ -16580,7 +16591,7 @@ class AdminController extends Controller
                     'student_name' => $l->student_name,
                     'course' => $l->course,
                     'status' => $l->status,
-                    'lor_no' => $l->lor_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $l),
                     'issue_date' => $l->issue_date ? \Carbon\Carbon::parse($l->issue_date)->format('d-m-Y') : null,
                     'amount' => $l->amount !== null ? (float) $l->amount : null,
                     'rejection_reason' => $l->rejection_reason,
@@ -16711,11 +16722,11 @@ class AdminController extends Controller
 
             // Document Authentication: mint the public Auth No. for this newly
             // generated LOR (idempotent — never re-codes an existing document).
-            $this->registerDocumentAuth($lor, '22_26', 'LR');
+            $docAuth = $this->registerDocumentAuth($lor, '22_26', 'LR');
 
             return response()->json([
                 'status' => 200,
-                'message' => 'LOR request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. LOR No: ' . $lorNo,
+                'message' => 'LOR request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'LOR request not found.'], 404);
@@ -16803,7 +16814,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($c) use ($tab, $service, $docKey) {
+            // 22-26 / new display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $certAuthCode = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'][$docKey] ?? 'PC';
+            $authMap = $authSvc->mapForSources($paged->getCollection(), $certAuthCode);
+
+            $rows = $paged->getCollection()->map(function ($c) use ($tab, $service, $docKey, $authSvc, $authMap) {
                 $row = [
                     'id' => $c->id,
                     'institute_name' => $c->institute_name,
@@ -16812,7 +16828,7 @@ class AdminController extends Controller
                     'course' => $c->course,
                     'status' => $c->status,
                     'mode' => $c->mode ?? 'normal',
-                    'certificate_no' => $c->certificate_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $c),
                     'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
                     'amount' => $c->amount !== null ? (float) $c->amount : null,
                     'rejection_reason' => $c->rejection_reason,
@@ -16946,11 +16962,11 @@ class AdminController extends Controller
             // Document Authentication: mint the public Auth No. for this new
             // 22-26 certificate document (PC/CC/BC/TC/CT/AT by type).
             $certDocCodes = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'];
-            $this->registerDocumentAuth($cert, '22_26', $certDocCodes[$docKey] ?? 'PC');
+            $docAuth = $this->registerDocumentAuth($cert, '22_26', $certDocCodes[$docKey] ?? 'PC');
 
             return response()->json([
                 'status' => 200,
-                'message' => $cfg['label'] . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Certificate No: ' . $certNo,
+                'message' => $cfg['label'] . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => $cfg['label'] . ' request not found.'], 404);
@@ -17042,7 +17058,11 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service) {
+            // 22-26 display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'MI');
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $m->id,
                     'institute_name' => $m->institute_name,
@@ -17050,7 +17070,7 @@ class AdminController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'moi_no' => $m->moi_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -17180,11 +17200,11 @@ class AdminController extends Controller
             $moi->save();
 
             // Document Authentication: mint the public Auth No. for this new MOI.
-            $this->registerDocumentAuth($moi, '22_26', 'MI');
+            $docAuth = $this->registerDocumentAuth($moi, '22_26', 'MI');
 
             return response()->json([
                 'status' => 200,
-                'message' => 'MOI request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. MOI No: ' . $moiNo,
+                'message' => 'MOI request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'MOI request not found.'], 404);
@@ -17269,7 +17289,11 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service) {
+            // 22-26 display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'MG');
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $m->id,
                     'institute_name' => $m->institute_name,
@@ -17277,7 +17301,7 @@ class AdminController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'migration_no' => $m->migration_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -17407,11 +17431,11 @@ class AdminController extends Controller
             $migration->save();
 
             // Document Authentication: mint the public Auth No. for this new Migration Card.
-            $this->registerDocumentAuth($migration, '22_26', 'MG');
+            $docAuth = $this->registerDocumentAuth($migration, '22_26', 'MG');
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Migration Card request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Migration No: ' . $migrationNo,
+                'message' => 'Migration Card request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Migration Card request not found.'], 404);
@@ -17498,7 +17522,11 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service) {
+            // 22-26 display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'CM');
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $m->id,
                     'institute_name' => $m->institute_name,
@@ -17506,7 +17534,7 @@ class AdminController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'consolidated_no' => $m->consolidated_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -17641,11 +17669,11 @@ class AdminController extends Controller
             $consolidated->save();
 
             // Document Authentication: mint the public Auth No. for this new Consolidated Marksheet.
-            $this->registerDocumentAuth($consolidated, '22_26', 'CM');
+            $docAuth = $this->registerDocumentAuth($consolidated, '22_26', 'CM');
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Consolidated Marksheet request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Consolidated No: ' . $consolidatedNo,
+                'message' => 'Consolidated Marksheet request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Consolidated Marksheet request not found.'], 404);
@@ -17726,8 +17754,13 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($app) {
-                $docs = $app->documents->map(function ($d) {
+            // 22-26 duplicate display rule: each copy prints its own DP Document
+            // Serial No. from the registry, never the legacy duplicate_no (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection()->flatMap->documents, 'DP');
+
+            $rows = $paged->getCollection()->map(function ($app) use ($authSvc, $authMap) {
+                $docs = $app->documents->map(function ($d) use ($authSvc, $authMap) {
                     $certKey = \App\Models\Duplicate226Document::certKeyFor($d->doc_type);
                     return [
                         'id' => $d->id,
@@ -17740,7 +17773,7 @@ class AdminController extends Controller
                         'mode' => $d->mode ?? 'normal',
                         'fee' => (float) $d->fee,
                         'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                        'duplicate_no' => $d->duplicate_no,
+                        'document_serial_no' => $authSvc->serialFromMap($authMap, $d),
                     ];
                 })->values();
                 return [
@@ -17978,7 +18011,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service) {
+            // New-student display rule: show the registry Document Serial No.,
+            // never the legacy transcript_no (docs §14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'TR');
+
+            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $t->id,
                     'institute_id' => $t->institute_id,
@@ -17987,7 +18025,7 @@ class AdminController extends Controller
                     'student_name' => $t->student_name,
                     'course' => $t->course,
                     'status' => $t->status,
-                    'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -18239,12 +18277,14 @@ class AdminController extends Controller
 
             // Document Authentication: mint the public Auth No. for this newly
             // generated transcript. The section column carries old/22_26/new.
-            $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
+            $docAuth = $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
 
+            // Display rule (§14): 22-26 / new show the registry Document Serial
+            // No. in the toast/response — never the legacy transcript_no.
             return response()->json([
                 'status' => 200,
-                'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
-                'transcript_no' => $transcriptNo,
+                'message' => 'Transcript approved successfully. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
+                'document_serial_no' => $docAuth?->document_serial_no,
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
@@ -18371,7 +18411,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $feeResolver, $docNoColumn) {
+            // New-student display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authCode = ['lor' => 'LR', 'moi' => 'MI', 'migration' => 'MG', 'consolidated' => 'CM'][$type] ?? 'LR';
+            $authMap = $authSvc->mapForSources($paged->getCollection(), $authCode);
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $feeResolver, $docNoColumn, $authSvc, $authMap) {
                 $row = [
                     'id' => $m->id,
                     'institute_name' => $m->institute_name,
@@ -18379,7 +18424,7 @@ class AdminController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'doc_no' => $m->{$docNoColumn},
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -18542,7 +18587,7 @@ class AdminController extends Controller
 
             // Document Authentication: mint the public Auth No. for this newly
             // generated new-student document.
-            $this->registerDocumentAuth($doc, 'new', match ($type) {
+            $docAuth = $this->registerDocumentAuth($doc, 'new', match ($type) {
                 'lor' => 'LR',
                 'moi' => 'MI',
                 'migration' => 'MG',
@@ -18551,7 +18596,7 @@ class AdminController extends Controller
 
             return response()->json([
                 'status' => 200,
-                'message' => $label . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. No: ' . $docNo,
+                'message' => $label . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Request not found.'], 404);
@@ -18568,10 +18613,10 @@ class AdminController extends Controller
      * (i.e. at approval). It never re-codes or alters an already-generated row;
      * issue() simply returns the existing registry row if one is present.
      */
-    private function registerDocumentAuth($row, string $section, string $docCode, array $extra = []): void
+    private function registerDocumentAuth($row, string $section, string $docCode, array $extra = []): ?\App\Models\DocumentAuthentication
     {
         try {
-            app(\App\Services\DocumentAuthenticationService::class)->issue(
+            $auth = app(\App\Services\DocumentAuthenticationService::class)->issue(
                 $section,
                 $row->enrollment_no ?? $row->enrollment_number ?? null,
                 $docCode,
@@ -18586,8 +18631,12 @@ class AdminController extends Controller
                 ], $extra),
                 $row->issue_date ? (int) date('Y', strtotime((string) $row->issue_date)) : (int) date('Y')
             );
+
+            return $auth;
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::warning('Document authentication issue failed: ' . $e->getMessage());
+
+            return null;
         }
     }
 
@@ -18766,7 +18815,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($c) use ($tab, $service, $docKey) {
+            // 22-26 / new display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $certAuthCode = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'][$docKey] ?? 'PC';
+            $authMap = $authSvc->mapForSources($paged->getCollection(), $certAuthCode);
+
+            $rows = $paged->getCollection()->map(function ($c) use ($tab, $service, $docKey, $authSvc, $authMap) {
                 $row = [
                     'id' => $c->id,
                     'institute_name' => $c->institute_name,
@@ -18775,7 +18829,7 @@ class AdminController extends Controller
                     'course' => $c->course,
                     'status' => $c->status,
                     'mode' => $c->mode ?? 'normal',
-                    'certificate_no' => $c->certificate_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $c),
                     'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
                     'amount' => $c->amount !== null ? (float) $c->amount : null,
                     'rejection_reason' => $c->rejection_reason,
@@ -18905,11 +18959,11 @@ class AdminController extends Controller
             // Document Authentication: mint the public Auth No. for this new
             // New-student certificate document (PC/CC/BC/TC/CT/AT by type).
             $certDocCodes = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'];
-            $this->registerDocumentAuth($cert, 'new', $certDocCodes[$docKey] ?? 'PC');
+            $docAuth = $this->registerDocumentAuth($cert, 'new', $certDocCodes[$docKey] ?? 'PC');
 
             return response()->json([
                 'status' => 200,
-                'message' => $cfg['label'] . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Certificate No: ' . $certNo,
+                'message' => $cfg['label'] . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => $cfg['label'] . ' request not found.'], 404);
@@ -18992,7 +19046,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($app) use ($tab, $service) {
+            // New duplicate display rule: each copy prints its own DP Document
+            // Serial No. from the registry, never the legacy duplicate_no (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection()->flatMap->documents, 'DP');
+
+            $rows = $paged->getCollection()->map(function ($app) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $app->id,
                     'institute_name' => $app->institute_name,
@@ -19004,7 +19063,7 @@ class AdminController extends Controller
                     'rejection_reason' => $app->rejection_reason,
                     'requested_at' => $app->requested_at ? $app->requested_at->format('d-m-Y h:i A') : null,
                     'approved_at' => $app->approved_at ? $app->approved_at->format('d-m-Y h:i A') : null,
-                    'documents' => $app->documents->map(function ($d) {
+                    'documents' => $app->documents->map(function ($d) use ($authSvc, $authMap) {
                         return [
                             'id' => $d->id,
                             'doc_type' => $d->doc_type,
@@ -19017,7 +19076,7 @@ class AdminController extends Controller
                             'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                            'duplicate_no' => $d->duplicate_no,
+                            'document_serial_no' => $authSvc->serialFromMap($authMap, $d),
                         ];
                     })->values(),
                 ];
@@ -19551,7 +19610,16 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($r) use ($tab, $service) {
+            // Attendance certificates exist only for 22-26 / new students, so the
+            // registry Document Serial No. always replaces the legacy number (§14).
+            // mapForDisplay: an Attendance Record and an Attendance Certificate
+            // share code AT, so a record can resolve to the certificate's row —
+            // the printed page already resolves source → logical, and this keeps
+            // the list in step with it (2 queries, never N+1).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForDisplay($paged->getCollection(), 'AT');
+
+            $rows = $paged->getCollection()->map(function ($r) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $r->id,
                     'section' => $r->section,
@@ -19562,7 +19630,7 @@ class AdminController extends Controller
                     'student_name' => $r->student_name,
                     'course' => $r->course,
                     'status' => $r->status,
-                    'attendance_no' => $r->attendance_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $r),
                     'issue_date' => $r->issue_date ? \Carbon\Carbon::parse($r->issue_date)->format('d-m-Y') : null,
                     'amount' => $r->amount !== null ? (float) $r->amount : null,
                     'total_percentage' => $r->total_percentage !== null ? (float) $r->total_percentage : null,
@@ -19838,12 +19906,12 @@ class AdminController extends Controller
 
             // Document Authentication: mint the public Auth No. for this new
             // Attendance Certificate (section carries old/22_26/new).
-            $this->registerDocumentAuth($record, $record->section, 'AT');
+            $docAuth = $this->registerDocumentAuth($record, $record->section, 'AT');
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Attendance record approved successfully. Attendance No: ' . $attendanceNo,
-                'attendance_no' => $attendanceNo,
+                'message' => 'Attendance record approved successfully. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
+                'document_serial_no' => $docAuth?->document_serial_no,
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);

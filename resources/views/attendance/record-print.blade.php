@@ -90,9 +90,28 @@
 
         <div class="center" style="margin:22px 0 6px;">
             <h1 class="maroon">ATTENDANCE RECORD</h1>
-            @if(!empty($record->attendance_no))
+            {{-- Display-only (§14): legacy attendance_no only for old (RA); 22_26/new
+                 show the registry Document Serial No. (which _auth-strip also prints). --}}
+            @php
+                $__attSection = $record->section ?? null;
+                $__attOld = $__attSection === 'old';
+                $__attSerial = null;
+                if (!$__attOld) {
+                    try {
+                        $__attSerial = app(\App\Services\DocumentAuthenticationService::class)
+                            ->serialFor($record, 'AT');
+                    } catch (\Throwable $e) {
+                        $__attSerial = null;
+                    }
+                }
+            @endphp
+            @if($__attOld && !empty($record->attendance_no))
                 <p class="maroon" style="font-weight:600;margin:6px 0 0;">
                     ATTENDANCE NO : {{ $record->attendance_no }}
+                </p>
+            @elseif(!$__attOld)
+                <p class="maroon" style="font-weight:600;margin:6px 0 0;">
+                    SERIAL NO : {{ $__attSerial ?: '—' }}
                 </p>
             @endif
         </div>

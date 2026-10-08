@@ -3530,13 +3530,12 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze" style="color:#7a0202;">Transcript No</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="inst-226-t-approved-tbody"></tbody>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>                                                            <th class="fze" style="color:#7a0202;">Document Serial No</th>
+                                                            <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                            <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="inst-226-t-approved-tbody"></tbody>
                                         </table>
                                     </div>
                                     <div id="inst-226-t-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved transcripts yet.</div>
@@ -3619,7 +3618,7 @@
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
                                                     <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze" style="color:#7a0202;">Attendance No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Overall %</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
@@ -3709,7 +3708,7 @@
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
                                                     <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze" style="color:#7a0202;">Attendance No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Overall %</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
@@ -3782,7 +3781,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">LOR No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -3856,7 +3855,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">MOI No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -3930,7 +3929,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Migration No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -4004,7 +4003,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Consolidated No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -4081,7 +4080,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Certificate No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -4160,11 +4159,10 @@
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Duplicate No.</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>                                                            <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-d-app-tbody"></tbody>
@@ -4249,13 +4247,12 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze" style="color:#7a0202;">Transcript No</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="inst-new-t-approved-tbody"></tbody>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>                                                            <th class="fze" style="color:#7a0202;">Document Serial No</th>
+                                                            <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                            <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="inst-new-t-approved-tbody"></tbody>
                                         </table>
                                     </div>
                                     <div id="inst-new-t-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved transcripts yet.</div>
@@ -4315,7 +4312,7 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">LOR No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
@@ -4380,7 +4377,7 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">MOI No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
@@ -4445,7 +4442,7 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Migration No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
@@ -4510,7 +4507,7 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Consolidated No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
@@ -4586,11 +4583,10 @@
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Duplicate No.</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>                                                            <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-d-app-tbody"></tbody>
@@ -4774,7 +4770,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Certificate No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>

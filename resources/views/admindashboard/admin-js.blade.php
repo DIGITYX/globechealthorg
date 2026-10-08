@@ -19059,7 +19059,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19263,7 +19263,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (l.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
-                            '<td class="fze">' + (l.lor_no || '-') + '</td>' +
+                            '<td class="fze">' + (l.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.amount !== null && l.amount !== undefined ? Number(l.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19381,7 +19381,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.moi_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.amount !== null && m.amount !== undefined ? Number(m.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19499,7 +19499,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.migration_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.amount !== null && m.amount !== undefined ? Number(m.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19617,7 +19617,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.consolidated_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.amount !== null && m.amount !== undefined ? Number(m.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19748,7 +19748,7 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.institute_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
-                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze">' + (c.document_serial_no || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.amount !== null && c.amount !== undefined ? Number(c.amount).toFixed(2) : '-') + '</td>' +
                                 '<td class="text-center"><a href="{{ url("admin/226-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19849,7 +19849,7 @@ function dsFormatDisplay(dateStr) {
                             '</td></tr>';
                     } else {
                         var docBadges = (a.documents || []).map(function (d) {
-                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.document_serial_no || '') + '</small></span>';
                         }).join('');
                         var docBtns = (a.documents || []).map(function (d) {
                             return '<a href="{{ url("admin/226-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
@@ -20031,7 +20031,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/new-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -20177,28 +20177,28 @@ function dsFormatDisplay(dateStr) {
                 emptyReq: '#tnew-lor-request-empty', emptyApp: '#tnew-lor-approved-empty',
                 tabs: '#tnew-lor-request-pane|#tnew-lor-approved-pane', nav: '.nav-student-new-lor',
                 listUrl: '{{ route("admin-new-lors") }}', approveUrl: '{{ route("admin-new-lor-approve") }}', rejectUrl: '{{ route("admin-new-lor-reject") }}',
-                viewBase: '{{ url("admin/new-lor/view") }}', docNoKey: 'doc_no', heading: 'New Student LOR'
+                viewBase: '{{ url("admin/new-lor/view") }}', docNoKey: 'document_serial_no', heading: 'New Student LOR'
             },
             moi: {
                 filter: '#tnew-moi-institute-filter', tbodyReq: '#tnew-moi-request-tbody', tbodyApp: '#tnew-moi-approved-tbody',
                 emptyReq: '#tnew-moi-request-empty', emptyApp: '#tnew-moi-approved-empty',
                 tabs: '#tnew-moi-request-pane|#tnew-moi-approved-pane', nav: '.nav-student-new-moi',
                 listUrl: '{{ route("admin-new-mois") }}', approveUrl: '{{ route("admin-new-moi-approve") }}', rejectUrl: '{{ route("admin-new-moi-reject") }}',
-                viewBase: '{{ url("admin/new-moi/view") }}', docNoKey: 'doc_no', heading: 'New Student MOI'
+                viewBase: '{{ url("admin/new-moi/view") }}', docNoKey: 'document_serial_no', heading: 'New Student MOI'
             },
             migration: {
                 filter: '#tnew-mig-institute-filter', tbodyReq: '#tnew-mig-request-tbody', tbodyApp: '#tnew-mig-approved-tbody',
                 emptyReq: '#tnew-mig-request-empty', emptyApp: '#tnew-mig-approved-empty',
                 tabs: '#tnew-mig-request-pane|#tnew-mig-approved-pane', nav: '.nav-student-new-migration',
                 listUrl: '{{ route("admin-new-migrations") }}', approveUrl: '{{ route("admin-new-migration-approve") }}', rejectUrl: '{{ route("admin-new-migration-reject") }}',
-                viewBase: '{{ url("admin/new-migration/view") }}', docNoKey: 'doc_no', heading: 'New Student Migration Card'
+                viewBase: '{{ url("admin/new-migration/view") }}', docNoKey: 'document_serial_no', heading: 'New Student Migration Card'
             },
             consolidated: {
                 filter: '#tnew-cons-institute-filter', tbodyReq: '#tnew-cons-request-tbody', tbodyApp: '#tnew-cons-approved-tbody',
                 emptyReq: '#tnew-cons-request-empty', emptyApp: '#tnew-cons-approved-empty',
                 tabs: '#tnew-cons-request-pane|#tnew-cons-approved-pane', nav: '.nav-student-new-consolidated',
                 listUrl: '{{ route("admin-new-consolidateds") }}', approveUrl: '{{ route("admin-new-consolidated-approve") }}', rejectUrl: '{{ route("admin-new-consolidated-reject") }}',
-                viewBase: '{{ url("admin/new-consolidated/view") }}', docNoKey: 'doc_no', heading: 'New Student Consolidated Marksheet'
+                viewBase: '{{ url("admin/new-consolidated/view") }}', docNoKey: 'document_serial_no', heading: 'New Student Consolidated Marksheet'
             }
         };
         var tnewDocActiveTab = {};
@@ -20399,7 +20399,7 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.institute_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
-                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze">' + (c.document_serial_no || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.amount !== null && c.amount !== undefined ? Number(c.amount).toFixed(2) : '-') + '</td>' +
                                 '<td class="text-center"><a href="{{ url("admin/new-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -20495,7 +20495,7 @@ function dsFormatDisplay(dateStr) {
                             '</td></tr>';
                     } else {
                         var docBadges = (a.documents || []).map(function (d) {
-                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.document_serial_no || '') + '</small></span>';
                         }).join('');
                         var docBtns = (a.documents || []).map(function (d) {
                             return '<a href="{{ url("admin/new-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
@@ -21018,7 +21018,7 @@ function dsFormatDisplay(dateStr) {
                     }
 
                     html += '<td class="fze">' + esc(r.course) + '</td>';
-                    html += '<td class="fze">' + esc(r.attendance_no) + '</td>';
+                    html += '<td class="fze">' + esc(r.document_serial_no || '-') + '</td>';
                     html += '<td class="fze text-center">' + pctCell(r.total_percentage) + '</td>';
                     html += '<td class="fze text-center">' + esc(r.issue_date) + '</td>';
                     html += '<td class="fze text-center">'

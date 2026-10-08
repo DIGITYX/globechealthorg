@@ -5007,6 +5007,48 @@ class InstituteController extends Controller
     }
 
     /**
+     * Registry Document-Serial map for the current list request.
+     *
+     * Batch-resolved once per list endpoint (ONE query) instead of per row, and
+     * held on the instance so the row-mapping closures can read it without a
+     * capture — the closures below bind $this automatically.
+     *
+     * 22-26 / new students display the registry Document Serial No. in place of
+     * the legacy per-document number (docs/DOCUMENT_AUTHENTICATION_SYSTEM.md §14).
+     */
+    private array $docAuthSerialMap = [];
+
+    /** Document Serial No. for a row, from the batch map (null → caller shows "—"). */
+    private function serialOf($row): ?string
+    {
+        if (!$row instanceof \Illuminate\Database\Eloquent\Model) {
+            return null;
+        }
+
+        $hit = $this->docAuthSerialMap[$row->getTable() . ':' . $row->getKey()] ?? null;
+
+        return $hit ? $hit->document_serial_no : null;
+    }
+
+    /**
+     * Display fragment for a shared (old + 22-26 + new) renderer such as the
+     * duplicate lists: emits the registry Document Serial No. for 22-26 / new
+     * and the legacy column for old students, so one renderer serves all three
+     * sections without ever leaking a legacy number into a G2/GN screen (§14).
+     *
+     * The G2/GN list endpoints populate $docAuthSerialMap; the old endpoint does
+     * not, which is exactly the signal used to pick the mode.
+     */
+    private function listDocNo($row, string $legacyKey): array
+    {
+        if (!empty($this->docAuthSerialMap)) {
+            return ['document_serial_no' => $this->serialOf($row)];
+        }
+
+        return [$legacyKey => $row instanceof \Illuminate\Database\Eloquent\Model ? $row->{$legacyKey} : null];
+    }
+
+    /**
      * Institute transcript lists per tab (request / pending / approved).
      * The request tab also shows rejected ones (with reason) so the institute
      * can retry.
@@ -5400,6 +5442,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'TR');
+
             $rows = $paged->getCollection()->map(function ($t) {
                 return [
                     'id' => $t->id,
@@ -5407,7 +5452,7 @@ class InstituteController extends Controller
                     'student_name' => $t->student_name,
                     'course' => $t->course,
                     'status' => $t->status,
-                    'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $this->serialOf($t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -5954,7 +5999,7 @@ class InstituteController extends Controller
                             'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                            'duplicate_no' => $d->duplicate_no,
+                            ...$this->listDocNo($d, 'duplicate_no'),
                         ];
                     })->values(),
                 ];
@@ -6161,6 +6206,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'LR');
+
             $rows = $paged->getCollection()->map(function ($l) {
                 return [
                     'id' => $l->id,
@@ -6168,7 +6216,7 @@ class InstituteController extends Controller
                     'student_name' => $l->student_name,
                     'course' => $l->course,
                     'status' => $l->status,
-                    'lor_no' => $l->lor_no,
+                    'document_serial_no' => $this->serialOf($l),
                     'issue_date' => $l->issue_date ? \Carbon\Carbon::parse($l->issue_date)->format('d-m-Y') : null,
                     'amount' => $l->amount !== null ? (float) $l->amount : null,
                     'rejection_reason' => $l->rejection_reason,
@@ -6329,6 +6377,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'][$docKey] ?? 'PC');
+
             $rows = $paged->getCollection()->map(function ($c) use ($cfg) {
                 return [
                     'id' => $c->id,
@@ -6337,7 +6388,7 @@ class InstituteController extends Controller
                     'course' => $c->course,
                     'status' => $c->status,
                     'mode' => $c->mode ?? 'normal',
-                    'certificate_no' => $c->certificate_no,
+                    'document_serial_no' => $this->serialOf($c),
                     'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
                     'amount' => $c->amount !== null ? (float) $c->amount : null,
                     'rejection_reason' => $c->rejection_reason,
@@ -6501,6 +6552,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'MI');
+
             $rows = $paged->getCollection()->map(function ($m) {
                 return [
                     'id' => $m->id,
@@ -6508,7 +6562,7 @@ class InstituteController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'moi_no' => $m->moi_no,
+                    'document_serial_no' => $this->serialOf($m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -6665,6 +6719,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'MG');
+
             $rows = $paged->getCollection()->map(function ($m) {
                 return [
                     'id' => $m->id,
@@ -6672,7 +6729,7 @@ class InstituteController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'migration_no' => $m->migration_no,
+                    'document_serial_no' => $this->serialOf($m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -6830,6 +6887,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'CM');
+
             $rows = $paged->getCollection()->map(function ($m) {
                 return [
                     'id' => $m->id,
@@ -6837,7 +6897,7 @@ class InstituteController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'consolidated_no' => $m->consolidated_no,
+                    'document_serial_no' => $this->serialOf($m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -7157,6 +7217,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection()->flatMap->documents, 'DP');
+
             $rows = $paged->getCollection()->map(function ($app) {
                 return [
                     'id' => $app->id,
@@ -7182,7 +7245,7 @@ class InstituteController extends Controller
                             'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                            'duplicate_no' => $d->duplicate_no,
+                            ...$this->listDocNo($d, 'duplicate_no'),
                         ];
                     })->values(),
                 ];
@@ -7399,6 +7462,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'TR');
+
             $rows = $paged->getCollection()->map(function ($t) {
                 return [
                     'id' => $t->id,
@@ -7406,7 +7472,7 @@ class InstituteController extends Controller
                     'student_name' => $t->student_name,
                     'course' => $t->course,
                     'status' => $t->status,
-                    'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $this->serialOf($t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -7738,6 +7804,9 @@ class InstituteController extends Controller
                 'consolidated' => 'consolidated_no',
             };
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), ['lor' => 'LR', 'moi' => 'MI', 'migration' => 'MG', 'consolidated' => 'CM'][$type] ?? 'LR');
+
             $rows = $paged->getCollection()->map(function ($m) use ($docNoColumn) {
                 return [
                     'id' => $m->id,
@@ -7745,7 +7814,7 @@ class InstituteController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'doc_no' => $m->{$docNoColumn},
+                    'document_serial_no' => $this->serialOf($m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -8224,6 +8293,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection()->flatMap->documents, 'DP');
+
             $rows = $paged->getCollection()->map(function ($app) {
                 return [
                     'id' => $app->id,
@@ -8249,7 +8321,7 @@ class InstituteController extends Controller
                             'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                            'duplicate_no' => $d->duplicate_no,
+                            ...$this->listDocNo($d, 'duplicate_no'),
                         ];
                     })->values(),
                 ];
@@ -8578,6 +8650,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'][$docKey] ?? 'PC');
+
             $rows = $paged->getCollection()->map(function ($c) use ($cfg) {
                 return [
                     'id' => $c->id,
@@ -8586,7 +8661,7 @@ class InstituteController extends Controller
                     'course' => $c->course,
                     'status' => $c->status,
                     'mode' => $c->mode ?? 'normal',
-                    'certificate_no' => $c->certificate_no,
+                    'document_serial_no' => $this->serialOf($c),
                     'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
                     'amount' => $c->amount !== null ? (float) $c->amount : null,
                     'rejection_reason' => $c->rejection_reason,
@@ -8835,6 +8910,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForDisplay($paged->getCollection(), 'AT');
+
             $rows = $paged->getCollection()->map(function ($r) {
                 return [
                     'id' => $r->id,
@@ -8843,7 +8921,7 @@ class InstituteController extends Controller
                     'course' => $r->course,
                     'status' => $r->status,
                     'mode' => $r->mode ?? 'normal',
-                    'attendance_no' => $r->attendance_no,
+                    'document_serial_no' => $this->serialOf($r),
                     'issue_date' => $r->issue_date ? \Carbon\Carbon::parse($r->issue_date)->format('d-m-Y') : null,
                     'amount' => $r->amount !== null ? (float) $r->amount : null,
                     'total_percentage' => $r->total_percentage !== null ? (float) $r->total_percentage : null,
@@ -9081,7 +9159,7 @@ class InstituteController extends Controller
                 'status' => 200,
                 'data' => [
                     'id' => $record->id,
-                    'attendance_no' => $record->attendance_no,
+                    'document_serial_no' => app(\App\Services\DocumentAuthenticationService::class)->serialFor($record, 'AT'),
                     'enrollment_no' => $record->enrollment_no,
                     'student_name' => $record->student_name,
                     'course' => $record->course,

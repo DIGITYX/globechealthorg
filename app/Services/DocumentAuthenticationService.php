@@ -325,6 +325,170 @@ class DocumentAuthenticationService
         return null;
     }
 
+    /**
+     * Document Serial No. to DISPLAY for one source row.
+     *
+     * Source-first (exact registry row for this record), then logical fallback
+     * (section + enrollment + document type). Returns null when the document has
+     * no registry row yet — callers must then print "—", never a legacy number.
+     */
+    public function serialFor($row, string $docCode): ?string
+    {
+        return $this->resolveForRow($row, $docCode)?->document_serial_no;
+    }
+
+    /** Authentication No. to display for one source row (see serialFor()). */
+    public function authNoFor($row, string $docCode): ?string
+    {
+        return $this->resolveForRow($row, $docCode)?->auth_no;
+    }
+
+    /** Registry row for one model (source first, then logical fallback). */
+    private function resolveForRow($row, string $docCode): ?DocumentAuthentication
+    {
+        if (!$row instanceof \Illuminate\Database\Eloquent\Model) {
+            return null;
+        }
+
+        $docCode = strtoupper(trim($docCode));
+        $found = $this->forSource($row->getTable(), (int) $row->getKey(), $docCode);
+        if ($found) {
+            return $found;
+        }
+
+        $section = $row->section ?? $row->student_section ?? null;
+        if ($section === null || $section === '') {
+            return null;
+        }
+
+        return $this->forLogical((string) $section, $row->enrollment_no ?? $row->enrollment_number ?? null, $docCode);
+    }
+
+    /**
+     * Batch-resolve the registry row for many source rows in ONE query per
+     * source table (avoids N+1 on list pages).
+     *
+     * SOURCE ONLY — never falls back to the logical key, so a duplicate copy can
+     * never accidentally render the original document's serial.
+     *
+     * @param  iterable $rows     models to resolve
+     * @param  string|null $docCode optional document master code filter
+     * @return array<string, \App\Models\DocumentAuthentication> keyed "table:id"
+     */
+    public function mapForSources(iterable $rows, ?string $docCode = null): array
+    {
+        $grouped = [];
+        foreach ($rows as $row) {
+            if (!$row instanceof \Illuminate\Database\Eloquent\Model) {
+                continue;
+            }
+            $grouped[$row->getTable()][] = (int) $row->getKey();
+        }
+
+        $map = [];
+        foreach ($grouped as $table => $ids) {
+            $records = DocumentAuthentication::query()
+                ->where('source_table', $table)
+                ->whereIn('source_id', array_values(array_unique($ids)))
+                ->when($docCode !== null, fn ($q) => $q->where('document_code', strtoupper($docCode)))
+                ->orderBy('id')
+                ->get();
+            foreach ($records as $record) {
+                // Later rows (higher id) win, matching forSource()'s orderByDesc('id').
+                $map[$record->source_table . ':' . $record->source_id] = $record;
+            }
+        }
+
+        return $map;
+    }
+
+    /**
+     * Batch-resolve the registry row for list display, with a bounded logical
+     * fallback for rows the source map missed.
+     *
+     * Two queries per table max (never N+1): the source pass, then ONE logical
+     * pass for the still-missing rows.
+     *
+     * Use this only where a source row may legitimately share its logical
+     * document with another source row — the Attendance Record and the
+     * Attendance Certificate both mint code `AT`, so an approved record can
+     * resolve to the certificate's registry row. The printed page uses
+     * serialFor() (source → logical) and this keeps the list in step with it.
+     *
+     * Do NOT use it for duplicate copies: those must stay source-only so a
+     * copy can never render the original's serial (see mapForSources()).
+     *
+     * @param  iterable $rows     models to resolve
+     * @param  string|null $docCode document master code (required for the fallback)
+     * @return array<string, \App\Models\DocumentAuthentication> keyed "table:id"
+     */
+    public function mapForDisplay(iterable $rows, ?string $docCode = null): array
+    {
+        $rows = collect($rows)->filter(
+            fn ($r) => $r instanceof \Illuminate\Database\Eloquent\Model
+        )->values();
+
+        $map = $this->mapForSources($rows, $docCode);
+        if ($docCode === null || $rows->isEmpty()) {
+            return $map;
+        }
+
+        $missing = $rows->reject(
+            fn ($r) => isset($map[$r->getTable() . ':' . $r->getKey()])
+        );
+        if ($missing->isEmpty()) {
+            return $map;
+        }
+
+        // One logical query for every still-missing row of this code.
+        $keys = $missing
+            ->map(fn ($r) => [
+                'section' => (string) ($r->section ?? $r->student_section ?? ''),
+                'enrollment' => (string) ($r->enrollment_no ?? $r->enrollment_number ?? ''),
+            ])
+            ->reject(fn ($k) => $k['section'] === '' || $k['enrollment'] === '');
+        if ($keys->isEmpty()) {
+            return $map;
+        }
+
+        $sectionKeys = $keys->map(fn ($k) => $k['section'])->unique()->values();
+        $enrollments = $keys->map(fn ($k) => $k['enrollment'])->unique()->values();
+
+        $logical = DocumentAuthentication::query()
+            ->whereIn('student_section', $sectionKeys->all())
+            ->whereIn('enrollment_no', $enrollments->all())
+            ->where('document_code', strtoupper($docCode))
+            ->where('document_version', 1)
+            ->orderBy('id')
+            ->get()
+            ->keyBy(fn ($r) => $r->student_section . '|' . $r->enrollment_no);
+
+        foreach ($missing as $r) {
+            $section = (string) ($r->section ?? $r->student_section ?? '');
+            $enrollment = (string) ($r->enrollment_no ?? $r->enrollment_number ?? '');
+            if ($section === '' || $enrollment === '') {
+                continue;
+            }
+            $hit = $logical[$section . '|' . $enrollment] ?? null;
+            if ($hit) {
+                $map[$r->getTable() . ':' . $r->getKey()] = $hit;
+            }
+        }
+
+        return $map;
+    }
+
+    /** Serial No. from a map built by mapForSources(); null when absent. */
+    public function serialFromMap(array $map, $row): ?string
+    {
+        if (!$row instanceof \Illuminate\Database\Eloquent\Model) {
+            return null;
+        }
+        $hit = $map[$row->getTable() . ':' . $row->getKey()] ?? null;
+
+        return $hit ? $hit->document_serial_no : null;
+    }
+
     /** Code 128 PNG (base64, no data-URI prefix) whose value = the Auth No. */
     public function barcodeImage(DocumentAuthentication $auth): string
     {

@@ -2399,7 +2399,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + esc(r.enrollment_no) + '</td>' +
                             '<td class="fze">' + esc(r.student_name) + '</td>' +
                             '<td class="fze">' + esc(r.course) + '</td>' +
-                            '<td class="fze">' + esc(r.attendance_no) + '</td>' +
+                            '<td class="fze">' + esc(r.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + pctCell + '</td>' +
                             '<td class="fze text-center">' + esc(r.issue_date) + '</td>' +
                             '<td class="fze text-center">' +
@@ -2674,7 +2674,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var d = res.data;
                     var head = '<div class="fze main-font mb-2"><strong>' + esc(d.student_name) + '</strong> — ' + esc(d.enrollment_no)
                         + ' &nbsp;|&nbsp; ' + esc(d.course)
-                        + (d.attendance_no ? ' &nbsp;|&nbsp; <strong>' + d.attendance_no + '</strong>' : '')
+                        + (d.document_serial_no ? ' &nbsp;|&nbsp; <strong>' + d.document_serial_no + '</strong>' : '')
                         + (d.issue_date ? ' &nbsp;|&nbsp; Issue: ' + d.issue_date : '')
                         + '</div>';
                     var overall = (d.total_percentage !== null && d.total_percentage !== undefined)
@@ -6136,7 +6136,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -6424,7 +6424,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + l.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
-                            '<td class="fze">' + (l.lor_no || '-') + '</td>' +
+                            '<td class="fze">' + (l.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -6535,7 +6535,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.moi_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -6645,7 +6645,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.migration_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -6755,7 +6755,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.consolidated_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -6885,7 +6885,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 '<td class="fze">' + c.enrollment_no + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
-                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze">' + (c.document_serial_no || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
                                 '<td class="text-center">' + actionHtml + '</td></tr>';
                         }
@@ -7114,7 +7114,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
                             '<td class="fze">' + badges + '</td>' +
-                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.duplicate_no || '-'; }).join('<br>') || '-') + '</td>' +
+                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.document_serial_no || '-'; }).join('<br>') || '-') + '</td>' +
                             '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
                             '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
                     } else {
@@ -7288,7 +7288,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -7575,7 +7575,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + l.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
-                            '<td class="fze">' + (l.doc_no || '-') + '</td>' +
+                            '<td class="fze">' + (l.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -7685,7 +7685,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.doc_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -7795,7 +7795,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.doc_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -7905,7 +7905,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.doc_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -8036,7 +8036,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 '<td class="fze">' + c.enrollment_no + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
-                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze">' + (c.document_serial_no || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
                                 '<td class="text-center">' + actionHtml + '</td></tr>';
                         }
@@ -8271,7 +8271,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
                             '<td class="fze">' + badges + '</td>' +
-                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.duplicate_no || '-'; }).join('<br>') || '-') + '</td>' +
+                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.document_serial_no || '-'; }).join('<br>') || '-') + '</td>' +
                             '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
                             '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
                     } else {

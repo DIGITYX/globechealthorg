@@ -3423,7 +3423,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Transcript No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Issue Date</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3501,7 +3501,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">LOR No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3579,7 +3579,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">MOI No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3657,7 +3657,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Migration No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3735,7 +3735,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Consolidated No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3817,7 +3817,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Certificate No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4001,7 +4001,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Transcript No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Issue Date</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4079,7 +4079,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">LOR No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4157,7 +4157,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">MOI No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4235,7 +4235,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Migration No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4313,7 +4313,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Consolidated No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4394,7 +4394,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Certificate No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4867,7 +4867,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Attendance No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Overall %</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Issue Date</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4913,7 +4913,7 @@
                                                 </div>
                                                 <div class="modal-body">
                                                     <div class="result-att-rec-approve mb-2"></div>
-                                                    <p class="fze text-muted mb-2">An attendance number will be generated on approval. Enter the <b>date of issue</b> (dd/mm/yyyy).</p>
+                                                    <small class="text-muted fze">A Document Serial No. and Authentication No. will be issued on approval.</small>
                                                     <label class="form-label fze main-font text-capitalize">date of issue</label>
                                                     <input type="text" class="form-control fze main-font" id="att-rec-approve-date" placeholder="dd/mm/yyyy">
                                                     <input type="hidden" id="att-rec-approve-id">
@@ -4985,7 +4985,7 @@
                                                     <div class="mb-2">
                                                         <label class="form-label fze main-font text-capitalize">Date of Issue (dd/mm/yyyy) <span class="text-danger">*</span></label>
                                                         <input type="text" class="form-control shadow-none fze main-font datepicker" id="tnew-final-date" placeholder="dd/mm/yyyy" maxlength="10" value="{{ date('d/m/Y') }}">
-                                                        <small class="text-muted fze">Transcript No will be generated as RAHSC/TR/{year}/{5 random digits}.</small>
+                                                        <small class="text-muted fze">A Document Serial No. (GAHSC/GN/TR/{year}/{6 digits}) and Authentication No. will be issued on approval.</small>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">
@@ -5010,7 +5010,7 @@
                                                     <div class="mb-2">
                                                         <label class="form-label fze main-font text-capitalize">Date of Issue (dd/mm/yyyy) <span class="text-danger">*</span></label>
                                                         <input type="text" class="form-control shadow-none fze main-font datepicker" id="t226-final-date" placeholder="dd/mm/yyyy" maxlength="10" value="{{ date('d/m/Y') }}">
-                                                        <small class="text-muted fze">Transcript No will be generated as RAHSC/TR/{year}/{5 random digits}.</small>
+                                                        <small class="text-muted fze">A Document Serial No. (GAHSC/G2/TR/{year}/{6 digits}) and Authentication No. will be issued on approval.</small>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">

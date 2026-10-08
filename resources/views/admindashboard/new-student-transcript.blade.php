@@ -77,6 +77,26 @@
         ? (string) $dup->duplicate_no
         : (string) ($transcript->transcript_no ?? '');
 
+    // Display-only (§14): GN transcripts show the registry Document Serial No.,
+    // never the legacy transcript_no / duplicate_no. A duplicate shows the DP
+    // row's serial (the same row _auth-strip prints its Auth No. from).
+    $__authRow = null;
+    try {
+        $__authSvc = app(\App\Services\DocumentAuthenticationService::class);
+        $__authRow = $dup
+            ? $__authSvc->forSource($dup->getTable(), (int) $dup->getKey(), 'DP')
+            : $__authSvc->resolveForView(
+                $transcript->getTable(),
+                (int) $transcript->getKey(),
+                $transcript->section ?? null,
+                $transcript->enrollment_no ?? null,
+                'TR'
+            );
+    } catch (\Throwable $e) {
+        $__authRow = null;
+    }
+    $docSerial = (string) ($__authRow?->document_serial_no ?? '');
+
     // Duplicate prints its own issue date; original prints the transcript's.
     $shownDate = $dup && $dup->date_of_issue
         ? \Carbon\Carbon::parse($dup->date_of_issue)->format('d-m-Y')
@@ -130,7 +150,7 @@
   <div class="corner br"><svg viewBox="0 0 110 110"><use href="#orn"/></svg></div>
 
   <div class="content">
-    <div class="tno">Transcript No.: <b>{{ $transcriptNo ?: '—' }}</b></div>
+    <div class="tno">Serial No.: <b>{{ $docSerial ?: '—' }}</b></div>
     <header>
       <h1>RURAL ALLIED HEALTHCARE SKILL COUNCIL OF INDIA</h1>
       <div class="tag">(An Autonomous Institution, Recognized by the Government of India)</div>
@@ -241,11 +261,11 @@
     <div class="grades"><b>Grade &amp; Grade Points:</b><span>A+ (9)</span><span>A (8)</span><span>B+ (7)</span><span>B (6)</span><span>C (5)</span><span>D (4)</span><span>E (Fail)</span><span>Min. passing: 40% in each paper</span></div>
 
     <div class="foot">
-      <div><b style="color:var(--maroon)">Verification</b><br>This document can be verified at {{ $councilWeb }} or by emailing {{ $councilEmail }}, quoting the Transcript No.</div>
+      <div><b style="color:var(--maroon)">Verification</b><br>This document can be verified at {{ $councilWeb }} or by emailing {{ $councilEmail }}, quoting the Serial No.</div>
       <div class="sign"><span>Controller of Examinations</span></div>
     </div>
     @if($dup)
-        <div class="note">DUPLICATE TRANSCRIPT — COPY {{ $dupCount }} — TRANSCRIPT NO. {{ $transcriptNo }}@if($originalTranscriptNo) — ORIGINAL NO. {{ $originalTranscriptNo }}@endif — ISSUED {{ $shownDate ?: now()->format('d-m-Y') }}</div>
+        <div class="note">DUPLICATE TRANSCRIPT — COPY {{ $dupCount }} — SERIAL NO. {{ $docSerial ?: '—' }} — ISSUED {{ $shownDate ?: now()->format('d-m-Y') }}</div>
     @else
         <div class="note">This is a computer-generated document. Verify its authenticity at {{ $councilWeb }}.</div>
     @endif

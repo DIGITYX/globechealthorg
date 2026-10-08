@@ -122,7 +122,7 @@
         } catch (\Throwable $e) { $barcodeImg = null; }
 
         $qrText = 'NAME: ' . ($migration->student_name ?? '') . ', ENROLLMENT NO: ' . ($migration->enrollment_no ?? '') .
-            ', COURSE: ' . ($migration->course ?? '') . ', MIGRATION NO: ' . ($migration->migration_no ?? '') .
+            ', COURSE: ' . ($migration->course ?? '') .
             ', DATE OF ISSUE: ' . $shownDate;
         $qrSrc = 'https://quickchart.io/qr?text=' . urlencode($qrText);
     @endphp
@@ -137,7 +137,14 @@
         </div>
 
         <div class="doc-title"><span>MIGRATION CARD</span></div>
-        <div class="doc-sub">MIGRATION NO: {{ $migration->migration_no }} &nbsp;|&nbsp; SR. NO: {{ $migration->serial_no }}</div>
+        @php
+            try {
+                $__ds = (isset($authOverride) && $authOverride) ? $authOverride
+                    : app(\App\Services\DocumentAuthenticationService::class)->forSource($migration->getTable(), (int) $migration->getKey());
+                $docSerial = (string) ($__ds?->document_serial_no ?? '');
+            } catch (\Throwable $e) { $docSerial = ''; }
+        @endphp
+        <div class="doc-sub">SR. NO: {{ $docSerial ?: '—' }}</div>
 
         <div class="certify">
             This is to certify that {{ $salut }} <b>{{ $studentName }}</b>

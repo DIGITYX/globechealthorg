@@ -122,7 +122,7 @@
         } catch (\Throwable $e) { $barcodeImg = null; }
 
         $qrText = 'NAME: ' . ($moi->student_name ?? '') . ', ENROLLMENT NO: ' . ($moi->enrollment_no ?? '') .
-            ', COURSE: ' . ($moi->course ?? '') . ', MOI NO: ' . ($moi->moi_no ?? '') .
+            ', COURSE: ' . ($moi->course ?? '') .
             ', DATE OF ISSUE: ' . $shownDate;
         $qrSrc = 'https://quickchart.io/qr?text=' . urlencode($qrText);
     @endphp
@@ -137,7 +137,14 @@
         </div>
 
         <div class="doc-title"><span>MEDIUM OF INSTRUCTION</span></div>
-        <div class="doc-sub">MOI NO: {{ $moi->moi_no }} &nbsp;|&nbsp; SR. NO: {{ $moi->serial_no }}</div>
+        @php
+            try {
+                $__ds = (isset($authOverride) && $authOverride) ? $authOverride
+                    : app(\App\Services\DocumentAuthenticationService::class)->forSource($moi->getTable(), (int) $moi->getKey());
+                $docSerial = (string) ($__ds?->document_serial_no ?? '');
+            } catch (\Throwable $e) { $docSerial = ''; }
+        @endphp
+        <div class="doc-sub">SR. NO: {{ $docSerial ?: '—' }}</div>
 
         <div class="certify">
             This is to certify that {{ $salut }} <b>{{ $studentName }}</b>

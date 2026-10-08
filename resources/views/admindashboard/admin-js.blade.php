@@ -668,6 +668,53 @@
                 nav: '.nav-support-faqs-help-center',
                 view: '.navbar-content-main-view'
             },
+            // Navbar → Placement dropdown content pages: parallel to the
+            // Student Support pages above (Description only, no image upload),
+            // rendered into the same Navbar menu view.
+            {
+                nav: '.nav-placement-career-opportunities',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-placement-process',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-capacity-development-skill-enhancement',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-hiring-partners-hospitals',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-industries-institute-partnership-cell',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-placement-statistics',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-internship-programs',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-entrepreneurship-development-cell',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-success-stories',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-industry-connect-networking',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-international-job-opportunities',
+                view: '.navbar-content-main-view'
+            },
             // Navbar → Media dropdown content pages: parallel to the Student
             // Support pages above (Description + image upload), rendered into
             // the same Navbar menu view.
@@ -709,6 +756,41 @@
             },
             {
                 nav: '.nav-media-student-alumni-spotlight',
+                view: '.navbar-content-main-view'
+            },
+            // Navbar → Institute Zone dropdown content pages: parallel to the
+            // Student Support / Media pages above, rendered into the same
+            // Navbar menu view.
+            {
+                nav: '.nav-institute-zone-accreditations-recognitions',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-affiliation-process',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-campus-facilities',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-research-development',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-governance-policies',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-industry-collaborations',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-innovation-incubation-center',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-events-conferences',
                 view: '.navbar-content-main-view'
             },
             {
@@ -1400,6 +1482,20 @@
             });
         });
 
+        // Navbar → Institute Zone dropdown content pages: parallel to the
+        // Student Support / Media pages above, rendered into the same Navbar
+        // menu view.
+        $(document).on('click', '[class*="nav-institute-zone-"]', function () {
+            var cls = $(this).attr('class').match(/nav-institute-zone-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'institute-zone-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load institute zone content.</div>');
+            });
+        });
+
         // Navbar → Media dropdown content pages: parallel to the Student
         // Support pages above (Description + image upload), rendered into the
         // same Navbar menu view.
@@ -1424,6 +1520,20 @@
                 initAboutDescriptionEditors('.navbar-content-main-view');
             }).fail(function () {
                 $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load student support content.</div>');
+            });
+        });
+
+        // Navbar → Placement dropdown content pages: parallel to the Student
+        // Support pages above (Description only, no image upload), rendered into
+        // the same Navbar menu view.
+        $(document).on('click', '[class*="nav-placement-"]', function () {
+            var cls = $(this).attr('class').match(/nav-placement-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'placement-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load placement content.</div>');
             });
         });
 

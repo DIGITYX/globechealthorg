@@ -811,6 +811,22 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get("student-support/health-wellbeing-services", "StudentSupportHealthWellbeingServices")->name("student-support-health-wellbeing-services");
     Route::get("student-support/grievances", "StudentSupportGrievances")->name("student-support-grievances");
     Route::get("student-support/faqs-help-center", "StudentSupportFaqsHelpCenter")->name("student-support-faqs-help-center");
+    // Navbar Placement dropdown content pages — same fixed-design shell and
+    // admin-editable Description as the navbar Student Support pages above, as
+    // a parallel 'placement-' group (see AboutUsContent::placementPages()).
+    // Description-only (no image upload). Prefixed with /placement so the
+    // slugs never collide with another group.
+    Route::get("placement/career-opportunities", "PlacementCareerOpportunities")->name("placement-career-opportunities");
+    Route::get("placement/placement-process", "PlacementPlacementProcess")->name("placement-placement-process");
+    Route::get("placement/capacity-development-skill-enhancement", "PlacementCapacityDevelopmentSkillEnhancement")->name("placement-capacity-development-skill-enhancement");
+    Route::get("placement/hiring-partners-hospitals", "PlacementHiringPartnersHospitals")->name("placement-hiring-partners-hospitals");
+    Route::get("placement/industries-institute-partnership-cell", "PlacementIndustriesInstitutePartnershipCell")->name("placement-industries-institute-partnership-cell");
+    Route::get("placement/placement-statistics", "PlacementPlacementStatistics")->name("placement-placement-statistics");
+    Route::get("placement/internship-programs", "PlacementInternshipPrograms")->name("placement-internship-programs");
+    Route::get("placement/entrepreneurship-development-cell", "PlacementEntrepreneurshipDevelopmentCell")->name("placement-entrepreneurship-development-cell");
+    Route::get("placement/success-stories", "PlacementSuccessStories")->name("placement-success-stories");
+    Route::get("placement/industry-connect-networking", "PlacementIndustryConnectNetworking")->name("placement-industry-connect-networking");
+    Route::get("placement/international-job-opportunities", "PlacementInternationalJobOpportunities")->name("placement-international-job-opportunities");
     // Navbar Media dropdown content pages — same fixed-design shell (with the
     // activity image gallery) and admin-editable Description as the footer
     // Activities pages, as a parallel 'media-' group (see
@@ -826,6 +842,19 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get("media/social-media-highlights", "MediaSocialMediaHighlights")->name("media-social-media-highlights");
     Route::get("media/infographics-reports", "MediaInfographicsReports")->name("media-infographics-reports");
     Route::get("media/student-alumni-spotlight", "MediaStudentAlumniSpotlight")->name("media-student-alumni-spotlight");
+    // Navbar Institute Zone dropdown content pages — same fixed-design shell
+    // and admin-editable Description as the navbar Student Support / Media
+    // pages above, as a parallel 'institute-zone-' group (see
+    // AboutUsContent::instituteZonePages()). Prefixed with /institute-zone so
+    // the slugs never collide with another group.
+    Route::get("institute-zone/accreditations-recognitions", "InstituteZoneAccreditationsRecognitions")->name("institute-zone-accreditations-recognitions");
+    Route::get("institute-zone/affiliation-process", "InstituteZoneAffiliationProcess")->name("institute-zone-affiliation-process");
+    Route::get("institute-zone/campus-facilities", "InstituteZoneCampusFacilities")->name("institute-zone-campus-facilities");
+    Route::get("institute-zone/research-development", "InstituteZoneResearchDevelopment")->name("institute-zone-research-development");
+    Route::get("institute-zone/governance-policies", "InstituteZoneGovernancePolicies")->name("institute-zone-governance-policies");
+    Route::get("institute-zone/industry-collaborations", "InstituteZoneIndustryCollaborations")->name("institute-zone-industry-collaborations");
+    Route::get("institute-zone/innovation-incubation-center", "InstituteZoneInnovationIncubationCenter")->name("institute-zone-innovation-incubation-center");
+    Route::get("institute-zone/events-conferences", "InstituteZoneEventsConferences")->name("institute-zone-events-conferences");
     Route::get("our-vision-mission", "OurVissionMission");
     Route::get("director-message", "DirecterMessage");
     Route::get("why-choose-us", "WhyChooseUs");

@@ -697,6 +697,193 @@ HTML,
     }
 
     /**
+     * Navbar "Placement" dropdown content — parallel group to
+     * supportPages()/mediaPages()/instituteZonePages() above (same config
+     * shape, same table, page = 'placement-<slug>'). Each link is a real
+     * internal content page: the navbar Placement dropdown links to its fixed
+     * route (/placement/<slug>), the page renders the same shared fixed shell
+     * (aboutus/footer-content-page.blade.php) around the admin-editable
+     * Description (HTML), and the admin form shows only the Description box
+     * (title/URL are fixed, hence not editable fields). Description-only:
+     * no image upload — that is the separate Media group.
+     */
+    public static function placementPages(): array
+    {
+        $links = [
+            'career-opportunities' => 'career opportunities',
+            'placement-process' => 'placement process',
+            'capacity-development-skill-enhancement' => 'capacity development & skill enhancement initiatives',
+            'hiring-partners-hospitals' => 'hiring partners & hospitals',
+            'industries-institute-partnership-cell' => 'industries institute partnership cell',
+            'placement-statistics' => 'placement statistics',
+            'internship-programs' => 'internship programs',
+            'entrepreneurship-development-cell' => 'entrepreneurship development cell',
+            'success-stories' => 'success stories',
+            'industry-connect-networking' => 'industry connect & networking',
+            'international-job-opportunities' => 'international job opportunities',
+        ];
+
+        $pages = [];
+        foreach ($links as $slug => $label) {
+            $pages['placement-' . $slug] = [
+                'nav' => $label,
+                'sections' => [
+                    'link' => ['type' => 'single', 'label' => $label . ' — Placement', 'defaults' => [
+                        'title' => $label,
+                        // The page's own fixed internal route.
+                        'body' => '/placement/' . $slug,
+                        // Seeded starting Description (HTML). Admin-editable
+                        // like every other content page.
+                        'description' => '',
+                    ]],
+                ],
+            ];
+        }
+
+        // Hiring Partners & Hospitals follows the Media flow: in addition to the
+        // Description it accepts 1 or many image uploads (stored as a JSON array
+        // of storage paths), and the frontend shows them in the shared gallery.
+        // The `images` key is what turns on the admin image field and the
+        // frontend gallery for this one page.
+        $pages['placement-hiring-partners-hospitals']['sections']['link']['defaults']['images'] = [];
+
+        return $pages;
+    }
+
+    /**
+     * Navbar "Institute Zone" dropdown content — parallel group to
+     * supportPages()/mediaPages()/placementPages() above (same config
+     * shape, same table, page = 'institute-zone-'). Each link is a real
+     * internal content page: the navbar Institute Zone dropdown links to its
+     * fixed route (/institute-zone/<slug>), the page renders the same shared
+     * fixed shell (aboutus/footer-content-page.blade.php) around the
+     * admin-editable Description (HTML), and the admin form shows only the
+     * Description box (title/URL are fixed, hence not editable fields).
+     */
+    public static function instituteZonePages(): array
+    {
+        $links = [
+            'accreditations-recognitions' => 'accreditations & recognitions',
+            'affiliation-process' => 'affiliation process',
+            'campus-facilities' => 'campus & facilities',
+            'research-development' => 'research & development',
+            'governance-policies' => 'governance & policies',
+            'industry-collaborations' => 'industry collaborations',
+            'innovation-incubation-center' => 'innovation & incubation center',
+            'events-conferences' => 'events & conferences',
+        ];
+
+        $descriptions = self::defaultInstituteZoneDescriptions();
+
+        $pages = [];
+        foreach ($links as $slug => $label) {
+            $pages['institute-zone-' . $slug] = [
+                'nav' => $label,
+                'sections' => [
+                    'link' => ['type' => 'single', 'label' => $label . ' — Institute Zone', 'defaults' => [
+                        'title' => $label,
+                        // The page's own fixed internal route.
+                        'body' => '/institute-zone/' . $slug,
+                        // Seeded starting Description (HTML). Admin-editable
+                        // like every other content page; comes back on reset.
+                        'description' => $descriptions[$slug] ?? '',
+                    ]],
+                ],
+            ];
+        }
+
+        return $pages;
+    }
+
+    /**
+     * Seeded starting content for the navbar Institute Zone pages, written as
+     * plain semantic HTML (Quill-safe: h2/h3/p/ul/ol/a/strong only) so the
+     * pages render with real content until the admin saves their own version.
+     */
+    private static function defaultInstituteZoneDescriptions(): array
+    {
+        return [
+            'accreditations-recognitions' => <<<'HTML'
+<h2>Accreditations &amp; Recognitions</h2>
+<p>Globe Allied Healthcare Skill Council is recognised and approved by leading authorities, and our programmes meet applicable industry and regulatory standards.</p>
+<ul>
+<li>Government and regulatory recognitions</li>
+<li>Affiliations with healthcare councils and training networks</li>
+<li>International recognitions and quality standards</li>
+<li>Industry tie-ups with leading healthcare brands</li>
+</ul>
+HTML,
+            'affiliation-process' => <<<'HTML'
+<h2>Affiliation Process</h2>
+<p>Institutes can partner with Globe Allied Healthcare Skill Council through a simple, transparent affiliation process.</p>
+<ol>
+<li>Submit the online affiliation enquiry with your institute details.</li>
+<li>Our team reviews the application and verifies the documents.</li>
+<li>Complete the agreement and pay the applicable affiliation fee.</li>
+<li>Receive your affiliation certificate and centre code.</li>
+<li>Begin enrolling and training students under GAHSC programmes.</li>
+</ol>
+<p>For assistance at any step, contact the affiliation team.</p>
+HTML,
+            'campus-facilities' => <<<'HTML'
+<h2>Campus &amp; Facilities</h2>
+<p>Our campuses offer modern classrooms, well-equipped laboratories, libraries, digital learning resources and a safe, supportive learning environment.</p>
+<ul>
+<li>Smart classrooms and seminar halls</li>
+<li>Medical and diagnostic training laboratories</li>
+<li>Library and e-learning resources</li>
+<li>Hostel, cafeteria and campus-wide connectivity</li>
+</ul>
+HTML,
+            'research-development' => <<<'HTML'
+<h2>Research &amp; Development</h2>
+<p>We encourage research, innovation and continuous improvement across healthcare education and skill development.</p>
+<ul>
+<li>Faculty and student research projects</li>
+<li>Collaborations with hospitals and industry partners</li>
+<li>Publication of research papers and reports</li>
+<li>Adoption of emerging medical technologies</li>
+</ul>
+HTML,
+            'governance-policies' => <<<'HTML'
+<h2>Governance &amp; Policies</h2>
+<p>Globe Allied Healthcare Skill Council is governed by established policies that ensure quality, transparency and accountability.</p>
+<ul>
+<li>Academic and examination policies</li>
+<li>Code of conduct and anti-ragging policy</li>
+<li>Quality assurance and compliance framework</li>
+<li>Grievance redressal mechanism</li>
+</ul>
+HTML,
+            'industry-collaborations' => <<<'HTML'
+<h2>Industry Collaborations</h2>
+<p>We partner with hospitals, healthcare institutions and industry leaders to keep our training current and our students job-ready.</p>
+<ul>
+<li>Clinical and practical training partnerships</li>
+<li>Internships and placement tie-ups</li>
+<li>Joint workshops, seminars and certification programmes</li>
+<li>Curriculum development with industry experts</li>
+</ul>
+HTML,
+            'innovation-incubation-center' => <<<'HTML'
+<h2>Innovation &amp; Incubation Center</h2>
+<p>Our Innovation &amp; Incubation Center supports students and faculty in developing healthcare ideas into practical, real-world solutions.</p>
+<ul>
+<li>Mentorship for healthcare start-ups and projects</li>
+<li>Access to laboratories, tools and resources</li>
+<li>Industry and investor networking</li>
+<li>Support for prototypes and pilot programmes</li>
+</ul>
+HTML,
+            'events-conferences' => <<<'HTML'
+<h2>Events &amp; Conferences</h2>
+<p>We regularly host conferences, seminars, workshops and webinars that bring together healthcare professionals, faculty and students.</p>
+<p>Upcoming events and registration details are published here.</p>
+HTML,
+        ];
+    }
+
+    /**
      * Seeded starting content for the navbar Media pages, written as plain
      * semantic HTML (Quill-safe: h2/h3/p/ul/ol/a/strong only) so the pages
      * render with real content until the admin saves their own version.
@@ -1461,7 +1648,7 @@ TEXT;
      */
     public static function allPages(): array
     {
-        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages() + self::supportPages() + self::mediaPages();
+        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages() + self::supportPages() + self::mediaPages() + self::placementPages() + self::instituteZonePages();
     }
 
     /**

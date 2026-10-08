@@ -145,18 +145,22 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             institute zone
                         </a>
-                        <x-Navmenu :menuitems="[
-                            ['linkName' => 'accreditations & recognitions', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'online affiliation', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'affiliation process', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'affiliated institutes', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'campus & facilities', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'research & development', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'governance & policies', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'industry collaborations', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'innovation & incubation center', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'events & conferences', 'linkAddress' => 'javascript:void(0)'],
-                        ]" />
+                        @php
+                            // Navbar Institute Zone dropdown — static labels/links for now.
+                            $instituteZoneItems = [
+                                ['linkName' => 'accreditations & recognitions', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'online affiliation', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'affiliation process', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'affiliated institutes', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'campus & facilities', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'research & development', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'governance & policies', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'industry collaborations', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'innovation & incubation center', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'events & conferences', 'linkAddress' => 'javascript:void(0)'],
+                            ];
+                        @endphp
+                        <x-Navmenu :menuitems="$instituteZoneItems" />
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -179,17 +183,17 @@
                             placement
                         </a>
                         <x-Navmenu :menuitems="[
-                            ['linkName' => 'career opportunities', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'placement process', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Capacity Development & Skill Enhancement Initiatives', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Hiring Partners & Hospitals', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Industries Institute Partnership Cell', 'linkAddress' => 'javascript:void(0)'],  
-                            ['linkName' => 'Placement Statistics', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Internship Programs', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Entrepreneurship Development Cell', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Success Stories', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Industry Connect & Networking', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'International Job Opportunities', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'career opportunities', 'linkAddress' => url('/placement/career-opportunities')],
+                            ['linkName' => 'placement process', 'linkAddress' => url('/placement/placement-process')],
+                            ['linkName' => 'Capacity Development & Skill Enhancement Initiatives', 'linkAddress' => url('/placement/capacity-development-skill-enhancement')],
+                            ['linkName' => 'Hiring Partners & Hospitals', 'linkAddress' => url('/placement/hiring-partners-hospitals')],
+                            ['linkName' => 'Industries Institute Partnership Cell', 'linkAddress' => url('/placement/industries-institute-partnership-cell')],
+                            ['linkName' => 'Placement Statistics', 'linkAddress' => url('/placement/placement-statistics')],
+                            ['linkName' => 'Internship Programs', 'linkAddress' => url('/placement/internship-programs')],
+                            ['linkName' => 'Entrepreneurship Development Cell', 'linkAddress' => url('/placement/entrepreneurship-development-cell')],
+                            ['linkName' => 'Success Stories', 'linkAddress' => url('/placement/success-stories')],
+                            ['linkName' => 'Industry Connect & Networking', 'linkAddress' => url('/placement/industry-connect-networking')],
+                            ['linkName' => 'International Job Opportunities', 'linkAddress' => url('/placement/international-job-opportunities')],
                             ['linkName' => 'Employer Registration', 'linkAddress' => 'javascript:void(0)'],
                         ]" />
                     </li>

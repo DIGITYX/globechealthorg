@@ -282,6 +282,71 @@ class AboutUsController extends Controller
     }
 
     /**
+     * Navbar Placement dropdown content pages — same fixed-design shell and
+     * admin-editable Description as the navbar Student Support pages above,
+     * kept as a parallel 'placement-' group (see
+     * AboutUsContent::placementPages()). The views are thin wrappers around
+     * aboutus/footer-content-page.blade.php; the wrapper only picks the
+     * placement page key. Each page lives under the /placement/<slug> prefix
+     * so its slugs never collide with any other group. Description-only — no
+     * image upload (that is the separate Media group).
+     */
+    public function PlacementCareerOpportunities()
+    {
+        return view("aboutus.placement-career-opportunities");
+    }
+
+    public function PlacementPlacementProcess()
+    {
+        return view("aboutus.placement-placement-process");
+    }
+
+    public function PlacementCapacityDevelopmentSkillEnhancement()
+    {
+        return view("aboutus.placement-capacity-development-skill-enhancement");
+    }
+
+    public function PlacementHiringPartnersHospitals()
+    {
+        return view("aboutus.placement-hiring-partners-hospitals");
+    }
+
+    public function PlacementIndustriesInstitutePartnershipCell()
+    {
+        return view("aboutus.placement-industries-institute-partnership-cell");
+    }
+
+    public function PlacementPlacementStatistics()
+    {
+        return view("aboutus.placement-placement-statistics");
+    }
+
+    public function PlacementInternshipPrograms()
+    {
+        return view("aboutus.placement-internship-programs");
+    }
+
+    public function PlacementEntrepreneurshipDevelopmentCell()
+    {
+        return view("aboutus.placement-entrepreneurship-development-cell");
+    }
+
+    public function PlacementSuccessStories()
+    {
+        return view("aboutus.placement-success-stories");
+    }
+
+    public function PlacementIndustryConnectNetworking()
+    {
+        return view("aboutus.placement-industry-connect-networking");
+    }
+
+    public function PlacementInternationalJobOpportunities()
+    {
+        return view("aboutus.placement-international-job-opportunities");
+    }
+
+    /**
      * Navbar Media dropdown content pages — same fixed-design shell (with the
      * activity image gallery) and admin-editable Description as the footer
      * Activities pages, kept as a parallel 'media-' group (see
@@ -337,5 +402,54 @@ class AboutUsController extends Controller
     public function MediaStudentAlumniSpotlight()
     {
         return view("aboutus.student-alumni-spotlight");
+    }
+
+    /**
+     * Navbar Institute Zone dropdown content pages — same fixed-design shell
+     * and admin-editable Description as the navbar Student Support / Media
+     * pages above, kept as a parallel 'institute-zone-' group (see
+     * AboutUsContent::instituteZonePages()). The views are thin wrappers
+     * around aboutus/footer-content-page.blade.php; each page lives under the
+     * /institute-zone/<slug> prefix so its slugs never collide with another
+     * group.
+     */
+    public function InstituteZoneAccreditationsRecognitions()
+    {
+        return view("aboutus.institute-zone-accreditations-recognitions");
+    }
+
+    public function InstituteZoneAffiliationProcess()
+    {
+        return view("aboutus.institute-zone-affiliation-process");
+    }
+
+    public function InstituteZoneCampusFacilities()
+    {
+        return view("aboutus.institute-zone-campus-facilities");
+    }
+
+    public function InstituteZoneResearchDevelopment()
+    {
+        return view("aboutus.institute-zone-research-development");
+    }
+
+    public function InstituteZoneGovernancePolicies()
+    {
+        return view("aboutus.institute-zone-governance-policies");
+    }
+
+    public function InstituteZoneIndustryCollaborations()
+    {
+        return view("aboutus.institute-zone-industry-collaborations");
+    }
+
+    public function InstituteZoneInnovationIncubationCenter()
+    {
+        return view("aboutus.institute-zone-innovation-incubation-center");
+    }
+
+    public function InstituteZoneEventsConferences()
+    {
+        return view("aboutus.institute-zone-events-conferences");
     }
 }

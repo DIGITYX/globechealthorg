@@ -20,3 +20,8 @@ yarn-error.log
 /.vscode
 nul
 student.zip
+
+# graphify (local code graph — not committed)
+/graphify-out
+.graphify_analysis.json
+.graphifyignore

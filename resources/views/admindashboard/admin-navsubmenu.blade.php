@@ -32,6 +32,9 @@
         {{-- Navbar Academics dropdown content pages — parallel to the footer
              panel above, page = 'navbar-<slug>' in AboutUsContent. --}}
         <ul class="list-group border-0">
+            {{-- Academics group header — the navbar Academics content pages
+                 (page = 'navbar-<slug>') listed below belong under this heading. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-mortarboard me-2"></i>academics</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-admission-process"><i class="bi bi-link-45deg me-2"></i>admission process</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-internationalization-strategy"><i class="bi bi-link-45deg me-2"></i>internationalization strategy</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-faculty-mentors"><i class="bi bi-link-45deg me-2"></i>faculty & mentors</li>
@@ -54,6 +57,22 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-grievances"><i class="bi bi-chat-left-dots me-2"></i>grievances</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-faqs-help-center"><i class="bi bi-question-circle me-2"></i>faqs & help center</li>
 
+            {{-- Placement group — parallel to the Student Support pages above,
+                 same admin behavior (Description only, no image upload),
+                 page = 'placement-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-briefcase-fill me-2"></i>placement</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-career-opportunities"><i class="bi bi-briefcase me-2"></i>career opportunities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-placement-process"><i class="bi bi-list-ol me-2"></i>placement process</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-capacity-development-skill-enhancement"><i class="bi bi-journal-bookmark me-2"></i>capacity development & skill enhancement initiatives</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-hiring-partners-hospitals"><i class="bi bi-hospital me-2"></i>hiring partners & hospitals</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-industries-institute-partnership-cell"><i class="bi bi-building me-2"></i>industries institute partnership cell</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-placement-statistics"><i class="bi bi-bar-chart me-2"></i>placement statistics</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-internship-programs"><i class="bi bi-pencil-square me-2"></i>internship programs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-entrepreneurship-development-cell"><i class="bi bi-lightbulb me-2"></i>entrepreneurship development cell</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-success-stories"><i class="bi bi-star-fill me-2"></i>success stories</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-industry-connect-networking"><i class="bi bi-person-workspace me-2"></i>industry connect & networking</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-international-job-opportunities"><i class="bi bi-globe me-2"></i>international job opportunities</li>
+
             {{-- Media group — parallel to the Student Support pages above,
                  same admin behavior (Description + image upload),
                  page = 'media-<slug>' in AboutUsContent. --}}
@@ -68,6 +87,19 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-social-media-highlights"><i class="bi bi-share me-2"></i>social media highlights</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-infographics-reports"><i class="bi bi-bar-chart-line me-2"></i>infographics & reports</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-student-alumni-spotlight"><i class="bi bi-person-star me-2"></i>student & alumni spotlight</li>
+
+            {{-- Institute Zone group — parallel to the Student Support / Media
+                 pages above, same admin behavior,
+                 page = 'institute-zone-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-building-gear me-2"></i>institute zone</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-accreditations-recognitions"><i class="bi bi-patch-check me-2"></i>accreditations & recognitions</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-affiliation-process"><i class="bi bi-diagram-3 me-2"></i>affiliation process</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-campus-facilities"><i class="bi bi-buildings me-2"></i>campus & facilities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-research-development"><i class="bi bi-search me-2"></i>research & development</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-governance-policies"><i class="bi bi-shield-check me-2"></i>governance & policies</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-industry-collaborations"><i class="bi bi-briefcase me-2"></i>industry collaborations</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-innovation-incubation-center"><i class="bi bi-lightbulb me-2"></i>innovation & incubation center</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-events-conferences"><i class="bi bi-calendar-event me-2"></i>events & conferences</li>
         </ul>
     </div>
 

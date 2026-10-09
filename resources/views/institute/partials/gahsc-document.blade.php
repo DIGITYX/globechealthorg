@@ -46,7 +46,12 @@
     $authNo     = (string) ($auth->auth_no ?? '');
     $docSerial  = (string) ($auth->document_serial_no ?? $legacyNo);
     $barcodeTxt = (string) ($auth->barcode_value ?? ($doc->barcode ?? ''));
-    $qrUrl      = (string) ($auth->qr_url ?? '');
+    // Always build the verify URL from the CURRENT environment's base (not the
+    // frozen qr_url column), so the QR points at the host the document is served
+    // from (deploy vs production) and the fallback always has a valid target.
+    $qrUrl = $authNo !== ''
+        ? rtrim((string) config('document_codes.verify_url_base'), '/') . '/' . $authNo
+        : (string) ($auth->qr_url ?? '');
     $authStatus = (string) ($auth->status ?? '');
     $isDupPrint = in_array($authStatus, ['Duplicate', 'Reissued'], true);
 
@@ -57,9 +62,15 @@
 
     $barcodePng = null;
     $qrPng      = null;
+    $qrSvg      = null;
     if ($auth) {
         try { $barcodePng = $__svc->barcodeImage($auth); } catch (\Throwable $e) { $barcodePng = null; }
         try { $qrPng      = $__svc->qrImagePng($auth);  } catch (\Throwable $e) { $qrPng = null; }
+        // SVG QR needs no GD — reliable same-server fallback when GD PNG fails
+        // (e.g. production). Rendered as an <img> which prints fine via window.print.
+        if (!$qrPng) {
+            try { $qrSvg = $__svc->qrImage($auth); } catch (\Throwable $e) { $qrSvg = null; }
+        }
     }
     // Legacy documents (issued before the registry) keep their own columns.
     if (!$barcodePng && $barcodeTxt !== '') {
@@ -328,6 +339,8 @@
                 <div class="qr-box" role="img" aria-label="Verification QR code">
                     @if ($qrPng)
                         <img src="data:image/png;base64,{{ $qrPng }}" alt="QR {{ $verifyUrl }}">
+                    @elseif ($qrSvg)
+                        <img src="data:image/svg+xml;base64,{{ $qrSvg }}" alt="QR {{ $verifyUrl }}">
                     @elseif ($qrUrl)
                         <img src="https://quickchart.io/qr?size=150&text={{ urlencode($qrUrl) }}" alt="QR {{ $qrUrl }}">
                     @endif

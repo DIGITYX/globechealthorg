@@ -500,7 +500,9 @@ class DocumentAuthenticationService
     /** SVG QR (base64, no data-URI prefix) pointing at the verify page. */
     public function qrImage(DocumentAuthentication $auth): string
     {
-        $target = $auth->qr_url ?: $this->verifyUrl($auth->auth_no);
+        // Build from the current environment's verify base (not the frozen
+        // qr_url column) so the QR always points at the host it is served from.
+        $target = $this->verifyUrl($auth->auth_no);
         $image = (new QRCode())->render($target);
 
         return preg_replace('#^data:image/[^;]+;base64,#', '', $image);
@@ -514,7 +516,9 @@ class DocumentAuthenticationService
             'outputBase64' => true,
             'scale' => 6,
         ]);
-        $target = $auth->qr_url ?: $this->verifyUrl($auth->auth_no);
+        // Build from the current environment's verify base (not the frozen
+        // qr_url column) so the QR always points at the host it is served from.
+        $target = $this->verifyUrl($auth->auth_no);
         $image = (new QRCode($options))->render($target);
 
         return preg_replace('#^data:image/[^;]+;base64,#', '', $image);

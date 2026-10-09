@@ -343,7 +343,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
+        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #enrollment-verification-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -366,6 +366,7 @@
         Shownavsubmenubar('#student-new-nav', '#student-new-navsubmenu');
         Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
         Shownavsubmenubar('#pledge-nav', '#pledge-navsubmenu');
+        Shownavsubmenubar('#enrollment-verification-nav', '#enrollment-verification-navsubmenu');
         Shownavsubmenubar('#passout-students-nav', '#passout-students-navsubmenu');
         Shownavsubmenubar('#wallet-nav', '#wallet-navsubmenu');
         Shownavsubmenubar('#audit-log-nav', '#audit-log-navsubmenu');
@@ -381,6 +382,7 @@
         Hideonclick('#navbar-navsubmenu');
         Hideonclick('#about-navsubmenu');
         Hideonclick('#pledge-navsubmenu');
+        Hideonclick('#enrollment-verification-navsubmenu');
         Hideonclick('#passout-students-navsubmenu');
         Hideonclick('#wallet-navsubmenu');
         Hideonclick('#audit-log-navsubmenu');
@@ -1080,6 +1082,22 @@
             {
                 nav: '.nav-pledge-amount',
                 view: '.nav-pledge-amount-view'
+            },
+            {
+                nav: '.nav-verification-pending',
+                view: '.nav-verification-pending-view'
+            },
+            {
+                nav: '.nav-verification-approved',
+                view: '.nav-verification-approved-view'
+            },
+            {
+                nav: '.nav-verification-rejected',
+                view: '.nav-verification-rejected-view'
+            },
+            {
+                nav: '.nav-verification-fee',
+                view: '.nav-verification-fee-view'
             },
             {
                 nav: '.nav-old-students',
@@ -20932,6 +20950,280 @@ function dsFormatDisplay(dateStr) {
     });
 
         // ═══════════════════════════════════════════════════════════════════
+        // ═══════════════════════════════════════════════════════════════
+        // ENROLLMENT VERIFICATION (Pending / Approved / Rejected)
+        // ═══════════════════════════════════════════════════════════════
+        window.loadVerifications = function(status, tbodyId) {
+            var search = $('#verification-' + status + '-search').val();
+            $.get('{{ route("fetch-enrollment-verifications") }}', { status: status, search: search, _t: Date.now() }, function(data) {
+                if (!data.length) {
+                    var colCount = status === 'rejected' ? 6 : 7;
+                    $('#' + tbodyId).html('<tr><td colspan="' + colCount + '" class="text-center fze text-muted py-3">No ' + status + ' verification requests.</td></tr>');
+                    return;
+                }
+                var relationshipLabels = {
+                    self: 'Self',
+                    father_mother: 'Father / Mother',
+                    private_employer: 'Private Employer',
+                    government_employer: 'Government Employer'
+                };
+                var forLabels = { education: 'Education', job: 'Job' };
+                var html = '';
+                data.forEach(function(v, i) {
+                    html += '<tr>';
+                    html += '<td class="fze">' + (i + 1) + '</td>';
+                    html += '<td class="fze">' + v.ref_no + '</td>';
+                    html += '<td class="fze text-capitalize">' + v.applicant_name + '<br><small class="text-muted">' + (relationshipLabels[v.relationship] || v.relationship) + '</small></td>';
+                    html += '<td class="fze text-capitalize">' + v.candidate_name + '<br><small class="text-muted">' + v.enrollment_no + '</small></td>';
+                    if (status === 'rejected') {
+                        html += '<td class="fze">' + (v.rejected_reason || '-') + '</td>';
+                    } else {
+                        html += '<td class="fze text-capitalize">' + (forLabels[v.verification_for] || v.verification_for || '-') + '</td>';
+                    }
+                    if (status === 'pending') {
+                        var payBadge = v.payment_status === 'not_required'
+                            ? '<span class="badge bg-info">Free (Govt)</span>'
+                            : (v.payment_document ? '<span class="badge bg-success">Paid</span>' : '<span class="badge bg-secondary">No Proof</span>');
+                        html += '<td class="fze">' + payBadge + '</td>';
+                        html += '<td class="text-center">';
+                        html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
+                        html += '<button class="btn btn-sm btn-success fze me-1 verification-approve-btn" data-id="' + v.id + '"><i class="fa-solid fa-check"></i> Approve</button>';
+                        html += '<button class="btn btn-sm btn-warning fze me-1 verification-reject-btn" data-id="' + v.id + '" data-bs-toggle="modal" data-bs-target="#reject-verification-modal"><i class="fa-solid fa-xmark"></i> Reject</button>';
+                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
+                        html += '</td>';
+                    } else if (status === 'approved') {
+                        html += '<td class="fze">' + (v.approved_at || v.created_at || '-') + '</td>';
+                        html += '<td class="text-center">';
+                        html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
+                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
+                        html += '</td>';
+                    } else {
+                        html += '<td class="text-center">';
+                        html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
+                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
+                        html += '</td>';
+                    }
+                    html += '</tr>';
+                });
+                $('#' + tbodyId).html(html);
+            }).fail(function() {
+                $('#' + tbodyId).html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>');
+            });
+        };
+
+        window.loadVerificationPending = function() { window.loadVerifications('pending', 'verification-pending-tbody'); };
+        window.loadVerificationApproved = function() { window.loadVerifications('approved', 'verification-approved-tbody'); };
+        window.loadVerificationRejected = function() { window.loadVerifications('rejected', 'verification-rejected-tbody'); };
+
+        $(document).on('click', '.nav-verification-pending', function() { window.loadVerificationPending(); });
+        $(document).on('click', '.nav-verification-approved', function() { window.loadVerificationApproved(); });
+        $(document).on('click', '.nav-verification-rejected', function() { window.loadVerificationRejected(); });
+
+        $('#verification-pending-search').on('input change', window.loadVerificationPending);
+        $('#verification-approved-search').on('input change', window.loadVerificationApproved);
+        $('#verification-rejected-search').on('input change', window.loadVerificationRejected);
+
+        // View verification details
+        $(document).on('click', '.verification-view-btn', function() {
+            var verificationId = $(this).data('id');
+            $.get('{{ route("fetch-enrollment-verifications") }}', { _t: Date.now() }, function(data) {
+                var v = null;
+                data.forEach(function(row) { if (row.id === verificationId) v = row; });
+                if (!v) { showLiveToast('danger', 'Error', 'Enrollment verification not found.'); return; }
+                var relationshipLabels = {
+                    self: 'Self',
+                    father_mother: 'Father / Mother',
+                    private_employer: 'Private Employer',
+                    government_employer: 'Government Employer'
+                };
+                $('#verification-view-ref-no').text(v.ref_no || '\u2014');
+                $('#verification-view-applicant').text(v.applicant_name || '\u2014');
+                $('#verification-view-relationship').text(relationshipLabels[v.relationship] || v.relationship || '\u2014');
+                $('#verification-view-email').text(v.email || '\u2014');
+                $('#verification-view-mobile').text(v.mobile_no || '\u2014');
+                $('#verification-view-address').text(v.address || '\u2014');
+                $('#verification-view-candidate').text(v.candidate_name || '\u2014');
+                $('#verification-view-enrollment').text(v.enrollment_no || '\u2014');
+                $('#verification-view-marksheet').text(v.marksheet_degree_no || '\u2014');
+                $('#verification-view-for').text(v.verification_for === 'education' ? 'Education' : (v.verification_for === 'job' ? 'Job' : '\u2014'));
+
+                var delivery = [];
+                if (v.send_via_mail) delivery.push('Mail (Email)');
+                if (v.send_via_post) delivery.push('Post on above address');
+                $('#verification-view-delivery').text(delivery.length ? delivery.join(' + ') : '\u2014');
+
+                $('#verification-view-fee').text(v.fee_amount !== undefined && v.fee_amount !== null ? '\u20b9' + Number(v.fee_amount).toFixed(2) : '\u2014');
+                $('#verification-view-payment-status').text(v.payment_status === 'not_required' ? 'Not Required (Government)' : (v.payment_status || '\u2014'));
+                $('#verification-view-payment-mode').text(v.payment_mode === 'qr' ? 'QR Code' : (v.payment_mode === 'bank_transfer' ? 'Bank Transfer' : (v.payment_mode || '\u2014')));
+                $('#verification-view-payment-txid').text(v.payment_transaction_id || '\u2014');
+
+                if (v.payment_document) {
+                    $('#verification-view-payment-doc-link').attr('href', '/storage/' + v.payment_document).show();
+                } else {
+                    $('#verification-view-payment-doc-link').hide();
+                }
+                if (v.verification_document) {
+                    $('#verification-view-verification-doc-link').attr('href', '/storage/' + v.verification_document).show();
+                } else {
+                    $('#verification-view-verification-doc-link').hide();
+                }
+                if (v.id_proof) {
+                    $('#verification-view-id-proof-link').attr('href', '/storage/' + v.id_proof).show();
+                } else {
+                    $('#verification-view-id-proof-link').hide();
+                }
+
+                $('#verification-view-status').text(v.status || '\u2014');
+                $('#verification-view-status').removeClass('bg-success bg-warning text-dark bg-danger bg-secondary').addClass(v.status === 'approved' ? 'bg-success' : (v.status === 'pending' ? 'bg-warning text-dark' : (v.status === 'rejected' ? 'bg-danger' : 'bg-secondary')));
+
+                if (v.status === 'rejected' && v.rejected_reason) {
+                    $('#verification-view-rejection-reason').text(v.rejected_reason);
+                    $('#verification-view-rejection-block').show();
+                } else {
+                    $('#verification-view-rejection-block').hide();
+                }
+
+                // Approve/Reject buttons only for pending requests
+                $('#verification-view-approve-btn, #verification-view-reject-btn').hide();
+                if (v.status === 'pending') {
+                    $('#verification-view-approve-btn').data('id', v.id).show();
+                    $('#verification-view-reject-btn').data('id', v.id).show();
+                }
+                $('#verificationViewModal').modal('show');
+            });
+        });
+
+        // Approve verification (table button + view-modal footer button)
+        $(document).on('click', '.verification-approve-btn, #verification-view-approve-btn', function() {
+            var id = $(this).data('id');
+            if (!confirm('Approve this enrollment verification request?')) return;
+            $.post({
+                url: '{{ route("approve-enrollment-verification") }}',
+                data: { id: id, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status == 200) {
+                        $('.result-verification-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('success', 'Approved', response.message);
+                        $('#verificationViewModal').modal('hide');
+                        window.loadVerificationPending();
+                        window.loadVerificationApproved();
+                    }
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                    showLiveToast('danger', 'Error', msg);
+                }
+            });
+        });
+
+        // Open reject modal from table
+        $(document).on('click', '.verification-reject-btn', function() {
+            $('#reject-verification-id').val($(this).data('id'));
+            $('#reject-verification-reason').val('');
+            $('.show-result-verification-reject').html('');
+        });
+
+        // Open reject modal from view modal footer
+        $(document).on('click', '#verification-view-reject-btn', function() {
+            var id = $(this).data('id');
+            $('#verificationViewModal').modal('hide');
+            $('#reject-verification-id').val(id);
+            $('#reject-verification-reason').val('');
+            $('.show-result-verification-reject').html('');
+            setTimeout(function() { $('#reject-verification-modal').modal('show'); }, 300);
+        });
+
+        // Confirm reject
+        $('#reject-verification-modal .save-verification-reject-reason').on('click', function() {
+            var id = $('#reject-verification-id').val();
+            var reason = $('#reject-verification-reason').val().trim();
+            if (reason.length < 5) {
+                $('.show-result-verification-reject').html('<div class="alert alert-danger fze">Reason must be at least 5 characters.</div>');
+                return;
+            }
+            var $btn = $(this);
+            $btn.prop('disabled', true).text('...');
+            $.ajax({
+                url: '{{ route("reject-enrollment-verification") }}',
+                method: 'POST',
+                data: { id: id, val: reason, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('.show-result-verification-reject').html('<div class="alert alert-success fze">' + response.message + '</div>');
+                        showLiveToast('success', 'Rejected', response.message);
+                        setTimeout(function() { $('#reject-verification-modal').modal('hide'); }, 800);
+                        window.loadVerificationPending();
+                        window.loadVerificationRejected();
+                    }
+                    $btn.prop('disabled', false).text('Save changes');
+                },
+                error: function(xhr) {
+                    var msg = 'Failed.';
+                    try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                    $('.show-result-verification-reject').html('<div class="alert alert-danger fze">' + msg + '</div>');
+                    $btn.prop('disabled', false).text('Save changes');
+                }
+            });
+        });
+
+        // Delete verification
+        $(document).on('click', '.verification-delete-btn', function() {
+            var id = $(this).data('id');
+            if (!confirm('Are you sure you want to delete this enrollment verification request?')) return;
+            $.post({
+                url: '{{ route("delete-enrollment-verification") }}',
+                data: { id: id, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status == 200) {
+                        showLiveToast('success', 'Deleted', response.message);
+                        window.loadVerificationPending();
+                        window.loadVerificationApproved();
+                        window.loadVerificationRejected();
+                    }
+                }
+            });
+        });
+
+        // ─── Verification fee setting ───
+        window.loadVerificationFee = function() {
+            $.get('{{ route("fetch-enrollment-verification-fee") }}', function(resp) {
+                if (resp.status === 200) {
+                    $('#verification-fee-input').val(resp.fee_amount > 0 ? resp.fee_amount : '');
+                }
+            });
+        };
+
+        $(document).on('click', '.nav-verification-fee', function() { window.loadVerificationFee(); });
+
+        $('#save-verification-fee-btn').on('click', function() {
+            var fee = $('#verification-fee-input').val();
+            if (fee === '' || parseFloat(fee) < 0) {
+                $('.show-result-verification-fee').html('<div class="alert alert-danger fze">Please enter a valid fee.</div>');
+                return;
+            }
+            var $btn = $(this);
+            $btn.prop('disabled', true);
+            $.post({
+                url: '{{ route("save-enrollment-verification-fee") }}',
+                data: { fee_amount: fee, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('.show-result-verification-fee').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('success', 'Saved', response.message);
+                    }
+                    $btn.prop('disabled', false);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                    $('.show-result-verification-fee').html('<div class="alert alert-danger fze">' + msg + '</div>');
+                    $btn.prop('disabled', false);
+                }
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════
         // ATTENDANCE RECORD (22-26 + new) — admin side, transcript flow.
         // ═══════════════════════════════════════════════════════════════════
         window.loadAdminAttendanceRecords = function (tab) {

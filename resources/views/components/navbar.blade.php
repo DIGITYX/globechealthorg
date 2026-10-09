@@ -137,7 +137,7 @@
                                 ];
                             }
                             $studentSupport[] = ['linkName' => 'student portal', 'linkAddress' => route('Studentlogin')];
-                            $studentSupport[] = ['linkName' => 'enrollment verification', 'linkAddress' => route('online-application-status-check')];
+                            $studentSupport[] = ['linkName' => 'enrollment verification', 'linkAddress' => route('enrollment-verification')];
                         @endphp
                         <x-Navmenu :menuitems="$studentSupport" />
                     </li>

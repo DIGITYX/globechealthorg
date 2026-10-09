@@ -19581,6 +19581,174 @@ class AdminController extends Controller
         ]);
     }
     // ═══════════════════════════════════════════════════════════════════
+    // ─────────────────────────── ENROLLMENT VERIFICATION MANAGEMENT ───────────────────────────
+
+    /**
+     * List enrollment verification requests for the admin panel
+     * (filterable by status + search).
+     */
+    public function FetchEnrollmentVerifications(Request $request)
+    {
+        $query = \App\Models\EnrollmentVerification::query();
+
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if (in_array($status, ['pending', 'approved', 'rejected'], true)) {
+                $query->where('status', $status);
+            }
+        }
+
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('ref_no', 'like', "%{$s}%")
+                    ->orWhere('applicant_name', 'like', "%{$s}%")
+                    ->orWhere('candidate_name', 'like', "%{$s}%")
+                    ->orWhere('enrollment_no', 'like', "%{$s}%")
+                    ->orWhere('mobile_no', 'like', "%{$s}%");
+            });
+        }
+
+        $verifications = $query->orderByDesc('id')
+            ->get()
+            ->map(fn ($v) => [
+                'id' => $v->id,
+                'ref_no' => $v->ref_no,
+                'applicant_name' => $v->applicant_name,
+                'relationship' => $v->relationship,
+                'email' => $v->email,
+                'verification_for' => $v->verification_for,
+                'mobile_no' => $v->mobile_no,
+                'candidate_name' => $v->candidate_name,
+                'enrollment_no' => $v->enrollment_no,
+                'marksheet_degree_no' => $v->marksheet_degree_no,
+                'address' => $v->address,
+                'send_via_mail' => (bool) $v->send_via_mail,
+                'send_via_post' => (bool) $v->send_via_post,
+                'verification_document' => $v->verification_document,
+                'id_proof' => $v->id_proof,
+                'fee_amount' => $v->fee_amount,
+                'payment_mode' => $v->payment_mode,
+                'payment_transaction_id' => $v->payment_transaction_id,
+                'payment_document' => $v->payment_document,
+                'payment_status' => $v->payment_status,
+                'status' => $v->status,
+                'rejected_reason' => $v->rejected_reason,
+                'approved_at' => $v->approved_at?->format('d-m-Y H:i'),
+                'created_at' => $v->created_at?->format('d-m-Y H:i'),
+            ]);
+
+        return response()->json($verifications);
+    }
+
+    /**
+     * Approve an enrollment verification request.
+     */
+    public function ApproveEnrollmentVerification(Request $request)
+    {
+        $request->validate(['id' => 'required|integer'], [
+            'id.required' => 'Please select verification id.',
+            'id.integer' => 'Verification id should be integer.',
+        ]);
+
+        $verification = \App\Models\EnrollmentVerification::find($request->id);
+        if (!$verification) {
+            return response()->json(['status' => 404, 'message' => 'Enrollment verification not found.'], 404);
+        }
+
+        $verification->status = 'approved';
+        $verification->approved_at = now();
+        $verification->save();
+
+        return response()->json(['status' => 200, 'message' => 'Enrollment verification approved successfully!']);
+    }
+
+    /**
+     * Reject an enrollment verification request with a reason.
+     */
+    public function RejectEnrollmentVerification(Request $request)
+    {
+        $validated = $request->validate(
+            ['id' => 'required|integer', 'val' => 'required|string'],
+            [
+                'id.required' => 'Please select verification id.',
+                'id.integer' => 'Verification id should be integer.',
+                'val.required' => 'Please write the reason for rejecting the verification.',
+                'val.string' => 'Rejection reason should be a string.',
+            ],
+        );
+
+        $verification = \App\Models\EnrollmentVerification::find($validated['id']);
+        if (!$verification) {
+            return response()->json(['status' => 404, 'message' => 'Enrollment verification not found.'], 404);
+        }
+
+        $verification->status = 'rejected';
+        $verification->rejected_reason = $validated['val'];
+        $verification->save();
+
+        return response()->json(['status' => 200, 'message' => 'Enrollment verification rejected successfully!']);
+    }
+
+    /**
+     * Delete an enrollment verification request (and its uploaded files).
+     */
+    public function DeleteEnrollmentVerification(Request $request)
+    {
+        $request->validate(['id' => 'required|integer'], [
+            'id.required' => 'Please select verification id.',
+            'id.integer' => 'Verification id should be integer.',
+        ]);
+
+        $verification = \App\Models\EnrollmentVerification::find($request->id);
+        if (!$verification) {
+            return response()->json(['status' => 404, 'message' => 'Enrollment verification not found.'], 404);
+        }
+
+        foreach (['verification_document', 'id_proof', 'payment_document'] as $fileField) {
+            if ($verification->{$fileField}) {
+                Storage::disk('public')->delete($verification->{$fileField});
+            }
+        }
+        $verification->delete();
+
+        return response()->json(['status' => 200, 'message' => 'Enrollment verification deleted successfully!']);
+    }
+
+    /**
+     * Get the global enrollment verification fee (admin view).
+     */
+    public function GetEnrollmentVerificationFee(Request $request)
+    {
+        return response()->json([
+            'status' => 200,
+            'fee_amount' => \App\Models\EnrollmentVerificationSetting::fee(),
+        ]);
+    }
+
+    /**
+     * Save the global enrollment verification fee. Government applicants are
+     * never charged, whatever this value is.
+     */
+    public function SaveEnrollmentVerificationFee(Request $request)
+    {
+        $validated = $request->validate(
+            ['fee_amount' => 'required|numeric|min:0|max:99999999.99'],
+            [
+                'fee_amount.required' => 'Please enter the verification fee.',
+                'fee_amount.numeric' => 'Verification fee must be a number.',
+                'fee_amount.min' => 'Verification fee cannot be negative.',
+                'fee_amount.max' => 'Verification fee is too large.',
+            ],
+        );
+
+        \App\Models\EnrollmentVerificationSetting::globalRow()->update([
+            'fee_amount' => $validated['fee_amount'],
+        ]);
+
+        return response()->json(['status' => 200, 'message' => 'Verification fee saved successfully! It is now shown on the public enrollment verification form.']);
+    }
+
     // ATTENDANCE RECORDS (22-26 + new) — admin side of the transcript flow.
     // ═══════════════════════════════════════════════════════════════════
 

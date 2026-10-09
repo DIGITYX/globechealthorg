@@ -169,6 +169,17 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="enrollment-verification-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-patch-check me-2"></i>
+                                                enrollment verification
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="students-multiple-courses-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -2088,6 +2099,118 @@
                                                                 <small class="text-muted fze main-font small">This amount is displayed on the public pledge form as the amount the pledger has to pay.</small>
                                                                 <div class="mt-3">
                                                                     <button type="button" class="btn web-btn-2 fze font-500 px-4" id="save-pledge-amount-btn"><i class="bi bi-check2 me-1"></i>Save Amount</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{-- Enrollment Verification: Pending --}}
+                                    <div class="nav-verification-pending-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-hourglass-split me-2"></i>Enrollment Verification Pending</h5>
+                                                    <input id="verification-pending-search" type="text" class="form-control shadow-none fze main-font" style="width:240px;" placeholder="Search ref no / name / enrollment">
+                                                </div>
+                                                <div class="result-verification-pending mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#ffcbc8;">
+                                                            <tr>
+                                                                <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">Ref No</th>
+                                                                <th class="fze" style="color:#7a0202;">Applicant</th>
+                                                                <th class="fze" style="color:#7a0202;">Candidate</th>
+                                                                <th class="fze" style="color:#7a0202;">Required For</th>
+                                                                <th class="fze" style="color:#7a0202;">Payment</th>
+                                                                <th class="fze text-center" style="color:#7a0202;">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="verification-pending-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Enrollment Verification: Approved --}}
+                                    <div class="nav-verification-approved-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-patch-check me-2"></i>Enrollment Verification Approved</h5>
+                                                    <input id="verification-approved-search" type="text" class="form-control shadow-none fze main-font" style="width:240px;" placeholder="Search ref no / name / enrollment">
+                                                </div>
+                                                <div class="result-verification-approved mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#d1e7dd;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">Ref No</th>
+                                                                <th class="fze">Applicant</th>
+                                                                <th class="fze">Candidate</th>
+                                                                <th class="fze">Required For</th>
+                                                                <th class="fze">Approved On</th>
+                                                                <th class="fze text-center">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="verification-approved-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Enrollment Verification: Rejected --}}
+                                    <div class="nav-verification-rejected-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-x-circle me-2"></i>Enrollment Verification Rejected</h5>
+                                                    <input id="verification-rejected-search" type="text" class="form-control shadow-none fze main-font" style="width:240px;" placeholder="Search ref no / name / enrollment">
+                                                </div>
+                                                <div class="result-verification-rejected mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#f8d7da;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">Ref No</th>
+                                                                <th class="fze">Applicant</th>
+                                                                <th class="fze">Candidate</th>
+                                                                <th class="fze">Reason</th>
+                                                                <th class="fze text-center">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="verification-rejected-tbody"><tr><td colspan="6" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Enrollment Verification: Fee setting --}}
+                                    <div class="nav-verification-fee-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-currency-rupee me-2"></i>Enrollment Verification Fee</h5>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="card border-0 shadow-sm">
+                                                            <div class="card-body">
+                                                                <div class="show-result-verification-fee mb-2"></div>
+                                                                <label class="form-label fze main-font font-500">Fee to Pay (₹) <span class="text-danger">*</span></label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text shadow-none fze main-font">₹</span>
+                                                                    <input type="number" class="form-control shadow-none fze main-font" id="verification-fee-input" min="0" step="0.01" placeholder="Enter verification fee">
+                                                                </div>
+                                                                <small class="text-muted fze main-font small">Shown on the public enrollment verification form. Government applicants are never charged, whatever this fee is.</small>
+                                                                <div class="mt-3">
+                                                                    <button type="button" class="btn web-btn-2 fze font-500 px-4" id="save-verification-fee-btn"><i class="bi bi-check2 me-1"></i>Save Fee</button>
                                                                 </div>
                                                             </div>
                                                         </div>

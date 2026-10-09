@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InstituteController;
+use App\Http\Controllers\EnrollmentVerificationController;
 use App\Http\Controllers\PledgeController;
 use App\Http\Controllers\StudentSupportController;
 use App\Http\Controllers\DocumentVerificationController;
@@ -487,6 +488,13 @@ Route::middleware("auth:admin")->group(function () {
     Route::get("fetch-pledge-setting", "GetPledgeSetting")->name("fetch-pledge-setting");
     Route::post("save-pledge-setting", "SavePledgeSetting")->name("save-pledge-setting");
     Route::get("pledge-certificate/{id}", "AdminPledgeCertificate")->name("admin-pledge-certificate");
+    // Enrollment Verification Management
+    Route::get("fetch-enrollment-verifications", "FetchEnrollmentVerifications")->name("fetch-enrollment-verifications");
+    Route::post("approve-enrollment-verification", "ApproveEnrollmentVerification")->name("approve-enrollment-verification");
+    Route::post("reject-enrollment-verification", "RejectEnrollmentVerification")->name("reject-enrollment-verification");
+    Route::post("delete-enrollment-verification", "DeleteEnrollmentVerification")->name("delete-enrollment-verification");
+    Route::get("fetch-enrollment-verification-fee", "GetEnrollmentVerificationFee")->name("fetch-enrollment-verification-fee");
+    Route::post("save-enrollment-verification-fee", "SaveEnrollmentVerificationFee")->name("save-enrollment-verification-fee");
     Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
     // Career Path
     Route::post("create-career-path-content", "CreateCareerPathContent")->name("create-career-path-content");
@@ -934,6 +942,11 @@ Route::controller(StudentSupportController::class)->group(function () {
     // Online Payment
     Route::get('online-payment', 'OnlinePaymentPage')->name('online-payment-page');
     Route::post('online-payment/submit', 'SubmitOnlinePayment')->name('submit-online-payment');
+});
+// Enrollment Verification (public)
+Route::controller(EnrollmentVerificationController::class)->group(function () {
+    Route::get("enrollment-verification", "index")->name("enrollment-verification");
+    Route::post("enrollment-verification", "store")->name("enrollment-verification-submit");
 });
 // Pledge (public)
 Route::controller(PledgeController::class)->group(function () {

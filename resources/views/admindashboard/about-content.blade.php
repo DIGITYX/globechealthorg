@@ -23,6 +23,7 @@
                     <input type="hidden" name="page" value="{{ $page }}">
                     <input type="hidden" name="section" value="{{ $sectionKey }}">
 
+
                     @if($sectionCfg['type'] === 'single_with_items')
                     <div class="mb-3">
                         <label class="form-label fze main-font font-500">Paragraph</label>
@@ -41,8 +42,7 @@
                         </div>
                         @endforeach
                     </div>
-                    @elseif($sectionCfg['type'] === 'single')
-                    @php($hasDescription = array_key_exists('description', $sectionCfg['defaults'] ?? []) || isset($s['description']))
+                    @elseif($sectionCfg['type'] === 'single')        @php($hasDescription = array_key_exists('description', $sectionCfg['defaults'] ?? []) || isset($s['description']))
                     {{-- Title/Subtitle/Paragraph are only editable when there's no
                          Description field. A section with a Description is a content
                          page (e.g. a footer link's target page) whose title and link
@@ -72,6 +72,39 @@
                         <label class="form-label fze main-font font-500">Description</label>
                         <div class="about-description-editor" id="about-description-editor-{{ $sectionKey }}" style="min-height: 250px; background:#fff;"></div>
                         <input type="hidden" class="about-description-input" name="description" id="about-description-input-{{ $sectionKey }}" value="{{ $s['description'] ?? $sectionCfg['defaults']['description'] ?? '' }}">
+                    </div>
+                    @endif
+                    @if(isset($sectionCfg['defaults']['images']))
+                    @php($mediaAllowsVideo = !empty($sectionCfg['defaults']['video']))
+                    @php($mediaAccept = $sectionCfg['defaults']['accept'] ?? '.png,.jpg,.jpeg')
+                    @php($mediaMaxKb = $mediaAllowsVideo ? 20480 : 100)
+                    <div class="mb-3">
+                        <label class="form-label fze main-font font-500">Activity Images <small class="text-muted">(1 or multiple, {{ $mediaAllowsVideo ? 'PNG/JPG/JPEG/MP4' : 'PNG/JPG/JPEG' }}, max {{ $mediaMaxKb }} KB each)</small></label>
+                        <input type="file" class="form-control shadow-none fze main-font" name="activity_images[]" id="activity-images-{{ $sectionKey }}" accept="{{ $mediaAccept }}" data-max-kb="{{ $mediaMaxKb }}" multiple style="display:none;">
+                        @php($existingImages = $s['images'] ?? $sectionCfg['defaults']['images'] ?? [])
+                        <input type="hidden" name="existing_images" id="existing-images-{{ $sectionKey }}" value="{{ json_encode($existingImages ?? []) }}">
+                        @if(!empty($existingImages))
+                        <div class="activity-images-preview mt-2" id="activity-images-preview-{{ $sectionKey }}">
+                            @foreach($existingImages as $imgPath)
+                            <div class="activity-image-item d-inline-block me-2 mb-2 position-relative">
+                                @if(\Illuminate\Support\Str::endsWith(strtolower($imgPath), '.mp4'))
+                                <video src="{{ asset('storage/' . $imgPath) }}" class="activity-img-thumb img-thumbnail" style="width:120px;height:100px;object-fit:cover;" muted playsinline preload="metadata" controls></video>
+                                @else
+                                <img src="{{ asset('storage/' . $imgPath) }}" alt="Activity image" class="activity-img-thumb img-thumbnail" style="width:120px;height:100px;object-fit:cover;">
+                                @endif
+                                <button type="button" class="btn btn-sm btn-danger btn-circle mt-1 activity-delete-image" data-image-path="{{ urlencode($imgPath) }}" data-section="{{ $sectionKey }}" data-page="{{ $page }}" title="Delete image">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                            @endforeach
+                        </div>
+                        @endif
+                        <div class="mt-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary activity-image-upload-btn" data-section-key="{{ $sectionKey }}">
+                                <i class="fa-solid fa-cloud-upload-alt me-1"></i>Upload Images
+                            </button>
+                            <span class="text-muted ms-2 small" id="activity-image-upload-status-{{ $sectionKey }}"></span>
+                        </div>
                     </div>
                     @endif
                     @else

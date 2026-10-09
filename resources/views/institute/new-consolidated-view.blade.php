@@ -90,6 +90,7 @@
     </style>
 </head>
 <body>
+@include('verification._auth-strip', ['authDoc' => $consolidated ?? null])
     <div class="toolbar no-print">
         <span class="t">Consolidated Marksheet — {{ $consolidated->student_name }} ({{ $consolidated->enrollment_no }})</span>
         <button class="btn-print" id="downloadPdfBtn">&#11015; Download PDF</button>
@@ -152,7 +153,7 @@
         } catch (\Throwable $e) { $barcodeImg = null; }
 
         $qrText = 'NAME: ' . ($consolidated->student_name ?? '') . ', ENROLLMENT NO: ' . ($consolidated->enrollment_no ?? '') .
-            ', COURSE: ' . ($consolidated->course ?? '') . ', CONSOLIDATED NO: ' . ($consolidated->consolidated_no ?? '') .
+            ', COURSE: ' . ($consolidated->course ?? '') .
             ', DATE OF ISSUE: ' . $shownDate;
         $qrSrc = 'https://quickchart.io/qr?text=' . urlencode($qrText);
     @endphp
@@ -167,7 +168,14 @@
         </div>
 
         <div class="doc-title"><span>CONSOLIDATED MARKSHEET</span></div>
-        <div class="doc-sub">CONSOLIDATED NO: {{ $consolidated->consolidated_no }} &nbsp;|&nbsp; SR. NO: {{ $consolidated->serial_no }}</div>
+        @php
+            try {
+                $__ds = (isset($authOverride) && $authOverride) ? $authOverride
+                    : app(\App\Services\DocumentAuthenticationService::class)->forSource($consolidated->getTable(), (int) $consolidated->getKey());
+                $docSerial = (string) ($__ds?->document_serial_no ?? '');
+            } catch (\Throwable $e) { $docSerial = ''; }
+        @endphp
+        <div class="doc-sub">SR. NO: {{ $docSerial ?: '—' }}</div>
 
         <div class="certify">
             This is to certify that {{ $salut }} <b>{{ $studentName }}</b>

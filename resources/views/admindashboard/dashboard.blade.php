@@ -169,6 +169,17 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="enrollment-verification-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-patch-check me-2"></i>
+                                                enrollment verification
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="students-multiple-courses-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -2096,6 +2107,118 @@
                                             </div>
                                         </div>
                                     </div>
+                                    {{-- Enrollment Verification: Pending --}}
+                                    <div class="nav-verification-pending-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-hourglass-split me-2"></i>Enrollment Verification Pending</h5>
+                                                    <input id="verification-pending-search" type="text" class="form-control shadow-none fze main-font" style="width:240px;" placeholder="Search ref no / name / enrollment">
+                                                </div>
+                                                <div class="result-verification-pending mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#ffcbc8;">
+                                                            <tr>
+                                                                <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">Ref No</th>
+                                                                <th class="fze" style="color:#7a0202;">Applicant</th>
+                                                                <th class="fze" style="color:#7a0202;">Candidate</th>
+                                                                <th class="fze" style="color:#7a0202;">Required For</th>
+                                                                <th class="fze" style="color:#7a0202;">Payment</th>
+                                                                <th class="fze text-center" style="color:#7a0202;">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="verification-pending-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Enrollment Verification: Approved --}}
+                                    <div class="nav-verification-approved-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-patch-check me-2"></i>Enrollment Verification Approved</h5>
+                                                    <input id="verification-approved-search" type="text" class="form-control shadow-none fze main-font" style="width:240px;" placeholder="Search ref no / name / enrollment">
+                                                </div>
+                                                <div class="result-verification-approved mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#d1e7dd;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">Ref No</th>
+                                                                <th class="fze">Applicant</th>
+                                                                <th class="fze">Candidate</th>
+                                                                <th class="fze">Required For</th>
+                                                                <th class="fze">Approved On</th>
+                                                                <th class="fze text-center">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="verification-approved-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Enrollment Verification: Rejected --}}
+                                    <div class="nav-verification-rejected-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-x-circle me-2"></i>Enrollment Verification Rejected</h5>
+                                                    <input id="verification-rejected-search" type="text" class="form-control shadow-none fze main-font" style="width:240px;" placeholder="Search ref no / name / enrollment">
+                                                </div>
+                                                <div class="result-verification-rejected mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#f8d7da;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">Ref No</th>
+                                                                <th class="fze">Applicant</th>
+                                                                <th class="fze">Candidate</th>
+                                                                <th class="fze">Reason</th>
+                                                                <th class="fze text-center">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="verification-rejected-tbody"><tr><td colspan="6" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Enrollment Verification: Fee setting --}}
+                                    <div class="nav-verification-fee-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-currency-rupee me-2"></i>Enrollment Verification Fee</h5>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="card border-0 shadow-sm">
+                                                            <div class="card-body">
+                                                                <div class="show-result-verification-fee mb-2"></div>
+                                                                <label class="form-label fze main-font font-500">Fee to Pay (₹) <span class="text-danger">*</span></label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text shadow-none fze main-font">₹</span>
+                                                                    <input type="number" class="form-control shadow-none fze main-font" id="verification-fee-input" min="0" step="0.01" placeholder="Enter verification fee">
+                                                                </div>
+                                                                <small class="text-muted fze main-font small">Shown on the public enrollment verification form. Government applicants are never charged, whatever this fee is.</small>
+                                                                <div class="mt-3">
+                                                                    <button type="button" class="btn web-btn-2 fze font-500 px-4" id="save-verification-fee-btn"><i class="bi bi-check2 me-1"></i>Save Fee</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <x-courses-add :department-view="$allDepartments" :course-view="$courseView" />
                                     <x-department-add :department-view="$allDepartments" />
                                     <x-add-eligibility />
@@ -3423,7 +3546,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Transcript No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Issue Date</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3501,7 +3624,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">LOR No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3579,7 +3702,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">MOI No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3657,7 +3780,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Migration No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3735,7 +3858,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Consolidated No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3752,8 +3875,10 @@
                                         </div>
                                     </div>
 
-                                    {{-- 22-26 certificate documents (provisional/character/bonafide/transfer/course-completion/attendance) --}}
-                                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+                                    {{-- 22-26 certificate documents (provisional/character/bonafide/transfer/course-completion).
+                                         NOTE: 'attendance' is deliberately excluded — that submenu entry now hosts the
+                                         subject-wise Attendance Record rendered further down as .nav-attendance-record-view. --}}
+                                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate'] as $certKey => $certLabel)
                                     @php $certPane = 't226-cert-' . $certKey; @endphp
                                     <div class="nav-student-226-cert-{{ $certKey }}-view" style="display:none;">
                                         <div class="container-fluid">
@@ -3815,7 +3940,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Certificate No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -3999,7 +4124,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Transcript No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Issue Date</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4077,7 +4202,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">LOR No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4155,7 +4280,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">MOI No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4233,7 +4358,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Migration No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4311,7 +4436,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Consolidated No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4329,8 +4454,8 @@
                                     </div>
 
                                     {{-- New Student Duplicate Documents (pending / approved) --}}
-                                    {{-- New-student certificate documents (provisional/character/bonafide/transfer/course-completion/attendance) --}}
-                                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+                                    {{-- New-student certificate documents. Same exclusion as 22-26: the attendance entry is the record. --}}
+                                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate'] as $certKey => $certLabel)
                                     @php $certPane = 'tnew-cert-' . $certKey; @endphp
                                     <div class="nav-student-new-cert-{{ $certKey }}-view" style="display:none;">
                                         <div class="container-fluid">
@@ -4392,7 +4517,7 @@
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Certificate No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
@@ -4766,6 +4891,164 @@
                                         </div>
                                     </div>
 
+                                    {{-- ═══ ATTENDANCE RECORD (22-26 + new) — one view, reached from the existing
+                                         "attendance" submenu entry in each cohort. Hours only, no marks. ═══ --}}
+                                    <div class="nav-attendance-record-view" data-att-section="22_26" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-calendar-check me-2"></i>Attendance Record</h5>
+                                                </div>
+                                                <div class="card-body fze text-muted">
+                                                    Approve the institute's attendance record request (eligibility and the institute wallet are checked), then review the subject hours and overall percentage they entered and give final approval.
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">student group</label>
+                                                    <select class="form-select shadow-none fze main-font" id="att-rec-section">
+                                                        <option value="22_26">Student 22-26</option>
+                                                        <option value="new">New Student</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="att-rec-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="attRecTabs" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="att-rec-request-tab" data-bs-toggle="tab" data-bs-target="#att-rec-request-pane" type="button" role="tab">request</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="att-rec-pending-tab" data-bs-toggle="tab" data-bs-target="#att-rec-pending-pane" type="button" role="tab">pending</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="att-rec-approved-tab" data-bs-toggle="tab" data-bs-target="#att-rec-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content">
+                                                <div class="tab-pane fade show active" id="att-rec-request-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Eligibility</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="att-rec-request-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="att-rec-request-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No attendance record requests.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="att-rec-pending-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Hours Filled</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Overall %</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sent On</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="att-rec-pending-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="att-rec-pending-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No attendance records awaiting review.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="att-rec-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Overall %</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Issue Date</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="att-rec-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="att-rec-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved attendance records.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Attendance Record Hours View Modal (admin, read-only) --}}
+                                    <div class="modal fade" id="attRecHoursViewModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-clock-history me-2"></i>Subject Hours Entered by Institute</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="att-rec-hours-info fze main-font mb-2"></div>
+                                                    <div id="att-rec-hours-body"></div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Attendance Record Final Approve Modal (date of issue) --}}
+                                    <div class="modal fade" id="attRecApproveModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-check-circle me-2"></i>Approve Attendance Record</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="result-att-rec-approve mb-2"></div>
+                                                    <small class="text-muted fze">A Document Serial No. and Authentication No. will be issued on approval.</small>
+                                                    <label class="form-label fze main-font text-capitalize">date of issue</label>
+                                                    <input type="text" class="form-control fze main-font" id="att-rec-approve-date" placeholder="dd/mm/yyyy">
+                                                    <input type="hidden" id="att-rec-approve-id">
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="button" class="btn fze text-white px-4" id="att-rec-approve-confirm-btn" style="background-color:#7a0202;"><i class="bi bi-check-lg me-1"></i>Approve &amp; Issue</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     {{-- New Student Duplicate Approve Modal --}}
                                     <div class="modal fade" id="tnewDupApproveModal" tabindex="-1" aria-hidden="true">
                                         <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -4825,7 +5108,7 @@
                                                     <div class="mb-2">
                                                         <label class="form-label fze main-font text-capitalize">Date of Issue (dd/mm/yyyy) <span class="text-danger">*</span></label>
                                                         <input type="text" class="form-control shadow-none fze main-font datepicker" id="tnew-final-date" placeholder="dd/mm/yyyy" maxlength="10" value="{{ date('d/m/Y') }}">
-                                                        <small class="text-muted fze">Transcript No will be generated as RAHSC/TR/{year}/{5 random digits}.</small>
+                                                        <small class="text-muted fze">A Document Serial No. (GAHSC/GN/TR/{year}/{6 digits}) and Authentication No. will be issued on approval.</small>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">
@@ -4850,7 +5133,7 @@
                                                     <div class="mb-2">
                                                         <label class="form-label fze main-font text-capitalize">Date of Issue (dd/mm/yyyy) <span class="text-danger">*</span></label>
                                                         <input type="text" class="form-control shadow-none fze main-font datepicker" id="t226-final-date" placeholder="dd/mm/yyyy" maxlength="10" value="{{ date('d/m/Y') }}">
-                                                        <small class="text-muted fze">Transcript No will be generated as RAHSC/TR/{year}/{5 random digits}.</small>
+                                                        <small class="text-muted fze">A Document Serial No. (GAHSC/G2/TR/{year}/{6 digits}) and Authentication No. will be issued on approval.</small>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">
@@ -4894,7 +5177,7 @@
                                                     <div class="mb-2">
                                                         <label class="form-label fze main-font text-capitalize">Date of Issue (dd/mm/yyyy) <span class="text-danger">*</span></label>
                                                         <input type="text" class="form-control shadow-none fze main-font datepicker" id="oldt-final-date" placeholder="dd/mm/yyyy" maxlength="10" value="{{ date('d/m/Y') }}">
-                                                        <small class="text-muted fze">Transcript No will be generated as RAHSC/TR/{year}/{5 random digits}.</small>
+                                                        <small class="text-muted fze">Transcript No will be generated as TR/{year of admission}/{5 random digits}.</small>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">

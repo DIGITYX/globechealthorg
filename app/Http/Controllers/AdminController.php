@@ -476,6 +476,9 @@ class AdminController extends Controller
                 'items.*.text' => 'nullable|string|max:10000',
                 'items.*.body' => 'nullable|string|max:10000',
                 'items.*.url' => 'nullable|string|max:2000',
+                // Activity images — handled separately via file upload.
+                'images' => 'nullable|array',
+                'existing_images' => 'nullable|string',
             ]);
 
             $page = $data['page'];
@@ -494,6 +497,21 @@ class AdminController extends Controller
                 }
             }
 
+            // Handle activity image uploads (for activity-* pages).
+            $existingImagesRaw = $data['existing_images'] ?? '[]';
+            $images = is_string($existingImagesRaw)
+                ? json_decode($existingImagesRaw, true)
+                : $existingImagesRaw;
+            $images = is_array($images) ? $images : [];
+            if ($request->hasFile('activity_images') && in_array($page, array_keys($pages))) {
+                $pageCfg = $pages[$page];
+                if (isset($pageCfg['sections'][$data['section']])) {
+                    foreach ($request->file('activity_images') as $imageFile) {
+                        $images[] = $imageFile->store('activity-images', 'public');
+                    }
+                }
+            }
+
             \App\Models\AboutUsContent::updateOrCreate(
                 ['page' => $page, 'section' => $data['section']],
                 [
@@ -502,6 +520,7 @@ class AdminController extends Controller
                     'body' => $data['body'] ?? null,
                     'description' => $data['description'] ?? null,
                     'items' => $items,
+                    'images' => $images,
                 ]
             );
 
@@ -6040,6 +6059,11 @@ class AdminController extends Controller
             ],
         );
 
+        // Class 10th mandatory + all-or-nothing 12th/professional sections (shared rule)
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, "old")) {
+            return response()->json($academicError, 422);
+        }
+
         // Minimum age validation: student must be at least 16 years old
         $dob = $request["old-dob"];
         if ($dob) {
@@ -6267,7 +6291,19 @@ class AdminController extends Controller
         }
         if (!$studentPersonalDetails) { abort(404, 'Student not found.'); }
         if (!$studentPersonalDetails->course) { abort(404, 'Course not found.'); }
-        $studentDetails = $studentPersonalDetails->marksheets->first();
+        // The certificate reflects the FINAL marksheet (its serial_no,
+        // main_examheld and main_dateofissue), NOT whichever row came first out
+        // of the DB — the marksheets relation has no ordering, and a student
+        // with 2+ marksheets each carries its own date of issue. New-student
+        // marksheets label the final year "Final" (highest rank); numbered
+        // years sort by number; "General" ranks lowest. Falls back to the
+        // first row only when nothing ranks.
+        $marksheets = $studentPersonalDetails->marksheets;
+        $studentDetails = $marksheets
+            ->sortBy(fn ($m) => strtolower(trim((string) $m->syllabus_year)) === 'final'
+                ? PHP_INT_MAX
+                : $this->oldMarksheetYearNumber($m->syllabus_year))
+            ->last() ?: $marksheets->first();
         $sign = AddSign::first();
         $dates = $studentDetails;
         return view(
@@ -8721,7 +8757,11 @@ class AdminController extends Controller
                     'balance_before' => (float) $txn->balance_before,
                     'balance_after' => (float) $txn->balance_after,
                     'purpose' => $txn->purpose,
+                    'purpose_label' => \App\Support\WalletPurpose::label($txn->purpose),
+                    'shows_mode_badge' => \App\Support\WalletPurpose::showsModeBadge($txn->purpose),
+                    'document_mode' => $txn->document_mode,
                     'reference_id' => $txn->reference_id,
+                    'reference_label' => $txn->referenceLabel(),
                     'note' => $txn->note,
                     'performed_by_type' => $txn->performed_by_type,
                     'created_at' => $txn->created_at ? $txn->created_at->format('d-m-Y H:i') : '',
@@ -9251,14 +9291,28 @@ class AdminController extends Controller
             ? $legacyCertNo
             : ($serialNo ? 'CERT/' . date('Y') . '/' . $serialNo : '');
 
+        // The LAST marksheet (final course year) drives both the issue date and
+        // the exam month/year below. A student with 2–4 marksheets each has its
+        // own date_of_issue; the certificate must show the FINAL marksheet's,
+        // not whichever row happened to come first out of the database (the
+        // marksheets226 relation has no explicit ordering). Sorted by
+        // syllabus_year — the same ordering the exam month/year relies on.
+        $lastMarksheet = $marksheets->sortBy('syllabus_year')->last();
+
         // ── Issue date ──
-        // Priority: (1) real date_of_issue recorded on the marksheet,
-        // (2) earliest date_of_issue/approved_at from semester statuses,
-        // (3) last resort: batch start month + admission year (month-level only).
+        // Priority: (1) date_of_issue from the LAST marksheet (falling back to
+        // the most recent earlier marksheet that has one), (2) latest
+        // date_of_issue/approved_at from semester statuses, (3) last resort:
+        // batch start month + admission year (month-level only).
         $issueDate = null;
-        $marksheetDoi = $marksheets
-            ->map(fn ($m) => trim((string) $m->getRawOriginal('date_of_issue')))
-            ->first(fn ($v) => $v !== '');
+        $marksheetDoi = trim((string) ($lastMarksheet?->getRawOriginal('date_of_issue') ?? ''));
+        if ($marksheetDoi === '') {
+            // Last marksheet has no issue date — walk back newest → oldest.
+            $marksheetDoi = $marksheets
+                ->sortByDesc('syllabus_year')
+                ->map(fn ($m) => trim((string) $m->getRawOriginal('date_of_issue')))
+                ->first(fn ($v) => $v !== '') ?? '';
+        }
         if ($marksheetDoi) {
             try {
                 $issueDate = \Carbon\Carbon::createFromFormat('d-m-Y', $marksheetDoi);
@@ -9268,10 +9322,10 @@ class AdminController extends Controller
         }
         $batchMonth = $student->old_months ?? null;
         $admissionYear = $student->year ?: ($student->old_session ?? null);
-        // Fallback: earliest date_of_issue from approved semesters
+        // Fallback: latest date_of_issue from approved semesters
         if (!$issueDate) {
             $semStatuses = $student->semesterStatuses226;
-            $dates = $semStatuses->sortBy('approved_at')->first() ?: $semStatuses->first();
+            $dates = $semStatuses->sortByDesc('approved_at')->first() ?: $semStatuses->last();
             if ($dates && $dates->date_of_issue) {
                 try { $issueDate = \Carbon\Carbon::parse($dates->date_of_issue); } catch (\Throwable $e) {}
             }
@@ -9308,9 +9362,9 @@ class AdminController extends Controller
         }
 
         // Exam month/year shown on the certificate body — from the LAST marksheet
-        // (course end exam), not the first (mid-course exam).
+        // (course end exam), not the first (mid-course exam). $lastMarksheet is
+        // computed once above and shared with the issue-date logic.
         $examMonthYear = '';
-        $lastMarksheet = $marksheets->sortBy('syllabus_year')->last();
         $examDate = $lastMarksheet?->getRawOriginal('main_examheld')
             ?: $lastMarksheet?->getRawOriginal('exam_held_date')
             ?: ($lastMarksheet?->exam_held_date ?? '');
@@ -14479,6 +14533,11 @@ class AdminController extends Controller
             's226-class-twsupporteddocument' => 'nullable|mimes:pdf',
         ]);
 
+        // Class 10th mandatory + all-or-nothing 12th/professional sections (shared rule)
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 's226')) {
+            return response()->json($academicError, 422);
+        }
+
         // Minimum age validation: student must be at least 16 years old
         $dob = $request['s226-dob'];
         if ($dob) {
@@ -15306,8 +15365,6 @@ class AdminController extends Controller
             'transfer_duplicate_fee'             => 'required|numeric|min:0',
             'course_completion_new_fee'          => 'required|numeric|min:0',
             'course_completion_duplicate_fee'    => 'required|numeric|min:0',
-            'attendance_new_fee'                 => 'required|numeric|min:0',
-            'attendance_duplicate_fee'           => 'required|numeric|min:0',
             'provisional_new_fee_express'        => 'required|numeric|min:0',
             'provisional_duplicate_fee_express'  => 'required|numeric|min:0',
             'character_new_fee_express'          => 'required|numeric|min:0',
@@ -15318,8 +15375,14 @@ class AdminController extends Controller
             'transfer_duplicate_fee_express'     => 'required|numeric|min:0',
             'course_completion_new_fee_express'       => 'required|numeric|min:0',
             'course_completion_duplicate_fee_express' => 'required|numeric|min:0',
-            'attendance_new_fee_express'         => 'required|numeric|min:0',
-            'attendance_duplicate_fee_express'   => 'required|numeric|min:0',
+            // The attendance document is now the subject-wise Attendance Record
+            // (hours + auto %), priced under attendance_record_*. The old
+            // attendance-certificate fee fields (attendance_new_fee etc.) are not
+            // offered any more and are not required here.
+            'attendance_record_new_fee'         => 'required|numeric|min:0',
+            'attendance_record_new_fee_express' => 'required|numeric|min:0',
+            'attendance_record_duplicate_fee'         => 'required|numeric|min:0',
+            'attendance_record_duplicate_fee_express' => 'required|numeric|min:0',
             // Express mode fees (0 = express not offered for that document)
             'transcript_new_fee_express'         => 'required|numeric|min:0',
             'transcript_duplicate_fee_express'   => 'required|numeric|min:0',
@@ -15333,7 +15396,8 @@ class AdminController extends Controller
             'consolidated_duplicate_fee_express' => 'required|numeric|min:0',
             'migration_new_fee_express'          => 'required|numeric|min:0',
             'migration_duplicate_fee_express'    => 'required|numeric|min:0',
-        ], [
+        ],
+        [
             'transcript_new_fee.required' => 'Transcript new fee is required.',
             'lor_new_fee.required'        => 'LOR new fee is required.',
             'moi_new_fee.required'        => 'MOI new fee is required.',
@@ -15447,7 +15511,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service) {
+            // Registry Document Serial No. for old transcripts (they adopt the
+            // Auth No. rule): resolved from document_authentications by source.
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'TR');
+
+            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $t->id,
                     'institute_id' => $t->institute_id,
@@ -15457,6 +15526,7 @@ class AdminController extends Controller
                     'course' => $t->course,
                     'status' => $t->status,
                     'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'has_duplicate' => \App\Models\OldDuplicateApplication::hasApprovedDuplicate($t->enrollment_no, 'transcript'),
@@ -15627,7 +15697,8 @@ class AdminController extends Controller
                     $transcript->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'Transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')'
+                    'Transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')',
+                    $transcript->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -15765,10 +15836,15 @@ class AdminController extends Controller
                 return response()->json(['status' => 422, 'message' => 'Some subjects are missing theory/practical hours. Ask the institute to fill them.'], 422);
             }
 
-            // Unique transcript number: RAHSC/TR/{approval year}/5 random digits.
+            // Unique transcript number: TR/{year of admission}/5 random digits,
+            // unique across the whole project (old + 22-26 + new student sections).
+            $transcriptService = new \App\Services\OldTranscriptService();
+            $yearOfAdmission = $transcriptService->admissionYearFor($student);
             do {
-                $transcriptNo = 'RAHSC/TR/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
-            } while (\App\Models\OldTranscript::where('transcript_no', $transcriptNo)->exists());
+                $core = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+                $transcriptNo = 'TR/' . $yearOfAdmission . '/' . $core;
+            } while (\App\Services\UniqueDocumentNumberService::serialTaken($core)
+                || \App\Models\OldTranscript::where('transcript_no', $transcriptNo)->exists());
 
             $transcript->transcript_no = $transcriptNo;
             $transcript->issue_date = $issueDate->format('Y-m-d');
@@ -15776,10 +15852,14 @@ class AdminController extends Controller
             $transcript->approved_at = now();
             $transcript->save();
 
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated transcript. The section column carries old/22_26/new.
+            $docAuth = $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
+
             return response()->json([
                 'status' => 200,
-                'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
-                'transcript_no' => $transcriptNo,
+                'message' => 'Transcript approved successfully. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
+                'document_serial_no' => $docAuth?->document_serial_no,
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
@@ -15839,7 +15919,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service) {
+            // 22-26 display rule: show the registry Document Serial No., never the
+            // legacy transcript_no (docs/DOCUMENT_AUTHENTICATION_SYSTEM.md §14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'TR');
+
+            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $t->id,
                     'institute_id' => $t->institute_id,
@@ -15848,7 +15933,7 @@ class AdminController extends Controller
                     'student_name' => $t->student_name,
                     'course' => $t->course,
                     'status' => $t->status,
-                    'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -15960,7 +16045,8 @@ class AdminController extends Controller
                     $transcript->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')'
+                    '22-26 transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')',
+                    $transcript->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -16109,10 +16195,16 @@ class AdminController extends Controller
             $transcript->approved_at = now();
             $transcript->save();
 
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated transcript. The section column carries old/22_26/new.
+            $docAuth = $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
+
+            // Display rule (§14): 22-26 / new show the registry Document Serial
+            // No. in the toast/response — never the legacy transcript_no.
             return response()->json([
                 'status' => 200,
-                'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
-                'transcript_no' => $transcriptNo,
+                'message' => 'Transcript approved successfully. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
+                'document_serial_no' => $docAuth?->document_serial_no,
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
@@ -16187,7 +16279,7 @@ class AdminController extends Controller
 
         $data = (new \App\Services\Transcript226Service())->buildTranscriptViewData($transcript);
 
-        return view('admindashboard.old-student-transcript', $data);
+        return view('admindashboard.student-226-transcript', $data);
     }
 
     /**
@@ -16197,7 +16289,13 @@ class AdminController extends Controller
     {
         $data = (new \App\Services\OldTranscriptService())->buildTranscriptViewData($transcript);
 
-        return view('admindashboard.old-student-transcript', $data);
+        // Never cache the transcript page. The print layout is CSS-only, so a
+        // browser-cached copy makes "Download PDF" print the OLD layout (wrong
+        // page count / white border / toolbar visible) even after a code fix.
+        return response(view('admindashboard.old-student-transcript', $data))
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', '0');
     }
 
     /* ───────────────────────────────────────────────────────────────────
@@ -16337,7 +16435,8 @@ class AdminController extends Controller
                     $app->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'Duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')'
+                    'Duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')',
+                    $app->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $balance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -16356,11 +16455,17 @@ class AdminController extends Controller
                 }
                 $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $date);
                 $doc->date_of_issue = $issueDate->format('Y-m-d');
-                $doc->duplicate_no = $service->generateDuplicateNo($doc->doc_type, (int) $issueDate->format('Y'));
+
+                $doc->duplicate_no = $service->generateDuplicateNo(
+                    $doc->doc_type,
+                    (int) $issueDate->format('Y'),
+                    $app->enrollment_no,
+                );
                 $doc->save();
             }
 
             $app->status = \App\Models\OldDuplicateApplication::STATUS_APPROVED;
+            $this->registerDuplicateAuth($app);
             $app->wallet_txn_id = $txn->id;
             $app->rejection_reason = null;
             $app->approved_at = now();
@@ -16418,6 +16523,13 @@ class AdminController extends Controller
             abort(404, 'Duplicate not approved.');
         }
 
+        // Print the DUPLICATE's own DP Authentication No. (not the original's).
+        // The _auth-strip prefers this shared registry row over the source doc.
+        \Illuminate\Support\Facades\View::share(
+            'authOverride',
+            app(\App\Services\DocumentAuthenticationService::class)->forSource($doc->getTable(), (int) $doc->getKey(), 'DP')
+        );
+
         if ($doc->doc_type === \App\Models\OldDuplicateDocument::TYPE_TRANSCRIPT) {
             $transcript = \App\Models\OldTranscript::with('subjects')
                 ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
@@ -16473,7 +16585,11 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($l) use ($tab, $service) {
+            // 22-26 display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'LR');
+
+            $rows = $paged->getCollection()->map(function ($l) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $l->id,
                     'institute_name' => $l->institute_name,
@@ -16481,7 +16597,7 @@ class AdminController extends Controller
                     'student_name' => $l->student_name,
                     'course' => $l->course,
                     'status' => $l->status,
-                    'lor_no' => $l->lor_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $l),
                     'issue_date' => $l->issue_date ? \Carbon\Carbon::parse($l->issue_date)->format('d-m-Y') : null,
                     'amount' => $l->amount !== null ? (float) $l->amount : null,
                     'rejection_reason' => $l->rejection_reason,
@@ -16580,7 +16696,8 @@ class AdminController extends Controller
                     $lor->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 LOR fee for ' . $lor->student_name . ' (' . $lor->enrollment_no . ')'
+                    '22-26 LOR fee for ' . $lor->student_name . ' (' . $lor->enrollment_no . ')',
+                    $lor->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -16609,9 +16726,13 @@ class AdminController extends Controller
             $lor->rejection_reason = null;
             $lor->save();
 
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated LOR (idempotent — never re-codes an existing document).
+            $docAuth = $this->registerDocumentAuth($lor, '22_26', 'LR');
+
             return response()->json([
                 'status' => 200,
-                'message' => 'LOR request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. LOR No: ' . $lorNo,
+                'message' => 'LOR request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'LOR request not found.'], 404);
@@ -16699,7 +16820,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($c) use ($tab, $service, $docKey) {
+            // 22-26 / new display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $certAuthCode = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'][$docKey] ?? 'PC';
+            $authMap = $authSvc->mapForSources($paged->getCollection(), $certAuthCode);
+
+            $rows = $paged->getCollection()->map(function ($c) use ($tab, $service, $docKey, $authSvc, $authMap) {
                 $row = [
                     'id' => $c->id,
                     'institute_name' => $c->institute_name,
@@ -16708,7 +16834,7 @@ class AdminController extends Controller
                     'course' => $c->course,
                     'status' => $c->status,
                     'mode' => $c->mode ?? 'normal',
-                    'certificate_no' => $c->certificate_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $c),
                     'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
                     'amount' => $c->amount !== null ? (float) $c->amount : null,
                     'rejection_reason' => $c->rejection_reason,
@@ -16809,7 +16935,8 @@ class AdminController extends Controller
                     $cert->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 ' . $cfg['label'] . ' fee for ' . $cert->student_name . ' (' . $cert->enrollment_no . ')'
+                    '22-26 ' . $cfg['label'] . ' fee for ' . $cert->student_name . ' (' . $cert->enrollment_no . ')',
+                    $cert->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -16838,9 +16965,14 @@ class AdminController extends Controller
             $cert->rejection_reason = null;
             $cert->save();
 
+            // Document Authentication: mint the public Auth No. for this new
+            // 22-26 certificate document (PC/CC/BC/TC/CT/AT by type).
+            $certDocCodes = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'];
+            $docAuth = $this->registerDocumentAuth($cert, '22_26', $certDocCodes[$docKey] ?? 'PC');
+
             return response()->json([
                 'status' => 200,
-                'message' => $cfg['label'] . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Certificate No: ' . $certNo,
+                'message' => $cfg['label'] . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => $cfg['label'] . ' request not found.'], 404);
@@ -16932,7 +17064,11 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service) {
+            // 22-26 display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'MI');
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $m->id,
                     'institute_name' => $m->institute_name,
@@ -16940,7 +17076,7 @@ class AdminController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'moi_no' => $m->moi_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -17039,7 +17175,8 @@ class AdminController extends Controller
                     $moi->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 MOI fee for ' . $moi->student_name . ' (' . $moi->enrollment_no . ')'
+                    '22-26 MOI fee for ' . $moi->student_name . ' (' . $moi->enrollment_no . ')',
+                    $moi->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -17068,9 +17205,12 @@ class AdminController extends Controller
             $moi->rejection_reason = null;
             $moi->save();
 
+            // Document Authentication: mint the public Auth No. for this new MOI.
+            $docAuth = $this->registerDocumentAuth($moi, '22_26', 'MI');
+
             return response()->json([
                 'status' => 200,
-                'message' => 'MOI request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. MOI No: ' . $moiNo,
+                'message' => 'MOI request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'MOI request not found.'], 404);
@@ -17155,7 +17295,11 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service) {
+            // 22-26 display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'MG');
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $m->id,
                     'institute_name' => $m->institute_name,
@@ -17163,7 +17307,7 @@ class AdminController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'migration_no' => $m->migration_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -17262,7 +17406,8 @@ class AdminController extends Controller
                     $migration->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 Migration Card fee for ' . $migration->student_name . ' (' . $migration->enrollment_no . ')'
+                    '22-26 Migration Card fee for ' . $migration->student_name . ' (' . $migration->enrollment_no . ')',
+                    $migration->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -17291,9 +17436,12 @@ class AdminController extends Controller
             $migration->rejection_reason = null;
             $migration->save();
 
+            // Document Authentication: mint the public Auth No. for this new Migration Card.
+            $docAuth = $this->registerDocumentAuth($migration, '22_26', 'MG');
+
             return response()->json([
                 'status' => 200,
-                'message' => 'Migration Card request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Migration No: ' . $migrationNo,
+                'message' => 'Migration Card request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Migration Card request not found.'], 404);
@@ -17380,7 +17528,11 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service) {
+            // 22-26 display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'CM');
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $m->id,
                     'institute_name' => $m->institute_name,
@@ -17388,7 +17540,7 @@ class AdminController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'consolidated_no' => $m->consolidated_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -17488,7 +17640,8 @@ class AdminController extends Controller
                     $consolidated->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 Consolidated Marksheet fee for ' . $consolidated->student_name . ' (' . $consolidated->enrollment_no . ')'
+                    '22-26 Consolidated Marksheet fee for ' . $consolidated->student_name . ' (' . $consolidated->enrollment_no . ')',
+                    $consolidated->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -17521,9 +17674,12 @@ class AdminController extends Controller
             $consolidated->rejection_reason = null;
             $consolidated->save();
 
+            // Document Authentication: mint the public Auth No. for this new Consolidated Marksheet.
+            $docAuth = $this->registerDocumentAuth($consolidated, '22_26', 'CM');
+
             return response()->json([
                 'status' => 200,
-                'message' => 'Consolidated Marksheet request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Consolidated No: ' . $consolidatedNo,
+                'message' => 'Consolidated Marksheet request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Consolidated Marksheet request not found.'], 404);
@@ -17604,8 +17760,13 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($app) {
-                $docs = $app->documents->map(function ($d) {
+            // 22-26 duplicate display rule: each copy prints its own DP Document
+            // Serial No. from the registry, never the legacy duplicate_no (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection()->flatMap->documents, 'DP');
+
+            $rows = $paged->getCollection()->map(function ($app) use ($authSvc, $authMap) {
+                $docs = $app->documents->map(function ($d) use ($authSvc, $authMap) {
                     $certKey = \App\Models\Duplicate226Document::certKeyFor($d->doc_type);
                     return [
                         'id' => $d->id,
@@ -17618,7 +17779,7 @@ class AdminController extends Controller
                         'mode' => $d->mode ?? 'normal',
                         'fee' => (float) $d->fee,
                         'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                        'duplicate_no' => $d->duplicate_no,
+                        'document_serial_no' => $authSvc->serialFromMap($authMap, $d),
                     ];
                 })->values();
                 return [
@@ -17701,7 +17862,8 @@ class AdminController extends Controller
                     $app->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    '22-26 duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')'
+                    '22-26 duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')',
+                    $app->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $balance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -17720,11 +17882,17 @@ class AdminController extends Controller
                 }
                 $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $date);
                 $doc->date_of_issue = $issueDate->format('Y-m-d');
-                $doc->duplicate_no = $service->generateDuplicateNo($doc->doc_type, (int) $issueDate->format('Y'));
+
+                $doc->duplicate_no = $service->generateDuplicateNo(
+                    $doc->doc_type,
+                    (int) $issueDate->format('Y'),
+                    $app->enrollment_no,
+                );
                 $doc->save();
             }
 
             $app->status = \App\Models\Duplicate226Application::STATUS_APPROVED;
+            $this->registerDuplicateAuth($app);
             $app->wallet_txn_id = $txn->id;
             $app->rejection_reason = null;
             $app->approved_at = now();
@@ -17773,6 +17941,13 @@ class AdminController extends Controller
             abort(404, 'Duplicate not approved.');
         }
 
+        // Print the DUPLICATE's own DP Authentication No. (shared registry row)
+        // so the rendered page shows the DP code, not the original's.
+        \Illuminate\Support\Facades\View::share(
+            'authOverride',
+            app(\App\Services\DocumentAuthenticationService::class)->forSource($doc->getTable(), (int) $doc->getKey(), 'DP')
+        );
+
         $svc = new \App\Services\Duplicate226Service();
 
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_TRANSCRIPT) {
@@ -17781,7 +17956,7 @@ class AdminController extends Controller
                 ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
                 ->findOrFail($doc->source_id);
             $data = (new \App\Services\Transcript226Service())->buildTranscriptViewData($transcript, $doc);
-            return view('admindashboard.old-student-transcript', $data);
+            return view('admindashboard.student-226-transcript', $data);
         }
 
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MARKSHEET) {
@@ -17798,6 +17973,37 @@ class AdminController extends Controller
         if (($certKey = \App\Models\Duplicate226Document::certKeyFor($doc->doc_type)) !== null) {
             $data = $svc->certDuplicateViewData($doc);
             return view('institute.226-cert-view', $data);
+        }
+
+        // Subject-wise attendance record — same printable page as the original,
+        // stamped as a duplicate.
+        if ($doc->doc_type === 'attendance_record') {
+            $record = \App\Models\AttendanceRecord::with('subjects')
+                ->where('section', '22_26')
+                ->findOrFail($doc->source_id);
+            $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+            $data['duplicate'] = $doc;
+            return view('attendance.record-print', $data);
+        }
+
+        // LOR / MOI / Migration / Consolidated — reuse the original document view
+        // (shared gahsc-document partial). The DP registry row is shared as
+        // $authOverride above, so the page prints the duplicate's DP code.
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_LOR) {
+            $lor = \App\Models\Lor226::findOrFail($doc->source_id);
+            return view('institute.226-lor-view', ['lor' => $lor, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MOI) {
+            $moi = \App\Models\Moi226::findOrFail($doc->source_id);
+            return view('institute.226-moi-view', ['moi' => $moi, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MIGRATION) {
+            $migration = \App\Models\Migration226::findOrFail($doc->source_id);
+            return view('institute.226-migration-view', ['migration' => $migration, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_CONSOLIDATED) {
+            $consolidated = \App\Models\ConsolidatedMarksheet226::findOrFail($doc->source_id);
+            return view('institute.226-consolidated-view', ['consolidated' => $consolidated, 'dupDoc' => $doc]);
         }
 
         abort(404, 'Unknown duplicate document type.');
@@ -17838,7 +18044,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service) {
+            // New-student display rule: show the registry Document Serial No.,
+            // never the legacy transcript_no (docs §14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'TR');
+
+            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $t->id,
                     'institute_id' => $t->institute_id,
@@ -17847,7 +18058,7 @@ class AdminController extends Controller
                     'student_name' => $t->student_name,
                     'course' => $t->course,
                     'status' => $t->status,
-                    'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -17954,7 +18165,8 @@ class AdminController extends Controller
                     $transcript->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'New student transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')'
+                    'New student transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')',
+                    $transcript->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -18096,10 +18308,16 @@ class AdminController extends Controller
             $transcript->approved_at = now();
             $transcript->save();
 
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated transcript. The section column carries old/22_26/new.
+            $docAuth = $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
+
+            // Display rule (§14): 22-26 / new show the registry Document Serial
+            // No. in the toast/response — never the legacy transcript_no.
             return response()->json([
                 'status' => 200,
-                'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
-                'transcript_no' => $transcriptNo,
+                'message' => 'Transcript approved successfully. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
+                'document_serial_no' => $docAuth?->document_serial_no,
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
@@ -18167,7 +18385,7 @@ class AdminController extends Controller
 
         $data = (new \App\Services\TranscriptNewService())->buildTranscriptViewData($transcript);
 
-        return view('admindashboard.old-student-transcript', $data);
+        return view('admindashboard.new-student-transcript', $data);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -18226,7 +18444,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $feeResolver, $docNoColumn) {
+            // New-student display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authCode = ['lor' => 'LR', 'moi' => 'MI', 'migration' => 'MG', 'consolidated' => 'CM'][$type] ?? 'LR';
+            $authMap = $authSvc->mapForSources($paged->getCollection(), $authCode);
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service, $feeResolver, $docNoColumn, $authSvc, $authMap) {
                 $row = [
                     'id' => $m->id,
                     'institute_name' => $m->institute_name,
@@ -18234,7 +18457,7 @@ class AdminController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'doc_no' => $m->{$docNoColumn},
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -18339,7 +18562,8 @@ class AdminController extends Controller
                     $doc->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'New student ' . $label . ' fee for ' . $doc->student_name . ' (' . $doc->enrollment_no . ')'
+                    'New student ' . $label . ' fee for ' . $doc->student_name . ' (' . $doc->enrollment_no . ')',
+                    $doc->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -18394,14 +18618,133 @@ class AdminController extends Controller
 
             $doc->save();
 
+            // Document Authentication: mint the public Auth No. for this newly
+            // generated new-student document.
+            $docAuth = $this->registerDocumentAuth($doc, 'new', match ($type) {
+                'lor' => 'LR',
+                'moi' => 'MI',
+                'migration' => 'MG',
+                'consolidated' => 'CM',
+            });
+
             return response()->json([
                 'status' => 200,
-                'message' => $label . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. No: ' . $docNo,
+                'message' => $label . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Request not found.'], 404);
         } catch (\Exception $e) {
             return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Register a freshly generated document in the central Authentication
+     * registry (docs/DOCUMENT_AUTHENTICATION_SYSTEM.md).
+     *
+     * ADDITIVE + idempotent: call only where a NEW document's codes are minted
+     * (i.e. at approval). It never re-codes or alters an already-generated row;
+     * issue() simply returns the existing registry row if one is present.
+     */
+    private function registerDocumentAuth($row, string $section, string $docCode, array $extra = []): ?\App\Models\DocumentAuthentication
+    {
+        try {
+            $auth = app(\App\Services\DocumentAuthenticationService::class)->issue(
+                $section,
+                $row->enrollment_no ?? $row->enrollment_number ?? null,
+                $docCode,
+                $row->getTable(),
+                (int) $row->getKey(),
+                array_merge([
+                    'student_name' => $row->student_name ?? null,
+                    'student_id' => $row->enrollment_no ?? null,
+                    'course' => $row->course ?? null,
+                    'session' => $row->session ?? null,
+                    'issue_date' => $row->issue_date ?? null,
+                ], $extra),
+                $row->issue_date ? (int) date('Y', strtotime((string) $row->issue_date)) : (int) date('Y')
+            );
+
+            return $auth;
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Document authentication issue failed: ' . $e->getMessage());
+
+            return null;
+        }
+    }
+
+    /**
+     * Register the Authentication No. for every copy in a just-approved
+     * duplicate application. Each copy gets a DP-coded Auth No.; when the
+     * ORIGINAL document has a registry row the duplicate is linked to it via
+     * original_auth_no (status Duplicate). The original is never touched.
+     */
+    private function registerDuplicateAuth($app): void
+    {
+        try {
+            $section = match (get_class($app)) {
+                \App\Models\Duplicate226Application::class => '22_26',
+                \App\Models\DuplicateNewApplication::class => 'new',
+                \App\Models\OldDuplicateApplication::class => 'old',
+                default => null,
+            };
+            if ($section === null) {
+                return;
+            }
+
+            // The logical key is exactly the student_section value (old/22_26/new).
+            $sectionKey = $section;
+
+            $service = app(\App\Services\DocumentAuthenticationService::class);
+
+            $codes = [
+                'transcript' => 'TR',
+                'certificate' => 'PC',
+                'provisional' => 'PC',
+                'character' => 'CC',
+                'bonafide' => 'BC',
+                'transfer' => 'TC',
+                'course_completion' => 'CT',
+                'attendance' => 'AT',
+                'attendance_record' => 'AT',
+                'lor' => 'LR',
+                'moi' => 'MI',
+                'migration' => 'MG',
+                'consolidated' => 'CM',
+            ];
+
+            foreach ($app->documents as $doc) {
+                $code = $codes[$doc->doc_type] ?? null;
+                $original = $code
+                    ? \App\Models\DocumentAuthentication::where('student_section', $sectionKey)
+                        ->where('enrollment_no', $app->enrollment_no)
+                        ->where('document_code', $code)
+                        ->where('document_version', 1)
+                        ->first()
+                    : null;
+
+                $snapshot = [
+                    'enrollment_no' => $app->enrollment_no,
+                    'student_name' => $app->student_name ?? null,
+                    'course' => $app->course ?? null,
+                    'session' => $app->session ?? null,
+                    'issue_date' => $doc->date_of_issue ?? null,
+                ];
+
+                if ($original) {
+                    $service->issueDuplicate($original->auth_no, null, $snapshot, $doc->getTable(), (int) $doc->getKey());
+                } else {
+                    // Original predates the registry (already-generated doc). The
+                    // duplicate still gets its own DP identity, status Duplicate.
+                    $row = $service->issue($section, $app->enrollment_no, 'DP', $doc->getTable(), (int) $doc->getKey(), $snapshot, (int) date('Y'));
+                    if ($row->status !== \App\Models\DocumentAuthentication::STATUS_DUPLICATE) {
+                        $row->status = \App\Models\DocumentAuthentication::STATUS_DUPLICATE;
+                        $row->save();
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Document authentication (duplicate) issue failed: ' . $e->getMessage());
         }
     }
 
@@ -18505,7 +18848,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($c) use ($tab, $service, $docKey) {
+            // 22-26 / new display rule: registry Document Serial No. only (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $certAuthCode = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'][$docKey] ?? 'PC';
+            $authMap = $authSvc->mapForSources($paged->getCollection(), $certAuthCode);
+
+            $rows = $paged->getCollection()->map(function ($c) use ($tab, $service, $docKey, $authSvc, $authMap) {
                 $row = [
                     'id' => $c->id,
                     'institute_name' => $c->institute_name,
@@ -18514,7 +18862,7 @@ class AdminController extends Controller
                     'course' => $c->course,
                     'status' => $c->status,
                     'mode' => $c->mode ?? 'normal',
-                    'certificate_no' => $c->certificate_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $c),
                     'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
                     'amount' => $c->amount !== null ? (float) $c->amount : null,
                     'rejection_reason' => $c->rejection_reason,
@@ -18611,7 +18959,8 @@ class AdminController extends Controller
                     $cert->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'New student ' . $cfg['label'] . ' fee for ' . $cert->student_name . ' (' . $cert->enrollment_no . ')'
+                    'New student ' . $cfg['label'] . ' fee for ' . $cert->student_name . ' (' . $cert->enrollment_no . ')',
+                    $cert->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -18640,9 +18989,14 @@ class AdminController extends Controller
             $cert->rejection_reason = null;
             $cert->save();
 
+            // Document Authentication: mint the public Auth No. for this new
+            // New-student certificate document (PC/CC/BC/TC/CT/AT by type).
+            $certDocCodes = ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'];
+            $docAuth = $this->registerDocumentAuth($cert, 'new', $certDocCodes[$docKey] ?? 'PC');
+
             return response()->json([
                 'status' => 200,
-                'message' => $cfg['label'] . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Certificate No: ' . $certNo,
+                'message' => $cfg['label'] . ' request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => $cfg['label'] . ' request not found.'], 404);
@@ -18725,7 +19079,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($app) use ($tab, $service) {
+            // New duplicate display rule: each copy prints its own DP Document
+            // Serial No. from the registry, never the legacy duplicate_no (§14).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection()->flatMap->documents, 'DP');
+
+            $rows = $paged->getCollection()->map(function ($app) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $app->id,
                     'institute_name' => $app->institute_name,
@@ -18737,7 +19096,7 @@ class AdminController extends Controller
                     'rejection_reason' => $app->rejection_reason,
                     'requested_at' => $app->requested_at ? $app->requested_at->format('d-m-Y h:i A') : null,
                     'approved_at' => $app->approved_at ? $app->approved_at->format('d-m-Y h:i A') : null,
-                    'documents' => $app->documents->map(function ($d) {
+                    'documents' => $app->documents->map(function ($d) use ($authSvc, $authMap) {
                         return [
                             'id' => $d->id,
                             'doc_type' => $d->doc_type,
@@ -18750,7 +19109,7 @@ class AdminController extends Controller
                             'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                            'duplicate_no' => $d->duplicate_no,
+                            'document_serial_no' => $authSvc->serialFromMap($authMap, $d),
                         ];
                     })->values(),
                 ];
@@ -18841,7 +19200,8 @@ class AdminController extends Controller
                     $app->enrollment_no,
                     'admin',
                     Auth::guard('admin')->id(),
-                    'New student duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')'
+                    'New student duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')',
+                    $app->mode ?? 'normal'
                 );
             } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -18863,10 +19223,16 @@ class AdminController extends Controller
 
                 $year = $issueDate->format('Y');
                 if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_TRANSCRIPT) {
-                    $prefix = 'RAHSC/TRD/' . $year . '/';
+                    $studentYear = \App\Services\OldTranscriptService::duplicateTranscriptYear($app->enrollment_no);
+                    $year = $studentYear;
+
                     do {
-                        $dupNo = $prefix . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
-                    } while (\App\Models\DuplicateNewDocument::where('duplicate_no', $dupNo)->exists());
+                        $core = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+                        $dupNo = 'TR/' . $year . '/' . $core;
+                    } while (
+                        \App\Models\DuplicateNewDocument::where('duplicate_no', $dupNo)->exists()
+                        || \App\Services\UniqueDocumentNumberService::serialTaken($core)
+                    );
                 } elseif ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_MARKSHEET) {
                     $prefix = 'DM/' . $year . '/';
                     do {
@@ -18901,6 +19267,7 @@ class AdminController extends Controller
             }
 
             $app->status = \App\Models\DuplicateNewApplication::STATUS_APPROVED;
+            $this->registerDuplicateAuth($app);
             $app->wallet_txn_id = $txn->id;
             $app->approved_at = now();
             $app->save();
@@ -18942,7 +19309,7 @@ class AdminController extends Controller
 
         $controller = new \App\Http\Controllers\InstituteController();
 
-        return $controller->renderNewDuplicatePublic($doc);
+        return $controller->renderNewDuplicatePublic($doc, true);
     }
 
     /**
@@ -18989,8 +19356,6 @@ class AdminController extends Controller
             'transfer_duplicate_fee'             => 'required|numeric|min:0',
             'course_completion_new_fee'          => 'required|numeric|min:0',
             'course_completion_duplicate_fee'    => 'required|numeric|min:0',
-            'attendance_new_fee'                 => 'required|numeric|min:0',
-            'attendance_duplicate_fee'           => 'required|numeric|min:0',
             'provisional_new_fee_express'        => 'required|numeric|min:0',
             'provisional_duplicate_fee_express'  => 'required|numeric|min:0',
             'character_new_fee_express'          => 'required|numeric|min:0',
@@ -19001,8 +19366,14 @@ class AdminController extends Controller
             'transfer_duplicate_fee_express'     => 'required|numeric|min:0',
             'course_completion_new_fee_express'       => 'required|numeric|min:0',
             'course_completion_duplicate_fee_express' => 'required|numeric|min:0',
-            'attendance_new_fee_express'         => 'required|numeric|min:0',
-            'attendance_duplicate_fee_express'   => 'required|numeric|min:0',
+            // The attendance document is now the subject-wise Attendance Record
+            // (hours + auto %), priced under attendance_record_*. The old
+            // attendance-certificate fee fields (attendance_new_fee etc.) are not
+            // offered any more and are not required here.
+            'attendance_record_new_fee'         => 'required|numeric|min:0',
+            'attendance_record_new_fee_express' => 'required|numeric|min:0',
+            'attendance_record_duplicate_fee'         => 'required|numeric|min:0',
+            'attendance_record_duplicate_fee_express' => 'required|numeric|min:0',
             // Express mode fees (0 = express not offered for that document)
             'transcript_new_fee_express'         => 'required|numeric|min:0',
             'transcript_duplicate_fee_express'   => 'required|numeric|min:0',
@@ -19016,7 +19387,8 @@ class AdminController extends Controller
             'consolidated_duplicate_fee_express' => 'required|numeric|min:0',
             'migration_new_fee_express'          => 'required|numeric|min:0',
             'migration_duplicate_fee_express'    => 'required|numeric|min:0',
-        ], [
+        ],
+        [
             'transcript_new_fee.required' => 'Transcript new fee is required.',
             'lor_new_fee.required'        => 'LOR new fee is required.',
             'moi_new_fee.required'        => 'MOI new fee is required.',
@@ -19234,5 +19606,567 @@ class AdminController extends Controller
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'inline; filename="pledge-certificate-' . $pledge->pledge_no . '.pdf"',
         ]);
+    }
+    // ═══════════════════════════════════════════════════════════════════
+    // ─────────────────────────── ENROLLMENT VERIFICATION MANAGEMENT ───────────────────────────
+
+    /**
+     * List enrollment verification requests for the admin panel
+     * (filterable by status + search).
+     */
+    public function FetchEnrollmentVerifications(Request $request)
+    {
+        $query = \App\Models\EnrollmentVerification::query();
+
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if (in_array($status, ['pending', 'approved', 'rejected'], true)) {
+                $query->where('status', $status);
+            }
+        }
+
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('ref_no', 'like', "%{$s}%")
+                    ->orWhere('applicant_name', 'like', "%{$s}%")
+                    ->orWhere('candidate_name', 'like', "%{$s}%")
+                    ->orWhere('enrollment_no', 'like', "%{$s}%")
+                    ->orWhere('mobile_no', 'like', "%{$s}%");
+            });
+        }
+
+        $verifications = $query->orderByDesc('id')
+            ->get()
+            ->map(fn ($v) => [
+                'id' => $v->id,
+                'ref_no' => $v->ref_no,
+                'applicant_name' => $v->applicant_name,
+                'relationship' => $v->relationship,
+                'email' => $v->email,
+                'verification_for' => $v->verification_for,
+                'mobile_no' => $v->mobile_no,
+                'candidate_name' => $v->candidate_name,
+                'enrollment_no' => $v->enrollment_no,
+                'marksheet_degree_no' => $v->marksheet_degree_no,
+                'address' => $v->address,
+                'send_via_mail' => (bool) $v->send_via_mail,
+                'send_via_post' => (bool) $v->send_via_post,
+                'verification_document' => $v->verification_document,
+                'id_proof' => $v->id_proof,
+                'fee_amount' => $v->fee_amount,
+                'payment_mode' => $v->payment_mode,
+                'payment_transaction_id' => $v->payment_transaction_id,
+                'payment_document' => $v->payment_document,
+                'payment_status' => $v->payment_status,
+                'status' => $v->status,
+                'rejected_reason' => $v->rejected_reason,
+                'approved_at' => $v->approved_at?->format('d-m-Y H:i'),
+                'created_at' => $v->created_at?->format('d-m-Y H:i'),
+            ]);
+
+        return response()->json($verifications);
+    }
+
+    /**
+     * Approve an enrollment verification request.
+     */
+    public function ApproveEnrollmentVerification(Request $request)
+    {
+        $request->validate(['id' => 'required|integer'], [
+            'id.required' => 'Please select verification id.',
+            'id.integer' => 'Verification id should be integer.',
+        ]);
+
+        $verification = \App\Models\EnrollmentVerification::find($request->id);
+        if (!$verification) {
+            return response()->json(['status' => 404, 'message' => 'Enrollment verification not found.'], 404);
+        }
+
+        $verification->status = 'approved';
+        $verification->approved_at = now();
+        $verification->save();
+
+        return response()->json(['status' => 200, 'message' => 'Enrollment verification approved successfully!']);
+    }
+
+    /**
+     * Reject an enrollment verification request with a reason.
+     */
+    public function RejectEnrollmentVerification(Request $request)
+    {
+        $validated = $request->validate(
+            ['id' => 'required|integer', 'val' => 'required|string'],
+            [
+                'id.required' => 'Please select verification id.',
+                'id.integer' => 'Verification id should be integer.',
+                'val.required' => 'Please write the reason for rejecting the verification.',
+                'val.string' => 'Rejection reason should be a string.',
+            ],
+        );
+
+        $verification = \App\Models\EnrollmentVerification::find($validated['id']);
+        if (!$verification) {
+            return response()->json(['status' => 404, 'message' => 'Enrollment verification not found.'], 404);
+        }
+
+        $verification->status = 'rejected';
+        $verification->rejected_reason = $validated['val'];
+        $verification->save();
+
+        return response()->json(['status' => 200, 'message' => 'Enrollment verification rejected successfully!']);
+    }
+
+    /**
+     * Delete an enrollment verification request (and its uploaded files).
+     */
+    public function DeleteEnrollmentVerification(Request $request)
+    {
+        $request->validate(['id' => 'required|integer'], [
+            'id.required' => 'Please select verification id.',
+            'id.integer' => 'Verification id should be integer.',
+        ]);
+
+        $verification = \App\Models\EnrollmentVerification::find($request->id);
+        if (!$verification) {
+            return response()->json(['status' => 404, 'message' => 'Enrollment verification not found.'], 404);
+        }
+
+        foreach (['verification_document', 'id_proof', 'payment_document'] as $fileField) {
+            if ($verification->{$fileField}) {
+                Storage::disk('public')->delete($verification->{$fileField});
+            }
+        }
+        $verification->delete();
+
+        return response()->json(['status' => 200, 'message' => 'Enrollment verification deleted successfully!']);
+    }
+
+    /**
+     * Get the global enrollment verification fee (admin view).
+     */
+    public function GetEnrollmentVerificationFee(Request $request)
+    {
+        return response()->json([
+            'status' => 200,
+            'fee_amount' => \App\Models\EnrollmentVerificationSetting::fee(),
+        ]);
+    }
+
+    /**
+     * Save the global enrollment verification fee. Government applicants are
+     * never charged, whatever this value is.
+     */
+    public function SaveEnrollmentVerificationFee(Request $request)
+    {
+        $validated = $request->validate(
+            ['fee_amount' => 'required|numeric|min:0|max:99999999.99'],
+            [
+                'fee_amount.required' => 'Please enter the verification fee.',
+                'fee_amount.numeric' => 'Verification fee must be a number.',
+                'fee_amount.min' => 'Verification fee cannot be negative.',
+                'fee_amount.max' => 'Verification fee is too large.',
+            ],
+        );
+
+        \App\Models\EnrollmentVerificationSetting::globalRow()->update([
+            'fee_amount' => $validated['fee_amount'],
+        ]);
+
+        return response()->json(['status' => 200, 'message' => 'Verification fee saved successfully! It is now shown on the public enrollment verification form.']);
+    }
+
+    // ATTENDANCE RECORDS (22-26 + new) — admin side of the transcript flow.
+    // ═══════════════════════════════════════════════════════════════════
+
+    /** Admin attendance lists per tab (both cohorts via ?section=). */
+    public function FetchAttendanceRecords(Request $request)
+    {
+        $request->validate(['section' => 'required|in:22_26,new']);
+        $section = $request->section;
+
+        try {
+            $tab = $request->get('tab', 'request');
+            $service = new \App\Services\AttendanceRecordService();
+
+            $query = \App\Models\AttendanceRecord::where('section', $section);
+            if ($tab === 'request') {
+                $query->where('status', \App\Models\AttendanceRecord::STATUS_REQUEST);
+            } elseif ($tab === 'pending') {
+                $query->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_PENDING,
+                    \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            // Attendance certificates exist only for 22-26 / new students, so the
+            // registry Document Serial No. always replaces the legacy number (§14).
+            // mapForDisplay: an Attendance Record and an Attendance Certificate
+            // share code AT, so a record can resolve to the certificate's row —
+            // the printed page already resolves source → logical, and this keeps
+            // the list in step with it (2 queries, never N+1).
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForDisplay($paged->getCollection(), 'AT');
+
+            $rows = $paged->getCollection()->map(function ($r) use ($tab, $service, $authSvc, $authMap) {
+                $row = [
+                    'id' => $r->id,
+                    'section' => $r->section,
+                    'section_label' => $r->sectionLabel(),
+                    'institute_id' => $r->institute_id,
+                    'institute_name' => $r->institute_name,
+                    'enrollment_no' => $r->enrollment_no,
+                    'student_name' => $r->student_name,
+                    'course' => $r->course,
+                    'status' => $r->status,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $r),
+                    'issue_date' => $r->issue_date ? \Carbon\Carbon::parse($r->issue_date)->format('d-m-Y') : null,
+                    'amount' => $r->amount !== null ? (float) $r->amount : null,
+                    'total_percentage' => $r->total_percentage !== null ? (float) $r->total_percentage : null,
+                    'rejection_reason' => $r->rejection_reason,
+                    'requested_at' => $r->requested_at ? $r->requested_at->format('d-m-Y h:i A') : null,
+                    'request_approved_at' => $r->request_approved_at ? $r->request_approved_at->format('d-m-Y h:i A') : null,
+                    'attendance_submitted_at' => $r->attendance_submitted_at ? $r->attendance_submitted_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $r->approved_at ? $r->approved_at->format('d-m-Y h:i A') : null,
+                    'subjects_count' => $r->subjects()->count(),
+                    'hours_filled' => $r->subjects()
+                        ->whereNotNull('theory_hours')->whereNotNull('practical_hours')->count(),
+                ];
+
+                // Live eligibility + fee preview for the request / pending tabs,
+                // so admin sees the blockers before clicking approve.
+                if ($tab === 'request' || $tab === 'pending') {
+                    $student = $service->studentFor($r->enrollment_no, $r->section);
+                    $checks = $student ? $service->transcriptServiceFor($r->section)->eligibilityChecks($student) : null;
+                    $fee = $service->resolveFee($r->section, $r->mode ?? 'normal');
+                    $row['eligible'] = $checks ? collect($checks)->every(fn ($c) => $c['ok']) : false;
+                    $row['checks'] = $checks ? array_values($checks) : null;
+                    $row['fee'] = $fee;
+                    $row['fee_configured'] = $fee > 0;
+                    $row['has_approved_record'] = \App\Models\AttendanceRecord::hasApproved($r->enrollment_no, $r->section);
+                }
+
+                return $row;
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Approve an attendance REQUEST: eligibility, fee, wallet debit, then freeze
+     * the subject rows (with syllabus hour ceilings) for the institute's entry.
+     */
+    public function ApproveAttendanceRequest(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        try {
+            $record = \App\Models\AttendanceRecord::findOrFail($request->id);
+
+            if ($record->status !== \App\Models\AttendanceRecord::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record request is not awaiting approval.'], 422);
+            }
+
+            if (\App\Models\AttendanceRecord::hasApproved($record->enrollment_no, $record->section)) {
+                return response()->json(['status' => 422, 'message' => 'An attendance record is already approved for this student (duplicates are not allowed).'], 422);
+            }
+
+            if (\App\Models\AttendanceRecord::where('enrollment_no', $record->enrollment_no)
+                ->where('section', $record->section)
+                ->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_REQUEST,
+                    \App\Models\AttendanceRecord::STATUS_PENDING,
+                    \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+                ])
+                ->where('id', '!=', $record->id)
+                ->exists()) {
+                return response()->json(['status' => 422, 'message' => 'Another attendance record request for this student is already in progress.'], 422);
+            }
+
+            $service = new \App\Services\AttendanceRecordService();
+            $student = $service->studentFor($record->enrollment_no, $record->section);
+            if (!$student) {
+                return response()->json(['status' => 422, 'message' => 'Student not found for this enrollment.'], 422);
+            }
+
+            $checks = $service->transcriptServiceFor($record->section)->eligibilityChecks($student);
+            $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+            if (count($failing) > 0) {
+                $labels = array_map(fn ($c) => $c['label'] . ': ' . $c['message'], $failing);
+                return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
+            }
+
+            $fee = $service->resolveFee($record->section, $record->mode ?? 'normal');
+            if ($fee <= 0) {
+                return response()->json([
+                    'status' => 'fee_not_configured',
+                    'message' => 'Attendance record fee is not configured in the '
+                        . ($record->section === 'new' ? 'New Student' : '22-26')
+                        . ' Document Fee screen. Set it first.',
+                ], 422);
+            }
+
+            $institute = \App\Models\AddInstitute::find($record->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this request.'], 422);
+            }
+
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $fee)) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Please top-up first.",
+                ], 422);
+            }
+
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $fee,
+                    $service->purposeFor($record->section),
+                    $record->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    $service->documentLabel($record->section) . ' fee for '
+                        . $record->student_name . ' (' . $record->enrollment_no . ')',
+                    $record->mode ?? 'normal'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Approval was not saved.",
+                ], 422);
+            }
+
+            // Freeze the subjects + their syllabus hour ceilings. The institute
+            // can now enter hours against those ceilings.
+            $created = $service->snapshotSubjects($record, $record->enrollment_no, $record->section);
+            if ($created === 0) {
+                // No approved-year subjects means there is nothing to record;
+                // roll the debit back rather than approve an empty document.
+                $walletService->credit(
+                    $institute->id,
+                    $fee,
+                    $service->purposeFor($record->section),
+                    'Refund: attendance record had no subjects to record',
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    (string) $record->id
+                );
+                \App\Models\WalletTransaction::where('id', $txn->id)->delete();
+
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'This student has no approved-year subjects yet, so there is nothing to record attendance against. Approval was not saved and the fee was refunded.',
+                ], 422);
+            }
+
+            $record->status = \App\Models\AttendanceRecord::STATUS_PENDING;
+            $record->amount = $fee;
+            $record->wallet_txn_id = $txn->id;
+            $record->request_approved_at = now();
+            $record->rejection_reason = null;
+            $record->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Attendance record request approved. Fee Rs ' . number_format($fee, 2)
+                    . ' debited from the institute wallet. The institute can now enter subject hours.',
+                'subjects' => $created,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject an attendance request outright, or send a submitted record back to
+     * the institute with a reason — same two-way semantics as the transcript.
+     */
+    public function RejectAttendanceRecord(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $record = \App\Models\AttendanceRecord::findOrFail($request->id);
+
+            if (!in_array($record->status, [
+                \App\Models\AttendanceRecord::STATUS_REQUEST,
+                \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+            ], true)) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record cannot be rejected.'], 422);
+            }
+
+            if ($record->status === \App\Models\AttendanceRecord::STATUS_SUBMITTED) {
+                $record->status = \App\Models\AttendanceRecord::STATUS_PENDING;
+                $record->rejection_reason = $request->reason;
+                $record->save();
+                $message = 'Attendance record sent back to the institute with the rejection reason.';
+            } else {
+                $record->status = \App\Models\AttendanceRecord::STATUS_REJECTED;
+                $record->rejection_reason = $request->reason;
+                $record->save();
+                $message = 'Attendance record request rejected.';
+            }
+
+            return response()->json(['status' => 200, 'message' => $message]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Final approval: mints the unique attendance number
+     * (RAHSC/ATT/{year}/{5 digits}) and the date of issue.
+     */
+    public function ApproveAttendanceFinal(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'required|string',
+        ]);
+
+        try {
+            $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $request->issue_date);
+        } catch (\Throwable $e) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
+
+        try {
+            $record = \App\Models\AttendanceRecord::with('subjects')->findOrFail($request->id);
+
+            if ($record->status !== \App\Models\AttendanceRecord::STATUS_SUBMITTED) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record is not waiting for final approval (the institute must fill the hours and send it first).'], 422);
+            }
+
+            // Re-run eligibility defensively before final approval.
+            $service = new \App\Services\AttendanceRecordService();
+            $student = $service->studentFor($record->enrollment_no, $record->section);
+            if ($student) {
+                $checks = $service->transcriptServiceFor($record->section)->eligibilityChecks($student);
+                $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+                if (count($failing) > 0) {
+                    $labels = array_map(fn ($c) => $c['message'], $failing);
+                    return response()->json(['status' => 422, 'message' => 'Eligibility no longer holds: ' . implode(' ', $labels)], 422);
+                }
+            }
+
+            if ($record->subjects->isEmpty()) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record has no subjects.'], 422);
+            }
+
+            if ($service->hasMissingHours($record)) {
+                return response()->json(['status' => 422, 'message' => 'Some subjects are missing theory/practical hours. Ask the institute to fill them.'], 422);
+            }
+
+            do {
+                $attendanceNo = 'RAHSC/ATT/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            } while (\App\Models\AttendanceRecord::where('attendance_no', $attendanceNo)->exists());
+
+            // Recalculate so the approved percentages always match the approved hours.
+            $service->recalculate($record);
+
+            $record->attendance_no = $attendanceNo;
+            $record->issue_date = $issueDate->format('Y-m-d');
+            $record->status = \App\Models\AttendanceRecord::STATUS_APPROVED;
+            $record->approved_at = now();
+            $record->save();
+
+            // Document Authentication: mint the public Auth No. for this new
+            // Attendance Certificate (section carries old/22_26/new).
+            $docAuth = $this->registerDocumentAuth($record, $record->section, 'AT');
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Attendance record approved successfully. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
+                'document_serial_no' => $docAuth?->document_serial_no,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Admin read-only view of the hours the institute entered. */
+    public function FetchAttendanceHours($id)
+    {
+        try {
+            $record = \App\Models\AttendanceRecord::with('subjects')
+                ->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_PENDING,
+                    \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+                    \App\Models\AttendanceRecord::STATUS_APPROVED,
+                ])
+                ->findOrFail($id);
+
+            $service = new \App\Services\AttendanceRecordService();
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'enrollment_no' => $record->enrollment_no,
+                    'student_name' => $record->student_name,
+                    'course' => $record->course,
+                    'institute_name' => $record->institute_name,
+                    'section_label' => $record->sectionLabel(),
+                    'status' => $record->status,
+                    'total_percentage' => $record->total_percentage !== null ? (float) $record->total_percentage : null,
+                    'attendance_submitted_at' => $record->attendance_submitted_at
+                        ? $record->attendance_submitted_at->format('d-m-Y h:i A')
+                        : null,
+                    'years' => $service->subjectsByYear($record),
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Admin printable attendance record page (approved records only). */
+    public function AdminAttendancePrint($id)
+    {
+        $record = \App\Models\AttendanceRecord::with('subjects')
+            ->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED)
+            ->findOrFail($id);
+
+        $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+
+        return view('attendance.record-print', $data);
     }
 }

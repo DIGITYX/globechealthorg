@@ -150,4 +150,130 @@ abstract class Controller extends \Illuminate\Routing\Controller
 
         return $no;
     }
+
+    /**
+     * Admission academic-details rule shared by the old-student and 22-26
+     * admission forms (institute + admin panels):
+     *   • Class 10th details are MANDATORY — every field must be filled
+     *     (school, board, full marks, marks obtained, PDF document).
+     *   • Class 12th / Graduation-Professional sections are optional, but
+     *     ALL-OR-NOTHING: if any single field of a section is filled, every
+     *     field of that section becomes required.
+     *
+     * Mirrors the client-side checks in admin-js.blade.php and
+     * institute-js.blade.php so the rule cannot be bypassed by posting
+     * crafted requests.
+     *
+     * @param  string  $prefix  request field prefix: 'old' or 's226'
+     * @return array|null  422 JSON payload when invalid, null when valid
+     */
+    protected function validateAdmissionAcademicDetails(\Illuminate\Http\Request $request, string $prefix): ?array
+    {
+        $isFilled = fn (string $field): bool => trim((string) $request->input($field, '')) !== '';
+
+        $sections = [
+            [
+                'label' => 'Class 10th details',
+                'fields' => [
+                    $prefix . '-class-tenschoolorinstitution' => 'school/institution name',
+                    $prefix . '-class-tenboardorcouncil' => 'board/council',
+                    $prefix . '-class-tenfullmarks' => 'full marks',
+                    $prefix . '-class-tenmarksobtained' => 'marks obtained',
+                ],
+                'doc' => $prefix . '-class-tensupporteddocument',
+                'docOnlyPdf' => true,
+                'required' => true,
+            ],
+            [
+                'label' => 'Class 12th details',
+                'fields' => [
+                    $prefix . '-class-twschoolinstitution' => 'school/institution name',
+                    $prefix . '-class-twboardorcouncil' => 'board/council',
+                    $prefix . '-class-twfullmarks' => 'full marks',
+                    $prefix . '-class-twmarksobtained' => 'marks obtained',
+                ],
+                'doc' => $prefix . '-class-twsupporteddocument',
+                'docOnlyPdf' => false,
+                'required' => false,
+            ],
+            [
+                'label' => 'Graduation/Professional details',
+                'fields' => [
+                    $prefix . '-class-professionalinstitution' => 'college/institution name',
+                    $prefix . '-class-professionalboard' => 'university/board/council',
+                    $prefix . '-class-professionalfullmarks' => 'full marks',
+                    $prefix . '-class-professionalmarksobtained' => 'marks obtained',
+                ],
+                'doc' => $prefix . '-class-professionalsupporteddocument',
+                'docOnlyPdf' => false,
+                'required' => false,
+            ],
+        ];
+
+        foreach ($sections as $section) {
+            $doc = $request->file($section['doc']);
+            $anyFilled = collect($section['fields'])
+                ->keys()
+                ->contains(fn (string $field): bool => $isFilled($field)) || $doc !== null;
+
+            // Untouched optional section — nothing to validate.
+            if (!$anyFilled && !$section['required']) {
+                continue;
+            }
+
+            // Fully empty but mandatory section (class 10th).
+            if (!$anyFilled) {
+                return $this->academicValidationError(
+                    $section['doc'],
+                    $section['label'] . ' are required. Please fill all Class 10th fields (school, board, full marks, marks obtained, document).'
+                );
+            }
+
+            // Section touched: every field (including the document) is required.
+            $missing = [];
+            foreach ($section['fields'] as $field => $label) {
+                if (!$isFilled($field)) {
+                    $missing[] = $label;
+                }
+            }
+            if (!$doc) {
+                $missing[] = 'document';
+            }
+            if ($missing) {
+                return $this->academicValidationError(
+                    $section['doc'],
+                    $section['label'] . ' are incomplete. If you start filling this section, all fields are required (missing: ' . implode(', ', $missing) . ').'
+                );
+            }
+
+            if (!$doc->isValid() || $doc->getSize() > 300 * 1024) {
+                return $this->academicValidationError(
+                    $section['doc'],
+                    $section['label'] . ': the uploaded document must be a valid file of 300KB or less.'
+                );
+            }
+
+            if ($section['docOnlyPdf'] && strtolower((string) $doc->getClientOriginalExtension()) !== 'pdf') {
+                return $this->academicValidationError(
+                    $section['doc'],
+                    $section['label'] . ': the uploaded document must be a PDF.'
+                );
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Uniform 422 payload for academic-details failures — same shape the
+     * client-side AJAX error handler expects (errors.{field}.0).
+     */
+    private function academicValidationError(string $field, string $message): array
+    {
+        return [
+            'status' => 422,
+            'message' => $message,
+            'errors' => [$field => [$message]],
+        ];
+    }
 }

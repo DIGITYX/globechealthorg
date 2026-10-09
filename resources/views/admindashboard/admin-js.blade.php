@@ -8,6 +8,12 @@
         color: #212529; background-color: #fff; border: 1px solid #ced4da; border-radius: .375rem;
     }
     .dataTables_filter input:focus { border-color: #7a0202; box-shadow: 0 0 0 .2rem rgba(122, 2, 2, .12); outline: 0; }
+
+    /* Activity image thumbnails + delete badge in the admin content form */
+    .activity-image-item { position: relative; display: inline-block; }
+    .activity-img-thumb { display: block; width: 120px; height: 100px; object-fit: cover; border-radius: 6px; cursor: pointer; }
+    .activity-delete-image { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; background: #dc3545; border: 2px solid #fff; }
+    .activity-delete-image i { font-size: 11px; color: #fff; }
 </style>
 <script>
     // Global toast helper (declared at top-level scope so all blocks — inside and
@@ -337,7 +343,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
+        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #enrollment-verification-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -360,6 +366,7 @@
         Shownavsubmenubar('#student-new-nav', '#student-new-navsubmenu');
         Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
         Shownavsubmenubar('#pledge-nav', '#pledge-navsubmenu');
+        Shownavsubmenubar('#enrollment-verification-nav', '#enrollment-verification-navsubmenu');
         Shownavsubmenubar('#passout-students-nav', '#passout-students-navsubmenu');
         Shownavsubmenubar('#wallet-nav', '#wallet-navsubmenu');
         Shownavsubmenubar('#audit-log-nav', '#audit-log-navsubmenu');
@@ -375,6 +382,7 @@
         Hideonclick('#navbar-navsubmenu');
         Hideonclick('#about-navsubmenu');
         Hideonclick('#pledge-navsubmenu');
+        Hideonclick('#enrollment-verification-navsubmenu');
         Hideonclick('#passout-students-navsubmenu');
         Hideonclick('#wallet-navsubmenu');
         Hideonclick('#audit-log-navsubmenu');
@@ -626,6 +634,165 @@
             },
             {
                 nav: '.nav-navbar-alumni-network',
+                view: '.navbar-content-main-view'
+            },
+            // Navbar → Student Support dropdown content pages: parallel to the
+            // Academics pages above, rendered into the same Navbar menu view.
+            {
+                nav: '.nav-support-academic-guidance-career-advisor',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-earn-while-you-learn',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-internships-placements',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-scholarships-financial-aid',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-anti-ragging-policy',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-health-wellbeing-services',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-grievances',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-support-faqs-help-center',
+                view: '.navbar-content-main-view'
+            },
+            // Navbar → Placement dropdown content pages: parallel to the
+            // Student Support pages above (Description only, no image upload),
+            // rendered into the same Navbar menu view.
+            {
+                nav: '.nav-placement-career-opportunities',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-placement-process',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-capacity-development-skill-enhancement',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-hiring-partners-hospitals',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-industries-institute-partnership-cell',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-placement-statistics',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-internship-programs',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-entrepreneurship-development-cell',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-success-stories',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-industry-connect-networking',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-placement-international-job-opportunities',
+                view: '.navbar-content-main-view'
+            },
+            // Navbar → Media dropdown content pages: parallel to the Student
+            // Support pages above (Description + image upload), rendered into
+            // the same Navbar menu view.
+            {
+                nav: '.nav-media-latest-news-announcements',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-video-gallery',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-photo-gallery',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-press-media-coverage',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-live-events-webinars',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-public-notices-circulars',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-publications-research-papers',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-social-media-highlights',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-infographics-reports',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-media-student-alumni-spotlight',
+                view: '.navbar-content-main-view'
+            },
+            // Navbar → Institute Zone dropdown content pages: parallel to the
+            // Student Support / Media pages above, rendered into the same
+            // Navbar menu view.
+            {
+                nav: '.nav-institute-zone-accreditations-recognitions',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-affiliation-process',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-campus-facilities',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-research-development',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-governance-policies',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-industry-collaborations',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-innovation-incubation-center',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-events-conferences',
                 view: '.navbar-content-main-view'
             },
             {
@@ -917,6 +1084,22 @@
                 view: '.nav-pledge-amount-view'
             },
             {
+                nav: '.nav-verification-pending',
+                view: '.nav-verification-pending-view'
+            },
+            {
+                nav: '.nav-verification-approved',
+                view: '.nav-verification-approved-view'
+            },
+            {
+                nav: '.nav-verification-rejected',
+                view: '.nav-verification-rejected-view'
+            },
+            {
+                nav: '.nav-verification-fee',
+                view: '.nav-verification-fee-view'
+            },
+            {
                 nav: '.nav-old-students',
                 view: '.nav-old-students-view'
             },
@@ -1129,8 +1312,10 @@
                 view: '.nav-student-226-cert-course-completion-view'
             },
             {
+                // The existing 22-26 "attendance" submenu entry now opens the
+                // subject-wise Attendance Record (hours only, no marks).
                 nav: '.nav-student-226-cert-attendance',
-                view: '.nav-student-226-cert-attendance-view'
+                view: '.nav-attendance-record-view'
             },
             {
                 nav: '.nav-student-226-duplicate',
@@ -1181,8 +1366,9 @@
                 view: '.nav-student-new-cert-course-completion-view'
             },
             {
+                // New-student twin of the entry above — same shared view.
                 nav: '.nav-student-new-cert-attendance',
-                view: '.nav-student-new-cert-attendance-view'
+                view: '.nav-attendance-record-view'
             },
             {
                 nav: '.nav-student-new-document-fee',
@@ -1198,6 +1384,29 @@
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
+        });
+
+        // The subject-wise Attendance Record is a single shared view reached
+        // from both the 22-26 and new-student "attendance" submenu entries.
+        // Whichever cohort was clicked decides which section the view loads.
+        // loadAdminAttendanceRecords() takes a TAB (request / pending /
+        // approved), NOT a section, so reload the tab that is currently open
+        // rather than passing the cohort through as a tab.
+        function setAttendanceRecordSection(section) {
+            $('.nav-attendance-record-view').attr('data-att-section', section);
+            $('#att-rec-section').val(section);
+
+            var target = $('#attRecTabs .nav-link.active').attr('data-bs-target') || '';
+            var tab = target.replace('#att-rec-', '').replace('-pane', '');
+            if (!tab || !$('#att-rec-' + tab + '-tbody').length) { tab = 'request'; }
+
+            loadAdminAttendanceRecords(tab);
+        }
+        $('.nav-student-226-cert-attendance').on('click', function () {
+            setAttendanceRecordSection('22_26');
+        });
+        $('.nav-student-new-cert-attendance').on('click', function () {
+            setAttendanceRecordSection('new');
         });
 
         // ── About Us content management ──
@@ -1291,7 +1500,103 @@
             });
         });
 
-        // Save one section (upsert).
+        // Navbar → Institute Zone dropdown content pages: parallel to the
+        // Student Support / Media pages above, rendered into the same Navbar
+        // menu view.
+        $(document).on('click', '[class*="nav-institute-zone-"]', function () {
+            var cls = $(this).attr('class').match(/nav-institute-zone-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'institute-zone-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load institute zone content.</div>');
+            });
+        });
+
+        // Navbar → Media dropdown content pages: parallel to the Student
+        // Support pages above (Description + image upload), rendered into the
+        // same Navbar menu view.
+        $(document).on('click', '[class*="nav-media-"]', function () {
+            var cls = $(this).attr('class').match(/nav-media-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'media-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load media content.</div>');
+            });
+        });
+
+        // Navbar → Student Support dropdown content pages: parallel to the
+        // Academics pages above, rendered into the same Navbar menu view.
+        $(document).on('click', '[class*="nav-support-"]', function () {
+            var cls = $(this).attr('class').match(/nav-support-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'support-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load student support content.</div>');
+            });
+        });
+
+        // Navbar → Placement dropdown content pages: parallel to the Student
+        // Support pages above (Description only, no image upload), rendered into
+        // the same Navbar menu view.
+        $(document).on('click', '[class*="nav-placement-"]', function () {
+            var cls = $(this).attr('class').match(/nav-placement-([a-z0-9-]+)/);
+            if (!cls) return;
+            $.get('{{ route("about-content-page") }}', { page: 'placement-' + cls[1], _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                initAboutDescriptionEditors('.navbar-content-main-view');
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load placement content.</div>');
+            });
+        });
+
+        // Activity image delete button — standalone AJAX delete so the
+        // preview thumbnail is removed immediately without re-serializing the
+        // whole form (the hidden existing_images field is updated below).
+        $(document).on('click', '.activity-delete-image', function (e) {
+            e.preventDefault();
+            const $btn = $(this);
+            const imagePath = decodeURIComponent($btn.data('image-path'));
+            const page = $btn.data('page');
+            const section = $btn.data('section');
+
+            $.ajax({
+                // Path is sent in the body (not the URL) so the "/" in
+                // "activity-images/xxx.jpg" never has to survive URL-encoding
+                // through the router.
+                url: "{{ route('activity-delete-image') }}",
+                type: 'DELETE',
+                data: { _token: '{{ csrf_token() }}', image_path: imagePath },
+                success: function (r) {
+                    if (r.status === 200) {
+                        // Remove the thumbnail from the preview area
+                        $btn.closest('.activity-image-item').remove();
+
+                        // Update the hidden existing_images field
+                        const $hidden = $('#existing-images-' + section);
+                        let images = [];
+                        try { images = JSON.parse($hidden.val() || '[]'); } catch (_) { images = []; }
+                        images = images.filter(function (p) { return p !== imagePath; });
+                        $hidden.val(JSON.stringify(images));
+
+                        showLiveToast('success', 'Image deleted', 'The image was removed.');
+                    } else {
+                        showLiveToast('error', 'Delete failed', r.message || 'Could not delete image.');
+                    }
+                },
+                error: function (xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    showLiveToast('error', 'Delete failed', msg);
+                }
+            });
+        });
+
         $(document).on('submit', '.about-content-form', function (e) {
             e.preventDefault();
             var form = $(this);
@@ -10542,7 +10847,16 @@ function dsFormatDisplay(dateStr) {
                         }
                         var html = '<table class="table table-bordered table-hover table-striped"><thead><tr><th class="fze main-font text-capitalize">#</th><th class="fze main-font text-capitalize text-center">date</th><th class="fze main-font text-capitalize text-center">type</th><th class="fze main-font text-capitalize text-center">amount</th><th class="fze main-font text-capitalize text-center">purpose</th><th class="fze main-font text-capitalize text-center">reference</th><th class="fze main-font text-capitalize text-center">balance after</th></tr></thead><tbody>';
                         data.transactions.forEach(function(txn, i) {
-                            html += '<tr><th class="fze main-font">' + (i + 1) + '</th><td class="fze main-font text-center">' + txn.created_at + '</td><td class="fze main-font text-center"><span class="badge ' + (txn.type === 'credit' ? 'bg-success' : 'bg-danger') + '">' + txn.type + '</span></td><td class="fze main-font text-center fw-bold">' + txn.amount + '</td><td class="fze main-font text-center text-capitalize">' + txn.purpose.replace(/_/g, ' ') + '</td><td class="fze main-font text-center">' + (txn.reference_id || 'N/A') + '</td><td class="fze main-font text-center">' + txn.balance_after + '</td></tr>';
+                            // Purpose label comes resolved from the server (e.g. "22-26 Student
+                            // Transcript"). Single-document rows also carry a Normal/Express badge;
+                            // duplicate applications never get one.
+                            var purposeLabel = txn.purpose_label || txn.purpose.replace(/_/g, ' ');
+                            var modeBadge = '';
+                            if (txn.shows_mode_badge && txn.document_mode) {
+                                var isExpress = txn.document_mode === 'express';
+                                modeBadge = ' <span class="badge ' + (isExpress ? 'bg-warning text-dark' : 'bg-secondary') + ' fze">' + (isExpress ? 'Express' : 'Normal') + '</span>';
+                            }
+                            html += '<tr><th class="fze main-font">' + (i + 1) + '</th><td class="fze main-font text-center">' + txn.created_at + '</td><td class="fze main-font text-center"><span class="badge ' + (txn.type === 'credit' ? 'bg-success' : 'bg-danger') + '">' + txn.type + '</span></td><td class="fze main-font text-center fw-bold">' + txn.amount + '</td><td class="fze main-font text-center text-capitalize">' + purposeLabel + modeBadge + '</td><td class="fze main-font text-center">' + (txn.reference_label || txn.reference_id || 'N/A') + '</td><td class="fze main-font text-center">' + txn.balance_after + '</td></tr>';
                         });
                         html += '</tbody></table>';
                         $('.wallet-transactions-table').html(html);
@@ -18162,7 +18476,10 @@ function dsFormatDisplay(dateStr) {
             { key: 'bonafide',        label: 'Bonafide Certificate' },
             { key: 'transfer',        label: 'Transfer Certificate' },
             { key: 'course_completion', label: 'Course Completion Certificate' },
-            { key: 'attendance',      label: 'Attendance Certificate' }
+            // The 'attendance' submenu entry now issues the subject-wise
+            // Attendance Record (hours only, no marks), replacing the old simple
+            // Attendance Certificate fee row.
+            { key: 'attendance_record', label: 'Attendance Record (subject-wise)' }
         ];
 
         function load226DocumentFees() {
@@ -18186,8 +18503,10 @@ function dsFormatDisplay(dateStr) {
                     rows += '<tr>' +
                         '<td class="fze main-font">' + d.label + '</td>' +
                         newCell +
-                        '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee226-' + d.key + '-dup" min="0" step="0.01" value="' + dv + '"></td>' +
-                        '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee226-' + d.key + '-dup-express" min="0" step="0.01" value="' + dve + '"></td>' +
+                        (d.noDup
+                            ? '<td colspan="2" class="text-center fze text-muted">— <small class="d-block text-muted" style="font-size:11px;">' + (d.dupNote || 'n/a') + '</small></td>'
+                            : '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee226-' + d.key + '-dup" min="0" step="0.01" value="' + dv + '"></td>' +
+                              '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee226-' + d.key + '-dup-express" min="0" step="0.01" value="' + dve + '"></td>') +
                         '</tr>';
                 });
                 $('#docfee226-tbody').html(rows);
@@ -18211,6 +18530,7 @@ function dsFormatDisplay(dateStr) {
                 }
                 payload[d.key + '_new_fee'] = $('.docfee226-' + d.key + '-new').val() || 0;
                 payload[d.key + '_new_fee_express'] = $('.docfee226-' + d.key + '-new-express').val() || 0;
+                if (d.noDup) { return; } // first-issue only — no duplicate fee inputs
                 payload[d.key + '_duplicate_fee'] = $('.docfee226-' + d.key + '-dup').val() || 0;
                 payload[d.key + '_duplicate_fee_express'] = $('.docfee226-' + d.key + '-dup-express').val() || 0;
             });
@@ -18368,7 +18688,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/old-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>' +
@@ -18757,7 +19077,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -18961,7 +19281,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (l.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
-                            '<td class="fze">' + (l.lor_no || '-') + '</td>' +
+                            '<td class="fze">' + (l.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.amount !== null && l.amount !== undefined ? Number(l.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19079,7 +19399,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.moi_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.amount !== null && m.amount !== undefined ? Number(m.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19197,7 +19517,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.migration_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.amount !== null && m.amount !== undefined ? Number(m.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19315,7 +19635,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.consolidated_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.amount !== null && m.amount !== undefined ? Number(m.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/226-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19382,7 +19702,6 @@ function dsFormatDisplay(dateStr) {
             { key: 'bonafide',          pane: 't226-cert-bonafide' },
             { key: 'transfer',          pane: 't226-cert-transfer' },
             { key: 'course-completion', pane: 't226-cert-course-completion' },
-            { key: 'attendance',        pane: 't226-cert-attendance' }
         ];
 
         cert226AdminDocs.forEach(function (cd) {
@@ -19447,7 +19766,7 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.institute_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
-                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze">' + (c.document_serial_no || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.amount !== null && c.amount !== undefined ? Number(c.amount).toFixed(2) : '-') + '</td>' +
                                 '<td class="text-center"><a href="{{ url("admin/226-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19548,7 +19867,7 @@ function dsFormatDisplay(dateStr) {
                             '</td></tr>';
                     } else {
                         var docBadges = (a.documents || []).map(function (d) {
-                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.document_serial_no || '') + '</small></span>';
                         }).join('');
                         var docBtns = (a.documents || []).map(function (d) {
                             return '<a href="{{ url("admin/226-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
@@ -19730,7 +20049,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/new-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -19876,28 +20195,28 @@ function dsFormatDisplay(dateStr) {
                 emptyReq: '#tnew-lor-request-empty', emptyApp: '#tnew-lor-approved-empty',
                 tabs: '#tnew-lor-request-pane|#tnew-lor-approved-pane', nav: '.nav-student-new-lor',
                 listUrl: '{{ route("admin-new-lors") }}', approveUrl: '{{ route("admin-new-lor-approve") }}', rejectUrl: '{{ route("admin-new-lor-reject") }}',
-                viewBase: '{{ url("admin/new-lor/view") }}', docNoKey: 'doc_no', heading: 'New Student LOR'
+                viewBase: '{{ url("admin/new-lor/view") }}', docNoKey: 'document_serial_no', heading: 'New Student LOR'
             },
             moi: {
                 filter: '#tnew-moi-institute-filter', tbodyReq: '#tnew-moi-request-tbody', tbodyApp: '#tnew-moi-approved-tbody',
                 emptyReq: '#tnew-moi-request-empty', emptyApp: '#tnew-moi-approved-empty',
                 tabs: '#tnew-moi-request-pane|#tnew-moi-approved-pane', nav: '.nav-student-new-moi',
                 listUrl: '{{ route("admin-new-mois") }}', approveUrl: '{{ route("admin-new-moi-approve") }}', rejectUrl: '{{ route("admin-new-moi-reject") }}',
-                viewBase: '{{ url("admin/new-moi/view") }}', docNoKey: 'doc_no', heading: 'New Student MOI'
+                viewBase: '{{ url("admin/new-moi/view") }}', docNoKey: 'document_serial_no', heading: 'New Student MOI'
             },
             migration: {
                 filter: '#tnew-mig-institute-filter', tbodyReq: '#tnew-mig-request-tbody', tbodyApp: '#tnew-mig-approved-tbody',
                 emptyReq: '#tnew-mig-request-empty', emptyApp: '#tnew-mig-approved-empty',
                 tabs: '#tnew-mig-request-pane|#tnew-mig-approved-pane', nav: '.nav-student-new-migration',
                 listUrl: '{{ route("admin-new-migrations") }}', approveUrl: '{{ route("admin-new-migration-approve") }}', rejectUrl: '{{ route("admin-new-migration-reject") }}',
-                viewBase: '{{ url("admin/new-migration/view") }}', docNoKey: 'doc_no', heading: 'New Student Migration Card'
+                viewBase: '{{ url("admin/new-migration/view") }}', docNoKey: 'document_serial_no', heading: 'New Student Migration Card'
             },
             consolidated: {
                 filter: '#tnew-cons-institute-filter', tbodyReq: '#tnew-cons-request-tbody', tbodyApp: '#tnew-cons-approved-tbody',
                 emptyReq: '#tnew-cons-request-empty', emptyApp: '#tnew-cons-approved-empty',
                 tabs: '#tnew-cons-request-pane|#tnew-cons-approved-pane', nav: '.nav-student-new-consolidated',
                 listUrl: '{{ route("admin-new-consolidateds") }}', approveUrl: '{{ route("admin-new-consolidated-approve") }}', rejectUrl: '{{ route("admin-new-consolidated-reject") }}',
-                viewBase: '{{ url("admin/new-consolidated/view") }}', docNoKey: 'doc_no', heading: 'New Student Consolidated Marksheet'
+                viewBase: '{{ url("admin/new-consolidated/view") }}', docNoKey: 'document_serial_no', heading: 'New Student Consolidated Marksheet'
             }
         };
         var tnewDocActiveTab = {};
@@ -20034,7 +20353,6 @@ function dsFormatDisplay(dateStr) {
             { key: 'bonafide',          pane: 'tnew-cert-bonafide' },
             { key: 'transfer',          pane: 'tnew-cert-transfer' },
             { key: 'course-completion', pane: 'tnew-cert-course-completion' },
-            { key: 'attendance',        pane: 'tnew-cert-attendance' }
         ];
 
         certNewAdminDocs.forEach(function (cd) {
@@ -20099,7 +20417,7 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.institute_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
-                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze">' + (c.document_serial_no || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.amount !== null && c.amount !== undefined ? Number(c.amount).toFixed(2) : '-') + '</td>' +
                                 '<td class="text-center"><a href="{{ url("admin/new-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
@@ -20195,7 +20513,7 @@ function dsFormatDisplay(dateStr) {
                             '</td></tr>';
                     } else {
                         var docBadges = (a.documents || []).map(function (d) {
-                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                            return '<span class="badge ' + (d.mode === 'express' ? 'bg-warning text-dark' : 'bg-light text-dark border') + ' fze d-inline-block me-1 mb-1">' + d.label + (d.mode === 'express' ? ' — Express' : ' — Normal') + '<br><small>' + (d.document_serial_no || '') + '</small></span>';
                         }).join('');
                         var docBtns = (a.documents || []).map(function (d) {
                             return '<a href="{{ url("admin/new-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
@@ -20309,7 +20627,10 @@ function dsFormatDisplay(dateStr) {
             { key: 'bonafide',        label: 'Bonafide Certificate' },
             { key: 'transfer',        label: 'Transfer Certificate' },
             { key: 'course_completion', label: 'Course Completion Certificate' },
-            { key: 'attendance',      label: 'Attendance Certificate' }
+            // The 'attendance' submenu entry now issues the subject-wise
+            // Attendance Record (hours only, no marks), replacing the old simple
+            // Attendance Certificate fee row.
+            { key: 'attendance_record', label: 'Attendance Record (subject-wise)' }
         ];
 
         function loadNewDocumentFees() {
@@ -20333,8 +20654,10 @@ function dsFormatDisplay(dateStr) {
                     rows += '<tr>' +
                         '<td class="fze main-font">' + d.label + '</td>' +
                         newCell +
-                        '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-dup" min="0" step="0.01" value="' + dv + '"></td>' +
-                        '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-dup-express" min="0" step="0.01" value="' + dve + '"></td>' +
+                        (d.noDup
+                            ? '<td colspan="2" class="text-center fze text-muted">— <small class="d-block text-muted" style="font-size:11px;">' + (d.dupNote || 'n/a') + '</small></td>'
+                            : '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-dup" min="0" step="0.01" value="' + dv + '"></td>' +
+                              '<td><input type="number" class="form-control shadow-none fze main-font text-center docfeenew-' + d.key + '-dup-express" min="0" step="0.01" value="' + dve + '"></td>') +
                         '</tr>';
                 });
                 $('#docfeenew-tbody').html(rows);
@@ -20358,6 +20681,7 @@ function dsFormatDisplay(dateStr) {
                 }
                 payload[d.key + '_new_fee'] = $('.docfeenew-' + d.key + '-new').val() || 0;
                 payload[d.key + '_new_fee_express'] = $('.docfeenew-' + d.key + '-new-express').val() || 0;
+                if (d.noDup) { return; } // first-issue only — no duplicate fee inputs
                 payload[d.key + '_duplicate_fee'] = $('.docfeenew-' + d.key + '-dup').val() || 0;
                 payload[d.key + '_duplicate_fee_express'] = $('.docfeenew-' + d.key + '-dup-express').val() || 0;
             });
@@ -20624,5 +20948,619 @@ function dsFormatDisplay(dateStr) {
             }
         });
     });
+
+        // ═══════════════════════════════════════════════════════════════════
+        // ═══════════════════════════════════════════════════════════════
+        // ENROLLMENT VERIFICATION (Pending / Approved / Rejected)
+        // ═══════════════════════════════════════════════════════════════
+        window.loadVerifications = function(status, tbodyId) {
+            var search = $('#verification-' + status + '-search').val();
+            $.get('{{ route("fetch-enrollment-verifications") }}', { status: status, search: search, _t: Date.now() }, function(data) {
+                if (!data.length) {
+                    var colCount = status === 'rejected' ? 6 : 7;
+                    $('#' + tbodyId).html('<tr><td colspan="' + colCount + '" class="text-center fze text-muted py-3">No ' + status + ' verification requests.</td></tr>');
+                    return;
+                }
+                var relationshipLabels = {
+                    self: 'Self',
+                    father_mother: 'Father / Mother',
+                    private_employer: 'Private Employer',
+                    government_employer: 'Government Employer'
+                };
+                var forLabels = { education: 'Education', job: 'Job' };
+                var html = '';
+                data.forEach(function(v, i) {
+                    html += '<tr>';
+                    html += '<td class="fze">' + (i + 1) + '</td>';
+                    html += '<td class="fze">' + v.ref_no + '</td>';
+                    html += '<td class="fze text-capitalize">' + v.applicant_name + '<br><small class="text-muted">' + (relationshipLabels[v.relationship] || v.relationship) + '</small></td>';
+                    html += '<td class="fze text-capitalize">' + v.candidate_name + '<br><small class="text-muted">' + v.enrollment_no + '</small></td>';
+                    if (status === 'rejected') {
+                        html += '<td class="fze">' + (v.rejected_reason || '-') + '</td>';
+                    } else {
+                        html += '<td class="fze text-capitalize">' + (forLabels[v.verification_for] || v.verification_for || '-') + '</td>';
+                    }
+                    if (status === 'pending') {
+                        var payBadge = v.payment_status === 'not_required'
+                            ? '<span class="badge bg-info">Free (Govt)</span>'
+                            : (v.payment_document ? '<span class="badge bg-success">Paid</span>' : '<span class="badge bg-secondary">No Proof</span>');
+                        html += '<td class="fze">' + payBadge + '</td>';
+                        html += '<td class="text-center">';
+                        html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
+                        html += '<button class="btn btn-sm btn-success fze me-1 verification-approve-btn" data-id="' + v.id + '"><i class="fa-solid fa-check"></i> Approve</button>';
+                        html += '<button class="btn btn-sm btn-warning fze me-1 verification-reject-btn" data-id="' + v.id + '" data-bs-toggle="modal" data-bs-target="#reject-verification-modal"><i class="fa-solid fa-xmark"></i> Reject</button>';
+                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
+                        html += '</td>';
+                    } else if (status === 'approved') {
+                        html += '<td class="fze">' + (v.approved_at || v.created_at || '-') + '</td>';
+                        html += '<td class="text-center">';
+                        html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
+                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
+                        html += '</td>';
+                    } else {
+                        html += '<td class="text-center">';
+                        html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
+                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
+                        html += '</td>';
+                    }
+                    html += '</tr>';
+                });
+                $('#' + tbodyId).html(html);
+            }).fail(function() {
+                $('#' + tbodyId).html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>');
+            });
+        };
+
+        window.loadVerificationPending = function() { window.loadVerifications('pending', 'verification-pending-tbody'); };
+        window.loadVerificationApproved = function() { window.loadVerifications('approved', 'verification-approved-tbody'); };
+        window.loadVerificationRejected = function() { window.loadVerifications('rejected', 'verification-rejected-tbody'); };
+
+        $(document).on('click', '.nav-verification-pending', function() { window.loadVerificationPending(); });
+        $(document).on('click', '.nav-verification-approved', function() { window.loadVerificationApproved(); });
+        $(document).on('click', '.nav-verification-rejected', function() { window.loadVerificationRejected(); });
+
+        $('#verification-pending-search').on('input change', window.loadVerificationPending);
+        $('#verification-approved-search').on('input change', window.loadVerificationApproved);
+        $('#verification-rejected-search').on('input change', window.loadVerificationRejected);
+
+        // View verification details
+        $(document).on('click', '.verification-view-btn', function() {
+            var verificationId = $(this).data('id');
+            $.get('{{ route("fetch-enrollment-verifications") }}', { _t: Date.now() }, function(data) {
+                var v = null;
+                data.forEach(function(row) { if (row.id === verificationId) v = row; });
+                if (!v) { showLiveToast('danger', 'Error', 'Enrollment verification not found.'); return; }
+                var relationshipLabels = {
+                    self: 'Self',
+                    father_mother: 'Father / Mother',
+                    private_employer: 'Private Employer',
+                    government_employer: 'Government Employer'
+                };
+                $('#verification-view-ref-no').text(v.ref_no || '\u2014');
+                $('#verification-view-applicant').text(v.applicant_name || '\u2014');
+                $('#verification-view-relationship').text(relationshipLabels[v.relationship] || v.relationship || '\u2014');
+                $('#verification-view-email').text(v.email || '\u2014');
+                $('#verification-view-mobile').text(v.mobile_no || '\u2014');
+                $('#verification-view-address').text(v.address || '\u2014');
+                $('#verification-view-candidate').text(v.candidate_name || '\u2014');
+                $('#verification-view-enrollment').text(v.enrollment_no || '\u2014');
+                $('#verification-view-marksheet').text(v.marksheet_degree_no || '\u2014');
+                $('#verification-view-for').text(v.verification_for === 'education' ? 'Education' : (v.verification_for === 'job' ? 'Job' : '\u2014'));
+
+                var delivery = [];
+                if (v.send_via_mail) delivery.push('Mail (Email)');
+                if (v.send_via_post) delivery.push('Post on above address');
+                $('#verification-view-delivery').text(delivery.length ? delivery.join(' + ') : '\u2014');
+
+                $('#verification-view-fee').text(v.fee_amount !== undefined && v.fee_amount !== null ? '\u20b9' + Number(v.fee_amount).toFixed(2) : '\u2014');
+                $('#verification-view-payment-status').text(v.payment_status === 'not_required' ? 'Not Required (Government)' : (v.payment_status || '\u2014'));
+                $('#verification-view-payment-mode').text(v.payment_mode === 'qr' ? 'QR Code' : (v.payment_mode === 'bank_transfer' ? 'Bank Transfer' : (v.payment_mode || '\u2014')));
+                $('#verification-view-payment-txid').text(v.payment_transaction_id || '\u2014');
+
+                if (v.payment_document) {
+                    $('#verification-view-payment-doc-link').attr('href', '/storage/' + v.payment_document).show();
+                } else {
+                    $('#verification-view-payment-doc-link').hide();
+                }
+                if (v.verification_document) {
+                    $('#verification-view-verification-doc-link').attr('href', '/storage/' + v.verification_document).show();
+                } else {
+                    $('#verification-view-verification-doc-link').hide();
+                }
+                if (v.id_proof) {
+                    $('#verification-view-id-proof-link').attr('href', '/storage/' + v.id_proof).show();
+                } else {
+                    $('#verification-view-id-proof-link').hide();
+                }
+
+                $('#verification-view-status').text(v.status || '\u2014');
+                $('#verification-view-status').removeClass('bg-success bg-warning text-dark bg-danger bg-secondary').addClass(v.status === 'approved' ? 'bg-success' : (v.status === 'pending' ? 'bg-warning text-dark' : (v.status === 'rejected' ? 'bg-danger' : 'bg-secondary')));
+
+                if (v.status === 'rejected' && v.rejected_reason) {
+                    $('#verification-view-rejection-reason').text(v.rejected_reason);
+                    $('#verification-view-rejection-block').show();
+                } else {
+                    $('#verification-view-rejection-block').hide();
+                }
+
+                // Approve/Reject buttons only for pending requests
+                $('#verification-view-approve-btn, #verification-view-reject-btn').hide();
+                if (v.status === 'pending') {
+                    $('#verification-view-approve-btn').data('id', v.id).show();
+                    $('#verification-view-reject-btn').data('id', v.id).show();
+                }
+                $('#verificationViewModal').modal('show');
+            });
+        });
+
+        // Approve verification (table button + view-modal footer button)
+        $(document).on('click', '.verification-approve-btn, #verification-view-approve-btn', function() {
+            var id = $(this).data('id');
+            if (!confirm('Approve this enrollment verification request?')) return;
+            $.post({
+                url: '{{ route("approve-enrollment-verification") }}',
+                data: { id: id, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status == 200) {
+                        $('.result-verification-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('success', 'Approved', response.message);
+                        $('#verificationViewModal').modal('hide');
+                        window.loadVerificationPending();
+                        window.loadVerificationApproved();
+                    }
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                    showLiveToast('danger', 'Error', msg);
+                }
+            });
+        });
+
+        // Open reject modal from table
+        $(document).on('click', '.verification-reject-btn', function() {
+            $('#reject-verification-id').val($(this).data('id'));
+            $('#reject-verification-reason').val('');
+            $('.show-result-verification-reject').html('');
+        });
+
+        // Open reject modal from view modal footer
+        $(document).on('click', '#verification-view-reject-btn', function() {
+            var id = $(this).data('id');
+            $('#verificationViewModal').modal('hide');
+            $('#reject-verification-id').val(id);
+            $('#reject-verification-reason').val('');
+            $('.show-result-verification-reject').html('');
+            setTimeout(function() { $('#reject-verification-modal').modal('show'); }, 300);
+        });
+
+        // Confirm reject
+        $('#reject-verification-modal .save-verification-reject-reason').on('click', function() {
+            var id = $('#reject-verification-id').val();
+            var reason = $('#reject-verification-reason').val().trim();
+            if (reason.length < 5) {
+                $('.show-result-verification-reject').html('<div class="alert alert-danger fze">Reason must be at least 5 characters.</div>');
+                return;
+            }
+            var $btn = $(this);
+            $btn.prop('disabled', true).text('...');
+            $.ajax({
+                url: '{{ route("reject-enrollment-verification") }}',
+                method: 'POST',
+                data: { id: id, val: reason, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('.show-result-verification-reject').html('<div class="alert alert-success fze">' + response.message + '</div>');
+                        showLiveToast('success', 'Rejected', response.message);
+                        setTimeout(function() { $('#reject-verification-modal').modal('hide'); }, 800);
+                        window.loadVerificationPending();
+                        window.loadVerificationRejected();
+                    }
+                    $btn.prop('disabled', false).text('Save changes');
+                },
+                error: function(xhr) {
+                    var msg = 'Failed.';
+                    try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                    $('.show-result-verification-reject').html('<div class="alert alert-danger fze">' + msg + '</div>');
+                    $btn.prop('disabled', false).text('Save changes');
+                }
+            });
+        });
+
+        // Delete verification
+        $(document).on('click', '.verification-delete-btn', function() {
+            var id = $(this).data('id');
+            if (!confirm('Are you sure you want to delete this enrollment verification request?')) return;
+            $.post({
+                url: '{{ route("delete-enrollment-verification") }}',
+                data: { id: id, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status == 200) {
+                        showLiveToast('success', 'Deleted', response.message);
+                        window.loadVerificationPending();
+                        window.loadVerificationApproved();
+                        window.loadVerificationRejected();
+                    }
+                }
+            });
+        });
+
+        // ─── Verification fee setting ───
+        window.loadVerificationFee = function() {
+            $.get('{{ route("fetch-enrollment-verification-fee") }}', function(resp) {
+                if (resp.status === 200) {
+                    $('#verification-fee-input').val(resp.fee_amount > 0 ? resp.fee_amount : '');
+                }
+            });
+        };
+
+        $(document).on('click', '.nav-verification-fee', function() { window.loadVerificationFee(); });
+
+        $('#save-verification-fee-btn').on('click', function() {
+            var fee = $('#verification-fee-input').val();
+            if (fee === '' || parseFloat(fee) < 0) {
+                $('.show-result-verification-fee').html('<div class="alert alert-danger fze">Please enter a valid fee.</div>');
+                return;
+            }
+            var $btn = $(this);
+            $btn.prop('disabled', true);
+            $.post({
+                url: '{{ route("save-enrollment-verification-fee") }}',
+                data: { fee_amount: fee, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('.show-result-verification-fee').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('success', 'Saved', response.message);
+                    }
+                    $btn.prop('disabled', false);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                    $('.show-result-verification-fee').html('<div class="alert alert-danger fze">' + msg + '</div>');
+                    $btn.prop('disabled', false);
+                }
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════
+        // ATTENDANCE RECORD (22-26 + new) — admin side, transcript flow.
+        // ═══════════════════════════════════════════════════════════════════
+        window.loadAdminAttendanceRecords = function (tab) {
+            var section = $('#att-rec-section').val() || '22_26';
+            var institute = $('#att-rec-institute-filter').val() || '';
+            var $body = $('#att-rec-' + tab + '-tbody');
+            if (!$body.length) { return; }
+
+            $body.html('<tr><td colspan="10" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+
+            $.get('{{ route("admin-attendance-records") }}', {
+                section: section, tab: tab, institute: institute, _t: Date.now()
+            }, function (res) {
+                var rows = res.data || [];
+                $body.html('');
+                $('#att-rec-' + tab + '-empty').toggle(rows.length === 0);
+                if (!rows.length) { return; }
+
+                var esc = function (v) { return (v === null || v === undefined) ? '-' : String(v); };
+                var badge = function (status) {
+                    var m = {
+                        request:   ['bg-warning text-dark', 'Awaiting Approval'],
+                        pending:   ['bg-info', 'Institute Entering'],
+                        submitted: ['bg-primary', 'With Admin'],
+                        approved:  ['bg-success', 'Approved'],
+                        rejected:  ['bg-danger', 'Rejected']
+                    }[status] || ['bg-secondary', status];
+                    return '<span class="badge ' + m[0] + ' fze">' + m[1] + '</span>';
+                };
+                var pctCell = function (v) {
+                    return (v === null || v === undefined)
+                        ? '<span class="text-muted">-</span>'
+                        : '<span class="badge bg-success fze">' + Number(v).toFixed(2) + '%</span>';
+                };
+
+                rows.forEach(function (r, i) {
+                    var html = '<tr>';
+                    html += '<td class="fze text-center">' + (i + 1) + '</td>';
+                    html += '<td class="fze">' + esc(r.enrollment_no) + '</td>';
+                    html += '<td class="fze">' + esc(r.student_name) + '</td>';
+                    html += '<td class="fze">' + esc(r.institute_name) + '</td>';
+
+                    if (tab === 'request') {
+                        html += '<td class="fze">' + esc(r.course) + '</td>';
+                        html += '<td class="fze text-center">' + esc(r.requested_at) + '</td>';
+                        html += '<td class="fze">'
+                            + (r.eligible
+                                ? '<span class="badge bg-success fze">Eligible</span>'
+                                : '<span class="badge bg-danger fze">Not Eligible</span>')
+                            + (r.has_approved_record ? ' <span class="badge bg-warning text-dark fze">Already approved</span>' : '')
+                            + '</td>';
+                        html += '<td class="fze text-center">' + (r.fee !== undefined ? Number(r.fee).toFixed(2) : '-')
+                            + (r.fee_configured ? '' : ' <small class="text-danger">(not configured)</small>') + '</td>';
+
+                        var blocked = !r.eligible || r.has_approved_record || !r.fee_configured;
+                        html += '<td class="fze text-center">'
+                            + '<button class="btn btn-sm btn-success fze att-rec-approve-req" data-id="' + r.id + '"' + (blocked ? ' disabled' : '') + '><i class="bi bi-check-circle me-1"></i>Approve</button> '
+                            + '<button class="btn btn-sm btn-danger fze att-rec-reject" data-id="' + r.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>'
+                            + '</td>';
+                        html += '</tr>';
+                        $body.append(html);
+                        return;
+                    }
+
+                    if (tab === 'pending') {
+                        var filled = (r.subjects_count > 0)
+                            ? (r.subjects_count - (r.subjects_count - r.hours_filled)) + '/' + r.subjects_count
+                            : '0/0';
+                        filled = r.hours_filled + '/' + r.subjects_count;
+                        html += '<td class="fze text-center">' + badge(r.status) + '</td>';
+                        html += '<td class="fze text-center">' + filled + '</td>';
+                        html += '<td class="fze text-center">' + pctCell(r.total_percentage) + '</td>';
+                        html += '<td class="fze text-center">' + esc(r.attendance_submitted_at) + '</td>';
+                        html += '<td class="fze text-center">' + (r.amount !== null ? Number(r.amount).toFixed(2) : '-') + '</td>';
+                        html += '<td class="fze text-center">'
+                            + '<button class="btn btn-sm btn-outline-primary fze att-rec-hours" data-id="' + r.id + '"><i class="bi bi-eye me-1"></i>Hours</button> ';
+                        if (r.status === 'submitted') {
+                            html += '<button class="btn btn-sm btn-success fze att-rec-final" data-id="' + r.id + '"><i class="bi bi-check-lg me-1"></i>Approve</button> '
+                                  + '<button class="btn btn-sm btn-danger fze att-rec-reject" data-id="' + r.id + '"><i class="bi bi-arrow-return-left me-1"></i>Send Back</button>';
+                        }
+                        html += '</td></tr>';
+                        $body.append(html);
+                        return;
+                    }
+
+                    html += '<td class="fze">' + esc(r.course) + '</td>';
+                    html += '<td class="fze">' + esc(r.document_serial_no || '-') + '</td>';
+                    html += '<td class="fze text-center">' + pctCell(r.total_percentage) + '</td>';
+                    html += '<td class="fze text-center">' + esc(r.issue_date) + '</td>';
+                    html += '<td class="fze text-center">'
+                        + '<button class="btn btn-sm btn-outline-primary fze att-rec-hours" data-id="' + r.id + '"><i class="bi bi-eye me-1"></i>View</button> '
+                        + '<a href="{{ url("admin/attendance-record/print") }}/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm text-white fze" style="background-color:#7a0202;"><i class="bi bi-printer me-1"></i>Print</a>'
+                        + '</td></tr>';
+                    $body.append(html);
+                });
+            }).fail(function () {
+                $body.html('<tr><td colspan="10" class="text-center text-danger fze">Failed to load attendance records.</td></tr>');
+            });
+        };
+
+        // Approve the request: eligibility + wallet + subject snapshot.
+        $(document).on('click', '.att-rec-approve-req', function () {
+            var id = $(this).data('id');
+            var btn = $(this);
+            if (!confirm('Approve this attendance record request?\n\nEligibility and the institute wallet will be checked. The document fee will be debited from the institute wallet, and the institute can then enter the subject hours.')) { return; }
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.post('{{ route("admin-attendance-record-approve-request") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+                showLiveToast('success', 'Attendance Record', res.message || 'Request approved.');
+                window.loadAdminAttendanceRecords('request');
+                window.loadAdminAttendanceRecords('pending');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                showLiveToast('danger', 'Attendance Record', msg);
+                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            });
+        });
+
+        // Reject the request outright, or send a submitted record back.
+        $(document).on('click', '.att-rec-reject', function () {
+            var id = $(this).data('id');
+            var reason = prompt('Reason for rejection / send-back:');
+            if (!reason || !reason.trim()) { return; }
+            $.post('{{ route("admin-attendance-record-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                showLiveToast('success', 'Attendance Record', res.message || 'Done.');
+                window.loadAdminAttendanceRecords('request');
+                window.loadAdminAttendanceRecords('pending');
+            }).fail(function (xhr) {
+                showLiveToast('danger', 'Attendance Record', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+            });
+        });
+
+        // Read-only hours + percentages the institute entered.
+        $(document).on('click', '.att-rec-hours', function () {
+            var id = $(this).data('id');
+            $('.att-rec-hours-info').html('');
+            $('#att-rec-hours-body').html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
+            new bootstrap.Modal(document.getElementById('attRecHoursViewModal')).show();
+
+            $.get('{{ url("admin/attendance-record/hours") }}/' + id, { _t: Date.now() }, function (res) {
+                var d = res.data;
+                var esc = function (v) { return (v === null || v === undefined) ? '-' : String(v); };
+                var pct = function (v) { return (v === null || v === undefined) ? '-' : Number(v).toFixed(2) + '%'; };
+                var hrs = function (v) { return (v === null || v === undefined || v === '') ? '-' : String(Number(v)); };
+
+                var infoHtml = '<strong>' + esc(d.student_name) + '</strong> — ' + esc(d.enrollment_no)
+                    + ' &nbsp;|&nbsp; ' + esc(d.course)
+                    + ' &nbsp;|&nbsp; ' + esc(d.institute_name)
+                    + ' &nbsp;|&nbsp; ' + esc(d.section_label)
+                    + (d.attendance_submitted_at ? ' &nbsp;|&nbsp; Sent: ' + d.attendance_submitted_at : '')
+                    + '<br><span class="badge bg-success fze mt-1">Overall: '
+                    + (d.total_percentage !== null && d.total_percentage !== undefined ? Number(d.total_percentage).toFixed(2) + '%' : '-')
+                    + '</span>';
+                $('.att-rec-hours-info').html(infoHtml);
+
+                // Body starts fresh — reusing the header string here would render
+                // the student info + overall badge a second time.
+                var html = '';
+
+                (d.years || []).forEach(function (yr) {
+                    html += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + esc(yr.year) + '</h6>';
+                    html += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                        '<thead><tr><th class="fze">Subject Code</th><th class="fze">Subject</th>' +
+                        '<th class="fze text-center">Total Subject Hours (TH/PR)</th>' +
+                        '<th class="fze text-center">Hours Conducted (TH/PR)</th>' +
+                        '<th class="fze text-center">Percentage (TH/PR)</th></tr></thead><tbody>';
+                    yr.rows.forEach(function (r) {
+                        html += '<tr><td class="fze">' + esc(r.subject_code) + '</td><td class="fze">' + esc(r.subject_name) + '</td>' +
+                            '<td class="fze text-center fw-bold">' + hrs(r.course_theory_hours) + ' / ' + hrs(r.course_practical_hours) + '</td>' +
+                            '<td class="fze text-center">' + hrs(r.theory_hours) + ' / ' + hrs(r.practical_hours) + '</td>' +
+                            '<td class="fze text-center">' + pct(r.theory_percentage) + ' / ' + pct(r.practical_percentage) + '</td></tr>';
+                    });
+                    html += '</tbody></table></div>';
+                });
+                if (!(d.years || []).length) { html += '<p class="text-muted fze">No subjects recorded.</p>'; }
+                $('#att-rec-hours-body').html(html);
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load.';
+                $('#att-rec-hours-body').html('<div class="alert alert-danger fze">' + msg + '</div>');
+            });
+        });
+
+        // Final approval — ask for the date of issue, then mint the number.
+        $(document).on('click', '.att-rec-final', function () {
+            $('#att-rec-approve-id').val($(this).data('id'));
+            $('.result-att-rec-approve').html('');
+            var today = new Date();
+            var d = String(today.getDate()).padStart(2, '0') + '/' + String(today.getMonth() + 1).padStart(2, '0') + '/' + today.getFullYear();
+            $('#att-rec-approve-date').val(d);
+            new bootstrap.Modal(document.getElementById('attRecApproveModal')).show();
+        });
+
+        $(document).on('click', '#att-rec-approve-confirm-btn', function () {
+            var id = $('#att-rec-approve-id').val();
+            var dateStr = $('#att-rec-approve-date').val().trim();
+            if (!dateStr) {
+                $('.result-att-rec-approve').html('<div class="alert alert-danger fze py-2">Please enter the date of issue.</div>');
+                return;
+            }
+            var btn = $(this).prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
+            var $btn = $(this);
+            $.post('{{ route("admin-attendance-record-final-approve") }}', { _token: '{{ csrf_token() }}', id: id, issue_date: dateStr }, function (res) {
+                showLiveToast('success', 'Attendance Record', res.message || 'Approved.');
+                bootstrap.Modal.getInstance(document.getElementById('attRecApproveModal')).hide();
+                window.loadAdminAttendanceRecords('pending');
+                window.loadAdminAttendanceRecords('approved');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                $('.result-att-rec-approve').html('<div class="alert alert-danger fze py-2">' + msg + '</div>');
+            }).always(function () { btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve &amp; Issue'); });
+        });
+
+        // Refetch when the cohort / institute filter or the inner tab changes.
+        $('#att-rec-section, #att-rec-institute-filter').on('change', function () {
+            window.loadAdminAttendanceRecords('request');
+            window.loadAdminAttendanceRecords('pending');
+            window.loadAdminAttendanceRecords('approved');
+        });
+        $('#att-rec-request-tab').on('shown.bs.tab', function () { window.loadAdminAttendanceRecords('request'); });
+        $('#att-rec-pending-tab').on('shown.bs.tab', function () { window.loadAdminAttendanceRecords('pending'); });
+        $('#att-rec-approved-tab').on('shown.bs.tab', function () { window.loadAdminAttendanceRecords('approved'); });
+
+        // Either submenu entry opens the same view, preselected to its cohort.
+        $(document).on('click', '.nav-attendance-record', function () {
+            $('#att-rec-section').val($(this).data('att-section') || '22_26');
+        });
+
+
+        // ── Activity image upload (single or multiple, max 100KB each) ──
+        $(document).on('click', '.activity-image-upload-btn', function () {
+            var $btn = $(this);
+            var sectionKey = $btn.data('section-key');
+            var $fileInput = $('#activity-images-' + sectionKey);
+            var $status = $('#activity-image-upload-status-' + sectionKey);
+            var $existingHidden = $('#existing-images-' + sectionKey);
+
+            // Trigger the native file picker.
+            $fileInput.click();
+        });
+
+        // After the user picks files, upload them via AJAX.
+        $(document).on('change', 'input[type=file][id^="activity-images-"]', function () {
+            var $input = $(this);
+            var sectionKey = $input.attr('id').replace('activity-images-', '');
+            var $fileInput = $('#activity-images-' + sectionKey);
+            var $status = $('#activity-image-upload-status-' + sectionKey);
+            var $existingHidden = $('#existing-images-' + sectionKey);
+
+            if (!$fileInput.val()) {
+                $status.text('No file selected.');
+                return;
+            }
+
+            var files = Array.prototype.slice.call($fileInput[0].files);
+            var page = $fileInput.closest('form.about-content-form').data('page');
+            var section = sectionKey;
+            var maxKb = parseInt($fileInput.data('max-kb') || 100, 10);
+
+            // Validate file sizes before uploading (100 KB default; larger for
+            // video-enabled sections such as the Video Gallery).
+            for (var i = 0; i < files.length; i++) {
+                if (files[i].size > maxKb * 1024) {
+                    $status.text('Error: ' + files[i].name + ' exceeds ' + maxKb + ' KB max.');
+                    var btn = $fileInput.siblings('.activity-image-upload-btn');
+                    btn.prop('disabled', false).html('<i class="fa-solid fa-cloud-upload-alt me-1"></i>Upload Images');
+                    $fileInput.val('');
+                    return;
+                }
+            }
+
+            var formData = new FormData();
+            formData.append('_token', '{{ csrf_token() }}');
+            formData.append('page', page);
+            formData.append('section', section);
+            for (var j = 0; j < files.length; j++) {
+                formData.append('activity_images[]', files[j]);
+            }
+
+            $btn = $fileInput.siblings('.activity-image-upload-btn');
+            $btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin me-1"></i>Uploading...');
+            $status.text('Uploading ' + files.length + ' file(s)...');
+
+            $.ajax({
+                url: '{{ route('activity-upload-image') }}',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (r) {
+                    if (r.status === 200) {
+                        // Update the hidden existing_images field with the merged list.
+                        $existingHidden.val(JSON.stringify(r.images || []));
+
+                        // Reload the preview thumbnails from the merged list.
+                        var container = $fileInput.siblings('.activity-images-preview');
+                        if (!container.length) {
+                            container = $('<div class="activity-images-preview mt-2" id="activity-images-preview-' + sectionKey + '"></div>');
+                            $fileInput.after(container);
+                        }
+                        container.empty();
+                        var assetRoot = $('<div />').html('{{ asset("/") }}').text();
+                        $.each(r.images || [], function (idx, imgPath) {
+                            var imgUrl = assetRoot + 'storage/' + imgPath;
+                            var mediaHtml = /\.mp4$/i.test(imgPath)
+                                ? '<video src="' + imgUrl + '" class="activity-img-thumb img-thumbnail" style="width:120px;height:100px;object-fit:cover;" muted playsinline preload="metadata" controls></video>'
+                                : '<img src="' + imgUrl + '" alt="Activity image" class="activity-img-thumb img-thumbnail" style="width:120px;height:100px;object-fit:cover;">';
+                            var item = $('<div class="activity-image-item d-inline-block me-2 mb-2 position-relative">' +
+                                mediaHtml +
+                                '<button type="button" class="btn btn-sm btn-danger btn-circle mt-1 activity-delete-image" data-image-path="' + encodeURIComponent(imgPath) + '" data-section="' + sectionKey + '" data-page="' + page + '" title="Delete image">' +
+                                '<i class="fa-solid fa-xmark"></i></button></div>');
+                            container.append(item);
+                        });
+
+                        showLiveToast('success', 'Images uploaded',
+                            (r.images || []).length + ' image(s) uploaded successfully.');
+                        $status.text('Uploaded ' + (r.images || []).length + ' file(s).');
+                    } else {
+                        showLiveToast('error', 'Upload failed', r.message || 'Server error.');
+                        $status.text('Upload failed.');
+                    }
+                },
+                error: function (xhr) {
+                    var msg = 'Upload failed.';
+                    if (xhr.responseJSON && xhr.responseJSON.errors && xhr.responseJSON.errors.activity_images) {
+                        msg = (xhr.responseJSON.errors.activity_images.join && xhr.responseJSON.errors.activity_images.join('<br>')) || xhr.responseJSON.errors.activity_images;
+                    } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                        msg = xhr.responseJSON.message;
+                    }
+                    showLiveToast('error', 'Upload failed', msg);
+                    $status.text('Upload failed. Check file size (max ' + maxKb + ' KB).');
+                },
+                complete: function () {
+                    $fileInput.siblings('.activity-image-upload-btn').prop('disabled', false)
+                        .html('<i class="fa-solid fa-cloud-upload-alt me-1"></i>Upload Images');
+                    // Reset the file input so the same file can be re-selected if needed.
+                    $fileInput.val('');
+                }
+            });
+        });
 
 </script>

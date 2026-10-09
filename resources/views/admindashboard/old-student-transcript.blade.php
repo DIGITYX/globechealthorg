@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{-- Never cache this page: the print layout changes are CSS-only, and a
+         stale cached copy makes "Download PDF" print the OLD layout (wrong page
+         count / white border / toolbar visible) even after the code is fixed. --}}
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Transcript Statement - {{ $transcript->student_name }} ({{ $transcript->enrollment_no }})</title>
     <style>
         /* Authored in points (pt) 1:1 with the source PDF (A4 = 595.28 x 841.89 pt). */
@@ -56,11 +62,15 @@
         .brand .sub { position: absolute; left: 214px; top: 129px; font-weight: 700; font-size: 13px; line-height: 1; color: #fff; text-transform: uppercase; }
 
         /* ---- card content ---- */
-        .page-body { position: relative; z-index: 2; padding: 60px 59px 44px 55px; }
+        /* Bottom padding clears the background image's decorative bottom border
+           so the footer (Date of Issue / Email / signature) is never clipped by
+           it. fitSheets() reads this padding, so the content auto-scales to sit
+           above the border. */
+        .page-body { position: relative; z-index: 2; padding: 60px 59px 96px 55px; }
         .sheet.first .page-body { padding-top: 205px; }
-        .pb-inner { transform-origin: top center; }  /* JS shrinks this to fit long tables on one A4 */
+        .pb-inner { transform-origin: top left; }  /* JS scales this to fit long tables on one A4; top-left so the width-compensated content fills from the left padding */
 
-        .doc-title { text-align: center; font-weight: 700; font-size: 37px; line-height: 1; color: var(--tmaroon); text-transform: uppercase; }
+        .doc-title { text-align: center; font-weight: 700; font-size: 37px; line-height: 1; color: var(--tmaroon); text-transform: uppercase; margin-bottom: 8px; }
         .doc-title span { display: inline-block; border-bottom: 3px solid var(--tmaroon); padding-bottom: 3px; }
 
         /* ---- info grid ---- */
@@ -103,23 +113,46 @@
 
         /* duplicate overlay */
         .dup-band { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--maroon); color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 3px; padding: 7px 27px; border-radius: 0 0 6px 6px; z-index: 210; }
+        /* duplicate note — in normal flow, between the title and the info table
+           (not an overlay on top), so the rest of the layout is unchanged */
+        .dup-note { position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #a93226;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    padding: 6px 22px;
+    border-radius: 0 0 6px 6px;
+    z-index: 61;
+}
 
         @media print {
-            @page { size: A4 portrait; margin: 0; }
-            html, body { background: #fff !important; padding: 0; margin: 0;
+            /* Explicit A4 size (mm, not the keyword) gives the best chance that
+               "Save as PDF" picks A4 automatically. The sheet is an A4-shaped
+               design, so on A4 it prints edge-to-edge with NO white border. */
+            @page { size: 210mm 297mm; margin: 0; }
+            html, body { background: #fff !important; padding: 0; margin: 0; display: block;
                 -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .toolbar { display: none !important; }
-            /* Each wrapper is exactly one A4 page and clips its sheet. The sheet is
-               scaled down as ONE layer via transform:scale so every border stays
-               even. 1000px*0.7937 ≈ 210mm, 1414px*0.7937 ≈ 297mm. */
+            .toolbar, .action-footer { display: none !important; }
+            /* Full-bleed A4, one year-sheet per page, for ANY sheet count.
+               zoom (NOT transform:scale) is used so the scaled size affects the
+               LAYOUT box — Chrome's print pagination then sees each sheet as a
+               real 210x297mm page and keeps it to ONE page. transform:scale is
+               visual only (layout box stays 1414px/374mm), which overflowed the
+               page and produced the extra/blank pages.
+               1000px*0.7937 = 793.7px = 210mm,  1414px*0.7937 = 1122px = 297mm.
+               NOTE: this fills A4. If the print dialog's Paper size is Letter
+               (216x279mm) the 297mm height overflows — set Paper size to A4. */
             .sheet-wrap {
-                width: 210mm; height: 296mm; overflow: hidden; margin: 0 !important;
+                width: 210mm; height: 297mm; overflow: hidden; margin: 0 auto !important;
                 page-break-after: always; break-after: page; break-inside: avoid;
             }
             .sheet-wrap:last-of-type { page-break-after: auto; break-after: auto; }
             .sheet {
                 width: 1000px; height: 1414px; min-height: 0; margin: 0; box-shadow: none;
-                transform: scale(0.7937); transform-origin: top left;
+                zoom: 0.7937;
                 -webkit-print-color-adjust: exact; print-color-adjust: exact;
             }
         }
@@ -151,7 +184,18 @@
         $dob         = $student->old_dob ?? '';
         $courseName  = $transcript->course;
         $duration    = \App\Models\ClgSkillDevelopment::where('course', $transcript->course)->where('deleted', 0)->value('duration') ?? '';
-        $admission   = $student->old_admission_date ?? ($student->admission_date ?? '');
+        $admissionDate = $admissionDate ?? $student->old_admission_date ?? ($student->admission_date ?? '');
+        $admission     = $admissionDate;
+        // Display-only: show the registry Document Serial No. (never the legacy
+        // transcript_no). A duplicate uses its DP row's serial (shared as
+        // $authOverride); a primary resolves by source/logical. Applies to all
+        // sections rendered through this view (old primary + 22-26/new duplicate).
+        try {
+            $__tsvc = app(\App\Services\DocumentAuthenticationService::class);
+            $__trow = (isset($authOverride) && $authOverride) ? $authOverride
+                : $__tsvc->resolveForView($transcript->getTable(), (int) $transcript->getKey(), $transcript->section ?? null, $transcript->enrollment_no ?? null, 'TR');
+            $transcriptNo = (string) ($__trow?->document_serial_no ?? '');
+        } catch (\Throwable $e) { $transcriptNo = ''; }
         $commence    = $student->old_course_start ?? '';
         $completion  = $student->old_course_end ?? '';
         $pctText     = $percentage !== null ? $percentage . '%' : '';
@@ -179,7 +223,7 @@
                             ? \App\Models\DuplicateNewApplication::generationFor($dup)
                             : \App\Models\OldDuplicateApplication::duplicateGenerationFor($dup));
                 @endphp
-                <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
+                
             @endif
 
             @if($yi === 0)
@@ -192,7 +236,9 @@
 
             <div class="page-body"><div class="pb-inner">
                 <div class="doc-title"><span>Transcript Statement</span></div>
-
+                @if($dup)
+                <div class="dup-note">DUPLICATE DOCUMENT {{ $dupCount }}</div>
+                @endif
                 <table class="info">
                     <tr>
                         <td class="left whole">NAME: {{ $studentName }}</td>
@@ -216,7 +262,11 @@
                     </tr>
                     <tr>
                         <td class="left"><span class="k">DATE OF ADMISSION:</span> <span class="v">{{ $admission }}</span></td>
-                        <td class="whole">GRADE SECURED: {{ $overallGrade }}</td>
+                        <td><span class="k">SERIAL NO:</span> <span class="v">{{ $transcriptNo ?: '—' }}</span></td>
+                    </tr>
+                    <tr>
+                        <td class="left whole">GRADE SECURED: {{ $overallGrade }}</td>
+                        <td class="whole"></td>
                     </tr>
                 </table>
 
@@ -307,13 +357,30 @@
                 var pb = sheet.querySelector('.page-body');
                 var inner = pb ? pb.querySelector('.pb-inner') : null;
                 if (!inner) return;
+                // reset to natural full-width layout for measuring
                 inner.style.transform = 'none';
+                inner.style.width = '';
                 pb.style.height = 'auto'; pb.style.overflow = 'visible';
                 var cs = getComputedStyle(pb);
-                var avail = 1414 - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8;
+                var availH = 1414 - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8;
+                var availW = inner.offsetWidth;   // full content width (page-body minus padding)
                 var h = inner.offsetHeight;
-                var scale = h > avail ? (avail / h) : 1;
-                inner.style.transform = scale < 1 ? 'scale(' + scale.toFixed(4) + ')' : 'none';
+                if (h > availH) {
+                    // Content is too tall for one page. Compute the scale from the
+                    // full-width height so the height is GUARANTEED to fit, then
+                    // widen the content to (availW / s) so that after scaling it
+                    // fills the full width (a plain uniform scale would shrink the
+                    // width too and leave big empty side bands). Widening only
+                    // REDUCES wrapping/height, so the footer still clears the
+                    // background border — the scale is NOT recomputed (doing so
+                    // made it taller again and re-clipped the footer).
+                    var s = availH / h;
+                    inner.style.width = (availW / s) + 'px';
+                    inner.style.transform = 'scale(' + s.toFixed(4) + ')';
+                } else {
+                    inner.style.transform = 'none';
+                    inner.style.width = '';
+                }
                 pb.style.height = '1414px'; pb.style.overflow = 'hidden';
             });
         }

@@ -15,10 +15,12 @@ class AboutUsContent extends Model
         'description',
         'items',
         'sort_order',
+        'images',
     ];
 
     protected $casts = [
         'items' => 'array',
+        'images' => 'array',
     ];
 
     /**
@@ -425,6 +427,9 @@ class AboutUsContent extends Model
                         // inputs). Empty for pages with no content yet — the
                         // admin writes these; we don't invent activity copy.
                         'description' => '',
+                        // Activity images — supports 1 or multiple uploads.
+                        // Stored as JSON array of storage paths.
+                        'images' => [],
                     ]],
                 ],
             ];
@@ -480,6 +485,456 @@ class AboutUsContent extends Model
         }
 
         return $pages;
+    }
+
+    /**
+     * Navbar "Student Support" dropdown content — parallel group to
+     * navbarPages() above (same config shape, same table, page = 'support').
+     * Each link is a real internal content page: the navbar Student Support
+     * dropdown links to its fixed route (/student-support/<slug>), the page
+     * renders the same shared fixed shell
+     * (aboutus/footer-content-page.blade.php) around the admin-editable
+     * Description (HTML), and the admin form shows only the Description box
+     * (title/URL are fixed, hence not editable fields).
+     */
+    public static function supportPages(): array
+    {
+        $links = [
+            'academic-guidance-career-advisor' => 'academic guidance & career advisor',
+            'earn-while-you-learn' => 'earn while you learn',
+            'internships-placements' => 'internships & placements',
+            'scholarships-financial-aid' => 'scholarships & financial aid',
+            'anti-ragging-policy' => 'anti ragging policy',
+            'health-wellbeing-services' => 'health & wellbeing services',
+            'grievances' => 'grievances',
+            'faqs-help-center' => 'faqs & help center',
+        ];
+
+        $descriptions = self::defaultSupportDescriptions();
+
+        $pages = [];
+        foreach ($links as $slug => $label) {
+            $pages['support-' . $slug] = [
+                'nav' => $label,
+                'sections' => [
+                    'link' => ['type' => 'single', 'label' => $label . ' — Student Support', 'defaults' => [
+                        'title' => $label,
+                        // The page's own fixed internal route.
+                        'body' => '/student-support/' . $slug,
+                        // Seeded starting Description (HTML). Admin-editable
+                        // like every other content page; comes back on reset.
+                        'description' => $descriptions[$slug] ?? '',
+                    ]],
+                ],
+            ];
+        }
+
+        return $pages;
+    }
+
+    /**
+     * Seeded starting content for the navbar Student Support pages, written
+     * as plain semantic HTML (Quill-safe: h2/h3/p/ul/ol/a/strong only) so the
+     * pages render with real content until the admin saves their own version.
+     */
+    private static function defaultSupportDescriptions(): array
+    {
+        return [
+            'academic-guidance-career-advisor' => <<<'HTML'
+<h2>Academic Guidance &amp; Career Advisor</h2>
+<p>Our Academic Guidance &amp; Career Advisor service helps every student choose the right path and stay on track throughout their programme.</p>
+<h3>What we offer</h3>
+<ul>
+<li>One-to-one academic counselling and study planning</li>
+<li>Guidance on selecting the right course and specialisation</li>
+<li>Career mapping and employability advice</li>
+<li>Support with examinations, assignments and practical work</li>
+<li>Referrals to internships and placement opportunities</li>
+</ul>
+<p>Students can reach out to the concerned academic team or their authorised study centre at any time for assistance.</p>
+HTML,
+            'earn-while-you-learn' => <<<'HTML'
+<h2>Earn While You Learn</h2>
+<p>Our Earn While You Learn initiative lets students gain real-world experience and a stipend while completing their healthcare programme.</p>
+<h3>How it works</h3>
+<ul>
+<li>Work alongside experienced professionals at partner hospitals and healthcare centres</li>
+<li>Earn a monthly stipend during your training period</li>
+<li>Build practical skills that make you job-ready from day one</li>
+<li>Gain mentorship and industry exposure while you study</li>
+</ul>
+<p>Ask your study centre about the Earn While You Learn opportunities available for your course.</p>
+HTML,
+            'internships-placements' => <<<'HTML'
+<h2>Internships &amp; Placements</h2>
+<p>We provide structured internship and placement support so students move smoothly from classroom learning to professional practice.</p>
+<h3>Internships</h3>
+<ul>
+<li>Clinical and practical training at affiliated hospitals and centres</li>
+<li>Supervised, hands-on experience aligned with your course</li>
+</ul>
+<h3>Placements</h3>
+<ul>
+<li>Resume and interview preparation</li>
+<li>Access to our hiring-partner network</li>
+<li>Placement drives and dedicated career support</li>
+</ul>
+HTML,
+            'scholarships-financial-aid' => <<<'HTML'
+<h2>Scholarships &amp; Financial Aid</h2>
+<p>We believe financial constraints should never stand in the way of a healthcare career. Several scholarships and financial-aid options are available to deserving students.</p>
+<ul>
+<li>Merit-based scholarships for high-performing students</li>
+<li>Support for students from economically weaker sections</li>
+<li>Fee concessions and instalment facilities</li>
+<li>Guidance on government and institutional scholarship schemes</li>
+</ul>
+<p>Contact the admissions team to check your eligibility and apply.</p>
+HTML,
+            'anti-ragging-policy' => <<<'HTML'
+<h2>Anti Ragging Policy</h2>
+<p>Globe Allied Healthcare Skill Council maintains a strict zero-tolerance approach towards ragging and any form of harassment or bullying.</p>
+<h3>Our commitment</h3>
+<ul>
+<li>A safe, respectful and inclusive environment for every student</li>
+<li>Clear reporting channels and a responsive Anti-Ragging Committee</li>
+<li>Prompt and confidential action on every complaint</li>
+<li>Strict disciplinary consequences for offenders</li>
+</ul>
+<p>Any student experiencing or witnessing ragging should report it immediately to the Anti-Ragging Committee or campus authorities.</p>
+HTML,
+            'health-wellbeing-services' => <<<'HTML'
+<h2>Health &amp; Wellbeing Services</h2>
+<p>Student wellbeing is at the heart of our approach. We offer support that helps students stay healthy, balanced and focused.</p>
+<ul>
+<li>Access to health check-ups and medical assistance</li>
+<li>Guidance on nutrition, hygiene and preventive care</li>
+<li>Mental-health and stress-management support</li>
+<li>Wellness programmes and awareness sessions</li>
+</ul>
+HTML,
+            'grievances' => <<<'HTML'
+<h2>Grievances</h2>
+<p>We are committed to addressing every student concern fairly, transparently and without delay.</p>
+<h3>How to raise a grievance</h3>
+<ol>
+<li>Submit your concern in writing to the Grievance Redressal Committee or your study centre.</li>
+<li>Receive an acknowledgement and a reference number.</li>
+<li>Our committee reviews the matter and responds within a defined timeframe.</li>
+<li>If unresolved, the grievance is escalated to the appropriate higher authority.</li>
+</ol>
+<p>All grievances are treated with strict confidentiality.</p>
+HTML,
+            'faqs-help-center' => <<<'HTML'
+<h2>FAQs &amp; Help Center</h2>
+<p>Find quick answers to the questions students ask us most.</p>
+<h3>Admissions</h3>
+<p><strong>How do I apply?</strong> Use the Online Admission link on our website, or contact the admissions team for guidance.</p>
+<h3>Courses &amp; Exams</h3>
+<p><strong>How are examinations conducted?</strong> Examinations follow the academic calendar and datesheets are published in advance.</p>
+<h3>Documents &amp; Verification</h3>
+<p><strong>How do I verify my certificate?</strong> Use the Certificate Verification link in the footer to validate any document we issue.</p>
+<p>Still need help? Reach out to our support team through the contact details listed in the footer.</p>
+HTML,
+        ];
+    }
+
+    /**
+     * Navbar "Media" dropdown content — parallel group to activityPages()
+     * above (same config shape, same table, page = 'media'). Each link is a
+     * real internal content page: the navbar Media dropdown links to its
+     * fixed route (/media/<slug>), the page renders the same shared fixed
+     * shell (aboutus/footer-content-page.blade.php) with the activity image
+     * gallery around the admin-editable Description (HTML), and the admin
+     * form shows the Description box plus the image upload field, exactly
+     * like the footer Activities pages.
+     */
+    public static function mediaPages(): array
+    {
+        $links = [
+            'latest-news-announcements' => 'Latest News & Announcements',
+            'video-gallery' => 'Video Gallery',
+            'photo-gallery' => 'Photo Gallery',
+            'press-media-coverage' => 'Press & Media Coverage',
+            'live-events-webinars' => 'Live Events & Webinars',
+            'public-notices-circulars' => 'Public Notices & Circulars',
+            'publications-research-papers' => 'Publications & Research Papers',
+            'social-media-highlights' => 'Social Media Highlights',
+            'infographics-reports' => 'Infographics & Reports',
+            'student-alumni-spotlight' => 'Student & Alumni Spotlight',
+        ];
+
+        $descriptions = self::defaultMediaDescriptions();
+
+        $pages = [];
+        foreach ($links as $slug => $label) {
+            $pages['media-' . $slug] = [
+                'nav' => $label,
+                'sections' => [
+                    'link' => ['type' => 'single', 'label' => $label . ' — Media', 'defaults' => [
+                        'title' => $label,
+                        // The page's own fixed internal route.
+                        'body' => '/media/' . $slug,
+                        // Seeded starting Description (HTML). Admin-editable
+                        // like every other content page; comes back on reset.
+                        'description' => $descriptions[$slug] ?? '',
+                        // Media images — supports 1 or multiple uploads.
+                        // Stored as JSON array of storage paths.
+                        'images' => [],
+                    ]],
+                ],
+            ];
+        }
+
+        // Video Gallery also accepts short .mp4 clips alongside images. The
+        // admin form (accept attribute + label), the upload controller
+        // (validation) and the frontend gallery (video vs image rendering)
+        // all read these keys, so the extra type is opt-in per page.
+        $pages['media-video-gallery']['sections']['link']['defaults']['accept'] = '.png,.jpg,.jpeg,.mp4';
+        $pages['media-video-gallery']['sections']['link']['defaults']['video'] = true;
+
+        return $pages;
+    }
+
+    /**
+     * Navbar "Placement" dropdown content — parallel group to
+     * supportPages()/mediaPages()/instituteZonePages() above (same config
+     * shape, same table, page = 'placement-<slug>'). Each link is a real
+     * internal content page: the navbar Placement dropdown links to its fixed
+     * route (/placement/<slug>), the page renders the same shared fixed shell
+     * (aboutus/footer-content-page.blade.php) around the admin-editable
+     * Description (HTML), and the admin form shows only the Description box
+     * (title/URL are fixed, hence not editable fields). Description-only:
+     * no image upload — that is the separate Media group.
+     */
+    public static function placementPages(): array
+    {
+        $links = [
+            'career-opportunities' => 'career opportunities',
+            'placement-process' => 'placement process',
+            'capacity-development-skill-enhancement' => 'capacity development & skill enhancement initiatives',
+            'hiring-partners-hospitals' => 'hiring partners & hospitals',
+            'industries-institute-partnership-cell' => 'industries institute partnership cell',
+            'placement-statistics' => 'placement statistics',
+            'internship-programs' => 'internship programs',
+            'entrepreneurship-development-cell' => 'entrepreneurship development cell',
+            'success-stories' => 'success stories',
+            'industry-connect-networking' => 'industry connect & networking',
+            'international-job-opportunities' => 'international job opportunities',
+        ];
+
+        $pages = [];
+        foreach ($links as $slug => $label) {
+            $pages['placement-' . $slug] = [
+                'nav' => $label,
+                'sections' => [
+                    'link' => ['type' => 'single', 'label' => $label . ' — Placement', 'defaults' => [
+                        'title' => $label,
+                        // The page's own fixed internal route.
+                        'body' => '/placement/' . $slug,
+                        // Seeded starting Description (HTML). Admin-editable
+                        // like every other content page.
+                        'description' => '',
+                    ]],
+                ],
+            ];
+        }
+
+        // Hiring Partners & Hospitals follows the Media flow: in addition to the
+        // Description it accepts 1 or many image uploads (stored as a JSON array
+        // of storage paths), and the frontend shows them in the shared gallery.
+        // The `images` key is what turns on the admin image field and the
+        // frontend gallery for this one page.
+        $pages['placement-hiring-partners-hospitals']['sections']['link']['defaults']['images'] = [];
+
+        return $pages;
+    }
+
+    /**
+     * Navbar "Institute Zone" dropdown content — parallel group to
+     * supportPages()/mediaPages()/placementPages() above (same config
+     * shape, same table, page = 'institute-zone-'). Each link is a real
+     * internal content page: the navbar Institute Zone dropdown links to its
+     * fixed route (/institute-zone/<slug>), the page renders the same shared
+     * fixed shell (aboutus/footer-content-page.blade.php) around the
+     * admin-editable Description (HTML), and the admin form shows only the
+     * Description box (title/URL are fixed, hence not editable fields).
+     */
+    public static function instituteZonePages(): array
+    {
+        $links = [
+            'accreditations-recognitions' => 'accreditations & recognitions',
+            'affiliation-process' => 'affiliation process',
+            'campus-facilities' => 'campus & facilities',
+            'research-development' => 'research & development',
+            'governance-policies' => 'governance & policies',
+            'industry-collaborations' => 'industry collaborations',
+            'innovation-incubation-center' => 'innovation & incubation center',
+            'events-conferences' => 'events & conferences',
+        ];
+
+        $descriptions = self::defaultInstituteZoneDescriptions();
+
+        $pages = [];
+        foreach ($links as $slug => $label) {
+            $pages['institute-zone-' . $slug] = [
+                'nav' => $label,
+                'sections' => [
+                    'link' => ['type' => 'single', 'label' => $label . ' — Institute Zone', 'defaults' => [
+                        'title' => $label,
+                        // The page's own fixed internal route.
+                        'body' => '/institute-zone/' . $slug,
+                        // Seeded starting Description (HTML). Admin-editable
+                        // like every other content page; comes back on reset.
+                        'description' => $descriptions[$slug] ?? '',
+                    ]],
+                ],
+            ];
+        }
+
+        return $pages;
+    }
+
+    /**
+     * Seeded starting content for the navbar Institute Zone pages, written as
+     * plain semantic HTML (Quill-safe: h2/h3/p/ul/ol/a/strong only) so the
+     * pages render with real content until the admin saves their own version.
+     */
+    private static function defaultInstituteZoneDescriptions(): array
+    {
+        return [
+            'accreditations-recognitions' => <<<'HTML'
+<h2>Accreditations &amp; Recognitions</h2>
+<p>Globe Allied Healthcare Skill Council is recognised and approved by leading authorities, and our programmes meet applicable industry and regulatory standards.</p>
+<ul>
+<li>Government and regulatory recognitions</li>
+<li>Affiliations with healthcare councils and training networks</li>
+<li>International recognitions and quality standards</li>
+<li>Industry tie-ups with leading healthcare brands</li>
+</ul>
+HTML,
+            'affiliation-process' => <<<'HTML'
+<h2>Affiliation Process</h2>
+<p>Institutes can partner with Globe Allied Healthcare Skill Council through a simple, transparent affiliation process.</p>
+<ol>
+<li>Submit the online affiliation enquiry with your institute details.</li>
+<li>Our team reviews the application and verifies the documents.</li>
+<li>Complete the agreement and pay the applicable affiliation fee.</li>
+<li>Receive your affiliation certificate and centre code.</li>
+<li>Begin enrolling and training students under GAHSC programmes.</li>
+</ol>
+<p>For assistance at any step, contact the affiliation team.</p>
+HTML,
+            'campus-facilities' => <<<'HTML'
+<h2>Campus &amp; Facilities</h2>
+<p>Our campuses offer modern classrooms, well-equipped laboratories, libraries, digital learning resources and a safe, supportive learning environment.</p>
+<ul>
+<li>Smart classrooms and seminar halls</li>
+<li>Medical and diagnostic training laboratories</li>
+<li>Library and e-learning resources</li>
+<li>Hostel, cafeteria and campus-wide connectivity</li>
+</ul>
+HTML,
+            'research-development' => <<<'HTML'
+<h2>Research &amp; Development</h2>
+<p>We encourage research, innovation and continuous improvement across healthcare education and skill development.</p>
+<ul>
+<li>Faculty and student research projects</li>
+<li>Collaborations with hospitals and industry partners</li>
+<li>Publication of research papers and reports</li>
+<li>Adoption of emerging medical technologies</li>
+</ul>
+HTML,
+            'governance-policies' => <<<'HTML'
+<h2>Governance &amp; Policies</h2>
+<p>Globe Allied Healthcare Skill Council is governed by established policies that ensure quality, transparency and accountability.</p>
+<ul>
+<li>Academic and examination policies</li>
+<li>Code of conduct and anti-ragging policy</li>
+<li>Quality assurance and compliance framework</li>
+<li>Grievance redressal mechanism</li>
+</ul>
+HTML,
+            'industry-collaborations' => <<<'HTML'
+<h2>Industry Collaborations</h2>
+<p>We partner with hospitals, healthcare institutions and industry leaders to keep our training current and our students job-ready.</p>
+<ul>
+<li>Clinical and practical training partnerships</li>
+<li>Internships and placement tie-ups</li>
+<li>Joint workshops, seminars and certification programmes</li>
+<li>Curriculum development with industry experts</li>
+</ul>
+HTML,
+            'innovation-incubation-center' => <<<'HTML'
+<h2>Innovation &amp; Incubation Center</h2>
+<p>Our Innovation &amp; Incubation Center supports students and faculty in developing healthcare ideas into practical, real-world solutions.</p>
+<ul>
+<li>Mentorship for healthcare start-ups and projects</li>
+<li>Access to laboratories, tools and resources</li>
+<li>Industry and investor networking</li>
+<li>Support for prototypes and pilot programmes</li>
+</ul>
+HTML,
+            'events-conferences' => <<<'HTML'
+<h2>Events &amp; Conferences</h2>
+<p>We regularly host conferences, seminars, workshops and webinars that bring together healthcare professionals, faculty and students.</p>
+<p>Upcoming events and registration details are published here.</p>
+HTML,
+        ];
+    }
+
+    /**
+     * Seeded starting content for the navbar Media pages, written as plain
+     * semantic HTML (Quill-safe: h2/h3/p/ul/ol/a/strong only) so the pages
+     * render with real content until the admin saves their own version.
+     */
+    private static function defaultMediaDescriptions(): array
+    {
+        return [
+            'latest-news-announcements' => <<<'HTML'
+<h2>Latest News &amp; Announcements</h2>
+<p>Stay up to date with the latest news, notices and announcements from Globe Allied Healthcare Skill Council.</p>
+<p>Admissions, examination schedules, results, events and important circulars are published here as they are released.</p>
+HTML,
+            'video-gallery' => <<<'HTML'
+<h2>Video Gallery</h2>
+<p>Explore our video gallery for campus tours, classroom sessions, laboratory demonstrations, student testimonials and event highlights.</p>
+<p>Each video gives you an inside look at life and learning at GAHSC.</p>
+HTML,
+            'photo-gallery' => <<<'HTML'
+<h2>Photo Gallery</h2>
+<p>A visual glimpse of our campus, classrooms, laboratories, workshops, convocations and student activities.</p>
+HTML,
+            'press-media-coverage' => <<<'HTML'
+<h2>Press &amp; Media Coverage</h2>
+<p>Read the latest coverage of Globe Allied Healthcare Skill Council in newspapers, magazines and online media.</p>
+HTML,
+            'live-events-webinars' => <<<'HTML'
+<h2>Live Events &amp; Webinars</h2>
+<p>Join our live webinars, guest lectures and online events featuring healthcare experts, faculty and industry leaders.</p>
+<p>Upcoming event links and schedules are posted here.</p>
+HTML,
+            'public-notices-circulars' => <<<'HTML'
+<h2>Public Notices &amp; Circulars</h2>
+<p>Official notices and circulars issued by Globe Allied Healthcare Skill Council are published here for students, institutes and the public.</p>
+HTML,
+            'publications-research-papers' => <<<'HTML'
+<h2>Publications &amp; Research Papers</h2>
+<p>Browse research papers, articles and publications contributed by our faculty, students and collaborators.</p>
+HTML,
+            'social-media-highlights' => <<<'HTML'
+<h2>Social Media Highlights</h2>
+<p>Follow us on social media for the latest updates, achievements and campus moments.</p>
+HTML,
+            'infographics-reports' => <<<'HTML'
+<h2>Infographics &amp; Reports</h2>
+<p>Explore infographics and annual reports that present our programmes, outcomes and impact at a glance.</p>
+HTML,
+            'student-alumni-spotlight' => <<<'HTML'
+<h2>Student &amp; Alumni Spotlight</h2>
+<p>Celebrating the achievements of our students and alumni who are making a difference in the healthcare sector.</p>
+HTML,
+        ];
     }
 
     /**
@@ -1193,7 +1648,7 @@ TEXT;
      */
     public static function allPages(): array
     {
-        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages();
+        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages() + self::supportPages() + self::mediaPages() + self::placementPages() + self::instituteZonePages();
     }
 
     /**
@@ -1240,6 +1695,10 @@ TEXT;
                 'body' => $row->body ?? ($defaults['body'] ?? null),
                 'description' => $row->description ?? ($defaults['description'] ?? null),
                 'items' => $items,
+                // Image gallery: saved uploads if any, else the design default
+                // (empty for sections that have no image slot). Always an array
+                // so the frontend can safely @foreach it.
+                'images' => $row && is_array($row->images) ? $row->images : ($defaults['images'] ?? []),
             ];
         }
 
@@ -1270,6 +1729,7 @@ TEXT;
                 'body' => $row->body,
                 'description' => $row->description,
                 'items' => $items,
+                'images' => is_array($row->images) ? $row->images : [],
             ];
         }
 

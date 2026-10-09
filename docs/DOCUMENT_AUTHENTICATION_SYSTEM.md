@@ -415,10 +415,22 @@ generated before go-live and are **never** re-coded (§7, guardrail G1).
 
 The printed Auth No + serial + Code 128 barcode + QR are rendered by the shared
 partial `resources/views/verification/_auth-strip.blade.php`, included in the
-approved-document views (`institute/226-cert-view`, `institute/226-{lor,moi,migration,consolidated}-view`,
+approved-document views (`institute/226-cert-view`, `institute/226-consolidated-view`,
 the matching `new-*` views, the transcript views and the attendance print page).
 The partial renders **nothing** when no registry row exists for the source row,
 so already-generated documents are untouched.
+
+The **LOR, MOI and Migration** views (`institute/226-{lor,moi,migration}-view` and
+the three matching `new-*` views) print the registry data inside the official
+document design instead: they extend the shared sheet
+`resources/views/institute/partials/gahsc-document.blade.php`, which resolves the
+candidate, the council header (`admin_info`), the signatory/seal (`add_sign`),
+the Ref. No. / serial / Code 128 barcode / verification QR
+(`document_authentications`) and the exam/result dates (the student's marksheet
+rows). Duplicates keep working: the shared `authOverride` registry row is
+preferred over the source row, so a duplicate prints its own `DP` Auth No.
+When no registry row exists the sheet falls back to the document's legacy
+`*_no` / `barcode` columns, so already-generated documents still print.
 
 ### Remaining open items
 

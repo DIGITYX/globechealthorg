@@ -7342,6 +7342,26 @@ class InstituteController extends Controller
             return view('attendance.record-print', $data);
         }
 
+        // LOR / MOI / Migration / Consolidated — reuse the original document view
+        // (shared gahsc-document partial). The DP registry row is already shared as
+        // $authOverride above, so the page prints the duplicate's DP code.
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_LOR) {
+            $lor = \App\Models\Lor226::findOrFail($doc->source_id);
+            return view('institute.226-lor-view', ['lor' => $lor, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MOI) {
+            $moi = \App\Models\Moi226::findOrFail($doc->source_id);
+            return view('institute.226-moi-view', ['moi' => $moi, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MIGRATION) {
+            $migration = \App\Models\Migration226::findOrFail($doc->source_id);
+            return view('institute.226-migration-view', ['migration' => $migration, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_CONSOLIDATED) {
+            $consolidated = \App\Models\ConsolidatedMarksheet226::findOrFail($doc->source_id);
+            return view('institute.226-consolidated-view', ['consolidated' => $consolidated, 'dupDoc' => $doc]);
+        }
+
         abort(404, 'Unknown duplicate document type.');
     }
 

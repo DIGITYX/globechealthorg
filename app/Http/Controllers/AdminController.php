@@ -17941,6 +17941,13 @@ class AdminController extends Controller
             abort(404, 'Duplicate not approved.');
         }
 
+        // Print the DUPLICATE's own DP Authentication No. (shared registry row)
+        // so the rendered page shows the DP code, not the original's.
+        \Illuminate\Support\Facades\View::share(
+            'authOverride',
+            app(\App\Services\DocumentAuthenticationService::class)->forSource($doc->getTable(), (int) $doc->getKey(), 'DP')
+        );
+
         $svc = new \App\Services\Duplicate226Service();
 
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_TRANSCRIPT) {
@@ -17977,6 +17984,26 @@ class AdminController extends Controller
             $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
             $data['duplicate'] = $doc;
             return view('attendance.record-print', $data);
+        }
+
+        // LOR / MOI / Migration / Consolidated — reuse the original document view
+        // (shared gahsc-document partial). The DP registry row is shared as
+        // $authOverride above, so the page prints the duplicate's DP code.
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_LOR) {
+            $lor = \App\Models\Lor226::findOrFail($doc->source_id);
+            return view('institute.226-lor-view', ['lor' => $lor, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MOI) {
+            $moi = \App\Models\Moi226::findOrFail($doc->source_id);
+            return view('institute.226-moi-view', ['moi' => $moi, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MIGRATION) {
+            $migration = \App\Models\Migration226::findOrFail($doc->source_id);
+            return view('institute.226-migration-view', ['migration' => $migration, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_CONSOLIDATED) {
+            $consolidated = \App\Models\ConsolidatedMarksheet226::findOrFail($doc->source_id);
+            return view('institute.226-consolidated-view', ['consolidated' => $consolidated, 'dupDoc' => $doc]);
         }
 
         abort(404, 'Unknown duplicate document type.');

@@ -209,6 +209,14 @@ class DocumentAuthenticationService
             ? $issueDate->format('Y-m-d')
             : ($issueDate ?: now()->toDateString());
 
+        // The document tables carry no session column — resolve the academic
+        // session from the student record (same source the printed doc uses) so
+        // the verify page can display it.
+        $session = $snapshot['session'] ?? null;
+        if (empty($session)) {
+            $session = $this->resolveSession($sectionCfg['key'], $enrollmentNo);
+        }
+
         return DocumentAuthentication::create([
             'auth_no' => $authNo,
             'document_serial_no' => $serial,
@@ -221,7 +229,7 @@ class DocumentAuthenticationService
             'student_name' => $snapshot['student_name'] ?? null,
             'student_id' => $snapshot['student_id'] ?? ($enrollmentNo ?: null),
             'course' => $snapshot['course'] ?? null,
-            'session' => $snapshot['session'] ?? null,
+            'session' => $session,
             'issue_date' => $issueDate,
             'organisation_name' => $snapshot['organisation_name'] ?? $sectionCfg['organisation'],
             'status' => DocumentAuthentication::STATUS_ACTIVE,
@@ -270,6 +278,41 @@ class DocumentAuthenticationService
         } while (UniqueDocumentNumberService::serialTaken($serial));
 
         return $serial;
+    }
+
+    /**
+     * Resolve the academic session for a student, the same way the printed
+     * document does: new → InstituteStudentPersonalDetails.applicant_course_session;
+     * 22-26 / old → the shared student record's old_session. A bare year is
+     * normalised to YYYY-YY (e.g. 2025 → 2025-26). Returns null when unknown.
+     */
+    public function resolveSession(string $sectionKey, ?string $enrollmentNo): ?string
+    {
+        if ($enrollmentNo === null || $enrollmentNo === '') {
+            return null;
+        }
+
+        try {
+            if ($sectionKey === 'new') {
+                $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
+                $session = (string) ($student->applicant_course_session ?? '');
+            } else {
+                $student = (new \App\Services\Transcript226Service())->studentFor($enrollmentNo);
+                $session = (string) ($student->old_session ?? '');
+            }
+        } catch (\Throwable $e) {
+            return null;
+        }
+
+        $session = trim($session);
+        if ($session === '') {
+            return null;
+        }
+        if (preg_match('/^\d{4}$/', $session)) {
+            $session .= '-' . substr((string) (((int) $session) + 1), -2);
+        }
+
+        return $session;
     }
 
     /** Public verify URL encoded into the QR. */

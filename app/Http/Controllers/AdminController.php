@@ -15848,12 +15848,12 @@ class AdminController extends Controller
 
             // Document Authentication: mint the public Auth No. for this newly
             // generated transcript. The section column carries old/22_26/new.
-            $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
+            $docAuth = $this->registerDocumentAuth($transcript, $transcript->section, 'TR');
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
-                'transcript_no' => $transcriptNo,
+                'message' => 'Transcript approved successfully. Serial No: ' . ($docAuth?->document_serial_no ?: '—'),
+                'document_serial_no' => $docAuth?->document_serial_no,
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);

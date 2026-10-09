@@ -26,9 +26,9 @@ class BackfillDocumentAuthentications extends Command
 {
     protected $signature = 'docauth:backfill
         {--dry-run : Report what would be minted without inserting any row}
-        {--section= : Limit to one cohort (22_26 or new)}';
+        {--section= : Limit to one cohort (22_26, new or old)}';
 
-    protected $description = 'Mint registry rows (Auth No + Document Serial No) for already-approved 22-26 / new documents that have none. INSERT-ONLY: never modifies source rows.';
+    protected $description = 'Mint registry rows (Auth No + Document Serial No) for already-approved documents that have none (22-26/new: all types; old: transcripts only). INSERT-ONLY: never modifies source rows.';
 
     /** doc_type → document master code, matching registerDuplicateAuth(). */
     private const DUP_CODES = [
@@ -66,25 +66,29 @@ class BackfillDocumentAuthentications extends Command
         $this->dryRun = (bool) $this->option('dry-run');
 
         $only = $this->option('section');
-        if ($only !== null && !in_array($only, ['22_26', 'new'], true)) {
-            $this->error('--section must be 22_26 or new.');
+        if ($only !== null && !in_array($only, ['22_26', 'new', 'old'], true)) {
+            $this->error('--section must be 22_26, new or old.');
 
             return self::FAILURE;
         }
-        $cohorts = $only ? [$only] : ['22_26', 'new'];
+        $cohorts = $only ? [$only] : ['22_26', 'new', 'old'];
 
         $this->line($this->dryRun
             ? '<comment>DRY RUN — no rows will be written.</comment>'
-            : 'Backfilling document_authentications for approved G2/GN documents…');
+            : 'Backfilling document_authentications for approved documents…');
         $this->newLine();
 
         foreach ($cohorts as $section) {
             $this->info("── section = {$section} ──");
             $this->backfillTranscripts($section);
-            $this->backfillSimpleDocs($section);
-            $this->backfillCertificates($section);
-            $this->backfillAttendanceRecords($section);
-            $this->backfillDuplicates($section);
+            // Owner decision: the OLD (RA) cohort adopts the Auth No. system for
+            // TRANSCRIPTS ONLY. Its other document types stay on legacy numbering.
+            if ($section !== 'old') {
+                $this->backfillSimpleDocs($section);
+                $this->backfillCertificates($section);
+                $this->backfillAttendanceRecords($section);
+                $this->backfillDuplicates($section);
+            }
             $this->newLine();
         }
 

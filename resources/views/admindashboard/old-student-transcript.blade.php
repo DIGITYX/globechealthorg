@@ -187,9 +187,16 @@
         $duration    = \App\Models\ClgSkillDevelopment::where('course', $transcript->course)->where('deleted', 0)->value('duration') ?? '';
         $admissionDate = $admissionDate ?? $student->old_admission_date ?? ($student->admission_date ?? '');
         $admission     = $admissionDate;
-        $transcriptNo  = $dupDoc && $dupDoc->duplicate_no
-            ? (string) $dupDoc->duplicate_no
-            : (string) ($transcript->transcript_no ?? '');
+        // Display-only: show the registry Document Serial No. (never the legacy
+        // transcript_no). A duplicate uses its DP row's serial (shared as
+        // $authOverride); a primary resolves by source/logical. Applies to all
+        // sections rendered through this view (old primary + 22-26/new duplicate).
+        try {
+            $__tsvc = app(\App\Services\DocumentAuthenticationService::class);
+            $__trow = (isset($authOverride) && $authOverride) ? $authOverride
+                : $__tsvc->resolveForView($transcript->getTable(), (int) $transcript->getKey(), $transcript->section ?? null, $transcript->enrollment_no ?? null, 'TR');
+            $transcriptNo = (string) ($__trow?->document_serial_no ?? '');
+        } catch (\Throwable $e) { $transcriptNo = ''; }
         $commence    = $student->old_course_start ?? '';
         $completion  = $student->old_course_end ?? '';
         $pctText     = $percentage !== null ? $percentage . '%' : '';
@@ -256,7 +263,7 @@
                     </tr>
                     <tr>
                         <td class="left"><span class="k">DATE OF ADMISSION:</span> <span class="v">{{ $admission }}</span></td>
-                        <td><span class="k">TRANSCRIPT NO:</span> <span class="v">{{ $transcriptNo ?: '—' }}</span></td>
+                        <td><span class="k">SERIAL NO:</span> <span class="v">{{ $transcriptNo ?: '—' }}</span></td>
                     </tr>
                     <tr>
                         <td class="left whole">GRADE SECURED: {{ $overallGrade }}</td>

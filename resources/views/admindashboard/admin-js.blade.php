@@ -18670,7 +18670,7 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("admin/old-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>' +

@@ -5081,6 +5081,11 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            // Old transcripts adopt the Auth No. rule: populate the serial map so
+            // the list shows the registry Document Serial No.
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'TR');
+
             $rows = $paged->getCollection()->map(function ($t) {
                 return [
                     'id' => $t->id,
@@ -5091,6 +5096,7 @@ class InstituteController extends Controller
                     'course' => $t->course,
                     'status' => $t->status,
                     'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $this->serialOf($t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -5973,6 +5979,12 @@ class InstituteController extends Controller
             $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            // Old-duplicate documents adopt the Auth No. system (DP code): populate
+            // the serial map so listDocNo() emits the registry Document Serial No.
+            // instead of the legacy duplicate_no.
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection()->flatMap(fn ($a) => $a->documents), 'DP');
 
             $rows = $paged->getCollection()->map(function ($app) {
                 return [

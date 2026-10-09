@@ -15511,7 +15511,12 @@ class AdminController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
-            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service) {
+            // Registry Document Serial No. for old transcripts (they adopt the
+            // Auth No. rule): resolved from document_authentications by source.
+            $authSvc = app(\App\Services\DocumentAuthenticationService::class);
+            $authMap = $authSvc->mapForSources($paged->getCollection(), 'TR');
+
+            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service, $authSvc, $authMap) {
                 $row = [
                     'id' => $t->id,
                     'institute_id' => $t->institute_id,
@@ -15521,6 +15526,7 @@ class AdminController extends Controller
                     'course' => $t->course,
                     'status' => $t->status,
                     'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $authSvc->serialFromMap($authMap, $t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'has_duplicate' => \App\Models\OldDuplicateApplication::hasApprovedDuplicate($t->enrollment_no, 'transcript'),

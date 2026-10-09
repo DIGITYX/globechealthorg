@@ -6011,7 +6011,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
                             '<td class="fze">' + badges + '</td>' +
-                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].duplicate_no ? a.documents[0].duplicate_no : '-') + '</td>' +
+                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].document_serial_no ? a.documents[0].document_serial_no : '-') + '</td>' +
                             '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
                             '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
                     } else {

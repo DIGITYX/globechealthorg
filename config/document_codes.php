@@ -80,5 +80,8 @@ return [
     | resolve on the public site, regardless of the environment that minted
     | them. Override with DOCUMENT_VERIFY_URL when needed.
     */
-    'verify_url_base' => rtrim((string) env('DOCUMENT_VERIFY_URL', 'https://globechealth.ac.in/verify'), '/'),
+    'verify_url_base' => rtrim((string) env(
+        'DOCUMENT_VERIFY_URL',
+        rtrim((string) env('APP_URL', 'https://globechealth.ac.in'), '/') . '/verify'
+    ), '/'),
 ];

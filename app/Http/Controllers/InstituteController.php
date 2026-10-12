@@ -6263,7 +6263,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Lor226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-lor-view', ['lor' => $lor]);
+        return view('institute.226-lor-plain-view', ['lor' => $lor]);
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -6438,7 +6438,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Cert226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-cert-view', [
+        return view('institute.226-cert-plain-view', [
             'cert' => $cert,
             'docLabel' => $cfg['label'],
             'docKey' => $docKey,
@@ -6609,7 +6609,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Moi226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-moi-view', ['moi' => $moi]);
+        return view('institute.226-moi-plain-view', ['moi' => $moi]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -6776,7 +6776,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Migration226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-migration-view', ['migration' => $migration]);
+        return view('institute.226-migration-plain-view', ['migration' => $migration]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -6944,7 +6944,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-consolidated-view', ['consolidated' => $consolidated]);
+        return view('institute.226-consolidated-plain-view', ['consolidated' => $consolidated]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -7878,10 +7878,10 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
 
         [$model, $view, $idColumn] = match ($type) {
-            'lor' => [\App\Models\LorNew::class, 'institute.new-lor-view', 'lorId'],
-            'moi' => [\App\Models\MoiNew::class, 'institute.new-moi-view', 'moiId'],
-            'migration' => [\App\Models\MigrationNew::class, 'institute.new-migration-view', 'migrationId'],
-            'consolidated' => [\App\Models\ConsolidatedMarksheetNew::class, 'institute.new-consolidated-view', 'consolidatedId'],
+            'lor' => [\App\Models\LorNew::class, 'institute.new-lor-plain-view', 'lorId'],
+            'moi' => [\App\Models\MoiNew::class, 'institute.new-moi-plain-view', 'moiId'],
+            'migration' => [\App\Models\MigrationNew::class, 'institute.new-migration-plain-view', 'migrationId'],
+            'consolidated' => [\App\Models\ConsolidatedMarksheetNew::class, 'institute.new-consolidated-plain-view', 'consolidatedId'],
         };
 
         $doc = $model::where('id', $id)
@@ -8731,7 +8731,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\CertNew::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-cert-view', [
+        return view('institute.new-cert-plain-view', [
             'cert' => $cert,
             'docLabel' => $cfg['label'],
             'docKey' => $docKey,

@@ -21313,9 +21313,10 @@ function dsFormatDisplay(dateStr) {
                     html += '<td class="fze">' + esc(r.document_serial_no || '-') + '</td>';
                     html += '<td class="fze text-center">' + pctCell(r.total_percentage) + '</td>';
                     html += '<td class="fze text-center">' + esc(r.issue_date) + '</td>';
+                    // Approved section: a single View action that opens the record
+                    // as the printable GAHSC document (print / save-PDF lives inside it).
                     html += '<td class="fze text-center">'
-                        + '<button class="btn btn-sm btn-outline-primary fze att-rec-hours" data-id="' + r.id + '"><i class="bi bi-eye me-1"></i>View</button> '
-                        + '<a href="{{ url("admin/attendance-record/print") }}/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm text-white fze" style="background-color:#7a0202;"><i class="bi bi-printer me-1"></i>Print</a>'
+                        + '<a href="{{ url("admin/attendance-record/view") }}/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary fze"><i class="bi bi-eye me-1"></i>View</a>'
                         + '</td></tr>';
                     $body.append(html);
                 });

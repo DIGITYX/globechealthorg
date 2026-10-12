@@ -459,6 +459,7 @@ Route::middleware("auth:admin")->group(function () {
     Route::post("admin/attendance-record/reject", "RejectAttendanceRecord")->name("admin-attendance-record-reject");
     Route::post("admin/attendance-record/final-approve", "ApproveAttendanceFinal")->name("admin-attendance-record-final-approve");
     Route::get("admin/attendance-record/hours/{id}", "FetchAttendanceHours")->name("admin-attendance-record-hours");
+    Route::get("admin/attendance-record/view/{id}", "AdminAttendanceView")->name("admin-attendance-record-view");
     Route::get("admin/attendance-record/print/{id}", "AdminAttendancePrint")->name("admin-attendance-record-print");
     Route::get("admin/old-duplicates", "FetchOldDuplicateApplications")->name("admin-old-duplicates");
     Route::post("admin/old-duplicate/approve", "ApproveOldDuplicateApplication")->name("admin-old-duplicate-approve");

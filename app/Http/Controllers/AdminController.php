@@ -17022,10 +17022,13 @@ class AdminController extends Controller
             ->where('status', \App\Models\Cert226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-cert-view', [
+        // Admin panel prints the certificate on the official GAHSC sheet; the
+        // institute side keeps its own design (institute.226-cert-view).
+        return view('admindashboard.documents.cert-view', [
             'cert' => $cert,
             'docLabel' => $cfg['label'],
             'docKey' => $docKey,
+            'section' => '22_26',
         ]);
     }
 
@@ -17726,7 +17729,12 @@ class AdminController extends Controller
             ->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-consolidated-view', ['consolidated' => $consolidated]);
+        // Admin panel prints the sheet on the official GAHSC design; the
+        // institute side keeps its own (institute.226-consolidated-view).
+        return view('admindashboard.documents.consolidated-view', [
+            'consolidated' => $consolidated,
+            'section' => '22_26',
+        ]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -18808,7 +18816,13 @@ class AdminController extends Controller
     public function ViewNewConsolidated($consolidatedId)
     {
         $consolidated = \App\Models\ConsolidatedMarksheetNew::where('status', 'approved')->findOrFail($consolidatedId);
-        return view('institute.new-consolidated-view', ['consolidated' => $consolidated]);
+
+        // Admin panel prints the sheet on the official GAHSC design; the
+        // institute side keeps its own (institute.new-consolidated-view).
+        return view('admindashboard.documents.consolidated-view', [
+            'consolidated' => $consolidated,
+            'section' => 'new',
+        ]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -19039,10 +19053,13 @@ class AdminController extends Controller
             ->where('status', \App\Models\CertNew::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-cert-view', [
+        // Admin panel prints the certificate on the official GAHSC sheet; the
+        // institute side keeps its own design (institute.226-cert-view).
+        return view('admindashboard.documents.cert-view', [
             'cert' => $cert,
             'docLabel' => $cfg['label'],
             'docKey' => $docKey,
+            'section' => 'new',
             'batchText' => 'New Student',
             'sectionText' => 'NEW STUDENT',
         ]);
@@ -20159,6 +20176,23 @@ class AdminController extends Controller
     }
 
     /** Admin printable attendance record page (approved records only). */
+    /**
+     * Read-only view of an approved attendance record as a printable document
+     * (admin panel only — the institute side keeps attendance.record-print).
+     */
+    public function AdminAttendanceView($id)
+    {
+        $record = \App\Models\AttendanceRecord::with('subjects')
+            ->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED)
+            ->findOrFail($id);
+
+        // Subject rows grouped per approved term, plus the overall percentage —
+        // the same shape the entry/review screens use.
+        $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+
+        return view('admindashboard.documents.attendance-record-view', $data);
+    }
+
     public function AdminAttendancePrint($id)
     {
         $record = \App\Models\AttendanceRecord::with('subjects')

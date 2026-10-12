@@ -40,8 +40,14 @@
         $auth = null;
     }
 
-    // Legacy fallback: the per-document number/barcode columns on the request row.
-    $legacyNo = $doc->lor_no ?? ($doc->moi_no ?? ($doc->migration_no ?? ''));
+    // Legacy fallback: the per-document number/barcode columns on the request
+    // row (certificates keep certificate_no, consolidated its consolidated_no).
+    $legacyNo = $doc->lor_no
+        ?? ($doc->moi_no
+        ?? ($doc->migration_no
+        ?? ($doc->certificate_no
+        ?? ($doc->consolidated_no
+        ?? ($doc->attendance_no ?? '')))));
 
     $authNo     = (string) ($auth->auth_no ?? '');
     $docSerial  = (string) ($auth->document_serial_no ?? $legacyNo);
@@ -104,7 +110,8 @@
     $msQuery = null;
 
     if ($section === 'new') {
-        $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
+        $svc     = new \App\Services\TranscriptNewService();
+        $student = $svc->studentFor($enrollmentNo);
         $cName    = trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? ''));
         $cFather  = $student->applicant_father_name ?? '';
         $cMother  = $student->applicant_mother_name ?? '';
@@ -118,7 +125,8 @@
             ->value('course_hours') ?? '';
         $msQuery  = \Illuminate\Support\Facades\DB::table('marksheet_submits')->where('enrollment_no', $enrollmentNo);
     } else {
-        $student = (new \App\Services\Transcript226Service())->studentFor($enrollmentNo);
+        $svc     = new \App\Services\Transcript226Service();
+        $student = $svc->studentFor($enrollmentNo);
         $cName    = $student->old_name ?? ($doc->student_name ?? '');
         $cFather  = $student->old_fathername ?? '';
         $cMother  = $student->old_mothername ?? '';
@@ -160,6 +168,45 @@
     $dateOfResult = $pickLatest('main_dateofissue') ?: $pickLatest('date_of_issue');
     $results      = $msRows->pluck('result')->filter()->map(fn ($r) => strtoupper((string) $r))->unique();
     $resultText   = $results->count() === 1 ? $results->first() : ($results->count() > 1 ? 'PASS' : '');
+
+    /* ---------- 6. Certificate-series figures ---------- */
+    // Programme terms the Council has approved for this student, in order
+    // ("1st Semester" / "Final"). Used as "Last Examination Appeared" on the
+    // Transfer Certificate.
+    $approvedYears = ($student && $svc) ? $svc->approvedSemesterYears($student) : [];
+    $lastSemester  = $approvedYears ? (string) end($approvedYears) : '';
+    // Completion = the last examination the candidate actually appeared for.
+    $dateOfCompletion = $dateOfExam;
+    // Programme duration fallback for the designs that print it without one.
+    $programmeDuration = $duration ?: ($student->old_duration ?? ($student->applicant_course_duration ?? ''));
+
+    /* ---------- 7. Candidate photograph ---------- */
+    // Inline base64 so the printed page never depends on the web server serving
+    // /storage. Field + folders differ per cohort (legacy 22-26 students keep
+    // bare filenames under old_student / old_student_new).
+    $photoBase64 = null;
+    $photoField  = $section === 'new' ? 'applicant_profile' : 'old_profile_img';
+    $pf          = trim((string) ($student->{$photoField} ?? ''), '/');
+    if ($pf !== '') {
+        $photoCandidates = [
+            storage_path('app/public/' . $pf),
+            storage_path('app/public/studentdetails/' . $pf),
+            storage_path('app/public/old_student/' . $pf),
+            storage_path('app/public/old_student_new/' . $pf),
+            public_path('storage/' . $pf),
+            public_path('storage/studentdetails/' . $pf),
+            public_path('storage/old_student/' . $pf),
+            public_path('storage/old_student_new/' . $pf),
+        ];
+        foreach ($photoCandidates as $photoPath) {
+            if (@is_file($photoPath) && @is_readable($photoPath)) {
+                $ext  = strtolower(pathinfo($photoPath, PATHINFO_EXTENSION));
+                $mime = $ext === 'png' ? 'png' : 'jpeg';
+                $photoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(@file_get_contents($photoPath));
+                break;
+            }
+        }
+    }
 
     $verifyUrl = $qrUrl ?: ($orgWeb . '/verify');
 @endphp
@@ -257,12 +304,193 @@
     @media (max-width: 700px) { .page-wrap { zoom: .65; } }
     @media (max-width: 520px) { .page-wrap { zoom: .45; } }
 
+    /* =====================================================================
+       GAHSC CERTIFICATE SERIES
+       Provisional / Character / Bonafide / Transfer / Course Completion /
+       Attendance Certificate / Consolidated Marksheet.
+       The shared classes below are the ones the approved design files reuse;
+       the "scoped adjustments" blocks reproduce each design's own vertical
+       budget (signature seat, QR strip, detail box) so every page in the
+       series keeps the spacing it was signed off with.
+       ===================================================================== */
+
+    /* ---------- Candidate photo (consolidated marksheet) ---------- */
+    .photo { width: 130px; height: 165px; background: #fff; border: 2px solid var(--gold);
+        display: flex; align-items: center; justify-content: center; text-align: center;
+        font-size: 11px; color: #888; overflow: hidden; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .info { display: grid; grid-template-columns: 130px 1fr; gap: 24px; margin-top: 18px; }
+    .fields { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 11px 8px;
+        align-content: start; font-size: 14px; }
+    .fields dt { color: var(--maroon); font-weight: bold; }
+    .fields dd { margin: 0; }
+
+    /* ---------- Statement of marks table ---------- */
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 13px;
+        background: rgba(255,255,255,.5); }
+    .data-table th { padding: 5px 3px; color: #fff; background: var(--maroon);
+        border: 1px solid rgba(255,255,255,.4); font-size: 10.5px; }
+    .data-table td { padding: 9px 5px; text-align: center; border: 1px solid #e3d3a5; }
+    .data-table td.left { text-align: left; }
+    .data-table tr.total td { font-weight: bold; background: rgba(201,162,77,.15); }
+    .data-table.alt th { background: var(--green); }
+    .plain-list { margin: 8px 0 0 18px; padding: 0; font-size: 13px; line-height: 1.8; }
+
+    /* ---------- Detail boxes (result / programme / student / attendance) ---------- */
+    .res-box, .prog-box, .stud-box, .att-box { border: 1px solid var(--maroon);
+        border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.6); }
+    .res-box, .prog-box, .att-box { max-width: 480px; margin: 10px auto 2px; }
+    .stud-box { max-width: 520px; margin: 10px auto 2px; }
+    .res-box h3, .prog-box h3, .stud-box h3, .att-box h3 { margin: 0; background: var(--maroon);
+        color: #fff; text-align: center; font-size: 11.5px; letter-spacing: 1.5px; padding: 5px; }
+    .res-box dl, .prog-box dl, .stud-box dl, .att-box dl { margin: 0; display: grid;
+        grid-template-columns: 1fr auto; gap: 5px 16px; padding: 8px 18px 9px; font-size: 12.5px; }
+    .res-box dt, .prog-box dt, .stud-box dt, .att-box dt { color: var(--maroon); font-weight: bold; }
+    .res-box dd, .prog-box dd, .stud-box dd, .att-box dd { margin: 0; text-align: right; }
+    .res-box dd.pass, .prog-box dd.pass, .stud-box dd.pass { font-size: 15px; font-weight: bold; color: var(--maroon); }
+    .att-box dd.pct { font-size: 15px; font-weight: bold; color: var(--maroon); }
+
+    /* ---------- Verification strip: the series seats it at bottom:56px ----------
+       The QR itself keeps the shared .qr-box look used by LOR / MOI / Migration
+       (100 × 100, no frame) — every document in the system prints the same
+       verification mark. */
+    .page.prov .verify, .page.chr .verify, .page.bon .verify, .page.tc .verify,
+    .page.cmp .verify, .page.att .verify { bottom: 56px; }
+
+    /* ---------- Provisional Certificate ---------- */
+    .page.prov .ribbon      { margin-top: 12px; }
+    .page.prov .lead-in     { margin: 8px 0 3px; }
+    .page.prov .body-text   { margin-top: 12px; font-size: 14.5px; line-height: 1.9; }
+    .page.prov .body-text p { margin: 0 0 9px; }
+    .page.prov .sigs        { bottom: 180px; }
+    .page.prov .res-box dl  { gap: 5px 16px; padding: 8px 18px 9px; font-size: 12px; }
+    .page.prov .res-box dd.pass { font-size: 14px; }
+
+    /* ---------- Character Certificate ---------- */
+    .page.chr .content      { inset: 32px 44px; }
+    .page.chr .corner       { width: 84px; height: 84px; }
+    .page.chr .lead-in      { margin: 12px 0 4px; font-size: 15px; }
+    .page.chr .body-text    { margin-top: 38px; font-size: 15.5px; line-height: 2.2; }
+    .page.chr .body-text p  { margin: 0 0 20px; }
+    .page.chr .sigs         { bottom: 190px; }
+
+    /* ---------- Bonafide Certificate ---------- */
+    .page.bon .lead-in      { font-weight: bold; letter-spacing: 2px; }
+    .page.bon .body-text    { margin-top: 48px; font-size: 16px; line-height: 2.2; }
+    .page.bon .body-text p  { margin: 0 0 18px; }
+    .page.bon .sigs         { bottom: 180px; }
+
+    /* ---------- Transfer Certificate ---------- */
+    .page.tc .ribbon        { margin-top: 12px; }
+    .page.tc .body-text     { margin-top: 14px; font-size: 15px; line-height: 1.95; }
+    .page.tc .body-text p   { margin: 0 0 10px; }
+    .page.tc .sigs          { bottom: 180px; }
+    .page.tc .stud-box dl   { gap: 5px 16px; padding: 8px 18px 9px; font-size: 12px; }
+    .page.tc .stud-box dd.pass { font-size: 13.5px; }
+
+    /* ---------- Course Completion Certificate ---------- */
+    .page.cmp .ribbon       { margin-top: 14px; }
+    .page.cmp .lead-in      { margin: 10px 0 4px; }
+    .page.cmp .body-text    { margin-top: 16px; font-size: 15.5px; line-height: 2; }
+    .page.cmp .body-text p  { margin: 0 0 12px; }
+    .page.cmp .sigs         { bottom: 180px; }
+    .page.cmp .prog-box     { margin: 12px auto 2px; }
+    .page.cmp .prog-box dl  { gap: 6px 16px; padding: 9px 18px 10px; }
+
+    /* ---------- Attendance Certificate ---------- */
+    .page.att .lead-in      { font-weight: bold; letter-spacing: 2px; }
+    .page.att .body-text    { margin-top: 30px; font-size: 15.5px; line-height: 2.05; }
+    .page.att .body-text p  { margin: 0 0 13px; }
+    .page.att .sigs         { bottom: 188px; }
+    .page.att .att-box      { margin: 16px auto 4px; }
+    .page.att .att-box dl   { gap: 7px 16px; padding: 10px 18px 11px; }
+
+    /* ---------- Consolidated Marksheet ----------
+       The only page in the series whose height is driven by data (one row per
+       subject of every approved term). The sheet is therefore a growing flex
+       column — always at least a full A4 page, taller when a long programme
+       needs it, with the signature/stamp block pushed to the foot of the
+       page. Nothing is ever clipped off the bottom. */
+    .page.ms, .page.rec { height: auto; min-height: 1123px; display: flex; flex-direction: column; }
+    .page.ms .content, .page.rec .content { position: static; inset: auto; flex: 1 1 auto;
+        padding: 58px 62px 40px; display: flex; flex-direction: column; }
+    .page.ms .ribbon  { margin-top: 10px; }
+    /* Base metrics are tuned so one term of a typical course (up to ~8 subject
+       rows) sits on a single A4 sheet with the signature seat intact. */
+    .page.ms .info    { grid-template-columns: 130px 1fr 1fr; gap: 10px 14px; margin-top: 8px; align-items: start; }
+    .page.ms .photo   { height: 120px; }
+    .page.ms .fields  { grid-template-columns: 118px 1fr; gap: 8px 6px; font-size: 12px; }
+    .page.ms .sec-cap { margin: 6px 0 0; text-align: center; font-weight: bold; letter-spacing: 2px;
+        font-size: 13px; color: var(--maroon); }
+    .page.ms .data-table { margin-top: 4px; font-size: 11px; }
+    .page.ms .data-table th { padding: 4px 3px; }
+    .page.ms .data-table td { padding: 3px; }
+    .page.ms .res-box { margin-top: 6px; }
+    .page.ms .res-box dl { gap: 3px 14px; padding: 6px 16px 7px; }
+    .page.ms .ms-note { margin: 6px 0 0; font-size: 11px; font-style: italic; text-align: center; }
+    .page.ms .sigs, .page.rec .sigs { position: static; margin-top: auto; padding-top: 24px; }
+    .page.ms .verify, .page.rec .verify { position: static; margin-top: 20px; }
+    .page.ms .note, .page.rec .note { position: static; margin-top: 14px; }
+
+    /* ---------- Attendance Record ----------
+       The subject-wise record of a whole programme: one table row per subject
+       per approved term, so it uses the same growing-page treatment as the
+       consolidated marksheet — a full A4 page, taller when the programme needs
+       it, signature block pushed to the foot, nothing clipped. */
+    .page.rec .ribbon   { margin-top: 12px; }
+    .page.rec .lead-in  { margin: 8px 0 4px; }
+    /* The certificate wording is roomy; a record carries a whole subject table,
+       so its prose is tighter (24 px of prose + 7 subject rows + the summary
+       box is what a single-term record has to hold). */
+    .page.rec .body-text { margin-top: 8px; font-size: 13.5px; line-height: 1.75; }
+    .page.rec .body-text p { margin: 0 0 8px; }
+    .page.rec .sec-cap  { margin: 6px 0 0; text-align: center; font-weight: bold;
+        letter-spacing: 2px; font-size: 12.5px; color: var(--maroon); }
+    .page.rec .year-cap { margin: 8px 0 2px; font-weight: bold; letter-spacing: 1px;
+        font-size: 11.5px; color: var(--maroon); }
+    .page.rec .data-table { margin-top: 3px; font-size: 10.5px; }
+    .page.rec .data-table th { padding: 3px; font-size: 10px; }
+    .page.rec .data-table td { padding: 3px; }
+    .page.rec .att-box { margin: 8px auto 2px; }
+    .page.rec .att-box dl { gap: 3px 16px; padding: 6px 18px 7px; }
+    .page.rec .sigs { padding-top: 20px; }
+    .page.rec .verify { margin-top: 16px; }
+    .page.rec.dense .body-text { font-size: 13px; line-height: 1.65; }
+    .page.rec.dense .data-table { font-size: 9.5px; }
+    .page.rec.dense .data-table th { padding: 2px; }
+    .page.rec.dense .data-table td { padding: 2px; }
+    .page.rec.dense .sec-cap { margin: 6px 0 0; font-size: 12px; }
+    .page.rec.dense .year-cap { margin: 6px 0 2px; font-size: 11px; }
+
+    /* Dense tier — a longer programme. The min-height keeps it a full A4 sheet;
+       past that the page grows rather than clips (guide §6). */
+    .page.ms.dense .photo          { height: 104px; }
+    .page.ms.dense .fields         { font-size: 11px; }
+    .page.ms.dense .info           { margin-top: 6px; gap: 8px 12px; }
+    .page.ms.dense .sec-cap        { margin: 4px 0 0; font-size: 12px; }
+    .page.ms.dense .data-table     { font-size: 10px; }
+    .page.ms.dense .data-table th  { padding: 3px 2px; font-size: 9.5px; }
+    .page.ms.dense .data-table td  { padding: 2px; }
+    .page.ms.dense .res-box        { margin-top: 4px; }
+    .page.ms.dense .res-box dl     { gap: 2px 12px; padding: 5px 14px 6px; font-size: 11.5px; }
+    .page.ms.dense .ms-note        { margin: 4px 0 0; font-size: 10.5px; }
+    .page.ms.dense .sigs           { padding-top: 18px; }
+    .page.ms.dense .verify         { margin-top: 14px; }
+
     @media print {
         body { background: none !important; padding: 0 !important; }
         .doc-toolbar, .doc-actions { display: none !important; }
         .doc-shell { padding: 0; }
         .page { box-shadow: none; margin: 0; page-break-after: always; }
         .page:last-child { page-break-after: auto; }
+        /* A long consolidated marksheet continues on a second sheet rather than
+           clipping: never split a subject row, the signature block, the QR
+           strip or the footer bar across the break. */
+        .data-table tr { break-inside: avoid; }
+        .page.ms .sigs, .page.ms .verify, .page.ms .note, .res-box, .prog-box,
+        .stud-box, .att-box { break-inside: avoid; }
+        .page.ms .sigs, .page.rec .sigs { break-after: avoid; }
+        .page.rec .data-table { break-inside: auto; }
         @page { size: A4; margin: 0; }
     }
 </style>
@@ -313,7 +541,7 @@
                 </div>
             </header>
 
-            {{-- Document-specific body (LOR / MOI / Migration) --}}
+            {{-- Document-specific body (LOR / MOI / Migration / certificates) --}}
             @include($bodyView)
 
             <div class="sigs">

@@ -230,10 +230,37 @@ print its **own** DP code:
   $dupDoc->getKey(), 'DP')` — the DP row was keyed to the duplicate record by
   `registerDuplicateAuth` at approval.
 - `_auth-strip` **prefers `$authOverride`** over `authDoc`, and shows the
-  `(DUPLICATE)` marker + the original Auth No. for context.
+  original Auth No. for context. It does **not** print a `(DUPLICATE)` tag: a
+  copy is already named by the centred band in the page itself
+  (`verification._dup-gen-note`), so no duplicate text is repeated next to the
+  Ref. / Serial / Auth No.
 
 So a duplicate prints its DP Auth No. + barcode + QR, and scanning it shows
 **DUPLICATE** on the verify page. The original remains untouched.
+
+### Which design a duplicate prints on
+
+A copy always prints on the **same design as the original it copies** — never a
+second, drifting design:
+
+- Certificate documents (provisional / character / bonafide / transfer / course
+  completion / attendance), the consolidated marksheet and the attendance
+  record print on the **official GAHSC sheet** in the *admin* panel
+  (`admindashboard/documents/*-view`) — the same sheet `View226Cert` /
+  `ViewNewCert` / the consolidated and attendance views print the original on.
+- The **institute** side keeps its own designs (`institute/226-cert-view`,
+  `institute/226-consolidated-view`, `institute/new-consolidated-view`,
+  `attendance/record-print`), and an institute copy uses them — as before.
+- LOR / MOI / Migration reuse their one shared `gahsc-document` view on both
+  sides.
+
+The copy is marked by the shared band `verification._dup-gen-note`, included
+right after the ribbon / document title in every body partial — including the
+admin series partials (`body-provisional`, `body-character`, … `body-consolidated`,
+`body-attendance-record`). It reads
+`DUPLICATE DOCUMENT 1ST TIME` (uppercase ordinal of that document's generation
+number for the enrollment, no full stop) and renders **nothing** for an
+original, so it is always safe to include.
 
 ---
 

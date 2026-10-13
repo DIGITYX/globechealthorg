@@ -94,6 +94,7 @@
         </div>
 
         <div class="doc-title"><span>{{ strtoupper($docLabel) }}</span></div>
+        @include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
         <div class="doc-sub">{{ $sectionText ?? 'STUDENT 22-26' }}</div>
 
         <div class="certify">
@@ -127,7 +128,6 @@
                 } catch (\Throwable $e) { $docSerial = ''; }
             @endphp
             <span>Serial No: {{ $docSerial ?: '—' }}</span>
-            @if(!empty($isDuplicate))<span style="color:#8a2d2d;font-weight:700;letter-spacing:1.6px;">DUPLICATE</span>@endif
             <span>Verify at {{ url('/') }}</span>
         </div>
         <div class="stamp">{{ strtoupper($docLabel) }}</div>

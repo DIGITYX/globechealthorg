@@ -19217,6 +19217,56 @@ function dsFormatDisplay(dateStr) {
         });
 
         // ═══════════════════════════════════════════════════════════════════════
+        // SHARED DOCUMENT APPROVE MODAL (date of issue)
+        // LOR / MOI / Migration / Consolidated Marksheet / Provisional /
+        // Character / Bonafide / Transfer / Course Completion — used by BOTH the
+        // 22-26 and the new-student cohorts. The modal pre-fills today's date
+        // (the admin can change it); eligibility and the institute wallet are
+        // still re-checked server-side when the date is confirmed.
+        // ═══════════════════════════════════════════════════════════════════════
+        var docApprovePending = null;
+
+        window.openDocApproveModal = function (opts) {
+            docApprovePending = opts;
+            $('.result-doc-approve').html('');
+            $('#doc-approve-title').text(opts.title || 'Approve Document');
+            $('#doc-approve-note').text(opts.note || '');
+            var today = new Date();
+            $('#doc-approve-date').val(
+                ('0' + today.getDate()).slice(-2) + '/' +
+                ('0' + (today.getMonth() + 1)).slice(-2) + '/' +
+                today.getFullYear()
+            );
+            $('#doc-approve-confirm-btn').prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve &amp; Issue');
+            new bootstrap.Modal(document.getElementById('docApproveModal')).show();
+        };
+
+        $(document).on('click', '#doc-approve-confirm-btn', function () {
+            if (!docApprovePending) { return; }
+            var btn = $(this);
+            var dateStr = $('#doc-approve-date').val().trim();
+            if (!/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) {
+                $('.result-doc-approve').html('<div class="alert alert-danger fze py-2 mb-2">Please enter the date of issue in dd/mm/yyyy format.</div>');
+                return;
+            }
+            var payload = $.extend({}, docApprovePending.payload, {
+                _token: '{{ csrf_token() }}',
+                issue_date: dateStr
+            });
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
+            $.post(docApprovePending.url, payload, function (res) {
+                bootstrap.Modal.getInstance(document.getElementById('docApproveModal')).hide();
+                showLiveToast('success', docApprovePending.heading, res.message || 'Approved.');
+                if (typeof docApprovePending.onDone === 'function') { docApprovePending.onDone(); }
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve &amp; Issue');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                $('.result-doc-approve').html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve &amp; Issue');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
         // STUDENT 22-26 — LOR (Letter of Recommendation)
         // ═══════════════════════════════════════════════════════════════════════
         var t226LorActiveTab = 'request';
@@ -19304,20 +19354,20 @@ function dsFormatDisplay(dateStr) {
             loadAdmin226Lors(t226LorActiveTab);
         });
 
-        // Approve LOR request → eligibility + wallet debit, LOR number minted
+        // Approve LOR request → ask for the date of issue, then eligibility +
+        // wallet debit and the LOR number are processed on confirm.
         $(document).on('click', '.t226-lor-approve', function () {
             var id = $(this).data('id');
-            var btn = $(this);
-            if (!confirm('Approve this 22-26 LOR request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The LOR fee will be debited from the institute wallet.')) return;
-            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-            $.post('{{ route("admin-226-lor-approve") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
-                showLiveToast('success', 'Student 22-26 LOR', res.message || 'LOR approved.');
-                loadAdmin226Lors('request');
-                loadAdmin226Lors('approved');
-            }).fail(function (xhr) {
-                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
-                showLiveToast('danger', 'Student 22-26 LOR', msg);
-                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            openDocApproveModal({
+                url: '{{ route("admin-226-lor-approve") }}',
+                payload: { id: id },
+                heading: 'Student 22-26 LOR',
+                title: 'Approve Letter of Recommendation',
+                note: 'Eligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet are checked on confirm. The LOR fee is debited from the institute wallet.',
+                onDone: function () {
+                    loadAdmin226Lors('request');
+                    loadAdmin226Lors('approved');
+                }
             });
         });
 
@@ -19422,20 +19472,20 @@ function dsFormatDisplay(dateStr) {
             loadAdmin226Moi(t226MoiActiveTab);
         });
 
-        // Approve MOI request → eligibility + wallet debit, MOI number minted
+        // Approve MOI request → ask for the date of issue, then eligibility +
+        // wallet debit and the MOI number are processed on confirm.
         $(document).on('click', '.t226-moi-approve', function () {
             var id = $(this).data('id');
-            var btn = $(this);
-            if (!confirm('Approve this 22-26 MOI request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The MOI fee will be debited from the institute wallet.')) return;
-            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-            $.post('{{ route("admin-226-moi-approve") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
-                showLiveToast('success', 'Student 22-26 MOI', res.message || 'MOI approved.');
-                loadAdmin226Moi('request');
-                loadAdmin226Moi('approved');
-            }).fail(function (xhr) {
-                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
-                showLiveToast('danger', 'Student 22-26 MOI', msg);
-                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            openDocApproveModal({
+                url: '{{ route("admin-226-moi-approve") }}',
+                payload: { id: id },
+                heading: 'Student 22-26 MOI',
+                title: 'Approve Medium of Instruction',
+                note: 'Eligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet are checked on confirm. The MOI fee is debited from the institute wallet.',
+                onDone: function () {
+                    loadAdmin226Moi('request');
+                    loadAdmin226Moi('approved');
+                }
             });
         });
 
@@ -19540,20 +19590,20 @@ function dsFormatDisplay(dateStr) {
             loadAdmin226Migration(t226MigActiveTab);
         });
 
-        // Approve Migration request → eligibility + wallet debit, migration number minted
+        // Approve Migration request → ask for the date of issue, then
+        // eligibility + wallet debit and the migration number are minted.
         $(document).on('click', '.t226-migration-approve', function () {
             var id = $(this).data('id');
-            var btn = $(this);
-            if (!confirm('Approve this 22-26 Migration Card request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The Migration fee will be debited from the institute wallet.')) return;
-            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-            $.post('{{ route("admin-226-migration-approve") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
-                showLiveToast('success', 'Student 22-26 Migration Card', res.message || 'Migration Card approved.');
-                loadAdmin226Migration('request');
-                loadAdmin226Migration('approved');
-            }).fail(function (xhr) {
-                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
-                showLiveToast('danger', 'Student 22-26 Migration Card', msg);
-                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            openDocApproveModal({
+                url: '{{ route("admin-226-migration-approve") }}',
+                payload: { id: id },
+                heading: 'Student 22-26 Migration Card',
+                title: 'Approve Migration Card',
+                note: 'Eligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet are checked on confirm. The Migration fee is debited from the institute wallet.',
+                onDone: function () {
+                    loadAdmin226Migration('request');
+                    loadAdmin226Migration('approved');
+                }
             });
         });
 
@@ -19658,20 +19708,20 @@ function dsFormatDisplay(dateStr) {
             loadAdmin226Consolidated(t226ConsActiveTab);
         });
 
-        // Approve Consolidated request → eligibility + wallet debit, consolidated number minted
+        // Approve Consolidated request → ask for the date of issue, then
+        // eligibility + wallet debit and the consolidated number are minted.
         $(document).on('click', '.t226-consolidated-approve', function () {
             var id = $(this).data('id');
-            var btn = $(this);
-            if (!confirm('Approve this 22-26 Consolidated Marksheet request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The Consolidated Marksheet fee will be debited from the institute wallet.')) return;
-            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-            $.post('{{ route("admin-226-consolidated-approve") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
-                showLiveToast('success', 'Student 22-26 Consolidated Marksheet', res.message || 'Consolidated Marksheet approved.');
-                loadAdmin226Consolidated('request');
-                loadAdmin226Consolidated('approved');
-            }).fail(function (xhr) {
-                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
-                showLiveToast('danger', 'Student 22-26 Consolidated Marksheet', msg);
-                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            openDocApproveModal({
+                url: '{{ route("admin-226-consolidated-approve") }}',
+                payload: { id: id },
+                heading: 'Student 22-26 Consolidated Marksheet',
+                title: 'Approve Consolidated Marksheet',
+                note: 'Eligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet are checked on confirm. The Consolidated Marksheet fee is debited from the institute wallet.',
+                onDone: function () {
+                    loadAdmin226Consolidated('request');
+                    loadAdmin226Consolidated('approved');
+                }
             });
         });
 
@@ -19790,20 +19840,21 @@ function dsFormatDisplay(dateStr) {
                 loadAdmin226Cert(target.indexOf('request') !== -1 ? 'request' : 'approved');
             });
 
-            // Approve request
+            // Approve request → ask for the date of issue, then eligibility +
+            // wallet debit are processed on confirm.
+            var certDocName = cd.key.replace(/-/g, ' ').replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
             $(document).on('click', '.' + pane + '-approve', function () {
                 var id = $(this).data('id');
-                var btn = $(this);
-                if (!confirm('Approve this 22-26 certificate document request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The fee will be debited from the institute wallet.')) return;
-                btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-                $.post('{{ url("admin/226-") }}' + cd.key + '/approve', { _token: '{{ csrf_token() }}', id: id }, function (res) {
-                    showLiveToast('success', 'Student 22-26 Certificate', res.message || 'Approved.');
-                    loadAdmin226Cert('request');
-                    loadAdmin226Cert('approved');
-                }).fail(function (xhr) {
-                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
-                    showLiveToast('danger', 'Student 22-26 Certificate', msg);
-                    btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+                openDocApproveModal({
+                    url: '{{ url("admin/226-") }}' + cd.key + '/approve',
+                    payload: { id: id },
+                    heading: 'Student 22-26 Certificate',
+                    title: 'Approve ' + certDocName,
+                    note: 'Eligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet are checked on confirm. The document fee is debited from the institute wallet.',
+                    onDone: function () {
+                        loadAdmin226Cert('request');
+                        loadAdmin226Cert('approved');
+                    }
                 });
             });
 
@@ -20304,22 +20355,23 @@ function dsFormatDisplay(dateStr) {
             $(cfg.filter).on('change', function () { loadAdminNewDocs(type, tnewDocActiveTab[type] || 'request'); });
         });
 
-        // Approve a simple new-student document request
+        // Approve a simple new-student document request → ask for the date of
+        // issue, then eligibility + wallet debit are processed on confirm.
         $(document).on('click', '.tnewdoc-approve', function () {
             var type = $(this).data('type');
             var id = $(this).data('id');
-            var btn = $(this);
             var cfg = tnewDocConfig[type];
-            if (!confirm('Approve this new-student ' + type.toUpperCase() + ' request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The fee will be debited from the institute wallet.')) return;
-            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-            $.post(cfg.approveUrl, { _token: '{{ csrf_token() }}', id: id }, function (res) {
-                showLiveToast('success', cfg.heading, res.message || 'Approved.');
-                loadAdminNewDocs(type, 'request');
-                loadAdminNewDocs(type, 'approved');
-            }).fail(function (xhr) {
-                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
-                showLiveToast('danger', cfg.heading, msg);
-                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            var docName = type.replace(/-/g, ' ').replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
+            openDocApproveModal({
+                url: cfg.approveUrl,
+                payload: { id: id },
+                heading: cfg.heading,
+                title: 'Approve ' + docName,
+                note: 'Eligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet are checked on confirm. The document fee is debited from the institute wallet.',
+                onDone: function () {
+                    loadAdminNewDocs(type, 'request');
+                    loadAdminNewDocs(type, 'approved');
+                }
             });
         });
 
@@ -20441,20 +20493,21 @@ function dsFormatDisplay(dateStr) {
                 loadAdminNewCert(target.indexOf('request') !== -1 ? 'request' : 'approved');
             });
 
-            // Approve request
+            // Approve request → ask for the date of issue, then eligibility +
+            // wallet debit are processed on confirm.
+            var certDocName = cd.key.replace(/-/g, ' ').replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
             $(document).on('click', '.' + pane + '-approve', function () {
                 var id = $(this).data('id');
-                var btn = $(this);
-                if (!confirm('Approve this new-student certificate document request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The fee will be debited from the institute wallet.')) return;
-                btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-                $.post('{{ url("admin/new-") }}' + cd.key + '/approve', { _token: '{{ csrf_token() }}', id: id }, function (res) {
-                    showLiveToast('success', 'New Student Certificate', res.message || 'Approved.');
-                    loadAdminNewCert('request');
-                    loadAdminNewCert('approved');
-                }).fail(function (xhr) {
-                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
-                    showLiveToast('danger', 'New Student Certificate', msg);
-                    btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+                openDocApproveModal({
+                    url: '{{ url("admin/new-") }}' + cd.key + '/approve',
+                    payload: { id: id },
+                    heading: 'New Student Certificate',
+                    title: 'Approve ' + certDocName,
+                    note: 'Eligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet are checked on confirm. The document fee is debited from the institute wallet.',
+                    onDone: function () {
+                        loadAdminNewCert('request');
+                        loadAdminNewCert('approved');
+                    }
                 });
             });
 

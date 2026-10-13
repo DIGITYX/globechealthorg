@@ -105,6 +105,7 @@
 
                     <img src="{{ asset('assets/images/logo2.webp') }}" alt="name" style="max-height: 30px;">
                 </div>
+                @include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
                 <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
                     <div>
                         <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : {{ $certificateNo ?? $document->serial_no ?? '' }}</div>

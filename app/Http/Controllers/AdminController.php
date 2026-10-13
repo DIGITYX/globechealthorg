@@ -16638,12 +16638,52 @@ class AdminController extends Controller
     }
 
     /**
+     * Resolve the admin-entered date of issue for a document approval.
+     *
+     * The approve modal pre-fills today's date but the admin may change it, so
+     * the client posts `issue_date` as dd/mm/yyyy. Returns 'Y-m-d', defaults to
+     * today when nothing is posted, and returns null for an invalid date (the
+     * caller then answers with the standard 422).
+     */
+    private function resolveApprovalIssueDate(Request $request): ?string
+    {
+        if (!$request->filled('issue_date')) {
+            return now()->toDateString();
+        }
+
+        $value = trim((string) $request->issue_date);
+
+        // Strict dd/mm/yyyy — the approve modal always sends a zero-padded date.
+        if (!preg_match('/^\d{2}\/\d{2}\/\d{4}$/', $value)) {
+            return null;
+        }
+
+        try {
+            $date = \Carbon\Carbon::createFromFormat('d/m/Y', $value);
+        } catch (\Throwable $e) {
+            return null;
+        }
+
+        // Reject overflowed dates (e.g. 31/02/2026 rolls over on its own).
+        return $date->format('d/m/Y') === $value ? $date->format('Y-m-d') : null;
+    }
+
+    /**
      * Approve an LOR request — eligibility + fee + wallet checked, then the
      * LOR number, serial and barcode are minted and the row is finalized.
      */
     public function Approve226Lor(Request $request)
     {
-        $request->validate(['id' => 'required|integer']);
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'nullable|string',
+        ]);
+
+        // Date of issue the admin picked in the approve modal (dd/mm/yyyy).
+        $issueDate = $this->resolveApprovalIssueDate($request);
+        if ($issueDate === null) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
 
         try {
             $lor = \App\Models\Lor226::findOrFail($request->id);
@@ -16721,7 +16761,7 @@ class AdminController extends Controller
             $lor->lor_no = $lorNo;
             $lor->serial_no = $pair[0];
             $lor->barcode = $pair[1];
-            $lor->issue_date = now()->toDateString();
+            $lor->issue_date = $issueDate;
             $lor->approved_at = now();
             $lor->rejection_reason = null;
             $lor->save();
@@ -16882,7 +16922,16 @@ class AdminController extends Controller
     public function Approve226Cert(Request $request, string $docKey)
     {
         $cfg = \App\Models\Cert226::cfg($docKey);
-        $request->validate(['id' => 'required|integer']);
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'nullable|string',
+        ]);
+
+        // Date of issue the admin picked in the approve modal (dd/mm/yyyy).
+        $issueDate = $this->resolveApprovalIssueDate($request);
+        if ($issueDate === null) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
 
         try {
             $cert = \App\Models\Cert226::for($docKey)->newQuery()->findOrFail($request->id);
@@ -16960,7 +17009,7 @@ class AdminController extends Controller
             $cert->certificate_no = $certNo;
             $cert->serial_no = $pair[0];
             $cert->barcode = $pair[1];
-            $cert->issue_date = now()->toDateString();
+            $cert->issue_date = $issueDate;
             $cert->approved_at = now();
             $cert->rejection_reason = null;
             $cert->save();
@@ -17125,7 +17174,16 @@ class AdminController extends Controller
      */
     public function Approve226Moi(Request $request)
     {
-        $request->validate(['id' => 'required|integer']);
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'nullable|string',
+        ]);
+
+        // Date of issue the admin picked in the approve modal (dd/mm/yyyy).
+        $issueDate = $this->resolveApprovalIssueDate($request);
+        if ($issueDate === null) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
 
         try {
             $moi = \App\Models\Moi226::findOrFail($request->id);
@@ -17203,7 +17261,7 @@ class AdminController extends Controller
             $moi->moi_no = $moiNo;
             $moi->serial_no = $pair[0];
             $moi->barcode = $pair[1];
-            $moi->issue_date = now()->toDateString();
+            $moi->issue_date = $issueDate;
             $moi->approved_at = now();
             $moi->rejection_reason = null;
             $moi->save();
@@ -17356,7 +17414,16 @@ class AdminController extends Controller
      */
     public function Approve226Migration(Request $request)
     {
-        $request->validate(['id' => 'required|integer']);
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'nullable|string',
+        ]);
+
+        // Date of issue the admin picked in the approve modal (dd/mm/yyyy).
+        $issueDate = $this->resolveApprovalIssueDate($request);
+        if ($issueDate === null) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
 
         try {
             $migration = \App\Models\Migration226::findOrFail($request->id);
@@ -17434,7 +17501,7 @@ class AdminController extends Controller
             $migration->migration_no = $migrationNo;
             $migration->serial_no = $pair[0];
             $migration->barcode = $pair[1];
-            $migration->issue_date = now()->toDateString();
+            $migration->issue_date = $issueDate;
             $migration->approved_at = now();
             $migration->rejection_reason = null;
             $migration->save();
@@ -17590,7 +17657,16 @@ class AdminController extends Controller
      */
     public function Approve226Consolidated(Request $request)
     {
-        $request->validate(['id' => 'required|integer']);
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'nullable|string',
+        ]);
+
+        // Date of issue the admin picked in the approve modal (dd/mm/yyyy).
+        $issueDate = $this->resolveApprovalIssueDate($request);
+        if ($issueDate === null) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
 
         try {
             $consolidated = \App\Models\ConsolidatedMarksheet226::findOrFail($request->id);
@@ -17672,7 +17748,7 @@ class AdminController extends Controller
             $consolidated->years = $years;
             $consolidated->serial_no = $pair[0];
             $consolidated->barcode = $pair[1];
-            $consolidated->issue_date = now()->toDateString();
+            $consolidated->issue_date = $issueDate;
             $consolidated->approved_at = now();
             $consolidated->rejection_reason = null;
             $consolidated->save();
@@ -17977,25 +18053,28 @@ class AdminController extends Controller
             return view('admindashboard.226-institute-certificate', $data);
         }
 
-        // Six certificate documents — shared cert design, duplicate-stamped.
+        // Six certificate documents — the SAME official sheet the admin original
+        // prints on, duplicate-stamped: a copy keeps the original's design (the
+        // LOR / MOI rule), changing only its band and its own DP registry row.
         if (($certKey = \App\Models\Duplicate226Document::certKeyFor($doc->doc_type)) !== null) {
             $data = $svc->certDuplicateViewData($doc);
-            return view('institute.226-cert-view', $data);
+            $data['section'] = '22_26';
+            return view('admindashboard.documents.cert-view', $data);
         }
 
-        // Subject-wise attendance record — same printable page as the original,
-        // stamped as a duplicate.
+        // Subject-wise attendance record — same official sheet as the original
+        // admin document, stamped as a duplicate.
         if ($doc->doc_type === 'attendance_record') {
             $record = \App\Models\AttendanceRecord::with('subjects')
                 ->where('section', '22_26')
                 ->findOrFail($doc->source_id);
             $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
-            $data['duplicate'] = $doc;
-            return view('attendance.record-print', $data);
+            $data['dupDoc'] = $doc;
+            return view('admindashboard.documents.attendance-record-view', $data);
         }
 
-        // LOR / MOI / Migration / Consolidated — reuse the original document view
-        // (shared gahsc-document partial). The DP registry row is shared as
+        // LOR / MOI / Migration — reuse the original document view (shared
+        // gahsc-document partial). The DP registry row is shared as
         // $authOverride above, so the page prints the duplicate's DP code.
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_LOR) {
             $lor = \App\Models\Lor226::findOrFail($doc->source_id);
@@ -18009,9 +18088,14 @@ class AdminController extends Controller
             $migration = \App\Models\Migration226::findOrFail($doc->source_id);
             return view('institute.226-migration-view', ['migration' => $migration, 'dupDoc' => $doc]);
         }
+        // Consolidated Marksheet — the same official sheet as the original too.
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_CONSOLIDATED) {
             $consolidated = \App\Models\ConsolidatedMarksheet226::findOrFail($doc->source_id);
-            return view('institute.226-consolidated-view', ['consolidated' => $consolidated, 'dupDoc' => $doc]);
+            return view('admindashboard.documents.consolidated-view', [
+                'consolidated' => $consolidated,
+                'section' => '22_26',
+                'dupDoc' => $doc,
+            ]);
         }
 
         abort(404, 'Unknown duplicate document type.');
@@ -18514,7 +18598,16 @@ class AdminController extends Controller
      */
     private function newDocAdminApprove(Request $request, string $type)
     {
-        $request->validate(['id' => 'required|integer']);
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'nullable|string',
+        ]);
+
+        // Date of issue the admin picked in the approve modal (dd/mm/yyyy).
+        $issueDate = $this->resolveApprovalIssueDate($request);
+        if ($issueDate === null) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
 
         try {
             [$model, $label, $feeResolver, $docNoColumn, $prefix] = match ($type) {
@@ -18595,7 +18688,7 @@ class AdminController extends Controller
             $doc->{$docNoColumn} = $docNo;
             $doc->serial_no = $pair[0];
             $doc->barcode = $pair[1];
-            $doc->issue_date = now()->toDateString();
+            $doc->issue_date = $issueDate;
             $doc->approved_at = now();
             $doc->rejection_reason = null;
 
@@ -18920,7 +19013,16 @@ class AdminController extends Controller
     public function ApproveNewCert(Request $request, string $docKey)
     {
         $cfg = \App\Models\CertNew::cfg($docKey);
-        $request->validate(['id' => 'required|integer']);
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'nullable|string',
+        ]);
+
+        // Date of issue the admin picked in the approve modal (dd/mm/yyyy).
+        $issueDate = $this->resolveApprovalIssueDate($request);
+        if ($issueDate === null) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
 
         try {
             $cert = \App\Models\CertNew::for($docKey)->newQuery()->findOrFail($request->id);
@@ -18998,7 +19100,7 @@ class AdminController extends Controller
             $cert->certificate_no = $certNo;
             $cert->serial_no = $pair[0];
             $cert->barcode = $pair[1];
-            $cert->issue_date = now()->toDateString();
+            $cert->issue_date = $issueDate;
             $cert->approved_at = now();
             $cert->rejection_reason = null;
             $cert->save();
@@ -20177,8 +20279,10 @@ class AdminController extends Controller
 
     /** Admin printable attendance record page (approved records only). */
     /**
-     * Read-only view of an approved attendance record as a printable document
-     * (admin panel only — the institute side keeps attendance.record-print).
+     * Read-only view of an approved attendance record as a printable document on
+     * the official GAHSC sheet — the admin panel's design for this document.
+     * The institute panel prints its own plain white sheet
+     * (institute.226-attendance-record-plain-view).
      */
     public function AdminAttendanceView($id)
     {

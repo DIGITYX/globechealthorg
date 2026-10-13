@@ -24,6 +24,10 @@
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
+                            {{-- Old-student band style (centred maroon bar, square
+                                 bottom corners) — the marksheet's own header column
+                                 is centred, so no side margin seat is needed. --}}
+                            @include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null, 'dupNoteStyle' => 'border-radius:0 0 6px 6px;'])
                             @if($semSem && $semSem->exam_held_date)
                             <p class="text-center mt-2 main-font" style="font-weight: 700;">
                                 {{ \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('Y') - 1 }} - {{ \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('Y') }}
@@ -112,7 +116,17 @@
                     </table>
                     <div class="d-flex justify-content-between align-items-center mt-4">
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                            result declared : {{ $semSem && $semSem->date_of_issue ? \Carbon\Carbon::parse($semSem->date_of_issue)->format('d-m-Y') : 'Pending' }}
+                            {{-- A DUPLICATE copy prints its own date of issue
+                                 ($declaredIssueDate) — never the original
+                                 semester's result-declared date. --}}
+                            @php
+                                $__declaredDate = !empty($dupDoc)
+                                    ? ($declaredIssueDate ?: '—')
+                                    : ($semSem && $semSem->date_of_issue
+                                        ? \Carbon\Carbon::parse($semSem->date_of_issue)->format('d-m-Y')
+                                        : 'Pending');
+                            @endphp
+                            result declared : {{ $__declaredDate }}
                         </p>
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : </p>
                     </div>

@@ -172,8 +172,9 @@
 
     @php
         $dup = $dupDoc ?? null;
-        $shownDate = $dup && $dup->date_of_issue
-            ? \Carbon\Carbon::parse($dup->date_of_issue)->format('d-m-Y')
+        // A DUPLICATE copy prints its own date of issue — never the original's.
+        $shownDate = $dup
+            ? ($dup->date_of_issue ? \Carbon\Carbon::parse($dup->date_of_issue)->format('d-m-Y') : '')
             : ($transcript->issue_date ? \Carbon\Carbon::parse($transcript->issue_date)->format('d-m-Y') : '');
         $studentName = strtoupper($student->old_name ?? $transcript->student_name);
         $fatherName  = $student->old_fathername ?? '';
@@ -213,19 +214,6 @@
             $tHrsSum = 0; $pHrsSum = 0; $tMarkSum = 0; $pMarkSum = 0;
         @endphp
         <div class="sheet-wrap"><div class="sheet {{ $yi === 0 ? 'first' : '' }}">
-            @if($dup)
-                @php
-                    // Generation number: 1st, 2nd, 3rd… copy of the transcript
-                    // for this enrollment.
-                    $dupCount = $dup instanceof \App\Models\Duplicate226Document
-                        ? \App\Models\Duplicate226Application::generationFor($dup)
-                        : ($dup instanceof \App\Models\DuplicateNewDocument
-                            ? \App\Models\DuplicateNewApplication::generationFor($dup)
-                            : \App\Models\OldDuplicateApplication::duplicateGenerationFor($dup));
-                @endphp
-                
-            @endif
-
             @if($yi === 0)
                 <div class="brand">
                     <div class="logo"><img src="{{ $logo }}" alt="RAHSC"></div>
@@ -236,9 +224,7 @@
 
             <div class="page-body"><div class="pb-inner">
                 <div class="doc-title"><span>Transcript Statement</span></div>
-                @if($dup)
-                <div class="dup-note">DUPLICATE DOCUMENT {{ $dupCount }}</div>
-                @endif
+                @include('verification._dup-gen-note', ['dupDoc' => $dup ?? null])
                 <table class="info">
                     <tr>
                         <td class="left whole">NAME: {{ $studentName }}</td>

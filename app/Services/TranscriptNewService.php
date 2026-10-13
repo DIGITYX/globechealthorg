@@ -295,8 +295,12 @@ class TranscriptNewService
             $barcodeImg = null;
         }
 
-        $issueDateForQr = $dupDoc && $dupDoc->date_of_issue
-            ? \Carbon\Carbon::parse($dupDoc->date_of_issue)->format('d-m-Y')
+        // The QR of a duplicate encodes the copy's OWN date of issue — never the
+        // original transcript's date.
+        $issueDateForQr = $dupDoc
+            ? ($dupDoc->date_of_issue
+                ? \Carbon\Carbon::parse($dupDoc->date_of_issue)->format('d-m-Y')
+                : '')
             : ($transcript->issue_date
                 ? \Carbon\Carbon::parse($transcript->issue_date)->format('d-m-Y')
                 : '');

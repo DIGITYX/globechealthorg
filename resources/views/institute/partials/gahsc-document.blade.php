@@ -59,9 +59,22 @@
         ? rtrim((string) config('document_codes.verify_url_base'), '/') . '/' . $authNo
         : (string) ($auth->qr_url ?? '');
     $authStatus = (string) ($auth->status ?? '');
-    $isDupPrint = in_array($authStatus, ['Duplicate', 'Reissued'], true);
+    // A DUPLICATE copy is already called out by the centred band
+    // (verification._dup-gen-note) right under the ribbon, so its ref line never
+    // repeats "(DUPLICATE)" after the serial. The tag survives only for a
+    // REISSUED original, whose copy marker would otherwise be lost.
+    $isDupPrint = in_array($authStatus, ['Duplicate', 'Reissued'], true) && empty($dupDoc);
 
-    $issuedAt = $auth->issue_date ?? ($doc->issue_date ?? null);
+    // A DUPLICATE copy always prints the date of issue the admin chose for the
+    // copy — never the ORIGINAL document's date. Only the copy's own registry row
+    // ($authOverride, whose date is frozen from the same approval input) is an
+    // acceptable fallback; $doc is the original, so it is never consulted here.
+    if (!empty($dupDoc)) {
+        $issuedAt = $dupDoc->date_of_issue
+            ?: (($authOverride ?? null)?->issue_date ?: null);
+    } else {
+        $issuedAt = $auth->issue_date ?? ($doc->issue_date ?? null);
+    }
     $issueDate = $issuedAt
         ? (\Illuminate\Support\Carbon::parse($issuedAt)->format('d-m-Y'))
         : '';
@@ -209,6 +222,20 @@
     }
 
     $verifyUrl = $qrUrl ?: ($orgWeb . '/verify');
+
+    // Clean file name for the one-click PDF download (html2canvas + jsPDF).
+    $dlName = trim(preg_replace('/[^A-Za-z0-9]+/', '_',
+        ($docTitle ?? 'Document') . '_' . $enrollmentNo . '_' . ($doc->student_name ?? '')), '_') ?: 'document';
+
+    // Self-contained corner ornament, inlined into each corner SVG. A
+    // <use href="#orn"> reference to a separate <svg> (and a url(#g) gradient
+    // fill) is dropped when the sheet is rasterised for the one-click PDF, so the
+    // corners are drawn inline with a solid gold instead.
+    $ornInner = '<g fill="none" stroke="#c9a24d" stroke-width="2.4" stroke-linecap="round">'
+        . '<path d="M8 96 V34 Q8 8 34 8 H96"/><path d="M18 96 V40 Q18 18 40 18 H96" stroke-width="1.2"/>'
+        . '<path d="M32 32 q20 -3 28 14 q-18 5 -28 -14z" fill="#c9a24d" stroke="none"/>'
+        . '<path d="M32 32 q-3 20 14 28 q5 -18 -14 -28z" fill="#c9a24d" stroke="none"/>'
+        . '<circle cx="32" cy="32" r="4.5" fill="#7a0f14" stroke="#c9a24d" stroke-width="1.5"/></g>';
 @endphp
 <style>
     /* ================= GAHSC certificate sheet (design) ================= */
@@ -255,12 +282,12 @@
     .corner.br { bottom: 2px; right: 2px; transform: scale(-1, -1); }
 
     .content { position: absolute; inset: 58px 62px 40px; z-index: 3; }
-    .ref { text-align: right; font-size: 11px; line-height: 1.5; }
+    .ref { text-align: right; font-size: 14px; line-height: 1.5; }
 
     .header { text-align: center; margin-top: 4px; }
-    .header h1 { margin: 6px 0 2px; font: 400 32px/1.1 Impact, 'Arial Narrow Bold', sans-serif; color: var(--maroon); }
-    .header .tagline { color: var(--green); font-size: 12px; font-weight: bold; }
-    .header .address { font-size: 11px; line-height: 1.5; margin-top: 4px; }
+    .header h1 { margin: 6px 0 2px; font: 400 43px/1.1 Impact, 'Arial Narrow Bold', sans-serif; color: var(--maroon); }
+    .header .tagline { color: var(--green); font-size: 14px; font-weight: bold; }
+    .header .address { font-size: 12px; line-height: 1.5; margin-top: 4px; }
 
     .ribbon { display: block; width: fit-content; margin: 18px auto 8px; padding: 7px 50px;
         background: var(--maroon); color: #f5e6b8; font-size: 22px; font-weight: bold;
@@ -297,8 +324,10 @@
     .qr-box .qr-cap { display: block; margin-top: 4px; font-size: 9px; letter-spacing: 1.5px;
         text-transform: uppercase; color: #8a7a5c; }
 
-    .note { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px; text-align: center;
-        font-size: 10.5px; color: #fff; background: var(--maroon); border-radius: 14px; }
+    /* Inset from the bl/br corner ornaments and lifted off the bottom edge, so the
+       maroon footer pill never touches the corners. */
+    .note { position: absolute; left: 15px; right: 15px; bottom: 6px; padding: 4px 10px; text-align: center;
+        font-size: 9px; color: #fff; background: var(--maroon); border-radius: 12px; }
 
     @media (max-width: 860px) { .doc-shell { padding: 8px; } .page-wrap { zoom: .85; } }
     @media (max-width: 700px) { .page-wrap { zoom: .65; } }
@@ -357,6 +386,46 @@
     .page.prov .verify, .page.chr .verify, .page.bon .verify, .page.tc .verify,
     .page.cmp .verify, .page.att .verify { bottom: 56px; }
 
+    /* ---------- Letter of Recommendation ----------
+       The LOR sheet is the tightest of the set: even before the header grew its
+       closing paragraph sat only a couple of pixels above the signature block.
+       The 43px council header is ~28px taller than the 32px one it replaced, so
+       the LOR takes exactly that 28px back out of the space under the header
+       instead of letting the last paragraph run into the signatures
+       (measured: 22px overlap without this compensation). */
+    .page.lor .ribbon       { margin-top: 12px; }   /* base 18px  → −6px  */
+    .page.lor .body-text    { margin-top: 14px; }   /* base 36px  → −22px */
+    /* ---------- Duplicate copies — keep the body clear of the signatures ----------
+       A duplicate carries the red "DUPLICATE DOCUMENT" band between the ribbon
+       and the body (~42px). That extra height can push the closing line onto the
+       signature block, so a duplicate reclaims about that much space. These .dup
+       rules carry an extra class, so they out-rank the per-document rules and an
+       original (no .dup) is never affected. */
+    /* Letter sheets (long body, small top margin): reclaim via a tighter body. */
+    .page.lor.dup .ribbon            { margin-top: 8px; }
+    .page.lor.dup .body-text         { margin-top: 8px; line-height: 1.95; }
+    .page.lor.dup .body-text p       { margin: 0 0 10px; }
+    .page.moi.dup .body-text,
+    .page.migration.dup .body-text   { margin-top: 6px; }
+    .page.moi.dup .body-text p,
+    .page.migration.dup .body-text p { margin: 0 0 10px; }
+    /* Certificates (generous top margin): reclaim from the space under the header. */
+    .page.prov.dup .body-text, .page.chr.dup .body-text, .page.bon.dup .body-text,
+    .page.tc.dup .body-text, .page.cmp.dup .body-text, .page.att.dup .body-text { margin-top: 10px; }
+    .page.prov.dup .lead-in, .page.chr.dup .lead-in, .page.cmp.dup .lead-in,
+    .page.att.dup .lead-in { margin-top: 6px; margin-bottom: 3px; }
+
+    /* ---------- Migration Certificate ----------
+       Four paragraphs + two detail boxes make this the tallest letter sheet, so
+       the boxes are compacted and the signatures seated a little lower, keeping
+       the lower box clear of the signature block (original and duplicate). The
+       duplicate tightens the boxes a touch more to absorb the "DUPLICATE" band. */
+    .page.migration .boxes     { margin-top: 6px; gap: 14px; }
+    .page.migration .vbox h3   { padding: 4px; font-size: 11px; }
+    .page.migration .vbox dl   { grid-template-columns: 128px 1fr; gap: 3px 8px; padding: 5px 10px 6px; font-size: 10.5px; }
+    .page.migration .sigs      { bottom: 150px; }
+    .page.migration.dup .boxes { margin-top: 2px; }
+
     /* ---------- Provisional Certificate ---------- */
     .page.prov .ribbon      { margin-top: 12px; }
     .page.prov .lead-in     { margin: 8px 0 3px; }
@@ -368,6 +437,7 @@
 
     /* ---------- Character Certificate ---------- */
     .page.chr .content      { inset: 32px 44px; }
+    .page.chr .ref          { margin-top: 18px; }
     .page.chr .corner       { width: 84px; height: 84px; }
     .page.chr .lead-in      { margin: 12px 0 4px; font-size: 15px; }
     .page.chr .body-text    { margin-top: 38px; font-size: 15.5px; line-height: 2.2; }
@@ -387,6 +457,9 @@
     .page.tc .sigs          { bottom: 180px; }
     .page.tc .stud-box dl   { gap: 5px 16px; padding: 8px 18px 9px; font-size: 12px; }
     .page.tc .stud-box dd.pass { font-size: 13.5px; }
+    /* Duplicate transfer: tighten the paragraph gaps so the body clears the
+       signatures after the "DUPLICATE" band is added. */
+    .page.tc.dup .body-text p { margin: 0 0 2px; }
 
     /* ---------- Course Completion Certificate ---------- */
     .page.cmp .ribbon       { margin-top: 14px; }
@@ -478,11 +551,22 @@
     .page.ms.dense .verify         { margin-top: 14px; }
 
     @media print {
-        body { background: none !important; padding: 0 !important; }
+        @page { size: A4; margin: 0; }
+        html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
         .doc-toolbar, .doc-actions { display: none !important; }
-        .doc-shell { padding: 0; }
-        .page { box-shadow: none; margin: 0; page-break-after: always; }
+        .doc-shell { padding: 0 !important; margin: 0 !important; display: block; }
+        .page-wrap { width: auto !important; transform: none !important; zoom: 1 !important; }
+        /* Fixed single-page documents fill the A4 sheet EXACTLY — physical mm
+           units so the paper background prints edge-to-edge with no white border,
+           and the sheet never scales down or spills onto a second page. */
+        .page { width: 210mm !important; height: 297mm !important; margin: 0 auto !important;
+            box-shadow: none !important; page-break-after: always;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .page:last-child { page-break-after: auto; }
+        /* Data-driven sheets (consolidated marksheet / attendance record) grow
+           instead of clipping: at least a full A4 page, taller when the programme
+           needs it. */
+        .page.ms, .page.rec { height: auto !important; min-height: 297mm !important; }
         /* A long consolidated marksheet continues on a second sheet rather than
            clipping: never split a subject row, the signature block, the QR
            strip or the footer bar across the break. */
@@ -491,7 +575,6 @@
         .stud-box, .att-box { break-inside: avoid; }
         .page.ms .sigs, .page.rec .sigs { break-after: avoid; }
         .page.rec .data-table { break-inside: auto; }
-        @page { size: A4; margin: 0; }
     }
 </style>
 
@@ -516,19 +599,21 @@
         <a href="{{ url()->previous() }}">&larr; back</a>
     </div>
 
-    <div class="page-wrap"><div class="page {{ $docClass }}">
+    <div class="page-wrap"><div class="page {{ $docClass }}{{ !empty($dupDoc) ? ' dup' : '' }}">
         <div class="frame-1"></div><div class="frame-2"></div>
         <div class="watermark">
             <img src="{{ asset('assets/images/logo.png') }}" alt="" onerror="this.style.display='none'">
         </div>
-        <div class="corner tl"><svg viewBox="0 0 100 100"><use href="#orn"/></svg></div>
-        <div class="corner tr"><svg viewBox="0 0 100 100"><use href="#orn"/></svg></div>
-        <div class="corner bl"><svg viewBox="0 0 100 100"><use href="#orn"/></svg></div>
-        <div class="corner br"><svg viewBox="0 0 100 100"><use href="#orn"/></svg></div>
+        <div class="corner tl"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">{!! $ornInner !!}</svg></div>
+        <div class="corner tr"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">{!! $ornInner !!}</svg></div>
+        <div class="corner bl"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">{!! $ornInner !!}</svg></div>
+        <div class="corner br"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">{!! $ornInner !!}</svg></div>
 
         <div class="content">
             <div class="ref">
-                {{ $refLabel ?? 'Ref. No.' }}: <b>{{ $docSerial ?: '—' }}</b>@if ($isDupPrint) <span style="color:#a15c00">({{ strtoupper($authStatus) }})</span>@endif<br>
+                {{-- One consistent label across every document (and duplicate): the
+                     registry serial is always shown as "Certificate No.". --}}
+                Certificate No.: <b>{{ $docSerial ?: '—' }}</b>@if ($isDupPrint) <span style="color:#a15c00">({{ strtoupper($authStatus) }})</span>@endif<br>
                 {{ $dateLabel ?? 'Date' }}: <b>{{ $issueDate ?: '—' }}</b>
             </div>
 
@@ -580,3 +665,52 @@
         </div>
     </div></div>
 </div>
+
+{{-- One-click PDF download: rasterise the sheet (keeps the exact design) and
+     save it as a real .pdf file. A tall sheet (consolidated marksheet /
+     attendance record) is split across A4 pages instead of being squashed.
+     This binds #downloadPdfBtn here in the shared partial, so every wrapper
+     (admin + institute, 22-26 + new) gets the same button with no extra code. --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function () {
+    var btn   = document.getElementById('downloadPdfBtn');
+    var sheet = document.querySelector('.page');
+    var fileName = @json($dlName);
+    if (!btn || !sheet) return;
+    btn.addEventListener('click', function () {
+        if (!window.html2canvas || !(window.jspdf && window.jspdf.jsPDF)) {
+            window.print();            // libraries blocked — fall back to print
+            return;
+        }
+        var label = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = 'Preparing PDF…';
+        html2canvas(sheet, { scale: 2, useCORS: true, backgroundColor: '#ffffff' }).then(function (canvas) {
+            var jsPDF = window.jspdf.jsPDF;
+            var pdf   = new jsPDF('p', 'mm', 'a4');
+            var pageW = 210, pageH = 297;
+            var imgW  = pageW;
+            var imgH  = canvas.height * imgW / canvas.width;
+            var img   = canvas.toDataURL('image/jpeg', 0.95);
+            var pos = 0, left = imgH;
+            pdf.addImage(img, 'JPEG', 0, pos, imgW, imgH);
+            left -= pageH;
+            while (left > 1) {                 // paginate a tall sheet (>1mm tolerance avoids a blank page from rounding)
+                pos -= pageH;
+                pdf.addPage();
+                pdf.addImage(img, 'JPEG', 0, pos, imgW, imgH);
+                left -= pageH;
+            }
+            pdf.save(fileName + '.pdf');
+        }).catch(function (e) {
+            console.error('PDF export failed:', e);
+            alert('Could not generate the PDF. Please use the Print button instead.');
+        }).then(function () {
+            btn.disabled = false;
+            btn.innerHTML = label;
+        });
+    });
+})();
+</script>

@@ -12,7 +12,7 @@
             font-family: "Times New Roman", Times, serif;
             margin: 0;
             padding: 24px;
-            background: #f4f4f4;
+            background: #fff;
             color: #222;
         }
         .sheet {
@@ -21,7 +21,6 @@
             margin: 0 auto;
             padding: 16mm 14mm;
             background: #fff;
-            box-shadow: 0 2px 10px rgba(0,0,0,.15);
         }
         .maroon { color: #9a2d2d; }
         .center { text-align: center; }
@@ -51,20 +50,9 @@
         .foot { margin-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; }
         .sign { text-align: center; font-size: 12px; }
         .sign .line { border-top: 1px solid #333; width: 190px; margin: 46px auto 5px; }
-        .toolbar { text-align: center; margin-bottom: 14px; }
-        .toolbar button {
-            background: #9a2d2d; color: #fff; border: 0; padding: 9px 20px;
-            border-radius: 4px; font-size: 14px; cursor: pointer;
-        }
-        .toolbar a {
-            display: inline-block; margin-left: 8px; padding: 9px 20px;
-            border: 1px solid #9a2d2d; color: #9a2d2d; border-radius: 4px;
-            font-size: 14px; text-decoration: none;
-        }
         @media print {
             body { background: #fff; padding: 0; }
             .sheet { box-shadow: none; width: auto; min-height: auto; padding: 12mm; }
-            .toolbar { display: none; }
             thead { display: table-header-group; }   /* repeat header across pages */
             tr { page-break-inside: avoid; }
         }
@@ -72,10 +60,6 @@
 </head>
 <body>
 @include('verification._auth-strip', ['authDoc' => $record ?? null])
-    <div class="toolbar">
-        <button type="button" onclick="window.print()">Print / Save as PDF</button>
-        <a href="{{ url()->previous() }}">Back</a>
-    </div>
 
     <div class="sheet">
         @if(!empty($sign->old_logo))
@@ -90,6 +74,7 @@
 
         <div class="center" style="margin:22px 0 6px;">
             <h1 class="maroon">ATTENDANCE RECORD</h1>
+            @include('verification._dup-gen-note', ['dupDoc' => $duplicate ?? null])
             {{-- Display-only (§14): legacy attendance_no only for old (RA); 22_26/new
                  show the registry Document Serial No. (which _auth-strip also prints). --}}
             @php
@@ -98,8 +83,13 @@
                 $__attSerial = null;
                 if (!$__attOld) {
                     try {
-                        $__attSerial = app(\App\Services\DocumentAuthenticationService::class)
-                            ->serialFor($record, 'AT');
+                        // A DUPLICATE copy prints its OWN DP serial (the shared
+                        // $authOverride registry row) — never the original
+                        // attendance record's AT serial.
+                        $__attSerial = !empty($duplicate)
+                            ? (($authOverride ?? null)?->document_serial_no ?: null)
+                            : app(\App\Services\DocumentAuthenticationService::class)
+                                ->serialFor($record, 'AT');
                     } catch (\Throwable $e) {
                         $__attSerial = null;
                     }
@@ -121,8 +111,15 @@
             <tr><td>ENROLLMENT NO</td><td>{{ $record->enrollment_no }}</td></tr>
             <tr><td>COURSE NAME</td><td>{{ $record->course }}</td></tr>
             <tr><td>INSTITUTE / COLLEGE NAME</td><td>{{ $record->institute_name }}</td></tr>
+            @php
+                // A DUPLICATE copy prints the date of issue the admin chose for
+                // the copy — never the original record's date.
+                $__attIssueDate = !empty($duplicate)
+                    ? ($duplicate->date_of_issue ?: null)
+                    : $record->issue_date;
+            @endphp
             <tr><td>DATE OF ISSUE</td>
-                <td>{{ $record->issue_date ? \Carbon\Carbon::parse($record->issue_date)->format('d-m-Y') : '-' }}</td></tr>
+                <td>{{ $__attIssueDate ? \Carbon\Carbon::parse($__attIssueDate)->format('d-m-Y') : '-' }}</td></tr>
         </table>
 
         <div class="overall maroon">

@@ -3,6 +3,7 @@
      $msTotals — ['maximum', 'obtained', 'percentage', 'grade', 'result', 'result_date']
      Every figure is computed by the wrapper from the approved marksheets. --}}
 <div class="ribbon">CONSOLIDATED MARKSHEET</div>
+@include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
 
 <section class="info">
     <div class="photo">

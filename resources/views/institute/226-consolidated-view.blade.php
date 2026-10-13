@@ -113,7 +113,11 @@
         $courseName  = $consolidated->course;
         $duration    = \App\Models\ClgSkillDevelopment226::where('course', $consolidated->course)
             ->whereNotNull('duration')->where('duration', '!=', '')->value('duration') ?? '';
-        $shownDate   = $consolidated->issue_date ? \Carbon\Carbon::parse($consolidated->issue_date)->format('d-m-Y') : '';
+        // A DUPLICATE copy prints the date of issue the admin chose for the copy
+        // — never the original consolidated marksheet's date.
+        $shownDate   = !empty($dupDoc)
+            ? ($dupDoc->date_of_issue ? \Carbon\Carbon::parse($dupDoc->date_of_issue)->format('d-m-Y') : '')
+            : ($consolidated->issue_date ? \Carbon\Carbon::parse($consolidated->issue_date)->format('d-m-Y') : '');
         $logo        = asset('assets/images/old-logo.webp');
         $signImg     = asset('assets/images/old-sign.png');
         $pdfName     = 'Consolidated_Marksheet_' . trim(preg_replace('/[^A-Za-z0-9]+/', '_',
@@ -180,6 +184,7 @@
         </div>
 
         <div class="doc-title"><span>CONSOLIDATED MARKSHEET</span></div>
+        @include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
         @php
             try {
                 $__ds = (isset($authOverride) && $authOverride) ? $authOverride

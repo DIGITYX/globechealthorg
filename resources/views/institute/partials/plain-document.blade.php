@@ -268,7 +268,8 @@
         </div>
 
         <div class="plain-ref">
-            {{ $refLabel ?? 'Ref. No.' }}: <b>{{ $docSerial ?: '—' }}</b>
+            {{-- Consistent label across every document (and duplicate). --}}
+            Certificate No.: <b>{{ $docSerial ?: '—' }}</b>
             <span class="dot">&bull;</span>
             {{ $dateLabel ?? 'Date' }}: <b>{{ $issueDate ?: '—' }}</b>
         </div>

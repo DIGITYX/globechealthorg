@@ -1196,7 +1196,6 @@ Route::middleware("auth:center")->group(function () {
     Route::post("institute/226-attendance-record/hours", "SaveInstitute226AttendanceHours")->name("institute-226-attendance-record-hours");
     Route::post("institute/226-attendance-record/submit", "Submit226AttendanceForApproval")->name("institute-226-attendance-record-submit");
     Route::get("institute/226-attendance-record/print/{id}", "Institute226AttendancePrint")->name("institute-226-attendance-record-print");
-    Route::get("institute/attendance-record/view-data", "InstituteAttendanceViewData")->name("institute-attendance-record-view-data");
     // 22-26 LOR (Letter of Recommendation)
     Route::post("institute/226-lor/request", "Institute226RequestLor")->name("institute-226-lor-request");
     Route::get("institute/226-lors", "Institute226LorLists")->name("institute-226-lors");

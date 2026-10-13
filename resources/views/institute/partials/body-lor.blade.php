@@ -1,5 +1,6 @@
 {{-- LOR body — Letter of Recommendation (GAHSC design) --}}
 <div class="ribbon">LETTER OF RECOMMENDATION</div>
+@include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
 
 <div class="body-text">
     <p>

@@ -8,6 +8,7 @@
     $reasonForLeaving = $programmeCompleted ? 'Completion of Course' : '—';
 @endphp
 <div class="ribbon">TRANSFER CERTIFICATE</div>
+@include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
 
 <div class="body-text">
     <p>

@@ -99,7 +99,7 @@ $auth = $svc->forSource($doc->getTable(), (int) $doc->getKey(), $docCode); // $d
 | Date | `issue_date`, fallback `$doc->issue_date` |
 | Barcode image | `$svc->barcodeImage($auth)` (Code 128 PNG from `barcode_value`) |
 | QR image | `$svc->qrImagePng($auth)` — encodes `qr_url` (`https://globechealth.ac.in/verify/<auth_no>`) |
-| `(DUPLICATE)` tag | `status` = `Duplicate` / `Reissued` |
+| `(DUPLICATE)` tag | `status` = `Duplicate` / `Reissued` **and no copy band** — a duplicate copy is named by the centred band under its ribbon, so it never repeats the tag after the serial; the tag is kept for a REISSUED original, which has no band |
 
 The barcode prints **no number underneath it** (the design's number line was
 removed on request) — the serial above and the QR carry the reference.
@@ -310,9 +310,13 @@ The attendance record is the one document whose request row is an
 the admin panel is a single **View** button
 (`resources/views/admindashboard/admin-js.blade.php`) opening
 `admin/attendance-record/view/{id}`; the older `admin/attendance-record/print/{id}`
-route and `attendance.record-print` view are still there for the institute flow
-and for anything that renders them directly, but nothing links to them from the
-admin attendance lists any more.
+route and `attendance.record-print` view are still there but nothing links to them
+any more. The **institute** panel prints this document on its own plain white
+sheet (`institute/226-attendance-record-plain-view` /
+`institute/new-attendance-record-plain-view`) — the same no-chrome design as its
+LOR / MOI / Migration / certificate / consolidated pages — which reuses this
+admin body partial (`admindashboard.documents.partials.body-attendance-record`)
+so the printed figures match one-for-one.
 
 | Document | `.page` class | Reference label | Detail box |
 |---|---|---|---|

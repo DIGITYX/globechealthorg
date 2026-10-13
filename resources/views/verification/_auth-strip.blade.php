@@ -35,7 +35,9 @@
 @if ($__auth)
     <div class="doc-auth-strip" style="display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px dashed #9aa4b0;border-radius:6px;padding:8px 12px;margin:10px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#1c2733">
         <div>
-            <div><strong>Authentication No.:</strong> {{ $__auth->auth_no }}@if ($__isDuplicate) <span style="color:#a15c00;font-weight:700"> ({{ strtoupper($__auth->status) }})</span>@endif</div>
+            {{-- No "(DUPLICATE)" tag here: a copy already carries the centred
+                 band in the page itself (verification._dup-gen-note). --}}
+            <div><strong>Authentication No.:</strong> {{ $__auth->auth_no }}</div>
             <div><strong>Serial No.:</strong> {{ $__auth->document_serial_no ?: '—' }}</div>
             @if ($__isDuplicate && $__auth->original_auth_no)
             <div><strong>Original Auth No.:</strong> {{ $__auth->original_auth_no }}</div>

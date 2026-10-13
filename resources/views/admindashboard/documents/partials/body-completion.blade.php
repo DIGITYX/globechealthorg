@@ -1,5 +1,6 @@
 {{-- Course Completion Certificate body (GAHSC design) --}}
 <div class="ribbon">COURSE COMPLETION CERTIFICATE</div>
+@include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
 <div class="lead-in">This is to Certify that</div>
 
 <div class="body-text">

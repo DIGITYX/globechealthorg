@@ -32,6 +32,7 @@
     $attPercent   = $attPercentValue === null ? '—' : number_format($attPercentValue, 2) . '%';
 @endphp
 <div class="ribbon">ATTENDANCE CERTIFICATE</div>
+@include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
 <div class="lead-in">TO WHOM IT MAY CONCERN</div>
 
 <div class="body-text">

@@ -1,5 +1,6 @@
 {{-- Provisional Certificate body (GAHSC design) --}}
 <div class="ribbon">PROVISIONAL CERTIFICATE</div>
+@include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
 <div class="lead-in">This is to Certify that</div>
 
 <div class="body-text">

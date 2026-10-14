@@ -97,11 +97,38 @@ class UniqueDocumentNumberService
         $yy = str_pad((string) ($year % 100), 2, '0', STR_PAD_LEFT);
 
         do {
-            $suffix = Str::upper(Str::random(6));
+            $suffix = self::mixedAlnum(6);
             $authNo = Str::upper($sectionCode) . Str::upper($documentCode) . $yy . $suffix;
         } while (self::authNoTaken($authNo));
 
         return $authNo;
+    }
+
+    /**
+     * Random uppercase alphanumeric string of $len chars, GUARANTEED to contain
+     * at least one letter AND at least one digit (never all-letters or
+     * all-digits). Drawn from a cryptographically secure source (random_int).
+     */
+    private static function mixedAlnum(int $len = 6): string
+    {
+        $letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $digits  = '0123456789';
+        $all     = $letters . $digits;
+
+        $chars = [];
+        // Seed one of each so the result is always a mix.
+        $chars[] = $letters[random_int(0, strlen($letters) - 1)];
+        $chars[] = $digits[random_int(0, strlen($digits) - 1)];
+        for ($i = count($chars); $i < $len; $i++) {
+            $chars[] = $all[random_int(0, strlen($all) - 1)];
+        }
+        // Fisher–Yates shuffle (CSPRNG) so the seeded letter/digit aren't fixed in place.
+        for ($i = count($chars) - 1; $i > 0; $i--) {
+            $j = random_int(0, $i);
+            [$chars[$i], $chars[$j]] = [$chars[$j], $chars[$i]];
+        }
+
+        return implode('', $chars);
     }
 
     /**

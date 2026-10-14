@@ -21,7 +21,7 @@
                     </div>
                     <div class="d-flex mt-2 justify-content-between">
                         <div></div>
-                        <div class="ps-5 ms-5">
+                        <div class="ms-5" style="padding-left: {{ !empty($dupDoc) ? '0' : '5.1rem' }};">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
                             {{-- Old-student band style (centred maroon bar, square
@@ -185,6 +185,35 @@
             border-bottom: 2px solid #7a0202;
             font-weight: 600;
             padding: 1px 0px;
+        }
+
+        /* ---- Print: isolate the marksheet card to ONE clean A4 page ---- */
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            html, body { margin: 0 !important; padding: 0 !important; background: #fff !important;
+                -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            /* Hide the whole admin layout, then reveal only the marksheet. */
+            body * { visibility: hidden !important; }
+            #admin-marksheet-view, #admin-marksheet-view * { visibility: visible !important; }
+            #admin-marksheet-view { position: absolute !important; left: 0; top: 0; width: 210mm; height: auto;
+                margin: 0 !important; padding: 0 !important; }
+            #admin-marksheet-view .container { width: 210mm !important; max-width: 210mm !important;
+                margin: 0 !important; padding: 0 !important; }
+            #admin-marksheet-view .container .card {
+                width: 210mm; height: 297mm; margin: 0; border: 0; border-radius: 0;
+                box-shadow: none; overflow: hidden; }
+            #admin-marksheet-view .container .card .card-body {
+                background-size: 100% 100%;
+                -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            /* Thin, single table rules: 2px borders double up (border-collapse not
+               set) and print heavy — collapse them and drop to 1px. */
+            #admin-marksheet-view table { border-collapse: collapse !important; }
+            #admin-marksheet-view table,
+            #admin-marksheet-view th,
+            #admin-marksheet-view td,
+            #admin-marksheet-view .border-right { border-width: 1px !important; }
+            /* Action buttons never print. */
+            #admin-marksheet-view .btn, #admin-marksheet-view button, #admin-marksheet-view a { display: none !important; }
         }
     </style>
     @endsection

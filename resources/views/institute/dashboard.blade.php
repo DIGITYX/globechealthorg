@@ -4690,26 +4690,6 @@
                         </div>
                     </div>
 
-                    {{-- Attendance Record view modal (shared by both cohorts) --}}
-                    <div class="modal fade" id="instAttendanceViewModal" tabindex="-1" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered modal-xl">
-                            <div class="modal-content border-0 shadow">
-                                <div class="modal-header" style="background-color:#7a0202;">
-                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-eye me-2"></i>Attendance Record</h5>
-                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="result-inst-a-view mb-2"></div>
-                                    <div id="inst-a-view-body"></div>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
-                                    <a href="#" target="_blank" rel="noopener" class="btn text-white fze px-3 inst-a-print-btn" style="background-color:#7a0202;"><i class="bi bi-printer me-1"></i>Print / Save PDF</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                     {{-- ═══ NEW STUDENT CERTIFICATE DOCUMENTS (mirror of 22-26) ═══ --}}
                     @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate'] as $certKey => $certLabel)
                     @php $certPane = 'inst-new-cert-' . $certKey; @endphp

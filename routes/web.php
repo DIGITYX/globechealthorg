@@ -459,6 +459,7 @@ Route::middleware("auth:admin")->group(function () {
     Route::post("admin/attendance-record/reject", "RejectAttendanceRecord")->name("admin-attendance-record-reject");
     Route::post("admin/attendance-record/final-approve", "ApproveAttendanceFinal")->name("admin-attendance-record-final-approve");
     Route::get("admin/attendance-record/hours/{id}", "FetchAttendanceHours")->name("admin-attendance-record-hours");
+    Route::get("admin/attendance-record/view/{id}", "AdminAttendanceView")->name("admin-attendance-record-view");
     Route::get("admin/attendance-record/print/{id}", "AdminAttendancePrint")->name("admin-attendance-record-print");
     Route::get("admin/old-duplicates", "FetchOldDuplicateApplications")->name("admin-old-duplicates");
     Route::post("admin/old-duplicate/approve", "ApproveOldDuplicateApplication")->name("admin-old-duplicate-approve");
@@ -1195,7 +1196,6 @@ Route::middleware("auth:center")->group(function () {
     Route::post("institute/226-attendance-record/hours", "SaveInstitute226AttendanceHours")->name("institute-226-attendance-record-hours");
     Route::post("institute/226-attendance-record/submit", "Submit226AttendanceForApproval")->name("institute-226-attendance-record-submit");
     Route::get("institute/226-attendance-record/print/{id}", "Institute226AttendancePrint")->name("institute-226-attendance-record-print");
-    Route::get("institute/attendance-record/view-data", "InstituteAttendanceViewData")->name("institute-attendance-record-view-data");
     // 22-26 LOR (Letter of Recommendation)
     Route::post("institute/226-lor/request", "Institute226RequestLor")->name("institute-226-lor-request");
     Route::get("institute/226-lors", "Institute226LorLists")->name("institute-226-lors");

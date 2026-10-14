@@ -186,15 +186,15 @@
 
   
   @if(!empty($dupDoc))
-    @php
-        // Generation number: 1st, 2nd, 3rd… copy of THIS document for this
-        // enrollment.
-        $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dupDoc);
-    @endphp
     <style>
-      .dup-band { position: absolute; top: 412px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 3px; padding: 6px 22px; border-radius: 0 0 6px 6px; z-index: 61; }
+      /* The overlay seat is kept from the old design; the band itself is the
+         shared duplicate note, so the wording can never drift. */
+      .dup-band-wrap { position: absolute; top: 412px; left: 50%; transform: translateX(-50%); z-index: 61; }
+      .dup-band-wrap .dup-gen-note { margin: 0 !important; border-radius: 0 0 6px 6px !important; }
     </style>
-    <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
+    <div class="dup-band-wrap">
+        @include('verification._dup-gen-note', ['dupDoc' => $dupDoc])
+    </div>
   @endif
 
   <div class="abs recommend-line script">Upon the recommendation of the Central Examination Board of Council,</div>

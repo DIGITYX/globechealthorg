@@ -2403,8 +2403,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-center">' + pctCell + '</td>' +
                             '<td class="fze text-center">' + esc(r.issue_date) + '</td>' +
                             '<td class="fze text-center">' +
-                                '<button class="btn btn-sm btn-outline-primary fze inst-a-view" data-id="' + r.id + '" data-section="' + section + '"><i class="bi bi-eye me-1"></i>View</button> ' +
-                                '<a href="' + COHORTS[section].printUrl + '/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm text-white fze" style="background-color:#7a0202;"><i class="bi bi-printer me-1"></i>Print</a>' +
+                                // One View button only (like every other module): it opens the
+                                // record as a plain white document page in a new tab.
+                                '<a href="' + COHORTS[section].printUrl + '/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>' +
                             '</td>';
                         $body.append('<tr>' + cols3 + '</tr>');
                     });
@@ -2662,50 +2663,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 });
             }
 
-            // ── View modal (shared by both cohorts) ───────────────────
-            function openAttendanceView(id, section) {
-                $('.result-inst-a-view').html('');
-                $('#inst-a-view-body').html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
-                var printUrl = COHORTS[section].printUrl + '/' + id;
-                $('.inst-a-print-btn').attr('href', printUrl);
-                new bootstrap.Modal(document.getElementById('instAttendanceViewModal')).show();
-
-                $.get('{{ route("institute-attendance-record-view-data") }}', { id: id, section: section, _t: Date.now() }, function (res) {
-                    var d = res.data;
-                    var head = '<div class="fze main-font mb-2"><strong>' + esc(d.student_name) + '</strong> — ' + esc(d.enrollment_no)
-                        + ' &nbsp;|&nbsp; ' + esc(d.course)
-                        + (d.document_serial_no ? ' &nbsp;|&nbsp; <strong>' + d.document_serial_no + '</strong>' : '')
-                        + (d.issue_date ? ' &nbsp;|&nbsp; Issue: ' + d.issue_date : '')
-                        + '</div>';
-                    var overall = (d.total_percentage !== null && d.total_percentage !== undefined)
-                        ? '<div class="alert alert-success fze py-2"><strong>Overall Attendance: ' + Number(d.total_percentage).toFixed(2) + '%</strong></div>'
-                        : '<div class="alert alert-secondary fze py-2">Overall attendance not calculated yet.</div>';
-
-                    var body = head + overall;
-                    (d.years || []).forEach(function (yr) {
-                        body += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + esc(yr.year) + '</h6>';
-                        body += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
-                            '<thead><tr><th class="fze">Subject Code</th><th class="fze">Subject</th>' +
-                            '<th class="fze text-center">Total Hours (TH/PR)</th>' +
-                            '<th class="fze text-center">Conducted (TH/PR)</th>' +
-                            '<th class="fze text-center">Percentage (TH/PR)</th></tr></thead><tbody>';
-                        yr.rows.forEach(function (r) {
-                            body += '<tr><td class="fze">' + esc(r.subject_code) + '</td><td class="fze">' + esc(r.subject_name) + '</td>' +
-                                '<td class="fze text-center">' + hours(r.course_theory_hours) + ' / ' + hours(r.course_practical_hours) + '</td>' +
-                                '<td class="fze text-center">' + hours(r.theory_hours) + ' / ' + hours(r.practical_hours) + '</td>' +
-                                '<td class="fze text-center">' + pct(r.theory_percentage) + ' / ' + pct(r.practical_percentage) + '</td></tr>';
-                        });
-                        body += '</tbody></table></div>';
-                    });
-                    if (!(d.years || []).length) { body += '<p class="text-muted fze">No subjects recorded.</p>'; }
-                    $('#inst-a-view-body').html(body);
-                }).fail(function (xhr) {
-                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load record.';
-                    $('#inst-a-view-body').html('<div class="alert alert-danger fze">' + msg + '</div>');
-                });
-            }
-
-            // ── Wiring ────────────────────────────────────────────────
+            // ── Wiring ────────────────────────────────────────────
             Object.keys(COHORTS).forEach(function (section) {
                 var c = COHORTS[section];
 
@@ -2747,11 +2705,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Could not re-send.';
                     flash(c.requestResult, false, msg);
                 }).always(function () { $btn.prop('disabled', false); });
-            });
-
-            // View is cohort-agnostic, so it is bound once.
-            $(document).on('click', '.inst-a-view', function () {
-                openAttendanceView($(this).data('id'), $(this).data('section'));
             });
 
             // Live percentage recalculation while typing hours.

@@ -753,14 +753,16 @@ class Duplicate226Service
         $cert = \App\Models\Cert226::for((string) $certKey)->newQuery()->findOrFail($dupDoc->source_id);
 
         $dupNo = (string) $dupDoc->duplicate_no;
+        // A duplicate always prints ITS OWN date of issue — the one the admin
+        // entered for the copy at approval, never the original's.
         $issueDate = $dupDoc->date_of_issue
             ? $dupDoc->date_of_issue->format('d-m-Y')
-            : ($cert->issue_date ? \Carbon\Carbon::parse($cert->issue_date)->format('d-m-Y') : '');
+            : '';
 
         // Present the original with the duplicate's own identity stamped on it.
         $cert = clone $cert;
         $cert->certificate_no = $dupNo;
-        $cert->issue_date = $dupDoc->date_of_issue ?: $cert->issue_date;
+        $cert->issue_date = $dupDoc->date_of_issue ?: null;
         $cert->serial_no = $dupNo;
 
         return [
@@ -768,7 +770,6 @@ class Duplicate226Service
             'docLabel' => $cfg['label'],
             'docKey' => (string) $certKey,
             'dupDoc' => $dupDoc,
-            'isDuplicate' => true,
             'issueDateOverride' => $issueDate,
         ];
     }

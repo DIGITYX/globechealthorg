@@ -1,5 +1,6 @@
 {{-- MOI body — Medium of Instruction Certificate (GAHSC design) --}}
 <div class="ribbon">MEDIUM OF INSTRUCTION CERTIFICATE</div>
+@include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
 <div class="lead-in">TO WHOM IT MAY CONCERN</div>
 
 <div class="body-text">

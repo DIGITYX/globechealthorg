@@ -5049,6 +5049,32 @@
                                         </div>
                                     </div>
 
+                                    {{-- Shared Document Approve Modal (date of issue) — LOR / MOI /
+                                         Migration / Consolidated Marksheet / Provisional / Character /
+                                         Bonafide / Transfer / Course Completion, for both the 22-26
+                                         and the new-student cohorts. --}}
+                                    <div class="modal fade" id="docApproveModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-check-circle me-2"></i><span id="doc-approve-title">Approve Document</span></h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="result-doc-approve mb-2"></div>
+                                                    <p class="fze text-muted mb-2" id="doc-approve-note"></p>
+                                                    <label class="form-label fze main-font text-capitalize">date of issue</label>
+                                                    <input type="text" class="form-control fze main-font datepicker" id="doc-approve-date" placeholder="dd/mm/yyyy" maxlength="10" value="{{ date('d/m/Y') }}">
+                                                    <small class="text-muted fze">A Document Serial No. and Authentication No. will be issued on approval.</small>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="button" class="btn fze text-white px-4" id="doc-approve-confirm-btn" style="background-color:#7a0202;"><i class="bi bi-check-lg me-1"></i>Approve &amp; Issue</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     {{-- New Student Duplicate Approve Modal --}}
                                     <div class="modal fade" id="tnewDupApproveModal" tabindex="-1" aria-hidden="true">
                                         <div class="modal-dialog modal-lg modal-dialog-centered">

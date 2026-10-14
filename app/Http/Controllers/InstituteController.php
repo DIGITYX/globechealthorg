@@ -6263,7 +6263,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Lor226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-lor-view', ['lor' => $lor]);
+        return view('institute.226-lor-plain-view', ['lor' => $lor]);
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -6438,7 +6438,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Cert226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-cert-view', [
+        return view('institute.226-cert-plain-view', [
             'cert' => $cert,
             'docLabel' => $cfg['label'],
             'docKey' => $docKey,
@@ -6609,7 +6609,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Moi226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-moi-view', ['moi' => $moi]);
+        return view('institute.226-moi-plain-view', ['moi' => $moi]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -6776,7 +6776,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Migration226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-migration-view', ['migration' => $migration]);
+        return view('institute.226-migration-plain-view', ['migration' => $migration]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -6944,7 +6944,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-consolidated-view', ['consolidated' => $consolidated]);
+        return view('institute.226-consolidated-plain-view', ['consolidated' => $consolidated]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -7332,14 +7332,16 @@ class InstituteController extends Controller
             return view('institute.226-cert-view', $data);
         }
 
-        // Subject-wise attendance record — same printable page, duplicate-stamped.
+        // Subject-wise attendance record — the institute's own plain sheet, with
+        // the DUPLICATE band (the DP registry row is already shared as
+        // $authOverride above, so the copy prints its own DP serial).
         if ($doc->doc_type === 'attendance_record') {
             $record = \App\Models\AttendanceRecord::with('subjects')
                 ->where('section', '22_26')
                 ->findOrFail($doc->source_id);
             $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
-            $data['duplicate'] = $doc;
-            return view('attendance.record-print', $data);
+            $data['dupDoc'] = $doc;
+            return view('institute.226-attendance-record-plain-view', $data);
         }
 
         // LOR / MOI / Migration / Consolidated — reuse the original document view
@@ -7878,10 +7880,10 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
 
         [$model, $view, $idColumn] = match ($type) {
-            'lor' => [\App\Models\LorNew::class, 'institute.new-lor-view', 'lorId'],
-            'moi' => [\App\Models\MoiNew::class, 'institute.new-moi-view', 'moiId'],
-            'migration' => [\App\Models\MigrationNew::class, 'institute.new-migration-view', 'migrationId'],
-            'consolidated' => [\App\Models\ConsolidatedMarksheetNew::class, 'institute.new-consolidated-view', 'consolidatedId'],
+            'lor' => [\App\Models\LorNew::class, 'institute.new-lor-plain-view', 'lorId'],
+            'moi' => [\App\Models\MoiNew::class, 'institute.new-moi-plain-view', 'moiId'],
+            'migration' => [\App\Models\MigrationNew::class, 'institute.new-migration-plain-view', 'migrationId'],
+            'consolidated' => [\App\Models\ConsolidatedMarksheetNew::class, 'institute.new-consolidated-plain-view', 'consolidatedId'],
         };
 
         $doc = $model::where('id', $id)
@@ -8416,15 +8418,20 @@ class InstituteController extends Controller
             return view('institute.new-lor-view', ['lor' => $lor, 'dupDoc' => $doc]);
         }
 
-        // Subject-wise attendance record — same printable page as the original,
-        // stamped as a duplicate.
+        // Subject-wise attendance record — a duplicate keeps the design of the
+        // panel it is printed from: the official GAHSC sheet in the admin panel,
+        // the institute's own plain sheet on the institute side.
         if ($doc->doc_type === 'attendance_record') {
             $record = \App\Models\AttendanceRecord::with('subjects')
                 ->where('section', 'new')
                 ->findOrFail($doc->source_id);
             $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
-            $data['duplicate'] = $doc;
-            return view('attendance.record-print', $data);
+            if ($asAdmin) {
+                $data['dupDoc'] = $doc;
+                return view('admindashboard.documents.attendance-record-view', $data);
+            }
+            $data['dupDoc'] = $doc;
+            return view('institute.new-attendance-record-plain-view', $data);
         }
 
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_MOI) {
@@ -8439,6 +8446,14 @@ class InstituteController extends Controller
 
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_CONSOLIDATED) {
             $consolidated = \App\Models\ConsolidatedMarksheetNew::findOrFail($doc->source_id);
+            if ($asAdmin) {
+                // Admin panel: the same official sheet the original prints on.
+                return view('admindashboard.documents.consolidated-view', [
+                    'consolidated' => $consolidated,
+                    'section' => 'new',
+                    'dupDoc' => $doc,
+                ]);
+            }
             return view('institute.new-consolidated-view', ['consolidated' => $consolidated, 'dupDoc' => $doc]);
         }
 
@@ -8474,8 +8489,16 @@ class InstituteController extends Controller
 
             $syllabusYear = $semSem->syllabus_year;
 
-            return view('admindashboard.marksheet-semester-view-approved', compact(
-                'marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'
+            return view('admindashboard.marksheet-semester-view-approved', array_merge(
+                compact('marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'),
+                [
+                    // The copy's OWN date of issue (admin-entered at approval) —
+                    // never the original semester's result-declared date.
+                    'dupDoc' => $doc,
+                    'declaredIssueDate' => $doc->date_of_issue
+                        ? $doc->date_of_issue->format('d-m-Y')
+                        : null,
+                ]
             ));
         }
 
@@ -8486,6 +8509,11 @@ class InstituteController extends Controller
         // Six certificate documents — shared cert design, duplicate-stamped.
         if (($certKey = \App\Models\DuplicateNewDocument::certKeyFor($doc->doc_type)) !== null) {
             $data = $this->certNewDuplicateViewData($doc);
+            if ($asAdmin) {
+                // Admin panel: the same official sheet the original prints on.
+                $data['section'] = 'new';
+                return view('admindashboard.documents.cert-view', $data);
+            }
             return view('institute.226-cert-view', $data);
         }
 
@@ -8537,7 +8565,7 @@ class InstituteController extends Controller
 
             return view('admindashboard.institute-student-certificate', compact(
                 'student', 'document', 'sign', 'dates', 'certificateNo'
-            ));
+            ) + ['dupDoc' => $doc]);
         }
 
         abort(404, 'Unknown duplicate document type.');
@@ -8731,7 +8759,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\CertNew::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-cert-view', [
+        return view('institute.new-cert-plain-view', [
             'cert' => $cert,
             'docLabel' => $cfg['label'],
             'docKey' => $docKey,
@@ -8753,13 +8781,15 @@ class InstituteController extends Controller
         $cert = \App\Models\CertNew::for((string) $certKey)->newQuery()->findOrFail($dupDoc->source_id);
 
         $dupNo = (string) $dupDoc->duplicate_no;
+        // A duplicate always prints ITS OWN date of issue — the one the admin
+        // entered for the copy at approval, never the original's.
         $issueDate = $dupDoc->date_of_issue
             ? $dupDoc->date_of_issue->format('d-m-Y')
-            : ($cert->issue_date ? \Carbon\Carbon::parse($cert->issue_date)->format('d-m-Y') : '');
+            : '';
 
         $cert = clone $cert;
         $cert->certificate_no = $dupNo;
-        $cert->issue_date = $dupDoc->date_of_issue ?: $cert->issue_date;
+        $cert->issue_date = $dupDoc->date_of_issue ?: null;
         $cert->serial_no = $dupNo;
 
         return [
@@ -8767,7 +8797,6 @@ class InstituteController extends Controller
             'docLabel' => $cfg['label'],
             'docKey' => (string) $certKey,
             'dupDoc' => $dupDoc,
-            'isDuplicate' => true,
             'issueDateOverride' => $issueDate,
             'batchText' => 'New Student',
             'sectionText' => 'NEW STUDENT',
@@ -9175,42 +9204,6 @@ class InstituteController extends Controller
         }
     }
 
-    /** Read-only record data for the institute view modal. */
-    public function InstituteAttendanceViewData(Request $request)
-    {
-        $request->validate(['id' => 'required|integer', 'section' => 'required|in:22_26,new']);
-
-        try {
-            $institute = Auth::guard('center')->user();
-            $record = $this->findOwnAttendanceRecord($institute, $request->section, $request->id)
-                ->load('subjects');
-
-            $service = new \App\Services\AttendanceRecordService();
-
-            return response()->json([
-                'status' => 200,
-                'data' => [
-                    'id' => $record->id,
-                    'document_serial_no' => app(\App\Services\DocumentAuthenticationService::class)->serialFor($record, 'AT'),
-                    'enrollment_no' => $record->enrollment_no,
-                    'student_name' => $record->student_name,
-                    'course' => $record->course,
-                    'institute_name' => $record->institute_name,
-                    'section_label' => $record->sectionLabel(),
-                    'status' => $record->status,
-                    'issue_date' => $record->issue_date ? \Carbon\Carbon::parse($record->issue_date)->format('d-m-Y') : null,
-                    'amount' => $record->amount !== null ? (float) $record->amount : null,
-                    'total_percentage' => $record->total_percentage !== null ? (float) $record->total_percentage : null,
-                    'years' => $service->subjectsByYear($record),
-                ],
-            ]);
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
-        } catch (\Exception $e) {
-            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
-        }
-    }
-
     /** Printable attendance record page (22-26). */
     public function Institute226AttendancePrint($id)
     {
@@ -9223,7 +9216,15 @@ class InstituteController extends Controller
         return $this->attendancePrint($id, 'new');
     }
 
-    /** Renders the printable page; only approved records are printable. */
+    /**
+     * Renders the printable page; only approved records are printable.
+     *
+     * Both cohorts print the institute panel's plain white sheet — the same
+     * design as the other institute-panel documents (LOR / MOI / Migration /
+     * certificates / consolidated): no QR, no barcode, no signature (see
+     * institute/partials/plain-document.blade.php). The admin panel keeps the
+     * official GAHSC sheet (admindashboard.documents.attendance-record-view).
+     */
     protected function attendancePrint($id, string $section)
     {
         $institute = Auth::guard('center')->user();
@@ -9236,6 +9237,8 @@ class InstituteController extends Controller
 
         $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
 
-        return view('attendance.record-print', $data);
+        return view($section === 'new'
+            ? 'institute.new-attendance-record-plain-view'
+            : 'institute.226-attendance-record-plain-view', $data);
     }
 }

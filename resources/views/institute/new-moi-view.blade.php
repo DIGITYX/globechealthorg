@@ -23,16 +23,7 @@
     'docClass' => 'moi',
     'bodyView' => 'institute.partials.body-moi',
 ])
-<script>
-    document.getElementById('downloadPdfBtn').addEventListener('click', function () {
-        var original = document.title;
-        document.title = '{{ $pdfName }}';
-        window.addEventListener('afterprint', function restore() {
-            document.title = original;
-            window.removeEventListener('afterprint', restore);
-        });
-        setTimeout(function () { window.print(); }, 60);
-    });
-</script>
+{{-- Download PDF + Print are handled by the shared sheet partial
+     (institute.partials.gahsc-document). --}}
 </body>
 </html>

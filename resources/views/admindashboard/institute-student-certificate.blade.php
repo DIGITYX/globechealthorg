@@ -147,7 +147,7 @@
                         @endif
                     </div>
                 </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 140px;  margin-top: 0px; align-items: center;">
+                <div style="display: flex; justify-content: space-between; padding: 0px 140px;  margin-top: {{ !empty($dupDoc) ? '-15px' : '0px' }}; align-items: center;">
                     <div>
                         <div class="fw-bold" style="color: #7A0202;">DATE : {{ $dates->date_of_issue ?? $dates->approved_at ? date('d-m-Y', strtotime($dates->approved_at)) : date('d-m-Y') }}</div>
                     </div>

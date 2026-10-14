@@ -114,6 +114,16 @@
 
     $pdfName = 'Consolidated_Marksheet_' . trim(preg_replace('/[^A-Za-z0-9]+/', '_',
         $enrollmentNo . '_' . ($consolidated->student_name ?? '')), '_');
+
+    // Same paginated transcript design (two semesters per A4). The marks table and
+    // result summary feed the shared ledger partial.
+    $semData = array_map(fn ($g) => ['label' => (string) ($g['year'] ?? ''), 'rows' => $g['rows'] ?? []], $msYears);
+    $summary = [
+        'Total Marks' => $msTotals['obtained'] . ' / ' . $msTotals['maximum'],
+        'Percentage'  => $msTotals['percentage'] !== null ? $msTotals['percentage'] . '%' : '—',
+        'Grade'       => $msTotals['grade'] ?? '—',
+        'Result'      => $msTotals['result'] ?: '—',
+    ];
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -121,22 +131,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consolidated Marksheet_{{ $pdfName }}</title>
-    <style>
-        body { margin: 0; background: #d9d4c7; }
-        @media print { body { background: #fff !important; } }
-    </style>
 </head>
 <body>
-@include('institute.partials.gahsc-document', [
+@include('institute.partials.ledger-sheet', [
     'doc'       => $consolidated,
     'docCode'   => 'CM',
     'section'   => $section,
     'docTitle'  => 'Consolidated Marksheet',
-    'docClass'  => $docClass,
-    'bodyView'  => 'admindashboard.documents.partials.body-consolidated',
-    'refLabel'  => 'Serial No.',
+    'tableType' => 'marks',
+    'semData'   => $semData,
+    'summary'   => $summary,
 ])
-{{-- Download PDF + Print are handled by the shared sheet partial
-     (institute.partials.gahsc-document). --}}
 </body>
 </html>

@@ -60,6 +60,10 @@
                     <td>{{ strtoupper($row['grade'] ?: ($row['result'] ?: '—')) }}</td>
                 </tr>
             @endforeach
+            @unless ($loop->last)
+                {{-- Spacer between semesters so each term's marks read as its own block. --}}
+                <tr aria-hidden="true"><td colspan="8" style="height:12px;border:none;background:transparent;padding:0;"></td></tr>
+            @endunless
         @empty
             <tr><td colspan="8">No approved marks are recorded for this candidate.</td></tr>
         @endforelse

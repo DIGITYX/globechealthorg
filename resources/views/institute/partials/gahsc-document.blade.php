@@ -436,13 +436,11 @@
     .page.prov .res-box dd.pass { font-size: 14px; }
 
     /* ---------- Character Certificate ---------- */
-    .page.chr .content      { inset: 32px 44px; }
-    .page.chr .ref          { margin-top: 18px; }
-    .page.chr .corner       { width: 84px; height: 84px; }
-    .page.chr .lead-in      { margin: 12px 0 4px; font-size: 15px; }
-    .page.chr .body-text    { margin-top: 38px; font-size: 15.5px; line-height: 2.2; }
-    .page.chr .body-text p  { margin: 0 0 20px; }
-    .page.chr .sigs         { bottom: 190px; }
+    /* Character uses the SAME sheet layout as the LOR (shared base) — only the
+       ribbon and body top margins are trimmed, exactly like .page.lor. */
+    .page.chr .ribbon      { margin-top: 12px; }
+    .page.chr .body-text   { margin-top: 14px; font-size: 16.5px; }
+    .page.chr .sigs        { bottom: 188px; }
 
     /* ---------- Bonafide Certificate ---------- */
     .page.bon .lead-in      { font-weight: bold; letter-spacing: 2px; }

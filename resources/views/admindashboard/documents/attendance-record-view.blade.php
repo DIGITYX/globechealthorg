@@ -13,8 +13,9 @@
      * the "dense" typography and, past that, continues on a further sheet
      * instead of clipping (see docs/OFFICIAL_DOCUMENT_DESIGN_GUIDE.md §6).
      */
-    $rowCount = collect($years)->sum(fn ($group) => count($group['rows'] ?? []));
-    $docClass = 'rec' . ($rowCount > 8 ? ' dense' : '');
+    // Prose certificate (no subject table), so it uses the fixed single-page
+    // certificate layout (.page.att) — see body-attendance-record.
+    $docClass = 'att';
 
     $pdfName = 'Attendance_Record_' . trim(preg_replace('/[^A-Za-z0-9]+/', '_',
         ($record->enrollment_no ?? '') . '_' . ($record->student_name ?? '')), '_');

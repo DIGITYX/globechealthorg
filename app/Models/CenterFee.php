@@ -19,9 +19,14 @@ class CenterFee extends Model
         'center_fee1',
         'center_fee2',
         'center_fee3',
-        'old_fee',
+        'old_fee1',
+        'old_fee2',
+        'old_fee3',
         'consultant_fee',
     ];
+
+    /** Old fee tiers available for allotment on an institute (new-student flow). */
+    public const OLD_FEE_TYPES = ['old_fee1', 'old_fee2', 'old_fee3'];
 
     protected function casts(): array
     {
@@ -29,9 +34,36 @@ class CenterFee extends Model
             'center_fee1'    => 'decimal:2',
             'center_fee2'    => 'decimal:2',
             'center_fee3'    => 'decimal:2',
-            'old_fee'        => 'decimal:2',
+            'old_fee1'       => 'decimal:2',
+            'old_fee2'       => 'decimal:2',
+            'old_fee3'       => 'decimal:2',
             'consultant_fee' => 'decimal:2',
         ];
+    }
+
+    public static function oldFeeTypeLabel(?string $feeType): string
+    {
+        return match ($feeType) {
+            'old_fee1' => 'Old Fee 1',
+            'old_fee2' => 'Old Fee 2',
+            'old_fee3' => 'Old Fee 3',
+            default    => 'Old Fee',
+        };
+    }
+
+    /**
+     * Old fee for a concluded session — taken from the institute's allotted old
+     * fee tier (old_fee_type) instead of a single course-level old fee.
+     * Falls back to the baseline (first) tier when no tier is allotted yet.
+     */
+    public static function resolveOldFee(self $feeRow, AddInstitute $institute): float
+    {
+        $feeType = $institute->old_fee_type;
+        if ($feeType && in_array($feeType, self::OLD_FEE_TYPES, true)) {
+            return (float) $feeRow->{$feeType};
+        }
+
+        return (float) $feeRow->old_fee1;
     }
 
     public function departmentInfo()
@@ -109,7 +141,7 @@ class CenterFee extends Model
         }
 
         if (!self::isCurrentSession($sessionName)) {
-            return (float) $feeRow->old_fee;
+            return self::resolveOldFee($feeRow, $institute);
         }
 
         $feeType = $institute->center_fee_type;
@@ -144,11 +176,15 @@ class CenterFee extends Model
         $feeType   = $institute->center_fee_type;
 
         if (!$isCurrent) {
+            $oldFeeType = $institute->old_fee_type;
             return [
-                'fee'                => (float) $feeRow->old_fee,
-                'fee_label'          => 'Old Fee (Session Concluded)',
+                'fee'                => self::resolveOldFee($feeRow, $institute),
+                'fee_label'          => $oldFeeType
+                    ? self::oldFeeTypeLabel($oldFeeType) . ' (Allotted)'
+                    : 'Old Fee (Session Concluded)',
                 'is_current_session' => false,
                 'center_fee_type'    => $feeType,
+                'old_fee_type'       => $oldFeeType,
                 'has_center_fee'     => true,
             ];
         }

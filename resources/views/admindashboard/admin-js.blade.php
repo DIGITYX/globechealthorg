@@ -7480,6 +7480,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#edit-institute-date').val(editDate);
                     $('#edit-institute-years').val(inst.institute_years || '');
                     $('#edit-center-fee-type').val(inst.center_fee_type || '');
+                    $('#edit-new-old-fee-type').val(inst.old_fee_type || '');
                     // Fee-tier allotment options were trimmed to Old Fee 1-3 (they come from
                     // the Academic Old / 22-26 center fee menus). Legacy consultant/new-fee
                     // allotments deliberately show as "-- None --" instead of a blank select.
@@ -11408,7 +11409,9 @@ function dsFormatDisplay(dateStr) {
                     fee1: $(this).find('.cf-fee1').val(),
                     fee2: $(this).find('.cf-fee2').val(),
                     fee3: $(this).find('.cf-fee3').val(),
-                    old: $(this).find('.cf-old-fee').val(),
+                    old1: $(this).find('.cf-old-fee1').val(),
+                    old2: $(this).find('.cf-old-fee2').val(),
+                    old3: $(this).find('.cf-old-fee3').val(),
                     consultant: $(this).find('.cf-consultant-fee').val()
                 };
             });
@@ -11457,7 +11460,7 @@ function dsFormatDisplay(dateStr) {
                             // Distinguish "department has no courses" from "no search match"
                             $('#cf-add-table-wrapper').show();
                             $('#cf-add-empty').hide();
-                            $('#cf-add-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                            $('#cf-add-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
                             $('#cf-add-pagination').empty();
                             return;
                         }
@@ -11483,7 +11486,9 @@ function dsFormatDisplay(dateStr) {
                         const v1 = pending.fee1 !== undefined ? pending.fee1 : (existing.center_fee1 ?? 0);
                         const v2 = pending.fee2 !== undefined ? pending.fee2 : (existing.center_fee2 ?? 0);
                         const v3 = pending.fee3 !== undefined ? pending.fee3 : (existing.center_fee3 ?? 0);
-                        const vo = pending.old !== undefined ? pending.old : (existing.old_fee ?? 0);
+                        const vo1 = pending.old1 !== undefined ? pending.old1 : (existing.old_fee1 ?? 0);
+                        const vo2 = pending.old2 !== undefined ? pending.old2 : (existing.old_fee2 ?? 0);
+                        const vo3 = pending.old3 !== undefined ? pending.old3 : (existing.old_fee3 ?? 0);
                         const vc = pending.consultant !== undefined ? pending.consultant : (existing.consultant_fee ?? 0);
                         rows += `
                             <tr data-course="${courseName}" data-duration="${cfDuration}" data-department="${dept}">
@@ -11493,7 +11498,9 @@ function dsFormatDisplay(dateStr) {
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee1 text-center" min="0" step="0.01" value="${v1}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee2 text-center" min="0" step="0.01" value="${v2}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
-                                <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee text-center" min="0" step="0.01" value="${vo}" placeholder="0"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee1 text-center" min="0" step="0.01" value="${vo1}" placeholder="0"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee2 text-center" min="0" step="0.01" value="${vo2}" placeholder="0"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee3 text-center" min="0" step="0.01" value="${vo3}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-consultant-fee text-center" min="0" step="0.01" value="${vc}" placeholder="0"></td>
                                 <td class="text-center align-middle">
                                     <button class="btn btn-sm text-white fze cf-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-duration="${cfDuration}" data-dept="${dept}">
@@ -11581,7 +11588,9 @@ function dsFormatDisplay(dateStr) {
                     center_fee1: feeData.fee1,
                     center_fee2: feeData.fee2,
                     center_fee3: feeData.fee3,
-                    old_fee: feeData.old,
+                    old_fee1: feeData.old1,
+                    old_fee2: feeData.old2,
+                    old_fee3: feeData.old3,
                     consultant_fee: feeData.consultant
                 },
                 success: function () {
@@ -11621,7 +11630,9 @@ function dsFormatDisplay(dateStr) {
                 fee1: row.find('.cf-fee1').val(),
                 fee2: row.find('.cf-fee2').val(),
                 fee3: row.find('.cf-fee3').val(),
-                old: row.find('.cf-old-fee').val(),
+                old1: row.find('.cf-old-fee1').val(),
+                old2: row.find('.cf-old-fee2').val(),
+                old3: row.find('.cf-old-fee3').val(),
                 consultant: row.find('.cf-consultant-fee').val()
             };
             saveCenterFeeData(dept, course, feeData, btn, null, false, duration);
@@ -11738,7 +11749,7 @@ function dsFormatDisplay(dateStr) {
                             // Distinguish "department has no courses" from "no search match"
                             $('#cf-view-table-wrapper').show();
                             $('#cf-view-empty').hide();
-                            $('#cf-view-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                            $('#cf-view-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
                             $('#cf-view-pagination').empty();
                             return;
                         }
@@ -11767,7 +11778,9 @@ function dsFormatDisplay(dateStr) {
                                     data-fee1="${f.center_fee1}"
                                     data-fee2="${f.center_fee2}"
                                     data-fee3="${f.center_fee3}"
-                                    data-old="${f.old_fee}"
+                                    data-old1="${f.old_fee1}"
+                                    data-old2="${f.old_fee2}"
+                                    data-old3="${f.old_fee3}"
                                     data-con="${f.consultant_fee}">
                                     <i class="bi bi-pencil"></i> Edit
                                 </button>
@@ -11784,7 +11797,9 @@ function dsFormatDisplay(dateStr) {
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee1 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee2 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee3 : 0)}</td>
-                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee : 0)}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee1 : 0)}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee2 : 0)}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee3 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.consultant_fee : 0)}</td>
                                 <td class="text-center align-middle">${actions}</td>
                             </tr>`;
@@ -11856,7 +11871,9 @@ function dsFormatDisplay(dateStr) {
             $('#cf-edit-fee1').val(btn.data('fee1'));
             $('#cf-edit-fee2').val(btn.data('fee2'));
             $('#cf-edit-fee3').val(btn.data('fee3'));
-            $('#cf-edit-old-fee').val(btn.data('old'));
+            $('#cf-edit-old-fee1').val(btn.data('old1'));
+            $('#cf-edit-old-fee2').val(btn.data('old2'));
+            $('#cf-edit-old-fee3').val(btn.data('old3'));
             $('#cf-edit-consultant-fee').val(btn.data('con'));
             $('.result-cf-edit').html('');
             new bootstrap.Modal(document.getElementById('editCenterFeeModal')).show();
@@ -11872,7 +11889,9 @@ function dsFormatDisplay(dateStr) {
             const fee1    = $('#cf-edit-fee1').val();
             const fee2    = $('#cf-edit-fee2').val();
             const fee3    = $('#cf-edit-fee3').val();
-            const oldFee  = $('#cf-edit-old-fee').val();
+            const oldFee1 = $('#cf-edit-old-fee1').val();
+            const oldFee2 = $('#cf-edit-old-fee2').val();
+            const oldFee3 = $('#cf-edit-old-fee3').val();
             const conFee  = $('#cf-edit-consultant-fee').val();
 
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-2"></i>Saving...');
@@ -11888,7 +11907,9 @@ function dsFormatDisplay(dateStr) {
                     center_fee1: fee1,
                     center_fee2: fee2,
                     center_fee3: fee3,
-                    old_fee: oldFee,
+                    old_fee1: oldFee1,
+                    old_fee2: oldFee2,
+                    old_fee3: oldFee3,
                     consultant_fee: conFee
                 },
                 success: function () {
@@ -20785,14 +20806,12 @@ function dsFormatDisplay(dateStr) {
                     html += '<button class="btn btn-sm btn-info fze me-1 pledge-view-btn" data-id="' + p.id + '"><i class="bi bi-eye"></i></button>';
                     html += '<button class="btn btn-sm btn-success fze me-1 pledge-approve-btn" data-id="' + p.id + '"><i class="fa-solid fa-check"></i> Approve</button>';
                     html += '<button class="btn btn-sm btn-warning fze me-1 pledge-reject-btn" data-id="' + p.id + '" data-bs-toggle="modal" data-bs-target="#reject-pledge-modal"><i class="fa-solid fa-xmark"></i> Reject</button>';
-                    html += '<button class="btn btn-sm btn-danger fze pledge-delete-btn" data-id="' + p.id + '"><i class="fa-solid fa-trash"></i></button>';
                     html += '</td>';
                 } else {
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze me-1 pledge-view-btn" data-id="' + p.id + '"><i class="bi bi-eye"></i></button>';
                     if (status === 'approved') {
                         html += '<a href="{{ url("pledge-certificate") }}/' + p.id + '" target="_blank" class="btn btn-sm btn-success fze me-1" title="Download Certificate"><i class="bi bi-file-earmark-pdf"></i> Certificate</a>';
-                        html += '<button class="btn btn-sm btn-danger fze pledge-delete-btn" data-id="' + p.id + '"><i class="fa-solid fa-trash"></i></button>';
                     }
                     html += '</td>';
                 }
@@ -21010,7 +21029,7 @@ function dsFormatDisplay(dateStr) {
             var search = $('#verification-' + status + '-search').val();
             $.get('{{ route("fetch-enrollment-verifications") }}', { status: status, search: search, _t: Date.now() }, function(data) {
                 if (!data.length) {
-                    var colCount = status === 'rejected' ? 6 : 7;
+                    var colCount = status === 'rejected' ? 7 : 8;
                     $('#' + tbodyId).html('<tr><td colspan="' + colCount + '" class="text-center fze text-muted py-3">No ' + status + ' verification requests.</td></tr>');
                     return;
                 }
@@ -21018,14 +21037,16 @@ function dsFormatDisplay(dateStr) {
                     self: 'Self',
                     father_mother: 'Father / Mother',
                     private_employer: 'Private Employer',
-                    government_employer: 'Government Employer'
+                    government_employer: 'Government Employer',
+                    other: 'Other'
                 };
                 var forLabels = { education: 'Education', job: 'Job' };
                 var html = '';
                 data.forEach(function(v, i) {
                     html += '<tr>';
                     html += '<td class="fze">' + (i + 1) + '</td>';
-                    html += '<td class="fze">' + v.ref_no + '</td>';
+                    html += '<td class="fze">' + (v.application_no || '-') + '</td>';
+                    html += '<td class="fze">' + (v.ref_no || '-') + '</td>';
                     html += '<td class="fze text-capitalize">' + v.applicant_name + '<br><small class="text-muted">' + (relationshipLabels[v.relationship] || v.relationship) + '</small></td>';
                     html += '<td class="fze text-capitalize">' + v.candidate_name + '<br><small class="text-muted">' + v.enrollment_no + '</small></td>';
                     if (status === 'rejected') {
@@ -21042,18 +21063,15 @@ function dsFormatDisplay(dateStr) {
                         html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
                         html += '<button class="btn btn-sm btn-success fze me-1 verification-approve-btn" data-id="' + v.id + '"><i class="fa-solid fa-check"></i> Approve</button>';
                         html += '<button class="btn btn-sm btn-warning fze me-1 verification-reject-btn" data-id="' + v.id + '" data-bs-toggle="modal" data-bs-target="#reject-verification-modal"><i class="fa-solid fa-xmark"></i> Reject</button>';
-                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
                         html += '</td>';
                     } else if (status === 'approved') {
                         html += '<td class="fze">' + (v.approved_at || v.created_at || '-') + '</td>';
                         html += '<td class="text-center">';
                         html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
-                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
                         html += '</td>';
                     } else {
                         html += '<td class="text-center">';
                         html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
-                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
                         html += '</td>';
                     }
                     html += '</tr>';
@@ -21087,11 +21105,15 @@ function dsFormatDisplay(dateStr) {
                     self: 'Self',
                     father_mother: 'Father / Mother',
                     private_employer: 'Private Employer',
-                    government_employer: 'Government Employer'
+                    government_employer: 'Government Employer',
+                    other: 'Other'
                 };
                 $('#verification-view-ref-no').text(v.ref_no || '\u2014');
+                $('#verification-view-application-no').text(v.application_no || '\u2014');
                 $('#verification-view-applicant').text(v.applicant_name || '\u2014');
                 $('#verification-view-relationship').text(relationshipLabels[v.relationship] || v.relationship || '\u2014');
+                $('#verification-view-organisation').text(v.organisation_name || '\u2014');
+                $('#verification-view-designation').text(v.designation || '\u2014');
                 $('#verification-view-email').text(v.email || '\u2014');
                 $('#verification-view-mobile').text(v.mobile_no || '\u2014');
                 $('#verification-view-address').text(v.address || '\u2014');

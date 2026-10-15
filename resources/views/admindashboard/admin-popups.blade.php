@@ -794,8 +794,16 @@
                         <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-fee3" min="0" step="0.01">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label fze main-font text-capitalize">Old Fee (₹)</label>
-                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-old-fee" min="0" step="0.01">
+                        <label class="form-label fze main-font text-capitalize">Old Fee 1 (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-old-fee1" min="0" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fze main-font text-capitalize">Old Fee 2 (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-old-fee2" min="0" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fze main-font text-capitalize">Old Fee 3 (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-old-fee3" min="0" step="0.01">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fze main-font text-capitalize">Consultant Fee (₹)</label>
@@ -1130,6 +1138,14 @@
             <span class="verification-field-label fze main-font">Send Verification By</span>
             <div class="verification-field-value fze main-font" id="verification-view-delivery">—</div>
           </div>
+          <div class="col-md-6">
+            <span class="verification-field-label fze main-font">Organisation Name</span>
+            <div class="verification-field-value fze main-font" id="verification-view-organisation">—</div>
+          </div>
+          <div class="col-md-6">
+            <span class="verification-field-label fze main-font">Designation</span>
+            <div class="verification-field-value fze main-font" id="verification-view-designation">—</div>
+          </div>
           <div class="col-md-12">
             <span class="verification-field-label fze main-font">Address</span>
             <div class="verification-field-value fze main-font" id="verification-view-address">—</div>
@@ -1141,6 +1157,10 @@
         <h6 class="verification-section-title main-font"><i class="bi bi-search me-2"></i>Verification Details</h6>
         <div class="row g-4">
           <div class="col-md-4">
+            <span class="verification-field-label fze main-font">Application No.</span>
+            <div class="verification-field-value fze main-font" id="verification-view-application-no">—</div>
+          </div>
+          <div class="col-md-4">
             <span class="verification-field-label fze main-font">Candidate Name</span>
             <div class="verification-field-value fze main-font" id="verification-view-candidate">—</div>
           </div>
@@ -1149,7 +1169,7 @@
             <div class="verification-field-value fze main-font" id="verification-view-enrollment">—</div>
           </div>
           <div class="col-md-4">
-            <span class="verification-field-label fze main-font">Marksheet / Degree No.</span>
+            <span class="verification-field-label fze main-font">Final Marksheet / Certificate</span>
             <div class="verification-field-value fze main-font" id="verification-view-marksheet">—</div>
           </div>
           <div class="col-md-12">

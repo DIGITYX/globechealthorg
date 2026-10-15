@@ -4385,7 +4385,7 @@ class InstituteController extends Controller
                         'center3' => (float) $row->center_fee3,
                         default   => null,
                     },
-                    'old_fee'     => (float) $row->old_fee,
+                    'old_fee'     => \App\Models\CenterFee::resolveOldFee($row, $institute),
                 ];
             });
 

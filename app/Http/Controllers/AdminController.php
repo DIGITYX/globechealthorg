@@ -4841,6 +4841,7 @@ class AdminController extends Controller
                 "institute-years" => "nullable|integer|in:1,2,3,5,10",
                 "institute-password" => "required|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
                 "center-fee-type" => "nullable|in:center1,center2,center3",
+                "new-old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3",
                 "old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3,consultant_fee",
                 "fee-226-type" => "nullable|in:old_fee1,old_fee2,old_fee3,new_fee,consultant_fee",
                 "head-name" => "nullable|string|max:255",
@@ -4865,6 +4866,7 @@ class AdminController extends Controller
                 "institute-password.min" => "Password must be at least 8 characters",
                 "institute-password.regex" => "Password must contain uppercase, lowercase & digit",
                 "center-fee-type.in" => "Please select a valid center fee type",
+                "new-old-fee-type.in" => "Please select a valid old fee type",
             ],
         );
 
@@ -4914,6 +4916,7 @@ class AdminController extends Controller
             "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : null,
             "institute_status" => 'active',
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "old_fee_type" => $request["new-old-fee-type"] ?? null,
             "old_center_fee_type" => $request["old-fee-type"] ?? null,
             "fee_226_type" => $request["fee-226-type"] ?? null,
             "head_name" => $request["head-name"] ?? null,
@@ -4959,6 +4962,7 @@ class AdminController extends Controller
             "password" => "nullable|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
             "institute-logo" => "nullable|mimes:jpg,png,jpeg|max:1024",
             "center-fee-type" => "nullable|in:center1,center2,center3",
+            "new-old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3",
             "old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3,consultant_fee",
             "fee-226-type" => "nullable|in:old_fee1,old_fee2,old_fee3,new_fee,consultant_fee",
             "head-name" => "nullable|string|max:255",
@@ -5022,6 +5026,7 @@ class AdminController extends Controller
             "institute_address" => $request["institute-address"] ?? null,
             "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : $institute->institute_years,
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "old_fee_type" => $request["new-old-fee-type"] ?? null,
             "old_center_fee_type" => $request["old-fee-type"] ?? null,
             "fee_226_type" => $request["fee-226-type"] ?? null,
             "head_name" => $request["head-name"] ?? null,
@@ -5122,7 +5127,9 @@ class AdminController extends Controller
             'center_fee1'    => 'required|numeric|min:0',
             'center_fee2'    => 'required|numeric|min:0',
             'center_fee3'    => 'required|numeric|min:0',
-            'old_fee'        => 'required|numeric|min:0',
+            'old_fee1'       => 'required|numeric|min:0',
+            'old_fee2'       => 'required|numeric|min:0',
+            'old_fee3'       => 'required|numeric|min:0',
             'consultant_fee' => 'required|numeric|min:0',
         ], [
             'department.required'     => 'Please select a department.',
@@ -5130,7 +5137,9 @@ class AdminController extends Controller
             'center_fee1.required'    => 'Center Fee 1 is required.',
             'center_fee2.required'    => 'Center Fee 2 is required.',
             'center_fee3.required'    => 'Center Fee 3 is required.',
-            'old_fee.required'        => 'Old fee is required.',
+            'old_fee1.required'       => 'Old Fee 1 is required.',
+            'old_fee2.required'       => 'Old Fee 2 is required.',
+            'old_fee3.required'       => 'Old Fee 3 is required.',
             'consultant_fee.required' => 'Consultant fee is required.',
         ]);
 
@@ -5142,7 +5151,9 @@ class AdminController extends Controller
                 'center_fee1'    => $validated['center_fee1'],
                 'center_fee2'    => $validated['center_fee2'],
                 'center_fee3'    => $validated['center_fee3'],
-                'old_fee'        => $validated['old_fee'],
+                'old_fee1'       => $validated['old_fee1'],
+                'old_fee2'       => $validated['old_fee2'],
+                'old_fee3'       => $validated['old_fee3'],
                 'consultant_fee' => $validated['consultant_fee'],
             ]
         );
@@ -7611,6 +7622,92 @@ class AdminController extends Controller
     }
 
     /**
+     * Case/whitespace-insensitive equality filter for a seat-key column.
+     * Batch months / sessions come from the batch schedule (which is session- and
+     * exam-held driven) and are matched against student rows, so a casing or
+     * trailing-space drift must not silently drop a genuine occupant.
+     */
+    private function whereSeatKey($query, string $column, ?string $value)
+    {
+        if ($value === null || trim((string) $value) === '') {
+            return $query; // no filter when the key part is unknown
+        }
+
+        return $query->whereRaw('LOWER(TRIM(' . $column . ')) = ?', [mb_strtolower(trim((string) $value))]);
+    }
+
+    /** Count approved NEW-student admissions consuming a seat (course+session+month). */
+    private function countNewStudentSeats(?string $course, ?string $session, ?string $month): int
+    {
+        if ($course === null || trim($course) === '') {
+            return 0;
+        }
+
+        $admin = $this->whereSeatKey(
+            \App\Models\StudentPersonalDetails::whereRaw('LOWER(TRIM(status)) = ?', ['approved']),
+            'applicant_course', $course
+        );
+        $admin = $this->whereSeatKey($admin, 'applicant_course_session', $session);
+        $admin = $this->whereSeatKey($admin, 'applicant_course_month', $month)->count();
+
+        $institute = $this->whereSeatKey(
+            \App\Models\InstituteStudentPersonalDetails::whereRaw('LOWER(TRIM(status)) = ?', ['approved']),
+            'applicant_course', $course
+        );
+        $institute = $this->whereSeatKey($institute, 'applicant_course_session', $session);
+        $institute = $this->whereSeatKey($institute, 'applicant_course_month', $month)->count();
+
+        $online = $this->whereSeatKey(
+            \App\Models\OnlineApplication::whereRaw('LOWER(TRIM(status)) = ?', ['approved'])->whereNotNull('admission_pdf'),
+            'online_applicant_chcourse', $course
+        );
+        $online = $this->whereSeatKey($online, 'online_applicant_csession', $session);
+        $online = $this->whereSeatKey($online, 'online_applicant_chmonths', $month)->count();
+
+        return $admin + $institute + $online;
+    }
+
+    /** Count approved OLD-student admissions consuming a seat (both admin + institute tables). */
+    private function countOldStudentSeats(?string $course, ?string $session, ?string $month): int
+    {
+        if ($course === null || trim($course) === '') {
+            return 0;
+        }
+
+        $total = 0;
+        foreach ([\App\Models\OldStudentfromNew::class, \App\Models\OldStudentfromInstituteNew::class] as $model) {
+            $query = $this->whereSeatKey(
+                $model::whereRaw('LOWER(TRIM(status)) = ?', ['approved']),
+                'old_course', $course
+            );
+            $query = $this->whereSeatKey($query, 'old_session', $session);
+            $total += $this->whereSeatKey($query, 'old_months', $month)->count();
+        }
+
+        return $total;
+    }
+
+    /** Count approved 22-26 admissions consuming a seat (both admin + institute tables). */
+    private function count226StudentSeats(?string $course, ?string $session, ?string $month): int
+    {
+        if ($course === null || trim($course) === '') {
+            return 0;
+        }
+
+        $total = 0;
+        foreach ([\App\Models\OldStudentfromNew226::class, \App\Models\OldStudentfromInstituteNew226::class] as $model) {
+            $query = $this->whereSeatKey(
+                $model::whereRaw('LOWER(TRIM(status)) = ?', ['approved']),
+                'old_course', $course
+            );
+            $query = $this->whereSeatKey($query, 'old_session', $session);
+            $total += $this->whereSeatKey($query, 'old_months', $month)->count();
+        }
+
+        return $total;
+    }
+
+    /**
      * Smart seat availability check.
      *
      * "Effective occupied" = students who are genuinely consuming a seat.
@@ -7644,29 +7741,9 @@ class AdminController extends Controller
 
         $totalSeat = $seatRecord->total_seat;
 
-        // Admin-created students: Count if approved (payment handled separately)
-        $adminCount = \App\Models\StudentPersonalDetails::where('applicant_course', $course)
-            ->where('status', 'approved')
-            ->when($seatRecord->session, fn($q) => $q->where('applicant_course_session', $seatRecord->session))
-            ->when($seatRecord->month,   fn($q) => $q->where('applicant_course_month',   $seatRecord->month))
-            ->count();
-
-        // Institute-created students: Count if approved (payment handled separately)
-        $instituteCount = \App\Models\InstituteStudentPersonalDetails::where('applicant_course', $course)
-            ->where('status', 'approved')
-            ->when($seatRecord->session, fn($q) => $q->where('applicant_course_session', $seatRecord->session))
-            ->when($seatRecord->month,   fn($q) => $q->where('applicant_course_month',   $seatRecord->month))
-            ->count();
-
-        // Online admissions: Count ONLY if approved AND has admission_pdf (payment verified)
-        $onlineCount = \App\Models\OnlineApplication::where('online_applicant_chcourse', $course)
-            ->where('status', 'approved')
-            ->whereNotNull('admission_pdf')
-            ->when($seatRecord->session, fn($q) => $q->where('online_applicant_csession', $seatRecord->session))
-            ->when($seatRecord->month,   fn($q) => $q->where('online_applicant_chmonths', $seatRecord->month))
-            ->count();
-
-        $effectiveOccupied = $adminCount + $instituteCount + $onlineCount;
+        // Occupied is derived from real admissions so the seat reduces as soon
+        // as a student is approved (and frees again if one is rejected).
+        $effectiveOccupied = $this->countNewStudentSeats($course, $seatRecord->session, $seatRecord->month);
         $available = max(0, $totalSeat - $effectiveOccupied);
 
         return response()->json([
@@ -8085,29 +8162,7 @@ class AdminController extends Controller
         $seats = $seatQuery->orderBy('department')->orderBy('course')->get();
 
         $result = $seats->map(function ($seat) {
-            // Admin-created students: Count if approved (payment handled separately)
-            $adminCount = \App\Models\StudentPersonalDetails::where('applicant_course', $seat->course)
-                ->where('status', 'approved')
-                ->where('applicant_course_session', $seat->session)
-                ->where('applicant_course_month',   $seat->month)
-                ->count();
-
-            // Institute-created students: Count if approved (payment handled separately)
-            $instituteCount = \App\Models\InstituteStudentPersonalDetails::where('applicant_course', $seat->course)
-                ->where('status', 'approved')
-                ->where('applicant_course_session', $seat->session)
-                ->where('applicant_course_month',   $seat->month)
-                ->count();
-
-            // Online-applied students: Count ONLY if approved AND has admission_pdf
-            $onlineCount = \App\Models\OnlineApplication::where('online_applicant_chcourse', $seat->course)
-                ->where('status', 'approved')
-                ->whereNotNull('admission_pdf')
-                ->where('online_applicant_csession', $seat->session)
-                ->where('online_applicant_chmonths', $seat->month)
-                ->count();
-
-            $occupied  = $adminCount + $instituteCount + $onlineCount;
+            $occupied  = $this->countNewStudentSeats($seat->course, $seat->session, $seat->month);
             $available = max(0, $seat->total_seat - $occupied);
 
             return [
@@ -13023,8 +13078,13 @@ class AdminController extends Controller
         }
         
         $occupied = $query->get()->map(function($item) {
-            $item->occupied = $item->filled_seats ?? 0;
-            $item->available = ($item->total_seats ?? 0) - ($item->filled_seats ?? 0);
+            // Occupied is derived from real (approved) admissions so the seat
+            // reduces automatically; any manual filled_seats baseline still counts.
+            $item->occupied = max(
+                (int) ($item->filled_seats ?? 0),
+                $this->countOldStudentSeats($item->course, $item->session, $item->month)
+            );
+            $item->available = ($item->total_seats ?? 0) - $item->occupied;
             $item->is_full = $item->available <= 0;
             $item->department = $item->department ? ucfirst($item->department) : '-';
             $item->course = $item->course ? ucfirst($item->course) : '-';
@@ -13096,16 +13156,20 @@ class AdminController extends Controller
             ]);
         }
         
-        $available = ($record->total_seats ?? 0) - ($record->filled_seats ?? 0);
-        
+        $occupied = max(
+            (int) ($record->filled_seats ?? 0),
+            $this->countOldStudentSeats($record->course, $record->session, $record->month)
+        );
+        $available = ($record->total_seats ?? 0) - $occupied;
+
         return response()->json([
             'total' => $record->total_seats,
-            'occupied' => $record->filled_seats ?? 0,
+            'occupied' => $occupied,
             'available' => max(0, $available),
             'is_full' => $available <= 0,
-            'message' => $available <= 0 
+            'message' => $available <= 0
                 ? 'All seats are filled for this configuration.'
-                : ($record->total_seats - ($record->filled_seats ?? 0)) . ' seat(s) available of ' . $record->total_seats
+                : $available . ' seat(s) available of ' . $record->total_seats
         ]);
     }
 
@@ -13948,8 +14012,13 @@ class AdminController extends Controller
         }
 
         $occupied = $query->get()->map(function ($item) {
-            $item->occupied = $item->filled_seats ?? 0;
-            $item->available = ($item->total_seats ?? 0) - ($item->filled_seats ?? 0);
+            // Occupied is derived from real (approved) admissions so the seat
+            // reduces automatically; any manual filled_seats baseline still counts.
+            $item->occupied = max(
+                (int) ($item->filled_seats ?? 0),
+                $this->count226StudentSeats($item->course, $item->session, $item->month)
+            );
+            $item->available = ($item->total_seats ?? 0) - $item->occupied;
             $item->is_full = $item->available <= 0;
             $item->department = $item->department ? ucfirst($item->department) : '-';
             $item->course = $item->course ? ucfirst($item->course) : '-';
@@ -14021,16 +14090,20 @@ class AdminController extends Controller
             ]);
         }
 
-        $available = ($record->total_seats ?? 0) - ($record->filled_seats ?? 0);
+        $occupied = max(
+            (int) ($record->filled_seats ?? 0),
+            $this->count226StudentSeats($record->course, $record->session, $record->month)
+        );
+        $available = ($record->total_seats ?? 0) - $occupied;
 
         return response()->json([
             'total' => $record->total_seats,
-            'occupied' => $record->filled_seats ?? 0,
+            'occupied' => $occupied,
             'available' => max(0, $available),
             'is_full' => $available <= 0,
             'message' => $available <= 0
                 ? 'All seats are filled for this configuration.'
-                : ($record->total_seats - ($record->filled_seats ?? 0)) . ' seat(s) available of ' . $record->total_seats
+                : $available . ' seat(s) available of ' . $record->total_seats
         ]);
     }
 
@@ -19747,7 +19820,8 @@ class AdminController extends Controller
         if ($request->filled('search')) {
             $s = $request->search;
             $query->where(function ($q) use ($s) {
-                $q->where('ref_no', 'like', "%{$s}%")
+                $q->where('application_no', 'like', "%{$s}%")
+                    ->orWhere('ref_no', 'like', "%{$s}%")
                     ->orWhere('applicant_name', 'like', "%{$s}%")
                     ->orWhere('candidate_name', 'like', "%{$s}%")
                     ->orWhere('enrollment_no', 'like', "%{$s}%")
@@ -19759,9 +19833,12 @@ class AdminController extends Controller
             ->get()
             ->map(fn ($v) => [
                 'id' => $v->id,
+                'application_no' => $v->application_no,
                 'ref_no' => $v->ref_no,
                 'applicant_name' => $v->applicant_name,
                 'relationship' => $v->relationship,
+                'organisation_name' => $v->organisation_name,
+                'designation' => $v->designation,
                 'email' => $v->email,
                 'verification_for' => $v->verification_for,
                 'mobile_no' => $v->mobile_no,
@@ -19802,11 +19879,15 @@ class AdminController extends Controller
             return response()->json(['status' => 404, 'message' => 'Enrollment verification not found.'], 404);
         }
 
+        // The reference number is issued the first time a request is approved.
+        if (!$verification->ref_no) {
+            $verification->ref_no = $this->uniqueEnrollmentVerificationRefNo();
+        }
         $verification->status = 'approved';
         $verification->approved_at = now();
         $verification->save();
 
-        return response()->json(['status' => 200, 'message' => 'Enrollment verification approved successfully!']);
+        return response()->json(['status' => 200, 'message' => 'Enrollment verification approved successfully! Reference number: ' . $verification->ref_no]);
     }
 
     /**
@@ -19859,6 +19940,18 @@ class AdminController extends Controller
         $verification->delete();
 
         return response()->json(['status' => 200, 'message' => 'Enrollment verification deleted successfully!']);
+    }
+
+    /**
+     * Generate a unique reference number issued on approval: EVF + 7 digits.
+     */
+    private function uniqueEnrollmentVerificationRefNo(): string
+    {
+        do {
+            $no = 'EVF' . random_int(1000000, 9999999);
+        } while (\App\Models\EnrollmentVerification::where('ref_no', $no)->exists());
+
+        return $no;
     }
 
     /**

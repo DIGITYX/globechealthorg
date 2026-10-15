@@ -948,6 +948,9 @@ Route::controller(StudentSupportController::class)->group(function () {
 Route::controller(EnrollmentVerificationController::class)->group(function () {
     Route::get("enrollment-verification", "index")->name("enrollment-verification");
     Route::post("enrollment-verification", "store")->name("enrollment-verification-submit");
+    Route::get("enrollment-verification/status", "statusPage")->name("enrollment-verification-status");
+    Route::post("enrollment-verification/status-check", "statusCheck")->name("enrollment-verification-status-check");
+    Route::get("enrollment-verification/student-name", "studentName")->name("enrollment-verification-student-name");
 });
 // Pledge (public)
 Route::controller(PledgeController::class)->group(function () {

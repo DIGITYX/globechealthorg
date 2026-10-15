@@ -2121,6 +2121,7 @@
                                                         <thead style="background-color:#ffcbc8;">
                                                             <tr>
                                                                 <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">Application No</th>
                                                                 <th class="fze" style="color:#7a0202;">Ref No</th>
                                                                 <th class="fze" style="color:#7a0202;">Applicant</th>
                                                                 <th class="fze" style="color:#7a0202;">Candidate</th>
@@ -2129,7 +2130,7 @@
                                                                 <th class="fze text-center" style="color:#7a0202;">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="verification-pending-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="verification-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2150,6 +2151,7 @@
                                                         <thead style="background-color:#d1e7dd;">
                                                             <tr>
                                                                 <th class="fze">#</th>
+                                                                <th class="fze">Application No</th>
                                                                 <th class="fze">Ref No</th>
                                                                 <th class="fze">Applicant</th>
                                                                 <th class="fze">Candidate</th>
@@ -2158,7 +2160,7 @@
                                                                 <th class="fze text-center">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="verification-approved-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="verification-approved-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2179,6 +2181,7 @@
                                                         <thead style="background-color:#f8d7da;">
                                                             <tr>
                                                                 <th class="fze">#</th>
+                                                                <th class="fze">Application No</th>
                                                                 <th class="fze">Ref No</th>
                                                                 <th class="fze">Applicant</th>
                                                                 <th class="fze">Candidate</th>
@@ -2186,7 +2189,7 @@
                                                                 <th class="fze text-center">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="verification-rejected-tbody"><tr><td colspan="6" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="verification-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2913,7 +2916,9 @@
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 1</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 2</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 3</th>
-                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 1</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 2</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 3</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Consultant Fee</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                                     </tr>
@@ -2966,7 +2971,9 @@
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 1</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 2</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 3</th>
-                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 1</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 2</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 3</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Consultant Fee</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                                     </tr>

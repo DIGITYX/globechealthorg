@@ -135,6 +135,9 @@
                             <img src="{{ asset('storage/' . ($sign->prepared_by ?? '')) }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">prepaired by</p>
                         </center>
+                        {{-- Accreditation marks, centred in the empty middle of the
+                             signature row (directly above the barcode). --}}
+                        @include('verification._accreditation-logos', ['accredSize' => 65, 'accredSize2W' => 65, 'accredSize2H' => 61])
                         <img src="{{ asset('storage/' . ($sign->checked_by ?? '')) }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
                     </div>
                     <div class="d-flex justify-content-between align-items-center mt-4">
@@ -178,6 +181,8 @@
             background-size: contain;
         }
         #admin-marksheet-view .student-photo { height: 115px; width: 115px; border: 2px solid #7a0202; }
+        /* Accreditation logos sit vertically centred in the signature row. */
+        #admin-marksheet-view .accred { align-self: center; }
         .border-right {
             border-right: 2px solid #7a0202;
             text-align: center;
@@ -192,6 +197,10 @@
             @page { size: A4 portrait; margin: 0; }
             html, body { margin: 0 !important; padding: 0 !important; background: #fff !important;
                 -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            /* `visibility:hidden` keeps the admin layout's height, which pushed a
+               blank 2nd page. Clamp the printed document to exactly one A4. */
+            html, body { width: 210mm !important; height: 297mm !important; min-height: 0 !important;
+                overflow: hidden !important; }
             /* Hide the whole admin layout, then reveal only the marksheet. */
             body * { visibility: hidden !important; }
             #admin-marksheet-view, #admin-marksheet-view * { visibility: visible !important; }
@@ -212,8 +221,11 @@
             #admin-marksheet-view th,
             #admin-marksheet-view td,
             #admin-marksheet-view .border-right { border-width: 1px !important; }
-            /* Action buttons never print. */
+            /* Action buttons never print — and their row (mt-3) must not keep its
+               16px margin, or the sheet becomes 1139px and spills a blank 2nd page. */
             #admin-marksheet-view .btn, #admin-marksheet-view button, #admin-marksheet-view a { display: none !important; }
+            #admin-marksheet-view .container > :not(.card) { display: none !important; }
+            #admin-marksheet-view, #admin-marksheet-view .container { height: 297mm !important; overflow: hidden !important; }
         }
     </style>
     @endsection

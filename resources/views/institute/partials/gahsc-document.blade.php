@@ -647,6 +647,9 @@
                         <img src="data:image/png;base64,{{ $barcodePng }}" alt="Verification barcode">
                     @endif
                 </div>
+                @if ($section === 'new')
+                    @include('verification._accreditation-logos', ['accredSize' => 56])
+                @endif
                 <div class="qr-box" role="img" aria-label="Verification QR code">
                     @if ($qrPng)
                         <img src="data:image/png;base64,{{ $qrPng }}" alt="QR {{ $verifyUrl }}">

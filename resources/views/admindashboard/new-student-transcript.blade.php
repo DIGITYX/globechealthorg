@@ -359,6 +359,7 @@
         <div class="vbar">
           @if($barcodePng)<img src="data:image/png;base64,{{ $barcodePng }}" alt="Verification barcode">@endif
         </div>
+        @include('verification._accreditation-logos', ['accredSize' => 56])
         <div class="vqr">
           @if($qrPng)
             <img src="data:image/png;base64,{{ $qrPng }}" alt="QR verification">

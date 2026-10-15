@@ -28,6 +28,43 @@
         toast.show();
     }
 
+    // Double-submit guard for admission forms. A slow upload + repeated clicks
+    // used to send the same student 2-3 times in parallel. Call
+    // beginAdmissionSubmit(form) right before the AJAX request (returns false
+    // when a request from this form is already running) and
+    // endAdmissionSubmit(form) in the request's `complete` callback.
+    function beginAdmissionSubmit(form) {
+        const $form = $(form);
+        if ($form.data('submitting')) {
+            return false;
+        }
+        $form.data('submitting', true);
+        $form.find('[type="submit"]').each(function() {
+            const $btn = $(this);
+            // Remember the prior state — other checks (e.g. seat availability)
+            // may already have disabled the button on purpose.
+            $btn.data('original-html', $btn.html())
+                .data('was-disabled', $btn.prop('disabled'))
+                .prop('disabled', true);
+            if ($btn.is('button')) {
+                $btn.html('<span class="spinner-border spinner-border-sm me-1"></span>Submitting...');
+            }
+        });
+        return true;
+    }
+
+    function endAdmissionSubmit(form) {
+        const $form = $(form);
+        $form.data('submitting', false);
+        $form.find('[type="submit"]').each(function() {
+            const $btn = $(this);
+            $btn.prop('disabled', !!$btn.data('was-disabled'));
+            if ($btn.is('button') && $btn.data('original-html') !== undefined) {
+                $btn.html($btn.data('original-html'));
+            }
+        });
+    }
+
     $(document).ready(function() {
         // Never serve a cached AJAX GET in the institute panel — application
         // pending/approved lists and marks tables must always reflect the current
@@ -1440,11 +1477,18 @@
                     return;
                 }
             }
+            const submitForm = this;
+            if (!beginAdmissionSubmit(submitForm)) {
+                return;
+            }
             $.post({
                     url: "{{ route('add-institute-student-personal-details') }}",
                     data: formData,
                     processData: false,
                     contentType: false,
+                    complete: function() {
+                        endAdmissionSubmit(submitForm);
+                    },
                     success: function(response) {
                         if (response.status == 'success') {
                             $('#personal-details-form-show').find('.personal-details-form-show-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
@@ -2096,12 +2140,19 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     return;
                 }
             }
+            const submitForm = this;
+            if (!beginAdmissionSubmit(submitForm)) {
+                return;
+            }
             $.ajax({
                 url: "{{ route('institute-old-student-admission') }}",
                 method: 'POST',
                 data: new FormData(this),
                 processData: false,
                 contentType: false,
+                complete: function() {
+                    endAdmissionSubmit(submitForm);
+                },
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');
@@ -4035,12 +4086,19 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     return;
                 }
             }
+            const submitForm = this;
+            if (!beginAdmissionSubmit(submitForm)) {
+                return;
+            }
             $.ajax({
                 url: "{{ route('institute-226-student-admission') }}",
                 method: 'POST',
                 data: new FormData(this),
                 processData: false,
                 contentType: false,
+                complete: function() {
+                    endAdmissionSubmit(submitForm);
+                },
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');

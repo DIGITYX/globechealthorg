@@ -62,10 +62,18 @@ abstract class Controller extends \Illuminate\Routing\Controller
      * batch are ignored. Rejected applications are ignored so a rejected
      * student can re-apply.
      *
+     * Concurrency: the check is check-then-insert, so two requests sent at the
+     * same moment (double/triple-clicked submit) would both see "free" and both
+     * insert. To prevent that, an (aadhaar, course) lock is taken here and held
+     * until the request finishes — a parallel request for the same student and
+     * course waits, then sees the row the first one inserted.
+     *
      * @return \App\Models\...|null  the matching record, or null when free
      */
     protected function findDuplicateAadhaarAdmission(string $aadhaar, string $course, string $session = '', string $batch = '', ?int $excludeId = null, ?string $excludeTable = null)
     {
+        $this->lockAdmission($aadhaar, $course);
+
         $tables = [
             // online admission (pending / approved — rejected are skipped)
             [\App\Models\OnlineApplication::class, 'online_applicant_aadhaar', 'online_applicant_chcourse'],
@@ -95,6 +103,43 @@ abstract class Controller extends \Illuminate\Routing\Controller
         }
 
         return null;
+    }
+
+    /**
+     * Admission locks held by the current request, keyed by lock name.
+     */
+    private static array $admissionLocks = [];
+
+    /**
+     * Take the (aadhaar, course) admission lock for the rest of this request.
+     * Waits up to 15s for a parallel request holding the same lock; released
+     * automatically once the response has been sent (or after 60s at most if
+     * the process dies). Re-entrant within the same request.
+     */
+    protected function lockAdmission(string $aadhaar, string $course): void
+    {
+        $key = 'admission-lock:' . md5(trim($aadhaar) . '|' . strtolower(trim($course)));
+        if (isset(self::$admissionLocks[$key])) {
+            return;
+        }
+
+        $lock = \Illuminate\Support\Facades\Cache::lock($key, 60);
+        try {
+            $lock->block(15);
+        } catch (\Illuminate\Contracts\Cache\LockTimeoutException $e) {
+            throw new \Illuminate\Http\Exceptions\HttpResponseException(response()->json([
+                'status' => 429,
+                'message' => 'Another submission for this student and course is still being processed. Please wait a moment and refresh.',
+            ], 429));
+        }
+
+        self::$admissionLocks[$key] = $lock;
+        app()->terminating(function () use ($key) {
+            if (isset(self::$admissionLocks[$key])) {
+                self::$admissionLocks[$key]->release();
+                unset(self::$admissionLocks[$key]);
+            }
+        });
     }
 
     /**

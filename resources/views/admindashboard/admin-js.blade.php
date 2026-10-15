@@ -35,6 +35,43 @@
         toast.show();
     }
 
+    // Double-submit guard for admission forms. A slow upload + repeated clicks
+    // used to send the same student 2-3 times in parallel. Call
+    // beginAdmissionSubmit(form) right before the AJAX request (returns false
+    // when a request from this form is already running) and
+    // endAdmissionSubmit(form) in the request's `complete` callback.
+    function beginAdmissionSubmit(form) {
+        const $form = $(form);
+        if ($form.data('submitting')) {
+            return false;
+        }
+        $form.data('submitting', true);
+        $form.find('[type="submit"]').each(function() {
+            const $btn = $(this);
+            // Remember the prior state — other checks (e.g. seat availability)
+            // may already have disabled the button on purpose.
+            $btn.data('original-html', $btn.html())
+                .data('was-disabled', $btn.prop('disabled'))
+                .prop('disabled', true);
+            if ($btn.is('button')) {
+                $btn.html('<span class="spinner-border spinner-border-sm me-1"></span>Submitting...');
+            }
+        });
+        return true;
+    }
+
+    function endAdmissionSubmit(form) {
+        const $form = $(form);
+        $form.data('submitting', false);
+        $form.find('[type="submit"]').each(function() {
+            const $btn = $(this);
+            $btn.prop('disabled', !!$btn.data('was-disabled'));
+            if ($btn.is('button') && $btn.data('original-html') !== undefined) {
+                $btn.html($btn.data('original-html'));
+            }
+        });
+    }
+
     // Date helpers — top-level scope so ALL blocks (inside and outside
     // $(document).ready) can use them: session, old session, 22-26 session.
     function convertDateToIso(dateStr) {
@@ -3795,12 +3832,19 @@
                 }
             }
 
+            const submitForm = this;
+            if (!beginAdmissionSubmit(submitForm)) {
+                return;
+            }
             $.ajax({
                 type: 'POST',
                 url: "{{ route('add-student-personal-details') }}",
                 data: formData,
                 processData: false,
                 contentType: false,
+                complete: function() {
+                    endAdmissionSubmit(submitForm);
+                },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') || $('input[name="_token"]', this).val() || ''
                 },
@@ -4675,12 +4719,19 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     return;
                 }
             }
+            const submitForm = this;
+            if (!beginAdmissionSubmit(submitForm)) {
+                return;
+            }
             $.ajax({
                 url: "{{ route('student-226-admission') }}",
                 method: 'POST',
                 data: new FormData(this),
                 processData: false,
                 contentType: false,
+                complete: function() {
+                    endAdmissionSubmit(submitForm);
+                },
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');
@@ -8398,12 +8449,19 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     return;
                 }
             }
+            const submitForm = this;
+            if (!beginAdmissionSubmit(submitForm)) {
+                return;
+            }
             $.ajax({
                 url: "{{ route('old-student-admission') }}",
                 method: 'POST',
                 data: new FormData(this),
                 processData: false,
                 contentType: false,
+                complete: function() {
+                    endAdmissionSubmit(submitForm);
+                },
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');

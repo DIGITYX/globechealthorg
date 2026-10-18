@@ -120,46 +120,79 @@
         }
     }
 
-    // Check seat availability before admission
-    function checkSeatBeforeAdmission(courseSelector, sessionSelector, monthSelector) {
-        $(courseSelector).on('change', function() {
-            checkAvailability();
-        });
-        $(sessionSelector).on('change', function() {
-            checkAvailability();
-        });
-        $(monthSelector).on('change', function() {
-            checkAvailability();
-        });
+    // ── Seat gate (new student / old student / 22-26) ────────────────────────
+    // A course batch with NO seat limit configured must not accept a new
+    // admission: the admin has to set the limit in Academics -> Seat
+    // Configuration first. A batch configured with 0 seats is explicitly
+    // unlimited, and a full batch is refused as before.
+    //
+    // The gate is keyed on course + session + batch, so it only blocks once all
+    // three are chosen — picking a course alone must not grey out the form while
+    // the batch dropdown is still loading. It disables the form's own submit
+    // button and shows the reason; the POST is refused server-side as well, so a
+    // stale tab or a direct request cannot slip past.
+    function applySeatGate(formSelector, courseSelector, response) {
+        var $form = $(formSelector);
+        $('.seat-gate-warning').remove();
+        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', false);
+        $form.data('seatBlock', null);
 
-    function checkAvailability() {
-            const course = $(courseSelector).val();
-            const session = $(sessionSelector).val();
-            const month = $(monthSelector).val();
+        if (!response) return;
 
-            if (!course) return;
-
-            $.ajax({
-                url: "{{ route('academics-check-seat') }}",
-                type: 'GET',
-                data: { course: course, session: session, month: month },
-                success: function(response) {
-                    if (response.full) {
-                        $('.seat-availability-warning').remove();
-                        $(courseSelector).after(`
-                            <div class="alert alert-danger mt-2 seat-availability-warning" role="alert">
-                                <i class="bi bi-exclamation-circle me-2"></i>
-                                <strong>No seats available!</strong> ${response.message}
-                            </div>
-                        `);
-                        $('#add-student-form-submit').prop('disabled', true);
-                    } else {
-                        $('.seat-availability-warning').remove();
-                        $('#add-student-form-submit').prop('disabled', false);
-                    }
-                }
-            });
+        if (response.configured === true && response.unlimited === true) {
+            $(courseSelector).after('<div class="alert alert-info mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-infinity me-2"></i><strong>Unlimited seats</strong> for this batch.</div>');
+            return;
         }
+
+        var message = null;
+        if (response.configured === false) {
+            message = response.message || 'No seat limit is set for this course batch. Please set the seat limit before admitting a student.';
+        } else if (response.full || response.is_full) {
+            message = 'No seats available! ' + (response.message || '');
+        }
+
+        if (!message) return;
+
+        $form.data('seatBlock', message);
+        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', true);
+        $(courseSelector).after('<div class="alert alert-danger mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
+        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
+    }
+
+    // Guard re-checked when the form is submitted (in case the cached state is
+    // stale, the server refuses it too).
+    function seatGateBlocks(form) {
+        var message = $(form).data('seatBlock');
+        if (!message) return false;
+        var $form = $(form);
+        $form.find('.seat-gate-warning').remove();
+        $form.prepend('<div class="alert alert-danger seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
+        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
+        return true;
+    }
+
+    function initSeatGate(formSelector, courseSelector, sessionSelector, monthSelector, endpoint) {
+        // Two ready blocks wire the same forms; only bind once.
+        var flag = 'seatGateInit:' + formSelector;
+        if ($(document).data(flag)) return;
+        $(document).data(flag, true);
+
+        $(document).on('change', courseSelector + ', ' + sessionSelector + ', ' + monthSelector, function() {
+            var course  = $(courseSelector).val();
+            var session = $(sessionSelector).val();
+            var month   = $(monthSelector).val();
+
+            // Without the whole course+session+batch key the batch is unknown:
+            // clear the gate instead of blocking on an unanswerable question.
+            if (!course || !session || !month) {
+                applySeatGate(formSelector, courseSelector, null);
+                return;
+            }
+
+            $.get(endpoint, { course: course, session: session, month: month }, function(response) {
+                applySeatGate(formSelector, courseSelector, response);
+            });
+        });
     }
 
     $(document).ready(function() {
@@ -4585,6 +4618,10 @@
             }
 
             const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -5478,6 +5515,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 }
             }
             const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -9229,6 +9270,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 }
             }
             const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -9815,8 +9860,10 @@ $(document).on('change', '#occupied-course, #occupied-session, #occupied-month',
             const $msg     = $('.seat-availability-msg');
             if (!course) { $msg.text(''); return; }
             $.get("{{ route('academics-check-seat') }}", { course: course, session: session, month: month }, function(r) {
-                if (r.total === null) {
+                if (r.configured === false || r.total === null) {
                     $msg.removeClass('text-danger text-success text-warning').addClass('text-muted').text(r.message);
+                } else if (r.unlimited) {
+                    $msg.removeClass('text-danger text-success text-warning').addClass('text-info').text('\u221E Unlimited seats (no cap) \u2014 ' + r.occupied + ' admitted so far.');
                 } else if (r.full) {
                     $msg.removeClass('text-muted text-success text-warning').addClass('text-danger').text('⚠ ' + r.message);
                 } else if (r.available <= Math.ceil(r.total * 0.1)) {
@@ -9870,20 +9917,22 @@ $(document).on('change', '#occupied-course, #occupied-session, #occupied-month',
             $.get("{{ route('academics-fetch-occupied') }}", { department: dept, session: session }, function(r) {
                 if (r.status == 200 && r.data.length) {function occupiedCap(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : '-'; }
 const rows = r.data.map((item, i) => {
-    const statusBadge = item.is_full
+    const statusBadge = item.unlimited
+                            ? '<span class="badge bg-info text-dark fze">Unlimited</span>'
+                            : (item.is_full
                             ? '<span class="badge bg-danger fze">Full</span>'
                             : (item.available <= Math.ceil(item.total_seats * 0.1)
                                 ? '<span class="badge bg-warning text-dark fze">Almost Full</span>'
-                                : '<span class="badge bg-success fze">Available</span>');
+                                : '<span class="badge bg-success fze">Available</span>'));
                         return `
                             <tr>
                                 <td class="text-center fze">${i + 1}</td>            <td class="text-capitalize fze">${occupiedCap(item.department)}</td>
             <td class="text-capitalize fze">${occupiedCap(item.course)}</td>                        <td class="text-capitalize fze">${occupiedCap(item.session)}</td>
                         <td class="text-center fze">${item.year || '-'}</td>
                         <td class="text-capitalize fze">${occupiedCap(item.month)}</td>
-                                <td class="text-center fze fw-bold">${item.total_seats}</td>
+                                <td class="text-center fze fw-bold">${item.unlimited ? 'No limit' : item.total_seats}</td>
                                 <td class="text-center fze">${item.occupied}</td>
-                                <td class="text-center fze fw-bold ${item.is_full ? 'text-danger' : 'text-success'}">${item.available}</td>
+                                <td class="text-center fze fw-bold ${item.is_full ? 'text-danger' : 'text-success'}">${item.unlimited ? 'Unlimited' : item.available}</td>
                                 <td class="text-center">${statusBadge}</td>
                                 <td class="text-center">
                                     <button class="btn btn-sm btn-primary shadow-none border-0 fze me-1 edit-seat-btn"
@@ -11019,7 +11068,9 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        checkSeatBeforeAdmission('#applicant-course', '#applicant-session', '#applicant-months');
+        initSeatGate('#personal-details-form-show', '#applicant-course', '#applicant-session', '#applicant-months', "{{ route('academics-check-seat') }}");
+        initSeatGate('#old-student-admission', '#old-course', '#old-session', '#old-months', "{{ route('academics-old-check-seat') }}");
+        initSeatGate('#student-226-admission', '#s226-course', '#s226-session', '#s226-months', "{{ route('academics-22-26-check-seat') }}");
 
         // ===== BATCH MONTHS CONFIGURATION =====
         const monthsList = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -11380,7 +11431,9 @@ function dsFormatDisplay(dateStr) {
         // ===== ADMISSION FORM INITIALIZATIONS =====
         showCourseDetailsPanel('#applicant-course', '#admin-course-info-panel');
         populateBatchMonths('#applicant-course', '#applicant-session', '#applicant-year', '#applicant-months');
-        checkSeatBeforeAdmission('#applicant-course', '#applicant-session', '#applicant-months');
+        initSeatGate('#personal-details-form-show', '#applicant-course', '#applicant-session', '#applicant-months', "{{ route('academics-check-seat') }}");
+        initSeatGate('#old-student-admission', '#old-course', '#old-session', '#old-months', "{{ route('academics-old-check-seat') }}");
+        initSeatGate('#student-226-admission', '#s226-course', '#s226-session', '#s226-months', "{{ route('academics-22-26-check-seat') }}");
         // NOTE: the occupied (Seat Configuration) month dropdown is handled solely by
         // loadOccupiedBatchMonths() — it enforces source:'occupied' + department scoping
         // so months only appear when a batch schedule exists for the selected
@@ -15773,8 +15826,10 @@ function dsFormatDisplay(dateStr) {
             var $msg    = $('.old-seat-availability-msg');
             if (!course) { $msg.text(''); return; }
             $.get('{{ route("academics-old-check-seat") }}', { course: course, session: session, month: month }, function(r) {
-                if (r.total === null) {
+                if (r.configured === false || r.total === null) {
                     $msg.removeClass('text-danger text-success text-warning').addClass('text-muted').text(r.message);
+                } else if (r.unlimited) {
+                    $msg.removeClass('text-danger text-success text-warning').addClass('text-info').text('\u221E Unlimited seats (no cap) \u2014 ' + r.occupied + ' admitted so far.');
                 } else if (r.is_full) {
                     $msg.removeClass('text-muted text-success text-warning').addClass('text-danger').text('\u26A0 ' + r.message);
                 } else if (r.available <= Math.ceil(r.total * 0.1)) {
@@ -15832,11 +15887,13 @@ function dsFormatDisplay(dateStr) {
                 tbody.empty();
                 if (r.status == 200 && r.data.length) {
                     $.each(r.data, function(i, item) {
-                        var statusBadge = item.is_full
+                        var statusBadge = item.unlimited
+                            ? '<span class="badge bg-info text-dark fze">Unlimited</span>'
+                            : (item.is_full
                             ? '<span class="badge bg-danger fze">Full</span>'
                             : (item.available <= Math.ceil(item.total_seats * 0.1)
                                 ? '<span class="badge bg-warning text-dark fze">Almost Full</span>'
-                                : '<span class="badge bg-success fze">Available</span>');
+                                : '<span class="badge bg-success fze">Available</span>'));
                         var editBtn = '<button class="btn btn-sm btn-primary shadow-none border-0 fze academics-old-occ-edit-btn me-1" data-id="' + item.id + '" data-dept="' + item.department + '" data-course="' + item.course + '" data-session="' + item.session + '" data-year="' + (item.year || '') + '" data-month="' + item.month + '" data-total="' + item.total_seats + '" data-filled="' + (item.filled_seats || 0) + '"><i class="bi bi-pencil"></i></button>';
                         var deleteBtn = '<button class="btn btn-sm btn-danger shadow-none border-0 fze academics-old-occ-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
                         tbody.append(
@@ -15847,9 +15904,9 @@ function dsFormatDisplay(dateStr) {
                             '<td class="text-capitalize fze">' + item.session + '</td>' +
                             '<td class="text-center fze">' + (item.year || '-') + '</td>' +
                             '<td class="text-capitalize fze">' + item.month + '</td>' +
-                            '<td class="text-center fze fw-bold">' + item.total_seats + '</td>' +
+                            '<td class="text-center fze fw-bold">' + (item.unlimited ? 'No limit' : item.total_seats) + '</td>' +
                             '<td class="text-center fze">' + item.occupied + '</td>' +
-                            '<td class="text-center fze fw-bold ' + (item.is_full ? 'text-danger' : 'text-success') + '">' + item.available + '</td>' +
+                            '<td class="text-center fze fw-bold ' + (item.is_full ? 'text-danger' : 'text-success') + '">' + (item.unlimited ? 'Unlimited' : item.available) + '</td>' +
                             '<td class="text-center">' + statusBadge + '</td>' +
                             '<td class="text-center">' + editBtn + deleteBtn + '</td>' +
                             '</tr>'
@@ -17908,8 +17965,10 @@ function dsFormatDisplay(dateStr) {
             var $msg    = $('.226-seat-availability-msg');
             if (!course) { $msg.text(''); return; }
             $.get('{{ route("academics-22-26-check-seat") }}', { course: course, session: session, month: month }, function(r) {
-                if (r.total === null) {
+                if (r.configured === false || r.total === null) {
                     $msg.removeClass('text-danger text-success text-warning').addClass('text-muted').text(r.message);
+                } else if (r.unlimited) {
+                    $msg.removeClass('text-danger text-success text-warning').addClass('text-info').text('\u221E Unlimited seats (no cap) \u2014 ' + r.occupied + ' admitted so far.');
                 } else if (r.is_full) {
                     $msg.removeClass('text-muted text-success text-warning').addClass('text-danger').text('\u26A0 ' + r.message);
                 } else if (r.available <= Math.ceil(r.total * 0.1)) {
@@ -17967,11 +18026,13 @@ function dsFormatDisplay(dateStr) {
                 tbody.empty();
                 if (r.status == 200 && r.data.length) {
                     $.each(r.data, function(i, item) {
-                        var statusBadge = item.is_full
+                        var statusBadge = item.unlimited
+                            ? '<span class="badge bg-info text-dark fze">Unlimited</span>'
+                            : (item.is_full
                             ? '<span class="badge bg-danger fze">Full</span>'
                             : (item.available <= Math.ceil(item.total_seats * 0.1)
                                 ? '<span class="badge bg-warning text-dark fze">Almost Full</span>'
-                                : '<span class="badge bg-success fze">Available</span>');
+                                : '<span class="badge bg-success fze">Available</span>'));
                         var editBtn = '<button class="btn btn-sm btn-primary shadow-none border-0 fze academics-22-26-occ-edit-btn me-1" data-id="' + item.id + '" data-dept="' + item.department + '" data-course="' + item.course + '" data-session="' + item.session + '" data-year="' + (item.year || '') + '" data-month="' + item.month + '" data-total="' + item.total_seats + '" data-filled="' + (item.filled_seats || 0) + '"><i class="bi bi-pencil"></i></button>';
                         var deleteBtn = '<button class="btn btn-sm btn-danger shadow-none border-0 fze academics-22-26-occ-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
                         tbody.append(
@@ -17982,9 +18043,9 @@ function dsFormatDisplay(dateStr) {
                             '<td class="text-capitalize fze">' + item.session + '</td>' +
                             '<td class="text-center fze">' + (item.year || '-') + '</td>' +
                             '<td class="text-capitalize fze">' + item.month + '</td>' +
-                            '<td class="text-center fze fw-bold">' + item.total_seats + '</td>' +
+                            '<td class="text-center fze fw-bold">' + (item.unlimited ? 'No limit' : item.total_seats) + '</td>' +
                             '<td class="text-center fze">' + item.occupied + '</td>' +
-                            '<td class="text-center fze fw-bold ' + (item.is_full ? 'text-danger' : 'text-success') + '">' + item.available + '</td>' +
+                            '<td class="text-center fze fw-bold ' + (item.is_full ? 'text-danger' : 'text-success') + '">' + (item.unlimited ? 'Unlimited' : item.available) + '</td>' +
                             '<td class="text-center">' + statusBadge + '</td>' +
                             '<td class="text-center">' + editBtn + deleteBtn + '</td>' +
                             '</tr>'

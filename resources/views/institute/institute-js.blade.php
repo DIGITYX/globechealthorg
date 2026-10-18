@@ -65,6 +65,111 @@
         });
     }
 
+    // Show the document already on record next to an edit-modal file input
+    // (empty path hides the line). The input itself stays optional: leaving it
+    // empty keeps the stored file, so each document updates independently.
+    function instS226ShowCurrentDoc(selector, path) {
+        if (path) {
+            $(selector).html('Current: <a href="/storage/' + path + '" target="_blank" class="text-decoration-none"><i class="bi bi-eye me-1"></i>View</a>').show();
+        } else {
+            $(selector).hide();
+        }
+    }
+
+    // Make sure a select can SHOW a value that is stored on the record even when
+    // the option list no longer offers it — a session that was deactivated, a
+    // course/department removed from the master list, or a batch month that is
+    // not part of the current schedule. Without this the select silently falls
+    // back to its placeholder: the record looks "unselected", a save would send
+    // an empty value for a field that IS set in the database, and the create-side
+    // required check then refuses the save with "... is required".
+    function instEnsureSelectOption(selector, value) {
+        var v = (value === null || value === undefined) ? '' : String(value);
+        if (v.trim() === '') return;
+        var $sel = $(selector);
+        var found = false;
+        $sel.find('option').each(function () {
+            if (String(this.value) === v) { found = true; return false; }
+        });
+        if (!found) {
+            $sel.append($('<option></option>').attr('value', v).text(v));
+        }
+    }
+
+    // ── Seat gate (new student / old student / 22-26) ────────────────────────
+    // A course batch with NO seat limit configured must not accept a new
+    // admission: the admin has to set the limit in Academics -> Seat
+    // Configuration first. A batch configured with 0 seats is explicitly
+    // unlimited, and a full batch is refused as before.
+    //
+    // The gate is keyed on course + session + batch, so it only blocks once all
+    // three are chosen — picking a course alone must not grey out the form while
+    // the batch dropdown is still loading. It disables the form's own submit
+    // button and shows the reason; the POST is refused server-side as well, so a
+    // stale tab or a direct request cannot slip past.
+    function applySeatGate(formSelector, courseSelector, response) {
+        var $form = $(formSelector);
+        $('.seat-gate-warning').remove();
+        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', false);
+        $form.data('seatBlock', null);
+
+        if (!response) return;
+
+        if (response.configured === true && response.unlimited === true) {
+            $(courseSelector).after('<div class="alert alert-info mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-infinity me-2"></i><strong>Unlimited seats</strong> for this batch.</div>');
+            return;
+        }
+
+        var message = null;
+        if (response.configured === false) {
+            message = response.message || 'No seat limit is set for this course batch. Please set the seat limit before admitting a student.';
+        } else if (response.full || response.is_full) {
+            message = 'No seats available! ' + (response.message || '');
+        }
+
+        if (!message) return;
+
+        $form.data('seatBlock', message);
+        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', true);
+        $(courseSelector).after('<div class="alert alert-danger mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
+        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
+    }
+
+    // Re-checked when the form is submitted (in case the cached state is stale,
+    // the server refuses the POST too).
+    function seatGateBlocks(form) {
+        var message = $(form).data('seatBlock');
+        if (!message) return false;
+        var $form = $(form);
+        $form.find('.seat-gate-warning').remove();
+        $form.prepend('<div class="alert alert-danger seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
+        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
+        return true;
+    }
+
+    function initSeatGate(formSelector, courseSelector, sessionSelector, monthSelector, endpoint) {
+        var flag = 'seatGateInit:' + formSelector;
+        if ($(document).data(flag)) return;
+        $(document).data(flag, true);
+
+        $(document).on('change', courseSelector + ', ' + sessionSelector + ', ' + monthSelector, function() {
+            var course  = $(courseSelector).val();
+            var session = $(sessionSelector).val();
+            var month   = $(monthSelector).val();
+
+            // Without the whole course+session+batch key the batch is unknown:
+            // clear the gate instead of blocking on an unanswerable question.
+            if (!course || !session || !month) {
+                applySeatGate(formSelector, courseSelector, null);
+                return;
+            }
+
+            $.get(endpoint, { course: course, session: session, month: month }, function(response) {
+                applySeatGate(formSelector, courseSelector, response);
+            });
+        });
+    }
+
     $(document).ready(function() {
         // Never serve a cached AJAX GET in the institute panel — application
         // pending/approved lists and marks tables must always reflect the current
@@ -763,7 +868,7 @@
     });
 
     // ─── Edit Modal Helper Functions ─────────────────────────────
-    function populateInstEditModal(s, academic, pgDetails) {
+    function populateInstEditModal(s, academic, pgDetails, storedQualification) {
         $('#inst-edit-student-id').val(s.id);
         $('#inst-edit-first-name').val(s.applicant_first_name || '');
         $('#inst-edit-last-name').val(s.applicant_last_name || '');
@@ -774,6 +879,11 @@
         $('#inst-edit-dob').val(s.applicant_dob || '');
         $('#inst-edit-caste').val(s.applicant_caste || '');
         $('#inst-edit-gender').val(s.applicant_gender || '');
+        $('#inst-edit-aadhaar-no').val(s.applicant_aadhaar_no || '');
+        $('#inst-edit-religion').val(s.applicant_religion || '');
+        $('#inst-edit-physicallychallenged').val(s.applicant_physicallychallenged || '');
+        $('#inst-edit-blood-grp').val(s.applicant_blood_grp || '');
+        $('#inst-edit-nationality').val(s.applicant_nationality || '');
         $('#inst-edit-village').val(s.applicant_village || '');
         $('#inst-edit-post').val(s.applicant_post || '');
         $('#inst-edit-city').val(s.applicant_city || '');
@@ -781,15 +891,31 @@
         $('#inst-edit-state').val(s.applicant_state || '');
         $('#inst-edit-zip').val(s.applicant_zip || '');
 
+        // Every stored value must be visible, even when the current option lists
+        // no longer contain it (inactive session, course/department removed from
+        // the master list) — otherwise the modal looks "unselected" and a save
+        // would send an empty value for a field that is set in the database.
         var dept = s.applicant_course_department || '';
+        instEnsureSelectOption('#inst-edit-department', dept);
         $('#inst-edit-department').val(dept);
-        loadInstEditCourses(dept, s.applicant_course || '');
 
+        instEnsureSelectOption('#inst-edit-session', s.applicant_course_session);
         $('#inst-edit-session').val(s.applicant_course_session || '');
         // Year mirrors the session (2025-2026 → 2025 / 2026), like the admission form
         populateYearFromSessionSelect('#inst-edit-session', '#inst-edit-year');
-        $('#inst-edit-year').val(s.applicant_course_year || '');
-        loadInstEditBatchMonths(s.applicant_course_month || '');
+        var editCourseYear = s.applicant_course_year || '';
+        instEnsureSelectOption('#inst-edit-year', editCourseYear);
+        $('#inst-edit-year').val(editCourseYear);
+        // Course list must be loaded before the stored batch month is matched,
+        // because the months endpoint filters on the selected course.
+        loadInstEditCourses(dept, s.applicant_course || '', function() {
+            instEnsureSelectOption('#inst-edit-course', s.applicant_course);
+            $('#inst-edit-course').val(s.applicant_course || '');
+            loadInstEditBatchMonths(s.applicant_course_month || '');
+            // Same eligibility knowledge the admission form has for the course,
+            // so the check on save is not limited to "course was just changed".
+            fetchInstEditCourseEligibility(s.applicant_course || '');
+        });
 
         if (s.applicant_profile) {
             $('#inst-edit-current-profile').html('Current: <a href="/storage/' + s.applicant_profile + '" target="_blank" class="text-decoration-none"><i class="bi bi-eye me-1"></i>View</a>').show();
@@ -886,6 +1012,14 @@
         } else if (hasTenData) {
             lastQual = findEligName(1);
         }
+        // The qualification recorded on the application (the value the create /
+        // admission form captured) is the source of truth and is shown as-is;
+        // the value derived above from the academic data on file is only the
+        // fallback for records that predate it. That keeps the academic sections
+        // below in sync with the qualification the student was admitted against.
+        var recordedQualification = (storedQualification || '').trim();
+        lastQual = recordedQualification || lastQual;
+        instEnsureSelectOption('#inst-edit-last-qualification', lastQual);
         $('#inst-edit-last-qualification').val(lastQual);
         updateInstEditAcademicFields();
 
@@ -901,23 +1035,15 @@
             fetchInstEditFeePreview();
         }
 
-        // Fetch course eligibility to validate academic eligibility
-        if (course) {
-            $.ajax({
-                url: '/academics/course-details',
-                type: 'GET',
-                data: { course: course },
-                success: function(res) {
-                    if (res.success) {
-                        $('#inst-edit-course-eligibility').val(res.course.eligibility || '');
-                        validateInstEditAcademicEligibility($('#inst-edit-last-qualification').val(), res.course.eligibility || '');
-                    }
-                }
-            });
-        }
+        // Course eligibility is loaded in ONE place (the same helper the course
+        // change handler uses), so the eligibility message and the refusal on
+        // save can never disagree. The course list may not have arrived yet here,
+        // in which case the course callback loads the eligibility for the course
+        // actually stored on the record.
+        fetchInstEditCourseEligibility(course);
     }
 
-    function loadInstEditCourses(dept, selectedCourse) {
+    function loadInstEditCourses(dept, selectedCourse, thenLoadMonths) {
         if (!dept) {
             $('#inst-edit-course').html('<option value="">Select Department First</option>');
             return;
@@ -935,12 +1061,20 @@
                         $sel.append('<option value="' + val.academic_course_name + '"' + selected + '>' + val.academic_course_name + '</option>');
                     });
                 }
+                if (thenLoadMonths) thenLoadMonths();
             }
         });
     }
 
+    // Cascade: department → course → batch, session → year → batch.
+    // Changing any parent blanks its dependents RIGHT AWAY (before the AJAX
+    // refresh returns), so a submit can never carry the old course/batch with a
+    // new parent — and an unselected dependent fails the required check on
+    // save, exactly like the create form.
     $(document).on('change', '#inst-edit-department', function() {
         var dept = $(this).val();
+        $('#inst-edit-course').html('<option value="">Select Course</option>');
+        $('#inst-edit-batch').html('<option value="">Select Batch</option>');
         loadInstEditCourses(dept, '');
         $('#inst-edit-fee-preview').hide();
     });
@@ -969,21 +1103,31 @@
                         $sel.append('<option value="' + val + '"' + selected + '>' + val + '</option>');
                     });
                 }
+                // Keep the stored batch visible even when the current schedule
+                // (for that session/year) no longer lists it — otherwise the
+                // edit looks empty and the required check refuses the save.
+                instEnsureSelectOption('#inst-edit-batch', selectedMonth);
+                $sel.val(selectedMonth || '');
             },
             error: function() {
                 $('#inst-edit-batch').html('<option value="">Select Batch</option>');
+                instEnsureSelectOption('#inst-edit-batch', selectedMonth);
+                $('#inst-edit-batch').val(selectedMonth || '');
             }
         });
     }
 
     $(document).on('change', '#inst-edit-session', function() {
         populateYearFromSessionSelect('#inst-edit-session', '#inst-edit-year');
+        $('#inst-edit-batch').html('<option value="">Select Batch</option>');
         loadInstEditBatchMonths('');
     });
     $(document).on('change', '#inst-edit-year', function() {
+        $('#inst-edit-batch').html('<option value="">Select Batch</option>');
         loadInstEditBatchMonths('');
     });
     $(document).on('change', '#inst-edit-course', function() {
+        $('#inst-edit-batch').html('<option value="">Select Batch</option>');
         loadInstEditBatchMonths('');
     });
 
@@ -1029,7 +1173,7 @@
             $.get('{{ route("institute-student-details", "") }}/' + studentId, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
-                    populateInstEditModal(s, response.academic, response.pg_details);
+                    populateInstEditModal(s, response.academic, response.pg_details, response.last_qualification);
                 } else {
                     alert('Could not load student details.');
                     $('#instStudentEditModal').modal('hide');
@@ -1154,7 +1298,7 @@
         });
 
         // ─── Load courses for old student edit modal ─────────────────────
-        function loadInstOldEditCourses(dept, selectedCourse) {
+        function loadInstOldEditCourses(dept, selectedCourse, thenLoadMonths) {
             if (!dept) {
                 $('#inst-old-edit-course').html('<option value="">Select Department First</option>');
                 return;
@@ -1175,11 +1319,19 @@
                             $sel.append('<option value="' + name + '"' + selected + '>' + name + '</option>');
                         });
                     }
+                    if (thenLoadMonths) thenLoadMonths();
                 }
             });
         }
 
+        // Cascade: department → course → batch, session → year → batch.
+        // Changing any parent blanks its dependents RIGHT AWAY (before the AJAX
+        // refresh returns), so a submit can never carry the old course/batch
+        // with a new parent — and an unselected dependent fails the required
+        // check on save, exactly like the create form.
         $(document).on('change', '#inst-old-edit-department', function() {
+            $('#inst-old-edit-course').html('<option value="">Select Course</option>');
+            $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
             loadInstOldEditCourses($(this).val(), '');
         });
 
@@ -1206,15 +1358,32 @@
                             $sel.append('<option value="' + val + '"' + selected + '>' + val + '</option>');
                         });
                     }
+                    // The stored batch must stay visible even when the current
+                    // schedule no longer lists it (otherwise the edit looks
+                    // empty and the required check refuses the save).
+                    instEnsureSelectOption('#inst-old-edit-batch', selectedMonth);
+                    $sel.val(selectedMonth || '');
+                },
+                error: function() {
+                    $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
+                    instEnsureSelectOption('#inst-old-edit-batch', selectedMonth);
+                    $('#inst-old-edit-batch').val(selectedMonth || '');
                 }
             });
         }
-        $(document).on('change', '#inst-old-edit-course', function() { loadInstOldEditMonths(''); });
-        $(document).on('change', '#inst-old-edit-session', function() {
-            populateYearFromSessionSelect('#inst-old-edit-session', '#inst-old-edit-year');
+        $(document).on('change', '#inst-old-edit-course', function() {
+            $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
             loadInstOldEditMonths('');
         });
-        $(document).on('change', '#inst-old-edit-year', function() { loadInstOldEditMonths(''); });
+        $(document).on('change', '#inst-old-edit-session', function() {
+            populateYearFromSessionSelect('#inst-old-edit-session', '#inst-old-edit-year');
+            $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
+            loadInstOldEditMonths('');
+        });
+        $(document).on('change', '#inst-old-edit-year', function() {
+            $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
+            loadInstOldEditMonths('');
+        });
 
         // ─── Edit Old Student Application (Modal) ────────────────────────
         $(document).on('click', '.inst-old-edit-std-btn', function() {
@@ -1245,16 +1414,27 @@
                     $('#inst-old-edit-caste').val(s.old_caste || '');
                     $('#inst-old-edit-religion').val(s.old_religion || '');
                     $('#inst-old-edit-blood').val(s.old_blood_grp || '');
+                    $('#inst-old-edit-physicallychallenged').val(s.old_physicallychallenged || '');
 
+                    // Every stored value must be visible, even when the current
+                    // option lists no longer contain it (inactive session, course
+                    // or department removed from the master list).
                     var dept = s.old_course_department || '';
+                    instEnsureSelectOption('#inst-old-edit-department', dept);
                     $('#inst-old-edit-department').val(dept);
-                    loadInstOldEditCourses(dept, s.old_course || '');
 
+                    instEnsureSelectOption('#inst-old-edit-session', s.old_session);
                     $('#inst-old-edit-session').val(s.old_session || '');
                     // Year mirrors the session, batch months follow course+session+year
                     populateYearFromSessionSelect('#inst-old-edit-session', '#inst-old-edit-year');
-                    $('#inst-old-edit-year').val(s.year || s.old_year || '');
-                    loadInstOldEditMonths(s.old_months || '');
+                    var oldEditYear = s.year || s.old_year || '';
+                    instEnsureSelectOption('#inst-old-edit-year', oldEditYear);
+                    $('#inst-old-edit-year').val(oldEditYear);
+                    loadInstOldEditCourses(dept, s.old_course || '', function() {
+                        instEnsureSelectOption('#inst-old-edit-course', s.old_course);
+                        $('#inst-old-edit-course').val(s.old_course || '');
+                        loadInstOldEditMonths(s.old_months || '');
+                    });
                     $('#inst-old-edit-nationality').val(s.old_nationality || '');
                     $('#inst-old-edit-village').val(s.old_village || '');
                     $('#inst-old-edit-post').val(s.old_post || '');
@@ -1277,6 +1457,19 @@
                     $('#inst-old-edit-prof-fullmarks').val(s.old_class_professionalfullmarks || '');
                     $('#inst-old-edit-prof-obtained').val(s.old_class_professionalmarksobtained || '');
 
+                    // Show the document already on file — it counts as present, so
+                    // saving never forces a re-upload.
+                    instS226ShowCurrentDoc('#inst-old-edit-current-profile', s.old_profile_img);
+                    instS226ShowCurrentDoc('#inst-old-edit-current-aadhaar', s.old_aadhaar_img);
+                    instS226ShowCurrentDoc('#inst-old-edit-current-ten-doc', s.old_class_tensupporteddocument);
+                    instS226ShowCurrentDoc('#inst-old-edit-current-tw-doc', s.old_class_twsupporteddocument);
+                    instS226ShowCurrentDoc('#inst-old-edit-current-prof-doc', s.old_class_professionalsupporteddocument);
+                    $('#inst-old-edit-student-form').data('storedDocs', {
+                        ten: s.old_class_tensupporteddocument || '',
+                        tw: s.old_class_twsupporteddocument || '',
+                        prof: s.old_class_professionalsupporteddocument || ''
+                    });
+
                     var status = s.status || 'pending';
                     var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
                     $('#inst-old-edit-modal-subtitle').text((s.old_name || '') + ' — App #' + (s.application_no || '') + ' (' + badgeText + ')');
@@ -1297,6 +1490,127 @@
         $(document).on('submit', '#inst-old-edit-student-form', function(e) {
             e.preventDefault();
             var btn = $('#inst-old-edit-student-submit-btn');
+            var $editResult = $('.edit-old-student-result');
+            var showEditError = function (msg) {
+                $editResult.html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                if (typeof showLiveToast === 'function') showLiveToast('danger', 'Error', msg);
+            };
+
+            // ── Required fields — same rules the create form submits with ──
+            // The dependent cascade fields (department → course → batch,
+            // session → year → batch) are reset to empty when their parent
+            // changes, so they must be re-picked before saving.
+            var oldEditRequired = [
+                { id: '#inst-old-edit-name', label: 'Student Name' },
+                { id: '#inst-old-edit-fathername', label: "Father's Name" },
+                { id: '#inst-old-edit-mothername', label: "Mother's Name" },
+                { id: '#inst-old-edit-email', label: 'Email' },
+                { id: '#inst-old-edit-gender', label: 'Gender' },
+                { id: '#inst-old-edit-caste', label: 'Caste' },
+                { id: '#inst-old-edit-religion', label: 'Religion' },
+                { id: '#inst-old-edit-physicallychallenged', label: 'Physically Challenged' },
+                { id: '#inst-old-edit-blood', label: 'Blood Group' },
+                { id: '#inst-old-edit-department', label: 'Course Department' },
+                { id: '#inst-old-edit-course', label: 'Course' },
+                { id: '#inst-old-edit-session', label: 'Session' },
+                { id: '#inst-old-edit-year', label: 'Year' },
+                { id: '#inst-old-edit-batch', label: 'Batch Month' },
+                { id: '#inst-old-edit-nationality', label: 'Nationality' },
+                { id: '#inst-old-edit-dob', label: 'Date of Birth' },
+                { id: '#inst-old-edit-village', label: 'Village' },
+                { id: '#inst-old-edit-post', label: 'Post' },
+                { id: '#inst-old-edit-city', label: 'City' },
+                { id: '#inst-old-edit-district', label: 'District' },
+                { id: '#inst-old-edit-state', label: 'State' },
+                { id: '#inst-old-edit-zip', label: 'Zip Code' }
+            ];
+            for (var rq = 0; rq < oldEditRequired.length; rq++) {
+                if (!($(oldEditRequired[rq].id).val() || '').trim()) {
+                    showEditError(oldEditRequired[rq].label + ' is required!');
+                    return;
+                }
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#inst-old-edit-email').val() || '')) {
+                showEditError('Please enter a valid email address!');
+                return;
+            }
+            if (!/^\d{6}$/.test($('#inst-old-edit-zip').val() || '')) {
+                showEditError('Zip code must be 6 digits long!');
+                return;
+            }
+
+            // ── The same checks the admission (create) form runs ─────────────
+            var oldEditNameRegex = /^[A-Za-z.'\s-]+$/;
+            var oldEditNameFields = [
+                { id: '#inst-old-edit-name', label: 'Student Name' },
+                { id: '#inst-old-edit-fathername', label: "Father's Name" },
+                { id: '#inst-old-edit-mothername', label: "Mother's Name" }
+            ];
+            for (var nf = 0; nf < oldEditNameFields.length; nf++) {
+                var nameVal = ($(oldEditNameFields[nf].id).val() || '').trim();
+                if (!nameVal || !oldEditNameRegex.test(nameVal)) {
+                    showEditError(oldEditNameFields[nf].label + ' is required and should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            if (!/^\d{10}$/.test($('#inst-old-edit-mobile').val() || '')) {
+                showEditError('Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test($('#inst-old-edit-aadhaar').val() || '')) {
+                showEditError('Aadhaar number must be exactly 12 digits!');
+                return;
+            }
+            var oldEditDobVal = $('#inst-old-edit-dob').val();
+            if (oldEditDobVal) {
+                var oldEditDob = new Date(oldEditDobVal), oldEditToday = new Date();
+                var oldEditAge = oldEditToday.getFullYear() - oldEditDob.getFullYear();
+                var oldEditMonthDiff = oldEditToday.getMonth() - oldEditDob.getMonth();
+                if (oldEditMonthDiff < 0 || (oldEditMonthDiff === 0 && oldEditToday.getDate() < oldEditDob.getDate())) {
+                    oldEditAge--;
+                }
+                if (oldEditAge < 16) {
+                    showEditError('Student must be at least 16 years old. Current age: ' + oldEditAge + ' years!');
+                    return;
+                }
+            }
+
+            // Academic sections — class 10th mandatory, 12th and professional
+            // all-or-nothing. A document already on record counts as present, so
+            // editing any field never forces a re-upload.
+            var oldStoredDocs = $('#inst-old-edit-student-form').data('storedDocs') || {};
+            var oldEditSections = [
+                { label: 'Class 10th', stored: oldStoredDocs.ten, required: true,
+                  fields: ['#inst-old-edit-ten-school', '#inst-old-edit-ten-board', '#inst-old-edit-ten-fullmarks', '#inst-old-edit-ten-obtained'],
+                  doc: '#inst-old-edit-ten-doc' },
+                { label: 'Class 12th', stored: oldStoredDocs.tw, required: false,
+                  fields: ['#inst-old-edit-tw-school', '#inst-old-edit-tw-board', '#inst-old-edit-tw-fullmarks', '#inst-old-edit-tw-obtained'],
+                  doc: '#inst-old-edit-tw-doc' },
+                { label: 'Graduation/Professional', stored: oldStoredDocs.prof, required: false,
+                  fields: ['#inst-old-edit-prof-institution', '#inst-old-edit-prof-board', '#inst-old-edit-prof-fullmarks', '#inst-old-edit-prof-obtained'],
+                  doc: '#inst-old-edit-prof-doc' }
+            ];
+            for (var sec = 0; sec < oldEditSections.length; sec++) {
+                var section = oldEditSections[sec];
+                var anyFieldFilled = section.fields.some(function (sel) { return ($(sel).val() || '').trim() !== ''; });
+                var newDoc = $(section.doc)[0].files[0];
+                var hasDoc = !!newDoc || !!section.stored;
+
+                if (!anyFieldFilled && !hasDoc) {
+                    if (section.required) {
+                        showEditError(section.label + ' details are required. Please fill all Class 10th fields (school, board, full marks, marks obtained, document).');
+                        return;
+                    }
+                    continue; // untouched optional section
+                }
+
+                var anyFieldEmpty = section.fields.some(function (sel) { return ($(sel).val() || '').trim() === ''; });
+                if (anyFieldEmpty || !hasDoc) {
+                    showEditError(section.label + ' details are incomplete. If you start filling this section, all fields are required.');
+                    return;
+                }
+            }
+
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
 
             $.ajax({
@@ -1406,6 +1720,10 @@
                 }
             }
             const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -1690,26 +2008,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         populateInstBatchMonths();
 
         // ── Seat availability check (same as admin) ───────────────────────
-        $(document).on('change', '#applicant-course, #applicant-session, #applicant-months', function() {
-            const course  = $('#applicant-course').val();
-            const session = $('#applicant-session').val();
-            const month   = $('#applicant-months').val();
-            if (!course) return;
-            $.ajax({
-                url: "{{ route('academics-check-seat') }}",
-                type: 'GET',
-                data: { course: course, session: session, month: month },
-                success: function(res) {
-                    $('.seat-availability-warning').remove();
-                    if (res.full) {
-                        $('#applicant-course').after('<div class="alert alert-danger mt-2 seat-availability-warning"><i class="bi bi-exclamation-circle me-2"></i><strong>No seats available!</strong> ' + res.message + '</div>');
-                        $('#personal-details-form-show button[type="submit"]').prop('disabled', true);
-                    } else {
-                        $('#personal-details-form-show button[type="submit"]').prop('disabled', false);
-                    }
-                }
-            });
-        });
+        initSeatGate('#personal-details-form-show', '#applicant-course', '#applicant-session', '#applicant-months', "{{ route('academics-check-seat') }}");
+        initSeatGate('#old-student-admission', '#old-course', '#old-session', '#old-months', "{{ route('academics-old-check-seat') }}");
+        initSeatGate('#student-226-admission', '#s226-course', '#s226-session', '#s226-months', "{{ route('academics-22-26-check-seat') }}");
 
         // ── Academic submit with eligibility gate ────────────────────────
         $(document).off('submit', '#academic-basic-details-form-view').on('submit', '#academic-basic-details-form-view', function(e) {
@@ -2075,6 +2376,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 }
             }
             const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -3164,12 +3469,24 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     // ── Edit last qualification change handler ─────────────────────────
     $(document).on('change', '#inst-edit-last-qualification', function() {
         updateInstEditAcademicFields();
-        validateInstEditAcademicEligibility($(this).val(), $('#inst-edit-course-eligibility').val());
+        var knownElig = $('#inst-edit-course-eligibility').val();
+        var chosenQual = $(this).val();
+        // The message and the refusal go together (see the save handler): only a
+        // qualification we actually know can be compared with the course
+        // requirement. An unknown qualification shows nothing rather than a
+        // message for a save that is allowed to go through.
+        if (knownElig && chosenQual) {
+            validateInstEditAcademicEligibility(chosenQual, knownElig);
+        } else {
+            $('#inst-edit-academic-eligibility-error').hide();
+        }
     });
 
     // ── Edit course change: update eligibility ─────────────────────────
-    $(document).on('change', '#inst-edit-course', function() {
-        const course = $(this).val();
+    // Loads the minimum qualification the course demands and re-checks the
+    // student's qualification against it. Also used when the modal opens, so a
+    // save that never touches the course is checked the same way.
+    function fetchInstEditCourseEligibility(course) {
         $('#inst-edit-course-eligibility').val('');
         if (!course) return;
         $.ajax({
@@ -3178,11 +3495,27 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             data: { course: course },
             success: function(res) {
                 if (res.success) {
-                    $('#inst-edit-course-eligibility').val(res.course.eligibility || '');
-                    validateInstEditAcademicEligibility($('#inst-edit-last-qualification').val(), res.course.eligibility || '');
+                    var elig = res.course.eligibility || '';
+                    var knownQual = $('#inst-edit-last-qualification').val();
+                    $('#inst-edit-course-eligibility').val(elig);
+                    // The message and the refusal go together (see the save
+                    // handler): only a course that demands a minimum qualification
+                    // AND a qualification we actually know can be reported. An
+                    // unknown qualification is not a mismatch — clearing the
+                    // message keeps the modal from complaining about a save that
+                    // is allowed to go through.
+                    if (elig && knownQual) {
+                        validateInstEditAcademicEligibility(knownQual, elig);
+                    } else {
+                        $('#inst-edit-academic-eligibility-error').hide();
+                    }
                 }
             }
         });
+    }
+
+    $(document).on('change', '#inst-edit-course', function() {
+        fetchInstEditCourseEligibility($(this).val());
     });
 
     // ═══════════════════════════════════════════════════════════════
@@ -4043,13 +4376,75 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     $(document).on('submit', '#inst-edit-student-form', function(e) {
         e.preventDefault();
         var btn = $('#inst-edit-student-submit-btn');
+        var $editResult = $('.edit-student-result');
+        var showEditError = function (msg) {
+            $editResult.html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><i class="bi bi-exclamation-triangle me-2"></i>' + msg + '<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            if (typeof showLiveToast === 'function') showLiveToast('danger', 'Error', msg);
+        };
 
-        // Validate academic eligibility before submitting
+        // ── Required fields — same rules the create form submits with ──────
+        // The dependent cascade fields (department → course → batch,
+        // session → year → batch) are reset to empty when their parent changes,
+        // so they must be re-picked before saving.
+        var newEditRequired = [
+            { id: '#inst-edit-caste', label: 'Caste' },
+            { id: '#inst-edit-gender', label: 'Gender' },
+            { id: '#inst-edit-religion', label: 'Religion' },
+            { id: '#inst-edit-physicallychallenged', label: 'Physically Challenged' },
+            { id: '#inst-edit-blood-grp', label: 'Blood Group' },
+            { id: '#inst-edit-nationality', label: 'Nationality' },
+            { id: '#inst-edit-department', label: 'Course Department' },
+            { id: '#inst-edit-course', label: 'Course' },
+            { id: '#inst-edit-session', label: 'Session' },
+            { id: '#inst-edit-year', label: 'Year' },
+            { id: '#inst-edit-batch', label: 'Batch Month' },
+            { id: '#inst-edit-dob', label: 'Date of Birth' },
+            { id: '#inst-edit-village', label: 'Village' },
+            { id: '#inst-edit-post', label: 'Post' },
+            { id: '#inst-edit-city', label: 'City' },
+            { id: '#inst-edit-district', label: 'District' },
+            { id: '#inst-edit-state', label: 'State' },
+            { id: '#inst-edit-zip', label: 'Zip Code' }
+        ];
+        for (var rq = 0; rq < newEditRequired.length; rq++) {
+            if (!($(newEditRequired[rq].id).val() || '').trim()) {
+                showEditError(newEditRequired[rq].label + ' is required!');
+                return;
+            }
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#inst-edit-email').val() || '')) {
+            showEditError('Please enter a valid email address!');
+            return;
+        }
+        if (!/^\d{6}$/.test($('#inst-edit-zip').val() || '')) {
+            showEditError('Zip code must be 6 digits long!');
+            return;
+        }
+        if (!/^\d{10}$/.test($('#inst-edit-mobile').val() || '')) {
+            showEditError('Mobile number must be exactly 10 digits!');
+            return;
+        }
+        if (!/^\d{12}$/.test($('#inst-edit-aadhaar-no').val() || '')) {
+            showEditError('Aadhaar number must be exactly 12 digits!');
+            return;
+        }
+        if ((($('#inst-edit-first-name').val() || '') + ($('#inst-edit-last-name').val() || '')).trim().length < 2) {
+            showEditError('Student name should be at least 2 characters!');
+            return;
+        }
+
+        // Academic eligibility — the same rule the admission (create) form runs.
+        // The course's minimum qualification is loaded when the modal opens (and
+        // on every course change). The check is only enforced for a qualification
+        // we actually know: when the student's qualification is insufficient the
+        // message is shown AND the save is refused (it used to show the message
+        // and save anyway). A record whose qualification is simply unknown — most
+        // of them, because the academic step is separate from the personal one —
+        // is not a mismatch and stays editable, which is also why no message is
+        // shown for it.
         var lastQ = $('#inst-edit-last-qualification').val();
         var courseElig = $('#inst-edit-course-eligibility').val();
-        if (lastQ && courseElig) {
-            if (!validateInstEditAcademicEligibility(lastQ, courseElig)) return;
-        }
+        if (courseElig && lastQ && !validateInstEditAcademicEligibility(lastQ, courseElig)) return;
 
         btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Updating...');
         $('.edit-student-result').html('');
@@ -4082,6 +4477,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     academicFormData.append('edit-master-board', $('#inst-edit-master-board').val());
                     academicFormData.append('edit-master-fullmarks', $('#inst-edit-master-fullmarks').val());
                     academicFormData.append('edit-master-marksobtained', $('#inst-edit-master-marksobtained').val());
+                    // Keep the qualification the modal shows, so it is filled in
+                    // next time the modal opens (same store the create form uses).
+                    academicFormData.append('edit-last-qualification', $('#inst-edit-last-qualification').val() || '');
 
                     // Append file inputs
                     var tenDoc = $('#inst-edit-class-ten-doc')[0].files[0];
@@ -4470,6 +4868,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 }
             }
             const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -5254,19 +5656,40 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             $sel.append('<option value="' + val + '"' + selected + '>' + val + '</option>');
                         });
                     }
+                    instEnsureSelectOption('#inst-s226-edit-batch', selectedMonth);
+                    $sel.val(selectedMonth || '');
+                },
+                error: function() {
+                    $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
+                    instEnsureSelectOption('#inst-s226-edit-batch', selectedMonth);
+                    $('#inst-s226-edit-batch').val(selectedMonth || '');
                 }
             });
         }
 
+        // Cascade: department → course → batch, session → year → batch.
+        // Changing any parent blanks its dependents RIGHT AWAY (before the AJAX
+        // refresh returns), so a submit can never carry the old course/batch
+        // with a new parent — and an unselected dependent fails the required
+        // check on save, exactly like the create form.
         $(document).on('change', '#inst-s226-edit-department', function() {
+            $('#inst-s226-edit-course').html('<option value="">Select Course</option>');
+            $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
             loadInstS226EditCourses($(this).val(), '');
         });
-        $(document).on('change', '#inst-s226-edit-course', function() { loadInstS226EditMonths(); });
-        $(document).on('change', '#inst-s226-edit-session', function() {
-            populateYearFromSessionSelect('#inst-s226-edit-session', '#inst-s226-edit-year');
+        $(document).on('change', '#inst-s226-edit-course', function() {
+            $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
             loadInstS226EditMonths();
         });
-        $(document).on('change', '#inst-s226-edit-year', function() { loadInstS226EditMonths(); });
+        $(document).on('change', '#inst-s226-edit-session', function() {
+            populateYearFromSessionSelect('#inst-s226-edit-session', '#inst-s226-edit-year');
+            $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
+            loadInstS226EditMonths();
+        });
+        $(document).on('change', '#inst-s226-edit-year', function() {
+            $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
+            loadInstS226EditMonths();
+        });
 
         $(document).on('click', '.inst-s226-edit-std-btn', function() {
             var id = $(this).data('id');
@@ -5298,13 +5721,21 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-edit-blood').val(s.old_blood_grp || '');
 
                     var dept = s.old_course_department || '';
+                    instEnsureSelectOption('#inst-s226-edit-department', dept);
                     $('#inst-s226-edit-department').val(dept);
 
+                    instEnsureSelectOption('#inst-s226-edit-session', s.old_session);
                     $('#inst-s226-edit-session').val(s.old_session || '');
                     // Year mirrors the session, batch months follow course+session+year
                     populateYearFromSessionSelect('#inst-s226-edit-session', '#inst-s226-edit-year');
-                    $('#inst-s226-edit-year').val(s.year || s.old_year || '');
-                    loadInstS226EditCourses(dept, s.old_course || '', function() { loadInstS226EditMonths(s.old_months || ''); });
+                    var s226EditYear = s.year || s.old_year || '';
+                    instEnsureSelectOption('#inst-s226-edit-year', s226EditYear);
+                    $('#inst-s226-edit-year').val(s226EditYear);
+                    loadInstS226EditCourses(dept, s.old_course || '', function() {
+                        instEnsureSelectOption('#inst-s226-edit-course', s.old_course);
+                        $('#inst-s226-edit-course').val(s.old_course || '');
+                        loadInstS226EditMonths(s.old_months || '');
+                    });
                     $('#inst-s226-edit-nationality').val(s.old_nationality || '');
                     $('#inst-s226-edit-village').val(s.old_village || '');
                     $('#inst-s226-edit-post').val(s.old_post || '');
@@ -5327,6 +5758,23 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-edit-prof-fullmarks').val(s.old_class_professionalfullmarks || '');
                     $('#inst-s226-edit-prof-obtained').val(s.old_class_professionalmarksobtained || '');
 
+                    // Documents already on record — shown beside each input; an
+                    // input only replaces its own file when a new one is picked.
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-profile', s.old_profile_img);
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-aadhaar', s.old_aadhaar_img);
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-ten-doc', s.old_class_tensupporteddocument);
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-tw-doc', s.old_class_twsupporteddocument);
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-prof-doc', s.old_class_professionalsupporteddocument);
+                    // Remember the stored files so the academic checks below know a
+                    // section does not have to be re-uploaded to be saved.
+                    $('#inst-s226-edit-student-form').data('storedDocs', {
+                        profile: s.old_profile_img || '',
+                        aadhaar: s.old_aadhaar_img || '',
+                        ten: s.old_class_tensupporteddocument || '',
+                        tw: s.old_class_twsupporteddocument || '',
+                        prof: s.old_class_professionalsupporteddocument || ''
+                    });
+
                     var status = s.status || 'pending';
                     var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
                     $('#inst-s226-edit-modal-subtitle').text((s.old_name || '') + ' — App #' + (s.application_no || '') + ' (' + badgeText + ')');
@@ -5347,6 +5795,123 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(document).on('submit', '#inst-s226-edit-student-form', function(e) {
             e.preventDefault();
             var btn = $('#inst-s226-edit-student-submit-btn');
+            var $editResult = $('.edit-s226-student-result');
+            var showEditError = function (msg) {
+                $editResult.html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                if (typeof showLiveToast === 'function') showLiveToast('danger', 'Error', msg);
+            };
+
+            // ── Required fields — same rules the create form submits with ──
+            // The dependent cascade fields (department → course → batch,
+            // session → year → batch) are reset to empty when their parent
+            // changes, so they must be re-picked before saving.
+            var s226EditRequired = [
+                { id: '#inst-s226-edit-department', label: 'Course Department' },
+                { id: '#inst-s226-edit-course', label: 'Course' },
+                { id: '#inst-s226-edit-session', label: 'Session' },
+                { id: '#inst-s226-edit-year', label: 'Year' },
+                { id: '#inst-s226-edit-batch', label: 'Batch Month' },
+                { id: '#inst-s226-edit-email', label: 'Email' },
+                { id: '#inst-s226-edit-gender', label: 'Gender' },
+                { id: '#inst-s226-edit-caste', label: 'Caste' },
+                { id: '#inst-s226-edit-religion', label: 'Religion' },
+                { id: '#inst-s226-edit-blood', label: 'Blood Group' },
+                { id: '#inst-s226-edit-nationality', label: 'Nationality' },
+                { id: '#inst-s226-edit-dob', label: 'Date of Birth' },
+                { id: '#inst-s226-edit-village', label: 'Village' },
+                { id: '#inst-s226-edit-post', label: 'Post' },
+                { id: '#inst-s226-edit-city', label: 'City' },
+                { id: '#inst-s226-edit-district', label: 'District' },
+                { id: '#inst-s226-edit-state', label: 'State' },
+                { id: '#inst-s226-edit-zip', label: 'Zip Code' }
+            ];
+            for (var rq = 0; rq < s226EditRequired.length; rq++) {
+                if (!($(s226EditRequired[rq].id).val() || '').trim()) {
+                    showEditError(s226EditRequired[rq].label + ' is required!');
+                    return;
+                }
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#inst-s226-edit-email').val() || '')) {
+                showEditError('Please enter a valid email address!');
+                return;
+            }
+            if (!/^\d{6}$/.test($('#inst-s226-edit-zip').val() || '')) {
+                showEditError('Zip code must be 6 digits long!');
+                return;
+            }
+
+            // ── The same checks the admission (create) form runs ─────────────
+            var s226EditNameRegex = /^[A-Za-z.'\s-]+$/;
+            var s226EditNameFields = [
+                { id: '#inst-s226-edit-name', label: 'Student Name' },
+                { id: '#inst-s226-edit-fathername', label: "Father's Name" },
+                { id: '#inst-s226-edit-mothername', label: "Mother's Name" }
+            ];
+            for (var nf = 0; nf < s226EditNameFields.length; nf++) {
+                var nameVal = ($(s226EditNameFields[nf].id).val() || '').trim();
+                if (!nameVal || !s226EditNameRegex.test(nameVal)) {
+                    showEditError(s226EditNameFields[nf].label + ' is required and should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            if (!/^\d{10}$/.test($('#inst-s226-edit-mobile').val() || '')) {
+                showEditError('Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test($('#inst-s226-edit-aadhaar').val() || '')) {
+                showEditError('Aadhaar number must be exactly 12 digits!');
+                return;
+            }
+            var s226EditDobVal = $('#inst-s226-edit-dob').val();
+            if (s226EditDobVal) {
+                var s226EditDob = new Date(s226EditDobVal), s226EditToday = new Date();
+                var s226EditAge = s226EditToday.getFullYear() - s226EditDob.getFullYear();
+                var s226EditMonthDiff = s226EditToday.getMonth() - s226EditDob.getMonth();
+                if (s226EditMonthDiff < 0 || (s226EditMonthDiff === 0 && s226EditToday.getDate() < s226EditDob.getDate())) {
+                    s226EditAge--;
+                }
+                if (s226EditAge < 16) {
+                    showEditError('Student must be at least 16 years old. Current age: ' + s226EditAge + ' years!');
+                    return;
+                }
+            }
+
+            // Academic sections — class 10th mandatory, 12th and professional
+            // all-or-nothing. A document already on record counts as present, so
+            // editing any field never forces a re-upload.
+            var s226StoredDocs = $('#inst-s226-edit-student-form').data('storedDocs') || {};
+            var s226EditSections = [
+                { label: 'Class 10th', prefix: 'ten', stored: s226StoredDocs.ten, required: true,
+                  fields: ['#inst-s226-edit-ten-school', '#inst-s226-edit-ten-board', '#inst-s226-edit-ten-fullmarks', '#inst-s226-edit-ten-obtained'],
+                  doc: '#inst-s226-edit-ten-doc' },
+                { label: 'Class 12th', prefix: 'tw', stored: s226StoredDocs.tw, required: false,
+                  fields: ['#inst-s226-edit-tw-school', '#inst-s226-edit-tw-board', '#inst-s226-edit-tw-fullmarks', '#inst-s226-edit-tw-obtained'],
+                  doc: '#inst-s226-edit-tw-doc' },
+                { label: 'Graduation/Professional', prefix: 'prof', stored: s226StoredDocs.prof, required: false,
+                  fields: ['#inst-s226-edit-prof-institution', '#inst-s226-edit-prof-board', '#inst-s226-edit-prof-fullmarks', '#inst-s226-edit-prof-obtained'],
+                  doc: '#inst-s226-edit-prof-doc' }
+            ];
+            for (var sec = 0; sec < s226EditSections.length; sec++) {
+                var section = s226EditSections[sec];
+                var anyFieldFilled = section.fields.some(function (sel) { return ($(sel).val() || '').trim() !== ''; });
+                var newDoc = $(section.doc)[0].files[0];
+                var hasDoc = !!newDoc || !!section.stored;
+
+                if (!anyFieldFilled && !hasDoc) {
+                    if (section.required) {
+                        showEditError(section.label + ' details are required. Please fill all Class 10th fields (school, board, full marks, marks obtained, document).');
+                        return;
+                    }
+                    continue; // untouched optional section
+                }
+
+                var anyFieldEmpty = section.fields.some(function (sel) { return ($(sel).val() || '').trim() === ''; });
+                if (anyFieldEmpty || !hasDoc) {
+                    showEditError(section.label + ' details are incomplete. If you start filling this section, all fields are required.');
+                    return;
+                }
+            }
+
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
 
             $.ajax({

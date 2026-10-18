@@ -209,10 +209,17 @@ abstract class Controller extends \Illuminate\Routing\Controller
      * institute-js.blade.php so the rule cannot be bypassed by posting
      * crafted requests.
      *
+     * On an EDIT the documents are usually already on file and must not be
+     * re-uploaded just to save another field: pass the student's stored values
+     * in $existingDocs (keyed by request field name) and a stored document
+     * counts as present, exactly like a fresh upload. Only a NEW upload can be
+     * size/type checked, so the stored file is trusted as-is.
+     *
      * @param  string  $prefix  request field prefix: 'old' or 's226'
+     * @param  array<string, mixed>  $existingDocs  stored document paths by request field name
      * @return array|null  422 JSON payload when invalid, null when valid
      */
-    protected function validateAdmissionAcademicDetails(\Illuminate\Http\Request $request, string $prefix): ?array
+    protected function validateAdmissionAcademicDetails(\Illuminate\Http\Request $request, string $prefix, array $existingDocs = []): ?array
     {
         $isFilled = fn (string $field): bool => trim((string) $request->input($field, '')) !== '';
 
@@ -257,9 +264,11 @@ abstract class Controller extends \Illuminate\Routing\Controller
 
         foreach ($sections as $section) {
             $doc = $request->file($section['doc']);
+            // A document already on file (edit flow) counts as present.
+            $storedDoc = !empty($existingDocs[$section['doc']]);
             $anyFilled = collect($section['fields'])
                 ->keys()
-                ->contains(fn (string $field): bool => $isFilled($field)) || $doc !== null;
+                ->contains(fn (string $field): bool => $isFilled($field)) || $doc !== null || $storedDoc;
 
             // Untouched optional section — nothing to validate.
             if (!$anyFilled && !$section['required']) {
@@ -281,7 +290,7 @@ abstract class Controller extends \Illuminate\Routing\Controller
                     $missing[] = $label;
                 }
             }
-            if (!$doc) {
+            if (!$doc && !$storedDoc) {
                 $missing[] = 'document';
             }
             if ($missing) {
@@ -289,6 +298,11 @@ abstract class Controller extends \Illuminate\Routing\Controller
                     $section['doc'],
                     $section['label'] . ' are incomplete. If you start filling this section, all fields are required (missing: ' . implode(', ', $missing) . ').'
                 );
+            }
+
+            // Only a freshly uploaded file can be inspected.
+            if (!$doc) {
+                continue;
             }
 
             if (!$doc->isValid() || $doc->getSize() > 300 * 1024) {

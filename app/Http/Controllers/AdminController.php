@@ -54,6 +54,7 @@ use App\Models\OnlineApplication;
 use App\Services\ClgOldStudentViewService;
 use App\Services\OldMarksheetNumberService;
 use App\Services\OldMarksheetNumberService226;
+use App\Services\SeatAvailabilityService;
 use App\Services\UniqueDocumentNumberService;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -1908,6 +1909,19 @@ class AdminController extends Controller
 
     public function AddStudentPersonalDetails(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full. Approving an application
+        // that was already submitted is deliberately NOT gated by this check.
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::NEW_STUDENT,
+            $request->input('applicant-course'),
+            $request->input('applicant-session'),
+            $request->input('applicant-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $getData = $request->validate(
             [
                 "applicant-first-name" => "required|min:2",
@@ -2214,6 +2228,13 @@ class AdminController extends Controller
                 $getData["applicant-class-twmarksobtained"],
             "student_enrollment_no_one" =>
                 $getData["student_enrollment_no_one"],
+            // The "Last Qualification" picked in the admission form rides along
+            // with the academic details — the edit modal and the student profile
+            // read it back from here (it used to be posted and thrown away).
+            "last_qualification" =>
+                (($qualification = trim((string) $request->input("admin-last-qualification", ""))) !== "")
+                    ? $qualification
+                    : null,
         ];
 
         if ($request->hasFile("applicant-class-tensupporteddocument")) {
@@ -5971,6 +5992,18 @@ class AdminController extends Controller
 
     public function OldStudentAdmission(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full (see SeatAvailabilityService).
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::OLD_STUDENT,
+            $request->input('old-course'),
+            $request->input('old-session'),
+            $request->input('old-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $request->validate(
             [
                 "old-name" => "required|regex:/^[A-Za-z\\s.\'-]+$/u",
@@ -7584,7 +7617,8 @@ class AdminController extends Controller
             'session'    => 'required|string',
             'year'       => 'nullable|string',
             'month'      => 'required|string',
-            'total_seat' => 'required|integer|min:1',
+            // 0 = explicitly unlimited: the batch is admittable but never reported full.
+            'total_seat' => 'required|integer|min:0',
         ]);
 
         $seat = \App\Models\CourseSeat::updateOrCreate(
@@ -7610,7 +7644,8 @@ class AdminController extends Controller
     public function UpdateOccupied(Request $request, int $id)
     {
         $seat = \App\Models\CourseSeat::findOrFail($id);
-        $request->validate(['total_seat' => 'required|integer|min:1']);
+        // 0 = explicitly unlimited (batch admittable, never reported full).
+        $request->validate(['total_seat' => 'required|integer|min:0']);
         $seat->update(['total_seat' => $request->total_seat]);
         return response()->json(['status' => 'success', 'message' => 'Seat updated.']);
     }
@@ -7622,89 +7657,25 @@ class AdminController extends Controller
     }
 
     /**
-     * Case/whitespace-insensitive equality filter for a seat-key column.
-     * Batch months / sessions come from the batch schedule (which is session- and
-     * exam-held driven) and are matched against student rows, so a casing or
-     * trailing-space drift must not silently drop a genuine occupant.
+     * Seat occupancy + seat-limit decisions live in App\Services\SeatAvailabilityService,
+     * shared with the institute panel, so all three sections (new / old / 22-26) and
+     * both panels agree on what is occupied and whether a batch can take a student.
      */
-    private function whereSeatKey($query, string $column, ?string $value)
-    {
-        if ($value === null || trim((string) $value) === '') {
-            return $query; // no filter when the key part is unknown
-        }
-
-        return $query->whereRaw('LOWER(TRIM(' . $column . ')) = ?', [mb_strtolower(trim((string) $value))]);
-    }
-
-    /** Count approved NEW-student admissions consuming a seat (course+session+month). */
     private function countNewStudentSeats(?string $course, ?string $session, ?string $month): int
     {
-        if ($course === null || trim($course) === '') {
-            return 0;
-        }
-
-        $admin = $this->whereSeatKey(
-            \App\Models\StudentPersonalDetails::whereRaw('LOWER(TRIM(status)) = ?', ['approved']),
-            'applicant_course', $course
-        );
-        $admin = $this->whereSeatKey($admin, 'applicant_course_session', $session);
-        $admin = $this->whereSeatKey($admin, 'applicant_course_month', $month)->count();
-
-        $institute = $this->whereSeatKey(
-            \App\Models\InstituteStudentPersonalDetails::whereRaw('LOWER(TRIM(status)) = ?', ['approved']),
-            'applicant_course', $course
-        );
-        $institute = $this->whereSeatKey($institute, 'applicant_course_session', $session);
-        $institute = $this->whereSeatKey($institute, 'applicant_course_month', $month)->count();
-
-        $online = $this->whereSeatKey(
-            \App\Models\OnlineApplication::whereRaw('LOWER(TRIM(status)) = ?', ['approved'])->whereNotNull('admission_pdf'),
-            'online_applicant_chcourse', $course
-        );
-        $online = $this->whereSeatKey($online, 'online_applicant_csession', $session);
-        $online = $this->whereSeatKey($online, 'online_applicant_chmonths', $month)->count();
-
-        return $admin + $institute + $online;
+        return SeatAvailabilityService::countNewStudentSeats($course, $session, $month);
     }
 
     /** Count approved OLD-student admissions consuming a seat (both admin + institute tables). */
     private function countOldStudentSeats(?string $course, ?string $session, ?string $month): int
     {
-        if ($course === null || trim($course) === '') {
-            return 0;
-        }
-
-        $total = 0;
-        foreach ([\App\Models\OldStudentfromNew::class, \App\Models\OldStudentfromInstituteNew::class] as $model) {
-            $query = $this->whereSeatKey(
-                $model::whereRaw('LOWER(TRIM(status)) = ?', ['approved']),
-                'old_course', $course
-            );
-            $query = $this->whereSeatKey($query, 'old_session', $session);
-            $total += $this->whereSeatKey($query, 'old_months', $month)->count();
-        }
-
-        return $total;
+        return SeatAvailabilityService::countOldStudentSeats($course, $session, $month);
     }
 
     /** Count approved 22-26 admissions consuming a seat (both admin + institute tables). */
     private function count226StudentSeats(?string $course, ?string $session, ?string $month): int
     {
-        if ($course === null || trim($course) === '') {
-            return 0;
-        }
-
-        $total = 0;
-        foreach ([\App\Models\OldStudentfromNew226::class, \App\Models\OldStudentfromInstituteNew226::class] as $model) {
-            $query = $this->whereSeatKey(
-                $model::whereRaw('LOWER(TRIM(status)) = ?', ['approved']),
-                'old_course', $course
-            );
-            $query = $this->whereSeatKey($query, 'old_session', $session);
-            $total += $this->whereSeatKey($query, 'old_months', $month)->count();
-        }
-
-        return $total;
+        return SeatAvailabilityService::count226StudentSeats($course, $session, $month);
     }
 
     /**
@@ -7730,28 +7701,20 @@ class AdminController extends Controller
             return response()->json(['available' => null, 'message' => 'No course selected.']);
         }
 
-        $seatQuery = \App\Models\CourseSeat::where('course', $course);
-        if ($session) $seatQuery->where('session', $session);
-        if ($month)   $seatQuery->where('month', $month);
-        $seatRecord = $seatQuery->first();
-
-        if (!$seatRecord) {
-            return response()->json(['available' => null, 'total' => null, 'occupied' => 0, 'message' => 'No seat limit configured for this course.']);
-        }
-
-        $totalSeat = $seatRecord->total_seat;
-
-        // Occupied is derived from real admissions so the seat reduces as soon
-        // as a student is approved (and frees again if one is rejected).
-        $effectiveOccupied = $this->countNewStudentSeats($course, $seatRecord->session, $seatRecord->month);
-        $available = max(0, $totalSeat - $effectiveOccupied);
+        // Shared resolver: it finds the seat row case/whitespace-insensitively,
+        // derives occupancy from real approved admissions, and reports a batch
+        // with no configured limit as `configured = false` so the admission
+        // form can be blocked until the admin sets one.
+        $state = SeatAvailabilityService::resolve(SeatAvailabilityService::NEW_STUDENT, $course, $session, $month);
 
         return response()->json([
-            'total'    => $totalSeat,
-            'occupied' => $effectiveOccupied,
-            'available'=> $available,
-            'full'     => $available === 0,
-            'message'  => $available === 0 ? 'No seats available for this course.' : "{$available} seat(s) available.",
+            'configured' => $state['configured'],
+            'unlimited'  => $state['unlimited'],
+            'total'      => $state['total'],
+            'occupied'   => $state['occupied'],
+            'available'  => $state['available'],
+            'full'       => $state['full'],
+            'message'    => $state['message'],
         ]);
     }
 
@@ -8162,8 +8125,7 @@ class AdminController extends Controller
         $seats = $seatQuery->orderBy('department')->orderBy('course')->get();
 
         $result = $seats->map(function ($seat) {
-            $occupied  = $this->countNewStudentSeats($seat->course, $seat->session, $seat->month);
-            $available = max(0, $seat->total_seat - $occupied);
+            $state = SeatAvailabilityService::resolveForRow(SeatAvailabilityService::NEW_STUDENT, $seat);
 
             return [
                 'id'          => $seat->id,
@@ -8173,9 +8135,10 @@ class AdminController extends Controller
                 'year'        => $seat->year,
                 'month'       => $seat->month,
                 'total_seats' => $seat->total_seat,
-                'occupied'    => $occupied,
-                'available'   => $available,
-                'is_full'     => $available === 0,
+                'occupied'    => $state['occupied'],
+                'available'   => $state['available'],
+                'unlimited'   => $state['unlimited'],
+                'is_full'     => $state['full'],
             ];
         });
 
@@ -13078,14 +13041,14 @@ class AdminController extends Controller
         }
         
         $occupied = $query->get()->map(function($item) {
-            // Occupied is derived from real (approved) admissions so the seat
-            // reduces automatically; any manual filled_seats baseline still counts.
-            $item->occupied = max(
-                (int) ($item->filled_seats ?? 0),
-                $this->countOldStudentSeats($item->course, $item->session, $item->month)
-            );
-            $item->available = ($item->total_seats ?? 0) - $item->occupied;
-            $item->is_full = $item->available <= 0;
+            // Shared resolver: occupancy comes from real (approved) admissions,
+            // any manual filled_seats baseline still counts, and total_seats = 0
+            // means the batch is explicitly unlimited.
+            $state = SeatAvailabilityService::resolveForRow(SeatAvailabilityService::OLD_STUDENT, $item);
+            $item->occupied = $state['occupied'];
+            $item->available = $state['available'];
+            $item->unlimited = $state['unlimited'];
+            $item->is_full = $state['full'];
             $item->department = $item->department ? ucfirst($item->department) : '-';
             $item->course = $item->course ? ucfirst($item->course) : '-';
             $item->session = $item->session ? ucfirst($item->session) : '-';
@@ -13104,7 +13067,8 @@ class AdminController extends Controller
             'session' => 'required',
             'year' => 'nullable',
             'month' => 'required',
-            'total_seats' => 'required|integer|min:1',
+            // 0 = explicitly unlimited (batch admittable, never reported full).
+            'total_seats' => 'required|integer|min:0',
         ]);
 
         ClgOccupiedOld::create([
@@ -13140,36 +13104,21 @@ class AdminController extends Controller
         $session = $request->query('session');
         $month = $request->query('month');
         
-        $query = ClgOccupiedOld::where('course', $course);
-        if ($session) $query->where('session', $session);
-        if ($month) $query->where('month', $month);
-        
-        $record = $query->first();
-        
-        if (!$record) {
-            return response()->json([
-                'total' => null,
-                'occupied' => 0,
-                'available' => 0,
-                'is_full' => false,
-                'message' => 'No seat limit configured for this course.'
-            ]);
-        }
-        
-        $occupied = max(
-            (int) ($record->filled_seats ?? 0),
-            $this->countOldStudentSeats($record->course, $record->session, $record->month)
-        );
-        $available = ($record->total_seats ?? 0) - $occupied;
+        // Shared resolver (same rules as the new-student / 22-26 panels): finds the
+        // seat row case/whitespace-insensitively, derives occupancy from real approved
+        // admissions, and reports a batch with no configured limit as
+        // `configured = false` so the admission form is blocked until it is set.
+        $state = SeatAvailabilityService::resolve(SeatAvailabilityService::OLD_STUDENT, $course, $session, $month);
 
         return response()->json([
-            'total' => $record->total_seats,
-            'occupied' => $occupied,
-            'available' => max(0, $available),
-            'is_full' => $available <= 0,
-            'message' => $available <= 0
-                ? 'All seats are filled for this configuration.'
-                : $available . ' seat(s) available of ' . $record->total_seats
+            'configured' => $state['configured'],
+            'unlimited'  => $state['unlimited'],
+            'total'      => $state['total'],
+            'occupied'   => $state['occupied'],
+            'available'  => $state['available'],
+            'is_full'    => $state['full'],
+            'full'       => $state['full'],
+            'message'    => $state['message'],
         ]);
     }
 
@@ -14012,14 +13961,14 @@ class AdminController extends Controller
         }
 
         $occupied = $query->get()->map(function ($item) {
-            // Occupied is derived from real (approved) admissions so the seat
-            // reduces automatically; any manual filled_seats baseline still counts.
-            $item->occupied = max(
-                (int) ($item->filled_seats ?? 0),
-                $this->count226StudentSeats($item->course, $item->session, $item->month)
-            );
-            $item->available = ($item->total_seats ?? 0) - $item->occupied;
-            $item->is_full = $item->available <= 0;
+            // Shared resolver: occupancy comes from real (approved) admissions,
+            // any manual filled_seats baseline still counts, and total_seats = 0
+            // means the batch is explicitly unlimited.
+            $state = SeatAvailabilityService::resolveForRow(SeatAvailabilityService::STUDENT_226, $item);
+            $item->occupied = $state['occupied'];
+            $item->available = $state['available'];
+            $item->unlimited = $state['unlimited'];
+            $item->is_full = $state['full'];
             $item->department = $item->department ? ucfirst($item->department) : '-';
             $item->course = $item->course ? ucfirst($item->course) : '-';
             $item->session = $item->session ? ucfirst($item->session) : '-';
@@ -14038,7 +13987,8 @@ class AdminController extends Controller
             'session' => 'required',
             'year' => 'nullable',
             'month' => 'required',
-            'total_seats' => 'required|integer|min:1',
+            // 0 = explicitly unlimited (batch admittable, never reported full).
+            'total_seats' => 'required|integer|min:0',
         ]);
 
         ClgOccupied226::create([
@@ -14074,36 +14024,21 @@ class AdminController extends Controller
         $session = $request->query('session');
         $month = $request->query('month');
 
-        $query = ClgOccupied226::where('course', $course);
-        if ($session) $query->where('session', $session);
-        if ($month) $query->where('month', $month);
-
-        $record = $query->first();
-
-        if (!$record) {
-            return response()->json([
-                'total' => null,
-                'occupied' => 0,
-                'available' => 0,
-                'is_full' => false,
-                'message' => 'No seat limit configured for this course.'
-            ]);
-        }
-
-        $occupied = max(
-            (int) ($record->filled_seats ?? 0),
-            $this->count226StudentSeats($record->course, $record->session, $record->month)
-        );
-        $available = ($record->total_seats ?? 0) - $occupied;
+        // Shared resolver (same rules as the new-student / old-student panels): finds
+        // the seat row case/whitespace-insensitively, derives occupancy from real
+        // approved admissions, and reports a batch with no configured limit as
+        // `configured = false` so the admission form is blocked until it is set.
+        $state = SeatAvailabilityService::resolve(SeatAvailabilityService::STUDENT_226, $course, $session, $month);
 
         return response()->json([
-            'total' => $record->total_seats,
-            'occupied' => $occupied,
-            'available' => max(0, $available),
-            'is_full' => $available <= 0,
-            'message' => $available <= 0
-                ? 'All seats are filled for this configuration.'
-                : $available . ' seat(s) available of ' . $record->total_seats
+            'configured' => $state['configured'],
+            'unlimited'  => $state['unlimited'],
+            'total'      => $state['total'],
+            'occupied'   => $state['occupied'],
+            'available'  => $state['available'],
+            'is_full'    => $state['full'],
+            'full'       => $state['full'],
+            'message'    => $state['message'],
         ]);
     }
 
@@ -14561,6 +14496,18 @@ class AdminController extends Controller
      */
     public function Student226Admission(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full (see SeatAvailabilityService).
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::STUDENT_226,
+            $request->input('s226-course'),
+            $request->input('s226-session'),
+            $request->input('s226-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $request->validate([
             's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             's226-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',

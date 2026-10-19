@@ -999,6 +999,49 @@
                                                         <input type="url" class="form-control shadow-none fze main-font" id="admin-info-thread" name="thread" placeholder="https://threads.net/...">
                                                     </div>
                                                 </div>
+                                                <hr>
+                                                <h6 class="main-font fw-bold fze text-capitalize mb-2"><i class="bi bi-clock me-2"></i>Office Hours <small class="text-muted fw-normal text-lowercase">(shown on the Contact Us page — each day can differ. Tick <b class="text-uppercase">closed</b> for a day the office stays shut, e.g. Sunday.)</small></h6>
+                                                <style>
+                                                    /* One row per day: the day name keeps a fixed width, the two
+                                                       time inputs share the rest of the row, and the Closed switch
+                                                       sits at the end — nothing can overlap on narrow screens. */
+                                                    #admin-info-hours .admin-hours-row { background-color: #fffdf8; }
+                                                    #admin-info-hours .admin-hours-day { flex: 0 0 92px; }
+                                                    #admin-info-hours .admin-hours-time { flex: 1 1 0; min-width: 0; }
+                                                    #admin-info-hours .admin-hours-closed-box { flex: 0 0 auto; }
+                                                    #admin-info-hours .admin-hours-row.is-closed { background-color: #f1f1f1; }
+                                                    #admin-info-hours .admin-hours-row.is-closed .admin-hours-time { opacity: .5; }
+                                                    @media (max-width: 575.98px) {
+                                                        #admin-info-hours .admin-hours-day { flex: 1 1 100%; }
+                                                    }
+                                                </style>
+                                                <div class="row g-2" id="admin-info-hours">
+                                                    @foreach (\App\Models\AdminInfo::OFFICE_DAYS as $officeDay)
+                                                    <div class="col-12 col-lg-6">
+                                                        <div class="admin-hours-row d-flex flex-wrap align-items-center gap-2 border rounded-2 px-2 py-2">
+                                                            <span class="admin-hours-day fze main-font fw-bold text-capitalize">{{ $officeDay }}</span>
+                                                            <div class="d-flex align-items-center gap-1 flex-grow-1" style="min-width:0;">
+                                                                <input type="time" class="form-control form-control-sm shadow-none fze main-font admin-hours-time" id="admin-info-hours-{{ $officeDay }}-open" name="office_hours[{{ $officeDay }}][open]" aria-label="{{ $officeDay }} opening time">
+                                                                <span class="fze text-muted">to</span>
+                                                                <input type="time" class="form-control form-control-sm shadow-none fze main-font admin-hours-time" id="admin-info-hours-{{ $officeDay }}-close" name="office_hours[{{ $officeDay }}][close]" aria-label="{{ $officeDay }} closing time">
+                                                            </div>
+                                                            <div class="form-check form-switch admin-hours-closed-box d-flex align-items-center gap-1 mb-0 ps-0">
+                                                                <input class="form-check-input ms-0 mt-0 admin-hours-closed" type="checkbox" role="switch" id="admin-info-hours-{{ $officeDay }}-closed" name="office_hours[{{ $officeDay }}][closed]" value="1" style="cursor:pointer;">
+                                                                <label class="form-check-label fze main-font font-500 mb-0" for="admin-info-hours-{{ $officeDay }}-closed" style="cursor:pointer;">Closed</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endforeach
+                                                </div>
+
+                                                <hr>
+                                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                                    <h6 class="main-font fw-bold fze text-capitalize mb-0"><i class="bi bi-question-circle me-2"></i>FAQ <small class="text-muted fw-normal text-lowercase">(shown on the Contact Us page)</small></h6>
+                                                    <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="admin-info-add-faq"><i class="bi bi-plus-lg me-1"></i>Add FAQ</button>
+                                                </div>
+                                                <div id="admin-info-faqs" class="d-flex flex-column gap-2"></div>
+                                                <small class="text-muted fze d-block" id="admin-info-faqs-empty">No FAQ added yet.</small>
+
                                                 <button type="submit" class="btn web-btn-2 px-3 py-2 fze mt-3"><i class="bi bi-save me-2"></i>Save Admin Info</button>
                                             </form>
                                             {{-- Preview card showing what will be used on documents --}}
@@ -1009,6 +1052,41 @@
                                                 <div class="card-body" id="admin-info-preview-body">
                                                     <p class="text-muted fze text-center mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>
                                                 </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-messages-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-envelope me-2"></i>Contact Messages</h5>
+                                                        <small class="text-muted fze">Messages submitted through "Send Us a Message" on the Contact Us page.</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="badge bg-danger fze" id="contact-messages-unread-count">0 unread</span>
+                                                        <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="contact-messages-refresh"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="contact-messages-result mb-3"></div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Received</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">From</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Topic</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Message</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="contact-messages-body">
+                                                        <tr><td colspan="7" class="text-center fze text-muted py-4">Open this menu to load messages.</td></tr>
+                                                    </tbody>
+                                                </table>
                                             </div>
                                         </div>
                                     </div>

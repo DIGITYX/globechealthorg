@@ -228,7 +228,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="{{ url('/') }}#getintouch" role="button">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="{{ route('contact-us') }}" role="button">
                             contact us
                         </a>
                     </li>

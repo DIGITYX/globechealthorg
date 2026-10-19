@@ -514,6 +514,10 @@ Route::middleware("auth:admin")->group(function () {
     Route::post("save-admin-info", "SaveAdminInfo")->name("save-admin-info");
     Route::get("fetch-admin-info", "FetchAdminInfo")->name("fetch-admin-info");
     Route::post("toggle-admin-info", "ToggleAdminInfo")->name("toggle-admin-info");
+    // Contact Us messages
+    Route::get("fetch-contact-messages", "FetchContactMessages")->name("fetch-contact-messages");
+    Route::post("toggle-contact-message-read", "ToggleContactMessageRead")->name("toggle-contact-message-read");
+    Route::post("delete-contact-message", "DeleteContactMessage")->name("delete-contact-message");
     // Bank Details
     Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
     Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
@@ -887,6 +891,8 @@ Route::get("courses", [HomeController::class, "AllCourses"])->name("all-courses"
 Route::get("course/{id}", [HomeController::class, "CourseDetail"])->name("course-detail");
 Route::get("department-courses/{department}", [HomeController::class, "DepartmentCourses"])->name("department-courses");
 Route::get("partners", [HomeController::class, "AllPartners"])->name("all-partners");
+Route::get("contact-us", [HomeController::class, "ContactUs"])->name("contact-us");
+Route::post("contact-message", [HomeController::class, "StoreContactMessage"])->name("save-contact-message")->middleware("throttle:10,1");
 // Public passout document routes
 Route::controller(AdminController::class)->group(function () {
     Route::get(

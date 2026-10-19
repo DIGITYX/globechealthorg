@@ -1684,7 +1684,65 @@ class AdminController extends Controller
             "linkedin" => "nullable|url",
             "youtube" => "nullable|url",
             "thread" => "nullable|url",
+            // Contact Us page — repeatable FAQs and a per-day office-hour
+            // schedule (a day with either time left blank is closed).
+            "faqs" => "nullable|array",
+            "faqs.*.question" => "nullable|string|max:255",
+            "faqs.*.answer" => "nullable|string|max:2000",
+            "office_hours" => "nullable|array",
+            "office_hours.*.closed" => "nullable|boolean",
+            "office_hours.*.open" => ["nullable", "regex:/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/"],
+            "office_hours.*.close" => ["nullable", "regex:/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/"],
+        ], [
+            "office_hours.*.open.regex" => "Please enter a valid opening time (HH:MM).",
+            "office_hours.*.close.regex" => "Please enter a valid closing time (HH:MM).",
+            "faqs.*.question.max" => "FAQ question must be under 255 characters.",
+            "faqs.*.answer.max" => "FAQ answer must be under 2000 characters.",
         ]);
+
+        // FAQ rows: drop blank ones, then require every kept row to be complete.
+        $faqs = collect($request->input("faqs", []))
+            ->map(fn ($faq) => [
+                "question" => trim((string) ($faq["question"] ?? "")),
+                "answer" => trim((string) ($faq["answer"] ?? "")),
+            ])
+            ->filter(fn ($faq) => $faq["question"] !== "" || $faq["answer"] !== "")
+            ->values();
+
+        if ($faqs->contains(fn ($faq) => $faq["question"] === "" || $faq["answer"] === "")) {
+            return response()->json([
+                "status" => "error",
+                "message" => "Every FAQ needs both a question and an answer.",
+                "errors" => ["faqs" => ["Every FAQ needs both a question and an answer."]],
+            ], 422);
+        }
+
+        // Office hours — one entry per day. A day ticked as "Closed" (or left
+        // with a blank time) is stored as null, which the Contact Us page reads
+        // as closed.
+        $officeHours = [];
+        foreach (\App\Models\AdminInfo::OFFICE_DAYS as $day) {
+            $slot = $request->input("office_hours.$day", []);
+            $open = substr(trim((string) ($slot["open"] ?? "")), 0, 5);
+            $close = substr(trim((string) ($slot["close"] ?? "")), 0, 5);
+
+            if (!empty($slot["closed"]) || $open === "" || $close === "") {
+                $officeHours[$day] = null;
+                continue;
+            }
+
+            if (strcmp($close, $open) <= 0) {
+                return response()->json([
+                    "status" => "error",
+                    "message" => ucfirst($day) . ": the closing time must be after the opening time.",
+                    "errors" => [
+                        "office_hours.$day" => [ucfirst($day) . ": the closing time must be after the opening time."],
+                    ],
+                ], 422);
+            }
+
+            $officeHours[$day] = ["open" => $open, "close" => $close];
+        }
 
         $adminInfo = \App\Models\AdminInfo::first();
         if (!$adminInfo) {
@@ -1702,6 +1760,8 @@ class AdminController extends Controller
         $adminInfo->linkedin = $request->linkedin;
         $adminInfo->youtube = $request->youtube;
         $adminInfo->thread = $request->thread;
+        $adminInfo->faqs = $faqs->all();
+        $adminInfo->office_hours = $officeHours;
         $adminInfo->save();
 
         return response()->json([
@@ -1738,6 +1798,64 @@ class AdminController extends Controller
             'status' => 'success',
             'message' => "Admin info is now {$status}. Dynamic data will " . ($request->is_active ? 'be used' : 'NOT be used') . " on documents.",
         ]);
+    }
+
+    // ─── CONTACT US MESSAGES ──────────────────────────────────────
+
+    /** Messages submitted from the public Contact Us form. */
+    public function FetchContactMessages()
+    {
+        $messages = \App\Models\ContactMessage::orderByDesc("id")->get()->map(function ($message) {
+            return [
+                "id" => $message->id,
+                "topic" => $message->topic ?: "Other",
+                "name" => $message->name,
+                "phone" => $message->phone,
+                "email" => $message->email,
+                "message" => $message->message,
+                "is_read" => (bool) $message->is_read,
+                "received_at" => optional($message->created_at)->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+            ];
+        });
+
+        return response()->json([
+            "status" => "success",
+            "data" => $messages,
+            "unread" => $messages->where("is_read", false)->count(),
+        ]);
+    }
+
+    public function ToggleContactMessageRead(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $message = \App\Models\ContactMessage::find($request->id);
+        if (!$message) {
+            return response()->json(["status" => "error", "message" => "Message not found."], 404);
+        }
+
+        $message->is_read = !$message->is_read;
+        $message->save();
+
+        return response()->json([
+            "status" => "success",
+            "is_read" => (bool) $message->is_read,
+            "message" => $message->is_read ? "Marked as read." : "Marked as unread.",
+        ]);
+    }
+
+    public function DeleteContactMessage(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $message = \App\Models\ContactMessage::find($request->id);
+        if (!$message) {
+            return response()->json(["status" => "error", "message" => "Message not found."], 404);
+        }
+
+        $message->delete();
+
+        return response()->json(["status" => "success", "message" => "Message deleted."]);
     }
 
     public function UpdateAhaEdgeImage(Request $request)
@@ -4161,7 +4279,9 @@ class AdminController extends Controller
         $student->status = 'approved';
         $student->updated_at = now();
         if (!$student->enrollment_no) {
-            $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session);
+            // The year the student actually joined (the "year" picked from the session)
+            // decides the two digits — not the session's opening year.
+            $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session, $student->year);
         }
         $student->save();
 
@@ -6241,7 +6361,7 @@ class AdminController extends Controller
             $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
         } else {
             $matchData['status'] = 'approved';
-            $matchData['enrollment_no'] = $this->oldStudentEnrollmentNumber($request['old-session'] ?? null);
+            $matchData['enrollment_no'] = $this->oldStudentEnrollmentNumber($request['old-session'] ?? null, $request['year'] ?? null);
         }
 
         try {
@@ -8668,7 +8788,8 @@ class AdminController extends Controller
                     'payment_mode' => $req->payment_mode,
                     'payment_date' => ($req->payment_date instanceof \DateTimeInterface) ? $req->payment_date->format('d-m-Y') : ($req->payment_date ? (string)$req->payment_date : ''),
                     'payment_screenshot' => $req->payment_screenshot,
-                    'requested_at' => $req->requested_at ? $req->requested_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'requested_at' => $this->istTime($req->requested_at),
                 ];
             });
 
@@ -8782,7 +8903,8 @@ class AdminController extends Controller
                     'reference_label' => $txn->referenceLabel(),
                     'note' => $txn->note,
                     'performed_by_type' => $txn->performed_by_type,
-                    'created_at' => $txn->created_at ? $txn->created_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'created_at' => $this->istTime($txn->created_at),
                 ];
             }),
             'pagination' => [
@@ -14668,7 +14790,7 @@ class AdminController extends Controller
             $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
         } else {
             $matchData['status'] = 'approved';
-            $matchData['enrollment_no'] = $this->student226EnrollmentNumber($request['s226-session'] ?? null);
+            $matchData['enrollment_no'] = $this->student226EnrollmentNumber($request['s226-session'] ?? null, $request['year'] ?? null);
         }
 
         try {
@@ -14968,7 +15090,9 @@ class AdminController extends Controller
                 $student->status = 'approved';
                 $student->updated_at = now();
                 if (!$student->enrollment_no) {
-                    $student->enrollment_no = $this->student226EnrollmentNumber($student->old_session);
+                    // The year the student actually joined (the "year" picked from the session)
+                    // decides the two digits — not the session's opening year.
+                    $student->enrollment_no = $this->student226EnrollmentNumber($student->old_session, $student->year);
                 }
                 $student->save();
             });

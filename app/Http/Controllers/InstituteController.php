@@ -4470,7 +4470,8 @@ class InstituteController extends Controller
                     'reference_id' => $txn->reference_id,
                     'reference_label' => $txn->referenceLabel(),
                     'note' => $txn->note,
-                    'created_at' => $txn->created_at ? $txn->created_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'created_at' => $this->istTime($txn->created_at),
                 ];
             });
 
@@ -4487,8 +4488,9 @@ class InstituteController extends Controller
                     'payment_date' => ($req->payment_date instanceof \DateTimeInterface) ? $req->payment_date->format('d-m-Y') : ($req->payment_date ? (string)$req->payment_date : ''),
                     'payment_screenshot' => $req->payment_screenshot,
                     'admin_note' => $req->admin_note,
-                    'requested_at' => $req->requested_at ? $req->requested_at->format('d-m-Y H:i') : '',
-                    'actioned_at' => $req->actioned_at ? $req->actioned_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'requested_at' => $this->istTime($req->requested_at),
+                    'actioned_at' => $this->istTime($req->actioned_at),
                 ];
             });
 

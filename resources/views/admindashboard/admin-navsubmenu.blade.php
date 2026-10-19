@@ -107,6 +107,7 @@
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-info"><i class="bi bi-info-circle me-2"></i>admin info</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-contact-messages d-flex justify-content-between align-items-center"><span><i class="bi bi-envelope me-2"></i>contact messages</span><span class="badge bg-danger d-none" id="contact-messages-unread-badge">0</span></li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-campus-images-content">campus images</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-notices-content">notices</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-latest-news-content"><i class="bi bi-megaphone me-2"></i>latest notifications</li>

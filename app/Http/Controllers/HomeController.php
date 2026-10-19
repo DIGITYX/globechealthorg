@@ -20,6 +20,8 @@ use App\Models\LatestNews;
 use App\Models\CareerPathContent;
 use App\Models\AhaEdgeContent;
 use App\Models\VisitorLog;
+use App\Models\ContactMessage;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -218,6 +220,73 @@ class HomeController extends Controller
     {
         $partners = PlacementpartnerContent::orderBy("id", "desc")->get();
         return view('all-partners', compact('partners'));
+    }
+
+    /**
+     * Contact Us page.
+     *
+     * Everything it shows comes from Admin Info (Home menu → Admin Info):
+     * address, phone, email, website, social links, the per-day office hours
+     * and the FAQ list. Whether the office reads as open is decided on the
+     * office's own clock (IST), not by the visitor's device.
+     */
+    public function ContactUs()
+    {
+        $info = \App\Models\AdminInfo::first();
+
+        return view('contact-us', [
+            'info' => $info,
+            'days' => \App\Models\AdminInfo::OFFICE_DAYS,
+            'schedule' => $info ? $info->officeSchedule() : array_fill_keys(\App\Models\AdminInfo::OFFICE_DAYS, null),
+            'openNow' => $info ? $info->openNow() : ['day' => null, 'slot' => null, 'is_open' => false, 'closes_at' => null],
+            'faqs' => $info ? $info->faqList() : [],
+            'socials' => $info ? $info->socialLinks() : [],
+        ]);
+    }
+
+    /**
+     * Store a message sent from the Contact Us form. The admin reads these
+     * under Home → Contact Messages in the admin panel.
+     */
+    public function StoreContactMessage(Request $request)
+    {
+        $data = $request->validate([
+            'topic' => 'nullable|string|max:50',
+            'name' => 'required|string|min:2|max:100',
+            'phone' => ['required', 'string', 'regex:/^(\+?91[\s\-]?)?[6-9]\d{9}$/'],
+            'email' => 'required|email|max:150',
+            'message' => 'required|string|min:5|max:500',
+        ], [
+            'name.required' => 'Please enter your name.',
+            'name.min' => 'Please enter your full name.',
+            'phone.required' => 'Please enter your phone number.',
+            'phone.regex' => 'Please enter a valid 10-digit mobile number.',
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'message.required' => 'Please write a short message.',
+            'message.min' => 'Please write a short message.',
+            'message.max' => 'The message must be 500 characters or fewer.',
+        ]);
+
+        $topic = trim((string) ($data['topic'] ?? ''));
+        if (!in_array($topic, ContactMessage::TOPICS, true)) {
+            $topic = 'Other';
+        }
+
+        $contactMessage = ContactMessage::create([
+            'topic' => $topic,
+            'name' => trim($data['name']),
+            'phone' => trim($data['phone']),
+            'email' => trim($data['email']),
+            'message' => trim($data['message']),
+            'is_read' => false,
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Thank you! Your message has been received. Our team will contact you shortly.',
+            'id' => $contactMessage->id,
+        ]);
     }
 
     public function CourseDetail($id)

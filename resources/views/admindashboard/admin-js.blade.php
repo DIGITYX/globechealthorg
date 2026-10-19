@@ -950,6 +950,10 @@
                 view: '.admin-info-view-data'
             },
             {
+                nav: '.nav-contact-messages',
+                view: '.contact-messages-view-data'
+            },
+            {
                 nav: '.nav-aha-edge-content',
                 view: '.aha-edge-content-view-data'
             },
@@ -13927,6 +13931,76 @@ function dsFormatDisplay(dateStr) {
 
         // ─── ADMIN INFO CRUD ──────────────────────────────────────────
 
+        // FAQ repeater for the Contact Us page. Each row keeps a unique index in
+        // its field names (faqs[i][question] / faqs[i][answer]) so the form's
+        // FormData posts them as an array — gaps are fine, the server filters.
+        let adminInfoFaqSeq = 0;
+
+        function adminInfoEsc(value) {
+            return $('<div>').text(value == null ? '' : String(value)).html().replace(/"/g, '&quot;');
+        }
+
+        function adminInfoFaqRowHtml(question, answer) {
+            const i = adminInfoFaqSeq++;
+            return '<div class="border rounded-2 p-2 admin-info-faq-row" style="background-color:#fffdf8;">'
+                + '<div class="d-flex justify-content-between align-items-center mb-2">'
+                + '<small class="fze main-font fw-bold text-muted text-uppercase">faq ' + (i + 1) + '</small>'
+                + '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze admin-info-faq-remove"><i class="bi bi-trash me-1"></i>Remove</button>'
+                + '</div>'
+                + '<input type="text" class="form-control shadow-none fze main-font mb-2 admin-info-faq-question" name="faqs[' + i + '][question]" maxlength="255" placeholder="Question, e.g. How do I apply for admission?" value="' + adminInfoEsc(question) + '">'
+                + '<textarea class="form-control shadow-none fze main-font admin-info-faq-answer" name="faqs[' + i + '][answer]" rows="2" maxlength="2000" placeholder="Answer">' + adminInfoEsc(answer) + '</textarea>'
+                + '</div>';
+        }
+
+        function toggleAdminInfoFaqsEmpty() {
+            $('#admin-info-faqs-empty').toggle($('#admin-info-faqs .admin-info-faq-row').length === 0);
+        }
+
+        function renderAdminInfoFaqs(faqs) {
+            const $box = $('#admin-info-faqs').empty();
+            (faqs || []).forEach(function(faq) {
+                $box.append(adminInfoFaqRowHtml(faq.question || '', faq.answer || ''));
+            });
+            toggleAdminInfoFaqsEmpty();
+        }
+
+        $(document).on('click', '#admin-info-add-faq', function() {
+            $('#admin-info-faqs').append(adminInfoFaqRowHtml('', ''));
+            toggleAdminInfoFaqsEmpty();
+        });
+
+        $(document).on('click', '.admin-info-faq-remove', function() {
+            $(this).closest('.admin-info-faq-row').remove();
+            toggleAdminInfoFaqsEmpty();
+        });
+
+        // One row per day in Office Hours. "Closed" clears and disables that
+        // day's time inputs, so the row reads as shut and the save posts
+        // office_hours[<day>][closed]=1 (the controller stores it as closed).
+        function setAdminHoursRowState($row) {
+            if (!$row || !$row.length) return;
+            const closed = $row.find('.admin-hours-closed').prop('checked');
+            $row.toggleClass('is-closed', closed);
+            $row.find('.admin-hours-time').prop('disabled', closed);
+            if (closed) {
+                $row.find('.admin-hours-time').val('');
+            }
+        }
+
+        $(document).on('change', '.admin-hours-closed', function() {
+            setAdminHoursRowState($(this).closest('.admin-hours-row'));
+        });
+
+        // Picking a time on a row marked Closed opens that day again.
+        $(document).on('change', '.admin-hours-time', function() {
+            const $row = $(this).closest('.admin-hours-row');
+            const $closed = $row.find('.admin-hours-closed');
+            if ($(this).val() !== '' && $closed.prop('checked')) {
+                $closed.prop('checked', false);
+                setAdminHoursRowState($row);
+            }
+        });
+
         // Load admin info data into form
         function loadAdminInfo() {
             $.get('{{ route("fetch-admin-info") }}', (response) => {
@@ -13942,6 +14016,18 @@ function dsFormatDisplay(dateStr) {
                     $('#admin-info-linkedin').val(response.linkedin || '');
                     $('#admin-info-youtube').val(response.youtube || '');
                     $('#admin-info-thread').val(response.thread || '');
+                    // Contact Us page: per-day office hours + the FAQ list.
+                    // A day with no saved times is shown with its Closed switch on.
+                    const officeHours = response.office_hours || {};
+                    ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].forEach(function(day) {
+                        const slot = officeHours[day] || {};
+                        const hasHours = !!(slot.open && slot.close);
+                        $('#admin-info-hours-' + day + '-open').val(slot.open || '');
+                        $('#admin-info-hours-' + day + '-close').val(slot.close || '');
+                        $('#admin-info-hours-' + day + '-closed').prop('checked', !hasHours);
+                        setAdminHoursRowState($('#admin-info-hours-' + day + '-closed').closest('.admin-hours-row'));
+                    });
+                    renderAdminInfoFaqs(response.faqs || []);
                     $('#admin-info-toggle').prop('checked', response.is_active == 1);
                     // Show preview
                     let previewHtml = '<div class="row">';
@@ -13960,11 +14046,19 @@ function dsFormatDisplay(dateStr) {
                     if (response.thread) socials.push('<a href="' + response.thread + '" target="_blank"><i class="bi bi-threads me-2"></i>Threads</a>');
                     previewHtml += socials.length ? socials.join(' &nbsp;|&nbsp; ') : '—';
                     previewHtml += '</p></div>';
+                    // Office hours + FAQ count — the same values the Contact Us page renders.
+                    const hoursSummary = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].map(function(day) {
+                        const slot = (response.office_hours || {})[day];
+                        return '<span class="me-3"><b class="text-capitalize">' + day.slice(0, 3) + ':</b> ' + (slot && slot.open && slot.close ? slot.open + ' – ' + slot.close : 'Closed') + '</span>';
+                    }).join('');
+                    previewHtml += '<div class="col-12"><strong class="fze">Office hours:</strong><p class="fze text-muted mb-2">' + hoursSummary + '</p></div>';
+                    previewHtml += '<div class="col-12"><strong class="fze">FAQ:</strong><p class="fze text-muted mb-2">' + ((response.faqs || []).length) + ' question(s)</p></div>';
                     previewHtml += '<div class="col-12 mt-2"><span class="badge ' + (response.is_active ? 'bg-success' : 'bg-secondary') + ' fze">' + (response.is_active ? '✓ Dynamic data active' : '✗ Using static defaults') + '</span></div>';
                     previewHtml += '</div>';
                     $('#admin-info-preview-body').html(previewHtml);
                 } else {
                     $('#admin-info-toggle').prop('checked', false);
+                    renderAdminInfoFaqs([]);
                     $('#admin-info-preview-body').html('<p class="text-muted fze text-center mb-0"><i class="bi bi-info-circle me-2"></i>No admin info saved yet. Fill the form and save.</p>');
                 }
             }).fail(function() {
@@ -14019,6 +14113,74 @@ function dsFormatDisplay(dateStr) {
                 }
             });
         });
+
+        // ─── CONTACT US MESSAGES ──────────────────────────────────────
+
+        function loadContactMessages() {
+            const $body = $('#contact-messages-body');
+            $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading messages...</td></tr>');
+            $.get('{{ route("fetch-contact-messages") }}', function(res) {
+                const rows = (res && res.data) || [];
+                const unread = (res && res.unread) || 0;
+                $('#contact-messages-unread-count').text(unread + ' unread');
+                if (unread) {
+                    $('#contact-messages-unread-badge').text(unread).removeClass('d-none');
+                } else {
+                    $('#contact-messages-unread-badge').addClass('d-none');
+                }
+                if (!rows.length) {
+                    $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>No messages yet. Submissions from the Contact Us page will appear here.</td></tr>');
+                    return;
+                }
+                $body.empty();
+                rows.forEach(function(m, i) {
+                    const isUnread = !m.is_read;
+                    $body.append(
+                        '<tr class="' + (isUnread ? 'table-warning' : '') + '">' +
+                        '<td class="text-center fze">' + (i + 1) + '</td>' +
+                        '<td class="fze text-nowrap">' + adminInfoEsc(m.received_at) + '</td>' +
+                        '<td class="fze">' +
+                        '<div class="fw-bold">' + adminInfoEsc(m.name) + (isUnread ? ' <span class="badge bg-danger">new</span>' : '') + '</div>' +
+                        '<div><a href="mailto:' + adminInfoEsc(m.email) + '">' + adminInfoEsc(m.email) + '</a></div>' +
+                        '<div><a href="tel:' + adminInfoEsc(m.phone) + '">' + adminInfoEsc(m.phone) + '</a></div>' +
+                        '</td>' +
+                        '<td class="fze"><span class="badge bg-secondary">' + adminInfoEsc(m.topic) + '</span></td>' +
+                        '<td class="fze" style="min-width:240px;white-space:pre-wrap;">' + adminInfoEsc(m.message) + '</td>' +
+                        '<td class="text-center fze">' + (m.is_read ? '<span class="badge bg-success">read</span>' : '<span class="badge bg-warning text-dark">unread</span>') + '</td>' +
+                        '<td class="text-center text-nowrap">' +
+                        '<button type="button" class="btn btn-sm ' + (m.is_read ? 'btn-outline-secondary' : 'btn-outline-success') + ' shadow-none fze contact-message-toggle me-1" data-id="' + m.id + '" title="Mark as ' + (m.is_read ? 'unread' : 'read') + '"><i class="bi ' + (m.is_read ? 'bi-envelope' : 'bi-envelope-open') + '"></i></button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze contact-message-delete" data-id="' + m.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                        '</td>' +
+                        '</tr>'
+                    );
+                });
+            }).fail(function() {
+                $body.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Could not load contact messages.</td></tr>');
+            });
+        }
+
+        $(document).on('click', '.nav-contact-messages', loadContactMessages);
+        $(document).on('click', '#contact-messages-refresh', loadContactMessages);
+
+        $(document).on('click', '.contact-message-toggle', function() {
+            const id = $(this).data('id');
+            $.post('{{ route("toggle-contact-message-read") }}', { id: id, _token: '{{ csrf_token() }}' })
+                .done(function() { loadContactMessages(); })
+                .fail(function() { alert('Could not update this message.'); });
+        });
+
+        $(document).on('click', '.contact-message-delete', function() {
+            if (!confirm('Delete this message permanently?')) return;
+            const id = $(this).data('id');
+            $.post('{{ route("delete-contact-message") }}', { id: id, _token: '{{ csrf_token() }}' })
+                .done(function() { loadContactMessages(); })
+                .fail(function() { alert('Could not delete this message.'); });
+        });
+
+        // Show the unread badge without waiting for the menu to be opened.
+        if ($('#contact-messages-unread-badge').length) {
+            loadContactMessages();
+        }
 
         // ─── BANK DETAILS CRUD ──────────────────────────────────────────
 

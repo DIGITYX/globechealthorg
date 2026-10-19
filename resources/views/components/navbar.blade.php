@@ -223,7 +223,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="{{ route('careers') }}" role="button">
                             career
                         </a>
                     </li>

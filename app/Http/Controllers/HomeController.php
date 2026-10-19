@@ -21,6 +21,8 @@ use App\Models\CareerPathContent;
 use App\Models\AhaEdgeContent;
 use App\Models\VisitorLog;
 use App\Models\ContactMessage;
+use App\Models\CareerJob;
+use App\Models\CareerApplication;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -241,6 +243,101 @@ class HomeController extends Controller
             'openNow' => $info ? $info->openNow() : ['day' => null, 'slot' => null, 'is_open' => false, 'closes_at' => null],
             'faqs' => $info ? $info->faqList() : [],
             'socials' => $info ? $info->socialLinks() : [],
+        ]);
+    }
+
+    /**
+     * Careers page. Openings are posted from the admin panel
+     * (Home → Careers) and only the published ones are sent to the page.
+     */
+    public function Careers()
+    {
+        $jobs = CareerJob::published()->get()->map(function ($job) {
+            return [
+                'id' => $job->id,
+                'title' => $job->title,
+                'org' => $job->organization,
+                'own' => $job->is_own,
+                'loc' => $job->location ?: '—',
+                'type' => $job->job_type ?: '—',
+                'exp' => $job->experience ?: '—',
+                'sal' => $job->salary ?: '—',
+                'days' => (int) ($job->posted_at ? $job->posted_at->diffInDays(now()) : 0),
+                'desc' => $job->description ?: '',
+                'req' => $job->requirements ?: [],
+                'res' => $job->responsibilities ?: [],
+            ];
+        })->values();
+
+        return view('careers', ['jobs' => $jobs]);
+    }
+
+    /**
+     * Store an application submitted from the Careers page (a specific
+     * opening, or the general application). Resume goes to
+     * storage/app/public/career-resumes and is read from the admin panel
+     * under Home → Career Applications.
+     */
+    public function StoreCareerApplication(Request $request)
+    {
+        $data = $request->validate([
+            'job_id' => 'nullable|integer',
+            'name' => 'required|string|min:2|max:100',
+            'email' => 'required|email|max:150',
+            'phone' => ['required', 'string', 'regex:/^(\+?91[\s\-]?)?[6-9]\d{9}$/'],
+            'experience' => 'nullable|string|max:100',
+            'note' => 'nullable|string|max:400',
+            'resume' => 'required|file|mimes:pdf,doc,docx|max:2048',
+        ], [
+            'name.required' => 'Please enter your name.',
+            'name.min' => 'Please enter your full name.',
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'phone.required' => 'Please enter your phone number.',
+            'phone.regex' => 'Please enter a valid 10-digit mobile number.',
+            'experience.max' => 'Experience must be under 100 characters.',
+            'note.max' => 'The note must be 400 characters or fewer.',
+            'resume.required' => 'Please upload your resume.',
+            'resume.file' => 'The resume could not be uploaded. Please try again.',
+            'resume.mimes' => 'Only PDF, DOC or DOCX files are allowed.',
+            'resume.max' => 'The resume must not be larger than 2 MB.',
+        ]);
+
+        // The posted job title is never trusted: resolve the opening from the
+        // DB, and treat id 0 / empty as the general application.
+        $jobId = (int) ($data['job_id'] ?? 0);
+        $job = $jobId > 0 ? CareerJob::find($jobId) : null;
+
+        if ($jobId > 0 && !$job) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'This opening is no longer available. Please pick another role.',
+                'errors' => ['job_id' => ['This opening is no longer available. Please pick another role.']],
+            ], 422);
+        }
+
+        $file = $request->file('resume');
+        $path = $file->store('career-resumes', 'public');
+
+        $application = CareerApplication::create([
+            'career_job_id' => $job?->id,
+            'job_title' => $job?->title ?? 'General Application',
+            'organization' => $job?->organization,
+            'name' => trim($data['name']),
+            'email' => trim($data['email']),
+            'phone' => trim($data['phone']),
+            'experience' => trim((string) ($data['experience'] ?? '')) ?: null,
+            'note' => trim((string) ($data['note'] ?? '')) ?: null,
+            'resume_path' => $path,
+            'resume_name' => basename($file->getClientOriginalName()),
+            'is_read' => false,
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Thank you, ' . explode(' ', trim($data['name']))[0]
+                . '. Your application for "' . $application->job_title . '" has been received.',
+            'id' => $application->id,
         ]);
     }
 

@@ -954,6 +954,14 @@
                 view: '.contact-messages-view-data'
             },
             {
+                nav: '.nav-careers-content',
+                view: '.careers-content-view-data'
+            },
+            {
+                nav: '.nav-career-applications',
+                view: '.career-applications-view-data'
+            },
+            {
                 nav: '.nav-aha-edge-content',
                 view: '.aha-edge-content-view-data'
             },
@@ -14180,6 +14188,369 @@ function dsFormatDisplay(dateStr) {
         // Show the unread badge without waiting for the menu to be opened.
         if ($('#contact-messages-unread-badge').length) {
             loadContactMessages();
+        }
+
+        // ─── CAREERS: JOB POSTINGS ───────────────────────────────────
+
+        let careerJobsCache = [];
+        let careerJobsPage = 1;
+        const CAREER_PER_PAGE = 10;
+
+        function careerJobField(name) {
+            return $('#career-job-' + name);
+        }
+
+        // Filters run in the browser over the already-loaded list (search text,
+        // published/draft, GAHSC/partner).
+        function careerJobsFiltered() {
+            const q = ($('#career-jobs-search').val() || '').trim().toLowerCase();
+            const status = $('#career-jobs-status').val() || 'all';
+            const owner = $('#career-jobs-owner').val() || 'all';
+            return careerJobsCache.filter(function(job) {
+                if (status === 'published' && !job.is_active) return false;
+                if (status === 'draft' && job.is_active) return false;
+                if (owner === 'own' && !job.is_own) return false;
+                if (owner === 'partner' && job.is_own) return false;
+                if (q) {
+                    const hay = [job.title, job.organization, job.location, job.job_type, job.experience]
+                        .join(' ').toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+        }
+
+        // Small numbered pager used by both career tables. Page numbers are
+        // windowed (max 5 shown) so long lists stay compact.
+        function careerPaginationHtml(total, page, perPage, target) {
+            if (!total) return '';
+            const pages = Math.max(1, Math.ceil(total / perPage));
+            const from = (page - 1) * perPage + 1;
+            const to = Math.min(total, page * perPage);
+            let html = '<div class="d-flex flex-wrap align-items-center gap-2">';
+            html += '<small class="text-muted fze">Showing ' + from + '\u2013' + to + ' of ' + total + '</small>';
+            html += '<nav class="ms-auto" aria-label="Pagination"><ul class="pagination pagination-sm mb-0">';
+            html += '<li class="page-item ' + (page <= 1 ? 'disabled' : '') + '"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="' + (page - 1) + '" aria-label="Previous">&laquo;</button></li>';
+            const start = Math.max(1, Math.min(page - 2, pages - 4));
+            const end = Math.min(pages, start + 4);
+            if (start > 1) {
+                html += '<li class="page-item"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="1">1</button></li>';
+                if (start > 2) html += '<li class="page-item disabled"><span class="page-link">...</span></li>';
+            }
+            for (let p = start; p <= end; p++) {
+                html += '<li class="page-item ' + (p === page ? 'active' : '') + '"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="' + p + '">' + p + '</button></li>';
+            }
+            if (end < pages) {
+                if (end < pages - 1) html += '<li class="page-item disabled"><span class="page-link">...</span></li>';
+                html += '<li class="page-item"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="' + pages + '">' + pages + '</button></li>';
+            }
+            html += '<li class="page-item ' + (page >= pages ? 'disabled' : '') + '"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="' + (page + 1) + '" aria-label="Next">&raquo;</button></li>';
+            html += '</ul></nav></div>';
+            return html;
+        }
+
+        function renderCareerJobs() {
+            const $body = $('#career-jobs-body');
+            const rows = careerJobsFiltered();
+            const pages = Math.max(1, Math.ceil(rows.length / CAREER_PER_PAGE));
+            if (careerJobsPage > pages) careerJobsPage = pages;
+            const startIndex = (careerJobsPage - 1) * CAREER_PER_PAGE;
+            const visible = rows.slice(startIndex, startIndex + CAREER_PER_PAGE);
+            $('#career-jobs-filter-count').text(careerJobsCache.length
+                ? 'Showing ' + rows.length + ' of ' + careerJobsCache.length + ' job(s)'
+                : '');
+            $('#career-jobs-pagination').html(careerPaginationHtml(rows.length, careerJobsPage, CAREER_PER_PAGE, 'jobs'));
+            if (!careerJobsCache.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-briefcase me-2"></i>No jobs posted yet. Fill the form above and save to publish one.</td></tr>');
+                return;
+            }
+            if (!rows.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-funnel me-2"></i>No jobs match these filters.</td></tr>');
+                return;
+            }
+            $body.empty();
+            visible.forEach(function(job, i) {
+                    $body.append(
+                        '<tr class="' + (job.is_active ? '' : 'table-secondary') + '">' +
+                        '<td class="text-center fze">' + (startIndex + i + 1) + '</td>' +
+                        '<td class="fze">' +
+                        '<div class="fw-bold">' + adminInfoEsc(job.title) + '</div>' +
+                        '<div class="text-muted">' + adminInfoEsc(job.organization) +
+                        (job.is_own ? ' <span class="badge bg-danger">GAHSC</span>' : ' <span class="badge bg-secondary">Partner</span>') + '</div>' +
+                        '</td>' +
+                        '<td class="fze">' + adminInfoEsc(job.job_type || '—') +
+                        '<div class="text-muted">' + adminInfoEsc(job.location || '—') + '</div></td>' +
+                        '<td class="fze text-nowrap">' + adminInfoEsc(job.posted_label || '—') +
+                        '<div class="text-muted">' + adminInfoEsc(job.posted_ago || '') + '</div></td>' +
+                        '<td class="text-center fze">' + job.applications + '</td>' +
+                        '<td class="text-center fze">' + (job.is_active ? '<span class="badge bg-success">published</span>' : '<span class="badge bg-secondary">draft</span>') + '</td>' +
+                        '<td class="text-center text-nowrap">' +
+                        '<button type="button" class="btn btn-sm btn-outline-primary shadow-none fze career-job-edit me-1" data-id="' + job.id + '" title="Edit"><i class="bi bi-pencil"></i></button>' +
+                        '<button type="button" class="btn btn-sm ' + (job.is_active ? 'btn-outline-warning' : 'btn-outline-success') + ' shadow-none fze career-job-toggle me-1" data-id="' + job.id + '" title="' + (job.is_active ? 'Unpublish' : 'Publish') + '"><i class="bi ' + (job.is_active ? 'bi-eye-slash' : 'bi-eye') + ' me-1"></i>' + (job.is_active ? 'Unpublish' : 'Publish') + '</button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze career-job-delete" data-id="' + job.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                        '</td></tr>'
+                    );
+            });
+        }
+
+        function loadCareerJobs() {
+            const $body = $('#career-jobs-body');
+            $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading jobs...</td></tr>');
+            $.get('{{ route("fetch-career-jobs") }}', function(res) {
+                careerJobsCache = (res && res.data) || [];
+                renderCareerJobs();
+            }).fail(function() {
+                $body.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Could not load jobs.</td></tr>');
+            });
+        }
+
+        $(document).on('input', '#career-jobs-search', function() { careerJobsPage = 1; renderCareerJobs(); });
+        $(document).on('change', '#career-jobs-status, #career-jobs-owner', function() { careerJobsPage = 1; renderCareerJobs(); });
+        $(document).on('click', '#career-jobs-clear', function() {
+            $('#career-jobs-search').val('');
+            $('#career-jobs-status').val('all');
+            $('#career-jobs-owner').val('all');
+            careerJobsPage = 1;
+            renderCareerJobs();
+        });
+
+        function resetCareerJobForm() {
+            $('#career-job-form')[0].reset();
+            careerJobField('id').val('');
+            careerJobField('own').prop('checked', false);
+            careerJobField('active').prop('checked', true);
+            careerJobField('posted').val('{{ now()->format("Y-m-d") }}');
+            $('#career-job-form .career-job-form-result, .career-job-form-result').html('');
+        }
+
+        $(document).on('click', '#career-job-reset', resetCareerJobForm);
+        $(document).on('click', '.nav-careers-content', loadCareerJobs);
+
+        // Start every visit with a clean form: new job, published, today's date.
+        if ($('#career-job-form').length) {
+            resetCareerJobForm();
+        }
+
+        $(document).on('click', '.career-job-edit', function() {
+            const id = String($(this).data('id'));
+            const job = careerJobsCache.find(function(j) { return String(j.id) === id; });
+            if (!job) return;
+            careerJobField('id').val(job.id);
+            careerJobField('title').val(job.title || '');
+            careerJobField('organization').val(job.organization || '');
+            careerJobField('location').val(job.location || '');
+            careerJobField('type').val(job.job_type || '');
+            careerJobField('experience').val(job.experience || '');
+            careerJobField('salary').val(job.salary || '');
+            careerJobField('posted').val(job.posted_at || '');
+            careerJobField('description').val(job.description || '');
+            careerJobField('requirements').val(job.requirements || '');
+            careerJobField('responsibilities').val(job.responsibilities || '');
+            careerJobField('own').prop('checked', !!job.is_own);
+            careerJobField('active').prop('checked', !!job.is_active);
+            document.getElementById('career-job-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        $('#career-job-form').on('submit', function(e) {
+            e.preventDefault();
+            const $result = $('.career-job-form-result');
+            const payload = {
+                id: careerJobField('id').val() || '',
+                title: careerJobField('title').val(),
+                organization: careerJobField('organization').val(),
+                is_own: careerJobField('own').is(':checked') ? 1 : 0,
+                location: careerJobField('location').val(),
+                job_type: careerJobField('type').val(),
+                experience: careerJobField('experience').val(),
+                salary: careerJobField('salary').val(),
+                description: careerJobField('description').val(),
+                requirements: careerJobField('requirements').val(),
+                responsibilities: careerJobField('responsibilities').val(),
+                posted_at: careerJobField('posted').val(),
+                is_active: careerJobField('active').is(':checked') ? 1 : 0,
+                _token: '{{ csrf_token() }}'
+            };
+            $result.html('<div class="alert alert-info fze">Saving...</div>');
+            $.post('{{ route("save-career-job") }}', payload)
+                .done(function(res) {
+                    resetCareerJobForm();
+                    $result.html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong><i class="bi bi-emoji-smile me-2"></i>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                    loadCareerJobs();
+                })
+                .fail(function(xhr) {
+                    let msg = 'Could not save the job.';
+                    if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                    else if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $result.html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong><i class="bi bi-emoji-frown me-2"></i>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                });
+        });
+
+        $(document).on('click', '.career-job-toggle', function() {
+            $.post('{{ route("toggle-career-job-status") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function(res) {
+                    $('.career-job-form-result').html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                    loadCareerJobs();
+                })
+                .fail(function() { alert('Could not update this job.'); });
+        });
+
+        $(document).on('click', '.career-job-delete', function() {
+            if (!confirm('Delete this job posting? Applications already received are kept.')) return;
+            $.post('{{ route("delete-career-job") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function(res) {
+                    resetCareerJobForm();
+                    $('.career-job-form-result').html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                    loadCareerJobs();
+                })
+                .fail(function() { alert('Could not delete this job.'); });
+        });
+
+        // ─── CAREERS: APPLICATIONS ───────────────────────────────────
+
+        let careerApplicationsCache = [];
+        let careerApplicationsPage = 1;
+
+        // Filters: search text, read/unread, and the role applied for.
+        function populateCareerApplicationRoles() {
+            const $sel = $('#career-applications-job');
+            const current = $sel.val() || 'all';
+            const roles = [];
+            careerApplicationsCache.forEach(function(a) {
+                if (a.job_title && roles.indexOf(a.job_title) === -1) roles.push(a.job_title);
+            });
+            roles.sort();
+            $sel.html('<option value="all">All roles applied for</option>' + roles.map(function(role) {
+                return '<option value="' + adminInfoEsc(role) + '">' + adminInfoEsc(role) + '</option>';
+            }).join(''));
+            $sel.val(roles.indexOf(current) !== -1 ? current : 'all');
+        }
+
+        function careerApplicationsFiltered() {
+            const q = ($('#career-applications-search').val() || '').trim().toLowerCase();
+            const status = $('#career-applications-status').val() || 'all';
+            const role = $('#career-applications-job').val() || 'all';
+            return careerApplicationsCache.filter(function(a) {
+                if (status === 'unread' && a.is_read) return false;
+                if (status === 'read' && !a.is_read) return false;
+                if (role !== 'all' && a.job_title !== role) return false;
+                if (q) {
+                    const hay = [a.name, a.email, a.phone, a.job_title, a.organization, a.experience, a.note]
+                        .join(' ').toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderCareerApplications() {
+            const $body = $('#career-applications-body');
+            const rows = careerApplicationsFiltered();
+            const pages = Math.max(1, Math.ceil(rows.length / CAREER_PER_PAGE));
+            if (careerApplicationsPage > pages) careerApplicationsPage = pages;
+            const startIndex = (careerApplicationsPage - 1) * CAREER_PER_PAGE;
+            const visible = rows.slice(startIndex, startIndex + CAREER_PER_PAGE);
+            $('#career-applications-filter-count').text(careerApplicationsCache.length
+                ? 'Showing ' + rows.length + ' of ' + careerApplicationsCache.length + ' application(s)'
+                : '');
+            $('#career-applications-pagination').html(careerPaginationHtml(rows.length, careerApplicationsPage, CAREER_PER_PAGE, 'applications'));
+            if (!careerApplicationsCache.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>No applications yet. Applications from the Careers page will appear here.</td></tr>');
+                return;
+            }
+            if (!rows.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-funnel me-2"></i>No applications match these filters.</td></tr>');
+                return;
+            }
+            $body.empty();
+            visible.forEach(function(a, i) {
+                    const isUnread = !a.is_read;
+                    $body.append(
+                        '<tr class="' + (isUnread ? 'table-warning' : '') + '">' +
+                        '<td class="text-center fze">' + (startIndex + i + 1) + '</td>' +
+                        '<td class="fze text-nowrap">' + adminInfoEsc(a.received_at) + '</td>' +
+                        '<td class="fze">' +
+                        '<div class="fw-bold">' + adminInfoEsc(a.name) + (isUnread ? ' <span class="badge bg-danger">new</span>' : '') + '</div>' +
+                        '<div><a href="mailto:' + adminInfoEsc(a.email) + '">' + adminInfoEsc(a.email) + '</a></div>' +
+                        '<div><a href="tel:' + adminInfoEsc(a.phone) + '">' + adminInfoEsc(a.phone) + '</a></div>' +
+                        '</td>' +
+                        '<td class="fze">' +
+                        '<div class="fw-bold">' + adminInfoEsc(a.job_title) + '</div>' +
+                        '<div class="text-muted">' + adminInfoEsc(a.organization || '—') + '</div>' +
+                        (a.experience ? '<div class="text-muted">Experience: ' + adminInfoEsc(a.experience) + '</div>' : '') +
+                        (a.note ? '<div class="text-muted" style="white-space:pre-wrap;max-width:260px;">' + adminInfoEsc(a.note) + '</div>' : '') +
+                        '</td>' +
+                        '<td class="fze"><a class="btn btn-sm btn-outline-primary shadow-none fze" href="' + adminInfoEsc(a.resume_url) + '"><i class="bi bi-download me-1"></i>Resume</a><div class="text-muted text-truncate" style="max-width:150px;" title="' + adminInfoEsc(a.resume_name) + '">' + adminInfoEsc(a.resume_name) + '</div></td>' +
+                        '<td class="text-center fze">' + (a.is_read ? '<span class="badge bg-success">read</span>' : '<span class="badge bg-warning text-dark">unread</span>') + '</td>' +
+                        '<td class="text-center text-nowrap">' +
+                        '<button type="button" class="btn btn-sm ' + (a.is_read ? 'btn-outline-secondary' : 'btn-outline-success') + ' shadow-none fze career-application-toggle me-1" data-id="' + a.id + '" title="Mark as ' + (a.is_read ? 'unread' : 'read') + '"><i class="bi ' + (a.is_read ? 'bi-envelope' : 'bi-envelope-open') + '"></i></button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze career-application-delete" data-id="' + a.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                        '</td></tr>'
+                    );
+            });
+        }
+
+        function loadCareerApplications() {
+            const $body = $('#career-applications-body');
+            $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading applications...</td></tr>');
+            $.get('{{ route("fetch-career-applications") }}', function(res) {
+                careerApplicationsCache = (res && res.data) || [];
+                const unread = (res && res.unread) || 0;
+                $('#career-applications-unread-count').text(unread + ' unread');
+                if (unread) {
+                    $('#career-applications-unread-badge').text(unread).removeClass('d-none');
+                } else {
+                    $('#career-applications-unread-badge').addClass('d-none');
+                }
+                populateCareerApplicationRoles();
+                renderCareerApplications();
+            }).fail(function() {
+                $body.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Could not load applications.</td></tr>');
+            });
+        }
+
+        $(document).on('input', '#career-applications-search', function() { careerApplicationsPage = 1; renderCareerApplications(); });
+        $(document).on('change', '#career-applications-status, #career-applications-job', function() { careerApplicationsPage = 1; renderCareerApplications(); });
+        $(document).on('click', '#career-applications-clear', function() {
+            $('#career-applications-search').val('');
+            $('#career-applications-status').val('all');
+            $('#career-applications-job').val('all');
+            careerApplicationsPage = 1;
+            renderCareerApplications();
+        });
+
+        // Pager clicks for both career tables.
+        $(document).on('click', '.career-page', function() {
+            const target = $(this).data('target');
+            const page = parseInt($(this).data('page'), 10);
+            if (!page) return;
+            if (target === 'jobs') {
+                careerJobsPage = page;
+                renderCareerJobs();
+            } else if (target === 'applications') {
+                careerApplicationsPage = page;
+                renderCareerApplications();
+            }
+        });
+
+        $(document).on('click', '.nav-career-applications', loadCareerApplications);
+        $(document).on('click', '#career-applications-refresh', loadCareerApplications);
+
+        $(document).on('click', '.career-application-toggle', function() {
+            $.post('{{ route("toggle-career-application-read") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function() { loadCareerApplications(); })
+                .fail(function() { alert('Could not update this application.'); });
+        });
+
+        $(document).on('click', '.career-application-delete', function() {
+            if (!confirm('Delete this application and its resume permanently?')) return;
+            $.post('{{ route("delete-career-application") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function() { loadCareerApplications(); })
+                .fail(function() { alert('Could not delete this application.'); });
+        });
+
+        // Show the unread badge without waiting for the menu to be opened.
+        if ($('#career-applications-unread-badge').length) {
+            loadCareerApplications();
         }
 
         // ─── BANK DETAILS CRUD ──────────────────────────────────────────

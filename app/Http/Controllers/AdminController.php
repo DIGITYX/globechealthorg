@@ -1858,6 +1858,227 @@ class AdminController extends Controller
         return response()->json(["status" => "success", "message" => "Message deleted."]);
     }
 
+    // ─── CAREERS: JOB POSTINGS ────────────────────────────────────
+
+    public function FetchCareerJobs()
+    {
+        $jobs = \App\Models\CareerJob::orderByDesc("posted_at")->orderByDesc("id")->get()
+            ->map(function ($job) {
+                return [
+                    "id" => $job->id,
+                    "title" => $job->title,
+                    "organization" => $job->organization,
+                    "is_own" => (bool) $job->is_own,
+                    "location" => $job->location,
+                    "job_type" => $job->job_type,
+                    "experience" => $job->experience,
+                    "salary" => $job->salary,
+                    "description" => $job->description,
+                    "requirements" => implode("\n", $job->requirements ?? []),
+                    "responsibilities" => implode("\n", $job->responsibilities ?? []),
+                    "posted_at" => optional($job->posted_at)->format("Y-m-d"),
+                    "posted_label" => optional($job->posted_at)->format("d M Y"),
+                    "posted_ago" => $job->postedAgo(),
+                    "is_active" => (bool) $job->is_active,
+                    "applications" => \App\Models\CareerApplication::where("career_job_id", $job->id)->count(),
+                ];
+            });
+
+        return response()->json(["status" => "success", "data" => $jobs]);
+    }
+
+    public function SaveCareerJob(Request $request)
+    {
+        $request->validate([
+            "id" => "nullable|integer",
+            "title" => "required|string|max:150",
+            "organization" => "required|string|max:150",
+            "is_own" => "nullable|boolean",
+            "location" => "required|string|in:" . implode(",", \App\Models\CareerJob::LOCATIONS),
+            "job_type" => "required|string|in:" . implode(",", \App\Models\CareerJob::JOB_TYPES),
+            "experience" => "nullable|string|max:100",
+            "salary" => "nullable|string|max:100",
+            "description" => "nullable|string|max:2000",
+            "requirements" => "nullable|string|max:4000",
+            "responsibilities" => "nullable|string|max:4000",
+            "posted_at" => "nullable|date",
+            "is_active" => "nullable|boolean",
+        ], [
+            "title.required" => "Please enter the job title.",
+            "organization.required" => "Please enter the organization name.",
+            "posted_at.date" => "Please enter a valid posted date.",
+            "location.required" => "Please choose a location.",
+            "location.in" => "Please choose a location from the list.",
+            "job_type.required" => "Please choose a job type.",
+            "job_type.in" => "Please choose a job type from the list.",
+        ]);
+
+        $job = null;
+        if ($request->id) {
+            $job = \App\Models\CareerJob::find($request->id);
+            if (!$job) {
+                return response()->json(["status" => "error", "message" => "Job not found."], 404);
+            }
+        }
+
+        // One requirement / responsibility per line in the admin form.
+        $lines = function ($value) {
+            return collect(preg_split("/\r\n|\r|\n/", (string) $value))
+                ->map(fn ($line) => trim($line))
+                ->filter()
+                ->values()
+                ->all();
+        };
+
+        if (!$job) {
+            $job = new \App\Models\CareerJob();
+            $job->posted_at = now();
+        }
+
+        $job->title = trim($request->title);
+        $job->organization = trim($request->organization);
+        $job->is_own = $request->boolean("is_own");
+        $job->location = trim((string) $request->location) ?: null;
+        $job->job_type = trim((string) $request->job_type) ?: null;
+        $job->experience = trim((string) $request->experience) ?: null;
+        $job->salary = trim((string) $request->salary) ?: null;
+        $job->description = trim((string) $request->description) ?: null;
+        $job->requirements = $lines($request->requirements);
+        $job->responsibilities = $lines($request->responsibilities);
+        if ($request->filled("posted_at")) {
+            $job->posted_at = \Carbon\Carbon::parse($request->posted_at)->startOfDay();
+        } elseif (!$job->posted_at) {
+            $job->posted_at = now();
+        }
+        $job->is_active = $request->boolean("is_active");
+        $job->save();
+
+        $message = $job->wasRecentlyCreated ? "Job posted" : "Job updated";
+        $message .= $job->is_active
+            ? " and is live on the Careers page."
+            : " as a draft — tick Published to show it on the Careers page.";
+
+        return response()->json([
+            "status" => "success",
+            "message" => $message,
+            "is_active" => (bool) $job->is_active,
+            "id" => $job->id,
+        ]);
+    }
+
+    public function ToggleCareerJobStatus(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $job = \App\Models\CareerJob::find($request->id);
+        if (!$job) {
+            return response()->json(["status" => "error", "message" => "Job not found."], 404);
+        }
+
+        $job->is_active = !$job->is_active;
+        $job->save();
+
+        return response()->json([
+            "status" => "success",
+            "is_active" => (bool) $job->is_active,
+            "message" => $job->is_active
+                ? "Job published — it is now visible on the Careers page."
+                : "Job unpublished — it is now a draft and hidden from the Careers page.",
+        ]);
+    }
+
+    public function DeleteCareerJob(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $job = \App\Models\CareerJob::find($request->id);
+        if (!$job) {
+            return response()->json(["status" => "error", "message" => "Job not found."], 404);
+        }
+
+        // Applications keep their job_title / organization copy for the record.
+        $job->delete();
+
+        return response()->json(["status" => "success", "message" => "Job deleted."]);
+    }
+
+    // ─── CAREERS: APPLICATIONS ───────────────────────────────────
+
+    public function FetchCareerApplications()
+    {
+        $applications = \App\Models\CareerApplication::orderByDesc("id")->get()->map(function ($application) {
+            return [
+                "id" => $application->id,
+                "job_title" => $application->job_title,
+                "organization" => $application->organization,
+                "name" => $application->name,
+                "email" => $application->email,
+                "phone" => $application->phone,
+                "experience" => $application->experience,
+                "note" => $application->note,
+                "resume_name" => $application->resume_name,
+                "resume_url" => route("download-career-resume", $application->id),
+                "is_read" => (bool) $application->is_read,
+                "received_at" => optional($application->created_at)->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+            ];
+        });
+
+        return response()->json([
+            "status" => "success",
+            "data" => $applications,
+            "unread" => $applications->where("is_read", false)->count(),
+        ]);
+    }
+
+    public function ToggleCareerApplicationRead(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $application = \App\Models\CareerApplication::find($request->id);
+        if (!$application) {
+            return response()->json(["status" => "error", "message" => "Application not found."], 404);
+        }
+
+        $application->is_read = !$application->is_read;
+        $application->save();
+
+        return response()->json([
+            "status" => "success",
+            "is_read" => (bool) $application->is_read,
+            "message" => $application->is_read ? "Marked as read." : "Marked as unread.",
+        ]);
+    }
+
+    public function DownloadCareerResume($id)
+    {
+        $application = \App\Models\CareerApplication::findOrFail($id);
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+
+        if (!$disk->exists($application->resume_path)) {
+            abort(404, "Resume file not found.");
+        }
+
+        return response()->download($disk->path($application->resume_path), $application->resume_name ?: "resume.pdf");
+    }
+
+    public function DeleteCareerApplication(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $application = \App\Models\CareerApplication::find($request->id);
+        if (!$application) {
+            return response()->json(["status" => "error", "message" => "Application not found."], 404);
+        }
+
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+        if ($application->resume_path && $disk->exists($application->resume_path)) {
+            $disk->delete($application->resume_path);
+        }
+        $application->delete();
+
+        return response()->json(["status" => "success", "message" => "Application deleted."]);
+    }
+
     public function UpdateAhaEdgeImage(Request $request)
     {
         $request->validate([

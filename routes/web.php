@@ -518,6 +518,15 @@ Route::middleware("auth:admin")->group(function () {
     Route::get("fetch-contact-messages", "FetchContactMessages")->name("fetch-contact-messages");
     Route::post("toggle-contact-message-read", "ToggleContactMessageRead")->name("toggle-contact-message-read");
     Route::post("delete-contact-message", "DeleteContactMessage")->name("delete-contact-message");
+    // Careers: job postings + applications
+    Route::get("fetch-career-jobs", "FetchCareerJobs")->name("fetch-career-jobs");
+    Route::post("save-career-job", "SaveCareerJob")->name("save-career-job");
+    Route::post("toggle-career-job-status", "ToggleCareerJobStatus")->name("toggle-career-job-status");
+    Route::post("delete-career-job", "DeleteCareerJob")->name("delete-career-job");
+    Route::get("fetch-career-applications", "FetchCareerApplications")->name("fetch-career-applications");
+    Route::post("toggle-career-application-read", "ToggleCareerApplicationRead")->name("toggle-career-application-read");
+    Route::post("delete-career-application", "DeleteCareerApplication")->name("delete-career-application");
+    Route::get("download-career-resume/{id}", "DownloadCareerResume")->name("download-career-resume");
     // Bank Details
     Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
     Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
@@ -893,6 +902,8 @@ Route::get("department-courses/{department}", [HomeController::class, "Departmen
 Route::get("partners", [HomeController::class, "AllPartners"])->name("all-partners");
 Route::get("contact-us", [HomeController::class, "ContactUs"])->name("contact-us");
 Route::post("contact-message", [HomeController::class, "StoreContactMessage"])->name("save-contact-message")->middleware("throttle:10,1");
+Route::get("careers", [HomeController::class, "Careers"])->name("careers");
+Route::post("career-application", [HomeController::class, "StoreCareerApplication"])->name("save-career-application")->middleware("throttle:10,1");
 // Public passout document routes
 Route::controller(AdminController::class)->group(function () {
     Route::get(

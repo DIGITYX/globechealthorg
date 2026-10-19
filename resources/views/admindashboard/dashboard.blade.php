@@ -1090,6 +1090,179 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="careers-content-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-briefcase me-2"></i>Careers</h5>
+                                                        <small class="text-muted fze">Job openings shown on the Careers page. Only published jobs are visible to visitors.</small>
+                                                    </div>
+                                                    <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="career-job-reset"><i class="bi bi-plus-lg me-1"></i>New Job</button>
+                                                </div>
+                                            </div>
+                                            <div class="career-job-form-result mb-3"></div>
+                                            <form id="career-job-form" class="w-100 p-3 border shadow-sm rounded-2 mb-4">
+                                                <input type="hidden" id="career-job-id" value="">
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fze main-font font-500" for="career-job-title">Job title <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="career-job-title" maxlength="150" placeholder="e.g. Staff Nurse">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fze main-font font-500" for="career-job-organization">Organization <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="career-job-organization" maxlength="150" placeholder="Globe Allied Healthcare Skill Council">
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-location">Location <span class="text-danger">*</span></label>
+                                                        <select class="form-select shadow-none fze main-font" id="career-job-location">
+                                                            <option value="">Select location</option>
+                                                            @foreach (\App\Models\CareerJob::LOCATIONS as $careerLocation)
+                                                            <option value="{{ $careerLocation }}">{{ $careerLocation }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-type">Job type <span class="text-danger">*</span></label>
+                                                        <select class="form-select shadow-none fze main-font" id="career-job-type">
+                                                            <option value="">Select job type</option>
+                                                            @foreach (\App\Models\CareerJob::JOB_TYPES as $careerJobType)
+                                                            <option value="{{ $careerJobType }}">{{ $careerJobType }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-experience">Experience</label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="career-job-experience" maxlength="100" placeholder="1–3 years / Fresher welcome">
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-salary">Salary</label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="career-job-salary" maxlength="100" placeholder="₹ 18,000 – 28,000 / As per norms">
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-posted">Posted on</label>
+                                                        <input type="date" class="form-control shadow-none fze main-font" id="career-job-posted">
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500 d-block">Visibility</label>
+                                                        <div class="border rounded-2 px-2 py-1" style="background-color:#fffdf8;">
+                                                            <div class="form-check form-switch mb-1">
+                                                                <input class="form-check-input" type="checkbox" role="switch" id="career-job-own" style="cursor:pointer;">
+                                                                <label class="form-check-label fze main-font font-500" for="career-job-own" style="cursor:pointer;">GAHSC opening</label>
+                                                                <div><small class="text-muted fze">Off = posted for a partner organization.</small></div>
+                                                            </div>
+                                                            <div class="form-check form-switch mb-0">
+                                                                <input class="form-check-input" type="checkbox" role="switch" id="career-job-active" checked style="cursor:pointer;">
+                                                                <label class="form-check-label fze main-font font-500" for="career-job-active" style="cursor:pointer;">Published</label>
+                                                                <div><small class="text-muted fze">Untick to save as a draft — drafts are hidden from the Careers page. You can also publish later from the table.</small></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label fze main-font font-500" for="career-job-description">About the role</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="career-job-description" rows="2" maxlength="2000" placeholder="Short description shown on the job card and details."></textarea>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fze main-font font-500" for="career-job-responsibilities">Responsibilities <small class="text-muted">(one per line)</small></label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="career-job-responsibilities" rows="3" maxlength="4000" placeholder="Plan and monitor class schedules&#10;Coordinate with study centres"></textarea>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fze main-font font-500" for="career-job-requirements">Requirements <small class="text-muted">(one per line)</small></label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="career-job-requirements" rows="3" maxlength="4000" placeholder="Graduate in any discipline&#10;Good communication skills"></textarea>
+                                                    </div>
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze mt-3"><i class="bi bi-save me-2"></i>Save Job</button>
+                                            </form>
+                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                                <div class="input-group flex-nowrap" style="max-width:320px;">
+                                                    <span class="input-group-text bg-white fze"><i class="bi bi-search"></i></span>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="career-jobs-search" placeholder="Search title, organization or location">
+                                                </div>
+                                                <select class="form-select shadow-none fze main-font" id="career-jobs-status" style="max-width:170px;">
+                                                    <option value="all">All statuses</option>
+                                                    <option value="published">Published</option>
+                                                    <option value="draft">Draft</option>
+                                                </select>
+                                                <select class="form-select shadow-none fze main-font" id="career-jobs-owner" style="max-width:200px;">
+                                                    <option value="all">GAHSC &amp; partners</option>
+                                                    <option value="own">GAHSC only</option>
+                                                    <option value="partner">Partners only</option>
+                                                </select>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze" id="career-jobs-clear"><i class="bi bi-x-lg me-1"></i>Clear</button>
+                                                <small class="text-muted fze ms-auto" id="career-jobs-filter-count"></small>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Job</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Type / Location</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Posted</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Applications</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="career-jobs-body">
+                                                        <tr><td colspan="7" class="text-center fze text-muted py-4">Open this menu to load jobs.</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mt-3" id="career-jobs-pagination"></div>
+                                        </div>
+                                    </div>
+                                    <div class="career-applications-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-file-earmark-person me-2"></i>Career Applications</h5>
+                                                        <small class="text-muted fze">Applications submitted from the Careers page, with the uploaded resume.</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="badge bg-danger fze" id="career-applications-unread-count">0 unread</span>
+                                                        <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="career-applications-refresh"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                                <div class="input-group flex-nowrap" style="max-width:300px;">
+                                                    <span class="input-group-text bg-white fze"><i class="bi bi-search"></i></span>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="career-applications-search" placeholder="Search name, email, phone or role">
+                                                </div>
+                                                <select class="form-select shadow-none fze main-font" id="career-applications-status" style="max-width:170px;">
+                                                    <option value="all">All statuses</option>
+                                                    <option value="unread">Unread</option>
+                                                    <option value="read">Read</option>
+                                                </select>
+                                                <select class="form-select shadow-none fze main-font" id="career-applications-job" style="max-width:240px;" title="Filter by the role the applicant applied for">
+                                                    <option value="all">All roles applied for</option>
+                                                </select>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze" id="career-applications-clear"><i class="bi bi-x-lg me-1"></i>Clear</button>
+                                                <small class="text-muted fze ms-auto" id="career-applications-filter-count"></small>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Received</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Applicant</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Applied For</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Resume</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="career-applications-body">
+                                                        <tr><td colspan="7" class="text-center fze text-muted py-4">Open this menu to load applications.</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mt-3" id="career-applications-pagination"></div>
+                                        </div>
+                                    </div>
                                     <div class="landing-statistics-view-data">
                                         <div class="container-fluid">
                                             <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">

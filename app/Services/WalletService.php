@@ -90,7 +90,8 @@ class WalletService
         string $referenceId,
         string $performedByType,
         ?int $performedById,
-        ?string $note = null
+        ?string $note = null,
+        ?string $documentMode = null
     ): WalletTransaction {
         if ($amount <= 0) {
             throw new \InvalidArgumentException("Debit amount must be greater than zero.");
@@ -98,7 +99,7 @@ class WalletService
 
         return DB::transaction(function () use (
             $instituteId, $amount, $purpose, $referenceId,
-            $performedByType, $performedById, $note
+            $performedByType, $performedById, $note, $documentMode
         ) {
             $wallet = DB::table('institute_wallets')
                 ->where('institute_id', $instituteId)
@@ -141,6 +142,7 @@ class WalletService
                 'balance_after' => $balanceAfter,
                 'purpose' => $purpose,
                 'reference_id' => $referenceId,
+                'document_mode' => $documentMode,
                 'note' => $note,
                 'performed_by_type' => $performedByType,
                 'performed_by_id' => $performedById,

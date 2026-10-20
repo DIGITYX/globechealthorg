@@ -48,7 +48,8 @@
                 </div>
                 <div class="col-md-4 mb-3">
                     <label class="form-label fze main-font text-capitalize">total seats</label>
-                    <input type="number" class="form-control shadow-none fze main-font" name="total_seats" id="academics-old-occ-total" placeholder="e.g. 60" min="1">
+                    <input type="number" class="form-control shadow-none fze main-font" name="total_seats" id="academics-old-occ-total" placeholder="e.g. 60" min="0">
+                    <small class="text-muted fze main-font">Enter 0 for no limit. A batch with no seat config here cannot accept a new admission.</small>
                 </div>
             </div>
             <button type="submit" class="btn btn-success px-4 py-2 fze shadow-none border-0">

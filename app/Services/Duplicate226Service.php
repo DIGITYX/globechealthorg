@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\AttendanceRecord;
 use App\Models\ClgSubject;
 use App\Models\DocumentFee226;
 use App\Models\Duplicate226Application;
@@ -199,6 +200,30 @@ class Duplicate226Service
             $options[$certType] = $opt;
         }
 
+        // ── Attendance RECORD (subject-wise, hours only) ──
+        // Takes part in this flow exactly like the transcript: the original
+        // record must already have been issued and approved.
+        $recordFee = (float) $fees->attendance_record_duplicate_fee;
+        $recordOk = AttendanceRecord::where('enrollment_no', $enrollment)
+            ->where('section', '22_26')
+            ->where('status', AttendanceRecord::STATUS_APPROVED)
+            ->exists();
+        $attendanceRecord = [
+            'type' => 'attendance_record',
+            'enabled' => $recordOk && $recordFee > 0,
+            'fee' => $recordFee,
+            'fee_express' => (float) $fees->attendance_record_duplicate_fee_express,
+            'copies' => 1,
+            'label' => 'Attendance Record',
+            'reason' => '',
+            'generated' => Duplicate226Application::duplicateCount($enrollment, 'attendance_record'),
+        ];
+        if (!$recordOk) {
+            $attendanceRecord['reason'] = 'No attendance record has been generated for this student yet — apply under Attendance first.';
+        } elseif ($recordFee <= 0) {
+            $attendanceRecord['reason'] = 'Attendance Record duplicate fee is not configured in the 22-26 Document Fee screen.';
+        }
+
         return [
             'transcript' => $transcript,
             'marksheet' => $marksheet,
@@ -212,7 +237,10 @@ class Duplicate226Service
             'bonafide' => $options['bonafide'],
             'transfer' => $options['transfer'],
             'course_completion' => $options['course_completion'],
-            'attendance' => $options['attendance'],
+            // 'attendance' (Attendance Certificate) is intentionally excluded from the
+            // duplicate list — the duplicateable attendance document is the Attendance
+            // Record (subject-wise, hours + auto %), returned below as attendance_record.
+            'attendance_record' => $attendanceRecord,
         ];
     }
 
@@ -234,24 +262,43 @@ class Duplicate226Service
      * against EVERY serial stored across all sections (serialTaken), and the
      * full number is checked against previously issued duplicate numbers.
      *
-     *  - Transcript:   RAHSC/TRD/{year}/5 digits
+     *  - Transcript:   TR/{year of admission}/5 digits — its OWN unique number,
+     *                  not a copy of the original transcript_no. The year comes
+     *                  from the student's admission cues (year field first, then
+     *                  old_session, then current year) via the same flow used for
+     *                  the original transcript number.
      *  - Marksheet:    DM/{issue year}/6 random digits
      *  - Certificate:  CD/{issue year}/6 random digits
      *  - LOR:          LD/{issue year}/6 random digits
      *  - MOI:          MOD/{issue year}/6 random digits
      *  - Migration:    MDG/{issue year}/6 random digits
      *  - Consolidated: CMD/{issue year}/6 random digits
+     *
+     * @param string $docType
+     * @param int|null $issueYear year of the date of issue (fallback for
+     *        transcript when no student record can be resolved)
+     * @param string|null $enrollmentNo the student's enrollment_no — used to
+     *        resolve the duplicate-transcript year from the student record
+     *        (year / old_session / legacy session), same as the original
+     * @return string
      */
-    public function generateDuplicateNo(string $docType, ?int $issueYear = null): string
+    public function generateDuplicateNo(string $docType, ?int $issueYear = null, ?string $enrollmentNo = null): string
     {
         $year = $issueYear ?: (int) now()->format('Y');
 
         if ($docType === Duplicate226Document::TYPE_TRANSCRIPT) {
+            if ($enrollmentNo !== null && trim($enrollmentNo) !== '') {
+                $studentYear = \App\Services\OldTranscriptService::duplicateTranscriptYear($enrollmentNo);
+                $year = $studentYear;
+            }
+
             do {
-                $no = 'RAHSC/TRD/' . $year . '/' . rand(10000, 99999);
+                $core = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+                $no = 'TR/' . $year . '/' . $core;
             } while (
                 Duplicate226Document::where('duplicate_no', $no)->exists()
                 || OldDuplicateDocument::where('duplicate_no', $no)->exists()
+                || \App\Services\UniqueDocumentNumberService::serialTaken($core)
             );
 
             return $no;
@@ -279,7 +326,7 @@ class Duplicate226Service
         } while (
             Duplicate226Document::where('duplicate_no', $no)->exists()
             || OldDuplicateDocument::where('duplicate_no', $no)->exists()
-            || UniqueDocumentNumberService::serialTaken($digits)
+            || \App\Services\UniqueDocumentNumberService::serialTaken($digits)
         );
 
         return $no;
@@ -706,14 +753,16 @@ class Duplicate226Service
         $cert = \App\Models\Cert226::for((string) $certKey)->newQuery()->findOrFail($dupDoc->source_id);
 
         $dupNo = (string) $dupDoc->duplicate_no;
+        // A duplicate always prints ITS OWN date of issue — the one the admin
+        // entered for the copy at approval, never the original's.
         $issueDate = $dupDoc->date_of_issue
             ? $dupDoc->date_of_issue->format('d-m-Y')
-            : ($cert->issue_date ? \Carbon\Carbon::parse($cert->issue_date)->format('d-m-Y') : '');
+            : '';
 
         // Present the original with the duplicate's own identity stamped on it.
         $cert = clone $cert;
         $cert->certificate_no = $dupNo;
-        $cert->issue_date = $dupDoc->date_of_issue ?: $cert->issue_date;
+        $cert->issue_date = $dupDoc->date_of_issue ?: null;
         $cert->serial_no = $dupNo;
 
         return [
@@ -721,7 +770,6 @@ class Duplicate226Service
             'docLabel' => $cfg['label'],
             'docKey' => (string) $certKey,
             'dupDoc' => $dupDoc,
-            'isDuplicate' => true,
             'issueDateOverride' => $issueDate,
         ];
     }

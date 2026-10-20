@@ -55,6 +55,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use App\Services\SeatAvailabilityService;
 
 class InstituteController extends Controller
 {
@@ -213,9 +214,15 @@ class InstituteController extends Controller
         $instituteDepartments = CreateDepartment::whereIn('academic_department_name', $enrolledDepts)->get();
         $instituteStudents = $currentInstitute->instituteStudents()->with('semesterStatuses')->get();
 
-        // Marks entry list: only approved students with pending marksheets
+        // Departments whose students receive a different certificate (no marksheet)
+        $noMarksheetDepts = CreateDepartment::where('no_marksheet', true)->pluck('academic_department_name')->all();
+
+        // Marks entry list: only approved students with pending marksheets.
+        // Students of "No Marksheet" departments are excluded — there is no
+        // marksheet to enter for them.
         $instituteMarksEntryStudents = $instituteStudents
             ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noMarksheetDepts))
             ->values();
         // Affiliation details selected for this institute (grouped by field)
         $instituteAffiliations = $currentInstitute->affiliations->groupBy('field_type')->map->pluck('value');
@@ -409,7 +416,7 @@ class InstituteController extends Controller
         $bankDetails = \App\Models\BankDetail::first();
 
         return view('institute.dashboard', compact(
-            'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'instituteMarksEntryStudents', 'instituteResultStudents', 'oldstudents',
+            'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'instituteMarksEntryStudents', 'instituteResultStudents', 'noMarksheetDepts', 'oldstudents',
             'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'noSyllabusDepartments',
             'oldInstituteDepartments',
             'oldDepartments', 'oldSessions', 'oldDepartments226', 'oldSessions226', 'student226Students',
@@ -681,24 +688,27 @@ class InstituteController extends Controller
             ], 400);
         }
 
+        // Same rules the create (admission) form enforces, so an edit can never
+        // leave an application weaker than a fresh submission.
         $validated = $request->validate([
-            'old-name' => 'required|min:2',
-            'old-fathername' => 'required|min:2',
-            'old-mothername' => 'required|min:2',
+            'old-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            'old-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            'old-mothername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             'old-email' => 'required|email',
-            'old-mobile-number' => 'required|numeric|digits:10',
-            'old-aadhaar-no' => 'nullable|numeric|digits:12',
+            'old-mobile-number' => 'required|digits:10',
+            'old-aadhaar-no' => 'required|digits:12',
             'old-caste' => 'required',
             'old-gender' => 'required',
             'old-religion' => 'required',
-            'old-blood-grp' => 'nullable',
+            'old-physicallychallenged' => 'required',
+            'old-blood-grp' => 'required',
             'old-course-department' => 'required',
             'old-course' => 'required',
             'old-course-duration' => 'nullable',
             'old-session' => 'required',
             'old-year' => 'required',
             'old-months' => 'required',
-            'old-nationality' => 'nullable',
+            'old-nationality' => 'required',
             'old-village' => 'required',
             'old-post' => 'required',
             'old-city' => 'required',
@@ -718,10 +728,117 @@ class InstituteController extends Controller
             'old-class-professionalboard' => 'nullable',
             'old-class-professionalfullmarks' => 'nullable',
             'old-class-professionalmarksobtained' => 'nullable',
+            // Documents are optional here: each input replaces ONLY its own
+            // stored file, and an untouched input keeps the file on record.
+            'old-profile-img' => 'nullable|mimes:jpg,jpeg,png,gif|max:300',
+            'old-aadhaar-img' => 'nullable|mimes:pdf',
             'old-class-tensupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
             'old-class-twsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
             'old-class-professionalsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
+        ], [
+            'old-name.required' => 'Please Enter Students Name',
+            'old-name.regex' => 'Student name should contain only letters and spaces',
+            'old-fathername.required' => 'Please Enter Students Father Name',
+            'old-fathername.regex' => 'Father name should contain only letters and spaces',
+            'old-mothername.required' => 'Please Enter Students Mother Name',
+            'old-mothername.regex' => 'Mother name should contain only letters and spaces',
+            'old-email.required' => 'Please Enter Students Email',
+            'old-email.email' => 'Please Enter Valid Email',
+            'old-mobile-number.required' => 'Please Enter Students Mobile Number',
+            'old-mobile-number.digits' => 'Please Enter 10 Digit Mobile Number',
+            'old-aadhaar-no.required' => 'Please Enter Aadhaar Number',
+            'old-aadhaar-no.digits' => 'Please Enter 12 Digit Aadhaar Number',
+            'old-caste.required' => 'Please Select Students Caste',
+            'old-gender.required' => 'Please Select Students Gender',
+            'old-religion.required' => 'Please Select Students Religion',
+            'old-physicallychallenged.required' => 'Please Select Students Physically Challenged',
+            'old-blood-grp.required' => 'Please Select Students Blood Group',
+            'old-course-department.required' => 'Please Select Students Course Department',
+            'old-course.required' => 'Please Select Students Course',
+            'old-session.required' => 'Please Select Students Session',
+            'old-months.required' => 'Please Select Students Months',
+            'old-nationality.required' => 'Please Select Students Nationality',
+            'old-dob.required' => 'Please Enter Students Date of Birth',
+            'old-dob.date' => 'Please Enter Valid Date of Birth',
+            'old-profile-img.mimes' => 'Please Upload Only Image File',
+            'old-profile-img.max' => 'Profile image must be less than 300KB',
+            'old-aadhaar-img.mimes' => 'Please Upload Only PDF File',
+            'old-village.required' => 'Please Enter Students Village',
+            'old-post.required' => 'Please Enter Students Post',
+            'old-city.required' => 'Please Enter Students City',
+            'old-district.required' => 'Please Enter Students District',
+            'old-zip.required' => 'Please Enter Students Zip',
+            'old-zip.digits' => 'Pin code must be 6 digits long.',
+            'old-state.required' => 'Please Enter Students State',
         ]);
+
+        // ── Create-form rules that also apply to an edit ───────────────────
+        // Class 10th mandatory + all-or-nothing 12th/professional sections. The
+        // documents already on file count as present, so no section has to be
+        // re-uploaded just to save another field.
+        $existingDocs = [
+            'old-class-tensupporteddocument' => $student->old_class_tensupporteddocument,
+            'old-class-twsupporteddocument' => $student->old_class_twsupporteddocument,
+            'old-class-professionalsupporteddocument' => $student->old_class_professionalsupporteddocument,
+        ];
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 'old', $existingDocs)) {
+            return response()->json($academicError, 422);
+        }
+
+        // Minimum age: student must be at least 16 years old
+        $age = \Carbon\Carbon::parse($validated['old-dob'])->diffInYears(now());
+        if ($age < 16) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Student must be at least 16 years old. Current age: ' . $age . ' years.',
+                'errors' => ['old-dob' => ['Student must be at least 16 years old.']],
+            ], 422);
+        }
+
+        // Unique Aadhaar — the same cross-section check the create form runs.
+        // This application is excluded from its own search, so saving without
+        // touching the Aadhaar is never reported as a duplicate.
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $validated['old-aadhaar-no'],
+            $validated['old-course'],
+            $validated['old-session'],
+            $validated['old-months'],
+            $student->id,
+            $student->getTable()
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['old-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
+            ], 422);
+        }
+
+        // Seat gate — only when the batch identity (course + session + batch
+        // month) actually changes. A pending application occupies no seat, so
+        // moving it into another batch must find a free seat there exactly like
+        // a fresh admission; saving unrelated fields must never be refused
+        // because the batch the student is already in is full.
+        $oldKey = fn ($value): string => mb_strtolower(trim((string) $value));
+        $batchChanged = $oldKey($student->old_course) !== $oldKey($validated['old-course'])
+            || $oldKey($student->old_session) !== $oldKey($validated['old-session'])
+            || $oldKey($student->old_months) !== $oldKey($validated['old-months']);
+
+        if ($batchChanged) {
+            $seatBlock = SeatAvailabilityService::blockReason(
+                SeatAvailabilityService::OLD_STUDENT,
+                $validated['old-course'],
+                $validated['old-session'],
+                $validated['old-months']
+            );
+            if ($seatBlock) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => $seatBlock,
+                    'errors' => ['old-course' => [$seatBlock]],
+                ], 422);
+            }
+        }
 
         $updateData = [
             'old_name' => $validated['old-name'],
@@ -733,10 +850,11 @@ class InstituteController extends Controller
             'old_caste' => $validated['old-caste'],
             'old_gender' => $validated['old-gender'],
             'old_religion' => $validated['old-religion'],
+            'old_physicallychallenged' => $validated['old-physicallychallenged'],
             'old_blood_grp' => $validated['old-blood-grp'],
             'old_course_department' => $validated['old-course-department'],
             'old_course' => $validated['old-course'],
-            'old_duration' => $validated['old-course-duration'] ?? null,
+            'old_duration' => $validated['old-course-duration'] ?? $student->old_duration ?? null,
             'old_session' => $validated['old-session'],
             'year' => $validated['old-year'],
             'old_months' => $validated['old-months'],
@@ -762,8 +880,13 @@ class InstituteController extends Controller
             'old_class_professionalmarksobtained' => $validated['old-class-professionalmarksobtained'] ?? null,
         ];
 
-        // Academic supported documents — only overwrite when a new file is uploaded
+        // Uploaded documents — each one replaces ONLY its own stored file, so the
+        // profile photo, the Aadhaar PDF and the academic PDFs are independent:
+        // the institute can update one, two or all of them, and an input left
+        // empty keeps the document already on record.
         foreach ([
+            'old-profile-img' => 'old_profile_img',
+            'old-aadhaar-img' => 'old_aadhaar_img',
             'old-class-tensupporteddocument' => 'old_class_tensupporteddocument',
             'old-class-twsupporteddocument' => 'old_class_twsupporteddocument',
             'old-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
@@ -798,6 +921,18 @@ class InstituteController extends Controller
      */
     public function Institute226StudentAdmission(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full (see SeatAvailabilityService).
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::STUDENT_226,
+            $request->input('s226-course'),
+            $request->input('s226-session'),
+            $request->input('s226-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $request->validate([
             's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             's226-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
@@ -818,7 +953,6 @@ class InstituteController extends Controller
             's226-nationality' => 'required',
             's226-centre' => 'required',
             's226-dob' => 'required|date',
-            's226-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:300',
             's226-aadhaar-img' => 'required|mimes:pdf',
             's226-village' => 'required',
             's226-post' => 'required',
@@ -880,6 +1014,11 @@ class InstituteController extends Controller
             's226-zip.digits' => 'Pin code must be 6 digits long.',
             's226-state.required' => 'Please Enter Students State',
         ]);
+
+        // Class 10th mandatory + all-or-nothing 12th/professional sections (shared rule)
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 's226')) {
+            return response()->json($academicError, 422);
+        }
 
         // Minimum age validation: student must be at least 16 years old
         $dob = $request['s226-dob'];
@@ -1186,11 +1325,14 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
         // Departments set as "No Syllabus" (has_syllabus = 0) have no marks entry flow
         $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+        // Departments whose students receive a different certificate (no marksheet)
+        $noMarksheetDepts = \App\Models\CreateDepartment::where('no_marksheet', true)->pluck('academic_department_name')->all();
         $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
             ->with('semesterStatuses')
             ->get()
             ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
             ->filter(fn ($s) => !in_array($s->applicant_course_department, $noSyllabusDepts))
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noMarksheetDepts))
             ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
             ->values();
 
@@ -1230,6 +1372,10 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
         // Departments set as "No Syllabus" (has_syllabus = 0) have no result flow
         $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+        // Departments whose students receive a different certificate (no marksheet) —
+        // these students STAY in the result list, flagged so the UI can show
+        // "No marksheet needed" instead of semester chips.
+        $noMarksheetDepts = \App\Models\CreateDepartment::where('no_marksheet', true)->pluck('academic_department_name')->all();
         $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
             ->with('semesterStatuses')
             ->get()
@@ -1243,6 +1389,8 @@ class InstituteController extends Controller
                 'applicant_course'         => $s->applicant_course,
                 'applicant_course_year'    => $s->applicant_course_year,
                 'applicant_course_month'   => $s->applicant_course_month,
+                'applicant_course_department' => $s->applicant_course_department,
+                'no_marksheet'             => in_array($s->applicant_course_department, $noMarksheetDepts),
                 'semester_statuses'        => $s->semesterStatuses->map(fn ($sem) => [
                     'syllabus_year'   => $sem->syllabus_year,
                     'marksheet_status' => $sem->marksheet_status,
@@ -1341,23 +1489,25 @@ class InstituteController extends Controller
             ], 400);
         }
 
+        // Same rules the create (admission) form enforces, so an edit can never
+        // leave an application weaker than a fresh submission.
         $validated = $request->validate([
-            's226-name' => 'required|min:2',
-            's226-fathername' => 'required|min:2',
-            's226-mothername' => 'required|min:2',
+            's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            's226-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            's226-mothername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             's226-email' => 'required|email',
-            's226-mobile-number' => 'required|numeric|digits:10',
-            's226-aadhaar-no' => 'nullable|numeric|digits:12',
+            's226-mobile-number' => 'required|digits:10',
+            's226-aadhaar-no' => 'required|digits:12',
             's226-caste' => 'required',
             's226-gender' => 'required',
             's226-religion' => 'required',
-            's226-blood-grp' => 'nullable',
+            's226-blood-grp' => 'required',
             's226-course-department' => 'required',
             's226-course' => 'required',
             's226-session' => 'required',
             's226-year' => 'required',
             's226-months' => 'required',
-            's226-nationality' => 'nullable',
+            's226-nationality' => 'required',
             's226-village' => 'required',
             's226-post' => 'required',
             's226-city' => 'required',
@@ -1377,10 +1527,116 @@ class InstituteController extends Controller
             's226-class-professionalboard' => 'nullable',
             's226-class-professionalfullmarks' => 'nullable',
             's226-class-professionalmarksobtained' => 'nullable',
+            // Documents are optional here: each input replaces ONLY its own
+            // stored file, and an untouched input keeps the file on record.
+            's226-profile-img' => 'nullable|mimes:jpg,jpeg,png,gif|max:300',
+            's226-aadhaar-img' => 'nullable|mimes:pdf',
             's226-class-tensupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
             's226-class-twsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
             's226-class-professionalsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
+        ], [
+            's226-name.required' => 'Please Enter Students Name',
+            's226-name.regex' => 'Student name should contain only letters and spaces',
+            's226-fathername.required' => 'Please Enter Students Father Name',
+            's226-fathername.regex' => 'Father name should contain only letters and spaces',
+            's226-mothername.required' => 'Please Enter Students Mother Name',
+            's226-mothername.regex' => 'Mother name should contain only letters and spaces',
+            's226-email.required' => 'Please Enter Students Email',
+            's226-email.email' => 'Please Enter Valid Email',
+            's226-mobile-number.required' => 'Please Enter Students Mobile Number',
+            's226-mobile-number.digits' => 'Please Enter 10 Digit Mobile Number',
+            's226-aadhaar-no.required' => 'Please Enter Aadhaar Number',
+            's226-aadhaar-no.digits' => 'Please Enter 12 Digit Aadhaar Number',
+            's226-caste.required' => 'Please Select Students Caste',
+            's226-gender.required' => 'Please Select Students Gender',
+            's226-religion.required' => 'Please Select Students Religion',
+            's226-blood-grp.required' => 'Please Select Students Blood Group',
+            's226-course-department.required' => 'Please Select Students Course Department',
+            's226-course.required' => 'Please Select Students Course',
+            's226-session.required' => 'Please Select Students Session',
+            's226-months.required' => 'Please Select Students Months',
+            's226-nationality.required' => 'Please Select Students Nationality',
+            's226-dob.required' => 'Please Enter Students Date of Birth',
+            's226-dob.date' => 'Please Enter Valid Date of Birth',
+            's226-village.required' => 'Please Enter Students Village',
+            's226-post.required' => 'Please Enter Students Post',
+            's226-city.required' => 'Please Enter Students City',
+            's226-district.required' => 'Please Enter Students District',
+            's226-state.required' => 'Please Enter Students State',
+            's226-zip.required' => 'Please Enter Students Zip',
+            's226-zip.digits' => 'Pin code must be 6 digits long.',
+            's226-profile-img.mimes' => 'Please upload the profile photo as JPG, PNG or GIF',
+            's226-profile-img.max' => 'Profile image must be less than 300KB',
+            's226-aadhaar-img.mimes' => 'Please upload the Aadhaar document as PDF',
         ]);
+
+        // ── Create-form rules that also apply to an edit ───────────────────
+        // Class 10th mandatory + all-or-nothing 12th/professional sections. The
+        // documents already on file count as present, so no section has to be
+        // re-uploaded just to save another field.
+        $existingDocs = [
+            's226-class-tensupporteddocument' => $student->old_class_tensupporteddocument,
+            's226-class-twsupporteddocument' => $student->old_class_twsupporteddocument,
+            's226-class-professionalsupporteddocument' => $student->old_class_professionalsupporteddocument,
+        ];
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 's226', $existingDocs)) {
+            return response()->json($academicError, 422);
+        }
+
+        // Minimum age: student must be at least 16 years old
+        $age = \Carbon\Carbon::parse($validated['s226-dob'])->diffInYears(now());
+        if ($age < 16) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Student must be at least 16 years old. Current age: ' . $age . ' years.',
+                'errors' => ['s226-dob' => ['Student must be at least 16 years old.']],
+            ], 422);
+        }
+
+        // Unique Aadhaar — the same cross-section check the create form runs.
+        // This application is excluded from its own search, so saving without
+        // touching the Aadhaar is never reported as a duplicate.
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $validated['s226-aadhaar-no'],
+            $validated['s226-course'],
+            $validated['s226-session'],
+            $validated['s226-months'],
+            $student->id,
+            $student->getTable()
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['s226-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
+            ], 422);
+        }
+
+        // Seat gate — only when the batch identity (course + session + batch
+        // month) actually changes. A pending application occupies no seat, so
+        // moving it into another batch must find a free seat there exactly like
+        // a fresh admission; saving unrelated fields must never be refused
+        // because the batch the student is already in is full.
+        $s226Key = fn ($value): string => mb_strtolower(trim((string) $value));
+        $batchChanged = $s226Key($student->old_course) !== $s226Key($validated['s226-course'])
+            || $s226Key($student->old_session) !== $s226Key($validated['s226-session'])
+            || $s226Key($student->old_months) !== $s226Key($validated['s226-months']);
+
+        if ($batchChanged) {
+            $seatBlock = SeatAvailabilityService::blockReason(
+                SeatAvailabilityService::STUDENT_226,
+                $validated['s226-course'],
+                $validated['s226-session'],
+                $validated['s226-months']
+            );
+            if ($seatBlock) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => $seatBlock,
+                    'errors' => ['s226-course' => [$seatBlock]],
+                ], 422);
+            }
+        }
 
         $updateData = [
             'old_name' => $validated['s226-name'],
@@ -1421,8 +1677,13 @@ class InstituteController extends Controller
             'old_class_professionalmarksobtained' => $validated['s226-class-professionalmarksobtained'] ?? null,
         ];
 
-        // Academic supported documents — only overwrite when a new file is uploaded
+        // Uploaded documents — each one replaces ONLY its own stored file, so the
+        // profile photo, the Aadhaar PDF and the academic PDFs are independent:
+        // the institute can update one, two or all of them, and an input left
+        // empty keeps the document already on record.
         foreach ([
+            's226-profile-img' => 'old_profile_img',
+            's226-aadhaar-img' => 'old_aadhaar_img',
             's226-class-tensupporteddocument' => 'old_class_tensupporteddocument',
             's226-class-twsupporteddocument' => 'old_class_twsupporteddocument',
             's226-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
@@ -1591,6 +1852,12 @@ class InstituteController extends Controller
         // requirement when nothing is stored (e.g. admin-created students).
         $applicationNo = $student && $student->application_no ? $student->application_no : $enrollmentNo;
         $storedQualification = \App\Models\AdmissionAcademicDetails::where('application_no', $applicationNo)->value('last_qualification');
+        // Institute-created students never reach admission_academicdetails (its
+        // application_no is foreign-keyed to online applications), so their
+        // qualification comes from the academic row the admission form writes.
+        if (!$storedQualification && $academic) {
+            $storedQualification = $academic->last_qualification;
+        }
         $lastQualification = $storedQualification
             ? $storedQualification
             : ($student && $student->course ? $student->course->choose_eligibility : null);
@@ -1630,24 +1897,35 @@ class InstituteController extends Controller
             ->where('institute_name', $institute->institute_name)
             ->firstOrFail();
 
-        // Fetch academic details using enrollment_no or application_no
-        $lookupKey = $student->applicant_enrollment_no ?: $student->application_no;
+        // Fetch academic details using enrollment_no or application_no. The keys
+        // are strings in the DB (they hold G/R-prefixed enrollment numbers too), so
+        // compare them as strings — an integer literal would make MySQL compare the
+        // whole column numerically and fail on the non-numeric rows.
+        $lookupKey = (string) ($student->applicant_enrollment_no ?: $student->application_no);
+        $applicationKey = $student->application_no !== null ? (string) $student->application_no : null;
         $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $lookupKey)->first();
         $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $lookupKey)->first();
 
         // Fallback: if enrollment_no didn't match, try application_no
-        if (!$academic && $student->applicant_enrollment_no && $student->application_no) {
-            $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $student->application_no)->first();
+        if (!$academic && $applicationKey && $applicationKey !== $lookupKey) {
+            $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $applicationKey)->first();
         }
-        if (!$pgDetails && $student->applicant_enrollment_no && $student->application_no) {
-            $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $student->application_no)->first();
+        if (!$pgDetails && $applicationKey && $applicationKey !== $lookupKey) {
+            $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $applicationKey)->first();
         }
+
+        // Last qualification recorded when the admission form was filled in —
+        // the edit modal shows exactly what the create form captured instead of
+        // an empty field. It sits on the academic row, so an edit can keep it
+        // up to date in the same place the admission form writes it.
+        $storedQualification = $academic ? $academic->last_qualification : null;
 
         return response()->json([
             'status' => 200,
             'student' => $student,
             'academic' => $academic,
             'pg_details' => $pgDetails,
+            'last_qualification' => $storedQualification,
         ]);
     }
 
@@ -1680,6 +1958,8 @@ class InstituteController extends Controller
             ], 400);
         }
 
+        // Same rules the create (admission) form enforces, so an edit can never
+        // leave an application weaker than a fresh submission.
         $validated = $request->validate([
             'edit-first-name' => 'required|min:2',
             'edit-last-name' => 'required|min:2',
@@ -1688,8 +1968,13 @@ class InstituteController extends Controller
             'edit-mobile' => 'required|numeric|digits:10',
             'edit-email' => 'required|email',
             'edit-dob' => 'required',
+            'edit-aadhaar-no' => 'required|numeric|digits:12',
             'edit-caste' => 'required',
             'edit-gender' => 'required',
+            'edit-religion' => 'required',
+            'edit-physicallychallenged' => 'required',
+            'edit-blood-grp' => 'required',
+            'edit-nationality' => 'required',
             'edit-village' => 'required',
             'edit-post' => 'required',
             'edit-city' => 'required',
@@ -1701,10 +1986,98 @@ class InstituteController extends Controller
             'edit-session' => 'required',
             'edit-year' => 'required',
             'edit-batch' => 'required',
+            // Documents are optional here: each input replaces ONLY its own
+            // stored file, and an untouched input keeps the file on record.
             'edit-profile-img' => 'nullable|mimes:png,jpg,jpeg|max:300',
             'edit-aadhaar-img' => 'nullable|mimes:pdf',
             'edit-signature-img' => 'nullable|mimes:jpg,png,jpeg|max:300',
+        ], [
+            'edit-first-name.required' => 'Please enter students first name.',
+            'edit-first-name.min' => 'First name should be at least 2 characters.',
+            'edit-last-name.required' => 'Please enter students last name.',
+            'edit-last-name.min' => 'Last name should be at least 2 characters.',
+            'edit-father-name.required' => 'Please enter students father name.',
+            'edit-father-name.min' => 'Father name should be at least 2 characters.',
+            'edit-mother-name.required' => 'Please enter student mother name.',
+            'edit-mother-name.min' => 'Mother name should be at least 2 characters.',
+            'edit-mobile.required' => 'Please enter student mobile number.',
+            'edit-mobile.numeric' => 'Mobile number should be numeric.',
+            'edit-mobile.digits' => 'Mobile number should be at least 10 digits.',
+            'edit-email.required' => 'Please enter student email id.',
+            'edit-email.email' => 'Invalid email id.',
+            'edit-dob.required' => 'Please enter DOB.',
+            'edit-aadhaar-no.required' => 'Please enter student aadhaar number.',
+            'edit-aadhaar-no.numeric' => 'Aadhaar number should be numeric.',
+            'edit-aadhaar-no.digits' => 'Aadhaar number should 12 digits long.',
+            'edit-caste.required' => 'Please select student caste.',
+            'edit-gender.required' => 'Please select student gender.',
+            'edit-religion.required' => 'Please select student religion.',
+            'edit-physicallychallenged.required' => 'Please select student physically challenged status.',
+            'edit-blood-grp.required' => 'Please select student blood group.',
+            'edit-nationality.required' => 'Please select student nationality.',
+            'edit-village.required' => 'Please enter student village.',
+            'edit-post.required' => 'Please enter student post.',
+            'edit-city.required' => 'Please enter student city.',
+            'edit-district.required' => 'Please enter student district.',
+            'edit-state.required' => 'Please enter student state.',
+            'edit-zip.required' => 'Please enter student zip.',
+            'edit-zip.digits' => 'Pin code must be 6 digits long.',
+            'edit-department.required' => 'Please select student course department.',
+            'edit-course.required' => 'Please select student course.',
+            'edit-session.required' => 'Please select student session.',
+            'edit-year.required' => 'Please select student year.',
+            'edit-batch.required' => 'Please select student months.',
+            'edit-profile-img.mimes' => 'Only png, jpg, jpeg file is allowed.',
+            'edit-profile-img.max' => 'Profile image must be less than 300KB',
+            'edit-aadhaar-img.mimes' => 'Please upload the Aadhaar document as PDF',
+            'edit-signature-img.mimes' => 'Signature must be a png, jpg or jpeg file.',
+            'edit-signature-img.max' => 'Signature image must be less than 300KB',
         ]);
+
+        // Unique Aadhaar — the same cross-section check the create form runs.
+        // This application is excluded from its own search, so saving without
+        // touching the Aadhaar is never reported as a duplicate.
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $validated['edit-aadhaar-no'],
+            $validated['edit-course'],
+            $validated['edit-session'],
+            $validated['edit-batch'],
+            $student->id,
+            $student->getTable()
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['edit-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
+            ], 422);
+        }
+
+        // Seat gate — only when the batch identity (course + session + batch
+        // month) actually changes. A pending application occupies no seat, so
+        // moving it into another batch must find a free seat there exactly like
+        // a fresh admission; saving unrelated fields must never be refused
+        // because the batch the student is already in is full.
+        $newKey = fn ($value): string => mb_strtolower(trim((string) $value));
+        $batchChanged = $newKey($student->applicant_course) !== $newKey($validated['edit-course'])
+            || $newKey($student->applicant_course_session) !== $newKey($validated['edit-session'])
+            || $newKey($student->applicant_course_month) !== $newKey($validated['edit-batch']);
+
+        if ($batchChanged) {
+            $seatBlock = SeatAvailabilityService::blockReason(
+                SeatAvailabilityService::NEW_STUDENT,
+                $validated['edit-course'],
+                $validated['edit-session'],
+                $validated['edit-batch']
+            );
+            if ($seatBlock) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => $seatBlock,
+                    'errors' => ['edit-course' => [$seatBlock]],
+                ], 422);
+            }
+        }
 
         $updateData = [
             'applicant_first_name' => $validated['edit-first-name'],
@@ -1714,8 +2087,13 @@ class InstituteController extends Controller
             'applicant_mobile_no' => $validated['edit-mobile'],
             'applicant_email_id' => $validated['edit-email'],
             'applicant_dob' => $validated['edit-dob'],
+            'applicant_aadhaar_no' => $validated['edit-aadhaar-no'],
             'applicant_caste' => $validated['edit-caste'],
             'applicant_gender' => $validated['edit-gender'],
+            'applicant_religion' => $validated['edit-religion'],
+            'applicant_physicallychallenged' => $validated['edit-physicallychallenged'],
+            'applicant_blood_grp' => $validated['edit-blood-grp'],
+            'applicant_nationality' => $validated['edit-nationality'],
             'applicant_village' => $validated['edit-village'],
             'applicant_post' => $validated['edit-post'],
             'applicant_city' => $validated['edit-city'],
@@ -1770,8 +2148,10 @@ class InstituteController extends Controller
             ], 400);
         }
 
-        // Use enrollment_no or fallback to application_no for linking academic records
-        $linkKey = $student->applicant_enrollment_no ?: $student->application_no;
+        // Use enrollment_no or fallback to application_no for linking academic
+        // records — always as a string (see GetStudentDetails).
+        $linkKey = (string) ($student->applicant_enrollment_no ?: $student->application_no);
+        $applicationKey = $student->application_no !== null ? (string) $student->application_no : null;
 
         // Upsert basic academic details (class 10 & 12)
         $academicData = [
@@ -1792,10 +2172,51 @@ class InstituteController extends Controller
             $academicData['class_tw_supported_document'] = $request->file('edit-class-twelve-doc')->store('studentdetails', 'public');
         }
 
+        // The academic row is created under the application number and the student
+        // may only get an enrollment number later (on approval), so the row can sit
+        // under either key. Look under both — exactly the way the read side
+        // (GetStudentDetails) resolves it — otherwise an edit writes a SECOND,
+        // invisible row and the modal appears to save nothing.
         $existingAcademic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $linkKey)->first();
-        if ($existingAcademic) {
+        if (!$existingAcademic && $applicationKey && $applicationKey !== $linkKey) {
+            $existingAcademic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $applicationKey)->first();
+        }
+
+        // The qualification the modal shows is kept in the same place the
+        // admission form writes it, so the next time the modal opens the field is
+        // filled with what was recorded (an edit can correct it too).
+        $editQualification = trim((string) $request->input('edit-last-qualification', ''));
+        if ($editQualification !== '') {
+            if ($existingAcademic) {
+                $existingAcademic->update(['last_qualification' => $editQualification]);
+            } else {
+                $existingAcademic = \App\Models\studentacademicdetails::create([
+                    'student_enrollment_no_one' => $linkKey,
+                    'last_qualification' => $editQualification,
+                ]);
+            }
+        }
+
+        // An input left empty arrives as '' while the marks columns are numeric,
+        // so writing it as-is failed the whole academic save (the personal details
+        // were already saved by then, and the modal reported a partial failure).
+        // "Not provided" is stored as NULL instead.
+        $normaliseAcademic = fn (array $data): array => array_map(
+            fn ($value) => is_string($value) && trim($value) === '' ? null : $value,
+            $data
+        );
+        $academicData = $normaliseAcademic($academicData);
+
+        // Only touch the stored academic fields when the modal actually carried
+        // academic data. An all-empty form used to write empty values over the
+        // record (or create a blank row), which is why the marks and documents
+        // came back empty after an edit.
+        $hasBasicAcademicInput = collect($academicData)
+            ->contains(fn ($value) => $value !== null && trim((string) $value) !== '');
+
+        if ($hasBasicAcademicInput && $existingAcademic) {
             $existingAcademic->update($academicData);
-        } else {
+        } elseif ($hasBasicAcademicInput) {
             $academicData['student_enrollment_no_one'] = $linkKey;
             \App\Models\studentacademicdetails::create($academicData);
         }
@@ -1820,7 +2241,14 @@ class InstituteController extends Controller
             $pgData['mastersupporteddocument'] = $request->file('edit-master-doc')->store('studentdetails', 'public');
         }
 
+        $pgData = $normaliseAcademic($pgData);
+
         $existingPg = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $linkKey)->first();
+        // Same key drift as the basic block: the PG row may live under the
+        // application number while the student now carries an enrollment number.
+        if (!$existingPg && $applicationKey && $applicationKey !== $linkKey) {
+            $existingPg = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $applicationKey)->first();
+        }
         // Only save PG if at least one field is filled
         if ($request->filled('edit-professional-institution') || $request->filled('edit-professional-board') ||
             $request->filled('edit-professional-fullmarks') || $request->filled('edit-professional-marksobtained') ||
@@ -1844,6 +2272,19 @@ class InstituteController extends Controller
 
     public function AddInstituteStudentPersonalDetails(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full. Approving an application
+        // that was already submitted is deliberately NOT gated by this check.
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::NEW_STUDENT,
+            $request->input('applicant-course'),
+            $request->input('applicant-session'),
+            $request->input('applicant-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $getData = $request->validate(
             [
                 'applicant-first-name' => 'required|min:2',
@@ -2132,6 +2573,7 @@ class InstituteController extends Controller
     public function EditMarksheetInstitute(string $enrollmentno)
     {
         $data          = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->firstOrFail();
+        $noMarksheet   = $this->departmentHasNoMarksheet($data);
         $previousResult = $data->marksheets;
         // Guard against a missing course relationship (e.g. course renamed/deleted)
         $courses = $data->course
@@ -2141,7 +2583,7 @@ class InstituteController extends Controller
             : collect();
         $semesterStatuses = $data->semesterStatuses->keyBy('syllabus_year');
         $timelineInfo = $this->getCourseTimeline($data);
-        return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'timelineInfo'));
+        return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'timelineInfo', 'noMarksheet'));
     }
 
     public function Institutemarksheet($enrollmentno)
@@ -2198,6 +2640,11 @@ class InstituteController extends Controller
         $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
         if ($student && $student->marksheet_status === 'approved') {
             return redirect()->back()->with('error', 'Cannot edit marksheet - it has been approved by admin.');
+        }
+
+        // Department without marksheet (different certificate): legacy entry is blocked.
+        if ($this->departmentHasNoMarksheet($student)) {
+            return redirect()->back()->with('error', 'This department does not have a marksheet (students receive a different certificate).');
         }
 
         $courseName      = $request->input('edit-student-course-name');
@@ -2280,6 +2727,22 @@ class InstituteController extends Controller
     }
 
     /**
+     * True when the student's course belongs to a department flagged
+     * "No Marksheet" — those students receive a different certificate, so
+     * institutes cannot enter or submit marksheets for them.
+     */
+    private function departmentHasNoMarksheet($student): bool
+    {
+        if (!$student || !$student->course || !$student->course->department) {
+            return false;
+        }
+
+        return CreateDepartment::where('academic_department_name', $student->course->department)
+            ->where('no_marksheet', 1)
+            ->exists();
+    }
+
+    /**
      * AJAX: Save marks for one specific semester
      */
     public function SaveSemesterMarks(Request $request)
@@ -2290,6 +2753,11 @@ class InstituteController extends Controller
         $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
         if (!$student) {
             return response()->json(['status' => 404, 'message' => 'Student not found.'], 404);
+        }
+
+        // Department without marksheet (different certificate): marks entry is blocked.
+        if ($this->departmentHasNoMarksheet($student)) {
+            return response()->json(['status' => 403, 'message' => 'This department does not have a marksheet (students receive a different certificate). Marks entry is not available.'], 403);
         }
 
         $semSem = MarksheetSemester::firstOrNew([
@@ -2408,6 +2876,11 @@ class InstituteController extends Controller
         $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
         if (!$student) {
             return response()->json(['status' => 404, 'message' => 'Student not found.'], 404);
+        }
+
+        // Department without marksheet (different certificate): submission is blocked.
+        if ($this->departmentHasNoMarksheet($student)) {
+            return response()->json(['status' => 403, 'message' => 'This department does not have a marksheet (students receive a different certificate). Submission for approval is not available.'], 403);
         }
 
         $semSem = MarksheetSemester::where('enrollment_no', $enrollmentNo)
@@ -2816,6 +3289,18 @@ class InstituteController extends Controller
 
     public function InstituteOldStudentAdmission(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full (see SeatAvailabilityService).
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::OLD_STUDENT,
+            $request->input('old-course'),
+            $request->input('old-session'),
+            $request->input('old-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $request->validate([
             'old-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             'old-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
@@ -2899,6 +3384,11 @@ class InstituteController extends Controller
             'old-zip.digits' => 'Pin code must be 6 digits long.',
             'old-state.required' => 'Please Enter Students State',
         ]);
+
+        // Class 10th mandatory + all-or-nothing 12th/professional sections (shared rule)
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 'old')) {
+            return response()->json($academicError, 422);
+        }
 
         // Minimum age validation: student must be at least 16 years old
         $dob = $request['old-dob'];
@@ -3974,9 +4464,14 @@ class InstituteController extends Controller
                     'balance_before' => (float) $txn->balance_before,
                     'balance_after' => (float) $txn->balance_after,
                     'purpose' => $txn->purpose,
+                    'purpose_label' => \App\Support\WalletPurpose::label($txn->purpose),
+                    'shows_mode_badge' => \App\Support\WalletPurpose::showsModeBadge($txn->purpose),
+                    'document_mode' => $txn->document_mode,
                     'reference_id' => $txn->reference_id,
+                    'reference_label' => $txn->referenceLabel(),
                     'note' => $txn->note,
-                    'created_at' => $txn->created_at ? $txn->created_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'created_at' => $this->istTime($txn->created_at),
                 ];
             });
 
@@ -3993,8 +4488,9 @@ class InstituteController extends Controller
                     'payment_date' => ($req->payment_date instanceof \DateTimeInterface) ? $req->payment_date->format('d-m-Y') : ($req->payment_date ? (string)$req->payment_date : ''),
                     'payment_screenshot' => $req->payment_screenshot,
                     'admin_note' => $req->admin_note,
-                    'requested_at' => $req->requested_at ? $req->requested_at->format('d-m-Y H:i') : '',
-                    'actioned_at' => $req->actioned_at ? $req->actioned_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'requested_at' => $this->istTime($req->requested_at),
+                    'actioned_at' => $this->istTime($req->actioned_at),
                 ];
             });
 
@@ -4325,7 +4821,7 @@ class InstituteController extends Controller
                         'center3' => (float) $row->center_fee3,
                         default   => null,
                     },
-                    'old_fee'     => (float) $row->old_fee,
+                    'old_fee'     => \App\Models\CenterFee::resolveOldFee($row, $institute),
                 ];
             });
 
@@ -4947,6 +5443,48 @@ class InstituteController extends Controller
     }
 
     /**
+     * Registry Document-Serial map for the current list request.
+     *
+     * Batch-resolved once per list endpoint (ONE query) instead of per row, and
+     * held on the instance so the row-mapping closures can read it without a
+     * capture — the closures below bind $this automatically.
+     *
+     * 22-26 / new students display the registry Document Serial No. in place of
+     * the legacy per-document number (docs/DOCUMENT_AUTHENTICATION_SYSTEM.md §14).
+     */
+    private array $docAuthSerialMap = [];
+
+    /** Document Serial No. for a row, from the batch map (null → caller shows "—"). */
+    private function serialOf($row): ?string
+    {
+        if (!$row instanceof \Illuminate\Database\Eloquent\Model) {
+            return null;
+        }
+
+        $hit = $this->docAuthSerialMap[$row->getTable() . ':' . $row->getKey()] ?? null;
+
+        return $hit ? $hit->document_serial_no : null;
+    }
+
+    /**
+     * Display fragment for a shared (old + 22-26 + new) renderer such as the
+     * duplicate lists: emits the registry Document Serial No. for 22-26 / new
+     * and the legacy column for old students, so one renderer serves all three
+     * sections without ever leaking a legacy number into a G2/GN screen (§14).
+     *
+     * The G2/GN list endpoints populate $docAuthSerialMap; the old endpoint does
+     * not, which is exactly the signal used to pick the mode.
+     */
+    private function listDocNo($row, string $legacyKey): array
+    {
+        if (!empty($this->docAuthSerialMap)) {
+            return ['document_serial_no' => $this->serialOf($row)];
+        }
+
+        return [$legacyKey => $row instanceof \Illuminate\Database\Eloquent\Model ? $row->{$legacyKey} : null];
+    }
+
+    /**
      * Institute transcript lists per tab (request / pending / approved).
      * The request tab also shows rejected ones (with reason) so the institute
      * can retry.
@@ -4979,6 +5517,11 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            // Old transcripts adopt the Auth No. rule: populate the serial map so
+            // the list shows the registry Document Serial No.
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'TR');
+
             $rows = $paged->getCollection()->map(function ($t) {
                 return [
                     'id' => $t->id,
@@ -4989,6 +5532,7 @@ class InstituteController extends Controller
                     'course' => $t->course,
                     'status' => $t->status,
                     'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $this->serialOf($t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -5340,6 +5884,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'TR');
+
             $rows = $paged->getCollection()->map(function ($t) {
                 return [
                     'id' => $t->id,
@@ -5347,7 +5894,7 @@ class InstituteController extends Controller
                     'student_name' => $t->student_name,
                     'course' => $t->course,
                     'status' => $t->status,
-                    'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $this->serialOf($t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -5657,6 +6204,10 @@ class InstituteController extends Controller
                     'course_completion_new_express'=> (float) $s226->course_completion_new_fee_express,
                     'attendance_new'           => (float) $s226->attendance_new_fee,
                     'attendance_new_express'   => (float) $s226->attendance_new_fee_express,
+                    // Subject-wise attendance RECORD — its own fee pair, so the
+                    // Normal/Express picker can show the real amount.
+                    'attendance_record_new_fee'         => (float) $s226->attendance_record_new_fee,
+                    'attendance_record_new_fee_express' => (float) $s226->attendance_record_new_fee_express,
                 ],
                 'new' => [
                     'transcript_new'         => (float) $new->transcript_new_fee,
@@ -5684,6 +6235,9 @@ class InstituteController extends Controller
                     'course_completion_new_express'=> (float) $new->course_completion_new_fee_express,
                     'attendance_new'           => (float) $new->attendance_new_fee,
                     'attendance_new_express'   => (float) $new->attendance_new_fee_express,
+                    // Subject-wise attendance RECORD — new-student fee pair.
+                    'attendance_record_new_fee'         => (float) $new->attendance_record_new_fee,
+                    'attendance_record_new_fee_express' => (float) $new->attendance_record_new_fee_express,
                 ],
             ],
         ]);
@@ -5862,6 +6416,12 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            // Old-duplicate documents adopt the Auth No. system (DP code): populate
+            // the serial map so listDocNo() emits the registry Document Serial No.
+            // instead of the legacy duplicate_no.
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection()->flatMap(fn ($a) => $a->documents), 'DP');
+
             $rows = $paged->getCollection()->map(function ($app) {
                 return [
                     'id' => $app->id,
@@ -5887,7 +6447,7 @@ class InstituteController extends Controller
                             'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                            'duplicate_no' => $d->duplicate_no,
+                            ...$this->listDocNo($d, 'duplicate_no'),
                         ];
                     })->values(),
                 ];
@@ -6094,6 +6654,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'LR');
+
             $rows = $paged->getCollection()->map(function ($l) {
                 return [
                     'id' => $l->id,
@@ -6101,7 +6664,7 @@ class InstituteController extends Controller
                     'student_name' => $l->student_name,
                     'course' => $l->course,
                     'status' => $l->status,
-                    'lor_no' => $l->lor_no,
+                    'document_serial_no' => $this->serialOf($l),
                     'issue_date' => $l->issue_date ? \Carbon\Carbon::parse($l->issue_date)->format('d-m-Y') : null,
                     'amount' => $l->amount !== null ? (float) $l->amount : null,
                     'rejection_reason' => $l->rejection_reason,
@@ -6136,7 +6699,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Lor226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-lor-view', ['lor' => $lor]);
+        return view('institute.226-lor-plain-view', ['lor' => $lor]);
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -6262,6 +6825,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'][$docKey] ?? 'PC');
+
             $rows = $paged->getCollection()->map(function ($c) use ($cfg) {
                 return [
                     'id' => $c->id,
@@ -6270,7 +6836,7 @@ class InstituteController extends Controller
                     'course' => $c->course,
                     'status' => $c->status,
                     'mode' => $c->mode ?? 'normal',
-                    'certificate_no' => $c->certificate_no,
+                    'document_serial_no' => $this->serialOf($c),
                     'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
                     'amount' => $c->amount !== null ? (float) $c->amount : null,
                     'rejection_reason' => $c->rejection_reason,
@@ -6308,7 +6874,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Cert226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-cert-view', [
+        return view('institute.226-cert-plain-view', [
             'cert' => $cert,
             'docLabel' => $cfg['label'],
             'docKey' => $docKey,
@@ -6434,6 +7000,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'MI');
+
             $rows = $paged->getCollection()->map(function ($m) {
                 return [
                     'id' => $m->id,
@@ -6441,7 +7010,7 @@ class InstituteController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'moi_no' => $m->moi_no,
+                    'document_serial_no' => $this->serialOf($m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -6476,7 +7045,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Moi226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-moi-view', ['moi' => $moi]);
+        return view('institute.226-moi-plain-view', ['moi' => $moi]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -6598,6 +7167,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'MG');
+
             $rows = $paged->getCollection()->map(function ($m) {
                 return [
                     'id' => $m->id,
@@ -6605,7 +7177,7 @@ class InstituteController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'migration_no' => $m->migration_no,
+                    'document_serial_no' => $this->serialOf($m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -6640,7 +7212,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\Migration226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-migration-view', ['migration' => $migration]);
+        return view('institute.226-migration-plain-view', ['migration' => $migration]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -6763,6 +7335,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'CM');
+
             $rows = $paged->getCollection()->map(function ($m) {
                 return [
                     'id' => $m->id,
@@ -6770,7 +7345,7 @@ class InstituteController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'consolidated_no' => $m->consolidated_no,
+                    'document_serial_no' => $this->serialOf($m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -6805,7 +7380,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-consolidated-view', ['consolidated' => $consolidated]);
+        return view('institute.226-consolidated-plain-view', ['consolidated' => $consolidated]);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -6863,7 +7438,7 @@ class InstituteController extends Controller
         $request->validate([
             'enrollment_no' => 'required|string',
             'doc_types' => 'required|array|min:1',
-            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance',
+            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance_record',
             // Mode per document type: 'normal' (default) or 'express'
             'modes' => 'nullable|array',
             'modes.*' => 'nullable|in:normal,express',
@@ -7035,6 +7610,12 @@ class InstituteController extends Controller
                             ->where('enrollment_no', $enrollmentNo)
                             ->where('status', 'approved')
                             ->orderByDesc('id')->value('id');
+                    } elseif ($type === 'attendance_record') {
+                        // Source = the approved subject-wise attendance record.
+                        $sourceId = \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+                            ->where('section', '22_26')
+                            ->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED)
+                            ->orderByDesc('id')->value('id');
                     }
                     $app->documents()->create([
                         'doc_type' => $type,
@@ -7084,6 +7665,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection()->flatMap->documents, 'DP');
+
             $rows = $paged->getCollection()->map(function ($app) {
                 return [
                     'id' => $app->id,
@@ -7109,7 +7693,7 @@ class InstituteController extends Controller
                             'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                            'duplicate_no' => $d->duplicate_no,
+                            ...$this->listDocNo($d, 'duplicate_no'),
                         ];
                     })->values(),
                 ];
@@ -7152,6 +7736,13 @@ class InstituteController extends Controller
     {
         $svc = new \App\Services\Duplicate226Service();
 
+        // Print the DUPLICATE's own DP Authentication No. (not the original's).
+        // The _auth-strip prefers this shared registry row over the source doc.
+        \Illuminate\Support\Facades\View::share(
+            'authOverride',
+            app(\App\Services\DocumentAuthenticationService::class)->forSource($doc->getTable(), (int) $doc->getKey(), 'DP')
+        );
+
         if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_TRANSCRIPT) {
             $transcript = \App\Models\OldTranscript::with('subjects')
                 ->where('section', '22_26')
@@ -7175,6 +7766,38 @@ class InstituteController extends Controller
         if (($certKey = \App\Models\Duplicate226Document::certKeyFor($doc->doc_type)) !== null) {
             $data = $svc->certDuplicateViewData($doc);
             return view('institute.226-cert-view', $data);
+        }
+
+        // Subject-wise attendance record — the institute's own plain sheet, with
+        // the DUPLICATE band (the DP registry row is already shared as
+        // $authOverride above, so the copy prints its own DP serial).
+        if ($doc->doc_type === 'attendance_record') {
+            $record = \App\Models\AttendanceRecord::with('subjects')
+                ->where('section', '22_26')
+                ->findOrFail($doc->source_id);
+            $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+            $data['dupDoc'] = $doc;
+            return view('institute.226-attendance-record-plain-view', $data);
+        }
+
+        // LOR / MOI / Migration / Consolidated — reuse the original document view
+        // (shared gahsc-document partial). The DP registry row is already shared as
+        // $authOverride above, so the page prints the duplicate's DP code.
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_LOR) {
+            $lor = \App\Models\Lor226::findOrFail($doc->source_id);
+            return view('institute.226-lor-view', ['lor' => $lor, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MOI) {
+            $moi = \App\Models\Moi226::findOrFail($doc->source_id);
+            return view('institute.226-moi-view', ['moi' => $moi, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MIGRATION) {
+            $migration = \App\Models\Migration226::findOrFail($doc->source_id);
+            return view('institute.226-migration-view', ['migration' => $migration, 'dupDoc' => $doc]);
+        }
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_CONSOLIDATED) {
+            $consolidated = \App\Models\ConsolidatedMarksheet226::findOrFail($doc->source_id);
+            return view('institute.226-consolidated-view', ['consolidated' => $consolidated, 'dupDoc' => $doc]);
         }
 
         abort(404, 'Unknown duplicate document type.');
@@ -7309,6 +7932,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), 'TR');
+
             $rows = $paged->getCollection()->map(function ($t) {
                 return [
                     'id' => $t->id,
@@ -7316,7 +7942,7 @@ class InstituteController extends Controller
                     'student_name' => $t->student_name,
                     'course' => $t->course,
                     'status' => $t->status,
-                    'transcript_no' => $t->transcript_no,
+                    'document_serial_no' => $this->serialOf($t),
                     'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
                     'amount' => $t->amount !== null ? (float) $t->amount : null,
                     'rejection_reason' => $t->rejection_reason,
@@ -7648,6 +8274,9 @@ class InstituteController extends Controller
                 'consolidated' => 'consolidated_no',
             };
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), ['lor' => 'LR', 'moi' => 'MI', 'migration' => 'MG', 'consolidated' => 'CM'][$type] ?? 'LR');
+
             $rows = $paged->getCollection()->map(function ($m) use ($docNoColumn) {
                 return [
                     'id' => $m->id,
@@ -7655,7 +8284,7 @@ class InstituteController extends Controller
                     'student_name' => $m->student_name,
                     'course' => $m->course,
                     'status' => $m->status,
-                    'doc_no' => $m->{$docNoColumn},
+                    'document_serial_no' => $this->serialOf($m),
                     'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
                     'amount' => $m->amount !== null ? (float) $m->amount : null,
                     'rejection_reason' => $m->rejection_reason,
@@ -7687,10 +8316,10 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
 
         [$model, $view, $idColumn] = match ($type) {
-            'lor' => [\App\Models\LorNew::class, 'institute.new-lor-view', 'lorId'],
-            'moi' => [\App\Models\MoiNew::class, 'institute.new-moi-view', 'moiId'],
-            'migration' => [\App\Models\MigrationNew::class, 'institute.new-migration-view', 'migrationId'],
-            'consolidated' => [\App\Models\ConsolidatedMarksheetNew::class, 'institute.new-consolidated-view', 'consolidatedId'],
+            'lor' => [\App\Models\LorNew::class, 'institute.new-lor-plain-view', 'lorId'],
+            'moi' => [\App\Models\MoiNew::class, 'institute.new-moi-plain-view', 'moiId'],
+            'migration' => [\App\Models\MigrationNew::class, 'institute.new-migration-plain-view', 'migrationId'],
+            'consolidated' => [\App\Models\ConsolidatedMarksheetNew::class, 'institute.new-consolidated-plain-view', 'consolidatedId'],
         };
 
         $doc = $model::where('id', $id)
@@ -7841,6 +8470,23 @@ class InstituteController extends Controller
             ];
         }
 
+        // Attendance RECORD: an approved record must already have been issued.
+        $approvedRecord = \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+            ->where('section', 'new')
+            ->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED)
+            ->orderByDesc('id')
+            ->first();
+        $attendanceRecord = [
+            'type' => 'attendance_record',
+            'enabled' => (bool) $approvedRecord,
+            'reason' => $approvedRecord
+                ? null
+                : 'No attendance record has been generated for this student yet — apply under Attendance first.',
+            'fee' => \App\Models\DocumentFeeNew::resolveAttendanceRecordFee(true),
+            'fee_express' => \App\Models\DocumentFeeNew::resolveAttendanceRecordFee(true, 'express'),
+            'count' => \App\Models\DuplicateNewApplication::duplicateCount($enrollmentNo, 'attendance_record'),
+        ];
+
         return [
             'transcript' => $transcript,
             'marksheet' => $marksheet,
@@ -7854,7 +8500,10 @@ class InstituteController extends Controller
             'bonafide' => $simple['bonafide'],
             'transfer' => $simple['transfer'],
             'course_completion' => $simple['course_completion'],
-            'attendance' => $simple['attendance'],
+            // 'attendance' (Attendance Certificate) is intentionally excluded from the
+            // duplicate list — the duplicateable attendance document is the Attendance
+            // Record (subject-wise, hours + auto %), returned below as attendance_record.
+            'attendance_record' => $attendanceRecord,
         ];
     }
 
@@ -7891,7 +8540,7 @@ class InstituteController extends Controller
         $request->validate([
             'enrollment_no' => 'required|string',
             'doc_types' => 'required|array|min:1',
-            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance',
+            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated,provisional,character,bonafide,transfer,course_completion,attendance_record',
             // Mode per document type: 'normal' (default) or 'express'
             'modes' => 'nullable|array',
             'modes.*' => 'nullable|in:normal,express',
@@ -8061,6 +8710,12 @@ class InstituteController extends Controller
                             ->where('enrollment_no', $enrollmentNo)
                             ->where('status', 'approved')
                             ->orderByDesc('id')->value('id');
+                    } elseif ($type === 'attendance_record') {
+                        // Source = the approved subject-wise attendance record.
+                        $sourceId = \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+                            ->where('section', 'new')
+                            ->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED)
+                            ->orderByDesc('id')->value('id');
                     }
                     $app->documents()->create([
                         'doc_type' => $type,
@@ -8108,6 +8763,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection()->flatMap->documents, 'DP');
+
             $rows = $paged->getCollection()->map(function ($app) {
                 return [
                     'id' => $app->id,
@@ -8133,7 +8791,7 @@ class InstituteController extends Controller
                             'mode' => $d->mode ?? 'normal',
                             'fee' => (float) $d->fee,
                             'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
-                            'duplicate_no' => $d->duplicate_no,
+                            ...$this->listDocNo($d, 'duplicate_no'),
                         ];
                     })->values(),
                 ];
@@ -8168,10 +8826,19 @@ class InstituteController extends Controller
 
     /**
      * Shared new-student duplicate renderer (institute + admin).
+     * $asAdmin=true (admin panel only) renders the transcript duplicate on the
+     * admin 22-26/new-student design; the institute side keeps its own view.
      */
-    private function renderNewDuplicate(\App\Models\DuplicateNewDocument $doc)
+    private function renderNewDuplicate(\App\Models\DuplicateNewDocument $doc, bool $asAdmin = false)
     {
         $svc = new \App\Services\TranscriptNewService();
+
+        // Print the DUPLICATE's own DP Authentication No. (not the original's).
+        // The _auth-strip prefers this shared registry row over the source doc.
+        \Illuminate\Support\Facades\View::share(
+            'authOverride',
+            app(\App\Services\DocumentAuthenticationService::class)->forSource($doc->getTable(), (int) $doc->getKey(), 'DP')
+        );
 
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_TRANSCRIPT) {
             $transcript = \App\Models\OldTranscript::with('subjects')
@@ -8179,12 +8846,28 @@ class InstituteController extends Controller
                 ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
                 ->findOrFail($doc->source_id);
             $data = $svc->buildTranscriptViewData($transcript, $doc);
-            return view('admindashboard.old-student-transcript', $data);
+            return view($asAdmin ? 'admindashboard.new-student-transcript' : 'admindashboard.old-student-transcript', $data);
         }
 
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_LOR) {
             $lor = \App\Models\LorNew::findOrFail($doc->source_id);
             return view('institute.new-lor-view', ['lor' => $lor, 'dupDoc' => $doc]);
+        }
+
+        // Subject-wise attendance record — a duplicate keeps the design of the
+        // panel it is printed from: the official GAHSC sheet in the admin panel,
+        // the institute's own plain sheet on the institute side.
+        if ($doc->doc_type === 'attendance_record') {
+            $record = \App\Models\AttendanceRecord::with('subjects')
+                ->where('section', 'new')
+                ->findOrFail($doc->source_id);
+            $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+            if ($asAdmin) {
+                $data['dupDoc'] = $doc;
+                return view('admindashboard.documents.attendance-record-view', $data);
+            }
+            $data['dupDoc'] = $doc;
+            return view('institute.new-attendance-record-plain-view', $data);
         }
 
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_MOI) {
@@ -8199,6 +8882,14 @@ class InstituteController extends Controller
 
         if ($doc->doc_type === \App\Models\DuplicateNewDocument::TYPE_CONSOLIDATED) {
             $consolidated = \App\Models\ConsolidatedMarksheetNew::findOrFail($doc->source_id);
+            if ($asAdmin) {
+                // Admin panel: the same official sheet the original prints on.
+                return view('admindashboard.documents.consolidated-view', [
+                    'consolidated' => $consolidated,
+                    'section' => 'new',
+                    'dupDoc' => $doc,
+                ]);
+            }
             return view('institute.new-consolidated-view', ['consolidated' => $consolidated, 'dupDoc' => $doc]);
         }
 
@@ -8234,8 +8925,16 @@ class InstituteController extends Controller
 
             $syllabusYear = $semSem->syllabus_year;
 
-            return view('admindashboard.marksheet-semester-view-approved', compact(
-                'marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'
+            return view('admindashboard.marksheet-semester-view-approved', array_merge(
+                compact('marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'),
+                [
+                    // The copy's OWN date of issue (admin-entered at approval) —
+                    // never the original semester's result-declared date.
+                    'dupDoc' => $doc,
+                    'declaredIssueDate' => $doc->date_of_issue
+                        ? $doc->date_of_issue->format('d-m-Y')
+                        : null,
+                ]
             ));
         }
 
@@ -8246,6 +8945,11 @@ class InstituteController extends Controller
         // Six certificate documents — shared cert design, duplicate-stamped.
         if (($certKey = \App\Models\DuplicateNewDocument::certKeyFor($doc->doc_type)) !== null) {
             $data = $this->certNewDuplicateViewData($doc);
+            if ($asAdmin) {
+                // Admin panel: the same official sheet the original prints on.
+                $data['section'] = 'new';
+                return view('admindashboard.documents.cert-view', $data);
+            }
             return view('institute.226-cert-view', $data);
         }
 
@@ -8297,7 +9001,7 @@ class InstituteController extends Controller
 
             return view('admindashboard.institute-student-certificate', compact(
                 'student', 'document', 'sign', 'dates', 'certificateNo'
-            ));
+            ) + ['dupDoc' => $doc]);
         }
 
         abort(404, 'Unknown duplicate document type.');
@@ -8315,9 +9019,9 @@ class InstituteController extends Controller
     /**
      * Public bridge for the admin duplicate view renderer.
      */
-    public function renderNewDuplicatePublic(\App\Models\DuplicateNewDocument $doc)
+    public function renderNewDuplicatePublic(\App\Models\DuplicateNewDocument $doc, bool $asAdmin = false)
     {
-        return $this->renderNewDuplicate($doc);
+        return $this->renderNewDuplicate($doc, $asAdmin);
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -8442,6 +9146,9 @@ class InstituteController extends Controller
             $page = max(1, (int) $request->get('page', 1));
             $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
 
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForSources($paged->getCollection(), ['provisional' => 'PC', 'character' => 'CC', 'bonafide' => 'BC', 'transfer' => 'TC', 'course_completion' => 'CT', 'attendance' => 'AT'][$docKey] ?? 'PC');
+
             $rows = $paged->getCollection()->map(function ($c) use ($cfg) {
                 return [
                     'id' => $c->id,
@@ -8450,7 +9157,7 @@ class InstituteController extends Controller
                     'course' => $c->course,
                     'status' => $c->status,
                     'mode' => $c->mode ?? 'normal',
-                    'certificate_no' => $c->certificate_no,
+                    'document_serial_no' => $this->serialOf($c),
                     'issue_date' => $c->issue_date ? \Carbon\Carbon::parse($c->issue_date)->format('d-m-Y') : null,
                     'amount' => $c->amount !== null ? (float) $c->amount : null,
                     'rejection_reason' => $c->rejection_reason,
@@ -8488,7 +9195,7 @@ class InstituteController extends Controller
             ->where('status', \App\Models\CertNew::STATUS_APPROVED)
             ->firstOrFail();
 
-        return view('institute.226-cert-view', [
+        return view('institute.new-cert-plain-view', [
             'cert' => $cert,
             'docLabel' => $cfg['label'],
             'docKey' => $docKey,
@@ -8510,13 +9217,15 @@ class InstituteController extends Controller
         $cert = \App\Models\CertNew::for((string) $certKey)->newQuery()->findOrFail($dupDoc->source_id);
 
         $dupNo = (string) $dupDoc->duplicate_no;
+        // A duplicate always prints ITS OWN date of issue — the one the admin
+        // entered for the copy at approval, never the original's.
         $issueDate = $dupDoc->date_of_issue
             ? $dupDoc->date_of_issue->format('d-m-Y')
-            : ($cert->issue_date ? \Carbon\Carbon::parse($cert->issue_date)->format('d-m-Y') : '');
+            : '';
 
         $cert = clone $cert;
         $cert->certificate_no = $dupNo;
-        $cert->issue_date = $dupDoc->date_of_issue ?: $cert->issue_date;
+        $cert->issue_date = $dupDoc->date_of_issue ?: null;
         $cert->serial_no = $dupNo;
 
         return [
@@ -8524,10 +9233,448 @@ class InstituteController extends Controller
             'docLabel' => $cfg['label'],
             'docKey' => (string) $certKey,
             'dupDoc' => $dupDoc,
-            'isDuplicate' => true,
             'issueDateOverride' => $issueDate,
             'batchText' => 'New Student',
             'sectionText' => 'NEW STUDENT',
         ];
+    }
+    // ═══════════════════════════════════════════════════════════════════
+    // ATTENDANCE RECORDS (22-26 + new) — the transcript flow without marks.
+    // Both cohorts share one implementation; only the section differs.
+    // ═══════════════════════════════════════════════════════════════════
+
+    /** Locate an attendance record this institute owns in the given section. */
+    protected function findOwnAttendanceRecord($institute, string $section, $id, array $statuses = null)
+    {
+        $query = \App\Models\AttendanceRecord::where('id', $id)
+            ->where('institute_id', $institute->id)
+            ->where('section', $section);
+
+        if ($statuses !== null) {
+            $query->whereIn('status', $statuses);
+        }
+
+        return $query->firstOrFail();
+    }
+
+    /** Institute raises an attendance record request (22-26). */
+    public function Institute226RequestAttendance(Request $request)
+    {
+        return $this->storeAttendanceRequest($request, '22_26');
+    }
+
+    /** Institute raises an attendance record request (new student). */
+    public function InstituteNewRequestAttendance(Request $request)
+    {
+        return $this->storeAttendanceRequest($request, 'new');
+    }
+
+    /**
+     * Shared "raise an attendance record request" handler. Mirrors the
+     * transcript request: block if one is already approved or in flight, and
+     * revive a previously rejected row rather than stacking duplicates.
+     */
+    protected function storeAttendanceRequest(Request $request, string $section)
+    {
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'mode' => 'nullable|in:normal,express',
+        ]);
+
+        $service = new \App\Services\AttendanceRecordService();
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+            $mode = $service->sanitizeMode($request->mode ?? 'normal');
+
+            $student = $service->studentFor($enrollmentNo, $section);
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No ' . ($section === 'new' ? 'new' : '22-26')
+                        . ' student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\AttendanceRecord::hasApproved($enrollmentNo, $section)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'An attendance record is already approved for this student. Duplicate records are not allowed.',
+                ], 422);
+            }
+
+            if (\App\Models\AttendanceRecord::hasActiveRequest($enrollmentNo, $section)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'An attendance record request for this student is already in progress.',
+                ], 422);
+            }
+
+            // Re-request after rejection: revive the same row so the rejected
+            // badge does not linger in the institute's request tab.
+            $rejected = \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('section', $section)
+                ->where('status', \App\Models\AttendanceRecord::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+
+            if ($rejected) {
+                \App\Models\AttendanceRecord::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('section', $section)
+                    ->where('status', \App\Models\AttendanceRecord::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                // Re-request keeps the mode the original request was made with
+                // (express stays express, normal stays normal).
+                $rejected->status = \App\Models\AttendanceRecord::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Attendance record request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
+            $record = \App\Models\AttendanceRecord::create([
+                'section' => $section,
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? ($student->applicant_first_name ?? ''),
+                'course' => $student->old_course ?? ($student->applicant_course ?? ''),
+                'department' => $student->old_course_department ?? ($student->applicant_course_department ?? null),
+                'status' => \App\Models\AttendanceRecord::STATUS_REQUEST,
+                'mode' => $mode,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Attendance record request sent to admin for approval.',
+                'id' => $record->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Institute attendance lists per tab — 22-26. */
+    public function Institute226AttendanceLists(Request $request)
+    {
+        return $this->attendanceLists($request, '22_26');
+    }
+
+    /** Institute attendance lists per tab — new student. */
+    public function InstituteNewAttendanceLists(Request $request)
+    {
+        return $this->attendanceLists($request, 'new');
+    }
+
+    /** Shared list endpoint for the institute attendance tabs. */
+    protected function attendanceLists(Request $request, string $section)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\AttendanceRecord::where('institute_id', $institute->id)
+                ->where('section', $section);
+
+            if ($tab === 'request') {
+                $query->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_REQUEST,
+                    \App\Models\AttendanceRecord::STATUS_REJECTED,
+                ]);
+            } elseif ($tab === 'pending') {
+                $query->whereIn('status', [
+                    \App\Models\AttendanceRecord::STATUS_PENDING,
+                    \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\AttendanceRecord::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $this->docAuthSerialMap = app(\App\Services\DocumentAuthenticationService::class)
+                ->mapForDisplay($paged->getCollection(), 'AT');
+
+            $rows = $paged->getCollection()->map(function ($r) {
+                return [
+                    'id' => $r->id,
+                    'enrollment_no' => $r->enrollment_no,
+                    'student_name' => $r->student_name,
+                    'course' => $r->course,
+                    'status' => $r->status,
+                    'mode' => $r->mode ?? 'normal',
+                    'document_serial_no' => $this->serialOf($r),
+                    'issue_date' => $r->issue_date ? \Carbon\Carbon::parse($r->issue_date)->format('d-m-Y') : null,
+                    'amount' => $r->amount !== null ? (float) $r->amount : null,
+                    'total_percentage' => $r->total_percentage !== null ? (float) $r->total_percentage : null,
+                    'rejection_reason' => $r->rejection_reason,
+                    'requested_at' => $r->requested_at ? $r->requested_at->format('d-m-Y h:i A') : null,
+                    'request_approved_at' => $r->request_approved_at ? $r->request_approved_at->format('d-m-Y h:i A') : null,
+                    'attendance_submitted_at' => $r->attendance_submitted_at ? $r->attendance_submitted_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $r->approved_at ? $r->approved_at->format('d-m-Y h:i A') : null,
+                    'subjects_count' => $r->subjects()->count(),
+                    'hours_missing' => $r->subjects()
+                        ->where(fn ($q) => $q->whereNull('theory_hours')->orWhereNull('practical_hours'))
+                        ->count(),
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Subjects + syllabus hour ceilings for a pending record — 22-26. */
+    public function FetchInstitute226AttendanceSubjects($id)
+    {
+        return $this->attendanceSubjects($id, '22_26');
+    }
+
+    /** Subjects + syllabus hour ceilings for a pending record — new student. */
+    public function FetchInstituteNewAttendanceSubjects($id)
+    {
+        return $this->attendanceSubjects($id, 'new');
+    }
+
+    /**
+     * Subjects of a pending/submitted record, grouped by year, each carrying
+     * the frozen syllabus hours that cap what the institute may enter.
+     */
+    protected function attendanceSubjects($id, string $section)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $record = $this->findOwnAttendanceRecord($institute, $section, $id, [
+                \App\Models\AttendanceRecord::STATUS_PENDING,
+                \App\Models\AttendanceRecord::STATUS_SUBMITTED,
+            ])->load('subjects');
+
+            $service = new \App\Services\AttendanceRecordService();
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'record_id' => $record->id,
+                    'enrollment_no' => $record->enrollment_no,
+                    'student_name' => $record->student_name,
+                    'course' => $record->course,
+                    'status' => $record->status,
+                    'editable' => $record->status === \App\Models\AttendanceRecord::STATUS_PENDING,
+                    'rejection_reason' => $record->rejection_reason,
+                    'total_percentage' => $record->total_percentage !== null ? (float) $record->total_percentage : null,
+                    'years' => $service->subjectsByYear($record),
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Save entered hours — 22-26. */
+    public function SaveInstitute226AttendanceHours(Request $request)
+    {
+        return $this->saveAttendanceHours($request, '22_26');
+    }
+
+    /** Save entered hours — new student. */
+    public function SaveInstituteNewAttendanceHours(Request $request)
+    {
+        return $this->saveAttendanceHours($request, 'new');
+    }
+
+    /**
+     * Save the hours the institute conducted per subject and recalculate the
+     * percentages.
+     *
+     * Hours may not exceed the frozen syllabus totals — the server enforces
+     * this even though the entry form also caps the inputs, so a crafted
+     * request cannot over-report attendance.
+     */
+    protected function saveAttendanceHours(Request $request, string $section)
+    {
+        $request->validate([
+            'record_id' => 'required|integer',
+            'subjects' => 'required|array|min:1',
+            'subjects.*.subject_id' => 'required|integer',
+            'subjects.*.theory_hours' => 'required|numeric|min:0',
+            'subjects.*.practical_hours' => 'required|numeric|min:0',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $record = $this->findOwnAttendanceRecord($institute, $section, $request->record_id);
+
+            if ($record->status !== \App\Models\AttendanceRecord::STATUS_PENDING) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Hours can only be edited while the attendance record is pending with the institute.',
+                ], 422);
+            }
+
+            foreach ($request->subjects as $entry) {
+                $subject = $record->subjects()->where('id', $entry['subject_id'])->first();
+                if (!$subject) {
+                    continue;
+                }
+
+                $theory = (float) $entry['theory_hours'];
+                $practical = (float) $entry['practical_hours'];
+
+                $checks = [
+                    [$theory, $subject->course_theory_hours, 'theory'],
+                    [$practical, $subject->course_practical_hours, 'practical'],
+                ];
+                foreach ($checks as [$entered, $ceiling, $part]) {
+                    // A null ceiling means the syllabus carries no figure for
+                    // that part, so there is nothing to exceed.
+                    if ($ceiling !== null && $entered > (float) $ceiling) {
+                        return response()->json([
+                            'status' => 422,
+                            'message' => 'Subject "' . $subject->subject_name . '": ' . $part
+                                . ' hours entered (' . $entered . ') exceed the total subject hours (' . $ceiling . ').',
+                        ], 422);
+                    }
+                }
+
+                $subject->theory_hours = $theory;
+                $subject->practical_hours = $practical;
+                $subject->recalculatePercentages();
+                $subject->save();
+            }
+
+            $overall = (new \App\Services\AttendanceRecordService())->recalculate($record);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Subject hours saved. Click "Send for Approval" when you are done.',
+                'total_percentage' => $overall,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Send the record for final approval — 22-26. */
+    public function Submit226AttendanceForApproval(Request $request)
+    {
+        return $this->submitAttendanceForApproval($request, '22_26');
+    }
+
+    /** Send the record for final approval — new student. */
+    public function SubmitNewAttendanceForApproval(Request $request)
+    {
+        return $this->submitAttendanceForApproval($request, 'new');
+    }
+
+    /** pending → submitted, once every subject has hours filled in. */
+    protected function submitAttendanceForApproval(Request $request, string $section)
+    {
+        $request->validate(['record_id' => 'required|integer']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $record = $this->findOwnAttendanceRecord($institute, $section, $request->record_id)->load('subjects');
+
+            if ($record->status !== \App\Models\AttendanceRecord::STATUS_PENDING) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record is not pending with the institute.'], 422);
+            }
+
+            $service = new \App\Services\AttendanceRecordService();
+            if ($record->subjects->isEmpty()) {
+                return response()->json(['status' => 422, 'message' => 'This attendance record has no subjects to submit.'], 422);
+            }
+
+            if ($service->hasMissingHours($record)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Please fill theory and practical hours for every subject before sending for approval.',
+                ], 422);
+            }
+
+            // Freeze the percentages as submitted so the admin sees exactly what
+            // the institute sent.
+            $service->recalculate($record);
+
+            $record->status = \App\Models\AttendanceRecord::STATUS_SUBMITTED;
+            $record->rejection_reason = null;
+            $record->attendance_submitted_at = now();
+            $record->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Attendance record sent to admin for final approval.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Attendance record not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /** Printable attendance record page (22-26). */
+    public function Institute226AttendancePrint($id)
+    {
+        return $this->attendancePrint($id, '22_26');
+    }
+
+    /** Printable attendance record page (new student). */
+    public function InstituteNewAttendancePrint($id)
+    {
+        return $this->attendancePrint($id, 'new');
+    }
+
+    /**
+     * Renders the printable page; only approved records are printable.
+     *
+     * Both cohorts print the institute panel's plain white sheet — the same
+     * design as the other institute-panel documents (LOR / MOI / Migration /
+     * certificates / consolidated): no QR, no barcode, no signature (see
+     * institute/partials/plain-document.blade.php). The admin panel keeps the
+     * official GAHSC sheet (admindashboard.documents.attendance-record-view).
+     */
+    protected function attendancePrint($id, string $section)
+    {
+        $institute = Auth::guard('center')->user();
+        $record = $this->findOwnAttendanceRecord(
+            $institute,
+            $section,
+            $id,
+            [\App\Models\AttendanceRecord::STATUS_APPROVED]
+        )->load('subjects');
+
+        $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
+
+        return view($section === 'new'
+            ? 'institute.new-attendance-record-plain-view'
+            : 'institute.226-attendance-record-plain-view', $data);
     }
 }

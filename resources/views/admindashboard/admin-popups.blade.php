@@ -382,6 +382,12 @@
               <i class="bi bi-cash-coin me-1"></i> Full Payment Only
             </label>
           </div>
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="department-no-marksheet" name="department-no-marksheet" value="1">
+            <label class="form-check-label main-font fze text-capitalize" for="department-no-marksheet">
+              <i class="bi bi-file-earmark-x me-1"></i> No Marksheet — different certificate
+            </label>
+          </div>
           <button type="submit" class="btn btn-success shadow-none border-0 px-4 py-2">Submit</button>
         </form>
       </div>
@@ -788,8 +794,16 @@
                         <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-fee3" min="0" step="0.01">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label fze main-font text-capitalize">Old Fee (₹)</label>
-                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-old-fee" min="0" step="0.01">
+                        <label class="form-label fze main-font text-capitalize">Old Fee 1 (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-old-fee1" min="0" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fze main-font text-capitalize">Old Fee 2 (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-old-fee2" min="0" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fze main-font text-capitalize">Old Fee 3 (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-old-fee3" min="0" step="0.01">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fze main-font text-capitalize">Consultant Fee (₹)</label>
@@ -1024,6 +1038,181 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success fze text-capitalize px-4 py-2 save-pledge-reject-reason">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{-- ─────────────── Enrollment Verification View Details Modal ─────────────── --}}
+<style>
+    #verificationViewModal .modal-content { border-radius: 1rem; overflow: hidden; border: 0; }
+    #verificationViewModal .modal-header { border-radius: 0; }
+    #verificationViewModal .modal-footer { border-top: 0; padding-top: 0; }
+    #verificationViewModal .verification-field-label {
+        display: block;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: #7a7a7a;
+        font-weight: 600;
+        margin-bottom: 3px;
+    }
+    #verificationViewModal .verification-field-value {
+        font-weight: 600;
+        color: #2f2a2a;
+        font-size: 0.95rem;
+        line-height: 1.45;
+        word-break: break-word;
+    }
+    #verificationViewModal .verification-section-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #7a0202;
+        margin-bottom: 14px;
+    }
+</style>
+<div class="modal fade" id="verificationViewModal" tabindex="-1" aria-labelledby="verificationViewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color:#ffcbc8;">
+        <h5 class="modal-title main-font fw-bold fze" id="verificationViewModalLabel"><i class="bi bi-patch-check me-2"></i>Enrollment Verification — <span id="verification-view-ref-no">—</span></h5>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="row g-4">
+          <div class="col-sm-6 col-md-3">
+            <span class="verification-field-label fze main-font">Status</span>
+            <div><span class="badge rounded-pill fw-semibold px-3 py-2" id="verification-view-status">—</span></div>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <span class="verification-field-label fze main-font">Fee</span>
+            <div class="verification-field-value fze main-font" id="verification-view-fee">—</div>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <span class="verification-field-label fze main-font">Payment Status</span>
+            <div class="verification-field-value fze main-font" id="verification-view-payment-status">—</div>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <span class="verification-field-label fze main-font">Payment Mode</span>
+            <div class="verification-field-value fze main-font" id="verification-view-payment-mode">—</div>
+          </div>
+        </div>
+        <div class="row g-4 mt-0">
+          <div class="col-md-6">
+            <span class="verification-field-label fze main-font">Transaction ID</span>
+            <div class="verification-field-value fze main-font" id="verification-view-payment-txid">—</div>
+          </div>
+          <div class="col-md-6">
+            <span class="verification-field-label fze main-font">Uploaded Documents</span>
+            <div>
+              <a id="verification-view-verification-doc-link" href="" target="_blank" class="btn btn-sm btn-outline-primary me-1 mb-1" style="display:none;"><i class="bi bi-file-earmark-image me-1"></i>Verification Document</a>
+              <a id="verification-view-id-proof-link" href="" target="_blank" class="btn btn-sm btn-outline-primary me-1 mb-1" style="display:none;"><i class="bi bi-file-earmark-person me-1"></i>ID Proof</a>
+              <a id="verification-view-payment-doc-link" href="" target="_blank" class="btn btn-sm btn-outline-success mb-1" style="display:none;"><i class="bi bi-file-earmark-money me-1"></i>Payment Proof</a>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h6 class="verification-section-title main-font"><i class="bi bi-person me-2"></i>Applicant Details</h6>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <span class="verification-field-label fze main-font">Applicant Name</span>
+            <div class="verification-field-value fze main-font" id="verification-view-applicant">—</div>
+          </div>
+          <div class="col-md-4">
+            <span class="verification-field-label fze main-font">Relationship</span>
+            <div class="verification-field-value fze main-font" id="verification-view-relationship">—</div>
+          </div>
+          <div class="col-md-4">
+            <span class="verification-field-label fze main-font">Mobile</span>
+            <div class="verification-field-value fze main-font" id="verification-view-mobile">—</div>
+          </div>
+          <div class="col-md-6">
+            <span class="verification-field-label fze main-font">Email</span>
+            <div class="verification-field-value fze main-font" id="verification-view-email">—</div>
+          </div>
+          <div class="col-md-6">
+            <span class="verification-field-label fze main-font">Send Verification By</span>
+            <div class="verification-field-value fze main-font" id="verification-view-delivery">—</div>
+          </div>
+          <div class="col-md-6">
+            <span class="verification-field-label fze main-font">Organisation Name</span>
+            <div class="verification-field-value fze main-font" id="verification-view-organisation">—</div>
+          </div>
+          <div class="col-md-6">
+            <span class="verification-field-label fze main-font">Designation</span>
+            <div class="verification-field-value fze main-font" id="verification-view-designation">—</div>
+          </div>
+          <div class="col-md-12">
+            <span class="verification-field-label fze main-font">Address</span>
+            <div class="verification-field-value fze main-font" id="verification-view-address">—</div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h6 class="verification-section-title main-font"><i class="bi bi-search me-2"></i>Verification Details</h6>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <span class="verification-field-label fze main-font">Application No.</span>
+            <div class="verification-field-value fze main-font" id="verification-view-application-no">—</div>
+          </div>
+          <div class="col-md-4">
+            <span class="verification-field-label fze main-font">Candidate Name</span>
+            <div class="verification-field-value fze main-font" id="verification-view-candidate">—</div>
+          </div>
+          <div class="col-md-4">
+            <span class="verification-field-label fze main-font">Enrollment No.</span>
+            <div class="verification-field-value fze main-font" id="verification-view-enrollment">—</div>
+          </div>
+          <div class="col-md-4">
+            <span class="verification-field-label fze main-font">Final Marksheet / Certificate</span>
+            <div class="verification-field-value fze main-font" id="verification-view-marksheet">—</div>
+          </div>
+          <div class="col-md-12">
+            <span class="verification-field-label fze main-font">Verification Required For</span>
+            <div class="verification-field-value fze main-font" id="verification-view-for">—</div>
+          </div>
+        </div>
+
+        <div id="verification-view-rejection-block" style="display:none;">
+          <hr class="my-4">
+          <div class="p-3 rounded-3" style="background-color:#fff5f5; border:1px solid #ffd9d9;">
+            <span class="verification-field-label fze main-font" style="color:#b02a37;"><i class="bi bi-x-circle me-1"></i>Rejection Reason</span>
+            <div class="fze main-font fw-semibold mt-1" id="verification-view-rejection-reason">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary fze px-4" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-success fze px-4" id="verification-view-approve-btn" style="display:none;"><i class="fa-solid fa-check me-1"></i> Approve</button>
+        <button type="button" class="btn btn-warning fze px-4" id="verification-view-reject-btn" style="display:none;"><i class="fa-solid fa-xmark me-1"></i> Reject</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{-- ─────────────── Enrollment Verification Reject Reason Modal ─────────────── --}}
+<div class="modal fade" id="reject-verification-modal" tabindex="-1" aria-labelledby="rejectVerificationLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fs-5 text-capitalize main-font" id="rejectVerificationLabel">Reject enrollment verification</h5>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="show-result-verification-reject"></div>
+        <input type="hidden" id="reject-verification-id">
+        <div class="form-floating">
+          <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-verification-reason"></textarea>
+          <label for="reject-verification-reason">Write down the reason here</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success fze text-capitalize px-4 py-2 save-verification-reject-reason">Save changes</button>
       </div>
     </div>
   </div>

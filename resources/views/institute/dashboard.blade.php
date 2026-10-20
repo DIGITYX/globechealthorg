@@ -164,7 +164,7 @@
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-moi-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-moi-view" type="button" role="tab" aria-controls="v-pills-new-moi-view" aria-selected="false">moi</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-migration-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-migration-view" type="button" role="tab" aria-controls="v-pills-new-migration-view" aria-selected="false">migration</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-consolidated-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-consolidated-view" type="button" role="tab" aria-controls="v-pills-new-consolidated-view" aria-selected="false">consolidated marksheet</button>
-                            @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+                            @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Record'] as $certKey => $certLabel)
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-cert-{{ $certKey }}-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-cert-{{ $certKey }}-view" type="button" role="tab" aria-controls="v-pills-new-cert-{{ $certKey }}-view" aria-selected="false">{{ $certLabel }}</button>
                             @endforeach
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-duplicate-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-duplicate-view" type="button" role="tab" aria-controls="v-pills-new-duplicate-view" aria-selected="false">duplicate</button>
@@ -208,7 +208,7 @@
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-moi-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-moi-view" type="button" role="tab" aria-controls="v-pills-student-226-moi-view" aria-selected="false">moi</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-migration-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-migration-view" type="button" role="tab" aria-controls="v-pills-student-226-migration-view" aria-selected="false">migration</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-consolidated-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-consolidated-view" type="button" role="tab" aria-controls="v-pills-student-226-consolidated-view" aria-selected="false">consolidated marksheet</button>
-                            @foreach(['provisional' => 'provisional', 'character' => 'character', 'bonafide' => 'bonafide', 'transfer' => 'transfer', 'course-completion' => 'course completion', 'attendance' => 'attendance'] as $certKey => $certLabel)
+                            @foreach(['provisional' => 'provisional', 'character' => 'character', 'bonafide' => 'bonafide', 'transfer' => 'transfer', 'course-completion' => 'course completion', 'attendance' => 'attendance record'] as $certKey => $certLabel)
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-cert-{{ $certKey }}-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-cert-{{ $certKey }}-view" type="button" role="tab" aria-controls="v-pills-student-226-cert-{{ $certKey }}-view" aria-selected="false">{{ $certLabel }}</button>
                             @endforeach
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-duplicate-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-duplicate-view" type="button" role="tab" aria-controls="v-pills-student-226-duplicate-view" aria-selected="false">duplicate</button>
@@ -2852,7 +2852,11 @@
                                                             </span>
                                                         @endforeach
                                                     @else
+                                                        @if(in_array($student->applicant_course_department, $noMarksheetDepts ?? []))
+                                                        <span class="badge bg-secondary fze"><i class="bi bi-file-earmark-x me-1"></i>No marksheet needed — certificate issued</span>
+                                                        @else
                                                         <span class="badge bg-secondary fze">No semesters yet</span>
+                                                        @endif
                                                     @endif
                                                 </td>
                                                 <td class="fze text-capitalize main-font text-center">
@@ -2926,7 +2930,11 @@
                                                     @endforeach
                                                     </div>
                                                 @else
+                                                    @if(in_array($student->applicant_course_department, $noMarksheetDepts ?? []))
+                                                    <span class="text-muted fze"><i class="bi bi-file-earmark-x me-1"></i>No marksheet needed — certificate issued</span>
+                                                    @else
                                                     <span class="text-muted fze">No marksheets yet</span>
+                                                    @endif
                                                 @endif
                                             </td>
                                         </tr>
@@ -3522,16 +3530,194 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>                                                            <th class="fze" style="color:#7a0202;">Document Serial No</th>
+                                                            <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                            <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="inst-226-t-approved-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-226-t-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved transcripts yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- 22-26 ATTENDANCE RECORD (transcript flow, hours only — no marks) --}}
+                    <div class="tab-pane fade" id="v-pills-student-226-cert-attendance-view" role="tabpanel" aria-labelledby="v-pills-student-226-cert-attendance-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-calendar-check me-2"></i>Student 22-26 Attendance Record</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your 22-26 student to request an attendance record. After admin approval you will fill the subject hours here (up to the total subject hours from the syllabus) and the percentage is calculated automatically, then send it back for final approval.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="inst226AttendanceTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="inst-226-a-request-tab" data-bs-toggle="tab" data-bs-target="#inst-226-a-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-226-a-pending-tab" data-bs-toggle="tab" data-bs-target="#inst-226-a-pending-pane" type="button" role="tab">pending</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-226-a-approved-tab" data-bs-toggle="tab" data-bs-target="#inst-226-a-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-226-a-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-226-a-enrollment" placeholder="e.g. G241000002">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-a-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="fze text-muted mt-2" id="inst-226-a-mode-note" style="display:none;"></div>
+                                            <div class="result-inst-226-a-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
                                                     <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze" style="color:#7a0202;">Transcript No</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-226-a-request-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-226-a-request-empty" class="text-center text-muted fze py-4" style="display:none;">No attendance record requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-226-a-pending-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Fee Paid (₹)</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Hours Filled</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Overall %</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-226-a-pending-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-226-a-pending-empty" class="text-center text-muted fze py-4" style="display:none;">No attendance records pending hours entry.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-226-a-approved-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Overall %</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
                                             </thead>
-                                            <tbody id="inst-226-t-approved-tbody"></tbody>
+                                            <tbody id="inst-226-a-approved-tbody"></tbody>
                                         </table>
                                     </div>
-                                    <div id="inst-226-t-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved transcripts yet.</div>
+                                    <div id="inst-226-a-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved attendance records yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- NEW STUDENT ATTENDANCE RECORD (same flow, new-student cohort) --}}
+                    <div class="tab-pane fade" id="v-pills-new-cert-attendance-view" role="tabpanel" aria-labelledby="v-pills-new-cert-attendance-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-calendar-check me-2"></i>New Student Attendance Record</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your new student to request an attendance record. After admin approval you will fill the subject hours here (up to the total subject hours from the syllabus) and the percentage is calculated automatically, then send it back for final approval.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="instNewAttendanceTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="inst-new-a-request-tab" data-bs-toggle="tab" data-bs-target="#inst-new-a-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-new-a-pending-tab" data-bs-toggle="tab" data-bs-target="#inst-new-a-pending-pane" type="button" role="tab">pending</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-new-a-approved-tab" data-bs-toggle="tab" data-bs-target="#inst-new-a-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-new-a-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-new-a-enrollment" placeholder="e.g. G251000002">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-a-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="fze text-muted mt-2" id="inst-new-a-mode-note" style="display:none;"></div>
+                                            <div class="result-inst-new-a-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-a-request-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-a-request-empty" class="text-center text-muted fze py-4" style="display:none;">No attendance record requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-new-a-pending-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Fee Paid (₹)</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Hours Filled</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Overall %</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-a-pending-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-a-pending-empty" class="text-center text-muted fze py-4" style="display:none;">No attendance records pending hours entry.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-new-a-approved-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Overall %</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-new-a-approved-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-new-a-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved attendance records yet.</div>
                                 </div>
                             </div>
                         </div>
@@ -3595,7 +3781,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">LOR No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -3669,7 +3855,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">MOI No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -3743,7 +3929,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Migration No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -3817,7 +4003,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Consolidated No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -3833,8 +4019,9 @@
                         </div>
                     </div>
 
-                    {{-- 22-26 certificate documents (provisional/character/bonafide/transfer/course-completion/attendance) --}}
-                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+                    {{-- 22-26 certificate documents. NOTE: 'attendance' is deliberately excluded here -- that submenu entry now
+                                         hosts the subject-wise Attendance Record rendered above as v-pills-student-226-cert-attendance-view. --}}
+                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate'] as $certKey => $certLabel)
                     @php $certPane = 'inst-226-cert-' . $certKey; @endphp
                     <div class="tab-pane fade" id="v-pills-student-226-cert-{{ $certKey }}-view" role="tabpanel" aria-labelledby="v-pills-student-226-cert-{{ $certKey }}-tab" tabindex="0">
                         <div class="container-fluid py-3">
@@ -3893,7 +4080,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Certificate No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
@@ -3972,11 +4159,10 @@
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Duplicate No.</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>                                                            <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-d-app-tbody"></tbody>
@@ -4061,13 +4247,12 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze" style="color:#7a0202;">Transcript No</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="inst-new-t-approved-tbody"></tbody>
+                                                    <th class="fze" style="color:#7a0202;">Course</th>                                                            <th class="fze" style="color:#7a0202;">Document Serial No</th>
+                                                            <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
+                                                            <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="inst-new-t-approved-tbody"></tbody>
                                         </table>
                                     </div>
                                     <div id="inst-new-t-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved transcripts yet.</div>
@@ -4127,7 +4312,7 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">LOR No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
@@ -4192,7 +4377,7 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">MOI No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
@@ -4257,7 +4442,7 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Migration No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
@@ -4322,7 +4507,7 @@
                                                     <th class="fze text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Consolidated No</th>
+                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
@@ -4398,11 +4583,10 @@
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Duplicate No.</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>                                                            <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-d-app-tbody"></tbody>
@@ -4460,8 +4644,54 @@
                         </div>
                     </div>
 
+                    {{-- 22-26 Attendance Record Hours Entry Modal (hours + auto %, no marks) --}}
+                    <div class="modal fade" id="inst226AHoursModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                            <div class="modal-content border-0 shadow">
+                                <div class="modal-header" style="background-color:#7a0202;">
+                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-calendar-check me-2"></i>Enter Subject Attendance Hours</h5>
+                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="result-inst-226-a-hours mb-2"></div>
+                                    <input type="hidden" id="inst-226-a-hours-id">
+                                    <div class="inst-226-a-hours-info fze main-font mb-2"></div>
+                                    <div id="inst-226-a-hours-body"></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                    <button type="button" class="btn web-btn-2 fze px-3" id="inst-226-a-save-hours-btn"><i class="bi bi-save me-1"></i>Save Hours</button>
+                                    <button type="button" class="btn text-white fze px-3" id="inst-226-a-send-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- New Student Attendance Record Hours Entry Modal --}}
+                    <div class="modal fade" id="instNewAHoursModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                            <div class="modal-content border-0 shadow">
+                                <div class="modal-header" style="background-color:#7a0202;">
+                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-calendar-check me-2"></i>Enter Subject Attendance Hours</h5>
+                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="result-inst-new-a-hours mb-2"></div>
+                                    <input type="hidden" id="inst-new-a-hours-id">
+                                    <div class="inst-new-a-hours-info fze main-font mb-2"></div>
+                                    <div id="inst-new-a-hours-body"></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                    <button type="button" class="btn web-btn-2 fze px-3" id="inst-new-a-save-hours-btn"><i class="bi bi-save me-1"></i>Save Hours</button>
+                                    <button type="button" class="btn text-white fze px-3" id="inst-new-a-send-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     {{-- ═══ NEW STUDENT CERTIFICATE DOCUMENTS (mirror of 22-26) ═══ --}}
-                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+                    @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate'] as $certKey => $certLabel)
                     @php $certPane = 'inst-new-cert-' . $certKey; @endphp
                     <div class="tab-pane fade" id="v-pills-new-cert-{{ $certKey }}-view" role="tabpanel" aria-labelledby="v-pills-new-cert-{{ $certKey }}-tab" tabindex="0">
                         <div class="container-fluid py-3">
@@ -4520,7 +4750,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Certificate No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>

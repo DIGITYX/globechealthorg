@@ -217,16 +217,19 @@
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">class 10th supported document</label>
                                 <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-s226-edit-ten-doc" name="s226-class-tensupporteddocument">
+                                <small class="text-muted fze" id="inst-s226-edit-current-ten-doc" style="display:none;"></small>
                                 <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">class 12th supported document</label>
                                 <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-s226-edit-tw-doc" name="s226-class-twsupporteddocument">
+                                <small class="text-muted fze" id="inst-s226-edit-current-tw-doc" style="display:none;"></small>
                                 <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">graduation/professional supported document</label>
                                 <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-s226-edit-prof-doc" name="s226-class-professionalsupporteddocument">
+                                <small class="text-muted fze" id="inst-s226-edit-current-prof-doc" style="display:none;"></small>
                                 <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                         </div>
@@ -258,6 +261,26 @@
                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-zip" name="s226-zip">
                             </div>
                         </div>
+
+                        {{-- Documents: each input replaces ONLY its own file. The
+                             file already on record is shown beside the input and
+                             stays untouched when the input is left empty. --}}
+                        <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#28a745;"><i class="bi bi-file-earmark me-2"></i>documents (update any — each is optional)</h6>
+                        <div class="row g-3 mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label fze main-font text-capitalize">profile photo</label>
+                                <input type="file" class="form-control shadow-none fze main-font" id="inst-s226-edit-profile-img" name="s226-profile-img" accept=".jpg,.jpeg,.png,.gif">
+                                <small class="text-muted fze" id="inst-s226-edit-current-profile" style="display:none;"></small>
+                                <small class="text-muted fze small mt-1 d-block">Allowed: JPG, PNG, GIF | Max: 300KB</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fze main-font text-capitalize">aadhaar (PDF)</label>
+                                <input type="file" class="form-control shadow-none fze main-font" id="inst-s226-edit-aadhaar-img" name="s226-aadhaar-img" accept=".pdf">
+                                <small class="text-muted fze" id="inst-s226-edit-current-aadhaar" style="display:none;"></small>
+                                <small class="text-muted fze small mt-1 d-block">Allowed: PDF</small>
+                            </div>
+                        </div>
+                        <small class="text-muted fze main-font d-block mb-3">Leave a document field empty to keep the file already on record. Profile photo, Aadhaar and the academic documents update independently — you can change one, two or all of them.</small>
                     </form>
                 </div>
             </div>

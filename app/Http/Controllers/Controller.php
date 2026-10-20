@@ -5,49 +5,82 @@ namespace App\Http\Controllers;
 abstract class Controller extends \Illuminate\Routing\Controller
 {
     /**
-     * Build an old-student enrollment number in the R-session format:
-     *   R + last two digits of the session start year + 7 random digits.
-     * e.g. session "2026-2027" → R26 + 7 digits (R261234567).
+     * Two-digit year code carried by an enrollment number.
      *
-     * Applies only to the old-student section (not the project-wide new
-     * admission flow). Falls back to the current year if the session has no
-     * recognizable 4-digit start year.
+     * The admission record's own "year" field decides it: that dropdown mirrors
+     * the selected session (2025-26 → 2025 / 2026, see the "year" select on the
+     * 22-26 and old-student admission forms), so an admission made in May 2026 on
+     * the 2025-26 session codes as 26 instead of the session's opening year 25.
+     *
+     * Order of precedence:
+     *   1. the picked year      → "2026" → 26, "26" → 26
+     *   2. the session's first 4-digit year (legacy rows, no year stored)
+     *   3. the current calendar year
+     *
+     * @param  string|null  $year     the admission's year field
+     * @param  string|null  $session  the admission's session (fallback only)
      */
-    protected function oldStudentEnrollmentNumber(?string $session): string
+    protected function enrollmentYearCode(?string $year, ?string $session = null): string
     {
-        $startYear = null;
-        if ($session && preg_match('/(\d{4})/', (string) $session, $m)) {
-            $startYear = (int) $m[1];
-        }
-        if (!$startYear) {
-            $startYear = (int) date('Y');
-        }
-        $code = substr((string) $startYear, -2);
+        $digits = preg_replace('/\D+/', '', (string) $year);
 
-        return 'R' . $code . rand(1000000, 9999999);
+        if (strlen($digits) >= 4) {
+            // 4-digit calendar year (or a range such as "2025-2026") → its year.
+            return substr(substr($digits, 0, 4), -2);
+        }
+        if (strlen($digits) === 2) {
+            return $digits;
+        }
+
+        if ($session && preg_match('/(\d{4})/', (string) $session, $m)) {
+            return substr($m[1], -2);
+        }
+
+        return substr((string) date('Y'), -2);
     }
 
     /**
-     * Build a 22-26 student enrollment number in the G-session format:
-     *   G + last two digits of the session start year + 7 random digits.
-     * e.g. session "2026-2027" → G26 + 7 digits (G261234567).
+     * Build an old-student enrollment number in the R format:
+     *   R + year code + 7 random digits.
+     * e.g. year "2026" → R26 + 7 digits (R261234567).
      *
-     * Same structure as the old-student R format (session-derived), but the
-     * 22-26 section uses a G prefix. Falls back to the current year if the
-     * session has no recognizable 4-digit start year.
+     * Applies only to the old-student section (not the project-wide new
+     * admission flow). When the record has no usable year, the session's first
+     * 4-digit year is used, then the current year — see enrollmentYearCode().
      */
-    protected function student226EnrollmentNumber(?string $session): string
+    protected function oldStudentEnrollmentNumber(?string $session, ?string $year = null): string
     {
-        $startYear = null;
-        if ($session && preg_match('/(\d{4})/', (string) $session, $m)) {
-            $startYear = (int) $m[1];
-        }
-        if (!$startYear) {
-            $startYear = (int) date('Y');
-        }
-        $code = substr((string) $startYear, -2);
+        return 'R' . $this->enrollmentYearCode($year, $session) . rand(1000000, 9999999);
+    }
 
-        return 'G' . $code . rand(1000000, 9999999);
+    /**
+     * Build a 22-26 student enrollment number in the G format:
+     *   G + year code + 7 random digits.
+     * e.g. year "2026" → G26 + 7 digits (G261234567).
+     *
+     * Same structure as the old-student R format, but the 22-26 section uses a
+     * G prefix. See enrollmentYearCode() for how the year is resolved.
+     */
+    protected function student226EnrollmentNumber(?string $session, ?string $year = null): string
+    {
+        return 'G' . $this->enrollmentYearCode($year, $session) . rand(1000000, 9999999);
+    }
+
+    /**
+     * Render a ledger timestamp in Indian Standard Time.
+     *
+     * The app runs on UTC (config app.timezone) and every row — the wallet
+     * ledger included — stores UTC wall-clock, so printing one as-is reads
+     * 5 hours 30 minutes behind for the people using these screens. The wallet
+     * screens show IST instead.
+     */
+    protected function istTime(?\DateTimeInterface $at, string $format = 'd-m-Y H:i'): string
+    {
+        if (!$at) {
+            return '';
+        }
+
+        return \Carbon\Carbon::instance($at)->timezone('Asia/Kolkata')->format($format);
     }
 
     /**
@@ -194,5 +227,145 @@ abstract class Controller extends \Illuminate\Routing\Controller
         } while ($exists);
 
         return $no;
+    }
+
+    /**
+     * Admission academic-details rule shared by the old-student and 22-26
+     * admission forms (institute + admin panels):
+     *   • Class 10th details are MANDATORY — every field must be filled
+     *     (school, board, full marks, marks obtained, PDF document).
+     *   • Class 12th / Graduation-Professional sections are optional, but
+     *     ALL-OR-NOTHING: if any single field of a section is filled, every
+     *     field of that section becomes required.
+     *
+     * Mirrors the client-side checks in admin-js.blade.php and
+     * institute-js.blade.php so the rule cannot be bypassed by posting
+     * crafted requests.
+     *
+     * On an EDIT the documents are usually already on file and must not be
+     * re-uploaded just to save another field: pass the student's stored values
+     * in $existingDocs (keyed by request field name) and a stored document
+     * counts as present, exactly like a fresh upload. Only a NEW upload can be
+     * size/type checked, so the stored file is trusted as-is.
+     *
+     * @param  string  $prefix  request field prefix: 'old' or 's226'
+     * @param  array<string, mixed>  $existingDocs  stored document paths by request field name
+     * @return array|null  422 JSON payload when invalid, null when valid
+     */
+    protected function validateAdmissionAcademicDetails(\Illuminate\Http\Request $request, string $prefix, array $existingDocs = []): ?array
+    {
+        $isFilled = fn (string $field): bool => trim((string) $request->input($field, '')) !== '';
+
+        $sections = [
+            [
+                'label' => 'Class 10th details',
+                'fields' => [
+                    $prefix . '-class-tenschoolorinstitution' => 'school/institution name',
+                    $prefix . '-class-tenboardorcouncil' => 'board/council',
+                    $prefix . '-class-tenfullmarks' => 'full marks',
+                    $prefix . '-class-tenmarksobtained' => 'marks obtained',
+                ],
+                'doc' => $prefix . '-class-tensupporteddocument',
+                'docOnlyPdf' => true,
+                'required' => true,
+            ],
+            [
+                'label' => 'Class 12th details',
+                'fields' => [
+                    $prefix . '-class-twschoolinstitution' => 'school/institution name',
+                    $prefix . '-class-twboardorcouncil' => 'board/council',
+                    $prefix . '-class-twfullmarks' => 'full marks',
+                    $prefix . '-class-twmarksobtained' => 'marks obtained',
+                ],
+                'doc' => $prefix . '-class-twsupporteddocument',
+                'docOnlyPdf' => false,
+                'required' => false,
+            ],
+            [
+                'label' => 'Graduation/Professional details',
+                'fields' => [
+                    $prefix . '-class-professionalinstitution' => 'college/institution name',
+                    $prefix . '-class-professionalboard' => 'university/board/council',
+                    $prefix . '-class-professionalfullmarks' => 'full marks',
+                    $prefix . '-class-professionalmarksobtained' => 'marks obtained',
+                ],
+                'doc' => $prefix . '-class-professionalsupporteddocument',
+                'docOnlyPdf' => false,
+                'required' => false,
+            ],
+        ];
+
+        foreach ($sections as $section) {
+            $doc = $request->file($section['doc']);
+            // A document already on file (edit flow) counts as present.
+            $storedDoc = !empty($existingDocs[$section['doc']]);
+            $anyFilled = collect($section['fields'])
+                ->keys()
+                ->contains(fn (string $field): bool => $isFilled($field)) || $doc !== null || $storedDoc;
+
+            // Untouched optional section — nothing to validate.
+            if (!$anyFilled && !$section['required']) {
+                continue;
+            }
+
+            // Fully empty but mandatory section (class 10th).
+            if (!$anyFilled) {
+                return $this->academicValidationError(
+                    $section['doc'],
+                    $section['label'] . ' are required. Please fill all Class 10th fields (school, board, full marks, marks obtained, document).'
+                );
+            }
+
+            // Section touched: every field (including the document) is required.
+            $missing = [];
+            foreach ($section['fields'] as $field => $label) {
+                if (!$isFilled($field)) {
+                    $missing[] = $label;
+                }
+            }
+            if (!$doc && !$storedDoc) {
+                $missing[] = 'document';
+            }
+            if ($missing) {
+                return $this->academicValidationError(
+                    $section['doc'],
+                    $section['label'] . ' are incomplete. If you start filling this section, all fields are required (missing: ' . implode(', ', $missing) . ').'
+                );
+            }
+
+            // Only a freshly uploaded file can be inspected.
+            if (!$doc) {
+                continue;
+            }
+
+            if (!$doc->isValid() || $doc->getSize() > 300 * 1024) {
+                return $this->academicValidationError(
+                    $section['doc'],
+                    $section['label'] . ': the uploaded document must be a valid file of 300KB or less.'
+                );
+            }
+
+            if ($section['docOnlyPdf'] && strtolower((string) $doc->getClientOriginalExtension()) !== 'pdf') {
+                return $this->academicValidationError(
+                    $section['doc'],
+                    $section['label'] . ': the uploaded document must be a PDF.'
+                );
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Uniform 422 payload for academic-details failures — same shape the
+     * client-side AJAX error handler expects (errors.{field}.0).
+     */
+    private function academicValidationError(string $field, string $message): array
+    {
+        return [
+            'status' => 422,
+            'message' => $message,
+            'errors' => [$field => [$message]],
+        ];
     }
 }

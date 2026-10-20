@@ -90,6 +90,7 @@
     </style>
 </head>
 <body>
+@include('verification._auth-strip', ['authDoc' => $consolidated ?? null])
     <div class="toolbar no-print">
         <span class="t">Consolidated Marksheet — {{ $consolidated->student_name }} ({{ $consolidated->enrollment_no }})</span>
         <button class="btn-print" id="downloadPdfBtn">&#11015; Download PDF</button>
@@ -112,7 +113,11 @@
         $courseName  = $consolidated->course;
         $duration    = \App\Models\CreateCourse::where('academic_course_name', $consolidated->course)
             ->whereNotNull('course_hours')->where('course_hours', '!=', '')->value('course_hours') ?? '';
-        $shownDate   = $consolidated->issue_date ? \Carbon\Carbon::parse($consolidated->issue_date)->format('d-m-Y') : '';
+        // A DUPLICATE copy prints the date of issue the admin chose for the copy
+        // — never the original consolidated marksheet's date.
+        $shownDate   = !empty($dupDoc)
+            ? ($dupDoc->date_of_issue ? \Carbon\Carbon::parse($dupDoc->date_of_issue)->format('d-m-Y') : '')
+            : ($consolidated->issue_date ? \Carbon\Carbon::parse($consolidated->issue_date)->format('d-m-Y') : '');
         $logo        = asset('assets/images/old-logo.webp');
         $signImg     = asset('assets/images/old-sign.png');
         $pdfName     = 'Consolidated_Marksheet_' . trim(preg_replace('/[^A-Za-z0-9]+/', '_',
@@ -152,7 +157,7 @@
         } catch (\Throwable $e) { $barcodeImg = null; }
 
         $qrText = 'NAME: ' . ($consolidated->student_name ?? '') . ', ENROLLMENT NO: ' . ($consolidated->enrollment_no ?? '') .
-            ', COURSE: ' . ($consolidated->course ?? '') . ', CONSOLIDATED NO: ' . ($consolidated->consolidated_no ?? '') .
+            ', COURSE: ' . ($consolidated->course ?? '') .
             ', DATE OF ISSUE: ' . $shownDate;
         $qrSrc = 'https://quickchart.io/qr?text=' . urlencode($qrText);
     @endphp
@@ -167,7 +172,15 @@
         </div>
 
         <div class="doc-title"><span>CONSOLIDATED MARKSHEET</span></div>
-        <div class="doc-sub">CONSOLIDATED NO: {{ $consolidated->consolidated_no }} &nbsp;|&nbsp; SR. NO: {{ $consolidated->serial_no }}</div>
+        @include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
+        @php
+            try {
+                $__ds = (isset($authOverride) && $authOverride) ? $authOverride
+                    : app(\App\Services\DocumentAuthenticationService::class)->forSource($consolidated->getTable(), (int) $consolidated->getKey());
+                $docSerial = (string) ($__ds?->document_serial_no ?? '');
+            } catch (\Throwable $e) { $docSerial = ''; }
+        @endphp
+        <div class="doc-sub">SR. NO: {{ $docSerial ?: '—' }}</div>
 
         <div class="certify">
             This is to certify that {{ $salut }} <b>{{ $studentName }}</b>

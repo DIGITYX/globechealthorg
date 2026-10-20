@@ -1,4 +1,5 @@
 <x-DefaultLayout subheading="Our Facilities">
+    @php($of = \App\Models\AboutUsContent::map('our-facilites'))
     <x-Navbar />
     {{--Our Facilities Section Start--}}
     <main id="our-facilites">
@@ -23,8 +24,8 @@
             <div class="row mt-5 mx-lg-5">
                 <div class="col-md-6 px-5 d-flex justify-content-center align-items-center">
                     <div style="height: 60%;">
-                        <h1 class="main-font fw-bold text-uppercase text-center fze-3 pb-3">Our Facilities</h1>
-                        <p class="main-font text-uppercase text-center fze">We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.</p>
+                        <h1 class="main-font fw-bold text-uppercase text-center fze-3 pb-3">{{ $of['intro']['title'] ?? 'Our Facilities' }}</h1>
+                        <p class="main-font text-uppercase text-center fze">{{ $of['intro']['body'] ?? 'We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.' }}</p>
                         <div class="d-flex justify-content-center align-items-center" style="height: 68%;">
                             <img src="{{ asset('assets/images/arrow.png') }}" alt="arrow" class="arrow-img">
                             <button class="btn rounded-pill web-btn-3 fze fw-bold text-capitalize" style="transform: rotate(-25deg);">view more</button>
@@ -70,13 +71,13 @@
         <div class="container-fluid px-0">
             <div class="row px-5 py-5" style="background-color: #F9EFC8;">
                 <div class="col-md-6 my-lg-5 pe-lg-5">
-                    <h3 class="main-font fw-bold text-capitalize fze-3">Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare.</h3>
+                    <h3 class="main-font fw-bold text-capitalize fze-3">{{ $of['banner']['title'] ?? 'Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare.' }}</h3>
                     <button class="btn fze shadow-sm rounded-pill text-capitalize web-btn-2 fw-bold mt-lg-5 mt-3 mb-lg-0 mb-3
                     "><u>Learn More</u><i class="bi bi-arrow-up-right"></i></button>
                 </div>
                 <div class="col-md-6 my-lg-5">
                     <p class="main-font fw-bold text-capitalize fze">
-                        Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.
+                        {{ $of['banner']['subtitle'] ?? 'Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.' }}
                     </p>
                 </div>
             </div>
@@ -101,8 +102,8 @@
                 <div class="col-md-4 px-3 mb-lg-0 mb-4">
                     <div class="card border-0 shadow-sm px-3" style="background-color:rgb(246, 244, 238);">
                         <div class="card-body">
-                            <h2 class="main-font fze-3 fw-bold text-capitalize">Career Prospects in Healthcare</h2>
-                            <p class="main-font fze text-capitalize py-3">We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
+                            <h2 class="main-font fze-3 fw-bold text-capitalize">{{ $of['facilities']['items'][0]['title'] ?? 'Career Prospects in Healthcare' }}</h2>
+                            <p class="main-font fze text-capitalize py-3">{{ $of['facilities']['items'][0]['text'] ?? 'We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.' }}</p>
                             <button class="web-btn-3 rounded-pill fw-bold my-2 p-2 fze">View More</button>
                         </div>
                     </div>
@@ -110,20 +111,18 @@
                 <div class="col-md-4 px-3">
                     <div class="card border-0 shadow px-3" style="background-color: #7A0202;">
                         <div class="card-body">
-                            <h2 class="text-light fze-3 fw-bold text-capitalize pb-3">Library & Research Facilities</h2>
-                            <p class="text-light fze  text-capitalize py-3">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies.</p>
-                            <p class="text-light fze text-capitalize py-3">2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.</p>
+                            <h2 class="text-light fze-3 fw-bold text-capitalize pb-3">{{ $of['facilities']['items'][1]['title'] ?? 'Library & Research Facilities' }}</h2>
+                            <p class="text-light fze  text-capitalize py-3">{{ $of['facilities']['items'][1]['text'] ?? '1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies.' }}</p>
+                            <p class="text-light fze text-capitalize py-3">{{ $of['facilities']['items'][1]['body'] ?? '2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.' }}</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4  px-3">
                     <div class="card border-0 shadow-sm px-3 my-4" style="background-color:rgb(246, 244, 238);">
                         <div class="card-body">
-                            <h2 class=" main-font fze-3 fw-bold text-capitalize pb-3">Research & Development Center</h2>
-                            <p class="main-font fze text-capitalize py-3">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.</p>
-                            <p class="main-font fze text-capitalize py-3"> 2.Personalized Guidance: Mentorship and career support.
-                                Modern Hostel: Separate facilities for boys & girls with 24/7 security.
-                            </p>
+                            <h2 class=" main-font fze-3 fw-bold text-capitalize pb-3">{{ $of['facilities']['items'][2]['title'] ?? 'Research & Development Center' }}</h2>
+                            <p class="main-font fze text-capitalize py-3">{{ $of['facilities']['items'][2]['text'] ?? '1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.' }}</p>
+                            <p class="main-font fze text-capitalize py-3">{{ $of['facilities']['items'][2]['body'] ?? ' 2.Personalized Guidance: Mentorship and career support.\n                                Modern Hostel: Separate facilities for boys & girls with 24/7 security.' }}</p>
                         </div>
                     </div>
                 </div>

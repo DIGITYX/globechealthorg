@@ -1,8 +1,115 @@
 <div id="admin-submenus">
+    <div id="footer-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-digital-library"><i class="bi bi-link-45deg me-2"></i>digital library</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-students-welfare"><i class="bi bi-link-45deg me-2"></i>student's welfare</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-privacy-policy"><i class="bi bi-link-45deg me-2"></i>privacy policy</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-disclaimer"><i class="bi bi-link-45deg me-2"></i>disclaimer</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-certification-verification"><i class="bi bi-link-45deg me-2"></i>certification verification</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-code-of-conduct"><i class="bi bi-link-45deg me-2"></i>code of conduct</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-policies-guidelines"><i class="bi bi-link-45deg me-2"></i>policies & guidelines</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-terms-conditions"><i class="bi bi-link-45deg me-2"></i>terms & conditions</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-faqs-support"><i class="bi bi-link-45deg me-2"></i>faqs & support</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-refund-cancellation-policy"><i class="bi bi-link-45deg me-2"></i>refund & cancellation policy</li>
+
+            {{-- Activities group — parallel to the Quick Links above, same
+                 admin behavior, page = 'activity-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-activity me-2"></i>activities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-workshops-training"><i class="bi bi-activity me-2"></i>workshops & training</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-seminars-webinars"><i class="bi bi-activity me-2"></i>seminars & webinars</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-industry-collaborations"><i class="bi bi-activity me-2"></i>industry collaborations</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-research-innovation"><i class="bi bi-activity me-2"></i>research & innovation</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-community-outreach-programs"><i class="bi bi-activity me-2"></i>community outreach programs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-social-welfare-activities"><i class="bi bi-activity me-2"></i>social welfare activities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-skill-development-camps"><i class="bi bi-activity me-2"></i>skill development camps</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-cultural-sports-activities"><i class="bi bi-activity me-2"></i>cultural & sports activities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-awareness-programs"><i class="bi bi-activity me-2"></i>awareness programs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-activity-annual-events-celebrations"><i class="bi bi-activity me-2"></i>annual events & celebrations</li>
+        </ul>
+    </div>
+
+    <div id="navbar-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        {{-- Navbar Academics dropdown content pages — parallel to the footer
+             panel above, page = 'navbar-<slug>' in AboutUsContent. --}}
+        <ul class="list-group border-0">
+            {{-- Academics group header — the navbar Academics content pages
+                 (page = 'navbar-<slug>') listed below belong under this heading. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-mortarboard me-2"></i>academics</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-admission-process"><i class="bi bi-link-45deg me-2"></i>admission process</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-internationalization-strategy"><i class="bi bi-link-45deg me-2"></i>internationalization strategy</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-faculty-mentors"><i class="bi bi-link-45deg me-2"></i>faculty & mentors</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-global-connect"><i class="bi bi-link-45deg me-2"></i>global connect</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-internships-practical-training"><i class="bi bi-link-45deg me-2"></i>internships & practical training</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-researchinnovation"><i class="bi bi-link-45deg me-2"></i>research & innovation</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-student-resources"><i class="bi bi-link-45deg me-2"></i>student resources</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-certifications-examinations"><i class="bi bi-link-45deg me-2"></i>certifications & examinations</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-navbar-alumni-network"><i class="bi bi-link-45deg me-2"></i>alumni network</li>
+
+            {{-- Student Support group — parallel to the Academics pages above,
+                 same admin behavior, page = 'support-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-life-preserver me-2"></i>student support</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-academic-guidance-career-advisor"><i class="bi bi-compass me-2"></i>academic guidance & career advisor</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-earn-while-you-learn"><i class="bi bi-cash-coin me-2"></i>earn while you learn</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-internships-placements"><i class="bi bi-briefcase me-2"></i>internships & placements</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-scholarships-financial-aid"><i class="bi bi-mortarboard me-2"></i>scholarships & financial aid</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-anti-ragging-policy"><i class="bi bi-shield-check me-2"></i>anti ragging policy</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-health-wellbeing-services"><i class="bi bi-heart-pulse me-2"></i>health & wellbeing services</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-grievances"><i class="bi bi-chat-left-dots me-2"></i>grievances</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-faqs-help-center"><i class="bi bi-question-circle me-2"></i>faqs & help center</li>
+
+            {{-- Placement group — parallel to the Student Support pages above,
+                 same admin behavior (Description only, no image upload),
+                 page = 'placement-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-briefcase-fill me-2"></i>placement</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-career-opportunities"><i class="bi bi-briefcase me-2"></i>career opportunities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-placement-process"><i class="bi bi-list-ol me-2"></i>placement process</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-capacity-development-skill-enhancement"><i class="bi bi-journal-bookmark me-2"></i>capacity development & skill enhancement initiatives</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-hiring-partners-hospitals"><i class="bi bi-hospital me-2"></i>hiring partners & hospitals</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-industries-institute-partnership-cell"><i class="bi bi-building me-2"></i>industries institute partnership cell</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-placement-statistics"><i class="bi bi-bar-chart me-2"></i>placement statistics</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-internship-programs"><i class="bi bi-pencil-square me-2"></i>internship programs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-entrepreneurship-development-cell"><i class="bi bi-lightbulb me-2"></i>entrepreneurship development cell</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-success-stories"><i class="bi bi-star-fill me-2"></i>success stories</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-industry-connect-networking"><i class="bi bi-person-workspace me-2"></i>industry connect & networking</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-international-job-opportunities"><i class="bi bi-globe me-2"></i>international job opportunities</li>
+
+            {{-- Media group — parallel to the Student Support pages above,
+                 same admin behavior (Description + image upload),
+                 page = 'media-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-image me-2"></i>media</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-latest-news-announcements"><i class="bi bi-megaphone me-2"></i>latest news & announcements</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-video-gallery"><i class="bi bi-camera-video me-2"></i>video gallery</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-photo-gallery"><i class="bi bi-images me-2"></i>photo gallery</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-press-media-coverage"><i class="bi bi-newspaper me-2"></i>press & media coverage</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-live-events-webinars"><i class="bi bi-broadcast me-2"></i>live events & webinars</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-public-notices-circulars"><i class="bi bi-clipboard-check me-2"></i>public notices & circulars</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-publications-research-papers"><i class="bi bi-journal-text me-2"></i>publications & research papers</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-social-media-highlights"><i class="bi bi-share me-2"></i>social media highlights</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-infographics-reports"><i class="bi bi-bar-chart-line me-2"></i>infographics & reports</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-student-alumni-spotlight"><i class="bi bi-person-star me-2"></i>student & alumni spotlight</li>
+
+            {{-- Institute Zone group — parallel to the Student Support / Media
+                 pages above, same admin behavior,
+                 page = 'institute-zone-<slug>' in AboutUsContent. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-building-gear me-2"></i>institute zone</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-accreditations-recognitions"><i class="bi bi-patch-check me-2"></i>accreditations & recognitions</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-affiliation-process"><i class="bi bi-diagram-3 me-2"></i>affiliation process</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-campus-facilities"><i class="bi bi-buildings me-2"></i>campus & facilities</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-research-development"><i class="bi bi-search me-2"></i>research & development</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-governance-policies"><i class="bi bi-shield-check me-2"></i>governance & policies</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-industry-collaborations"><i class="bi bi-briefcase me-2"></i>industry collaborations</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-innovation-incubation-center"><i class="bi bi-lightbulb me-2"></i>innovation & incubation center</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-events-conferences"><i class="bi bi-calendar-event me-2"></i>events & conferences</li>
+        </ul>
+    </div>
+
     <div id="home-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-info"><i class="bi bi-info-circle me-2"></i>admin info</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-contact-messages d-flex justify-content-between align-items-center"><span><i class="bi bi-envelope me-2"></i>contact messages</span><span class="badge bg-danger d-none" id="contact-messages-unread-badge">0</span></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-careers-content"><i class="bi bi-briefcase me-2"></i>careers</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-career-applications d-flex justify-content-between align-items-center"><span><i class="bi bi-file-earmark-person me-2"></i>career applications</span><span class="badge bg-danger d-none" id="career-applications-unread-badge">0</span></li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-campus-images-content">campus images</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-notices-content">notices</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-latest-news-content"><i class="bi bi-megaphone me-2"></i>latest notifications</li>
@@ -19,8 +126,14 @@
         </ul>
     </div>
 
-    <div id="about-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
-        about
+    {{-- Placement → Employer Registration gets its own top-level menu: the
+         submitted registrations (pending / approved / rejected) and the
+         admin-editable page content. --}}
+    <div id="employer-registration-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-employer-registrations d-flex justify-content-between align-items-center"><span><i class="bi bi-building-add me-2"></i>registrations</span><span class="badge bg-danger d-none" id="employer-registrations-unread-badge">0</span></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-employer-registration-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
+        </ul>
     </div>
 
     <div id="academics-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
@@ -89,6 +202,15 @@
         </ul>
     </div>
 
+    <div id="enrollment-verification-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-verification-pending"><i class="bi bi-hourglass-split me-2"></i>verification pending</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-verification-approved"><i class="bi bi-patch-check me-2"></i>verification approved</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-verification-rejected"><i class="bi bi-x-circle me-2"></i>verification rejected</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-verification-fee"><i class="bi bi-currency-rupee me-2"></i>verification fee</li>
+        </ul>
+    </div>
+
     <div id="old-students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students">old students view - old</li>
@@ -106,6 +228,14 @@
         </ul>
     </div>
 
+    <div id="about-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            @foreach(\App\Models\AboutUsContent::pages() as $aboutPageSlug => $aboutPageCfg)
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-about-{{ $aboutPageSlug }}"><i class="bi bi-info-square me-2"></i>{{ $aboutPageCfg['nav'] }}</li>
+            @endforeach
+        </ul>
+    </div>
+
     <div id="student-22-26-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-admission"><i class="bi bi-person-plus me-2"></i>students admission</li>
@@ -118,11 +248,12 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-marksheet-approved"><i class="bi bi-check-circle me-2"></i>marksheet approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-certificate"><i class="bi bi-file-earmark-medical me-2"></i>certificate</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-transcript"><i class="bi bi-file-earmark-text me-2"></i>transcript</li>
+            
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-lor"><i class="bi bi-envelope-paper me-2"></i>lor</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-moi"><i class="bi bi-translate me-2"></i>moi</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-migration"><i class="bi bi-box-arrow-right me-2"></i>migration</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-consolidated"><i class="bi bi-file-earmark-ruled me-2"></i>consolidated marksheet</li>
-            @foreach(['provisional' => 'provisional', 'character' => 'character', 'bonafide' => 'bonafide', 'transfer' => 'transfer', 'course-completion' => 'course completion', 'attendance' => 'attendance'] as $certKey => $certLabel)
+            @foreach(['provisional' => 'provisional', 'character' => 'character', 'bonafide' => 'bonafide', 'transfer' => 'transfer', 'course-completion' => 'course completion', 'attendance' => 'attendance record'] as $certKey => $certLabel)
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-cert-{{ $certKey }}"><i class="bi bi-award me-2"></i>{{ $certLabel }}</li>
             @endforeach
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-duplicate"><i class="bi bi-files me-2"></i>duplicate</li>
@@ -132,11 +263,12 @@
     <div id="student-new-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-transcript"><i class="bi bi-file-earmark-text me-2"></i>transcript</li>
+            
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-lor"><i class="bi bi-envelope-paper me-2"></i>lor</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-moi"><i class="bi bi-translate me-2"></i>moi</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-migration"><i class="bi bi-box-arrow-right me-2"></i>migration</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-consolidated"><i class="bi bi-file-earmark-ruled me-2"></i>consolidated marksheet</li>
-            @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Certificate'] as $certKey => $certLabel)
+            @foreach(['provisional' => 'Provisional Certificate', 'character' => 'Character Certificate', 'bonafide' => 'Bonafide Certificate', 'transfer' => 'Transfer Certificate', 'course-completion' => 'Course Completion Certificate', 'attendance' => 'Attendance Record'] as $certKey => $certLabel)
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-cert-{{ $certKey }}"><i class="bi bi-award me-2"></i>{{ $certLabel }}</li>
             @endforeach
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-document-fee"><i class="bi bi-cash-coin me-2"></i>document fee</li>

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\DocumentAuthentication;
 use App\Models\InstituteDocument;
 use App\Models\MarksheetSubmit;
 use App\Models\OldMarksheetSubmit;
@@ -49,7 +50,8 @@ class UniqueDocumentNumberService
             || OldStudentfromNew226::where('serial_no', $serial)->exists()
             || MarksheetSubmit::where('serial_no', $serial)->exists()
             || StudentDocument::where('serial_no', $serial)->exists()
-            || InstituteDocument::where('serial_no', $serial)->exists();
+            || InstituteDocument::where('serial_no', $serial)->exists()
+            || DocumentAuthentication::where('document_serial_no', $serial)->exists();
     }
 
     /**
@@ -68,7 +70,65 @@ class UniqueDocumentNumberService
             || OldStudentfromNew226::where('bar_code', $bar)->exists()
             || MarksheetSubmit::where('bar_code', $bar)->exists()
             || StudentDocument::where('barcode_value', $bar)->exists()
-            || InstituteDocument::where('barcode_value', $bar)->exists();
+            || InstituteDocument::where('barcode_value', $bar)->exists()
+            || DocumentAuthentication::where('barcode_value', $bar)->exists();
+    }
+
+    /**
+     * True when an Authentication No. is already in the registry (or would
+     * collide with any other barcode — the registry's barcode_value equals its
+     * auth_no, so the barcode space is checked too).
+     */
+    public static function authNoTaken(string $authNo): bool
+    {
+        return DocumentAuthentication::where('auth_no', $authNo)->exists()
+            || self::barcodeTaken($authNo);
+    }
+
+    /**
+     * Build a site-wide-unique 12-char Authentication No.
+     *
+     * Format: [section 2][document 2][year 2][random 6] — e.g. GNTR26A7K2T8.
+     * Uppercase A-Z / 0-9 only; the 6-char suffix is drawn from a
+     * cryptographically secure random source and regenerated until unique.
+     */
+    public static function uniqueAuthNo(string $sectionCode, string $documentCode, int $year): string
+    {
+        $yy = str_pad((string) ($year % 100), 2, '0', STR_PAD_LEFT);
+
+        do {
+            $suffix = self::mixedAlnum(6);
+            $authNo = Str::upper($sectionCode) . Str::upper($documentCode) . $yy . $suffix;
+        } while (self::authNoTaken($authNo));
+
+        return $authNo;
+    }
+
+    /**
+     * Random uppercase alphanumeric string of $len chars, GUARANTEED to contain
+     * at least one letter AND at least one digit (never all-letters or
+     * all-digits). Drawn from a cryptographically secure source (random_int).
+     */
+    private static function mixedAlnum(int $len = 6): string
+    {
+        $letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $digits  = '0123456789';
+        $all     = $letters . $digits;
+
+        $chars = [];
+        // Seed one of each so the result is always a mix.
+        $chars[] = $letters[random_int(0, strlen($letters) - 1)];
+        $chars[] = $digits[random_int(0, strlen($digits) - 1)];
+        for ($i = count($chars); $i < $len; $i++) {
+            $chars[] = $all[random_int(0, strlen($all) - 1)];
+        }
+        // Fisher–Yates shuffle (CSPRNG) so the seeded letter/digit aren't fixed in place.
+        for ($i = count($chars) - 1; $i > 0; $i--) {
+            $j = random_int(0, $i);
+            [$chars[$i], $chars[$j]] = [$chars[$j], $chars[$i]];
+        }
+
+        return implode('', $chars);
     }
 
     /**
@@ -94,6 +154,32 @@ class UniqueDocumentNumberService
         } while (self::barcodeTaken($bar));
 
         return $bar;
+    }
+
+    /**
+     * Admission / transcript year embedded in a transcript number.
+     *
+     * Recognises exactly the transcript-family forms used on this site:
+     *   - new:          TR/{year}/5digits
+     *   - legacy old:   RAHSC/TR/{year}/5digits
+     *   - legacy dup:   RAHSC/TRD/{year}/5digits
+     *
+     * Returns the embedded year when the number is well-formed, or null for
+     * any other document number (marksheet / certificate / LOR / MOI / …).
+     */
+    public static function transcriptYear(string $transcriptNo): ?int
+    {
+        $matched = preg_match('#^(?:RAHSC/)?(?:TR|TRD)/(\d{4})/\d{5}$#', $transcriptNo, $m);
+        if (!$matched) {
+            return null;
+        }
+
+        $year = (int) $m[1];
+        if ($year >= 1900 && $year <= 2100) {
+            return $year;
+        }
+
+        return null;
     }
 
     /**

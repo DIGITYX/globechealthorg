@@ -40,6 +40,11 @@
                 font-style: normal;
             }
         }
+
+        /* Accreditation strip on this landscape certificate: tighter spacing so the
+           three marks fit the gap left of the Director block. */
+        .cert-accred .accred { padding: 0; }
+        .cert-accred .accred-logos { gap: 6px; }
     </style>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
@@ -105,6 +110,7 @@
 
                     <img src="{{ asset('assets/images/logo2.webp') }}" alt="name" style="max-height: 30px;">
                 </div>
+                @include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
                 <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
                     <div>
                         <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : {{ $certificateNo ?? $document->serial_no ?? '' }}</div>
@@ -136,9 +142,15 @@
                     </div>
 
                 </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 120px; margin-top: 15px;">
+                <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 120px; margin-top: 15px; position: relative;">
                     <div>
                         <img src="https://quickchart.io/barcode?type=code39&text={{ $document->barcode_value ?? $student->applicant_enrollment_no }}" alt="barcode" style="height: 40px; width: 100%;">
+                    </div>
+                    {{-- Accreditation marks: absolutely placed in the empty gap between the
+                         barcode (ends x≈460) and the Director block (starts x≈663), so
+                         neither bottom row moves. --}}
+                    <div class="cert-accred" style="position: absolute; left: 427px; top: 4px; width: 180px;">
+                        @include('verification._accreditation-logos', ['accredSize' => 56, 'accredSize2W' => 56, 'accredSize2H' => 52])
                     </div>
                     <div>
                         @if($sign && $sign->examination_controller)
@@ -146,7 +158,7 @@
                         @endif
                     </div>
                 </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 140px;  margin-top: 0px; align-items: center;">
+                <div style="display: flex; justify-content: space-between; padding: 0px 140px;  margin-top: {{ !empty($dupDoc) ? '-15px' : '0px' }}; align-items: center;">
                     <div>
                         <div class="fw-bold" style="color: #7A0202;">DATE : {{ $dates->date_of_issue ?? $dates->approved_at ? date('d-m-Y', strtotime($dates->approved_at)) : date('d-m-Y') }}</div>
                     </div>

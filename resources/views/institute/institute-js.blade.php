@@ -65,6 +65,111 @@
         });
     }
 
+    // Show the document already on record next to an edit-modal file input
+    // (empty path hides the line). The input itself stays optional: leaving it
+    // empty keeps the stored file, so each document updates independently.
+    function instS226ShowCurrentDoc(selector, path) {
+        if (path) {
+            $(selector).html('Current: <a href="/storage/' + path + '" target="_blank" class="text-decoration-none"><i class="bi bi-eye me-1"></i>View</a>').show();
+        } else {
+            $(selector).hide();
+        }
+    }
+
+    // Make sure a select can SHOW a value that is stored on the record even when
+    // the option list no longer offers it — a session that was deactivated, a
+    // course/department removed from the master list, or a batch month that is
+    // not part of the current schedule. Without this the select silently falls
+    // back to its placeholder: the record looks "unselected", a save would send
+    // an empty value for a field that IS set in the database, and the create-side
+    // required check then refuses the save with "... is required".
+    function instEnsureSelectOption(selector, value) {
+        var v = (value === null || value === undefined) ? '' : String(value);
+        if (v.trim() === '') return;
+        var $sel = $(selector);
+        var found = false;
+        $sel.find('option').each(function () {
+            if (String(this.value) === v) { found = true; return false; }
+        });
+        if (!found) {
+            $sel.append($('<option></option>').attr('value', v).text(v));
+        }
+    }
+
+    // ── Seat gate (new student / old student / 22-26) ────────────────────────
+    // A course batch with NO seat limit configured must not accept a new
+    // admission: the admin has to set the limit in Academics -> Seat
+    // Configuration first. A batch configured with 0 seats is explicitly
+    // unlimited, and a full batch is refused as before.
+    //
+    // The gate is keyed on course + session + batch, so it only blocks once all
+    // three are chosen — picking a course alone must not grey out the form while
+    // the batch dropdown is still loading. It disables the form's own submit
+    // button and shows the reason; the POST is refused server-side as well, so a
+    // stale tab or a direct request cannot slip past.
+    function applySeatGate(formSelector, courseSelector, response) {
+        var $form = $(formSelector);
+        $('.seat-gate-warning').remove();
+        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', false);
+        $form.data('seatBlock', null);
+
+        if (!response) return;
+
+        if (response.configured === true && response.unlimited === true) {
+            $(courseSelector).after('<div class="alert alert-info mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-infinity me-2"></i><strong>Unlimited seats</strong> for this batch.</div>');
+            return;
+        }
+
+        var message = null;
+        if (response.configured === false) {
+            message = response.message || 'No seat limit is set for this course batch. Please set the seat limit before admitting a student.';
+        } else if (response.full || response.is_full) {
+            message = 'No seats available! ' + (response.message || '');
+        }
+
+        if (!message) return;
+
+        $form.data('seatBlock', message);
+        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', true);
+        $(courseSelector).after('<div class="alert alert-danger mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
+        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
+    }
+
+    // Re-checked when the form is submitted (in case the cached state is stale,
+    // the server refuses the POST too).
+    function seatGateBlocks(form) {
+        var message = $(form).data('seatBlock');
+        if (!message) return false;
+        var $form = $(form);
+        $form.find('.seat-gate-warning').remove();
+        $form.prepend('<div class="alert alert-danger seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
+        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
+        return true;
+    }
+
+    function initSeatGate(formSelector, courseSelector, sessionSelector, monthSelector, endpoint) {
+        var flag = 'seatGateInit:' + formSelector;
+        if ($(document).data(flag)) return;
+        $(document).data(flag, true);
+
+        $(document).on('change', courseSelector + ', ' + sessionSelector + ', ' + monthSelector, function() {
+            var course  = $(courseSelector).val();
+            var session = $(sessionSelector).val();
+            var month   = $(monthSelector).val();
+
+            // Without the whole course+session+batch key the batch is unknown:
+            // clear the gate instead of blocking on an unanswerable question.
+            if (!course || !session || !month) {
+                applySeatGate(formSelector, courseSelector, null);
+                return;
+            }
+
+            $.get(endpoint, { course: course, session: session, month: month }, function(response) {
+                applySeatGate(formSelector, courseSelector, response);
+            });
+        });
+    }
+
     $(document).ready(function() {
         // Never serve a cached AJAX GET in the institute panel — application
         // pending/approved lists and marks tables must always reflect the current
@@ -763,7 +868,7 @@
     });
 
     // ─── Edit Modal Helper Functions ─────────────────────────────
-    function populateInstEditModal(s, academic, pgDetails) {
+    function populateInstEditModal(s, academic, pgDetails, storedQualification) {
         $('#inst-edit-student-id').val(s.id);
         $('#inst-edit-first-name').val(s.applicant_first_name || '');
         $('#inst-edit-last-name').val(s.applicant_last_name || '');
@@ -774,6 +879,11 @@
         $('#inst-edit-dob').val(s.applicant_dob || '');
         $('#inst-edit-caste').val(s.applicant_caste || '');
         $('#inst-edit-gender').val(s.applicant_gender || '');
+        $('#inst-edit-aadhaar-no').val(s.applicant_aadhaar_no || '');
+        $('#inst-edit-religion').val(s.applicant_religion || '');
+        $('#inst-edit-physicallychallenged').val(s.applicant_physicallychallenged || '');
+        $('#inst-edit-blood-grp').val(s.applicant_blood_grp || '');
+        $('#inst-edit-nationality').val(s.applicant_nationality || '');
         $('#inst-edit-village').val(s.applicant_village || '');
         $('#inst-edit-post').val(s.applicant_post || '');
         $('#inst-edit-city').val(s.applicant_city || '');
@@ -781,15 +891,31 @@
         $('#inst-edit-state').val(s.applicant_state || '');
         $('#inst-edit-zip').val(s.applicant_zip || '');
 
+        // Every stored value must be visible, even when the current option lists
+        // no longer contain it (inactive session, course/department removed from
+        // the master list) — otherwise the modal looks "unselected" and a save
+        // would send an empty value for a field that is set in the database.
         var dept = s.applicant_course_department || '';
+        instEnsureSelectOption('#inst-edit-department', dept);
         $('#inst-edit-department').val(dept);
-        loadInstEditCourses(dept, s.applicant_course || '');
 
+        instEnsureSelectOption('#inst-edit-session', s.applicant_course_session);
         $('#inst-edit-session').val(s.applicant_course_session || '');
         // Year mirrors the session (2025-2026 → 2025 / 2026), like the admission form
         populateYearFromSessionSelect('#inst-edit-session', '#inst-edit-year');
-        $('#inst-edit-year').val(s.applicant_course_year || '');
-        loadInstEditBatchMonths(s.applicant_course_month || '');
+        var editCourseYear = s.applicant_course_year || '';
+        instEnsureSelectOption('#inst-edit-year', editCourseYear);
+        $('#inst-edit-year').val(editCourseYear);
+        // Course list must be loaded before the stored batch month is matched,
+        // because the months endpoint filters on the selected course.
+        loadInstEditCourses(dept, s.applicant_course || '', function() {
+            instEnsureSelectOption('#inst-edit-course', s.applicant_course);
+            $('#inst-edit-course').val(s.applicant_course || '');
+            loadInstEditBatchMonths(s.applicant_course_month || '');
+            // Same eligibility knowledge the admission form has for the course,
+            // so the check on save is not limited to "course was just changed".
+            fetchInstEditCourseEligibility(s.applicant_course || '');
+        });
 
         if (s.applicant_profile) {
             $('#inst-edit-current-profile').html('Current: <a href="/storage/' + s.applicant_profile + '" target="_blank" class="text-decoration-none"><i class="bi bi-eye me-1"></i>View</a>').show();
@@ -886,6 +1012,14 @@
         } else if (hasTenData) {
             lastQual = findEligName(1);
         }
+        // The qualification recorded on the application (the value the create /
+        // admission form captured) is the source of truth and is shown as-is;
+        // the value derived above from the academic data on file is only the
+        // fallback for records that predate it. That keeps the academic sections
+        // below in sync with the qualification the student was admitted against.
+        var recordedQualification = (storedQualification || '').trim();
+        lastQual = recordedQualification || lastQual;
+        instEnsureSelectOption('#inst-edit-last-qualification', lastQual);
         $('#inst-edit-last-qualification').val(lastQual);
         updateInstEditAcademicFields();
 
@@ -901,23 +1035,15 @@
             fetchInstEditFeePreview();
         }
 
-        // Fetch course eligibility to validate academic eligibility
-        if (course) {
-            $.ajax({
-                url: '/academics/course-details',
-                type: 'GET',
-                data: { course: course },
-                success: function(res) {
-                    if (res.success) {
-                        $('#inst-edit-course-eligibility').val(res.course.eligibility || '');
-                        validateInstEditAcademicEligibility($('#inst-edit-last-qualification').val(), res.course.eligibility || '');
-                    }
-                }
-            });
-        }
+        // Course eligibility is loaded in ONE place (the same helper the course
+        // change handler uses), so the eligibility message and the refusal on
+        // save can never disagree. The course list may not have arrived yet here,
+        // in which case the course callback loads the eligibility for the course
+        // actually stored on the record.
+        fetchInstEditCourseEligibility(course);
     }
 
-    function loadInstEditCourses(dept, selectedCourse) {
+    function loadInstEditCourses(dept, selectedCourse, thenLoadMonths) {
         if (!dept) {
             $('#inst-edit-course').html('<option value="">Select Department First</option>');
             return;
@@ -935,12 +1061,20 @@
                         $sel.append('<option value="' + val.academic_course_name + '"' + selected + '>' + val.academic_course_name + '</option>');
                     });
                 }
+                if (thenLoadMonths) thenLoadMonths();
             }
         });
     }
 
+    // Cascade: department → course → batch, session → year → batch.
+    // Changing any parent blanks its dependents RIGHT AWAY (before the AJAX
+    // refresh returns), so a submit can never carry the old course/batch with a
+    // new parent — and an unselected dependent fails the required check on
+    // save, exactly like the create form.
     $(document).on('change', '#inst-edit-department', function() {
         var dept = $(this).val();
+        $('#inst-edit-course').html('<option value="">Select Course</option>');
+        $('#inst-edit-batch').html('<option value="">Select Batch</option>');
         loadInstEditCourses(dept, '');
         $('#inst-edit-fee-preview').hide();
     });
@@ -969,21 +1103,31 @@
                         $sel.append('<option value="' + val + '"' + selected + '>' + val + '</option>');
                     });
                 }
+                // Keep the stored batch visible even when the current schedule
+                // (for that session/year) no longer lists it — otherwise the
+                // edit looks empty and the required check refuses the save.
+                instEnsureSelectOption('#inst-edit-batch', selectedMonth);
+                $sel.val(selectedMonth || '');
             },
             error: function() {
                 $('#inst-edit-batch').html('<option value="">Select Batch</option>');
+                instEnsureSelectOption('#inst-edit-batch', selectedMonth);
+                $('#inst-edit-batch').val(selectedMonth || '');
             }
         });
     }
 
     $(document).on('change', '#inst-edit-session', function() {
         populateYearFromSessionSelect('#inst-edit-session', '#inst-edit-year');
+        $('#inst-edit-batch').html('<option value="">Select Batch</option>');
         loadInstEditBatchMonths('');
     });
     $(document).on('change', '#inst-edit-year', function() {
+        $('#inst-edit-batch').html('<option value="">Select Batch</option>');
         loadInstEditBatchMonths('');
     });
     $(document).on('change', '#inst-edit-course', function() {
+        $('#inst-edit-batch').html('<option value="">Select Batch</option>');
         loadInstEditBatchMonths('');
     });
 
@@ -1029,7 +1173,7 @@
             $.get('{{ route("institute-student-details", "") }}/' + studentId, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
-                    populateInstEditModal(s, response.academic, response.pg_details);
+                    populateInstEditModal(s, response.academic, response.pg_details, response.last_qualification);
                 } else {
                     alert('Could not load student details.');
                     $('#instStudentEditModal').modal('hide');
@@ -1154,7 +1298,7 @@
         });
 
         // ─── Load courses for old student edit modal ─────────────────────
-        function loadInstOldEditCourses(dept, selectedCourse) {
+        function loadInstOldEditCourses(dept, selectedCourse, thenLoadMonths) {
             if (!dept) {
                 $('#inst-old-edit-course').html('<option value="">Select Department First</option>');
                 return;
@@ -1175,11 +1319,19 @@
                             $sel.append('<option value="' + name + '"' + selected + '>' + name + '</option>');
                         });
                     }
+                    if (thenLoadMonths) thenLoadMonths();
                 }
             });
         }
 
+        // Cascade: department → course → batch, session → year → batch.
+        // Changing any parent blanks its dependents RIGHT AWAY (before the AJAX
+        // refresh returns), so a submit can never carry the old course/batch
+        // with a new parent — and an unselected dependent fails the required
+        // check on save, exactly like the create form.
         $(document).on('change', '#inst-old-edit-department', function() {
+            $('#inst-old-edit-course').html('<option value="">Select Course</option>');
+            $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
             loadInstOldEditCourses($(this).val(), '');
         });
 
@@ -1206,15 +1358,32 @@
                             $sel.append('<option value="' + val + '"' + selected + '>' + val + '</option>');
                         });
                     }
+                    // The stored batch must stay visible even when the current
+                    // schedule no longer lists it (otherwise the edit looks
+                    // empty and the required check refuses the save).
+                    instEnsureSelectOption('#inst-old-edit-batch', selectedMonth);
+                    $sel.val(selectedMonth || '');
+                },
+                error: function() {
+                    $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
+                    instEnsureSelectOption('#inst-old-edit-batch', selectedMonth);
+                    $('#inst-old-edit-batch').val(selectedMonth || '');
                 }
             });
         }
-        $(document).on('change', '#inst-old-edit-course', function() { loadInstOldEditMonths(''); });
-        $(document).on('change', '#inst-old-edit-session', function() {
-            populateYearFromSessionSelect('#inst-old-edit-session', '#inst-old-edit-year');
+        $(document).on('change', '#inst-old-edit-course', function() {
+            $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
             loadInstOldEditMonths('');
         });
-        $(document).on('change', '#inst-old-edit-year', function() { loadInstOldEditMonths(''); });
+        $(document).on('change', '#inst-old-edit-session', function() {
+            populateYearFromSessionSelect('#inst-old-edit-session', '#inst-old-edit-year');
+            $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
+            loadInstOldEditMonths('');
+        });
+        $(document).on('change', '#inst-old-edit-year', function() {
+            $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
+            loadInstOldEditMonths('');
+        });
 
         // ─── Edit Old Student Application (Modal) ────────────────────────
         $(document).on('click', '.inst-old-edit-std-btn', function() {
@@ -1245,16 +1414,27 @@
                     $('#inst-old-edit-caste').val(s.old_caste || '');
                     $('#inst-old-edit-religion').val(s.old_religion || '');
                     $('#inst-old-edit-blood').val(s.old_blood_grp || '');
+                    $('#inst-old-edit-physicallychallenged').val(s.old_physicallychallenged || '');
 
+                    // Every stored value must be visible, even when the current
+                    // option lists no longer contain it (inactive session, course
+                    // or department removed from the master list).
                     var dept = s.old_course_department || '';
+                    instEnsureSelectOption('#inst-old-edit-department', dept);
                     $('#inst-old-edit-department').val(dept);
-                    loadInstOldEditCourses(dept, s.old_course || '');
 
+                    instEnsureSelectOption('#inst-old-edit-session', s.old_session);
                     $('#inst-old-edit-session').val(s.old_session || '');
                     // Year mirrors the session, batch months follow course+session+year
                     populateYearFromSessionSelect('#inst-old-edit-session', '#inst-old-edit-year');
-                    $('#inst-old-edit-year').val(s.year || s.old_year || '');
-                    loadInstOldEditMonths(s.old_months || '');
+                    var oldEditYear = s.year || s.old_year || '';
+                    instEnsureSelectOption('#inst-old-edit-year', oldEditYear);
+                    $('#inst-old-edit-year').val(oldEditYear);
+                    loadInstOldEditCourses(dept, s.old_course || '', function() {
+                        instEnsureSelectOption('#inst-old-edit-course', s.old_course);
+                        $('#inst-old-edit-course').val(s.old_course || '');
+                        loadInstOldEditMonths(s.old_months || '');
+                    });
                     $('#inst-old-edit-nationality').val(s.old_nationality || '');
                     $('#inst-old-edit-village').val(s.old_village || '');
                     $('#inst-old-edit-post').val(s.old_post || '');
@@ -1277,6 +1457,19 @@
                     $('#inst-old-edit-prof-fullmarks').val(s.old_class_professionalfullmarks || '');
                     $('#inst-old-edit-prof-obtained').val(s.old_class_professionalmarksobtained || '');
 
+                    // Show the document already on file — it counts as present, so
+                    // saving never forces a re-upload.
+                    instS226ShowCurrentDoc('#inst-old-edit-current-profile', s.old_profile_img);
+                    instS226ShowCurrentDoc('#inst-old-edit-current-aadhaar', s.old_aadhaar_img);
+                    instS226ShowCurrentDoc('#inst-old-edit-current-ten-doc', s.old_class_tensupporteddocument);
+                    instS226ShowCurrentDoc('#inst-old-edit-current-tw-doc', s.old_class_twsupporteddocument);
+                    instS226ShowCurrentDoc('#inst-old-edit-current-prof-doc', s.old_class_professionalsupporteddocument);
+                    $('#inst-old-edit-student-form').data('storedDocs', {
+                        ten: s.old_class_tensupporteddocument || '',
+                        tw: s.old_class_twsupporteddocument || '',
+                        prof: s.old_class_professionalsupporteddocument || ''
+                    });
+
                     var status = s.status || 'pending';
                     var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
                     $('#inst-old-edit-modal-subtitle').text((s.old_name || '') + ' — App #' + (s.application_no || '') + ' (' + badgeText + ')');
@@ -1297,6 +1490,127 @@
         $(document).on('submit', '#inst-old-edit-student-form', function(e) {
             e.preventDefault();
             var btn = $('#inst-old-edit-student-submit-btn');
+            var $editResult = $('.edit-old-student-result');
+            var showEditError = function (msg) {
+                $editResult.html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                if (typeof showLiveToast === 'function') showLiveToast('danger', 'Error', msg);
+            };
+
+            // ── Required fields — same rules the create form submits with ──
+            // The dependent cascade fields (department → course → batch,
+            // session → year → batch) are reset to empty when their parent
+            // changes, so they must be re-picked before saving.
+            var oldEditRequired = [
+                { id: '#inst-old-edit-name', label: 'Student Name' },
+                { id: '#inst-old-edit-fathername', label: "Father's Name" },
+                { id: '#inst-old-edit-mothername', label: "Mother's Name" },
+                { id: '#inst-old-edit-email', label: 'Email' },
+                { id: '#inst-old-edit-gender', label: 'Gender' },
+                { id: '#inst-old-edit-caste', label: 'Caste' },
+                { id: '#inst-old-edit-religion', label: 'Religion' },
+                { id: '#inst-old-edit-physicallychallenged', label: 'Physically Challenged' },
+                { id: '#inst-old-edit-blood', label: 'Blood Group' },
+                { id: '#inst-old-edit-department', label: 'Course Department' },
+                { id: '#inst-old-edit-course', label: 'Course' },
+                { id: '#inst-old-edit-session', label: 'Session' },
+                { id: '#inst-old-edit-year', label: 'Year' },
+                { id: '#inst-old-edit-batch', label: 'Batch Month' },
+                { id: '#inst-old-edit-nationality', label: 'Nationality' },
+                { id: '#inst-old-edit-dob', label: 'Date of Birth' },
+                { id: '#inst-old-edit-village', label: 'Village' },
+                { id: '#inst-old-edit-post', label: 'Post' },
+                { id: '#inst-old-edit-city', label: 'City' },
+                { id: '#inst-old-edit-district', label: 'District' },
+                { id: '#inst-old-edit-state', label: 'State' },
+                { id: '#inst-old-edit-zip', label: 'Zip Code' }
+            ];
+            for (var rq = 0; rq < oldEditRequired.length; rq++) {
+                if (!($(oldEditRequired[rq].id).val() || '').trim()) {
+                    showEditError(oldEditRequired[rq].label + ' is required!');
+                    return;
+                }
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#inst-old-edit-email').val() || '')) {
+                showEditError('Please enter a valid email address!');
+                return;
+            }
+            if (!/^\d{6}$/.test($('#inst-old-edit-zip').val() || '')) {
+                showEditError('Zip code must be 6 digits long!');
+                return;
+            }
+
+            // ── The same checks the admission (create) form runs ─────────────
+            var oldEditNameRegex = /^[A-Za-z.'\s-]+$/;
+            var oldEditNameFields = [
+                { id: '#inst-old-edit-name', label: 'Student Name' },
+                { id: '#inst-old-edit-fathername', label: "Father's Name" },
+                { id: '#inst-old-edit-mothername', label: "Mother's Name" }
+            ];
+            for (var nf = 0; nf < oldEditNameFields.length; nf++) {
+                var nameVal = ($(oldEditNameFields[nf].id).val() || '').trim();
+                if (!nameVal || !oldEditNameRegex.test(nameVal)) {
+                    showEditError(oldEditNameFields[nf].label + ' is required and should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            if (!/^\d{10}$/.test($('#inst-old-edit-mobile').val() || '')) {
+                showEditError('Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test($('#inst-old-edit-aadhaar').val() || '')) {
+                showEditError('Aadhaar number must be exactly 12 digits!');
+                return;
+            }
+            var oldEditDobVal = $('#inst-old-edit-dob').val();
+            if (oldEditDobVal) {
+                var oldEditDob = new Date(oldEditDobVal), oldEditToday = new Date();
+                var oldEditAge = oldEditToday.getFullYear() - oldEditDob.getFullYear();
+                var oldEditMonthDiff = oldEditToday.getMonth() - oldEditDob.getMonth();
+                if (oldEditMonthDiff < 0 || (oldEditMonthDiff === 0 && oldEditToday.getDate() < oldEditDob.getDate())) {
+                    oldEditAge--;
+                }
+                if (oldEditAge < 16) {
+                    showEditError('Student must be at least 16 years old. Current age: ' + oldEditAge + ' years!');
+                    return;
+                }
+            }
+
+            // Academic sections — class 10th mandatory, 12th and professional
+            // all-or-nothing. A document already on record counts as present, so
+            // editing any field never forces a re-upload.
+            var oldStoredDocs = $('#inst-old-edit-student-form').data('storedDocs') || {};
+            var oldEditSections = [
+                { label: 'Class 10th', stored: oldStoredDocs.ten, required: true,
+                  fields: ['#inst-old-edit-ten-school', '#inst-old-edit-ten-board', '#inst-old-edit-ten-fullmarks', '#inst-old-edit-ten-obtained'],
+                  doc: '#inst-old-edit-ten-doc' },
+                { label: 'Class 12th', stored: oldStoredDocs.tw, required: false,
+                  fields: ['#inst-old-edit-tw-school', '#inst-old-edit-tw-board', '#inst-old-edit-tw-fullmarks', '#inst-old-edit-tw-obtained'],
+                  doc: '#inst-old-edit-tw-doc' },
+                { label: 'Graduation/Professional', stored: oldStoredDocs.prof, required: false,
+                  fields: ['#inst-old-edit-prof-institution', '#inst-old-edit-prof-board', '#inst-old-edit-prof-fullmarks', '#inst-old-edit-prof-obtained'],
+                  doc: '#inst-old-edit-prof-doc' }
+            ];
+            for (var sec = 0; sec < oldEditSections.length; sec++) {
+                var section = oldEditSections[sec];
+                var anyFieldFilled = section.fields.some(function (sel) { return ($(sel).val() || '').trim() !== ''; });
+                var newDoc = $(section.doc)[0].files[0];
+                var hasDoc = !!newDoc || !!section.stored;
+
+                if (!anyFieldFilled && !hasDoc) {
+                    if (section.required) {
+                        showEditError(section.label + ' details are required. Please fill all Class 10th fields (school, board, full marks, marks obtained, document).');
+                        return;
+                    }
+                    continue; // untouched optional section
+                }
+
+                var anyFieldEmpty = section.fields.some(function (sel) { return ($(sel).val() || '').trim() === ''; });
+                if (anyFieldEmpty || !hasDoc) {
+                    showEditError(section.label + ' details are incomplete. If you start filling this section, all fields are required.');
+                    return;
+                }
+            }
+
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
 
             $.ajax({
@@ -1406,6 +1720,10 @@
                 }
             }
             const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -1690,26 +2008,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         populateInstBatchMonths();
 
         // ── Seat availability check (same as admin) ───────────────────────
-        $(document).on('change', '#applicant-course, #applicant-session, #applicant-months', function() {
-            const course  = $('#applicant-course').val();
-            const session = $('#applicant-session').val();
-            const month   = $('#applicant-months').val();
-            if (!course) return;
-            $.ajax({
-                url: "{{ route('academics-check-seat') }}",
-                type: 'GET',
-                data: { course: course, session: session, month: month },
-                success: function(res) {
-                    $('.seat-availability-warning').remove();
-                    if (res.full) {
-                        $('#applicant-course').after('<div class="alert alert-danger mt-2 seat-availability-warning"><i class="bi bi-exclamation-circle me-2"></i><strong>No seats available!</strong> ' + res.message + '</div>');
-                        $('#personal-details-form-show button[type="submit"]').prop('disabled', true);
-                    } else {
-                        $('#personal-details-form-show button[type="submit"]').prop('disabled', false);
-                    }
-                }
-            });
-        });
+        initSeatGate('#personal-details-form-show', '#applicant-course', '#applicant-session', '#applicant-months', "{{ route('academics-check-seat') }}");
+        initSeatGate('#old-student-admission', '#old-course', '#old-session', '#old-months', "{{ route('academics-old-check-seat') }}");
+        initSeatGate('#student-226-admission', '#s226-course', '#s226-session', '#s226-months', "{{ route('academics-22-26-check-seat') }}");
 
         // ── Academic submit with eligibility gate ────────────────────────
         $(document).off('submit', '#academic-basic-details-form-view').on('submit', '#academic-basic-details-form-view', function(e) {
@@ -1950,7 +2251,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             const $tenthDoc     = $('#old-class-tensupporteddocument')[0].files[0];
             const $tenthFilled  = $tenthSchool || $tenthBoard || $tenthFull || $tenthMarks || $tenthDoc;
             if ($tenthFilled) {
-                if (!$tenthSchool || !$tenthBoard || !$tenthFull || !$tenthMarks) {
+                if (!$tenthSchool || !$tenthBoard || !$tenthFull || !$tenthMarks || !$tenthDoc) {
                     form.find('.result-old-student-admission').html(`
                         <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
                             <strong>Class 10th details are incomplete.</strong> If you start filling 10th details, all fields are required.
@@ -1963,7 +2264,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             } else {
                 form.find('.result-old-student-admission').html(`
                     <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
-                        <strong>Class 10th details are required.</strong> Please fill at least the school/institution name.
+                        <strong>Class 10th details are required.</strong> Please fill all Class 10th fields (school, board, full marks, marks obtained, document).
                         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 `);
@@ -2075,6 +2376,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 }
             }
             const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -2301,6 +2606,478 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             if (typeof window.loadRenewalInfo === 'function') window.loadRenewalInfo();
         });
 
+        // ═══════════════════════════════════════════════════════════════════
+        // ATTENDANCE RECORD (22-26 + new) — transcript flow without marks.
+        // One generic module; `cfg` supplies the per-cohort routes/ids so the
+        // two cohorts can never drift apart.
+        // ═══════════════════════════════════════════════════════════════════
+        (function () {
+            var CSRF = '{{ csrf_token() }}';
+
+            var COHORTS = {
+                '22_26': {
+                    key: '226',
+                    section: '22_26',
+                    label: '22-26',
+                    listUrl: '{{ route("institute-226-attendance-records") }}',
+                    requestUrl: '{{ route("institute-226-attendance-record-request") }}',
+                    subjectsUrl: '{{ url("institute/226-attendance-record/subjects") }}',
+                    saveUrl: '{{ route("institute-226-attendance-record-hours") }}',
+                    submitUrl: '{{ route("institute-226-attendance-record-submit") }}',
+                    printUrl: '{{ url("institute/226-attendance-record/print") }}',
+                    enrollmentInput: '#inst-226-a-enrollment',
+                    modeRadio: 'mode-226-attendance-record-new',
+                    requestBtn: '#inst-226-a-request-btn',
+                    requestResult: '.result-inst-226-a-request',
+                    modeNote: '#inst-226-a-mode-note',
+                    hoursModal: 'inst226AHoursModal',
+                    hoursId: '#inst-226-a-hours-id',
+                    hoursInfo: '.inst-226-a-hours-info',
+                    hoursBody: '#inst-226-a-hours-body',
+                    hoursResult: '.result-inst-226-a-hours',
+                    saveBtn: '#inst-226-a-save-hours-btn',
+                    sendBtn: '#inst-226-a-send-btn',
+                    tabButton: '#v-pills-student-226-cert-attendance-tab'
+                },
+                new: {
+                    key: 'new',
+                    section: 'new',
+                    label: 'new student',
+                    listUrl: '{{ route("institute-new-attendance-records") }}',
+                    requestUrl: '{{ route("institute-new-attendance-record-request") }}',
+                    subjectsUrl: '{{ url("institute/new-attendance-record/subjects") }}',
+                    saveUrl: '{{ route("institute-new-attendance-record-hours") }}',
+                    submitUrl: '{{ route("institute-new-attendance-record-submit") }}',
+                    printUrl: '{{ url("institute/new-attendance-record/print") }}',
+                    enrollmentInput: '#inst-new-a-enrollment',
+                    modeRadio: 'mode-new-attendance-record-new',
+                    requestBtn: '#inst-new-a-request-btn',
+                    requestResult: '.result-inst-new-a-request',
+                    modeNote: '#inst-new-a-mode-note',
+                    hoursModal: 'instNewAHoursModal',
+                    hoursId: '#inst-new-a-hours-id',
+                    hoursInfo: '.inst-new-a-hours-info',
+                    hoursBody: '#inst-new-a-hours-body',
+                    hoursResult: '.result-inst-new-a-hours',
+                    saveBtn: '#inst-new-a-save-hours-btn',
+                    sendBtn: '#inst-new-a-send-btn',
+                    tabButton: '#v-pills-new-cert-attendance-tab'
+                }
+            };
+
+            function esc(v) {
+                if (v === null || v === undefined) { return '-'; }
+                return String(v);
+            }
+
+            function pct(v) {
+                return (v === null || v === undefined) ? '-' : Number(v).toFixed(2) + '%';
+            }
+
+            function hours(v) {
+                return (v === null || v === undefined || v === '') ? '-' : String(Number(v));
+            }
+
+            function statusBadge(status) {
+                var map = {
+                    request:   ['bg-warning text-dark', 'Awaiting Admin'],
+                    pending:   ['bg-info', 'Enter Hours'],
+                    submitted: ['bg-primary', 'With Admin'],
+                    approved:  ['bg-success', 'Approved'],
+                    rejected:  ['bg-danger', 'Rejected']
+                };
+                var m = map[status] || ['bg-secondary', status];
+                return '<span class="badge ' + m[0] + ' fze">' + m[1] + '</span>';
+            }
+
+            function flash(sel, ok, msg) {
+                $(sel).html('<div class="alert alert-' + (ok ? 'success' : 'danger') + ' fze py-2">' + msg + '</div>');
+            }
+
+            // ── Lists ────────────────────────────────────────────────
+            function loadAttendanceList(section, tab) {
+                var c = COHORTS[section];
+                var k = c.key;
+                var $body = $('#inst-' + k + '-a-' + tab + '-tbody');
+                if (!$body.length) { return; }
+
+                $.get(c.listUrl, { tab: tab, _t: Date.now() }, function (res) {
+                    var rows = res.data || [];
+                    $body.html('');
+                    $('#inst-' + k + '-a-' + tab + '-empty').toggle(rows.length === 0);
+                    if (!rows.length) { return; }
+
+                    rows.forEach(function (r, i) {
+                        var actions = '';
+                        var pctCell = (r.total_percentage !== null && r.total_percentage !== undefined)
+                            ? '<span class="badge bg-success fze">' + Number(r.total_percentage).toFixed(2) + '%</span>'
+                            : '<span class="text-muted">-</span>';
+
+                        if (tab === 'request') {
+                            actions = r.status === 'rejected'
+                                ? '<button class="btn btn-sm text-white fze inst-a-re-request" style="background-color:#7a0202;" data-id="' + r.id + '" data-enrollment="' + esc(r.enrollment_no) + '" data-mode="' + esc(r.mode || 'normal') + '" data-section="' + section + '" ' + (r.status === 'rejected' ? '' : 'disabled') + '>Re-request</button>'
+                                : '<span class="text-muted fze">Awaiting admin approval</span>';
+                            if (r.rejection_reason) {
+                                actions += '<div class="fze text-danger mt-1" style="font-size:11px;">' + r.rejection_reason + '</div>';
+                            }
+                            var cols = '<td class="fze text-center">' + (i + 1) + '</td>' +
+                                '<td class="fze">' + esc(r.enrollment_no) + '</td>' +
+                                '<td class="fze">' + esc(r.student_name) + '</td>' +
+                                '<td class="fze">' + esc(r.course) + '</td>' +
+                                '<td class="fze text-center">' + esc(r.requested_at) + '</td>' +
+                                '<td class="fze text-center">' + statusBadge(r.status) + '</td>' +
+                                '<td class="fze text-center">' + actions + '</td>';
+                            $body.append('<tr>' + cols + '</tr>');
+                            return;
+                        }
+
+                        if (tab === 'pending') {
+                            var canEnter = r.status === 'pending';
+                            actions = canEnter
+                                ? '<button class="btn btn-sm text-white fze inst-a-enter" style="background-color:#7a0202;" data-id="' + r.id + '" data-section="' + section + '"><i class="bi bi-pencil me-1"></i>Enter Hours</button>'
+                                : '<span class="text-muted fze">Awaiting admin approval</span>';
+                            var filled = r.subjects_count > 0 ? (r.subjects_count - r.hours_missing) + '/' + r.subjects_count : '0/0';
+                            var cols2 = '<td class="fze text-center">' + (i + 1) + '</td>' +
+                                '<td class="fze">' + esc(r.enrollment_no) + '</td>' +
+                                '<td class="fze">' + esc(r.student_name) + '</td>' +
+                                '<td class="fze">' + esc(r.course) + '</td>' +
+                                '<td class="fze text-center">' + statusBadge(r.status) + '</td>' +
+                                '<td class="fze text-center">' + (r.amount !== null ? Number(r.amount).toFixed(2) : '-') + '</td>' +
+                                '<td class="fze text-center">' + filled + '</td>' +
+                                '<td class="fze text-center">' + pctCell + '</td>' +
+                                '<td class="fze text-center">' + actions + '</td>';
+                            $body.append('<tr>' + cols2 + '</tr>');
+                            return;
+                        }
+
+                        // approved
+                        var cols3 = '<td class="fze text-center">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + esc(r.enrollment_no) + '</td>' +
+                            '<td class="fze">' + esc(r.student_name) + '</td>' +
+                            '<td class="fze">' + esc(r.course) + '</td>' +
+                            '<td class="fze">' + esc(r.document_serial_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + pctCell + '</td>' +
+                            '<td class="fze text-center">' + esc(r.issue_date) + '</td>' +
+                            '<td class="fze text-center">' +
+                                // One View button only (like every other module): it opens the
+                                // record as a plain white document page in a new tab.
+                                '<a href="' + COHORTS[section].printUrl + '/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>' +
+                            '</td>';
+                        $body.append('<tr>' + cols3 + '</tr>');
+                    });
+                }).fail(function () {
+                    $body.html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load attendance records.</td></tr>');
+                });
+            }
+
+            // ── Request ───────────────────────────────────────────────
+            function submitAttendanceRequest(section) {
+                var c = COHORTS[section];
+                var enrollment = $(c.enrollmentInput).val().trim();
+                if (!enrollment) {
+                    flash(c.requestResult, false, 'Please enter an enrollment number.');
+                    return;
+                }
+                var btn = $(c.requestBtn).prop('disabled', true);
+                // Normal / Express picker lives just after the enrollment input;
+                // default to normal so the server always receives a valid mode.
+                var mode = $('input[name="' + c.modeRadio + '"]:checked').val() || 'normal';
+                $.post(c.requestUrl, { _token: CSRF, enrollment_no: enrollment, mode: mode }, function (res) {
+                    flash(c.requestResult, true, res.message || 'Request sent.');
+                    $(c.enrollmentInput).val('');
+                    loadAttendanceList(section, 'request');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                    flash(c.requestResult, false, msg);
+                }).always(function () { btn.prop('disabled', false); });
+            }
+
+            // ── Hours entry ──────────────────────────────────────────
+            function loadAttendanceHours(section, id) {
+                var c = COHORTS[section];
+                $(c.hoursId).val(id);
+                $(c.hoursResult).html('');
+                $(c.hoursBody).html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading subjects...</p>');
+                $(c.saveBtn, c.sendBtn).prop('disabled', true);
+                // Show this cohort's modal only (the instance is cached so repeated
+                // clicks reuse it instead of stacking a second backdrop).
+                var $m = $('#' + c.hoursModal);
+                var inst = bootstrap.Modal.getInstance($m[0]) || new bootstrap.Modal($m[0]);
+                inst.show();
+
+                $.get(c.subjectsUrl + '/' + id, { _t: Date.now() }, function (res) {
+                    var d = res.data;
+                    $(c.hoursInfo).html('<strong>' + esc(d.student_name) + '</strong> — ' + esc(d.enrollment_no)
+                        + ' &nbsp;|&nbsp; ' + esc(d.course)
+                        + (d.rejection_reason ? ' &nbsp;<span class="text-danger">Note: ' + d.rejection_reason + '</span>' : ''));
+
+                    var body = '';
+                    (d.years || []).forEach(function (yr) {
+                        body += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + esc(yr.year) + '</h6>';
+                        body += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                            '<thead><tr>' +
+                            '<th class="fze">Subject Code</th>' +
+                            '<th class="fze">Subject</th>' +
+                            '<th class="fze text-center">Total Subject Hours (TH/PR)</th>' +
+                            '<th class="fze text-center">Hours Conducted (TH/PR)</th>' +
+                            '<th class="fze text-center">Percentage (TH/PR)</th>' +
+                            '</tr></thead><tbody>';
+                        yr.rows.forEach(function (r) {
+                            var cth = r.course_theory_hours !== null && r.course_theory_hours !== undefined ? Number(r.course_theory_hours) : null;
+                            var cph = r.course_practical_hours !== null && r.course_practical_hours !== undefined ? Number(r.course_practical_hours) : null;
+                            var thAttrs = 'type="number" min="0" step="0.5" class="form-control form-control-sm fze text-center inst-a-th" data-sid="' + r.subject_id + '" data-max="' + (cth === null ? '' : cth) + '" value="' + hours(r.theory_hours) + '"';
+                            var phAttrs = 'type="number" min="0" step="0.5" class="form-control form-control-sm fze text-center inst-a-ph" data-sid="' + r.subject_id + '" data-max="' + (cph === null ? '' : cph) + '" value="' + hours(r.practical_hours) + '"';
+                            if (cth !== null) { thAttrs += ' max="' + cth + '"'; }
+                            if (cph !== null) { phAttrs += ' max="' + cph + '"'; }
+                            if (!d.editable) { thAttrs += ' disabled'; phAttrs += ' disabled'; }
+
+                            body += '<tr>' +
+                                '<td class="fze">' + esc(r.subject_code) + '</td>' +
+                                '<td class="fze">' + esc(r.subject_name) + '</td>' +
+                                '<td class="fze text-center fw-bold">' + (cth === null ? '-' : cth) + ' / ' + (cph === null ? '-' : cph) + '</td>' +
+                                '<td class="text-center" style="white-space:nowrap;">' +
+                                    '<input ' + thAttrs + ' style="width:80px;display:inline-block;"> / ' +
+                                    '<input ' + phAttrs + ' style="width:80px;display:inline-block;">' +
+                                '</td>' +
+                                '<td class="fze text-center inst-a-pct" data-sid="' + r.subject_id + '">' +
+                                    pct(r.theory_percentage) + ' / ' + pct(r.practical_percentage) +
+                                '</td>' +
+                                '</tr>';
+                        });
+                        body += '</tbody></table></div>';
+                    });
+
+                    if (!(d.years || []).length) {
+                        body = '<p class="text-muted fze">No approved-year subjects found for this student.</p>';
+                    }
+                    $(c.hoursBody).html(body);
+
+                    if (d.editable) {
+                        $(c.hoursInfo).append(' <span class="badge bg-secondary fze">Total subject hours come from the syllabus — conducted hours cannot exceed them. Percentages update as you type.</span>');
+                    } else {
+                        $(c.hoursInfo).append(' <span class="badge bg-primary fze">Sent to admin — read only.</span>');
+                    }
+                    refreshAttendancePercentages();
+                    refreshAttendanceHoursState();
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load subjects.';
+                    $(c.hoursBody).html('<div class="alert alert-danger fze">' + msg + '</div>');
+                });
+            }
+
+            // The attendance-hours modal that is currently open (per cohort).
+            function openHoursModal(section) {
+                return $('#' + COHORTS[section].hoursModal);
+            }
+
+            // Live per-subject percentages, using the same rule as the server.
+            function refreshAttendancePercentages() {
+                var $modal = $('.modal.show');
+                $modal.find('.inst-a-pct').each(function () {
+                    var $cell = $(this);
+                    var sid = $cell.data('sid');
+                    var $row = $cell.closest('tr');
+                    var $th = $row.find('.inst-a-th[data-sid="' + sid + '"]');
+                    var $ph = $row.find('.inst-a-ph[data-sid="' + sid + '"]');
+                    var thMax = $th.data('max'), phMax = $ph.data('max');
+                    var thVal = $th.val(), phVal = $ph.val();
+
+                    var calc = function (val, max) {
+                        if (val === '' || val === null || val === undefined) { return '-'; }
+                        if (max === '' || max === null || max === undefined) { return '-'; }
+                        var m = Number(max);
+                        if (!(m > 0)) { return '-'; }
+                        return (Number(val) / m * 100).toFixed(2) + '%';
+                    };
+                    $cell.text(calc(thVal, thMax) + ' / ' + calc(phVal, phMax));
+                });
+                refreshAttendanceHoursState();
+            }
+
+            // Frontend validation: first error message ('' when all filled & within course hours).
+            // Mirrors the transcript flow so the institute never submits over-ceiling hours.
+            function attendanceHoursError(section) {
+                var $body = openHoursModal(section).find('.modal-body');
+                var err = '';
+                var hasEmpty = false;
+                $body.find('.inst-a-th').each(function () {
+                    var $th = $(this);
+                    var sid = $th.data('sid');
+                    if ($th.prop('disabled')) return;
+                    var $row = $th.closest('tr');
+                    var $ph = $row.find('.inst-a-ph[data-sid="' + sid + '"]');
+                    if (!$ph.length) return;
+                    var name = $row.find('td').eq(1).text().trim();
+                    var thVal = $th.val(), phVal = $ph.val();
+                    if (thVal === '' || phVal === '') hasEmpty = true;
+                    var thMax = parseFloat($th.data('max'));
+                    var phMax = parseFloat($ph.data('max'));
+                    if (!err && thVal !== '' && !isNaN(thMax) && parseFloat(thVal) > thMax) {
+                        err = 'Theory hours for ' + name + ' cannot exceed the total subject hours (' + thMax + ').';
+                    }
+                    if (!err && phVal !== '' && !isNaN(phMax) && parseFloat(phVal) > phMax) {
+                        err = 'Practical hours for ' + name + ' cannot exceed the total subject hours (' + phMax + ').';
+                    }
+                });
+                if (!err && hasEmpty) err = 'Please fill theory and practical hours for every subject.';
+                return err;
+            }
+
+            function refreshAttendanceHoursState() {
+                // Scope to the currently-open attendance-hours modal so both cohorts
+                // work without a global 'c' reference.
+                var $modal = $('.modal.show').find('#inst226AHoursModal, #instNewAHoursModal');
+                if (!$modal.length) return;
+                var $body = $modal.find('.modal-body');
+                var $first = $body.find('.inst-a-th').first();
+                var editable = $first.length && !$first.prop('disabled');
+                $body.find('.inst-a-th, .inst-a-ph').each(function () {
+                    var $el = $(this);
+                    var max = parseFloat($el.data('max'));
+                    var over = !isNaN(max) && $el.val() !== '' && parseFloat($el.val()) > max;
+                    $el.toggleClass('is-invalid', over);
+                });
+                if (editable) {
+                    var section = $modal.attr('id') === 'inst226AHoursModal' ? '22_26' : 'new';
+                    $modal.find('.modal-footer .btn:not(.btn-secondary)').prop('disabled', attendanceHoursError(section) !== '');
+                }
+            }
+
+            $(document).on('input', '.inst-a-th, .inst-a-ph', function () {
+                refreshAttendancePercentages();
+                refreshAttendanceHoursState();
+            });
+
+            // (inst-a-enter is bound once with data-section after the wiring loop;
+            // re-validation after the modal body renders happens in loadAttendanceHours.)
+
+            // Collect entered hours for the save / save-and-send payload.
+            function collectAttendancePayload(section) {
+                var c = COHORTS[section];
+                var subjects = [];
+                $(c.hoursBody).find('.inst-a-th').each(function () {
+                    var $th = $(this);
+                    var sid = $th.data('sid');
+                    var $ph = $(c.hoursBody).find('.inst-a-ph[data-sid="' + sid + '"]');
+                    subjects.push({
+                        subject_id: sid,
+                        theory_hours: $th.val() === '' ? 0 : Number($th.val()),
+                        practical_hours: $ph.val() === '' ? 0 : Number($ph.val())
+                    });
+                });
+                return subjects;
+            }
+
+            function saveAttendanceHours(section, thenSend) {
+                var c = COHORTS[section];
+                var id = $(c.hoursId).val();
+                var subjects = collectAttendancePayload(section);
+                if (!subjects.length) {
+                    flash(c.hoursResult, false, 'There are no subjects to save.');
+                    return;
+                }
+
+                // Frontend validation (same as the transcript flow): block save /
+                // send while any hour is empty or exceeds the subject's total
+                // hours, and highlight the offending inputs.
+                var overMsg = attendanceHoursError(section);
+                if (overMsg) {
+                    flash(c.hoursResult, false, overMsg);
+                    refreshAttendanceHoursState();
+                    return;
+                }
+
+                var payload = { _token: CSRF, record_id: id, subjects: subjects };
+                if (thenSend) {
+                    payload.send = 1;
+                }
+
+                $(c.saveBtn, c.sendBtn).prop('disabled', true);
+                $.post(c.saveUrl, payload, function (res) {
+                    if (!thenSend) {
+                        flash(c.hoursResult, true, (res.message || 'Hours saved.')
+                            + (res.total_percentage !== null && res.total_percentage !== undefined
+                                ? ' Overall attendance: ' + Number(res.total_percentage).toFixed(2) + '%' : ''));
+                        loadAttendanceList(section, 'pending');
+                        $(c.saveBtn, c.sendBtn).prop('disabled', false);
+                        return;
+                    }
+                    // Save then hand off to the submit endpoint.
+                    $.post(c.submitUrl, { _token: CSRF, record_id: id }, function (sub) {
+                        flash(c.hoursResult, true, sub.message || 'Sent for approval.');
+                        bootstrap.Modal.getInstance(document.getElementById(c.hoursModal)).hide();
+                        loadAttendanceList(section, 'pending');
+                    }).fail(function (xhr) {
+                        var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Could not send for approval.';
+                        flash(c.hoursResult, false, msg);
+                        $(c.saveBtn, c.sendBtn).prop('disabled', false);
+                    });
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Could not save hours.';
+                    flash(c.hoursResult, false, msg);
+                    $(c.saveBtn, c.sendBtn).prop('disabled', false);
+                });
+            }
+
+            // ── Wiring ────────────────────────────────────────────
+            Object.keys(COHORTS).forEach(function (section) {
+                var c = COHORTS[section];
+
+                $(c.requestBtn).on('click', function () { submitAttendanceRequest(section); });
+                $(c.enrollmentInput).on('keyup', function (e) { if (e.key === 'Enter') { submitAttendanceRequest(section); } });
+
+                $(c.saveBtn).on('click', function () { saveAttendanceHours(section, false); });
+                $(c.sendBtn).on('click', function () { saveAttendanceHours(section, true); });
+
+                $(c.tabButton).on('shown.bs.tab', function () {
+                    loadAttendanceList(section, 'request');
+                    loadAttendanceList(section, 'pending');
+                    loadAttendanceList(section, 'approved');
+                });
+
+                // Row actions are delegated so re-rendered rows keep working.
+                // NOTE: inst-a-enter / inst-a-re-request carry data-section and are
+                // bound ONCE after this loop — binding them inside the cohort loop
+                // would fire the handler once per cohort (two modals / two posts).
+            });
+
+            // Row actions carry data-section and are bound ONCE (not per cohort),
+            // so a single click opens exactly one modal / posts exactly once.
+            $(document).on('click', '.inst-a-enter', function () {
+                loadAttendanceHours($(this).data('section'), $(this).data('id'));
+            });
+
+            $(document).on('click', '.inst-a-re-request', function () {
+                var $btn = $(this);
+                var section = $btn.data('section');
+                var c = COHORTS[section];
+                $btn.prop('disabled', true);
+                // Re-request always goes with the mode the original request was
+                // made in (normal stays normal, express stays express).
+                $.post(c.requestUrl, { _token: CSRF, enrollment_no: $btn.data('enrollment'), mode: $btn.data('mode') || 'normal' }, function (res) {
+                    flash(c.requestResult, true, res.message || 'Re-sent for approval.');
+                    loadAttendanceList(section, 'request');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Could not re-send.';
+                    flash(c.requestResult, false, msg);
+                }).always(function () { $btn.prop('disabled', false); });
+            });
+
+            // Live percentage recalculation while typing hours.
+            $(document).on('input', '.inst-a-th, .inst-a-ph', refreshAttendancePercentages);
+
+            // Load lists when their inner tab is opened, without refetching on
+            // every switch if the tab was already populated.
+            ['request', 'pending', 'approved'].forEach(function (tab) {
+                $('#inst-226-a-' + tab + '-tab, #inst-new-a-' + tab + '-tab').on('shown.bs.tab', function () {
+                    var id = this.id;
+                    var section = id.indexOf('226') !== -1 ? '22_26' : 'new';
+                    var which = id.indexOf('-request-') !== -1 ? 'request' : (id.indexOf('-pending-') !== -1 ? 'pending' : 'approved');
+                    loadAttendanceList(section, which);
+                });
+            });
+        })();
+
         // ─── Wallet JS ──────────────────────────────────────────
         (function() {
             function loadWalletData() {
@@ -2336,27 +3113,25 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                             <th class="fze main-font text-capitalize text-center">reference</th>
                                             <th class="fze main-font text-capitalize text-center">balance after</th>
                                         </tr></thead><tbody>`;
-                                    var purposeLabels = {
-                                        'old_student_admission_institute': 'Old Student Admission',
-                                        'old_student_admission_admin': 'Old Student Admission',
-                                        'student_226_admission_institute': '22-26 Student Admission',
-                                        'student_226_admission_admin': '22-26 Student Admission',
-                                        'student_admission_institute': 'Student Admission',
-                                        'student_admission_admin': 'Student Admission',
-                                        'admin_topup': 'Admin Top-up',
-                                        'credit_request_approved': 'Credit Request Approved',
-                                        'online_admission_approved': 'Online Admission Approved',
-                                        'institute_renewal': 'Institute Renewal'
-                                    };
+                                    // Purpose labels come resolved from the server so every
+                                    // purpose reads correctly (e.g. "22-26 Student Transcript",
+                                    // never "student 226 transcript").
                                     slice.forEach(function(txn) {
                                         var typeLabel = txn.type.charAt(0).toUpperCase() + txn.type.slice(1);
-                                        var purposeLabel = purposeLabels[txn.purpose] || txn.purpose.replace(/_/g, ' ');
+                                        var purposeLabel = txn.purpose_label || txn.purpose.replace(/_/g, ' ');
+                                        // Normal / Express badge — only single-document debits have
+                                        // a mode. Duplicate applications never get one.
+                                        var modeBadge = '';
+                                        if (txn.shows_mode_badge && txn.document_mode) {
+                                            var isExpress = txn.document_mode === 'express';
+                                            modeBadge = ' <span class="badge ' + (isExpress ? 'bg-warning text-dark' : 'bg-secondary') + ' fze">' + (isExpress ? 'Express' : 'Normal') + '</span>';
+                                        }
                                         txnHtml += `<tr>
                                             <td class="fze main-font">${txn.created_at}</td>
                                             <td class="fze main-font text-center"><span class="badge ${txn.type === 'credit' ? 'bg-success' : 'bg-danger'}">${typeLabel}</span></td>
                                             <td class="fze main-font text-center fw-bold">${txn.amount}</td>
-                                            <td class="fze main-font text-center text-capitalize">${purposeLabel}</td>
-                                            <td class="fze main-font text-center">${txn.reference_id || 'N/A'}</td>
+                                            <td class="fze main-font text-center text-capitalize">${purposeLabel}${modeBadge}</td>
+                                            <td class="fze main-font text-center">${txn.reference_label || txn.reference_id || 'N/A'}</td>
                                             <td class="fze main-font text-center">${txn.balance_after}</td>
                                         </tr>`;
                                     });
@@ -2399,10 +3174,17 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                             <th class="fze main-font text-capitalize text-center">mode</th>
                                             <th class="fze main-font text-capitalize text-center">payment date</th>
                                             <th class="fze main-font text-capitalize text-center">status</th>
+                                            <th class="fze main-font text-capitalize text-center">note / rejection reason</th>
                                         </tr></thead><tbody>`;
                                     slice.forEach(function(req) {
                                         let statusBadge = req.status === 'approved' ? 'bg-success' : (req.status === 'rejected' ? 'bg-danger' : 'bg-warning');
                                         let statusLabel = req.status.charAt(0).toUpperCase() + req.status.slice(1);
+                                        // The admin writes a mandatory reason on every rejection and an
+                                        // optional note on approval — show whichever came back.
+                                        let noteText = req.admin_note || '-';
+                                        let noteClass = req.admin_note
+                                            ? (req.status === 'rejected' ? 'text-danger' : 'text-muted')
+                                            : 'text-muted';
                                         reqHtml += `<tr>
                                             <td class="fze main-font">${req.requested_at}</td>
                                             <td class="fze main-font text-center fw-bold">${req.requested_amount}</td>
@@ -2410,6 +3192,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                             <td class="fze main-font text-center">${req.payment_mode || 'N/A'}</td>
                                             <td class="fze main-font text-center">${req.payment_date || 'N/A'}</td>
                                             <td class="fze main-font text-center"><span class="badge ${statusBadge}">${statusLabel}</span></td>
+                                            <td class="fze main-font text-center ${noteClass}">${noteText}</td>
                                         </tr>`;
                                     });
                                     reqHtml += '</tbody></table></div>';
@@ -2686,12 +3469,24 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     // ── Edit last qualification change handler ─────────────────────────
     $(document).on('change', '#inst-edit-last-qualification', function() {
         updateInstEditAcademicFields();
-        validateInstEditAcademicEligibility($(this).val(), $('#inst-edit-course-eligibility').val());
+        var knownElig = $('#inst-edit-course-eligibility').val();
+        var chosenQual = $(this).val();
+        // The message and the refusal go together (see the save handler): only a
+        // qualification we actually know can be compared with the course
+        // requirement. An unknown qualification shows nothing rather than a
+        // message for a save that is allowed to go through.
+        if (knownElig && chosenQual) {
+            validateInstEditAcademicEligibility(chosenQual, knownElig);
+        } else {
+            $('#inst-edit-academic-eligibility-error').hide();
+        }
     });
 
     // ── Edit course change: update eligibility ─────────────────────────
-    $(document).on('change', '#inst-edit-course', function() {
-        const course = $(this).val();
+    // Loads the minimum qualification the course demands and re-checks the
+    // student's qualification against it. Also used when the modal opens, so a
+    // save that never touches the course is checked the same way.
+    function fetchInstEditCourseEligibility(course) {
         $('#inst-edit-course-eligibility').val('');
         if (!course) return;
         $.ajax({
@@ -2700,11 +3495,27 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             data: { course: course },
             success: function(res) {
                 if (res.success) {
-                    $('#inst-edit-course-eligibility').val(res.course.eligibility || '');
-                    validateInstEditAcademicEligibility($('#inst-edit-last-qualification').val(), res.course.eligibility || '');
+                    var elig = res.course.eligibility || '';
+                    var knownQual = $('#inst-edit-last-qualification').val();
+                    $('#inst-edit-course-eligibility').val(elig);
+                    // The message and the refusal go together (see the save
+                    // handler): only a course that demands a minimum qualification
+                    // AND a qualification we actually know can be reported. An
+                    // unknown qualification is not a mismatch — clearing the
+                    // message keeps the modal from complaining about a save that
+                    // is allowed to go through.
+                    if (elig && knownQual) {
+                        validateInstEditAcademicEligibility(knownQual, elig);
+                    } else {
+                        $('#inst-edit-academic-eligibility-error').hide();
+                    }
                 }
             }
         });
+    }
+
+    $(document).on('change', '#inst-edit-course', function() {
+        fetchInstEditCourseEligibility($(this).val());
     });
 
     // ═══════════════════════════════════════════════════════════════
@@ -3565,13 +4376,75 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     $(document).on('submit', '#inst-edit-student-form', function(e) {
         e.preventDefault();
         var btn = $('#inst-edit-student-submit-btn');
+        var $editResult = $('.edit-student-result');
+        var showEditError = function (msg) {
+            $editResult.html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><i class="bi bi-exclamation-triangle me-2"></i>' + msg + '<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            if (typeof showLiveToast === 'function') showLiveToast('danger', 'Error', msg);
+        };
 
-        // Validate academic eligibility before submitting
+        // ── Required fields — same rules the create form submits with ──────
+        // The dependent cascade fields (department → course → batch,
+        // session → year → batch) are reset to empty when their parent changes,
+        // so they must be re-picked before saving.
+        var newEditRequired = [
+            { id: '#inst-edit-caste', label: 'Caste' },
+            { id: '#inst-edit-gender', label: 'Gender' },
+            { id: '#inst-edit-religion', label: 'Religion' },
+            { id: '#inst-edit-physicallychallenged', label: 'Physically Challenged' },
+            { id: '#inst-edit-blood-grp', label: 'Blood Group' },
+            { id: '#inst-edit-nationality', label: 'Nationality' },
+            { id: '#inst-edit-department', label: 'Course Department' },
+            { id: '#inst-edit-course', label: 'Course' },
+            { id: '#inst-edit-session', label: 'Session' },
+            { id: '#inst-edit-year', label: 'Year' },
+            { id: '#inst-edit-batch', label: 'Batch Month' },
+            { id: '#inst-edit-dob', label: 'Date of Birth' },
+            { id: '#inst-edit-village', label: 'Village' },
+            { id: '#inst-edit-post', label: 'Post' },
+            { id: '#inst-edit-city', label: 'City' },
+            { id: '#inst-edit-district', label: 'District' },
+            { id: '#inst-edit-state', label: 'State' },
+            { id: '#inst-edit-zip', label: 'Zip Code' }
+        ];
+        for (var rq = 0; rq < newEditRequired.length; rq++) {
+            if (!($(newEditRequired[rq].id).val() || '').trim()) {
+                showEditError(newEditRequired[rq].label + ' is required!');
+                return;
+            }
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#inst-edit-email').val() || '')) {
+            showEditError('Please enter a valid email address!');
+            return;
+        }
+        if (!/^\d{6}$/.test($('#inst-edit-zip').val() || '')) {
+            showEditError('Zip code must be 6 digits long!');
+            return;
+        }
+        if (!/^\d{10}$/.test($('#inst-edit-mobile').val() || '')) {
+            showEditError('Mobile number must be exactly 10 digits!');
+            return;
+        }
+        if (!/^\d{12}$/.test($('#inst-edit-aadhaar-no').val() || '')) {
+            showEditError('Aadhaar number must be exactly 12 digits!');
+            return;
+        }
+        if ((($('#inst-edit-first-name').val() || '') + ($('#inst-edit-last-name').val() || '')).trim().length < 2) {
+            showEditError('Student name should be at least 2 characters!');
+            return;
+        }
+
+        // Academic eligibility — the same rule the admission (create) form runs.
+        // The course's minimum qualification is loaded when the modal opens (and
+        // on every course change). The check is only enforced for a qualification
+        // we actually know: when the student's qualification is insufficient the
+        // message is shown AND the save is refused (it used to show the message
+        // and save anyway). A record whose qualification is simply unknown — most
+        // of them, because the academic step is separate from the personal one —
+        // is not a mismatch and stays editable, which is also why no message is
+        // shown for it.
         var lastQ = $('#inst-edit-last-qualification').val();
         var courseElig = $('#inst-edit-course-eligibility').val();
-        if (lastQ && courseElig) {
-            if (!validateInstEditAcademicEligibility(lastQ, courseElig)) return;
-        }
+        if (courseElig && lastQ && !validateInstEditAcademicEligibility(lastQ, courseElig)) return;
 
         btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Updating...');
         $('.edit-student-result').html('');
@@ -3604,6 +4477,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     academicFormData.append('edit-master-board', $('#inst-edit-master-board').val());
                     academicFormData.append('edit-master-fullmarks', $('#inst-edit-master-fullmarks').val());
                     academicFormData.append('edit-master-marksobtained', $('#inst-edit-master-marksobtained').val());
+                    // Keep the qualification the modal shows, so it is filled in
+                    // next time the modal opens (same store the create form uses).
+                    academicFormData.append('edit-last-qualification', $('#inst-edit-last-qualification').val() || '');
 
                     // Append file inputs
                     var tenDoc = $('#inst-edit-class-ten-doc')[0].files[0];
@@ -3869,15 +4745,28 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             let form = $(this);
 
             // ── Academic details validation ───────────────────────────────
-            // Class 10th: always required
+            // Class 10th: mandatory — and if any field is filled, all are required
             const $tenthSchool  = $('#s226-class-tenschoolorinstitution').val().trim();
             const $tenthBoard   = $('#s226-class-tenboardorcouncil').val().trim();
             const $tenthFull    = $('#s226-class-tenfullmarks').val().trim();
             const $tenthMarks   = $('#s226-class-tenmarksobtained').val().trim();
-            if (!$tenthSchool && !$tenthBoard && !$tenthFull && !$tenthMarks) {
+            const $tenthDoc     = $('#s226-class-tensupporteddocument')[0].files[0];
+            const $tenthFilled  = $tenthSchool || $tenthBoard || $tenthFull || $tenthMarks || $tenthDoc;
+            if ($tenthFilled) {
+                if (!$tenthSchool || !$tenthBoard || !$tenthFull || !$tenthMarks || !$tenthDoc) {
+                    form.find('.result-student-226-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Class 10th details are incomplete.</strong> If you start filling 10th details, all fields are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Class 10th details are incomplete.');
+                    return;
+                }
+            } else {
                 form.find('.result-student-226-admission').html(`
                     <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
-                        <strong>Class 10th details are required.</strong> Please fill at least the school/institution name.
+                        <strong>Class 10th details are required.</strong> Please fill all Class 10th fields (school, board, full marks, marks obtained, document).
                         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 `);
@@ -3979,6 +4868,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 }
             }
             const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -4472,6 +5365,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 }
                             });
                             html += '</div>';
+                        } else if (s.no_marksheet) {
+                            html += '<span class="text-muted fze"><i class="bi bi-file-earmark-x me-1"></i>No marksheet needed — certificate issued</span>';
                         } else {
                             html += '<span class="text-muted fze">No marksheets yet</span>';
                         }
@@ -4761,19 +5656,40 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             $sel.append('<option value="' + val + '"' + selected + '>' + val + '</option>');
                         });
                     }
+                    instEnsureSelectOption('#inst-s226-edit-batch', selectedMonth);
+                    $sel.val(selectedMonth || '');
+                },
+                error: function() {
+                    $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
+                    instEnsureSelectOption('#inst-s226-edit-batch', selectedMonth);
+                    $('#inst-s226-edit-batch').val(selectedMonth || '');
                 }
             });
         }
 
+        // Cascade: department → course → batch, session → year → batch.
+        // Changing any parent blanks its dependents RIGHT AWAY (before the AJAX
+        // refresh returns), so a submit can never carry the old course/batch
+        // with a new parent — and an unselected dependent fails the required
+        // check on save, exactly like the create form.
         $(document).on('change', '#inst-s226-edit-department', function() {
+            $('#inst-s226-edit-course').html('<option value="">Select Course</option>');
+            $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
             loadInstS226EditCourses($(this).val(), '');
         });
-        $(document).on('change', '#inst-s226-edit-course', function() { loadInstS226EditMonths(); });
-        $(document).on('change', '#inst-s226-edit-session', function() {
-            populateYearFromSessionSelect('#inst-s226-edit-session', '#inst-s226-edit-year');
+        $(document).on('change', '#inst-s226-edit-course', function() {
+            $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
             loadInstS226EditMonths();
         });
-        $(document).on('change', '#inst-s226-edit-year', function() { loadInstS226EditMonths(); });
+        $(document).on('change', '#inst-s226-edit-session', function() {
+            populateYearFromSessionSelect('#inst-s226-edit-session', '#inst-s226-edit-year');
+            $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
+            loadInstS226EditMonths();
+        });
+        $(document).on('change', '#inst-s226-edit-year', function() {
+            $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
+            loadInstS226EditMonths();
+        });
 
         $(document).on('click', '.inst-s226-edit-std-btn', function() {
             var id = $(this).data('id');
@@ -4805,13 +5721,21 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-edit-blood').val(s.old_blood_grp || '');
 
                     var dept = s.old_course_department || '';
+                    instEnsureSelectOption('#inst-s226-edit-department', dept);
                     $('#inst-s226-edit-department').val(dept);
 
+                    instEnsureSelectOption('#inst-s226-edit-session', s.old_session);
                     $('#inst-s226-edit-session').val(s.old_session || '');
                     // Year mirrors the session, batch months follow course+session+year
                     populateYearFromSessionSelect('#inst-s226-edit-session', '#inst-s226-edit-year');
-                    $('#inst-s226-edit-year').val(s.year || s.old_year || '');
-                    loadInstS226EditCourses(dept, s.old_course || '', function() { loadInstS226EditMonths(s.old_months || ''); });
+                    var s226EditYear = s.year || s.old_year || '';
+                    instEnsureSelectOption('#inst-s226-edit-year', s226EditYear);
+                    $('#inst-s226-edit-year').val(s226EditYear);
+                    loadInstS226EditCourses(dept, s.old_course || '', function() {
+                        instEnsureSelectOption('#inst-s226-edit-course', s.old_course);
+                        $('#inst-s226-edit-course').val(s.old_course || '');
+                        loadInstS226EditMonths(s.old_months || '');
+                    });
                     $('#inst-s226-edit-nationality').val(s.old_nationality || '');
                     $('#inst-s226-edit-village').val(s.old_village || '');
                     $('#inst-s226-edit-post').val(s.old_post || '');
@@ -4834,6 +5758,23 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-edit-prof-fullmarks').val(s.old_class_professionalfullmarks || '');
                     $('#inst-s226-edit-prof-obtained').val(s.old_class_professionalmarksobtained || '');
 
+                    // Documents already on record — shown beside each input; an
+                    // input only replaces its own file when a new one is picked.
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-profile', s.old_profile_img);
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-aadhaar', s.old_aadhaar_img);
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-ten-doc', s.old_class_tensupporteddocument);
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-tw-doc', s.old_class_twsupporteddocument);
+                    instS226ShowCurrentDoc('#inst-s226-edit-current-prof-doc', s.old_class_professionalsupporteddocument);
+                    // Remember the stored files so the academic checks below know a
+                    // section does not have to be re-uploaded to be saved.
+                    $('#inst-s226-edit-student-form').data('storedDocs', {
+                        profile: s.old_profile_img || '',
+                        aadhaar: s.old_aadhaar_img || '',
+                        ten: s.old_class_tensupporteddocument || '',
+                        tw: s.old_class_twsupporteddocument || '',
+                        prof: s.old_class_professionalsupporteddocument || ''
+                    });
+
                     var status = s.status || 'pending';
                     var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
                     $('#inst-s226-edit-modal-subtitle').text((s.old_name || '') + ' — App #' + (s.application_no || '') + ' (' + badgeText + ')');
@@ -4854,6 +5795,123 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(document).on('submit', '#inst-s226-edit-student-form', function(e) {
             e.preventDefault();
             var btn = $('#inst-s226-edit-student-submit-btn');
+            var $editResult = $('.edit-s226-student-result');
+            var showEditError = function (msg) {
+                $editResult.html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                if (typeof showLiveToast === 'function') showLiveToast('danger', 'Error', msg);
+            };
+
+            // ── Required fields — same rules the create form submits with ──
+            // The dependent cascade fields (department → course → batch,
+            // session → year → batch) are reset to empty when their parent
+            // changes, so they must be re-picked before saving.
+            var s226EditRequired = [
+                { id: '#inst-s226-edit-department', label: 'Course Department' },
+                { id: '#inst-s226-edit-course', label: 'Course' },
+                { id: '#inst-s226-edit-session', label: 'Session' },
+                { id: '#inst-s226-edit-year', label: 'Year' },
+                { id: '#inst-s226-edit-batch', label: 'Batch Month' },
+                { id: '#inst-s226-edit-email', label: 'Email' },
+                { id: '#inst-s226-edit-gender', label: 'Gender' },
+                { id: '#inst-s226-edit-caste', label: 'Caste' },
+                { id: '#inst-s226-edit-religion', label: 'Religion' },
+                { id: '#inst-s226-edit-blood', label: 'Blood Group' },
+                { id: '#inst-s226-edit-nationality', label: 'Nationality' },
+                { id: '#inst-s226-edit-dob', label: 'Date of Birth' },
+                { id: '#inst-s226-edit-village', label: 'Village' },
+                { id: '#inst-s226-edit-post', label: 'Post' },
+                { id: '#inst-s226-edit-city', label: 'City' },
+                { id: '#inst-s226-edit-district', label: 'District' },
+                { id: '#inst-s226-edit-state', label: 'State' },
+                { id: '#inst-s226-edit-zip', label: 'Zip Code' }
+            ];
+            for (var rq = 0; rq < s226EditRequired.length; rq++) {
+                if (!($(s226EditRequired[rq].id).val() || '').trim()) {
+                    showEditError(s226EditRequired[rq].label + ' is required!');
+                    return;
+                }
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#inst-s226-edit-email').val() || '')) {
+                showEditError('Please enter a valid email address!');
+                return;
+            }
+            if (!/^\d{6}$/.test($('#inst-s226-edit-zip').val() || '')) {
+                showEditError('Zip code must be 6 digits long!');
+                return;
+            }
+
+            // ── The same checks the admission (create) form runs ─────────────
+            var s226EditNameRegex = /^[A-Za-z.'\s-]+$/;
+            var s226EditNameFields = [
+                { id: '#inst-s226-edit-name', label: 'Student Name' },
+                { id: '#inst-s226-edit-fathername', label: "Father's Name" },
+                { id: '#inst-s226-edit-mothername', label: "Mother's Name" }
+            ];
+            for (var nf = 0; nf < s226EditNameFields.length; nf++) {
+                var nameVal = ($(s226EditNameFields[nf].id).val() || '').trim();
+                if (!nameVal || !s226EditNameRegex.test(nameVal)) {
+                    showEditError(s226EditNameFields[nf].label + ' is required and should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            if (!/^\d{10}$/.test($('#inst-s226-edit-mobile').val() || '')) {
+                showEditError('Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test($('#inst-s226-edit-aadhaar').val() || '')) {
+                showEditError('Aadhaar number must be exactly 12 digits!');
+                return;
+            }
+            var s226EditDobVal = $('#inst-s226-edit-dob').val();
+            if (s226EditDobVal) {
+                var s226EditDob = new Date(s226EditDobVal), s226EditToday = new Date();
+                var s226EditAge = s226EditToday.getFullYear() - s226EditDob.getFullYear();
+                var s226EditMonthDiff = s226EditToday.getMonth() - s226EditDob.getMonth();
+                if (s226EditMonthDiff < 0 || (s226EditMonthDiff === 0 && s226EditToday.getDate() < s226EditDob.getDate())) {
+                    s226EditAge--;
+                }
+                if (s226EditAge < 16) {
+                    showEditError('Student must be at least 16 years old. Current age: ' + s226EditAge + ' years!');
+                    return;
+                }
+            }
+
+            // Academic sections — class 10th mandatory, 12th and professional
+            // all-or-nothing. A document already on record counts as present, so
+            // editing any field never forces a re-upload.
+            var s226StoredDocs = $('#inst-s226-edit-student-form').data('storedDocs') || {};
+            var s226EditSections = [
+                { label: 'Class 10th', prefix: 'ten', stored: s226StoredDocs.ten, required: true,
+                  fields: ['#inst-s226-edit-ten-school', '#inst-s226-edit-ten-board', '#inst-s226-edit-ten-fullmarks', '#inst-s226-edit-ten-obtained'],
+                  doc: '#inst-s226-edit-ten-doc' },
+                { label: 'Class 12th', prefix: 'tw', stored: s226StoredDocs.tw, required: false,
+                  fields: ['#inst-s226-edit-tw-school', '#inst-s226-edit-tw-board', '#inst-s226-edit-tw-fullmarks', '#inst-s226-edit-tw-obtained'],
+                  doc: '#inst-s226-edit-tw-doc' },
+                { label: 'Graduation/Professional', prefix: 'prof', stored: s226StoredDocs.prof, required: false,
+                  fields: ['#inst-s226-edit-prof-institution', '#inst-s226-edit-prof-board', '#inst-s226-edit-prof-fullmarks', '#inst-s226-edit-prof-obtained'],
+                  doc: '#inst-s226-edit-prof-doc' }
+            ];
+            for (var sec = 0; sec < s226EditSections.length; sec++) {
+                var section = s226EditSections[sec];
+                var anyFieldFilled = section.fields.some(function (sel) { return ($(sel).val() || '').trim() !== ''; });
+                var newDoc = $(section.doc)[0].files[0];
+                var hasDoc = !!newDoc || !!section.stored;
+
+                if (!anyFieldFilled && !hasDoc) {
+                    if (section.required) {
+                        showEditError(section.label + ' details are required. Please fill all Class 10th fields (school, board, full marks, marks obtained, document).');
+                        return;
+                    }
+                    continue; // untouched optional section
+                }
+
+                var anyFieldEmpty = section.fields.some(function (sel) { return ($(sel).val() || '').trim() === ''; });
+                if (anyFieldEmpty || !hasDoc) {
+                    showEditError(section.label + ' details are incomplete. If you start filling this section, all fields are required.');
+                    return;
+                }
+            }
+
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
 
             $.ajax({
@@ -5025,7 +6083,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/old-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -5093,7 +6151,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 ['#inst-226-cert-bonafide-enrollment',          '226', 'bonafide_new',         'mode-226-cert-bonafide-new'],
                 ['#inst-226-cert-transfer-enrollment',          '226', 'transfer_new',         'mode-226-cert-transfer-new'],
                 ['#inst-226-cert-course-completion-enrollment', '226', 'course_completion_new','mode-226-cert-course-completion-new'],
-                ['#inst-226-cert-attendance-enrollment',        '226', 'attendance_new',       'mode-226-cert-attendance-new'],
+                // Subject-wise attendance RECORD — same normal/express picker
+                // as every other document, reading its own fee columns.
+                ['#inst-226-a-enrollment',  '226', 'attendance_record_new_fee', 'mode-226-attendance-record-new'],
                 ['#inst-new-t-enrollment',  'new', 'transcript_new', 'mode-new-transcript-new'],
                 ['#inst-new-l-enrollment',  'new', 'lor_new',        'mode-new-lor-new'],
                 ['#inst-new-m-enrollment',  'new', 'moi_new',        'mode-new-moi-new'],
@@ -5104,7 +6164,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 ['#inst-new-cert-bonafide-enrollment',          'new', 'bonafide_new',         'mode-new-cert-bonafide-new'],
                 ['#inst-new-cert-transfer-enrollment',          'new', 'transfer_new',         'mode-new-cert-transfer-new'],
                 ['#inst-new-cert-course-completion-enrollment', 'new', 'course_completion_new','mode-new-cert-course-completion-new'],
-                ['#inst-new-cert-attendance-enrollment',        'new', 'attendance_new',       'mode-new-cert-attendance-new'],
+                // New-student twin of the attendance record picker.
+                ['#inst-new-a-enrollment',  'new', 'attendance_record_new_fee', 'mode-new-attendance-record-new'],
             ];
             function inject() {
                 if (!instModeFees) { setTimeout(inject, 400); return; }
@@ -5526,7 +6587,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
                             '<td class="fze">' + badges + '</td>' +
-                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].duplicate_no ? a.documents[0].duplicate_no : '-') + '</td>' +
+                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].document_serial_no ? a.documents[0].document_serial_no : '-') + '</td>' +
                             '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
                             '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
                     } else {
@@ -5651,7 +6712,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -5939,7 +7000,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + l.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
-                            '<td class="fze">' + (l.lor_no || '-') + '</td>' +
+                            '<td class="fze">' + (l.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -6050,7 +7111,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.moi_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -6160,7 +7221,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.migration_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -6270,7 +7331,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.consolidated_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/226-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -6339,7 +7400,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             { key: 'bonafide',          pane: 'inst-226-cert-bonafide' },
             { key: 'transfer',          pane: 'inst-226-cert-transfer' },
             { key: 'course-completion', pane: 'inst-226-cert-course-completion' },
-            { key: 'attendance',        pane: 'inst-226-cert-attendance' }
         ];
 
         cert226Docs.forEach(function (cd) {
@@ -6401,7 +7461,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 '<td class="fze">' + c.enrollment_no + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
-                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze">' + (c.document_serial_no || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
                                 '<td class="text-center">' + actionHtml + '</td></tr>';
                         }
@@ -6630,7 +7690,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
                             '<td class="fze">' + badges + '</td>' +
-                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.duplicate_no || '-'; }).join('<br>') || '-') + '</td>' +
+                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.document_serial_no || '-'; }).join('<br>') || '-') + '</td>' +
                             '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
                             '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
                     } else {
@@ -6804,7 +7864,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze">' + (t.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -7091,7 +8151,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + l.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
-                            '<td class="fze">' + (l.doc_no || '-') + '</td>' +
+                            '<td class="fze">' + (l.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -7201,7 +8261,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.doc_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -7311,7 +8371,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.doc_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -7421,7 +8481,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
-                            '<td class="fze">' + (m.doc_no || '-') + '</td>' +
+                            '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
                             '<td class="text-center"><a href="{{ url("institute/new-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
                     }
@@ -7491,7 +8551,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             { key: 'bonafide',          pane: 'inst-new-cert-bonafide' },
             { key: 'transfer',          pane: 'inst-new-cert-transfer' },
             { key: 'course-completion', pane: 'inst-new-cert-course-completion' },
-            { key: 'attendance',        pane: 'inst-new-cert-attendance' }
         ];
 
         certNewDocs.forEach(function (cd) {
@@ -7553,7 +8612,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 '<td class="fze">' + c.enrollment_no + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.student_name || '-') + '</td>' +
                                 '<td class="fze text-capitalize">' + (c.course || '-') + '</td>' +
-                                '<td class="fze">' + (c.certificate_no || '-') + '</td>' +
+                                '<td class="fze">' + (c.document_serial_no || '-') + '</td>' +
                                 '<td class="fze text-center">' + (c.issue_date || '-') + '</td>' +
                                 '<td class="text-center">' + actionHtml + '</td></tr>';
                         }
@@ -7637,7 +8696,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 var d = res.data;
                 instNewDEnrollment = d.enrollment_no;
                 // Options arrive as a keyed object — keep the canonical order.
-                var optKeys = ['transcript', 'marksheet', 'certificate', 'lor', 'moi', 'migration', 'consolidated', 'provisional', 'character', 'bonafide', 'transfer', 'course_completion', 'attendance'];
+                var optKeys = ['transcript', 'marksheet', 'certificate', 'lor', 'moi', 'migration', 'consolidated', 'provisional', 'character', 'bonafide', 'transfer', 'course_completion', 'attendance', 'attendance_record'];
                 var list = '';
                 optKeys.forEach(function (k) {
                     var opt = (d.options || {})[k];
@@ -7691,7 +8750,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var helper = opt.enabled
                         ? 'Normal Rs ' + Number(opt.fee || 0).toFixed(2) + (feeExpress > 0 ? ' / Express Rs ' + feeExpress.toFixed(2) : '')
                         : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
-                    var labelMap = { transcript: 'Transcript', certificate: 'Certificate', lor: 'LOR', moi: 'MOI', migration: 'Migration Card', consolidated: 'Consolidated Marksheet', provisional: 'Provisional Certificate', character: 'Character Certificate', bonafide: 'Bonafide Certificate', transfer: 'Transfer Certificate', course_completion: 'Course Completion Certificate', attendance: 'Attendance Certificate' };
+                    var labelMap = { transcript: 'Transcript', certificate: 'Certificate', lor: 'LOR', moi: 'MOI', migration: 'Migration Card', consolidated: 'Consolidated Marksheet', provisional: 'Provisional Certificate', character: 'Character Certificate', bonafide: 'Bonafide Certificate', transfer: 'Transfer Certificate', course_completion: 'Course Completion Certificate', attendance: 'Attendance Certificate', attendance_record: 'Attendance Record' };
                     var optLabel = labelMap[opt.type] || opt.type;
                     list += '<div class="form-check border rounded p-2 mb-2 bg-light">' +
                         '<div class="d-flex align-items-start justify-content-between">' +
@@ -7788,7 +8847,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
                             '<td class="fze">' + badges + '</td>' +
-                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.duplicate_no || '-'; }).join('<br>') || '-') + '</td>' +
+                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.document_serial_no || '-'; }).join('<br>') || '-') + '</td>' +
                             '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
                             '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
                     } else {

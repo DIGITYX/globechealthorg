@@ -66,6 +66,11 @@ class DocumentFee226 extends Model
         'attendance_new_fee_express',
         'attendance_duplicate_fee',
         'attendance_duplicate_fee_express',
+        // Subject-wise attendance RECORD (distinct from the attendance certificate above).
+        'attendance_record_new_fee',
+        'attendance_record_new_fee_express',
+        'attendance_record_duplicate_fee',
+        'attendance_record_duplicate_fee_express',
     ];
 
     protected function casts(): array
@@ -119,6 +124,10 @@ class DocumentFee226 extends Model
             'attendance_new_fee_express'  => 'decimal:2',
             'attendance_duplicate_fee'    => 'decimal:2',
             'attendance_duplicate_fee_express' => 'decimal:2',
+            'attendance_record_new_fee' => 'decimal:2',
+            'attendance_record_new_fee_express' => 'decimal:2',
+            'attendance_record_duplicate_fee' => 'decimal:2',
+            'attendance_record_duplicate_fee_express' => 'decimal:2',
         ];
     }
 
@@ -157,6 +166,20 @@ class DocumentFee226 extends Model
         return (float) ($duplicate
             ? ($mode === 'express' ? $row->transcript_duplicate_fee_express : $row->transcript_duplicate_fee)
             : ($mode === 'express' ? $row->transcript_new_fee_express : $row->transcript_new_fee));
+    }
+
+    /**
+     * Subject-wise attendance RECORD fee (first issue only — re-issues go
+     * through the duplicate-document flow). Separate from the attendance
+     * certificate's `attendance_*` fees.
+     */
+    public static function resolveAttendanceRecordFee(bool $duplicate = false, string $mode = 'normal'): float
+    {
+        $row = self::globalRow();
+
+        return (float) ($duplicate
+            ? ($mode === 'express' ? $row->attendance_record_duplicate_fee_express : $row->attendance_record_duplicate_fee)
+            : ($mode === 'express' ? $row->attendance_record_new_fee_express : $row->attendance_record_new_fee));
     }
 
     /**

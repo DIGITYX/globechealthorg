@@ -78,6 +78,7 @@
     </style>
 </head>
 <body>
+@include('verification._auth-strip', ['authDoc' => $cert ?? null])
     <div class="toolbar">
         <span class="t">RAHSC — {{ $docLabel }} ({{ $batchText ?? '22-26 Batch' }})</span>
         <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
@@ -93,7 +94,8 @@
         </div>
 
         <div class="doc-title"><span>{{ strtoupper($docLabel) }}</span></div>
-        <div class="doc-sub">{{ $sectionText ?? 'STUDENT 22-26' }} · CERTIFICATE NO: {{ $cert->certificate_no }}</div>
+        @include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
+        <div class="doc-sub">{{ $sectionText ?? 'STUDENT 22-26' }}</div>
 
         <div class="certify">
             This is to certify that <span class="hl">{{ $cert->student_name }}</span>,
@@ -111,17 +113,21 @@
 
         <div class="sign-row">
             <div class="sign">
-                @if(!empty($cert->barcode))
-                    <img src="data:image/png;base64,{{ \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128 ? base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode($cert->certificate_no, \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128, 2, 42)) : '' }}" alt="Barcode">
-                @endif
+                {{-- Barcode now comes from the Authentication registry (_auth-strip). --}}
                 <div class="line">Authorised Signatory</div>
                 <div class="role">For RAHSC Organisation</div>
             </div>
         </div>
 
         <div class="serial-bar">
-            <span>Serial No: {{ $cert->serial_no ?: '—' }}</span>
-            @if(!empty($isDuplicate))<span style="color:#8a2d2d;font-weight:700;letter-spacing:1.6px;">DUPLICATE</span>@endif
+            @php
+                try {
+                    $__ds = (isset($authOverride) && $authOverride) ? $authOverride
+                        : app(\App\Services\DocumentAuthenticationService::class)->forSource($cert->getTable(), (int) $cert->getKey());
+                    $docSerial = (string) ($__ds?->document_serial_no ?? '');
+                } catch (\Throwable $e) { $docSerial = ''; }
+            @endphp
+            <span>Serial No: {{ $docSerial ?: '—' }}</span>
             <span>Verify at {{ url('/') }}</span>
         </div>
         <div class="stamp">{{ strtoupper($docLabel) }}</div>

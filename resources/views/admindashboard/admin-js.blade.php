@@ -41,6 +41,43 @@
         toast.show();
     }
 
+    // Double-submit guard for admission forms. A slow upload + repeated clicks
+    // used to send the same student 2-3 times in parallel. Call
+    // beginAdmissionSubmit(form) right before the AJAX request (returns false
+    // when a request from this form is already running) and
+    // endAdmissionSubmit(form) in the request's `complete` callback.
+    function beginAdmissionSubmit(form) {
+        const $form = $(form);
+        if ($form.data('submitting')) {
+            return false;
+        }
+        $form.data('submitting', true);
+        $form.find('[type="submit"]').each(function() {
+            const $btn = $(this);
+            // Remember the prior state — other checks (e.g. seat availability)
+            // may already have disabled the button on purpose.
+            $btn.data('original-html', $btn.html())
+                .data('was-disabled', $btn.prop('disabled'))
+                .prop('disabled', true);
+            if ($btn.is('button')) {
+                $btn.html('<span class="spinner-border spinner-border-sm me-1"></span>Submitting...');
+            }
+        });
+        return true;
+    }
+
+    function endAdmissionSubmit(form) {
+        const $form = $(form);
+        $form.data('submitting', false);
+        $form.find('[type="submit"]').each(function() {
+            const $btn = $(this);
+            $btn.prop('disabled', !!$btn.data('was-disabled'));
+            if ($btn.is('button') && $btn.data('original-html') !== undefined) {
+                $btn.html($btn.data('original-html'));
+            }
+        });
+    }
+
     // Date helpers — top-level scope so ALL blocks (inside and outside
     // $(document).ready) can use them: session, old session, 22-26 session.
     function convertDateToIso(dateStr) {
@@ -83,46 +120,79 @@
         }
     }
 
-    // Check seat availability before admission
-    function checkSeatBeforeAdmission(courseSelector, sessionSelector, monthSelector) {
-        $(courseSelector).on('change', function() {
-            checkAvailability();
-        });
-        $(sessionSelector).on('change', function() {
-            checkAvailability();
-        });
-        $(monthSelector).on('change', function() {
-            checkAvailability();
-        });
+    // ── Seat gate (new student / old student / 22-26) ────────────────────────
+    // A course batch with NO seat limit configured must not accept a new
+    // admission: the admin has to set the limit in Academics -> Seat
+    // Configuration first. A batch configured with 0 seats is explicitly
+    // unlimited, and a full batch is refused as before.
+    //
+    // The gate is keyed on course + session + batch, so it only blocks once all
+    // three are chosen — picking a course alone must not grey out the form while
+    // the batch dropdown is still loading. It disables the form's own submit
+    // button and shows the reason; the POST is refused server-side as well, so a
+    // stale tab or a direct request cannot slip past.
+    function applySeatGate(formSelector, courseSelector, response) {
+        var $form = $(formSelector);
+        $('.seat-gate-warning').remove();
+        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', false);
+        $form.data('seatBlock', null);
 
-    function checkAvailability() {
-            const course = $(courseSelector).val();
-            const session = $(sessionSelector).val();
-            const month = $(monthSelector).val();
+        if (!response) return;
 
-            if (!course) return;
-
-            $.ajax({
-                url: "{{ route('academics-check-seat') }}",
-                type: 'GET',
-                data: { course: course, session: session, month: month },
-                success: function(response) {
-                    if (response.full) {
-                        $('.seat-availability-warning').remove();
-                        $(courseSelector).after(`
-                            <div class="alert alert-danger mt-2 seat-availability-warning" role="alert">
-                                <i class="bi bi-exclamation-circle me-2"></i>
-                                <strong>No seats available!</strong> ${response.message}
-                            </div>
-                        `);
-                        $('#add-student-form-submit').prop('disabled', true);
-                    } else {
-                        $('.seat-availability-warning').remove();
-                        $('#add-student-form-submit').prop('disabled', false);
-                    }
-                }
-            });
+        if (response.configured === true && response.unlimited === true) {
+            $(courseSelector).after('<div class="alert alert-info mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-infinity me-2"></i><strong>Unlimited seats</strong> for this batch.</div>');
+            return;
         }
+
+        var message = null;
+        if (response.configured === false) {
+            message = response.message || 'No seat limit is set for this course batch. Please set the seat limit before admitting a student.';
+        } else if (response.full || response.is_full) {
+            message = 'No seats available! ' + (response.message || '');
+        }
+
+        if (!message) return;
+
+        $form.data('seatBlock', message);
+        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', true);
+        $(courseSelector).after('<div class="alert alert-danger mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
+        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
+    }
+
+    // Guard re-checked when the form is submitted (in case the cached state is
+    // stale, the server refuses it too).
+    function seatGateBlocks(form) {
+        var message = $(form).data('seatBlock');
+        if (!message) return false;
+        var $form = $(form);
+        $form.find('.seat-gate-warning').remove();
+        $form.prepend('<div class="alert alert-danger seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
+        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
+        return true;
+    }
+
+    function initSeatGate(formSelector, courseSelector, sessionSelector, monthSelector, endpoint) {
+        // Two ready blocks wire the same forms; only bind once.
+        var flag = 'seatGateInit:' + formSelector;
+        if ($(document).data(flag)) return;
+        $(document).data(flag, true);
+
+        $(document).on('change', courseSelector + ', ' + sessionSelector + ', ' + monthSelector, function() {
+            var course  = $(courseSelector).val();
+            var session = $(sessionSelector).val();
+            var month   = $(monthSelector).val();
+
+            // Without the whole course+session+batch key the batch is unknown:
+            // clear the gate instead of blocking on an unanswerable question.
+            if (!course || !session || !month) {
+                applySeatGate(formSelector, courseSelector, null);
+                return;
+            }
+
+            $.get(endpoint, { course: course, session: session, month: month }, function(response) {
+                applySeatGate(formSelector, courseSelector, response);
+            });
+        });
     }
 
     $(document).ready(function() {
@@ -343,7 +413,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #enrollment-verification-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
+        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #enrollment-verification-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu, #employer-registration-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -365,6 +435,7 @@
         Shownavsubmenubar('#student-22-26-nav', '#student-22-26-navsubmenu');
         Shownavsubmenubar('#student-new-nav', '#student-new-navsubmenu');
         Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
+        Shownavsubmenubar('#employer-registration-nav', '#employer-registration-navsubmenu');
         Shownavsubmenubar('#pledge-nav', '#pledge-navsubmenu');
         Shownavsubmenubar('#enrollment-verification-nav', '#enrollment-verification-navsubmenu');
         Shownavsubmenubar('#passout-students-nav', '#passout-students-navsubmenu');
@@ -390,6 +461,7 @@
         Hideonclick('#academics-22-26-navsubmenu');
         Hideonclick('#student-22-26-navsubmenu');
         Hideonclick('#student-new-navsubmenu');
+        Hideonclick('#employer-registration-navsubmenu');
 
         $('#dashboard #admin-submenus .list-group-item').on('mouseover', function() {
             $(this).css({
@@ -878,6 +950,26 @@
             {
                 nav: '.nav-admin-info',
                 view: '.admin-info-view-data'
+            },
+            {
+                nav: '.nav-contact-messages',
+                view: '.contact-messages-view-data'
+            },
+            {
+                nav: '.nav-careers-content',
+                view: '.careers-content-view-data'
+            },
+            {
+                nav: '.nav-career-applications',
+                view: '.career-applications-view-data'
+            },
+            {
+                nav: '.nav-employer-registrations',
+                view: '.employer-registrations-view-data'
+            },
+            {
+                nav: '.nav-employer-registration-content',
+                view: '.employer-registration-content-view-data'
             },
             {
                 nav: '.nav-aha-edge-content',
@@ -4547,12 +4639,23 @@
                 }
             }
 
+            const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
+            if (!beginAdmissionSubmit(submitForm)) {
+                return;
+            }
             $.ajax({
                 type: 'POST',
                 url: "{{ route('add-student-personal-details') }}",
                 data: formData,
                 processData: false,
                 contentType: false,
+                complete: function() {
+                    endAdmissionSubmit(submitForm);
+                },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') || $('input[name="_token"]', this).val() || ''
                 },
@@ -5433,12 +5536,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     return;
                 }
             }
+            const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
+            if (!beginAdmissionSubmit(submitForm)) {
+                return;
+            }
             $.ajax({
                 url: "{{ route('student-226-admission') }}",
                 method: 'POST',
                 data: new FormData(this),
                 processData: false,
                 contentType: false,
+                complete: function() {
+                    endAdmissionSubmit(submitForm);
+                },
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');
@@ -7480,6 +7594,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#edit-institute-date').val(editDate);
                     $('#edit-institute-years').val(inst.institute_years || '');
                     $('#edit-center-fee-type').val(inst.center_fee_type || '');
+                    $('#edit-new-old-fee-type').val(inst.old_fee_type || '');
                     // Fee-tier allotment options were trimmed to Old Fee 1-3 (they come from
                     // the Academic Old / 22-26 center fee menus). Legacy consultant/new-fee
                     // allotments deliberately show as "-- None --" instead of a blank select.
@@ -9176,12 +9291,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     return;
                 }
             }
+            const submitForm = this;
+            // Seat gate: refuse the POST when this batch has no seat limit or is full.
+            if (seatGateBlocks(submitForm)) {
+                return;
+            }
+            if (!beginAdmissionSubmit(submitForm)) {
+                return;
+            }
             $.ajax({
                 url: "{{ route('old-student-admission') }}",
                 method: 'POST',
                 data: new FormData(this),
                 processData: false,
                 contentType: false,
+                complete: function() {
+                    endAdmissionSubmit(submitForm);
+                },
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');
@@ -9756,8 +9882,10 @@ $(document).on('change', '#occupied-course, #occupied-session, #occupied-month',
             const $msg     = $('.seat-availability-msg');
             if (!course) { $msg.text(''); return; }
             $.get("{{ route('academics-check-seat') }}", { course: course, session: session, month: month }, function(r) {
-                if (r.total === null) {
+                if (r.configured === false || r.total === null) {
                     $msg.removeClass('text-danger text-success text-warning').addClass('text-muted').text(r.message);
+                } else if (r.unlimited) {
+                    $msg.removeClass('text-danger text-success text-warning').addClass('text-info').text('\u221E Unlimited seats (no cap) \u2014 ' + r.occupied + ' admitted so far.');
                 } else if (r.full) {
                     $msg.removeClass('text-muted text-success text-warning').addClass('text-danger').text('⚠ ' + r.message);
                 } else if (r.available <= Math.ceil(r.total * 0.1)) {
@@ -9811,20 +9939,22 @@ $(document).on('change', '#occupied-course, #occupied-session, #occupied-month',
             $.get("{{ route('academics-fetch-occupied') }}", { department: dept, session: session }, function(r) {
                 if (r.status == 200 && r.data.length) {function occupiedCap(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : '-'; }
 const rows = r.data.map((item, i) => {
-    const statusBadge = item.is_full
+    const statusBadge = item.unlimited
+                            ? '<span class="badge bg-info text-dark fze">Unlimited</span>'
+                            : (item.is_full
                             ? '<span class="badge bg-danger fze">Full</span>'
                             : (item.available <= Math.ceil(item.total_seats * 0.1)
                                 ? '<span class="badge bg-warning text-dark fze">Almost Full</span>'
-                                : '<span class="badge bg-success fze">Available</span>');
+                                : '<span class="badge bg-success fze">Available</span>'));
                         return `
                             <tr>
                                 <td class="text-center fze">${i + 1}</td>            <td class="text-capitalize fze">${occupiedCap(item.department)}</td>
             <td class="text-capitalize fze">${occupiedCap(item.course)}</td>                        <td class="text-capitalize fze">${occupiedCap(item.session)}</td>
                         <td class="text-center fze">${item.year || '-'}</td>
                         <td class="text-capitalize fze">${occupiedCap(item.month)}</td>
-                                <td class="text-center fze fw-bold">${item.total_seats}</td>
+                                <td class="text-center fze fw-bold">${item.unlimited ? 'No limit' : item.total_seats}</td>
                                 <td class="text-center fze">${item.occupied}</td>
-                                <td class="text-center fze fw-bold ${item.is_full ? 'text-danger' : 'text-success'}">${item.available}</td>
+                                <td class="text-center fze fw-bold ${item.is_full ? 'text-danger' : 'text-success'}">${item.unlimited ? 'Unlimited' : item.available}</td>
                                 <td class="text-center">${statusBadge}</td>
                                 <td class="text-center">
                                     <button class="btn btn-sm btn-primary shadow-none border-0 fze me-1 edit-seat-btn"
@@ -10960,7 +11090,9 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        checkSeatBeforeAdmission('#applicant-course', '#applicant-session', '#applicant-months');
+        initSeatGate('#personal-details-form-show', '#applicant-course', '#applicant-session', '#applicant-months', "{{ route('academics-check-seat') }}");
+        initSeatGate('#old-student-admission', '#old-course', '#old-session', '#old-months', "{{ route('academics-old-check-seat') }}");
+        initSeatGate('#student-226-admission', '#s226-course', '#s226-session', '#s226-months', "{{ route('academics-22-26-check-seat') }}");
 
         // ===== BATCH MONTHS CONFIGURATION =====
         const monthsList = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -11321,7 +11453,9 @@ function dsFormatDisplay(dateStr) {
         // ===== ADMISSION FORM INITIALIZATIONS =====
         showCourseDetailsPanel('#applicant-course', '#admin-course-info-panel');
         populateBatchMonths('#applicant-course', '#applicant-session', '#applicant-year', '#applicant-months');
-        checkSeatBeforeAdmission('#applicant-course', '#applicant-session', '#applicant-months');
+        initSeatGate('#personal-details-form-show', '#applicant-course', '#applicant-session', '#applicant-months', "{{ route('academics-check-seat') }}");
+        initSeatGate('#old-student-admission', '#old-course', '#old-session', '#old-months', "{{ route('academics-old-check-seat') }}");
+        initSeatGate('#student-226-admission', '#s226-course', '#s226-session', '#s226-months', "{{ route('academics-22-26-check-seat') }}");
         // NOTE: the occupied (Seat Configuration) month dropdown is handled solely by
         // loadOccupiedBatchMonths() — it enforces source:'occupied' + department scoping
         // so months only appear when a batch schedule exists for the selected
@@ -11408,7 +11542,9 @@ function dsFormatDisplay(dateStr) {
                     fee1: $(this).find('.cf-fee1').val(),
                     fee2: $(this).find('.cf-fee2').val(),
                     fee3: $(this).find('.cf-fee3').val(),
-                    old: $(this).find('.cf-old-fee').val(),
+                    old1: $(this).find('.cf-old-fee1').val(),
+                    old2: $(this).find('.cf-old-fee2').val(),
+                    old3: $(this).find('.cf-old-fee3').val(),
                     consultant: $(this).find('.cf-consultant-fee').val()
                 };
             });
@@ -11457,7 +11593,7 @@ function dsFormatDisplay(dateStr) {
                             // Distinguish "department has no courses" from "no search match"
                             $('#cf-add-table-wrapper').show();
                             $('#cf-add-empty').hide();
-                            $('#cf-add-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                            $('#cf-add-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
                             $('#cf-add-pagination').empty();
                             return;
                         }
@@ -11483,7 +11619,9 @@ function dsFormatDisplay(dateStr) {
                         const v1 = pending.fee1 !== undefined ? pending.fee1 : (existing.center_fee1 ?? 0);
                         const v2 = pending.fee2 !== undefined ? pending.fee2 : (existing.center_fee2 ?? 0);
                         const v3 = pending.fee3 !== undefined ? pending.fee3 : (existing.center_fee3 ?? 0);
-                        const vo = pending.old !== undefined ? pending.old : (existing.old_fee ?? 0);
+                        const vo1 = pending.old1 !== undefined ? pending.old1 : (existing.old_fee1 ?? 0);
+                        const vo2 = pending.old2 !== undefined ? pending.old2 : (existing.old_fee2 ?? 0);
+                        const vo3 = pending.old3 !== undefined ? pending.old3 : (existing.old_fee3 ?? 0);
                         const vc = pending.consultant !== undefined ? pending.consultant : (existing.consultant_fee ?? 0);
                         rows += `
                             <tr data-course="${courseName}" data-duration="${cfDuration}" data-department="${dept}">
@@ -11493,7 +11631,9 @@ function dsFormatDisplay(dateStr) {
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee1 text-center" min="0" step="0.01" value="${v1}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee2 text-center" min="0" step="0.01" value="${v2}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
-                                <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee text-center" min="0" step="0.01" value="${vo}" placeholder="0"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee1 text-center" min="0" step="0.01" value="${vo1}" placeholder="0"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee2 text-center" min="0" step="0.01" value="${vo2}" placeholder="0"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee3 text-center" min="0" step="0.01" value="${vo3}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-consultant-fee text-center" min="0" step="0.01" value="${vc}" placeholder="0"></td>
                                 <td class="text-center align-middle">
                                     <button class="btn btn-sm text-white fze cf-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-duration="${cfDuration}" data-dept="${dept}">
@@ -11581,7 +11721,9 @@ function dsFormatDisplay(dateStr) {
                     center_fee1: feeData.fee1,
                     center_fee2: feeData.fee2,
                     center_fee3: feeData.fee3,
-                    old_fee: feeData.old,
+                    old_fee1: feeData.old1,
+                    old_fee2: feeData.old2,
+                    old_fee3: feeData.old3,
                     consultant_fee: feeData.consultant
                 },
                 success: function () {
@@ -11621,7 +11763,9 @@ function dsFormatDisplay(dateStr) {
                 fee1: row.find('.cf-fee1').val(),
                 fee2: row.find('.cf-fee2').val(),
                 fee3: row.find('.cf-fee3').val(),
-                old: row.find('.cf-old-fee').val(),
+                old1: row.find('.cf-old-fee1').val(),
+                old2: row.find('.cf-old-fee2').val(),
+                old3: row.find('.cf-old-fee3').val(),
                 consultant: row.find('.cf-consultant-fee').val()
             };
             saveCenterFeeData(dept, course, feeData, btn, null, false, duration);
@@ -11738,7 +11882,7 @@ function dsFormatDisplay(dateStr) {
                             // Distinguish "department has no courses" from "no search match"
                             $('#cf-view-table-wrapper').show();
                             $('#cf-view-empty').hide();
-                            $('#cf-view-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                            $('#cf-view-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
                             $('#cf-view-pagination').empty();
                             return;
                         }
@@ -11767,7 +11911,9 @@ function dsFormatDisplay(dateStr) {
                                     data-fee1="${f.center_fee1}"
                                     data-fee2="${f.center_fee2}"
                                     data-fee3="${f.center_fee3}"
-                                    data-old="${f.old_fee}"
+                                    data-old1="${f.old_fee1}"
+                                    data-old2="${f.old_fee2}"
+                                    data-old3="${f.old_fee3}"
                                     data-con="${f.consultant_fee}">
                                     <i class="bi bi-pencil"></i> Edit
                                 </button>
@@ -11784,7 +11930,9 @@ function dsFormatDisplay(dateStr) {
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee1 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee2 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee3 : 0)}</td>
-                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee : 0)}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee1 : 0)}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee2 : 0)}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee3 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.consultant_fee : 0)}</td>
                                 <td class="text-center align-middle">${actions}</td>
                             </tr>`;
@@ -11856,7 +12004,9 @@ function dsFormatDisplay(dateStr) {
             $('#cf-edit-fee1').val(btn.data('fee1'));
             $('#cf-edit-fee2').val(btn.data('fee2'));
             $('#cf-edit-fee3').val(btn.data('fee3'));
-            $('#cf-edit-old-fee').val(btn.data('old'));
+            $('#cf-edit-old-fee1').val(btn.data('old1'));
+            $('#cf-edit-old-fee2').val(btn.data('old2'));
+            $('#cf-edit-old-fee3').val(btn.data('old3'));
             $('#cf-edit-consultant-fee').val(btn.data('con'));
             $('.result-cf-edit').html('');
             new bootstrap.Modal(document.getElementById('editCenterFeeModal')).show();
@@ -11872,7 +12022,9 @@ function dsFormatDisplay(dateStr) {
             const fee1    = $('#cf-edit-fee1').val();
             const fee2    = $('#cf-edit-fee2').val();
             const fee3    = $('#cf-edit-fee3').val();
-            const oldFee  = $('#cf-edit-old-fee').val();
+            const oldFee1 = $('#cf-edit-old-fee1').val();
+            const oldFee2 = $('#cf-edit-old-fee2').val();
+            const oldFee3 = $('#cf-edit-old-fee3').val();
             const conFee  = $('#cf-edit-consultant-fee').val();
 
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-2"></i>Saving...');
@@ -11888,7 +12040,9 @@ function dsFormatDisplay(dateStr) {
                     center_fee1: fee1,
                     center_fee2: fee2,
                     center_fee3: fee3,
-                    old_fee: oldFee,
+                    old_fee1: oldFee1,
+                    old_fee2: oldFee2,
+                    old_fee3: oldFee3,
                     consultant_fee: conFee
                 },
                 success: function () {
@@ -13795,6 +13949,76 @@ function dsFormatDisplay(dateStr) {
 
         // ─── ADMIN INFO CRUD ──────────────────────────────────────────
 
+        // FAQ repeater for the Contact Us page. Each row keeps a unique index in
+        // its field names (faqs[i][question] / faqs[i][answer]) so the form's
+        // FormData posts them as an array — gaps are fine, the server filters.
+        let adminInfoFaqSeq = 0;
+
+        function adminInfoEsc(value) {
+            return $('<div>').text(value == null ? '' : String(value)).html().replace(/"/g, '&quot;');
+        }
+
+        function adminInfoFaqRowHtml(question, answer) {
+            const i = adminInfoFaqSeq++;
+            return '<div class="border rounded-2 p-2 admin-info-faq-row" style="background-color:#fffdf8;">'
+                + '<div class="d-flex justify-content-between align-items-center mb-2">'
+                + '<small class="fze main-font fw-bold text-muted text-uppercase">faq ' + (i + 1) + '</small>'
+                + '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze admin-info-faq-remove"><i class="bi bi-trash me-1"></i>Remove</button>'
+                + '</div>'
+                + '<input type="text" class="form-control shadow-none fze main-font mb-2 admin-info-faq-question" name="faqs[' + i + '][question]" maxlength="255" placeholder="Question, e.g. How do I apply for admission?" value="' + adminInfoEsc(question) + '">'
+                + '<textarea class="form-control shadow-none fze main-font admin-info-faq-answer" name="faqs[' + i + '][answer]" rows="2" maxlength="2000" placeholder="Answer">' + adminInfoEsc(answer) + '</textarea>'
+                + '</div>';
+        }
+
+        function toggleAdminInfoFaqsEmpty() {
+            $('#admin-info-faqs-empty').toggle($('#admin-info-faqs .admin-info-faq-row').length === 0);
+        }
+
+        function renderAdminInfoFaqs(faqs) {
+            const $box = $('#admin-info-faqs').empty();
+            (faqs || []).forEach(function(faq) {
+                $box.append(adminInfoFaqRowHtml(faq.question || '', faq.answer || ''));
+            });
+            toggleAdminInfoFaqsEmpty();
+        }
+
+        $(document).on('click', '#admin-info-add-faq', function() {
+            $('#admin-info-faqs').append(adminInfoFaqRowHtml('', ''));
+            toggleAdminInfoFaqsEmpty();
+        });
+
+        $(document).on('click', '.admin-info-faq-remove', function() {
+            $(this).closest('.admin-info-faq-row').remove();
+            toggleAdminInfoFaqsEmpty();
+        });
+
+        // One row per day in Office Hours. "Closed" clears and disables that
+        // day's time inputs, so the row reads as shut and the save posts
+        // office_hours[<day>][closed]=1 (the controller stores it as closed).
+        function setAdminHoursRowState($row) {
+            if (!$row || !$row.length) return;
+            const closed = $row.find('.admin-hours-closed').prop('checked');
+            $row.toggleClass('is-closed', closed);
+            $row.find('.admin-hours-time').prop('disabled', closed);
+            if (closed) {
+                $row.find('.admin-hours-time').val('');
+            }
+        }
+
+        $(document).on('change', '.admin-hours-closed', function() {
+            setAdminHoursRowState($(this).closest('.admin-hours-row'));
+        });
+
+        // Picking a time on a row marked Closed opens that day again.
+        $(document).on('change', '.admin-hours-time', function() {
+            const $row = $(this).closest('.admin-hours-row');
+            const $closed = $row.find('.admin-hours-closed');
+            if ($(this).val() !== '' && $closed.prop('checked')) {
+                $closed.prop('checked', false);
+                setAdminHoursRowState($row);
+            }
+        });
+
         // Load admin info data into form
         function loadAdminInfo() {
             $.get('{{ route("fetch-admin-info") }}', (response) => {
@@ -13810,6 +14034,18 @@ function dsFormatDisplay(dateStr) {
                     $('#admin-info-linkedin').val(response.linkedin || '');
                     $('#admin-info-youtube').val(response.youtube || '');
                     $('#admin-info-thread').val(response.thread || '');
+                    // Contact Us page: per-day office hours + the FAQ list.
+                    // A day with no saved times is shown with its Closed switch on.
+                    const officeHours = response.office_hours || {};
+                    ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].forEach(function(day) {
+                        const slot = officeHours[day] || {};
+                        const hasHours = !!(slot.open && slot.close);
+                        $('#admin-info-hours-' + day + '-open').val(slot.open || '');
+                        $('#admin-info-hours-' + day + '-close').val(slot.close || '');
+                        $('#admin-info-hours-' + day + '-closed').prop('checked', !hasHours);
+                        setAdminHoursRowState($('#admin-info-hours-' + day + '-closed').closest('.admin-hours-row'));
+                    });
+                    renderAdminInfoFaqs(response.faqs || []);
                     $('#admin-info-toggle').prop('checked', response.is_active == 1);
                     // Show preview
                     let previewHtml = '<div class="row">';
@@ -13828,11 +14064,19 @@ function dsFormatDisplay(dateStr) {
                     if (response.thread) socials.push('<a href="' + response.thread + '" target="_blank"><i class="bi bi-threads me-2"></i>Threads</a>');
                     previewHtml += socials.length ? socials.join(' &nbsp;|&nbsp; ') : '—';
                     previewHtml += '</p></div>';
+                    // Office hours + FAQ count — the same values the Contact Us page renders.
+                    const hoursSummary = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].map(function(day) {
+                        const slot = (response.office_hours || {})[day];
+                        return '<span class="me-3"><b class="text-capitalize">' + day.slice(0, 3) + ':</b> ' + (slot && slot.open && slot.close ? slot.open + ' – ' + slot.close : 'Closed') + '</span>';
+                    }).join('');
+                    previewHtml += '<div class="col-12"><strong class="fze">Office hours:</strong><p class="fze text-muted mb-2">' + hoursSummary + '</p></div>';
+                    previewHtml += '<div class="col-12"><strong class="fze">FAQ:</strong><p class="fze text-muted mb-2">' + ((response.faqs || []).length) + ' question(s)</p></div>';
                     previewHtml += '<div class="col-12 mt-2"><span class="badge ' + (response.is_active ? 'bg-success' : 'bg-secondary') + ' fze">' + (response.is_active ? '✓ Dynamic data active' : '✗ Using static defaults') + '</span></div>';
                     previewHtml += '</div>';
                     $('#admin-info-preview-body').html(previewHtml);
                 } else {
                     $('#admin-info-toggle').prop('checked', false);
+                    renderAdminInfoFaqs([]);
                     $('#admin-info-preview-body').html('<p class="text-muted fze text-center mb-0"><i class="bi bi-info-circle me-2"></i>No admin info saved yet. Fill the form and save.</p>');
                 }
             }).fail(function() {
@@ -13887,6 +14131,758 @@ function dsFormatDisplay(dateStr) {
                 }
             });
         });
+
+        // ─── CONTACT US MESSAGES ──────────────────────────────────────
+
+        function loadContactMessages() {
+            const $body = $('#contact-messages-body');
+            $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading messages...</td></tr>');
+            $.get('{{ route("fetch-contact-messages") }}', function(res) {
+                const rows = (res && res.data) || [];
+                const unread = (res && res.unread) || 0;
+                $('#contact-messages-unread-count').text(unread + ' unread');
+                if (unread) {
+                    $('#contact-messages-unread-badge').text(unread).removeClass('d-none');
+                } else {
+                    $('#contact-messages-unread-badge').addClass('d-none');
+                }
+                if (!rows.length) {
+                    $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>No messages yet. Submissions from the Contact Us page will appear here.</td></tr>');
+                    return;
+                }
+                $body.empty();
+                rows.forEach(function(m, i) {
+                    const isUnread = !m.is_read;
+                    $body.append(
+                        '<tr class="' + (isUnread ? 'table-warning' : '') + '">' +
+                        '<td class="text-center fze">' + (i + 1) + '</td>' +
+                        '<td class="fze text-nowrap">' + adminInfoEsc(m.received_at) + '</td>' +
+                        '<td class="fze">' +
+                        '<div class="fw-bold">' + adminInfoEsc(m.name) + (isUnread ? ' <span class="badge bg-danger">new</span>' : '') + '</div>' +
+                        '<div><a href="mailto:' + adminInfoEsc(m.email) + '">' + adminInfoEsc(m.email) + '</a></div>' +
+                        '<div><a href="tel:' + adminInfoEsc(m.phone) + '">' + adminInfoEsc(m.phone) + '</a></div>' +
+                        '</td>' +
+                        '<td class="fze"><span class="badge bg-secondary">' + adminInfoEsc(m.topic) + '</span></td>' +
+                        '<td class="fze" style="min-width:240px;white-space:pre-wrap;">' + adminInfoEsc(m.message) + '</td>' +
+                        '<td class="text-center fze">' + (m.is_read ? '<span class="badge bg-success">read</span>' : '<span class="badge bg-warning text-dark">unread</span>') + '</td>' +
+                        '<td class="text-center text-nowrap">' +
+                        '<button type="button" class="btn btn-sm ' + (m.is_read ? 'btn-outline-secondary' : 'btn-outline-success') + ' shadow-none fze contact-message-toggle me-1" data-id="' + m.id + '" title="Mark as ' + (m.is_read ? 'unread' : 'read') + '"><i class="bi ' + (m.is_read ? 'bi-envelope' : 'bi-envelope-open') + '"></i></button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze contact-message-delete" data-id="' + m.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                        '</td>' +
+                        '</tr>'
+                    );
+                });
+            }).fail(function() {
+                $body.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Could not load contact messages.</td></tr>');
+            });
+        }
+
+        $(document).on('click', '.nav-contact-messages', loadContactMessages);
+        $(document).on('click', '#contact-messages-refresh', loadContactMessages);
+
+        $(document).on('click', '.contact-message-toggle', function() {
+            const id = $(this).data('id');
+            $.post('{{ route("toggle-contact-message-read") }}', { id: id, _token: '{{ csrf_token() }}' })
+                .done(function() { loadContactMessages(); })
+                .fail(function() { alert('Could not update this message.'); });
+        });
+
+        $(document).on('click', '.contact-message-delete', function() {
+            if (!confirm('Delete this message permanently?')) return;
+            const id = $(this).data('id');
+            $.post('{{ route("delete-contact-message") }}', { id: id, _token: '{{ csrf_token() }}' })
+                .done(function() { loadContactMessages(); })
+                .fail(function() { alert('Could not delete this message.'); });
+        });
+
+        // Show the unread badge without waiting for the menu to be opened.
+        if ($('#contact-messages-unread-badge').length) {
+            loadContactMessages();
+        }
+
+        // ─── CAREERS: JOB POSTINGS ───────────────────────────────────
+
+        let careerJobsCache = [];
+        let careerJobsPage = 1;
+        const CAREER_PER_PAGE = 10;
+
+        function careerJobField(name) {
+            return $('#career-job-' + name);
+        }
+
+        // Filters run in the browser over the already-loaded list (search text,
+        // published/draft, GAHSC/partner).
+        function careerJobsFiltered() {
+            const q = ($('#career-jobs-search').val() || '').trim().toLowerCase();
+            const status = $('#career-jobs-status').val() || 'all';
+            const owner = $('#career-jobs-owner').val() || 'all';
+            return careerJobsCache.filter(function(job) {
+                if (status === 'published' && !job.is_active) return false;
+                if (status === 'draft' && job.is_active) return false;
+                if (owner === 'own' && !job.is_own) return false;
+                if (owner === 'partner' && job.is_own) return false;
+                if (q) {
+                    const hay = [job.title, job.organization, job.location, job.job_type, job.experience]
+                        .join(' ').toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+        }
+
+        // Small numbered pager used by both career tables. Page numbers are
+        // windowed (max 5 shown) so long lists stay compact.
+        function careerPaginationHtml(total, page, perPage, target) {
+            if (!total) return '';
+            const pages = Math.max(1, Math.ceil(total / perPage));
+            const from = (page - 1) * perPage + 1;
+            const to = Math.min(total, page * perPage);
+            let html = '<div class="d-flex flex-wrap align-items-center gap-2">';
+            html += '<small class="text-muted fze">Showing ' + from + '\u2013' + to + ' of ' + total + '</small>';
+            html += '<nav class="ms-auto" aria-label="Pagination"><ul class="pagination pagination-sm mb-0">';
+            html += '<li class="page-item ' + (page <= 1 ? 'disabled' : '') + '"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="' + (page - 1) + '" aria-label="Previous">&laquo;</button></li>';
+            const start = Math.max(1, Math.min(page - 2, pages - 4));
+            const end = Math.min(pages, start + 4);
+            if (start > 1) {
+                html += '<li class="page-item"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="1">1</button></li>';
+                if (start > 2) html += '<li class="page-item disabled"><span class="page-link">...</span></li>';
+            }
+            for (let p = start; p <= end; p++) {
+                html += '<li class="page-item ' + (p === page ? 'active' : '') + '"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="' + p + '">' + p + '</button></li>';
+            }
+            if (end < pages) {
+                if (end < pages - 1) html += '<li class="page-item disabled"><span class="page-link">...</span></li>';
+                html += '<li class="page-item"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="' + pages + '">' + pages + '</button></li>';
+            }
+            html += '<li class="page-item ' + (page >= pages ? 'disabled' : '') + '"><button type="button" class="page-link shadow-none career-page" data-target="' + target + '" data-page="' + (page + 1) + '" aria-label="Next">&raquo;</button></li>';
+            html += '</ul></nav></div>';
+            return html;
+        }
+
+        function renderCareerJobs() {
+            const $body = $('#career-jobs-body');
+            const rows = careerJobsFiltered();
+            const pages = Math.max(1, Math.ceil(rows.length / CAREER_PER_PAGE));
+            if (careerJobsPage > pages) careerJobsPage = pages;
+            const startIndex = (careerJobsPage - 1) * CAREER_PER_PAGE;
+            const visible = rows.slice(startIndex, startIndex + CAREER_PER_PAGE);
+            $('#career-jobs-filter-count').text(careerJobsCache.length
+                ? 'Showing ' + rows.length + ' of ' + careerJobsCache.length + ' job(s)'
+                : '');
+            $('#career-jobs-pagination').html(careerPaginationHtml(rows.length, careerJobsPage, CAREER_PER_PAGE, 'jobs'));
+            if (!careerJobsCache.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-briefcase me-2"></i>No jobs posted yet. Fill the form above and save to publish one.</td></tr>');
+                return;
+            }
+            if (!rows.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-funnel me-2"></i>No jobs match these filters.</td></tr>');
+                return;
+            }
+            $body.empty();
+            visible.forEach(function(job, i) {
+                    $body.append(
+                        '<tr class="' + (job.is_active ? '' : 'table-secondary') + '">' +
+                        '<td class="text-center fze">' + (startIndex + i + 1) + '</td>' +
+                        '<td class="fze">' +
+                        '<div class="fw-bold">' + adminInfoEsc(job.title) + '</div>' +
+                        '<div class="text-muted">' + adminInfoEsc(job.organization) +
+                        (job.is_own ? ' <span class="badge bg-danger">GAHSC</span>' : ' <span class="badge bg-secondary">Partner</span>') + '</div>' +
+                        '</td>' +
+                        '<td class="fze">' + adminInfoEsc(job.job_type || '—') +
+                        '<div class="text-muted">' + adminInfoEsc(job.location || '—') + '</div></td>' +
+                        '<td class="fze text-nowrap">' + adminInfoEsc(job.posted_label || '—') +
+                        '<div class="text-muted">' + adminInfoEsc(job.posted_ago || '') + '</div></td>' +
+                        '<td class="text-center fze">' + job.applications + '</td>' +
+                        '<td class="text-center fze">' + (job.is_active ? '<span class="badge bg-success">published</span>' : '<span class="badge bg-secondary">draft</span>') + '</td>' +
+                        '<td class="text-center text-nowrap">' +
+                        '<button type="button" class="btn btn-sm btn-outline-primary shadow-none fze career-job-edit me-1" data-id="' + job.id + '" title="Edit"><i class="bi bi-pencil"></i></button>' +
+                        '<button type="button" class="btn btn-sm ' + (job.is_active ? 'btn-outline-warning' : 'btn-outline-success') + ' shadow-none fze career-job-toggle me-1" data-id="' + job.id + '" title="' + (job.is_active ? 'Unpublish' : 'Publish') + '"><i class="bi ' + (job.is_active ? 'bi-eye-slash' : 'bi-eye') + ' me-1"></i>' + (job.is_active ? 'Unpublish' : 'Publish') + '</button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze career-job-delete" data-id="' + job.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                        '</td></tr>'
+                    );
+            });
+        }
+
+        function loadCareerJobs() {
+            const $body = $('#career-jobs-body');
+            $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading jobs...</td></tr>');
+            $.get('{{ route("fetch-career-jobs") }}', function(res) {
+                careerJobsCache = (res && res.data) || [];
+                renderCareerJobs();
+            }).fail(function() {
+                $body.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Could not load jobs.</td></tr>');
+            });
+        }
+
+        $(document).on('input', '#career-jobs-search', function() { careerJobsPage = 1; renderCareerJobs(); });
+        $(document).on('change', '#career-jobs-status, #career-jobs-owner', function() { careerJobsPage = 1; renderCareerJobs(); });
+        $(document).on('click', '#career-jobs-clear', function() {
+            $('#career-jobs-search').val('');
+            $('#career-jobs-status').val('all');
+            $('#career-jobs-owner').val('all');
+            careerJobsPage = 1;
+            renderCareerJobs();
+        });
+
+        function resetCareerJobForm() {
+            $('#career-job-form')[0].reset();
+            careerJobField('id').val('');
+            careerJobField('own').prop('checked', false);
+            careerJobField('active').prop('checked', true);
+            careerJobField('posted').val('{{ now()->format("Y-m-d") }}');
+            $('#career-job-form .career-job-form-result, .career-job-form-result').html('');
+        }
+
+        $(document).on('click', '#career-job-reset', resetCareerJobForm);
+        $(document).on('click', '.nav-careers-content', loadCareerJobs);
+
+        // Start every visit with a clean form: new job, published, today's date.
+        if ($('#career-job-form').length) {
+            resetCareerJobForm();
+        }
+
+        $(document).on('click', '.career-job-edit', function() {
+            const id = String($(this).data('id'));
+            const job = careerJobsCache.find(function(j) { return String(j.id) === id; });
+            if (!job) return;
+            careerJobField('id').val(job.id);
+            careerJobField('title').val(job.title || '');
+            careerJobField('organization').val(job.organization || '');
+            careerJobField('location').val(job.location || '');
+            careerJobField('type').val(job.job_type || '');
+            careerJobField('experience').val(job.experience || '');
+            careerJobField('salary').val(job.salary || '');
+            careerJobField('posted').val(job.posted_at || '');
+            careerJobField('description').val(job.description || '');
+            careerJobField('requirements').val(job.requirements || '');
+            careerJobField('responsibilities').val(job.responsibilities || '');
+            careerJobField('own').prop('checked', !!job.is_own);
+            careerJobField('active').prop('checked', !!job.is_active);
+            document.getElementById('career-job-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        $('#career-job-form').on('submit', function(e) {
+            e.preventDefault();
+            const $result = $('.career-job-form-result');
+            const payload = {
+                id: careerJobField('id').val() || '',
+                title: careerJobField('title').val(),
+                organization: careerJobField('organization').val(),
+                is_own: careerJobField('own').is(':checked') ? 1 : 0,
+                location: careerJobField('location').val(),
+                job_type: careerJobField('type').val(),
+                experience: careerJobField('experience').val(),
+                salary: careerJobField('salary').val(),
+                description: careerJobField('description').val(),
+                requirements: careerJobField('requirements').val(),
+                responsibilities: careerJobField('responsibilities').val(),
+                posted_at: careerJobField('posted').val(),
+                is_active: careerJobField('active').is(':checked') ? 1 : 0,
+                _token: '{{ csrf_token() }}'
+            };
+            $result.html('<div class="alert alert-info fze">Saving...</div>');
+            $.post('{{ route("save-career-job") }}', payload)
+                .done(function(res) {
+                    resetCareerJobForm();
+                    $result.html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong><i class="bi bi-emoji-smile me-2"></i>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                    loadCareerJobs();
+                })
+                .fail(function(xhr) {
+                    let msg = 'Could not save the job.';
+                    if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                    else if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $result.html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong><i class="bi bi-emoji-frown me-2"></i>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                });
+        });
+
+        $(document).on('click', '.career-job-toggle', function() {
+            $.post('{{ route("toggle-career-job-status") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function(res) {
+                    $('.career-job-form-result').html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                    loadCareerJobs();
+                })
+                .fail(function() { alert('Could not update this job.'); });
+        });
+
+        $(document).on('click', '.career-job-delete', function() {
+            if (!confirm('Delete this job posting? Applications already received are kept.')) return;
+            $.post('{{ route("delete-career-job") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function(res) {
+                    resetCareerJobForm();
+                    $('.career-job-form-result').html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                    loadCareerJobs();
+                })
+                .fail(function() { alert('Could not delete this job.'); });
+        });
+
+        // ─── CAREERS: APPLICATIONS ───────────────────────────────────
+
+        let careerApplicationsCache = [];
+        let careerApplicationsPage = 1;
+
+        // Filters: search text, read/unread, and the role applied for.
+        function populateCareerApplicationRoles() {
+            const $sel = $('#career-applications-job');
+            const current = $sel.val() || 'all';
+            const roles = [];
+            careerApplicationsCache.forEach(function(a) {
+                if (a.job_title && roles.indexOf(a.job_title) === -1) roles.push(a.job_title);
+            });
+            roles.sort();
+            $sel.html('<option value="all">All roles applied for</option>' + roles.map(function(role) {
+                return '<option value="' + adminInfoEsc(role) + '">' + adminInfoEsc(role) + '</option>';
+            }).join(''));
+            $sel.val(roles.indexOf(current) !== -1 ? current : 'all');
+        }
+
+        function careerApplicationsFiltered() {
+            const q = ($('#career-applications-search').val() || '').trim().toLowerCase();
+            const status = $('#career-applications-status').val() || 'all';
+            const role = $('#career-applications-job').val() || 'all';
+            return careerApplicationsCache.filter(function(a) {
+                if (status === 'unread' && a.is_read) return false;
+                if (status === 'read' && !a.is_read) return false;
+                if (role !== 'all' && a.job_title !== role) return false;
+                if (q) {
+                    const hay = [a.name, a.email, a.phone, a.job_title, a.organization, a.experience, a.note]
+                        .join(' ').toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderCareerApplications() {
+            const $body = $('#career-applications-body');
+            const rows = careerApplicationsFiltered();
+            const pages = Math.max(1, Math.ceil(rows.length / CAREER_PER_PAGE));
+            if (careerApplicationsPage > pages) careerApplicationsPage = pages;
+            const startIndex = (careerApplicationsPage - 1) * CAREER_PER_PAGE;
+            const visible = rows.slice(startIndex, startIndex + CAREER_PER_PAGE);
+            $('#career-applications-filter-count').text(careerApplicationsCache.length
+                ? 'Showing ' + rows.length + ' of ' + careerApplicationsCache.length + ' application(s)'
+                : '');
+            $('#career-applications-pagination').html(careerPaginationHtml(rows.length, careerApplicationsPage, CAREER_PER_PAGE, 'applications'));
+            if (!careerApplicationsCache.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>No applications yet. Applications from the Careers page will appear here.</td></tr>');
+                return;
+            }
+            if (!rows.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-funnel me-2"></i>No applications match these filters.</td></tr>');
+                return;
+            }
+            $body.empty();
+            visible.forEach(function(a, i) {
+                    const isUnread = !a.is_read;
+                    $body.append(
+                        '<tr class="' + (isUnread ? 'table-warning' : '') + '">' +
+                        '<td class="text-center fze">' + (startIndex + i + 1) + '</td>' +
+                        '<td class="fze text-nowrap">' + adminInfoEsc(a.received_at) + '</td>' +
+                        '<td class="fze">' +
+                        '<div class="fw-bold">' + adminInfoEsc(a.name) + (isUnread ? ' <span class="badge bg-danger">new</span>' : '') + '</div>' +
+                        '<div><a href="mailto:' + adminInfoEsc(a.email) + '">' + adminInfoEsc(a.email) + '</a></div>' +
+                        '<div><a href="tel:' + adminInfoEsc(a.phone) + '">' + adminInfoEsc(a.phone) + '</a></div>' +
+                        '</td>' +
+                        '<td class="fze">' +
+                        '<div class="fw-bold">' + adminInfoEsc(a.job_title) + '</div>' +
+                        '<div class="text-muted">' + adminInfoEsc(a.organization || '—') + '</div>' +
+                        (a.experience ? '<div class="text-muted">Experience: ' + adminInfoEsc(a.experience) + '</div>' : '') +
+                        (a.note ? '<div class="text-muted" style="white-space:pre-wrap;max-width:260px;">' + adminInfoEsc(a.note) + '</div>' : '') +
+                        '</td>' +
+                        '<td class="fze"><a class="btn btn-sm btn-outline-primary shadow-none fze" href="' + adminInfoEsc(a.resume_url) + '"><i class="bi bi-download me-1"></i>Resume</a><div class="text-muted text-truncate" style="max-width:150px;" title="' + adminInfoEsc(a.resume_name) + '">' + adminInfoEsc(a.resume_name) + '</div></td>' +
+                        '<td class="text-center fze">' + (a.is_read ? '<span class="badge bg-success">read</span>' : '<span class="badge bg-warning text-dark">unread</span>') + '</td>' +
+                        '<td class="text-center text-nowrap">' +
+                        '<button type="button" class="btn btn-sm ' + (a.is_read ? 'btn-outline-secondary' : 'btn-outline-success') + ' shadow-none fze career-application-toggle me-1" data-id="' + a.id + '" title="Mark as ' + (a.is_read ? 'unread' : 'read') + '"><i class="bi ' + (a.is_read ? 'bi-envelope' : 'bi-envelope-open') + '"></i></button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze career-application-delete" data-id="' + a.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                        '</td></tr>'
+                    );
+            });
+        }
+
+        function loadCareerApplications() {
+            const $body = $('#career-applications-body');
+            $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading applications...</td></tr>');
+            $.get('{{ route("fetch-career-applications") }}', function(res) {
+                careerApplicationsCache = (res && res.data) || [];
+                const unread = (res && res.unread) || 0;
+                $('#career-applications-unread-count').text(unread + ' unread');
+                if (unread) {
+                    $('#career-applications-unread-badge').text(unread).removeClass('d-none');
+                } else {
+                    $('#career-applications-unread-badge').addClass('d-none');
+                }
+                populateCareerApplicationRoles();
+                renderCareerApplications();
+            }).fail(function() {
+                $body.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Could not load applications.</td></tr>');
+            });
+        }
+
+        $(document).on('input', '#career-applications-search', function() { careerApplicationsPage = 1; renderCareerApplications(); });
+        $(document).on('change', '#career-applications-status, #career-applications-job', function() { careerApplicationsPage = 1; renderCareerApplications(); });
+        $(document).on('click', '#career-applications-clear', function() {
+            $('#career-applications-search').val('');
+            $('#career-applications-status').val('all');
+            $('#career-applications-job').val('all');
+            careerApplicationsPage = 1;
+            renderCareerApplications();
+        });
+
+        // Pager clicks for both career tables.
+        $(document).on('click', '.career-page', function() {
+            const target = $(this).data('target');
+            const page = parseInt($(this).data('page'), 10);
+            if (!page) return;
+            if (target === 'jobs') {
+                careerJobsPage = page;
+                renderCareerJobs();
+            } else if (target === 'applications') {
+                careerApplicationsPage = page;
+                renderCareerApplications();
+            } else if (target === 'employer') {
+                employerRegistrationsPage = page;
+                renderEmployerRegistrations();
+            }
+        });
+
+        $(document).on('click', '.nav-career-applications', loadCareerApplications);
+        $(document).on('click', '#career-applications-refresh', loadCareerApplications);
+
+        $(document).on('click', '.career-application-toggle', function() {
+            $.post('{{ route("toggle-career-application-read") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function() { loadCareerApplications(); })
+                .fail(function() { alert('Could not update this application.'); });
+        });
+
+        $(document).on('click', '.career-application-delete', function() {
+            if (!confirm('Delete this application and its resume permanently?')) return;
+            $.post('{{ route("delete-career-application") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function() { loadCareerApplications(); })
+                .fail(function() { alert('Could not delete this application.'); });
+        });
+
+        // Show the unread badge without waiting for the menu to be opened.
+        if ($('#career-applications-unread-badge').length) {
+            loadCareerApplications();
+        }
+
+        // ─── EMPLOYER REGISTRATIONS ──────────────────────────────────
+        // Placement → Employer Registration → Register Your Organisation.
+
+        let employerRegistrationsCache = [];
+        let employerRegistrationsPage = 1;
+        let currentEmployerRegistration = null;
+        // Active status tab: pending | approved | rejected | all.
+        let employerTab = 'pending';
+
+        function employerRegistrationsFiltered() {
+            const q = ($('#employer-registrations-search').val() || '').trim().toLowerCase();
+            const status = employerTab;
+            const read = $('#employer-registrations-read').val() || 'all';
+            const collab = $('#employer-registrations-collab').val() || 'all';
+            return employerRegistrationsCache.filter(function(r) {
+                if (status !== 'all' && r.status !== status) return false;
+                if (read === 'unread' && r.is_read) return false;
+                if (read === 'read' && !r.is_read) return false;
+                if (collab !== 'all' && (r.collab || []).indexOf(collab) === -1) return false;
+                if (q) {
+                    const hay = [r.reference, r.org_name, r.org_type, r.sector, r.contact_name, r.designation,
+                        r.email, r.phone, r.alt_phone, r.alt_email, r.city, r.state, r.country,
+                        (r.collab || []).join(' '), (r.jobs || []).map(function(j) { return j.job_title; }).join(' ')]
+                        .join(' ').toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+        }
+
+        function employerStatusBadge(status, label) {
+            const cls = status === 'approved' ? 'bg-success'
+                : status === 'rejected' ? 'bg-danger'
+                : 'bg-warning text-dark';
+            return '<span class="badge ' + cls + '">' + adminInfoEsc(label || status) + '</span>';
+        }
+
+        function renderEmployerRegistrations() {
+            const $body = $('#employer-registrations-body');
+            const rows = employerRegistrationsFiltered();
+            const pages = Math.max(1, Math.ceil(rows.length / CAREER_PER_PAGE));
+            if (employerRegistrationsPage > pages) employerRegistrationsPage = pages;
+            const startIndex = (employerRegistrationsPage - 1) * CAREER_PER_PAGE;
+            const visible = rows.slice(startIndex, startIndex + CAREER_PER_PAGE);
+            $('#employer-registrations-filter-count').text(employerRegistrationsCache.length
+                ? 'Showing ' + rows.length + ' of ' + employerRegistrationsCache.length + ' registration(s)'
+                : '');
+            $('#employer-registrations-pagination').html(careerPaginationHtml(rows.length, employerRegistrationsPage, CAREER_PER_PAGE, 'employer'));
+            if (!employerRegistrationsCache.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-building me-2"></i>No employer registrations yet. Submissions from the Register Your Organisation form will appear here.</td></tr>');
+                return;
+            }
+            if (!rows.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-funnel me-2"></i>No registrations match these filters.</td></tr>');
+                return;
+            }
+            $body.empty();
+            visible.forEach(function(r, i) {
+                const isUnread = !r.is_read;
+                const collab = (r.collab || []).map(function(c) {
+                    return '<span class="badge bg-secondary me-1 mb-1">' + adminInfoEsc(c) + '</span>';
+                }).join('');
+                $body.append(
+                    '<tr class="' + (isUnread ? 'table-warning' : '') + '">' +
+                    '<td class="text-center fze">' + (startIndex + i + 1) + '</td>' +
+                    '<td class="fze text-nowrap">' + adminInfoEsc(r.received_at) + '</td>' +
+                    '<td class="fze">' +
+                    '<div class="fw-bold">' + adminInfoEsc(r.org_name) + (isUnread ? ' <span class="badge bg-danger">new</span>' : '') + '</div>' +
+                    '<div class="text-muted">' + adminInfoEsc(r.org_type) + ' · ' + adminInfoEsc([r.city, r.state].filter(Boolean).join(', ')) + '</div>' +
+                    '<div class="text-muted"><span class="badge bg-light text-dark border">' + adminInfoEsc(r.reference) + '</span>' +
+                    (r.intl === 'Yes' ? ' <span class="badge bg-primary">International</span>' : '') + '</div>' +
+                    '</td>' +
+                    '<td class="fze">' +
+                    '<div class="fw-bold">' + adminInfoEsc(r.contact_name) + '</div>' +
+                    '<div class="text-muted">' + adminInfoEsc(r.designation) + '</div>' +
+                    '<div><a href="mailto:' + adminInfoEsc(r.email) + '">' + adminInfoEsc(r.email) + '</a></div>' +
+                    '<div><a href="tel:' + adminInfoEsc(r.phone) + '">' + adminInfoEsc(r.phone) + '</a></div>' +
+                    '</td>' +
+                    '<td class="fze" style="min-width:150px;">' + (collab || '<span class="text-muted">—</span>') + '</td>' +
+                    '<td class="text-center fze">' + employerStatusBadge(r.status, r.status_label) +
+                    (r.employer_id ? '<div class="text-muted" style="font-size:11px;">' + adminInfoEsc(r.employer_id) + '</div>' : '') +
+                    '<div class="text-muted">' + (r.is_read ? 'read' : 'unread') + '</div></td>' +
+                    '<td class="text-center text-nowrap">' +
+                    '<button type="button" class="btn btn-sm btn-outline-primary shadow-none fze employer-registration-view me-1" data-id="' + r.id + '" title="View details"><i class="bi bi-eye"></i></button>' +
+                    '<button type="button" class="btn btn-sm ' + (r.is_read ? 'btn-outline-secondary' : 'btn-outline-success') + ' shadow-none fze employer-registration-toggle me-1" data-id="' + r.id + '" title="Mark as ' + (r.is_read ? 'unread' : 'read') + '"><i class="bi ' + (r.is_read ? 'bi-envelope' : 'bi-envelope-open') + '"></i></button>' +
+                    '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze employer-registration-delete" data-id="' + r.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                    '</td></tr>'
+                );
+            });
+        }
+
+        function loadEmployerRegistrations(silent) {
+            const $body = $('#employer-registrations-body');
+            if (!silent) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading registrations...</td></tr>');
+            }
+            $.get('{{ route("fetch-employer-registrations") }}', function(res) {
+                employerRegistrationsCache = (res && res.data) || [];
+                const unread = (res && res.unread) || 0;
+                $('#employer-registrations-unread-count').text(unread + ' unread');
+                if (unread) {
+                    $('#employer-registrations-unread-badge').text(unread).removeClass('d-none');
+                    $('#employer-registration-nav-badge').text(unread).removeClass('d-none');
+                } else {
+                    $('#employer-registrations-unread-badge').addClass('d-none');
+                    $('#employer-registration-nav-badge').addClass('d-none');
+                }
+
+                // Tab counters, so pending work is visible at a glance.
+                const countBy = function (key) {
+                    return employerRegistrationsCache.filter(function (r) { return r.status === key; }).length;
+                };
+                $('#employer-tab-count-pending').text(countBy('pending'));
+                $('#employer-tab-count-approved').text(countBy('approved'));
+                $('#employer-tab-count-rejected').text(countBy('rejected'));
+                $('#employer-tab-count-all').text(employerRegistrationsCache.length);
+
+                renderEmployerRegistrations();
+            }).fail(function() {
+                if (!silent) {
+                    $body.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Could not load employer registrations.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('input', '#employer-registrations-search', function() { employerRegistrationsPage = 1; renderEmployerRegistrations(); });
+        $(document).on('change', '#employer-registrations-read, #employer-registrations-collab', function() { employerRegistrationsPage = 1; renderEmployerRegistrations(); });
+        $(document).on('click', '#employer-registrations-clear', function() {
+            $('#employer-registrations-search').val('');
+            $('#employer-registrations-read').val('all');
+            $('#employer-registrations-collab').val('all');
+            employerRegistrationsPage = 1;
+            renderEmployerRegistrations();
+        });
+
+        // Status tabs (pending / approved / rejected / all).
+        $(document).on('click', '#employer-registration-tabs [data-emp-tab]', function() {
+            employerTab = $(this).data('emp-tab') || 'pending';
+            $('#employer-registration-tabs [data-emp-tab]').removeClass('active');
+            $(this).addClass('active');
+            employerRegistrationsPage = 1;
+            renderEmployerRegistrations();
+        });
+
+        $(document).on('click', '.nav-employer-registrations', function() { loadEmployerRegistrations(); });
+        $(document).on('click', '#employer-registrations-refresh', function() { loadEmployerRegistrations(); });
+
+        // One labelled line in the details modal.
+        function employerDetailRow(label, value) {
+            if (value === null || value === undefined || value === '') return '';
+            return '<div class="d-flex flex-wrap gap-2 border-bottom py-1">' +
+                '<b class="fze" style="min-width:180px;color:#7a0202;">' + adminInfoEsc(label) + '</b>' +
+                '<span class="fze" style="word-break:break-word;flex:1 1 220px;">' + value + '</span></div>';
+        }
+
+        function employerRegistrationDetailHtml(r) {
+            const esc = adminInfoEsc;
+            const place = [r.address, r.city, r.state, r.country].filter(Boolean).join(', ') + (r.pin ? ' – ' + r.pin : '');
+            const jobs = (r.jobs || []);
+            const jobsHtml = jobs.length
+                ? '<div class="table-responsive"><table class="table table-sm table-bordered align-middle"><thead style="background-color:#ffcbc8;"><tr>' +
+                  ['#', 'Job title', 'Qualification', 'Skills', 'Experience', 'Vacancies', 'Location', 'Type'].map(function(h) {
+                      return '<th class="fze text-capitalize" style="color:#7a0202;">' + h + '</th>';
+                  }).join('') + '</tr></thead><tbody>' +
+                  jobs.map(function(j, i) {
+                      return '<tr><td class="fze">' + (i + 1) + '</td>' +
+                          '<td class="fze fw-bold">' + esc(j.job_title) + '</td>' +
+                          '<td class="fze">' + esc(j.job_qual || '—') + '</td>' +
+                          '<td class="fze">' + esc(j.job_skills || '—') + '</td>' +
+                          '<td class="fze">' + esc(j.job_exp || '—') + '</td>' +
+                          '<td class="fze text-center">' + esc(j.job_vac || '—') + '</td>' +
+                          '<td class="fze">' + esc(j.job_loc || '—') + '</td>' +
+                          '<td class="fze">' + esc(j.job_type || '—') + '</td></tr>';
+                  }).join('') + '</tbody></table></div>'
+                : '<p class="text-muted fze mb-0">No job openings were provided.</p>';
+
+            const declarations = [
+                'Organisational information is accurate and up to date',
+                'GAHSC is authorised to review and verify the information',
+                'Opportunities shared will be genuine; no inappropriate candidate payments',
+                'Candidate information will be used and protected appropriately',
+                'Registration is not approval or a placement guarantee',
+            ].map(function(d) { return '<li>' + d + '</li>'; }).join('');
+
+            const doc = r.org_doc_url
+                ? '<a class="btn btn-sm btn-outline-primary shadow-none fze" href="' + esc(r.org_doc_url) + '"><i class="bi bi-download me-1"></i>Download ' + esc(r.org_doc_name || 'organisation proof') + '</a>'
+                : '<span class="text-muted fze">Not uploaded</span>';
+
+            return '<h6 class="fw-bold text-capitalize mb-2" style="color:#7a0202;"><i class="bi bi-building me-2"></i>Organisation</h6>' +
+                employerDetailRow('Application number', esc(r.reference)) +
+                employerDetailRow('Employer ID number', r.employer_id ? '<span class="fw-bold text-success">' + esc(r.employer_id) + '</span>' : '<span class="text-muted">Generated when approved</span>') +
+                employerDetailRow('Organisation name', esc(r.org_name)) +
+                employerDetailRow('Organisation type', esc(r.org_type)) +
+                employerDetailRow('Industry / sector', esc(r.sector)) +
+                employerDetailRow('International employer', esc(r.intl || 'No')) +
+                employerDetailRow('Website', r.website ? '<a href="' + esc(r.website) + '" target="_blank" rel="noopener">' + esc(r.website) + '</a>' : '') +
+                employerDetailRow('Proof of organisation', doc) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-geo-alt me-2"></i>Registered / business address</h6>' +
+                employerDetailRow('Address', esc(place)) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-person-lines-fill me-2"></i>Authorised contact</h6>' +
+                employerDetailRow('Contact person', esc(r.contact_name)) +
+                employerDetailRow('Designation', esc(r.designation)) +
+                employerDetailRow('Official email', '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>') +
+                employerDetailRow('Phone', '<a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a>') +
+                employerDetailRow('Alternate number', esc(r.alt_phone)) +
+                employerDetailRow('Alternate email', esc(r.alt_email)) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-diagram-3 me-2"></i>Areas of collaboration</h6>' +
+                employerDetailRow('Selected areas', (r.collab || []).map(function(c) { return '<span class="badge bg-secondary me-1">' + esc(c) + '</span>'; }).join('') || '—') +
+                employerDetailRow('Other collaboration', esc(r.collab_other)) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-briefcase me-2"></i>Job openings</h6>' + jobsHtml +
+                employerDetailRow('Additional recruitment information', esc(r.job_note).replace(/\n/g, '<br>')) +
+                ((r.int_area || r.int_dur || r.int_num || r.int_elig || r.int_loc || r.int_sup) ?
+                    '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-mortarboard me-2"></i>Internship information</h6>' +
+                    employerDetailRow('Internship area', esc(r.int_area)) +
+                    employerDetailRow('Duration', esc(r.int_dur)) +
+                    employerDetailRow('Eligibility', esc(r.int_elig)) +
+                    employerDetailRow('Number of interns', esc(r.int_num)) +
+                    employerDetailRow('Location', esc(r.int_loc)) +
+                    employerDetailRow('Supervision arrangements', esc(r.int_sup)) : '') +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-stars me-2"></i>Skills &amp; remarks</h6>' +
+                employerDetailRow('Skills expected', esc(r.skills_req).replace(/\n/g, '<br>')) +
+                employerDetailRow('Remarks', esc(r.remarks).replace(/\n/g, '<br>')) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-check2-square me-2"></i>Declaration</h6>' +
+                '<ul class="fze mb-2">' + declarations + '</ul>' +
+                '<small class="text-muted fze">Submitted ' + esc(r.received_at) + ' (IST)' +
+                (r.decided_at ? ' · Decided ' + esc(r.decided_at) + ' (IST)' : '') + '</small>' +
+                (r.admin_note ? '<div class="alert alert-secondary fze mt-3 mb-0"><b>Admin note:</b><br>' + esc(r.admin_note).replace(/\n/g, '<br>') + '</div>' : '');
+        }
+
+        function openEmployerRegistration(id) {
+            const reg = employerRegistrationsCache.find(function(r) { return String(r.id) === String(id); });
+            if (!reg) return;
+            currentEmployerRegistration = reg;
+            $('#employer-registration-modal-ref').text('— ' + reg.reference);
+            $('#employer-registration-detail').html(employerRegistrationDetailHtml(reg));
+            $('#employer-registration-modal-status').val(reg.status || 'new');
+            $('#employer-registration-modal-note').val(reg.admin_note || '');
+            $('#employer-registration-modal-result').html(employerStatusBadge(reg.status, reg.status_label));
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('employerRegistrationModal')).show();
+
+            // Opening a registration marks it as read (the badge clears).
+            if (!reg.is_read) {
+                $.post('{{ route("toggle-employer-registration-read") }}', { id: reg.id, _token: '{{ csrf_token() }}' })
+                    .done(function() { loadEmployerRegistrations(true); });
+            }
+        }
+
+        $(document).on('click', '.employer-registration-view', function() { openEmployerRegistration($(this).data('id')); });
+
+        $(document).on('click', '.employer-registration-toggle', function() {
+            $.post('{{ route("toggle-employer-registration-read") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function() { loadEmployerRegistrations(true); })
+                .fail(function() { alert('Could not update this registration.'); });
+        });
+
+        $(document).on('click', '.employer-registration-delete', function() {
+            if (!confirm('Delete this registration and its uploaded document permanently?')) return;
+            $.post('{{ route("delete-employer-registration") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function() { loadEmployerRegistrations(true); })
+                .fail(function() { alert('Could not delete this registration.'); });
+        });
+
+        $(document).on('click', '#employer-registration-save-status', function() {
+            if (!currentEmployerRegistration) return;
+            const $btn = $(this).prop('disabled', true);
+            const status = $('#employer-registration-modal-status').val();
+            const note = $('#employer-registration-modal-note').val();
+            const $result = $('#employer-registration-modal-result');
+            $.post('{{ route("update-employer-registration-status") }}', {
+                id: currentEmployerRegistration.id,
+                status: status,
+                admin_note: note,
+                _token: '{{ csrf_token() }}'
+            }).done(function(res) {
+                currentEmployerRegistration.status = status;
+                currentEmployerRegistration.status_label = res.status_label;
+                currentEmployerRegistration.admin_note = note;
+                currentEmployerRegistration.review_note = res.review_note || note || null;
+                currentEmployerRegistration.employer_id = res.employer_id || null;
+                currentEmployerRegistration.is_read = true;
+                $result.html('<span class="text-success"><i class="bi bi-check-circle me-1"></i>' + adminInfoEsc(res.message) + '</span> ' + employerStatusBadge(status, res.status_label));
+                // Re-render the details so the employer ID / decision time appear.
+                if (currentEmployerRegistration) {
+                    $('#employer-registration-detail').html(employerRegistrationDetailHtml(currentEmployerRegistration));
+                }
+                // Approving finishes the review, so close the details modal.
+                if (status === 'approved') {
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('employerRegistrationModal')).hide();
+                }
+                loadEmployerRegistrations(true);
+            }).fail(function(xhr) {
+                let msg = 'Could not update the status.';
+                if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join(' ');
+                $result.html('<span class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i>' + adminInfoEsc(msg) + '</span>');
+            }).always(function() { $btn.prop('disabled', false); });
+        });
+
+        // ─── EMPLOYER REGISTRATION PAGE CONTENT ──────────────────────
+        // Every section of the public page is editable through the shared
+        // AboutUsContent storage (page = 'employer-registration'), so this
+        // reuses the same rendered form and save/reset handlers as the
+        // About Us content pages.
+        function loadEmployerRegistrationContent() {
+            $.get('{{ route("about-content-page") }}', { page: 'employer-registration', _t: Date.now() }, function (html) {
+                $('.employer-registration-content-body').html(html);
+                initAboutDescriptionEditors('.employer-registration-content-body');
+            }).fail(function () {
+                $('.employer-registration-content-body').html('<div class="alert alert-danger fze m-3">Failed to load the Employer Registration page content.</div>');
+            });
+        }
+
+        $(document).on('click', '.nav-employer-registration-content', loadEmployerRegistrationContent);
+
+        // Show the unread badge without waiting for the menu to be opened.
+        if ($('#employer-registrations-unread-badge').length) {
+            loadEmployerRegistrations(true);
+        }
 
         // ─── BANK DETAILS CRUD ──────────────────────────────────────────
 
@@ -15694,8 +16690,10 @@ function dsFormatDisplay(dateStr) {
             var $msg    = $('.old-seat-availability-msg');
             if (!course) { $msg.text(''); return; }
             $.get('{{ route("academics-old-check-seat") }}', { course: course, session: session, month: month }, function(r) {
-                if (r.total === null) {
+                if (r.configured === false || r.total === null) {
                     $msg.removeClass('text-danger text-success text-warning').addClass('text-muted').text(r.message);
+                } else if (r.unlimited) {
+                    $msg.removeClass('text-danger text-success text-warning').addClass('text-info').text('\u221E Unlimited seats (no cap) \u2014 ' + r.occupied + ' admitted so far.');
                 } else if (r.is_full) {
                     $msg.removeClass('text-muted text-success text-warning').addClass('text-danger').text('\u26A0 ' + r.message);
                 } else if (r.available <= Math.ceil(r.total * 0.1)) {
@@ -15753,11 +16751,13 @@ function dsFormatDisplay(dateStr) {
                 tbody.empty();
                 if (r.status == 200 && r.data.length) {
                     $.each(r.data, function(i, item) {
-                        var statusBadge = item.is_full
+                        var statusBadge = item.unlimited
+                            ? '<span class="badge bg-info text-dark fze">Unlimited</span>'
+                            : (item.is_full
                             ? '<span class="badge bg-danger fze">Full</span>'
                             : (item.available <= Math.ceil(item.total_seats * 0.1)
                                 ? '<span class="badge bg-warning text-dark fze">Almost Full</span>'
-                                : '<span class="badge bg-success fze">Available</span>');
+                                : '<span class="badge bg-success fze">Available</span>'));
                         var editBtn = '<button class="btn btn-sm btn-primary shadow-none border-0 fze academics-old-occ-edit-btn me-1" data-id="' + item.id + '" data-dept="' + item.department + '" data-course="' + item.course + '" data-session="' + item.session + '" data-year="' + (item.year || '') + '" data-month="' + item.month + '" data-total="' + item.total_seats + '" data-filled="' + (item.filled_seats || 0) + '"><i class="bi bi-pencil"></i></button>';
                         var deleteBtn = '<button class="btn btn-sm btn-danger shadow-none border-0 fze academics-old-occ-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
                         tbody.append(
@@ -15768,9 +16768,9 @@ function dsFormatDisplay(dateStr) {
                             '<td class="text-capitalize fze">' + item.session + '</td>' +
                             '<td class="text-center fze">' + (item.year || '-') + '</td>' +
                             '<td class="text-capitalize fze">' + item.month + '</td>' +
-                            '<td class="text-center fze fw-bold">' + item.total_seats + '</td>' +
+                            '<td class="text-center fze fw-bold">' + (item.unlimited ? 'No limit' : item.total_seats) + '</td>' +
                             '<td class="text-center fze">' + item.occupied + '</td>' +
-                            '<td class="text-center fze fw-bold ' + (item.is_full ? 'text-danger' : 'text-success') + '">' + item.available + '</td>' +
+                            '<td class="text-center fze fw-bold ' + (item.is_full ? 'text-danger' : 'text-success') + '">' + (item.unlimited ? 'Unlimited' : item.available) + '</td>' +
                             '<td class="text-center">' + statusBadge + '</td>' +
                             '<td class="text-center">' + editBtn + deleteBtn + '</td>' +
                             '</tr>'
@@ -17829,8 +18829,10 @@ function dsFormatDisplay(dateStr) {
             var $msg    = $('.226-seat-availability-msg');
             if (!course) { $msg.text(''); return; }
             $.get('{{ route("academics-22-26-check-seat") }}', { course: course, session: session, month: month }, function(r) {
-                if (r.total === null) {
+                if (r.configured === false || r.total === null) {
                     $msg.removeClass('text-danger text-success text-warning').addClass('text-muted').text(r.message);
+                } else if (r.unlimited) {
+                    $msg.removeClass('text-danger text-success text-warning').addClass('text-info').text('\u221E Unlimited seats (no cap) \u2014 ' + r.occupied + ' admitted so far.');
                 } else if (r.is_full) {
                     $msg.removeClass('text-muted text-success text-warning').addClass('text-danger').text('\u26A0 ' + r.message);
                 } else if (r.available <= Math.ceil(r.total * 0.1)) {
@@ -17888,11 +18890,13 @@ function dsFormatDisplay(dateStr) {
                 tbody.empty();
                 if (r.status == 200 && r.data.length) {
                     $.each(r.data, function(i, item) {
-                        var statusBadge = item.is_full
+                        var statusBadge = item.unlimited
+                            ? '<span class="badge bg-info text-dark fze">Unlimited</span>'
+                            : (item.is_full
                             ? '<span class="badge bg-danger fze">Full</span>'
                             : (item.available <= Math.ceil(item.total_seats * 0.1)
                                 ? '<span class="badge bg-warning text-dark fze">Almost Full</span>'
-                                : '<span class="badge bg-success fze">Available</span>');
+                                : '<span class="badge bg-success fze">Available</span>'));
                         var editBtn = '<button class="btn btn-sm btn-primary shadow-none border-0 fze academics-22-26-occ-edit-btn me-1" data-id="' + item.id + '" data-dept="' + item.department + '" data-course="' + item.course + '" data-session="' + item.session + '" data-year="' + (item.year || '') + '" data-month="' + item.month + '" data-total="' + item.total_seats + '" data-filled="' + (item.filled_seats || 0) + '"><i class="bi bi-pencil"></i></button>';
                         var deleteBtn = '<button class="btn btn-sm btn-danger shadow-none border-0 fze academics-22-26-occ-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
                         tbody.append(
@@ -17903,9 +18907,9 @@ function dsFormatDisplay(dateStr) {
                             '<td class="text-capitalize fze">' + item.session + '</td>' +
                             '<td class="text-center fze">' + (item.year || '-') + '</td>' +
                             '<td class="text-capitalize fze">' + item.month + '</td>' +
-                            '<td class="text-center fze fw-bold">' + item.total_seats + '</td>' +
+                            '<td class="text-center fze fw-bold">' + (item.unlimited ? 'No limit' : item.total_seats) + '</td>' +
                             '<td class="text-center fze">' + item.occupied + '</td>' +
-                            '<td class="text-center fze fw-bold ' + (item.is_full ? 'text-danger' : 'text-success') + '">' + item.available + '</td>' +
+                            '<td class="text-center fze fw-bold ' + (item.is_full ? 'text-danger' : 'text-success') + '">' + (item.unlimited ? 'Unlimited' : item.available) + '</td>' +
                             '<td class="text-center">' + statusBadge + '</td>' +
                             '<td class="text-center">' + editBtn + deleteBtn + '</td>' +
                             '</tr>'
@@ -20785,14 +21789,12 @@ function dsFormatDisplay(dateStr) {
                     html += '<button class="btn btn-sm btn-info fze me-1 pledge-view-btn" data-id="' + p.id + '"><i class="bi bi-eye"></i></button>';
                     html += '<button class="btn btn-sm btn-success fze me-1 pledge-approve-btn" data-id="' + p.id + '"><i class="fa-solid fa-check"></i> Approve</button>';
                     html += '<button class="btn btn-sm btn-warning fze me-1 pledge-reject-btn" data-id="' + p.id + '" data-bs-toggle="modal" data-bs-target="#reject-pledge-modal"><i class="fa-solid fa-xmark"></i> Reject</button>';
-                    html += '<button class="btn btn-sm btn-danger fze pledge-delete-btn" data-id="' + p.id + '"><i class="fa-solid fa-trash"></i></button>';
                     html += '</td>';
                 } else {
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze me-1 pledge-view-btn" data-id="' + p.id + '"><i class="bi bi-eye"></i></button>';
                     if (status === 'approved') {
                         html += '<a href="{{ url("pledge-certificate") }}/' + p.id + '" target="_blank" class="btn btn-sm btn-success fze me-1" title="Download Certificate"><i class="bi bi-file-earmark-pdf"></i> Certificate</a>';
-                        html += '<button class="btn btn-sm btn-danger fze pledge-delete-btn" data-id="' + p.id + '"><i class="fa-solid fa-trash"></i></button>';
                     }
                     html += '</td>';
                 }
@@ -21010,7 +22012,7 @@ function dsFormatDisplay(dateStr) {
             var search = $('#verification-' + status + '-search').val();
             $.get('{{ route("fetch-enrollment-verifications") }}', { status: status, search: search, _t: Date.now() }, function(data) {
                 if (!data.length) {
-                    var colCount = status === 'rejected' ? 6 : 7;
+                    var colCount = status === 'rejected' ? 7 : 8;
                     $('#' + tbodyId).html('<tr><td colspan="' + colCount + '" class="text-center fze text-muted py-3">No ' + status + ' verification requests.</td></tr>');
                     return;
                 }
@@ -21018,14 +22020,16 @@ function dsFormatDisplay(dateStr) {
                     self: 'Self',
                     father_mother: 'Father / Mother',
                     private_employer: 'Private Employer',
-                    government_employer: 'Government Employer'
+                    government_employer: 'Government Employer',
+                    other: 'Other'
                 };
                 var forLabels = { education: 'Education', job: 'Job' };
                 var html = '';
                 data.forEach(function(v, i) {
                     html += '<tr>';
                     html += '<td class="fze">' + (i + 1) + '</td>';
-                    html += '<td class="fze">' + v.ref_no + '</td>';
+                    html += '<td class="fze">' + (v.application_no || '-') + '</td>';
+                    html += '<td class="fze">' + (v.ref_no || '-') + '</td>';
                     html += '<td class="fze text-capitalize">' + v.applicant_name + '<br><small class="text-muted">' + (relationshipLabels[v.relationship] || v.relationship) + '</small></td>';
                     html += '<td class="fze text-capitalize">' + v.candidate_name + '<br><small class="text-muted">' + v.enrollment_no + '</small></td>';
                     if (status === 'rejected') {
@@ -21042,18 +22046,15 @@ function dsFormatDisplay(dateStr) {
                         html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
                         html += '<button class="btn btn-sm btn-success fze me-1 verification-approve-btn" data-id="' + v.id + '"><i class="fa-solid fa-check"></i> Approve</button>';
                         html += '<button class="btn btn-sm btn-warning fze me-1 verification-reject-btn" data-id="' + v.id + '" data-bs-toggle="modal" data-bs-target="#reject-verification-modal"><i class="fa-solid fa-xmark"></i> Reject</button>';
-                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
                         html += '</td>';
                     } else if (status === 'approved') {
                         html += '<td class="fze">' + (v.approved_at || v.created_at || '-') + '</td>';
                         html += '<td class="text-center">';
                         html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
-                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
                         html += '</td>';
                     } else {
                         html += '<td class="text-center">';
                         html += '<button class="btn btn-sm btn-info fze me-1 verification-view-btn" data-id="' + v.id + '"><i class="bi bi-eye"></i></button>';
-                        html += '<button class="btn btn-sm btn-danger fze verification-delete-btn" data-id="' + v.id + '"><i class="fa-solid fa-trash"></i></button>';
                         html += '</td>';
                     }
                     html += '</tr>';
@@ -21087,11 +22088,15 @@ function dsFormatDisplay(dateStr) {
                     self: 'Self',
                     father_mother: 'Father / Mother',
                     private_employer: 'Private Employer',
-                    government_employer: 'Government Employer'
+                    government_employer: 'Government Employer',
+                    other: 'Other'
                 };
                 $('#verification-view-ref-no').text(v.ref_no || '\u2014');
+                $('#verification-view-application-no').text(v.application_no || '\u2014');
                 $('#verification-view-applicant').text(v.applicant_name || '\u2014');
                 $('#verification-view-relationship').text(relationshipLabels[v.relationship] || v.relationship || '\u2014');
+                $('#verification-view-organisation').text(v.organisation_name || '\u2014');
+                $('#verification-view-designation').text(v.designation || '\u2014');
                 $('#verification-view-email').text(v.email || '\u2014');
                 $('#verification-view-mobile').text(v.mobile_no || '\u2014');
                 $('#verification-view-address').text(v.address || '\u2014');

@@ -10,7 +10,7 @@ class studentacademicdetails extends Model
     use HasFactory;
     public $table = 'studentacademicdetails';
     protected $fillable = [
-        'student_enrollment_no_one', 'class_ten_school_institution', 'class_ten_board_council',
+        'student_enrollment_no_one', 'last_qualification', 'class_ten_school_institution', 'class_ten_board_council',
         'class_ten_full_marks', 'class_ten_marks_obtained', 'class_ten_supported_document',
         'class_tw_school_institution', 'class_tw_board_council', 'class_tw_full_marks',
         'class_tw_marks_obtained', 'class_tw_supported_document',

@@ -107,6 +107,14 @@
                                     <option value="O-">O-</option>
                                 </select>
                             </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">physically challenged</label>
+                                <select class="form-select shadow-none fze main-font" id="inst-old-edit-physicallychallenged" name="old-physicallychallenged">
+                                    <option value="">Select</option>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
                         </div>
 
                         {{-- Course & Department Section --}}
@@ -217,16 +225,37 @@
                                 <label class="form-label fze main-font text-capitalize">class 10th supported document</label>
                                 <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-doc" name="old-class-tensupporteddocument">
                                 <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
+                                <div class="mt-1 fze main-font" id="inst-old-edit-current-ten-doc" style="display:none;"></div>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">class 12th supported document</label>
                                 <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-doc" name="old-class-twsupporteddocument">
                                 <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
+                                <div class="mt-1 fze main-font" id="inst-old-edit-current-tw-doc" style="display:none;"></div>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">graduation/professional supported document</label>
                                 <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-doc" name="old-class-professionalsupporteddocument">
                                 <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
+                                <div class="mt-1 fze main-font" id="inst-old-edit-current-prof-doc" style="display:none;"></div>
+                            </div>
+                        </div>
+
+                        {{-- Documents are independent: each input replaces ONLY its
+                             own file, and an untouched input keeps the file on
+                             record — nothing has to be re-uploaded to save. --}}
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fze main-font text-capitalize">profile image</label>
+                                <input type="file" accept=".jpg,.jpeg,.png,.gif" class="form-control shadow-none fze main-font" id="inst-old-edit-profile-img" name="old-profile-img">
+                                <small class="text-muted fze main-font">Allowed: JPG, JPEG, PNG, GIF | Max: 300KB — leave empty to keep the current image</small>
+                                <div class="mt-1 fze main-font" id="inst-old-edit-current-profile" style="display:none;"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fze main-font text-capitalize">aadhaar document</label>
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-aadhaar-img" name="old-aadhaar-img">
+                                <small class="text-muted fze main-font">Allowed: PDF — leave empty to keep the current document</small>
+                                <div class="mt-1 fze main-font" id="inst-old-edit-current-aadhaar" style="display:none;"></div>
                             </div>
                         </div>
 

@@ -54,6 +54,7 @@ use App\Models\OnlineApplication;
 use App\Services\ClgOldStudentViewService;
 use App\Services\OldMarksheetNumberService;
 use App\Services\OldMarksheetNumberService226;
+use App\Services\SeatAvailabilityService;
 use App\Services\UniqueDocumentNumberService;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -1683,7 +1684,65 @@ class AdminController extends Controller
             "linkedin" => "nullable|url",
             "youtube" => "nullable|url",
             "thread" => "nullable|url",
+            // Contact Us page — repeatable FAQs and a per-day office-hour
+            // schedule (a day with either time left blank is closed).
+            "faqs" => "nullable|array",
+            "faqs.*.question" => "nullable|string|max:255",
+            "faqs.*.answer" => "nullable|string|max:2000",
+            "office_hours" => "nullable|array",
+            "office_hours.*.closed" => "nullable|boolean",
+            "office_hours.*.open" => ["nullable", "regex:/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/"],
+            "office_hours.*.close" => ["nullable", "regex:/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/"],
+        ], [
+            "office_hours.*.open.regex" => "Please enter a valid opening time (HH:MM).",
+            "office_hours.*.close.regex" => "Please enter a valid closing time (HH:MM).",
+            "faqs.*.question.max" => "FAQ question must be under 255 characters.",
+            "faqs.*.answer.max" => "FAQ answer must be under 2000 characters.",
         ]);
+
+        // FAQ rows: drop blank ones, then require every kept row to be complete.
+        $faqs = collect($request->input("faqs", []))
+            ->map(fn ($faq) => [
+                "question" => trim((string) ($faq["question"] ?? "")),
+                "answer" => trim((string) ($faq["answer"] ?? "")),
+            ])
+            ->filter(fn ($faq) => $faq["question"] !== "" || $faq["answer"] !== "")
+            ->values();
+
+        if ($faqs->contains(fn ($faq) => $faq["question"] === "" || $faq["answer"] === "")) {
+            return response()->json([
+                "status" => "error",
+                "message" => "Every FAQ needs both a question and an answer.",
+                "errors" => ["faqs" => ["Every FAQ needs both a question and an answer."]],
+            ], 422);
+        }
+
+        // Office hours — one entry per day. A day ticked as "Closed" (or left
+        // with a blank time) is stored as null, which the Contact Us page reads
+        // as closed.
+        $officeHours = [];
+        foreach (\App\Models\AdminInfo::OFFICE_DAYS as $day) {
+            $slot = $request->input("office_hours.$day", []);
+            $open = substr(trim((string) ($slot["open"] ?? "")), 0, 5);
+            $close = substr(trim((string) ($slot["close"] ?? "")), 0, 5);
+
+            if (!empty($slot["closed"]) || $open === "" || $close === "") {
+                $officeHours[$day] = null;
+                continue;
+            }
+
+            if (strcmp($close, $open) <= 0) {
+                return response()->json([
+                    "status" => "error",
+                    "message" => ucfirst($day) . ": the closing time must be after the opening time.",
+                    "errors" => [
+                        "office_hours.$day" => [ucfirst($day) . ": the closing time must be after the opening time."],
+                    ],
+                ], 422);
+            }
+
+            $officeHours[$day] = ["open" => $open, "close" => $close];
+        }
 
         $adminInfo = \App\Models\AdminInfo::first();
         if (!$adminInfo) {
@@ -1701,6 +1760,8 @@ class AdminController extends Controller
         $adminInfo->linkedin = $request->linkedin;
         $adminInfo->youtube = $request->youtube;
         $adminInfo->thread = $request->thread;
+        $adminInfo->faqs = $faqs->all();
+        $adminInfo->office_hours = $officeHours;
         $adminInfo->save();
 
         return response()->json([
@@ -1737,6 +1798,435 @@ class AdminController extends Controller
             'status' => 'success',
             'message' => "Admin info is now {$status}. Dynamic data will " . ($request->is_active ? 'be used' : 'NOT be used') . " on documents.",
         ]);
+    }
+
+    // ─── CONTACT US MESSAGES ──────────────────────────────────────
+
+    /** Messages submitted from the public Contact Us form. */
+    public function FetchContactMessages()
+    {
+        $messages = \App\Models\ContactMessage::orderByDesc("id")->get()->map(function ($message) {
+            return [
+                "id" => $message->id,
+                "topic" => $message->topic ?: "Other",
+                "name" => $message->name,
+                "phone" => $message->phone,
+                "email" => $message->email,
+                "message" => $message->message,
+                "is_read" => (bool) $message->is_read,
+                "received_at" => $message->created_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+            ];
+        });
+
+        return response()->json([
+            "status" => "success",
+            "data" => $messages,
+            "unread" => $messages->where("is_read", false)->count(),
+        ]);
+    }
+
+    public function ToggleContactMessageRead(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $message = \App\Models\ContactMessage::find($request->id);
+        if (!$message) {
+            return response()->json(["status" => "error", "message" => "Message not found."], 404);
+        }
+
+        $message->is_read = !$message->is_read;
+        $message->save();
+
+        return response()->json([
+            "status" => "success",
+            "is_read" => (bool) $message->is_read,
+            "message" => $message->is_read ? "Marked as read." : "Marked as unread.",
+        ]);
+    }
+
+    public function DeleteContactMessage(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $message = \App\Models\ContactMessage::find($request->id);
+        if (!$message) {
+            return response()->json(["status" => "error", "message" => "Message not found."], 404);
+        }
+
+        $message->delete();
+
+        return response()->json(["status" => "success", "message" => "Message deleted."]);
+    }
+
+    // ─── CAREERS: JOB POSTINGS ────────────────────────────────────
+
+    public function FetchCareerJobs()
+    {
+        $jobs = \App\Models\CareerJob::orderByDesc("posted_at")->orderByDesc("id")->get()
+            ->map(function ($job) {
+                return [
+                    "id" => $job->id,
+                    "title" => $job->title,
+                    "organization" => $job->organization,
+                    "is_own" => (bool) $job->is_own,
+                    "location" => $job->location,
+                    "job_type" => $job->job_type,
+                    "experience" => $job->experience,
+                    "salary" => $job->salary,
+                    "description" => $job->description,
+                    "requirements" => implode("\n", $job->requirements ?? []),
+                    "responsibilities" => implode("\n", $job->responsibilities ?? []),
+                    "posted_at" => optional($job->posted_at)->format("Y-m-d"),
+                    "posted_label" => optional($job->posted_at)->format("d M Y"),
+                    "posted_ago" => $job->postedAgo(),
+                    "is_active" => (bool) $job->is_active,
+                    "applications" => \App\Models\CareerApplication::where("career_job_id", $job->id)->count(),
+                ];
+            });
+
+        return response()->json(["status" => "success", "data" => $jobs]);
+    }
+
+    public function SaveCareerJob(Request $request)
+    {
+        $request->validate([
+            "id" => "nullable|integer",
+            "title" => "required|string|max:150",
+            "organization" => "required|string|max:150",
+            "is_own" => "nullable|boolean",
+            "location" => "required|string|in:" . implode(",", \App\Models\CareerJob::LOCATIONS),
+            "job_type" => "required|string|in:" . implode(",", \App\Models\CareerJob::JOB_TYPES),
+            "experience" => "nullable|string|max:100",
+            "salary" => "nullable|string|max:100",
+            "description" => "nullable|string|max:2000",
+            "requirements" => "nullable|string|max:4000",
+            "responsibilities" => "nullable|string|max:4000",
+            "posted_at" => "nullable|date",
+            "is_active" => "nullable|boolean",
+        ], [
+            "title.required" => "Please enter the job title.",
+            "organization.required" => "Please enter the organization name.",
+            "posted_at.date" => "Please enter a valid posted date.",
+            "location.required" => "Please choose a location.",
+            "location.in" => "Please choose a location from the list.",
+            "job_type.required" => "Please choose a job type.",
+            "job_type.in" => "Please choose a job type from the list.",
+        ]);
+
+        $job = null;
+        if ($request->id) {
+            $job = \App\Models\CareerJob::find($request->id);
+            if (!$job) {
+                return response()->json(["status" => "error", "message" => "Job not found."], 404);
+            }
+        }
+
+        // One requirement / responsibility per line in the admin form.
+        $lines = function ($value) {
+            return collect(preg_split("/\r\n|\r|\n/", (string) $value))
+                ->map(fn ($line) => trim($line))
+                ->filter()
+                ->values()
+                ->all();
+        };
+
+        if (!$job) {
+            $job = new \App\Models\CareerJob();
+            $job->posted_at = now();
+        }
+
+        $job->title = trim($request->title);
+        $job->organization = trim($request->organization);
+        $job->is_own = $request->boolean("is_own");
+        $job->location = trim((string) $request->location) ?: null;
+        $job->job_type = trim((string) $request->job_type) ?: null;
+        $job->experience = trim((string) $request->experience) ?: null;
+        $job->salary = trim((string) $request->salary) ?: null;
+        $job->description = trim((string) $request->description) ?: null;
+        $job->requirements = $lines($request->requirements);
+        $job->responsibilities = $lines($request->responsibilities);
+        if ($request->filled("posted_at")) {
+            $job->posted_at = \Carbon\Carbon::parse($request->posted_at)->startOfDay();
+        } elseif (!$job->posted_at) {
+            $job->posted_at = now();
+        }
+        $job->is_active = $request->boolean("is_active");
+        $job->save();
+
+        $message = $job->wasRecentlyCreated ? "Job posted" : "Job updated";
+        $message .= $job->is_active
+            ? " and is live on the Careers page."
+            : " as a draft — tick Published to show it on the Careers page.";
+
+        return response()->json([
+            "status" => "success",
+            "message" => $message,
+            "is_active" => (bool) $job->is_active,
+            "id" => $job->id,
+        ]);
+    }
+
+    public function ToggleCareerJobStatus(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $job = \App\Models\CareerJob::find($request->id);
+        if (!$job) {
+            return response()->json(["status" => "error", "message" => "Job not found."], 404);
+        }
+
+        $job->is_active = !$job->is_active;
+        $job->save();
+
+        return response()->json([
+            "status" => "success",
+            "is_active" => (bool) $job->is_active,
+            "message" => $job->is_active
+                ? "Job published — it is now visible on the Careers page."
+                : "Job unpublished — it is now a draft and hidden from the Careers page.",
+        ]);
+    }
+
+    public function DeleteCareerJob(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $job = \App\Models\CareerJob::find($request->id);
+        if (!$job) {
+            return response()->json(["status" => "error", "message" => "Job not found."], 404);
+        }
+
+        // Applications keep their job_title / organization copy for the record.
+        $job->delete();
+
+        return response()->json(["status" => "success", "message" => "Job deleted."]);
+    }
+
+    // ─── CAREERS: APPLICATIONS ───────────────────────────────────
+
+    public function FetchCareerApplications()
+    {
+        $applications = \App\Models\CareerApplication::orderByDesc("id")->get()->map(function ($application) {
+            return [
+                "id" => $application->id,
+                "job_title" => $application->job_title,
+                "organization" => $application->organization,
+                "name" => $application->name,
+                "email" => $application->email,
+                "phone" => $application->phone,
+                "experience" => $application->experience,
+                "note" => $application->note,
+                "resume_name" => $application->resume_name,
+                "resume_url" => route("download-career-resume", $application->id),
+                "is_read" => (bool) $application->is_read,
+                "received_at" => $application->created_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+            ];
+        });
+
+        return response()->json([
+            "status" => "success",
+            "data" => $applications,
+            "unread" => $applications->where("is_read", false)->count(),
+        ]);
+    }
+
+    public function ToggleCareerApplicationRead(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $application = \App\Models\CareerApplication::find($request->id);
+        if (!$application) {
+            return response()->json(["status" => "error", "message" => "Application not found."], 404);
+        }
+
+        $application->is_read = !$application->is_read;
+        $application->save();
+
+        return response()->json([
+            "status" => "success",
+            "is_read" => (bool) $application->is_read,
+            "message" => $application->is_read ? "Marked as read." : "Marked as unread.",
+        ]);
+    }
+
+    public function DownloadCareerResume($id)
+    {
+        $application = \App\Models\CareerApplication::findOrFail($id);
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+
+        if (!$disk->exists($application->resume_path)) {
+            abort(404, "Resume file not found.");
+        }
+
+        return response()->download($disk->path($application->resume_path), $application->resume_name ?: "resume.pdf");
+    }
+
+    public function DeleteCareerApplication(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $application = \App\Models\CareerApplication::find($request->id);
+        if (!$application) {
+            return response()->json(["status" => "error", "message" => "Application not found."], 404);
+        }
+
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+        if ($application->resume_path && $disk->exists($application->resume_path)) {
+            $disk->delete($application->resume_path);
+        }
+        $application->delete();
+
+        return response()->json(["status" => "success", "message" => "Application deleted."]);
+    }
+
+    // ─── EMPLOYER REGISTRATIONS ──────────────────────────────────
+
+    public function FetchEmployerRegistrations()
+    {
+        $registrations = \App\Models\EmployerRegistration::orderByDesc("id")->get()->map(function ($r) {
+            return [
+                "id" => $r->id,
+                "reference" => $r->reference,
+                "org_name" => $r->org_name,
+                "org_type" => $r->org_type,
+                "sector" => $r->sector,
+                "intl" => $r->intl,
+                "address" => $r->address,
+                "city" => $r->city,
+                "state" => $r->state,
+                "country" => $r->country,
+                "pin" => $r->pin,
+                "website" => $r->website,
+                "org_doc_name" => $r->org_doc_name,
+                "org_doc_url" => $r->org_doc_path ? route("download-employer-document", $r->id) : null,
+                "contact_name" => $r->contact_name,
+                "designation" => $r->designation,
+                "email" => $r->email,
+                "phone" => $r->phone,
+                "alt_phone" => $r->alt_phone,
+                "alt_email" => $r->alt_email,
+                "collab" => $r->collab ?: [],
+                "collab_other" => $r->collab_other,
+                "jobs" => $r->jobs ?: [],
+                "job_note" => $r->job_note,
+                "int_area" => $r->int_area,
+                "int_dur" => $r->int_dur,
+                "int_elig" => $r->int_elig,
+                "int_num" => $r->int_num,
+                "int_loc" => $r->int_loc,
+                "int_sup" => $r->int_sup,
+                "skills_req" => $r->skills_req,
+                "remarks" => $r->remarks,
+                "consents" => $r->consents ?: [],
+                "status" => $r->status,
+                "status_label" => $r->statusLabel(),
+                "is_read" => (bool) $r->is_read,
+                "admin_note" => $r->admin_note,
+                "employer_id" => $r->employer_id,
+                "review_note" => $r->review_note,
+                // Pending rows have neither timestamp, so this must stay null-safe
+                // (optional(null)->timezone() returns null and the ->format() then crashes).
+                "decided_at" => ($r->approved_at ?? $r->rejected_at)?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+                "received_at" => $r->created_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+            ];
+        });
+
+        return response()->json([
+            "status" => "success",
+            "data" => $registrations,
+            "unread" => $registrations->where("is_read", false)->count(),
+            "statuses" => \App\Models\EmployerRegistration::STATUSES,
+        ]);
+    }
+
+    public function ToggleEmployerRegistrationRead(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $registration = \App\Models\EmployerRegistration::find($request->id);
+        if (!$registration) {
+            return response()->json(["status" => "error", "message" => "Registration not found."], 404);
+        }
+
+        $registration->is_read = !$registration->is_read;
+        $registration->save();
+
+        return response()->json([
+            "status" => "success",
+            "is_read" => (bool) $registration->is_read,
+            "message" => $registration->is_read ? "Marked as read." : "Marked as unread.",
+        ]);
+    }
+
+    public function UpdateEmployerRegistrationStatus(Request $request)
+    {
+        $request->validate([
+            "id" => "required|integer",
+            "status" => "required|string|in:" . implode(",", array_keys(\App\Models\EmployerRegistration::STATUSES)),
+            "admin_note" => "nullable|string|max:2000",
+        ]);
+
+        $registration = \App\Models\EmployerRegistration::find($request->id);
+        if (!$registration) {
+            return response()->json(["status" => "error", "message" => "Registration not found."], 404);
+        }
+
+        $note = trim((string) $request->admin_note) ?: null;
+        $registration->admin_note = $note;
+
+        // The decision itself goes through the model so approving mints the
+        // employer ID exactly once and rejecting clears it again.
+        if ($request->status === "approved") {
+            $registration->approve($note);
+        } elseif ($request->status === "rejected") {
+            $registration->reject($note);
+        } else {
+            $registration->status = "pending";
+            $registration->approved_at = null;
+            $registration->rejected_at = null;
+            $registration->is_read = true;
+            $registration->save();
+        }
+
+        return response()->json([
+            "status" => "success",
+            "message" => $request->status === "approved"
+                ? "Registration approved. Employer ID " . $registration->employer_id . " generated."
+                : "Status updated to " . $registration->statusLabel() . ".",
+            "status_label" => $registration->statusLabel(),
+            "employer_id" => $registration->employer_id,
+            "review_note" => $registration->review_note,
+        ]);
+    }
+
+    public function DownloadEmployerDocument($id)
+    {
+        $registration = \App\Models\EmployerRegistration::findOrFail($id);
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+
+        if (!$registration->org_doc_path || !$disk->exists($registration->org_doc_path)) {
+            abort(404, "Organisation document not found.");
+        }
+
+        return response()->download($disk->path($registration->org_doc_path), $registration->org_doc_name ?: "organisation-proof");
+    }
+
+    public function DeleteEmployerRegistration(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $registration = \App\Models\EmployerRegistration::find($request->id);
+        if (!$registration) {
+            return response()->json(["status" => "error", "message" => "Registration not found."], 404);
+        }
+
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+        if ($registration->org_doc_path && $disk->exists($registration->org_doc_path)) {
+            $disk->delete($registration->org_doc_path);
+        }
+        $registration->delete();
+
+        return response()->json(["status" => "success", "message" => "Registration deleted."]);
     }
 
     public function UpdateAhaEdgeImage(Request $request)
@@ -1908,6 +2398,19 @@ class AdminController extends Controller
 
     public function AddStudentPersonalDetails(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full. Approving an application
+        // that was already submitted is deliberately NOT gated by this check.
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::NEW_STUDENT,
+            $request->input('applicant-course'),
+            $request->input('applicant-session'),
+            $request->input('applicant-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $getData = $request->validate(
             [
                 "applicant-first-name" => "required|min:2",
@@ -2214,6 +2717,13 @@ class AdminController extends Controller
                 $getData["applicant-class-twmarksobtained"],
             "student_enrollment_no_one" =>
                 $getData["student_enrollment_no_one"],
+            // The "Last Qualification" picked in the admission form rides along
+            // with the academic details — the edit modal and the student profile
+            // read it back from here (it used to be posted and thrown away).
+            "last_qualification" =>
+                (($qualification = trim((string) $request->input("admin-last-qualification", ""))) !== "")
+                    ? $qualification
+                    : null,
         ];
 
         if ($request->hasFile("applicant-class-tensupporteddocument")) {
@@ -4140,7 +4650,9 @@ class AdminController extends Controller
         $student->status = 'approved';
         $student->updated_at = now();
         if (!$student->enrollment_no) {
-            $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session);
+            // The year the student actually joined (the "year" picked from the session)
+            // decides the two digits — not the session's opening year.
+            $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session, $student->year);
         }
         $student->save();
 
@@ -4841,6 +5353,7 @@ class AdminController extends Controller
                 "institute-years" => "nullable|integer|in:1,2,3,5,10",
                 "institute-password" => "required|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
                 "center-fee-type" => "nullable|in:center1,center2,center3",
+                "new-old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3",
                 "old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3,consultant_fee",
                 "fee-226-type" => "nullable|in:old_fee1,old_fee2,old_fee3,new_fee,consultant_fee",
                 "head-name" => "nullable|string|max:255",
@@ -4865,6 +5378,7 @@ class AdminController extends Controller
                 "institute-password.min" => "Password must be at least 8 characters",
                 "institute-password.regex" => "Password must contain uppercase, lowercase & digit",
                 "center-fee-type.in" => "Please select a valid center fee type",
+                "new-old-fee-type.in" => "Please select a valid old fee type",
             ],
         );
 
@@ -4914,6 +5428,7 @@ class AdminController extends Controller
             "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : null,
             "institute_status" => 'active',
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "old_fee_type" => $request["new-old-fee-type"] ?? null,
             "old_center_fee_type" => $request["old-fee-type"] ?? null,
             "fee_226_type" => $request["fee-226-type"] ?? null,
             "head_name" => $request["head-name"] ?? null,
@@ -4959,6 +5474,7 @@ class AdminController extends Controller
             "password" => "nullable|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
             "institute-logo" => "nullable|mimes:jpg,png,jpeg|max:1024",
             "center-fee-type" => "nullable|in:center1,center2,center3",
+            "new-old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3",
             "old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3,consultant_fee",
             "fee-226-type" => "nullable|in:old_fee1,old_fee2,old_fee3,new_fee,consultant_fee",
             "head-name" => "nullable|string|max:255",
@@ -5022,6 +5538,7 @@ class AdminController extends Controller
             "institute_address" => $request["institute-address"] ?? null,
             "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : $institute->institute_years,
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "old_fee_type" => $request["new-old-fee-type"] ?? null,
             "old_center_fee_type" => $request["old-fee-type"] ?? null,
             "fee_226_type" => $request["fee-226-type"] ?? null,
             "head_name" => $request["head-name"] ?? null,
@@ -5122,7 +5639,9 @@ class AdminController extends Controller
             'center_fee1'    => 'required|numeric|min:0',
             'center_fee2'    => 'required|numeric|min:0',
             'center_fee3'    => 'required|numeric|min:0',
-            'old_fee'        => 'required|numeric|min:0',
+            'old_fee1'       => 'required|numeric|min:0',
+            'old_fee2'       => 'required|numeric|min:0',
+            'old_fee3'       => 'required|numeric|min:0',
             'consultant_fee' => 'required|numeric|min:0',
         ], [
             'department.required'     => 'Please select a department.',
@@ -5130,7 +5649,9 @@ class AdminController extends Controller
             'center_fee1.required'    => 'Center Fee 1 is required.',
             'center_fee2.required'    => 'Center Fee 2 is required.',
             'center_fee3.required'    => 'Center Fee 3 is required.',
-            'old_fee.required'        => 'Old fee is required.',
+            'old_fee1.required'       => 'Old Fee 1 is required.',
+            'old_fee2.required'       => 'Old Fee 2 is required.',
+            'old_fee3.required'       => 'Old Fee 3 is required.',
             'consultant_fee.required' => 'Consultant fee is required.',
         ]);
 
@@ -5142,7 +5663,9 @@ class AdminController extends Controller
                 'center_fee1'    => $validated['center_fee1'],
                 'center_fee2'    => $validated['center_fee2'],
                 'center_fee3'    => $validated['center_fee3'],
-                'old_fee'        => $validated['old_fee'],
+                'old_fee1'       => $validated['old_fee1'],
+                'old_fee2'       => $validated['old_fee2'],
+                'old_fee3'       => $validated['old_fee3'],
                 'consultant_fee' => $validated['consultant_fee'],
             ]
         );
@@ -5960,6 +6483,18 @@ class AdminController extends Controller
 
     public function OldStudentAdmission(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full (see SeatAvailabilityService).
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::OLD_STUDENT,
+            $request->input('old-course'),
+            $request->input('old-session'),
+            $request->input('old-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $request->validate(
             [
                 "old-name" => "required|regex:/^[A-Za-z\\s.\'-]+$/u",
@@ -6197,7 +6732,7 @@ class AdminController extends Controller
             $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
         } else {
             $matchData['status'] = 'approved';
-            $matchData['enrollment_no'] = $this->oldStudentEnrollmentNumber($request['old-session'] ?? null);
+            $matchData['enrollment_no'] = $this->oldStudentEnrollmentNumber($request['old-session'] ?? null, $request['year'] ?? null);
         }
 
         try {
@@ -7573,7 +8108,8 @@ class AdminController extends Controller
             'session'    => 'required|string',
             'year'       => 'nullable|string',
             'month'      => 'required|string',
-            'total_seat' => 'required|integer|min:1',
+            // 0 = explicitly unlimited: the batch is admittable but never reported full.
+            'total_seat' => 'required|integer|min:0',
         ]);
 
         $seat = \App\Models\CourseSeat::updateOrCreate(
@@ -7599,7 +8135,8 @@ class AdminController extends Controller
     public function UpdateOccupied(Request $request, int $id)
     {
         $seat = \App\Models\CourseSeat::findOrFail($id);
-        $request->validate(['total_seat' => 'required|integer|min:1']);
+        // 0 = explicitly unlimited (batch admittable, never reported full).
+        $request->validate(['total_seat' => 'required|integer|min:0']);
         $seat->update(['total_seat' => $request->total_seat]);
         return response()->json(['status' => 'success', 'message' => 'Seat updated.']);
     }
@@ -7608,6 +8145,28 @@ class AdminController extends Controller
     {
         \App\Models\CourseSeat::findOrFail($id)->delete();
         return response()->json(['status' => 'success', 'message' => 'Seat record deleted.']);
+    }
+
+    /**
+     * Seat occupancy + seat-limit decisions live in App\Services\SeatAvailabilityService,
+     * shared with the institute panel, so all three sections (new / old / 22-26) and
+     * both panels agree on what is occupied and whether a batch can take a student.
+     */
+    private function countNewStudentSeats(?string $course, ?string $session, ?string $month): int
+    {
+        return SeatAvailabilityService::countNewStudentSeats($course, $session, $month);
+    }
+
+    /** Count approved OLD-student admissions consuming a seat (both admin + institute tables). */
+    private function countOldStudentSeats(?string $course, ?string $session, ?string $month): int
+    {
+        return SeatAvailabilityService::countOldStudentSeats($course, $session, $month);
+    }
+
+    /** Count approved 22-26 admissions consuming a seat (both admin + institute tables). */
+    private function count226StudentSeats(?string $course, ?string $session, ?string $month): int
+    {
+        return SeatAvailabilityService::count226StudentSeats($course, $session, $month);
     }
 
     /**
@@ -7633,48 +8192,20 @@ class AdminController extends Controller
             return response()->json(['available' => null, 'message' => 'No course selected.']);
         }
 
-        $seatQuery = \App\Models\CourseSeat::where('course', $course);
-        if ($session) $seatQuery->where('session', $session);
-        if ($month)   $seatQuery->where('month', $month);
-        $seatRecord = $seatQuery->first();
-
-        if (!$seatRecord) {
-            return response()->json(['available' => null, 'total' => null, 'occupied' => 0, 'message' => 'No seat limit configured for this course.']);
-        }
-
-        $totalSeat = $seatRecord->total_seat;
-
-        // Admin-created students: Count if approved (payment handled separately)
-        $adminCount = \App\Models\StudentPersonalDetails::where('applicant_course', $course)
-            ->where('status', 'approved')
-            ->when($seatRecord->session, fn($q) => $q->where('applicant_course_session', $seatRecord->session))
-            ->when($seatRecord->month,   fn($q) => $q->where('applicant_course_month',   $seatRecord->month))
-            ->count();
-
-        // Institute-created students: Count if approved (payment handled separately)
-        $instituteCount = \App\Models\InstituteStudentPersonalDetails::where('applicant_course', $course)
-            ->where('status', 'approved')
-            ->when($seatRecord->session, fn($q) => $q->where('applicant_course_session', $seatRecord->session))
-            ->when($seatRecord->month,   fn($q) => $q->where('applicant_course_month',   $seatRecord->month))
-            ->count();
-
-        // Online admissions: Count ONLY if approved AND has admission_pdf (payment verified)
-        $onlineCount = \App\Models\OnlineApplication::where('online_applicant_chcourse', $course)
-            ->where('status', 'approved')
-            ->whereNotNull('admission_pdf')
-            ->when($seatRecord->session, fn($q) => $q->where('online_applicant_csession', $seatRecord->session))
-            ->when($seatRecord->month,   fn($q) => $q->where('online_applicant_chmonths', $seatRecord->month))
-            ->count();
-
-        $effectiveOccupied = $adminCount + $instituteCount + $onlineCount;
-        $available = max(0, $totalSeat - $effectiveOccupied);
+        // Shared resolver: it finds the seat row case/whitespace-insensitively,
+        // derives occupancy from real approved admissions, and reports a batch
+        // with no configured limit as `configured = false` so the admission
+        // form can be blocked until the admin sets one.
+        $state = SeatAvailabilityService::resolve(SeatAvailabilityService::NEW_STUDENT, $course, $session, $month);
 
         return response()->json([
-            'total'    => $totalSeat,
-            'occupied' => $effectiveOccupied,
-            'available'=> $available,
-            'full'     => $available === 0,
-            'message'  => $available === 0 ? 'No seats available for this course.' : "{$available} seat(s) available.",
+            'configured' => $state['configured'],
+            'unlimited'  => $state['unlimited'],
+            'total'      => $state['total'],
+            'occupied'   => $state['occupied'],
+            'available'  => $state['available'],
+            'full'       => $state['full'],
+            'message'    => $state['message'],
         ]);
     }
 
@@ -8085,30 +8616,7 @@ class AdminController extends Controller
         $seats = $seatQuery->orderBy('department')->orderBy('course')->get();
 
         $result = $seats->map(function ($seat) {
-            // Admin-created students: Count if approved (payment handled separately)
-            $adminCount = \App\Models\StudentPersonalDetails::where('applicant_course', $seat->course)
-                ->where('status', 'approved')
-                ->where('applicant_course_session', $seat->session)
-                ->where('applicant_course_month',   $seat->month)
-                ->count();
-
-            // Institute-created students: Count if approved (payment handled separately)
-            $instituteCount = \App\Models\InstituteStudentPersonalDetails::where('applicant_course', $seat->course)
-                ->where('status', 'approved')
-                ->where('applicant_course_session', $seat->session)
-                ->where('applicant_course_month',   $seat->month)
-                ->count();
-
-            // Online-applied students: Count ONLY if approved AND has admission_pdf
-            $onlineCount = \App\Models\OnlineApplication::where('online_applicant_chcourse', $seat->course)
-                ->where('status', 'approved')
-                ->whereNotNull('admission_pdf')
-                ->where('online_applicant_csession', $seat->session)
-                ->where('online_applicant_chmonths', $seat->month)
-                ->count();
-
-            $occupied  = $adminCount + $instituteCount + $onlineCount;
-            $available = max(0, $seat->total_seat - $occupied);
+            $state = SeatAvailabilityService::resolveForRow(SeatAvailabilityService::NEW_STUDENT, $seat);
 
             return [
                 'id'          => $seat->id,
@@ -8118,9 +8626,10 @@ class AdminController extends Controller
                 'year'        => $seat->year,
                 'month'       => $seat->month,
                 'total_seats' => $seat->total_seat,
-                'occupied'    => $occupied,
-                'available'   => $available,
-                'is_full'     => $available === 0,
+                'occupied'    => $state['occupied'],
+                'available'   => $state['available'],
+                'unlimited'   => $state['unlimited'],
+                'is_full'     => $state['full'],
             ];
         });
 
@@ -8650,7 +9159,8 @@ class AdminController extends Controller
                     'payment_mode' => $req->payment_mode,
                     'payment_date' => ($req->payment_date instanceof \DateTimeInterface) ? $req->payment_date->format('d-m-Y') : ($req->payment_date ? (string)$req->payment_date : ''),
                     'payment_screenshot' => $req->payment_screenshot,
-                    'requested_at' => $req->requested_at ? $req->requested_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'requested_at' => $this->istTime($req->requested_at),
                 ];
             });
 
@@ -8764,7 +9274,8 @@ class AdminController extends Controller
                     'reference_label' => $txn->referenceLabel(),
                     'note' => $txn->note,
                     'performed_by_type' => $txn->performed_by_type,
-                    'created_at' => $txn->created_at ? $txn->created_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'created_at' => $this->istTime($txn->created_at),
                 ];
             }),
             'pagination' => [
@@ -13023,9 +13534,14 @@ class AdminController extends Controller
         }
         
         $occupied = $query->get()->map(function($item) {
-            $item->occupied = $item->filled_seats ?? 0;
-            $item->available = ($item->total_seats ?? 0) - ($item->filled_seats ?? 0);
-            $item->is_full = $item->available <= 0;
+            // Shared resolver: occupancy comes from real (approved) admissions,
+            // any manual filled_seats baseline still counts, and total_seats = 0
+            // means the batch is explicitly unlimited.
+            $state = SeatAvailabilityService::resolveForRow(SeatAvailabilityService::OLD_STUDENT, $item);
+            $item->occupied = $state['occupied'];
+            $item->available = $state['available'];
+            $item->unlimited = $state['unlimited'];
+            $item->is_full = $state['full'];
             $item->department = $item->department ? ucfirst($item->department) : '-';
             $item->course = $item->course ? ucfirst($item->course) : '-';
             $item->session = $item->session ? ucfirst($item->session) : '-';
@@ -13044,7 +13560,8 @@ class AdminController extends Controller
             'session' => 'required',
             'year' => 'nullable',
             'month' => 'required',
-            'total_seats' => 'required|integer|min:1',
+            // 0 = explicitly unlimited (batch admittable, never reported full).
+            'total_seats' => 'required|integer|min:0',
         ]);
 
         ClgOccupiedOld::create([
@@ -13080,32 +13597,21 @@ class AdminController extends Controller
         $session = $request->query('session');
         $month = $request->query('month');
         
-        $query = ClgOccupiedOld::where('course', $course);
-        if ($session) $query->where('session', $session);
-        if ($month) $query->where('month', $month);
-        
-        $record = $query->first();
-        
-        if (!$record) {
-            return response()->json([
-                'total' => null,
-                'occupied' => 0,
-                'available' => 0,
-                'is_full' => false,
-                'message' => 'No seat limit configured for this course.'
-            ]);
-        }
-        
-        $available = ($record->total_seats ?? 0) - ($record->filled_seats ?? 0);
-        
+        // Shared resolver (same rules as the new-student / 22-26 panels): finds the
+        // seat row case/whitespace-insensitively, derives occupancy from real approved
+        // admissions, and reports a batch with no configured limit as
+        // `configured = false` so the admission form is blocked until it is set.
+        $state = SeatAvailabilityService::resolve(SeatAvailabilityService::OLD_STUDENT, $course, $session, $month);
+
         return response()->json([
-            'total' => $record->total_seats,
-            'occupied' => $record->filled_seats ?? 0,
-            'available' => max(0, $available),
-            'is_full' => $available <= 0,
-            'message' => $available <= 0 
-                ? 'All seats are filled for this configuration.'
-                : ($record->total_seats - ($record->filled_seats ?? 0)) . ' seat(s) available of ' . $record->total_seats
+            'configured' => $state['configured'],
+            'unlimited'  => $state['unlimited'],
+            'total'      => $state['total'],
+            'occupied'   => $state['occupied'],
+            'available'  => $state['available'],
+            'is_full'    => $state['full'],
+            'full'       => $state['full'],
+            'message'    => $state['message'],
         ]);
     }
 
@@ -13948,9 +14454,14 @@ class AdminController extends Controller
         }
 
         $occupied = $query->get()->map(function ($item) {
-            $item->occupied = $item->filled_seats ?? 0;
-            $item->available = ($item->total_seats ?? 0) - ($item->filled_seats ?? 0);
-            $item->is_full = $item->available <= 0;
+            // Shared resolver: occupancy comes from real (approved) admissions,
+            // any manual filled_seats baseline still counts, and total_seats = 0
+            // means the batch is explicitly unlimited.
+            $state = SeatAvailabilityService::resolveForRow(SeatAvailabilityService::STUDENT_226, $item);
+            $item->occupied = $state['occupied'];
+            $item->available = $state['available'];
+            $item->unlimited = $state['unlimited'];
+            $item->is_full = $state['full'];
             $item->department = $item->department ? ucfirst($item->department) : '-';
             $item->course = $item->course ? ucfirst($item->course) : '-';
             $item->session = $item->session ? ucfirst($item->session) : '-';
@@ -13969,7 +14480,8 @@ class AdminController extends Controller
             'session' => 'required',
             'year' => 'nullable',
             'month' => 'required',
-            'total_seats' => 'required|integer|min:1',
+            // 0 = explicitly unlimited (batch admittable, never reported full).
+            'total_seats' => 'required|integer|min:0',
         ]);
 
         ClgOccupied226::create([
@@ -14005,32 +14517,21 @@ class AdminController extends Controller
         $session = $request->query('session');
         $month = $request->query('month');
 
-        $query = ClgOccupied226::where('course', $course);
-        if ($session) $query->where('session', $session);
-        if ($month) $query->where('month', $month);
-
-        $record = $query->first();
-
-        if (!$record) {
-            return response()->json([
-                'total' => null,
-                'occupied' => 0,
-                'available' => 0,
-                'is_full' => false,
-                'message' => 'No seat limit configured for this course.'
-            ]);
-        }
-
-        $available = ($record->total_seats ?? 0) - ($record->filled_seats ?? 0);
+        // Shared resolver (same rules as the new-student / old-student panels): finds
+        // the seat row case/whitespace-insensitively, derives occupancy from real
+        // approved admissions, and reports a batch with no configured limit as
+        // `configured = false` so the admission form is blocked until it is set.
+        $state = SeatAvailabilityService::resolve(SeatAvailabilityService::STUDENT_226, $course, $session, $month);
 
         return response()->json([
-            'total' => $record->total_seats,
-            'occupied' => $record->filled_seats ?? 0,
-            'available' => max(0, $available),
-            'is_full' => $available <= 0,
-            'message' => $available <= 0
-                ? 'All seats are filled for this configuration.'
-                : ($record->total_seats - ($record->filled_seats ?? 0)) . ' seat(s) available of ' . $record->total_seats
+            'configured' => $state['configured'],
+            'unlimited'  => $state['unlimited'],
+            'total'      => $state['total'],
+            'occupied'   => $state['occupied'],
+            'available'  => $state['available'],
+            'is_full'    => $state['full'],
+            'full'       => $state['full'],
+            'message'    => $state['message'],
         ]);
     }
 
@@ -14488,6 +14989,18 @@ class AdminController extends Controller
      */
     public function Student226Admission(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full (see SeatAvailabilityService).
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::STUDENT_226,
+            $request->input('s226-course'),
+            $request->input('s226-session'),
+            $request->input('s226-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $request->validate([
             's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             's226-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
@@ -14648,7 +15161,7 @@ class AdminController extends Controller
             $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
         } else {
             $matchData['status'] = 'approved';
-            $matchData['enrollment_no'] = $this->student226EnrollmentNumber($request['s226-session'] ?? null);
+            $matchData['enrollment_no'] = $this->student226EnrollmentNumber($request['s226-session'] ?? null, $request['year'] ?? null);
         }
 
         try {
@@ -14948,7 +15461,9 @@ class AdminController extends Controller
                 $student->status = 'approved';
                 $student->updated_at = now();
                 if (!$student->enrollment_no) {
-                    $student->enrollment_no = $this->student226EnrollmentNumber($student->old_session);
+                    // The year the student actually joined (the "year" picked from the session)
+                    // decides the two digits — not the session's opening year.
+                    $student->enrollment_no = $this->student226EnrollmentNumber($student->old_session, $student->year);
                 }
                 $student->save();
             });
@@ -19747,7 +20262,8 @@ class AdminController extends Controller
         if ($request->filled('search')) {
             $s = $request->search;
             $query->where(function ($q) use ($s) {
-                $q->where('ref_no', 'like', "%{$s}%")
+                $q->where('application_no', 'like', "%{$s}%")
+                    ->orWhere('ref_no', 'like', "%{$s}%")
                     ->orWhere('applicant_name', 'like', "%{$s}%")
                     ->orWhere('candidate_name', 'like', "%{$s}%")
                     ->orWhere('enrollment_no', 'like', "%{$s}%")
@@ -19759,9 +20275,12 @@ class AdminController extends Controller
             ->get()
             ->map(fn ($v) => [
                 'id' => $v->id,
+                'application_no' => $v->application_no,
                 'ref_no' => $v->ref_no,
                 'applicant_name' => $v->applicant_name,
                 'relationship' => $v->relationship,
+                'organisation_name' => $v->organisation_name,
+                'designation' => $v->designation,
                 'email' => $v->email,
                 'verification_for' => $v->verification_for,
                 'mobile_no' => $v->mobile_no,
@@ -19802,11 +20321,15 @@ class AdminController extends Controller
             return response()->json(['status' => 404, 'message' => 'Enrollment verification not found.'], 404);
         }
 
+        // The reference number is issued the first time a request is approved.
+        if (!$verification->ref_no) {
+            $verification->ref_no = $this->uniqueEnrollmentVerificationRefNo();
+        }
         $verification->status = 'approved';
         $verification->approved_at = now();
         $verification->save();
 
-        return response()->json(['status' => 200, 'message' => 'Enrollment verification approved successfully!']);
+        return response()->json(['status' => 200, 'message' => 'Enrollment verification approved successfully! Reference number: ' . $verification->ref_no]);
     }
 
     /**
@@ -19859,6 +20382,18 @@ class AdminController extends Controller
         $verification->delete();
 
         return response()->json(['status' => 200, 'message' => 'Enrollment verification deleted successfully!']);
+    }
+
+    /**
+     * Generate a unique reference number issued on approval: EVF + 7 digits.
+     */
+    private function uniqueEnrollmentVerificationRefNo(): string
+    {
+        do {
+            $no = 'EVF' . random_int(1000000, 9999999);
+        } while (\App\Models\EnrollmentVerification::where('ref_no', $no)->exists());
+
+        return $no;
     }
 
     /**

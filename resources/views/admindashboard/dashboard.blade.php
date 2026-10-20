@@ -223,6 +223,18 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="employer-registration-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-building-add me-2"></i>
+                                                employer registration
+                                                <span class="badge bg-danger ms-2 d-none" id="employer-registration-nav-badge">0</span>
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="placements-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -999,6 +1011,49 @@
                                                         <input type="url" class="form-control shadow-none fze main-font" id="admin-info-thread" name="thread" placeholder="https://threads.net/...">
                                                     </div>
                                                 </div>
+                                                <hr>
+                                                <h6 class="main-font fw-bold fze text-capitalize mb-2"><i class="bi bi-clock me-2"></i>Office Hours <small class="text-muted fw-normal text-lowercase">(shown on the Contact Us page — each day can differ. Tick <b class="text-uppercase">closed</b> for a day the office stays shut, e.g. Sunday.)</small></h6>
+                                                <style>
+                                                    /* One row per day: the day name keeps a fixed width, the two
+                                                       time inputs share the rest of the row, and the Closed switch
+                                                       sits at the end — nothing can overlap on narrow screens. */
+                                                    #admin-info-hours .admin-hours-row { background-color: #fffdf8; }
+                                                    #admin-info-hours .admin-hours-day { flex: 0 0 92px; }
+                                                    #admin-info-hours .admin-hours-time { flex: 1 1 0; min-width: 0; }
+                                                    #admin-info-hours .admin-hours-closed-box { flex: 0 0 auto; }
+                                                    #admin-info-hours .admin-hours-row.is-closed { background-color: #f1f1f1; }
+                                                    #admin-info-hours .admin-hours-row.is-closed .admin-hours-time { opacity: .5; }
+                                                    @media (max-width: 575.98px) {
+                                                        #admin-info-hours .admin-hours-day { flex: 1 1 100%; }
+                                                    }
+                                                </style>
+                                                <div class="row g-2" id="admin-info-hours">
+                                                    @foreach (\App\Models\AdminInfo::OFFICE_DAYS as $officeDay)
+                                                    <div class="col-12 col-lg-6">
+                                                        <div class="admin-hours-row d-flex flex-wrap align-items-center gap-2 border rounded-2 px-2 py-2">
+                                                            <span class="admin-hours-day fze main-font fw-bold text-capitalize">{{ $officeDay }}</span>
+                                                            <div class="d-flex align-items-center gap-1 flex-grow-1" style="min-width:0;">
+                                                                <input type="time" class="form-control form-control-sm shadow-none fze main-font admin-hours-time" id="admin-info-hours-{{ $officeDay }}-open" name="office_hours[{{ $officeDay }}][open]" aria-label="{{ $officeDay }} opening time">
+                                                                <span class="fze text-muted">to</span>
+                                                                <input type="time" class="form-control form-control-sm shadow-none fze main-font admin-hours-time" id="admin-info-hours-{{ $officeDay }}-close" name="office_hours[{{ $officeDay }}][close]" aria-label="{{ $officeDay }} closing time">
+                                                            </div>
+                                                            <div class="form-check form-switch admin-hours-closed-box d-flex align-items-center gap-1 mb-0 ps-0">
+                                                                <input class="form-check-input ms-0 mt-0 admin-hours-closed" type="checkbox" role="switch" id="admin-info-hours-{{ $officeDay }}-closed" name="office_hours[{{ $officeDay }}][closed]" value="1" style="cursor:pointer;">
+                                                                <label class="form-check-label fze main-font font-500 mb-0" for="admin-info-hours-{{ $officeDay }}-closed" style="cursor:pointer;">Closed</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endforeach
+                                                </div>
+
+                                                <hr>
+                                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                                    <h6 class="main-font fw-bold fze text-capitalize mb-0"><i class="bi bi-question-circle me-2"></i>FAQ <small class="text-muted fw-normal text-lowercase">(shown on the Contact Us page)</small></h6>
+                                                    <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="admin-info-add-faq"><i class="bi bi-plus-lg me-1"></i>Add FAQ</button>
+                                                </div>
+                                                <div id="admin-info-faqs" class="d-flex flex-column gap-2"></div>
+                                                <small class="text-muted fze d-block" id="admin-info-faqs-empty">No FAQ added yet.</small>
+
                                                 <button type="submit" class="btn web-btn-2 px-3 py-2 fze mt-3"><i class="bi bi-save me-2"></i>Save Admin Info</button>
                                             </form>
                                             {{-- Preview card showing what will be used on documents --}}
@@ -1009,6 +1064,286 @@
                                                 <div class="card-body" id="admin-info-preview-body">
                                                     <p class="text-muted fze text-center mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>
                                                 </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-messages-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-envelope me-2"></i>Contact Messages</h5>
+                                                        <small class="text-muted fze">Messages submitted through "Send Us a Message" on the Contact Us page.</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="badge bg-danger fze" id="contact-messages-unread-count">0 unread</span>
+                                                        <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="contact-messages-refresh"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="contact-messages-result mb-3"></div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Received</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">From</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Topic</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Message</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="contact-messages-body">
+                                                        <tr><td colspan="7" class="text-center fze text-muted py-4">Open this menu to load messages.</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="careers-content-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-briefcase me-2"></i>Careers</h5>
+                                                        <small class="text-muted fze">Job openings shown on the Careers page. Only published jobs are visible to visitors.</small>
+                                                    </div>
+                                                    <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="career-job-reset"><i class="bi bi-plus-lg me-1"></i>New Job</button>
+                                                </div>
+                                            </div>
+                                            <div class="career-job-form-result mb-3"></div>
+                                            <form id="career-job-form" class="w-100 p-3 border shadow-sm rounded-2 mb-4">
+                                                <input type="hidden" id="career-job-id" value="">
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fze main-font font-500" for="career-job-title">Job title <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="career-job-title" maxlength="150" placeholder="e.g. Staff Nurse">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fze main-font font-500" for="career-job-organization">Organization <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="career-job-organization" maxlength="150" placeholder="Globe Allied Healthcare Skill Council">
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-location">Location <span class="text-danger">*</span></label>
+                                                        <select class="form-select shadow-none fze main-font" id="career-job-location">
+                                                            <option value="">Select location</option>
+                                                            @foreach (\App\Models\CareerJob::LOCATIONS as $careerLocation)
+                                                            <option value="{{ $careerLocation }}">{{ $careerLocation }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-type">Job type <span class="text-danger">*</span></label>
+                                                        <select class="form-select shadow-none fze main-font" id="career-job-type">
+                                                            <option value="">Select job type</option>
+                                                            @foreach (\App\Models\CareerJob::JOB_TYPES as $careerJobType)
+                                                            <option value="{{ $careerJobType }}">{{ $careerJobType }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-experience">Experience</label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="career-job-experience" maxlength="100" placeholder="1–3 years / Fresher welcome">
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-salary">Salary</label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="career-job-salary" maxlength="100" placeholder="₹ 18,000 – 28,000 / As per norms">
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500" for="career-job-posted">Posted on</label>
+                                                        <input type="date" class="form-control shadow-none fze main-font" id="career-job-posted">
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fze main-font font-500 d-block">Visibility</label>
+                                                        <div class="border rounded-2 px-2 py-1" style="background-color:#fffdf8;">
+                                                            <div class="form-check form-switch mb-1">
+                                                                <input class="form-check-input" type="checkbox" role="switch" id="career-job-own" style="cursor:pointer;">
+                                                                <label class="form-check-label fze main-font font-500" for="career-job-own" style="cursor:pointer;">GAHSC opening</label>
+                                                                <div><small class="text-muted fze">Off = posted for a partner organization.</small></div>
+                                                            </div>
+                                                            <div class="form-check form-switch mb-0">
+                                                                <input class="form-check-input" type="checkbox" role="switch" id="career-job-active" checked style="cursor:pointer;">
+                                                                <label class="form-check-label fze main-font font-500" for="career-job-active" style="cursor:pointer;">Published</label>
+                                                                <div><small class="text-muted fze">Untick to save as a draft — drafts are hidden from the Careers page. You can also publish later from the table.</small></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label fze main-font font-500" for="career-job-description">About the role</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="career-job-description" rows="2" maxlength="2000" placeholder="Short description shown on the job card and details."></textarea>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fze main-font font-500" for="career-job-responsibilities">Responsibilities <small class="text-muted">(one per line)</small></label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="career-job-responsibilities" rows="3" maxlength="4000" placeholder="Plan and monitor class schedules&#10;Coordinate with study centres"></textarea>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fze main-font font-500" for="career-job-requirements">Requirements <small class="text-muted">(one per line)</small></label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="career-job-requirements" rows="3" maxlength="4000" placeholder="Graduate in any discipline&#10;Good communication skills"></textarea>
+                                                    </div>
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze mt-3"><i class="bi bi-save me-2"></i>Save Job</button>
+                                            </form>
+                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                                <div class="input-group flex-nowrap" style="max-width:320px;">
+                                                    <span class="input-group-text bg-white fze"><i class="bi bi-search"></i></span>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="career-jobs-search" placeholder="Search title, organization or location">
+                                                </div>
+                                                <select class="form-select shadow-none fze main-font" id="career-jobs-status" style="max-width:170px;">
+                                                    <option value="all">All statuses</option>
+                                                    <option value="published">Published</option>
+                                                    <option value="draft">Draft</option>
+                                                </select>
+                                                <select class="form-select shadow-none fze main-font" id="career-jobs-owner" style="max-width:200px;">
+                                                    <option value="all">GAHSC &amp; partners</option>
+                                                    <option value="own">GAHSC only</option>
+                                                    <option value="partner">Partners only</option>
+                                                </select>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze" id="career-jobs-clear"><i class="bi bi-x-lg me-1"></i>Clear</button>
+                                                <small class="text-muted fze ms-auto" id="career-jobs-filter-count"></small>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Job</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Type / Location</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Posted</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Applications</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="career-jobs-body">
+                                                        <tr><td colspan="7" class="text-center fze text-muted py-4">Open this menu to load jobs.</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mt-3" id="career-jobs-pagination"></div>
+                                        </div>
+                                    </div>
+                                    <div class="career-applications-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-file-earmark-person me-2"></i>Career Applications</h5>
+                                                        <small class="text-muted fze">Applications submitted from the Careers page, with the uploaded resume.</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="badge bg-danger fze" id="career-applications-unread-count">0 unread</span>
+                                                        <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="career-applications-refresh"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                                <div class="input-group flex-nowrap" style="max-width:300px;">
+                                                    <span class="input-group-text bg-white fze"><i class="bi bi-search"></i></span>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="career-applications-search" placeholder="Search name, email, phone or role">
+                                                </div>
+                                                <select class="form-select shadow-none fze main-font" id="career-applications-status" style="max-width:170px;">
+                                                    <option value="all">All statuses</option>
+                                                    <option value="unread">Unread</option>
+                                                    <option value="read">Read</option>
+                                                </select>
+                                                <select class="form-select shadow-none fze main-font" id="career-applications-job" style="max-width:240px;" title="Filter by the role the applicant applied for">
+                                                    <option value="all">All roles applied for</option>
+                                                </select>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze" id="career-applications-clear"><i class="bi bi-x-lg me-1"></i>Clear</button>
+                                                <small class="text-muted fze ms-auto" id="career-applications-filter-count"></small>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Received</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Applicant</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Applied For</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Resume</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="career-applications-body">
+                                                        <tr><td colspan="7" class="text-center fze text-muted py-4">Open this menu to load applications.</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mt-3" id="career-applications-pagination"></div>
+                                        </div>
+                                    </div>
+                                    <div class="employer-registrations-view-data">
+                                        <div class="container-fluid">                                                <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-building-add me-2"></i>Register Your Organisation</h5>
+                                                        <small class="text-muted fze">Employer registrations submitted from Placement → Employer Registration. Review an application, then approve it (an employer ID number is generated) or reject it with a remark.</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="badge bg-danger fze" id="employer-registrations-unread-count">0 unread</span>
+                                                        <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="employer-registrations-refresh"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-pills gap-2 mb-3" id="employer-registration-tabs" role="tablist">
+                                                <li class="nav-item"><button class="nav-link active fze main-font text-capitalize" data-emp-tab="pending" type="button">pending <span class="badge bg-secondary-emphasis ms-1" id="employer-tab-count-pending">0</span></button></li>
+                                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" data-emp-tab="approved" type="button">approved <span class="badge bg-secondary-emphasis ms-1" id="employer-tab-count-approved">0</span></button></li>
+                                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" data-emp-tab="rejected" type="button">rejected <span class="badge bg-secondary-emphasis ms-1" id="employer-tab-count-rejected">0</span></button></li>
+                                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" data-emp-tab="all" type="button">all <span class="badge bg-secondary-emphasis ms-1" id="employer-tab-count-all">0</span></button></li>
+                                            </ul>
+                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                                <div class="input-group flex-nowrap" style="max-width:320px;">
+                                                    <span class="input-group-text bg-white fze"><i class="bi bi-search"></i></span>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="employer-registrations-search" placeholder="Search organisation, contact, email or reference">
+                                                </div>
+                                                <select class="form-select shadow-none fze main-font" id="employer-registrations-read" style="max-width:180px;">
+                                                    <option value="all">Read &amp; unread</option>
+                                                    <option value="unread">Unread only</option>
+                                                    <option value="read">Read only</option>
+                                                </select>
+                                                <select class="form-select shadow-none fze main-font" id="employer-registrations-collab" style="max-width:220px;">
+                                                    <option value="all">All engagement areas</option>
+                                                    @foreach (\App\Models\EmployerRegistration::COLLAB_AREAS as $regCollab)
+                                                    <option value="{{ $regCollab }}">{{ $regCollab }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze" id="employer-registrations-clear"><i class="bi bi-x-lg me-1"></i>Clear</button>
+                                                <small class="text-muted fze ms-auto" id="employer-registrations-filter-count"></small>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Received</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Organisation</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Contact</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Engagement</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="employer-registrations-body">
+                                                        <tr><td colspan="7" class="text-center fze text-muted py-4">Open this menu to load registrations.</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mt-3" id="employer-registrations-pagination"></div>
+                                        </div>
+                                    </div>
+                                    <div class="employer-registration-content-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-pencil-square me-2"></i>Employer Registration Page Content</h5>
+                                                    <small class="text-muted fze">Every section of the Register Your Organisation page. Saved text replaces the original copy on the website; reset any section to return to the default.</small>
+                                                </div>
+                                            </div>
+                                            <div class="employer-registration-content-body">
+                                                <p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>
                                             </div>
                                         </div>
                                     </div>
@@ -1723,7 +2058,8 @@
     </div>
     <div class="col-md-4 mb-3">
         <label class="form-label fze main-font text-capitalize">total seats</label>
-        <input type="number" class="form-control shadow-none fze main-font" name="total_seat" id="occupied-total-seat" placeholder="e.g. 60" min="1">
+        <input type="number" class="form-control shadow-none fze main-font" name="total_seat" id="occupied-total-seat" placeholder="e.g. 60" min="0">
+        <small class="text-muted fze main-font">Enter 0 for no limit. A batch with no seat config here cannot accept a new admission.</small>
     </div>
                                                     </div>
                                                     <button type="submit" class="btn btn-success px-4 py-2 fze shadow-none border-0">
@@ -2121,6 +2457,7 @@
                                                         <thead style="background-color:#ffcbc8;">
                                                             <tr>
                                                                 <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">Application No</th>
                                                                 <th class="fze" style="color:#7a0202;">Ref No</th>
                                                                 <th class="fze" style="color:#7a0202;">Applicant</th>
                                                                 <th class="fze" style="color:#7a0202;">Candidate</th>
@@ -2129,7 +2466,7 @@
                                                                 <th class="fze text-center" style="color:#7a0202;">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="verification-pending-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="verification-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2150,6 +2487,7 @@
                                                         <thead style="background-color:#d1e7dd;">
                                                             <tr>
                                                                 <th class="fze">#</th>
+                                                                <th class="fze">Application No</th>
                                                                 <th class="fze">Ref No</th>
                                                                 <th class="fze">Applicant</th>
                                                                 <th class="fze">Candidate</th>
@@ -2158,7 +2496,7 @@
                                                                 <th class="fze text-center">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="verification-approved-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="verification-approved-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2179,6 +2517,7 @@
                                                         <thead style="background-color:#f8d7da;">
                                                             <tr>
                                                                 <th class="fze">#</th>
+                                                                <th class="fze">Application No</th>
                                                                 <th class="fze">Ref No</th>
                                                                 <th class="fze">Applicant</th>
                                                                 <th class="fze">Candidate</th>
@@ -2186,7 +2525,7 @@
                                                                 <th class="fze text-center">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="verification-rejected-tbody"><tr><td colspan="6" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="verification-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2913,7 +3252,9 @@
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 1</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 2</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 3</th>
-                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 1</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 2</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 3</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Consultant Fee</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                                     </tr>
@@ -2966,7 +3307,9 @@
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 1</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 2</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 3</th>
-                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 1</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 2</th>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 3</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Consultant Fee</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                                     </tr>
@@ -5560,6 +5903,45 @@
                                 </div>
 
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- Employer Registration details (Placement → Register Your Organisation) --}}
+    <div class="modal fade" id="employerRegistrationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-sm">
+                <div class="modal-header" style="background-color:#7a0202;">
+                    <h5 class="modal-title fze fw-semibold text-white">
+                        <i class="bi bi-building me-2"></i>Employer Registration <span id="employer-registration-modal-ref" class="fw-normal"></span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="employer-registration-detail">
+                    <p class="text-muted fze text-center mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>
+                </div>
+                <div class="modal-footer d-block">
+                    <div class="row g-2 align-items-start">
+                        <div class="col-md-4">
+                            <label class="form-label fze main-font font-500" for="employer-registration-modal-status">Status</label>
+                            <select class="form-select shadow-none fze main-font" id="employer-registration-modal-status">
+                                @foreach (\App\Models\EmployerRegistration::STATUSES as $regStatusKey => $regStatusLabel)
+                                <option value="{{ $regStatusKey }}">{{ $regStatusLabel }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fze main-font font-500" for="employer-registration-modal-note">Admin note <small class="text-muted">(internal only)</small></label>
+                            <textarea class="form-control shadow-none fze main-font" id="employer-registration-modal-note" rows="2" maxlength="2000" placeholder="Verification remarks, follow-up, decision reason..."></textarea>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+                        <div class="fze" id="employer-registration-modal-result"></div>
+                        <div class="ms-auto">
+                            <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze px-3" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn web-btn-2 btn-sm shadow-none fze px-3" id="employer-registration-save-status"><i class="bi bi-save me-2"></i>Save Status</button>
                         </div>
                     </div>
                 </div>

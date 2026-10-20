@@ -55,6 +55,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use App\Services\SeatAvailabilityService;
 
 class InstituteController extends Controller
 {
@@ -687,24 +688,27 @@ class InstituteController extends Controller
             ], 400);
         }
 
+        // Same rules the create (admission) form enforces, so an edit can never
+        // leave an application weaker than a fresh submission.
         $validated = $request->validate([
-            'old-name' => 'required|min:2',
-            'old-fathername' => 'required|min:2',
-            'old-mothername' => 'required|min:2',
+            'old-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            'old-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            'old-mothername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             'old-email' => 'required|email',
-            'old-mobile-number' => 'required|numeric|digits:10',
-            'old-aadhaar-no' => 'nullable|numeric|digits:12',
+            'old-mobile-number' => 'required|digits:10',
+            'old-aadhaar-no' => 'required|digits:12',
             'old-caste' => 'required',
             'old-gender' => 'required',
             'old-religion' => 'required',
-            'old-blood-grp' => 'nullable',
+            'old-physicallychallenged' => 'required',
+            'old-blood-grp' => 'required',
             'old-course-department' => 'required',
             'old-course' => 'required',
             'old-course-duration' => 'nullable',
             'old-session' => 'required',
             'old-year' => 'required',
             'old-months' => 'required',
-            'old-nationality' => 'nullable',
+            'old-nationality' => 'required',
             'old-village' => 'required',
             'old-post' => 'required',
             'old-city' => 'required',
@@ -724,10 +728,117 @@ class InstituteController extends Controller
             'old-class-professionalboard' => 'nullable',
             'old-class-professionalfullmarks' => 'nullable',
             'old-class-professionalmarksobtained' => 'nullable',
+            // Documents are optional here: each input replaces ONLY its own
+            // stored file, and an untouched input keeps the file on record.
+            'old-profile-img' => 'nullable|mimes:jpg,jpeg,png,gif|max:300',
+            'old-aadhaar-img' => 'nullable|mimes:pdf',
             'old-class-tensupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
             'old-class-twsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
             'old-class-professionalsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
+        ], [
+            'old-name.required' => 'Please Enter Students Name',
+            'old-name.regex' => 'Student name should contain only letters and spaces',
+            'old-fathername.required' => 'Please Enter Students Father Name',
+            'old-fathername.regex' => 'Father name should contain only letters and spaces',
+            'old-mothername.required' => 'Please Enter Students Mother Name',
+            'old-mothername.regex' => 'Mother name should contain only letters and spaces',
+            'old-email.required' => 'Please Enter Students Email',
+            'old-email.email' => 'Please Enter Valid Email',
+            'old-mobile-number.required' => 'Please Enter Students Mobile Number',
+            'old-mobile-number.digits' => 'Please Enter 10 Digit Mobile Number',
+            'old-aadhaar-no.required' => 'Please Enter Aadhaar Number',
+            'old-aadhaar-no.digits' => 'Please Enter 12 Digit Aadhaar Number',
+            'old-caste.required' => 'Please Select Students Caste',
+            'old-gender.required' => 'Please Select Students Gender',
+            'old-religion.required' => 'Please Select Students Religion',
+            'old-physicallychallenged.required' => 'Please Select Students Physically Challenged',
+            'old-blood-grp.required' => 'Please Select Students Blood Group',
+            'old-course-department.required' => 'Please Select Students Course Department',
+            'old-course.required' => 'Please Select Students Course',
+            'old-session.required' => 'Please Select Students Session',
+            'old-months.required' => 'Please Select Students Months',
+            'old-nationality.required' => 'Please Select Students Nationality',
+            'old-dob.required' => 'Please Enter Students Date of Birth',
+            'old-dob.date' => 'Please Enter Valid Date of Birth',
+            'old-profile-img.mimes' => 'Please Upload Only Image File',
+            'old-profile-img.max' => 'Profile image must be less than 300KB',
+            'old-aadhaar-img.mimes' => 'Please Upload Only PDF File',
+            'old-village.required' => 'Please Enter Students Village',
+            'old-post.required' => 'Please Enter Students Post',
+            'old-city.required' => 'Please Enter Students City',
+            'old-district.required' => 'Please Enter Students District',
+            'old-zip.required' => 'Please Enter Students Zip',
+            'old-zip.digits' => 'Pin code must be 6 digits long.',
+            'old-state.required' => 'Please Enter Students State',
         ]);
+
+        // ── Create-form rules that also apply to an edit ───────────────────
+        // Class 10th mandatory + all-or-nothing 12th/professional sections. The
+        // documents already on file count as present, so no section has to be
+        // re-uploaded just to save another field.
+        $existingDocs = [
+            'old-class-tensupporteddocument' => $student->old_class_tensupporteddocument,
+            'old-class-twsupporteddocument' => $student->old_class_twsupporteddocument,
+            'old-class-professionalsupporteddocument' => $student->old_class_professionalsupporteddocument,
+        ];
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 'old', $existingDocs)) {
+            return response()->json($academicError, 422);
+        }
+
+        // Minimum age: student must be at least 16 years old
+        $age = \Carbon\Carbon::parse($validated['old-dob'])->diffInYears(now());
+        if ($age < 16) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Student must be at least 16 years old. Current age: ' . $age . ' years.',
+                'errors' => ['old-dob' => ['Student must be at least 16 years old.']],
+            ], 422);
+        }
+
+        // Unique Aadhaar — the same cross-section check the create form runs.
+        // This application is excluded from its own search, so saving without
+        // touching the Aadhaar is never reported as a duplicate.
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $validated['old-aadhaar-no'],
+            $validated['old-course'],
+            $validated['old-session'],
+            $validated['old-months'],
+            $student->id,
+            $student->getTable()
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['old-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
+            ], 422);
+        }
+
+        // Seat gate — only when the batch identity (course + session + batch
+        // month) actually changes. A pending application occupies no seat, so
+        // moving it into another batch must find a free seat there exactly like
+        // a fresh admission; saving unrelated fields must never be refused
+        // because the batch the student is already in is full.
+        $oldKey = fn ($value): string => mb_strtolower(trim((string) $value));
+        $batchChanged = $oldKey($student->old_course) !== $oldKey($validated['old-course'])
+            || $oldKey($student->old_session) !== $oldKey($validated['old-session'])
+            || $oldKey($student->old_months) !== $oldKey($validated['old-months']);
+
+        if ($batchChanged) {
+            $seatBlock = SeatAvailabilityService::blockReason(
+                SeatAvailabilityService::OLD_STUDENT,
+                $validated['old-course'],
+                $validated['old-session'],
+                $validated['old-months']
+            );
+            if ($seatBlock) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => $seatBlock,
+                    'errors' => ['old-course' => [$seatBlock]],
+                ], 422);
+            }
+        }
 
         $updateData = [
             'old_name' => $validated['old-name'],
@@ -739,10 +850,11 @@ class InstituteController extends Controller
             'old_caste' => $validated['old-caste'],
             'old_gender' => $validated['old-gender'],
             'old_religion' => $validated['old-religion'],
+            'old_physicallychallenged' => $validated['old-physicallychallenged'],
             'old_blood_grp' => $validated['old-blood-grp'],
             'old_course_department' => $validated['old-course-department'],
             'old_course' => $validated['old-course'],
-            'old_duration' => $validated['old-course-duration'] ?? null,
+            'old_duration' => $validated['old-course-duration'] ?? $student->old_duration ?? null,
             'old_session' => $validated['old-session'],
             'year' => $validated['old-year'],
             'old_months' => $validated['old-months'],
@@ -768,8 +880,13 @@ class InstituteController extends Controller
             'old_class_professionalmarksobtained' => $validated['old-class-professionalmarksobtained'] ?? null,
         ];
 
-        // Academic supported documents — only overwrite when a new file is uploaded
+        // Uploaded documents — each one replaces ONLY its own stored file, so the
+        // profile photo, the Aadhaar PDF and the academic PDFs are independent:
+        // the institute can update one, two or all of them, and an input left
+        // empty keeps the document already on record.
         foreach ([
+            'old-profile-img' => 'old_profile_img',
+            'old-aadhaar-img' => 'old_aadhaar_img',
             'old-class-tensupporteddocument' => 'old_class_tensupporteddocument',
             'old-class-twsupporteddocument' => 'old_class_twsupporteddocument',
             'old-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
@@ -804,6 +921,18 @@ class InstituteController extends Controller
      */
     public function Institute226StudentAdmission(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full (see SeatAvailabilityService).
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::STUDENT_226,
+            $request->input('s226-course'),
+            $request->input('s226-session'),
+            $request->input('s226-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $request->validate([
             's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             's226-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
@@ -1360,23 +1489,25 @@ class InstituteController extends Controller
             ], 400);
         }
 
+        // Same rules the create (admission) form enforces, so an edit can never
+        // leave an application weaker than a fresh submission.
         $validated = $request->validate([
-            's226-name' => 'required|min:2',
-            's226-fathername' => 'required|min:2',
-            's226-mothername' => 'required|min:2',
+            's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            's226-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            's226-mothername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             's226-email' => 'required|email',
-            's226-mobile-number' => 'required|numeric|digits:10',
-            's226-aadhaar-no' => 'nullable|numeric|digits:12',
+            's226-mobile-number' => 'required|digits:10',
+            's226-aadhaar-no' => 'required|digits:12',
             's226-caste' => 'required',
             's226-gender' => 'required',
             's226-religion' => 'required',
-            's226-blood-grp' => 'nullable',
+            's226-blood-grp' => 'required',
             's226-course-department' => 'required',
             's226-course' => 'required',
             's226-session' => 'required',
             's226-year' => 'required',
             's226-months' => 'required',
-            's226-nationality' => 'nullable',
+            's226-nationality' => 'required',
             's226-village' => 'required',
             's226-post' => 'required',
             's226-city' => 'required',
@@ -1396,10 +1527,116 @@ class InstituteController extends Controller
             's226-class-professionalboard' => 'nullable',
             's226-class-professionalfullmarks' => 'nullable',
             's226-class-professionalmarksobtained' => 'nullable',
+            // Documents are optional here: each input replaces ONLY its own
+            // stored file, and an untouched input keeps the file on record.
+            's226-profile-img' => 'nullable|mimes:jpg,jpeg,png,gif|max:300',
+            's226-aadhaar-img' => 'nullable|mimes:pdf',
             's226-class-tensupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
             's226-class-twsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
             's226-class-professionalsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
+        ], [
+            's226-name.required' => 'Please Enter Students Name',
+            's226-name.regex' => 'Student name should contain only letters and spaces',
+            's226-fathername.required' => 'Please Enter Students Father Name',
+            's226-fathername.regex' => 'Father name should contain only letters and spaces',
+            's226-mothername.required' => 'Please Enter Students Mother Name',
+            's226-mothername.regex' => 'Mother name should contain only letters and spaces',
+            's226-email.required' => 'Please Enter Students Email',
+            's226-email.email' => 'Please Enter Valid Email',
+            's226-mobile-number.required' => 'Please Enter Students Mobile Number',
+            's226-mobile-number.digits' => 'Please Enter 10 Digit Mobile Number',
+            's226-aadhaar-no.required' => 'Please Enter Aadhaar Number',
+            's226-aadhaar-no.digits' => 'Please Enter 12 Digit Aadhaar Number',
+            's226-caste.required' => 'Please Select Students Caste',
+            's226-gender.required' => 'Please Select Students Gender',
+            's226-religion.required' => 'Please Select Students Religion',
+            's226-blood-grp.required' => 'Please Select Students Blood Group',
+            's226-course-department.required' => 'Please Select Students Course Department',
+            's226-course.required' => 'Please Select Students Course',
+            's226-session.required' => 'Please Select Students Session',
+            's226-months.required' => 'Please Select Students Months',
+            's226-nationality.required' => 'Please Select Students Nationality',
+            's226-dob.required' => 'Please Enter Students Date of Birth',
+            's226-dob.date' => 'Please Enter Valid Date of Birth',
+            's226-village.required' => 'Please Enter Students Village',
+            's226-post.required' => 'Please Enter Students Post',
+            's226-city.required' => 'Please Enter Students City',
+            's226-district.required' => 'Please Enter Students District',
+            's226-state.required' => 'Please Enter Students State',
+            's226-zip.required' => 'Please Enter Students Zip',
+            's226-zip.digits' => 'Pin code must be 6 digits long.',
+            's226-profile-img.mimes' => 'Please upload the profile photo as JPG, PNG or GIF',
+            's226-profile-img.max' => 'Profile image must be less than 300KB',
+            's226-aadhaar-img.mimes' => 'Please upload the Aadhaar document as PDF',
         ]);
+
+        // ── Create-form rules that also apply to an edit ───────────────────
+        // Class 10th mandatory + all-or-nothing 12th/professional sections. The
+        // documents already on file count as present, so no section has to be
+        // re-uploaded just to save another field.
+        $existingDocs = [
+            's226-class-tensupporteddocument' => $student->old_class_tensupporteddocument,
+            's226-class-twsupporteddocument' => $student->old_class_twsupporteddocument,
+            's226-class-professionalsupporteddocument' => $student->old_class_professionalsupporteddocument,
+        ];
+        if ($academicError = $this->validateAdmissionAcademicDetails($request, 's226', $existingDocs)) {
+            return response()->json($academicError, 422);
+        }
+
+        // Minimum age: student must be at least 16 years old
+        $age = \Carbon\Carbon::parse($validated['s226-dob'])->diffInYears(now());
+        if ($age < 16) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Student must be at least 16 years old. Current age: ' . $age . ' years.',
+                'errors' => ['s226-dob' => ['Student must be at least 16 years old.']],
+            ], 422);
+        }
+
+        // Unique Aadhaar — the same cross-section check the create form runs.
+        // This application is excluded from its own search, so saving without
+        // touching the Aadhaar is never reported as a duplicate.
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $validated['s226-aadhaar-no'],
+            $validated['s226-course'],
+            $validated['s226-session'],
+            $validated['s226-months'],
+            $student->id,
+            $student->getTable()
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['s226-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
+            ], 422);
+        }
+
+        // Seat gate — only when the batch identity (course + session + batch
+        // month) actually changes. A pending application occupies no seat, so
+        // moving it into another batch must find a free seat there exactly like
+        // a fresh admission; saving unrelated fields must never be refused
+        // because the batch the student is already in is full.
+        $s226Key = fn ($value): string => mb_strtolower(trim((string) $value));
+        $batchChanged = $s226Key($student->old_course) !== $s226Key($validated['s226-course'])
+            || $s226Key($student->old_session) !== $s226Key($validated['s226-session'])
+            || $s226Key($student->old_months) !== $s226Key($validated['s226-months']);
+
+        if ($batchChanged) {
+            $seatBlock = SeatAvailabilityService::blockReason(
+                SeatAvailabilityService::STUDENT_226,
+                $validated['s226-course'],
+                $validated['s226-session'],
+                $validated['s226-months']
+            );
+            if ($seatBlock) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => $seatBlock,
+                    'errors' => ['s226-course' => [$seatBlock]],
+                ], 422);
+            }
+        }
 
         $updateData = [
             'old_name' => $validated['s226-name'],
@@ -1440,8 +1677,13 @@ class InstituteController extends Controller
             'old_class_professionalmarksobtained' => $validated['s226-class-professionalmarksobtained'] ?? null,
         ];
 
-        // Academic supported documents — only overwrite when a new file is uploaded
+        // Uploaded documents — each one replaces ONLY its own stored file, so the
+        // profile photo, the Aadhaar PDF and the academic PDFs are independent:
+        // the institute can update one, two or all of them, and an input left
+        // empty keeps the document already on record.
         foreach ([
+            's226-profile-img' => 'old_profile_img',
+            's226-aadhaar-img' => 'old_aadhaar_img',
             's226-class-tensupporteddocument' => 'old_class_tensupporteddocument',
             's226-class-twsupporteddocument' => 'old_class_twsupporteddocument',
             's226-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
@@ -1610,6 +1852,12 @@ class InstituteController extends Controller
         // requirement when nothing is stored (e.g. admin-created students).
         $applicationNo = $student && $student->application_no ? $student->application_no : $enrollmentNo;
         $storedQualification = \App\Models\AdmissionAcademicDetails::where('application_no', $applicationNo)->value('last_qualification');
+        // Institute-created students never reach admission_academicdetails (its
+        // application_no is foreign-keyed to online applications), so their
+        // qualification comes from the academic row the admission form writes.
+        if (!$storedQualification && $academic) {
+            $storedQualification = $academic->last_qualification;
+        }
         $lastQualification = $storedQualification
             ? $storedQualification
             : ($student && $student->course ? $student->course->choose_eligibility : null);
@@ -1649,24 +1897,35 @@ class InstituteController extends Controller
             ->where('institute_name', $institute->institute_name)
             ->firstOrFail();
 
-        // Fetch academic details using enrollment_no or application_no
-        $lookupKey = $student->applicant_enrollment_no ?: $student->application_no;
+        // Fetch academic details using enrollment_no or application_no. The keys
+        // are strings in the DB (they hold G/R-prefixed enrollment numbers too), so
+        // compare them as strings — an integer literal would make MySQL compare the
+        // whole column numerically and fail on the non-numeric rows.
+        $lookupKey = (string) ($student->applicant_enrollment_no ?: $student->application_no);
+        $applicationKey = $student->application_no !== null ? (string) $student->application_no : null;
         $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $lookupKey)->first();
         $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $lookupKey)->first();
 
         // Fallback: if enrollment_no didn't match, try application_no
-        if (!$academic && $student->applicant_enrollment_no && $student->application_no) {
-            $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $student->application_no)->first();
+        if (!$academic && $applicationKey && $applicationKey !== $lookupKey) {
+            $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $applicationKey)->first();
         }
-        if (!$pgDetails && $student->applicant_enrollment_no && $student->application_no) {
-            $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $student->application_no)->first();
+        if (!$pgDetails && $applicationKey && $applicationKey !== $lookupKey) {
+            $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $applicationKey)->first();
         }
+
+        // Last qualification recorded when the admission form was filled in —
+        // the edit modal shows exactly what the create form captured instead of
+        // an empty field. It sits on the academic row, so an edit can keep it
+        // up to date in the same place the admission form writes it.
+        $storedQualification = $academic ? $academic->last_qualification : null;
 
         return response()->json([
             'status' => 200,
             'student' => $student,
             'academic' => $academic,
             'pg_details' => $pgDetails,
+            'last_qualification' => $storedQualification,
         ]);
     }
 
@@ -1699,6 +1958,8 @@ class InstituteController extends Controller
             ], 400);
         }
 
+        // Same rules the create (admission) form enforces, so an edit can never
+        // leave an application weaker than a fresh submission.
         $validated = $request->validate([
             'edit-first-name' => 'required|min:2',
             'edit-last-name' => 'required|min:2',
@@ -1707,8 +1968,13 @@ class InstituteController extends Controller
             'edit-mobile' => 'required|numeric|digits:10',
             'edit-email' => 'required|email',
             'edit-dob' => 'required',
+            'edit-aadhaar-no' => 'required|numeric|digits:12',
             'edit-caste' => 'required',
             'edit-gender' => 'required',
+            'edit-religion' => 'required',
+            'edit-physicallychallenged' => 'required',
+            'edit-blood-grp' => 'required',
+            'edit-nationality' => 'required',
             'edit-village' => 'required',
             'edit-post' => 'required',
             'edit-city' => 'required',
@@ -1720,10 +1986,98 @@ class InstituteController extends Controller
             'edit-session' => 'required',
             'edit-year' => 'required',
             'edit-batch' => 'required',
+            // Documents are optional here: each input replaces ONLY its own
+            // stored file, and an untouched input keeps the file on record.
             'edit-profile-img' => 'nullable|mimes:png,jpg,jpeg|max:300',
             'edit-aadhaar-img' => 'nullable|mimes:pdf',
             'edit-signature-img' => 'nullable|mimes:jpg,png,jpeg|max:300',
+        ], [
+            'edit-first-name.required' => 'Please enter students first name.',
+            'edit-first-name.min' => 'First name should be at least 2 characters.',
+            'edit-last-name.required' => 'Please enter students last name.',
+            'edit-last-name.min' => 'Last name should be at least 2 characters.',
+            'edit-father-name.required' => 'Please enter students father name.',
+            'edit-father-name.min' => 'Father name should be at least 2 characters.',
+            'edit-mother-name.required' => 'Please enter student mother name.',
+            'edit-mother-name.min' => 'Mother name should be at least 2 characters.',
+            'edit-mobile.required' => 'Please enter student mobile number.',
+            'edit-mobile.numeric' => 'Mobile number should be numeric.',
+            'edit-mobile.digits' => 'Mobile number should be at least 10 digits.',
+            'edit-email.required' => 'Please enter student email id.',
+            'edit-email.email' => 'Invalid email id.',
+            'edit-dob.required' => 'Please enter DOB.',
+            'edit-aadhaar-no.required' => 'Please enter student aadhaar number.',
+            'edit-aadhaar-no.numeric' => 'Aadhaar number should be numeric.',
+            'edit-aadhaar-no.digits' => 'Aadhaar number should 12 digits long.',
+            'edit-caste.required' => 'Please select student caste.',
+            'edit-gender.required' => 'Please select student gender.',
+            'edit-religion.required' => 'Please select student religion.',
+            'edit-physicallychallenged.required' => 'Please select student physically challenged status.',
+            'edit-blood-grp.required' => 'Please select student blood group.',
+            'edit-nationality.required' => 'Please select student nationality.',
+            'edit-village.required' => 'Please enter student village.',
+            'edit-post.required' => 'Please enter student post.',
+            'edit-city.required' => 'Please enter student city.',
+            'edit-district.required' => 'Please enter student district.',
+            'edit-state.required' => 'Please enter student state.',
+            'edit-zip.required' => 'Please enter student zip.',
+            'edit-zip.digits' => 'Pin code must be 6 digits long.',
+            'edit-department.required' => 'Please select student course department.',
+            'edit-course.required' => 'Please select student course.',
+            'edit-session.required' => 'Please select student session.',
+            'edit-year.required' => 'Please select student year.',
+            'edit-batch.required' => 'Please select student months.',
+            'edit-profile-img.mimes' => 'Only png, jpg, jpeg file is allowed.',
+            'edit-profile-img.max' => 'Profile image must be less than 300KB',
+            'edit-aadhaar-img.mimes' => 'Please upload the Aadhaar document as PDF',
+            'edit-signature-img.mimes' => 'Signature must be a png, jpg or jpeg file.',
+            'edit-signature-img.max' => 'Signature image must be less than 300KB',
         ]);
+
+        // Unique Aadhaar — the same cross-section check the create form runs.
+        // This application is excluded from its own search, so saving without
+        // touching the Aadhaar is never reported as a duplicate.
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $validated['edit-aadhaar-no'],
+            $validated['edit-course'],
+            $validated['edit-session'],
+            $validated['edit-batch'],
+            $student->id,
+            $student->getTable()
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['edit-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
+            ], 422);
+        }
+
+        // Seat gate — only when the batch identity (course + session + batch
+        // month) actually changes. A pending application occupies no seat, so
+        // moving it into another batch must find a free seat there exactly like
+        // a fresh admission; saving unrelated fields must never be refused
+        // because the batch the student is already in is full.
+        $newKey = fn ($value): string => mb_strtolower(trim((string) $value));
+        $batchChanged = $newKey($student->applicant_course) !== $newKey($validated['edit-course'])
+            || $newKey($student->applicant_course_session) !== $newKey($validated['edit-session'])
+            || $newKey($student->applicant_course_month) !== $newKey($validated['edit-batch']);
+
+        if ($batchChanged) {
+            $seatBlock = SeatAvailabilityService::blockReason(
+                SeatAvailabilityService::NEW_STUDENT,
+                $validated['edit-course'],
+                $validated['edit-session'],
+                $validated['edit-batch']
+            );
+            if ($seatBlock) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => $seatBlock,
+                    'errors' => ['edit-course' => [$seatBlock]],
+                ], 422);
+            }
+        }
 
         $updateData = [
             'applicant_first_name' => $validated['edit-first-name'],
@@ -1733,8 +2087,13 @@ class InstituteController extends Controller
             'applicant_mobile_no' => $validated['edit-mobile'],
             'applicant_email_id' => $validated['edit-email'],
             'applicant_dob' => $validated['edit-dob'],
+            'applicant_aadhaar_no' => $validated['edit-aadhaar-no'],
             'applicant_caste' => $validated['edit-caste'],
             'applicant_gender' => $validated['edit-gender'],
+            'applicant_religion' => $validated['edit-religion'],
+            'applicant_physicallychallenged' => $validated['edit-physicallychallenged'],
+            'applicant_blood_grp' => $validated['edit-blood-grp'],
+            'applicant_nationality' => $validated['edit-nationality'],
             'applicant_village' => $validated['edit-village'],
             'applicant_post' => $validated['edit-post'],
             'applicant_city' => $validated['edit-city'],
@@ -1789,8 +2148,10 @@ class InstituteController extends Controller
             ], 400);
         }
 
-        // Use enrollment_no or fallback to application_no for linking academic records
-        $linkKey = $student->applicant_enrollment_no ?: $student->application_no;
+        // Use enrollment_no or fallback to application_no for linking academic
+        // records — always as a string (see GetStudentDetails).
+        $linkKey = (string) ($student->applicant_enrollment_no ?: $student->application_no);
+        $applicationKey = $student->application_no !== null ? (string) $student->application_no : null;
 
         // Upsert basic academic details (class 10 & 12)
         $academicData = [
@@ -1811,10 +2172,51 @@ class InstituteController extends Controller
             $academicData['class_tw_supported_document'] = $request->file('edit-class-twelve-doc')->store('studentdetails', 'public');
         }
 
+        // The academic row is created under the application number and the student
+        // may only get an enrollment number later (on approval), so the row can sit
+        // under either key. Look under both — exactly the way the read side
+        // (GetStudentDetails) resolves it — otherwise an edit writes a SECOND,
+        // invisible row and the modal appears to save nothing.
         $existingAcademic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $linkKey)->first();
-        if ($existingAcademic) {
+        if (!$existingAcademic && $applicationKey && $applicationKey !== $linkKey) {
+            $existingAcademic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $applicationKey)->first();
+        }
+
+        // The qualification the modal shows is kept in the same place the
+        // admission form writes it, so the next time the modal opens the field is
+        // filled with what was recorded (an edit can correct it too).
+        $editQualification = trim((string) $request->input('edit-last-qualification', ''));
+        if ($editQualification !== '') {
+            if ($existingAcademic) {
+                $existingAcademic->update(['last_qualification' => $editQualification]);
+            } else {
+                $existingAcademic = \App\Models\studentacademicdetails::create([
+                    'student_enrollment_no_one' => $linkKey,
+                    'last_qualification' => $editQualification,
+                ]);
+            }
+        }
+
+        // An input left empty arrives as '' while the marks columns are numeric,
+        // so writing it as-is failed the whole academic save (the personal details
+        // were already saved by then, and the modal reported a partial failure).
+        // "Not provided" is stored as NULL instead.
+        $normaliseAcademic = fn (array $data): array => array_map(
+            fn ($value) => is_string($value) && trim($value) === '' ? null : $value,
+            $data
+        );
+        $academicData = $normaliseAcademic($academicData);
+
+        // Only touch the stored academic fields when the modal actually carried
+        // academic data. An all-empty form used to write empty values over the
+        // record (or create a blank row), which is why the marks and documents
+        // came back empty after an edit.
+        $hasBasicAcademicInput = collect($academicData)
+            ->contains(fn ($value) => $value !== null && trim((string) $value) !== '');
+
+        if ($hasBasicAcademicInput && $existingAcademic) {
             $existingAcademic->update($academicData);
-        } else {
+        } elseif ($hasBasicAcademicInput) {
             $academicData['student_enrollment_no_one'] = $linkKey;
             \App\Models\studentacademicdetails::create($academicData);
         }
@@ -1839,7 +2241,14 @@ class InstituteController extends Controller
             $pgData['mastersupporteddocument'] = $request->file('edit-master-doc')->store('studentdetails', 'public');
         }
 
+        $pgData = $normaliseAcademic($pgData);
+
         $existingPg = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $linkKey)->first();
+        // Same key drift as the basic block: the PG row may live under the
+        // application number while the student now carries an enrollment number.
+        if (!$existingPg && $applicationKey && $applicationKey !== $linkKey) {
+            $existingPg = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $applicationKey)->first();
+        }
         // Only save PG if at least one field is filled
         if ($request->filled('edit-professional-institution') || $request->filled('edit-professional-board') ||
             $request->filled('edit-professional-fullmarks') || $request->filled('edit-professional-marksobtained') ||
@@ -1863,6 +2272,19 @@ class InstituteController extends Controller
 
     public function AddInstituteStudentPersonalDetails(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full. Approving an application
+        // that was already submitted is deliberately NOT gated by this check.
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::NEW_STUDENT,
+            $request->input('applicant-course'),
+            $request->input('applicant-session'),
+            $request->input('applicant-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $getData = $request->validate(
             [
                 'applicant-first-name' => 'required|min:2',
@@ -2867,6 +3289,18 @@ class InstituteController extends Controller
 
     public function InstituteOldStudentAdmission(Request $request)
     {
+        // Seat gate: a NEW admission is refused when the course batch has no seat
+        // limit configured, or when its seats are full (see SeatAvailabilityService).
+        $seatBlock = SeatAvailabilityService::blockReason(
+            SeatAvailabilityService::OLD_STUDENT,
+            $request->input('old-course'),
+            $request->input('old-session'),
+            $request->input('old-months')
+        );
+        if ($seatBlock) {
+            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
+        }
+
         $request->validate([
             'old-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             'old-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
@@ -4036,7 +4470,8 @@ class InstituteController extends Controller
                     'reference_id' => $txn->reference_id,
                     'reference_label' => $txn->referenceLabel(),
                     'note' => $txn->note,
-                    'created_at' => $txn->created_at ? $txn->created_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'created_at' => $this->istTime($txn->created_at),
                 ];
             });
 
@@ -4053,8 +4488,9 @@ class InstituteController extends Controller
                     'payment_date' => ($req->payment_date instanceof \DateTimeInterface) ? $req->payment_date->format('d-m-Y') : ($req->payment_date ? (string)$req->payment_date : ''),
                     'payment_screenshot' => $req->payment_screenshot,
                     'admin_note' => $req->admin_note,
-                    'requested_at' => $req->requested_at ? $req->requested_at->format('d-m-Y H:i') : '',
-                    'actioned_at' => $req->actioned_at ? $req->actioned_at->format('d-m-Y H:i') : '',
+                    // Wallet screens show IST, not the UTC the ledger stores.
+                    'requested_at' => $this->istTime($req->requested_at),
+                    'actioned_at' => $this->istTime($req->actioned_at),
                 ];
             });
 
@@ -4385,7 +4821,7 @@ class InstituteController extends Controller
                         'center3' => (float) $row->center_fee3,
                         default   => null,
                     },
-                    'old_fee'     => (float) $row->old_fee,
+                    'old_fee'     => \App\Models\CenterFee::resolveOldFee($row, $institute),
                 ];
             });
 

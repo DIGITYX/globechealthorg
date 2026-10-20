@@ -22,25 +22,40 @@ class EnrollmentVerificationController extends Controller
     }
 
     /**
+     * Public status check page: enter the application number to see whether
+     * the request is pending, approved or rejected (mirrors the pledge
+     * certificate download step).
+     */
+    public function statusPage()
+    {
+        return view('studentsupport.enrollment-verification-status');
+    }
+
+    /**
      * Store a new enrollment verification request.
      *
      * Flow (same as pledge): applicant fills the form, pays unless the
-     * relationship is a government employer, the row is created as pending
-     * and the admin approves / rejects it from the admin panel. Every request
-     * gets a unique reference number (EVF + 7 digits).
+     * relationship is a government employer, the row is created as pending and
+     * the admin approves / rejects it from the admin panel. The applicant gets
+     * an APPLICATION NUMBER (EVA + 7 digits) right away; the REFERENCE NUMBER
+     * (EVF + 7 digits) is issued only when the admin approves.
      */
     public function store(Request $request)
     {
         $data = $request->validate($this->rules($request), $this->messages());
 
         // ONLY government applicants are exempt. Everyone else (self, father /
-        // mother, private employer) must always pay.
+        // mother, private employer, other) must pay.
         $isFree = EnrollmentVerification::isFreeRelationship($data['relationship']);
+        $needsEmployer = EnrollmentVerification::needsEmployerDetails($data['relationship']);
 
         $row = [
-            'ref_no' => $this->uniqueRefNo(),
+            'application_no' => $this->makeVerificationApplicationNo(),
+            'ref_no' => null, // issued by the admin on approval
             'applicant_name' => $data['applicant_name'],
             'relationship' => $data['relationship'],
+            'organisation_name' => $needsEmployer ? ($data['organisation_name'] ?? null) : null,
+            'designation' => $needsEmployer ? ($data['designation'] ?? null) : null,
             'email' => $data['email'],
             'verification_for' => $data['verification_for'],
             'mobile_no' => $data['mobile_no'],
@@ -69,7 +84,170 @@ class EnrollmentVerificationController extends Controller
 
         EnrollmentVerification::create($row);
 
-        return back()->with('verification_success', 'Your enrollment verification request has been submitted successfully! Your reference number is ' . $row['ref_no'] . ' — please keep it safe. The request is now pending for admin approval.');
+        return back()->with('verification_success', 'Your enrollment verification request has been submitted successfully! Your application number is ' . $row['application_no'] . ' — please keep it safe. You can track your request from the Check Status tab. The request is now pending for admin approval.');
+    }
+
+    /**
+     * AJAX: look up a student's name from an enrollment number across every
+     * student section — old students (2 tables), student 22-26 (2 tables) and
+     * new students (admin / institute / online).
+     */
+    public function studentName(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        $student = $this->findStudentByEnrollment(trim($request->enrollment_no));
+
+        if (!$student) {
+            return response()->json([
+                'status' => 404,
+                'found' => false,
+                'message' => 'No student found with this enrollment number.',
+            ], 404);
+        }
+
+        return response()->json([
+            'status' => 200,
+            'found' => true,
+            'name' => $student['name'],
+            'section' => $student['section'],
+            'enrollment_no' => $student['enrollment_no'],
+        ]);
+    }
+
+    /**
+     * AJAX: check verification status by application number.
+     */
+    public function statusCheck(Request $request)
+    {
+        $request->validate(
+            ['application_no' => 'required|string'],
+            ['application_no.required' => 'Please enter your application number.'],
+        );
+
+        $applicationNo = trim($request->application_no);
+        $verification = EnrollmentVerification::where('application_no', $applicationNo)->first();
+
+        if (!$verification) {
+            return response()->json([
+                'status' => 404,
+                'message' => 'No enrollment verification request found with this application number.',
+            ], 404);
+        }
+
+        if ($verification->status === 'rejected') {
+            return response()->json([
+                'status' => 200,
+                'state' => 'rejected',
+                'application_no' => $verification->application_no,
+                'message' => 'Your enrollment verification request was rejected.',
+                'reason' => $verification->rejected_reason,
+            ]);
+        }
+
+        if ($verification->status === 'approved') {
+            return response()->json([
+                'status' => 200,
+                'state' => 'approved',
+                'application_no' => $verification->application_no,
+                'ref_no' => $verification->ref_no,
+                'candidate_name' => $verification->candidate_name,
+                'message' => 'Congratulations! Your enrollment verification request is approved.',
+                'delivery_notes' => $this->deliveryNotes($verification),
+            ]);
+        }
+
+        return response()->json([
+            'status' => 200,
+            'state' => 'pending',
+            'application_no' => $verification->application_no,
+            'message' => 'Your enrollment verification request is pending approval.',
+        ]);
+    }
+
+    /**
+     * Delivery time note shown to an approved applicant: by mail takes
+     * 15 working days, by post 30 working days (and both if both ticked).
+     */
+    private function deliveryNotes(EnrollmentVerification $verification): array
+    {
+        $notes = [];
+        if ($verification->send_via_mail) {
+            $notes[] = 'As you selected delivery by mail (email), it will take 15 working days.';
+        }
+        if ($verification->send_via_post) {
+            $notes[] = 'As you selected delivery by post, it will take 30 working days.';
+        }
+
+        return $notes;
+    }
+
+    /**
+     * Resolve a student record (name + section) by enrollment number.
+     * Order: old students → 22-26 students → new students.
+     */
+    private function findStudentByEnrollment(string $enrollmentNo): ?array
+    {
+        if ($enrollmentNo === '') {
+            return null;
+        }
+
+        // Old students (2 legacy tables).
+        foreach ([
+            \App\Models\OldStudentfromNew::class,
+            \App\Models\OldStudentfromInstituteNew::class,
+        ] as $model) {
+            $row = $model::where('enrollment_no', $enrollmentNo)->first();
+            if ($row) {
+                return [
+                    'name' => $row->old_name,
+                    'section' => 'Old Student',
+                    'enrollment_no' => $row->enrollment_no,
+                ];
+            }
+        }
+
+        // Student 22-26 (2 tables).
+        foreach ([
+            \App\Models\OldStudentfromNew226::class,
+            \App\Models\OldStudentfromInstituteNew226::class,
+        ] as $model) {
+            $row = $model::where('enrollment_no', $enrollmentNo)->first();
+            if ($row) {
+                return [
+                    'name' => $row->old_name,
+                    'section' => 'Student 22-26',
+                    'enrollment_no' => $row->enrollment_no,
+                ];
+            }
+        }
+
+        // New students — admin / institute records.
+        foreach ([
+            \App\Models\StudentPersonalDetails::class,
+            \App\Models\InstituteStudentPersonalDetails::class,
+        ] as $model) {
+            $row = $model::where('applicant_enrollment_no', $enrollmentNo)->first();
+            if ($row) {
+                return [
+                    'name' => trim(($row->applicant_first_name ?? '') . ' ' . ($row->applicant_last_name ?? '')),
+                    'section' => 'New Student',
+                    'enrollment_no' => $row->applicant_enrollment_no,
+                ];
+            }
+        }
+
+        // New students — online applications.
+        $row = \App\Models\OnlineApplication::where('online_applicant_enrollment_no', $enrollmentNo)->first();
+        if ($row) {
+            return [
+                'name' => $row->online_applicant_name,
+                'section' => 'New Student',
+                'enrollment_no' => $row->online_applicant_enrollment_no,
+            ];
+        }
+
+        return null;
     }
 
     /**
@@ -80,21 +258,28 @@ class EnrollmentVerificationController extends Controller
     {
         $rules = [
             'applicant_name' => 'required|min:2',
-            'relationship' => ['required', Rule::in([
-                EnrollmentVerification::RELATIONSHIP_SELF,
-                EnrollmentVerification::RELATIONSHIP_PARENT,
-                EnrollmentVerification::RELATIONSHIP_PRIVATE_EMPLOYER,
-                EnrollmentVerification::RELATIONSHIP_GOVERNMENT_EMPLOYER,
-            ])],
+            'relationship' => ['required', Rule::in(array_keys(EnrollmentVerification::RELATIONSHIPS))],
+            // Private / government employers must give their organisation + designation.
+            'organisation_name' => 'nullable|required_if:relationship,' . EnrollmentVerification::RELATIONSHIP_PRIVATE_EMPLOYER . ',' . EnrollmentVerification::RELATIONSHIP_GOVERNMENT_EMPLOYER . '|string|max:255',
+            'designation' => 'nullable|required_if:relationship,' . EnrollmentVerification::RELATIONSHIP_PRIVATE_EMPLOYER . ',' . EnrollmentVerification::RELATIONSHIP_GOVERNMENT_EMPLOYER . '|string|max:255',
             'email' => 'required|email',
             'verification_for' => ['required', Rule::in([
                 EnrollmentVerification::FOR_EDUCATION,
                 EnrollmentVerification::FOR_JOB,
             ])],
-            'verification_document' => 'required|mimes:jpg,jpeg,png|max:1024',
+            'verification_document' => 'required|mimes:pdf|max:2048',
             'mobile_no' => 'required|numeric|digits:10',
             'candidate_name' => 'required|min:2',
-            'enrollment_no' => 'required',
+            // The enrollment number must resolve to a real student (old / 22-26 /
+            // new) — a wrong enrollment number blocks the whole submission.
+            'enrollment_no' => [
+                'required',
+                function ($attribute, $value, $fail) {
+                    if (!$this->findStudentByEnrollment(trim((string) $value))) {
+                        $fail('No student found with this enrollment number. Please enter a valid enrollment number.');
+                    }
+                },
+            ],
             'marksheet_degree_no' => 'required|string|max:100',
             'id_proof' => 'required|mimes:jpg,jpeg,png|max:1024',
             'address' => 'required|min:5',
@@ -154,20 +339,22 @@ class EnrollmentVerificationController extends Controller
             'applicant_name.min' => 'Please enter the full name of the applicant.',
             'relationship.required' => 'Please select your relationship with the candidate.',
             'relationship.in' => 'Please select a valid relationship with the candidate.',
+            'organisation_name.required_if' => 'Please enter the organisation name.',
+            'designation.required_if' => 'Please enter your designation.',
             'email.required' => 'Please enter the email address.',
             'email.email' => 'Please enter a valid email address.',
             'verification_for.required' => 'Please select what the verification is required for.',
             'verification_for.in' => 'Please select a valid verification type.',
             'verification_document.required' => 'Please upload the verification document.',
-            'verification_document.mimes' => 'Verification document must be a JPG, JPEG or PNG image.',
-            'verification_document.max' => 'Verification document size should not be more than 1 MB.',
+            'verification_document.mimes' => 'Verification document must be a PDF file (all marksheets and certificates in PDF).',
+            'verification_document.max' => 'Verification document size should not be more than 2 MB.',
             'mobile_no.required' => 'Please enter your mobile number.',
             'mobile_no.numeric' => 'Mobile number should be numeric.',
             'mobile_no.digits' => 'Please enter your 10 digit mobile number.',
             'candidate_name.required' => 'Please enter the name of the candidate whose verification is sought.',
             'candidate_name.min' => 'Please enter the full name of the candidate.',
             'enrollment_no.required' => 'Please enter the enrollment number.',
-            'marksheet_degree_no.required' => 'Please enter the marksheet / degree number.',
+            'marksheet_degree_no.required' => 'Please enter the final marksheet / certificate number.',
             'id_proof.required' => 'Please upload the ID proof of the applicant.',
             'id_proof.mimes' => 'ID proof must be a JPG, JPEG or PNG image.',
             'id_proof.max' => 'ID proof size should not be more than 1 MB.',
@@ -190,8 +377,8 @@ class EnrollmentVerificationController extends Controller
     }
 
     /**
-     * Payment is skipped ONLY for government applicants — self, father/mother
-     * and private-employer requests must always be paid.
+     * Payment is skipped ONLY for government applicants — self, father/mother,
+     * private-employer and other requests must pay.
      */
     private function requiresPayment(Request $request): bool
     {
@@ -205,14 +392,13 @@ class EnrollmentVerificationController extends Controller
     }
 
     /**
-     * Generate a unique reference number: EVF + 7 random digits,
-     * following the pledge number pattern (PLD + 7 digits).
+     * Generate a unique application number: EVA + 7 random digits.
      */
-    private function uniqueRefNo(): string
+    private function makeVerificationApplicationNo(): string
     {
         do {
-            $no = 'EVF' . random_int(1000000, 9999999);
-        } while (EnrollmentVerification::where('ref_no', $no)->exists());
+            $no = 'EVA' . random_int(1000000, 9999999);
+        } while (EnrollmentVerification::where('application_no', $no)->exists());
 
         return $no;
     }

@@ -194,7 +194,7 @@
                             ['linkName' => 'Success Stories', 'linkAddress' => url('/placement/success-stories')],
                             ['linkName' => 'Industry Connect & Networking', 'linkAddress' => url('/placement/industry-connect-networking')],
                             ['linkName' => 'International Job Opportunities', 'linkAddress' => url('/placement/international-job-opportunities')],
-                            ['linkName' => 'Employer Registration', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Employer Registration', 'linkAddress' => route('employer-registration')],
                         ]" />
                     </li>
                     <li class="nav-item _customdropdown">
@@ -223,12 +223,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="{{ route('careers') }}" role="button">
                             career
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="{{ url('/') }}#getintouch" role="button">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="{{ route('contact-us') }}" role="button">
                             contact us
                         </a>
                     </li>

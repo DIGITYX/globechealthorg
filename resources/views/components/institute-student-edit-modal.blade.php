@@ -80,6 +80,58 @@
                                     <option value="Others">Others</option>
                                 </select>
                             </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">aadhaar no</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-edit-aadhaar-no" name="edit-aadhaar-no">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">religion</label>
+                                <select class="form-select shadow-none fze main-font" id="inst-edit-religion" name="edit-religion">
+                                    <option value="">Select</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Muslim">Muslim</option>
+                                    <option value="Chirstan">Chirstan</option>
+                                    <option value="Christian">Christian</option>
+                                    <option value="Sikh">Sikh</option>
+                                    <option value="Jain">Jain</option>
+                                    <option value="Buddhist">Buddhist</option>
+                                    <option value="Parsi">Parsi</option>
+                                    <option value="Jews">Jews</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">physically challenged</label>
+                                <select class="form-select shadow-none fze main-font" id="inst-edit-physicallychallenged" name="edit-physicallychallenged">
+                                    <option value="">Select</option>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">blood group</label>
+                                <select class="form-select shadow-none fze main-font" id="inst-edit-blood-grp" name="edit-blood-grp">
+                                    <option value="">Select</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">nationality</label>
+                                <select class="form-select shadow-none fze main-font" id="inst-edit-nationality" name="edit-nationality">
+                                    <option value="">Select</option>
+                                    <option value="Indian">Indian</option>
+                                    <option value="Nepal">Nepal</option>
+                                    <option value="Bangladesh">Bangladesh</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
                         </div>
 
                         {{-- Course & Department Section --}}

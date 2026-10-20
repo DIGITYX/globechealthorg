@@ -114,6 +114,16 @@
                                 </select>
                                 <small class="text-muted fze main-font small">22-26 student admissions cut from this tier of the academic 22-26 center fee</small>
                             </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="institute-new-old-fee-type" class="form-label text-capitalize fze main-font">old fee type (new student)</label>
+                                <select class="form-select shadow-none fze main-font" id="institute-new-old-fee-type" name="new-old-fee-type">
+                                    <option value="" class="main-font fze">-- None --</option>
+                                    <option value="old_fee1" class="main-font fze">Old Fee 1</option>
+                                    <option value="old_fee2" class="main-font fze">Old Fee 2</option>
+                                    <option value="old_fee3" class="main-font fze">Old Fee 3</option>
+                                </select>
+                                <small class="text-muted fze main-font small">New-student admissions in a concluded session cut from this tier of the new student center fee</small>
+                            </div>
                         </div>
                     </div>
                 </div>

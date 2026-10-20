@@ -107,6 +107,9 @@
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-info"><i class="bi bi-info-circle me-2"></i>admin info</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-contact-messages d-flex justify-content-between align-items-center"><span><i class="bi bi-envelope me-2"></i>contact messages</span><span class="badge bg-danger d-none" id="contact-messages-unread-badge">0</span></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-careers-content"><i class="bi bi-briefcase me-2"></i>careers</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-career-applications d-flex justify-content-between align-items-center"><span><i class="bi bi-file-earmark-person me-2"></i>career applications</span><span class="badge bg-danger d-none" id="career-applications-unread-badge">0</span></li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-campus-images-content">campus images</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-notices-content">notices</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-latest-news-content"><i class="bi bi-megaphone me-2"></i>latest notifications</li>
@@ -120,6 +123,16 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-aha-edge-content"><i class="bi bi-stars me-2"></i>aha edge</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-statistics"><i class="bi bi-bar-chart me-2"></i>landing statistics</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-bank-details-content"><i class="bi bi-bank me-2"></i>bank details</li>
+        </ul>
+    </div>
+
+    {{-- Placement → Employer Registration gets its own top-level menu: the
+         submitted registrations (pending / approved / rejected) and the
+         admin-editable page content. --}}
+    <div id="employer-registration-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-employer-registrations d-flex justify-content-between align-items-center"><span><i class="bi bi-building-add me-2"></i>registrations</span><span class="badge bg-danger d-none" id="employer-registrations-unread-badge">0</span></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-employer-registration-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
         </ul>
     </div>
 

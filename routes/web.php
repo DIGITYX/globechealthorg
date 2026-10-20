@@ -514,6 +514,25 @@ Route::middleware("auth:admin")->group(function () {
     Route::post("save-admin-info", "SaveAdminInfo")->name("save-admin-info");
     Route::get("fetch-admin-info", "FetchAdminInfo")->name("fetch-admin-info");
     Route::post("toggle-admin-info", "ToggleAdminInfo")->name("toggle-admin-info");
+    // Contact Us messages
+    Route::get("fetch-contact-messages", "FetchContactMessages")->name("fetch-contact-messages");
+    Route::post("toggle-contact-message-read", "ToggleContactMessageRead")->name("toggle-contact-message-read");
+    Route::post("delete-contact-message", "DeleteContactMessage")->name("delete-contact-message");
+    // Careers: job postings + applications
+    Route::get("fetch-career-jobs", "FetchCareerJobs")->name("fetch-career-jobs");
+    Route::post("save-career-job", "SaveCareerJob")->name("save-career-job");
+    Route::post("toggle-career-job-status", "ToggleCareerJobStatus")->name("toggle-career-job-status");
+    Route::post("delete-career-job", "DeleteCareerJob")->name("delete-career-job");
+    Route::get("fetch-career-applications", "FetchCareerApplications")->name("fetch-career-applications");
+    Route::post("toggle-career-application-read", "ToggleCareerApplicationRead")->name("toggle-career-application-read");
+    Route::post("delete-career-application", "DeleteCareerApplication")->name("delete-career-application");
+    Route::get("download-career-resume/{id}", "DownloadCareerResume")->name("download-career-resume");
+    // Employer registrations (Placement → Register Your Organisation)
+    Route::get("fetch-employer-registrations", "FetchEmployerRegistrations")->name("fetch-employer-registrations");
+    Route::post("toggle-employer-registration-read", "ToggleEmployerRegistrationRead")->name("toggle-employer-registration-read");
+    Route::post("update-employer-registration-status", "UpdateEmployerRegistrationStatus")->name("update-employer-registration-status");
+    Route::post("delete-employer-registration", "DeleteEmployerRegistration")->name("delete-employer-registration");
+    Route::get("download-employer-document/{id}", "DownloadEmployerDocument")->name("download-employer-document");
     // Bank Details
     Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
     Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
@@ -887,6 +906,13 @@ Route::get("courses", [HomeController::class, "AllCourses"])->name("all-courses"
 Route::get("course/{id}", [HomeController::class, "CourseDetail"])->name("course-detail");
 Route::get("department-courses/{department}", [HomeController::class, "DepartmentCourses"])->name("department-courses");
 Route::get("partners", [HomeController::class, "AllPartners"])->name("all-partners");
+Route::get("contact-us", [HomeController::class, "ContactUs"])->name("contact-us");
+Route::post("contact-message", [HomeController::class, "StoreContactMessage"])->name("save-contact-message")->middleware("throttle:10,1");
+Route::get("careers", [HomeController::class, "Careers"])->name("careers");
+Route::post("career-application", [HomeController::class, "StoreCareerApplication"])->name("save-career-application")->middleware("throttle:10,1");
+Route::get("employer-registration", [HomeController::class, "EmployerRegistration"])->name("employer-registration");
+Route::post("employer-registration", [HomeController::class, "StoreEmployerRegistration"])->name("save-employer-registration")->middleware("throttle:10,1");
+Route::get("employer-registration/status", [HomeController::class, "EmployerRegistrationStatus"])->name("employer-registration-status")->middleware("throttle:20,1");
 // Public passout document routes
 Route::controller(AdminController::class)->group(function () {
     Route::get(
@@ -948,6 +974,9 @@ Route::controller(StudentSupportController::class)->group(function () {
 Route::controller(EnrollmentVerificationController::class)->group(function () {
     Route::get("enrollment-verification", "index")->name("enrollment-verification");
     Route::post("enrollment-verification", "store")->name("enrollment-verification-submit");
+    Route::get("enrollment-verification/status", "statusPage")->name("enrollment-verification-status");
+    Route::post("enrollment-verification/status-check", "statusCheck")->name("enrollment-verification-status-check");
+    Route::get("enrollment-verification/student-name", "studentName")->name("enrollment-verification-student-name");
 });
 // Pledge (public)
 Route::controller(PledgeController::class)->group(function () {

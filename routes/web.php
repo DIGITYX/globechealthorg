@@ -527,6 +527,12 @@ Route::middleware("auth:admin")->group(function () {
     Route::post("toggle-career-application-read", "ToggleCareerApplicationRead")->name("toggle-career-application-read");
     Route::post("delete-career-application", "DeleteCareerApplication")->name("delete-career-application");
     Route::get("download-career-resume/{id}", "DownloadCareerResume")->name("download-career-resume");
+    // Employer registrations (Placement → Register Your Organisation)
+    Route::get("fetch-employer-registrations", "FetchEmployerRegistrations")->name("fetch-employer-registrations");
+    Route::post("toggle-employer-registration-read", "ToggleEmployerRegistrationRead")->name("toggle-employer-registration-read");
+    Route::post("update-employer-registration-status", "UpdateEmployerRegistrationStatus")->name("update-employer-registration-status");
+    Route::post("delete-employer-registration", "DeleteEmployerRegistration")->name("delete-employer-registration");
+    Route::get("download-employer-document/{id}", "DownloadEmployerDocument")->name("download-employer-document");
     // Bank Details
     Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
     Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
@@ -904,6 +910,9 @@ Route::get("contact-us", [HomeController::class, "ContactUs"])->name("contact-us
 Route::post("contact-message", [HomeController::class, "StoreContactMessage"])->name("save-contact-message")->middleware("throttle:10,1");
 Route::get("careers", [HomeController::class, "Careers"])->name("careers");
 Route::post("career-application", [HomeController::class, "StoreCareerApplication"])->name("save-career-application")->middleware("throttle:10,1");
+Route::get("employer-registration", [HomeController::class, "EmployerRegistration"])->name("employer-registration");
+Route::post("employer-registration", [HomeController::class, "StoreEmployerRegistration"])->name("save-employer-registration")->middleware("throttle:10,1");
+Route::get("employer-registration/status", [HomeController::class, "EmployerRegistrationStatus"])->name("employer-registration-status")->middleware("throttle:20,1");
 // Public passout document routes
 Route::controller(AdminController::class)->group(function () {
     Route::get(

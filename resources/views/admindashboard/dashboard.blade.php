@@ -223,6 +223,18 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="employer-registration-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-building-add me-2"></i>
+                                                employer registration
+                                                <span class="badge bg-danger ms-2 d-none" id="employer-registration-nav-badge">0</span>
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="placements-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -1261,6 +1273,78 @@
                                                 </table>
                                             </div>
                                             <div class="mt-3" id="career-applications-pagination"></div>
+                                        </div>
+                                    </div>
+                                    <div class="employer-registrations-view-data">
+                                        <div class="container-fluid">                                                <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-building-add me-2"></i>Register Your Organisation</h5>
+                                                        <small class="text-muted fze">Employer registrations submitted from Placement → Employer Registration. Review an application, then approve it (an employer ID number is generated) or reject it with a remark.</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="badge bg-danger fze" id="employer-registrations-unread-count">0 unread</span>
+                                                        <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="employer-registrations-refresh"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-pills gap-2 mb-3" id="employer-registration-tabs" role="tablist">
+                                                <li class="nav-item"><button class="nav-link active fze main-font text-capitalize" data-emp-tab="pending" type="button">pending <span class="badge bg-secondary-emphasis ms-1" id="employer-tab-count-pending">0</span></button></li>
+                                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" data-emp-tab="approved" type="button">approved <span class="badge bg-secondary-emphasis ms-1" id="employer-tab-count-approved">0</span></button></li>
+                                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" data-emp-tab="rejected" type="button">rejected <span class="badge bg-secondary-emphasis ms-1" id="employer-tab-count-rejected">0</span></button></li>
+                                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" data-emp-tab="all" type="button">all <span class="badge bg-secondary-emphasis ms-1" id="employer-tab-count-all">0</span></button></li>
+                                            </ul>
+                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                                <div class="input-group flex-nowrap" style="max-width:320px;">
+                                                    <span class="input-group-text bg-white fze"><i class="bi bi-search"></i></span>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="employer-registrations-search" placeholder="Search organisation, contact, email or reference">
+                                                </div>
+                                                <select class="form-select shadow-none fze main-font" id="employer-registrations-read" style="max-width:180px;">
+                                                    <option value="all">Read &amp; unread</option>
+                                                    <option value="unread">Unread only</option>
+                                                    <option value="read">Read only</option>
+                                                </select>
+                                                <select class="form-select shadow-none fze main-font" id="employer-registrations-collab" style="max-width:220px;">
+                                                    <option value="all">All engagement areas</option>
+                                                    @foreach (\App\Models\EmployerRegistration::COLLAB_AREAS as $regCollab)
+                                                    <option value="{{ $regCollab }}">{{ $regCollab }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze" id="employer-registrations-clear"><i class="bi bi-x-lg me-1"></i>Clear</button>
+                                                <small class="text-muted fze ms-auto" id="employer-registrations-filter-count"></small>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Received</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Organisation</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Contact</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Engagement</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="employer-registrations-body">
+                                                        <tr><td colspan="7" class="text-center fze text-muted py-4">Open this menu to load registrations.</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mt-3" id="employer-registrations-pagination"></div>
+                                        </div>
+                                    </div>
+                                    <div class="employer-registration-content-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-pencil-square me-2"></i>Employer Registration Page Content</h5>
+                                                    <small class="text-muted fze">Every section of the Register Your Organisation page. Saved text replaces the original copy on the website; reset any section to return to the default.</small>
+                                                </div>
+                                            </div>
+                                            <div class="employer-registration-content-body">
+                                                <p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="landing-statistics-view-data">
@@ -5819,6 +5903,45 @@
                                 </div>
 
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- Employer Registration details (Placement → Register Your Organisation) --}}
+    <div class="modal fade" id="employerRegistrationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-sm">
+                <div class="modal-header" style="background-color:#7a0202;">
+                    <h5 class="modal-title fze fw-semibold text-white">
+                        <i class="bi bi-building me-2"></i>Employer Registration <span id="employer-registration-modal-ref" class="fw-normal"></span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="employer-registration-detail">
+                    <p class="text-muted fze text-center mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>
+                </div>
+                <div class="modal-footer d-block">
+                    <div class="row g-2 align-items-start">
+                        <div class="col-md-4">
+                            <label class="form-label fze main-font font-500" for="employer-registration-modal-status">Status</label>
+                            <select class="form-select shadow-none fze main-font" id="employer-registration-modal-status">
+                                @foreach (\App\Models\EmployerRegistration::STATUSES as $regStatusKey => $regStatusLabel)
+                                <option value="{{ $regStatusKey }}">{{ $regStatusLabel }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fze main-font font-500" for="employer-registration-modal-note">Admin note <small class="text-muted">(internal only)</small></label>
+                            <textarea class="form-control shadow-none fze main-font" id="employer-registration-modal-note" rows="2" maxlength="2000" placeholder="Verification remarks, follow-up, decision reason..."></textarea>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+                        <div class="fze" id="employer-registration-modal-result"></div>
+                        <div class="ms-auto">
+                            <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze px-3" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn web-btn-2 btn-sm shadow-none fze px-3" id="employer-registration-save-status"><i class="bi bi-save me-2"></i>Save Status</button>
                         </div>
                     </div>
                 </div>

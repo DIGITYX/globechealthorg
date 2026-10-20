@@ -413,7 +413,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #enrollment-verification-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
+        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #enrollment-verification-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu, #employer-registration-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -435,6 +435,7 @@
         Shownavsubmenubar('#student-22-26-nav', '#student-22-26-navsubmenu');
         Shownavsubmenubar('#student-new-nav', '#student-new-navsubmenu');
         Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
+        Shownavsubmenubar('#employer-registration-nav', '#employer-registration-navsubmenu');
         Shownavsubmenubar('#pledge-nav', '#pledge-navsubmenu');
         Shownavsubmenubar('#enrollment-verification-nav', '#enrollment-verification-navsubmenu');
         Shownavsubmenubar('#passout-students-nav', '#passout-students-navsubmenu');
@@ -460,6 +461,7 @@
         Hideonclick('#academics-22-26-navsubmenu');
         Hideonclick('#student-22-26-navsubmenu');
         Hideonclick('#student-new-navsubmenu');
+        Hideonclick('#employer-registration-navsubmenu');
 
         $('#dashboard #admin-submenus .list-group-item').on('mouseover', function() {
             $(this).css({
@@ -960,6 +962,14 @@
             {
                 nav: '.nav-career-applications',
                 view: '.career-applications-view-data'
+            },
+            {
+                nav: '.nav-employer-registrations',
+                view: '.employer-registrations-view-data'
+            },
+            {
+                nav: '.nav-employer-registration-content',
+                view: '.employer-registration-content-view-data'
             },
             {
                 nav: '.nav-aha-edge-content',
@@ -14529,6 +14539,9 @@ function dsFormatDisplay(dateStr) {
             } else if (target === 'applications') {
                 careerApplicationsPage = page;
                 renderCareerApplications();
+            } else if (target === 'employer') {
+                employerRegistrationsPage = page;
+                renderEmployerRegistrations();
             }
         });
 
@@ -14551,6 +14564,324 @@ function dsFormatDisplay(dateStr) {
         // Show the unread badge without waiting for the menu to be opened.
         if ($('#career-applications-unread-badge').length) {
             loadCareerApplications();
+        }
+
+        // ─── EMPLOYER REGISTRATIONS ──────────────────────────────────
+        // Placement → Employer Registration → Register Your Organisation.
+
+        let employerRegistrationsCache = [];
+        let employerRegistrationsPage = 1;
+        let currentEmployerRegistration = null;
+        // Active status tab: pending | approved | rejected | all.
+        let employerTab = 'pending';
+
+        function employerRegistrationsFiltered() {
+            const q = ($('#employer-registrations-search').val() || '').trim().toLowerCase();
+            const status = employerTab;
+            const read = $('#employer-registrations-read').val() || 'all';
+            const collab = $('#employer-registrations-collab').val() || 'all';
+            return employerRegistrationsCache.filter(function(r) {
+                if (status !== 'all' && r.status !== status) return false;
+                if (read === 'unread' && r.is_read) return false;
+                if (read === 'read' && !r.is_read) return false;
+                if (collab !== 'all' && (r.collab || []).indexOf(collab) === -1) return false;
+                if (q) {
+                    const hay = [r.reference, r.org_name, r.org_type, r.sector, r.contact_name, r.designation,
+                        r.email, r.phone, r.alt_phone, r.alt_email, r.city, r.state, r.country,
+                        (r.collab || []).join(' '), (r.jobs || []).map(function(j) { return j.job_title; }).join(' ')]
+                        .join(' ').toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+        }
+
+        function employerStatusBadge(status, label) {
+            const cls = status === 'approved' ? 'bg-success'
+                : status === 'rejected' ? 'bg-danger'
+                : 'bg-warning text-dark';
+            return '<span class="badge ' + cls + '">' + adminInfoEsc(label || status) + '</span>';
+        }
+
+        function renderEmployerRegistrations() {
+            const $body = $('#employer-registrations-body');
+            const rows = employerRegistrationsFiltered();
+            const pages = Math.max(1, Math.ceil(rows.length / CAREER_PER_PAGE));
+            if (employerRegistrationsPage > pages) employerRegistrationsPage = pages;
+            const startIndex = (employerRegistrationsPage - 1) * CAREER_PER_PAGE;
+            const visible = rows.slice(startIndex, startIndex + CAREER_PER_PAGE);
+            $('#employer-registrations-filter-count').text(employerRegistrationsCache.length
+                ? 'Showing ' + rows.length + ' of ' + employerRegistrationsCache.length + ' registration(s)'
+                : '');
+            $('#employer-registrations-pagination').html(careerPaginationHtml(rows.length, employerRegistrationsPage, CAREER_PER_PAGE, 'employer'));
+            if (!employerRegistrationsCache.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-building me-2"></i>No employer registrations yet. Submissions from the Register Your Organisation form will appear here.</td></tr>');
+                return;
+            }
+            if (!rows.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-funnel me-2"></i>No registrations match these filters.</td></tr>');
+                return;
+            }
+            $body.empty();
+            visible.forEach(function(r, i) {
+                const isUnread = !r.is_read;
+                const collab = (r.collab || []).map(function(c) {
+                    return '<span class="badge bg-secondary me-1 mb-1">' + adminInfoEsc(c) + '</span>';
+                }).join('');
+                $body.append(
+                    '<tr class="' + (isUnread ? 'table-warning' : '') + '">' +
+                    '<td class="text-center fze">' + (startIndex + i + 1) + '</td>' +
+                    '<td class="fze text-nowrap">' + adminInfoEsc(r.received_at) + '</td>' +
+                    '<td class="fze">' +
+                    '<div class="fw-bold">' + adminInfoEsc(r.org_name) + (isUnread ? ' <span class="badge bg-danger">new</span>' : '') + '</div>' +
+                    '<div class="text-muted">' + adminInfoEsc(r.org_type) + ' · ' + adminInfoEsc([r.city, r.state].filter(Boolean).join(', ')) + '</div>' +
+                    '<div class="text-muted"><span class="badge bg-light text-dark border">' + adminInfoEsc(r.reference) + '</span>' +
+                    (r.intl === 'Yes' ? ' <span class="badge bg-primary">International</span>' : '') + '</div>' +
+                    '</td>' +
+                    '<td class="fze">' +
+                    '<div class="fw-bold">' + adminInfoEsc(r.contact_name) + '</div>' +
+                    '<div class="text-muted">' + adminInfoEsc(r.designation) + '</div>' +
+                    '<div><a href="mailto:' + adminInfoEsc(r.email) + '">' + adminInfoEsc(r.email) + '</a></div>' +
+                    '<div><a href="tel:' + adminInfoEsc(r.phone) + '">' + adminInfoEsc(r.phone) + '</a></div>' +
+                    '</td>' +
+                    '<td class="fze" style="min-width:150px;">' + (collab || '<span class="text-muted">—</span>') + '</td>' +
+                    '<td class="text-center fze">' + employerStatusBadge(r.status, r.status_label) +
+                    (r.employer_id ? '<div class="text-muted" style="font-size:11px;">' + adminInfoEsc(r.employer_id) + '</div>' : '') +
+                    '<div class="text-muted">' + (r.is_read ? 'read' : 'unread') + '</div></td>' +
+                    '<td class="text-center text-nowrap">' +
+                    '<button type="button" class="btn btn-sm btn-outline-primary shadow-none fze employer-registration-view me-1" data-id="' + r.id + '" title="View details"><i class="bi bi-eye"></i></button>' +
+                    '<button type="button" class="btn btn-sm ' + (r.is_read ? 'btn-outline-secondary' : 'btn-outline-success') + ' shadow-none fze employer-registration-toggle me-1" data-id="' + r.id + '" title="Mark as ' + (r.is_read ? 'unread' : 'read') + '"><i class="bi ' + (r.is_read ? 'bi-envelope' : 'bi-envelope-open') + '"></i></button>' +
+                    '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze employer-registration-delete" data-id="' + r.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                    '</td></tr>'
+                );
+            });
+        }
+
+        function loadEmployerRegistrations(silent) {
+            const $body = $('#employer-registrations-body');
+            if (!silent) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading registrations...</td></tr>');
+            }
+            $.get('{{ route("fetch-employer-registrations") }}', function(res) {
+                employerRegistrationsCache = (res && res.data) || [];
+                const unread = (res && res.unread) || 0;
+                $('#employer-registrations-unread-count').text(unread + ' unread');
+                if (unread) {
+                    $('#employer-registrations-unread-badge').text(unread).removeClass('d-none');
+                    $('#employer-registration-nav-badge').text(unread).removeClass('d-none');
+                } else {
+                    $('#employer-registrations-unread-badge').addClass('d-none');
+                    $('#employer-registration-nav-badge').addClass('d-none');
+                }
+
+                // Tab counters, so pending work is visible at a glance.
+                const countBy = function (key) {
+                    return employerRegistrationsCache.filter(function (r) { return r.status === key; }).length;
+                };
+                $('#employer-tab-count-pending').text(countBy('pending'));
+                $('#employer-tab-count-approved').text(countBy('approved'));
+                $('#employer-tab-count-rejected').text(countBy('rejected'));
+                $('#employer-tab-count-all').text(employerRegistrationsCache.length);
+
+                renderEmployerRegistrations();
+            }).fail(function() {
+                if (!silent) {
+                    $body.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Could not load employer registrations.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('input', '#employer-registrations-search', function() { employerRegistrationsPage = 1; renderEmployerRegistrations(); });
+        $(document).on('change', '#employer-registrations-read, #employer-registrations-collab', function() { employerRegistrationsPage = 1; renderEmployerRegistrations(); });
+        $(document).on('click', '#employer-registrations-clear', function() {
+            $('#employer-registrations-search').val('');
+            $('#employer-registrations-read').val('all');
+            $('#employer-registrations-collab').val('all');
+            employerRegistrationsPage = 1;
+            renderEmployerRegistrations();
+        });
+
+        // Status tabs (pending / approved / rejected / all).
+        $(document).on('click', '#employer-registration-tabs [data-emp-tab]', function() {
+            employerTab = $(this).data('emp-tab') || 'pending';
+            $('#employer-registration-tabs [data-emp-tab]').removeClass('active');
+            $(this).addClass('active');
+            employerRegistrationsPage = 1;
+            renderEmployerRegistrations();
+        });
+
+        $(document).on('click', '.nav-employer-registrations', function() { loadEmployerRegistrations(); });
+        $(document).on('click', '#employer-registrations-refresh', function() { loadEmployerRegistrations(); });
+
+        // One labelled line in the details modal.
+        function employerDetailRow(label, value) {
+            if (value === null || value === undefined || value === '') return '';
+            return '<div class="d-flex flex-wrap gap-2 border-bottom py-1">' +
+                '<b class="fze" style="min-width:180px;color:#7a0202;">' + adminInfoEsc(label) + '</b>' +
+                '<span class="fze" style="word-break:break-word;flex:1 1 220px;">' + value + '</span></div>';
+        }
+
+        function employerRegistrationDetailHtml(r) {
+            const esc = adminInfoEsc;
+            const place = [r.address, r.city, r.state, r.country].filter(Boolean).join(', ') + (r.pin ? ' – ' + r.pin : '');
+            const jobs = (r.jobs || []);
+            const jobsHtml = jobs.length
+                ? '<div class="table-responsive"><table class="table table-sm table-bordered align-middle"><thead style="background-color:#ffcbc8;"><tr>' +
+                  ['#', 'Job title', 'Qualification', 'Skills', 'Experience', 'Vacancies', 'Location', 'Type'].map(function(h) {
+                      return '<th class="fze text-capitalize" style="color:#7a0202;">' + h + '</th>';
+                  }).join('') + '</tr></thead><tbody>' +
+                  jobs.map(function(j, i) {
+                      return '<tr><td class="fze">' + (i + 1) + '</td>' +
+                          '<td class="fze fw-bold">' + esc(j.job_title) + '</td>' +
+                          '<td class="fze">' + esc(j.job_qual || '—') + '</td>' +
+                          '<td class="fze">' + esc(j.job_skills || '—') + '</td>' +
+                          '<td class="fze">' + esc(j.job_exp || '—') + '</td>' +
+                          '<td class="fze text-center">' + esc(j.job_vac || '—') + '</td>' +
+                          '<td class="fze">' + esc(j.job_loc || '—') + '</td>' +
+                          '<td class="fze">' + esc(j.job_type || '—') + '</td></tr>';
+                  }).join('') + '</tbody></table></div>'
+                : '<p class="text-muted fze mb-0">No job openings were provided.</p>';
+
+            const declarations = [
+                'Organisational information is accurate and up to date',
+                'GAHSC is authorised to review and verify the information',
+                'Opportunities shared will be genuine; no inappropriate candidate payments',
+                'Candidate information will be used and protected appropriately',
+                'Registration is not approval or a placement guarantee',
+            ].map(function(d) { return '<li>' + d + '</li>'; }).join('');
+
+            const doc = r.org_doc_url
+                ? '<a class="btn btn-sm btn-outline-primary shadow-none fze" href="' + esc(r.org_doc_url) + '"><i class="bi bi-download me-1"></i>Download ' + esc(r.org_doc_name || 'organisation proof') + '</a>'
+                : '<span class="text-muted fze">Not uploaded</span>';
+
+            return '<h6 class="fw-bold text-capitalize mb-2" style="color:#7a0202;"><i class="bi bi-building me-2"></i>Organisation</h6>' +
+                employerDetailRow('Application number', esc(r.reference)) +
+                employerDetailRow('Employer ID number', r.employer_id ? '<span class="fw-bold text-success">' + esc(r.employer_id) + '</span>' : '<span class="text-muted">Generated when approved</span>') +
+                employerDetailRow('Organisation name', esc(r.org_name)) +
+                employerDetailRow('Organisation type', esc(r.org_type)) +
+                employerDetailRow('Industry / sector', esc(r.sector)) +
+                employerDetailRow('International employer', esc(r.intl || 'No')) +
+                employerDetailRow('Website', r.website ? '<a href="' + esc(r.website) + '" target="_blank" rel="noopener">' + esc(r.website) + '</a>' : '') +
+                employerDetailRow('Proof of organisation', doc) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-geo-alt me-2"></i>Registered / business address</h6>' +
+                employerDetailRow('Address', esc(place)) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-person-lines-fill me-2"></i>Authorised contact</h6>' +
+                employerDetailRow('Contact person', esc(r.contact_name)) +
+                employerDetailRow('Designation', esc(r.designation)) +
+                employerDetailRow('Official email', '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>') +
+                employerDetailRow('Phone', '<a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a>') +
+                employerDetailRow('Alternate number', esc(r.alt_phone)) +
+                employerDetailRow('Alternate email', esc(r.alt_email)) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-diagram-3 me-2"></i>Areas of collaboration</h6>' +
+                employerDetailRow('Selected areas', (r.collab || []).map(function(c) { return '<span class="badge bg-secondary me-1">' + esc(c) + '</span>'; }).join('') || '—') +
+                employerDetailRow('Other collaboration', esc(r.collab_other)) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-briefcase me-2"></i>Job openings</h6>' + jobsHtml +
+                employerDetailRow('Additional recruitment information', esc(r.job_note).replace(/\n/g, '<br>')) +
+                ((r.int_area || r.int_dur || r.int_num || r.int_elig || r.int_loc || r.int_sup) ?
+                    '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-mortarboard me-2"></i>Internship information</h6>' +
+                    employerDetailRow('Internship area', esc(r.int_area)) +
+                    employerDetailRow('Duration', esc(r.int_dur)) +
+                    employerDetailRow('Eligibility', esc(r.int_elig)) +
+                    employerDetailRow('Number of interns', esc(r.int_num)) +
+                    employerDetailRow('Location', esc(r.int_loc)) +
+                    employerDetailRow('Supervision arrangements', esc(r.int_sup)) : '') +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-stars me-2"></i>Skills &amp; remarks</h6>' +
+                employerDetailRow('Skills expected', esc(r.skills_req).replace(/\n/g, '<br>')) +
+                employerDetailRow('Remarks', esc(r.remarks).replace(/\n/g, '<br>')) +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-check2-square me-2"></i>Declaration</h6>' +
+                '<ul class="fze mb-2">' + declarations + '</ul>' +
+                '<small class="text-muted fze">Submitted ' + esc(r.received_at) + ' (IST)' +
+                (r.decided_at ? ' · Decided ' + esc(r.decided_at) + ' (IST)' : '') + '</small>' +
+                (r.admin_note ? '<div class="alert alert-secondary fze mt-3 mb-0"><b>Admin note:</b><br>' + esc(r.admin_note).replace(/\n/g, '<br>') + '</div>' : '');
+        }
+
+        function openEmployerRegistration(id) {
+            const reg = employerRegistrationsCache.find(function(r) { return String(r.id) === String(id); });
+            if (!reg) return;
+            currentEmployerRegistration = reg;
+            $('#employer-registration-modal-ref').text('— ' + reg.reference);
+            $('#employer-registration-detail').html(employerRegistrationDetailHtml(reg));
+            $('#employer-registration-modal-status').val(reg.status || 'new');
+            $('#employer-registration-modal-note').val(reg.admin_note || '');
+            $('#employer-registration-modal-result').html(employerStatusBadge(reg.status, reg.status_label));
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('employerRegistrationModal')).show();
+
+            // Opening a registration marks it as read (the badge clears).
+            if (!reg.is_read) {
+                $.post('{{ route("toggle-employer-registration-read") }}', { id: reg.id, _token: '{{ csrf_token() }}' })
+                    .done(function() { loadEmployerRegistrations(true); });
+            }
+        }
+
+        $(document).on('click', '.employer-registration-view', function() { openEmployerRegistration($(this).data('id')); });
+
+        $(document).on('click', '.employer-registration-toggle', function() {
+            $.post('{{ route("toggle-employer-registration-read") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function() { loadEmployerRegistrations(true); })
+                .fail(function() { alert('Could not update this registration.'); });
+        });
+
+        $(document).on('click', '.employer-registration-delete', function() {
+            if (!confirm('Delete this registration and its uploaded document permanently?')) return;
+            $.post('{{ route("delete-employer-registration") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function() { loadEmployerRegistrations(true); })
+                .fail(function() { alert('Could not delete this registration.'); });
+        });
+
+        $(document).on('click', '#employer-registration-save-status', function() {
+            if (!currentEmployerRegistration) return;
+            const $btn = $(this).prop('disabled', true);
+            const status = $('#employer-registration-modal-status').val();
+            const note = $('#employer-registration-modal-note').val();
+            const $result = $('#employer-registration-modal-result');
+            $.post('{{ route("update-employer-registration-status") }}', {
+                id: currentEmployerRegistration.id,
+                status: status,
+                admin_note: note,
+                _token: '{{ csrf_token() }}'
+            }).done(function(res) {
+                currentEmployerRegistration.status = status;
+                currentEmployerRegistration.status_label = res.status_label;
+                currentEmployerRegistration.admin_note = note;
+                currentEmployerRegistration.review_note = res.review_note || note || null;
+                currentEmployerRegistration.employer_id = res.employer_id || null;
+                currentEmployerRegistration.is_read = true;
+                $result.html('<span class="text-success"><i class="bi bi-check-circle me-1"></i>' + adminInfoEsc(res.message) + '</span> ' + employerStatusBadge(status, res.status_label));
+                // Re-render the details so the employer ID / decision time appear.
+                if (currentEmployerRegistration) {
+                    $('#employer-registration-detail').html(employerRegistrationDetailHtml(currentEmployerRegistration));
+                }
+                // Approving finishes the review, so close the details modal.
+                if (status === 'approved') {
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('employerRegistrationModal')).hide();
+                }
+                loadEmployerRegistrations(true);
+            }).fail(function(xhr) {
+                let msg = 'Could not update the status.';
+                if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join(' ');
+                $result.html('<span class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i>' + adminInfoEsc(msg) + '</span>');
+            }).always(function() { $btn.prop('disabled', false); });
+        });
+
+        // ─── EMPLOYER REGISTRATION PAGE CONTENT ──────────────────────
+        // Every section of the public page is editable through the shared
+        // AboutUsContent storage (page = 'employer-registration'), so this
+        // reuses the same rendered form and save/reset handlers as the
+        // About Us content pages.
+        function loadEmployerRegistrationContent() {
+            $.get('{{ route("about-content-page") }}', { page: 'employer-registration', _t: Date.now() }, function (html) {
+                $('.employer-registration-content-body').html(html);
+                initAboutDescriptionEditors('.employer-registration-content-body');
+            }).fail(function () {
+                $('.employer-registration-content-body').html('<div class="alert alert-danger fze m-3">Failed to load the Employer Registration page content.</div>');
+            });
+        }
+
+        $(document).on('click', '.nav-employer-registration-content', loadEmployerRegistrationContent);
+
+        // Show the unread badge without waiting for the menu to be opened.
+        if ($('#employer-registrations-unread-badge').length) {
+            loadEmployerRegistrations(true);
         }
 
         // ─── BANK DETAILS CRUD ──────────────────────────────────────────

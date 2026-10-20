@@ -1648,7 +1648,20 @@ TEXT;
      */
     public static function allPages(): array
     {
-        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages() + self::supportPages() + self::mediaPages() + self::placementPages() + self::instituteZonePages();
+        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages() + self::supportPages() + self::mediaPages() + self::placementPages() + self::instituteZonePages() + self::employerRegistrationPages();
+    }
+
+    /**
+     * Placement → Employer Registration page. Its sections live in
+     * EmployerRegistrationContent so that page's copy and defaults stay in
+     * one place; the storage/merge behaviour is this table's, so the admin
+     * panel edits it like any other content page.
+     */
+    public static function employerRegistrationPages(): array
+    {
+        return [
+            \App\Models\EmployerRegistrationContent::PAGE => \App\Models\EmployerRegistrationContent::pageConfig(),
+        ];
     }
 
     /**

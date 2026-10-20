@@ -194,7 +194,7 @@
                             ['linkName' => 'Success Stories', 'linkAddress' => url('/placement/success-stories')],
                             ['linkName' => 'Industry Connect & Networking', 'linkAddress' => url('/placement/industry-connect-networking')],
                             ['linkName' => 'International Job Opportunities', 'linkAddress' => url('/placement/international-job-opportunities')],
-                            ['linkName' => 'Employer Registration', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Employer Registration', 'linkAddress' => route('employer-registration')],
                         ]" />
                     </li>
                     <li class="nav-item _customdropdown">

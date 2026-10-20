@@ -126,6 +126,16 @@
         </ul>
     </div>
 
+    {{-- Placement → Employer Registration gets its own top-level menu: the
+         submitted registrations (pending / approved / rejected) and the
+         admin-editable page content. --}}
+    <div id="employer-registration-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-employer-registrations d-flex justify-content-between align-items-center"><span><i class="bi bi-building-add me-2"></i>registrations</span><span class="badge bg-danger d-none" id="employer-registrations-unread-badge">0</span></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-employer-registration-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
+        </ul>
+    </div>
+
     <div id="academics-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-department">add department</li>

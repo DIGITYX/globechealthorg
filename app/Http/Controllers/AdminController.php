@@ -1814,7 +1814,7 @@ class AdminController extends Controller
                 "email" => $message->email,
                 "message" => $message->message,
                 "is_read" => (bool) $message->is_read,
-                "received_at" => optional($message->created_at)->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+                "received_at" => $message->created_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
             ];
         });
 
@@ -2019,7 +2019,7 @@ class AdminController extends Controller
                 "resume_name" => $application->resume_name,
                 "resume_url" => route("download-career-resume", $application->id),
                 "is_read" => (bool) $application->is_read,
-                "received_at" => optional($application->created_at)->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+                "received_at" => $application->created_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
             ];
         });
 
@@ -2077,6 +2077,156 @@ class AdminController extends Controller
         $application->delete();
 
         return response()->json(["status" => "success", "message" => "Application deleted."]);
+    }
+
+    // ─── EMPLOYER REGISTRATIONS ──────────────────────────────────
+
+    public function FetchEmployerRegistrations()
+    {
+        $registrations = \App\Models\EmployerRegistration::orderByDesc("id")->get()->map(function ($r) {
+            return [
+                "id" => $r->id,
+                "reference" => $r->reference,
+                "org_name" => $r->org_name,
+                "org_type" => $r->org_type,
+                "sector" => $r->sector,
+                "intl" => $r->intl,
+                "address" => $r->address,
+                "city" => $r->city,
+                "state" => $r->state,
+                "country" => $r->country,
+                "pin" => $r->pin,
+                "website" => $r->website,
+                "org_doc_name" => $r->org_doc_name,
+                "org_doc_url" => $r->org_doc_path ? route("download-employer-document", $r->id) : null,
+                "contact_name" => $r->contact_name,
+                "designation" => $r->designation,
+                "email" => $r->email,
+                "phone" => $r->phone,
+                "alt_phone" => $r->alt_phone,
+                "alt_email" => $r->alt_email,
+                "collab" => $r->collab ?: [],
+                "collab_other" => $r->collab_other,
+                "jobs" => $r->jobs ?: [],
+                "job_note" => $r->job_note,
+                "int_area" => $r->int_area,
+                "int_dur" => $r->int_dur,
+                "int_elig" => $r->int_elig,
+                "int_num" => $r->int_num,
+                "int_loc" => $r->int_loc,
+                "int_sup" => $r->int_sup,
+                "skills_req" => $r->skills_req,
+                "remarks" => $r->remarks,
+                "consents" => $r->consents ?: [],
+                "status" => $r->status,
+                "status_label" => $r->statusLabel(),
+                "is_read" => (bool) $r->is_read,
+                "admin_note" => $r->admin_note,
+                "employer_id" => $r->employer_id,
+                "review_note" => $r->review_note,
+                // Pending rows have neither timestamp, so this must stay null-safe
+                // (optional(null)->timezone() returns null and the ->format() then crashes).
+                "decided_at" => ($r->approved_at ?? $r->rejected_at)?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+                "received_at" => $r->created_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+            ];
+        });
+
+        return response()->json([
+            "status" => "success",
+            "data" => $registrations,
+            "unread" => $registrations->where("is_read", false)->count(),
+            "statuses" => \App\Models\EmployerRegistration::STATUSES,
+        ]);
+    }
+
+    public function ToggleEmployerRegistrationRead(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $registration = \App\Models\EmployerRegistration::find($request->id);
+        if (!$registration) {
+            return response()->json(["status" => "error", "message" => "Registration not found."], 404);
+        }
+
+        $registration->is_read = !$registration->is_read;
+        $registration->save();
+
+        return response()->json([
+            "status" => "success",
+            "is_read" => (bool) $registration->is_read,
+            "message" => $registration->is_read ? "Marked as read." : "Marked as unread.",
+        ]);
+    }
+
+    public function UpdateEmployerRegistrationStatus(Request $request)
+    {
+        $request->validate([
+            "id" => "required|integer",
+            "status" => "required|string|in:" . implode(",", array_keys(\App\Models\EmployerRegistration::STATUSES)),
+            "admin_note" => "nullable|string|max:2000",
+        ]);
+
+        $registration = \App\Models\EmployerRegistration::find($request->id);
+        if (!$registration) {
+            return response()->json(["status" => "error", "message" => "Registration not found."], 404);
+        }
+
+        $note = trim((string) $request->admin_note) ?: null;
+        $registration->admin_note = $note;
+
+        // The decision itself goes through the model so approving mints the
+        // employer ID exactly once and rejecting clears it again.
+        if ($request->status === "approved") {
+            $registration->approve($note);
+        } elseif ($request->status === "rejected") {
+            $registration->reject($note);
+        } else {
+            $registration->status = "pending";
+            $registration->approved_at = null;
+            $registration->rejected_at = null;
+            $registration->is_read = true;
+            $registration->save();
+        }
+
+        return response()->json([
+            "status" => "success",
+            "message" => $request->status === "approved"
+                ? "Registration approved. Employer ID " . $registration->employer_id . " generated."
+                : "Status updated to " . $registration->statusLabel() . ".",
+            "status_label" => $registration->statusLabel(),
+            "employer_id" => $registration->employer_id,
+            "review_note" => $registration->review_note,
+        ]);
+    }
+
+    public function DownloadEmployerDocument($id)
+    {
+        $registration = \App\Models\EmployerRegistration::findOrFail($id);
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+
+        if (!$registration->org_doc_path || !$disk->exists($registration->org_doc_path)) {
+            abort(404, "Organisation document not found.");
+        }
+
+        return response()->download($disk->path($registration->org_doc_path), $registration->org_doc_name ?: "organisation-proof");
+    }
+
+    public function DeleteEmployerRegistration(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $registration = \App\Models\EmployerRegistration::find($request->id);
+        if (!$registration) {
+            return response()->json(["status" => "error", "message" => "Registration not found."], 404);
+        }
+
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+        if ($registration->org_doc_path && $disk->exists($registration->org_doc_path)) {
+            $disk->delete($registration->org_doc_path);
+        }
+        $registration->delete();
+
+        return response()->json(["status" => "success", "message" => "Registration deleted."]);
     }
 
     public function UpdateAhaEdgeImage(Request $request)

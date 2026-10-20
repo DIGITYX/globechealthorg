@@ -23,6 +23,7 @@ use App\Models\VisitorLog;
 use App\Models\ContactMessage;
 use App\Models\CareerJob;
 use App\Models\CareerApplication;
+use App\Models\EmployerRegistration;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -243,6 +244,234 @@ class HomeController extends Controller
             'openNow' => $info ? $info->openNow() : ['day' => null, 'slot' => null, 'is_open' => false, 'closes_at' => null],
             'faqs' => $info ? $info->faqList() : [],
             'socials' => $info ? $info->socialLinks() : [],
+        ]);
+    }
+
+    /**
+     * Placement → Employer Registration page.
+     *
+     * Every section of this page is admin-editable. The static text that
+     * shipped with the design lives in EmployerRegistrationContent, and the
+     * admin panel saves overrides into the shared AboutUsContent table under
+     * page = 'employer-registration'. `$content` is the saved-over-defaults
+     * view of those sections, so the page renders exactly as before until
+     * something is edited.
+     */
+    public function EmployerRegistration()
+    {
+        return view('employer-registration', [
+            'content' => \App\Models\EmployerRegistrationContent::content(),
+        ]);
+    }
+
+    /**
+     * Status check for "Your Progress": the employer enters the application
+     * number they received and sees the current state of the review.
+     * Only the fields in statusPayload() are exposed — no contact details.
+     */
+    public function EmployerRegistrationStatus(Request $request)
+    {
+        $data = $request->validate([
+            'reference' => 'required|string|max:40',
+        ], [
+            'reference.required' => 'Please enter your application number.',
+        ]);
+
+        $registration = EmployerRegistration::where(
+            'reference',
+            strtoupper(trim($data['reference']))
+        )->first();
+
+        if (!$registration) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'No application found for this number. Please check it and try again.',
+            ], 404);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $registration->statusPayload(),
+        ]);
+    }
+
+    /**
+     * Store a "Register Your Organisation" submission from the Employer
+     * Registration page. The admin reads these under Home → Register Your
+     * Organisation in the admin panel; the organisation proof (optional)
+     * goes to storage/app/public/employer-documents.
+     */
+    public function StoreEmployerRegistration(Request $request)
+    {
+        $collab = array_values(array_intersect(
+            EmployerRegistration::COLLAB_AREAS,
+            (array) $request->input('collab', [])
+        ));
+        $wantsInternship = in_array('Internship', $collab, true);
+
+        $data = $request->validate([
+            'org_name' => 'required|string|min:2|max:200',
+            'org_type' => 'required|string|in:' . implode(',', EmployerRegistration::ORG_TYPES),
+            'sector' => 'required|string|max:150',
+            'intl' => 'nullable|string|in:Yes,No',
+            'address' => 'required|string|max:1000',
+            'city' => 'required|string|max:100',
+            'state' => 'required|string|max:100',
+            'country' => 'required|string|max:100',
+            'pin' => 'nullable|string|max:20',
+            'website' => 'nullable|url|max:255',
+            'org_doc' => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:5120',
+            'contact_name' => 'required|string|min:2|max:150',
+            'designation' => 'required|string|max:150',
+            'email' => 'required|email|max:150',
+            'phone' => ['required', 'string', 'regex:/^[+\d][\d\s()\-]{7,16}$/'],
+            'alt_phone' => ['nullable', 'string', 'regex:/^[+\d][\d\s()\-]{7,16}$/'],
+            'alt_email' => 'nullable|email|max:150',
+            'collab' => 'required|array|min:1',
+            'collab.*' => 'string|in:' . implode(',', EmployerRegistration::COLLAB_AREAS),
+            'collab_other' => 'nullable|string|max:255',
+            'jobs' => 'nullable|string|max:20000',
+            'job_note' => 'nullable|string|max:4000',
+            'int_area' => $wantsInternship ? 'required|string|max:150' : 'nullable|string|max:150',
+            'int_dur' => $wantsInternship ? 'required|string|max:100' : 'nullable|string|max:100',
+            'int_elig' => 'nullable|string|max:200',
+            'int_num' => 'nullable|integer|min:1|max:100000',
+            'int_loc' => 'nullable|string|max:150',
+            'int_sup' => 'nullable|string|max:200',
+            'skills_req' => 'nullable|string|max:4000',
+            'remarks' => 'nullable|string|max:4000',
+            // The form's consent checkboxes post "Yes" when ticked.
+            'dc1' => 'required|in:Yes',
+            'dc2' => 'required|in:Yes',
+            'dc3' => 'required|in:Yes',
+            'dc4' => 'required|in:Yes',
+            'dc5' => 'required|in:Yes',
+        ], [
+            'org_name.required' => 'Please enter your organisation name.',
+            'org_type.required' => 'Please choose the organisation type.',
+            'org_type.in' => 'Please choose an organisation type from the list.',
+            'sector.required' => 'Please enter your industry or sector.',
+            'address.required' => 'Please enter the registered / business address.',
+            'city.required' => 'Please enter the city.',
+            'state.required' => 'Please enter the state.',
+            'country.required' => 'Please enter the country.',
+            'website.url' => 'Please enter a full website URL starting with http(s)://.',
+            'org_doc.mimes' => 'The organisation proof must be a PDF, DOC, DOCX or image file.',
+            'org_doc.max' => 'The organisation proof must not be larger than 5 MB.',
+            'contact_name.required' => 'Please enter the contact person\'s name.',
+            'designation.required' => 'Please enter the designation.',
+            'email.required' => 'Please enter the official email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'phone.required' => 'Please enter the contact number.',
+            'phone.regex' => 'Please enter a valid contact number.',
+            'alt_phone.regex' => 'Please enter a valid alternate number.',
+            'alt_email.email' => 'Please enter a valid alternate email address.',
+            'collab.required' => 'Please select at least one area of collaboration.',
+            'collab.*.in' => 'Please choose collaboration areas from the list.',
+            'int_area.required' => 'Please enter the internship area.',
+            'int_dur.required' => 'Please enter the internship duration.',
+            'dc1.required' => 'Please confirm that the organisational information is accurate.',
+            'dc2.required' => 'Please authorise GAHSC to review and verify the information.',
+            'dc3.required' => 'Please confirm that opportunities shared will be genuine.',
+            'dc4.required' => 'Please accept the candidate information and privacy declaration.',
+            'dc5.required' => 'Please accept the registration disclaimer.',
+        ]);
+
+        // Job openings arrive as a JSON array built by the form.
+        $jobs = [];
+        if (!empty($data['jobs'])) {
+            $decoded = json_decode($data['jobs'], true);
+            if (!is_array($decoded)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'The job openings could not be read. Please re-enter them.',
+                    'errors' => ['jobs' => ['The job openings could not be read. Please re-enter them.']],
+                ], 422);
+            }
+
+            $job = function ($row, $key) {
+                return trim((string) ($row[$key] ?? ''));
+            };
+
+            foreach (array_slice($decoded, 0, 50) as $row) {
+                if (!is_array($row) || $job($row, 'job_title') === '') {
+                    continue;
+                }
+                $jobs[] = [
+                    'job_title' => mb_substr($job($row, 'job_title'), 0, 150),
+                    'job_qual' => mb_substr($job($row, 'job_qual'), 0, 200),
+                    'job_skills' => mb_substr($job($row, 'job_skills'), 0, 200),
+                    'job_exp' => mb_substr($job($row, 'job_exp'), 0, 100),
+                    'job_vac' => mb_substr($job($row, 'job_vac'), 0, 10),
+                    'job_loc' => mb_substr($job($row, 'job_loc'), 0, 150),
+                    'job_type' => mb_substr($job($row, 'job_type'), 0, 50),
+                ];
+            }
+        }
+
+        if (in_array('Recruitment', $collab, true) && !count($jobs)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Please add at least one job opening for Recruitment.',
+                'errors' => ['jobs' => ['Please add at least one job opening for Recruitment.']],
+            ], 422);
+        }
+
+        $path = null;
+        $name = null;
+        if ($request->hasFile('org_doc')) {
+            $file = $request->file('org_doc');
+            $path = $file->store('employer-documents', 'public');
+            $name = basename($file->getClientOriginalName());
+        }
+
+        $registration = EmployerRegistration::create([
+            'reference' => EmployerRegistration::makeReference(),
+            'org_name' => trim($data['org_name']),
+            'org_type' => $data['org_type'],
+            'sector' => trim($data['sector']),
+            'intl' => ($data['intl'] ?? 'No') === 'Yes' ? 'Yes' : 'No',
+            'address' => trim($data['address']),
+            'city' => trim($data['city']),
+            'state' => trim($data['state']),
+            'country' => trim($data['country']),
+            'pin' => trim((string) ($data['pin'] ?? '')) ?: null,
+            'website' => trim((string) ($data['website'] ?? '')) ?: null,
+            'org_doc_path' => $path,
+            'org_doc_name' => $name,
+            'contact_name' => trim($data['contact_name']),
+            'designation' => trim($data['designation']),
+            'email' => trim($data['email']),
+            'phone' => trim($data['phone']),
+            'alt_phone' => trim((string) ($data['alt_phone'] ?? '')) ?: null,
+            'alt_email' => trim((string) ($data['alt_email'] ?? '')) ?: null,
+            'collab' => $collab,
+            'collab_other' => trim((string) ($data['collab_other'] ?? '')) ?: null,
+            'jobs' => $jobs ?: null,
+            'job_note' => trim((string) ($data['job_note'] ?? '')) ?: null,
+            'int_area' => trim((string) ($data['int_area'] ?? '')) ?: null,
+            'int_dur' => trim((string) ($data['int_dur'] ?? '')) ?: null,
+            'int_elig' => trim((string) ($data['int_elig'] ?? '')) ?: null,
+            'int_num' => $data['int_num'] ?? null,
+            'int_loc' => trim((string) ($data['int_loc'] ?? '')) ?: null,
+            'int_sup' => trim((string) ($data['int_sup'] ?? '')) ?: null,
+            'skills_req' => trim((string) ($data['skills_req'] ?? '')) ?: null,
+            'remarks' => trim((string) ($data['remarks'] ?? '')) ?: null,
+            'consents' => [
+                'accurate_information' => true,
+                'verification_authorised' => true,
+                'genuine_opportunities' => true,
+                'candidate_privacy' => true,
+                'no_approval_guarantee' => true,
+            ],
+            'status' => 'pending',
+            'is_read' => false,
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Your Employer Registration has been submitted successfully.',
+            'reference' => $registration->reference,
         ]);
     }
 

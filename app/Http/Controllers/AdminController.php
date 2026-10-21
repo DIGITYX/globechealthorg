@@ -2171,6 +2171,17 @@ class AdminController extends Controller
             return response()->json(["status" => "error", "message" => "Registration not found."], 404);
         }
 
+        // Decisions are final: an approved or rejected registration is
+        // read-only. This mirrors the pending → approved / rejected flow of
+        // the pledge and enrollment-verification sections, where decided
+        // rows can only be viewed — the modal hides its editor as well.
+        if (in_array($registration->status, ["approved", "rejected"], true)) {
+            return response()->json([
+                "status" => "error",
+                "message" => "This registration is already " . strtolower($registration->statusLabel()) . " and can no longer be edited.",
+            ], 422);
+        }
+
         $note = trim((string) $request->admin_note) ?: null;
         $registration->admin_note = $note;
 

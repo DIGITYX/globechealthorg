@@ -229,10 +229,19 @@ footer{text-align:center;padding:24px;font-size:13px;color:var(--muted);border-t
         $en[] = [$enIcons[$i] ?? '🎤', $card['title'] ?? '', $card['text'] ?? '', []];
     }
 
+    // Contact tiles are NOT page content: the address, phone, email and
+    // website come from Home → Admin Info, the same source the public
+    // Contact Us page uses, so the details live in one place only.
     $contactIcons = ['📍', '📞', '✉️', '🌐'];
+    $contactTitles = ['Address', 'Phone', 'Email', 'Website'];
+    $contactValues = [
+        trim((string) ($adminInfo->address ?? '')),
+        trim((string) ($adminInfo->phone ?? '')),
+        trim((string) ($adminInfo->email ?? '')),
+        trim((string) ($adminInfo->website ?? '')),
+    ];
     $contactCards = [];
-    foreach ($items('contact_cards') as $i => $card) {
-        $text = trim((string) ($card['text'] ?? ''));
+    foreach ($contactValues as $i => $text) {
         $href = null;
         if ($i === 1 && $text !== '') {
             $href = 'tel:' . preg_replace('/[^+\d]/', '', $text);
@@ -242,9 +251,9 @@ footer{text-align:center;padding:24px;font-size:13px;color:var(--muted);border-t
             $href = preg_match('#^https?://#i', $text) ? $text : 'https://' . $text;
         }
         $contactCards[] = [
-            'icon' => $contactIcons[$i] ?? '📍',
-            'title' => $card['title'] ?? '',
-            'text' => $text,
+            'icon' => $contactIcons[$i],
+            'title' => $contactTitles[$i],
+            'text' => $text !== '' ? $text : '—',
             'href' => $href,
         ];
     }
@@ -366,8 +375,10 @@ footer{text-align:center;padding:24px;font-size:13px;color:var(--muted);border-t
     <p>{{ $sec('disclaimer', 'body') }}</p></div>
 </div></section>
 
+{{-- The Contact Us block is deliberately not editable page content: its
+     address, phone, email and website come from Home → Admin Info. --}}
 <section class="s alt" id="contact"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">{{ $sec('contact', 'subtitle') }}</span><h2 class="t">{{ $sec('contact', 'title') }}</h2><p class="lead">{{ $sec('contact', 'body') }}</p></div>
+  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">Globe Allied Healthcare Skill Council (GAHSC)</h2><p class="lead">For Employer Registration, Recruitment, Internship Opportunities, Industry Collaboration, Career Events, Skill Development or Professional Networking, contact the Council.</p></div>
   <div class="grid g4 ct" style="margin-top:24px">
     @foreach($contactCards as $card)
     <div class="card rv"><div class="ic">{{ $card['icon'] }}</div><h3>{{ $card['title'] }}</h3><p>@if($card['href'])<a href="{{ $card['href'] }}">{{ $card['text'] }}</a>@else{{ $card['text'] }}@endif</p></div>

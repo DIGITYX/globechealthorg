@@ -167,6 +167,7 @@
                             membership
                         </a>
                         <x-Navmenu :menuitems="[
+                            ['linkName' => 'Membership', 'linkAddress' => 'javascript:void(0)'],
                             ['linkName' => 'Become a Member', 'linkAddress' => 'javascript:void(0)'],
                             ['linkName' => 'Membership Benefits', 'linkAddress' => 'javascript:void(0)'],
                             ['linkName' => 'Member Engagement', 'linkAddress' => 'javascript:void(0)'],

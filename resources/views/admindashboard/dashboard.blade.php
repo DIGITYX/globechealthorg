@@ -5923,6 +5923,10 @@
                     <p class="text-muted fze text-center mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>
                 </div>
                 <div class="modal-footer d-block">
+                    {{-- Decisions are final: approved / rejected registrations open read-only. --}}
+                    <div class="alert alert-secondary fze d-none mb-3" id="employer-registration-modal-locked">
+                        <i class="bi bi-lock me-2"></i>This registration is already <b id="employer-registration-modal-locked-status">decided</b>. Approved and rejected registrations are read-only and can no longer be edited.
+                    </div>
                     <div class="row g-2 align-items-start">
                         <div class="col-md-4">
                             <label class="form-label fze main-font font-500" for="employer-registration-modal-status">Status</label>

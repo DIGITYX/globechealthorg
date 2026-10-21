@@ -261,6 +261,9 @@ class HomeController extends Controller
     {
         return view('employer-registration', [
             'content' => \App\Models\EmployerRegistrationContent::content(),
+            // Contact tiles are not page content: they use Home → Admin Info,
+            // the same source as the public Contact Us page.
+            'adminInfo' => \App\Models\AdminInfo::first(),
         ]);
     }
 

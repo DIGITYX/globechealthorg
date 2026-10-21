@@ -16,7 +16,10 @@ namespace App\Models;
  *   paragraph  – one paragraph of body copy
  *   chips      – a title plus an ordered list of short labels
  *   cards      – a title plus titled cards (title + text)
- *   contact    – the four contact tiles
+ *
+ * The page's Contact Us block is intentionally NOT page content: its address,
+ * phone, email and website come from Home → Admin Info, the same source as
+ * the public Contact Us page, so contact details live in one place only.
  */
 class EmployerRegistrationContent extends AboutUsContent
 {
@@ -288,28 +291,6 @@ class EmployerRegistrationContent extends AboutUsContent
                 'defaults' => [
                     'title' => 'Important Disclaimer',
                     'body' => 'Employer Registration does not automatically mean that an organisation is an approved, accredited, certified, endorsed or government-recognised partner of GAHSC. Registration also does not guarantee candidate recruitment, placement, internship, employment, salary, business collaboration, government approval or professional recognition. For regulated healthcare roles, employers and candidates must comply with applicable qualification, registration, licensing, supervision and professional requirements.',
-                ],
-            ],
-            'contact' => [
-                'type' => 'single',
-                'label' => 'Contact Us — heading',
-                'defaults' => [
-                    'title' => 'Globe Allied Healthcare Skill Council (GAHSC)',
-                    'subtitle' => 'Contact Us',
-                    'body' => 'For Employer Registration, Recruitment, Internship Opportunities, Industry Collaboration, Career Events, Skill Development or Professional Networking, contact the Council.',
-                ],
-            ],
-            'contact_cards' => [
-                'type' => 'items',
-                'label' => 'Contact tiles (address, phone, email, website)',
-                'fields' => ['title', 'text'],
-                'defaults' => [
-                    'items' => [
-                        ['title' => 'Address', 'text' => 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India'],
-                        ['title' => 'Phone', 'text' => '+91 94327 19713'],
-                        ['title' => 'Email', 'text' => 'globechealth@gmail.com'],
-                        ['title' => 'Website', 'text' => 'https://globechealth.ac.in/'],
-                    ],
                 ],
             ],
         ];

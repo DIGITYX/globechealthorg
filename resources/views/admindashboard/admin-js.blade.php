@@ -14651,7 +14651,6 @@ function dsFormatDisplay(dateStr) {
                     '<td class="text-center text-nowrap">' +
                     '<button type="button" class="btn btn-sm btn-outline-primary shadow-none fze employer-registration-view me-1" data-id="' + r.id + '" title="View details"><i class="bi bi-eye"></i></button>' +
                     '<button type="button" class="btn btn-sm ' + (r.is_read ? 'btn-outline-secondary' : 'btn-outline-success') + ' shadow-none fze employer-registration-toggle me-1" data-id="' + r.id + '" title="Mark as ' + (r.is_read ? 'unread' : 'read') + '"><i class="bi ' + (r.is_read ? 'bi-envelope' : 'bi-envelope-open') + '"></i></button>' +
-                    '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze employer-registration-delete" data-id="' + r.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
                     '</td></tr>'
                 );
             });
@@ -14795,6 +14794,21 @@ function dsFormatDisplay(dateStr) {
                 (r.admin_note ? '<div class="alert alert-secondary fze mt-3 mb-0"><b>Admin note:</b><br>' + esc(r.admin_note).replace(/\n/g, '<br>') + '</div>' : '');
         }
 
+        // A registration is editable only while it is pending. Once approved or
+        // rejected the decision is final, so the modal opens read-only — the
+        // same pending → approved / rejected discipline used by the pledge and
+        // enrollment-verification sections (approved/rejected rows are view-only).
+        function applyEmployerRegistrationLock(reg) {
+            const decided = !!reg && (reg.status === 'approved' || reg.status === 'rejected');
+            $('#employer-registration-modal-status').prop('disabled', decided);
+            $('#employer-registration-modal-note').prop('disabled', decided);
+            $('#employer-registration-save-status').toggleClass('d-none', decided);
+            $('#employer-registration-modal-locked').toggleClass('d-none', !decided);
+            $('#employer-registration-modal-locked-status').text(
+                decided ? adminInfoEsc(reg.status_label || reg.status) : 'decided'
+            );
+        }
+
         function openEmployerRegistration(id) {
             const reg = employerRegistrationsCache.find(function(r) { return String(r.id) === String(id); });
             if (!reg) return;
@@ -14804,6 +14818,7 @@ function dsFormatDisplay(dateStr) {
             $('#employer-registration-modal-status').val(reg.status || 'new');
             $('#employer-registration-modal-note').val(reg.admin_note || '');
             $('#employer-registration-modal-result').html(employerStatusBadge(reg.status, reg.status_label));
+            applyEmployerRegistrationLock(reg);
             bootstrap.Modal.getOrCreateInstance(document.getElementById('employerRegistrationModal')).show();
 
             // Opening a registration marks it as read (the badge clears).
@@ -14830,6 +14845,9 @@ function dsFormatDisplay(dateStr) {
 
         $(document).on('click', '#employer-registration-save-status', function() {
             if (!currentEmployerRegistration) return;
+            // A decided registration is read-only (the button is hidden, and
+            // the server refuses the change as well).
+            if (currentEmployerRegistration.status === 'approved' || currentEmployerRegistration.status === 'rejected') return;
             const $btn = $(this).prop('disabled', true);
             const status = $('#employer-registration-modal-status').val();
             const note = $('#employer-registration-modal-note').val();
@@ -14850,6 +14868,9 @@ function dsFormatDisplay(dateStr) {
                 // Re-render the details so the employer ID / decision time appear.
                 if (currentEmployerRegistration) {
                     $('#employer-registration-detail').html(employerRegistrationDetailHtml(currentEmployerRegistration));
+                    // A decision locks the record straight away; only a pending
+                    // registration can still be edited.
+                    applyEmployerRegistrationLock(currentEmployerRegistration);
                 }
                 // Approving finishes the review, so close the details modal.
                 if (status === 'approved') {
@@ -14859,6 +14880,7 @@ function dsFormatDisplay(dateStr) {
             }).fail(function(xhr) {
                 let msg = 'Could not update the status.';
                 if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join(' ');
+                else if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
                 $result.html('<span class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i>' + adminInfoEsc(msg) + '</span>');
             }).always(function() { $btn.prop('disabled', false); });
         });

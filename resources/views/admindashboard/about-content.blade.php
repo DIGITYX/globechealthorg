@@ -108,14 +108,17 @@
                     </div>
                     @endif
                     @else
-                    <div class="about-items-wrap">
+                    <div class="about-items-wrap" data-fields="{{ json_encode(array_values($sectionCfg['fields'])) }}">
                         @foreach(($s['items'] ?? $sectionCfg['defaults']['items'] ?? []) as $item)
                         <div class="about-item-row border rounded p-2 mb-2 bg-light">
-                            <div class="fze main-font fw-bold mb-2">Sr.No {{ $loop->iteration }}</div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="fze main-font fw-bold about-item-index">Sr.No {{ $loop->iteration }}</div>
+                                <button type="button" class="btn btn-sm btn-outline-danger shadow-none fze about-item-remove"><i class="bi bi-trash me-1"></i>Remove</button>
+                            </div>
                             @foreach($sectionCfg['fields'] as $field)
                             <div class="mb-2">
                                 <label class="form-label fze main-font font-500 mb-1 text-capitalize">{{ $field === 'value' ? 'Stat value' : ($field === 'url' ? 'Link URL' : $field) }}</label>
-                                @if($field === 'text' || $field === 'body')
+                                @if($field === 'text' || $field === 'body' || $field === 'note')
                                 <textarea class="form-control shadow-none fze main-font" name="items[{{ $loop->parent->index }}][{{ $field }}]" rows="2">{{ $item[$field] ?? '' }}</textarea>
                                 @else
                                 <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $loop->parent->index }}][{{ $field }}]" value="{{ $item[$field] ?? '' }}">
@@ -125,6 +128,7 @@
                         </div>
                         @endforeach
                     </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary shadow-none fze mt-1 about-item-add" data-fields="{{ json_encode(array_values($sectionCfg['fields'])) }}"><i class="bi bi-plus-circle me-1"></i>Add new item</button>
                     @endif
 
                     <div class="about-form-result"></div>

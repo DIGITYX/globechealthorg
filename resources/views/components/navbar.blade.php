@@ -167,16 +167,16 @@
                             membership
                         </a>
                         <x-Navmenu :menuitems="[
-                            ['linkName' => 'Membership', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Become a Member', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Membership Benefits', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Member Engagement', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Awards & Recognition', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Award Nomination', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Honorary Awards', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Volunteer With Us', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Social & Community Engagement', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Join as a Consultant', 'linkAddress' => 'javascript:void(0)'],
+                            ['linkName' => 'Membership', 'linkAddress' => route('membership')],
+                            ['linkName' => 'Become a Member', 'linkAddress' => route('become-a-member')],
+                            ['linkName' => 'Membership Benefits', 'linkAddress' => route('membership-benefits')],
+                            ['linkName' => 'Member Engagement', 'linkAddress' => route('member-engagement')],
+                            ['linkName' => 'Awards & Recognition', 'linkAddress' => route('awards-recognition')],
+                            ['linkName' => 'Award Nomination', 'linkAddress' => route('award-nomination')],
+                            ['linkName' => 'Honorary Awards', 'linkAddress' => route('honorary-awards')],
+                            ['linkName' => 'Volunteer With Us', 'linkAddress' => route('become-a-volunteer')],
+                            ['linkName' => 'Social & Community Engagement', 'linkAddress' => route('social-community-engagement')],
+                            ['linkName' => 'Join as a Consultant', 'linkAddress' => route('consultant')],
                         ]" />
                     </li>
                     <li class="nav-item _customdropdown">

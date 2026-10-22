@@ -235,6 +235,18 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="membership-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-people me-2"></i>
+                                                membership
+                                                <span class="badge bg-danger ms-2 d-none" id="membership-nav-badge">0</span>
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="placements-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -1343,6 +1355,81 @@
                                                 </div>
                                             </div>
                                             <div class="employer-registration-content-body">
+                                                <p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{-- Membership → applications (Become a Member form) and
+                                         engagement interests (Member Engagement form). --}}
+                                    <div class="membership-submissions-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-file-earmark-text me-2"></i><span id="membership-submissions-title">Membership Application Form</span></h5>
+                                                        <small class="text-muted fze">Submissions received from the Membership pages. Review a submission, then approve it (a membership number is generated) or reject it with a remark.</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="badge bg-danger fze" id="membership-submissions-unread-count">0 unread</span>
+                                                        <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="membership-submissions-refresh"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-pills gap-2 mb-3" id="membership-submission-tabs" role="tablist">
+                                                <li class="nav-item"><button class="nav-link active fze main-font text-capitalize" data-mem-tab="pending" type="button">pending <span class="badge bg-secondary-emphasis ms-1" id="membership-tab-count-pending">0</span></button></li>
+                                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" data-mem-tab="approved" type="button">approved <span class="badge bg-secondary-emphasis ms-1" id="membership-tab-count-approved">0</span></button></li>
+                                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" data-mem-tab="rejected" type="button">rejected <span class="badge bg-secondary-emphasis ms-1" id="membership-tab-count-rejected">0</span></button></li>
+                                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" data-mem-tab="all" type="button">all <span class="badge bg-secondary-emphasis ms-1" id="membership-tab-count-all">0</span></button></li>
+                                            </ul>
+                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                                <div class="input-group flex-nowrap" style="max-width:320px;">
+                                                    <span class="input-group-text bg-white fze"><i class="bi bi-search"></i></span>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="membership-submissions-search" placeholder="Search name, email, phone, reference or membership no.">
+                                                </div>
+                                                <select class="form-select shadow-none fze main-font" id="membership-submissions-type" style="max-width:260px;">
+                                                    <option value="all">All submission types</option>
+                                                    @foreach (\App\Models\MembershipSubmission::TYPES as $memTypeKey => $memTypeLabel)
+                                                    <option value="{{ $memTypeKey }}">{{ $memTypeLabel }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <select class="form-select shadow-none fze main-font" id="membership-submissions-read" style="max-width:180px;">
+                                                    <option value="all">Read &amp; unread</option>
+                                                    <option value="unread">Unread only</option>
+                                                    <option value="read">Read only</option>
+                                                </select>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze" id="membership-submissions-clear"><i class="bi bi-x-lg me-1"></i>Clear</button>
+                                                <small class="text-muted fze ms-auto" id="membership-submissions-filter-count"></small>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Received</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Applicant</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Type</th>
+                                                            <th class="text-capitalize fze" style="color:#7a0202;">Category</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="text-capitalize fze text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="membership-submissions-body">
+                                                        <tr><td colspan="7" class="text-center fze text-muted py-4">Open this menu to load submissions.</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mt-3" id="membership-submissions-pagination"></div>
+                                        </div>
+                                    </div>
+                                    <div class="membership-content-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-pencil-square me-2"></i><span id="membership-content-title">Page Content</span></h5>
+                                                    <small class="text-muted fze">Every section of this Membership page. Edit a section and save — saved text replaces the original copy on the website; reset any section to return to the default.</small>
+                                                </div>
+                                            </div>
+                                            <div class="membership-content-body">
                                                 <p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>
                                             </div>
                                         </div>
@@ -5946,6 +6033,49 @@
                         <div class="ms-auto">
                             <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze px-3" data-bs-dismiss="modal">Close</button>
                             <button type="button" class="btn web-btn-2 btn-sm shadow-none fze px-3" id="employer-registration-save-status"><i class="bi bi-save me-2"></i>Save Status</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- Membership submission details / review (applications + engagement). --}}
+    <div class="modal fade" id="membershipSubmissionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-sm">
+                <div class="modal-header" style="background-color:#7a0202;">
+                    <h5 class="modal-title fze fw-semibold text-white">
+                        <i class="bi bi-people me-2"></i>Membership Submission <span id="membership-modal-ref" class="fw-normal"></span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="membership-modal-detail">
+                    <p class="text-muted fze text-center mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>
+                </div>
+                <div class="modal-footer d-block">
+                    {{-- Decisions are final: approved / rejected submissions open read-only. --}}
+                    <div class="alert alert-secondary fze d-none mb-3" id="membership-modal-locked">
+                        <i class="bi bi-lock me-2"></i>This submission is already <b id="membership-modal-locked-status">decided</b>. Approved and rejected submissions are read-only and can no longer be edited.
+                    </div>
+                    <div class="row g-2 align-items-start">
+                        <div class="col-md-4">
+                            <label class="form-label fze main-font font-500" for="membership-modal-status">Status</label>
+                            <select class="form-select shadow-none fze main-font" id="membership-modal-status">
+                                @foreach (\App\Models\MembershipSubmission::STATUSES as $memStatusKey => $memStatusLabel)
+                                <option value="{{ $memStatusKey }}">{{ $memStatusLabel }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fze main-font font-500" for="membership-modal-note">Admin note <small class="text-muted">(internal only)</small></label>
+                            <textarea class="form-control shadow-none fze main-font" id="membership-modal-note" rows="2" maxlength="2000" placeholder="Verification remarks, follow-up, decision reason..."></textarea>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+                        <div class="fze" id="membership-modal-result"></div>
+                        <div class="ms-auto">
+                            <button type="button" class="btn btn-outline-secondary btn-sm shadow-none fze px-3" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn web-btn-2 btn-sm shadow-none fze px-3" id="membership-save-status"><i class="bi bi-save me-2"></i>Save Status</button>
                         </div>
                     </div>
                 </div>

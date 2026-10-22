@@ -533,6 +533,11 @@ Route::middleware("auth:admin")->group(function () {
     Route::post("update-employer-registration-status", "UpdateEmployerRegistrationStatus")->name("update-employer-registration-status");
     Route::post("delete-employer-registration", "DeleteEmployerRegistration")->name("delete-employer-registration");
     Route::get("download-employer-document/{id}", "DownloadEmployerDocument")->name("download-employer-document");
+    // Membership applications + member engagement interests
+    Route::get("fetch-membership-submissions", "FetchMembershipSubmissions")->name("fetch-membership-submissions");
+    Route::post("toggle-membership-submission-read", "ToggleMembershipSubmissionRead")->name("toggle-membership-submission-read");
+    Route::post("update-membership-submission-status", "UpdateMembershipSubmissionStatus")->name("update-membership-submission-status");
+    Route::get("download-membership-file/{id}/{field}", "DownloadMembershipFile")->name("download-membership-file");
     // Bank Details
     Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
     Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
@@ -913,6 +918,21 @@ Route::post("career-application", [HomeController::class, "StoreCareerApplicatio
 Route::get("employer-registration", [HomeController::class, "EmployerRegistration"])->name("employer-registration");
 Route::post("employer-registration", [HomeController::class, "StoreEmployerRegistration"])->name("save-employer-registration")->middleware("throttle:10,1");
 Route::get("employer-registration/status", [HomeController::class, "EmployerRegistrationStatus"])->name("employer-registration-status")->middleware("throttle:20,1");
+// Membership pages (navbar → Membership)
+Route::get("membership", [HomeController::class, "Membership"])->name("membership");
+Route::get("become-a-member", [HomeController::class, "BecomeAMember"])->name("become-a-member");
+Route::get("membership-benefits", [HomeController::class, "MembershipBenefits"])->name("membership-benefits");
+Route::get("member-engagement", [HomeController::class, "MemberEngagement"])->name("member-engagement");
+Route::post("membership-application", [HomeController::class, "StoreMembershipApplication"])->name("save-membership-application")->middleware("throttle:10,1");
+Route::post("member-engagement", [HomeController::class, "StoreMemberEngagement"])->name("save-member-engagement")->middleware("throttle:10,1");
+// Membership sub-pages: recognition, nomination, honorary awards, community, consultant
+Route::get("awards-recognition", [HomeController::class, "AwardsRecognition"])->name("awards-recognition");
+Route::get("award-nomination", [HomeController::class, "AwardNomination"])->name("award-nomination");
+Route::get("honorary-awards", [HomeController::class, "HonoraryAwards"])->name("honorary-awards");
+Route::get("social-community-engagement", [HomeController::class, "SocialCommunityEngagement"])->name("social-community-engagement");
+Route::get("join-as-consultant", [HomeController::class, "Consultant"])->name("consultant");
+Route::get("become-a-volunteer", [HomeController::class, "BecomeAVolunteer"])->name("become-a-volunteer");
+Route::post("membership-form/{type}", [HomeController::class, "StoreMembershipForm"])->name("save-membership-form")->middleware("throttle:10,1");
 // Public passout document routes
 Route::controller(AdminController::class)->group(function () {
     Route::get(

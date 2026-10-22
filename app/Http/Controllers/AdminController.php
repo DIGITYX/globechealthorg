@@ -476,6 +476,8 @@ class AdminController extends Controller
                 'items.*.value' => 'nullable|string|max:100',
                 'items.*.text' => 'nullable|string|max:10000',
                 'items.*.body' => 'nullable|string|max:10000',
+                // Membership content items carry a footnote per card.
+                'items.*.note' => 'nullable|string|max:20000',
                 'items.*.url' => 'nullable|string|max:2000',
                 // Activity images — handled separately via file upload.
                 'images' => 'nullable|array',
@@ -521,6 +523,9 @@ class AdminController extends Controller
                     'body' => $data['body'] ?? null,
                     'description' => $data['description'] ?? null,
                     'items' => $items,
+                    // The posted rows are the whole list from now on, so adding
+                    // or removing item rows (FAQ entries, cards, chips) sticks.
+                    'items_exact' => $items !== null,
                     'images' => $images,
                 ]
             );
@@ -2238,6 +2243,145 @@ class AdminController extends Controller
         $registration->delete();
 
         return response()->json(["status" => "success", "message" => "Registration deleted."]);
+    }
+
+    // ─── MEMBERSHIP APPLICATIONS / ENGAGEMENT INTERESTS ──────────
+
+    public function FetchMembershipSubmissions(Request $request)
+    {
+        $type = trim((string) $request->get("type", ""));
+
+        $query = \App\Models\MembershipSubmission::orderByDesc("id");
+        if (array_key_exists($type, \App\Models\MembershipSubmission::TYPES)) {
+            $query->where("type", $type);
+        }
+
+        $rows = $query->get()->map(function ($row) {
+            $files = [];
+            foreach ((array) ($row->files ?? []) as $key => $file) {
+                if (!is_array($file) || empty($file["path"])) {
+                    continue;
+                }
+                $files[$key] = [
+                    "name" => $file["name"] ?? basename($file["path"]),
+                    "size" => $file["size"] ?? null,
+                    "url" => route("download-membership-file", [$row->id, $key]),
+                ];
+            }
+
+            return [
+                "id" => $row->id,
+                "type" => $row->type,
+                "type_label" => $row->typeLabel(),
+                "reference" => $row->reference,
+                "membership_no" => $row->membership_no,
+                "name" => $row->name,
+                "email" => $row->email,
+                "mobile" => $row->mobile,
+                "category" => $row->category,
+                "city" => $row->city,
+                "state" => $row->state,
+                "status" => $row->status,
+                "status_label" => $row->statusLabel(),
+                "is_read" => (bool) $row->is_read,
+                "admin_note" => $row->admin_note,
+                "review_note" => $row->review_note,
+                "payload" => $row->payload ?: [],
+                "files" => $files,
+                "decided_at" => ($row->approved_at ?? $row->rejected_at)?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+                "received_at" => $row->created_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+            ];
+        });
+
+        return response()->json([
+            "status" => "success",
+            "data" => $rows,
+            "unread" => $rows->where("is_read", false)->count(),
+            "types" => \App\Models\MembershipSubmission::TYPES,
+            "statuses" => \App\Models\MembershipSubmission::STATUSES,
+        ]);
+    }
+
+    public function ToggleMembershipSubmissionRead(Request $request)
+    {
+        $request->validate(["id" => "required|integer"]);
+
+        $submission = \App\Models\MembershipSubmission::find($request->id);
+        if (!$submission) {
+            return response()->json(["status" => "error", "message" => "Submission not found."], 404);
+        }
+
+        $submission->is_read = !$submission->is_read;
+        $submission->save();
+
+        return response()->json([
+            "status" => "success",
+            "is_read" => (bool) $submission->is_read,
+            "message" => $submission->is_read ? "Marked as read." : "Marked as unread.",
+        ]);
+    }
+
+    public function UpdateMembershipSubmissionStatus(Request $request)
+    {
+        $request->validate([
+            "id" => "required|integer",
+            "status" => "required|string|in:" . implode(",", array_keys(\App\Models\MembershipSubmission::STATUSES)),
+            "admin_note" => "nullable|string|max:2000",
+        ]);
+
+        $submission = \App\Models\MembershipSubmission::find($request->id);
+        if (!$submission) {
+            return response()->json(["status" => "error", "message" => "Submission not found."], 404);
+        }
+
+        // Decisions are final, exactly like employer registrations.
+        if (in_array($submission->status, ["approved", "rejected"], true)) {
+            return response()->json([
+                "status" => "error",
+                "message" => "This submission is already " . strtolower($submission->statusLabel()) . " and can no longer be edited.",
+            ], 422);
+        }
+
+        $note = trim((string) $request->admin_note) ?: null;
+        $submission->admin_note = $note;
+
+        if ($request->status === "approved") {
+            $submission->approve($note);
+        } elseif ($request->status === "rejected") {
+            $submission->reject($note);
+        } else {
+            $submission->status = "pending";
+            $submission->approved_at = null;
+            $submission->rejected_at = null;
+            $submission->is_read = true;
+            $submission->save();
+        }
+
+        return response()->json([
+            "status" => "success",
+            "message" => $request->status === "approved"
+                ? ($submission->membership_no
+                    ? "Application approved. Membership number " . $submission->membership_no . " generated."
+                    : "Submission approved.")
+                : "Status updated to " . $submission->statusLabel() . ".",
+            "status_label" => $submission->statusLabel(),
+            "membership_no" => $submission->membership_no,
+            "review_note" => $submission->review_note,
+        ]);
+    }
+
+    public function DownloadMembershipFile($id, $field)
+    {
+        $submission = \App\Models\MembershipSubmission::findOrFail($id);
+        $files = (array) ($submission->files ?? []);
+        $file = $files[$field] ?? null;
+
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+        if (!$file || empty($file["path"]) || !$disk->exists($file["path"])) {
+            abort(404, "Document not found.");
+        }
+
+        return response()->download($disk->path($file["path"]), $file["name"] ?? basename($file["path"]));
     }
 
     public function UpdateAhaEdgeImage(Request $request)

@@ -14,12 +14,14 @@ class AboutUsContent extends Model
         'body',
         'description',
         'items',
+        'items_exact',
         'sort_order',
         'images',
     ];
 
     protected $casts = [
         'items' => 'array',
+        'items_exact' => 'boolean',
         'images' => 'array',
     ];
 
@@ -1648,7 +1650,18 @@ TEXT;
      */
     public static function allPages(): array
     {
-        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages() + self::supportPages() + self::mediaPages() + self::placementPages() + self::instituteZonePages() + self::employerRegistrationPages();
+        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages() + self::supportPages() + self::mediaPages() + self::placementPages() + self::instituteZonePages() + self::employerRegistrationPages() + self::membershipPages();
+    }
+
+    /**
+     * Membership pages (landing, application, benefits, engagement). Their
+     * section defaults live in MembershipContent; storage and merge behaviour
+     * are this table's, so the admin edits them with the same form and reset
+     * flow as every other content page.
+     */
+    public static function membershipPages(): array
+    {
+        return \App\Models\MembershipContent::pageConfigs();
     }
 
     /**
@@ -1687,13 +1700,21 @@ TEXT;
 
             // Items: saved rows are merged over the default rows by position,
             // so e.g. editing item 2 of 5 keeps the other 4 design slots.
+            // Once an admin has added or removed rows (items_exact), the saved
+            // list is authoritative — otherwise a removed FAQ would come back.
             $savedItems = $row->items ?? null;
             if (is_array($savedItems)) {
-                $savedItems = array_filter($savedItems, fn ($v) => is_array($v));
+                $savedItems = array_values(array_filter($savedItems, fn ($v) => is_array($v)));
             }
             $defaultItems = $defaults['items'] ?? [];
+            $exactItems = $savedItems !== null && (bool) ($row->items_exact ?? false);
             if ($savedItems === null && $defaultItems === []) {
                 $items = null;
+            } elseif ($exactItems) {
+                $items = [];
+                foreach ($savedItems as $i => $item) {
+                    $items[] = array_replace($defaultItems[$i] ?? [], $item);
+                }
             } else {
                 $items = [];
                 $count = max(count($savedItems ?? []), count($defaultItems));

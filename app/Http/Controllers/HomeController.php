@@ -24,6 +24,8 @@ use App\Models\ContactMessage;
 use App\Models\CareerJob;
 use App\Models\CareerApplication;
 use App\Models\EmployerRegistration;
+use App\Models\MembershipContent;
+use App\Models\MembershipSubmission;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -475,6 +477,313 @@ class HomeController extends Controller
             'status' => 'success',
             'message' => 'Your Employer Registration has been submitted successfully.',
             'reference' => $registration->reference,
+        ]);
+    }
+
+    /**
+     * Membership landing page (navbar → Membership). Every section is
+     * admin-editable through MembershipContent; contact tiles come from
+     * Home → Admin Info like the rest of the site.
+     */
+    public function Membership()
+    {
+        return view('membership', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_MEMBERSHIP),
+            'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /** Online membership application (Become a Member). */
+    public function BecomeAMember()
+    {
+        return view('become-a-member', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_BECOME),
+        ]);
+    }
+
+    /** Membership benefits page. */
+    public function MembershipBenefits()
+    {
+        return view('membership-benefits', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_BENEFITS),
+            'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /** Member engagement page + interest form. */
+    public function MemberEngagement()
+    {
+        return view('member-engagement', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_ENGAGEMENT),
+            'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /**
+     * Store a Become a Member application. The form carries many optional
+     * fields, so every submitted value is kept in the payload JSON and the
+     * admin reads it from there; uploaded documents go to
+     * storage/app/public/membership.
+     */
+    public function StoreMembershipApplication(Request $request)
+    {
+        $fileKeys = ['photo', 'idFile', 'eduDoc', 'profDoc', 'expDoc', 'cv', 'otherDoc'];
+
+        $requirements = [
+            'name' => 'required|string|min:2|max:200',
+            'email' => 'required|email|max:200',
+            'mobile' => ['required', 'string', 'regex:/^[+\d][\d\s()\-]{7,16}$/'],
+            'category' => 'required|string|in:' . implode(',', MembershipSubmission::CATEGORIES),
+            'decl' => 'required',
+            'terms' => 'required',
+            'privacy' => 'required',
+            'photo' => 'required|file|mimes:jpg,jpeg,png|max:2048',
+            'idFile' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
+        ];
+        foreach (['eduDoc', 'profDoc', 'expDoc', 'cv', 'otherDoc'] as $key) {
+            $requirements[$key] = 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120';
+        }
+
+        $data = $request->validate($requirements, [
+            'name.required' => 'Please enter your full name.',
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'mobile.required' => 'Please enter your mobile number.',
+            'mobile.regex' => 'Please enter a valid mobile number.',
+            'category.required' => 'Please choose a membership category.',
+            'category.in' => 'Please choose a membership category from the list.',
+            'decl.required' => 'Please accept the declaration.',
+            'terms.required' => 'Please accept the Terms & Conditions.',
+            'privacy.required' => 'Please accept the privacy consent.',
+            'photo.required' => 'Please upload your profile photograph.',
+            'photo.mimes' => 'The profile photograph must be a JPG, JPEG or PNG file.',
+            'photo.max' => 'The profile photograph must not be larger than 2 MB.',
+            'idFile.required' => 'Please upload your identity proof document.',
+            'idFile.mimes' => 'Uploaded documents must be PDF, JPG, JPEG or PNG files.',
+            'idFile.max' => 'Each document must not be larger than 5 MB.',
+        ]);
+
+        $files = [];
+        foreach ($fileKeys as $key) {
+            if (!$request->hasFile($key)) {
+                continue;
+            }
+            $file = $request->file($key);
+            $files[$key] = [
+                'path' => $file->store('membership', 'public'),
+                'name' => basename($file->getClientOriginalName()),
+                'size' => $file->getSize(),
+            ];
+        }
+
+        $payload = $this->membershipPayload($request->except(array_merge($fileKeys, ['_token'])));
+
+        $submission = MembershipSubmission::create([
+            'type' => MembershipSubmission::TYPE_MEMBERSHIP,
+            'reference' => MembershipSubmission::makeReference(MembershipSubmission::TYPE_MEMBERSHIP),
+            'name' => trim($data['name']),
+            'email' => trim($data['email']),
+            'mobile' => trim($data['mobile']),
+            'category' => $data['category'],
+            'city' => trim((string) ($payload['city'] ?? '')) ?: null,
+            'state' => trim((string) ($payload['state'] ?? '')) ?: null,
+            'status' => 'pending',
+            'is_read' => false,
+            'payload' => $payload,
+            'files' => $files ?: null,
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Your membership application has been submitted successfully.',
+            'reference' => $submission->reference,
+        ]);
+    }
+
+    /** Store a Member Engagement interest form submission. */
+    public function StoreMemberEngagement(Request $request)
+    {
+        $data = $request->validate([
+            'memNo' => 'required|string|max:60',
+            'name' => 'required|string|min:2|max:200',
+            'cat' => 'required|string|in:' . implode(',', MembershipSubmission::CATEGORIES),
+            'email' => 'required|email|max:200',
+            'mobile' => ['required', 'string', 'regex:/^[+\d][\d\s()\-]{7,16}$/'],
+            'skills' => 'required|string|max:500',
+            'expertise' => 'required|string|max:500',
+            'c1' => 'required',
+            'c2' => 'required',
+        ], [
+            'memNo.required' => 'Please enter your membership number.',
+            'name.required' => 'Please enter your full name.',
+            'cat.required' => 'Please choose your membership category.',
+            'cat.in' => 'Please choose a membership category from the list.',
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'mobile.required' => 'Please enter your mobile number.',
+            'mobile.regex' => 'Please enter a valid mobile number.',
+            'skills.required' => 'Please enter your key skills.',
+            'expertise.required' => 'Please enter your area of expertise.',
+            'c1.required' => 'Please confirm that the information provided is accurate.',
+            'c2.required' => 'Please agree to follow the applicable policies and guidelines.',
+        ]);
+
+        $payload = $this->membershipPayload($request->except(['_token']));
+
+        $submission = MembershipSubmission::create([
+            'type' => MembershipSubmission::TYPE_ENGAGEMENT,
+            'reference' => MembershipSubmission::makeReference(MembershipSubmission::TYPE_ENGAGEMENT),
+            'name' => trim($data['name']),
+            'email' => trim($data['email']),
+            'mobile' => trim($data['mobile']),
+            'category' => $data['cat'],
+            'city' => trim((string) ($payload['city'] ?? '')) ?: null,
+            'state' => trim((string) ($payload['state'] ?? '')) ?: null,
+            'status' => 'pending',
+            'is_read' => false,
+            'payload' => $payload,
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Your engagement interest has been submitted successfully.',
+            'reference' => $submission->reference,
+        ]);
+    }
+
+    /** Keep only scalar/array-of-scalar submitted values, trimmed and compact. */
+    private function membershipPayload(array $values): array
+    {
+        $payload = [];
+        foreach ($values as $key => $value) {
+            if (is_array($value)) {
+                $list = [];
+                foreach ($value as $item) {
+                    if (is_scalar($item) && trim((string) $item) !== '') {
+                        $list[] = trim((string) $item);
+                    }
+                }
+                if ($list) {
+                    $payload[$key] = $list;
+                }
+            } elseif (is_scalar($value) && trim((string) $value) !== '') {
+                $payload[$key] = trim((string) $value);
+            }
+        }
+
+        return $payload;
+    }
+
+    /** Membership → Awards & Recognition. */
+    public function AwardsRecognition()
+    {
+        return view('awards-recognition', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_AWARDS),
+            'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /** Membership → Award Nomination (online nomination form). */
+    public function AwardNomination()
+    {
+        return view('award-nomination', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_NOMINATION),
+            'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /** Membership → Honorary Awards. */
+    public function HonoraryAwards()
+    {
+        return view('honorary-awards', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_HONORARY),
+            'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /** Membership → Social & Community Engagement. */
+    public function SocialCommunityEngagement()
+    {
+        return view('social-community-engagement', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_COMMUNITY),
+            'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /** Membership → Join as a Consultant. */
+    public function Consultant()
+    {
+        return view('consultant', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_CONSULTANT),
+            'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /** Membership → Volunteer With Us. */
+    public function BecomeAVolunteer()
+    {
+        return view('become-a-volunteer', [
+            'content' => MembershipContent::content(MembershipContent::PAGE_VOLUNTEER),
+            'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /**
+     * Shared endpoint for the Membership sub-page forms (award nomination,
+     * honorary award, community engagement, consultant). Each page posts a
+     * different field set, so everything lands in the payload JSON and the
+     * admin reads it from there; uploads go to storage/app/public/membership.
+     */
+    public function StoreMembershipForm(Request $request, string $type)
+    {
+        if (!array_key_exists($type, MembershipSubmission::TYPES)) {
+            abort(404);
+        }
+
+        $payload = $this->membershipPayload($request->except(['_token']));
+        if (!$payload) {
+            return response()->json([
+                'message' => 'Please complete the form before submitting.',
+                'errors' => ['form' => ['The form is empty.']],
+            ], 422);
+        }
+
+        // Uploads: one entry per uploaded file, keyed by its field name.
+        $files = [];
+        foreach ($request->allFiles() as $key => $uploaded) {
+            $list = is_array($uploaded) ? $uploaded : [$uploaded];
+            $list = array_values(array_filter($list, fn ($f) => $f && $f->isValid()));
+            foreach ($list as $i => $file) {
+                $fieldKey = count($list) > 1 ? $key . '_' . ($i + 1) : $key;
+                $files[$fieldKey] = [
+                    'path' => $file->store('membership', 'public'),
+                    'name' => basename($file->getClientOriginalName()),
+                    'size' => $file->getSize(),
+                ];
+            }
+        }
+
+        $first = fn (array $keys) => collect($keys)->map(fn ($k) => $payload[$k] ?? null)->first(fn ($v) => is_string($v) && trim($v) !== '');
+
+        $submission = MembershipSubmission::create([
+            'type' => $type,
+            'reference' => MembershipSubmission::makeReference($type),
+            'name' => $first(['name', 'fullName', 'nomineeName', 'nominee_name', 'f_name', 'p_contact', 'contactPerson', 'candidateName']),
+            'email' => $first(['email', 'nomineeEmail', 'nominee_email', 'p_email', 'contactEmail', 'f_email']),
+            'mobile' => $first(['mobile', 'phone', 'p_mobile', 'contactMobile', 'whatsapp']),
+            'category' => $first(['award', 'awardCategory', 'category', 'hcat', 'cat', 'consultType']),
+            'city' => $first(['city', 'district', 'location', 'p_loc']),
+            'state' => $first(['state']),
+            'status' => 'pending',
+            'is_read' => false,
+            'payload' => $payload,
+            'files' => $files ?: null,
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Your submission has been received successfully.',
+            'reference' => $submission->reference,
         ]);
     }
 

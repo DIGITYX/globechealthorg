@@ -413,7 +413,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #enrollment-verification-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu, #employer-registration-navsubmenu').hide();
+        $('#home-navsubmenu, #footer-navsubmenu, #navbar-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #enrollment-verification-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu, #employer-registration-navsubmenu, #membership-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -436,6 +436,7 @@
         Shownavsubmenubar('#student-new-nav', '#student-new-navsubmenu');
         Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
         Shownavsubmenubar('#employer-registration-nav', '#employer-registration-navsubmenu');
+        Shownavsubmenubar('#membership-nav', '#membership-navsubmenu');
         Shownavsubmenubar('#pledge-nav', '#pledge-navsubmenu');
         Shownavsubmenubar('#enrollment-verification-nav', '#enrollment-verification-navsubmenu');
         Shownavsubmenubar('#passout-students-nav', '#passout-students-navsubmenu');
@@ -462,6 +463,7 @@
         Hideonclick('#student-22-26-navsubmenu');
         Hideonclick('#student-new-navsubmenu');
         Hideonclick('#employer-registration-navsubmenu');
+        Hideonclick('#membership-navsubmenu');
 
         $('#dashboard #admin-submenus .list-group-item').on('mouseover', function() {
             $(this).css({
@@ -970,6 +972,14 @@
             {
                 nav: '.nav-employer-registration-content',
                 view: '.employer-registration-content-view-data'
+            },
+            {
+                nav: '.nav-membership-form',
+                view: '.membership-submissions-view-data'
+            },
+            {
+                nav: '.nav-membership-content',
+                view: '.membership-content-view-data'
             },
             {
                 nav: '.nav-aha-edge-content',
@@ -1703,12 +1713,14 @@
                 if (res.status === 200) {
                     result.html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-1"></i>' + res.message + '</div>');
                     // Reload the pane so badges + saved preview refresh — into
-                    // whichever container this form actually came from.
+                    // whichever container this form actually came from (About,
+                    // footer, navbar, Employer Registration or Membership).
                     var page = form.data('page');
-                    var target = (typeof page === 'string' && page.indexOf('navbar-') === 0) ? '.navbar-content-main-view' : ((typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view');
+                    var $target = form.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body');
+                    if (!$target.length) $target = $('.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
-                        $(target).html(html);
-                        initAboutDescriptionEditors(target);
+                        $target.html(html);
+                        initAboutDescriptionEditors($target);
                     });
                 } else {
                     result.html('<div class="alert alert-danger fze py-2 mb-2">' + (res.message || 'Save failed.') + '</div>');
@@ -1719,6 +1731,57 @@
                 else if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
                 result.html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
             });
+        });
+
+        // ── ITEM ROWS: ADD / REMOVE (FAQ entries, cards, chips, steps) ──
+        // Item sections render one row per entry. Adding or removing a row just
+        // changes the DOM; the posted rows become the list on save because
+        // SaveAboutContent marks the section items_exact.
+        function aboutItemReindex($wrap) {
+            $wrap.find('.about-item-row').each(function (i) {
+                $(this).find('.about-item-index').text('Sr.No ' + (i + 1));
+                $(this).find('[name^="items["]').each(function () {
+                    var match = ($(this).attr('name') || '').match(/\]\[([^\]]+)\]$/);
+                    if (match) $(this).attr('name', 'items[' + i + '][' + match[1] + ']');
+                });
+            });
+        }
+
+        function aboutItemRowHtml(fields) {
+            var html = '<div class="about-item-row border rounded p-2 mb-2 bg-light">' +
+                '<div class="d-flex justify-content-between align-items-center mb-2">' +
+                '<div class="fze main-font fw-bold about-item-index">Sr.No</div>' +
+                '<button type="button" class="btn btn-sm btn-outline-danger shadow-none fze about-item-remove"><i class="bi bi-trash me-1"></i>Remove</button>' +
+                '</div>';
+            fields.forEach(function (field) {
+                var label = field === 'value' ? 'Stat value' : (field === 'url' ? 'Link URL' : field);
+                var name = 'items[0][' + field + ']';
+                html += '<div class="mb-2"><label class="form-label fze main-font font-500 mb-1 text-capitalize">' + label + '</label>';
+                html += (field === 'text' || field === 'body' || field === 'note')
+                    ? '<textarea class="form-control shadow-none fze main-font" name="' + name + '" rows="2"></textarea>'
+                    : '<input type="text" class="form-control shadow-none fze main-font" name="' + name + '" value="">';
+                html += '</div>';
+            });
+            return html + '</div>';
+        }
+
+        $(document).on('click', '.about-item-add', function () {
+            var fields = [];
+            try { fields = JSON.parse($(this).attr('data-fields') || '[]'); } catch (e) { fields = []; }
+            var $wrap = $(this).siblings('.about-items-wrap').first();
+            if (!$wrap.length || !fields.length) return;
+            var $row = $(aboutItemRowHtml(fields));
+            $wrap.append($row);
+            aboutItemReindex($wrap);
+            $row.find('input, textarea').first().trigger('focus');
+            $row[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        $(document).on('click', '.about-item-remove', function () {
+            if (!confirm('Remove this item? Save the section to apply the change.')) return;
+            var $wrap = $(this).closest('.about-items-wrap');
+            $(this).closest('.about-item-row').remove();
+            aboutItemReindex($wrap);
         });
 
         // Reset one section back to the static defaults.
@@ -1732,10 +1795,11 @@
             }, function (res) {
                 if (res.status === 200) {
                     var page = btn.data('page');
-                    var target = (typeof page === 'string' && page.indexOf('navbar-') === 0) ? '.navbar-content-main-view' : ((typeof page === 'string' && (page.indexOf('footer-') === 0 || page.indexOf('activity-') === 0)) ? '.footer-content-main-view' : '.about-content-main-view');
+                    var $target = btn.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body');
+                    if (!$target.length) $target = $('.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
-                        $(target).html(html);
-                        initAboutDescriptionEditors(target);
+                        $target.html(html);
+                        initAboutDescriptionEditors($target);
                     });
                 }
             }).fail(function () {
@@ -14542,6 +14606,9 @@ function dsFormatDisplay(dateStr) {
             } else if (target === 'employer') {
                 employerRegistrationsPage = page;
                 renderEmployerRegistrations();
+            } else if (target === 'membership') {
+                membershipSubmissionsPage = page;
+                renderMembershipSubmissions();
             }
         });
 
@@ -14905,6 +14972,347 @@ function dsFormatDisplay(dateStr) {
         if ($('#employer-registrations-unread-badge').length) {
             loadEmployerRegistrations(true);
         }
+
+        // ─── MEMBERSHIP SUBMISSIONS (applications + engagement interests) ──
+        let membershipSubmissionsCache = [];
+        let membershipTab = 'pending';
+        let membershipSubmissionsPage = 1;
+        let currentMembershipSubmission = null;
+
+        // Human labels for the submitted payload keys (both public forms).
+        const MEMBERSHIP_LABELS = {
+            applicantType: 'Applicant type', category: 'Membership category', why: 'Why become a member',
+            name: 'Full name', father: "Father's / guardian's name", mother: "Mother's name",
+            dob: 'Date of birth', gender: 'Gender', photo: 'Profile photograph',
+            mobile: 'Mobile number', whatsapp: 'WhatsApp number', email: 'Email address',
+            altEmail: 'Alternate email', address: 'Communication address', city: 'City',
+            district: 'District', state: 'State', country: 'Country', pin: 'PIN / ZIP code',
+            highestQual: 'Highest qualification', course: 'Qualification / course', spec: 'Specialisation',
+            institution: 'Institution / university', yearDone: 'Year of completion', regNo: 'Registration / roll no.',
+            status: 'Current professional status', profession: 'Profession / occupation',
+            org: 'Organisation / institution', designation: 'Designation', exp: 'Professional experience',
+            profSpec: 'Professional specialisation', licNo: 'Registration / licence no.',
+            licAuth: 'Registration authority', areas: 'Areas of engagement', participate: 'Participation interest',
+            skills: 'Key skills', expertise: 'Area of expertise', languages: 'Languages known',
+            otherSkills: 'Other professional skills', achieve: 'Achievements', awards: 'Awards / recognition',
+            community: 'Community / social work', volExp: 'Volunteer experience', research: 'Research experience',
+            business: 'Entrepreneurship experience', idType: 'Identity proof type',
+            linkedin: 'LinkedIn profile', website: 'Website', portfolio: 'Portfolio', social: 'Social / professional profile',
+            contribute: 'Contribution areas', contribDesc: 'Contribution description',
+            volunteer: 'Interested in volunteering', volAreas: 'Preferred volunteer areas',
+            availability: 'Availability', consultant: 'Interested as a consultant',
+            consultAreas: 'Consultancy areas', consultProfile: 'Consultant profile',
+            commPref: 'Preferred communication', prefLang: 'Preferred language',
+            commConsent: 'Communication consent', signName: 'Applicant name', signDate: 'Date', place: 'Place',
+            memNo: 'Membership number', interest: 'Areas of interest', how: 'How to participate',
+            experience: 'Professional experience', extra: 'Additional information', avail: 'Preferred availability',
+            mode: 'Participation mode', comm: 'Preferred communication', lang: 'Preferred language',
+            contrib: 'Contribution statement', c1: 'Accuracy confirmation', c2: 'Policy agreement',
+            decl: 'Declaration accepted', terms: 'Terms accepted', privacy: 'Privacy consent',
+            idFile: 'Identity proof', eduDoc: 'Educational document', profDoc: 'Professional document',
+            expDoc: 'Experience certificate', cv: 'CV / resume', otherDoc: 'Other document',
+        };
+
+        const MEMBERSHIP_SKIP = ['_token', 'decl', 'terms', 'privacy', 'c1', 'c2'];
+
+        function membershipLabel(key) {
+            return MEMBERSHIP_LABELS[key] || key.replace(/([A-Z])/g, ' $1').replace(/^./, function(c) { return c.toUpperCase(); });
+        }
+
+        function membershipStatusBadge(status, label) {
+            const cls = status === 'approved' ? 'bg-success'
+                : status === 'rejected' ? 'bg-danger'
+                : 'bg-warning text-dark';
+            return '<span class="badge ' + cls + '">' + adminInfoEsc(label || status) + '</span>';
+        }
+
+        function membershipFiltered() {
+            const q = ($('#membership-submissions-search').val() || '').trim().toLowerCase();
+            const type = $('#membership-submissions-type').val() || 'all';
+            const read = $('#membership-submissions-read').val() || 'all';
+            return membershipSubmissionsCache.filter(function(r) {
+                if (membershipTab !== 'all' && r.status !== membershipTab) return false;
+                if (type !== 'all' && r.type !== type) return false;
+                if (read === 'unread' && r.is_read) return false;
+                if (read === 'read' && !r.is_read) return false;
+                if (q) {
+                    const hay = [r.reference, r.membership_no, r.name, r.email, r.mobile, r.category,
+                        r.city, r.state, r.type_label]
+                        .concat(Object.values(r.payload || {}).map(function(v) { return Array.isArray(v) ? v.join(' ') : v; }))
+                        .join(' ').toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderMembershipSubmissions() {
+            const $body = $('#membership-submissions-body');
+            const rows = membershipFiltered();
+            const pages = Math.max(1, Math.ceil(rows.length / CAREER_PER_PAGE));
+            if (membershipSubmissionsPage > pages) membershipSubmissionsPage = pages;
+            const startIndex = (membershipSubmissionsPage - 1) * CAREER_PER_PAGE;
+            const visible = rows.slice(startIndex, startIndex + CAREER_PER_PAGE);
+            $('#membership-submissions-filter-count').text(membershipSubmissionsCache.length
+                ? 'Showing ' + rows.length + ' of ' + membershipSubmissionsCache.length + ' submission(s)'
+                : '');
+            $('#membership-submissions-pagination').html(careerPaginationHtml(rows.length, membershipSubmissionsPage, CAREER_PER_PAGE, 'membership'));
+
+            if (!membershipSubmissionsCache.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-people me-2"></i>No membership submissions yet. Applications from Become a Member and interests from Member Engagement will appear here.</td></tr>');
+                return;
+            }
+            if (!rows.length) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-funnel me-2"></i>No submissions match these filters.</td></tr>');
+                return;
+            }
+
+            $body.empty();
+            visible.forEach(function(r, i) {
+                const isUnread = !r.is_read;
+                $body.append(
+                    '<tr class="' + (isUnread ? 'table-warning' : '') + '">' +
+                    '<td class="text-center fze">' + (startIndex + i + 1) + '</td>' +
+                    '<td class="fze text-nowrap">' + adminInfoEsc(r.received_at) + '</td>' +
+                    '<td class="fze">' +
+                    '<div class="fw-bold">' + adminInfoEsc(r.name) + (isUnread ? ' <span class="badge bg-danger">new</span>' : '') + '</div>' +
+                    '<div class="text-muted"><a href="mailto:' + adminInfoEsc(r.email) + '">' + adminInfoEsc(r.email) + '</a>' +
+                    (r.mobile ? ' · <a href="tel:' + adminInfoEsc(r.mobile) + '">' + adminInfoEsc(r.mobile) + '</a>' : '') + '</div>' +
+                    '<div class="text-muted"><span class="badge bg-light text-dark border">' + adminInfoEsc(r.reference) + '</span>' +
+                    (r.membership_no ? ' <span class="badge bg-success">' + adminInfoEsc(r.membership_no) + '</span>' : '') + '</div>' +
+                    '</td>' +
+                    '<td class="fze">' + adminInfoEsc(r.type_label) + '</td>' +
+                    '<td class="fze">' + adminInfoEsc(r.category || '—') +
+                    '<div class="text-muted">' + adminInfoEsc([r.city, r.state].filter(Boolean).join(', ')) + '</div></td>' +
+                    '<td class="text-center fze">' + membershipStatusBadge(r.status, r.status_label) +
+                    '<div class="text-muted">' + (r.is_read ? 'read' : 'unread') + '</div></td>' +
+                    '<td class="text-center text-nowrap">' +
+                    '<button type="button" class="btn btn-sm btn-outline-primary shadow-none fze membership-submission-view me-1" data-id="' + r.id + '" title="View details"><i class="bi bi-eye"></i></button>' +
+                    '<button type="button" class="btn btn-sm ' + (r.is_read ? 'btn-outline-secondary' : 'btn-outline-success') + ' shadow-none fze membership-submission-toggle me-1" data-id="' + r.id + '" title="Mark as ' + (r.is_read ? 'unread' : 'read') + '"><i class="bi ' + (r.is_read ? 'bi-envelope' : 'bi-envelope-open') + '"></i></button>' +
+                    '</td></tr>'
+                );
+            });
+        }
+
+        function loadMembershipSubmissions(silent) {
+            const $body = $('#membership-submissions-body');
+            if (!silent) {
+                $body.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading submissions...</td></tr>');
+            }
+            $.get('{{ route("fetch-membership-submissions") }}', function(res) {
+                membershipSubmissionsCache = (res && res.data) || [];
+                const unread = (res && res.unread) || 0;
+                $('#membership-submissions-unread-count').text(unread + ' unread');
+                if (unread) {
+                    $('#membership-submissions-unread-badge').text(unread).removeClass('d-none');
+                    $('#membership-nav-badge').text(unread).removeClass('d-none');
+                } else {
+                    $('#membership-submissions-unread-badge').addClass('d-none');
+                    $('#membership-nav-badge').addClass('d-none');
+                }
+
+                const countBy = function(key) {
+                    return membershipSubmissionsCache.filter(function(r) { return r.status === key; }).length;
+                };
+                $('#membership-tab-count-pending').text(countBy('pending'));
+                $('#membership-tab-count-approved').text(countBy('approved'));
+                $('#membership-tab-count-rejected').text(countBy('rejected'));
+                $('#membership-tab-count-all').text(membershipSubmissionsCache.length);
+
+                renderMembershipSubmissions();
+            }).fail(function() {
+                if (!silent) {
+                    $body.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Could not load membership submissions.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('input', '#membership-submissions-search', function() { membershipSubmissionsPage = 1; renderMembershipSubmissions(); });
+        $(document).on('change', '#membership-submissions-type, #membership-submissions-read', function() { membershipSubmissionsPage = 1; renderMembershipSubmissions(); });
+        $(document).on('click', '#membership-submissions-clear', function() {
+            $('#membership-submissions-search').val('');
+            $('#membership-submissions-type').val('all');
+            $('#membership-submissions-read').val('all');
+            membershipSubmissionsPage = 1;
+            renderMembershipSubmissions();
+        });
+
+        $(document).on('click', '#membership-submission-tabs [data-mem-tab]', function() {
+            membershipTab = $(this).data('mem-tab') || 'pending';
+            $('#membership-submission-tabs [data-mem-tab]').removeClass('active');
+            $(this).addClass('active');
+            membershipSubmissionsPage = 1;
+            renderMembershipSubmissions();
+        });
+
+        // Every Membership page lists the form that belongs to it: the landing,
+        // Become a Member and Benefits pages all lead to the membership
+        // application form, Member Engagement has its own interest form.
+        $(document).on('click', '.nav-membership-form', function() {
+            const type = $(this).data('mem-form') || 'membership';
+            $('#membership-submissions-type').val(type);
+            $('#membership-submissions-title').text((MEMBERSHIP_FORM_TITLES[type] || 'Membership') + ' Form');
+            membershipTab = 'pending';
+            $('#membership-submission-tabs [data-mem-tab]').removeClass('active');
+            $('#membership-submission-tabs [data-mem-tab="pending"]').addClass('active');
+            membershipSubmissionsPage = 1;
+            loadMembershipSubmissions();
+        });
+        $(document).on('click', '#membership-submissions-refresh', function() { loadMembershipSubmissions(); });
+
+        function membershipDetailRow(label, value) {
+            if (value === null || value === undefined || value === '') return '';
+            return '<div class="d-flex flex-wrap gap-2 border-bottom py-1">' +
+                '<b class="fze" style="min-width:180px;color:#7a0202;">' + adminInfoEsc(label) + '</b>' +
+                '<span class="fze" style="word-break:break-word;flex:1 1 220px;">' + value + '</span></div>';
+        }
+
+        function membershipDetailHtml(r) {
+            const esc = adminInfoEsc;
+            let fields = '';
+            Object.keys(r.payload || {}).forEach(function(key) {
+                if (MEMBERSHIP_SKIP.indexOf(key) !== -1) return;
+                let value = r.payload[key];
+                if (Array.isArray(value)) {
+                    value = value.map(function(v) { return '<span class="badge bg-secondary me-1 mb-1">' + esc(v) + '</span>'; }).join('');
+                } else {
+                    value = esc(String(value)).replace(/\n/g, '<br>');
+                }
+                fields += membershipDetailRow(membershipLabel(key), value);
+            });
+
+            const docs = Object.keys(r.files || {}).length
+                ? Object.keys(r.files).map(function(key) {
+                    const f = r.files[key];
+                    return '<a class="btn btn-sm btn-outline-primary shadow-none fze me-2 mb-2" href="' + esc(f.url) + '"><i class="bi bi-download me-1"></i>' + esc(membershipLabel(key)) + '</a>';
+                }).join('')
+                : '<span class="text-muted fze">No documents uploaded</span>';
+
+            return '<h6 class="fw-bold text-capitalize mb-2" style="color:#7a0202;"><i class="bi bi-person-vcard me-2"></i>Submission</h6>' +
+                membershipDetailRow('Application number', esc(r.reference)) +
+                membershipDetailRow('Membership number', r.membership_no ? '<span class="fw-bold text-success">' + esc(r.membership_no) + '</span>' : '<span class="text-muted">Generated on approval</span>') +
+                membershipDetailRow('Type', esc(r.type_label)) +
+                membershipDetailRow('Status', membershipStatusBadge(r.status, r.status_label)) +
+                membershipDetailRow('Name', esc(r.name)) +
+                membershipDetailRow('Category', esc(r.category)) +
+                membershipDetailRow('Email', '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>') +
+                membershipDetailRow('Mobile', '<a href="tel:' + esc(r.mobile) + '">' + esc(r.mobile) + '</a>') +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-list-check me-2"></i>Submitted details</h6>' +
+                (fields || '<p class="text-muted fze mb-0">No additional details were submitted.</p>') +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-paperclip me-2"></i>Documents</h6>' + docs +
+                '<small class="text-muted fze d-block mt-2">Submitted ' + esc(r.received_at) + ' (IST)' +
+                (r.decided_at ? ' · Decided ' + esc(r.decided_at) + ' (IST)' : '') + '</small>' +
+                (r.admin_note ? '<div class="alert alert-secondary fze mt-3 mb-0"><b>Admin note:</b><br>' + esc(r.admin_note).replace(/\n/g, '<br>') + '</div>' : '');
+        }
+
+        function applyMembershipLock(sub) {
+            const decided = !!sub && (sub.status === 'approved' || sub.status === 'rejected');
+            $('#membership-modal-status').prop('disabled', decided);
+            $('#membership-modal-note').prop('disabled', decided);
+            $('#membership-save-status').toggleClass('d-none', decided);
+            $('#membership-modal-locked').toggleClass('d-none', !decided);
+            $('#membership-modal-locked-status').text(decided ? adminInfoEsc(sub.status_label || sub.status) : 'decided');
+        }
+
+        function openMembershipSubmission(id) {
+            const sub = membershipSubmissionsCache.find(function(r) { return String(r.id) === String(id); });
+            if (!sub) return;
+            currentMembershipSubmission = sub;
+            $('#membership-modal-ref').text('— ' + sub.reference);
+            $('#membership-modal-detail').html(membershipDetailHtml(sub));
+            $('#membership-modal-status').val(sub.status || 'pending');
+            $('#membership-modal-note').val(sub.admin_note || '');
+            $('#membership-modal-result').html(membershipStatusBadge(sub.status, sub.status_label));
+            applyMembershipLock(sub);
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('membershipSubmissionModal')).show();
+
+            if (!sub.is_read) {
+                $.post('{{ route("toggle-membership-submission-read") }}', { id: sub.id, _token: '{{ csrf_token() }}' })
+                    .done(function() { loadMembershipSubmissions(true); });
+            }
+        }
+
+        $(document).on('click', '.membership-submission-view', function() { openMembershipSubmission($(this).data('id')); });
+
+        $(document).on('click', '.membership-submission-toggle', function() {
+            $.post('{{ route("toggle-membership-submission-read") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+                .done(function() { loadMembershipSubmissions(true); })
+                .fail(function() { alert('Could not update this submission.'); });
+        });
+
+        $(document).on('click', '#membership-save-status', function() {
+            if (!currentMembershipSubmission) return;
+            if (currentMembershipSubmission.status === 'approved' || currentMembershipSubmission.status === 'rejected') return;
+            const $btn = $(this).prop('disabled', true);
+            const status = $('#membership-modal-status').val();
+            const note = $('#membership-modal-note').val();
+            const $result = $('#membership-modal-result');
+            $.post('{{ route("update-membership-submission-status") }}', {
+                id: currentMembershipSubmission.id,
+                status: status,
+                admin_note: note,
+                _token: '{{ csrf_token() }}'
+            }).done(function(res) {
+                currentMembershipSubmission.status = status;
+                currentMembershipSubmission.status_label = res.status_label;
+                currentMembershipSubmission.admin_note = note;
+                currentMembershipSubmission.review_note = res.review_note || note || null;
+                currentMembershipSubmission.membership_no = res.membership_no || null;
+                currentMembershipSubmission.is_read = true;
+                $result.html('<span class="text-success"><i class="bi bi-check-circle me-1"></i>' + adminInfoEsc(res.message) + '</span> ' + membershipStatusBadge(status, res.status_label));
+                $('#membership-modal-detail').html(membershipDetailHtml(currentMembershipSubmission));
+                applyMembershipLock(currentMembershipSubmission);
+                if (status === 'approved') {
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('membershipSubmissionModal')).hide();
+                }
+                loadMembershipSubmissions(true);
+            }).fail(function(xhr) {
+                let msg = 'Could not update the status.';
+                if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join(' ');
+                else if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                $result.html('<span class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i>' + adminInfoEsc(msg) + '</span>');
+            }).always(function() { $btn.prop('disabled', false); });
+        });
+
+        // Show the unread badge without waiting for the menu to be opened.
+        if ($('#membership-submissions-unread-badge').length) {
+            loadMembershipSubmissions(true);
+        }
+
+        // ─── MEMBERSHIP PAGE CONTENT ────────────────────────────────────
+        // Every section of the four Membership pages is editable through the
+        // shared AboutUsContent storage and the same rendered form used by the
+        // About Us / Employer Registration content panes.
+        // Each page has its own "page content" submenu entry, so the pane shows
+        // only that page's sections — no cross-page tab switcher.
+        const MEMBERSHIP_PAGE_LABELS = {
+            'membership': 'Membership',
+            'become-a-member': 'Become a Member',
+            'membership-benefits': 'Membership Benefits',
+            'member-engagement': 'Member Engagement',
+            'awards-recognition': 'Awards & Recognition',
+            'award-nomination': 'Award Nomination',
+            'honorary-awards': 'Honorary Awards',
+            'social-community-engagement': 'Social & Community Engagement',
+            'consultant': 'Join as a Consultant',
+            'become-a-volunteer': 'Become a Volunteer'
+        };
+        const MEMBERSHIP_FORM_TITLES = @json(\App\Models\MembershipSubmission::TYPES);
+        function loadMembershipContent(page) {
+            const target = page || 'membership';
+            $('#membership-content-title').text((MEMBERSHIP_PAGE_LABELS[target] || 'Membership') + ' — Page Content');
+            $('.membership-content-body').html('<p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>');
+            $.get('{{ route("about-content-page") }}', { page: target, _t: Date.now() }, function(html) {
+                $('.membership-content-body').html(html);
+                initAboutDescriptionEditors('.membership-content-body');
+            }).fail(function() {
+                $('.membership-content-body').html('<div class="alert alert-danger fze m-3">Failed to load the Membership page content.</div>');
+            });
+        }
+
+        $(document).on('click', '.nav-membership-content', function() {
+            loadMembershipContent($(this).data('mem-content') || 'membership');
+        });
 
         // ─── BANK DETAILS CRUD ──────────────────────────────────────────
 

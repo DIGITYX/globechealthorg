@@ -136,6 +136,37 @@
         </ul>
     </div>
 
+    {{-- Membership gets its own top-level menu. Every page is a heading with
+         its page content, and a "form" entry appears only where the public
+         page actually has a form to review
+         (see MembershipContent::PAGE_FORMS). --}}
+    <div id="membership-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        @php($memHeadingIcons = [
+            'membership' => 'bi-people',
+            'become-a-member' => 'bi-person-plus',
+            'membership-benefits' => 'bi-award',
+            'member-engagement' => 'bi-diagram-3',
+            'awards-recognition' => 'bi-trophy',
+            'award-nomination' => 'bi-file-earmark-medical',
+            'honorary-awards' => 'bi-patch-check',
+            'social-community-engagement' => 'bi-globe2',
+            'consultant' => 'bi-person-workspace',
+            'become-a-volunteer' => 'bi-hand-thumbs-up',
+        ])
+        <ul class="list-group border-0">
+            @foreach (\App\Models\MembershipContent::PAGES as $memSlug => $memLabel)
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary{{ $loop->first ? '' : ' border-top mt-2 pt-3' }}"><i class="bi {{ $memHeadingIcons[$memSlug] ?? 'bi-dot' }} me-2"></i>{{ $memLabel }}</li>
+            @php($memForm = \App\Models\MembershipContent::pageForm($memSlug))
+            @if ($memForm)
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-membership-form" data-mem-form="{{ $memForm }}">
+                <span class="d-flex justify-content-between align-items-center"><span><i class="bi bi-file-earmark-text me-2"></i>form</span>@if (empty($memBadgeShown))<span class="badge bg-danger d-none" id="membership-submissions-unread-badge">0</span>@php($memBadgeShown = true)@endif</span>
+            </li>
+            @endif
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-membership-content" data-mem-content="{{ $memSlug }}"><i class="bi bi-pencil-square me-2"></i>page content</li>
+            @endforeach
+        </ul>
+    </div>
+
     <div id="academics-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-department">add department</li>

@@ -138,7 +138,10 @@
                         {{-- Accreditation marks, centred in the empty middle of the
                              signature row (directly above the barcode). --}}
                         @include('verification._accreditation-logos', ['accredSize' => 65, 'accredSize2W' => 65, 'accredSize2H' => 61])
+                        <center>
                         <img src="{{ asset('storage/' . ($sign->checked_by ?? '')) }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
+                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
+                         </center>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mt-4">
                         <center>
@@ -149,7 +152,7 @@
                             <img src="data:image/png;base64,{{ $documentBarcode }}" style="height: 50px; width: 250px; mix-blend-mode: multiply;" alt="Document barcode">
                         </p>
                         <div>
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
+                           
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
                                 <img src="data:image/png;base64,{{ $documentQr }}" alt="Verification QR" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
                             </p>

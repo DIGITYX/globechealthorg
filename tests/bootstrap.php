@@ -20,6 +20,12 @@
  * Laravel skips env() entirely and uses the baked-in config array (which was
  * compiled with DB_DATABASE=globalc). That would silently defeat every override
  * below and let RefreshDatabase wipe the live DB again.
+ *
+ * Because there is no separate test database on this machine, the tests run
+ * against the live DB by default. When that is the case this file sets
+ * TESTS_LIVE_DB=1, and tests/TestCase.php then skips the tests that would drop
+ * and re-create every table. Point TEST_DB_DATABASE at a scratch database to
+ * run those destructive tests safely.
  */
 
 // ── Remove any cached config so env overrides below actually take effect ──
@@ -34,7 +40,24 @@ if (!file_exists($autoload)) {
 }
 require $autoload;
 
-$testDb = getenv('TEST_DB_DATABASE') ?: 'globalc_test';
+// ── Which database does the APP itself use? ("the live/work DB") ──────────
+// Captured BEFORE the overrides below so we can tell whether the tests are
+// pointed straight at the database people work in every day.
+$liveDb = null;
+$envFile = __DIR__ . '/../.env';
+if (is_file($envFile)) {
+    foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        if (preg_match('/^\s*DB_DATABASE\s*=\s*(.+)$/', $line, $m)) {
+            $liveDb = trim($m[1], " \t\"'");
+            break;
+        }
+    }
+}
+$liveDb = $liveDb ?: (getenv('DB_DATABASE') ?: 'globalc');
+
+// The tests run against the live DB by default (there is no separate test
+// database on this machine). Set TEST_DB_DATABASE to aim them somewhere else.
+$testDb = getenv('TEST_DB_DATABASE') ?: $liveDb;
 
 $forced = [
     'APP_ENV'          => 'testing',
@@ -57,4 +80,13 @@ foreach ($forced as $key => $value) {
     $_ENV[$key] = $value;
     $GLOBALS['_SERVER'][$key] = $value;
     $GLOBALS['_ENV'][$key] = $value;
+}
+
+// Tests are pointed at the live database: flag it so tests/TestCase.php can
+// refuse the ones that would DROP and re-create every table there
+// (RefreshDatabase / DatabaseMigrations / DatabaseTruncation).
+if ($testDb === $liveDb) {
+    putenv('TESTS_LIVE_DB=1');
+    $_SERVER['TESTS_LIVE_DB'] = $_ENV['TESTS_LIVE_DB'] = '1';
+    $GLOBALS['_SERVER']['TESTS_LIVE_DB'] = $GLOBALS['_ENV']['TESTS_LIVE_DB'] = '1';
 }

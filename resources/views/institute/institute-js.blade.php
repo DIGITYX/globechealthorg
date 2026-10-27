@@ -96,78 +96,43 @@
         }
     }
 
-    // ── Seat gate (new student / old student / 22-26) ────────────────────────
-    // A course batch with NO seat limit configured must not accept a new
-    // admission: the admin has to set the limit in Academics -> Seat
-    // Configuration first. A batch configured with 0 seats is explicitly
-    // unlimited, and a full batch is refused as before.
-    //
-    // The gate is keyed on course + session + batch, so it only blocks once all
-    // three are chosen — picking a course alone must not grey out the form while
-    // the batch dropdown is still loading. It disables the form's own submit
-    // button and shows the reason; the POST is refused server-side as well, so a
-    // stale tab or a direct request cannot slip past.
-    function applySeatGate(formSelector, courseSelector, response) {
-        var $form = $(formSelector);
-        $('.seat-gate-warning').remove();
-        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', false);
-        $form.data('seatBlock', null);
+    // ── Admission supporting documents ───────────────────────────────────────
+    // A category other than "Unreversed" needs its certificate, and a physically
+    // challenged student needs the disability certificate. The upload only
+    // appears — and only becomes required — when the answer calls for it. Both are
+    // PDF, max 300KB; the server enforces the same rule.
+    function initAdmissionDocuments(prefix) {
+        var $category = $('#' + prefix + '-caste');
+        var $challenged = $('#' + prefix + '-physicallychallenged');
+        if (!$category.length && !$challenged.length) return;
 
-        if (!response) return;
-
-        if (response.configured === true && response.unlimited === true) {
-            $(courseSelector).after('<div class="alert alert-info mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-infinity me-2"></i><strong>Unlimited seats</strong> for this batch.</div>');
-            return;
-        }
-
-        var message = null;
-        if (response.configured === false) {
-            message = response.message || 'No seat limit is set for this course batch. Please set the seat limit before admitting a student.';
-        } else if (response.full || response.is_full) {
-            message = 'No seats available! ' + (response.message || '');
-        }
-
-        if (!message) return;
-
-        $form.data('seatBlock', message);
-        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', true);
-        $(courseSelector).after('<div class="alert alert-danger mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
-        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
-    }
-
-    // Re-checked when the form is submitted (in case the cached state is stale,
-    // the server refuses the POST too).
-    function seatGateBlocks(form) {
-        var message = $(form).data('seatBlock');
-        if (!message) return false;
-        var $form = $(form);
-        $form.find('.seat-gate-warning').remove();
-        $form.prepend('<div class="alert alert-danger seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
-        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
-        return true;
-    }
-
-    function initSeatGate(formSelector, courseSelector, sessionSelector, monthSelector, endpoint) {
-        var flag = 'seatGateInit:' + formSelector;
-        if ($(document).data(flag)) return;
-        $(document).data(flag, true);
-
-        $(document).on('change', courseSelector + ', ' + sessionSelector + ', ' + monthSelector, function() {
-            var course  = $(courseSelector).val();
-            var session = $(sessionSelector).val();
-            var month   = $(monthSelector).val();
-
-            // Without the whole course+session+batch key the batch is unknown:
-            // clear the gate instead of blocking on an unanswerable question.
-            if (!course || !session || !month) {
-                applySeatGate(formSelector, courseSelector, null);
-                return;
+        function toggle(wrapperId, inputId, show) {
+            var $wrapper = $('#' + wrapperId);
+            var $input = $('#' + inputId);
+            $wrapper.toggle(!!show);
+            if (show) {
+                $input.attr('required', 'required');
+            } else {
+                $input.removeAttr('required').val('');
             }
+        }
 
-            $.get(endpoint, { course: course, session: session, month: month }, function(response) {
-                applySeatGate(formSelector, courseSelector, response);
-            });
-        });
+        function sync() {
+            toggle(prefix + '-category-document-wrapper', prefix + '-category-document',
+                   !!$category.val() && $category.val() !== 'Unreversed');
+            toggle(prefix + '-disability-document-wrapper', prefix + '-disability-document',
+                   $challenged.val() === 'Yes');
+        }
+
+        $(document).off('change.admissionDocs-' + prefix, '#' + prefix + '-caste, #' + prefix + '-physicallychallenged')
+            .on('change.admissionDocs-' + prefix, '#' + prefix + '-caste, #' + prefix + '-physicallychallenged', sync);
+
+        // A saved form is reset: the selects clear without firing change, so the
+        // uploads are re-synced right after the reset.
+        $(document).off('reset.admissionDocs-' + prefix, 'form:has(#' + prefix + '-caste)')
+            .on('reset.admissionDocs-' + prefix, 'form:has(#' + prefix + '-caste)', function () { setTimeout(sync, 0); });
+
+        sync();
     }
 
     $(document).ready(function() {
@@ -778,6 +743,22 @@
                         $('#inst-view-std-signature-link').hide();
                         $('#inst-view-std-no-signature-doc').show();
                     }
+                    // Category / disability certificates (only uploaded when the
+                    // student's caste / disability requires them)
+                    if (s.category_document) {
+                        $('#inst-view-std-category-doc-link').attr('href', baseUrl + s.category_document).show();
+                        $('#inst-view-std-no-category-doc').hide();
+                    } else {
+                        $('#inst-view-std-category-doc-link').hide();
+                        $('#inst-view-std-no-category-doc').show();
+                    }
+                    if (s.disability_document) {
+                        $('#inst-view-std-disability-doc-link').attr('href', baseUrl + s.disability_document).show();
+                        $('#inst-view-std-no-disability-doc').hide();
+                    } else {
+                        $('#inst-view-std-disability-doc-link').hide();
+                        $('#inst-view-std-no-disability-doc').show();
+                    }
 
                     // Academic details (level-based marksheet cards)
                     var instAcademicEnrollment = enrollment;
@@ -838,24 +819,46 @@
     // Reset both forms and show personal details when clicking personal details tab.
     // Also clears the hidden application-no + min-criteria banner so a new
     // application never inherits the previous submission's reference.
-    function resetNewAdmissionForms() {
-        $('#personal-details-form-show')[0].reset();
+    // Exposed on window so the academic submit handler (a deeper, unrelated
+    // block in this file) can start a fresh application after a successful post.
+    window.resetNewAdmissionForms = function() {
+        var personalForm = $('#personal-details-form-show')[0];
+        if (personalForm) personalForm.reset();
         $('#personal-details-form-show .personal-details-form-show-result').html('');
-        $('#academic-basic-details-form-view')[0].reset();
+        var academicForm = $('#academic-basic-details-form-view')[0];
+        if (academicForm) academicForm.reset();
         $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html('');
         $('#student-enrollment-no').val('');
         $('#inst-selected-course-eligibility').val('');
+        // Last Qualification must fall back to "Choose Your Last Qualification"
+        // on every reset. Set it explicitly (the option carries value=""), then
+        // re-run the change handler: a native form reset fires no change event,
+        // so the qualification panels would otherwise stay open with their
+        // required fields while the dropdown already reads as empty.
+        var lastQualification = $('#inst-last-qualification');
+        if (lastQualification.length) {
+            lastQualification.val('').trigger('change');
+        }
         $('#inst-min-criteria-banner').hide();
         $('#inst-course-info-panel').hide();
         $('#inst-academic-eligibility-error').hide();
-    }
+    };
 
-    $(document).on('click', '.online-application-view-data .list-group .personal-details-li', function() {
-        resetNewAdmissionForms();
-    });
+    // Switching back to the personal step only shows that panel — it must NOT
+    // wipe the saved application reference, otherwise the academic step can no
+    // longer be linked to the student who was just saved (and the server replies
+    // "Please fillup the personal details first"). A truly new application is
+    // started by the admission tab handler below / after a successful submit.
 
     // Reset forms and show personal details when clicking admission form tab
     $('#v-pills-new-students-tab').on('shown.bs.tab', function() {
+        // ...unless step 1 was already saved: returning to this tab must resume
+        // that application, not blank the form and orphan the saved student. The
+        // reference is cleared after a successful submit, so a finished
+        // application still starts a clean one next time.
+        if ($('#student-enrollment-no').val()) {
+            return;
+        }
         resetNewAdmissionForms();
         $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
         $('.online-application-view-data .col-md-9 .personal-details-form').show();
@@ -1091,7 +1094,9 @@
             return;
         }
         $.ajax({
-            url: '/academics/batches',
+            // Institute-owned route (see loadInstBatchMonths): an admin-guarded URL
+            // cannot be read from the centre panel.
+            url: "{{ route('institute-batch-months-fetch') }}",
             type: 'GET',
             data: { course: course, session: session, year: year },
             success: function(res) {
@@ -1285,6 +1290,11 @@
                     $('#inst-old-view-std-prof-fullmarks').text(fmtOldAcad(s.old_class_professionalfullmarks));
                     $('#inst-old-view-std-prof-obtained').text(fmtOldAcad(s.old_class_professionalmarksobtained));
                     setOldAcademicDoc('#inst-old-view-std-prof-doc-link', '#inst-old-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
+
+                    // Category / disability certificates (only uploaded when the
+                    // student's caste / disability requires them)
+                    setOldAcademicDoc('#inst-old-view-std-category-doc-link', '#inst-old-view-std-no-category-doc', s.category_document);
+                    setOldAcademicDoc('#inst-old-view-std-disability-doc-link', '#inst-old-view-std-no-disability-doc', s.disability_document);
 
                     $('#inst-old-student-modal-loading').hide();
                     $('#inst-old-student-modal-body-content').show();
@@ -1721,9 +1731,6 @@
             }
             const submitForm = this;
             // Seat gate: refuse the POST when this batch has no seat limit or is full.
-            if (seatGateBlocks(submitForm)) {
-                return;
-            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -1898,7 +1905,22 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         // ── Course details panel (same as admin) ─────────────────────────
         $(document).on('change', '#applicant-course', function() {
             const course = $(this).val();
-            if (!course) { $('#inst-course-info-panel').hide(); $('#inst-selected-course-eligibility').val(''); return; }
+            // The course list already carries each course's eligibility on the
+            // option, so the academic step can gate on it immediately instead of
+            // waiting for a round trip (that request used to be admin-only).
+            const optionEligibility = $(this).find('option:selected').data('eligibility') || '';
+            if (course && optionEligibility) {
+                $('#inst-selected-course-eligibility').val(optionEligibility);
+                $('#inst-min-criteria-course').text(course);
+                $('#inst-min-criteria-eligibility').text(optionEligibility);
+                $('#inst-min-criteria-banner').show();
+            }
+            if (!course) {
+                $('#inst-course-info-panel').hide();
+                $('#inst-selected-course-eligibility').val('');
+                $('#inst-min-criteria-banner').hide();
+                return;
+            }
             $.ajax({
                 url: '/academics/course-details',
                 type: 'GET',
@@ -1931,8 +1953,13 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(document).on('click', '.online-application-view-data .list-group .academic-details-li', function() {
             const course = $('#personal-details-form-show #applicant-course').val();
             if (course) {
+                // Restore the eligibility from the selected option if a reset
+                // cleared the hidden field — otherwise the academic step would
+                // refuse the save with "Please submit personal details first".
+                const elig = $('#inst-selected-course-eligibility').val()
+                    || ($('#personal-details-form-show #applicant-course option:selected').data('eligibility') || '');
+                if (elig) $('#inst-selected-course-eligibility').val(elig);
                 $('#inst-min-criteria-course').text(course);
-                const elig = $('#inst-selected-course-eligibility').val();
                 $('#inst-min-criteria-eligibility').text(elig || 'N/A');
                 $('#inst-min-criteria-banner').show();
             }
@@ -1985,32 +2012,45 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 return;
             }
             $.ajax({
-                url: '/academics/batches',
+                // The institute panel's own route: /academics/batches is behind the
+                // admin guard, so a centre session gets a login redirect there and
+                // the month list never sees the selected year's window.
+                url: "{{ route('institute-batch-months-fetch') }}",
                 type: 'GET',
-                data: { course: course, session: session, year: year },
+                data: {
+                    department: $('#applicant-course-department').val(),
+                    course: course,
+                    session: session,
+                    year: year
+                },
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
                         let opts = '<option value="">Select Month</option>';
                         res.batches.forEach(function(m) { opts += '<option value="' + m + '" class="main-font fze text-capitalize">' + m + '</option>'; });
                         $('#applicant-months').html(opts);
                     } else {
-                        $('#applicant-months').html('<option value="">No batches configured</option>');
+                        $('#applicant-months').html('<option value="">No batch found</option>');
                     }
                 },
                 error: function() {
-                    const all = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-                    let opts = '<option value="">Select Month</option>';
-                    all.forEach(function(m) { opts += '<option value="' + m + '">' + m + '</option>'; });
-                    $('#applicant-months').html(opts);
+                    // Batch months are authoritative — never fall back to a
+                    // hard-coded month list (same as the old / 22-26 forms).
+                    $('#applicant-months').html('<option value="">No batch found</option>');
                 }
             });
         }
         populateInstBatchMonths();
+        // Category / disability certificates on the new, old and 22-26 forms.
+        initAdmissionDocuments('applicant');
+        initAdmissionDocuments('old');
+        initAdmissionDocuments('s226');
 
-        // ── Seat availability check (same as admin) ───────────────────────
-        initSeatGate('#personal-details-form-show', '#applicant-course', '#applicant-session', '#applicant-months', "{{ route('academics-check-seat') }}");
-        initSeatGate('#old-student-admission', '#old-course', '#old-session', '#old-months', "{{ route('academics-old-check-seat') }}");
-        initSeatGate('#student-226-admission', '#s226-course', '#s226-session', '#s226-months', "{{ route('academics-22-26-check-seat') }}");
+        // No seat gate on any admission form: the institute can always submit. The
+        // student waits as PENDING and only the admin's approval checks the seat
+        // (create it / increase the limit in Academics → … → Occupied first).
+        // The old-student admission form has NO seat gate: an institute may always
+        // submit it. A full / not-yet-created batch is saved as PENDING and the seat
+        // is checked by the admin at approval time.
 
         // ── Academic submit with eligibility gate ────────────────────────
         $(document).off('submit', '#academic-basic-details-form-view').on('submit', '#academic-basic-details-form-view', function(e) {
@@ -2024,16 +2064,13 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 contentType: false,
                 success: function(response) {
                     if (response.status === 'success') {
-                        // Show the message in the result div — never replace the
-                        // form itself, so a fresh application starts with a clean
-                        // academic form (not the previous submission's success box).
+                        // Reset BOTH steps first (the reset also clears the result
+                        // div), then put the confirmation box back — the box stays
+                        // exactly as it was, it is the only thing left on screen
+                        // once the form is blank again.
+                        if (window.resetNewAdmissionForms) window.resetNewAdmissionForms();
                         $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze"><h5 class="fw-bold mb-1"><i class="bi bi-check-circle-fill me-2"></i>Application Submitted!</h5><p class="mb-1 fze-1">Application No: <strong>' + (response.application_no || '') + '</strong></p><p class="mb-0">' + (response.message || 'Student is now in the pending list awaiting admin approval.') + '</p><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
                         showLiveToast('success', 'Submitted', 'Student moved to pending list for admin approval.');
-                        // Clear the hidden application-no so a NEW personal submission
-                        // never reuses this application's reference.
-                        $('#student-enrollment-no').val('');
-                        $('#inst-selected-course-eligibility').val('');
-                        $('#inst-min-criteria-banner').hide();
                         // New application was created — show it in the applications list
                         loadInstituteStudentApplications();
                     }
@@ -2376,10 +2413,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 }
             }
             const submitForm = this;
-            // Seat gate: refuse the POST when this batch has no seat limit or is full.
-            if (seatGateBlocks(submitForm)) {
-                return;
-            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -4868,10 +4901,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 }
             }
             const submitForm = this;
-            // Seat gate: refuse the POST when this batch has no seat limit or is full.
-            if (seatGateBlocks(submitForm)) {
-                return;
-            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -5598,6 +5627,11 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-view-std-prof-fullmarks').text(fmtS226Acad(s.old_class_professionalfullmarks));
                     $('#inst-s226-view-std-prof-obtained').text(fmtS226Acad(s.old_class_professionalmarksobtained));
                     setS226AcademicDoc('#inst-s226-view-std-prof-doc-link', '#inst-s226-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
+
+                    // Category / disability certificates (only uploaded when the
+                    // student's caste / disability requires them)
+                    setS226AcademicDoc('#inst-s226-view-std-category-doc-link', '#inst-s226-view-std-no-category-doc', s.category_document);
+                    setS226AcademicDoc('#inst-s226-view-std-disability-doc-link', '#inst-s226-view-std-no-disability-doc', s.disability_document);
 
                     $('#inst-s226-student-modal-loading').hide();
                     $('#inst-s226-student-modal-body-content').show();

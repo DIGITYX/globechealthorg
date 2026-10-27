@@ -124,7 +124,11 @@ abstract class Controller extends \Illuminate\Routing\Controller
         foreach ($tables as [$model, $aadhaarCol, $courseCol]) {
             $query = $model::where($aadhaarCol, $aadhaar)
                 ->where($courseCol, $course)
-                ->where('status', '!=', 'rejected');
+                ->where('status', '!=', 'rejected')
+                // An unfinished (draft) application is not an admission yet — the
+                // institute personal step saves one, and it must not block the
+                // student from completing / re-sending the form.
+                ->whereRaw("LOWER(COALESCE(status, '')) != ?", ['draft']);
             // Exclude the current record when approving (avoid self-match)
             if ($excludeId && $excludeTable && (new $model)->getTable() === $excludeTable) {
                 $query->where('id', '!=', $excludeId);

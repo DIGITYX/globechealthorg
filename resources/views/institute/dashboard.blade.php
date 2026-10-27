@@ -1504,7 +1504,7 @@
 
 
 
-                                                                    <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="profile">
+                                                                    <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="profile" accept=".jpg,.jpeg,.png" required>
 
 
 
@@ -1512,11 +1512,12 @@
 
 
 
-                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 100KB</small>
+                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 300KB (required)</small>
 
 
 
                                                             </div>
+                                                            <x-admission-documents prefix="applicant" />
 
 
 

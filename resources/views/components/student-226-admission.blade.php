@@ -145,10 +145,11 @@
                             <div class="col-md-6 mb-2 ps-1">
                                 <div class="input-group">
                                     <span class="input-group-text main-font fze" id="profile">Profile</span>
-                                    <input type="file" class="form-control shadow-none main-font" id="s226-profile-img" name="s226-profile-img" aria-describedby="profile" accept=".jpg,.jpeg,.png,.gif">
+                                    <input type="file" class="form-control shadow-none main-font" id="s226-profile-img" name="s226-profile-img" aria-describedby="profile" accept=".jpg,.jpeg,.png,.gif" required>
                                 </div>
-                                <small class="text-muted fze main-font">Allowed: JPG, PNG, GIF | Max: 100KB</small>
+                                <small class="text-muted fze main-font">Allowed: JPG, PNG, GIF | Max: 300KB (required)</small>
                             </div>
+                            <x-admission-documents prefix="s226" />
                             <div class="col-md-12 mb-2">
                                 <div class="input-group">
                                     <span class="input-group-text main-font fze" id="applicantAadhaar">Aadhaar</span>

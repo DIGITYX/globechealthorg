@@ -120,79 +120,43 @@
         }
     }
 
-    // ── Seat gate (new student / old student / 22-26) ────────────────────────
-    // A course batch with NO seat limit configured must not accept a new
-    // admission: the admin has to set the limit in Academics -> Seat
-    // Configuration first. A batch configured with 0 seats is explicitly
-    // unlimited, and a full batch is refused as before.
-    //
-    // The gate is keyed on course + session + batch, so it only blocks once all
-    // three are chosen — picking a course alone must not grey out the form while
-    // the batch dropdown is still loading. It disables the form's own submit
-    // button and shows the reason; the POST is refused server-side as well, so a
-    // stale tab or a direct request cannot slip past.
-    function applySeatGate(formSelector, courseSelector, response) {
-        var $form = $(formSelector);
-        $('.seat-gate-warning').remove();
-        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', false);
-        $form.data('seatBlock', null);
+    // ── Admission supporting documents ───────────────────────────────────────
+    // A category other than "Unreversed" needs its certificate, and a physically
+    // challenged student needs the disability certificate. The upload only
+    // appears — and only becomes required — when the answer calls for it. Both are
+    // PDF, max 300KB; the server enforces the same rule.
+    function initAdmissionDocuments(prefix) {
+        var $category = $('#' + prefix + '-caste');
+        var $challenged = $('#' + prefix + '-physicallychallenged');
+        if (!$category.length && !$challenged.length) return;
 
-        if (!response) return;
-
-        if (response.configured === true && response.unlimited === true) {
-            $(courseSelector).after('<div class="alert alert-info mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-infinity me-2"></i><strong>Unlimited seats</strong> for this batch.</div>');
-            return;
-        }
-
-        var message = null;
-        if (response.configured === false) {
-            message = response.message || 'No seat limit is set for this course batch. Please set the seat limit before admitting a student.';
-        } else if (response.full || response.is_full) {
-            message = 'No seats available! ' + (response.message || '');
-        }
-
-        if (!message) return;
-
-        $form.data('seatBlock', message);
-        $form.find('button[type="submit"], input[type="submit"]').prop('disabled', true);
-        $(courseSelector).after('<div class="alert alert-danger mt-2 seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
-        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
-    }
-
-    // Guard re-checked when the form is submitted (in case the cached state is
-    // stale, the server refuses it too).
-    function seatGateBlocks(form) {
-        var message = $(form).data('seatBlock');
-        if (!message) return false;
-        var $form = $(form);
-        $form.find('.seat-gate-warning').remove();
-        $form.prepend('<div class="alert alert-danger seat-gate-warning fze" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>' + message + '</strong></div>');
-        if (typeof showLiveToast === 'function') showLiveToast('danger', 'Seat limit', message);
-        return true;
-    }
-
-    function initSeatGate(formSelector, courseSelector, sessionSelector, monthSelector, endpoint) {
-        // Two ready blocks wire the same forms; only bind once.
-        var flag = 'seatGateInit:' + formSelector;
-        if ($(document).data(flag)) return;
-        $(document).data(flag, true);
-
-        $(document).on('change', courseSelector + ', ' + sessionSelector + ', ' + monthSelector, function() {
-            var course  = $(courseSelector).val();
-            var session = $(sessionSelector).val();
-            var month   = $(monthSelector).val();
-
-            // Without the whole course+session+batch key the batch is unknown:
-            // clear the gate instead of blocking on an unanswerable question.
-            if (!course || !session || !month) {
-                applySeatGate(formSelector, courseSelector, null);
-                return;
+        function toggle(wrapperId, inputId, show) {
+            var $wrapper = $('#' + wrapperId);
+            var $input = $('#' + inputId);
+            $wrapper.toggle(!!show);
+            if (show) {
+                $input.attr('required', 'required');
+            } else {
+                $input.removeAttr('required').val('');
             }
+        }
 
-            $.get(endpoint, { course: course, session: session, month: month }, function(response) {
-                applySeatGate(formSelector, courseSelector, response);
-            });
-        });
+        function sync() {
+            toggle(prefix + '-category-document-wrapper', prefix + '-category-document',
+                   !!$category.val() && $category.val() !== 'Unreversed');
+            toggle(prefix + '-disability-document-wrapper', prefix + '-disability-document',
+                   $challenged.val() === 'Yes');
+        }
+
+        $(document).off('change.admissionDocs-' + prefix, '#' + prefix + '-caste, #' + prefix + '-physicallychallenged')
+            .on('change.admissionDocs-' + prefix, '#' + prefix + '-caste, #' + prefix + '-physicallychallenged', sync);
+
+        // A saved form is reset: the selects clear without firing change, so the
+        // uploads are re-synced right after the reset.
+        $(document).off('reset.admissionDocs-' + prefix, 'form:has(#' + prefix + '-caste)')
+            .on('reset.admissionDocs-' + prefix, 'form:has(#' + prefix + '-caste)', function () { setTimeout(sync, 0); });
+
+        sync();
     }
 
     $(document).ready(function() {
@@ -4704,10 +4668,6 @@
             }
 
             const submitForm = this;
-            // Seat gate: refuse the POST when this batch has no seat limit or is full.
-            if (seatGateBlocks(submitForm)) {
-                return;
-            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -4725,15 +4685,18 @@
                 },
                 success: function(response) {
                     if (response.status == 'success') {
+                        // A full / not-yet-created seat batch saves the student as PENDING
+                        // (the seat is checked when the admission is approved).
+                        const seatWarning = !!response.seat_warning;
                         $('#personal-details-form-show').find('.personal-details-form-show-result').html(`
 
-                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                            <div class="alert alert-${seatWarning ? 'warning' : 'success'} alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi ${seatWarning ? 'bi-exclamation-triangle' : 'bi-emoji-smile'} me-3"></i>${response.message}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
 
                         `);
-                        showLiveToast('success', 'Success', response.message);
+                        showLiveToast(seatWarning ? 'warning' : 'success', seatWarning ? 'Seat Full' : 'Success', response.message);
                         $(document).find('#student-enrollment-no, #student-enrollment-no-two, #student-enrollment-no-three, #student-enrollment-no-four').val(response.enrollment_no || response.application_no);
                         // Switch to academic details tab after personal details saved
                         setTimeout(function() {
@@ -5133,7 +5096,7 @@
                     html += '<td class="fze">' + (s.applicant_course_year || '-') + '</td>';
                     html += '<td class="fze">' + (s.applicant_course_month || '-') + '</td>';
                     html += '<td class="text-center">';
-                    html += '<button class="btn btn-sm btn-info fze me-1 view-inst-pending-btn" data-application="' + s.application_no + '" data-enrollment="' + (s.applicant_enrollment_no || '') + '" data-name="' + s.applicant_first_name + ' ' + s.applicant_last_name + '" data-father="' + (s.applicant_father_name || '') + '" data-mother="' + (s.applicant_mother_name || '') + '" data-dob="' + (s.applicant_dob || '') + '" data-gender="' + (s.applicant_gender || '') + '" data-religion="' + (s.applicant_religion || '') + '" data-caste="' + (s.applicant_caste || '') + '" data-blood="' + (s.applicant_blood_grp || '') + '" data-physical="' + (s.applicant_physicallychallenged || '') + '" data-mobile="' + (s.applicant_mobile_no || '') + '" data-email="' + (s.applicant_email_id || '') + '" data-aadhaar-no="' + (s.applicant_aadhaar_no || '') + '" data-address="' + (s.applicant_district || '') + ', ' + (s.applicant_city || '') + ', ' + (s.applicant_state || '') + ' - ' + (s.applicant_zip || '') + '" data-institute="' + s.institute_name + '" data-course="' + s.applicant_course + '" data-session="' + (s.applicant_course_session || '') + '" data-batch="' + (s.applicant_course_month || '') + '" data-year="' + (s.applicant_course_year || '') + '" data-profile="' + (s.applicant_profile || '') + '" data-aadhaar="' + (s.applicant_aadhaar || '') + '" data-signature="' + (s.applicant_signature || '') + '" title="View Details"><i class="bi bi-eye"></i></button>';
+                    html += '<button class="btn btn-sm btn-info fze me-1 view-inst-pending-btn" data-category="' + (s.category_document || '') + '" data-disability="' + (s.disability_document || '') + '" data-application="' + s.application_no + '" data-enrollment="' + (s.applicant_enrollment_no || '') + '" data-name="' + s.applicant_first_name + ' ' + s.applicant_last_name + '" data-father="' + (s.applicant_father_name || '') + '" data-mother="' + (s.applicant_mother_name || '') + '" data-dob="' + (s.applicant_dob || '') + '" data-gender="' + (s.applicant_gender || '') + '" data-religion="' + (s.applicant_religion || '') + '" data-caste="' + (s.applicant_caste || '') + '" data-blood="' + (s.applicant_blood_grp || '') + '" data-physical="' + (s.applicant_physicallychallenged || '') + '" data-mobile="' + (s.applicant_mobile_no || '') + '" data-email="' + (s.applicant_email_id || '') + '" data-aadhaar-no="' + (s.applicant_aadhaar_no || '') + '" data-address="' + (s.applicant_district || '') + ', ' + (s.applicant_city || '') + ', ' + (s.applicant_state || '') + ' - ' + (s.applicant_zip || '') + '" data-institute="' + s.institute_name + '" data-course="' + s.applicant_course + '" data-session="' + (s.applicant_course_session || '') + '" data-batch="' + (s.applicant_course_month || '') + '" data-year="' + (s.applicant_course_year || '') + '" data-profile="' + (s.applicant_profile || '') + '" data-aadhaar="' + (s.applicant_aadhaar || '') + '" data-signature="' + (s.applicant_signature || '') + '" title="View Details"><i class="bi bi-eye"></i></button>';
                     html += '<button class="btn btn-sm btn-success fze me-1 institute-approved-btn" data-id="' + s.application_no + '"><i class="fa-solid fa-check"></i> Approve</button>';
                     html += '<button class="btn btn-sm btn-warning fze me-1 institute-reject-btn" data-id="' + s.application_no + '" data-bs-toggle="modal" data-bs-target="#reject-institute-studentmodal"><i class="fa-solid fa-xmark"></i> Reject</button>';
                     html += '<button class="btn btn-sm btn-danger fze institute-delete-btn" data-id="' + s.application_no + '"><i class="fa-solid fa-trash"></i></button>';
@@ -5177,7 +5140,7 @@
                     html += '<td class="fze">' + (s.applicant_course_month || '-') + '</td>';
                     html += '<td class="text-center">';
                                         html += '<div class="d-flex gap-1 justify-content-center">';
-html += '<button class="btn btn-sm btn-info fze view-inst-approved-btn" data-application="' + s.application_no + '" data-enrollment="' + (s.applicant_enrollment_no || '') + '" data-name="' + s.applicant_first_name + ' ' + s.applicant_last_name + '" data-father="' + (s.applicant_father_name || '') + '" data-mother="' + (s.applicant_mother_name || '') + '" data-dob="' + (s.applicant_dob || '') + '" data-gender="' + (s.applicant_gender || '') + '" data-religion="' + (s.applicant_religion || '') + '" data-caste="' + (s.applicant_caste || '') + '" data-blood="' + (s.applicant_blood_grp || '') + '" data-physical="' + (s.applicant_physicallychallenged || '') + '" data-mobile="' + (s.applicant_mobile_no || '') + '" data-email="' + (s.applicant_email_id || '') + '" data-aadhaar-no="' + (s.applicant_aadhaar_no || '') + '" data-address="' + (s.applicant_district || '') + ', ' + (s.applicant_city || '') + ', ' + (s.applicant_state || '') + ' - ' + (s.applicant_zip || '') + '" data-institute="' + s.institute_name + '" data-course="' + s.applicant_course + '" data-session="' + (s.applicant_course_session || '') + '" data-batch="' + (s.applicant_course_month || '') + '" data-year="' + (s.applicant_course_year || '') + '" data-profile="' + (s.applicant_profile || '') + '" data-aadhaar="' + (s.applicant_aadhaar || '') + '" data-signature="' + (s.applicant_signature || '') + '" title="View Details"><i class="bi bi-eye"></i></button>';
+html += '<button class="btn btn-sm btn-info fze view-inst-approved-btn" data-category="' + (s.category_document || '') + '" data-disability="' + (s.disability_document || '') + '" data-application="' + s.application_no + '" data-enrollment="' + (s.applicant_enrollment_no || '') + '" data-name="' + s.applicant_first_name + ' ' + s.applicant_last_name + '" data-father="' + (s.applicant_father_name || '') + '" data-mother="' + (s.applicant_mother_name || '') + '" data-dob="' + (s.applicant_dob || '') + '" data-gender="' + (s.applicant_gender || '') + '" data-religion="' + (s.applicant_religion || '') + '" data-caste="' + (s.applicant_caste || '') + '" data-blood="' + (s.applicant_blood_grp || '') + '" data-physical="' + (s.applicant_physicallychallenged || '') + '" data-mobile="' + (s.applicant_mobile_no || '') + '" data-email="' + (s.applicant_email_id || '') + '" data-aadhaar-no="' + (s.applicant_aadhaar_no || '') + '" data-address="' + (s.applicant_district || '') + ', ' + (s.applicant_city || '') + ', ' + (s.applicant_state || '') + ' - ' + (s.applicant_zip || '') + '" data-institute="' + s.institute_name + '" data-course="' + s.applicant_course + '" data-session="' + (s.applicant_course_session || '') + '" data-batch="' + (s.applicant_course_month || '') + '" data-year="' + (s.applicant_course_year || '') + '" data-profile="' + (s.applicant_profile || '') + '" data-aadhaar="' + (s.applicant_aadhaar || '') + '" data-signature="' + (s.applicant_signature || '') + '" title="View Details"><i class="bi bi-eye"></i></button>';
                     html += '<a href="/admin/id-card/' + s.applicant_enrollment_no + '" target=\"_blank\" class="btn btn-sm btn-outline-primary fze" title="View ID Card"><i class="bi bi-person-vcard"></i></a>';
                     html += '</div>';
                     html += '</td></tr>';
@@ -5601,10 +5564,6 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 }
             }
             const submitForm = this;
-            // Seat gate: refuse the POST when this batch has no seat limit or is full.
-            if (seatGateBlocks(submitForm)) {
-                return;
-            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -5621,12 +5580,19 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     if (response.status == 200) {
                         form.trigger('reset');
                         $('#admin-226-fee-preview').hide();
-                        const alertClass = response.wallet_warning ? 'alert-warning' : 'alert-success';
+                        // The record is saved as PENDING (not approved) when the batch
+                        // has no seat / no free seat, or the institute wallet is short.
+                        const isWarning = !!(response.seat_warning || response.wallet_warning);
+                        const alertClass = isWarning ? 'alert-warning' : 'alert-success';
                         form.find('.result-student-226-admission').html('<div class="alert ' + alertClass + ' fze alert-dismissible fade show" role="alert">' + response.message + '<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
-                        showLiveToast(response.wallet_warning ? 'warning' : 'success', response.wallet_warning ? 'Insufficient Wallet' : 'Success', response.wallet_warning ? (response.message + ' ' + response.wallet_warning) : response.message);
+                        showLiveToast(isWarning ? 'warning' : 'success', response.seat_warning ? 'Seat Full' : (response.wallet_warning ? 'Insufficient Wallet' : 'Success'), response.message);
                         // Refresh the marks-entry list so the new student appears there
                         // without a page reload (the table is server-rendered at load).
                         loadAdmin226MarksEntryTable();
+                        // A seat-blocked save waits in the pending tab — show it at once.
+                        if (isWarning && typeof window.loadS226InstPending === 'function') {
+                            window.loadS226InstPending();
+                        }
                     }
                 },
                 error: function(xhr) {
@@ -5900,6 +5866,11 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-s226-view-std-prof-fullmarks').text(fmtS226Acad(s.old_class_professionalfullmarks));
                     $('#inst-s226-view-std-prof-obtained').text(fmtS226Acad(s.old_class_professionalmarksobtained));
                     setS226AcademicDoc('#inst-s226-view-std-prof-doc-link', '#inst-s226-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
+
+                    // Category / disability certificates (only uploaded when the
+                    // student's caste / disability requires them)
+                    setS226AcademicDoc('#inst-s226-view-std-category-doc-link', '#inst-s226-view-std-no-category-doc', s.category_document);
+                    setS226AcademicDoc('#inst-s226-view-std-disability-doc-link', '#inst-s226-view-std-no-disability-doc', s.disability_document);
 
                     $('#inst-s226-student-modal-loading').hide();
                     $('#inst-s226-student-modal-body-content').show();
@@ -6224,6 +6195,11 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-old-view-std-prof-obtained').text(fmtOldAcad(s.old_class_professionalmarksobtained));
                     setOldAcademicDoc('#inst-old-view-std-prof-doc-link', '#inst-old-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
 
+                    // Category / disability certificates (only uploaded when the
+                    // student's caste / disability requires them)
+                    setOldAcademicDoc('#inst-old-view-std-category-doc-link', '#inst-old-view-std-no-category-doc', s.category_document);
+                    setOldAcademicDoc('#inst-old-view-std-disability-doc-link', '#inst-old-view-std-no-disability-doc', s.disability_document);
+
                     $('#inst-old-student-modal-loading').hide();
                     $('#inst-old-student-modal-body-content').show();
                 } else {
@@ -6357,6 +6333,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $('#view-batch').text($btn.data('batch') || '-');
             $('#view-year').text($btn.data("year") || "-");
             
+            var categoryDoc = $btn.data('category');
+            if (categoryDoc) {
+                $('#view-category-download').attr('href', '{{ asset("storage") }}/' + categoryDoc).show();
+                $('#view-category-unavail').hide();
+            } else {
+                $('#view-category-download').hide();
+                $('#view-category-unavail').show();
+            }
+            var disabilityDoc = $btn.data('disability');
+            if (disabilityDoc) {
+                $('#view-disability-download').attr('href', '{{ asset("storage") }}/' + disabilityDoc).show();
+                $('#view-disability-unavail').hide();
+            } else {
+                $('#view-disability-download').hide();
+                $('#view-disability-unavail').show();
+            }
+            
             var profile = $btn.data('profile');
             var signature = $btn.data('signature');
             var aadhaar = $btn.data('aadhaar');
@@ -6450,6 +6443,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $('#view-session').text($btn.data('session') || '-');
             $('#view-batch').text($btn.data('batch') || '-');
             $('#view-year').text($btn.data("year") || "-");
+            
+            var categoryDoc = $btn.data('category');
+            if (categoryDoc) {
+                $('#view-category-download').attr('href', '{{ asset("storage") }}/' + categoryDoc).show();
+                $('#view-category-unavail').hide();
+            } else {
+                $('#view-category-download').hide();
+                $('#view-category-unavail').show();
+            }
+            var disabilityDoc = $btn.data('disability');
+            if (disabilityDoc) {
+                $('#view-disability-download').attr('href', '{{ asset("storage") }}/' + disabilityDoc).show();
+                $('#view-disability-unavail').hide();
+            } else {
+                $('#view-disability-download').hide();
+                $('#view-disability-unavail').show();
+            }
             
             var profile = $btn.data('profile');
             var signature = $btn.data('signature');
@@ -9356,10 +9366,6 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 }
             }
             const submitForm = this;
-            // Seat gate: refuse the POST when this batch has no seat limit or is full.
-            if (seatGateBlocks(submitForm)) {
-                return;
-            }
             if (!beginAdmissionSubmit(submitForm)) {
                 return;
             }
@@ -9376,17 +9382,25 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     if (response.status == 200) {
                         form.trigger('reset');
                         $('#admin-old-fee-preview').hide();
-                        const alertClass = response.wallet_warning ? 'alert-warning' : 'alert-success';
+                        // The record is saved as PENDING (not approved) when the batch
+                        // has no seat / no free seat, or the institute wallet is short.
+                        const isWarning = !!(response.seat_warning || response.wallet_warning);
+                        const alertClass = isWarning ? 'alert-warning' : 'alert-success';
                         form.find('.result-old-student-admission').html(`
                             <div class="alert ${alertClass} fze alert-dismissible fade show" role="alert">
                                 ${response.message}
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `);
-                        showLiveToast(response.wallet_warning ? 'warning' : 'success', response.wallet_warning ? 'Insufficient Wallet' : 'Success', response.wallet_warning ? (response.message + ' ' + response.wallet_warning) : response.message);
+                        showLiveToast(isWarning ? 'warning' : 'success', response.seat_warning ? 'Seat Full' : (response.wallet_warning ? 'Insufficient Wallet' : 'Success'), response.message);
                         // Refresh the marks-entry list so the new student appears there
                         // without a page reload (the table is server-rendered at load).
                         loadAdminOldMarksEntryTable();
+                        // A full / not-yet-created batch saves the admission as PENDING:
+                        // show it in the pending tab right away.
+                        if (isWarning && typeof window.loadOldInstPending === 'function') {
+                            window.loadOldInstPending();
+                        }
                     }
                 },
                 error: function(xhr) {
@@ -11154,9 +11168,9 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        initSeatGate('#personal-details-form-show', '#applicant-course', '#applicant-session', '#applicant-months', "{{ route('academics-check-seat') }}");
-        initSeatGate('#old-student-admission', '#old-course', '#old-session', '#old-months', "{{ route('academics-old-check-seat') }}");
-        initSeatGate('#student-226-admission', '#s226-course', '#s226-session', '#s226-months', "{{ route('academics-22-26-check-seat') }}");
+        // The old-student admission form has NO seat gate: the admin may always fill
+        // it. A full / not-yet-created batch is saved as PENDING and the seat is
+        // checked when the admin approves the student.
 
         // ===== BATCH MONTHS CONFIGURATION =====
         const monthsList = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -11335,34 +11349,35 @@ function dsFormatDisplay(dateStr) {
                     url: '/academics/batches',
                     type: 'GET',
                     data: {
+                        // source=admission → months come from the batch schedule only
+                        // (no "all months" fallback and no datesheet filtering).
+                        source: 'admission',
+                        department: $('#applicant-course-department').val() || '',
                         course: course,
                         session: session,
                         year: year
                     },
                     success: function(response) {
                         if (response.success) {
-                            var configured = response.configured_months || [];
+                            // Every month of the course's batch schedule is offered —
+                            // a batch that already has a seat configured in Academics
+                            // is exactly a batch students are admitted into (the
+                            // "hide configured months" rule only belongs to the
+                            // Seat Configuration screen).
                             let options = '<option value="">Select Month</option>';
-                            response.batches.forEach(function(month) {
-                                // Hide months already configured in CourseSeat (occupied)
-                                if (configured.indexOf(month) === -1) {
-                                    options += '<option value="' + month + '" class="main-font fze text-capitalize">' + month + '</option>';
-                                }
+                            (response.batches || []).forEach(function(month) {
+                                options += '<option value="' + month + '" class="main-font fze text-capitalize">' + month + '</option>';
                             });
                             if (options === '<option value="">Select Month</option>') {
-                                options = '<option value="">All months added for this session</option>';
+                                options = '<option value="">No batch found</option>';
                             }
                             $(monthSelector).html(options);
                         }
                     },
                     error: function() {
-                        // Fallback to all months if API fails
-                        let allMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-                        let options = '<option value="">Select Month</option>';
-                        allMonths.forEach(function(month) {
-                            options += '<option value="' + month + '" class="main-font fze text-capitalize">' + month + '</option>';
-                        });
-                        $(monthSelector).html(options);
+                        // Batch months are authoritative — never fall back to a
+                        // hard-coded month list (same as the old / 22-26 forms).
+                        $(monthSelector).html('<option value="">No batch found</option>');
                     }
                 });
             }
@@ -11517,9 +11532,13 @@ function dsFormatDisplay(dateStr) {
         // ===== ADMISSION FORM INITIALIZATIONS =====
         showCourseDetailsPanel('#applicant-course', '#admin-course-info-panel');
         populateBatchMonths('#applicant-course', '#applicant-session', '#applicant-year', '#applicant-months');
-        initSeatGate('#personal-details-form-show', '#applicant-course', '#applicant-session', '#applicant-months', "{{ route('academics-check-seat') }}");
-        initSeatGate('#old-student-admission', '#old-course', '#old-session', '#old-months', "{{ route('academics-old-check-seat') }}");
-        initSeatGate('#student-226-admission', '#s226-course', '#s226-session', '#s226-months', "{{ route('academics-22-26-check-seat') }}");
+        // Category / disability certificates on the new, old and 22-26 forms.
+        initAdmissionDocuments('applicant');
+        initAdmissionDocuments('old');
+        initAdmissionDocuments('s226');
+        // The old-student admission form has NO seat gate: the admin may always fill
+        // it. A full / not-yet-created batch is saved as PENDING and the seat is
+        // checked when the admin approves the student.
         // NOTE: the occupied (Seat Configuration) month dropdown is handled solely by
         // loadOccupiedBatchMonths() — it enforces source:'occupied' + department scoping
         // so months only appear when a batch schedule exists for the selected

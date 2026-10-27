@@ -814,31 +814,9 @@ class InstituteController extends Controller
             ], 422);
         }
 
-        // Seat gate — only when the batch identity (course + session + batch
-        // month) actually changes. A pending application occupies no seat, so
-        // moving it into another batch must find a free seat there exactly like
-        // a fresh admission; saving unrelated fields must never be refused
-        // because the batch the student is already in is full.
-        $oldKey = fn ($value): string => mb_strtolower(trim((string) $value));
-        $batchChanged = $oldKey($student->old_course) !== $oldKey($validated['old-course'])
-            || $oldKey($student->old_session) !== $oldKey($validated['old-session'])
-            || $oldKey($student->old_months) !== $oldKey($validated['old-months']);
-
-        if ($batchChanged) {
-            $seatBlock = SeatAvailabilityService::blockReason(
-                SeatAvailabilityService::OLD_STUDENT,
-                $validated['old-course'],
-                $validated['old-session'],
-                $validated['old-months']
-            );
-            if ($seatBlock) {
-                return response()->json([
-                    'status' => 422,
-                    'message' => $seatBlock,
-                    'errors' => ['old-course' => [$seatBlock]],
-                ], 422);
-            }
-        }
+        // No seat gate on the edit form either: a pending application occupies no
+        // seat, and the seat (of whatever batch the application ends up in) is
+        // checked by the admin at approval time — ApproveOldStudentAdmission.
 
         $updateData = [
             'old_name' => $validated['old-name'],
@@ -921,17 +899,10 @@ class InstituteController extends Controller
      */
     public function Institute226StudentAdmission(Request $request)
     {
-        // Seat gate: a NEW admission is refused when the course batch has no seat
-        // limit configured, or when its seats are full (see SeatAvailabilityService).
-        $seatBlock = SeatAvailabilityService::blockReason(
-            SeatAvailabilityService::STUDENT_226,
-            $request->input('s226-course'),
-            $request->input('s226-session'),
-            $request->input('s226-months')
-        );
-        if ($seatBlock) {
-            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
-        }
+        // No seat gate here on purpose: an institute may always submit a 22-26
+        // admission, even for a batch whose seats are full or whose seat limit is
+        // not created yet. The application is saved as PENDING and the seat is
+        // checked by the admin at approval time (Approve226StudentAdmission).
 
         $request->validate([
             's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
@@ -953,7 +924,12 @@ class InstituteController extends Controller
             's226-nationality' => 'required',
             's226-centre' => 'required',
             's226-dob' => 'required|date',
+            's226-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:300',
             's226-aadhaar-img' => 'required|mimes:pdf',
+            's226-category-document' =>
+                'required_unless:s226-caste,Unreversed|mimes:pdf|max:300',
+            's226-disability-document' =>
+                'required_if:s226-physicallychallenged,Yes|mimes:pdf|max:300',
             's226-village' => 'required',
             's226-post' => 'required',
             's226-city' => 'required',
@@ -1097,6 +1073,8 @@ class InstituteController extends Controller
         foreach ([
             's226-profile-img' => 'old_profile_img',
             's226-aadhaar-img' => 'old_aadhaar_img',
+            's226-category-document' => 'category_document',
+            's226-disability-document' => 'disability_document',
             's226-class-tensupporteddocument' => 'old_class_tensupporteddocument',
             's226-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
             's226-class-twsupporteddocument' => 'old_class_twsupporteddocument',
@@ -1612,31 +1590,9 @@ class InstituteController extends Controller
             ], 422);
         }
 
-        // Seat gate — only when the batch identity (course + session + batch
-        // month) actually changes. A pending application occupies no seat, so
-        // moving it into another batch must find a free seat there exactly like
-        // a fresh admission; saving unrelated fields must never be refused
-        // because the batch the student is already in is full.
-        $s226Key = fn ($value): string => mb_strtolower(trim((string) $value));
-        $batchChanged = $s226Key($student->old_course) !== $s226Key($validated['s226-course'])
-            || $s226Key($student->old_session) !== $s226Key($validated['s226-session'])
-            || $s226Key($student->old_months) !== $s226Key($validated['s226-months']);
-
-        if ($batchChanged) {
-            $seatBlock = SeatAvailabilityService::blockReason(
-                SeatAvailabilityService::STUDENT_226,
-                $validated['s226-course'],
-                $validated['s226-session'],
-                $validated['s226-months']
-            );
-            if ($seatBlock) {
-                return response()->json([
-                    'status' => 422,
-                    'message' => $seatBlock,
-                    'errors' => ['s226-course' => [$seatBlock]],
-                ], 422);
-            }
-        }
+        // No seat gate on the edit form: a pending application occupies no seat,
+        // and the seat is checked by the admin at approval time
+        // (Approve226StudentAdmission).
 
         $updateData = [
             'old_name' => $validated['s226-name'],
@@ -2053,31 +2009,9 @@ class InstituteController extends Controller
             ], 422);
         }
 
-        // Seat gate — only when the batch identity (course + session + batch
-        // month) actually changes. A pending application occupies no seat, so
-        // moving it into another batch must find a free seat there exactly like
-        // a fresh admission; saving unrelated fields must never be refused
-        // because the batch the student is already in is full.
-        $newKey = fn ($value): string => mb_strtolower(trim((string) $value));
-        $batchChanged = $newKey($student->applicant_course) !== $newKey($validated['edit-course'])
-            || $newKey($student->applicant_course_session) !== $newKey($validated['edit-session'])
-            || $newKey($student->applicant_course_month) !== $newKey($validated['edit-batch']);
-
-        if ($batchChanged) {
-            $seatBlock = SeatAvailabilityService::blockReason(
-                SeatAvailabilityService::NEW_STUDENT,
-                $validated['edit-course'],
-                $validated['edit-session'],
-                $validated['edit-batch']
-            );
-            if ($seatBlock) {
-                return response()->json([
-                    'status' => 422,
-                    'message' => $seatBlock,
-                    'errors' => ['edit-course' => [$seatBlock]],
-                ], 422);
-            }
-        }
+        // No seat gate on the edit form: a pending application occupies no seat,
+        // and the seat is checked by the admin at approval time
+        // (ApprovecenterAdmission).
 
         $updateData = [
             'applicant_first_name' => $validated['edit-first-name'],
@@ -2272,19 +2206,10 @@ class InstituteController extends Controller
 
     public function AddInstituteStudentPersonalDetails(Request $request)
     {
-        // Seat gate: a NEW admission is refused when the course batch has no seat
-        // limit configured, or when its seats are full. Approving an application
-        // that was already submitted is deliberately NOT gated by this check.
-        $seatBlock = SeatAvailabilityService::blockReason(
-            SeatAvailabilityService::NEW_STUDENT,
-            $request->input('applicant-course'),
-            $request->input('applicant-session'),
-            $request->input('applicant-months')
-        );
-        if ($seatBlock) {
-            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
-        }
-
+        // No seat gate here on purpose: an institute may always submit a new
+        // student admission, even for a batch whose seats are full or whose seat
+        // limit is not created yet. The application is saved as PENDING and the
+        // seat is checked by the admin at approval time (ApprovecenterAdmission).
         $getData = $request->validate(
             [
                 'applicant-first-name' => 'required|min:2',
@@ -2315,6 +2240,10 @@ class InstituteController extends Controller
                 'applicant-dob' => 'required',
                 'applicant-profile-img' => 'required|mimes:png,jpg,jpeg|max:300',
                 'applicant-aadhaar-img' => 'required|mimes:pdf',
+                'applicant-category-document' =>
+                    'required_unless:applicant-caste,Unreversed|mimes:pdf|max:300',
+                'applicant-disability-document' =>
+                    'required_if:applicant-physicallychallenged,Yes|mimes:pdf|max:300',
                 'applicant-signature' => 'required|mimes:jpg,png,jpeg|max:300',
                 'applicant-centre' => 'required',
             ],
@@ -2419,6 +2348,14 @@ class InstituteController extends Controller
             $matchData['applicant_aadhaar'] = $request->file('applicant-aadhaar-img')->store('studentdetails', 'public');
         }
 
+        if ($request->hasFile('applicant-category-document')) {
+            $matchData['category_document'] = $request->file('applicant-category-document')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-disability-document')) {
+            $matchData['disability_document'] = $request->file('applicant-disability-document')->store('studentdetails', 'public');
+        }
+
         if ($request->hasFile('applicant-signature')) {
             $matchData['applicant_signature'] = $request->file('applicant-signature')->store('studentdetails', 'public');
         }
@@ -2445,12 +2382,34 @@ class InstituteController extends Controller
 
         // Enrollment generated only after admin approval — keep null on submit.
         $matchData['applicant_enrollment_no'] = null;
-        $matchData['status'] = 'pending';
-        $student = InstituteStudentPersonalDetails::create($matchData);
+        // This is only step 1 of 2: the application is not submitted until the
+        // academic step is saved (AddStudentAcademicBasicDetails flips it to
+        // 'pending'). Keeping it as a DRAFT stops an incomplete application
+        // from showing up as pending / adding to the amount due.
+        $matchData['status'] = 'draft';
+
+        // Re-submitting the personal step (e.g. after a page refresh) updates
+        // this institute's own unfinished draft instead of stacking a second
+        // application, so the academic step still links to the same record.
+        $draft = InstituteStudentPersonalDetails::where('institute_name', $getData['applicant-centre'])
+            ->where('applicant_aadhaar_no', $getData['applicant-aadhaar-no'])
+            ->where('applicant_course', $getData['applicant-course'])
+            ->where('applicant_course_session', $getData['applicant-session'])
+            ->where('applicant_course_month', $getData['applicant-months'])
+            ->where('status', 'draft')
+            ->first();
+
+        if ($draft) {
+            unset($matchData['application_no']);
+            $draft->update($matchData);
+            $student = $draft;
+        } else {
+            $student = InstituteStudentPersonalDetails::create($matchData);
+        }
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Student personal details added successfully!',
+            'message' => 'Personal details saved. Complete the academic details to submit the application.',
             'enrollment_no' => $student->applicant_enrollment_no,
             'application_no' => $student->application_no,
             'wallet_warning' => $walletWarning,
@@ -3221,6 +3180,71 @@ class InstituteController extends Controller
     }
 
     /**
+     * NEW academics: fetch batch months (course_batches) for a course + session,
+     * windowed to the selected session year — the same behaviour the old-student
+     * and 22-26 forms get from their own endpoints.
+     *
+     * The institute panel needs its own route here: /academics/batches is guarded
+     * by the ADMIN guard, so an institute session cannot read it.
+     *
+     * A session running 01/06/2026 → 31/07/2027 therefore offers
+     * June..December for year 2026 and January..July for 2027.
+     */
+    public function FetchNewBatchMonthsForInstitute(Request $request)
+    {
+        $request->validate([
+            'course'  => 'required|string',
+            'session' => 'required|string',
+        ]);
+
+        $year       = $request->query('year');
+        $department = $request->query('department');
+
+        $query = \App\Models\CourseBatch::where('course', $request->course)
+            ->where('session', $request->session)
+            ->where('status', 'active');
+
+        // Batch months come ONLY from the batch schedule of this course + session
+        // (Academics → Batch Schedule). Different courses have different batches,
+        // so there is no "every month of the session" fallback: no batch schedule
+        // means no month to pick, exactly like the old-student / 22-26 forms.
+        //
+        // Batch schedules are department-scoped: prefer the months configured for
+        // THIS department. When the course has no schedule under that exact
+        // department (the department label can be spelled differently), fall back
+        // to the course + session rows that do exist — still batch data, never a
+        // hard-coded 12-month list.
+        $months = [];
+        if ($department) {
+            $months = (clone $query)->where('department', $department)
+                ->pluck('batch_month')->unique()->values()->all();
+        }
+        if (empty($months)) {
+            $months = (clone $query)->pluck('batch_month')->unique()->values()->all();
+        }
+
+        $months = \App\Support\MonthHelper::calendarSort($months);
+
+        if ($year) {
+            $allowed = \App\Support\MonthHelper::sessionWindowMonths(
+                $request->session, $year, \App\Models\AcademicSession::class
+            );
+            if ($allowed !== null) {
+                $months = array_values(array_filter($months, function ($m) use ($allowed) {
+                    return in_array($m, $allowed, true);
+                }));
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'status'  => 200,
+            'month'   => $months,
+            'batches' => $months,
+        ]);
+    }
+
+    /**
      * OLD academics: fetch batch months (batch_schedule_old) for a department + course + session.
      * Batch is dependent on session (and course), just like the new student flow.
      */
@@ -3289,18 +3313,10 @@ class InstituteController extends Controller
 
     public function InstituteOldStudentAdmission(Request $request)
     {
-        // Seat gate: a NEW admission is refused when the course batch has no seat
-        // limit configured, or when its seats are full (see SeatAvailabilityService).
-        $seatBlock = SeatAvailabilityService::blockReason(
-            SeatAvailabilityService::OLD_STUDENT,
-            $request->input('old-course'),
-            $request->input('old-session'),
-            $request->input('old-months')
-        );
-        if ($seatBlock) {
-            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
-        }
-
+        // No seat gate here on purpose: an institute may always submit an old
+        // student admission, even for a batch whose seats are full or whose seat
+        // limit is not created yet. The application is saved as PENDING and the
+        // seat is checked by the admin at approval time (ApproveOldStudentAdmission).
         $request->validate([
             'old-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             'old-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
@@ -3324,6 +3340,10 @@ class InstituteController extends Controller
             'old-dob' => 'required|date',
             'old-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:300',
             'old-aadhaar-img' => 'required|mimes:pdf',
+            'old-category-document' =>
+                'required_unless:old-caste,Unreversed|mimes:pdf|max:300',
+            'old-disability-document' =>
+                'required_if:old-physicallychallenged,Yes|mimes:pdf|max:300',
             'old-village' => 'required',
             'old-post' => 'required',
             'old-city' => 'required',
@@ -3470,6 +3490,14 @@ class InstituteController extends Controller
 
         if ($request->hasFile('old-aadhaar-img')) {
             $matchData['old_aadhaar_img'] = $request->file('old-aadhaar-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-category-document')) {
+            $matchData['category_document'] = $request->file('old-category-document')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-disability-document')) {
+            $matchData['disability_document'] = $request->file('old-disability-document')->store('studentdetails', 'public');
         }
 
         if ($request->hasFile('old-class-tensupporteddocument')) {

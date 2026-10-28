@@ -12,7 +12,6 @@ use App\Models\LandingContents;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
 use App\Models\PlacementpartnerContent;
-use App\Models\StudentPersonalDetails;
 use App\Models\LandingStatistic;
 use App\Models\AddInstitute;
 use App\Models\YoutubeContent;
@@ -26,6 +25,7 @@ use App\Models\CareerApplication;
 use App\Models\EmployerRegistration;
 use App\Models\MembershipContent;
 use App\Models\MembershipSubmission;
+use App\Services\StudentTotalsService;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -70,7 +70,8 @@ class HomeController extends Controller
         $statsRows = LandingStatistic::all()->keyBy('stat_key');
         $dynamicCounts = [
             'courses' => CreateCourse::count(),
-            'students' => StudentPersonalDetails::count(),
+            // New + old + 22-26 approved admissions plus legacy old students.
+            'students' => StudentTotalsService::students(),
             'placements' => PlacementpartnerContent::count(),
             'members' => MemberContent::count(),
             'study_centers' => AddInstitute::count(),

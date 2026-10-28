@@ -55,6 +55,7 @@ use App\Services\ClgOldStudentViewService;
 use App\Services\OldMarksheetNumberService;
 use App\Services\OldMarksheetNumberService226;
 use App\Services\SeatAvailabilityService;
+use App\Services\StudentTotalsService;
 use App\Services\UniqueDocumentNumberService;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -9618,7 +9619,9 @@ class AdminController extends Controller
 
         $dynamicCounts = [
             'courses' => CreateCourse::count(),
-            'students' => StudentPersonalDetails::count(),
+            // New + old + 22-26 approved admissions plus legacy old students,
+            // not just the legacy studentpersonaldetails table.
+            'students' => StudentTotalsService::students(),
             'placements' => PlacementpartnerContent::count(),
             'members' => \App\Models\MembershipSubmission::where('status', 'approved')->count(),
             'study_centers' => AddInstitute::count(),

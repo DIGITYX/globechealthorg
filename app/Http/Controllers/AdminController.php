@@ -9620,7 +9620,7 @@ class AdminController extends Controller
             'courses' => CreateCourse::count(),
             'students' => StudentPersonalDetails::count(),
             'placements' => PlacementpartnerContent::count(),
-            'members' => MemberContent::count(),
+            'members' => \App\Models\MembershipSubmission::where('status', 'approved')->count(),
             'study_centers' => AddInstitute::count(),
             'unique_visitors' => \App\Models\VisitorLog::count(), // real DB count from visitor_logs
         ];

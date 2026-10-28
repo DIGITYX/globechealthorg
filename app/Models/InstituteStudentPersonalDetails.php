@@ -19,6 +19,7 @@ class InstituteStudentPersonalDetails extends Model
         'applicant_district', 'applicant_village', 'applicant_post', 'applicant_state', 'applicant_city',
         'applicant_zip', 'applicant_dob', 'applicant_profile', 'applicant_aadhaar',
         'institute_name', 'status', 'marksheet_status', 'rejected_reason', 'marksheet_rejected_reason', 'applicant_signature', 'id_card_path',
+        'category_document', 'disability_document',
     ];
 
     public function marksheets()

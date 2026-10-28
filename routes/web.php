@@ -23,6 +23,20 @@ Route::controller(HomeController::class)->group(function () {
     Route::get("aha-edge-path/{id}", "AhaEdgePathDetail")->name("aha-edge-path-detail");
     Route::get("track-visitor", "TrackVisitor")->name("track-visitor");
 });
+// ─── Shared by the admin AND the institute (centre) panel ───
+// The institute's two-step "student application" form saves its academic step
+// from a centre session, and asks for course eligibility/fees while filling
+// it. These sat behind auth:admin, so every centre request was answered with a
+// redirect/401 and the academic step could never be saved.
+Route::middleware("auth:admin,center")->group(function () {
+    Route::controller(AdminController::class)->group(function () {
+        Route::post(
+            "add-student-academic-basic-details",
+            "AddStudentAcademicBasicDetails",
+        )->name("add-student-academic-basic-details");
+        Route::get('/academics/course-details', 'GetCourseDetails')->name('academics-course-details');
+    });
+});
 Route::middleware("auth:admin")->group(function () {
     Route::controller(AdminController::class)->group(function () {
         Route::get("admin-dashboard", "index")->name("admindashboard");
@@ -146,10 +160,6 @@ Route::middleware("auth:admin")->group(function () {
         "add-student-personal-details",
     "AddStudentPersonalDetails",
         )->name("add-student-personal-details");
-    Route::post(
-        "add-student-academic-basic-details",
-    "AddStudentAcademicBasicDetails",
-        )->name("add-student-academic-basic-details");
     Route::post(
         "add-student-academic-pg-details",
     "AddStudentAcademicPgDetails",
@@ -604,8 +614,6 @@ Route::middleware("auth:admin")->group(function () {
     Route::delete("/academics/batches/delete-by-course-session", "DeleteCourseBatchByCourseSession")->name("academics-delete-batch-by-course-session");
     Route::delete("/academics/batches/{id}", "DeleteCourseBatch")->name("academics-delete-batch");
     Route::patch("/academics/batches/toggle-status", "ToggleCourseBatchStatus")->name("academics-toggle-batch-status");
-    // Course Details API
-    Route::get('/academics/course-details', 'GetCourseDetails')->name('academics-course-details');
     // Academics Old - Session (using session_old table)
     Route::post("academics-old/session", "AddOldAcademicSession")->name("academics-old-add-session");
     Route::get("academics-old/session", "FetchOldAcademicSessions")->name("academics-old-fetch-sessions");
@@ -1082,6 +1090,10 @@ Route::middleware("auth:center")->group(function () {
         "institute-old-student-admission",
     "InstituteOldStudentAdmission",
         )->name("institute-old-student-admission");
+    Route::get(
+        "institute/batch-months",
+    "FetchNewBatchMonthsForInstitute",
+        )->name("institute-batch-months-fetch");
     Route::get(
         "institute/old-courses",
     "FetchOldCoursesForInstitute",

@@ -78,24 +78,92 @@ class MonthHelper
      */
     public static function monthsForSessionYear(string $sessionName, ?string $year, string $modelClass): array
     {
-        if (! $year || ! preg_match('/^\d{4}$/', $year)) {
-            return [];
+        return self::sessionWindowMonths($sessionName, $year, $modelClass) ?? [];
+    }
+
+    /**
+     * The active window (start, end) of an academic session, or null when it
+     * cannot be determined at all.
+     *
+     * The session row is preferred. When it is missing — a session that only
+     * exists in the admission dropdowns, e.g. "2025-26" in a deployment where
+     * that row was never created — the window is derived from the session name,
+     * because every academic session runs from June of its first year to the end
+     * of July of its second: "2026-27" → 01/06/2026 … 31/07/2027.
+     *
+     * @return array{0: Carbon, 1: Carbon}|null
+     */
+    public static function sessionWindow(string $sessionName, string $modelClass): ?array
+    {
+        $sessionRow = $modelClass::where('session_name', $sessionName)->first();
+
+        if ($sessionRow && ! empty($sessionRow->start_date) && ! empty($sessionRow->end_date)) {
+            $sessionStart = self::parseSessionDate($sessionRow->start_date);
+            $sessionEnd   = self::parseSessionDate($sessionRow->end_date);
+
+            if ($sessionStart !== null && $sessionEnd !== null) {
+                return [$sessionStart, $sessionEnd];
+            }
         }
+
+        return self::windowFromSessionName($sessionName);
+    }
+
+    /**
+     * "2026-27" / "2026-2027" → 01/06/2026 … 31/07/2027, or null when the name
+     * carries no year range.
+     *
+     * @return array{0: Carbon, 1: Carbon}|null
+     */
+    private static function windowFromSessionName(string $sessionName): ?array
+    {
+        if (! preg_match('/(\d{4})\s*-\s*(\d{2,4})/', $sessionName, $matches)) {
+            return null;
+        }
+
+        $startYear = (int) $matches[1];
+        $endYear   = (int) $matches[2];
+
+        if ($endYear < 100) {
+            // "2026-27" → 2027; "1999-00" → 2000.
+            $endYear += intdiv($startYear, 100) * 100;
+            if ($endYear < $startYear) {
+                $endYear += 100;
+            }
+        }
+
+        return [
+            Carbon::create($startYear, 6, 1, 0, 0, 0),
+            Carbon::create($endYear, 7, 31, 23, 59, 59),
+        ];
+    }
+
+    /**
+     * Month names that fall inside the given calendar year of a session.
+     *
+     * Returns null when the session window cannot be resolved at all (nothing to
+     * filter by — the caller should leave its month list untouched), and an empty
+     * array when the session is known but that year lies OUTSIDE its window, so a
+     * caller can honestly report "no months" instead of every month of the year.
+     *
+     * @return array<int, string>|null
+     */
+    public static function sessionWindowMonths(string $sessionName, ?string $year, string $modelClass): ?array
+    {
+        if (! $year || ! preg_match('/^\d{4}$/', (string) $year)) {
+            return null;
+        }
+
+        $window = self::sessionWindow($sessionName, $modelClass);
+
+        if ($window === null) {
+            return null;
+        }
+
+        [$sessionStart, $sessionEnd] = $window;
 
         $yearStart = Carbon::create((int) $year, 1, 1, 0, 0, 0);
         $yearEnd   = Carbon::create((int) $year, 12, 31, 23, 59, 59);
-
-        $sessionRow = $modelClass::where('session_name', $sessionName)->first();
-        if (! $sessionRow || empty($sessionRow->start_date) || empty($sessionRow->end_date)) {
-            return [];
-        }
-
-        $sessionStart = self::parseSessionDate($sessionRow->start_date);
-        $sessionEnd   = self::parseSessionDate($sessionRow->end_date);
-
-        if ($sessionStart === null || $sessionEnd === null) {
-            return [];
-        }
 
         $overlapStart = $sessionStart->max($yearStart);
         $overlapEnd   = $sessionEnd->min($yearEnd);

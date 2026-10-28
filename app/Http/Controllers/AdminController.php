@@ -94,6 +94,9 @@ class AdminController extends Controller
 {
     public function __construct()
     {
+        // GetCourseDetails + AddStudentAcademicBasicDetails are shared with the
+        // institute (centre) panel, so they carry their own auth:admin,center
+        // route middleware — see routes/web.php.
         $this->middleware("auth:admin", [
             "except" => [
                 "ConsolidatedMarksheet",
@@ -101,6 +104,8 @@ class AdminController extends Controller
                 "PassoutTranscriptCard",
                 "PassoutCertificate",
                 "CourseFetch",
+                "GetCourseDetails",
+                "AddStudentAcademicBasicDetails",
             ],
         ]);
     }
@@ -2553,18 +2558,16 @@ class AdminController extends Controller
 
     public function AddStudentPersonalDetails(Request $request)
     {
-        // Seat gate: a NEW admission is refused when the course batch has no seat
-        // limit configured, or when its seats are full. Approving an application
-        // that was already submitted is deliberately NOT gated by this check.
-        $seatBlock = SeatAvailabilityService::blockReason(
+        // Seat check — this does NOT stop the admin from filling the form. The new
+        // student record is always saved as PENDING (approval comes later, after the
+        // academic details); the batch's seat is checked when it is approved
+        // (ApprovecenterAdmission).
+        $seatState = SeatAvailabilityService::resolve(
             SeatAvailabilityService::NEW_STUDENT,
             $request->input('applicant-course'),
             $request->input('applicant-session'),
             $request->input('applicant-months')
         );
-        if ($seatBlock) {
-            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
-        }
 
         $getData = $request->validate(
             [
@@ -2596,6 +2599,10 @@ class AdminController extends Controller
                 "applicant-profile-img" =>
                     "required|mimes:png,jpg,jpeg|max:300",
                 "applicant-aadhaar-img" => "required|mimes:pdf",
+                "applicant-category-document" =>
+                    "required_unless:applicant-caste,Unreversed|mimes:pdf|max:300",
+                "applicant-disability-document" =>
+                    "required_if:applicant-physicallychallenged,Yes|mimes:pdf|max:300",
                 "applicant-signature" => "required|mimes:jpg,png,jpeg|max:300",
                 "applicant-centre" => [
                     'required_without:applicant-course-department',
@@ -2746,6 +2753,18 @@ class AdminController extends Controller
                 ->store("studentdetails", "public");
         }
 
+        if ($request->hasFile("applicant-category-document")) {
+            $matchData["category_document"] = $request
+                ->file("applicant-category-document")
+                ->store("studentdetails", "public");
+        }
+
+        if ($request->hasFile("applicant-disability-document")) {
+            $matchData["disability_document"] = $request
+                ->file("applicant-disability-document")
+                ->store("studentdetails", "public");
+        }
+
         if ($request->hasFile("applicant-signature")) {
             $matchData["applicant_signature"] = $request
                 ->file("applicant-signature")
@@ -2753,14 +2772,44 @@ class AdminController extends Controller
         }
 
         // Save to InstituteStudentPersonalDetails (same as institute panel new student)
-        // No enrollment generated yet, no wallet check - wallet is checked after academic details
+        // No enrollment generated yet, no wallet check - wallet is checked after academic
+        // details. This is step 1 of 2, so the record is kept as a DRAFT: it only
+        // becomes a submitted (pending) application once the academic step is
+        // saved, and an incomplete form never shows in the pending tabs nor adds
+        // to the institute's amount due. A full batch / missing seat only warns
+        // here; the seat itself is checked when the admin approves the student.
         $matchData['applicant_enrollment_no'] = null;
-        $matchData['status'] = 'pending';
-        $student = InstituteStudentPersonalDetails::create($matchData);
+        $matchData['status'] = 'draft';
+
+        // Re-sending step 1 (e.g. after a page refresh) updates the same
+        // unfinished draft instead of creating a second application.
+        $draft = InstituteStudentPersonalDetails::where('applicant_aadhaar_no', $getData['applicant-aadhaar-no'])
+            ->where('applicant_course', $getData['applicant-course'])
+            ->where('applicant_course_session', $getData['applicant-session'])
+            ->where('applicant_course_month', $getData['applicant-months'])
+            ->where('status', 'draft')
+            ->first();
+
+        if ($draft) {
+            unset($matchData['application_no']);
+            $draft->update($matchData);
+            $student = $draft;
+        } else {
+            $student = InstituteStudentPersonalDetails::create($matchData);
+        }
+
+        $seatWarning = ! $seatState['configured']
+            ? 'No seat is created for this course batch. Create the seat in Academics → Occupied, then approve this application from the pending tab.'
+            : (! empty($seatState['full'])
+                ? 'All ' . $seatState['total'] . ' seat(s) of this course batch are already occupied. Increase the seat limit, then approve this application from the pending tab.'
+                : null);
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Student personal details added successfully!',
+            'message' => $seatWarning
+                ? 'Personal details saved. Complete the academic details to submit the application. ' . $seatWarning
+                : 'Personal details saved. Complete the academic details to submit the application.',
+            'seat_warning' => $seatWarning,
             'application_no' => $student->application_no,
         ]);
     }
@@ -4743,6 +4792,36 @@ class AdminController extends Controller
             ]);
         }
 
+        // Seat check FIRST (before any wallet debit): the batch must have a seat
+        // limit created in Academics → Old → Occupied, and it must still have a
+        // free seat. Otherwise the admission stays PENDING and the admin is told
+        // what to do — create the seat, or increase the seat limit.
+        $seatState = SeatAvailabilityService::resolve(
+            SeatAvailabilityService::OLD_STUDENT,
+            $student->old_course,
+            $student->old_session,
+            $student->old_months
+        );
+
+        if (! $seatState['configured']) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Cannot approve: no seat is created for this course batch'
+                    . self::seatBatchLabel($student->old_course, $student->old_session, $student->old_months)
+                    . '. Please create the seat in Academics → Old → Occupied, then approve this student.',
+            ], 422);
+        }
+
+        if (! empty($seatState['full'])) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Cannot approve: all ' . $seatState['total']
+                    . ' seat(s) of this course batch are already occupied'
+                    . self::seatBatchLabel($student->old_course, $student->old_session, $student->old_months)
+                    . '. Please increase the seat limit in Academics → Old → Occupied, then approve this student.',
+            ], 422);
+        }
+
         // Cross-section duplicate check at approval time.
         if ($student->old_aadhaar_no && $student->old_course && $student->old_session && $student->old_months) {
             $duplicate = $this->findDuplicateAadhaarAdmission(
@@ -4815,6 +4894,21 @@ class AdminController extends Controller
             'status' => 200,
             'message' => 'Student admission approved successfully!',
         ]);
+    }
+
+    /**
+     * " (course – session – batch)" for the seat warning messages, or '' when the
+     * student's batch key is incomplete.
+     */
+    private static function seatBatchLabel(?string $course, ?string $session, ?string $month): string
+    {
+        $parts = array_values(array_filter([
+            trim((string) $course),
+            trim((string) $session),
+            trim((string) $month),
+        ], fn ($part) => $part !== ''));
+
+        return $parts ? ' (' . implode(' – ', $parts) . ')' : '';
     }
 
     // ── Old Student Institute Admission: Reject ──
@@ -6638,17 +6732,16 @@ class AdminController extends Controller
 
     public function OldStudentAdmission(Request $request)
     {
-        // Seat gate: a NEW admission is refused when the course batch has no seat
-        // limit configured, or when its seats are full (see SeatAvailabilityService).
-        $seatBlock = SeatAvailabilityService::blockReason(
+        // Seat check — this does NOT stop the admin from filling the form. A batch
+        // whose seat was never created in Academics → Old → Occupied, or whose
+        // seats are all occupied, is saved as PENDING instead of approved; the
+        // seat is checked again when the admin approves it (ApproveOldStudentAdmission).
+        $seatState = SeatAvailabilityService::resolve(
             SeatAvailabilityService::OLD_STUDENT,
             $request->input('old-course'),
             $request->input('old-session'),
             $request->input('old-months')
         );
-        if ($seatBlock) {
-            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
-        }
 
         $request->validate(
             [
@@ -6674,6 +6767,10 @@ class AdminController extends Controller
                 "old-dob" => "required|date",
                 "old-profile-img" => "required|mimes:jpg,jpeg,png,gif|max:300",
                 "old-aadhaar-img" => "required|mimes:pdf",
+                "old-category-document" =>
+                    "required_unless:old-caste,Unreversed|mimes:pdf|max:300",
+                "old-disability-document" =>
+                    "required_if:old-physicallychallenged,Yes|mimes:pdf|max:300",
                 "old-village" => "required",
                 "old-post" => "required",
                 "old-city" => "required",
@@ -6850,6 +6947,18 @@ class AdminController extends Controller
                 ->store("studentdetails", "public");
         }
 
+        if ($request->hasFile("old-category-document")) {
+            $matchData["category_document"] = $request
+                ->file("old-category-document")
+                ->store("studentdetails", "public");
+        }
+
+        if ($request->hasFile("old-disability-document")) {
+            $matchData["disability_document"] = $request
+                ->file("old-disability-document")
+                ->store("studentdetails", "public");
+        }
+
         if ($request->hasFile("old-class-tensupporteddocument")) {
             $matchData["old_class_tensupporteddocument"] = $request
                 ->file("old-class-tensupporteddocument")
@@ -6870,21 +6979,33 @@ class AdminController extends Controller
 
         // The admin applies for the student on behalf of an institute — the course
         // amount is cut from the institute's wallet. No payment section in the form.
-        //   • Sufficient balance  → directly approved + wallet debit
-        //   • Insufficient balance → saved as PENDING + error shown to admin
-        // (The record is saved in both cases so it can be approved later.)
+        //   • Seat free + sufficient balance → directly approved + wallet debit
+        //   • Seats full / seat not created / insufficient balance → saved as PENDING
+        //     with the reason shown to the admin
+        // (The record is saved in every case so it can be approved later.)
         $institute = \App\Models\AddInstitute::where('institute_name', $matchData['old_centre'])->first();
         $courseFees = $institute
             ? \App\Models\OldCenterFee::resolveForAdmission($institute, $matchData['old_course'], $matchData['old_duration'] ?? null)
             : 0;
+
+        $seatWarning = null;
+        if (! $seatState['configured']) {
+            $seatWarning = 'No seat is created for this course batch. Create the seat in Academics → Old → Occupied, then approve this application from the pending tab.';
+        } elseif (! empty($seatState['full'])) {
+            $seatWarning = 'All ' . $seatState['total'] . ' seat(s) of this course batch are already occupied. Increase the seat limit, then approve this application from the pending tab.';
+        }
 
         $walletWarning = null;
         $walletService = new \App\Services\WalletService();
 
         if ($institute && $courseFees > 0 && !$walletService->hasSufficientBalance($institute->id, $courseFees)) {
             $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+            $walletWarning = "Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
+        }
+
+        if ($seatWarning || $walletWarning) {
+            // Pending applications consume no seat: the seat is checked again on approval.
             $matchData['status'] = 'pending';
-            $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
         } else {
             $matchData['status'] = 'approved';
             $matchData['enrollment_no'] = $this->oldStudentEnrollmentNumber($request['old-session'] ?? null, $request['year'] ?? null);
@@ -6917,12 +7038,21 @@ class AdminController extends Controller
         }
 
         if ($result) {
+            if ($seatWarning || $walletWarning) {
+                return response()->json([
+                    "status" => 200,
+                    "message" => "Student data saved as PENDING (not approved). "
+                        . trim($seatWarning . ' ' . $walletWarning),
+                    "seat_warning" => (bool) $seatWarning,
+                    "wallet_warning" => (bool) $walletWarning,
+                ]);
+            }
+
             return response()->json([
                 "status" => 200,
-                "message" => $walletWarning
-                    ? "Student data saved. " . $walletWarning
-                    : "Student Data Successfully Added and Approved",
-                "wallet_warning" => (bool) $walletWarning,
+                "message" => "Student Data Successfully Added and Approved",
+                "seat_warning" => false,
+                "wallet_warning" => false,
             ]);
         } else {
             return response()->json([
@@ -7464,6 +7594,35 @@ class AdminController extends Controller
                 "status" => 404,
                 "message" => "Student application not found.",
             ], 404);
+        }
+
+        // Seat check FIRST (before any wallet debit): the batch must have a seat
+        // limit created in Academics → Occupied and it must still have a free seat.
+        // Otherwise the admission stays PENDING and the admin is told what to do.
+        $seatState = SeatAvailabilityService::resolve(
+            SeatAvailabilityService::NEW_STUDENT,
+            $status->applicant_course,
+            $status->applicant_course_session,
+            $status->applicant_course_month
+        );
+
+        if (! $seatState['configured']) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Cannot approve: no seat is created for this course batch'
+                    . self::seatBatchLabel($status->applicant_course, $status->applicant_course_session, $status->applicant_course_month)
+                    . '. Please create the seat in Academics → Occupied, then approve this student.',
+            ], 422);
+        }
+
+        if (! empty($seatState['full'])) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Cannot approve: all ' . $seatState['total']
+                    . ' seat(s) of this course batch are already occupied'
+                    . self::seatBatchLabel($status->applicant_course, $status->applicant_course_session, $status->applicant_course_month)
+                    . '. Please increase the seat limit in Academics → Occupied, then approve this student.',
+            ], 422);
         }
 
         // Cross-section duplicate check at approval time.
@@ -8426,7 +8585,12 @@ class AdminController extends Controller
         }
 
         try {
-            $fallbackToAllMonths = $request->input('source') !== 'occupied';
+            $source = $request->input('source');
+            $isAdmission = $source === 'admission';
+            // Only the legacy datesheet / exam flows keep the "all months"
+            // fallback. The new-student admission form and Seat Configuration
+            // take their months from the batch schedule alone: no batch → no month.
+            $fallbackToAllMonths = ! in_array($source, ['occupied', 'admission'], true);
 
             $batchQuery = \App\Models\CourseBatch::where('course', $course)
                 ->where('session', $session)
@@ -8436,19 +8600,23 @@ class AdminController extends Controller
             // (occupied) month filter must only show months from a batch
             // schedule created for THIS exact department + course + session —
             // otherwise a batch with the same course/session under a different
-            // department leaks its months in. Only enforce this for the
-            // occupied source (and only when a department was supplied) so the
-            // datesheet / exam flows keep their existing behaviour.
-            if (!$fallbackToAllMonths && $department) {
-                $batchQuery->where('department', $department);
+            // department leaks its months in. The admission form prefers this
+            // department's months too, but falls back to the course's own batch
+            // rows when the department label is spelt differently.
+            $batches = [];
+            if ($department && ! $fallbackToAllMonths) {
+                $batches = (clone $batchQuery)->where('department', $department)->pluck('batch_month')->toArray();
+                if (empty($batches) && $isAdmission) {
+                    $batches = (clone $batchQuery)->pluck('batch_month')->toArray();
+                }
+            } else {
+                $batches = (clone $batchQuery)->pluck('batch_month')->toArray();
             }
-
-            $batches = $batchQuery->pluck('batch_month')->toArray();
 
             if (empty($batches)) {
                 if (!$fallbackToAllMonths) {
                     // Months must come from batch schedule only — no all-months fallback
-                    // when populating the Seat Configuration (occupied) month filter.
+                    // for the Seat Configuration (occupied) or the admission form.
                     return response()->json([
                         'success' => true,
                         'batches' => [],
@@ -8542,13 +8710,16 @@ class AdminController extends Controller
 
             // When a year is selected, restrict batch months to those that fall
             // inside the intersection of that calendar year and the session's
-            // start_date/end_date window.
-            // (Applied for the institute admission form's new-student flow which
-            // doesn't send a 'source' param, and for the admin occupied flow which
-            // sends source=occupied.)
+            // start/end window (01/06 of the first year → 31/07 of the second, so
+            // session 2026-27 offers June..December for 2026 and January..July for
+            // 2027), exactly like the old-student and 22-26 admission forms.
+            // (Applied for the new-student admission form which doesn't send a
+            // 'source' param, and for the admitted flow which sends source=occupied.)
+            // A year outside the session's window yields NO months; a session whose
+            // window cannot be resolved at all leaves the list untouched.
             if ($calendarYear) {
-                $allowedMonths = \App\Support\MonthHelper::monthsForSessionYear($session, $calendarYear, AcademicSession::class);
-                if ($allowedMonths) {
+                $allowedMonths = \App\Support\MonthHelper::sessionWindowMonths($session, $calendarYear, AcademicSession::class);
+                if ($allowedMonths !== null) {
                     $batches = array_values(array_filter($batches, function ($m) use ($allowedMonths) {
                         return in_array($m, $allowedMonths, true);
                     }));
@@ -9449,7 +9620,7 @@ class AdminController extends Controller
             'courses' => CreateCourse::count(),
             'students' => StudentPersonalDetails::count(),
             'placements' => PlacementpartnerContent::count(),
-            'members' => MemberContent::count(),
+            'members' => \App\Models\MembershipSubmission::where('status', 'approved')->count(),
             'study_centers' => AddInstitute::count(),
             'unique_visitors' => \App\Models\VisitorLog::count(), // real DB count from visitor_logs
         ];
@@ -9507,7 +9678,8 @@ class AdminController extends Controller
             'applicant_aadhaar_no', 'applicant_aadhaar', 'applicant_signature',
             'applicant_nationality', 'applicant_district', 'applicant_city', 'applicant_state', 'applicant_zip', 'applicant_village', 'applicant_post',
             'applicant_course_department', 'applicant_course', 'applicant_course_month',
-            'applicant_course_session', 'applicant_course_year', 'applicant_profile', 'institute_name', 'status', 'rejected_reason'
+            'applicant_course_session', 'applicant_course_year', 'applicant_profile', 'institute_name', 'status', 'rejected_reason',
+            'category_document', 'disability_document'
         );
 
         if ($request->filled('institute')) {
@@ -15144,17 +15316,16 @@ class AdminController extends Controller
      */
     public function Student226Admission(Request $request)
     {
-        // Seat gate: a NEW admission is refused when the course batch has no seat
-        // limit configured, or when its seats are full (see SeatAvailabilityService).
-        $seatBlock = SeatAvailabilityService::blockReason(
+        // Seat check — this does NOT stop the admin from filling the form. A batch
+        // whose seat was never created in Academics → 22-26 → Occupied, or whose
+        // seats are all occupied, is saved as PENDING instead of approved; the seat
+        // is checked again when the admin approves it (Approve226StudentAdmission).
+        $seatState = SeatAvailabilityService::resolve(
             SeatAvailabilityService::STUDENT_226,
             $request->input('s226-course'),
             $request->input('s226-session'),
             $request->input('s226-months')
         );
-        if ($seatBlock) {
-            return response()->json(['status' => 422, 'message' => $seatBlock], 422);
-        }
 
         $request->validate([
             's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
@@ -15178,6 +15349,10 @@ class AdminController extends Controller
             's226-dob' => 'required|date',
             's226-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:300',
             's226-aadhaar-img' => 'required|mimes:pdf',
+            's226-category-document' =>
+                'required_unless:s226-caste,Unreversed|mimes:pdf|max:300',
+            's226-disability-document' =>
+                'required_if:s226-physicallychallenged,Yes|mimes:pdf|max:300',
             's226-village' => 'required',
             's226-post' => 'required',
             's226-city' => 'required',
@@ -15284,6 +15459,8 @@ class AdminController extends Controller
         foreach ([
             's226-profile-img' => 'old_profile_img',
             's226-aadhaar-img' => 'old_aadhaar_img',
+            's226-category-document' => 'category_document',
+            's226-disability-document' => 'disability_document',
             's226-class-tensupporteddocument' => 'old_class_tensupporteddocument',
             's226-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
             's226-class-twsupporteddocument' => 'old_class_twsupporteddocument',
@@ -15295,8 +15472,9 @@ class AdminController extends Controller
 
         // The admin applies for the student on behalf of an institute — the course
         // amount is cut from the institute's wallet. No payment section in the form.
-        //   • Sufficient balance  → directly approved + wallet debit
-        //   • Insufficient balance → saved as PENDING + warning shown to admin
+        //   • Seat free + sufficient balance → directly approved + wallet debit
+        //   • Seats full / seat not created / insufficient balance → saved as PENDING
+        //     with the reason shown to the admin
         //
         // 22-26 fee logic (session based, "set current" optional):
         //   - Selected session is marked "current" → NEW fee (old_center_fees_22_26.new_fee)
@@ -15307,13 +15485,24 @@ class AdminController extends Controller
             ? \App\Models\OldCenterFee226::resolveForAdmission($institute, $matchData['old_course'], $matchData['old_session'] ?? null, $matchData['old_duration'] ?? null)
             : 0;
 
+        $seatWarning = null;
+        if (! $seatState['configured']) {
+            $seatWarning = 'No seat is created for this course batch. Create the seat in Academics → 22-26 → Occupied, then approve this application from the pending tab.';
+        } elseif (! empty($seatState['full'])) {
+            $seatWarning = 'All ' . $seatState['total'] . ' seat(s) of this course batch are already occupied. Increase the seat limit, then approve this application from the pending tab.';
+        }
+
         $walletWarning = null;
         $walletService = new \App\Services\WalletService();
 
         if ($institute && $courseFees > 0 && !$walletService->hasSufficientBalance($institute->id, $courseFees)) {
             $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+            $walletWarning = "Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
+        }
+
+        if ($seatWarning || $walletWarning) {
+            // Pending applications consume no seat: the seat is checked again on approval.
             $matchData['status'] = 'pending';
-            $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
         } else {
             $matchData['status'] = 'approved';
             $matchData['enrollment_no'] = $this->student226EnrollmentNumber($request['s226-session'] ?? null, $request['year'] ?? null);
@@ -15346,12 +15535,21 @@ class AdminController extends Controller
         }
 
         if ($result) {
+            if ($seatWarning || $walletWarning) {
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Student data saved as PENDING (not approved). '
+                        . trim($seatWarning . ' ' . $walletWarning),
+                    'seat_warning' => (bool) $seatWarning,
+                    'wallet_warning' => (bool) $walletWarning,
+                ]);
+            }
+
             return response()->json([
                 'status' => 200,
-                'message' => $walletWarning
-                    ? "Student data saved. " . $walletWarning
-                    : "Student Data Successfully Added and Approved",
-                'wallet_warning' => (bool) $walletWarning,
+                'message' => 'Student Data Successfully Added and Approved',
+                'seat_warning' => false,
+                'wallet_warning' => false,
             ]);
         }
         return response()->json(['status' => 500, 'message' => 'Something went wrong!']);
@@ -15559,6 +15757,36 @@ class AdminController extends Controller
                 'status' => 200,
                 'message' => 'Student admission is already approved.',
             ]);
+        }
+
+        // Seat check FIRST (before any wallet debit): the batch must have a seat
+        // limit created in Academics → 22-26 → Occupied and it must still have a
+        // free seat. Otherwise the admission stays PENDING and the admin is told
+        // what to do — create the seat, or increase the seat limit.
+        $seatState = SeatAvailabilityService::resolve(
+            SeatAvailabilityService::STUDENT_226,
+            $student->old_course,
+            $student->old_session,
+            $student->old_months
+        );
+
+        if (! $seatState['configured']) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Cannot approve: no seat is created for this course batch'
+                    . self::seatBatchLabel($student->old_course, $student->old_session, $student->old_months)
+                    . '. Please create the seat in Academics → 22-26 → Occupied, then approve this student.',
+            ], 422);
+        }
+
+        if (! empty($seatState['full'])) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'Cannot approve: all ' . $seatState['total']
+                    . ' seat(s) of this course batch are already occupied'
+                    . self::seatBatchLabel($student->old_course, $student->old_session, $student->old_months)
+                    . '. Please increase the seat limit in Academics → 22-26 → Occupied, then approve this student.',
+            ], 422);
         }
 
         // Cross-section duplicate check at approval time.

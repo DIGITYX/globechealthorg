@@ -27,6 +27,7 @@ class OldStudentfromInstituteNew extends Model
         'old_class_twmarksobtained', 'old_class_twsupporteddocument',
         'bar_code', 'serial_no', 'certificate_serial_no', 'certificate_barcode', 'application_no', 'password', 'enrollment_no', 'status', 'reject_reason',
         'legacy_clg_admission_id',
+        'category_document', 'disability_document',
     ];
 
     public function marksheets()

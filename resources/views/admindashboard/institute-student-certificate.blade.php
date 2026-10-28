@@ -142,14 +142,14 @@
                     </div>
 
                 </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 120px; margin-top: 15px; position: relative;">
+                <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 80px; margin-top: 15px; position: relative;">
                     <div>
                         <img src="https://quickchart.io/barcode?type=code39&text={{ $document->barcode_value ?? $student->applicant_enrollment_no }}" alt="barcode" style="height: 40px; width: 100%;">
                     </div>
                     {{-- Accreditation marks: absolutely placed in the empty gap between the
                          barcode (ends x≈460) and the Director block (starts x≈663), so
                          neither bottom row moves. --}}
-                    <div class="cert-accred" style="position: absolute; left: 427px; top: 4px; width: 180px;">
+                    <div class="cert-accred" style="position: absolute; left: 413px; top: 4px; width: 180px;">
                         @include('verification._accreditation-logos', ['accredSize' => 56, 'accredSize2W' => 56, 'accredSize2H' => 52])
                     </div>
                     <div>

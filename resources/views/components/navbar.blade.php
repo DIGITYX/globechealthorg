@@ -146,19 +146,34 @@
                             institute zone
                         </a>
                         @php
-                            // Navbar Institute Zone dropdown — static labels/links for now.
-                            $instituteZoneItems = [
-                                ['linkName' => 'accreditations & recognitions', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'online affiliation', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'affiliation process', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'affiliated institutes', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'campus & facilities', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'research & development', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'governance & policies', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'industry collaborations', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'innovation & incubation center', 'linkAddress' => 'javascript:void(0)'],
-                                ['linkName' => 'events & conferences', 'linkAddress' => 'javascript:void(0)'],
+                            // Navbar Institute Zone dropdown — built from
+                            // AboutUsContent::instituteZonePages() so every
+                            // link targets its admin-editable content page
+                            // (same pattern as the Academics / Student Support
+                            // / Media dropdowns). "online affiliation" and
+                            // "affiliated institutes" have no page yet, so they
+                            // stay placeholders, kept at their original
+                            // position in the list.
+                            $instituteZonePlaceholders = [
+                                'accreditations-recognitions' => 'online affiliation',
+                                'affiliation-process' => 'affiliated institutes',
                             ];
+                            $instituteZoneItems = [];
+                            foreach (\App\Models\AboutUsContent::instituteZonePages() as $zonePageKey => $zonePageCfg) {
+                                $zoneLink = \App\Models\AboutUsContent::map($zonePageKey)['link'] ?? [];
+                                $instituteZoneItems[] = [
+                                    'linkName' => $zoneLink['title'] ?? $zonePageCfg['nav'],
+                                    'linkAddress' => trim((string) ($zoneLink['body'] ?? '')) !== '' ? $zoneLink['body'] : 'javascript:void(0)',
+                                ];
+
+                                $zoneSlug = preg_replace('/^institute-zone-/', '', $zonePageKey);
+                                if (isset($instituteZonePlaceholders[$zoneSlug])) {
+                                    $instituteZoneItems[] = [
+                                        'linkName' => $instituteZonePlaceholders[$zoneSlug],
+                                        'linkAddress' => 'javascript:void(0)',
+                                    ];
+                                }
+                            }
                         @endphp
                         <x-Navmenu :menuitems="$instituteZoneItems" />
                     </li>

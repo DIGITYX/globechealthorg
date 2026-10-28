@@ -1726,10 +1726,11 @@
                                                                         <div class="col-md-6 ps-1 mb-2">
                                                                             <div class="input-group">
                                                                                 <span class="input-group-text main-font fze" id="profile">Profile</span>
-                                                                                <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="profile">
+                                                                                <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="profile" accept=".jpg,.jpeg,.png" required>
                                                                             </div>
-                                                                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 100KB</small>
+                                                                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 300KB (required)</small>
                                                                         </div>
+                                                                        <x-admission-documents prefix="applicant" />
                                                                         <div class="col-md-6 ps-1 mb-2">
                                                                             <div class="input-group">
                                                                                 <span class="input-group-text main-font fze" id="applicantAadhaar">Aadhaar</span>
@@ -5946,6 +5947,26 @@
                                             <h6 class="card-title fze mb-2">Aadhaar Card</h6>
                                             <p class="text-muted fze mb-2">Identity Proof</p>
                                             <a id="view-aadhaar-download" href="#" target="_blank" class="btn btn-sm btn-warning fze"><i class="bi bi-file-earmark-pdf me-1"></i> View/Download</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body text-center">
+                                            <h6 class="card-title fze mb-2">Category Certificate</h6>
+                                            <p class="text-muted fze mb-2">Caste / Category proof</p>
+                                            <a id="view-category-download" href="#" target="_blank" class="btn btn-sm btn-warning fze" style="display:none;"><i class="bi bi-file-earmark-pdf me-1"></i> View/Download</a>
+                                            <p id="view-category-unavail" class="text-muted fze mb-0">Not available</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body text-center">
+                                            <h6 class="card-title fze mb-2">Disability Certificate</h6>
+                                            <p class="text-muted fze mb-2">Disability proof</p>
+                                            <a id="view-disability-download" href="#" target="_blank" class="btn btn-sm btn-warning fze" style="display:none;"><i class="bi bi-file-earmark-pdf me-1"></i> View/Download</a>
+                                            <p id="view-disability-unavail" class="text-muted fze mb-0">Not available</p>
                                         </div>
                                     </div>
                                 </div>

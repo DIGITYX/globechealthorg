@@ -66,27 +66,16 @@ class HomeController extends Controller
                     : $plainText;
         });
 
-        // Stats counters
-        $statsRows = LandingStatistic::all()->keyBy('stat_key');
-        $dynamicCounts = [
-            'courses' => CreateCourse::count(),
-            // New + old + 22-26 approved admissions plus legacy old students.
-            'students' => StudentTotalsService::students(),
-            'placements' => PlacementpartnerContent::count(),
-            'members' => MemberContent::count(),
-            'study_centers' => AddInstitute::count(),
-        ];
-        $statsCourses = $statsRows->has('courses') ? ($statsRows['courses']->use_dynamic ? $dynamicCounts['courses'] : $statsRows['courses']->stat_value) : $dynamicCounts['courses'];
-        $statsStudents = $statsRows->has('students') ? ($statsRows['students']->use_dynamic ? $dynamicCounts['students'] : $statsRows['students']->stat_value) : $dynamicCounts['students'];
-        $statsPlacements = $statsRows->has('placements') ? ($statsRows['placements']->use_dynamic ? $dynamicCounts['placements'] : $statsRows['placements']->stat_value) : $dynamicCounts['placements'];
-        $statsMembers = $statsRows->has('members') ? ($statsRows['members']->use_dynamic ? $dynamicCounts['members'] : $statsRows['members']->stat_value) : $dynamicCounts['members'];
-        $statsCenters = $statsRows->has('study_centers') ? ($statsRows['study_centers']->use_dynamic ? $dynamicCounts['study_centers'] : $statsRows['study_centers']->stat_value) : $dynamicCounts['study_centers'];
-
-        // Unique visitors count (respects the static/dynamic toggle, like every other stat)
-        $visitorStat = $statsRows->get('unique_visitors');
-        $uniqueVisitors = $visitorStat
-            ? ($visitorStat->use_dynamic ? VisitorLog::count() : $visitorStat->stat_value)
-            : VisitorLog::count();
+        // Stats counters — one shared source with the admin panel's Landing
+        // Statistics table and the Infographics & Reports page, so the same
+        // stat can never show two different numbers.
+        $stats = \App\Support\LandingStats::values();
+        $statsCourses = $stats['courses'];
+        $statsStudents = $stats['students'];
+        $statsPlacements = $stats['placements'];
+        $statsMembers = $stats['members'];
+        $statsCenters = $stats['study_centers'];
+        $uniqueVisitors = $stats['unique_visitors'];
 
         return view(
             "index",

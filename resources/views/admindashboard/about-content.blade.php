@@ -1,4 +1,24 @@
 <div class="about-content-view-data">
+    <style>
+        /* Video cards editor — light panel matching the rest of the admin. */
+        .vg-admin-panel { background: #fff; border: 1px solid #ffcbc8; border-radius: 12px; padding: 18px; margin-bottom: 8px; }
+        .vg-admin-title { color: #7a0202; font-family: "Montserrat", serif; font-weight: 700; font-size: 15px; margin-bottom: 14px; }
+        .vg-admin-count { color: #6c757d; font-size: 12px; font-weight: 500; }
+        .vg-admin-rows { display: grid; gap: 12px; margin-bottom: 14px; }
+        .vg-admin-row { background: #fffaf7; border: 1px solid #f1dcd6; border-radius: 10px; padding: 12px; }
+        .vg-admin-row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .vg-admin-row-index { color: #7a0202; font-size: 13px; font-weight: 700; }
+        .vg-admin-player { display: block; width: 100%; max-width: 420px; max-height: 240px; border-radius: 8px; background: #000; margin-bottom: 10px; }
+        .vg-admin-photo { display: block; width: 100%; max-width: 220px; max-height: 160px; object-fit: cover; border-radius: 8px; border: 1px solid #f1dcd6; margin-bottom: 10px; }
+        .vg-admin-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 13px; color: #4b4b4b; }
+        .vg-admin-empty { border: 1.5px dashed #e0cfc9; border-radius: 8px; padding: 18px; text-align: center; color: #6c757d; font-size: 13px; margin-bottom: 4px; }
+        .vg-admin-field { margin-bottom: 12px; }
+        .vg-admin-panel .form-label { color: #7a0202; }
+        .vg-admin-hint { display: block; margin-top: 4px; font-size: 11px; color: #6c757d; }
+        .vg-admin-fields-2 { display: grid; grid-template-columns: 1fr 130px; gap: 10px; align-items: end; }
+        .vg-admin-bar-preview { height: 14px; border-radius: 7px; background: #f4e7d2; margin-top: 10px; overflow: hidden; }
+        .vg-admin-bar-preview span { display: block; height: 100%; border-radius: 7px; background: #7a0202; }
+    </style>
     <div class="container-fluid">
         @if(!$page)
         <h5 class="main-font fw-bold fze text-capitalize mb-3"><i class="bi bi-info-circle me-2"></i>select a page from the About Us submenu</h5>
@@ -107,6 +127,371 @@
                         </div>
                     </div>
                     @endif
+                    @elseif($sectionCfg['type'] === 'video_crud')
+                    {{-- Video cards (Video Gallery): dark cinematic list, one text
+                         (the card's title) and one .mp4 per card. Rows can be
+                         added, retitled, have their video replaced and be
+                         removed — every change is saved with the section. --}}
+                    @php($vRows = collect($s['items'] ?? [])
+                        ->filter(fn ($i) => is_array($i) && !empty($i['video']))->values())
+                    @php($vRows = $vRows->isNotEmpty()
+                        ? $vRows
+                        : collect($s['images'] ?? [])
+                            ->filter(fn ($p) => is_string($p) && \Illuminate\Support\Str::endsWith(strtolower($p), '.mp4'))
+                            ->map(fn ($p) => ['title' => '', 'video' => $p])->values())
+                    <div class="vg-admin-panel" data-section="{{ $sectionKey }}" data-file-prefix="video_files">
+                        <div class="vg-admin-title"><i class="bi bi-camera-video me-2"></i>{{ $cfg['nav'] }} <small class="vg-admin-count">({{ $vRows->count() }} video{{ $vRows->count() === 1 ? '' : 's' }})</small></div>
+
+                        <div class="vg-admin-rows">
+                            @foreach($vRows as $i => $vRow)
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Video {{ $loop->iteration }}</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[{{ $i }}][video]" value="{{ $vRow['video'] }}">
+                                <video src="{{ asset('storage/' . $vRow['video']) }}" controls playsinline preload="metadata" class="vg-admin-player"></video>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Title</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][title]" value="{{ $vRow['title'] ?? '' }}" placeholder="e.g. Campus tour">
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Replace video <small>(.mp4, max 20 MB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="video_files[{{ $i }}]" accept=".mp4">
+                                </div>
+                            </div>
+                            @endforeach
+                            @if($vRows->isEmpty())
+                            <p class="vg-admin-empty">No video yet — add one below; the website shows an empty state until then.</p>
+                            @endif
+                        </div>
+
+                        <button type="button" class="btn web-btn-2 fze vg-admin-add"><i class="bi bi-plus-circle me-1"></i>add video</button>
+
+                        {{-- Blank row cloned by admin-js for "add video". --}}
+                        <template class="vg-admin-row-template">
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Video</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[0][video]" value="">
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Title</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][title]" value="" placeholder="e.g. Campus tour">
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Video file <small>(.mp4, max 20 MB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="video_files[0]" accept=".mp4">
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    @elseif($sectionCfg['type'] === 'photo_crud')
+                    {{-- Photo cards (Photo Gallery): same add / edit / remove list
+                         as the video page, one caption text and one image per
+                         card. --}}
+                    @php($pRows = collect($s['items'] ?? [])
+                        ->filter(fn ($i) => is_array($i) && !empty($i['image']))->values())
+                    @php($pRows = $pRows->isNotEmpty()
+                        ? $pRows
+                        : collect($s['images'] ?? [])
+                            ->filter(fn ($p) => is_string($p) && !\Illuminate\Support\Str::endsWith(strtolower($p), '.mp4'))
+                            ->map(fn ($p) => ['title' => '', 'image' => $p])->values())
+                    <div class="vg-admin-panel" data-section="{{ $sectionKey }}" data-file-prefix="image_files">
+                        <div class="vg-admin-title"><i class="bi bi-images me-2"></i>{{ $cfg['nav'] }} <small class="vg-admin-count">({{ $pRows->count() }} photo{{ $pRows->count() === 1 ? '' : 's' }})</small></div>
+
+                        <div class="vg-admin-rows">
+                            @foreach($pRows as $i => $pRow)
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Photo {{ $loop->iteration }}</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[{{ $i }}][image]" value="{{ $pRow['image'] }}">
+                                <img src="{{ asset('storage/' . $pRow['image']) }}" alt="" class="vg-admin-photo">
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Caption</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][title]" value="{{ $pRow['title'] ?? '' }}" placeholder="e.g. Clinical training">
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Replace photo <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[{{ $i }}]" accept=".png,.jpg,.jpeg">
+                                </div>
+                            </div>
+                            @endforeach
+                            @if($pRows->isEmpty())
+                            <p class="vg-admin-empty">No photo yet — add one below; the website shows an empty state until then.</p>
+                            @endif
+                        </div>
+
+                        <button type="button" class="btn web-btn-2 fze vg-admin-add"><i class="bi bi-plus-circle me-1"></i>add photo</button>
+
+                        {{-- Blank row cloned by admin-js for "add photo". --}}
+                        <template class="vg-admin-row-template">
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Photo</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[0][image]" value="">
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Caption</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][title]" value="" placeholder="e.g. Clinical training">
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Photo file <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[0]" accept=".png,.jpg,.jpeg">
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    @elseif($sectionCfg['type'] === 'spotlight_crud')
+                    {{-- Student & Alumni Spotlight cards: same add / edit / remove
+                         list as the galleries — one photo, the person's name, a
+                         position/company/location line and their message. --}}
+                    @php($spRows = collect($s['items'] ?? [])
+                        ->filter(fn ($i) => is_array($i) && (!empty($i['image']) || trim((string) ($i['title'] ?? '')) !== ''))->values())
+                    @php($spRows = $spRows->isNotEmpty()
+                        ? $spRows
+                        : collect($s['images'] ?? [])
+                            ->filter(fn ($p) => is_string($p) && !\Illuminate\Support\Str::endsWith(strtolower($p), '.mp4'))
+                            ->map(fn ($p) => ['title' => '', 'subtitle' => '', 'body' => '', 'image' => $p])->values())
+                    <div class="vg-admin-panel" data-section="{{ $sectionKey }}" data-file-prefix="image_files" data-row-label="Profile ">
+                        <div class="vg-admin-title"><i class="bi bi-person-star me-2"></i>{{ $cfg['nav'] }} <small class="vg-admin-count">({{ $spRows->count() }} profile{{ $spRows->count() === 1 ? '' : 's' }})</small></div>
+
+                        <div class="vg-admin-rows">
+                            @foreach($spRows as $i => $spRow)
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Profile {{ $loop->iteration }}</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[{{ $i }}][image]" value="{{ $spRow['image'] ?? '' }}">
+                                @if(!empty($spRow['image']))
+                                <img src="{{ asset('storage/' . $spRow['image']) }}" alt="" class="vg-admin-photo">
+                                @endif
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Photo <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[{{ $i }}]" accept=".png,.jpg,.jpeg">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Name</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][title]" value="{{ $spRow['title'] ?? '' }}" placeholder="e.g. Riya S.">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Location / Company / Position</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][subtitle]" value="{{ $spRow['subtitle'] ?? '' }}" placeholder="e.g. Lab Associate, Kolkata">
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Message</label>
+                                    <textarea class="form-control shadow-none fze main-font" name="items[{{ $i }}][body]" rows="3" placeholder="What this student or alumnus says">{{ $spRow['body'] ?? '' }}</textarea>
+                                </div>
+                            </div>
+                            @endforeach
+                            @if($spRows->isEmpty())
+                            <p class="vg-admin-empty">No profile yet — add one below; the website shows an empty state until then.</p>
+                            @endif
+                        </div>
+
+                        <button type="button" class="btn web-btn-2 fze vg-admin-add"><i class="bi bi-plus-circle me-1"></i>add profile</button>
+
+                        {{-- Blank row cloned by admin-js for "add profile". --}}
+                        <template class="vg-admin-row-template">
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Profile</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[0][image]" value="">
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Photo <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[0]" accept=".png,.jpg,.jpeg">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Name</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][title]" value="" placeholder="e.g. Riya S.">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Location / Company / Position</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][subtitle]" value="" placeholder="e.g. Lab Associate, Kolkata">
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Message</label>
+                                    <textarea class="form-control shadow-none fze main-font" name="items[0][body]" rows="3" placeholder="What this student or alumnus says"></textarea>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    @elseif($sectionCfg['type'] === 'social_crud')
+                    {{-- Social posts (Social Media Highlights): one photo, one
+                         platform tag, one text and the post's link per card,
+                         with the same add / edit / remove rows as the galleries. --}}
+                    @php($scRows = collect($s['items'] ?? [])
+                        ->filter(fn ($i) => is_array($i) && (!empty($i['image']) || !empty($i['url']) || !empty($i['text'])))->values())
+                    @php($scRows = $scRows->isNotEmpty()
+                        ? $scRows
+                        : collect($s['images'] ?? [])
+                            ->filter(fn ($p) => is_string($p) && !\Illuminate\Support\Str::endsWith(strtolower($p), '.mp4'))
+                            ->map(fn ($p) => ['platform' => '', 'text' => '', 'url' => '', 'image' => $p])->values())
+                    <div class="vg-admin-panel" data-section="{{ $sectionKey }}" data-file-prefix="image_files" data-row-label="Post ">
+                        <div class="vg-admin-title"><i class="bi bi-share me-2"></i>{{ $cfg['nav'] }} <small class="vg-admin-count">({{ $scRows->count() }} post{{ $scRows->count() === 1 ? '' : 's' }})</small></div>
+
+                        <div class="vg-admin-rows">
+                            @foreach($scRows as $i => $scRow)
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Post {{ $loop->iteration }}</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[{{ $i }}][image]" value="{{ $scRow['image'] ?? '' }}">
+                                @if(!empty($scRow['image']))
+                                <img src="{{ asset('storage/' . $scRow['image']) }}" alt="" class="vg-admin-photo">
+                                @endif
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Photo <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[{{ $i }}]" accept=".png,.jpg,.jpeg">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Social Media</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][platform]" value="{{ $scRow['platform'] ?? '' }}" placeholder="e.g. Facebook / Instagram / YouTube / X" list="vg-platform-suggestions">
+                                    <datalist id="vg-platform-suggestions">
+                                        <option value="Facebook"><option value="Instagram"><option value="YouTube"><option value="X"><option value="LinkedIn">
+                                    </datalist>
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Post Text</label>
+                                    <textarea class="form-control shadow-none fze main-font" name="items[{{ $i }}][text]" rows="2" placeholder="What this post says">{{ $scRow['text'] ?? '' }}</textarea>
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Post Link</label>
+                                    <input type="url" class="form-control shadow-none fze main-font" name="items[{{ $i }}][url]" value="{{ $scRow['url'] ?? '' }}" placeholder="https://www.facebook.com/...">
+                                    <small class="vg-admin-hint">Clicking the card on the website opens this link.</small>
+                                </div>
+                            </div>
+                            @endforeach
+                            @if($scRows->isEmpty())
+                            <p class="vg-admin-empty">No post yet — add one below; the website shows an empty state until then.</p>
+                            @endif
+                        </div>
+
+                        <button type="button" class="btn web-btn-2 fze vg-admin-add"><i class="bi bi-plus-circle me-1"></i>add post</button>
+
+                        {{-- Blank row cloned by admin-js for "add post". --}}
+                        <template class="vg-admin-row-template">
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Post</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[0][image]" value="">
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Photo <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[0]" accept=".png,.jpg,.jpeg">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Social Media</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][platform]" value="" placeholder="e.g. Facebook / Instagram / YouTube / X" list="vg-platform-suggestions">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Post Text</label>
+                                    <textarea class="form-control shadow-none fze main-font" name="items[0][text]" rows="2" placeholder="What this post says"></textarea>
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Post Link</label>
+                                    <input type="url" class="form-control shadow-none fze main-font" name="items[0][url]" value="" placeholder="https://www.facebook.com/...">
+                                    <small class="vg-admin-hint">Clicking the card on the website opens this link.</small>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    @elseif($sectionCfg['type'] === 'report_crud')
+                    {{-- Infographics & Reports: progress bars (label + percent)
+                         and the annual report PDF. The stat tiles above them on
+                         the website come from the landing statistics managed in
+                         the admin home menu, so they are not edited here. --}}
+                    @php($rptRows = collect($s['items'] ?? [])
+                        ->filter(fn ($i) => is_array($i) && trim((string) ($i['title'] ?? '')) !== '')->values())
+                    @php($rptReport = collect($s['images'] ?? [])
+                        ->first(fn ($p) => is_string($p) && strtolower(pathinfo($p, PATHINFO_EXTENSION)) === 'pdf'))
+                    <div class="vg-admin-panel" data-section="{{ $sectionKey }}" data-file-prefix="report_files" data-row-label="Bar ">
+                        <div class="vg-admin-title"><i class="bi bi-bar-chart-line me-2"></i>{{ $cfg['nav'] }} <small class="vg-admin-count">({{ $rptRows->count() }} bar{{ $rptRows->count() === 1 ? '' : 's' }})</small></div>
+
+                        <div class="vg-admin-rows">
+                            @foreach($rptRows as $i => $rptRow)
+                            <div class="vg-admin-row vg-admin-bar-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Bar {{ $loop->iteration }}</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <div class="vg-admin-fields-2">
+                                    <div class="vg-admin-field mb-0">
+                                        <label class="form-label fze main-font font-500 mb-1">Label</label>
+                                        <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][title]" value="{{ $rptRow['title'] ?? '' }}" placeholder="e.g. Placement support">
+                                    </div>
+                                    <div class="vg-admin-field mb-0">
+                                        <label class="form-label fze main-font font-500 mb-1">Percent</label>
+                                        <input type="number" min="0" max="100" class="form-control shadow-none fze main-font" name="items[{{ $i }}][value]" value="{{ $rptRow['value'] ?? '' }}" placeholder="0 – 100">
+                                    </div>
+                                </div>
+                                @php($rptPercent = max(0, min(100, (int) ($rptRow['value'] ?? 0))))
+                                <div class="vg-admin-bar-preview"><span style="width: {{ $rptPercent }}%"></span></div>
+                            </div>
+                            @endforeach
+                            @if($rptRows->isEmpty())
+                            <p class="vg-admin-empty">No bar yet — add one below; the website shows only the stat tiles until then.</p>
+                            @endif
+                        </div>
+
+                        <button type="button" class="btn web-btn-2 fze vg-admin-add"><i class="bi bi-plus-circle me-1"></i>add bar</button>
+
+                        <div class="vg-admin-field mt-3 mb-0">
+                            <label class="form-label fze main-font font-500 mb-1">Annual report <small>(PDF, max 10 MB)</small></label>
+                            @if($rptReport)
+                            <div class="vg-admin-meta mb-2">
+                                <i class="bi bi-file-earmark-pdf me-1"></i>
+                                <a href="{{ asset('storage/' . $rptReport) }}" target="_blank" class="fze">{{ basename($rptReport) }}</a>
+                                <button type="button" class="btn btn-sm btn-danger fze activity-delete-image ms-2" data-image-path="{{ urlencode($rptReport) }}" data-section="{{ $sectionKey }}" data-page="{{ $page }}" title="Remove report">
+                                    <i class="fa-solid fa-xmark me-1"></i>remove
+                                </button>
+                            </div>
+                            @endif
+                            <input type="file" class="form-control shadow-none fze main-font" name="report_file" accept=".pdf">
+                            <small class="vg-admin-hint">Shown behind the "Download annual report" button on the website. Leave empty to keep the current file.</small>
+                        </div>
+
+                        {{-- Blank row cloned by admin-js for "add bar". --}}
+                        <template class="vg-admin-row-template">
+                            <div class="vg-admin-row vg-admin-bar-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Bar</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <div class="vg-admin-fields-2">
+                                    <div class="vg-admin-field mb-0">
+                                        <label class="form-label fze main-font font-500 mb-1">Label</label>
+                                        <input type="text" class="form-control shadow-none fze main-font" name="items[0][title]" value="" placeholder="e.g. Placement support">
+                                    </div>
+                                    <div class="vg-admin-field mb-0">
+                                        <label class="form-label fze main-font font-500 mb-1">Percent</label>
+                                        <input type="number" min="0" max="100" class="form-control shadow-none fze main-font" name="items[0][value]" value="" placeholder="0 – 100">
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    @elseif($sectionCfg['type'] === 'notices_info')
+                    {{-- Public Notices & Circulars has no content of its own:
+                         its table is fed by the notices added from the Home
+                         menu, so the pane only points there. --}}
+                    <div class="vg-admin-panel">
+                        <p class="mb-0 fze main-font">
+                            <i class="bi bi-info-circle me-2"></i>This page lists the notices added in
+                            <strong>Home menu &rarr; notices</strong> (notice text, PDF file and the
+                            "New badge until" date). Add, edit or remove them there — the page updates
+                            automatically.
+                        </p>
+                    </div>
                     @else
                     <div class="about-items-wrap" data-fields="{{ json_encode(array_values($sectionCfg['fields'])) }}">
                         @foreach(($s['items'] ?? $sectionCfg['defaults']['items'] ?? []) as $item)
@@ -132,10 +517,12 @@
                     @endif
 
                     <div class="about-form-result"></div>
+                    @unless($sectionCfg['type'] === 'notices_info')
                     <div class="d-flex gap-2">
                         <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Save section</button>
                         <button type="button" class="btn btn-outline-warning fze px-3 about-section-reset" data-page="{{ $page }}" data-section="{{ $sectionKey }}"><i class="bi bi-arrow-counterclockwise me-1"></i>reset to default</button>
                     </div>
+                    @endunless
                 </form>
             </div>
         </div>

@@ -356,7 +356,7 @@
     text-align:right;
   }
   .emergency .l{font-size:11px; opacity:.85;}
-  .emergency .v{font-size:16px; font-weight:800; color:var(--gold);}
+  .emergency .v{font-size:12px; font-weight:800; color:var(--gold);}
 
   /* Institute name stamp in body */
   .inst-stamp{
@@ -432,16 +432,51 @@
 <body>
 
 @php
-// Student photo
-$studentPhotoBase64 = null;
-if ($student->applicant_profile) {
-    $photoPath = storage_path('app/public/' . $student->applicant_profile);
-    if (file_exists($photoPath)) {
-        $ext = strtolower(pathinfo($photoPath, PATHINFO_EXTENSION));
-        $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-        $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($photoPath));
+// Every image on this card (photo, signature, stamp) is an upload stored on
+// the "public" disk, whose root in this project is public/storage — NOT
+// storage/app/public — so resolve through the disk first and only then fall
+// back to the legacy locations an older deployment may still use.
+$cardFile = function ($relative) {
+    if (empty($relative)) {
+        return null;
     }
-}
+
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    if ($disk->exists($relative)) {
+        $path = $disk->path($relative);
+    } else {
+        $path = null;
+        foreach ([storage_path('app/public/' . $relative), public_path($relative)] as $legacy) {
+            if (file_exists($legacy)) {
+                $path = $legacy;
+                break;
+            }
+        }
+    }
+
+    return $path && is_readable($path) ? $path : null;
+};
+
+// Image file → base64 data URI (so the card still exports to PNG/PDF).
+$cardImage = function ($relative) use ($cardFile) {
+    $path = $cardFile($relative);
+    if (! $path) {
+        return null;
+    }
+
+    $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+    $mime = match ($ext) {
+        'png' => 'png',
+        'gif' => 'gif',
+        'webp' => 'webp',
+        default => 'jpeg',
+    };
+
+    return 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($path));
+};
+
+// Student photo
+$studentPhotoBase64 = $cardImage($student->applicant_profile ?? null);
 
 // Student name
 $studentName = strtoupper(trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? ''))) ?: '—';
@@ -450,26 +485,10 @@ $studentName = strtoupper(trim(($student->applicant_first_name ?? '') . ' ' . ($
 $dob = $student->applicant_dob ? \Carbon\Carbon::parse($student->applicant_dob)->format('d/m/Y') : '—';
 
 // Director signature
-$directorSigBase64 = null;
-if (!empty($director_signature)) {
-    $sigPath = storage_path('app/public/' . $director_signature);
-    if (file_exists($sigPath)) {
-        $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
-        $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-        $directorSigBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
-    }
-}
+$directorSigBase64 = $cardImage($director_signature ?? null);
 
 // Stamp
-$stampBase64 = null;
-if (!empty($official_stamp)) {
-    $stampPath = storage_path('app/public/' . $official_stamp);
-    if (file_exists($stampPath)) {
-        $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
-        $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-        $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
-    }
-}
+$stampBase64 = $cardImage($official_stamp ?? null);
 
 // Barcode
 $barcodeBase64 = null;
@@ -638,7 +657,8 @@ $qrCodeBase64 = $id_card_qr ?? null;
         @endif
       </div>
       <div class="qr-caption">Scan to Verify</div>
-      @php $issueDate = $student->created_at ? \Carbon\Carbon::parse($student->created_at)->format('d/m/Y') : date('d/m/Y'); @endphp
+      {{-- Admission month/year, passed in as $issued_on by the controller. --}}
+      @php $issueDate = $issued_on ?? ($student->created_at ? \Carbon\Carbon::parse($student->created_at)->format('M/Y') : date('M/Y')); @endphp
       <div class="issued">Issued On:<br>{{ $issueDate }}</div>
     </div>
   </div>

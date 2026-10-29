@@ -479,12 +479,19 @@ class AdminController extends Controller
                 'description' => 'nullable|string|max:200000',
                 'items' => 'nullable|array',
                 'items.*.title' => 'nullable|string|max:500',
+                'items.*.subtitle' => 'nullable|string|max:500',
                 'items.*.value' => 'nullable|string|max:100',
                 'items.*.text' => 'nullable|string|max:10000',
                 'items.*.body' => 'nullable|string|max:10000',
                 // Membership content items carry a footnote per card.
                 'items.*.note' => 'nullable|string|max:20000',
                 'items.*.url' => 'nullable|string|max:2000',
+                // Media cards keep their current file path here (new uploads
+                // arrive separately in video_files[] / image_files[]).
+                'items.*.video' => 'nullable|string|max:2000',
+                'items.*.image' => 'nullable|string|max:2000',
+                // Social posts carry the platform tag and the post link.
+                'items.*.platform' => 'nullable|string|max:100',
                 // Activity images — handled separately via file upload.
                 'images' => 'nullable|array',
                 'existing_images' => 'nullable|string',
@@ -519,6 +526,146 @@ class AdminController extends Controller
                         $images[] = $imageFile->store('activity-images', 'public');
                     }
                 }
+            }
+
+            // Media card lists (Video Gallery, Photo Gallery, Social Media
+            // Highlights, Student & Alumni Spotlight): the posted rows are the
+            // whole list. Each row is { title, <pathKey> } plus its own extra
+            // fields, where the row's own upload field (video_files[i] /
+            // image_files[i]) replaces its current file. Rows removed in the
+            // form have their files deleted from disk, so add / edit / delete
+            // all round-trip through this one save.
+            $sectionType = $pages[$page]['sections'][$data['section']]['type'] ?? null;
+            if (in_array($sectionType, ['video_crud', 'photo_crud', 'social_crud', 'spotlight_crud'], true)) {
+                $isVideo = $sectionType === 'video_crud';
+                $fileField = $isVideo ? 'video_files' : 'image_files';
+                $pathKey = $isVideo ? 'video' : 'image';
+                $fileRules = $isVideo
+                    ? 'nullable|file|mimes:mp4|max:20480'
+                    : 'nullable|file|mimes:png,jpg,jpeg|max:100';
+                $fileLabel = $isVideo ? 'video (.mp4, max 20 MB)' : 'photo (PNG/JPG/JPEG, max 100 KB)';
+                // Social posts also carry the platform they belong to, the
+                // post text and the link to the post itself (all per row);
+                // spotlight cards carry the person's position/company/
+                // location line and their message.
+                $extraKeys = match ($sectionType) {
+                    'social_crud' => ['platform', 'url', 'text'],
+                    'spotlight_crud' => ['subtitle', 'body'],
+                    default => [],
+                };
+
+                $request->validate([
+                    $fileField => 'nullable|array',
+                    $fileField . '.*' => $fileRules,
+                ], [
+                    $fileField . '.*.mimes' => 'Each ' . $fileLabel . ' must be the right file type.',
+                    $fileField . '.*.max' => 'Each ' . $fileLabel . ' is too large.',
+                    $fileField . '.*.uploaded' => 'A file could not be uploaded — check its size (' . $fileLabel . ').',
+                ]);
+
+                $postedRows = $request->input('items', []);
+                $postedFiles = $request->file($fileField, []);
+                $postedFiles = is_array($postedFiles) ? $postedFiles : [];
+
+                $cardItems = [];
+                $keptPaths = [];
+                foreach ((array) $postedRows as $index => $row) {
+                    $filePath = trim((string) ($row[$pathKey] ?? ''));
+                    $file = $postedFiles[$index] ?? null;
+
+                    if ($file instanceof \Illuminate\Http\UploadedFile) {
+                        // A new upload for this card replaces its old file.
+                        if ($filePath !== '') {
+                            Storage::disk('public')->delete($filePath);
+                        }
+                        $filePath = $file->store('activity-images', 'public');
+                    }
+
+                    if ($filePath === '') {
+                        continue; // a card without a file has nothing to show
+                    }
+
+                    $cardItems[] = [
+                        'title' => trim((string) ($row['title'] ?? '')),
+                        $pathKey => $filePath,
+                    ] + collect($extraKeys)->mapWithKeys(
+                        fn ($key) => [$key => trim((string) ($row[$key] ?? ''))]
+                    )->all();
+                    $keptPaths[] = $filePath;
+                }
+
+                // Delete the files of cards the admin removed. Files saved
+                // before this list existed lived in `images`, so those are
+                // cleaned up here too once they are no longer referenced.
+                $previous = \App\Models\AboutUsContent::query()
+                    ->where('page', $page)
+                    ->where('section', $data['section'])
+                    ->first();
+                $previousPaths = [];
+                foreach ((array) ($previous->items ?? []) as $oldItem) {
+                    if (is_array($oldItem) && !empty($oldItem[$pathKey])) {
+                        $previousPaths[] = $oldItem[$pathKey];
+                    }
+                }
+                foreach ((array) ($previous->images ?? []) as $oldImage) {
+                    if (is_string($oldImage)) {
+                        $previousPaths[] = $oldImage;
+                    }
+                }
+                foreach (array_unique($previousPaths) as $oldPath) {
+                    if ($oldPath !== '' && !in_array($oldPath, $keptPaths, true)) {
+                        Storage::disk('public')->delete($oldPath);
+                    }
+                }
+
+                $items = $cardItems;
+                $images = [];
+            }
+
+            // Infographics & Reports: the rows are the progress bars (a label
+            // plus a percent), and the annual report is a single PDF held in
+            // `images`, replaced whenever a new one is uploaded. The stat tiles
+            // above the bars are NOT stored here — they read the landing
+            // statistics managed from the admin home menu, so both places can
+            // never disagree.
+            if ($sectionType === 'report_crud') {
+                $request->validate([
+                    'report_file' => 'nullable|file|mimes:pdf|max:10240',
+                ], [
+                    'report_file.mimes' => 'The annual report must be a PDF file.',
+                    'report_file.max' => 'The annual report must not be larger than 10 MB.',
+                ]);
+
+                $barItems = [];
+                foreach ((array) $request->input('items', []) as $row) {
+                    $label = trim((string) ($row['title'] ?? ''));
+                    if ($label === '' || ! is_numeric($row['value'] ?? null)) {
+                        continue; // a bar needs both a label and a percent
+                    }
+                    $barItems[] = [
+                        'title' => $label,
+                        'value' => max(0, min(100, (int) $row['value'])),
+                    ];
+                }
+
+                $previous = \App\Models\AboutUsContent::query()
+                    ->where('page', $page)
+                    ->where('section', $data['section'])
+                    ->first();
+                $currentReport = collect((array) ($previous->images ?? []))
+                    ->first(fn ($path) => is_string($path)
+                        && strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'pdf');
+
+                if ($request->hasFile('report_file')) {
+                    if ($currentReport) {
+                        Storage::disk('public')->delete($currentReport);
+                    }
+                    $images = [$request->file('report_file')->store('activity-images', 'public')];
+                } else {
+                    $images = $currentReport ? [$currentReport] : [];
+                }
+
+                $items = $barItems;
             }
 
             \App\Models\AboutUsContent::updateOrCreate(
@@ -9617,16 +9764,9 @@ class AdminController extends Controller
     {
         $stats = LandingStatistic::all()->keyBy('stat_key');
 
-        $dynamicCounts = [
-            'courses' => CreateCourse::count(),
-            // New + old + 22-26 approved admissions plus legacy old students,
-            // not just the legacy studentpersonaldetails table.
-            'students' => StudentTotalsService::students(),
-            'placements' => PlacementpartnerContent::count(),
-            'members' => \App\Models\MembershipSubmission::where('status', 'approved')->count(),
-            'study_centers' => AddInstitute::count(),
-            'unique_visitors' => \App\Models\VisitorLog::count(), // real DB count from visitor_logs
-        ];
+        // Live DB counts, computed once for the whole site (home page and the
+        // Infographics & Reports page read the very same numbers).
+        $dynamicCounts = \App\Support\LandingStats::dynamic();
 
         $result = [];
         foreach (['courses', 'students', 'placements', 'members', 'study_centers', 'unique_visitors'] as $key) {
@@ -13631,7 +13771,10 @@ class AdminController extends Controller
             'year' => $student->applicant_course_year ?? '—',
             'session' => $student->applicant_course_session ?? '—',
             'validity_from' => $student->applicant_course_session ?? 'Issue Date',
-            'validity_to' => date('d/m/Y', strtotime('+1 year')),
+            // Month/year only: Issued On = admission month, Valid Up To =
+            // admission month + this course's duration (see IdCardService).
+            'issued_on' => \App\Services\IdCardService::cardDates($student)['issued_on'],
+            'validity_to' => \App\Services\IdCardService::cardDates($student)['valid_to'] ?? 'Ongoing',
             'blood_group' => $student->applicant_blood_grp ?? '—',
             'course_code' => $student->applicant_course ?? '—',
         ];

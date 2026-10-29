@@ -779,10 +779,6 @@
                 view: '.navbar-content-main-view'
             },
             {
-                nav: '.nav-media-public-notices-circulars',
-                view: '.navbar-content-main-view'
-            },
-            {
                 nav: '.nav-media-publications-research-papers',
                 view: '.navbar-content-main-view'
             },
@@ -1673,7 +1669,20 @@
                 var quill = $(this).data('quill');
                 if (quill) $('#' + this.id.replace('editor', 'input')).val(quill.root.innerHTML);
             });
-            $.post('{{ route("save-about-content") }}', form.serialize(), function (res) {
+            // Forms with a chosen file (the single-video page) must post as
+            // multipart so the .mp4 reaches the controller; everything else
+            // keeps the plain serialized payload.
+            var hasFiles = false;
+            form.find('input[type="file"]').each(function () {
+                if (this.files && this.files.length) hasFiles = true;
+            });
+            $.ajax({
+                url: '{{ route("save-about-content") }}',
+                type: 'POST',
+                data: hasFiles ? new FormData(form[0]) : form.serialize(),
+                processData: !hasFiles,
+                contentType: hasFiles ? false : 'application/x-www-form-urlencoded; charset=UTF-8'
+            }).done(function (res) {
                 if (res.status === 200) {
                     result.html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-1"></i>' + res.message + '</div>');
                     // Reload the pane so badges + saved preview refresh — into
@@ -1746,6 +1755,44 @@
             var $wrap = $(this).closest('.about-items-wrap');
             $(this).closest('.about-item-row').remove();
             aboutItemReindex($wrap);
+        });
+
+        // ── VIDEO CARDS (Video Gallery): add / remove rows ──
+        // Each row is one card { title, video }. Removing a row only changes the
+        // DOM — the posted rows become the list on save, and SaveAboutContent
+        // deletes the clips of the rows that no longer arrive.
+        function vgAdminReindex($panel) {
+            // Video and photo lists share this list markup; the file input
+            // prefix (video_files / image_files) comes from the panel.
+            var prefix = $panel.attr('data-file-prefix') || 'video_files';
+            var label = $panel.attr('data-row-label') || (prefix === 'image_files' ? 'Photo ' : 'Video ');
+            $panel.find('.vg-admin-row').each(function (i) {
+                $(this).find('.vg-admin-row-index').text(label + (i + 1));
+                $(this).find('input[name^="items["], textarea[name^="items["]').each(function () {
+                    var match = ($(this).attr('name') || '').match(/\]\[([^\]]+)\]$/);
+                    if (match) $(this).attr('name', 'items[' + i + '][' + match[1] + ']');
+                });
+                $(this).find('input[type="file"]').attr('name', prefix + '[' + i + ']');
+            });
+        }
+
+        $(document).on('click', '.vg-admin-add', function () {
+            var $panel = $(this).closest('.vg-admin-panel');
+            var tpl = $panel.find('.vg-admin-row-template').get(0);
+            if (!tpl) return;
+            $panel.find('.vg-admin-empty').remove();
+            var $row = $(tpl.innerHTML.trim());
+            $panel.find('.vg-admin-rows').append($row);
+            vgAdminReindex($panel);
+            $row.find('input[type="text"]').trigger('focus');
+            if ($row[0] && $row[0].scrollIntoView) $row[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        $(document).on('click', '.vg-admin-remove', function () {
+            if (!confirm('Remove this video? Save to apply the change.')) return;
+            var $panel = $(this).closest('.vg-admin-panel');
+            $(this).closest('.vg-admin-row').remove();
+            vgAdminReindex($panel);
         });
 
         // Reset one section back to the static defaults.

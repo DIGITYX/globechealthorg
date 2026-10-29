@@ -77,16 +77,32 @@
                  same admin behavior (Description + image upload),
                  page = 'media-<slug>' in AboutUsContent. --}}
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-image me-2"></i>media</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-latest-news-announcements"><i class="bi bi-megaphone me-2"></i>latest news & announcements</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-video-gallery"><i class="bi bi-camera-video me-2"></i>video gallery</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-photo-gallery"><i class="bi bi-images me-2"></i>photo gallery</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-press-media-coverage"><i class="bi bi-newspaper me-2"></i>press & media coverage</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-live-events-webinars"><i class="bi bi-broadcast me-2"></i>live events & webinars</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-public-notices-circulars"><i class="bi bi-clipboard-check me-2"></i>public notices & circulars</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-publications-research-papers"><i class="bi bi-journal-text me-2"></i>publications & research papers</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-social-media-highlights"><i class="bi bi-share me-2"></i>social media highlights</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-infographics-reports"><i class="bi bi-bar-chart-line me-2"></i>infographics & reports</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-student-alumni-spotlight"><i class="bi bi-person-star me-2"></i>student & alumni spotlight</li>
+            {{-- Built from AboutUsContent::mediaPages(), the same list the frontend
+                 Media dropdown and the page configs use, so a page added there
+                 shows up here without touching this menu (same pattern as the
+                 Membership menu below). --}}
+            @php($mediaIcons = [
+                'latest-news-announcements' => 'bi-megaphone',
+                'video-gallery' => 'bi-camera-video',
+                'photo-gallery' => 'bi-images',
+                'press-media-coverage' => 'bi-newspaper',
+                'live-events-webinars' => 'bi-broadcast',
+                'public-notices-circulars' => 'bi-clipboard-check',
+                'publications-research-papers' => 'bi-journal-text',
+                'social-media-highlights' => 'bi-share',
+                'infographics-reports' => 'bi-bar-chart-line',
+                'student-alumni-spotlight' => 'bi-person-star',
+            ])
+            @foreach(\App\Models\AboutUsContent::mediaPages() as $mediaPageKey => $mediaPageCfg)
+            {{-- Pages that have nothing to edit here are skipped: Public Notices
+                 & Circulars is fed by the notices added from Home → notices,
+                 so it has no entry in this menu. --}}
+            @if(($mediaPageCfg['sections']['link']['type'] ?? null) === 'notices_info')
+            @continue
+            @endif
+            @php($mediaSlug = \Illuminate\Support\Str::after($mediaPageKey, 'media-'))
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-{{ $mediaSlug }}"><i class="bi {{ $mediaIcons[$mediaSlug] ?? 'bi-camera-video' }} me-2"></i>{{ $mediaPageCfg['nav'] }}</li>
+            @endforeach
 
             {{-- Institute Zone group — parallel to the Student Support / Media
                  pages above, same admin behavior,

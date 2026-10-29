@@ -379,9 +379,24 @@ class AboutUsController extends Controller
         return view("aboutus.live-events-webinars");
     }
 
+    /**
+     * Public Notices & Circulars — not an About Us content page: its list is
+     * the notices the admin manages from Home menu → notices (NoticeContent:
+     * the notice text, its PDF and the "new badge until" date), so both the
+     * landing notice strip and this page always show the same circulars.
+     */
     public function MediaPublicNoticesCirculars()
     {
-        return view("aboutus.public-notices-circulars");
+        $notices = \App\Models\NoticeContent::orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($notice) {
+                // Same "New" rule as the landing notices endpoint.
+                $notice->is_new = $notice->new_until
+                    && \Carbon\Carbon::parse($notice->new_until)->gte(now()->startOfDay());
+                return $notice;
+            });
+
+        return view("aboutus.public-notices-circulars", compact('notices'));
     }
 
     public function MediaPublicationsResearchPapers()

@@ -136,7 +136,9 @@
                                     'linkAddress' => trim((string) ($supportLink['body'] ?? '')) !== '' ? $supportLink['body'] : 'javascript:void(0)',
                                 ];
                             }
-                            $studentSupport[] = ['linkName' => 'student portal', 'linkAddress' => route('Studentlogin')];
+                            // Text only — the exam form fill-up link lives on
+                            // its own page, so this entry is not clickable.
+                            $studentSupport[] = ['linkName' => 'online exam form fill up', 'linkAddress' => ''];
                             $studentSupport[] = ['linkName' => 'enrollment verification', 'linkAddress' => route('enrollment-verification')];
                         @endphp
                         <x-Navmenu :menuitems="$studentSupport" />
@@ -226,7 +228,11 @@
                             foreach (\App\Models\AboutUsContent::mediaPages() as $mediaPageKey => $mediaCfg) {
                                 $mediaLink = \App\Models\AboutUsContent::map($mediaPageKey)['link'] ?? [];
                                 $mediaMenuItems[] = [
-                                    'linkName' => $mediaLink['title'] ?? $mediaCfg['nav'],
+                                    // The menu label is the page's fixed nav name;
+                                    // `title` is editable page content (on the
+                                    // Video Gallery it is each card's caption),
+                                    // so it must not drive the dropdown text.
+                                    'linkName' => $mediaCfg['nav'],
                                     'linkAddress' => trim((string) ($mediaLink['body'] ?? '')) !== '' ? $mediaLink['body'] : 'javascript:void(0)',
                                 ];
                             }

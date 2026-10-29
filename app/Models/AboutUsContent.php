@@ -688,12 +688,140 @@ HTML,
             ];
         }
 
-        // Video Gallery also accepts short .mp4 clips alongside images. The
-        // admin form (accept attribute + label), the upload controller
-        // (validation) and the frontend gallery (video vs image rendering)
-        // all read these keys, so the extra type is opt-in per page.
-        $pages['media-video-gallery']['sections']['link']['defaults']['accept'] = '.png,.jpg,.jpeg,.mp4';
-        $pages['media-video-gallery']['sections']['link']['defaults']['video'] = true;
+        // Video Gallery is its own design: a grid of cinematic video cards, so
+        // it is a CRUD list rather than a Description + gallery page. Every
+        // item is one card — a text (its title) plus one .mp4 — stored in the
+        // section's `items`, and the admin form can add, edit and remove rows
+        // freely (see aboutus/video-gallery.blade.php for the rendering).
+        $pages['media-video-gallery'] = [
+            'nav' => $links['video-gallery'],
+            'sections' => [
+                'link' => [
+                    'type' => 'video_crud',
+                    'label' => $links['video-gallery'] . ' — Media',
+                    'defaults' => [
+                        'title' => '',
+                        // The page's own fixed internal route.
+                        'body' => '/media/video-gallery',
+                        'items' => [],
+                        'images' => [],
+                        'accept' => '.mp4',
+                        'video' => true,
+                    ],
+                ],
+            ],
+        ];
+
+        // Photo Gallery follows the same CRUD shape as the Video Gallery, one
+        // card per photo: a text (its caption) plus one image upload, held in
+        // the section's `items`. Rendered by aboutus/photo-gallery.blade.php.
+        $pages['media-photo-gallery'] = [
+            'nav' => $links['photo-gallery'],
+            'sections' => [
+                'link' => [
+                    'type' => 'photo_crud',
+                    'label' => $links['photo-gallery'] . ' — Media',
+                    'defaults' => [
+                        'title' => '',
+                        // The page's own fixed internal route.
+                        'body' => '/media/photo-gallery',
+                        'items' => [],
+                        'images' => [],
+                        'accept' => '.png,.jpg,.jpeg',
+                    ],
+                ],
+            ],
+        ];
+
+        // Social Media Highlights — the same CRUD list as the galleries, one
+        // post per card: the social platform it belongs to, the post text, the
+        // post's own link and one image. Rendered by
+        // aboutus/social-media-highlights.blade.php.
+        $pages['media-social-media-highlights'] = [
+            'nav' => $links['social-media-highlights'],
+            'sections' => [
+                'link' => [
+                    'type' => 'social_crud',
+                    'label' => $links['social-media-highlights'] . ' — Media',
+                    'defaults' => [
+                        'title' => '',
+                        // The page's own fixed internal route.
+                        'body' => '/media/social-media-highlights',
+                        'items' => [],
+                        'images' => [],
+                        'accept' => '.png,.jpg,.jpeg',
+                    ],
+                ],
+            ],
+        ];
+
+        // Infographics & Reports — impact stat tiles + progress bars + the
+        // annual report PDF. The stat tiles are NOT this page's content: they
+        // are fed by the same landing statistics the admin home menu manages
+        // (LandingStatistic: static value or live DB count, per stat). This
+        // page only edits the bars (one label + one percent each) and the
+        // report file. Rendered by aboutus/infographics-reports.blade.php.
+        $pages['media-infographics-reports'] = [
+            'nav' => $links['infographics-reports'],
+            'sections' => [
+                'link' => [
+                    'type' => 'report_crud',
+                    'label' => $links['infographics-reports'] . ' — Media',
+                    'defaults' => [
+                        'title' => '',
+                        // The page's own fixed internal route.
+                        'body' => '/media/infographics-reports',
+                        'items' => [],
+                        'images' => [],
+                        'accept' => '.pdf',
+                        'report' => true,
+                    ],
+                ],
+            ],
+        ];
+
+        // Public Notices & Circulars — nothing to edit here: the page lists
+        // the notices added from Home menu → notices (NoticeContent), so the
+        // admin pane only explains where they come from. The section still
+        // holds the page's fixed route (/media/public-notices-circulars) that
+        // the navbar Media dropdown and the page's own tabs strip link to.
+        $pages['media-public-notices-circulars'] = [
+            'nav' => $links['public-notices-circulars'],
+            'sections' => [
+                'link' => [
+                    'type' => 'notices_info',
+                    'label' => $links['public-notices-circulars'] . ' — Media',
+                    'defaults' => [
+                        'title' => '',
+                        // The page's own fixed internal route.
+                        'body' => '/media/public-notices-circulars',
+                    ],
+                ],
+            ],
+        ];
+
+        // Student & Alumni Spotlight — the same CRUD list as the galleries,
+        // one profile card each: a photo, the person's name, a second line for
+        // their position/company/location and their message, held in the
+        // section's `items`. Rendered by
+        // aboutus/student-alumni-spotlight.blade.php.
+        $pages['media-student-alumni-spotlight'] = [
+            'nav' => $links['student-alumni-spotlight'],
+            'sections' => [
+                'link' => [
+                    'type' => 'spotlight_crud',
+                    'label' => $links['student-alumni-spotlight'] . ' — Media',
+                    'defaults' => [
+                        'title' => '',
+                        // The page's own fixed internal route.
+                        'body' => '/media/student-alumni-spotlight',
+                        'items' => [],
+                        'images' => [],
+                        'accept' => '.png,.jpg,.jpeg',
+                    ],
+                ],
+            ],
+        ];
 
         return $pages;
     }

@@ -510,6 +510,40 @@ class HomeController extends Controller
     }
 
     /**
+     * Donate page (frontend navbar → Donate). Its copy is admin-editable
+     * through MembershipContent (Admin → Donate, a top-level menu), the same
+     * storage/form as the other content pages.
+     */
+    public function Donate()
+    {
+        $content = MembershipContent::content(MembershipContent::PAGE_DONATE);
+
+        // The page's cause cards are the admin-editable "cause cards" section
+        // (Admin → Donate). Each card becomes one entry of the donation form's
+        // campaign picker.
+        $campaigns = array_values(array_map(
+            fn ($item) => [(string) ($item['title'] ?? ''), (string) ($item['text'] ?? '')],
+            array_filter(
+                $content['cause_cards']['items'] ?? [],
+                fn ($item) => trim((string) ($item['title'] ?? '')) !== ''
+            )
+        ));
+
+        // "How we protect your payment" lines — the other editable block on
+        // that page, one line per entry.
+        $security = array_values(array_filter(array_map(
+            fn ($item) => (string) ($item['text'] ?? ''),
+            $content['security_cards']['items'] ?? []
+        ), fn ($line) => trim($line) !== ''));
+
+        return view('donate', [
+            'content' => $content,
+            'campaigns' => $campaigns,
+            'security' => $security,
+        ]);
+    }
+
+    /**
      * Store a Become a Member application. The form carries many optional
      * fields, so every submitted value is kept in the payload JSON and the
      * admin reads it from there; uploaded documents go to

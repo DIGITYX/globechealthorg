@@ -33,6 +33,7 @@ class MembershipContent extends AboutUsContent
     public const PAGE_COMMUNITY = 'social-community-engagement';
     public const PAGE_CONSULTANT = 'consultant';
     public const PAGE_VOLUNTEER = 'become-a-volunteer';
+    public const PAGE_DONATE = 'donate';
 
     public const PAGES = [
         self::PAGE_MEMBERSHIP => 'Membership',
@@ -64,6 +65,7 @@ class MembershipContent extends AboutUsContent
         self::PAGE_COMMUNITY => MembershipSubmission::TYPE_COMMUNITY,
         self::PAGE_CONSULTANT => MembershipSubmission::TYPE_CONSULTANT,
         self::PAGE_VOLUNTEER => MembershipSubmission::TYPE_VOLUNTEER,
+        self::PAGE_DONATE => null,
     ];
 
     /** Submission type collected by the page, or null for content-only pages. */
@@ -112,6 +114,10 @@ class MembershipContent extends AboutUsContent
                 'nav' => 'member engagement',
                 'sections' => self::engagementSections(),
             ],
+            self::PAGE_DONATE => [
+                'nav' => 'donate',
+                'sections' => self::donateSections(),
+            ],
         ];
 
         // Awards, nomination, honorary awards, social & community engagement
@@ -129,6 +135,32 @@ class MembershipContent extends AboutUsContent
     public static function content(string $page): array
     {
         return AboutUsContent::map($page);
+    }
+
+    // ─────────────────────────── /donate ───────────────────────────
+
+    private static function donateSections(): array
+    {
+        return [
+            // Only the copy the Donate page actually shows is editable:
+            // the cause cards of the donation form and the four payment-safety
+            // lines. Everything else on that page is fixed design.
+            'cause_cards' => ['type' => 'items', 'label' => 'Donate page — “Choose a cause” cards (title + text) — fixed 7, left to right', 'fields' => ['title', 'text'], 'defaults' => self::r([
+                ['Scholarship Fund', 'Fee support for deserving students.'],
+                ['Free Health Camps', 'Screening and checkups.'],
+                ['Blood Donation Drive', 'Collection and awareness.'],
+                ['Cardiac Care Training', 'Train cardiac care associates.'],
+                ['Medical Lab Training', 'Pathology and lab skills.'],
+                ['Community Outreach', 'Awareness in rural areas.'],
+                ['Where needed most', 'Council decides.'],
+            ])],
+            'security_cards' => ['type' => 'items', 'label' => 'Donate page — “How we protect your payment” lines — fixed 4, top to bottom', 'fields' => ['text'], 'defaults' => self::r([
+                ['Card and UPI details go straight to the gateway. We never see or store them.'],
+                ['HTTPS, bot checks and rate limits guard every request.'],
+                ['Each payment is verified server-side before a receipt is sent.'],
+                ['Suspicious patterns are flagged for review before funds are confirmed.'],
+            ], ['text'])],
+        ];
     }
 
     // ─────────────────────────── /membership ───────────────────────────

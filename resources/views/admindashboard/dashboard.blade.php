@@ -247,6 +247,17 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="donate-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-heart-fill me-2"></i>
+                                                donate
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="placements-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -1430,6 +1441,19 @@
                                                 </div>
                                             </div>
                                             <div class="membership-content-body">
+                                                <p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="donate-content-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-heart-fill me-2"></i>donate — page content</h5>
+                                                    <small class="text-muted fze">Every editable block of the Donate page. Edit a section and save — saved text replaces the original copy on the website; reset any section to return to the default.</small>
+                                                </div>
+                                            </div>
+                                            <div class="donate-content-body">
                                                 <p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>
                                             </div>
                                         </div>

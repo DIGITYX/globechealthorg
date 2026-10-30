@@ -1455,6 +1455,12 @@
             {
                 nav: '#students-multiple-courses-nav',
                 view: '.students-multiple-courses-view'
+            },
+            {
+                // Donate is a top-level admin menu of its own (not part of
+                // Membership) and opens straight into its page content.
+                nav: '#donate-nav',
+                view: '.donate-content-view-data'
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
@@ -1701,7 +1707,7 @@
                     // whichever container this form actually came from (About,
                     // footer, navbar, Employer Registration or Membership).
                     var page = form.data('page');
-                    var $target = form.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body');
+                    var $target = form.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body, .donate-content-body');
                     if (!$target.length) $target = $('.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $target.html(html);
@@ -1818,7 +1824,7 @@
             }, function (res) {
                 if (res.status === 200) {
                     var page = btn.data('page');
-                    var $target = btn.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body');
+                    var $target = btn.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body, .donate-content-body');
                     if (!$target.length) $target = $('.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $target.html(html);
@@ -15378,7 +15384,8 @@ function dsFormatDisplay(dateStr) {
             'honorary-awards': 'Honorary Awards',
             'social-community-engagement': 'Social & Community Engagement',
             'consultant': 'Join as a Consultant',
-            'become-a-volunteer': 'Become a Volunteer'
+            'become-a-volunteer': 'Become a Volunteer',
+            'donate': 'Donate'
         };
         const MEMBERSHIP_FORM_TITLES = @json(\App\Models\MembershipSubmission::TYPES);
         function loadMembershipContent(page) {
@@ -15396,6 +15403,20 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.nav-membership-content', function() {
             loadMembershipContent($(this).data('mem-content') || 'membership');
         });
+
+        // ─── DONATE PAGE CONTENT (top-level menu) ───────────────────────
+        // Donate is its own admin menu, so opening it loads that page's
+        // sections directly — no Membership submenu involved.
+        function loadDonateContent() {
+            $('.donate-content-body').html('<p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>');
+            $.get('{{ route("about-content-page") }}', { page: 'donate', _t: Date.now() }, function(html) {
+                $('.donate-content-body').html(html);
+                initAboutDescriptionEditors('.donate-content-body');
+            }).fail(function() {
+                $('.donate-content-body').html('<div class="alert alert-danger fze m-3">Failed to load the Donate page content.</div>');
+            });
+        }
+        $(document).on('click', '#donate-nav', loadDonateContent);
 
         // ─── ONLINE AFFILIATION APPLICATIONS (Institute Zone) ────────────
         // The public affiliation form saves AffiliationApplication rows. This

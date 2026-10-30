@@ -947,6 +947,7 @@ Route::post("membership-application", [HomeController::class, "StoreMembershipAp
 Route::post("member-engagement", [HomeController::class, "StoreMemberEngagement"])->name("save-member-engagement")->middleware("throttle:10,1");
 // Membership sub-pages: recognition, nomination, honorary awards, community, consultant
 Route::get("awards-recognition", [HomeController::class, "AwardsRecognition"])->name("awards-recognition");
+Route::get("donate", [HomeController::class, "Donate"])->name("donate");
 Route::get("award-nomination", [HomeController::class, "AwardNomination"])->name("award-nomination");
 Route::get("honorary-awards", [HomeController::class, "HonoraryAwards"])->name("honorary-awards");
 Route::get("social-community-engagement", [HomeController::class, "SocialCommunityEngagement"])->name("social-community-engagement");

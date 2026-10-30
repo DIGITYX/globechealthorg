@@ -60,7 +60,7 @@
             </div>
             <div class="col-md-6">
                 <div class="d-flex justify-content-end align-items-center">
-                    <a href="{{ route('pledge') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-hand-holding-heart me-2 fa-flip"></i>donate</a>
+                    <a href="{{ route('donate') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-hand-holding-heart me-2 fa-flip"></i>donate</a>
                     <a href="{{ route('pledge') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-certificate me-2 fa-shake"></i>pledge</a>
                     <a href="javascript:void(0)" class="text-capitalize fze btn shadow-none web-btn font-500 no-radius" type="button" data-bs-toggle="modal" data-bs-target="#loginPannel"><i class="fa-solid fa-circle-user fa-fade"></i></a>
                 </div>
@@ -136,7 +136,7 @@
                                     'linkAddress' => trim((string) ($supportLink['body'] ?? '')) !== '' ? $supportLink['body'] : 'javascript:void(0)',
                                 ];
                             }
-                            $studentSupport[] = ['linkName' => 'student portal', 'linkAddress' => route('Studentlogin')];
+                            $studentSupport[] = ['linkName' => 'online exam form fill up', 'linkAddress' => route('exam-form')];
                             $studentSupport[] = ['linkName' => 'enrollment verification', 'linkAddress' => route('enrollment-verification')];
                         @endphp
                         <x-Navmenu :menuitems="$studentSupport" />
@@ -150,12 +150,11 @@
                             // AboutUsContent::instituteZonePages() so every
                             // link targets its admin-editable content page
                             // (same pattern as the Academics / Student Support
-                            // / Media dropdowns). "online affiliation" and
-                            // "affiliated institutes" have no page yet, so they
-                            // stay placeholders, kept at their original
-                            // position in the list.
+                            // / Media dropdowns). "online affiliation" is now
+                            // its own page (instituteZonePages()), so only
+                            // "affiliated institutes" stays a placeholder, kept
+                            // at its original position in the list.
                             $instituteZonePlaceholders = [
-                                'accreditations-recognitions' => 'online affiliation',
                                 'affiliation-process' => 'affiliated institutes',
                             ];
                             $instituteZoneItems = [];
@@ -226,7 +225,11 @@
                             foreach (\App\Models\AboutUsContent::mediaPages() as $mediaPageKey => $mediaCfg) {
                                 $mediaLink = \App\Models\AboutUsContent::map($mediaPageKey)['link'] ?? [];
                                 $mediaMenuItems[] = [
-                                    'linkName' => $mediaLink['title'] ?? $mediaCfg['nav'],
+                                    // The menu label is the page's fixed nav name;
+                                    // `title` is editable page content (on the
+                                    // Video Gallery it is each card's caption),
+                                    // so it must not drive the dropdown text.
+                                    'linkName' => $mediaCfg['nav'],
                                     'linkAddress' => trim((string) ($mediaLink['body'] ?? '')) !== '' ? $mediaLink['body'] : 'javascript:void(0)',
                                 ];
                             }

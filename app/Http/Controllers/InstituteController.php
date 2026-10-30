@@ -5339,7 +5339,10 @@ class InstituteController extends Controller
             'year' => $student->applicant_course_year ?? '—',
             'session' => $student->applicant_course_session ?? '—',
             'validity_from' => $student->applicant_course_session ?? 'Issue Date',
-            'validity_to' => date('d/m/Y', strtotime('+1 year')),
+            // Month/year only: Issued On = admission month, Valid Up To =
+            // admission month + this course's duration (see IdCardService).
+            'issued_on' => \App\Services\IdCardService::cardDates($student)['issued_on'],
+            'validity_to' => \App\Services\IdCardService::cardDates($student)['valid_to'] ?? 'Ongoing',
             'blood_group' => $student->applicant_blood_grp ?? '—',
             'course_code' => $student->applicant_course ?? '—',
         ];

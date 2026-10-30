@@ -77,21 +77,44 @@
                  same admin behavior (Description + image upload),
                  page = 'media-<slug>' in AboutUsContent. --}}
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-image me-2"></i>media</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-latest-news-announcements"><i class="bi bi-megaphone me-2"></i>latest news & announcements</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-video-gallery"><i class="bi bi-camera-video me-2"></i>video gallery</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-photo-gallery"><i class="bi bi-images me-2"></i>photo gallery</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-press-media-coverage"><i class="bi bi-newspaper me-2"></i>press & media coverage</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-live-events-webinars"><i class="bi bi-broadcast me-2"></i>live events & webinars</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-public-notices-circulars"><i class="bi bi-clipboard-check me-2"></i>public notices & circulars</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-publications-research-papers"><i class="bi bi-journal-text me-2"></i>publications & research papers</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-social-media-highlights"><i class="bi bi-share me-2"></i>social media highlights</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-infographics-reports"><i class="bi bi-bar-chart-line me-2"></i>infographics & reports</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-student-alumni-spotlight"><i class="bi bi-person-star me-2"></i>student & alumni spotlight</li>
+            {{-- Built from AboutUsContent::mediaPages(), the same list the frontend
+                 Media dropdown and the page configs use, so a page added there
+                 shows up here without touching this menu (same pattern as the
+                 Membership menu below). --}}
+            @php($mediaIcons = [
+                'latest-news-announcements' => 'bi-megaphone',
+                'video-gallery' => 'bi-camera-video',
+                'photo-gallery' => 'bi-images',
+                'press-media-coverage' => 'bi-newspaper',
+                'live-events-webinars' => 'bi-broadcast',
+                'public-notices-circulars' => 'bi-clipboard-check',
+                'publications-research-papers' => 'bi-journal-text',
+                'social-media-highlights' => 'bi-share',
+                'infographics-reports' => 'bi-bar-chart-line',
+                'student-alumni-spotlight' => 'bi-person-star',
+            ])
+            @foreach(\App\Models\AboutUsContent::mediaPages() as $mediaPageKey => $mediaPageCfg)
+            {{-- Pages that have nothing to edit here are skipped: Public Notices
+                 & Circulars is fed by the notices added from Home → notices,
+                 so it has no entry in this menu. --}}
+            @if(($mediaPageCfg['sections']['link']['type'] ?? null) === 'notices_info')
+            @continue
+            @endif
+            @php($mediaSlug = \Illuminate\Support\Str::after($mediaPageKey, 'media-'))
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-media-{{ $mediaSlug }}"><i class="bi {{ $mediaIcons[$mediaSlug] ?? 'bi-camera-video' }} me-2"></i>{{ $mediaPageCfg['nav'] }}</li>
+            @endforeach
 
             {{-- Institute Zone group — parallel to the Student Support / Media
                  pages above, same admin behavior,
                  page = 'institute-zone-<slug>' in AboutUsContent. --}}
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-building-gear me-2"></i>institute zone</li>
+            {{-- Online affiliation — a page of its own (the application form),
+                 so it gets the membership-style pair: the submitted forms and
+                 the page content. Approving a form adds the institute, which
+                 is why it then shows under View Institute. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-building-check me-2"></i>online affiliation</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-affiliation-applications d-flex justify-content-between align-items-center"><span><i class="bi bi-file-earmark-text me-2"></i>form</span><span class="badge bg-danger d-none" id="affiliation-applications-unread-badge">0</span></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-online-affiliation"><i class="bi bi-pencil-square me-2"></i>page content</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-accreditations-recognitions"><i class="bi bi-patch-check me-2"></i>accreditations & recognitions</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-affiliation-process"><i class="bi bi-diagram-3 me-2"></i>affiliation process</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-campus-facilities"><i class="bi bi-buildings me-2"></i>campus & facilities</li>
@@ -221,6 +244,9 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-add-sign"><i class="bi bi-pen me-2"></i>add sign</li>
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-journal-check me-2"></i>exam form</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-submissions"><i class="bi bi-file-earmark-text me-2"></i>form</li>
         </ul>
     </div>
 

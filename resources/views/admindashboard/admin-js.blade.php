@@ -779,10 +779,6 @@
                 view: '.navbar-content-main-view'
             },
             {
-                nav: '.nav-media-public-notices-circulars',
-                view: '.navbar-content-main-view'
-            },
-            {
                 nav: '.nav-media-publications-research-papers',
                 view: '.navbar-content-main-view'
             },
@@ -807,6 +803,18 @@
             },
             {
                 nav: '.nav-institute-zone-affiliation-process',
+                view: '.navbar-content-main-view'
+            },
+            // Institute Zone → online affiliation: both entries share the
+            // Navbar content pane, so the pane has to be revealed here too —
+            // without these two, their handlers write into a hidden div and
+            // the panel stays black.
+            {
+                nav: '.nav-affiliation-applications',
+                view: '.navbar-content-main-view'
+            },
+            {
+                nav: '.nav-institute-zone-online-affiliation',
                 view: '.navbar-content-main-view'
             },
             {
@@ -1447,6 +1455,20 @@
             {
                 nav: '#students-multiple-courses-nav',
                 view: '.students-multiple-courses-view'
+            },
+            {
+                // Donate is a top-level admin menu of its own (not part of
+                // Membership) and opens straight into its page content.
+                nav: '#donate-nav',
+                view: '.donate-content-view-data'
+            },
+            {
+                nav: '.nav-exam-form-content',
+                view: '.exam-form-content-view-data'
+            },
+            {
+                nav: '.nav-exam-form-submissions',
+                view: '.exam-form-submissions-view-data'
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
@@ -1673,14 +1695,27 @@
                 var quill = $(this).data('quill');
                 if (quill) $('#' + this.id.replace('editor', 'input')).val(quill.root.innerHTML);
             });
-            $.post('{{ route("save-about-content") }}', form.serialize(), function (res) {
+            // Forms with a chosen file (the single-video page) must post as
+            // multipart so the .mp4 reaches the controller; everything else
+            // keeps the plain serialized payload.
+            var hasFiles = false;
+            form.find('input[type="file"]').each(function () {
+                if (this.files && this.files.length) hasFiles = true;
+            });
+            $.ajax({
+                url: '{{ route("save-about-content") }}',
+                type: 'POST',
+                data: hasFiles ? new FormData(form[0]) : form.serialize(),
+                processData: !hasFiles,
+                contentType: hasFiles ? false : 'application/x-www-form-urlencoded; charset=UTF-8'
+            }).done(function (res) {
                 if (res.status === 200) {
                     result.html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-1"></i>' + res.message + '</div>');
                     // Reload the pane so badges + saved preview refresh — into
                     // whichever container this form actually came from (About,
                     // footer, navbar, Employer Registration or Membership).
                     var page = form.data('page');
-                    var $target = form.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body');
+                    var $target = form.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body, .donate-content-body, .exam-form-content-body');
                     if (!$target.length) $target = $('.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $target.html(html);
@@ -1748,6 +1783,44 @@
             aboutItemReindex($wrap);
         });
 
+        // ── VIDEO CARDS (Video Gallery): add / remove rows ──
+        // Each row is one card { title, video }. Removing a row only changes the
+        // DOM — the posted rows become the list on save, and SaveAboutContent
+        // deletes the clips of the rows that no longer arrive.
+        function vgAdminReindex($panel) {
+            // Video and photo lists share this list markup; the file input
+            // prefix (video_files / image_files) comes from the panel.
+            var prefix = $panel.attr('data-file-prefix') || 'video_files';
+            var label = $panel.attr('data-row-label') || (prefix === 'image_files' ? 'Photo ' : 'Video ');
+            $panel.find('.vg-admin-row').each(function (i) {
+                $(this).find('.vg-admin-row-index').text(label + (i + 1));
+                $(this).find('input[name^="items["], textarea[name^="items["]').each(function () {
+                    var match = ($(this).attr('name') || '').match(/\]\[([^\]]+)\]$/);
+                    if (match) $(this).attr('name', 'items[' + i + '][' + match[1] + ']');
+                });
+                $(this).find('input[type="file"]').attr('name', prefix + '[' + i + ']');
+            });
+        }
+
+        $(document).on('click', '.vg-admin-add', function () {
+            var $panel = $(this).closest('.vg-admin-panel');
+            var tpl = $panel.find('.vg-admin-row-template').get(0);
+            if (!tpl) return;
+            $panel.find('.vg-admin-empty').remove();
+            var $row = $(tpl.innerHTML.trim());
+            $panel.find('.vg-admin-rows').append($row);
+            vgAdminReindex($panel);
+            $row.find('input[type="text"]').trigger('focus');
+            if ($row[0] && $row[0].scrollIntoView) $row[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        $(document).on('click', '.vg-admin-remove', function () {
+            if (!confirm('Remove this video? Save to apply the change.')) return;
+            var $panel = $(this).closest('.vg-admin-panel');
+            $(this).closest('.vg-admin-row').remove();
+            vgAdminReindex($panel);
+        });
+
         // Reset one section back to the static defaults.
         $(document).on('click', '.about-section-reset', function () {
             if (!confirm('Reset this section to the original website content?')) return;
@@ -1759,7 +1832,7 @@
             }, function (res) {
                 if (res.status === 200) {
                     var page = btn.data('page');
-                    var $target = btn.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body');
+                    var $target = btn.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body, .donate-content-body, .exam-form-content-body');
                     if (!$target.length) $target = $('.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $target.html(html);
@@ -7687,34 +7760,33 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         });
                     }
 
-                    if (inst.head_aadhaar) {
-                        var aadhaarPath = inst.head_aadhaar.indexOf('institute_head_docs/') === -1 ? 'institute_head_docs/' + inst.head_aadhaar : inst.head_aadhaar;
-                        $('#edit-current-head-aadhaar-link').attr('href', '/storage/' + aadhaarPath).show();
-                        $('#edit-no-head-aadhaar').hide();
-                    } else {
-                        $('#edit-current-head-aadhaar-link').hide();
-                        $('#edit-no-head-aadhaar').show();
+                    // Head documents come resolved from the server: the institute's
+                    // own file when present, otherwise the one from the affiliation
+                    // application it was approved from. A picture gets a thumbnail,
+                    // a PDF only the link.
+                    function showExistingDoc(linkSel, imgSel, noneSel, url) {
+                        if (url && url !== '—' && url !== '') {
+                            if (imgSel) {
+                                if (/\.(jpe?g|png|gif|webp)$/i.test(url)) {
+                                    $(imgSel).attr('src', url).show();
+                                } else {
+                                    $(imgSel).removeAttr('src').hide();
+                                }
+                            }
+                            $(linkSel).attr('href', url).show();
+                            $(noneSel).hide();
+                        } else {
+                            $(linkSel).hide();
+                            if (imgSel) $(imgSel).hide();
+                            $(noneSel).show();
+                        }
                     }
-                    if (inst.head_pan) {
-                        var panPath = inst.head_pan.indexOf('institute_head_docs/') === -1 ? 'institute_head_docs/' + inst.head_pan : inst.head_pan;
-                        $('#edit-current-head-pan-link').attr('href', '/storage/' + panPath).show();
-                        $('#edit-no-head-pan').hide();
-                    } else {
-                        $('#edit-current-head-pan-link').hide();
-                        $('#edit-no-head-pan').show();
-                    }
+                    showExistingDoc('#edit-current-head-aadhaar-link', '#edit-current-head-aadhaar-img', '#edit-no-head-aadhaar', inst.head_aadhaar_url);
+                    showExistingDoc('#edit-current-head-pan-link', '#edit-current-head-pan-img', '#edit-no-head-pan', inst.head_pan_url);
+                    showExistingDoc('#edit-current-head-doc-link', null, '#edit-no-head-doc', inst.head_document_url);
 
-                    if (inst.head_document) {
-                        var docPath = inst.head_document.indexOf('institute_head_docs/') === -1 ? 'institute_head_docs/' + inst.head_document : inst.head_document;
-                        $('#edit-current-head-doc-link').attr('href', '/storage/' + docPath).show();
-                        $('#edit-no-head-doc').hide();
-                    } else {
-                        $('#edit-current-head-doc-link').hide();
-                        $('#edit-no-head-doc').show();
-                    }
-                    if (inst.head_pic) {
-                        var picPath = inst.head_pic.indexOf('institute_head_pics/') === -1 ? 'institute_head_pics/' + inst.head_pic : inst.head_pic;
-                        $('#edit-current-head-pic').attr('src', '/storage/' + picPath).show();
+                    if (inst.head_pic_url) {
+                        $('#edit-current-head-pic').attr('src', inst.head_pic_url).show();
                         $('#edit-no-head-pic').hide();
                     } else {
                         $('#edit-current-head-pic').hide();
@@ -8696,20 +8768,26 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $('#view-inst-aff-type').text(affType || '—');
             $('#view-inst-aff-scope').text(affScope || '—');
             $('#view-inst-aff-level').text(affLevel || '—');
-            if (headAadhaar && headAadhaar !== '—') {
-                $('#view-head-aadhaar-link').attr('href', headAadhaar).show();
-                $('#view-no-head-aadhaar').hide();
-            } else {
-                $('#view-head-aadhaar-link').hide();
-                $('#view-no-head-aadhaar').show();
+            // Aadhaar / PAN: show an image preview for pictures, a plain link
+            // for PDFs, and "Not uploaded" when neither exists.
+            function setHeadDoc(linkSel, imgSel, noneSel, url) {
+                if (url && url !== '—' && url !== '') {
+                    var isImage = /\.(jpe?g|png|gif|webp)$/i.test(url);
+                    if (isImage) {
+                        $(imgSel).attr('src', url).show();
+                    } else {
+                        $(imgSel).removeAttr('src').hide();
+                    }
+                    $(linkSel).attr('href', url).show();
+                    $(noneSel).hide();
+                } else {
+                    $(linkSel).hide();
+                    $(imgSel).hide();
+                    $(noneSel).show();
+                }
             }
-            if (headPan && headPan !== '—') {
-                $('#view-head-pan-link').attr('href', headPan).show();
-                $('#view-no-head-pan').hide();
-            } else {
-                $('#view-head-pan-link').hide();
-                $('#view-no-head-pan').show();
-            }
+            setHeadDoc('#view-head-aadhaar-link', '#view-head-aadhaar-img', '#view-no-head-aadhaar', headAadhaar);
+            setHeadDoc('#view-head-pan-link', '#view-head-pan-img', '#view-no-head-pan', headPan);
             if (headPic && headPic !== '—') {
                 $('#view-head-pic').attr('src', headPic).show();
                 $('#view-no-head-pic').hide();
@@ -15314,7 +15392,8 @@ function dsFormatDisplay(dateStr) {
             'honorary-awards': 'Honorary Awards',
             'social-community-engagement': 'Social & Community Engagement',
             'consultant': 'Join as a Consultant',
-            'become-a-volunteer': 'Become a Volunteer'
+            'become-a-volunteer': 'Become a Volunteer',
+            'donate': 'Donate'
         };
         const MEMBERSHIP_FORM_TITLES = @json(\App\Models\MembershipSubmission::TYPES);
         function loadMembershipContent(page) {
@@ -15331,6 +15410,252 @@ function dsFormatDisplay(dateStr) {
 
         $(document).on('click', '.nav-membership-content', function() {
             loadMembershipContent($(this).data('mem-content') || 'membership');
+        });
+
+        // ─── DONATE PAGE CONTENT (top-level menu) ───────────────────────
+        // Donate is its own admin menu, so opening it loads that page's
+        // sections directly — no Membership submenu involved.
+        function loadDonateContent() {
+            $('.donate-content-body').html('<p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>');
+            $.get('{{ route("about-content-page") }}', { page: 'donate', _t: Date.now() }, function(html) {
+                $('.donate-content-body').html(html);
+                initAboutDescriptionEditors('.donate-content-body');
+            }).fail(function() {
+                $('.donate-content-body').html('<div class="alert alert-danger fze m-3">Failed to load the Donate page content.</div>');
+            });
+        }
+        $(document).on('click', '#donate-nav', loadDonateContent);
+
+        // ─── EXAM FORM PAGE CONTENT (Online Student) ────────────────────
+        function loadExamFormContent() {
+            $('.exam-form-content-body').html('<p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>');
+            $.get('{{ route("about-content-page") }}', { page: 'exam-form', _t: Date.now() }, function(html) {
+                $('.exam-form-content-body').html(html);
+                initAboutDescriptionEditors('.exam-form-content-body');
+            }).fail(function() {
+                $('.exam-form-content-body').html('<div class="alert alert-danger fze m-3">Failed to load the exam form page content.</div>');
+            });
+        }
+        $(document).on('click', '.nav-exam-form-content', loadExamFormContent);
+
+        // ─── ONLINE AFFILIATION APPLICATIONS (Institute Zone) ────────────
+        // The public affiliation form saves AffiliationApplication rows. This
+        // pane lists them by status, opens one in full (every answer + every
+        // uploaded document) and approves/rejects it. Approval creates the
+        // institute through AffiliationApplication::approve(), so the approved
+        // institute appears under View Institute.
+        let affTab = 'pending';
+        let affSearchTimer = null;
+        let affOpenId = null;
+
+        $(document).on('click', '.nav-affiliation-applications', function() {
+            $('.navbar-content-main-view').html('<p class="text-muted fze m-3"><i class="bi bi-hourglass-split me-2"></i>Loading affiliation applications...</p>');
+            $.get('{{ route("affiliation-applications-page") }}', { _t: Date.now() }, function(html) {
+                $('.navbar-content-main-view').html(html);
+                affTab = 'pending';
+                affOpenId = null;
+                loadAffiliationApplications();
+            }).fail(function() {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load the affiliation applications.</div>');
+            });
+        });
+
+        function affStatusBadge(status) {
+            const map = { pending: 'bg-warning text-dark', approved: 'bg-success', rejected: 'bg-danger' };
+            return '<span class="badge ' + (map[status] || 'bg-secondary') + ' fze text-capitalize">' + adminInfoEsc(status) + '</span>';
+        }
+
+        function loadAffiliationApplications() {
+            $.get('{{ route("fetch-affiliation-applications") }}', {
+                status: affTab,
+                search: $('#aff-search').val() || '',
+                _t: Date.now()
+            }, function(res) {
+                const rows = (res.applications || []).map(function(app, index) {
+                    const actions = '<button type="button" class="btn btn-sm btn-outline-primary fze me-1 aff-view" data-id="' + app.id + '" title="View application"><i class="bi bi-eye"></i></button>' +
+                        (app.status === 'pending'
+                            ? '<button type="button" class="btn btn-sm btn-success fze me-1 aff-approve" data-id="' + app.id + '" title="Approve"><i class="bi bi-check2-circle"></i></button>' +
+                              '<button type="button" class="btn btn-sm btn-danger fze aff-reject" data-id="' + app.id + '" title="Reject"><i class="bi bi-x-circle"></i></button>'
+                            : '');
+
+                    return '<tr class="' + (app.is_read ? '' : 'aff-unread') + '">' +
+                        '<td class="fze text-center">' + (index + 1) + '</td>' +
+                        '<td class="fze">' + adminInfoEsc(app.reference) + (app.is_read ? '' : ' <span class="badge bg-danger">new</span>') + '</td>' +
+                        '<td class="fze">' + adminInfoEsc(app.org_name) + (app.state ? '<br><small class="text-muted">' + adminInfoEsc(app.state) + '</small>' : '') + '</td>' +
+                        '<td class="fze">' + adminInfoEsc(app.email) + (app.phone ? '<br><small class="text-muted">' + adminInfoEsc(app.phone) + '</small>' : '') + '</td>' +
+                        '<td class="fze">' + adminInfoEsc(app.submitted_at) + '</td>' +
+                        '<td class="fze text-center">' + affStatusBadge(app.status) + '</td>' +
+                        '<td class="fze text-center">' + actions + '</td>' +
+                        '</tr>';
+                }).join('');
+
+                $('#aff-rows').html(rows || '<tr><td colspan="7" class="text-center fze text-muted py-4">No application in this tab yet.</td></tr>');
+
+                Object.keys(res.counts || {}).forEach(function(key) {
+                    $('[data-aff-count="' + key + '"]').text(res.counts[key]);
+                });
+
+                const pendingBadge = $('#affiliation-applications-unread-badge');
+                if (pendingBadge.length) {
+                    const pending = (res.counts || {}).pending || 0;
+                    pendingBadge.text(pending).toggleClass('d-none', pending === 0);
+                }
+            });
+        }
+
+        $(document).on('click', '#aff-refresh', function() {
+            loadAffiliationApplications();
+            if (affOpenId) openAffiliationApplication(affOpenId);
+        });
+
+        $(document).on('click', '#aff-tabs [data-aff-tab]', function() {
+            affTab = $(this).data('aff-tab');
+            $('#aff-tabs [data-aff-tab]').removeClass('active');
+            $(this).addClass('active');
+            $('#aff-detail').empty();
+            affOpenId = null;
+            loadAffiliationApplications();
+        });
+
+        $(document).on('input', '#aff-search', function() {
+            clearTimeout(affSearchTimer);
+            affSearchTimer = setTimeout(loadAffiliationApplications, 350);
+        });
+
+        $(document).on('click', '.aff-view, .aff-approve, .aff-reject', function() {
+            const id = $(this).data('id');
+            if ($(this).hasClass('aff-approve')) {
+                decideAffiliation(id, 'approved');
+                return;
+            }
+            if ($(this).hasClass('aff-reject')) {
+                decideAffiliation(id, 'rejected');
+                return;
+            }
+            openAffiliationApplication(id);
+        });
+
+        function affDetailRow(label, value) {
+            if (value === null || value === undefined || value === '') return '';
+            return '<div class="aff-detail-row"><b>' + adminInfoEsc(label) + '</b><span>' + adminInfoEsc(value) + '</span></div>';
+        }
+
+        function openAffiliationApplication(id) {
+            affOpenId = id;
+            $('#aff-detail').html('<p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading application...</p>');
+
+            $.get('{{ route("fetch-affiliation-application", ":id") }}'.replace(':id', id), { _t: Date.now() }, function(res) {
+                const app = res.application || {};
+                const payload = app.payload || {};
+                const labels = res.labels || {};
+                const files = app.files || {};
+
+                let answers = '';
+                Object.keys(labels).forEach(function(key) {
+                    if (key === 'st' || key === 'gb') return;
+                    const value = payload[key];
+                    if (value === null || value === undefined || value === '') return;
+                    answers += affDetailRow(labels[key] || key, value);
+                });
+
+                function repeater(title, rows) {
+                    if (!rows || !rows.length) return '';
+                    let html = '<div class="aff-section"><h6>' + adminInfoEsc(title) + '</h6>';
+                    rows.forEach(function(row, index) {
+                        const text = Object.keys(row).map(function(key) {
+                            return key + ': ' + row[key];
+                        }).join(' • ');
+                        html += affDetailRow('Row ' + (index + 1), text);
+                    });
+                    return html + '</div>';
+                }
+
+                let documents = '';
+                Object.keys(files).forEach(function(key) {
+                    files[key].forEach(function(path, index) {
+                        const url = '{{ route("download-affiliation-file", ["id" => ":id", "field" => ":field", "index" => ":index"]) }}'
+                            .replace(':id', id).replace(':field', key).replace(':index', index);
+                        documents += '<div class="aff-detail-row"><b>' + adminInfoEsc(labels[key] || key) + '</b>' +
+                            '<span><a href="' + url + '" target="_blank" class="fze">download ' +
+                            adminInfoEsc(path.split('/').pop()) + '</a></span></div>';
+                    });
+                });
+
+                let decision = '';
+                if (app.status === 'pending') {
+                    decision = '<div class="aff-section"><h6>Decision</h6>' +
+                        '<textarea id="aff-note" class="form-control shadow-none fze main-font mb-2" rows="2" placeholder="Note for the record (optional)"></textarea>' +
+                        '<button type="button" class="btn btn-success fze me-2 aff-approve" data-id="' + id + '"><i class="bi bi-check2-circle me-1"></i>approve &amp; add institute</button>' +
+                        '<button type="button" class="btn btn-danger fze aff-reject" data-id="' + id + '"><i class="bi bi-x-circle me-1"></i>reject</button>' +
+                        '<small class="d-block text-muted fze mt-2">Approving creates the institute with a centre code and password — it then appears in View Institute.</small></div>';
+                } else if (app.review_note || app.decided_at) {
+                    decision = '<div class="aff-section"><h6>Decision</h6>' +
+                        affDetailRow('Status', app.status_label) +
+                        affDetailRow('Decided', app.decided_at) +
+                        affDetailRow('Note', app.review_note) +
+                        (app.institute_id ? affDetailRow('Institute', 'Created — id #' + app.institute_id + ' (see View Institute)') : '') +
+                        '</div>';
+                }
+
+                $('#aff-detail').html(
+                    '<div class="aff-panel">' +
+                        '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">' +
+                            '<h6 class="main-font fw-bold fze mb-0">' + adminInfoEsc(app.reference) + ' — ' + adminInfoEsc(app.institute_name || '') + ' ' + affStatusBadge(app.status) + '</h6>' +
+                            '<button type="button" class="btn btn-sm btn-outline-secondary fze" id="aff-close-detail">close</button>' +
+                        '</div>' +
+                        '<div class="aff-section"><h6>Application</h6>' +
+                            affDetailRow('Reference', app.reference) +
+                            affDetailRow('Submitted', app.submitted_at) +
+                            affDetailRow('Institute', app.institute_name) +
+                            affDetailRow('Email', app.email) +
+                            affDetailRow('Phone', app.phone) +
+                            affDetailRow('State', app.state) +
+                            affDetailRow('Center head', app.head_name) +
+                        '</div>' +
+                        '<div class="aff-section"><h6>Answers</h6>' + (answers || '<span class="fze text-muted">No answers stored.</span>') + '</div>' +
+                        repeater('Teaching / Non-Teaching Staff', payload.st) +
+                        repeater('Governing Body Members', payload.gb) +
+                        (documents ? '<div class="aff-section"><h6>Documents</h6>' + documents + '</div>' : '') +
+                        decision +
+                    '</div>'
+                );
+
+                loadAffiliationApplications();
+            }).fail(function() {
+                $('#aff-detail').html('<div class="alert alert-danger fze">Could not load this application.</div>');
+            });
+        }
+
+        function decideAffiliation(id, status) {
+            const note = $('#aff-note').length ? $('#aff-note').val() : '';
+            const question = status === 'approved'
+                ? 'Approve this application and add the institute to View Institute?'
+                : 'Reject this application?';
+            if (!confirm(question)) return;
+
+            $.post('{{ route("update-affiliation-application-status") }}', {
+                _token: '{{ csrf_token() }}',
+                id: id,
+                status: status,
+                note: note
+            }, function(res) {
+                if (res.status === 200) {
+                    showLiveToast('success', status === 'approved' ? 'Application approved' : 'Application rejected', res.message);
+                    affOpenId = null;
+                    $('#aff-detail').empty();
+                    loadAffiliationApplications();
+                } else {
+                    showLiveToast('error', 'Could not update', res.message || 'Please try again.');
+                }
+            }).fail(function(xhr) {
+                const message = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Please try again.';
+                showLiveToast('error', 'Could not update', message);
+            });
+        }
+
+        $(document).on('click', '#aff-close-detail', function() {
+            $('#aff-detail').empty();
+            affOpenId = null;
         });
 
         // ─── BANK DETAILS CRUD ──────────────────────────────────────────

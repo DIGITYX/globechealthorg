@@ -129,7 +129,7 @@ class AdminController extends Controller
         $allDepartments = CreateDepartment::all();
         // Only departments ticked as visible to institutes appear in the add-syllabus dropdown
         $visibleDepartments = CreateDepartment::where('is_visible', true)->get();
-        $institutesdata = AddInstitute::with('affiliations', 'legacyData')->get();
+        $institutesdata = AddInstitute::with('affiliations', 'legacyData', 'affiliationApplication')->get();
         $adminStudents = StudentPersonalDetails::all();
         $allSyllabuses = Syllabus::all();
         // Master affiliation option lists grouped by field (for the add/edit institute form checkboxes)
@@ -479,12 +479,19 @@ class AdminController extends Controller
                 'description' => 'nullable|string|max:200000',
                 'items' => 'nullable|array',
                 'items.*.title' => 'nullable|string|max:500',
+                'items.*.subtitle' => 'nullable|string|max:500',
                 'items.*.value' => 'nullable|string|max:100',
                 'items.*.text' => 'nullable|string|max:10000',
                 'items.*.body' => 'nullable|string|max:10000',
                 // Membership content items carry a footnote per card.
                 'items.*.note' => 'nullable|string|max:20000',
                 'items.*.url' => 'nullable|string|max:2000',
+                // Media cards keep their current file path here (new uploads
+                // arrive separately in video_files[] / image_files[]).
+                'items.*.video' => 'nullable|string|max:2000',
+                'items.*.image' => 'nullable|string|max:2000',
+                // Social posts carry the platform tag and the post link.
+                'items.*.platform' => 'nullable|string|max:100',
                 // Activity images — handled separately via file upload.
                 'images' => 'nullable|array',
                 'existing_images' => 'nullable|string',
@@ -519,6 +526,146 @@ class AdminController extends Controller
                         $images[] = $imageFile->store('activity-images', 'public');
                     }
                 }
+            }
+
+            // Media card lists (Video Gallery, Photo Gallery, Social Media
+            // Highlights, Student & Alumni Spotlight): the posted rows are the
+            // whole list. Each row is { title, <pathKey> } plus its own extra
+            // fields, where the row's own upload field (video_files[i] /
+            // image_files[i]) replaces its current file. Rows removed in the
+            // form have their files deleted from disk, so add / edit / delete
+            // all round-trip through this one save.
+            $sectionType = $pages[$page]['sections'][$data['section']]['type'] ?? null;
+            if (in_array($sectionType, ['video_crud', 'photo_crud', 'social_crud', 'spotlight_crud'], true)) {
+                $isVideo = $sectionType === 'video_crud';
+                $fileField = $isVideo ? 'video_files' : 'image_files';
+                $pathKey = $isVideo ? 'video' : 'image';
+                $fileRules = $isVideo
+                    ? 'nullable|file|mimes:mp4|max:20480'
+                    : 'nullable|file|mimes:png,jpg,jpeg|max:100';
+                $fileLabel = $isVideo ? 'video (.mp4, max 20 MB)' : 'photo (PNG/JPG/JPEG, max 100 KB)';
+                // Social posts also carry the platform they belong to, the
+                // post text and the link to the post itself (all per row);
+                // spotlight cards carry the person's position/company/
+                // location line and their message.
+                $extraKeys = match ($sectionType) {
+                    'social_crud' => ['platform', 'url', 'text'],
+                    'spotlight_crud' => ['subtitle', 'body'],
+                    default => [],
+                };
+
+                $request->validate([
+                    $fileField => 'nullable|array',
+                    $fileField . '.*' => $fileRules,
+                ], [
+                    $fileField . '.*.mimes' => 'Each ' . $fileLabel . ' must be the right file type.',
+                    $fileField . '.*.max' => 'Each ' . $fileLabel . ' is too large.',
+                    $fileField . '.*.uploaded' => 'A file could not be uploaded — check its size (' . $fileLabel . ').',
+                ]);
+
+                $postedRows = $request->input('items', []);
+                $postedFiles = $request->file($fileField, []);
+                $postedFiles = is_array($postedFiles) ? $postedFiles : [];
+
+                $cardItems = [];
+                $keptPaths = [];
+                foreach ((array) $postedRows as $index => $row) {
+                    $filePath = trim((string) ($row[$pathKey] ?? ''));
+                    $file = $postedFiles[$index] ?? null;
+
+                    if ($file instanceof \Illuminate\Http\UploadedFile) {
+                        // A new upload for this card replaces its old file.
+                        if ($filePath !== '') {
+                            Storage::disk('public')->delete($filePath);
+                        }
+                        $filePath = $file->store('activity-images', 'public');
+                    }
+
+                    if ($filePath === '') {
+                        continue; // a card without a file has nothing to show
+                    }
+
+                    $cardItems[] = [
+                        'title' => trim((string) ($row['title'] ?? '')),
+                        $pathKey => $filePath,
+                    ] + collect($extraKeys)->mapWithKeys(
+                        fn ($key) => [$key => trim((string) ($row[$key] ?? ''))]
+                    )->all();
+                    $keptPaths[] = $filePath;
+                }
+
+                // Delete the files of cards the admin removed. Files saved
+                // before this list existed lived in `images`, so those are
+                // cleaned up here too once they are no longer referenced.
+                $previous = \App\Models\AboutUsContent::query()
+                    ->where('page', $page)
+                    ->where('section', $data['section'])
+                    ->first();
+                $previousPaths = [];
+                foreach ((array) ($previous->items ?? []) as $oldItem) {
+                    if (is_array($oldItem) && !empty($oldItem[$pathKey])) {
+                        $previousPaths[] = $oldItem[$pathKey];
+                    }
+                }
+                foreach ((array) ($previous->images ?? []) as $oldImage) {
+                    if (is_string($oldImage)) {
+                        $previousPaths[] = $oldImage;
+                    }
+                }
+                foreach (array_unique($previousPaths) as $oldPath) {
+                    if ($oldPath !== '' && !in_array($oldPath, $keptPaths, true)) {
+                        Storage::disk('public')->delete($oldPath);
+                    }
+                }
+
+                $items = $cardItems;
+                $images = [];
+            }
+
+            // Infographics & Reports: the rows are the progress bars (a label
+            // plus a percent), and the annual report is a single PDF held in
+            // `images`, replaced whenever a new one is uploaded. The stat tiles
+            // above the bars are NOT stored here — they read the landing
+            // statistics managed from the admin home menu, so both places can
+            // never disagree.
+            if ($sectionType === 'report_crud') {
+                $request->validate([
+                    'report_file' => 'nullable|file|mimes:pdf|max:10240',
+                ], [
+                    'report_file.mimes' => 'The annual report must be a PDF file.',
+                    'report_file.max' => 'The annual report must not be larger than 10 MB.',
+                ]);
+
+                $barItems = [];
+                foreach ((array) $request->input('items', []) as $row) {
+                    $label = trim((string) ($row['title'] ?? ''));
+                    if ($label === '' || ! is_numeric($row['value'] ?? null)) {
+                        continue; // a bar needs both a label and a percent
+                    }
+                    $barItems[] = [
+                        'title' => $label,
+                        'value' => max(0, min(100, (int) $row['value'])),
+                    ];
+                }
+
+                $previous = \App\Models\AboutUsContent::query()
+                    ->where('page', $page)
+                    ->where('section', $data['section'])
+                    ->first();
+                $currentReport = collect((array) ($previous->images ?? []))
+                    ->first(fn ($path) => is_string($path)
+                        && strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'pdf');
+
+                if ($request->hasFile('report_file')) {
+                    if ($currentReport) {
+                        Storage::disk('public')->delete($currentReport);
+                    }
+                    $images = [$request->file('report_file')->store('activity-images', 'public')];
+                } else {
+                    $images = $currentReport ? [$currentReport] : [];
+                }
+
+                $items = $barItems;
             }
 
             \App\Models\AboutUsContent::updateOrCreate(
@@ -5576,18 +5723,9 @@ class AdminController extends Controller
      */
     private function generateInstituteCode(): string
     {
-        $lastInstitute = AddInstitute::where('institute_code', 'LIKE', 'SDI%')
-            ->orderByRaw('CAST(SUBSTRING(institute_code, 4) AS UNSIGNED) DESC')
-            ->first();
-
-        if ($lastInstitute) {
-            $lastNumber = (int) substr($lastInstitute->institute_code, 3);
-            $nextNumber = $lastNumber + 1;
-        } else {
-            $nextNumber = 10101;
-        }
-
-        return sprintf('SDI%05d', $nextNumber);
+        // Single implementation on the model — an approved affiliation
+        // application mints its centre code the same way.
+        return AddInstitute::nextInstituteCode();
     }
 
     public function Addinstitute(Request $request)
@@ -5856,6 +5994,13 @@ class AdminController extends Controller
         $institute = AddInstitute::with('legacyData')->findOrFail($id);
         $institute->affiliation_selections = $institute->affiliations->groupBy('field_type')->map->pluck('value')->toArray();
         $institute->legacy_affiliation = $institute->getLegacyAffiliationInfo();
+        // Head documents: own column first, else the affiliation application the
+        // institute was approved from (that is where an approved application's
+        // head Aadhaar / PAN stay), already resolved to a public URL.
+        $institute->head_aadhaar_url = $institute->headDocumentUrl('head_aadhaar');
+        $institute->head_pan_url = $institute->headDocumentUrl('head_pan');
+        $institute->head_document_url = $institute->headDocumentUrl('head_document');
+        $institute->head_pic_url = $institute->headDocumentUrl('head_pic');
         return response()->json([
             "status" => 200,
             "institute" => $institute
@@ -9617,16 +9762,9 @@ class AdminController extends Controller
     {
         $stats = LandingStatistic::all()->keyBy('stat_key');
 
-        $dynamicCounts = [
-            'courses' => CreateCourse::count(),
-            // New + old + 22-26 approved admissions plus legacy old students,
-            // not just the legacy studentpersonaldetails table.
-            'students' => StudentTotalsService::students(),
-            'placements' => PlacementpartnerContent::count(),
-            'members' => \App\Models\MembershipSubmission::where('status', 'approved')->count(),
-            'study_centers' => AddInstitute::count(),
-            'unique_visitors' => \App\Models\VisitorLog::count(), // real DB count from visitor_logs
-        ];
+        // Live DB counts, computed once for the whole site (home page and the
+        // Infographics & Reports page read the very same numbers).
+        $dynamicCounts = \App\Support\LandingStats::dynamic();
 
         $result = [];
         foreach (['courses', 'students', 'placements', 'members', 'study_centers', 'unique_visitors'] as $key) {
@@ -13631,7 +13769,10 @@ class AdminController extends Controller
             'year' => $student->applicant_course_year ?? '—',
             'session' => $student->applicant_course_session ?? '—',
             'validity_from' => $student->applicant_course_session ?? 'Issue Date',
-            'validity_to' => date('d/m/Y', strtotime('+1 year')),
+            // Month/year only: Issued On = admission month, Valid Up To =
+            // admission month + this course's duration (see IdCardService).
+            'issued_on' => \App\Services\IdCardService::cardDates($student)['issued_on'],
+            'validity_to' => \App\Services\IdCardService::cardDates($student)['valid_to'] ?? 'Ongoing',
             'blood_group' => $student->applicant_blood_grp ?? '—',
             'course_code' => $student->applicant_course ?? '—',
         ];
@@ -21227,5 +21368,157 @@ class AdminController extends Controller
         $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
 
         return view('attendance.record-print', $data);
+    }
+
+    /**
+     * ─── ONLINE AFFILIATION (Institute Zone) ───────────────────────────────
+     * The public affiliation form saves an AffiliationApplication. These
+     * endpoints back Admin Panel → Institute Zone → online affiliation → form:
+     * the applications pane, its list, one application in full, the
+     * approve/reject decision and the uploaded documents.
+     */
+    public function AffiliationApplicationsPage()
+    {
+        return view('admindashboard.affiliation-applications', [
+            'statuses' => \App\Models\AffiliationApplication::STATUSES,
+        ]);
+    }
+
+    public function FetchAffiliationApplications(Request $request)
+    {
+        $status = (string) $request->query('status', 'pending');
+        $search = trim((string) $request->query('search', ''));
+
+        $query = \App\Models\AffiliationApplication::query()->orderByDesc('id');
+
+        if (isset(\App\Models\AffiliationApplication::STATUSES[$status])) {
+            $query->where('status', $status);
+        }
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('reference', 'like', '%' . $search . '%')
+                    ->orWhere('org_name', 'like', '%' . $search . '%')
+                    ->orWhere('email', 'like', '%' . $search . '%')
+                    ->orWhere('phone', 'like', '%' . $search . '%');
+            });
+        }
+
+        $applications = $query->get()->map(function ($application) {
+            return [
+                'id' => $application->id,
+                'reference' => $application->reference,
+                'org_name' => $application->org_name,
+                'email' => $application->email,
+                'phone' => $application->phone,
+                'state' => $application->state,
+                'head_name' => $application->head_name,
+                'status' => $application->status,
+                'is_read' => (bool) $application->is_read,
+                'submitted_at' => $application->created_at?->timezone('Asia/Kolkata')->format('d M Y, h:i A'),
+            ];
+        });
+
+        return response()->json([
+            'status' => 200,
+            'applications' => $applications,
+            'counts' => [
+                'pending' => \App\Models\AffiliationApplication::where('status', 'pending')->count(),
+                'approved' => \App\Models\AffiliationApplication::where('status', 'approved')->count(),
+                'rejected' => \App\Models\AffiliationApplication::where('status', 'rejected')->count(),
+            ],
+        ]);
+    }
+
+    public function FetchAffiliationApplication($id)
+    {
+        $application = \App\Models\AffiliationApplication::find($id);
+        if (!$application) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        }
+
+        if (!$application->is_read) {
+            $application->is_read = true;
+            $application->save();
+        }
+
+        return response()->json([
+            'status' => 200,
+            'application' => $application->reviewPayload(),
+            'labels' => \App\Models\AffiliationApplication::fieldLabels(),
+            'infra_rows' => \App\Models\AffiliationApplication::infraRows(),
+            'infra_cols' => \App\Models\AffiliationApplication::infraCols(),
+        ]);
+    }
+
+    /**
+     * Approve or reject one application. Approving creates the institute (see
+     * AffiliationApplication::approve()), so it shows up in View Institute.
+     */
+    public function UpdateAffiliationApplicationStatus(Request $request)
+    {
+        $data = $request->validate([
+            'id' => 'required|integer',
+            'status' => 'required|in:approved,rejected',
+            'note' => 'nullable|string|max:2000',
+        ]);
+
+        $application = \App\Models\AffiliationApplication::find($data['id']);
+        if (!$application) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        }
+
+        if ($data['status'] === 'approved') {
+            try {
+                $institute = $application->approve($data['note'] ?? null);
+            } catch (\RuntimeException $e) {
+                return response()->json(['status' => 422, 'message' => $e->getMessage()], 422);
+            }
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Application approved. Institute ' . $institute->institute_name
+                    . ' was added — centre code ' . $institute->institute_code
+                    . ', password ' . $institute->password_show . '.',
+                'institute_id' => $institute->id,
+            ]);
+        }
+
+        $application->reject($data['note'] ?? null);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Application rejected.',
+        ]);
+    }
+
+    public function ToggleAffiliationApplicationRead(Request $request)
+    {
+        $application = \App\Models\AffiliationApplication::find($request->input('id'));
+        if (!$application) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        }
+
+        $application->is_read = !$application->is_read;
+        $application->save();
+
+        return response()->json(['status' => 200, 'is_read' => (bool) $application->is_read]);
+    }
+
+    /** Download one uploaded document of an application. */
+    public function DownloadAffiliationFile($id, $field, $index = 0)
+    {
+        $application = \App\Models\AffiliationApplication::find($id);
+        if (!$application) {
+            abort(404);
+        }
+
+        $paths = $application->filesFor($field);
+        $path = $paths[(int) $index] ?? null;
+        if (!$path || !\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+            abort(404);
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk('public')->download($path);
     }
 }

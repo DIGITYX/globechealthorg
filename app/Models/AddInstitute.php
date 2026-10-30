@@ -23,6 +23,24 @@ class AddInstitute extends Authenticatable
         'institute_end_date' => 'date',
     ];
 
+    /**
+     * Next free centre code (SDI + 5 digits). One implementation for every
+     * place that mints a code: the admin's add-institute form and an approved
+     * online affiliation application.
+     */
+    public static function nextInstituteCode(): string
+    {
+        $lastInstitute = static::where('institute_code', 'LIKE', 'SDI%')
+            ->orderByRaw('CAST(SUBSTRING(institute_code, 4) AS UNSIGNED) DESC')
+            ->first();
+
+        $nextNumber = $lastInstitute
+            ? ((int) substr($lastInstitute->institute_code, 3)) + 1
+            : 10101;
+
+        return sprintf('SDI%05d', $nextNumber);
+    }
+
     public function students()
     {
         return $this->hasMany(StudentPersonalDetails::class, 'institute_name', 'institute_name');
@@ -71,6 +89,51 @@ class AddInstitute extends Authenticatable
     public function affiliations()
     {
         return $this->hasMany(InstituteAffiliation::class, 'institute_id');
+    }
+
+    /** The online affiliation application this institute was approved from. */
+    public function affiliationApplication()
+    {
+        return $this->hasOne(AffiliationApplication::class, 'institute_id');
+    }
+
+    /**
+     * Public URL of one of the head's documents.
+     *
+     * The institute's own column wins. Institutes created by approving an
+     * online affiliation application never get the Aadhaar / PAN columns
+     * filled in — those documents stay on the application ("Photo ID & Address
+     * Proof of Head Management" and "PAN Card of the Institute") — so fall back
+     * to the linked application instead of showing "Not uploaded".
+     */
+    public function headDocumentUrl(string $field): ?string
+    {
+        $folder = $field === 'head_pic' ? 'institute_head_pics/' : 'institute_head_docs/';
+        $path = $this->{$field} ? trim((string) $this->{$field}) : null;
+
+        if ($path === null) {
+            $application = $this->affiliationApplication;
+            $path = match ($field) {
+                'head_aadhaar' => $application?->filesFor('d_headid')[0] ?? null,
+                'head_pan' => $application?->filesFor('d_pan')[0] ?? null,
+                'head_pic' => $application?->filesFor('head_photo')[0] ?? null,
+                default => null,
+            };
+
+            // Application files already carry their own folder.
+            $folder = '';
+        }
+
+        if ($path === null || $path === '') {
+            return null;
+        }
+
+        // Older rows kept only the bare file name.
+        if ($folder !== '' && !str_contains($path, '/')) {
+            $path = $folder . $path;
+        }
+
+        return '/storage/' . ltrim($path, '/');
     }
 
     public function legacyData()

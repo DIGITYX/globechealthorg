@@ -153,12 +153,18 @@
                                 </div>
                                 <div class="col-md-3">
                                     <small class="text-muted fze main-font d-block mb-1"><i class="bi bi-credit-card me-1" style="color: #7a0202;"></i>Aadhaar</small>
-                                    <a id="view-head-aadhaar-link" href="#" target="_blank" class="fze main-font" style="display:none;"><i class="bi bi-file-earmark me-1"></i>View Document</a>
+                                    <a id="view-head-aadhaar-link" href="#" target="_blank" class="fze main-font d-inline-block" style="display:none;">
+                                        <img id="view-head-aadhaar-img" src="" alt="Aadhaar document" class="rounded border mb-1" style="width: 90px; height: 56px; object-fit: cover; border-color:#ffcbc8 !important;">
+                                        <span class="d-block"><i class="bi bi-file-earmark me-1"></i>View Document</span>
+                                    </a>
                                     <span id="view-no-head-aadhaar" class="fze main-font text-muted">Not uploaded</span>
                                 </div>
                                 <div class="col-md-3">
                                     <small class="text-muted fze main-font d-block mb-1"><i class="bi bi-credit-card-2-front me-1" style="color: #F59B29;"></i>PAN</small>
-                                    <a id="view-head-pan-link" href="#" target="_blank" class="fze main-font" style="display:none;"><i class="bi bi-file-earmark me-1"></i>View Document</a>
+                                    <a id="view-head-pan-link" href="#" target="_blank" class="fze main-font d-inline-block" style="display:none;">
+                                        <img id="view-head-pan-img" src="" alt="PAN document" class="rounded border mb-1" style="width: 90px; height: 56px; object-fit: cover; border-color:#ffcbc8 !important;">
+                                        <span class="d-block"><i class="bi bi-file-earmark me-1"></i>View Document</span>
+                                    </a>
                                     <span id="view-no-head-pan" class="fze main-font text-muted">Not uploaded</span>
                                 </div>
                             </div>

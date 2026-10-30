@@ -548,6 +548,16 @@ Route::middleware("auth:admin")->group(function () {
     Route::post("toggle-membership-submission-read", "ToggleMembershipSubmissionRead")->name("toggle-membership-submission-read");
     Route::post("update-membership-submission-status", "UpdateMembershipSubmissionStatus")->name("update-membership-submission-status");
     Route::get("download-membership-file/{id}/{field}", "DownloadMembershipFile")->name("download-membership-file");
+
+    // Institute Zone → online affiliation: the applications pane and its review
+    // actions (approving one creates the institute, so it appears in View
+    // Institute).
+    Route::get("affiliation-applications", "AffiliationApplicationsPage")->name("affiliation-applications-page");
+    Route::get("affiliation-applications-data", "FetchAffiliationApplications")->name("fetch-affiliation-applications");
+    Route::get("affiliation-application/{id}", "FetchAffiliationApplication")->name("fetch-affiliation-application");
+    Route::post("update-affiliation-application-status", "UpdateAffiliationApplicationStatus")->name("update-affiliation-application-status");
+    Route::post("toggle-affiliation-application-read", "ToggleAffiliationApplicationRead")->name("toggle-affiliation-application-read");
+    Route::get("download-affiliation-file/{id}/{field}/{index?}", "DownloadAffiliationFile")->name("download-affiliation-file");
     // Bank Details
     Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
     Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
@@ -895,6 +905,8 @@ Route::controller(AboutUsController::class)->group(function () {
     // pages above, as a parallel 'institute-zone-' group (see
     // AboutUsContent::instituteZonePages()). Prefixed with /institute-zone so
     // the slugs never collide with another group.
+    Route::get("institute-zone/online-affiliation", "InstituteZoneOnlineAffiliation")->name("institute-zone-online-affiliation");
+    Route::post("institute-zone/online-affiliation", [\App\Http\Controllers\AffiliationController::class, "Store"])->name("save-affiliation-application")->middleware("throttle:10,1");
     Route::get("institute-zone/accreditations-recognitions", "InstituteZoneAccreditationsRecognitions")->name("institute-zone-accreditations-recognitions");
     Route::get("institute-zone/affiliation-process", "InstituteZoneAffiliationProcess")->name("institute-zone-affiliation-process");
     Route::get("institute-zone/campus-facilities", "InstituteZoneCampusFacilities")->name("institute-zone-campus-facilities");
@@ -935,6 +947,8 @@ Route::post("membership-application", [HomeController::class, "StoreMembershipAp
 Route::post("member-engagement", [HomeController::class, "StoreMemberEngagement"])->name("save-member-engagement")->middleware("throttle:10,1");
 // Membership sub-pages: recognition, nomination, honorary awards, community, consultant
 Route::get("awards-recognition", [HomeController::class, "AwardsRecognition"])->name("awards-recognition");
+Route::get("donate", [HomeController::class, "Donate"])->name("donate");
+Route::get("exam-form", [HomeController::class, "ExamForm"])->name("exam-form");
 Route::get("award-nomination", [HomeController::class, "AwardNomination"])->name("award-nomination");
 Route::get("honorary-awards", [HomeController::class, "HonoraryAwards"])->name("honorary-awards");
 Route::get("social-community-engagement", [HomeController::class, "SocialCommunityEngagement"])->name("social-community-engagement");

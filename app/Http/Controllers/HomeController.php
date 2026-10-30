@@ -66,27 +66,16 @@ class HomeController extends Controller
                     : $plainText;
         });
 
-        // Stats counters
-        $statsRows = LandingStatistic::all()->keyBy('stat_key');
-        $dynamicCounts = [
-            'courses' => CreateCourse::count(),
-            // New + old + 22-26 approved admissions plus legacy old students.
-            'students' => StudentTotalsService::students(),
-            'placements' => PlacementpartnerContent::count(),
-            'members' => MemberContent::count(),
-            'study_centers' => AddInstitute::count(),
-        ];
-        $statsCourses = $statsRows->has('courses') ? ($statsRows['courses']->use_dynamic ? $dynamicCounts['courses'] : $statsRows['courses']->stat_value) : $dynamicCounts['courses'];
-        $statsStudents = $statsRows->has('students') ? ($statsRows['students']->use_dynamic ? $dynamicCounts['students'] : $statsRows['students']->stat_value) : $dynamicCounts['students'];
-        $statsPlacements = $statsRows->has('placements') ? ($statsRows['placements']->use_dynamic ? $dynamicCounts['placements'] : $statsRows['placements']->stat_value) : $dynamicCounts['placements'];
-        $statsMembers = $statsRows->has('members') ? ($statsRows['members']->use_dynamic ? $dynamicCounts['members'] : $statsRows['members']->stat_value) : $dynamicCounts['members'];
-        $statsCenters = $statsRows->has('study_centers') ? ($statsRows['study_centers']->use_dynamic ? $dynamicCounts['study_centers'] : $statsRows['study_centers']->stat_value) : $dynamicCounts['study_centers'];
-
-        // Unique visitors count (respects the static/dynamic toggle, like every other stat)
-        $visitorStat = $statsRows->get('unique_visitors');
-        $uniqueVisitors = $visitorStat
-            ? ($visitorStat->use_dynamic ? VisitorLog::count() : $visitorStat->stat_value)
-            : VisitorLog::count();
+        // Stats counters — one shared source with the admin panel's Landing
+        // Statistics table and the Infographics & Reports page, so the same
+        // stat can never show two different numbers.
+        $stats = \App\Support\LandingStats::values();
+        $statsCourses = $stats['courses'];
+        $statsStudents = $stats['students'];
+        $statsPlacements = $stats['placements'];
+        $statsMembers = $stats['members'];
+        $statsCenters = $stats['study_centers'];
+        $uniqueVisitors = $stats['unique_visitors'];
 
         return view(
             "index",
@@ -517,6 +506,66 @@ class HomeController extends Controller
         return view('member-engagement', [
             'content' => MembershipContent::content(MembershipContent::PAGE_ENGAGEMENT),
             'adminInfo' => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    /**
+     * Donate page (frontend navbar → Donate). Its copy is admin-editable
+     * through MembershipContent (Admin → Donate, a top-level menu), the same
+     * storage/form as the other content pages.
+     */
+    public function Donate()
+    {
+        $content = MembershipContent::content(MembershipContent::PAGE_DONATE);
+
+        // The page's cause cards are the admin-editable "cause cards" section
+        // (Admin → Donate). Each card becomes one entry of the donation form's
+        // campaign picker.
+        $campaigns = array_values(array_map(
+            fn ($item) => [(string) ($item['title'] ?? ''), (string) ($item['text'] ?? '')],
+            array_filter(
+                $content['cause_cards']['items'] ?? [],
+                fn ($item) => trim((string) ($item['title'] ?? '')) !== ''
+            )
+        ));
+
+        // "How we protect your payment" lines — the other editable block on
+        // that page, one line per entry.
+        $security = array_values(array_filter(array_map(
+            fn ($item) => (string) ($item['text'] ?? ''),
+            $content['security_cards']['items'] ?? []
+        ), fn ($line) => trim($line) !== ''));
+
+        return view('donate', [
+            'content' => $content,
+            'campaigns' => $campaigns,
+            'security' => $security,
+        ]);
+    }
+
+    /**
+     * Online examination form page (Student Support → online exam form fill
+     * up). The page is static for now; its text blocks are admin-editable
+     * through ExamFormContent (Admin → Online Student → Exam Form).
+     */
+    public function ExamForm()
+    {
+        $content = \App\Models\AboutUsContent::map(\App\Models\ExamFormContent::PAGE);
+
+        return view('exam-portal', [
+            'content' => $content,
+            'steps' => array_values(array_map(
+                fn ($i) => [(string) ($i['title'] ?? ''), (string) ($i['text'] ?? '')],
+                array_filter($content['steps']['items'] ?? [], fn ($i) => trim((string) ($i['title'] ?? '')) !== '')
+            )),
+            'feeCards' => array_values(array_map(
+                fn ($i) => [(string) ($i['icon'] ?? ''), (string) ($i['title'] ?? ''), (string) ($i['text'] ?? ''), (string) ($i['note'] ?? '')],
+                $content['fee_cards']['items'] ?? []
+            )),
+            'faqs' => array_values(array_map(
+                fn ($i) => [(string) ($i['title'] ?? ''), (string) ($i['text'] ?? '')],
+                array_filter($content['faqs']['items'] ?? [], fn ($i) => trim((string) ($i['title'] ?? '')) !== '')
+            )),
         ]);
     }
 

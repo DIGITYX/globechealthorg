@@ -56,6 +56,12 @@
                             $displayStart = $legacyInfo && $legacyInfo['affiliation_date'] ? $legacyInfo['affiliation_date'] : $institute->institute_date;
                             $displayExpiry = $legacyInfo && $legacyInfo['expiry_date'] ? $legacyInfo['expiry_date'] : $institute->institute_end_date;
                             $displayCode = $legacyInfo && $legacyInfo['latest_center_code'] ? $legacyInfo['latest_center_code'] : $institute->institute_code;
+                            // Head documents: own column first, then the affiliation application
+                            // the institute came from (approved applications keep the PAN there).
+                            $headAadhaarUrl = $institute->headDocumentUrl('head_aadhaar');
+                            $headPanUrl = $institute->headDocumentUrl('head_pan');
+                            $headDocUrl = $institute->headDocumentUrl('head_document');
+                            $headPicUrl = $institute->headDocumentUrl('head_pic');
                         @endphp
                         <td class="fze main-font text-center">{{ $displayStart ? date('d/m/Y', strtotime($displayStart)) : '—' }}</td>
                         <td class="fze main-font text-center">{{ $displayExpiry ? date('d/m/Y', strtotime($displayExpiry)) : '—' }}</td>
@@ -92,10 +98,10 @@
                                     data-logo="{{ $institute->institute_logo ? '/storage/' . $institute->institute_logo : '' }}"
                                     data-head-name="{{ $institute->head_name ?? '—' }}"
                                     data-head-position="{{ $institute->head_position ?? '—' }}"
-                                    data-head-aadhaar="{{ $institute->head_aadhaar ? '/storage/' . $institute->head_aadhaar : '' }}"
-                                    data-head-pan="{{ $institute->head_pan ? '/storage/' . $institute->head_pan : '' }}"
-                                    data-head-doc="{{ $institute->head_document ? '/storage/' . $institute->head_document : '' }}"
-                                    data-head-pic="{{ $institute->head_pic ? '/storage/' . $institute->head_pic : '' }}"
+                                    data-head-aadhaar="{{ $headAadhaarUrl ?? '' }}"
+                                    data-head-pan="{{ $headPanUrl ?? '' }}"
+                                    data-head-doc="{{ $headDocUrl ?? '' }}"
+                                    data-head-pic="{{ $headPicUrl ?? '' }}"
                                     data-aff-type="{{ $institute->affiliations->where('field_type','affiliation_type')->pluck('value')->implode(', ') }}"
                                     data-aff-scope="{{ $institute->affiliations->where('field_type','scope_of_affiliation')->pluck('value')->implode(', ') }}"
                                     data-aff-level="{{ $institute->affiliations->where('field_type','level_of_courses')->pluck('value')->implode(', ') }}"

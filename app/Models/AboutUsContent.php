@@ -894,6 +894,9 @@ HTML,
     {
         $links = [
             'accreditations-recognitions' => 'accreditations & recognitions',
+            // Not a Description page: this one is the online affiliation
+            // application (see the override after the loop below).
+            'online-affiliation' => 'online affiliation',
             'affiliation-process' => 'affiliation process',
             'campus-facilities' => 'campus & facilities',
             'research-development' => 'research & development',
@@ -921,6 +924,81 @@ HTML,
                 ],
             ];
         }
+
+        // Online Affiliation is a design page of its own (hero, fees, procedure,
+        // documents, the multi-step application form, CTA and contact), not the
+        // shared Description shell. Its editable blocks are the ones below; the
+        // form itself is fixed and posts to AffiliationController. The
+        // applications it receives live in the affiliation_applications table
+        // (admin: Institute Zone → online affiliation → form).
+        $pages['institute-zone-online-affiliation'] = [
+            'nav' => $links['online-affiliation'],
+            'sections' => [
+                'link' => ['type' => 'single', 'label' => 'Page link (menu label + fixed route)', 'defaults' => [
+                    'title' => $links['online-affiliation'],
+                    'body' => '/institute-zone/online-affiliation',
+                ]],
+                'hero' => ['type' => 'single', 'label' => 'Hero — tag, heading and intro', 'defaults' => [
+                    'title' => 'Application for Affiliation',
+                    'subtitle' => 'An Autonomous Council Registered by Government of India',
+                    'body' => 'Institutes and colleges can apply to become affiliated with Globe Allied Healthcare Skill Council. Submit your institute, centre head, infrastructure, staff and governing body details online, with supporting documents.',
+                ]],
+                'notice' => ['type' => 'single', 'label' => 'Important note above the fees (heading + text)', 'defaults' => [
+                    'title' => 'Please Note',
+                    'body' => 'The “For Head Office Use Only” section of the paper form (date of approval, study centre code, fees received, receipt/draft/cheque no.) is completed by GAHSC and is not part of this online form.',
+                ]],
+                'fees' => ['type' => 'single_with_items', 'label' => 'Affiliation Fees — intro paragraph + fee cards (name, amount, amount in words)', 'fields' => ['title', 'value', 'text'], 'defaults' => [
+                    'body' => 'As per norms of the Council. Payable in Cash / DD / Cheque / NEFT / Online Payment in favour of “Globe Allied Healthcare Skill Council”, payable at Kolkata.',
+                    'items' => [
+                        ['title' => 'Affiliation Fee', 'value' => 'Rs. 30,000', 'text' => 'Thirty Thousand'],
+                        ['title' => 'Renewal (every 5 years)', 'value' => 'Rs. 10,000', 'text' => 'Ten Thousand'],
+                        ['title' => 'Re-affiliation Fee', 'value' => 'Rs. 19,000', 'text' => 'Nineteen Thousand'],
+                    ],
+                ]],
+                'terms' => ['type' => 'items', 'label' => 'Fee Terms — bullet list', 'fields' => ['text'], 'defaults' => [
+                    'items' => [
+                        ['text' => 'Affiliation fee will not be returned in any form, nor adjusted in any other way'],
+                        ['text' => 'Affiliation Certificate, Admission Form and Prospectus are provided only after receiving the affiliation fee'],
+                        ['text' => 'Affiliation is for lifetime'],
+                        ['text' => 'Renewal is compulsory every five years'],
+                        ['text' => 'If not renewed, the association will end'],
+                        ['text' => 'Re-affiliation requires a new form and the re-affiliation fee'],
+                    ],
+                ]],
+                'procedure' => ['type' => 'items', 'label' => 'Affiliation Procedure — steps (title + text)', 'fields' => ['title', 'text'], 'defaults' => [
+                    'items' => [
+                        ['title' => 'Submit Form & Documents', 'text' => 'Submit the affiliation form with all required documents.'],
+                        ['title' => 'Verification & Inspection', 'text' => 'The Council verifies all documents and goes to the institute for inspection.'],
+                        ['title' => 'Affiliation Certificate', 'text' => 'After verification and inspection, Globe Allied Healthcare Skill Council provides the affiliation certificate.'],
+                        ['title' => 'Follow Council Rules', 'text' => 'The affiliated institution/college follows the rules of the Council.'],
+                        ['title' => 'Promote Training', 'text' => 'The institution works for the promotion, development, teaching and training of Globe Allied / paramedical.'],
+                    ],
+                ]],
+                'documents' => ['type' => 'items', 'label' => 'Documents to keep ready (title + text)', 'fields' => ['title', 'text'], 'defaults' => [
+                    'items' => [
+                        ['title' => 'Registration Certificate', 'text' => 'Trust / Society / Company / Any Others.'],
+                        ['title' => 'PAN Card', 'text' => 'Of the Institute / College (if available).'],
+                        ['title' => 'Address Proof of Institution', 'text' => 'Lease Deed / Rent Agreement / Sale Deed / Ownership Documents.'],
+                        ['title' => 'Floor Plan / Layout Map', 'text' => 'Of the Institution.'],
+                        ['title' => 'Photo ID & Address Proof', 'text' => 'Of Head Management.'],
+                        ['title' => 'Facility Photographs', 'text' => 'Theory Classroom, Practical Classroom, Laboratory, Conference Room, Library, Reception & Building Front View.'],
+                        ['title' => 'Staff & Governing Body Documents', 'text' => 'Self-attested qualification, Aadhaar photo copy and 3 passport size photos of all teaching, non-teaching staff and all governing body members.'],
+                    ],
+                ]],
+                'cta' => ['type' => 'single', 'label' => 'Call to action — heading and text', 'defaults' => [
+                    'title' => 'Promote Allied Healthcare Education. Train Skilled Paramedical Professionals. Grow With the Council.',
+                    'body' => 'The affiliated institution/college will follow the rules of the Council and work for the promotion, development, teaching and training of Globe Allied / paramedical.',
+                ]],
+                'contact' => ['type' => 'items', 'label' => 'Contact cards (title + text)', 'fields' => ['title', 'text'], 'defaults' => [
+                    'items' => [
+                        ['title' => 'Address', 'text' => 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India'],
+                        ['title' => 'Phone', 'text' => '+91 94327 19713'],
+                        ['title' => 'Email', 'text' => 'globechealth@gmail.com'],
+                        ['title' => 'Website', 'text' => 'globechealth.ac.in'],
+                    ],
+                ]],
+            ],
+        ];
 
         return $pages;
     }

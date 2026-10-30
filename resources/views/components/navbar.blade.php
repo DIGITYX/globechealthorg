@@ -152,12 +152,11 @@
                             // AboutUsContent::instituteZonePages() so every
                             // link targets its admin-editable content page
                             // (same pattern as the Academics / Student Support
-                            // / Media dropdowns). "online affiliation" and
-                            // "affiliated institutes" have no page yet, so they
-                            // stay placeholders, kept at their original
-                            // position in the list.
+                            // / Media dropdowns). "online affiliation" is now
+                            // its own page (instituteZonePages()), so only
+                            // "affiliated institutes" stays a placeholder, kept
+                            // at its original position in the list.
                             $instituteZonePlaceholders = [
-                                'accreditations-recognitions' => 'online affiliation',
                                 'affiliation-process' => 'affiliated institutes',
                             ];
                             $instituteZoneItems = [];

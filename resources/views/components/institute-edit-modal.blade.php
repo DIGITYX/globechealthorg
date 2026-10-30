@@ -147,14 +147,20 @@
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label text-capitalize fze main-font">current aadhaar</label>
                                     <div>
-                                        <a id="edit-current-head-aadhaar-link" href="#" target="_blank" class="fze main-font" style="display:none;"><i class="bi bi-file-earmark me-1"></i>View Aadhaar</a>
+                                        <a id="edit-current-head-aadhaar-link" href="#" target="_blank" class="fze main-font d-inline-block" style="display:none;">
+                                            <img id="edit-current-head-aadhaar-img" src="" alt="Aadhaar document" class="rounded border mb-1" style="width: 90px; height: 56px; object-fit: cover; border-color:#ffcbc8 !important;">
+                                            <span class="d-block"><i class="bi bi-file-earmark me-1"></i>View Aadhaar</span>
+                                        </a>
                                         <span id="edit-no-head-aadhaar" class="fze main-font text-muted">Not uploaded</span>
                                     </div>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label text-capitalize fze main-font">current PAN</label>
                                     <div>
-                                        <a id="edit-current-head-pan-link" href="#" target="_blank" class="fze main-font" style="display:none;"><i class="bi bi-file-earmark me-1"></i>View PAN</a>
+                                        <a id="edit-current-head-pan-link" href="#" target="_blank" class="fze main-font d-inline-block" style="display:none;">
+                                            <img id="edit-current-head-pan-img" src="" alt="PAN document" class="rounded border mb-1" style="width: 90px; height: 56px; object-fit: cover; border-color:#ffcbc8 !important;">
+                                            <span class="d-block"><i class="bi bi-file-earmark me-1"></i>View PAN</span>
+                                        </a>
                                         <span id="edit-no-head-pan" class="fze main-font text-muted">Not uploaded</span>
                                     </div>
                                 </div>

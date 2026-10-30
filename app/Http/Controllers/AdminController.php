@@ -129,7 +129,7 @@ class AdminController extends Controller
         $allDepartments = CreateDepartment::all();
         // Only departments ticked as visible to institutes appear in the add-syllabus dropdown
         $visibleDepartments = CreateDepartment::where('is_visible', true)->get();
-        $institutesdata = AddInstitute::with('affiliations', 'legacyData')->get();
+        $institutesdata = AddInstitute::with('affiliations', 'legacyData', 'affiliationApplication')->get();
         $adminStudents = StudentPersonalDetails::all();
         $allSyllabuses = Syllabus::all();
         // Master affiliation option lists grouped by field (for the add/edit institute form checkboxes)
@@ -5723,18 +5723,9 @@ class AdminController extends Controller
      */
     private function generateInstituteCode(): string
     {
-        $lastInstitute = AddInstitute::where('institute_code', 'LIKE', 'SDI%')
-            ->orderByRaw('CAST(SUBSTRING(institute_code, 4) AS UNSIGNED) DESC')
-            ->first();
-
-        if ($lastInstitute) {
-            $lastNumber = (int) substr($lastInstitute->institute_code, 3);
-            $nextNumber = $lastNumber + 1;
-        } else {
-            $nextNumber = 10101;
-        }
-
-        return sprintf('SDI%05d', $nextNumber);
+        // Single implementation on the model — an approved affiliation
+        // application mints its centre code the same way.
+        return AddInstitute::nextInstituteCode();
     }
 
     public function Addinstitute(Request $request)
@@ -6003,6 +5994,13 @@ class AdminController extends Controller
         $institute = AddInstitute::with('legacyData')->findOrFail($id);
         $institute->affiliation_selections = $institute->affiliations->groupBy('field_type')->map->pluck('value')->toArray();
         $institute->legacy_affiliation = $institute->getLegacyAffiliationInfo();
+        // Head documents: own column first, else the affiliation application the
+        // institute was approved from (that is where an approved application's
+        // head Aadhaar / PAN stay), already resolved to a public URL.
+        $institute->head_aadhaar_url = $institute->headDocumentUrl('head_aadhaar');
+        $institute->head_pan_url = $institute->headDocumentUrl('head_pan');
+        $institute->head_document_url = $institute->headDocumentUrl('head_document');
+        $institute->head_pic_url = $institute->headDocumentUrl('head_pic');
         return response()->json([
             "status" => 200,
             "institute" => $institute
@@ -21370,5 +21368,157 @@ class AdminController extends Controller
         $data = (new \App\Services\AttendanceRecordService())->buildViewData($record);
 
         return view('attendance.record-print', $data);
+    }
+
+    /**
+     * ─── ONLINE AFFILIATION (Institute Zone) ───────────────────────────────
+     * The public affiliation form saves an AffiliationApplication. These
+     * endpoints back Admin Panel → Institute Zone → online affiliation → form:
+     * the applications pane, its list, one application in full, the
+     * approve/reject decision and the uploaded documents.
+     */
+    public function AffiliationApplicationsPage()
+    {
+        return view('admindashboard.affiliation-applications', [
+            'statuses' => \App\Models\AffiliationApplication::STATUSES,
+        ]);
+    }
+
+    public function FetchAffiliationApplications(Request $request)
+    {
+        $status = (string) $request->query('status', 'pending');
+        $search = trim((string) $request->query('search', ''));
+
+        $query = \App\Models\AffiliationApplication::query()->orderByDesc('id');
+
+        if (isset(\App\Models\AffiliationApplication::STATUSES[$status])) {
+            $query->where('status', $status);
+        }
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('reference', 'like', '%' . $search . '%')
+                    ->orWhere('org_name', 'like', '%' . $search . '%')
+                    ->orWhere('email', 'like', '%' . $search . '%')
+                    ->orWhere('phone', 'like', '%' . $search . '%');
+            });
+        }
+
+        $applications = $query->get()->map(function ($application) {
+            return [
+                'id' => $application->id,
+                'reference' => $application->reference,
+                'org_name' => $application->org_name,
+                'email' => $application->email,
+                'phone' => $application->phone,
+                'state' => $application->state,
+                'head_name' => $application->head_name,
+                'status' => $application->status,
+                'is_read' => (bool) $application->is_read,
+                'submitted_at' => $application->created_at?->timezone('Asia/Kolkata')->format('d M Y, h:i A'),
+            ];
+        });
+
+        return response()->json([
+            'status' => 200,
+            'applications' => $applications,
+            'counts' => [
+                'pending' => \App\Models\AffiliationApplication::where('status', 'pending')->count(),
+                'approved' => \App\Models\AffiliationApplication::where('status', 'approved')->count(),
+                'rejected' => \App\Models\AffiliationApplication::where('status', 'rejected')->count(),
+            ],
+        ]);
+    }
+
+    public function FetchAffiliationApplication($id)
+    {
+        $application = \App\Models\AffiliationApplication::find($id);
+        if (!$application) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        }
+
+        if (!$application->is_read) {
+            $application->is_read = true;
+            $application->save();
+        }
+
+        return response()->json([
+            'status' => 200,
+            'application' => $application->reviewPayload(),
+            'labels' => \App\Models\AffiliationApplication::fieldLabels(),
+            'infra_rows' => \App\Models\AffiliationApplication::infraRows(),
+            'infra_cols' => \App\Models\AffiliationApplication::infraCols(),
+        ]);
+    }
+
+    /**
+     * Approve or reject one application. Approving creates the institute (see
+     * AffiliationApplication::approve()), so it shows up in View Institute.
+     */
+    public function UpdateAffiliationApplicationStatus(Request $request)
+    {
+        $data = $request->validate([
+            'id' => 'required|integer',
+            'status' => 'required|in:approved,rejected',
+            'note' => 'nullable|string|max:2000',
+        ]);
+
+        $application = \App\Models\AffiliationApplication::find($data['id']);
+        if (!$application) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        }
+
+        if ($data['status'] === 'approved') {
+            try {
+                $institute = $application->approve($data['note'] ?? null);
+            } catch (\RuntimeException $e) {
+                return response()->json(['status' => 422, 'message' => $e->getMessage()], 422);
+            }
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Application approved. Institute ' . $institute->institute_name
+                    . ' was added — centre code ' . $institute->institute_code
+                    . ', password ' . $institute->password_show . '.',
+                'institute_id' => $institute->id,
+            ]);
+        }
+
+        $application->reject($data['note'] ?? null);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Application rejected.',
+        ]);
+    }
+
+    public function ToggleAffiliationApplicationRead(Request $request)
+    {
+        $application = \App\Models\AffiliationApplication::find($request->input('id'));
+        if (!$application) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        }
+
+        $application->is_read = !$application->is_read;
+        $application->save();
+
+        return response()->json(['status' => 200, 'is_read' => (bool) $application->is_read]);
+    }
+
+    /** Download one uploaded document of an application. */
+    public function DownloadAffiliationFile($id, $field, $index = 0)
+    {
+        $application = \App\Models\AffiliationApplication::find($id);
+        if (!$application) {
+            abort(404);
+        }
+
+        $paths = $application->filesFor($field);
+        $path = $paths[(int) $index] ?? null;
+        if (!$path || !\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+            abort(404);
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk('public')->download($path);
     }
 }

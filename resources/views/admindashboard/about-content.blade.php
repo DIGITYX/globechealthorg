@@ -80,11 +80,22 @@
                         <input type="text" class="form-control shadow-none fze main-font" name="subtitle" value="{{ $s['subtitle'] ?? $sectionCfg['defaults']['subtitle'] ?? '' }}">
                     </div>
                     @endif
+                    {{-- A section whose body is an internal route (e.g. the page's
+                         own fixed "link" section) must not have that route edited
+                         as if it were copy — only its title (the menu label) is
+                         editable. --}}
+                    @php($bodyIsRoute = str_starts_with((string) ($s['body'] ?? $sectionCfg['defaults']['body'] ?? ''), '/'))
                     @if(array_key_exists('body', $sectionCfg['defaults'] ?? []) || isset($s['body']))
+                    @if($bodyIsRoute)
+                    {{-- Keep the fixed route in the posted data so saving the
+                         section cannot wipe the page's own link. --}}
+                    <input type="hidden" name="body" value="{{ $s['body'] ?? $sectionCfg['defaults']['body'] ?? '' }}">
+                    @else
                     <div class="mb-3">
                         <label class="form-label fze main-font font-500">Paragraph</label>
                         <textarea class="form-control shadow-none fze main-font" name="body" rows="4">{{ $s['body'] ?? $sectionCfg['defaults']['body'] ?? '' }}</textarea>
                     </div>
+                    @endif
                     @endif
                     @endunless
                     @if($hasDescription)

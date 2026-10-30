@@ -108,6 +108,13 @@
                  pages above, same admin behavior,
                  page = 'institute-zone-<slug>' in AboutUsContent. --}}
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-building-gear me-2"></i>institute zone</li>
+            {{-- Online affiliation — a page of its own (the application form),
+                 so it gets the membership-style pair: the submitted forms and
+                 the page content. Approving a form adds the institute, which
+                 is why it then shows under View Institute. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-building-check me-2"></i>online affiliation</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-affiliation-applications d-flex justify-content-between align-items-center"><span><i class="bi bi-file-earmark-text me-2"></i>form</span><span class="badge bg-danger d-none" id="affiliation-applications-unread-badge">0</span></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-online-affiliation"><i class="bi bi-pencil-square me-2"></i>page content</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-accreditations-recognitions"><i class="bi bi-patch-check me-2"></i>accreditations & recognitions</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-affiliation-process"><i class="bi bi-diagram-3 me-2"></i>affiliation process</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-zone-campus-facilities"><i class="bi bi-buildings me-2"></i>campus & facilities</li>

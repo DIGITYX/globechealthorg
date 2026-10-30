@@ -428,6 +428,17 @@ class AboutUsController extends Controller
      * /institute-zone/<slug> prefix so its slugs never collide with another
      * group.
      */
+    /**
+     * Online affiliation — a design page of its own (hero, fees, procedure,
+     * documents, the multi-step application form, CTA and contact). Its
+     * editable blocks come from AboutUsContent::instituteZonePages(); the form
+     * posts to AffiliationController::Store.
+     */
+    public function InstituteZoneOnlineAffiliation()
+    {
+        return view("aboutus.online-affiliation");
+    }
+
     public function InstituteZoneAccreditationsRecognitions()
     {
         return view("aboutus.institute-zone-accreditations-recognitions");

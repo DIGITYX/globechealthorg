@@ -544,6 +544,32 @@ class HomeController extends Controller
     }
 
     /**
+     * Online examination form page (Student Support → online exam form fill
+     * up). The page is static for now; its text blocks are admin-editable
+     * through ExamFormContent (Admin → Online Student → Exam Form).
+     */
+    public function ExamForm()
+    {
+        $content = \App\Models\AboutUsContent::map(\App\Models\ExamFormContent::PAGE);
+
+        return view('exam-portal', [
+            'content' => $content,
+            'steps' => array_values(array_map(
+                fn ($i) => [(string) ($i['title'] ?? ''), (string) ($i['text'] ?? '')],
+                array_filter($content['steps']['items'] ?? [], fn ($i) => trim((string) ($i['title'] ?? '')) !== '')
+            )),
+            'feeCards' => array_values(array_map(
+                fn ($i) => [(string) ($i['icon'] ?? ''), (string) ($i['title'] ?? ''), (string) ($i['text'] ?? ''), (string) ($i['note'] ?? '')],
+                $content['fee_cards']['items'] ?? []
+            )),
+            'faqs' => array_values(array_map(
+                fn ($i) => [(string) ($i['title'] ?? ''), (string) ($i['text'] ?? '')],
+                array_filter($content['faqs']['items'] ?? [], fn ($i) => trim((string) ($i['title'] ?? '')) !== '')
+            )),
+        ]);
+    }
+
+    /**
      * Store a Become a Member application. The form carries many optional
      * fields, so every submitted value is kept in the payload JSON and the
      * admin reads it from there; uploaded documents go to

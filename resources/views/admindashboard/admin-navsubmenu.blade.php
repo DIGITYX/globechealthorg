@@ -244,6 +244,9 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-add-sign"><i class="bi bi-pen me-2"></i>add sign</li>
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-journal-check me-2"></i>exam form</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-submissions"><i class="bi bi-file-earmark-text me-2"></i>form</li>
         </ul>
     </div>
 

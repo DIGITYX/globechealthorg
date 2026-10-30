@@ -1461,6 +1461,14 @@
                 // Membership) and opens straight into its page content.
                 nav: '#donate-nav',
                 view: '.donate-content-view-data'
+            },
+            {
+                nav: '.nav-exam-form-content',
+                view: '.exam-form-content-view-data'
+            },
+            {
+                nav: '.nav-exam-form-submissions',
+                view: '.exam-form-submissions-view-data'
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
@@ -1707,7 +1715,7 @@
                     // whichever container this form actually came from (About,
                     // footer, navbar, Employer Registration or Membership).
                     var page = form.data('page');
-                    var $target = form.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body, .donate-content-body');
+                    var $target = form.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body, .donate-content-body, .exam-form-content-body');
                     if (!$target.length) $target = $('.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $target.html(html);
@@ -1824,7 +1832,7 @@
             }, function (res) {
                 if (res.status === 200) {
                     var page = btn.data('page');
-                    var $target = btn.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body, .donate-content-body');
+                    var $target = btn.closest('.about-content-main-view, .footer-content-main-view, .navbar-content-main-view, .employer-registration-content-body, .membership-content-body, .donate-content-body, .exam-form-content-body');
                     if (!$target.length) $target = $('.about-content-main-view');
                     $.get('{{ route("about-content-page") }}', { page: page, _t: Date.now() }, function (html) {
                         $target.html(html);
@@ -15417,6 +15425,18 @@ function dsFormatDisplay(dateStr) {
             });
         }
         $(document).on('click', '#donate-nav', loadDonateContent);
+
+        // ─── EXAM FORM PAGE CONTENT (Online Student) ────────────────────
+        function loadExamFormContent() {
+            $('.exam-form-content-body').html('<p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>');
+            $.get('{{ route("about-content-page") }}', { page: 'exam-form', _t: Date.now() }, function(html) {
+                $('.exam-form-content-body').html(html);
+                initAboutDescriptionEditors('.exam-form-content-body');
+            }).fail(function() {
+                $('.exam-form-content-body').html('<div class="alert alert-danger fze m-3">Failed to load the exam form page content.</div>');
+            });
+        }
+        $(document).on('click', '.nav-exam-form-content', loadExamFormContent);
 
         // ─── ONLINE AFFILIATION APPLICATIONS (Institute Zone) ────────────
         // The public affiliation form saves AffiliationApplication rows. This

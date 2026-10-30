@@ -136,9 +136,7 @@
                                     'linkAddress' => trim((string) ($supportLink['body'] ?? '')) !== '' ? $supportLink['body'] : 'javascript:void(0)',
                                 ];
                             }
-                            // Text only — the exam form fill-up link lives on
-                            // its own page, so this entry is not clickable.
-                            $studentSupport[] = ['linkName' => 'online exam form fill up', 'linkAddress' => ''];
+                            $studentSupport[] = ['linkName' => 'online exam form fill up', 'linkAddress' => route('exam-form')];
                             $studentSupport[] = ['linkName' => 'enrollment verification', 'linkAddress' => route('enrollment-verification')];
                         @endphp
                         <x-Navmenu :menuitems="$studentSupport" />

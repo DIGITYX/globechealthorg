@@ -1856,7 +1856,20 @@ TEXT;
      */
     public static function allPages(): array
     {
-        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages() + self::supportPages() + self::mediaPages() + self::placementPages() + self::instituteZonePages() + self::employerRegistrationPages() + self::membershipPages();
+        return self::pages() + self::footerPages() + self::activityPages() + self::navbarPages() + self::supportPages() + self::mediaPages() + self::placementPages() + self::instituteZonePages() + self::employerRegistrationPages() + self::membershipPages() + self::examFormPages();
+    }
+
+    /**
+     * Online examination form page (Student Support → online exam form
+     * fill up). Its sections live in ExamFormContent so that page's copy
+     * and defaults stay in one place; storage/merge behaviour is this
+     * table's, so the admin edits it like any other content page.
+     */
+    public static function examFormPages(): array
+    {
+        return [
+            \App\Models\ExamFormContent::PAGE => \App\Models\ExamFormContent::pageConfig(),
+        ];
     }
 
     /**

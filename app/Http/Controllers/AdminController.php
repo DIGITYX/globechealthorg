@@ -12974,7 +12974,17 @@ class AdminController extends Controller
                 $sign->{$field} = $path;
             }
 
-            return view('admindashboard.institute-student-certificate', compact('student', 'document', 'sign', 'dates', 'certificateNo'));
+            // The QR on the certificate carries the public verification link of
+            // this issued document (exactly like the marksheet), so scanning it
+            // opens the record on the site instead of showing raw text.
+            $documentQr = null;
+            try {
+                $documentQr = $docService->qrImagePng($document);
+            } catch (\Throwable $e) {
+                $documentQr = null;
+            }
+
+            return view('admindashboard.institute-student-certificate', compact('student', 'document', 'sign', 'dates', 'certificateNo', 'documentQr'));
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             abort(404, 'Student not found.');
         } catch (\Exception $e) {
@@ -16873,7 +16883,7 @@ class AdminController extends Controller
             }
 
             // Ensure every subject row carries hours before approving.
-            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            $missing = $transcript->subjects->contains(fn ($s) => $s->hoursMissing());
             if ($missing) {
                 return response()->json(['status' => 422, 'message' => 'Some subjects are missing theory/practical hours. Ask the institute to fill them.'], 422);
             }
@@ -17221,7 +17231,7 @@ class AdminController extends Controller
             }
 
             // Ensure every subject row carries hours before approving.
-            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            $missing = $transcript->subjects->contains(fn ($s) => $s->hoursMissing());
             if ($missing) {
                 return response()->json(['status' => 422, 'message' => 'Some subjects are missing theory/practical hours. Ask the institute to fill them.'], 422);
             }
@@ -19426,7 +19436,7 @@ class AdminController extends Controller
             }
 
             // Ensure every subject row carries hours before approving.
-            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            $missing = $transcript->subjects->contains(fn ($s) => $s->hoursMissing());
             if ($missing) {
                 return response()->json(['status' => 422, 'message' => 'Some subjects are missing theory/practical hours. Ask the institute to fill them.'], 422);
             }
@@ -20334,7 +20344,29 @@ class AdminController extends Controller
                 }
             }
 
-            $fee = (float) $app->documents->sum('fee');
+            // Charge the fee configured right now on the New Student Document
+            // Fee screen. The per-document fee frozen on the request is only a
+            // fallback: a request raised before the admin filled the fee in
+            // stores 0, and it must still be approvable once the fee is set.
+            $fee = 0.0;
+            $docFees = [];
+            foreach ($app->documents as $doc) {
+                $mode = \App\Models\DocumentFeeNew::sanitizeMode($doc->mode ?? 'normal');
+                $current = (float) match (true) {
+                    $doc->doc_type === 'marksheet' => \App\Models\DocumentFeeNew::resolveMarksheetDuplicateFee($mode),
+                    $doc->doc_type === 'certificate' => \App\Models\DocumentFeeNew::resolveCertificateDuplicateFee($mode),
+                    $doc->doc_type === 'transcript' => \App\Models\DocumentFeeNew::resolveTranscriptFee(true, $mode),
+                    $doc->doc_type === 'lor' => \App\Models\DocumentFeeNew::resolveLorFee(true, $mode),
+                    $doc->doc_type === 'moi' => \App\Models\DocumentFeeNew::resolveMoiFee(true, $mode),
+                    $doc->doc_type === 'migration' => \App\Models\DocumentFeeNew::resolveMigrationFee(true, $mode),
+                    $doc->doc_type === 'consolidated' => \App\Models\DocumentFeeNew::resolveConsolidatedFee(true, $mode),
+                    $doc->doc_type === 'attendance_record' => \App\Models\DocumentFeeNew::resolveAttendanceRecordFee(true, $mode),
+                    \App\Models\DuplicateNewDocument::certKeyFor($doc->doc_type) !== null => \App\Models\CertNew::resolveFee($doc->doc_type, true, $mode),
+                    default => 0.0,
+                };
+                $docFees[$doc->id] = $current > 0 ? $current : (float) $doc->fee;
+                $fee += $docFees[$doc->id];
+            }
             if ($fee <= 0) {
                 return response()->json(['status' => 'fee_not_configured', 'message' => 'Duplicate fee is not configured in the New Student Document Fee screen. Set it first.'], 422);
             }
@@ -20424,12 +20456,18 @@ class AdminController extends Controller
 
                 $doc->date_of_issue = $issueDate->format('Y-m-d');
                 $doc->duplicate_no = $dupNo;
+                // Keep the charged amount on the document, even when the
+                // request was raised before the fee was configured.
+                if (isset($docFees[$doc->id])) {
+                    $doc->fee = $docFees[$doc->id];
+                }
                 $doc->save();
             }
 
             $app->status = \App\Models\DuplicateNewApplication::STATUS_APPROVED;
             $this->registerDuplicateAuth($app);
             $app->wallet_txn_id = $txn->id;
+            $app->total_amount = $fee;
             $app->approved_at = now();
             $app->save();
 

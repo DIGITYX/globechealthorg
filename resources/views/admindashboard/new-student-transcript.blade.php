@@ -163,7 +163,6 @@
     $fatherName  = trim((string) ($student->applicant_father_name ?? ''));
     $motherName  = trim((string) ($student->applicant_mother_name ?? ''));
     $dob         = trim((string) ($student->applicant_dob ?? ''));
-    $rollNo      = trim((string) ($student->roll_no ?? ''));
 
     // Authorised signatory + official seal (same source as the other documents).
     $sign     = \App\Models\AddSign::first();
@@ -256,7 +255,6 @@
         <dt>Mother's Name</dt><dd>{{ $motherName ?: '—' }}</dd>
         <dt>Date of Birth</dt><dd>{{ $dob ?: '—' }}</dd>
         <dt>Enrollment No.</dt><dd>{{ $transcript->enrollment_no }}</dd>
-        <dt>Roll No.</dt><dd>{{ $rollNo ?: '—' }}</dd>
       </dl>
       <dl>
         <dt>Course Name</dt><dd>{{ $courseName ?: '—' }}</dd>
@@ -309,13 +307,17 @@
                     $pHrs = (int) ($r->practical_hours ?? 0);
                     $tMk  = (int) ($r->theory_marks ?? 0);
                     $pMk  = (int) ($r->practical_marks ?? 0);
+                    // A subject without a theory (or practical) paper has no hours
+                    // to show there — that column prints "-".
+                    $hasTh = $r->hasTheory();
+                    $hasPr = $r->hasPractical();
                 @endphp
                 <tr>
                     @if($ri === 0)<td rowspan="{{ count($rows) }}" class="sem">{{ $semLabel }}<sup>{{ $semSup }}</sup></td>@endif
                     <td>{{ $ri + 1 }}</td>
                     <td class="l">{{ $r->subject_name }}</td>
-                    <td>{{ $tHrs ?: '--' }}</td><td>{{ $tHrs ?: '--' }}</td><td>{{ $tHrs ?: '--' }}</td>
-                    <td>{{ $pHrs ?: '--' }}</td><td>{{ $pHrs ?: '--' }}</td><td>{{ $pHrs ?: '--' }}</td>
+                    <td>{{ $hasTh ? ($tHrs ?: '--') : '-' }}</td><td>{{ $hasTh ? ($tHrs ?: '--') : '-' }}</td><td>{{ $hasTh ? ($tHrs ?: '--') : '-' }}</td>
+                    <td>{{ $hasPr ? ($pHrs ?: '--') : '-' }}</td><td>{{ $hasPr ? ($pHrs ?: '--') : '-' }}</td><td>{{ $hasPr ? ($pHrs ?: '--') : '-' }}</td>
                     <td>{{ $tMk ?: '--' }}</td><td>{{ $pMk ?: '--' }}</td>
                 </tr>
             @endforeach
@@ -341,7 +343,7 @@
         <div>Result<b>{{ $grandFull > 0 ? $overallResult : '—' }}</b></div>
       </div>
 
-      <div class="grades"><b>Grade &amp; Grade Points:</b><span>A+ (9)</span><span>A (8)</span><span>B+ (7)</span><span>B (6)</span><span>C (5)</span><span>D (4)</span><span>E (Fail)</span><span>Min. passing: 40% in each paper</span></div>
+      <div class="grades"><b>Grade &amp; Grade Points:</b><span>A+ (9)</span><span>A (8)</span><span>B+ (7)</span><span>B (6)</span><span>C (5)</span><span>D (4)</span><span>E (Fail)</span><span>Min. passing: 50% in each paper</span></div>
 
       <div class="sig-row">
         <div class="sig">

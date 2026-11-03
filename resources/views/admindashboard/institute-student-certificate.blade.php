@@ -99,8 +99,21 @@
                     <div style="margin-right: 15px;">
                         <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $document->serial_no ?? '' }}</p>
 
-                        <img src="https://quickchart.io/qr?text=NAME: {{ $student->applicant_first_name }} {{ $student->applicant_last_name }}, ENROLLMENT NO: {{ $student->applicant_enrollment_no }}, COURSE NAME: {{ $student->applicant_course }}"
-                             alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        {{-- Verification QR: the same rule as the marksheet — it encodes
+                             the PUBLIC verify link for the issued certificate document, so
+                             scanning opens the record on the site (not raw data text).
+                             Falls back to the plain-data code only when no issued
+                             document token exists. --}}
+                        @if (!empty($documentQr))
+                            <img src="data:image/png;base64,{{ $documentQr }}"
+                                 alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        @elseif (!empty($document->qr_token))
+                            <img src="https://quickchart.io/qr?text={{ urlencode(route('document-verify', $document->qr_token)) }}"
+                                 alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        @else
+                            <img src="https://quickchart.io/qr?text={{ urlencode('NAME: ' . $student->applicant_first_name . ' ' . $student->applicant_last_name . ', ENROLLMENT NO: ' . $student->applicant_enrollment_no . ', COURSE NAME: ' . $student->applicant_course) }}"
+                                 alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        @endif
 
                     </div>
                 </div>

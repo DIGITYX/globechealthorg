@@ -16,8 +16,12 @@
     $attPercentValue   = null;
 
     if ($attRecord) {
-        $attScheduledHours = (float) $attRecord->subjects->sum(fn ($s) => (float) $s->course_theory_hours + (float) $s->course_practical_hours);
-        $attAttendedHours  = (float) $attRecord->subjects->sum(fn ($s) => (float) $s->theory_hours + (float) $s->practical_hours);
+        // Only the exam parts a subject actually has count (a practical-only
+        // subject has no theory hours).
+        $attScheduledHours = (float) $attRecord->subjects->sum(fn ($s) => ($s->hasTheory() ? (float) $s->course_theory_hours : 0)
+            + ($s->hasPractical() ? (float) $s->course_practical_hours : 0));
+        $attAttendedHours = (float) $attRecord->subjects->sum(fn ($s) => ($s->hasTheory() ? (float) $s->theory_hours : 0)
+            + ($s->hasPractical() ? (float) $s->practical_hours : 0));
         $attPercentValue   = $attRecord->total_percentage !== null
             ? (float) $attRecord->total_percentage
             : ($attScheduledHours > 0 ? round(($attAttendedHours / $attScheduledHours) * 100, 2) : null);

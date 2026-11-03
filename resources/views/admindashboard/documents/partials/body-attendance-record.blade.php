@@ -9,8 +9,14 @@
     $recAttended  = 0.0;
     foreach ($years as $group) {
         foreach ($group['rows'] as $row) {
-            $recScheduled += (float) $row['course_theory_hours'] + (float) $row['course_practical_hours'];
-            $recAttended  += (float) $row['theory_hours'] + (float) $row['practical_hours'];
+            // A subject only contributes the parts it actually has (a
+            // practical-only subject has no theory hours to count).
+            $hasTh = $row['has_theory'] ?? true;
+            $hasPr = $row['has_practical'] ?? true;
+            $recScheduled += ($hasTh ? (float) $row['course_theory_hours'] : 0)
+                + ($hasPr ? (float) $row['course_practical_hours'] : 0);
+            $recAttended += ($hasTh ? (float) $row['theory_hours'] : 0)
+                + ($hasPr ? (float) $row['practical_hours'] : 0);
         }
     }
 

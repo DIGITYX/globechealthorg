@@ -190,17 +190,6 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a id="passout-students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="align-items-center d-flex justify-content-start">
-                                                <i class="bi bi-mortarboard-fill me-2"></i>
-                                                passout students
-                                            </div>
-                                            <i class="fa-solid fa-angle-right"></i>
-                                        </div>
-                                    </a>
-                                </li>
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="wallet-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -254,36 +243,6 @@
                                                 donate
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
-                                        </div>
-                                    </a>
-                                </li>
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a id="placements-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="align-items-center d-flex justify-content-start">
-                                                <i class="bi bi-award me-2"></i>
-                                                placement
-                                            </div>
-                                        </div>
-                                    </a>
-                                </li>
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a id="media-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="align-items-center d-flex justify-content-start">
-                                                <i class="bi bi-image me-2"></i>
-                                                media
-                                            </div>
-                                        </div>
-                                    </a>
-                                </li>
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a id="blogs-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="align-items-center d-flex justify-content-start">
-                                                <i class="bi bi-substack me-2"></i>
-                                                blog
-                                            </div>
                                         </div>
                                     </a>
                                 </li>

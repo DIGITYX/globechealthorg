@@ -743,21 +743,36 @@
                         $('#inst-view-std-signature-link').hide();
                         $('#inst-view-std-no-signature-doc').show();
                     }
-                    // Category / disability certificates (only uploaded when the
-                    // student's caste / disability requires them)
-                    if (s.category_document) {
-                        $('#inst-view-std-category-doc-link').attr('href', baseUrl + s.category_document).show();
-                        $('#inst-view-std-no-category-doc').hide();
-                    } else {
-                        $('#inst-view-std-category-doc-link').hide();
-                        $('#inst-view-std-no-category-doc').show();
+                    // Category / disability certificates. The whole block (label,
+                    // link and "Not available" text) is shown only when the student
+                    // needs it: an "Unreversed" caste has no category certificate at
+                    // all, and the disability proof exists only for a physically
+                    // challenged ("Yes") student.
+                    var instCaste = String(s.applicant_caste || '').trim().toLowerCase();
+                    var instChallenged = String(s.applicant_physicallychallenged || '').trim().toLowerCase();
+                    // Required AND uploaded — when the file is missing the block is
+                    // hidden, so "Not available" is never rendered for these two.
+                    var instNeedsCategory = instCaste !== '' && instCaste !== 'unreversed' && !!s.category_document;
+                    var instNeedsDisability = instChallenged === 'yes' && !!s.disability_document;
+                    $('#inst-view-std-category-doc-wrap').toggle(instNeedsCategory);
+                    $('#inst-view-std-disability-doc-wrap').toggle(instNeedsDisability);
+                    if (instNeedsCategory) {
+                        if (s.category_document) {
+                            $('#inst-view-std-category-doc-link').attr('href', baseUrl + s.category_document).show();
+                            $('#inst-view-std-no-category-doc').hide();
+                        } else {
+                            $('#inst-view-std-category-doc-link').hide();
+                            $('#inst-view-std-no-category-doc').show();
+                        }
                     }
-                    if (s.disability_document) {
-                        $('#inst-view-std-disability-doc-link').attr('href', baseUrl + s.disability_document).show();
-                        $('#inst-view-std-no-disability-doc').hide();
-                    } else {
-                        $('#inst-view-std-disability-doc-link').hide();
-                        $('#inst-view-std-no-disability-doc').show();
+                    if (instNeedsDisability) {
+                        if (s.disability_document) {
+                            $('#inst-view-std-disability-doc-link').attr('href', baseUrl + s.disability_document).show();
+                            $('#inst-view-std-no-disability-doc').hide();
+                        } else {
+                            $('#inst-view-std-disability-doc-link').hide();
+                            $('#inst-view-std-no-disability-doc').show();
+                        }
                     }
 
                     // Academic details (level-based marksheet cards)
@@ -1291,10 +1306,23 @@
                     $('#inst-old-view-std-prof-obtained').text(fmtOldAcad(s.old_class_professionalmarksobtained));
                     setOldAcademicDoc('#inst-old-view-std-prof-doc-link', '#inst-old-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
 
-                    // Category / disability certificates (only uploaded when the
-                    // student's caste / disability requires them)
-                    setOldAcademicDoc('#inst-old-view-std-category-doc-link', '#inst-old-view-std-no-category-doc', s.category_document);
-                    setOldAcademicDoc('#inst-old-view-std-disability-doc-link', '#inst-old-view-std-no-disability-doc', s.disability_document);
+                    // Category / disability blocks follow the same rule as the new
+                    // student modal: "Unreversed" caste hides the category block
+                    // entirely, and the disability block shows only for "Yes".
+                    var oldCaste = String(s.old_caste || '').trim().toLowerCase();
+                    var oldChallenged = String(s.old_physicallychallenged || '').trim().toLowerCase();
+                    // Required AND uploaded — a missing file hides the whole block
+                    // instead of printing "Not available".
+                    var oldShowCategory = oldCaste !== '' && oldCaste !== 'unreversed' && !!s.category_document;
+                    var oldShowDisability = oldChallenged === 'yes' && !!s.disability_document;
+                    $('#inst-old-view-std-category-doc-wrap').toggle(oldShowCategory);
+                    $('#inst-old-view-std-disability-doc-wrap').toggle(oldShowDisability);
+                    if (oldCaste !== '' && oldCaste !== 'unreversed') {
+                        setOldAcademicDoc('#inst-old-view-std-category-doc-link', '#inst-old-view-std-no-category-doc', s.category_document);
+                    }
+                    if (oldChallenged === 'yes') {
+                        setOldAcademicDoc('#inst-old-view-std-disability-doc-link', '#inst-old-view-std-no-disability-doc', s.disability_document);
+                    }
 
                     $('#inst-old-student-modal-loading').hide();
                     $('#inst-old-student-modal-body-content').show();
@@ -2791,11 +2819,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze">' + esc(r.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + pctCell + '</td>' +
                             '<td class="fze text-center">' + esc(r.issue_date) + '</td>' +
-                            '<td class="fze text-center">' +
-                                // One View button only (like every other module): it opens the
-                                // record as a plain white document page in a new tab.
-                                '<a href="' + COHORTS[section].printUrl + '/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>' +
-                            '</td>';
+                            '<td class="fze text-center"><span class="badge bg-success fze">Approved</span></td>';
                         $body.append('<tr>' + cols3 + '</tr>');
                     });
                 }).fail(function () {
@@ -2858,10 +2882,16 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         yr.rows.forEach(function (r) {
                             var cth = r.course_theory_hours !== null && r.course_theory_hours !== undefined ? Number(r.course_theory_hours) : null;
                             var cph = r.course_practical_hours !== null && r.course_practical_hours !== undefined ? Number(r.course_practical_hours) : null;
-                            var thAttrs = 'type="number" min="0" step="0.5" class="form-control form-control-sm fze text-center inst-a-th" data-sid="' + r.subject_id + '" data-max="' + (cth === null ? '' : cth) + '" value="' + hours(r.theory_hours) + '"';
-                            var phAttrs = 'type="number" min="0" step="0.5" class="form-control form-control-sm fze text-center inst-a-ph" data-sid="' + r.subject_id + '" data-max="' + (cph === null ? '' : cph) + '" value="' + hours(r.practical_hours) + '"';
+                            // Only the exam parts the subject has are entered: the
+                            // other side is disabled and shows "-".
+                            var hasTh = r.has_theory !== false && r.has_theory !== 0;
+                            var hasPr = r.has_practical !== false && r.has_practical !== 0;
+                            var thAttrs = 'type="number" min="0" step="0.5" class="form-control form-control-sm fze text-center inst-a-th" data-sid="' + r.subject_id + '" data-max="' + (cth === null ? '' : cth) + '" value="' + (hasTh ? hours(r.theory_hours) : '') + '"';
+                            var phAttrs = 'type="number" min="0" step="0.5" class="form-control form-control-sm fze text-center inst-a-ph" data-sid="' + r.subject_id + '" data-max="' + (cph === null ? '' : cph) + '" value="' + (hasPr ? hours(r.practical_hours) : '') + '"';
                             if (cth !== null) { thAttrs += ' max="' + cth + '"'; }
                             if (cph !== null) { phAttrs += ' max="' + cph + '"'; }
+                            if (!hasTh) { thAttrs += ' disabled placeholder="-"'; }
+                            if (!hasPr) { phAttrs += ' disabled placeholder="-"'; }
                             if (!d.editable) { thAttrs += ' disabled'; phAttrs += ' disabled'; }
 
                             body += '<tr>' +
@@ -2936,23 +2966,23 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 $body.find('.inst-a-th').each(function () {
                     var $th = $(this);
                     var sid = $th.data('sid');
-                    if ($th.prop('disabled')) return;
                     var $row = $th.closest('tr');
                     var $ph = $row.find('.inst-a-ph[data-sid="' + sid + '"]');
-                    if (!$ph.length) return;
                     var name = $row.find('td').eq(1).text().trim();
-                    var thVal = $th.val(), phVal = $ph.val();
-                    if (thVal === '' || phVal === '') hasEmpty = true;
-                    var thMax = parseFloat($th.data('max'));
-                    var phMax = parseFloat($ph.data('max'));
-                    if (!err && thVal !== '' && !isNaN(thMax) && parseFloat(thVal) > thMax) {
-                        err = 'Theory hours for ' + name + ' cannot exceed the total subject hours (' + thMax + ').';
-                    }
-                    if (!err && phVal !== '' && !isNaN(phMax) && parseFloat(phVal) > phMax) {
-                        err = 'Practical hours for ' + name + ' cannot exceed the total subject hours (' + phMax + ').';
-                    }
+                    // A part the subject does not have is disabled — neither
+                    // required nor validated.
+                    [[$th, 'Theory'], [$ph, 'Practical']].forEach(function (pair) {
+                        var $in = pair[0], label = pair[1];
+                        if (!$in.length || $in.prop('disabled')) return;
+                        var val = $in.val();
+                        if (val === '') hasEmpty = true;
+                        var max = parseFloat($in.data('max'));
+                        if (!err && val !== '' && !isNaN(max) && parseFloat(val) > max) {
+                            err = label + ' hours for ' + name + ' cannot exceed the total subject hours (' + max + ').';
+                        }
+                    });
                 });
-                if (!err && hasEmpty) err = 'Please fill theory and practical hours for every subject.';
+                if (!err && hasEmpty) err = 'Please fill the hours for every subject.';
                 return err;
             }
 
@@ -2962,8 +2992,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 var $modal = $('.modal.show').find('#inst226AHoursModal, #instNewAHoursModal');
                 if (!$modal.length) return;
                 var $body = $modal.find('.modal-body');
-                var $first = $body.find('.inst-a-th').first();
-                var editable = $first.length && !$first.prop('disabled');
+                var editable = $body.find('.inst-a-th, .inst-a-ph')
+                    .filter(function () { return !$(this).prop('disabled'); }).length > 0;
                 $body.find('.inst-a-th, .inst-a-ph').each(function () {
                     var $el = $(this);
                     var max = parseFloat($el.data('max'));
@@ -2992,10 +3022,16 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var $th = $(this);
                     var sid = $th.data('sid');
                     var $ph = $(c.hoursBody).find('.inst-a-ph[data-sid="' + sid + '"]');
+                    // A disabled side means the subject has no such paper: send
+                    // null so the server keeps it NULL and the design prints "-".
+                    var pick = function ($in) {
+                        if (!$in.length || $in.prop('disabled')) return null;
+                        return $in.val() === '' ? 0 : Number($in.val());
+                    };
                     subjects.push({
                         subject_id: sid,
-                        theory_hours: $th.val() === '' ? 0 : Number($th.val()),
-                        practical_hours: $ph.val() === '' ? 0 : Number($ph.val())
+                        theory_hours: pick($th),
+                        practical_hours: pick($ph)
                     });
                 });
                 return subjects;
@@ -5628,10 +5664,23 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-view-std-prof-obtained').text(fmtS226Acad(s.old_class_professionalmarksobtained));
                     setS226AcademicDoc('#inst-s226-view-std-prof-doc-link', '#inst-s226-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
 
-                    // Category / disability certificates (only uploaded when the
-                    // student's caste / disability requires them)
-                    setS226AcademicDoc('#inst-s226-view-std-category-doc-link', '#inst-s226-view-std-no-category-doc', s.category_document);
-                    setS226AcademicDoc('#inst-s226-view-std-disability-doc-link', '#inst-s226-view-std-no-disability-doc', s.disability_document);
+                    // Category / disability blocks follow the same rule as the new
+                    // student modal: "Unreversed" caste hides the category block
+                    // entirely, and the disability block shows only for "Yes".
+                    var s226Caste = String(s.old_caste || '').trim().toLowerCase();
+                    var s226Challenged = String(s.old_physicallychallenged || '').trim().toLowerCase();
+                    // Required AND uploaded — a missing file hides the whole block
+                    // instead of printing "Not available".
+                    var s226ShowCategory = s226Caste !== '' && s226Caste !== 'unreversed' && !!s.category_document;
+                    var s226ShowDisability = s226Challenged === 'yes' && !!s.disability_document;
+                    $('#inst-s226-view-std-category-doc-wrap').toggle(s226ShowCategory);
+                    $('#inst-s226-view-std-disability-doc-wrap').toggle(s226ShowDisability);
+                    if (s226Caste !== '' && s226Caste !== 'unreversed') {
+                        setS226AcademicDoc('#inst-s226-view-std-category-doc-link', '#inst-s226-view-std-no-category-doc', s.category_document);
+                    }
+                    if (s226Challenged === 'yes') {
+                        setS226AcademicDoc('#inst-s226-view-std-disability-doc-link', '#inst-s226-view-std-no-disability-doc', s.disability_document);
+                    }
 
                     $('#inst-s226-student-modal-loading').hide();
                     $('#inst-s226-student-modal-body-content').show();
@@ -7036,7 +7085,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
                             '<td class="fze">' + (l.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
-                            '<td class="text-center"><a href="{{ url("institute/226-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                            '<td class="fze text-center"><span class="badge bg-success fze">Approved</span></td></tr>';
                     }
                 });
                 $tbody.html(html);
@@ -7147,7 +7196,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
                             '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
-                            '<td class="text-center"><a href="{{ url("institute/226-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                            '<td class="fze text-center"><span class="badge bg-success fze">Approved</span></td></tr>';
                     }
                 });
                 $tbody.html(html);
@@ -7257,7 +7306,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
                             '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
-                            '<td class="text-center"><a href="{{ url("institute/226-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                            '<td class="fze text-center"><span class="badge bg-success fze">Approved</span></td></tr>';
                     }
                 });
                 $tbody.html(html);
@@ -7367,7 +7416,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
                             '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
-                            '<td class="text-center"><a href="{{ url("institute/226-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                            '<td class="fze text-center"><span class="badge bg-success fze">Approved</span></td></tr>';
                     }
                 });
                 $tbody.html(html);
@@ -7478,7 +7527,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 actionHtml = '<span class="text-muted fze">Waiting for admin approval</span>';
                             }
                         } else {
-                            actionHtml = '<a href="{{ url("institute/226-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>';
+                            actionHtml = '<span class="badge bg-success fze">Approved</span>';
                         }
                         if (tab === 'request') {
                             html += '<tr>' +
@@ -7983,8 +8032,13 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         '<th class="fze text-center">Practical Hours</th>' +
                         '</tr></thead><tbody>';
                     yr.rows.forEach(function (r) {
-                        var thVal = r.theory_hours != null ? r.theory_hours : '';
-                        var phVal = r.practical_hours != null ? r.practical_hours : '';
+                        // A subject only has the parts its marksheet has: when the
+                        // theory (or practical) marks are empty its hour box is
+                        // disabled and prints "-", exactly like the design.
+                        var hasTh = (r.theory_marks !== null && r.theory_marks !== undefined) || (r.theory_max_marks !== null && r.theory_max_marks !== undefined);
+                        var hasPr = (r.practical_marks !== null && r.practical_marks !== undefined) || (r.practical_max_marks !== null && r.practical_max_marks !== undefined);
+                        var thVal = hasTh && r.theory_hours != null ? r.theory_hours : '';
+                        var phVal = hasPr && r.practical_hours != null ? r.practical_hours : '';
                         var cth = r.course_theory_hours != null ? parseInt(r.course_theory_hours, 10) : null;
                         var cph = r.course_practical_hours != null ? parseInt(r.course_practical_hours, 10) : null;
                         var chTxt = (cth != null ? cth : '-') + ' / ' + (cph != null ? cph : '-');
@@ -7992,6 +8046,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         var phAttrs = 'type="number" min="0" class="form-control form-control-sm fze text-center inst-new-t-ph" data-sid="' + r.subject_id + '" value="' + phVal + '"';
                         if (cth != null) thAttrs += ' max="' + cth + '"';
                         if (cph != null) phAttrs += ' max="' + cph + '"';
+                        if (!hasTh) thAttrs += ' disabled placeholder="-"';
+                        if (!hasPr) phAttrs += ' disabled placeholder="-"';
                         if (!data.editable) { thAttrs += ' disabled'; phAttrs += ' disabled'; }
                         body += '<tr>' +
                             '<td class="fze">' + (r.subject_code || '-') + '</td>' +
@@ -8030,29 +8086,29 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             var hasEmpty = false;
             $('#inst-new-t-hours-body tr').each(function () {
                 var $tr = $(this);
-                var $th = $tr.find('.inst-new-t-th');
-                var $ph = $tr.find('.inst-new-t-ph');
-                if (!$th.length || $th.prop('disabled')) return;
                 var name = $tr.find('td').eq(1).text().trim();
-                var thVal = $th.val();
-                var phVal = $ph.val();
-                if (thVal === '' || phVal === '') hasEmpty = true;
-                var thMax = parseFloat($th.attr('max'));
-                var phMax = parseFloat($ph.attr('max'));
-                if (!err && thVal !== '' && !isNaN(thMax) && parseFloat(thVal) > thMax) {
-                    err = 'Theory hours for ' + name + ' cannot exceed the course hours (' + thMax + ').';
-                }
-                if (!err && phVal !== '' && !isNaN(phMax) && parseFloat(phVal) > phMax) {
-                    err = 'Practical hours for ' + name + ' cannot exceed the course hours (' + phMax + ').';
-                }
+                // Only the parts the subject actually has are required: a
+                // practical-only subject never asks for theory hours.
+                [[$tr.find('.inst-new-t-th'), 'Theory'], [$tr.find('.inst-new-t-ph'), 'Practical']].forEach(function (pair) {
+                    var $in = pair[0], label = pair[1];
+                    if (!$in.length || $in.prop('disabled')) return;
+                    var val = $in.val();
+                    if (val === '') hasEmpty = true;
+                    var max = parseFloat($in.attr('max'));
+                    if (!err && val !== '' && !isNaN(max) && parseFloat(val) > max) {
+                        err = label + ' hours for ' + name + ' cannot exceed the course hours (' + max + ').';
+                    }
+                });
             });
-            if (!err && hasEmpty) err = 'Please fill theory and practical hours for every subject.';
+            if (!err && hasEmpty) err = 'Please fill the hours for every subject.';
             return err;
         }
 
         function instNewTRefreshHoursState() {
-            var $first = $('#inst-new-t-hours-body .inst-new-t-th').first();
-            var editable = $first.length && !$first.prop('disabled');
+            // Any enabled box means the table is still editable (the first row
+            // may be a practical-only subject whose theory box is disabled).
+            var editable = $('#inst-new-t-hours-body .inst-new-t-th, #inst-new-t-hours-body .inst-new-t-ph')
+                .filter(function () { return !$(this).prop('disabled'); }).length > 0;
             $('#inst-new-t-hours-body .inst-new-t-th, #inst-new-t-hours-body .inst-new-t-ph').each(function () {
                 var max = parseFloat($(this).attr('max'));
                 var over = !isNaN(max) && $(this).val() !== '' && parseFloat($(this).val()) > max;
@@ -8075,9 +8131,15 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             var id = $('#inst-new-t-hours-id').val();
             var subjects = [];
             $('#inst-new-t-hours-body .inst-new-t-th').each(function () {
-                var sid = $(this).data('sid');
-                var ph = $(this).closest('tr').find('.inst-new-t-ph').val();
-                subjects.push({ subject_id: sid, theory_hours: $(this).val(), practical_hours: ph });
+                var $th = $(this);
+                var $ph = $th.closest('tr').find('.inst-new-t-ph');
+                // A disabled side (no such paper) is sent as null and stored as
+                // NULL — the design then prints "-" for it.
+                subjects.push({
+                    subject_id: $th.data('sid'),
+                    theory_hours: $th.prop('disabled') ? null : $th.val(),
+                    practical_hours: $ph.prop('disabled') ? null : $ph.val()
+                });
             });
             return { transcript_id: id, subjects: subjects };
         }
@@ -8187,7 +8249,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
                             '<td class="fze">' + (l.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
-                            '<td class="text-center"><a href="{{ url("institute/new-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                            '<td class="fze text-center"><span class="badge bg-success fze">Approved</span></td></tr>';
                     }
                 });
                 $tbody.html(html);
@@ -8297,7 +8359,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
                             '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
-                            '<td class="text-center"><a href="{{ url("institute/new-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                            '<td class="fze text-center"><span class="badge bg-success fze">Approved</span></td></tr>';
                     }
                 });
                 $tbody.html(html);
@@ -8407,7 +8469,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
                             '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
-                            '<td class="text-center"><a href="{{ url("institute/new-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                            '<td class="fze text-center"><span class="badge bg-success fze">Approved</span></td></tr>';
                     }
                 });
                 $tbody.html(html);
@@ -8517,7 +8579,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
                             '<td class="fze">' + (m.document_serial_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
-                            '<td class="text-center"><a href="{{ url("institute/new-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                            '<td class="fze text-center"><span class="badge bg-success fze">Approved</span></td></tr>';
                     }
                 });
                 $tbody.html(html);
@@ -8629,7 +8691,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 actionHtml = '<span class="text-muted fze">Waiting for admin approval</span>';
                             }
                         } else {
-                            actionHtml = '<a href="{{ url("institute/new-") }}' + cd.key + '/view/' + c.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>';
+                            actionHtml = '<span class="badge bg-success fze">Approved</span>';
                         }
                         if (tab === 'request') {
                             html += '<tr>' +

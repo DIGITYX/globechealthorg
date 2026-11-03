@@ -269,14 +269,14 @@
                                         <span class="fze main-font text-muted small" id="inst-old-view-std-no-aadhaar-doc">Not available</span>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-4" id="inst-old-view-std-category-doc-wrap">
                                     <small class="text-muted fze main-font d-block text-capitalize mb-1">Category Document</small>
                                     <div>
                                         <a href="#" id="inst-old-view-std-category-doc-link" target="_blank" class="btn btn-sm fze" style="background-color:#7a0202; color:white; display:none;" onmouseover="this.style.backgroundColor='#5a0101'" onmouseout="this.style.backgroundColor='#7a0202'"><i class="bi bi-eye me-1"></i>View</a>
                                         <span class="fze main-font text-muted small" id="inst-old-view-std-no-category-doc">Not available</span>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-4" id="inst-old-view-std-disability-doc-wrap">
                                     <small class="text-muted fze main-font d-block text-capitalize mb-1">Disability Document</small>
                                     <div>
                                         <a href="#" id="inst-old-view-std-disability-doc-link" target="_blank" class="btn btn-sm fze" style="background-color:#7a0202; color:white; display:none;" onmouseover="this.style.backgroundColor='#5a0101'" onmouseout="this.style.backgroundColor='#7a0202'"><i class="bi bi-eye me-1"></i>View</a>

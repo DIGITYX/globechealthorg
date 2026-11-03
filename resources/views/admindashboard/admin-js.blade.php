@@ -5940,10 +5940,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-s226-view-std-prof-obtained').text(fmtS226Acad(s.old_class_professionalmarksobtained));
                     setS226AcademicDoc('#inst-s226-view-std-prof-doc-link', '#inst-s226-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
 
-                    // Category / disability certificates (only uploaded when the
-                    // student's caste / disability requires them)
-                    setS226AcademicDoc('#inst-s226-view-std-category-doc-link', '#inst-s226-view-std-no-category-doc', s.category_document);
-                    setS226AcademicDoc('#inst-s226-view-std-disability-doc-link', '#inst-s226-view-std-no-disability-doc', s.disability_document);
+                    // Category / disability blocks follow the same rule as the new
+                    // student modal: "Unreversed" caste hides the category block
+                    // entirely, and the disability block shows only for "Yes".
+                    var s226Caste = String(s.old_caste || '').trim().toLowerCase();
+                    var s226Challenged = String(s.old_physicallychallenged || '').trim().toLowerCase();
+                    // Required AND uploaded — a missing file hides the whole block
+                    // instead of printing "Not available".
+                    var s226ShowCategory = s226Caste !== '' && s226Caste !== 'unreversed' && !!s.category_document;
+                    var s226ShowDisability = s226Challenged === 'yes' && !!s.disability_document;
+                    $('#inst-s226-view-std-category-doc-wrap').toggle(s226ShowCategory);
+                    $('#inst-s226-view-std-disability-doc-wrap').toggle(s226ShowDisability);
+                    if (s226Caste !== '' && s226Caste !== 'unreversed') {
+                        setS226AcademicDoc('#inst-s226-view-std-category-doc-link', '#inst-s226-view-std-no-category-doc', s.category_document);
+                    }
+                    if (s226Challenged === 'yes') {
+                        setS226AcademicDoc('#inst-s226-view-std-disability-doc-link', '#inst-s226-view-std-no-disability-doc', s.disability_document);
+                    }
 
                     $('#inst-s226-student-modal-loading').hide();
                     $('#inst-s226-student-modal-body-content').show();
@@ -6268,10 +6281,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-old-view-std-prof-obtained').text(fmtOldAcad(s.old_class_professionalmarksobtained));
                     setOldAcademicDoc('#inst-old-view-std-prof-doc-link', '#inst-old-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
 
-                    // Category / disability certificates (only uploaded when the
-                    // student's caste / disability requires them)
-                    setOldAcademicDoc('#inst-old-view-std-category-doc-link', '#inst-old-view-std-no-category-doc', s.category_document);
-                    setOldAcademicDoc('#inst-old-view-std-disability-doc-link', '#inst-old-view-std-no-disability-doc', s.disability_document);
+                    // Category / disability blocks follow the same rule as the new
+                    // student modal: "Unreversed" caste hides the category block
+                    // entirely, and the disability block shows only for "Yes".
+                    var oldCaste = String(s.old_caste || '').trim().toLowerCase();
+                    var oldChallenged = String(s.old_physicallychallenged || '').trim().toLowerCase();
+                    // Required AND uploaded — a missing file hides the whole block
+                    // instead of printing "Not available".
+                    var oldShowCategory = oldCaste !== '' && oldCaste !== 'unreversed' && !!s.category_document;
+                    var oldShowDisability = oldChallenged === 'yes' && !!s.disability_document;
+                    $('#inst-old-view-std-category-doc-wrap').toggle(oldShowCategory);
+                    $('#inst-old-view-std-disability-doc-wrap').toggle(oldShowDisability);
+                    if (oldCaste !== '' && oldCaste !== 'unreversed') {
+                        setOldAcademicDoc('#inst-old-view-std-category-doc-link', '#inst-old-view-std-no-category-doc', s.category_document);
+                    }
+                    if (oldChallenged === 'yes') {
+                        setOldAcademicDoc('#inst-old-view-std-disability-doc-link', '#inst-old-view-std-no-disability-doc', s.disability_document);
+                    }
 
                     $('#inst-old-student-modal-loading').hide();
                     $('#inst-old-student-modal-body-content').show();
@@ -6406,21 +6432,37 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $('#view-batch').text($btn.data('batch') || '-');
             $('#view-year').text($btn.data("year") || "-");
             
-            var categoryDoc = $btn.data('category');
-            if (categoryDoc) {
-                $('#view-category-download').attr('href', '{{ asset("storage") }}/' + categoryDoc).show();
-                $('#view-category-unavail').hide();
-            } else {
-                $('#view-category-download').hide();
-                $('#view-category-unavail').show();
+            // The whole category / disability card is hidden unless the student
+            // actually needs it: an "Unreversed" caste has no category certificate,
+            // and the disability proof exists only for a "Yes" physically challenged
+            // student. Hiding the card hides its title and text too.
+            var adminCaste = String($btn.data('caste') || '').trim().toLowerCase();
+            var adminChallenged = String($btn.data('physical') || '').trim().toLowerCase();
+            // Required AND uploaded — a missing file hides the whole card instead
+            // of printing "Not available".
+            var adminNeedsCategory = adminCaste !== '' && adminCaste !== 'unreversed' && !!$btn.data('category');
+            var adminNeedsDisability = adminChallenged === 'yes' && !!$btn.data('disability');
+            $('#view-category-card').toggle(adminNeedsCategory);
+            $('#view-disability-card').toggle(adminNeedsDisability);
+            if (adminNeedsCategory) {
+                var categoryDoc = $btn.data('category');
+                if (categoryDoc) {
+                    $('#view-category-download').attr('href', '{{ asset("storage") }}/' + categoryDoc).show();
+                    $('#view-category-unavail').hide();
+                } else {
+                    $('#view-category-download').hide();
+                    $('#view-category-unavail').show();
+                }
             }
-            var disabilityDoc = $btn.data('disability');
-            if (disabilityDoc) {
-                $('#view-disability-download').attr('href', '{{ asset("storage") }}/' + disabilityDoc).show();
-                $('#view-disability-unavail').hide();
-            } else {
-                $('#view-disability-download').hide();
-                $('#view-disability-unavail').show();
+            if (adminNeedsDisability) {
+                var disabilityDoc = $btn.data('disability');
+                if (disabilityDoc) {
+                    $('#view-disability-download').attr('href', '{{ asset("storage") }}/' + disabilityDoc).show();
+                    $('#view-disability-unavail').hide();
+                } else {
+                    $('#view-disability-download').hide();
+                    $('#view-disability-unavail').show();
+                }
             }
             
             var profile = $btn.data('profile');
@@ -6517,21 +6559,37 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $('#view-batch').text($btn.data('batch') || '-');
             $('#view-year').text($btn.data("year") || "-");
             
-            var categoryDoc = $btn.data('category');
-            if (categoryDoc) {
-                $('#view-category-download').attr('href', '{{ asset("storage") }}/' + categoryDoc).show();
-                $('#view-category-unavail').hide();
-            } else {
-                $('#view-category-download').hide();
-                $('#view-category-unavail').show();
+            // The whole category / disability card is hidden unless the student
+            // actually needs it: an "Unreversed" caste has no category certificate,
+            // and the disability proof exists only for a "Yes" physically challenged
+            // student. Hiding the card hides its title and text too.
+            var adminCaste = String($btn.data('caste') || '').trim().toLowerCase();
+            var adminChallenged = String($btn.data('physical') || '').trim().toLowerCase();
+            // Required AND uploaded — a missing file hides the whole card instead
+            // of printing "Not available".
+            var adminNeedsCategory = adminCaste !== '' && adminCaste !== 'unreversed' && !!$btn.data('category');
+            var adminNeedsDisability = adminChallenged === 'yes' && !!$btn.data('disability');
+            $('#view-category-card').toggle(adminNeedsCategory);
+            $('#view-disability-card').toggle(adminNeedsDisability);
+            if (adminNeedsCategory) {
+                var categoryDoc = $btn.data('category');
+                if (categoryDoc) {
+                    $('#view-category-download').attr('href', '{{ asset("storage") }}/' + categoryDoc).show();
+                    $('#view-category-unavail').hide();
+                } else {
+                    $('#view-category-download').hide();
+                    $('#view-category-unavail').show();
+                }
             }
-            var disabilityDoc = $btn.data('disability');
-            if (disabilityDoc) {
-                $('#view-disability-download').attr('href', '{{ asset("storage") }}/' + disabilityDoc).show();
-                $('#view-disability-unavail').hide();
-            } else {
-                $('#view-disability-download').hide();
-                $('#view-disability-unavail').show();
+            if (adminNeedsDisability) {
+                var disabilityDoc = $btn.data('disability');
+                if (disabilityDoc) {
+                    $('#view-disability-download').attr('href', '{{ asset("storage") }}/' + disabilityDoc).show();
+                    $('#view-disability-unavail').hide();
+                } else {
+                    $('#view-disability-download').hide();
+                    $('#view-disability-unavail').show();
+                }
             }
             
             var profile = $btn.data('profile');

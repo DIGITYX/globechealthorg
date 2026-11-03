@@ -21,6 +21,8 @@ class AttendanceRecordSubject extends Model
         'syllabus_year',
         'subject_code',
         'subject_name',
+        'has_theory',
+        'has_practical',
         'course_theory_hours',
         'course_practical_hours',
         'theory_hours',
@@ -38,12 +40,36 @@ class AttendanceRecordSubject extends Model
             'practical_hours' => 'decimal:2',
             'theory_percentage' => 'decimal:2',
             'practical_percentage' => 'decimal:2',
+            'has_theory' => 'boolean',
+            'has_practical' => 'boolean',
         ];
     }
 
     public function record()
     {
         return $this->belongsTo(AttendanceRecord::class, 'attendance_record_id');
+    }
+
+    /**
+     * Whether the subject's marksheet had a theory paper. NULL (rows frozen
+     * before the flag existed) counts as present — the previous behaviour.
+     */
+    public function hasTheory(): bool
+    {
+        return $this->has_theory === null ? true : (bool) $this->has_theory;
+    }
+
+    /** Whether the subject's marksheet had a practical paper. */
+    public function hasPractical(): bool
+    {
+        return $this->has_practical === null ? true : (bool) $this->has_practical;
+    }
+
+    /** Hours still missing for a part this subject actually has. */
+    public function hoursMissing(): bool
+    {
+        return ($this->hasTheory() && $this->theory_hours === null)
+            || ($this->hasPractical() && $this->practical_hours === null);
     }
 
     /** Percentage of the syllabus theory hours that were conducted. */

@@ -3622,7 +3622,7 @@
                                                     <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Overall %</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-a-approved-tbody"></tbody>
@@ -3712,7 +3712,7 @@
                                                     <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Overall %</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-a-approved-tbody"></tbody>
@@ -3784,7 +3784,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-l-approved-tbody"></tbody>
@@ -3858,7 +3858,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-m-approved-tbody"></tbody>
@@ -3932,7 +3932,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-mig-approved-tbody"></tbody>
@@ -4006,7 +4006,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-c-approved-tbody"></tbody>
@@ -4083,7 +4083,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="{{ $certPane }}-approved-tbody"></tbody>
@@ -4315,7 +4315,7 @@
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
                                                     <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-l-approved-tbody"></tbody>
@@ -4380,7 +4380,7 @@
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
                                                     <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-m-approved-tbody"></tbody>
@@ -4445,7 +4445,7 @@
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
                                                     <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-mg-approved-tbody"></tbody>
@@ -4510,7 +4510,7 @@
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
                                                     <th class="fze" style="color:#7a0202;">Document Serial No</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-c-approved-tbody"></tbody>
@@ -4753,7 +4753,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="{{ $certPane }}-approved-tbody"></tbody>

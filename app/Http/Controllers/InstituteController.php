@@ -5572,10 +5572,7 @@ class InstituteController extends Controller
                     'hours_submitted_at' => $t->hours_submitted_at ? $t->hours_submitted_at->format('d-m-Y h:i A') : null,
                     'approved_at' => $t->approved_at ? $t->approved_at->format('d-m-Y h:i A') : null,
                     'subjects_count' => $t->subjects()->count(),
-                    'hours_missing' => $t->subjects()
-                        ->whereNull('theory_hours')
-                        ->orWhereNull('practical_hours')
-                        ->count(),
+                    'hours_missing' => $t->subjects()->hoursMissing()->count(),
                 ];
             })->values();
 
@@ -5694,8 +5691,14 @@ class InstituteController extends Controller
                     continue;
                 }
                 $subject->update([
-                    'theory_hours' => (int) $entry['theory_hours'],
-                    'practical_hours' => (int) $entry['practical_hours'],
+                    // Hours are stored only for the parts the marksheet has; the
+                    // other side stays NULL and prints "-".
+                    'theory_hours' => $subject->hasTheory() && isset($entry['theory_hours']) && $entry['theory_hours'] !== ''
+                        ? (int) $entry['theory_hours']
+                        : null,
+                    'practical_hours' => $subject->hasPractical() && isset($entry['practical_hours']) && $entry['practical_hours'] !== ''
+                        ? (int) $entry['practical_hours']
+                        : null,
                 ]);
             }
 
@@ -5729,7 +5732,7 @@ class InstituteController extends Controller
                 return response()->json(['status' => 422, 'message' => 'This transcript is not pending with the institute.'], 422);
             }
 
-            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            $missing = $transcript->subjects->contains(fn ($s) => $s->hoursMissing());
             if ($missing) {
                 return response()->json([
                     'status' => 422,
@@ -5934,10 +5937,7 @@ class InstituteController extends Controller
                     'hours_submitted_at' => $t->hours_submitted_at ? $t->hours_submitted_at->format('d-m-Y h:i A') : null,
                     'approved_at' => $t->approved_at ? $t->approved_at->format('d-m-Y h:i A') : null,
                     'subjects_count' => $t->subjects()->count(),
-                    'hours_missing' => $t->subjects()
-                        ->whereNull('theory_hours')
-                        ->orWhereNull('practical_hours')
-                        ->count(),
+                    'hours_missing' => $t->subjects()->hoursMissing()->count(),
                 ];
             })->values();
 
@@ -6053,8 +6053,14 @@ class InstituteController extends Controller
                     continue;
                 }
                 $subject->update([
-                    'theory_hours' => (int) $entry['theory_hours'],
-                    'practical_hours' => (int) $entry['practical_hours'],
+                    // Hours are stored only for the parts the marksheet has; the
+                    // other side stays NULL and prints "-".
+                    'theory_hours' => $subject->hasTheory() && isset($entry['theory_hours']) && $entry['theory_hours'] !== ''
+                        ? (int) $entry['theory_hours']
+                        : null,
+                    'practical_hours' => $subject->hasPractical() && isset($entry['practical_hours']) && $entry['practical_hours'] !== ''
+                        ? (int) $entry['practical_hours']
+                        : null,
                 ]);
             }
 
@@ -6089,7 +6095,7 @@ class InstituteController extends Controller
                 return response()->json(['status' => 422, 'message' => 'This transcript is not pending with the institute.'], 422);
             }
 
-            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            $missing = $transcript->subjects->contains(fn ($s) => $s->hoursMissing());
             if ($missing) {
                 return response()->json([
                     'status' => 422,
@@ -7982,10 +7988,7 @@ class InstituteController extends Controller
                     'hours_submitted_at' => $t->hours_submitted_at ? $t->hours_submitted_at->format('d-m-Y h:i A') : null,
                     'approved_at' => $t->approved_at ? $t->approved_at->format('d-m-Y h:i A') : null,
                     'subjects_count' => $t->subjects()->count(),
-                    'hours_missing' => $t->subjects()
-                        ->whereNull('theory_hours')
-                        ->orWhereNull('practical_hours')
-                        ->count(),
+                    'hours_missing' => $t->subjects()->hoursMissing()->count(),
                 ];
             })->values();
 
@@ -8067,8 +8070,10 @@ class InstituteController extends Controller
             'transcript_id' => 'required|integer',
             'subjects' => 'required|array|min:1',
             'subjects.*.subject_id' => 'required|integer',
-            'subjects.*.theory_hours' => 'required|integer|min:0|max:5000',
-            'subjects.*.practical_hours' => 'required|integer|min:0|max:5000',
+            // A subject without a theory (or practical) paper sends no hours for
+            // that part, so each side is optional here.
+            'subjects.*.theory_hours' => 'nullable|integer|min:0|max:5000',
+            'subjects.*.practical_hours' => 'nullable|integer|min:0|max:5000',
         ]);
 
         try {
@@ -8093,8 +8098,14 @@ class InstituteController extends Controller
                     continue;
                 }
                 $subject->update([
-                    'theory_hours' => (int) $entry['theory_hours'],
-                    'practical_hours' => (int) $entry['practical_hours'],
+                    // Hours are stored only for the parts the marksheet has; the
+                    // other side stays NULL and prints "-".
+                    'theory_hours' => $subject->hasTheory() && isset($entry['theory_hours']) && $entry['theory_hours'] !== ''
+                        ? (int) $entry['theory_hours']
+                        : null,
+                    'practical_hours' => $subject->hasPractical() && isset($entry['practical_hours']) && $entry['practical_hours'] !== ''
+                        ? (int) $entry['practical_hours']
+                        : null,
                 ]);
             }
 
@@ -8125,7 +8136,7 @@ class InstituteController extends Controller
                 return response()->json(['status' => 422, 'message' => 'This transcript is not pending with the institute.'], 422);
             }
 
-            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            $missing = $transcript->subjects->contains(fn ($s) => $s->hoursMissing());
             if ($missing) {
                 return response()->json([
                     'status' => 422,
@@ -9021,6 +9032,18 @@ class InstituteController extends Controller
             // Certificate no = the duplicate number itself (22-26 rule).
             $certificateNo = $dupNo;
 
+            // The QR carries the public verification link (like the marksheet).
+            // A duplicate reuses the ORIGINAL's issued token — a freshly minted
+            // token has no verification row, so it would 404 on scan.
+            $documentQr = null;
+            if ($original) {
+                try {
+                    $documentQr = $documentService->qrImagePng($original);
+                } catch (\Throwable $e) {
+                    $documentQr = null;
+                }
+            }
+
             // DATE line shows the duplicate's own issue date — passed as a
             // stand-in because the blade reads approved_at through a ?? chain.
             $dates = (object) [
@@ -9031,7 +9054,7 @@ class InstituteController extends Controller
             ];
 
             return view('admindashboard.institute-student-certificate', compact(
-                'student', 'document', 'sign', 'dates', 'certificateNo'
+                'student', 'document', 'sign', 'dates', 'certificateNo', 'documentQr'
             ) + ['dupDoc' => $doc]);
         }
 
@@ -9459,8 +9482,8 @@ class InstituteController extends Controller
                     'attendance_submitted_at' => $r->attendance_submitted_at ? $r->attendance_submitted_at->format('d-m-Y h:i A') : null,
                     'approved_at' => $r->approved_at ? $r->approved_at->format('d-m-Y h:i A') : null,
                     'subjects_count' => $r->subjects()->count(),
-                    'hours_missing' => $r->subjects()
-                        ->where(fn ($q) => $q->whereNull('theory_hours')->orWhereNull('practical_hours'))
+                    'hours_missing' => $r->subjects()->get()
+                        ->filter(fn ($s) => $s->hoursMissing())
                         ->count(),
                 ];
             })->values();
@@ -9554,8 +9577,10 @@ class InstituteController extends Controller
             'record_id' => 'required|integer',
             'subjects' => 'required|array|min:1',
             'subjects.*.subject_id' => 'required|integer',
-            'subjects.*.theory_hours' => 'required|numeric|min:0',
-            'subjects.*.practical_hours' => 'required|numeric|min:0',
+            // A part the subject does not have is disabled in the form and sent
+            // as null, so neither side is mandatory.
+            'subjects.*.theory_hours' => 'nullable|numeric|min:0',
+            'subjects.*.practical_hours' => 'nullable|numeric|min:0',
         ]);
 
         try {
@@ -9575,14 +9600,23 @@ class InstituteController extends Controller
                     continue;
                 }
 
-                $theory = (float) $entry['theory_hours'];
-                $practical = (float) $entry['practical_hours'];
+                // Only the parts the marksheet has are recorded; the missing
+                // side stays NULL and prints "-".
+                $theory = $subject->hasTheory() && isset($entry['theory_hours']) && $entry['theory_hours'] !== ''
+                    ? (float) $entry['theory_hours']
+                    : null;
+                $practical = $subject->hasPractical() && isset($entry['practical_hours']) && $entry['practical_hours'] !== ''
+                    ? (float) $entry['practical_hours']
+                    : null;
 
                 $checks = [
                     [$theory, $subject->course_theory_hours, 'theory'],
                     [$practical, $subject->course_practical_hours, 'practical'],
                 ];
                 foreach ($checks as [$entered, $ceiling, $part]) {
+                    if ($entered === null) {
+                        continue;
+                    }
                     // A null ceiling means the syllabus carries no figure for
                     // that part, so there is nothing to exceed.
                     if ($ceiling !== null && $entered > (float) $ceiling) {

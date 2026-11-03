@@ -147,28 +147,44 @@
                     @endphp
                     @foreach($year['rows'] as $i => $s)
                         @php
-                            $tHours += (float) ($s['theory_hours'] ?? 0);
-                            $tMax   += (float) ($s['course_theory_hours'] ?? 0);
-                            $pHours += (float) ($s['practical_hours'] ?? 0);
-                            $pMax   += (float) ($s['course_practical_hours'] ?? 0);
+                            // A subject only counts the parts it actually has; the
+                            // missing side prints "-" (same rule as the entry form).
+                            $hasTh = $s['has_theory'] ?? true;
+                            $hasPr = $s['has_practical'] ?? true;
+                            if ($hasTh) {
+                                $tHours += (float) ($s['theory_hours'] ?? 0);
+                                $tMax   += (float) ($s['course_theory_hours'] ?? 0);
+                            }
+                            if ($hasPr) {
+                                $pHours += (float) ($s['practical_hours'] ?? 0);
+                                $pMax   += (float) ($s['course_practical_hours'] ?? 0);
+                            }
                         @endphp
                         <tr>
                             <td class="num">{{ $i + 1 }}</td>
                             <td class="num">{{ $s['subject_code'] ?? '-' }}</td>
                             <td>{{ $s['subject_name'] }}</td>
                             <td class="num">
-                                {{ $s['theory_hours'] !== null ? rtrim(rtrim(number_format((float) $s['theory_hours'], 2), '0'), '.') : '-' }}
-                                @if($s['course_theory_hours'] !== null)
-                                    <span class="maroon">/ {{ rtrim(rtrim(number_format((float) $s['course_theory_hours'], 2), '0'), '.') }}</span>
+                                @if($hasTh)
+                                    {{ $s['theory_hours'] !== null ? rtrim(rtrim(number_format((float) $s['theory_hours'], 2), '0'), '.') : '-' }}
+                                    @if($s['course_theory_hours'] !== null)
+                                        <span class="maroon">/ {{ rtrim(rtrim(number_format((float) $s['course_theory_hours'], 2), '0'), '.') }}</span>
+                                    @endif
+                                @else
+                                    -
                                 @endif
                             </td>
                             <td class="num pct maroon">
                                 {{ $s['theory_percentage'] !== null ? number_format((float) $s['theory_percentage'], 2) . '%' : '-' }}
                             </td>
                             <td class="num">
-                                {{ $s['practical_hours'] !== null ? rtrim(rtrim(number_format((float) $s['practical_hours'], 2), '0'), '.') : '-' }}
-                                @if($s['course_practical_hours'] !== null)
-                                    <span class="maroon">/ {{ rtrim(rtrim(number_format((float) $s['course_practical_hours'], 2), '0'), '.') }}</span>
+                                @if($hasPr)
+                                    {{ $s['practical_hours'] !== null ? rtrim(rtrim(number_format((float) $s['practical_hours'], 2), '0'), '.') : '-' }}
+                                    @if($s['course_practical_hours'] !== null)
+                                        <span class="maroon">/ {{ rtrim(rtrim(number_format((float) $s['course_practical_hours'], 2), '0'), '.') }}</span>
+                                    @endif
+                                @else
+                                    -
                                 @endif
                             </td>
                             <td class="num pct maroon">

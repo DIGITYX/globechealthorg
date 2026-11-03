@@ -1,10 +1,18 @@
 <x-DefaultLayout>
     <section id="inst-transcript-view">
-        @include('verification._auth-strip', ['authDoc' => $transcript ?? null])
         @php
             // Display-only (§14): ALL sections (old/22_26/new) show the registry
             // Document Serial No., never the legacy transcript_no. Old adopts the
             // Auth No. system for transcripts too (owner decision).
+            // Header branding: 22_26 and new transcripts carry the Globe Allied
+            // council name + logo; old transcripts keep the Rural Allied header.
+            $__isGlobeSection = in_array($transcript->section ?? '', ['22_26', 'new'], true);
+            $__organisation = $__isGlobeSection
+                ? 'GLOBE ALLIED HEALTHCARE SKILL COUNCIL'
+                : 'Rural Allied Healthcare Skill Council of India';
+            $__organisationTagline = $__organisation === 'GLOBE ALLIED HEALTHCARE SKILL COUNCIL'
+                ? 'An Autonomous Council Registered by Government of India'
+                : '(An Autonomous Institution, Recognized by the Government of India)';
             $__serial = null;
             try {
                 $__serial = app(\App\Services\DocumentAuthenticationService::class)
@@ -26,7 +34,9 @@
                     {{-- Logo Section --}}
                     <div style="text-align: center; margin-bottom: 20px;">
                         <div style="width: 100px; height: 100px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;">
-                            @if(!empty($sign->old_logo))
+                            @if($__isGlobeSection)
+                                <img src="{{ asset('assets/images/logo.png') }}" alt="Globe Allied Healthcare Skill Council Logo" style="width: 100%; height: 100%; object-fit: contain;">
+                            @elseif(!empty($sign->old_logo))
                                 <img src="{{ asset('storage/' . $sign->old_logo) }}" alt="Organization Logo" style="width: 100%; height: 100%; object-fit: contain;">
                             @else
                                 <img src="{{ asset('assets/images/old-logo.webp') }}" alt="Organization Logo" style="width: 100%; height: 100%; object-fit: contain;">
@@ -36,8 +46,8 @@
 
                     {{-- Organization Name --}}
                     <div style="text-align: center; margin-bottom: 5px;">
-                        <div style="color: #9a2d2d; font-size: 24px; font-weight: 900; text-transform: uppercase; line-height: 1.2;">Rural Allied Healthcare Skill Council of India</div>
-                        <div style="color: #9a2d2d; font-size: 12.5px; margin-top: 3px; text-transform: uppercase; font-weight: bold;">(An Autonomous Institution, Recognized by the Government of India)</div>
+                        <div style="color: #9a2d2d; font-size: 24px; font-weight: 900; text-transform: uppercase; line-height: 1.2;">{{ $__organisation }}</div>
+                        <div style="color: #9a2d2d; font-size: 12.5px; margin-top: 3px; text-transform: uppercase; font-weight: bold;">{{ $__organisationTagline }}</div>
                     </div>
 
                     {{-- Title --}}
@@ -105,8 +115,8 @@
                                     <td style="border: 2px solid #9a2d2d; padding: 8px 6px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $r->practical_max_marks }}</td>
                                     <td style="border: 2px solid #9a2d2d; padding: 8px 6px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $r->practical_marks }}</td>
                                     <td style="border: 2px solid #9a2d2d; padding: 8px 6px; text-align: center; font-weight: bold; color: #9a2d2d; text-transform: uppercase;">{{ $r->grade }}</td>
-                                    <td style="border: 2px solid #9a2d2d; padding: 8px 6px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $r->theory_hours ?? '—' }}</td>
-                                    <td style="border: 2px solid #9a2d2d; padding: 8px 6px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $r->practical_hours ?? '—' }}</td>
+                                    <td style="border: 2px solid #9a2d2d; padding: 8px 6px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $r->hasTheory() ? ($r->theory_hours ?? '—') : '-' }}</td>
+                                    <td style="border: 2px solid #9a2d2d; padding: 8px 6px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $r->hasPractical() ? ($r->practical_hours ?? '—') : '-' }}</td>
                                 </tr>
                                 @endforeach
                                 <tr style="font-weight: bold; background-color: #ffffff;">

@@ -94,6 +94,10 @@ class AttendanceRecordService
                     'syllabus_year' => $year,
                     'subject_code' => $codes[$m->subject_name] ?? ($m->subject_code ?: null),
                     'subject_name' => $m->subject_name,
+                    // Which exam parts this subject actually has — a practical-only
+                    // subject never asks the institute for theory hours.
+                    'has_theory' => $m->theory_max_marks !== null || $m->theory_marks !== null,
+                    'has_practical' => $m->practical_max_marks !== null || $m->practical_marks !== null,
                     'course_theory_hours' => is_array($hours) ? ($hours['theory'] ?: null) : null,
                     'course_practical_hours' => is_array($hours) ? ($hours['practical'] ?: null) : null,
                     'theory_hours' => null,
@@ -123,7 +127,17 @@ class AttendanceRecordService
             $subject->recalculatePercentages();
             $subject->save();
 
-            foreach ([[$subject->theory_hours, $subject->course_theory_hours], [$subject->practical_hours, $subject->course_practical_hours]] as [$entered, $prescribed]) {
+            // Only the parts the subject actually has count towards the overall
+            // figure — a subject with no theory paper contributes no theory hours.
+            $parts = [];
+            if ($subject->hasTheory()) {
+                $parts[] = [$subject->theory_hours, $subject->course_theory_hours];
+            }
+            if ($subject->hasPractical()) {
+                $parts[] = [$subject->practical_hours, $subject->course_practical_hours];
+            }
+
+            foreach ($parts as [$entered, $prescribed]) {
                 $prescribed = (float) $prescribed;
                 if ($prescribed <= 0.0) {
                     continue;
@@ -143,12 +157,13 @@ class AttendanceRecordService
         return $overall;
     }
 
-    /** True when every subject row has both hour fields filled in. */
+    /**
+     * True when a subject is still missing hours for a part it actually has.
+     * A part the marksheet does not carry is never required.
+     */
     public function hasMissingHours(AttendanceRecord $record): bool
     {
-        return $record->subjects()
-            ->where(fn ($q) => $q->whereNull('theory_hours')->orWhereNull('practical_hours'))
-            ->exists();
+        return $record->subjects()->get()->contains(fn ($s) => $s->hoursMissing());
     }
 
     /**
@@ -167,6 +182,8 @@ class AttendanceRecordService
                         'subject_id' => $s->id,
                         'subject_code' => $s->subject_code,
                         'subject_name' => $s->subject_name,
+                        'has_theory' => $s->hasTheory(),
+                        'has_practical' => $s->hasPractical(),
                         'course_theory_hours' => $s->course_theory_hours,
                         'course_practical_hours' => $s->course_practical_hours,
                         'theory_hours' => $s->theory_hours,

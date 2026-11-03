@@ -6000,7 +6000,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-4" id="view-category-card">
                                     <div class="card">
                                         <div class="card-body text-center">
                                             <h6 class="card-title fze mb-2">Category Certificate</h6>
@@ -6010,7 +6010,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-4" id="view-disability-card">
                                     <div class="card">
                                         <div class="card-body text-center">
                                             <h6 class="card-title fze mb-2">Disability Certificate</h6>

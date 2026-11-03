@@ -341,7 +341,7 @@
         <div>Result<b>{{ $grandFull > 0 ? $overallResult : '—' }}</b></div>
       </div>
 
-      <div class="grades"><b>Grade &amp; Grade Points:</b><span>A+ (9)</span><span>A (8)</span><span>B+ (7)</span><span>B (6)</span><span>C (5)</span><span>D (4)</span><span>E (Fail)</span><span>Min. passing: 40% in each paper</span></div>
+      <div class="grades"><b>Grade &amp; Grade Points:</b><span>A+ (9)</span><span>A (8)</span><span>B+ (7)</span><span>B (6)</span><span>C (5)</span><span>D (4)</span><span>E (Fail)</span><span>Min. passing: 50% in each paper</span></div>
 
       <div class="sig-row">
         <div class="sig">

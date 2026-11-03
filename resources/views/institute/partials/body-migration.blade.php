@@ -38,7 +38,8 @@
     <div class="vbox">
         <h3>VERIFICATION DETAILS</h3>
         <dl>
-            <dt>Date of Enrollment</dt><dd>{{ $dateOfEnrollment ?: '—' }}</dd>
+            {{-- Enrollment prints as month + year only (e.g. "Nov 2026"). --}}
+            <dt>Date of Enrollment</dt><dd>{{ $dateOfEnrollment ? \Illuminate\Support\Carbon::parse($dateOfEnrollment)->format('M Y') : '—' }}</dd>
             <dt>Date of Completion</dt><dd>{{ $dateOfExam ?: '—' }}</dd>
             <dt>Date of Result Declaration</dt><dd>{{ $dateOfResult ?: '—' }}</dd>
             <dt>Result</dt><dd><b>{{ $resultText ?: '—' }}</b></dd>

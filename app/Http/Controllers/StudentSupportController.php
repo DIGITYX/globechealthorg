@@ -16,13 +16,14 @@ use Illuminate\Validation\Rule;
 
 class StudentSupportController extends Controller
 {
+    // Legacy URLs: marksheets/certificates are available inside the student portal.
     public function StudentMarksheet()
     {
-        return view("studentsupport.student-portal");
+        return redirect()->route(session('student_login') ? 'student-portal' : 'Studentlogin');
     }
     public function StudentCertificate()
     {
-        return view("studentsupport.student-certificate");
+        return redirect()->route(session('student_login') ? 'student-portal' : 'Studentlogin');
     }
 
     public function StudentPortal()

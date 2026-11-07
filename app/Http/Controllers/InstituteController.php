@@ -4316,6 +4316,9 @@ class InstituteController extends Controller
     public function InstituteDatesheetFilters(Request $request)
     {
         $field = $request->input('field'); // e.g. 'session', 'batch', 'exam_held', 'year_sem'
+        if (!in_array($field, ['session', 'batch', 'exam_held', 'year_sem'], true)) {
+            return response()->json(['status' => 422, 'message' => 'Invalid filter field.'], 422);
+        }
         $institute = Auth::guard('center')->user();
         $query = Datesheet::query();
 

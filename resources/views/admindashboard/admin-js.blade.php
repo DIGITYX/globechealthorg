@@ -3529,7 +3529,7 @@
             }
 
             $.ajax({
-                url: '{{ route("update-latest-news", "") }}/' + id,
+                url: '{{ url("update-latest-news") }}/' + id,
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',
@@ -5845,7 +5845,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $('#inst-s226-student-modal-body-content').hide();
             $('#inst-s226-student-modal-loading').show();
 
-            $.get('{{ route("admin-student-226-details", "") }}/' + id, function(response) {
+            $.get('{{ url("admin/student-22-26-details") }}/' + id, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
 
@@ -6201,7 +6201,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $('#inst-old-student-modal-body-content').hide();
             $('#inst-old-student-modal-loading').show();
 
-            $.get('{{ route("admin-old-student-details", "") }}/' + id, function(response) {
+            $.get('{{ url("admin/old-student-details") }}/' + id, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
 
@@ -7769,7 +7769,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         // ===== INSTITUTE: EDIT BUTTON =====
         $(document).on('click', '.edit-institute-btn', function() {
             let id = $(this).data('id');
-            $.get("{{ route('get-institute', '') }}/" + id, function(response) {
+            $.get("{{ url("get-institute") }}/" + id, function(response) {
                 if (response.status === 200) {
                     let inst = response.institute;
                     // For old (legacy) institutes, use the latest legacy affiliation
@@ -7931,7 +7931,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     // Reload the saved record and re-render the row from the server so it
                     // matches the server-rendered table exactly (the view table has a
                     // center-fee column, so form values can't be written by fixed indexes).
-                    $.get("{{ route('get-institute', '') }}/" + instId, function(res) {
+                    $.get("{{ url("get-institute") }}/" + instId, function(res) {
                         if (res.status !== 200) return;
                         let inst = res.institute;
                         let row = $('tr[data-institute-id="' + instId + '"]');
@@ -19833,7 +19833,7 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
-                        html += '<a href="{{ route("admin-old-marksheet-edit", "") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
+                        html += '<a href="{{ url("admin/old-marksheet/edit") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
                         html += '</td>';
                         html += '</tr>';
                     });
@@ -20066,7 +20066,7 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
-                        html += '<a href="{{ route("admin-226-marksheet-edit", "") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
+                        html += '<a href="{{ url("admin/student-226-marksheet/edit") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
                         html += '</td>';
                         html += '</tr>';
                     });

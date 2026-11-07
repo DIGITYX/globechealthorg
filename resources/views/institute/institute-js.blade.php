@@ -672,7 +672,7 @@
             $('#inst-student-modal-loading').show();
 
             // Fetch full details
-            $.get('{{ route("institute-student-details", "") }}/' + id, function(response) {
+            $.get('{{ url("institute/student-details") }}/' + id, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
                     var name = [s.applicant_first_name, s.applicant_last_name].filter(Boolean).join(' ') || '—';
@@ -781,7 +781,7 @@
                     $('#inst-view-class-10-card, #inst-view-class-12-card, #inst-view-class-professional-card, #inst-view-master-card').hide();
                     // Fetch academic details
                     if (instAcademicEnrollment) {
-                        $.get('{{ route("institute-fetch-academic-details", "") }}/' + instAcademicEnrollment, function(instAcadResp) {
+                        $.get('{{ url("institute/fetch-academic-details") }}/' + instAcademicEnrollment, function(instAcadResp) {
                             if (instAcadResp.status === 200 && instAcadResp.academic) {
                                 renderInstAcademicCards(instAcadResp.academic);
                             } else {
@@ -1190,7 +1190,7 @@
             $('.edit-student-result').html('');
             $('#inst-edit-student-submit-btn').prop('disabled', false)
                 .html('<i class="bi bi-check-lg me-1"></i> Save Changes');
-            $.get('{{ route("institute-student-details", "") }}/' + studentId, function(response) {
+            $.get('{{ url("institute/student-details") }}/' + studentId, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
                     populateInstEditModal(s, response.academic, response.pg_details, response.last_qualification);
@@ -1225,7 +1225,7 @@
             $('#inst-old-student-modal-body-content').hide();
             $('#inst-old-student-modal-loading').show();
 
-            $.get('{{ route("institute-old-student-details", "") }}/' + id, function(response) {
+            $.get('{{ url("institute/old-student-details") }}/' + id, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
                     var name = s.old_name || '—';
@@ -1437,7 +1437,7 @@
             $('#inst-old-edit-student-submit-btn').prop('disabled', false)
                 .html('<i class="bi bi-check-lg me-1"></i> Save Changes');
 
-            $.get('{{ route("institute-old-student-details", "") }}/' + id, function(response) {
+            $.get('{{ url("institute/old-student-details") }}/' + id, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
                     $('#inst-old-edit-student-id').val(s.id);
@@ -5186,7 +5186,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         }
                         html += '</td>';
                         html += '<td class="fze text-capitalize main-font text-center">';
-                        html += '<a href="{{ route("institute-old-marksheet-edit", "") }}/' + s.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>';
+                        html += '<a href="{{ url("edit-institute-old-marksheet") }}/' + s.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>';
                         html += '</td></tr>';
                     });
                     $tbody.html(html);
@@ -5232,7 +5232,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         }
                         html += '</td>';
                         html += '<td class="fze text-capitalize main-font text-center">';
-                        html += '<a href="{{ route("institute-226-marksheet-edit", "") }}/' + s.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>';
+                        html += '<a href="{{ url("edit-institute-226-marksheet") }}/' + s.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>';
                         html += '</td></tr>';
                     });
                     $tbody.html(html);
@@ -5272,7 +5272,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             html += '<div class="d-flex justify-content-center gap-2 flex-wrap">';
                             s.semester_statuses.forEach(function(sem) {
                                 if (sem.marksheet_status === 'approved') {
-                                    html += '<a href="{{ route("old-marksheet-show-institute-semester", ["", ""]) }}/' + s.enrollment_no + '/semester/' + encodeURIComponent(sem.syllabus_year || '') + '" target="_blank" class="btn btn-success shadow-none fze no-radius" title="STATEMENT OF MARKS — ' + (sem.syllabus_year || '') + '"><i class="bi bi-file-text me-1"></i> View Result — ' + (sem.syllabus_year || '') + '</a>';
+                                    html += '<a href="{{ url("old-marksheet-institute") }}/' + s.enrollment_no + '/semester/' + encodeURIComponent(sem.syllabus_year || '') + '" target="_blank" class="btn btn-success shadow-none fze no-radius" title="STATEMENT OF MARKS — ' + (sem.syllabus_year || '') + '"><i class="bi bi-file-text me-1"></i> View Result — ' + (sem.syllabus_year || '') + '</a>';
                                 } else {
                                     html += '<span class="btn btn-outline-secondary shadow-none fze no-radius disabled" title="Not available"><i class="bi bi-lock me-1"></i> ' + (sem.syllabus_year || '') + '</span>';
                                 }
@@ -5320,7 +5320,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             html += '<div class="d-flex justify-content-center gap-2 flex-wrap">';
                             s.semester_statuses.forEach(function(sem) {
                                 if (sem.marksheet_status === 'approved') {
-                                    html += '<a href="{{ route("226-marksheet-show-institute-semester", ["", ""]) }}/' + s.enrollment_no + '/semester/' + encodeURIComponent(sem.syllabus_year || '') + '" target="_blank" class="btn btn-success shadow-none fze no-radius" title="STATEMENT OF MARKS — ' + (sem.syllabus_year || '') + '"><i class="bi bi-file-text me-1"></i> View Result — ' + (sem.syllabus_year || '') + '</a>';
+                                    html += '<a href="{{ url("226-marksheet-institute") }}/' + s.enrollment_no + '/semester/' + encodeURIComponent(sem.syllabus_year || '') + '" target="_blank" class="btn btn-success shadow-none fze no-radius" title="STATEMENT OF MARKS — ' + (sem.syllabus_year || '') + '"><i class="bi bi-file-text me-1"></i> View Result — ' + (sem.syllabus_year || '') + '</a>';
                                 } else {
                                     html += '<span class="btn btn-outline-secondary shadow-none fze no-radius disabled" title="Not available"><i class="bi bi-lock me-1"></i> ' + (sem.syllabus_year || '') + '</span>';
                                 }
@@ -5383,7 +5383,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         }
                         html += '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
-                        html += '<a href="{{ route("marksheet-edit-institute", "") }}/' + s.applicant_enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>';
+                        html += '<a href="{{ url("edit-marksheet-institute") }}/' + s.applicant_enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>';
                         html += '</td></tr>';
                     });
                     $tbody.html(html);
@@ -5468,7 +5468,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             rows += '<td class="fze">' + (s.course || '-') + '</td>';
                             rows += '<td class="fze"><span class="badge bg-info text-dark">' + (sem.syllabus_year || '-') + '</span></td>';
                             rows += '<td class="fze" title="' + (sem.rejected_reason || '') + '"><span class="text-truncate d-inline-block" style="max-width:200px;">' + (sem.rejected_reason || '-') + '</span></td>';
-                            rows += '<td class="text-center"><a href="{{ route("marksheet-edit-institute", "") }}/' + s.enrollment_no + '" class="btn btn-sm btn-warning fze" target="_blank" rel="noopener noreferrer" title="Edit & Resubmit"><i class="bi bi-pencil-square me-1"></i>Edit & Resubmit</a></td>';
+                            rows += '<td class="text-center"><a href="{{ url("edit-marksheet-institute") }}/' + s.enrollment_no + '" class="btn btn-sm btn-warning fze" target="_blank" rel="noopener noreferrer" title="Edit & Resubmit"><i class="bi bi-pencil-square me-1"></i>Edit & Resubmit</a></td>';
                             rows += '</tr>';
                         });
                     });
@@ -5506,7 +5506,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             rows += '<td class="fze">' + (s.old_course || '-') + '</td>';
                             rows += '<td class="fze">' + (sem.syllabus_year || '-') + '</td>';
                             rows += '<td class="fze" title="' + (sem.rejected_reason || '') + '"><span class="text-truncate d-inline-block" style="max-width:200px;">' + (sem.rejected_reason || '-') + '</span></td>';
-                            rows += '<td class="text-center"><a href="{{ route("institute-old-marksheet-edit", "") }}/' + s.enrollment_no + '" target="_blank" class="btn btn-outline-info shadow-none fze btn-sm"><i class="bi bi-pencil me-1"></i> Edit & Resubmit</a></td>';
+                            rows += '<td class="text-center"><a href="{{ url("edit-institute-old-marksheet") }}/' + s.enrollment_no + '" target="_blank" class="btn btn-outline-info shadow-none fze btn-sm"><i class="bi bi-pencil me-1"></i> Edit & Resubmit</a></td>';
                             rows += '</tr>';
                         });
                     });
@@ -5567,7 +5567,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             $('#inst-s226-student-modal-body-content').hide();
             $('#inst-s226-student-modal-loading').show();
 
-            $.get('{{ route("institute-226-student-details", "") }}/' + id, function(response) {
+            $.get('{{ url("institute/student-22-26-details") }}/' + id, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
                     var name = s.old_name || '—';
@@ -5787,7 +5787,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             $('#inst-s226-edit-student-submit-btn').prop('disabled', false)
                 .html('<i class="bi bi-check-lg me-1"></i> Save Changes');
 
-            $.get('{{ route("institute-226-student-details", "") }}/' + id, function(response) {
+            $.get('{{ url("institute/student-22-26-details") }}/' + id, function(response) {
                 if (response.status === 200) {
                     var s = response.student;
                     $('#inst-s226-edit-student-id').val(s.id);

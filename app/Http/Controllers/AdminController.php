@@ -1399,9 +1399,12 @@ class AdminController extends Controller
         ];
 
         if ($request->hasFile("website-member-image")) {
-            $matchData["member_img"] = $request
-                ->file("website-member-image")
-                ->store("landingmember", "public");
+            // Saved at a web-friendly size (see App\Support\ImageCompressor).
+            $matchData["member_img"] = \App\Support\ImageCompressor::storePublic(
+                $request->file("website-member-image"),
+                "landingmember",
+                600,
+            );
         }
 
         MemberContent::create($matchData);
@@ -1470,9 +1473,12 @@ class AdminController extends Controller
                         );
                     }
 
-                    $matchData["member_img"] = request()
-                        ->file("update-member-modal-secondinput")
-                        ->store("landingmember", "public");
+                    // Saved at a web-friendly size (see App\Support\ImageCompressor).
+                    $matchData["member_img"] = \App\Support\ImageCompressor::storePublic(
+                        request()->file("update-member-modal-secondinput"),
+                        "landingmember",
+                        600,
+                    );
                 }
 
                 $updateMemberContent->update($matchData);

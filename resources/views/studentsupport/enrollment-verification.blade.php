@@ -66,13 +66,13 @@
                                             <h6 class="main-font fw-bold fze text-uppercase mt-2 mb-2" style="color:#7a0202;">Applicant Details</h6>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Applicant Name <span class="text-danger">*</span></label>
+                                                    <label for="evf-applicant-name" class="form-label fze main-font font-500">Applicant Name <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Applicant Name" id="evf-applicant-name" name="applicant_name" value="{{ old('applicant_name') }}">
                                                     @error('applicant_name')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Relationship with the Candidate <span class="text-danger">*</span></label>
-                                                    <select id="evf-relationship" class="form-select shadow-none fze main-font" name="relationship">
+                                                    <label for="evf-relationship" class="form-label fze main-font font-500">Relationship with the Candidate <span class="text-danger">*</span></label>
+                                                    <select aria-label="Relationship" id="evf-relationship" class="form-select shadow-none fze main-font" name="relationship">
                                                         <option value="">Choose Relationship</option>
                                                         @foreach(\App\Models\EnrollmentVerification::RELATIONSHIPS as $relValue => $relLabel)
                                                         <option value="{{ $relValue }}" {{ old('relationship') == $relValue ? 'selected' : '' }}>{{ $relLabel }}</option>
@@ -86,12 +86,12 @@
                                             @php $oldEmployer = \App\Models\EnrollmentVerification::needsEmployerDetails(old('relationship')); @endphp
                                             <div class="row" id="evf-employer-section" style="display:{{ $oldEmployer ? 'flex' : 'none' }};">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Organisation Name <span class="text-danger">*</span></label>
+                                                    <label for="evf-organisation-name" class="form-label fze main-font font-500">Organisation Name <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Organisation Name" id="evf-organisation-name" name="organisation_name" value="{{ old('organisation_name') }}">
                                                     @error('organisation_name')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Designation <span class="text-danger">*</span></label>
+                                                    <label for="evf-designation" class="form-label fze main-font font-500">Designation <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Designation" id="evf-designation" name="designation" value="{{ old('designation') }}">
                                                     @error('designation')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
@@ -99,19 +99,19 @@
 
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Email <span class="text-danger">*</span></label>
+                                                    <label for="evf-email" class="form-label fze main-font font-500">Email <span class="text-danger">*</span></label>
                                                     <input type="email" class="form-control shadow-none fze main-font" placeholder="Email Address" id="evf-email" name="email" value="{{ old('email') }}">
                                                     @error('email')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Mobile <span class="text-danger">*</span></label>
+                                                    <label for="evf-mobile" class="form-label fze main-font font-500">Mobile <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Mobile Number" id="evf-mobile" name="mobile_no" value="{{ old('mobile_no') }}">
                                                     @error('mobile_no')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12 mb-2">
-                                                    <label class="form-label fze main-font font-500">Address <span class="text-danger">*</span></label>
+                                                    <label for="evf-address" class="form-label fze main-font font-500">Address <span class="text-danger">*</span></label>
                                                     <textarea class="form-control shadow-none fze main-font" id="evf-address" name="address" rows="2" placeholder="Full address">{{ old('address') }}</textarea>
                                                     @error('address')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
@@ -121,13 +121,13 @@
                                             {{-- Enrollment No. comes first: entering it auto-shows the student name. --}}
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Enrollment No. <span class="text-danger">*</span></label>
+                                                    <label for="evf-enrollment-no" class="form-label fze main-font font-500">Enrollment No. <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Enrollment No." id="evf-enrollment-no" name="enrollment_no" value="{{ old('enrollment_no') }}" autocomplete="off">
                                                     <small id="evf-enrollment-status" class="fze main-font small d-block mt-1"></small>
                                                     @error('enrollment_no')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Name of Candidate Whose Verification Is Sought For <span class="text-danger">*</span></label>
+                                                    <label for="evf-candidate-name" class="form-label fze main-font font-500">Name of Candidate Whose Verification Is Sought For <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Candidate Name" id="evf-candidate-name" name="candidate_name" value="{{ old('candidate_name') }}">
                                                     <small class="text-muted fze main-font small"><i class="bi bi-magic me-1"></i>Auto-filled from the enrollment number.</small>
                                                     @error('candidate_name')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
@@ -135,7 +135,7 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Verification Required For <span class="text-danger">*</span></label>
+                                                    <label for="evf-verification-for" class="form-label fze main-font font-500">Verification Required For <span class="text-danger">*</span></label>
                                                     <select id="evf-verification-for" class="form-select shadow-none fze main-font" name="verification_for">
                                                         <option value="">Choose</option>
                                                         @foreach(['education' => 'Education', 'job' => 'Job'] as $vfValue => $vfLabel)
@@ -145,14 +145,14 @@
                                                     @error('verification_for')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Final Marksheet / Certificate No. <span class="text-danger">*</span></label>
+                                                    <label for="evf-marksheet-no" class="form-label fze main-font font-500">Final Marksheet / Certificate No. <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Final Marksheet / Certificate" id="evf-marksheet-no" name="marksheet_degree_no" value="{{ old('marksheet_degree_no') }}">
                                                     @error('marksheet_degree_no')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12 mb-2">
-                                                    <label class="form-label fze main-font font-500">Verification Document <span class="text-danger">*</span></label>
+                                                    <label for="evf-verification-doc" class="form-label fze main-font font-500">Verification Document <span class="text-danger">*</span></label>
                                                     <small class="text-muted fze main-font small d-block">(all marksheet and certificate in PDF)</small>
                                                     <input type="file" class="form-control shadow-none fze main-font" id="evf-verification-doc" name="verification_document" accept=".pdf,application/pdf">
                                                     <small class="text-muted fze main-font small"><i class="bi bi-info-circle me-1"></i>Supported: PDF | Max size: 2 MB</small>
@@ -161,7 +161,7 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">ID Proof of Applicant <span class="text-danger">*</span></label>
+                                                    <label for="evf-id-proof" class="form-label fze main-font font-500">ID Proof of Applicant <span class="text-danger">*</span></label>
                                                     <input type="file" class="form-control shadow-none fze main-font" id="evf-id-proof" name="id_proof" accept=".jpg,.jpeg,.png">
                                                     <small class="text-muted fze main-font small"><i class="bi bi-info-circle me-1"></i>Supported: JPG, JPEG, PNG | Max size: 1 MB</small>
                                                     @error('id_proof')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
@@ -297,12 +297,12 @@
 
                                                 <div class="row">
                                                     <div class="col-md-6 mb-2">
-                                                        <label class="form-label fze main-font font-500">Transaction ID / UTR Number <span class="text-danger">*</span></label>
+                                                        <label for="evf-txn-id" class="form-label fze main-font font-500">Transaction ID / UTR Number <span class="text-danger">*</span></label>
                                                         <input type="text" class="form-control shadow-none fze main-font" id="evf-txn-id" name="payment_transaction_id" placeholder="Enter Transaction ID / UTR Number" value="{{ old('payment_transaction_id') }}">
                                                         @error('payment_transaction_id')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                     </div>
                                                     <div class="col-md-6 mb-2">
-                                                        <label class="form-label fze main-font font-500">Upload Payment Screenshot / Receipt <span class="text-danger">*</span></label>
+                                                        <label for="evf-payment-doc" class="form-label fze main-font font-500">Upload Payment Screenshot / Receipt <span class="text-danger">*</span></label>
                                                         <input type="file" class="form-control shadow-none fze main-font" id="evf-payment-doc" name="payment_document" accept=".png,.jpg,.jpeg,.pdf">
                                                         <small class="text-muted fze main-font small"><i class="bi bi-info-circle me-1"></i>Supported: PNG, JPG, JPEG, PDF | Max size: 1 MB</small>
                                                         @error('payment_document')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror

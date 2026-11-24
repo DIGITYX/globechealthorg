@@ -57,12 +57,12 @@
                                             <h6 class="main-font fw-bold fze text-uppercase mt-2 mb-2" style="color:#7a0202;">Personal Details</h6>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Name <span class="text-danger">*</span></label>
+                                                    <label for="pledge-name" class="form-label fze main-font font-500">Name <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Name" id="pledge-name" name="name" value="{{ old('name') }}">
                                                     @error('name')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Profile Picture <span class="text-danger">*</span></label>
+                                                    <label for="pledge-profile" class="form-label fze main-font font-500">Profile Picture <span class="text-danger">*</span></label>
                                                     <input type="file" class="form-control shadow-none fze main-font" id="pledge-profile" name="profile_picture" accept=".jpg,.jpeg,.png">
                                                     <small class="text-muted fze main-font small"><i class="bi bi-info-circle me-1"></i>Supported: JPG, JPEG, PNG | Max size: 100 KB</small>
                                                     @error('profile_picture')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
@@ -70,33 +70,33 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Father's Name <span class="text-danger">*</span></label>
+                                                    <label for="pledge-father-name" class="form-label fze main-font font-500">Father's Name <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Father's Name" id="pledge-father-name" name="father_name" value="{{ old('father_name') }}">
                                                     @error('father_name')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Mother's Name <span class="text-danger">*</span></label>
+                                                    <label for="pledge-mother-name" class="form-label fze main-font font-500">Mother's Name <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Mother's Name" id="pledge-mother-name" name="mother_name" value="{{ old('mother_name') }}">
                                                     @error('mother_name')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Mobile Number <span class="text-danger">*</span></label>
+                                                    <label for="pledge-mobile" class="form-label fze main-font font-500">Mobile Number <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Mobile Number" id="pledge-mobile" name="mobile_no" value="{{ old('mobile_no') }}">
                                                     <small class="text-muted fze main-font small"><i class="bi bi-info-circle me-1"></i>Your certificate will be downloaded with this number.</small>
                                                     @error('mobile_no')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Email Address</label>
+                                                    <label for="pledge-email" class="form-label fze main-font font-500">Email Address</label>
                                                     <input type="email" class="form-control shadow-none fze main-font" placeholder="Email Address" id="pledge-email" name="email" value="{{ old('email') }}">
                                                     @error('email')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Nationality <span class="text-danger">*</span></label>
-                                                    <select id="pledge-nationality" class="form-select shadow-none fze main-font" name="nationality">
+                                                    <label for="pledge-nationality" class="form-label fze main-font font-500">Nationality <span class="text-danger">*</span></label>
+                                                    <select aria-label="Nationality" id="pledge-nationality" class="form-select shadow-none fze main-font" name="nationality">
                                                         <option value="">Choose Nationality</option>
                                                         @foreach(['India', 'Bangladesh', 'Nepal', 'Others'] as $nat)
                                                         <option value="{{ $nat }}" {{ old('nationality') == $nat ? 'selected' : '' }}>{{ $nat }}</option>
@@ -105,42 +105,42 @@
                                                     @error('nationality')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">DOB <span class="text-danger">*</span></label>
+                                                    <label for="pledge-dob" class="form-label fze main-font font-500">DOB <span class="text-danger">*</span></label>
                                                     <input type="date" class="form-control shadow-none fze main-font" id="pledge-dob" name="dob" value="{{ old('dob') }}">
                                                     @error('dob')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Village <span class="text-danger">*</span></label>
+                                                    <label for="pledge-village" class="form-label fze main-font font-500">Village <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Village" id="pledge-village" name="village" value="{{ old('village') }}">
                                                     @error('village')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Post <span class="text-danger">*</span></label>
+                                                    <label for="pledge-post" class="form-label fze main-font font-500">Post <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Post" id="pledge-post" name="post" value="{{ old('post') }}">
                                                     @error('post')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-3 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">City <span class="text-danger">*</span></label>
+                                                    <label for="pledge-city" class="form-label fze main-font font-500">City <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="City" id="pledge-city" name="city" value="{{ old('city') }}">
                                                     @error('city')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-3 px-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">District <span class="text-danger">*</span></label>
+                                                    <label for="pledge-district" class="form-label fze main-font font-500">District <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="District" id="pledge-district" name="district" value="{{ old('district') }}">
                                                     @error('district')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-3 px-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Pin <span class="text-danger">*</span></label>
+                                                    <label for="pledge-pin" class="form-label fze main-font font-500">Pin <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Pin" id="pledge-pin" name="pin" value="{{ old('pin') }}">
                                                     @error('pin')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-3 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">State <span class="text-danger">*</span></label>
-                                                    <select class="form-select shadow-none fze main-font" id="pledge-state" name="state">
+                                                    <label for="pledge-state" class="form-label fze main-font font-500">State <span class="text-danger">*</span></label>
+                                                    <select aria-label="State" class="form-select shadow-none fze main-font" id="pledge-state" name="state">
                                                         <option value="">Choose State</option>
                                                         @foreach(['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'] as $st)
                                                         <option value="{{ $st }}" {{ old('state') == $st ? 'selected' : '' }}>{{ $st }}</option>
@@ -151,13 +151,13 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Professional Qualification <span class="text-danger">*</span></label>
+                                                    <label for="pledge-qualification" class="form-label fze main-font font-500">Professional Qualification <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Professional Qualification" id="pledge-qualification" name="professional_qualification" value="{{ old('professional_qualification') }}">
                                                     @error('professional_qualification')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Pledge Field <span class="text-danger">*</span></label>
-                                                    <select id="pledge-field" class="form-select shadow-none fze main-font" name="pledge_field">
+                                                    <label for="pledge-field" class="form-label fze main-font font-500">Pledge Field <span class="text-danger">*</span></label>
+                                                    <select aria-label="Field" id="pledge-field" class="form-select shadow-none fze main-font" name="pledge_field">
                                                         <option value="">Choose Field</option>
                                                         @foreach(['Healthcare', 'Nursing', 'Paramedical', 'Allied Health Sciences', 'Community Health', 'Others'] as $field)
                                                         <option value="{{ $field }}" {{ old('pledge_field') == $field ? 'selected' : '' }}>{{ $field }}</option>
@@ -168,8 +168,8 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Gender <span class="text-danger">*</span></label>
-                                                    <select id="pledge-gender" class="form-select shadow-none fze main-font" name="gender">
+                                                    <label for="pledge-gender" class="form-label fze main-font font-500">Gender <span class="text-danger">*</span></label>
+                                                    <select aria-label="Gender" id="pledge-gender" class="form-select shadow-none fze main-font" name="gender">
                                                         <option value="">Choose Gender</option>
                                                         @foreach(['Male', 'Female', 'Others'] as $g)
                                                         <option value="{{ $g }}" {{ old('gender') == $g ? 'selected' : '' }}>{{ $g }}</option>
@@ -178,8 +178,8 @@
                                                     @error('gender')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 ps-1 mb-2">
-                                                    <label class="form-label fze main-font font-500">Religion <span class="text-danger">*</span></label>
-                                                    <select id="pledge-religion" class="form-select shadow-none fze main-font" name="religion">
+                                                    <label for="pledge-religion" class="form-label fze main-font font-500">Religion <span class="text-danger">*</span></label>
+                                                    <select aria-label="Religion" id="pledge-religion" class="form-select shadow-none fze main-font" name="religion">
                                                         <option value="">Choose Religion</option>
                                                         @foreach(['Hindu', 'Muslim', 'Christan', 'Sikh', 'Jain', 'Buddhist', 'Parsi', 'Jews', 'Others'] as $rel)
                                                         <option value="{{ $rel }}" {{ old('religion') == $rel ? 'selected' : '' }}>{{ $rel }}</option>
@@ -289,12 +289,12 @@
 
                                             <div class="row">
                                                 <div class="col-md-6 mb-2">
-                                                    <label class="form-label fze main-font font-500">Transaction ID / UTR Number <span class="text-danger">*</span></label>
+                                                    <label for="pledge-txn-id" class="form-label fze main-font font-500">Transaction ID / UTR Number <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control shadow-none fze main-font" id="pledge-txn-id" name="payment_transaction_id" placeholder="Enter Transaction ID / UTR Number" value="{{ old('payment_transaction_id') }}">
                                                     @error('payment_transaction_id')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror
                                                 </div>
                                                 <div class="col-md-6 mb-2">
-                                                    <label class="form-label fze main-font font-500">Upload Payment Screenshot / Receipt <span class="text-danger">*</span></label>
+                                                    <label for="pledge-payment-doc" class="form-label fze main-font font-500">Upload Payment Screenshot / Receipt <span class="text-danger">*</span></label>
                                                     <input type="file" class="form-control shadow-none fze main-font" id="pledge-payment-doc" name="payment_document" accept=".png,.jpg,.jpeg,.pdf">
                                                     <small class="text-muted fze main-font small"><i class="bi bi-info-circle me-1"></i>Supported: PNG, JPG, JPEG, PDF | Max size: 100 KB</small>
                                                     @error('payment_document')<p class="text-danger fst-italic fze">{{ $message }}</p>@enderror

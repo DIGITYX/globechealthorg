@@ -16,7 +16,7 @@
         <input type="hidden" name="application_no" id="application_no" value="{{ session('applicationo') }}">
         <div class="mb-3">
             <label class="form-label text-capitalize main-font fze">Last Qualification</label>
-            <select class="text-capitalize form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
+            <select aria-label="Your Last Qualification" class="text-capitalize form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
                 <option class="text-capitalize main-font fze" value="">Choose Your Last Qualification</option>
                 @forelse(\App\Models\Eligibility::orderBy('name')->get() as $eligibility)
                 <option value="{{ $eligibility->name }}" class="text-capitalize main-font fze" {{ old('last-qualification') === $eligibility->name ? 'selected' : '' }}>{{ $eligibility->name }}</option>

@@ -899,7 +899,7 @@
                             <p class="card-text main-font text-capitalize">{{ $blog->truncated_text }}</p>
                         </div>
                         <div class="card-footer">
-                            <small class="opacity-50 main-font">{{ $blog->created_at->diffForHumans() }}</small>
+                            <small class="opacity-75 main-font">{{ $blog->created_at->diffForHumans() }}</small>
                         </div>
                     </a>
                 </div>
@@ -911,7 +911,7 @@
                         <p class="card-text main-font">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
                     </div>
                     <div class="card-footer">
-                        <small class="opacity-50 main-font">Last updated 3 mins ago</small>
+                        <small class="opacity-75 main-font">Last updated 3 mins ago</small>
                     </div>
                 </div>
                 @endforelse

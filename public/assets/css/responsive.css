@@ -6,6 +6,62 @@
    ========================================================================== */
 
 /* --- All screens ---------------------------------------------------------- */
+/* --- Keyboard and form usability ------------------------------------------- */
+.skip-link {
+    position: fixed;
+    top: -60px;
+    left: 12px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background: #7A0202;
+    color: #FBD13A;
+    font-weight: 600;
+    border-radius: 0 0 8px 8px;
+    transition: top .15s ease;
+}
+.skip-link:focus { top: 0; color: #FBD13A; }
+[tabindex="-1"]:focus { outline: none; }
+/* Jump targets stop below the fixed header instead of under it. */
+#page-content,
+header.fixed-top ~ [id] { scroll-margin-top: var(--site-header-h, 25vh); }
+/* The logo keeps its shape (width follows the height set by the layout). */
+.navbar .web-logo { width: auto; }
+
+/* Visible ring only for keyboard users (mouse clicks stay unchanged). */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #FBD13A;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #7A0202 !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #7A0202;
+    box-shadow: 0 0 0 .2rem rgba(122, 2, 2, .2);
+}
+.form-check-input:checked { background-color: #7A0202; border-color: #7A0202; }
+
+/* --- News ticker (replaces the old <marquee>) ------------------------------ */
+.news-ticker { overflow: hidden; white-space: nowrap; }
+.news-ticker-track {
+    display: inline-block;
+    padding-left: 100%;
+    white-space: nowrap;
+    animation: news-ticker var(--ticker-duration, 40s) linear infinite;
+}
+.news-ticker:hover .news-ticker-track,
+.news-ticker:focus-within .news-ticker-track { animation-play-state: paused; }
+.news-ticker:focus-visible { outline: 2px solid #7A0202; outline-offset: -2px; }
+@keyframes news-ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .news-ticker { overflow-x: auto; }
+    .news-ticker-track { padding-left: 0; animation: none; }
+}
+
 @media screen {
     /* Fallback until the header script measures the real height. */
     :root { --site-header-h: 25vh; }
@@ -166,7 +222,7 @@
     }
     #notification-area .col-md-2 h5 { font-size: 12.5px; white-space: nowrap; }
     #notification-area .col-md-10 { flex: 1 1 0; width: auto; min-width: 0; padding: 0 6px; }
-    #notification-area marquee { display: block; font-size: 13px; line-height: var(--site-bar-notice); white-space: nowrap; }
+    #notification-area .news-ticker { display: block; font-size: 13px; line-height: var(--site-bar-notice); white-space: nowrap; }
 
     /* Action buttons */
     #functional-area { height: var(--site-bar-actions); }
@@ -367,7 +423,7 @@
     }
     #notification-area .col-md-2 { padding: 0 24px 0 10px !important; }
     #notification-area .col-md-2 h5 { font-size: 11.5px; }
-    #notification-area marquee { font-size: 12px; }
+    #notification-area .news-ticker { font-size: 12px; }
 
     #functional-area > .row { flex-direction: column; gap: 4px; padding: 5px 6px !important; }
     #functional-area > .row > .col-md-6 { flex: 1 1 0; width: 100%; min-height: 0; }

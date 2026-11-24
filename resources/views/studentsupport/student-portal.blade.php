@@ -76,7 +76,7 @@
                     @enderror
                 </div>
                 <div class="col ms-1 mb-1">
-                    <select id="applicant-caste" class="form-select py-3 shadow-none main-font fze"
+                    <select aria-label="Category" id="applicant-caste" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-caste" value="{{ old('applicant-caste') }}">
                         <option class="fze main-font" value="">Category</option>
                         <option class="fze main-font" value="Unreserved"
@@ -121,7 +121,7 @@
                     @enderror
                 </div>
                 <div class="col ms-1 mb-1">
-                    <select id="applicant-religion" class="form-select py-3 shadow-none main-font fze"
+                    <select aria-label="Religion" id="applicant-religion" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-religion" value="{{ old('applicant-religion') }}">
                         <option class="fze main-font" value="">Religion</option>
                         <option class="fze main-font" value="Hindu"
@@ -150,7 +150,7 @@
             </div>
             <div class="row">
                 <div class="col me-1 mb-1">
-                    <select id="applicant-physicall" class="form-select py-3 shadow-none main-font fze"
+                    <select aria-label="Are you Physically Challenged?" id="applicant-physicall" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-physicall" value="{{ old('applicant-physicall') }}">
                         <option class="fze main-font" value="">Are you Physically Challenged?</option>
                         <option class="fze main-font" value="NO"
@@ -163,7 +163,7 @@
                     @enderror
                 </div>
                 <div class="col ms-1 mb-1">
-                    <select id="applicant-BG" class="form-select py-3 shadow-none main-font fze" name="applicant-BG"
+                    <select aria-label="Blood Group" id="applicant-BG" class="form-select py-3 shadow-none main-font fze" name="applicant-BG"
                         value="{{ old('applicant-BG') }}">
                         <option class="fze main-font" value="">Blood Group</option>
                         <option class="fze main-font" value="A+"
@@ -190,7 +190,7 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pe-1 mb-1">
-                    <select id="applicant-CD" class="form-select py-3 shadow-none main-font fze" name="applicant-CD"
+                    <select aria-label="Course Department" id="applicant-CD" class="form-select py-3 shadow-none main-font fze" name="applicant-CD"
                         value="{{ old('applicant-CD') }}">
                         <option class="fze main-font" value="">Course Department</option>
                         @forelse($allDepartments as $department)
@@ -206,7 +206,7 @@
                     @enderror
                 </div>
                 <div class="col-md-6 ps-1 mb-1">
-                    <select id="applicant-CHcourse" class="form-select py-3 shadow-none main-font fze"
+                    <select aria-label="Course" id="applicant-CHcourse" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-CHcourse" value="{{ old('applicant-CHcourse') }}">
                         <option class="fze main-font" value="">Choose Course</option>
                     </select>
@@ -270,7 +270,7 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pe-1 mb-1">
-                    <select id="applicant-CSession" class="form-select py-3 shadow-none main-font fze"
+                    <select aria-label="Course Session" id="applicant-CSession" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-CSession" value="{{ old('applicant-CSession') }}">
                         <option class="fze main-font" value="">Course Session</option>
                         @forelse($allSessions as $session)
@@ -286,7 +286,7 @@
                     @enderror
                 </div>
                 <div class="col-md-6 ps-1 mb-1">
-                    <select id="applicant-CYear" class="form-select py-3 shadow-none main-font fze"
+                    <select aria-label="Year" id="applicant-CYear" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-CYear">
                         <option class="fze main-font" value="">Choose Year</option>
                     </select>
@@ -297,7 +297,7 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pe-1 mb-1">
-                    <select id="applicant-CHMonths" class="form-select py-3 shadow-none main-font fze"
+                    <select aria-label="Month" id="applicant-CHMonths" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-CHMonths" value="{{ old('applicant-CHMonths') }}">
                         <option class="fze main-font" value="">Choose Month</option>
                     </select>
@@ -306,7 +306,7 @@
                     @enderror
                 </div>
                 <div id="institute-field-container" class="col-md-6 ps-1 mb-1">
-                    <select id="applicant-institute" class="form-select py-3 shadow-none main-font fze"
+                    <select aria-label="Institute" id="applicant-institute" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-institute" value="{{ old('applicant-institute') }}">
                         <option class="fze main-font" value="">Choose Institute</option>
                         @forelse($allInstitute as $institute)
@@ -323,7 +323,7 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pe-1 mb-1">
-                    <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze"
+                    <select aria-label="Nationality" id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-Nationality" value="{{ old('applicant-Nationality') }}">
                         <option class="fze main-font" value="">Nationality</option>
                         <option class="fze main-font" value="India"
@@ -429,7 +429,7 @@
                             @enderror
                         </div>
                         <div class="col-md-4 pe-1 mb-1">
-                            <select class="form-select shadow-none fze main-font" id="online-applicant-state"
+                            <select aria-label="State" class="form-select shadow-none fze main-font" id="online-applicant-state"
                                 name="online-applicant-state">
                                 <option value="" class="main-font fze text-capitalize">Choose State</option>
                                 <option value="Andhra Pradesh" class="main-font fze">Andhra Pradesh</option>

@@ -1,5 +1,6 @@
 {{-- Responsive layer for the public site (phones, tablets, laptops). Bump ?v= after editing the file. --}}
-<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261124b">
+<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261124e">
+<a href="#page-content" class="skip-link">Skip to content</a>
 <header class="shadow fixed-top bg-light">
     <div id="notification-area">
         <div class="row align-items-center">
@@ -7,11 +8,11 @@
                 <h5 class="font-500 fze text-light text-capitalize"><i class="fa-solid fa-bullhorn fa-beat-fade me-2"></i>latest notifications</h5>
             </div>
             <div class="col-md-10">
-                <marquee behavior="scroll" direction="left" onmouseover="this.stop()" onmouseleave="this.start()">
-                    <ul class="mb-0" id="notification-marquee-list">
+                <div class="news-ticker" role="region" aria-label="Latest notifications" tabindex="0">
+                    <ul class="mb-0 news-ticker-track" id="notification-marquee-list">
                         <li class="font-500" style="color: #1B6F1B;">Loading...</li>
                     </ul>
-                </marquee>
+                </div>
             </div>
 
 <script>
@@ -38,6 +39,8 @@
                         return '<li class="font-500 d-inline me-4" style="color: #1B6F1B;">' + badge + item.news_content + '</li>';
                     }).join('');
                     $list.html(items);
+                    // Scroll speed stays readable however long the news list is (~60px per second).
+                    $list[0].style.setProperty('--ticker-duration', Math.max(20, Math.round($list[0].scrollWidth / 60)) + 's');
                 } else {
                     $list.html('<li class="font-500" style="color: #1B6F1B;">No notifications at this time.</li>');
                 }
@@ -64,14 +67,14 @@
                 <div class="d-flex justify-content-end align-items-center">
                     <a href="{{ route('donate') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-hand-holding-heart me-2 fa-flip"></i>donate</a>
                     <a href="{{ route('pledge') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-certificate me-2 fa-shake"></i>pledge</a>
-                    <a href="javascript:void(0)" class="text-capitalize fze btn shadow-none web-btn font-500 no-radius" type="button" data-bs-toggle="modal" data-bs-target="#loginPannel"><i class="fa-solid fa-circle-user fa-fade"></i></a>
+                    <a href="javascript:void(0)" class="text-capitalize fze btn shadow-none web-btn font-500 no-radius" type="button" data-bs-toggle="modal" data-bs-target="#loginPannel" aria-label="Login"><i class="fa-solid fa-circle-user fa-fade"></i></a>
                 </div>
             </div>
         </div>
     </div>
     <nav class="navbar navbar-expand-xl position-relative" style="background-color: #fbd13a42;">
         <div class="container-fluid px-3">
-            <a class="navbar-brand" href="{{ url('/') }}"><img src="{{ asset('assets/images/logo-web.png') }}" alt="" class="web-logo"></a>
+            <a class="navbar-brand" href="{{ url('/') }}"><img src="{{ asset('assets/images/logo-web.png') }}" alt="{{ config('app.name') }} - Home" class="web-logo" width="240" height="222"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -262,6 +265,17 @@
     (function () {
         var header = document.currentScript.parentElement;
         var root = document.documentElement;
+
+        // "Skip to content" jumps to the first block after the header.
+        document.addEventListener('DOMContentLoaded', function () {
+            var target = header.nextElementSibling;
+            while (target && /^(SCRIPT|STYLE|LINK)$/.test(target.tagName)) target = target.nextElementSibling;
+            var skip = document.querySelector('.skip-link');
+            if (!target || !skip) return;
+            if (!target.id) target.id = 'page-content';
+            if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+            skip.setAttribute('href', '#' + target.id);
+        });
 
         function sync() {
             var small = window.innerWidth < 1200;

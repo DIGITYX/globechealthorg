@@ -64,7 +64,7 @@
         </div>
         <div class="mb-3">
             <label for="applicant-institute" class="form-label text-capitalize main-font fze">institute</label>
-            <select class="form-select main-font fze shadow-none" id="applicant-institute" name="applicant-institute">
+            <select aria-label="Institute" class="form-select main-font fze shadow-none" id="applicant-institute" name="applicant-institute">
                 <option value="">Choose Institute</option>
                 @forelse($allInstitute ?? [] as $institute)
                 <option value="{{ $institute->institute_name }}" {{ old('applicant-institute') == $institute->institute_name ? 'selected' : '' }}>

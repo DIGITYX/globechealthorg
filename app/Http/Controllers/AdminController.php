@@ -1273,9 +1273,12 @@ class AdminController extends Controller
         ];
 
         if ($request->hasFile("website-partner-image")) {
-            $matchData["partner_img"] = $request
-                ->file("website-partner-image")
-                ->store("landingpartner", "public");
+            // Saved at a web-friendly size (see App\Support\ImageCompressor).
+            $matchData["partner_img"] = \App\Support\ImageCompressor::storePublic(
+                $request->file("website-partner-image"),
+                "landingpartner",
+                600,
+            );
         }
 
         PlacementpartnerContent::create($matchData);
@@ -1325,9 +1328,12 @@ class AdminController extends Controller
                         );
                     }
 
-                    $matchData["partner_img"] = request()
-                        ->file("update-placement-modal-secondinput")
-                        ->store("landingpartner", "public");
+                    // Saved at a web-friendly size (see App\Support\ImageCompressor).
+                    $matchData["partner_img"] = \App\Support\ImageCompressor::storePublic(
+                        request()->file("update-placement-modal-secondinput"),
+                        "landingpartner",
+                        600,
+                    );
                 }
 
                 $updatePartnerContent->update($matchData);

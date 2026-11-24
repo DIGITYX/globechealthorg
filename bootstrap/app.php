@@ -20,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
             //
         ]);
 
+        // Browser security headers on every response (see App\Http\Middleware\SecurityHeaders).
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+
         $middleware->alias([
             'check.institute.expiry' => \App\Http\Middleware\CheckInstituteExpiry::class,
         ]);

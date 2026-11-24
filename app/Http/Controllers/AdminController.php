@@ -333,9 +333,11 @@ class AdminController extends Controller
         ];
 
         if ($request->hasFile("website-campus-images")) {
-            $matchData["campus_img"] = $request
-                ->file("website-campus-images")
-                ->store("landingcampus", "public");
+            // Saved at a web-friendly size (see App\Support\ImageCompressor).
+            $matchData["campus_img"] = \App\Support\ImageCompressor::storePublic(
+                $request->file("website-campus-images"),
+                "landingcampus",
+            );
         }
 
         CampusContents::create($matchData);
@@ -414,9 +416,11 @@ class AdminController extends Controller
                     );
                 }
 
-                $matchData["campus_img"] = request()
-                    ->file("update-campus-modal-secondinput")
-                    ->store("landingcampus", "public");
+                // Saved at a web-friendly size (see App\Support\ImageCompressor).
+                $matchData["campus_img"] = \App\Support\ImageCompressor::storePublic(
+                    request()->file("update-campus-modal-secondinput"),
+                    "landingcampus",
+                );
             }
 
             $updateCampusContent->update($matchData);

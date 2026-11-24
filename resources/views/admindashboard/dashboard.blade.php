@@ -251,6 +251,19 @@
                     </div>
                 </nav>
             </div>
+            <script>
+            /* Phones/tablets: close the sidebar menu once a page is picked, so the content is visible. */
+            document.addEventListener('click', function (e) {
+                if (window.innerWidth >= 992) return;
+                var picked = e.target.closest('.admin-navsubmenu-panel .list-group-item') ||
+                    (function (link) { return link && !link.querySelector('.fa-angle-right') ? link : null; })(e.target.closest('.admin-navigation .nav-link'));
+                if (!picked) return;
+                var menu = document.querySelector('#dashboard > .row > .col-md-2 .navbar-collapse');
+                if (menu && menu.classList.contains('show') && window.bootstrap) {
+                    setTimeout(function closeAdminMenu() { bootstrap.Collapse.getOrCreateInstance(menu).hide(); }, 50);
+                }
+            });
+            </script>
             <div class="col-md-10 position-relative" style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
                 <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
                     <div class="container-fluid">
@@ -5782,6 +5795,55 @@
                 left: 10px;
                 width: calc(100vw - 20px) !important;
             }
+
+            /* Phones and tablets: the sidebar becomes a top bar with a menu button. */
+            #dashboard > .row { flex-direction: column; flex-wrap: nowrap; }
+            #dashboard > .row > .col-md-2 {
+                position: sticky;
+                top: 0;
+                z-index: 1045;
+                flex: 0 0 auto;
+                width: 100%;
+                padding: 0;
+            }
+            #dashboard > .row > .col-md-2 > .navbar {
+                position: relative !important;
+                width: 100% !important;
+                height: auto !important;
+                max-height: 100vh;
+                max-height: 100dvh;
+                padding: 6px 12px;
+            }
+            #dashboard > .row > .col-md-2 > .navbar > .container-fluid {
+                flex-direction: row !important;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0;
+            }
+            #dashboard > .row > .col-md-2 .navbar-brand { display: flex; align-items: center; gap: 8px; }
+            #dashboard .main-logo { height: 40px; }
+            #dashboard > .row > .col-md-2 .navbar-brand h4 { margin: 0 !important; }
+            #dashboard > .row > .col-md-2 .navbar-collapse {
+                flex-basis: 100%;
+                max-height: calc(100vh - 70px);
+                max-height: calc(100dvh - 70px);
+                overflow-y: auto;
+                padding-top: 8px;
+            }
+            #dashboard > .row > .col-md-10 {
+                flex: 1 1 auto;
+                width: 100%;
+                height: auto !important;
+                min-height: calc(100vh - 60px);
+                overflow: visible !important;
+            }
+            /* The top bar keeps notifications and the profile menu (logout) visible. */
+            #dashboard > .row > .col-md-10 > .navbar .navbar-toggler { display: none; }
+            #dashboard > .row > .col-md-10 > .navbar .navbar-collapse { display: flex !important; flex-basis: auto; align-items: center; }
+            #dashboard > .row > .col-md-10 > .navbar .navbar-collapse > ul:first-child { display: none; }
+            #dashboard > .row > .col-md-10 > .navbar .navbar-nav.ms-auto { flex-direction: row; margin: 0 0 0 auto !important; }
+            #dashboard .admin-navsubmenu-panel { top: 72px; transform: none; height: auto; max-height: calc(100vh - 84px); }
         }
 
         #dashboard .__data::-webkit-scrollbar {

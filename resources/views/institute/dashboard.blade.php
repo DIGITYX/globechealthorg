@@ -10,7 +10,8 @@
 
 
 
-            <div class="col-md-2 shadow pt-4 d-flex flex-column" style="min-height:100vh; position:sticky; top:0; height:100vh; overflow-y:auto;">
+            <div class="col-md-2 shadow pt-4 d-flex flex-column inst-sidebar" style="min-height:100vh; position:sticky; top:0; height:100vh; overflow-y:auto;">
+                <button type="button" class="btn inst-menu-toggle shadow-none" aria-label="Open menu"><i class="bi bi-list"></i></button>
 
 
 
@@ -227,7 +228,7 @@
 
 
 
-                <div class="mt-auto px-4 pb-4 pt-5">
+                <div class="mt-auto px-4 pb-4 pt-5 inst-sidebar-logout">
 
 
 
@@ -243,6 +244,21 @@
 
 
 
+            <script>
+            /* Phones: open/close the sidebar menu; picking a page closes it and shows the content. */
+            document.addEventListener('click', function (e) {
+                var sidebar = document.querySelector('.inst-sidebar');
+                if (!sidebar) return;
+                if (e.target.closest('.inst-menu-toggle')) {
+                    sidebar.classList.toggle('menu-open');
+                    return;
+                }
+                if (window.innerWidth < 768 && e.target.closest('#v-pills-tab [data-bs-toggle="pill"]')) {
+                    sidebar.classList.remove('menu-open');
+                    var content = sidebar.parentElement.querySelector(':scope > .col-md-10'); if (content) content.scrollIntoView({ block: 'start' });
+                }
+            });
+            </script>
             <div class="col-md-10 p-0" style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
 
 
@@ -7886,6 +7902,42 @@
 
 
     <style>
+
+        /* ── Phones: the sidebar collapses into a menu button above the content ── */
+        .inst-menu-toggle { display: none; }
+        @media screen and (max-width: 767.98px) {
+            .inst-sidebar {
+                position: relative !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                padding-top: 12px !important;
+                background: #fff;
+            }
+            .inst-sidebar > .d-flex.flex-column.align-items-center { margin-bottom: 8px !important; padding-left: 56px !important; padding-right: 56px !important; }
+            .inst-sidebar > .d-flex.flex-column.align-items-center > img { height: 48px !important; width: 48px !important; }
+            .inst-sidebar > .d-flex.flex-column.align-items-center :is(h6, small) { font-size: 13px !important; }
+            .inst-menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                z-index: 2;
+                width: 44px;
+                height: 44px;
+                font-size: 26px;
+                color: #7a0202;
+                border: 1px solid #7a020240;
+                border-radius: 10px;
+            }
+            .inst-sidebar:not(.menu-open) #v-pills-tab,
+            .inst-sidebar:not(.menu-open) .inst-sidebar-logout { display: none !important; }
+            .inst-sidebar .inst-sidebar-logout { padding-top: 12px !important; }
+            .inst-sidebar ~ .col-md-10 { height: auto !important; overflow: visible !important; }
+        }
+
 
         .nav .active {
             background-color: #FFCBC8 !important;

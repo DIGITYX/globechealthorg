@@ -297,7 +297,7 @@
         /* Institute panel on tablets: the sidebar keeps a readable width */
         @media screen and (min-width: 768px) and (max-width: 1199.98px) {
             main.w-100 > .row > .col-md-2.shadow.pt-4.flex-column { flex: 0 0 210px; width: 210px; max-width: 210px; }
-            main.w-100 > .row > .col-md-2.shadow.pt-4.flex-column + .col-md-10 { flex: 1 1 0; width: auto; max-width: none; min-width: 0; }
+            main.w-100 > .row > .col-md-2.shadow.pt-4.flex-column ~ .col-md-10 { flex: 1 1 0; width: auto; max-width: none; min-width: 0; }
         }
         @media screen and (max-width: 575.98px) {
             :is(#online-admission-portal, #pledge-portal) form .row > .col,

@@ -290,13 +290,6 @@ class AboutUsContent extends Model
                             ['value' => 'Wellness', 'title' => 'Hygiene & nutrition'],
                         ],
                     ]],
-                    'progress_cards' => ['type' => 'items', 'label' => 'Progress Cards (title + bar width e.g. w-75) — fixed 3', 'fields' => ['title', 'value'], 'defaults' => [
-                        'items' => [
-                            ['title' => 'Community health awareness', 'value' => 'w-75'],
-                            ['title' => 'Skill development for youth', 'value' => 'w-50'],
-                            ['title' => 'Support for health workers', 'value' => 'w-75'],
-                        ],
-                    ]],
                     'quotes' => ['type' => 'items', 'label' => 'Quote Cards (text) — fixed 3', 'fields' => ['text'], 'defaults' => [
                         'items' => [
                             ['text' => 'Good healthcare starts with trained people. Every student we train adds one more skilled pair of hands to the community.'],

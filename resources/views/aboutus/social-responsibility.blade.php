@@ -70,27 +70,6 @@
             </div>
         </div>
     </section>
-    {{--Social-responsibility details Start--}}
-    <section class="social-details">
-        <div class="container-fluid">
-            <div class="row p-5">
-                @foreach(($sr['progress_cards']['items'] ?? []) as $srProg)
-                <div class="col-md-4 p-3">
-                    <div class="card border-0 shadow-sm bg-transparent">
-                        <div class="card-body p-0">
-                            <p class="p-2">{{ $srProg['title'] ?? '' }}</p>
-                            <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
-                                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
-                                    <div class="progress-bar {{ $srProg['value'] ?? 'w-75' }}"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
     {{--Social-responsibility Card Start--}}
     <section id="social-Card">
         <div class="container-fluid">

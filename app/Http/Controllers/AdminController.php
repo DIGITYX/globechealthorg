@@ -1507,9 +1507,12 @@ class AdminController extends Controller
         ];
 
         if ($request->hasFile("website-blog-image")) {
-            $matchData["blog_image"] = $request
-                ->file("website-blog-image")
-                ->store("landingblogs", "public");
+            // Saved at a web-friendly size (see App\Support\ImageCompressor).
+            $matchData["blog_image"] = \App\Support\ImageCompressor::storePublic(
+                $request->file("website-blog-image"),
+                "landingblogs",
+                1200,
+            );
         }
 
         BlogsContent::create($matchData);
@@ -1580,9 +1583,12 @@ class AdminController extends Controller
                         );
                     }
 
-                    $matchData["blog_image"] = request()
-                        ->file("update-blog-modal-secondinput")
-                        ->store("landingblogs", "public");
+                    // Saved at a web-friendly size (see App\Support\ImageCompressor).
+                    $matchData["blog_image"] = \App\Support\ImageCompressor::storePublic(
+                        request()->file("update-blog-modal-secondinput"),
+                        "landingblogs",
+                        1200,
+                    );
                 }
 
                 $updateBlogContent->update($matchData);

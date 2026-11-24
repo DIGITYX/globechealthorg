@@ -7,7 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="Csrf-token" content="{{ csrf_token() }}">
     <title>@if($subheading){{ $subheading }} |@endif {{ config('app.name') }}</title>
-    <link rel="shortcut icon" href="{{ asset('assets/images/logo.png') }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset('assets/images/logo-icon.png') }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ asset('assets/images/logo-web.png') }}">
 
     {{--bootstrap css cdn--}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -42,7 +43,52 @@
     {{--toastr css cdn--}}
 
     {{--page meta tags (description / keywords / open graph) — SEO, never rendered--}}
+    @php
+        $seoTitle = ($subheading ? $subheading . ' | ' : '') . config('app.name');
+        $seoDescription = 'Globe Allied Healthcare Skill Council (GAHSC), Kolkata: allied healthcare and paramedical skill courses with hands-on hospital training. Affiliated to WBSCTVESD, Government of West Bengal. Apply online.';
+        $seoImage = asset('assets/images/logo.png');
+        // Only the real site is indexed; the test copy (deploy.*) stays out of search engines.
+        $seoIndexable = parse_url((string) config('app.url'), PHP_URL_HOST) === 'globechealth.ac.in'
+            && !request()->is('admin*', 'institute*', 'login-verify', 'student-portal*', '*-dashboard');
+    @endphp
+    @hasSection('pagemeta')
     @yield('pagemeta')
+    @else
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    @endif
+    <meta property="og:site_name" content="{{ config('app.name') }}">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="{{ url()->current() }}">
+    @unless($seoIndexable)
+    <meta name="robots" content="noindex, nofollow">
+    @endunless
+    @if(request()->is('/'))
+    <script type="application/ld+json">
+    {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'EducationalOrganization',
+        'name' => config('app.name'),
+        'alternateName' => 'GAHSC',
+        'url' => url('/'),
+        'logo' => $seoImage,
+        'email' => 'globechealth@gmail.com',
+        'telephone' => '+91 9432 719 713',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Ground Flr Right Side Blk, 4 No Debinibas Road, Motijheel, Telipukur, Dumdum',
+            'addressLocality' => 'Kolkata',
+            'postalCode' => '700074',
+            'addressRegion' => 'West Bengal',
+            'addressCountry' => 'IN',
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    </script>
+    @endif
     {{--page meta tags--}}
 
     {{--extra css cdns--}}

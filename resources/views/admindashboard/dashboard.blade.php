@@ -6,7 +6,7 @@
                     <div class="container-fluid flex-column">
                         <a class="navbar-brand me-0" href="{{ route('admindashboard') }}">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img src="{{ asset('assets/images/logo.png') }}" alt="main-logo" class="main-logo">
+                                <img src="{{ asset('assets/images/logo-web.png') }}" alt="main-logo" class="main-logo">
                             </div>
                             <h4 class="text-center mt-2 mb-4 main-font fze fw-bold">Admin Panel</h4>
                         </a>
@@ -296,7 +296,7 @@
                                 <li class="nav-item">
                                     <div class="btn-group">
                                         <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                            <img src="{{ asset('assets/images/logo.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
+                                            <img src="{{ asset('assets/images/logo-web.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
                                         </button>
                                         <ul class="dropdown-menu border-0 shadow-sm no-radius dropdown-menu-lg-end mt-2">
                                             <li><a class="dropdown-item text-capitalize main-font" href="javascript:void(0)"><i class="bi bi-person-bounding-box me-2"></i>Profile setting</a></li>

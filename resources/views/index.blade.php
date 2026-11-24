@@ -331,7 +331,7 @@
                                         <div class="col-md-4 p-2">
                                             <div class="card border-0 bg-transparent">
                                                 <div class="card-body">
-                                                    <img src="{{ asset('storage/' . $item->campus_img) }}" alt="logo" class="gallery-img rounded-2 shadow-sm" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
+                                                    <img loading="lazy" decoding="async" src="{{ asset('storage/' . $item->campus_img) }}" alt="logo" class="gallery-img rounded-2 shadow-sm" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
                                                 </div>
                                             </div>
                                         </div>
@@ -383,7 +383,7 @@
                         @forelse($landingCourses as $course)
                         <div class="col p-2 pb-4">
                             <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
-                                <img src="{{ asset('storage/' . $course->course_img) }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="{{ $course->course_img_tags }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
+                                <img loading="lazy" decoding="async" src="{{ asset('storage/' . $course->course_img) }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="{{ $course->course_img_tags }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
                                 <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
                                     <a href="{{ route('course-detail', $course->id) }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
                                     <a href="{{ route('online-application') }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
@@ -393,7 +393,7 @@
                         @empty
                         <div class="col p-2 pb-4">
                             <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
-                                <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
+                                <img loading="lazy" decoding="async" src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
                                 <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
                                     <a href="{{ route('online-application') }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
@@ -429,7 +429,7 @@
                                     <div class="col px-2" style="padding-top: .6vh;">
                                         <div class="card border-0 bg-transparent shadow-sm no-radius">
                                             <div class="card-body p-0">
-                                                <img src="{{ asset('storage/' . $video->video_img) }}" alt="{{ $video->video_img_tag }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
+                                                <img loading="lazy" decoding="async" src="{{ asset('storage/' . $video->video_img) }}" alt="{{ $video->video_img_tag }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
                                             </div>
                                         </div>
                                     </div>
@@ -438,7 +438,7 @@
                                 <div class="col px-2" style="padding-top: .6vh;">
                                     <div class="card border-0 bg-transparent shadow-sm no-radius">
                                         <div class="card-body p-0">
-                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
+                                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
                                         </div>
                                     </div>
                                 </div>
@@ -471,7 +471,7 @@
                             <div class="col-md-3">
                                 <div class="card border-0 bg-transparent h-100">
                                     <div class="card-body text-center d-flex flex-column justify-content-center" style="min-height: 28vh;">
-                                        <img src="{{ asset('storage/' . $partner->partner_img) }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm mx-auto" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 16vh; width: 100%; object-fit: contain;">
+                                        <img loading="lazy" decoding="async" src="{{ asset('storage/' . $partner->partner_img) }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm mx-auto" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 16vh; width: 100%; object-fit: contain;">
                                         <p class="main-font fze text-center mt-2 text-capitalize fw-bold mb-0" style="color: #7a0202; font-size: 0.85rem;">{{ $partner->partner_name }}</p>
                                     </div>
                                 </div>
@@ -504,7 +504,7 @@
                 <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body p-0">
-                            <img src="{{ asset('storage/' . $member->member_img) }}" alt="{{ $member->member_name }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
+                            <img loading="lazy" decoding="async" src="{{ asset('storage/' . $member->member_img) }}" alt="{{ $member->member_name }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
                         </div>
                     </div>
                 </div>
@@ -512,7 +512,7 @@
                 <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body p-0">
-                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
                         </div>
                     </div>
                 </div>
@@ -536,7 +536,7 @@
                         <div class="card border-0 shadow-sm p-3 pt-4">
                             <div class="d-flex justify-content-center align-items-center mb-3">
                                 @if($testimonial->testimonial_image)
-                                <img src="{{ asset('storage/' . $testimonial->testimonial_image) }}" alt="{{ $testimonial->testimonial_name }}" class="review-person-image p-2 border shadow-sm me-2" style="border-color: #7a020236 !important;" onerror="this.src='{{ asset('assets/images/placeholder.jpg') }}'">
+                                <img loading="lazy" decoding="async" src="{{ asset('storage/' . $testimonial->testimonial_image) }}" alt="{{ $testimonial->testimonial_name }}" class="review-person-image p-2 border shadow-sm me-2" style="border-color: #7a020236 !important;" onerror="this.src='{{ asset('assets/images/placeholder.jpg') }}'">
                                 @else
                                 <div class="review-person-image p-2 border shadow-sm me-2 d-flex justify-content-center align-items-center" style="border-color:#7a020236;background-color:#ffcbc8;">
                                     <i class="fa-solid fa-user-circle fa-2x" style="color:#7a0202;"></i>
@@ -755,9 +755,9 @@
                     <div class="aha-card-title">{!! $ahaItems->get(1) ? nl2br(e($ahaItems->get(1)->title)) : 'Industry-aligned<br>Curriculum' !!}</div>
                     <div class="aha-card-desc">{{ $ahaItems->get(1) ? $ahaItems->get(1)->short_desc : 'Designed around hospital practices, protocols and medical technologies.' }}</div>
                     @if($ahaImg)
-                    <img src="{{ asset('storage/' . $ahaImg) }}" alt="Healthcare Professional" class="aha-doctor-img" onerror="this.style.display='none'">
+                    <img loading="lazy" decoding="async" src="{{ asset('storage/' . $ahaImg) }}" alt="Healthcare Professional" class="aha-doctor-img" onerror="this.style.display='none'">
                     @else
-                    <img src="{{ asset('assets/images/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-crossed-and-looking-at-camera-photo.jpg.jpeg') }}" alt="Healthcare Professional" class="aha-doctor-img">
+                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-crossed-and-looking-at-camera-photo.jpg.jpeg') }}" alt="Healthcare Professional" class="aha-doctor-img">
                     @endif
                 </div>
             </div>
@@ -893,7 +893,7 @@
                 @forelse($landingblogs as $blog)
                 <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
                     <a href="{{ route('blog-detail', $blog->id) }}" class="text-decoration-none">
-                        <img src="{{ asset('storage/' . $blog->blog_image) }}" class="card-img-top blogs-img" alt="{{ $blog->blog_title }}" title="{{ $blog->blog_content }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 25vh; object-fit: cover;">
+                        <img loading="lazy" decoding="async" src="{{ asset('storage/' . $blog->blog_image) }}" class="card-img-top blogs-img" alt="{{ $blog->blog_title }}" title="{{ $blog->blog_content }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 25vh; object-fit: cover;">
                         <div class="card-body">
                             <h5 class="card-title font-500 main-font text-capitalize text-truncate">{{ $blog->blog_title }}</h5>
                             <p class="card-text main-font text-capitalize">{{ $blog->truncated_text }}</p>
@@ -905,7 +905,7 @@
                 </div>
                 @empty
                 <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
-                    <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="" style="height: 25vh; object-fit: cover;">
+                    <img loading="lazy" decoding="async" src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="" style="height: 25vh; object-fit: cover;">
                     <div class="card-body">
                         <h5 class="card-title font-500 main-font">Card title</h5>
                         <p class="card-text main-font">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>

@@ -131,7 +131,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
 {{-- Contact details, office hours and FAQs below all come from Admin Info
      (Home menu → Admin Info); nothing on this page is hardcoded. --}}
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}"><img src="{{ asset('assets/images/logo.png') }}" alt="Globe Allied Healthcare Skill Council"></a>
+  <a href="{{ url('/') }}"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"></a>
   <a class="back" href="{{ url('/') }}">&larr; Back to Home</a>
 </div></div>
 

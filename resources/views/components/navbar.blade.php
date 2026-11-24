@@ -71,7 +71,7 @@
     </div>
     <nav class="navbar navbar-expand-xl position-relative" style="background-color: #fbd13a42;">
         <div class="container-fluid px-3">
-            <a class="navbar-brand" href="{{ url('/') }}"><img src="{{ asset('assets/images/logo.png') }}" alt="" class="web-logo"></a>
+            <a class="navbar-brand" href="{{ url('/') }}"><img src="{{ asset('assets/images/logo-web.png') }}" alt="" class="web-logo"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>

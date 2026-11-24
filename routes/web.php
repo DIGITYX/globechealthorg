@@ -1375,6 +1375,10 @@ Route::middleware("auth:center")->group(function () {
     });
 });
 Route::get("institute-logout", [InstituteController::class, "logout"])->name("center-logout");
+// Search engines: list of public pages.
+Route::get("sitemap.xml", [\App\Http\Controllers\SitemapController::class, "index"])->name("sitemap");
+
+// Unknown address: friendly page with a real 404 status (search engines must not index it).
 Route::fallback(function () {
-    return view("error.notfound");
+    return response()->view("error.notfound", [], 404);
 });

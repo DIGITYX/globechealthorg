@@ -8,7 +8,7 @@
                             <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <center>
-                                        <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
+                                        <img src="{{ asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">enrollment verification</h4>
                                     </center>
                                     <div class="stepper mt-3">

@@ -989,9 +989,11 @@ class AdminController extends Controller
             ];
 
             if ($request->hasFile("website-course-image")) {
-                $matchData["course_img"] = $request
-                    ->file("website-course-image")
-                    ->store("landingcourse", "public");
+                // Saved at a web-friendly size (see App\Support\ImageCompressor).
+                $matchData["course_img"] = \App\Support\ImageCompressor::storePublic(
+                    $request->file("website-course-image"),
+                    "landingcourse",
+                );
             }
 
             CourseContent::create($matchData);
@@ -1089,9 +1091,11 @@ class AdminController extends Controller
                         $updateCourseContent->course_img,
                     );
                 }
-                $matchData["course_img"] = request()
-                    ->file("update-course-modal-secondinput")
-                    ->store("landingcourse", "public");
+                // Saved at a web-friendly size (see App\Support\ImageCompressor).
+                $matchData["course_img"] = \App\Support\ImageCompressor::storePublic(
+                    request()->file("update-course-modal-secondinput"),
+                    "landingcourse",
+                );
             }
 
             $updateCourseContent->update($matchData);

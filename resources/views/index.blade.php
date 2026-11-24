@@ -1123,7 +1123,7 @@
                     '<p>No content found.</p>';
 
                 $('#main-content').html(content);
-            }).fail(() => alert('An error occurred while fetching data.'));
+            }).fail(() => console.warn('Landing video could not be loaded.'));
 
             $.get('{{ route("fetch-landing-content") }}', (response) => {
                 const content = response.length ?
@@ -1138,7 +1138,7 @@
                     '<p>No content found.</p>';
 
                 $('.welcome').html(content);
-            }).fail(() => alert('An error occurred while fetching data.'));
+            }).fail(() => console.warn('Landing headline could not be loaded.'));
 
             $.get('{{ route("fetch-landing-notice") }}', (response) => {
                 const content = response.length ?
@@ -1166,7 +1166,9 @@
                     const seconds = Math.max(12, Math.round(copyHeight / 30)); // ~30px/sec
                     $track.css('animation-duration', seconds + 's').addClass('is-animated');
                 }
-            }).fail(() => alert('An error occurred while fetching data.'));
+            }).fail(() => {
+                $('.notice-body').html('<p class="text-center main-font fze py-3 mb-0">Notices could not be loaded right now. Please refresh the page.</p>');
+            });
 
             // Fetch and display latest notifications section (from latest_news table)
             // The header marquee ticker is populated by navbar.blade.php itself
@@ -1226,7 +1228,9 @@
                     '<p class="text-center text-muted fze py-3 mb-0"><i class="bi bi-info-circle me-2"></i>No notifications at this time.</p>';
 
                 $('#latest-notifications-body').html(sectionContent);
-            }).fail(() => alert('An error occurred while fetching notifications.'));
+            }).fail(() => {
+                $('#latest-notifications-body').html('<p class="text-center text-muted fze py-3 mb-0">Notifications could not be loaded right now. Please refresh the page.</p>');
+            });
 
             // ── Unique Visitor Tracking ──
             if (!getCookie('gahsc_visitor')) {

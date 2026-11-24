@@ -31,8 +31,8 @@
                 <div class="col-md-6 ps-lg-5 px-lg-0 px-3">
                     <div class="card border-0 rounded-4 bg-transparent">
                         <div class="card-body p-4">
-                            <p class="main-font fw-bold fze mb-3">{{ $sr['main']['subtitle'] ?? 'hjjhjjkkklk' }}<br>
-                                {{ $sr['main']['title'] ?? 'Effective Date: [Insert Date]' }}</p>
+                            <p class="main-font fw-bold fze mb-3">{{ $sr['main']['subtitle'] ?? '' }}<br>
+                                {{ $sr['main']['title'] ?? '' }}</p>
                             <h2 class="main-font fw-bold fze-3 mb-3">{{ $sr['main']['body'] ?? 'Build a Meaningful Career in Holistic Healthcare & Wellness' }}</h2>
                             @php($srParas = preg_split('/\n\s*\n/', trim($sr['points']['body'] ?? '')))
                             @foreach($srParas as $srIdx => $srPara)
@@ -59,9 +59,9 @@
                 <div class="col-md-3 ps-lg-5 px-3 px-lg-0">
                     <div class="card border-0 shadow-sm rounded-4 bg-transparent">
                         <div class="card-body p-4">
-                            <div class="d-flex">
-                                <p>{{ $srMini['value'] ?? 'lorem' }}</p>
-                                <p>{{ $srMini['title'] ?? 'lorem ipsum' }}</p>
+                            <div class="text-center">
+                                <p class="main-font fw-bold fze-2 mb-1">{{ $srMini['value'] ?? '' }}</p>
+                                <p class="main-font fze mb-0">{{ $srMini['title'] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
@@ -78,7 +78,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <p class="p-2">{{ $srProg['title'] ?? 'Lorem ipsum dolor sit amet.' }}</p>
+                            <p class="p-2">{{ $srProg['title'] ?? '' }}</p>
                             <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
                                 <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
                                     <div class="progress-bar {{ $srProg['value'] ?? 'w-75' }}"></div>

@@ -1,5 +1,5 @@
 {{-- Responsive layer for the public site (phones, tablets, laptops). Bump ?v= after editing the file. --}}
-<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261124">
+<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261124b">
 <header class="shadow fixed-top bg-light">
     <div id="notification-area">
         <div class="row align-items-center">

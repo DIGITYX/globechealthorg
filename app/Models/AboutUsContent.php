@@ -156,7 +156,7 @@ class AboutUsContent extends Model
                 'nav' => 'Why Choose Us',
                 'sections' => [
                     'intro' => ['type' => 'single', 'label' => 'Intro (heading + paragraph)', 'defaults' => [
-                        'title' => 'Why Choose Us', 'body' => 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.',
+                        'title' => 'Why Choose Us', 'body' => 'Globe Allied Healthcare Skill Council (GAHSC) prepares students for real healthcare jobs. Our courses follow an industry-aligned curriculum, most of the practical training happens in hospitals and clinical settings, and our team supports every student from admission through to placement.',
                     ]],
                     'stats' => ['type' => 'items', 'label' => 'Stat Card (value + label) — fixed 1', 'fields' => ['value', 'title'], 'defaults' => [
                         'items' => [
@@ -165,9 +165,9 @@ class AboutUsContent extends Model
                     ]],
                     'features' => ['type' => 'items', 'label' => 'Feature Cards (title + text) — fixed 3, left to right', 'fields' => ['title', 'text'], 'defaults' => [
                         'items' => [
-                            ['title' => 'Experience & Expertise', 'text' => "Some quick example text to build on the card title and make up the bulk of the card's content."],
-                            ['title' => 'Experience & Expertise', 'text' => "Some quick example text to build on the card title and make up the bulk of the card's content."],
-                            ['title' => 'Experience & Expertise', 'text' => "Some quick example text to build on the card title and make up the bulk of the card's content."],
+                            ['title' => 'Industry-Aligned Curriculum', 'text' => 'Courses are designed around what hospitals, laboratories and clinics expect from allied healthcare staff, and are updated as practice changes.'],
+                            ['title' => 'Hands-On Clinical Training', 'text' => 'Students learn in the classroom and then practise their skills in hospitals and healthcare settings under experienced professionals.'],
+                            ['title' => 'Career & Placement Support', 'text' => 'Career guidance, interview preparation and placement assistance help students take their first step into a healthcare career.'],
                         ],
                     ]],
                     'product' => ['type' => 'single', 'label' => 'Detail Block (heading + sub + paragraph)', 'defaults' => [
@@ -271,37 +271,37 @@ class AboutUsContent extends Model
                 'nav' => 'Social Responsibility',
                 'sections' => [
                     'main' => ['type' => 'single', 'label' => 'Main Block (small line + effective date + heading)', 'defaults' => [
-                        'title' => 'Effective Date: [Insert Date]', 'subtitle' => 'hjjhjjkkklk', 'body' => 'Build a Meaningful Career in Holistic Healthcare & Wellness',
+                        'title' => 'Social Responsibility at GAHSC', 'subtitle' => 'Our Commitment', 'body' => 'Healthcare Skills for a Healthier Community',
                     ]],
                     'points' => ['type' => 'single_with_items', 'label' => 'Intro Paragraph + Bullet Points — fixed 4 bullets', 'fields' => ['text'], 'defaults' => [
-                        'body' => 'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Totam repellat officia cumque voluptas quaerat quisquam accusamus temporibus, fugiat dolor alias!',
+                        'body' => 'At Globe Allied Healthcare Skill Council (GAHSC), we believe skilled healthcare workers make communities healthier. Alongside our courses, we work to bring health awareness, basic care and training opportunities to the people who need them most.',
                         'items' => [
-                            ['text' => 'ipsum dolor sit, amet consectetur'],
-                            ['text' => 'ipsum dolor sit, amet consectetur.'],
-                            ['text' => 'ipsum dolor sit,'],
-                            ['text' => 'ipsum dolor sit,'],
+                            ['text' => 'Health awareness and screening camps'],
+                            ['text' => 'Skill training for rural and underprivileged youth'],
+                            ['text' => 'Support for community health workers'],
+                            ['text' => 'Hygiene, nutrition and wellness programmes'],
                         ],
                     ]],
                     'mini_cards' => ['type' => 'items', 'label' => 'Mini Cards (stat + label) — fixed 4', 'fields' => ['value', 'title'], 'defaults' => [
                         'items' => [
-                            ['value' => 'lorem', 'title' => 'lorem ipsum'],
-                            ['value' => 'lorem', 'title' => 'lorem ipsum'],
-                            ['value' => 'lorem ipsum', 'title' => 'lorem ipsum'],
-                            ['value' => 'lorem', 'title' => 'lorem ipsum'],
+                            ['value' => 'Health Camps', 'title' => 'Screening & awareness'],
+                            ['value' => 'Skill Training', 'title' => 'For rural youth'],
+                            ['value' => 'Community Health', 'title' => 'Support for health workers'],
+                            ['value' => 'Wellness', 'title' => 'Hygiene & nutrition'],
                         ],
                     ]],
                     'progress_cards' => ['type' => 'items', 'label' => 'Progress Cards (title + bar width e.g. w-75) — fixed 3', 'fields' => ['title', 'value'], 'defaults' => [
                         'items' => [
-                            ['title' => 'Lorem ipsum dolor sit amet.', 'value' => 'w-75'],
-                            ['title' => 'Lorem ipsum dolor sit amet.', 'value' => 'w-50'],
-                            ['title' => 'Lorem ipsum dolor sit amet.', 'value' => 'w-75'],
+                            ['title' => 'Community health awareness', 'value' => 'w-75'],
+                            ['title' => 'Skill development for youth', 'value' => 'w-50'],
+                            ['title' => 'Support for health workers', 'value' => 'w-75'],
                         ],
                     ]],
                     'quotes' => ['type' => 'items', 'label' => 'Quote Cards (text) — fixed 3', 'fields' => ['text'], 'defaults' => [
                         'items' => [
-                            ['text' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!'],
-                            ['text' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!'],
-                            ['text' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!'],
+                            ['text' => 'Good healthcare starts with trained people. Every student we train adds one more skilled pair of hands to the community.'],
+                            ['text' => 'We take healthcare education beyond the classroom, to villages, schools and neighbourhoods where awareness matters most.'],
+                            ['text' => 'Skill development opens doors to dignified work, especially for young people from rural and underprivileged backgrounds.'],
                         ],
                     ]],
                 ],
@@ -311,14 +311,14 @@ class AboutUsContent extends Model
                 'sections' => [
                     'cards' => ['type' => 'items', 'label' => 'Info Cards (stat line + heading + text) — fixed 3', 'fields' => ['value', 'title', 'text'], 'defaults' => [
                         'items' => [
-                            ['value' => 'Lorem ipsum', 'title' => 'Lorem ipsum dolor sit amet.', 'text' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?'],
-                            ['value' => 'Lorem ipsum', 'title' => 'Lorem ipsum dolor sit amet.', 'text' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?'],
-                            ['value' => 'Lorem ipsum', 'title' => 'Lorem ipsum dolor sit amet.', 'text' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?'],
+                            ['value' => 'Hospitals & Clinics', 'title' => 'Patient Care Roles', 'text' => 'Work alongside doctors and nurses in hospitals, nursing homes and clinics, supporting patient care every day.'],
+                            ['value' => 'Labs & Diagnostics', 'title' => 'Technical Roles', 'text' => 'Join pathology labs, blood collection centres and diagnostic units as a trained technician or associate.'],
+                            ['value' => 'Community & Beyond', 'title' => 'Wider Healthcare Roles', 'text' => 'Build a career in community health, healthcare administration or your own healthcare services.'],
                         ],
                     ]],
                     'cta' => ['type' => 'single', 'label' => 'Bottom CTA (heading + paragraph)', 'defaults' => [
-                        'title' => 'Lorem ipsum dolor sit amet consectetur',
-                        'body' => 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad quasi neque nostrum necessitatibus veniam quo, nesciunt recusandae dolores iure expedita culpa, vel maxime maiores voluptas minus nulla fugit temporibus nemo!',
+                        'title' => 'Start Your Healthcare Career With GAHSC',
+                        'body' => 'Choose a course, train with experienced professionals and get support all the way to your first job. Apply online today or contact us to find the right course for you.',
                     ]],
                 ],
             ],

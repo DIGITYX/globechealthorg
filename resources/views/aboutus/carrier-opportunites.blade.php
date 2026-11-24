@@ -1,17 +1,17 @@
-<x-DefaultLayout subheading="Career Opportunites">
+<x-DefaultLayout subheading="Career Opportunities">
     @php($co = \App\Models\AboutUsContent::map('carrier-opportunites'))
     <x-Navbar />
     {{--Career Opportunites Start--}}
     <main id="career-opportunites">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div style="padding-top: 10vh;">
-                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Career Opportunites
+                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Career Opportunities
                 </h1>
                 <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
-                        <li class="breadcrumb-item fze fw-bold main-font" aria-current="page">Career Opportunites</li>
+                        <li class="breadcrumb-item fze fw-bold main-font" aria-current="page">Career Opportunities</li>
                     </ol>
                 </nav>
             </div>
@@ -25,9 +25,9 @@
                     @foreach(($co['cards']['items'] ?? []) as $coCard)
                     <div class="card {{ !$loop->last ? 'mb-2' : '' }} border border-1 border-top-0 border-start-0 border-end-0" style="border-color: #7a0202 !important;">
                         <div class="card-body">
-                            <p class="p-2 main-font fw-bold">{{ $coCard['value'] ?? 'Lorem ipsum' }}</p>
-                            <h2 class="main-font py-2" style="font-weight: 500;">{{ $coCard['title'] ?? 'Lorem ipsum dolor sit amet.' }}</h2>
-                            <p class="main-font py-2" style="font-weight: 500;">{{ $coCard['text'] ?? 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?' }}
+                            <p class="p-2 main-font fw-bold">{{ $coCard['value'] ?? '' }}</p>
+                            <h2 class="main-font py-2" style="font-weight: 500;">{{ $coCard['title'] ?? '' }}</h2>
+                            <p class="main-font py-2" style="font-weight: 500;">{{ $coCard['text'] ?? '' }}
                             </p>
                         </div>
                     </div>
@@ -62,9 +62,9 @@
                     <i class="fa-solid fa-star" style="color: orangered;"></i>
                 </div>
             </div>
-            <h2 class="main-font fw-bold text-center py-3">{{ $co['cta']['title'] ?? 'Lorem ipsum dolor sit amet consectetur' }}</h2>
-            <p class="main-font text-center" style="font-weight: 500;">{{ $co['cta']['body'] ?? 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad quasi neque nostrum necessitatibus veniam quo, nesciunt recusandae dolores iure expedita culpa, vel maxime maiores voluptas minus nulla fugit temporibus nemo!' }}</p>
-            <center class="pt-2"><button type="button" class="btn btn-danger">Danger</button></center>
+            <h2 class="main-font fw-bold text-center py-3">{{ $co['cta']['title'] ?? '' }}</h2>
+            <p class="main-font text-center" style="font-weight: 500;">{{ $co['cta']['body'] ?? '' }}</p>
+            <center class="pt-2"><a href="{{ route('online-application') }}" class="btn web-btn-3 px-4">Apply Now</a></center>
         </div>
     </section>
 

@@ -88,6 +88,12 @@
     #our-vision-mision ~ .step-3 .col-md-12 { margin-top: 1rem !important; }
     footer .col-md-12 { margin-top: 0 !important; }
 
+    /* Footer map stays inside its column on every screen (50vh was wider than the column on tall screens). */
+    footer .card[style*="38vh"] { width: 100% !important; }
+    footer .card.float-end { float: none !important; width: 100%; align-items: stretch !important; }
+    footer .card.float-end > .card-body { width: 100%; }
+    footer iframe { display: block; width: 100%; height: 100%; border: 0; }
+
     /* Facilities: the large photo never pushes the page wider than the screen. */
     body #our-facilites-product .product-img { width: 100%; max-width: 100%; }
     body #our-facilites-info .d-lg-flex > div { flex: 1 1 0; min-width: 0; }

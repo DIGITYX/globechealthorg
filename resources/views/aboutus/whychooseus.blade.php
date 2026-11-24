@@ -23,7 +23,7 @@
             <div class="row p-lg-5 p-3 align-items-center">
                 <div class="col-md-4">
                     <h1 class="main-font fw-bold fze-5 text-capitalize">Why Choose Us</h1>
-                    <p class="main-font my-3 fze">{{ $wcu['intro']['body'] ?? 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.' }}
+                    <p class="main-font my-3 fze">{{ $wcu['intro']['body'] ?? '' }}
                     </p>
                     <div class="d-flex justify-content-start mb-lg-0 mb-3">
                         <button class="btn web-btn-2 no-radius font-500 me-lg-5 me-3 fze">View More<i class="bi bi-box-arrow-in-up-right ms-2"></i></button>
@@ -69,7 +69,7 @@
                         <img src="https://img.freepik.com/free-photo/serious-business-team-gathering-office-hall_1262-1085.jpg?t=st=1742647792~exp=1742651392~hmac=e2e66e1958f503ea89b05de5e28eef4145054595b86aab198c70d43cf961b1da&w=996" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">{{ $wcuFeature['title'] ?? 'Experience & Expertise' }}</h3>
-                            <p class="main-font">{{ $wcuFeature['text'] ?? "Some quick example text to build on the card title and make up the bulk of the card's content." }}</p>
+                            <p class="main-font">{{ $wcuFeature['text'] ?? '' }}</p>
                         </div>
                     </div>
                 </div>
@@ -79,7 +79,7 @@
                         <img src="https://img.freepik.com/free-photo/portrait-smiling-male-female-businesspeople_23-2147826615.jpg?t=st=1742647831~exp=1742651431~hmac=5e3f3802b618ecfa52969e71fd3b26de495a9ef692b9db7665a8e506e9f032f3&w=996" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">{{ $wcuFeature['title'] ?? 'Experience & Expertise' }}</h3>
-                            <p class="main-font">{{ $wcuFeature['text'] ?? "Some quick example text to build on the card title and make up the bulk of the card's content." }}</p>
+                            <p class="main-font">{{ $wcuFeature['text'] ?? '' }}</p>
                         </div>
                     </div>
                 </div>
@@ -89,7 +89,7 @@
                         <img src="https://img.freepik.com/free-photo/portrait-young-business-people-looking-big-blank-placard-standing-against-grey-wall_23-2148087478.jpg?t=st=1742648035~exp=1742651635~hmac=1f92d4520663c3794b864c43bc7d4c704eeece0e08f8040bbb2013c544a50428&w=996" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">{{ $wcuFeature['title'] ?? 'Experience & Expertise' }}</h3>
-                            <p class="main-font">{{ $wcuFeature['text'] ?? "Some quick example text to build on the card title and make up the bulk of the card's content." }}</p>
+                            <p class="main-font">{{ $wcuFeature['text'] ?? '' }}</p>
                         </div>
                     </div>
                 </div>

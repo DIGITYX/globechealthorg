@@ -281,6 +281,36 @@
         #liveToast .btn-close {
             filter: invert(1) grayscale(100%) brightness(200%) !important;
         }
+
+        /* ── Phones and tablets: login cards and the admission / pledge forms ── */
+        @media screen and (max-width: 991.98px) {
+            .card[style*="width: 35%"] { width: min(460px, calc(100% - 24px)) !important; }
+            :is(#online-admission-portal, #pledge-portal) .portal-form { padding: 1rem !important; height: auto !important; }
+            :is(#online-admission-portal, #pledge-portal) .portal-form .row > .col-md-3:has(+ .col-md-9),
+            :is(#online-admission-portal, #pledge-portal) .portal-form .row > .col-md-9 {
+                flex: 0 0 100%;
+                width: 100%;
+                max-width: 100%;
+                height: auto !important;
+            }
+        }
+        /* Institute panel on tablets: the sidebar keeps a readable width */
+        @media screen and (min-width: 768px) and (max-width: 1199.98px) {
+            main.w-100 > .row > .col-md-2.shadow.pt-4.flex-column { flex: 0 0 210px; width: 210px; max-width: 210px; }
+            main.w-100 > .row > .col-md-2.shadow.pt-4.flex-column + .col-md-10 { flex: 1 1 0; width: auto; max-width: none; min-width: 0; }
+        }
+        @media screen and (max-width: 575.98px) {
+            :is(#online-admission-portal, #pledge-portal) form .row > .col,
+            :is(#online-admission-portal, #pledge-portal) form .row > .col-md-3 {
+                flex: 0 0 100%;
+                width: 100%;
+                max-width: 100%;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
     </style>
     {{--pagecss--}}
 

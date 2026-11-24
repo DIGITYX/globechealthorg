@@ -1,3 +1,5 @@
+{{-- Responsive layer for the public site (phones, tablets, laptops). Bump ?v= after editing the file. --}}
+<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261124">
 <header class="shadow fixed-top bg-light">
     <div id="notification-area">
         <div class="row align-items-center">
@@ -67,7 +69,7 @@
             </div>
         </div>
     </div>
-    <nav class="navbar navbar-expand-lg position-relative" style="background-color: #fbd13a42;">
+    <nav class="navbar navbar-expand-xl position-relative" style="background-color: #fbd13a42;">
         <div class="container-fluid px-3">
             <a class="navbar-brand" href="{{ url('/') }}"><img src="{{ asset('assets/images/logo.png') }}" alt="" class="web-logo"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -255,4 +257,28 @@
             </div>
         </div>
     </nav>
+    <script>
+    /* Keeps page content clear of the fixed header and compacts it on phones/tablets while scrolling. */
+    (function () {
+        var header = document.currentScript.parentElement;
+        var root = document.documentElement;
+
+        function sync() {
+            var small = window.innerWidth < 1200;
+            var compact = small && window.scrollY > 40 && !header.querySelector('.navbar-collapse.show');
+            header.classList.toggle('is-scrolled', compact);
+            if (small) {
+                root.style.removeProperty('--site-header-h');
+            } else {
+                root.style.setProperty('--site-header-h', header.offsetHeight + 'px');
+            }
+        }
+
+        sync();
+        window.addEventListener('scroll', sync, { passive: true });
+        window.addEventListener('resize', sync);
+        window.addEventListener('load', sync);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+    })();
+    </script>
 </header>

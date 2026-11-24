@@ -1090,7 +1090,8 @@
             var swiper = new Swiper(".testimonials", {
                 effect: "coverflow",
                 grabCursor: true,
-                slidesPerView: 4,
+                slidesPerView: 1,
+                breakpoints: { 576: { slidesPerView: 2 }, 992: { slidesPerView: 3 }, 1200: { slidesPerView: 4 } },
                 loop: true,
                 coverflowEffect: {
                     rotate: 50,

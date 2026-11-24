@@ -815,6 +815,12 @@ Route::controller(AuthenticationController::class)->group(function () {
     Route::post("student-verify", "StudentCheck")->name("student-login-form");
     Route::post("member-verify", "MemberCheck")->name("member-login-form");
 });
+// Second login step (emailed code) for the admin and institute panels.
+Route::controller(\App\Http\Controllers\TwoFactorController::class)->group(function () {
+    Route::get("login-verify", "show")->name("two-factor");
+    Route::post("login-verify", "verify")->name("two-factor.verify")->middleware('throttle:login');
+    Route::post("login-verify/resend", "resend")->name("two-factor.resend")->middleware('throttle:login');
+});
 Route::controller(AboutUsController::class)->group(function () {
     Route::get("who-we-are", "WhoWeAre")->name("who-we-are");
     // Footer Quick Links content pages — every footer link opens one of

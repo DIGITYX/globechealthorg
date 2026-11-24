@@ -83,7 +83,12 @@ class AuthenticationController extends Controller
             'password' => $reqDetails['admin-password'],
         ];
 
-        if (Auth::guard('admin')->attempt($credentials)) {
+        // Two-step login: a correct password only sends an emailed code (see TwoFactorController).
+        if (TwoFactorController::enabled('admin') && Auth::guard('admin')->validate($credentials)) {
+            return TwoFactorController::start('admin', Auth::guard('admin')->getLastAttempted(), $reqDetails['admin-email']);
+        }
+
+        if (!TwoFactorController::enabled('admin') && Auth::guard('admin')->attempt($credentials)) {
             session(['login_time' => now()]);
             $this->auditLog('admin.login.success', $reqDetails['admin-email'], Auth::guard('admin')->id(), 'admin', [
                 'guard'      => 'admin',
@@ -144,7 +149,20 @@ class AuthenticationController extends Controller
             'password' => $reqDetails['center-password'],
         ];
 
-         if (Auth::guard('center')->attempt($credentials)) {
+        // Two-step login: a correct password only sends an emailed code (see TwoFactorController).
+        if (TwoFactorController::enabled('center') && Auth::guard('center')->validate($credentials)) {
+            $user = Auth::guard('center')->getLastAttempted();
+            if (($user->institute_status ?? 'active') !== 'active') {
+                $this->auditLog('center.login.failed', $reqDetails['center-email'], null, 'center', [
+                    'attempted_email' => $reqDetails['center-email'],
+                    'reason'          => 'inactive_account',
+                ]);
+                return back()->with('failed', 'Your institute account is inactive. Contact admin.')->withInput();
+            }
+            return TwoFactorController::start('center', $user, $reqDetails['center-email']);
+        }
+
+        if (!TwoFactorController::enabled('center') && Auth::guard('center')->attempt($credentials)) {
             $user = Auth::guard('center')->user();
             if (($user->institute_status ?? 'active') !== 'active') {
                 Auth::guard('center')->logout();

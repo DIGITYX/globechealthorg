@@ -296,5 +296,6 @@ function showDone(no){$("#refno").textContent=no||"—";$("#mf").style.display="
 const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.08}):null;
 $$(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));show(0,false);
 </script>
+<x-whatsapp-button />
 </body>
 </html>

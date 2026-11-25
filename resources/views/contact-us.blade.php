@@ -289,5 +289,6 @@ cf.onsubmit=async e=>{
 };
 $("again").onclick=()=>{$("cf").reset();$("cn").textContent=0;hideCfError();document.querySelectorAll("#cf .f.err").forEach(x=>x.classList.remove("err"));$("ok").style.display="none";$("formBox").style.display="block"};
 </script>
+<x-whatsapp-button />
 </body>
 </html>

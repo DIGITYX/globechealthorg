@@ -228,5 +228,6 @@ secs.forEach(s=>s&&spy.observe(s));
 const toTop=$("#top");addEventListener("scroll",()=>toTop.classList.toggle("show",scrollY>700),{passive:true});toTop.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 </script>
 
+<x-whatsapp-button />
 </body>
 </html>

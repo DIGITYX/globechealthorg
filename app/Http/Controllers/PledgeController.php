@@ -146,6 +146,16 @@ class PledgeController extends Controller
 
         Pledge::create($data);
 
+        \App\Support\FormNotifier::submitted('pledge', [
+            'Pledge no.' => $data['pledge_no'],
+            'Name' => $data['name'],
+            'Mobile' => $data['mobile_no'],
+            'Email' => $data['email'] ?? null,
+            'District / state' => $data['district'] . ', ' . $data['state'],
+            'Pledge field' => $data['pledge_field'],
+            'Payment' => $data['payment_mode'] . ($data['payment_transaction_id'] ? ' / ' . $data['payment_transaction_id'] : ''),
+        ], $data['email'] ?? null, $data['name'], $data['pledge_no']);
+
         return back()->with('pledge_success', 'Your pledge has been submitted successfully! Please wait for admin approval. After approval you can download your certificate from the Download Certificate page using your mobile number.');
     }
 

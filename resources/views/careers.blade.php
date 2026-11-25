@@ -321,5 +321,6 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 render();
 const dj=+new URLSearchParams(location.search).get("job");if(dj&&JOBS.some(j=>j.id===dj))openJob(dj);
 </script>
+<x-whatsapp-button />
 </body>
 </html>

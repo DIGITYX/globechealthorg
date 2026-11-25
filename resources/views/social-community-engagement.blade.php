@@ -388,5 +388,6 @@ $("#ff").onsubmit=async e=>{e.preventDefault();if(!validate("#ff"))return;const 
 $("#pf").addEventListener("input",e=>e.target.closest(".fld")?.classList.remove("err"));$("#ff").addEventListener("input",e=>e.target.closest(".fld")?.classList.remove("err"));
 </script>
 
+<x-whatsapp-button />
 </body>
 </html>

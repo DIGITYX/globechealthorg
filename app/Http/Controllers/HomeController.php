@@ -463,6 +463,16 @@ class HomeController extends Controller
             'is_read' => false,
         ]);
 
+        \App\Support\FormNotifier::submitted('employer registration', [
+            'Reference' => $registration->reference,
+            'Organisation' => $registration->org_name,
+            'Type / sector' => $registration->org_type . ' / ' . $registration->sector,
+            'City / state' => $registration->city . ', ' . $registration->state,
+            'Contact person' => $registration->contact_name . ' (' . $registration->designation . ')',
+            'Phone' => $registration->phone,
+            'Email' => $registration->email,
+        ], $registration->email, $registration->contact_name, $registration->reference);
+
         return response()->json([
             'status' => 'success',
             'message' => 'Your Employer Registration has been submitted successfully.',
@@ -643,6 +653,15 @@ class HomeController extends Controller
             'files' => $files ?: null,
         ]);
 
+        \App\Support\FormNotifier::submitted('membership application', [
+            'Reference' => $submission->reference,
+            'Name' => $submission->name,
+            'Category' => $submission->category,
+            'City / state' => trim(($submission->city ?? '') . ', ' . ($submission->state ?? ''), ', '),
+            'Mobile' => $submission->mobile,
+            'Email' => $submission->email,
+        ], $submission->email, $submission->name, $submission->reference);
+
         return response()->json([
             'status' => 'success',
             'message' => 'Your membership application has been submitted successfully.',
@@ -693,6 +712,15 @@ class HomeController extends Controller
             'is_read' => false,
             'payload' => $payload,
         ]);
+
+        \App\Support\FormNotifier::submitted('member engagement request', [
+            'Reference' => $submission->reference,
+            'Name' => $submission->name,
+            'Category' => $submission->category,
+            'City / state' => trim(($submission->city ?? '') . ', ' . ($submission->state ?? ''), ', '),
+            'Mobile' => $submission->mobile,
+            'Email' => $submission->email,
+        ], $submission->email, $submission->name, $submission->reference);
 
         return response()->json([
             'status' => 'success',
@@ -829,6 +857,15 @@ class HomeController extends Controller
             'payload' => $payload,
             'files' => $files ?: null,
         ]);
+
+        \App\Support\FormNotifier::submitted(str_replace(['-', '_'], ' ', $type) . ' form', [
+            'Reference' => $submission->reference,
+            'Name' => $submission->name,
+            'Category' => $submission->category,
+            'City / state' => trim(($submission->city ?? '') . ', ' . ($submission->state ?? ''), ', '),
+            'Mobile' => $submission->mobile,
+            'Email' => $submission->email,
+        ], $submission->email, $submission->name, $submission->reference);
 
         return response()->json([
             'status' => 'success',

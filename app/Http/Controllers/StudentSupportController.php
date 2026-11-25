@@ -688,6 +688,18 @@ public function onlineApplication(Request $request)
         // Clear session after payment so next visitor starts fresh
         session()->forget('applicationo');
 
+        // The application is complete once the payment step is done: tell the office and the student.
+        \App\Support\FormNotifier::submitted('online admission application', [
+            'Application no.' => $application->online_applicant_applicstion_no,
+            'Name' => $application->online_applicant_name,
+            'Course' => $application->online_applicant_chcourse,
+            'Department' => $application->online_applicant_cd,
+            'Session' => $application->online_applicant_csession,
+            'Mobile' => $application->online_applicant_mobile_no,
+            'Email' => $application->online_applicant_email_id,
+            'Payment' => $request->payment_mode . ($request->payment_transaction_id ? ' / ' . $request->payment_transaction_id : ''),
+        ], $application->online_applicant_email_id, $application->online_applicant_name, $application->online_applicant_applicstion_no);
+
         return response()->json([
             'status' => 'success',
             'message' => 'Payment details submitted successfully! Please wait for admin approval.',

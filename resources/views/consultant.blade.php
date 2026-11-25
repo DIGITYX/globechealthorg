@@ -294,5 +294,6 @@ $$(".rv").forEach(e=>io?io.observe(e):e.classList.add("in"));
 cond();go(0,0);
 </script>
 
+<x-whatsapp-button />
 </body>
 </html>

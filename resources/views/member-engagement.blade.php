@@ -261,5 +261,6 @@ const links=$$("#sub a[href^='#']"),secs=links.map(a=>$(a.getAttribute("href")))
 const spy="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"}):null;
 secs.forEach(s=>s&&spy&&spy.observe(s));
 </script>
+<x-whatsapp-button />
 </body>
 </html>

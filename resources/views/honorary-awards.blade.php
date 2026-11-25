@@ -329,5 +329,6 @@ $$(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+"ms";io.observe(el)
 $("#catg").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;$("#hcat").value=b.dataset.cat;save();$("#apply").scrollIntoView({behavior:"smooth"});$("#fc").classList.remove("flash");void $("#fc").offsetWidth;$("#fc").classList.add("flash");go(0,false)});
 </script>
 
+<x-whatsapp-button />
 </body>
 </html>

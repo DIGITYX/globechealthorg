@@ -1,4 +1,4 @@
-<x-online-admission pgheading="Online Admission - Personal Details" :paymentSubmitted="$paymentSubmitted">
+<x-online-admission pgheading="Online Admission - Application Form" :paymentSubmitted="$paymentSubmitted">
     @if(session('error'))
     <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
         <strong>{{ session('error') }}</strong>
@@ -8,526 +8,313 @@
     <form id="online-application-form" action="{{ route('online-application-data') }}" method="POST"
         enctype="multipart/form-data">
         @csrf
-        <div class="personal-details">
-            <div class="row">
-                <div class="col-md-12 mb-1">
-                    <div class="form-floating">
-                        <input type="text" class="form-control shadow-none main-font fze" id="applicant-name"
-                            placeholder="name" name="applicant-name" value="{{ old('applicant-name') }}">
-                        <label for="applicant-name" class="main-font fze">Applicant's Name</label>
-                    </div>
-                    @error('applicant-name')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div class="col me-1 mb-1">
-                    <div class="form-floating">
-                        <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name"
-                            name="applicant-father-name" placeholder="name" value="{{ old('applicant-father-name') }}">
-                        <label for="applicant-father-name" class="main-font fze">Father's Name</label>
-                    </div>
-                    @error('applicant-father-name')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div class="col ms-1 mb-1">
-                    <div class="form-floating">
-                        <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name"
-                            name="applicant-mother-name" placeholder="name" value="{{ old('applicant-mother-name') }}">
-                        <label for="applicant-mother-name" class="main-font fze">Mother's Name</label>
-                    </div>
-                    @error('applicant-mother-name')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-            <div class="row">
-                <div class="col me-1 mb-1">
-                    <div class="form-floating">
-                        <input type="tel" class="form-control shadow-none main-font fze"
-                            id="applicant-mobile-number" name="applicant-mobile-number" placeholder="name"
-                            value="{{ old('applicant-mobile-number') }}">
-                        <label for="applicant-mobile-number" class="main-font fze">Mobile Number</label>
-                    </div>
-                    @error('applicant-mobile-number')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div class="col ms-1 mb-1">
-                    <div class="form-floating">
-                        <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id"
-                            name="applicant-email-id" placeholder="name" value="{{ old('applicant-email-id') }}">
-                        <label for="applicant-email-id" class="main-font fze">Email Id</label>
-                    </div>
-                    @error('applicant-email-id')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 pe-md-1 mb-1">
-                    <div class="form-floating">
-                        <input type="tel" inputmode="numeric" class="form-control shadow-none main-font fze" id="applicant-whatsapp"
-                            name="applicant-whatsapp" placeholder="WhatsApp number" value="{{ old('applicant-whatsapp') }}">
-                        <label for="applicant-whatsapp" class="main-font fze">WhatsApp No. (if different)</label>
-                    </div>
-                    @error('applicant-whatsapp')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div class="col-md-6 ps-md-1 mb-1">
-                    <select aria-label="Marital Status" id="applicant-marital" class="form-select py-3 shadow-none main-font fze" name="applicant-marital">
-                        <option class="fze main-font" value="">Marital Status</option>
-                        @foreach(\App\Models\OnlineApplication::MARITAL_STATUSES as $ms)
-                            <option class="fze main-font" value="{{ $ms }}" {{ old('applicant-marital') == $ms ? 'selected' : '' }}>{{ $ms }}</option>
-                        @endforeach
-                    </select>
-                    @error('applicant-marital')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-            <div class="row">
-                <div class="col me-1 mb-1">
-                    <div class="form-floating">
-                        <input type="number" class="form-control shadow-none main-font fze" id="aadhaar-no"
-                            name="applicant-Aadhaar" placeholder="name" value="{{ old('applicant-Aadhaar') }}">
-                        <label for="aadhaar-no" class="main-font fze">Aadhaar No.</label>
-                    </div>
-                    @error('applicant-Aadhaar')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div class="col ms-1 mb-1">
-                    <select aria-label="Category" id="applicant-caste" class="form-select py-3 shadow-none main-font fze"
-                        name="applicant-caste" value="{{ old('applicant-caste') }}">
-                        <option class="fze main-font" value="">Community / Category</option>
-                        <option class="fze main-font" value="Unreserved"
-                            {{ old('applicant-caste') == 'Unreserved' ? 'selected' : '' }}>General (Unreserved)</option>
-                        <option class="fze main-font" value="ST"
-                            {{ old('applicant-caste') == 'ST' ? 'selected' : '' }}>ST</option>
-                        <option class="fze main-font" value="SC"
-                            {{ old('applicant-caste') == 'SC' ? 'selected' : '' }}>SC</option>
-                        <option class="fze main-font" value="OBC"
-                            {{ old('applicant-caste') == 'OBC' ? 'selected' : '' }}>OBC</option>
-                        <option class="fze main-font" value="EWS"
-                            {{ old('applicant-caste') == 'EWS' ? 'selected' : '' }}>Economically Weaker Section</option>
-                    </select>
-                    @error('applicant-caste')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-            <div class="row">
-                <div class="col me-1 mb-1">
-                    <p class="text-capitalize main-font fze mb-1">Sex</p>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input shadow-none main-font fze" type="radio"
-                            name="inlineRadioOptions" id="applicant-gender-male" value="Male"
-                            {{ old('inlineRadioOptions') == 'Male' ? 'checked' : '' }}>
-                        <label class="form-check-label main-font fze" for="applicant-gender-male">Male</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input shadow-none main-font fze" type="radio"
-                            name="inlineRadioOptions" id="applicant-gender-female" value="Female"
-                            {{ old('inlineRadioOptions') == 'Female' ? 'checked' : '' }}>
-                        <label class="form-check-label main-font fze" for="applicant-gender-female">Female</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input shadow-none main-font fze" type="radio"
-                            name="inlineRadioOptions" id="applicant-gender-others" value="Others"
-                            {{ old('inlineRadioOptions') == 'Others' ? 'checked' : '' }}>
-                        <label class="form-check-label main-font fze" for="applicant-gender-others">Others</label>
-                    </div>
-                    @error('inlineRadioOptions')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div class="col ms-1 mb-1">
-                    <select aria-label="Religion" id="applicant-religion" class="form-select py-3 shadow-none main-font fze"
-                        name="applicant-religion" value="{{ old('applicant-religion') }}">
-                        <option class="fze main-font" value="">Religion</option>
-                        <option class="fze main-font" value="Hindu"
-                            {{ old('applicant-religion') == 'Hindu' ? 'selected' : '' }}>Hindu</option>
-                        <option class="fze main-font" value="Muslim"
-                            {{ old('applicant-religion') == 'Muslim' ? 'selected' : '' }}>Muslim</option>
-                        <option class="fze main-font" value="Christan"
-                            {{ old('applicant-religion') == 'Christan' ? 'selected' : '' }}>Christan</option>
-                        <option class="fze main-font" value="Sikh"
-                            {{ old('applicant-religion') == 'Sikh' ? 'selected' : '' }}>Sikh</option>
-                        <option class="fze main-font" value="Jain"
-                            {{ old('applicant-religion') == 'Jain' ? 'selected' : '' }}>Jain</option>
-                        <option class="fze main-font" value="Buddhist"
-                            {{ old('applicant-religion') == 'Buddhist' ? 'selected' : '' }}>Buddhist</option>
-                        <option class="fze main-font" value="Parsi"
-                            {{ old('applicant-religion') == 'Parsi' ? 'selected' : '' }}>Parsi</option>
-                        <option class="fze main-font" value="Jews"
-                            {{ old('applicant-religion') == 'Jews' ? 'selected' : '' }}>Jews</option>
-                        <option class="fze main-font" value="Others"
-                            {{ old('applicant-religion') == 'Others' ? 'selected' : '' }}>Others</option>
-                    </select>
-                    @error('applicant-religion')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-            <div class="row">
-                <div class="col me-1 mb-1">
-                    <select aria-label="Are you Physically Challenged?" id="applicant-physicall" class="form-select py-3 shadow-none main-font fze"
-                        name="applicant-physicall" value="{{ old('applicant-physicall') }}">
-                        <option class="fze main-font" value="">Are you Physically Challenged?</option>
-                        <option class="fze main-font" value="NO"
-                            {{ old('applicant-physicall') == 'NO' ? 'selected' : '' }}>NO</option>
-                        <option class="fze main-font" value="YES"
-                            {{ old('applicant-physicall') == 'YES' ? 'selected' : '' }}>YES</option>
-                    </select>
-                    @error('applicant-physicall')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div class="col ms-1 mb-1">
-                    <select aria-label="Blood Group" id="applicant-BG" class="form-select py-3 shadow-none main-font fze" name="applicant-BG"
-                        value="{{ old('applicant-BG') }}">
-                        <option class="fze main-font" value="">Blood Group</option>
-                        <option class="fze main-font" value="A+"
-                            {{ old('applicant-BG') == 'A+' ? 'selected' : '' }}>A+</option>
-                        <option class="fze main-font" value="A-"
-                            {{ old('applicant-BG') == 'A-' ? 'selected' : '' }}>A-</option>
-                        <option class="fze main-font" value="B+"
-                            {{ old('applicant-BG') == 'B+' ? 'selected' : '' }}>B+</option>
-                        <option class="fze main-font" value="B-"
-                            {{ old('applicant-BG') == 'B-' ? 'selected' : '' }}>B-</option>
-                        <option class="fze main-font" value="AB+"
-                            {{ old('applicant-BG') == 'AB+' ? 'selected' : '' }}>AB+</option>
-                        <option class="fze main-font" value="AB-"
-                            {{ old('applicant-BG') == 'AB-' ? 'selected' : '' }}>AB-</option>
-                        <option class="fze main-font" value="O+"
-                            {{ old('applicant-BG') == 'O+' ? 'selected' : '' }}>O+</option>
-                        <option class="fze main-font" value="O-"
-                            {{ old('applicant-BG') == 'O-' ? 'selected' : '' }}>O-</option>
-                    </select>
-                    @error('applicant-BG')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12 mb-1">
-                    <div class="form-floating">
-                        <input type="text" class="form-control shadow-none main-font fze" id="applicant-experience" maxlength="255"
-                            name="applicant-experience" placeholder="Experience" value="{{ old('applicant-experience') }}">
-                        <label for="applicant-experience" class="main-font fze">Work Experience (if any)</label>
-                    </div>
-                    @error('applicant-experience')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 pe-1 mb-1">
-                    <select aria-label="Course Department" id="applicant-CD" class="form-select py-3 shadow-none main-font fze" name="applicant-CD"
-                        value="{{ old('applicant-CD') }}">
-                        <option class="fze main-font" value="">Course Department</option>
+        @php
+            $err = fn ($k) => $errors->first($k);
+            $states = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
+        @endphp
+        <div class="personal-details paper-form">
+            <p class="paper-note fze main-font">Fill in the form exactly as on your Birth Certificate / Class 10 mark sheet. Names are printed in CAPITAL letters on your admission form.</p>
+
+            {{-- ── 1. Course applied for (top of the printed form) ── --}}
+            <h2 class="paper-bar">Course Applied For</h2>
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <label for="applicant-CD" class="form-label">Course Department <span class="req">*</span></label>
+                    <select id="applicant-CD" class="form-select shadow-none" name="applicant-CD">
+                        <option value="">Choose department</option>
                         @forelse($allDepartments as $department)
-                            <option value="{{ $department->academic_department_name }}"
-                                class="text-capitalize main-font fze">{{ $department->academic_department_name }}
-                            </option>
+                            <option value="{{ $department->academic_department_name }}" {{ old('applicant-CD') == $department->academic_department_name ? 'selected' : '' }}>{{ $department->academic_department_name }}</option>
                         @empty
-                            <option value="" class="text-capitalize main-font fze">no department found</option>
+                            <option value="">No department found</option>
                         @endforelse
                     </select>
-                    @error('applicant-CD')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
+                    @if($err('applicant-CD'))<p class="field-error">{{ $err('applicant-CD') }}</p>@endif
                 </div>
-                <div class="col-md-6 ps-1 mb-1">
-                    <select aria-label="Course" id="applicant-CHcourse" class="form-select py-3 shadow-none main-font fze"
-                        name="applicant-CHcourse" value="{{ old('applicant-CHcourse') }}">
-                        <option class="fze main-font" value="">Choose Course</option>
+                <div class="col-md-6">
+                    <label for="applicant-CHcourse" class="form-label">Course Applied for (Full Form) <span class="req">*</span></label>
+                    <select id="applicant-CHcourse" class="form-select shadow-none" name="applicant-CHcourse">
+                        <option value="">Choose department first</option>
                     </select>
+                    @if($err('applicant-CHcourse'))<p class="field-error">{{ $err('applicant-CHcourse') }}</p>@endif
                 </div>
             </div>
-            <div id="online-course-info-panel" style="display:none;" class="row w-100 mx-0 mb-2">
-                <div class="col-12 px-0">
-                    <div class="row">
-                        <div class="col-12 mb-1"><small class="fze main-font fw-bold text-uppercase"
-                                style="color:#7a0202;">Course Details</small></div>
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label fze main-font text-capitalize small">minimum eligibility</label>
-                            <input type="text" class="form-control shadow-none fze main-font small"
-                                id="oci-eligibility" readonly>
-                        </div>
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label fze main-font text-capitalize small">duration</label>
-                            <input type="text" class="form-control shadow-none fze main-font small"
-                                id="oci-duration" readonly>
-                        </div>
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label fze main-font text-capitalize small">admission fees</label>
-                            <input type="text" class="form-control shadow-none fze main-font small"
-                                id="oci-admission-fees" readonly>
-                        </div>
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label fze main-font text-capitalize small">registration fees</label>
-                            <input type="text" class="form-control shadow-none fze main-font small"
-                                id="oci-registration-fees" readonly>
-                        </div>
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label fze main-font text-capitalize small">semester/yearly fees</label>
-                            <input type="text" class="form-control shadow-none fze main-font small"
-                                id="oci-semyearly-fees" readonly>
-                        </div>
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label fze main-font text-capitalize small">total fees</label>
-                            <input type="text" class="form-control shadow-none fze main-font small"
-                                id="oci-total-fees" readonly style="color: green; font-weight: bold;">
-                        </div>
-                        <div class="col-12 mb-2">
-                            {{-- Normal departments: first deposit now, rest after approval --}}
-                            <div id="oci-deposit-block" class="alert alert-success mb-0 py-2" style="background-color:#e8f5e9; border:1px solid #a5d6a7;">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="fze main-font fw-bold" style="color:#2e7d32;"><i class="bi bi-cash-stack me-2"></i>First Time Deposit (Admission + Registration)</span>
-                                    <span class="fze main-font fw-bold" style="color:#2e7d32; font-size:1.1rem;" id="oci-first-deposit">₹0.00</span>
-                                </div>
-                                <small class="fze main-font text-muted">Remaining semester fees to be paid after admin approval.</small>
+            <div id="online-course-info-panel" style="display:none;" class="course-info mt-2">
+                <div class="row g-2">
+                    <div class="col-6 col-md-4"><label class="form-label small" for="oci-eligibility">Minimum eligibility</label><input type="text" class="form-control form-control-sm shadow-none" id="oci-eligibility" readonly></div>
+                    <div class="col-6 col-md-4"><label class="form-label small" for="oci-duration">Duration</label><input type="text" class="form-control form-control-sm shadow-none" id="oci-duration" readonly></div>
+                    <div class="col-6 col-md-4"><label class="form-label small" for="oci-total-fees">Total fees</label><input type="text" class="form-control form-control-sm shadow-none fw-bold text-success" id="oci-total-fees" readonly></div>
+                    <div class="col-6 col-md-4"><label class="form-label small" for="oci-admission-fees">Admission fees</label><input type="text" class="form-control form-control-sm shadow-none" id="oci-admission-fees" readonly></div>
+                    <div class="col-6 col-md-4"><label class="form-label small" for="oci-registration-fees">Registration fees</label><input type="text" class="form-control form-control-sm shadow-none" id="oci-registration-fees" readonly></div>
+                    <div class="col-6 col-md-4"><label class="form-label small" for="oci-semyearly-fees">Semester / yearly fees</label><input type="text" class="form-control form-control-sm shadow-none" id="oci-semyearly-fees" readonly></div>
+                    <div class="col-12">
+                        {{-- Normal departments: first deposit now, rest after approval --}}
+                        <div id="oci-deposit-block" class="alert alert-success mb-0 py-2" style="background-color:#e8f5e9; border:1px solid #a5d6a7;">
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <span class="fw-bold" style="color:#2e7d32;"><i class="bi bi-cash-stack me-2"></i>First Time Deposit (Admission + Registration)</span>
+                                <span class="fw-bold" style="color:#2e7d32; font-size:1.1rem;" id="oci-first-deposit">₹0.00</span>
                             </div>
-                            {{-- Full-payment departments: pay the whole course fee now --}}
-                            <div id="oci-fullpay-block" class="alert alert-warning mb-0 py-2" style="display:none; background-color:#fff8e1; border:1px solid #ffe082;">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="fze main-font fw-bold" style="color:#e65100;"><i class="bi bi-cash-coin me-2"></i>Full Payment (Pay Now)</span>
-                                    <span class="fze main-font fw-bold" style="color:#e65100; font-size:1.1rem;" id="oci-fullpay-amount">₹0.00</span>
-                                </div>
-                                <small class="fze main-font text-muted">This department requires the full course fee to be paid now. Nothing will be collected after admin approval.</small>
+                            <small class="text-muted">Remaining semester fees to be paid after approval.</small>
+                        </div>
+                        {{-- Full-payment departments: pay the whole course fee now --}}
+                        <div id="oci-fullpay-block" class="alert alert-warning mb-0 py-2" style="display:none; background-color:#fff8e1; border:1px solid #ffe082;">
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <span class="fw-bold" style="color:#e65100;"><i class="bi bi-cash-coin me-2"></i>Full Payment (Pay Now)</span>
+                                <span class="fw-bold" style="color:#e65100; font-size:1.1rem;" id="oci-fullpay-amount">₹0.00</span>
                             </div>
+                            <small class="text-muted">This department requires the full course fee to be paid now. Nothing will be collected after approval.</small>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-6 pe-1 mb-1">
-                    <select aria-label="Course Session" id="applicant-CSession" class="form-select py-3 shadow-none main-font fze"
-                        name="applicant-CSession" value="{{ old('applicant-CSession') }}">
-                        <option class="fze main-font" value="">Course Session</option>
-                        @forelse($allSessions as $session)
-                            <option value="{{ $session->session_name }}" data-start="{{ $session->start_date }}" data-end="{{ $session->end_date }}" class="main-font fze text-capitalize">
-                                {{ $session->session_name }}</option>
-                        @empty
-                            <option value="" class="main-font fze text-capitalize">No active sessions found
-                            </option>
-                        @endforelse
+            <div class="row g-2 mt-0">
+                <div class="col-md-4">
+                    <label for="applicant-semester" class="form-label">Semester / Year Applied for <span class="req">*</span></label>
+                    <select id="applicant-semester" class="form-select shadow-none" name="applicant-semester">
+                        <option value="">Choose</option>
                     </select>
-                    @error('applicant-CSession')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
+                    @if($err('applicant-semester'))<p class="field-error">{{ $err('applicant-semester') }}</p>@endif
                 </div>
-                <div class="col-md-6 ps-1 mb-1">
-                    <select aria-label="Year" id="applicant-CYear" class="form-select py-3 shadow-none main-font fze"
-                        name="applicant-CYear">
-                        <option class="fze main-font" value="">Choose Year</option>
-                    </select>
-                    @error('applicant-CYear')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 pe-1 mb-1">
-                    <select aria-label="Admission Type" id="applicant-admission-type" class="form-select py-3 shadow-none main-font fze" name="applicant-admission-type">
-                        <option class="fze main-font" value="">Admission Type (Fresh / Lateral / On Demand)</option>
+                <div class="col-md-4">
+                    <label for="applicant-admission-type" class="form-label">Lateral / Fresh / On Demand <span class="req">*</span></label>
+                    <select id="applicant-admission-type" class="form-select shadow-none" name="applicant-admission-type">
+                        <option value="">Choose</option>
                         @foreach(\App\Models\OnlineApplication::ADMISSION_TYPES as $at)
-                            <option class="fze main-font" value="{{ $at }}" {{ old('applicant-admission-type', 'Fresh') == $at ? 'selected' : '' }}>{{ $at }}</option>
+                            <option value="{{ $at }}" {{ old('applicant-admission-type', 'Fresh') == $at ? 'selected' : '' }}>{{ $at }}</option>
                         @endforeach
                     </select>
-                    @error('applicant-admission-type')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
+                    @if($err('applicant-admission-type'))<p class="field-error">{{ $err('applicant-admission-type') }}</p>@endif
                 </div>
-                <div class="col-md-6 ps-1 mb-1">
-                    <select aria-label="Semester / Year Applied For" id="applicant-semester" class="form-select py-3 shadow-none main-font fze" name="applicant-semester">
-                        <option class="fze main-font" value="">Semester / Year Applied For</option>
-                    </select>
-                    @error('applicant-semester')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 pe-1 mb-1">
-                    <select aria-label="Month" id="applicant-CHMonths" class="form-select py-3 shadow-none main-font fze"
-                        name="applicant-CHMonths" value="{{ old('applicant-CHMonths') }}">
-                        <option class="fze main-font" value="">Choose Month</option>
-                    </select>
-                    @error('applicant-CHMonths')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div id="institute-field-container" class="col-md-6 ps-1 mb-1">
-                    <select aria-label="Institute" id="applicant-institute" class="form-select py-3 shadow-none main-font fze"
-                        name="applicant-institute" value="{{ old('applicant-institute') }}">
-                        <option class="fze main-font" value="">Choose Institute</option>
-                        @forelse($allInstitute as $institute)
-                            <option value="{{ $institute->institute_name }}" class="text-capitalize main-font fze">
-                                {{ $institute->institute_name }}</option>
+                <div class="col-md-4">
+                    <label for="applicant-CSession" class="form-label">Admission Session <span class="req">*</span></label>
+                    <select id="applicant-CSession" class="form-select shadow-none" name="applicant-CSession">
+                        <option value="">Choose session</option>
+                        @forelse($allSessions as $session)
+                            <option value="{{ $session->session_name }}" data-start="{{ $session->start_date }}" data-end="{{ $session->end_date }}" {{ old('applicant-CSession') == $session->session_name ? 'selected' : '' }}>{{ $session->session_name }}</option>
                         @empty
-                            <option value="" class="text-capitalize main-font fze">no institute found</option>
+                            <option value="">No active sessions found</option>
                         @endforelse
                     </select>
-                    @error('applicant-institute')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
+                    @if($err('applicant-CSession'))<p class="field-error">{{ $err('applicant-CSession') }}</p>@endif
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 pe-1 mb-1">
-                    <select aria-label="Nationality" id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze"
-                        name="applicant-Nationality" value="{{ old('applicant-Nationality') }}">
-                        <option class="fze main-font" value="">Nationality</option>
-                        <option class="fze main-font" value="India"
-                            {{ old('applicant-Nationality') == 'India' ? 'selected' : '' }}>India</option>
-                        <option class="fze main-font" value="Bangladesh"
-                            {{ old('applicant-Nationality') == 'Bangladesh' ? 'selected' : '' }}>Bangladesh</option>
-                        <option class="fze main-font" value="Nepal"
-                            {{ old('applicant-Nationality') == 'Nepal' ? 'selected' : '' }}>Nepal</option>
-                        <option class="fze main-font" value="Others"
-                            {{ old('applicant-Nationality') == 'Others' ? 'selected' : '' }}>Others</option>
+                <div class="col-6 col-md-4">
+                    <label for="applicant-CYear" class="form-label">Batch Year <span class="req">*</span></label>
+                    <select id="applicant-CYear" class="form-select shadow-none" name="applicant-CYear">
+                        <option value="">Choose year</option>
                     </select>
-                    @error('applicant-Nationality')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
+                    @if($err('applicant-CYear'))<p class="field-error">{{ $err('applicant-CYear') }}</p>@endif
                 </div>
-                <div class="col-md-6 ps-1 mb-1">
-                    <div class="input-group">
-                        <span class="input-group-text fze main-font" id="DOB_input">DOB</span>
-                        <input type="date" class="form-control shadow-none main-font fze" id="applicant-DOB"
-                            name="applicant-DOB" placeholder="DOB" aria-label="DOB" aria-describedby="DOB_input">
-                    </div>
-                    @error('applicant-DOB')
-                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                    @enderror
+                <div class="col-6 col-md-4">
+                    <label for="applicant-CHMonths" class="form-label">Batch Month <span class="req">*</span></label>
+                    <select id="applicant-CHMonths" class="form-select shadow-none" name="applicant-CHMonths">
+                        <option value="">Choose month</option>
+                    </select>
+                    @if($err('applicant-CHMonths'))<p class="field-error">{{ $err('applicant-CHMonths') }}</p>@endif
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-6 mb-1 pe-1">
-                            <div class="input-group">
-                                <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
-                                <input type="file" class="form-control shadow-none fze main-font"
-                                    placeholder="Choose Your Profile" aria-label="Choose Your Profile"
-                                    id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
-                            </div>
-                            <small class="text-muted fze main-font small">Allowed: JPG, PNG, GIF | Max: 100KB</small>
-                            @error('applicant-profile')
-                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="col-md-6 mb-1 ps-1">
-                            <div class="input-group">
-                                <span class="input-group-text fze main-font" id="basic-addon">Aadhaar</span>
-                                <input type="file" class="form-control shadow-none fze main-font"
-                                    placeholder="Choose Your Aadhaar" aria-label="Choose Your Aadhaar"
-                                    id="applicant-aadhaar" accept=".pdf" name="applicant-aadhaar"
-                                    aria-describedby="basic-addon">
-                            </div>
-                            <small class="text-muted fze main-font small">Allowed: PDF | Max: 300KB</small>
-                            @error('applicant-aadhaar')
-                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="col-md-6 mb-1 ps-1">
-                            <div class="input-group">
-                                <span class="input-group-text fze main-font" id="basic-addon-sig">Signature</span>
-                                <input type="file" class="form-control shadow-none fze main-font"
-                                    placeholder="Choose Your Signature" aria-label="Choose Your Signature"
-                                    id="applicant-signature" name="applicant-signature"
-                                    aria-describedby="basic-addon-sig">
-                            </div>
-                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 50KB</small>
-                            @error('applicant-signature')
-                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="col-md-3 pe-1 mb-1">
-                            <input type="text" class="form-control shadow-none fze main-font"
-                                placeholder="Village" aria-label="Village" id="online-applicant-village"
-                                name="online-applicant-village">
-                            @error('online-applicant-village')
-                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="col-md-3 pe-1 mb-1">
-                            <input type="text" class="form-control shadow-none fze main-font" placeholder="Post"
-                                aria-label="post" id="online-applicant-post" name="online-applicant-post">
-                            @error('online-applicant-post')
-                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="col-md-3 pe-1 mb-1">
-                            <input type="text" class="form-control shadow-none fze main-font" placeholder="City"
-                                aria-label="City" id="online-applicant-city" name="online-applicant-city">
-                            @error('online-applicant-city')
-                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="col-md-3 mb-1">
-                            <input type="text" class="form-control shadow-none fze main-font"
-                                placeholder="District" aria-label="District" id="online-applicant-district"
-                                name="online-applicant-district">
-                            @error('online-applicant-district')
-                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="col-md-4 pe-1 mb-1">
-                            <input type="text" class="form-control shadow-none fze main-font" placeholder="Pin"
-                                aria-label="Pin" id="online-applicant-zip" name="online-applicant-zip">
-                            @error('online-applicant-zip')
-                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="col-md-4 pe-1 mb-1">
-                            <select aria-label="State" class="form-select shadow-none fze main-font" id="online-applicant-state"
-                                name="online-applicant-state">
-                                <option value="" class="main-font fze text-capitalize">Choose State</option>
-                                <option value="Andhra Pradesh" class="main-font fze">Andhra Pradesh</option>
-                                <option value="Arunachal Pradesh" class="main-font fze">Arunachal Pradesh</option>
-                                <option value="Assam" class="main-font fze">Assam</option>
-                                <option value="Bihar" class="main-font fze">Bihar</option>
-                                <option value="Chhattisgarh" class="main-font fze">Chhattisgarh</option>
-                                <option value="Goa" class="main-font fze">Goa</option>
-                                <option value="Gujarat" class="main-font fze">Gujarat</option>
-                                <option value="Haryana" class="main-font fze">Haryana</option>
-                                <option value="Himachal Pradesh" class="main-font fze">Himachal Pradesh</option>
-                                <option value="Jharkhand" class="main-font fze">Jharkhand</option>
-                                <option value="Karnataka" class="main-font fze">Karnataka</option>
-                                <option value="Kerala" class="main-font fze">Kerala</option>
-                                <option value="Madhya Pradesh" class="main-font fze">Madhya Pradesh</option>
-                                <option value="Maharashtra" class="main-font fze">Maharashtra</option>
-                                <option value="Manipur" class="main-font fze">Manipur</option>
-                                <option value="Meghalaya" class="main-font fze">Meghalaya</option>
-                                <option value="Mizoram" class="main-font fze">Mizoram</option>
-                                <option value="Nagaland" class="main-font fze">Nagaland</option>
-                                <option value="Odisha" class="main-font fze">Odisha</option>
-                                <option value="Punjab" class="main-font fze">Punjab</option>
-                                <option value="Rajasthan" class="main-font fze">Rajasthan</option>
-                                <option value="Sikkim" class="main-font fze">Sikkim</option>
-                                <option value="Tamil Nadu" class="main-font fze">Tamil Nadu</option>
-                                <option value="Telangana" class="main-font fze">Telangana</option>
-                                <option value="Tripura" class="main-font fze">Tripura</option>
-                                <option value="Uttar Pradesh" class="main-font fze">Uttar Pradesh</option>
-                                <option value="Uttarakhand" class="main-font fze">Uttarakhand</option>
-                                <option value="West Bengal" class="main-font fze">West Bengal</option>
-                            </select>
-                            @error('online-applicant-state')
-                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="col">
-                            <button class="btn btn-outline-success fze shadow-none w-100 next-btn"
-                                type="submit">Apply</button>
-                        </div>
-                    </div>
+                <div id="institute-field-container" class="col-md-4">
+                    <label for="applicant-institute" class="form-label">Study Centre / Branch <span class="req">*</span></label>
+                    <select id="applicant-institute" class="form-select shadow-none" name="applicant-institute">
+                        <option value="">Choose study centre</option>
+                        @forelse($allInstitute as $institute)
+                            <option value="{{ $institute->institute_name }}" {{ old('applicant-institute') == $institute->institute_name ? 'selected' : '' }}>{{ $institute->institute_name }}</option>
+                        @empty
+                            <option value="">No institute found</option>
+                        @endforelse
+                    </select>
+                    @if($err('applicant-institute'))<p class="field-error">{{ $err('applicant-institute') }}</p>@endif
                 </div>
             </div>
+
+            {{-- ── 2. Applicant ── --}}
+            <h2 class="paper-bar">Applicant Details</h2>
+            <div class="row g-2">
+                <div class="col-12">
+                    <label for="applicant-name" class="form-label">Name of the Applicant (as in Birth Certificate / Class 10 Mark Sheet) <span class="req">*</span></label>
+                    <input type="text" class="form-control shadow-none caps" id="applicant-name" name="applicant-name" value="{{ old('applicant-name') }}" autocomplete="name">
+                    @if($err('applicant-name'))<p class="field-error">{{ $err('applicant-name') }}</p>@endif
+                </div>
+                <div class="col-md-6">
+                    <label for="applicant-father-name" class="form-label">Father's Name <span class="req">*</span></label>
+                    <input type="text" class="form-control shadow-none caps" id="applicant-father-name" name="applicant-father-name" value="{{ old('applicant-father-name') }}">
+                    @if($err('applicant-father-name'))<p class="field-error">{{ $err('applicant-father-name') }}</p>@endif
+                </div>
+                <div class="col-md-6">
+                    <label for="applicant-mother-name" class="form-label">Mother's Name <span class="req">*</span></label>
+                    <input type="text" class="form-control shadow-none caps" id="applicant-mother-name" name="applicant-mother-name" value="{{ old('applicant-mother-name') }}">
+                    @if($err('applicant-mother-name'))<p class="field-error">{{ $err('applicant-mother-name') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="applicant-DOB" class="form-label">Date of Birth <span class="req">*</span></label>
+                    <input type="date" class="form-control shadow-none" id="applicant-DOB" name="applicant-DOB" value="{{ old('applicant-DOB') }}" max="{{ now()->subYears(10)->toDateString() }}">
+                    @if($err('applicant-DOB'))<p class="field-error">{{ $err('applicant-DOB') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <span class="form-label d-block">Sex <span class="req">*</span></span>
+                    <div class="pt-1" role="radiogroup" aria-label="Sex">
+                        @foreach(['Male', 'Female', 'Others'] as $g)
+                        <div class="form-check form-check-inline me-2">
+                            <input class="form-check-input shadow-none" type="radio" name="inlineRadioOptions" id="applicant-gender-{{ strtolower($g) }}" value="{{ $g }}" {{ old('inlineRadioOptions') == $g ? 'checked' : '' }}>
+                            <label class="form-check-label" for="applicant-gender-{{ strtolower($g) }}">{{ $g }}</label>
+                        </div>
+                        @endforeach
+                    </div>
+                    @if($err('inlineRadioOptions'))<p class="field-error">{{ $err('inlineRadioOptions') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="applicant-marital" class="form-label">Marital Status <span class="req">*</span></label>
+                    <select id="applicant-marital" class="form-select shadow-none" name="applicant-marital">
+                        <option value="">Choose</option>
+                        @foreach(\App\Models\OnlineApplication::MARITAL_STATUSES as $ms)
+                            <option value="{{ $ms }}" {{ old('applicant-marital') == $ms ? 'selected' : '' }}>{{ $ms }}</option>
+                        @endforeach
+                    </select>
+                    @if($err('applicant-marital'))<p class="field-error">{{ $err('applicant-marital') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="applicant-caste" class="form-label">Community <span class="req">*</span></label>
+                    <select id="applicant-caste" class="form-select shadow-none" name="applicant-caste">
+                        <option value="">SC / ST / OBC / GEN</option>
+                        @foreach(['Unreserved' => 'General (GEN)', 'SC' => 'SC', 'ST' => 'ST', 'OBC' => 'OBC', 'EWS' => 'General – EWS'] as $v => $l)
+                            <option value="{{ $v }}" {{ old('applicant-caste') == $v ? 'selected' : '' }}>{{ $l }}</option>
+                        @endforeach
+                    </select>
+                    @if($err('applicant-caste'))<p class="field-error">{{ $err('applicant-caste') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="applicant-religion" class="form-label">Religion <span class="req">*</span></label>
+                    <select id="applicant-religion" class="form-select shadow-none" name="applicant-religion">
+                        <option value="">Choose</option>
+                        @foreach(['Hindu', 'Muslim', 'Christan' => 'Christian', 'Sikh', 'Jain', 'Buddhist', 'Parsi', 'Jews', 'Others'] as $k => $l)
+                            @php $v = is_int($k) ? $l : $k; @endphp
+                            <option value="{{ $v }}" {{ old('applicant-religion') == $v ? 'selected' : '' }}>{{ $l }}</option>
+                        @endforeach
+                    </select>
+                    @if($err('applicant-religion'))<p class="field-error">{{ $err('applicant-religion') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="applicant-Nationality" class="form-label">Nationality <span class="req">*</span></label>
+                    <select id="applicant-Nationality" class="form-select shadow-none" name="applicant-Nationality">
+                        <option value="">Choose</option>
+                        @foreach(['India' => 'Indian', 'Bangladesh' => 'Bangladeshi', 'Nepal' => 'Nepali', 'Others' => 'Others'] as $v => $l)
+                            <option value="{{ $v }}" {{ old('applicant-Nationality', 'India') == $v ? 'selected' : '' }}>{{ $l }}</option>
+                        @endforeach
+                    </select>
+                    @if($err('applicant-Nationality'))<p class="field-error">{{ $err('applicant-Nationality') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="applicant-physicall" class="form-label">Physically Challenged <span class="req">*</span></label>
+                    <select id="applicant-physicall" class="form-select shadow-none" name="applicant-physicall">
+                        <option value="">Choose</option>
+                        <option value="NO" {{ old('applicant-physicall') == 'NO' ? 'selected' : '' }}>No</option>
+                        <option value="YES" {{ old('applicant-physicall') == 'YES' ? 'selected' : '' }}>Yes</option>
+                    </select>
+                    @if($err('applicant-physicall'))<p class="field-error">{{ $err('applicant-physicall') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="applicant-BG" class="form-label">Blood Group <span class="req">*</span></label>
+                    <select id="applicant-BG" class="form-select shadow-none" name="applicant-BG">
+                        <option value="">Choose</option>
+                        @foreach(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as $bg)
+                            <option value="{{ $bg }}" {{ old('applicant-BG') == $bg ? 'selected' : '' }}>{{ $bg }}</option>
+                        @endforeach
+                    </select>
+                    @if($err('applicant-BG'))<p class="field-error">{{ $err('applicant-BG') }}</p>@endif
+                </div>
+                <div class="col-md-4">
+                    <label for="aadhaar-no" class="form-label">Aadhaar No. <span class="req">*</span></label>
+                    <input type="text" inputmode="numeric" maxlength="12" class="form-control shadow-none" id="aadhaar-no" name="applicant-Aadhaar" value="{{ old('applicant-Aadhaar') }}">
+                    @if($err('applicant-Aadhaar'))<p class="field-error">{{ $err('applicant-Aadhaar') }}</p>@endif
+                </div>
+                <div class="col-12">
+                    <label for="applicant-experience" class="form-label">Experience (if any)</label>
+                    <input type="text" maxlength="255" class="form-control shadow-none" id="applicant-experience" name="applicant-experience" value="{{ old('applicant-experience') }}" placeholder="e.g. 2 years as Lab Assistant">
+                    @if($err('applicant-experience'))<p class="field-error">{{ $err('applicant-experience') }}</p>@endif
+                </div>
+            </div>
+
+            {{-- ── 3. Address ── --}}
+            <h2 class="paper-bar">Complete Address for Correspondence</h2>
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label for="online-applicant-village" class="form-label">Village / Locality <span class="req">*</span></label>
+                    <input type="text" class="form-control shadow-none" id="online-applicant-village" name="online-applicant-village" value="{{ old('online-applicant-village') }}">
+                    @if($err('online-applicant-village'))<p class="field-error">{{ $err('online-applicant-village') }}</p>@endif
+                </div>
+                <div class="col-md-4">
+                    <label for="online-applicant-post" class="form-label">Post Office <span class="req">*</span></label>
+                    <input type="text" class="form-control shadow-none" id="online-applicant-post" name="online-applicant-post" value="{{ old('online-applicant-post') }}">
+                    @if($err('online-applicant-post'))<p class="field-error">{{ $err('online-applicant-post') }}</p>@endif
+                </div>
+                <div class="col-md-4">
+                    <label for="online-applicant-district" class="form-label">District <span class="req">*</span></label>
+                    <input type="text" class="form-control shadow-none" id="online-applicant-district" name="online-applicant-district" value="{{ old('online-applicant-district') }}">
+                    @if($err('online-applicant-district'))<p class="field-error">{{ $err('online-applicant-district') }}</p>@endif
+                </div>
+                <div class="col-md-4">
+                    <label for="online-applicant-city" class="form-label">Postal City <span class="req">*</span></label>
+                    <input type="text" class="form-control shadow-none" id="online-applicant-city" name="online-applicant-city" value="{{ old('online-applicant-city') }}">
+                    @if($err('online-applicant-city'))<p class="field-error">{{ $err('online-applicant-city') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="online-applicant-state" class="form-label">State <span class="req">*</span></label>
+                    <select class="form-select shadow-none" id="online-applicant-state" name="online-applicant-state">
+                        <option value="">Choose state</option>
+                        @foreach($states as $st)
+                            <option value="{{ $st }}" {{ old('online-applicant-state') == $st ? 'selected' : '' }}>{{ $st }}</option>
+                        @endforeach
+                    </select>
+                    @if($err('online-applicant-state'))<p class="field-error">{{ $err('online-applicant-state') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="online-applicant-zip" class="form-label">Pin Code <span class="req">*</span></label>
+                    <input type="text" inputmode="numeric" maxlength="6" class="form-control shadow-none" id="online-applicant-zip" name="online-applicant-zip" value="{{ old('online-applicant-zip') }}">
+                    @if($err('online-applicant-zip'))<p class="field-error">{{ $err('online-applicant-zip') }}</p>@endif
+                </div>
+            </div>
+
+            {{-- ── 4. Contact ── --}}
+            <h2 class="paper-bar">Contact</h2>
+            <div class="row g-2">
+                <div class="col-6 col-md-4">
+                    <label for="applicant-mobile-number" class="form-label">Mobile <span class="req">*</span></label>
+                    <input type="tel" inputmode="numeric" maxlength="10" class="form-control shadow-none" id="applicant-mobile-number" name="applicant-mobile-number" value="{{ old('applicant-mobile-number') }}" autocomplete="tel-national">
+                    @if($err('applicant-mobile-number'))<p class="field-error">{{ $err('applicant-mobile-number') }}</p>@endif
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="applicant-whatsapp" class="form-label">WhatsApp</label>
+                    <input type="tel" inputmode="numeric" maxlength="10" class="form-control shadow-none" id="applicant-whatsapp" name="applicant-whatsapp" value="{{ old('applicant-whatsapp') }}" placeholder="If different">
+                    @if($err('applicant-whatsapp'))<p class="field-error">{{ $err('applicant-whatsapp') }}</p>@endif
+                </div>
+                <div class="col-md-4">
+                    <label for="applicant-email-id" class="form-label">E-Mail <span class="req">*</span></label>
+                    <input type="email" class="form-control shadow-none" id="applicant-email-id" name="applicant-email-id" value="{{ old('applicant-email-id') }}" autocomplete="email">
+                    @if($err('applicant-email-id'))<p class="field-error">{{ $err('applicant-email-id') }}</p>@endif
+                </div>
+            </div>
+
+            {{-- ── 5. Photo, signature, Aadhaar ── --}}
+            <h2 class="paper-bar">Photograph, Signature &amp; Aadhaar</h2>
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label for="applicant-profile" class="form-label">Passport Size Photograph <span class="req">*</span></label>
+                    <input type="file" class="form-control shadow-none" id="applicant-profile" name="applicant-profile" accept=".jpg,.jpeg,.png" aria-describedby="profile-hint">
+                    <small id="profile-hint" class="text-muted small">JPG / PNG, max 300 KB</small>
+                    @if($err('applicant-profile'))<p class="field-error">{{ $err('applicant-profile') }}</p>@endif
+                </div>
+                <div class="col-md-4">
+                    <label for="applicant-signature" class="form-label">Signature of the Applicant <span class="req">*</span></label>
+                    <input type="file" class="form-control shadow-none" id="applicant-signature" name="applicant-signature" accept=".jpg,.jpeg,.png" aria-describedby="sign-hint">
+                    <small id="sign-hint" class="text-muted small">JPG / PNG, max 300 KB</small>
+                    @if($err('applicant-signature'))<p class="field-error">{{ $err('applicant-signature') }}</p>@endif
+                </div>
+                <div class="col-md-4">
+                    <label for="applicant-aadhaar" class="form-label">Aadhaar Card Copy <span class="req">*</span></label>
+                    <input type="file" class="form-control shadow-none" id="applicant-aadhaar" name="applicant-aadhaar" accept=".pdf" aria-describedby="aadhaar-hint">
+                    <small id="aadhaar-hint" class="text-muted small">PDF, max 300 KB</small>
+                    @if($err('applicant-aadhaar'))<p class="field-error">{{ $err('applicant-aadhaar') }}</p>@endif
+                </div>
+            </div>
+
+            <button class="btn web-btn-2 shadow-none w-100 next-btn mt-4 py-2 fw-bold" type="submit">Save &amp; Continue to Academic Qualification <i class="bi bi-arrow-right ms-1"></i></button>
         </div>
     </form>
     @section('page-js')
@@ -535,6 +322,7 @@
             // ── Input restrictions ──
             $(document).on('input', '#applicant-mobile-number', function() { this.value = this.value.replace(/\D/g, '').slice(0, 10); });
             $(document).on('input', '#aadhaar-no', function() { this.value = this.value.replace(/\D/g, '').slice(0, 12); });
+            $(document).on('input', '#online-applicant-zip', function() { this.value = this.value.replace(/\D/g, '').slice(0, 6); });
             $(document).on('input', '#applicant-whatsapp', function() { this.value = this.value.replace(/\D/g, '').slice(0, 10); });
 
             // ── Name validation: only letters, spaces, dots, hyphens, apostrophes ──
@@ -814,8 +602,17 @@
                 // its courses), then select the course and fire its change handler
                 // so the fee/eligibility panel renders immediately.
                 var urlParams = new URLSearchParams(window.location.search);
-                var prefillDept = urlParams.get('department');
-                var prefillCourse = urlParams.get('course');
+                var prefillDept = urlParams.get('department') || $('#applicant-CD').val();
+                var prefillCourse = urlParams.get('course') || @json(old('applicant-CHcourse'));
+                var prefillMonth = @json(old('applicant-CHMonths'));
+                var prefillYear = @json(old('applicant-CYear'));
+                if (prefillYear) { $('#applicant-CSession').trigger('change'); $('#applicant-CYear').val(prefillYear); }
+                if (prefillMonth) {
+                    var monthTries = 0, monthTimer = setInterval(function () {
+                        if ($('#applicant-CHMonths option[value="' + prefillMonth + '"]').length) { $('#applicant-CHMonths').val(prefillMonth); clearInterval(monthTimer); }
+                        else if (++monthTries > 60) clearInterval(monthTimer);
+                    }, 150);
+                }
                 if (prefillDept) {
                     $('#applicant-CD').val(prefillDept).trigger('change');
                     if (prefillCourse) {

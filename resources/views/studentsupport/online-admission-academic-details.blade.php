@@ -1,4 +1,4 @@
-<x-online-admission pgheading="Online Admission - Academic Details" :paymentSubmitted="$paymentSubmitted">
+<x-online-admission pgheading="Online Admission - Academic Qualification" :paymentSubmitted="$paymentSubmitted">
     @if(session('success'))
     <div class="alert alert-success fze alert-dismissible fade show" role="alert">
         <strong>{{ session('success') }} & Application number is: {{ session('new-applicationno') }}, Keep it for future reference.</strong>
@@ -30,6 +30,7 @@
     <form id="upload-academic-details-form" action="{{ route('upload-academic-details') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="application_no" id="application_no" value="{{ session('applicationo') }}">
+        <h2 class="paper-bar mt-0">Academic Qualification</h2>
         <div class="mb-3">
             <label for="last-qualification" class="form-label text-capitalize main-font fze">Last Qualification</label>
             <select class="text-capitalize form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
@@ -147,6 +148,7 @@
         </details>
         @endforeach
 
+        <h2 class="paper-bar">Documents &amp; Reference</h2>
         <div class="row g-2 mb-3">
             <div class="col-md-6">
                 <label for="experience-document" class="form-label main-font fze small mb-1">Experience Certificate (if any)</label>
@@ -166,8 +168,9 @@
             </div>
         </div>
 
+        <h2 class="paper-bar">Declaration by the Student</h2>
         <fieldset class="border rounded-2 p-3 mb-3" style="background:#fffaf0;">
-            <legend class="float-none w-auto px-2 mb-0 fze main-font fw-bold" style="color:#7a0202;font-size:15px;">Declaration by the Student</legend>
+            <legend class="visually-hidden">Declaration by the Student</legend>
             <ul class="fze main-font small mb-2 ps-3" style="color:#5a1a1a;">
                 @foreach(\App\Models\OnlineApplication::DECLARATION as $line)
                 <li class="mb-1">{{ $line }}</li>
@@ -181,7 +184,7 @@
             @error('declaration')<span class="text-danger fze small d-block">{{ $message }}</span>@enderror
         </fieldset>
 
-        <button type="submit" class="btn btn-outline-success w-100 fze mt-1">Submit</button>
+        <button type="submit" class="btn web-btn-2 shadow-none w-100 fze mt-1 py-2 fw-bold">Save &amp; Continue to Payment <i class="bi bi-arrow-right ms-1"></i></button>
     </form>
     @section('page-js')
     <script>

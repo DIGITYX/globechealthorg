@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     @endsection
     @section('extracss')
+    <link rel="stylesheet" href="{{ asset('assets/css/home.css') }}?v=20261125b">
     <style>
         /* main-content */
         #main-content {
@@ -244,7 +245,27 @@
     </style>
     @endsection
     {{--main content start--}}
-    <main id="main-content">
+    <main id="main-content" class="home-hero">
+        {{-- The admin-managed landing video plays behind the hero (filled by the script below). --}}
+        <div class="hero-media" id="hero-media" aria-hidden="true"></div>
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <span class="hero-chip"><i class="bi bi-patch-check-fill"></i> An Autonomous Council Registered by Government of India</span>
+                <h1 id="hero-headline">Career-Oriented Skill Development Courses for the <span class="hl">Modern Workforce</span></h1>
+                <p class="hero-lead">Allied healthcare and skill development programmes built for today's hospitals, labs and care settings. Apply online, study at a study centre near you, and verify every certificate instantly.</p>
+                <div class="hero-ctas">
+                    <a href="{{ route('online-application') }}" class="hbtn hbtn-primary"><i class="bi bi-pencil-square"></i> Apply Online</a>
+                    <a href="{{ route('all-courses') }}" class="hbtn hbtn-ghost"><i class="bi bi-grid-3x3-gap"></i> Explore Courses</a>
+                    <a href="{{ route('verify-landing') }}" class="hbtn hbtn-text"><i class="bi bi-qr-code-scan"></i> Verify a Certificate</a>
+                </div>
+                <div class="hero-trust" aria-label="At a glance">
+                    <div><b>{{ $statsCourses }}</b><span>Courses</span></div>
+                    <div><b>{{ $statsCenters }}</b><span>Study Centres</span></div>
+                    <div><b>{{ $statsStudents }}</b><span>Students</span></div>
+                </div>
+            </div>
+        </div>
+        <a href="#welcome" class="hero-scroll" aria-label="Scroll to more"><i class="bi bi-chevron-double-down"></i></a>
     </main>
     {{--main content end--}}
 
@@ -312,6 +333,57 @@
     {{--details section--}}
 
     {{--social section--}}
+    {{-- Who is visiting: the most-used actions for each audience --}}
+    <section id="pathways" class="home-section white" aria-labelledby="pathways-title">
+        <div class="sec-head">
+            <span class="sec-eyebrow">Get started</span>
+            <h2 class="sec-title" id="pathways-title">What would you like to do <span class="hl">today?</span></h2>
+            <p class="sec-lead">Everything you need, one click away — for students, study centres, employers and anyone verifying our documents.</p>
+        </div>
+        <div class="path-grid">
+            <div class="path-card">
+                <div class="pc-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <h3>Students</h3>
+                <p>Apply for a course, fill your exam form and track your application.</p>
+                <ul>
+                    <li><a href="{{ route('online-application') }}">Apply for admission <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('exam-form') }}">Online exam form <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('online-application-status-check') }}">Admission status &amp; form <i class="bi bi-arrow-right"></i></a></li>
+                </ul>
+            </div>
+            <div class="path-card">
+                <div class="pc-icon"><i class="bi bi-building-fill-check"></i></div>
+                <h3>Institutes</h3>
+                <p>Become a study centre of the Council or manage your students.</p>
+                <ul>
+                    <li><a href="{{ route('institute-zone-online-affiliation') }}">Apply for affiliation <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#loginPannel">Institute login <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('all-courses') }}">Courses you can offer <i class="bi bi-arrow-right"></i></a></li>
+                </ul>
+            </div>
+            <div class="path-card">
+                <div class="pc-icon"><i class="bi bi-briefcase-fill"></i></div>
+                <h3>Employers</h3>
+                <p>Hire trained allied healthcare professionals from our network.</p>
+                <ul>
+                    <li><a href="{{ route('employer-registration') }}">Register as an employer <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('placement-hiring-partners-hospitals') }}">Hiring partners <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('careers') }}">Careers at GAHSC <i class="bi bi-arrow-right"></i></a></li>
+                </ul>
+            </div>
+            <div class="path-card">
+                <div class="pc-icon"><i class="bi bi-shield-check"></i></div>
+                <h3>Verify</h3>
+                <p>Check that a certificate, mark sheet or enrollment is genuine.</p>
+                <ul>
+                    <li><a href="{{ route('verify-landing') }}">Verify a document <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('enrollment-verification') }}">Enrollment verification <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('become-a-member') }}">Become a member <i class="bi bi-arrow-right"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <section id="social">
         <div class="container-fluid p-5 pt-0">
             <div class="row">
@@ -414,6 +486,45 @@
     {{--trending courses--}}
 
     {{--videos start--}}
+    {{-- Future-ready careers: where allied healthcare skills are needed --}}
+    <section id="future-careers" class="home-section cream-2" aria-labelledby="future-title">
+        <div class="future-wrap">
+            <div class="future-intro">
+                <span class="sec-eyebrow">Future-ready skills</span>
+                <h2 id="future-title">Healthcare needs skilled hands — now and in the years ahead</h2>
+                <p>Hospitals, diagnostic labs, emergency services, home care and digital health all depend on trained allied healthcare professionals. Our programmes focus on practical, job-ready skills for these growing areas.</p>
+                <a href="{{ route('placement-career-opportunities') }}" class="hbtn hbtn-primary"><i class="bi bi-graph-up-arrow"></i> Career opportunities</a>
+            </div>
+            <div class="future-grid">
+                <div class="future-card"><i class="bi bi-hospital fc-icon"></i><h3>Hospitals &amp; Critical Care</h3><p>OT, ICU, ward and patient-care roles in hospitals and nursing homes.</p></div>
+                <div class="future-card"><i class="bi bi-droplet-half fc-icon"></i><h3>Diagnostics &amp; Laboratory</h3><p>Pathology, radiology and imaging technicians for labs and diagnostic centres.</p></div>
+                <div class="future-card"><i class="bi bi-truck-front fc-icon"></i><h3>Emergency &amp; Trauma Care</h3><p>Emergency medical technicians and first responders for ambulances and ERs.</p></div>
+                <div class="future-card"><i class="bi bi-house-heart fc-icon"></i><h3>Home &amp; Elderly Care</h3><p>Caregivers and home-health aides for an ageing population.</p></div>
+                <div class="future-card"><i class="bi bi-laptop fc-icon"></i><h3>Digital Health</h3><p>Medical records, health IT and telemedicine support roles.</p></div>
+                <div class="future-card"><i class="bi bi-globe2 fc-icon"></i><h3>Global Careers</h3><p>Skills that open doors to healthcare work in India and abroad.</p></div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Online admission in four steps (same steps as the admission portal) --}}
+    <section id="admission-steps" class="home-section cream" aria-labelledby="steps-title">
+        <div class="sec-head">
+            <span class="sec-eyebrow">Online admission</span>
+            <h2 class="sec-title" id="steps-title">Apply in <span class="hl">4 simple steps</span></h2>
+            <p class="sec-lead">No queues, no paperwork to post. Fill the same application form online and download it as a PDF.</p>
+        </div>
+        <div class="steps">
+            <a class="step-card" href="{{ route('online-application') }}"><div class="sn">1</div><h3>Application Form</h3><p>Choose your course and study centre, then fill your personal details.</p><span class="go">Start now <i class="bi bi-arrow-right"></i></span></a>
+            <a class="step-card" href="{{ route('online-application') }}"><div class="sn">2</div><h3>Academic Qualification</h3><p>Add your marks and upload your mark sheets, then accept the declaration.</p><span class="go">Continue <i class="bi bi-arrow-right"></i></span></a>
+            <a class="step-card" href="{{ route('online-application') }}"><div class="sn">3</div><h3>Payment</h3><p>Pay by UPI/QR or bank transfer and upload the receipt.</p><span class="go">Fee details <i class="bi bi-arrow-right"></i></span></a>
+            <a class="step-card" href="{{ route('online-application-status-check') }}"><div class="sn">4</div><h3>Status &amp; Form</h3><p>Track approval and download your filled admission form.</p><span class="go">Check status <i class="bi bi-arrow-right"></i></span></a>
+        </div>
+        <div class="steps-cta">
+            <a href="{{ route('online-application') }}" class="hbtn hbtn-primary"><i class="bi bi-pencil-square"></i> Apply Online</a>
+            <a href="{{ route('contact-us') }}" class="hbtn hbtn-ghost ms-2"><i class="bi bi-headset"></i> Talk to us</a>
+        </div>
+    </section>
+
     <section id="videos">
         <div class="container-fluid px-0">
             <div class="card no-radius border-0" style="background-color: #F9EFC8;">
@@ -1122,7 +1233,7 @@
                     }).join('') :
                     '<p>No content found.</p>';
 
-                $('#main-content').html(content);
+                $('#hero-media').html(content);
             }).fail(() => console.warn('Landing video could not be loaded.'));
 
             $.get('{{ route("fetch-landing-content") }}', (response) => {
@@ -1138,6 +1249,10 @@
                     '<p>No content found.</p>';
 
                 $('.welcome').html(content);
+                // The admin's headline becomes the hero title.
+                if (response.length && response[0].landing_headline) {
+                    $('#hero-headline').text(response[0].landing_headline);
+                }
             }).fail(() => console.warn('Landing headline could not be loaded.'));
 
             $.get('{{ route("fetch-landing-notice") }}', (response) => {

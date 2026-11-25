@@ -21,15 +21,15 @@
     $footTel       = preg_replace('/[^0-9+]/', '', $footPhone);
 @endphp
 <footer style="background-color: #7A0202;">
-    <div class="footer-brand d-flex align-items-center justify-content-center gap-3 px-3 pt-4 pb-2 text-center">
-        <img loading="lazy" decoding="async" src="{{ asset('assets/images/logo-web.png') }}" alt="" width="64" height="59" style="width:64px;height:auto;background:#fff;border-radius:50%;padding:3px;">
-        <x-org-name variant="footer" />
-    </div>
     <div class="container-fluid p-3">
         <div class="row">
             <div class="col-md-3">
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
+                        <div class="footer-brand d-flex align-items-center gap-3 mb-4">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/logo-web.png') }}" alt="" width="60" height="55" style="width:60px;height:auto;background:#fff;border-radius:50%;padding:3px;flex:0 0 auto;">
+                            <x-org-name variant="footer" style="white-space:normal;" />
+                        </div>
                         <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">
                             <div class="d-flex align-items-center">
                                 <img loading="lazy" decoding="async" src="{{ asset('assets/images/footer-office.png') }}" alt="office-img" class="office-img me-2">

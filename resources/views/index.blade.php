@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     @endsection
     @section('extracss')
-    <link rel="stylesheet" href="{{ asset('assets/css/home.css') }}?v=20261125b">
+    <link rel="stylesheet" href="{{ asset('assets/css/home.css') }}?v=20261125c">
     <style>
         /* main-content */
         #main-content {

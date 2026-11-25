@@ -50,7 +50,23 @@ class FormNotifier
         app()->runningInConsole() ? $job() : \Illuminate\Support\defer($job);
     }
 
-    private static function send(string $to, FormSubmissionMail $mail): void
+    /**
+     * Tell an applicant that the office approved or rejected their application.
+     * Sent after the admin's response; nothing happens when there is no valid email.
+     */
+    public static function statusChanged(string $what, bool $approved, ?string $email, ?string $name, ?string $reference, array $details = [], ?string $reason = null, ?string $nextStep = null): void
+    {
+        if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return;
+        }
+
+        $details = array_filter($details, fn ($v) => $v !== null && $v !== '');
+        $mail = new \App\Mail\StatusUpdateMail($what, $approved, $name, $reference, $details, $reason, $nextStep);
+        $job = fn () => self::send($email, $mail);
+        app()->runningInConsole() ? $job() : \Illuminate\Support\defer($job);
+    }
+
+    private static function send(string $to, \Illuminate\Mail\Mailable $mail): void
     {
         foreach ([1, 2] as $try) {
             try {

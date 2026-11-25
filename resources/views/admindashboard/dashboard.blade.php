@@ -322,6 +322,7 @@
                             <div class="card border-0 h-100" style="background-color: #FFF9F9;">
                                 <div class="card-body all-details">
                                     <div class="dashboard-view-data">
+                                        @include('admindashboard.partials.overview')
                                     </div>
                                     <div class="audit-log-admin-view-data" style="display:none;">
                                         <p class="text-muted text-center fze py-5"><i class="bi bi-hourglass-split me-2"></i>Loading audit logs...</p>

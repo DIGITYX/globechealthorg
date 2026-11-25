@@ -2383,6 +2383,12 @@ class AdminController extends Controller
             $registration->save();
         }
 
+        if (in_array($request->status, ["approved", "rejected"], true)) {
+            \App\Support\FormNotifier::statusChanged('employer registration', $request->status === "approved", $registration->email, $registration->contact_name, $registration->reference,
+                ['Organisation' => $registration->org_name, 'Employer ID' => $registration->employer_id],
+                $request->status === "rejected" ? $note : null);
+        }
+
         return response()->json([
             "status" => "success",
             "message" => $request->status === "approved"
@@ -2534,6 +2540,13 @@ class AdminController extends Controller
             $submission->rejected_at = null;
             $submission->is_read = true;
             $submission->save();
+        }
+
+        if (in_array($request->status, ["approved", "rejected"], true)) {
+            \App\Support\FormNotifier::statusChanged(str_replace(['-', '_'], ' ', (string) $submission->type) . ' application', $request->status === "approved",
+                $submission->email, $submission->name, $submission->reference,
+                ['Membership no.' => $submission->membership_no, 'Category' => $submission->category],
+                $request->status === "rejected" ? $note : null);
         }
 
         return response()->json([
@@ -3503,6 +3516,18 @@ class AdminController extends Controller
             }
         }
 
+        \App\Support\FormNotifier::statusChanged('online admission', true,
+            $status->online_applicant_email_id ?? $status->applicant_email_id ?? null,
+            $status->online_applicant_name ?? trim(($status->applicant_first_name ?? '') . ' ' . ($status->applicant_last_name ?? '')),
+            $status->online_applicant_applicstion_no ?? $status->application_no ?? null,
+            [
+                'Enrollment no.' => $enrollmentNo,
+                'Course' => $courseName,
+                'Institute' => $instituteName,
+            ],
+            null,
+            $enrollmentNo ? 'You can now log in to the student portal with your enrollment number.' : null);
+
         return response()->json([
             "status" => 200,
             "message" => "Student online admission approved successfully!",
@@ -3547,6 +3572,12 @@ class AdminController extends Controller
         $application->status = "reject";
         $application->rejected_reason = $validated["val"];
         $application->save();
+
+        \App\Support\FormNotifier::statusChanged('online admission', false,
+            $application->online_applicant_email_id ?? $application->applicant_email_id ?? null,
+            $application->online_applicant_name ?? trim(($application->applicant_first_name ?? '') . ' ' . ($application->applicant_last_name ?? '')),
+            $application->online_applicant_applicstion_no ?? $application->application_no ?? null,
+            [], $validated["val"]);
 
         return response()->json([
             "status" => 200,
@@ -20709,6 +20740,9 @@ class AdminController extends Controller
         $pledge->approved_at = now();
         $pledge->save();
 
+        \App\Support\FormNotifier::statusChanged('pledge', true, $pledge->email, $pledge->name, $pledge->pledge_no, [],
+            null, 'You can now download your pledge certificate from our website using your mobile number.');
+
         return response()->json(['status' => 200, 'message' => 'Pledge approved successfully! The pledger can now download the certificate with their mobile number.']);
     }
 
@@ -20736,6 +20770,9 @@ class AdminController extends Controller
         $pledge->status = 'rejected';
         $pledge->rejected_reason = $validated['val'];
         $pledge->save();
+
+        \App\Support\FormNotifier::statusChanged('pledge', false, $pledge->email, $pledge->name, $pledge->pledge_no, [], $validated['val'],
+            'You may submit a new pledge with the same mobile number.');
 
         return response()->json(['status' => 200, 'message' => 'Pledge rejected successfully!']);
     }
@@ -20920,6 +20957,9 @@ class AdminController extends Controller
         $verification->approved_at = now();
         $verification->save();
 
+        \App\Support\FormNotifier::statusChanged('enrollment verification request', true, $verification->email, $verification->applicant_name, $verification->application_no,
+            ['Reference no.' => $verification->ref_no, 'Candidate' => $verification->candidate_name]);
+
         return response()->json(['status' => 200, 'message' => 'Enrollment verification approved successfully! Reference number: ' . $verification->ref_no]);
     }
 
@@ -20946,6 +20986,9 @@ class AdminController extends Controller
         $verification->status = 'rejected';
         $verification->rejected_reason = $validated['val'];
         $verification->save();
+
+        \App\Support\FormNotifier::statusChanged('enrollment verification request', false, $verification->email, $verification->applicant_name, $verification->application_no,
+            ['Candidate' => $verification->candidate_name], $validated['val']);
 
         return response()->json(['status' => 200, 'message' => 'Enrollment verification rejected successfully!']);
     }
@@ -21539,6 +21582,10 @@ class AdminController extends Controller
                 return response()->json(['status' => 422, 'message' => $e->getMessage()], 422);
             }
 
+            \App\Support\FormNotifier::statusChanged('affiliation application', true, $application->email, $application->head_name ?: $application->org_name, $application->reference,
+                ['Institute' => $institute->institute_name, 'Centre code' => $institute->institute_code],
+                null, 'Our office will share your institute panel login details with you separately.');
+
             return response()->json([
                 'status' => 200,
                 'message' => 'Application approved. Institute ' . $institute->institute_name
@@ -21549,6 +21596,9 @@ class AdminController extends Controller
         }
 
         $application->reject($data['note'] ?? null);
+
+        \App\Support\FormNotifier::statusChanged('affiliation application', false, $application->email, $application->head_name ?: $application->org_name, $application->reference,
+            ['Institute' => $application->org_name], $data['note'] ?? null);
 
         return response()->json([
             'status' => 200,

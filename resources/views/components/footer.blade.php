@@ -19,6 +19,9 @@
     $footYoutube   = $useInfo && $useInfo->youtube ? $useInfo->youtube : 'javascript:void(0)';
     $footThread    = $useInfo && $useInfo->thread ? $useInfo->thread : 'https://www.threads.net/@globechealth';
     $footTel       = preg_replace('/[^0-9+]/', '', $footPhone);
+    // WhatsApp needs the number with country code and no "+": 9432719713 -> 919432719713
+    $footWhatsApp  = ltrim($footTel, '+');
+    if (strlen($footWhatsApp) === 10) { $footWhatsApp = '91' . $footWhatsApp; }
 @endphp
 <footer style="background-color: #7A0202;">
     <div class="container-fluid p-3">
@@ -123,3 +126,10 @@
         </div>
     </div>
 </footer>
+
+{{-- Floating WhatsApp chat button (opens a chat with the office number shown above). --}}
+<a href="https://wa.me/{{ $footWhatsApp }}?text={{ rawurlencode('Hello, I would like to know more about Globe Allied Healthcare Skill Council courses.') }}"
+   class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    <span class="whatsapp-float-text">Chat with us</span>
+</a>

@@ -233,6 +233,16 @@ class AffiliationController extends Controller
             $application->save();
         }
 
+        \App\Support\FormNotifier::submitted('affiliation application', [
+            'Reference' => $application->reference,
+            'Institute' => $application->org_name,
+            'Head of institute' => $application->head_name,
+            'State' => $application->state,
+            'Phone' => $application->phone,
+            'Email' => $application->email,
+            'Documents uploaded' => $files ? count($files, COUNT_RECURSIVE) - count($files) : 0,
+        ], $application->email, $application->head_name ?: $application->org_name, $application->reference);
+
         return response()->json([
             'status' => 200,
             'message' => 'Your application for affiliation has been received.',

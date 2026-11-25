@@ -113,4 +113,7 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    // Office inbox that receives an alert for every public form (see App\Support\FormNotifier).
+    'notify_address' => env('ADMIN_NOTIFY_EMAIL'),
+
 ];

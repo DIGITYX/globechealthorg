@@ -84,6 +84,14 @@ class EnrollmentVerificationController extends Controller
 
         EnrollmentVerification::create($row);
 
+        \App\Support\FormNotifier::submitted('enrollment verification request', [
+            'Application no.' => $row['application_no'],
+            'Applicant' => $row['applicant_name'],
+            'Organisation' => $row['organisation_name'] ?? null,
+            'Email' => $row['email'],
+            'Candidate' => $row['candidate_name'],
+        ], $row['email'], $row['applicant_name'], $row['application_no']);
+
         return back()->with('verification_success', 'Your enrollment verification request has been submitted successfully! Your application number is ' . $row['application_no'] . ' — please keep it safe. You can track your request from the Check Status tab. The request is now pending for admin approval.');
     }
 

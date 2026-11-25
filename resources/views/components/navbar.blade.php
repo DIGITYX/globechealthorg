@@ -1,5 +1,5 @@
 {{-- Responsive layer for the public site (phones, tablets, laptops). Bump ?v= after editing the file. --}}
-<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261124e">
+<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261124h">
 <a href="#page-content" class="skip-link">Skip to content</a>
 <header class="shadow fixed-top bg-light">
     <div id="notification-area">
@@ -256,6 +256,15 @@
                             contact us
                         </a>
                     </li>
+                    <li class="nav-item site-language notranslate" translate="no">
+                        <label for="site-language" class="visually-hidden">Language</label>
+                        <i class="bi bi-translate main-font" aria-hidden="true"></i>
+                        <select id="site-language" class="form-select form-select-sm shadow-none main-font">
+                            <option value="en">English</option>
+                            <option value="bn" lang="bn">বাংলা</option>
+                            <option value="hi" lang="hi">हिन्दी</option>
+                        </select>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -293,6 +302,39 @@
         window.addEventListener('resize', sync);
         window.addEventListener('load', sync);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+    })();
+
+    /* Language switch: Google Translate is loaded only when Bangla or Hindi is chosen. */
+    (function () {
+        var select = document.getElementById('site-language');
+        var match = document.cookie.match(/(?:^|; )googtrans=\/en\/(bn|hi)/);
+        var current = match ? match[1] : 'en';
+        if (select) select.value = current;
+
+        function setLanguage(lang) {
+            var host = location.hostname;
+            var expire = lang === 'en' ? '; expires=Thu, 01 Jan 1970 00:00:00 GMT' : '';
+            var value = lang === 'en' ? '' : '/en/' + lang;
+            document.cookie = 'googtrans=' + value + '; path=/' + expire;
+            document.cookie = 'googtrans=' + value + '; path=/; domain=.' + host.replace(/^www\./, '') + expire;
+            location.reload();
+        }
+        if (select) select.addEventListener('change', function () { setLanguage(this.value); });
+
+        if (current !== 'en') {
+            window.gahscTranslateInit = function () {
+                new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'bn,hi', autoDisplay: false }, 'google_translate_element');
+            };
+            var holder = document.createElement('div');
+            holder.id = 'google_translate_element';
+            holder.hidden = true;
+            document.body ? document.body.appendChild(holder) : document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(holder); });
+            var script = document.createElement('script');
+            script.src = 'https://translate.google.com/translate_a/element.js?cb=gahscTranslateInit';
+            script.async = true;
+            document.head.appendChild(script);
+            document.documentElement.setAttribute('lang', current);
+        }
     })();
     </script>
 </header>

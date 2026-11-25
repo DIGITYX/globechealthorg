@@ -924,6 +924,16 @@ class HomeController extends Controller
             'is_read' => false,
         ]);
 
+        \App\Support\FormNotifier::submitted('job application', [
+            'Position' => $application->job_title,
+            'Organisation' => $application->organization,
+            'Name' => $application->name,
+            'Phone' => $application->phone,
+            'Email' => $application->email,
+            'Experience' => $application->experience,
+            'Note' => $application->note,
+        ], $application->email, $application->name, 'JA-' . $application->id);
+
         return response()->json([
             'status' => 'success',
             'message' => 'Thank you, ' . explode(' ', trim($data['name']))[0]
@@ -969,6 +979,14 @@ class HomeController extends Controller
             'message' => trim($data['message']),
             'is_read' => false,
         ]);
+
+        \App\Support\FormNotifier::submitted('contact message', [
+            'Topic' => $topic,
+            'Name' => $contactMessage->name,
+            'Phone' => $contactMessage->phone,
+            'Email' => $contactMessage->email,
+            'Message' => $contactMessage->message,
+        ], $contactMessage->email, $contactMessage->name, 'CM-' . $contactMessage->id);
 
         return response()->json([
             'status' => 'success',

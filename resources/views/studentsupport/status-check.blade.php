@@ -36,15 +36,17 @@
     </div>
     @endif
 
+    @if(session('checked_application_no'))
     <div class="card border-0 shadow-sm mb-3" style="background-color: #f9f0c9;">
-        <div class="card-body">
-            <h6 class="main-font fw-bold text-center mb-3">Download Admission Form PDF</h6>
-            <div class="input-group">
-                <input type="text" class="form-control main-font fze shadow-none" id="pdf-application-no" placeholder="Enter Application Number">
-                <a href="javascript:void(0)" class="btn web-btn-2 main-font fze" id="download-pdf-btn">Download PDF</a>
-            </div>
+        <div class="card-body text-center">
+            <h6 class="main-font fw-bold mb-2">Your Admission Form</h6>
+            <p class="fze main-font text-muted mb-3">Download the filled-in application form for application no. {{ session('checked_application_no') }}.</p>
+            <a href="{{ route('download-admission-pdf', session('checked_application_no')) }}" class="btn web-btn-2 main-font fze px-4"><i class="bi bi-file-earmark-pdf me-2"></i>Download Admission Form (PDF)</a>
         </div>
     </div>
+    @else
+    <p class="fze main-font text-muted mb-3"><i class="bi bi-info-circle me-1"></i>Enter your details below to see your status and download your admission form.</p>
+    @endif
 
     <form method="POST" action="{{ route('status-check-admission') }}">
         @csrf
@@ -81,16 +83,4 @@
         <button type="submit" class="btn btn-outline-success fze w-100 mt-3">Submit</button>
     </form>
 
-    @section('extrajs')
-    <script>
-        document.getElementById('download-pdf-btn').addEventListener('click', function() {
-            const appNo = document.getElementById('pdf-application-no').value.trim();
-            if (!appNo) {
-                alert('Please enter your application number');
-                return;
-            }
-            window.open('{{ url("download-admission-pdf") }}/' + appNo, '_blank');
-        });
-    </script>
-    @endsection
 </x-online-admission>

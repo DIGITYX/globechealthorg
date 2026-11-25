@@ -21,6 +21,32 @@ class OnlineApplication extends Model
         'online_applicant_profile', 'online_applicant_aadhaar_document', 'online_applicant_signature',
         'online_applicant_applicstion_no', 'status', 'rejected_reason', 'applicant_institute', 'admission_pdf',
         'payment_status', 'payment_mode', 'payment_transaction_id', 'payment_document',
+        // Fields of the printed "Application for Admission" form.
+        'admission_type', 'semester_applied', 'marital_status', 'whatsapp_no', 'experience',
+        'reference_through', 'reference_contact', 'declaration_accepted_at',
+        'payment_date', 'payment_bank', 'payment_amount',
+    ];
+
+    protected $casts = [
+        'declaration_accepted_at' => 'datetime',
+        'payment_date' => 'date',
+    ];
+
+    /** Choices on the printed form. */
+    public const ADMISSION_TYPES = ['Fresh', 'Lateral', 'On Demand'];
+    public const MARITAL_STATUSES = ['Unmarried', 'Married', 'Divorced', 'Widowed'];
+
+    /** The student's declaration, word for word from the printed form. */
+    public const DECLARATION = [
+        'I do hereby declare that the statement given above is true, correct and to the best of my knowledge.',
+        'I understand that the fees once paid will not be refunded.',
+        'I hereby tender that I will regularly attend the classes and will maintain at least 75% attendance in my class.',
+        'During the course of study I will not be in any kind of regular job either in any Govt., semi Govt. or Pvt. Authority/Co.',
+        'During the course of study I will not do any other regular course from any other University/College.',
+        'If I am found ineligible for admission to this course, at any stage, the aforesaid institute shall be entitled to reject my application even if my result has been finally declared and consequently such result would also be void.',
+        'I will not indulge in any sort of legal cases, whether criminal/civil during the course of study.',
+        'I will not involve in malpractice, misconduct, fraud in any manner during any tenure of study in the Globe Allied Healthcare Skill Council center.',
+        'I have gone through the rules, regulations, and educational programs offered by the said institute.',
     ];
 
     public function academicDetails()

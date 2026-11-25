@@ -37,9 +37,7 @@
                                 <a href="javascript:void(0)" data-id="{{ $data->online_applicant_applicstion_no }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Approve Student" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2 approved-btn"><i class="fa-solid fa-check"></i></a>
                                 <a href="javascript:void(0)" data-id="{{ $data->online_applicant_applicstion_no }}" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal" class="btn btn-outline-warning shadow-none no-radius w-100 fze me-2 reject-btn"><i class="fa-solid fa-xmark" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Reject Student"></i></a>
                                 <a href="javascript:void(0)" data-id="{{ $data->online_applicant_applicstion_no }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Delete Student" class="btn btn-outline-danger shadow-none no-radius w-100 fze me-2 delete-btn"><i class="fa-solid fa-trash"></i></a>
-                                @if($data->status == 'approved')
                                 <a href="{{ route('download-admission-pdf', $data->online_applicant_applicstion_no) }}" target="_blank" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Download PDF" class="btn btn-outline-primary shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-file-pdf"></i></a>
-                                @endif
                             </div>
                         </td>
                     </tr>
@@ -93,6 +91,26 @@
                             <tr>
                                 <td class="text-capitalize main-font fze">physical challenged?</td>
                                 <td class="text-capitalize main-font fze">{{ $data->online_applicant_physical_status }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">admission type / semester-year</td>
+                                <td class="main-font fze">{{ $data->admission_type ?? 'N/A' }} / {{ $data->semester_applied ?? 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">marital status</td>
+                                <td class="main-font fze">{{ $data->marital_status ?? 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">whatsapp</td>
+                                <td class="main-font fze">{{ $data->whatsapp_no ?? 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">experience</td>
+                                <td class="main-font fze">{{ $data->experience ?? 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">reference through</td>
+                                <td class="main-font fze">{{ $data->reference_through ?? 'N/A' }}@if($data->reference_contact) ({{ $data->reference_contact }})@endif</td>
                             </tr>
                             <tr>
                                 <td class="text-capitalize main-font fze">blood group</td>
@@ -165,6 +183,10 @@
                                 <td class="text-capitalize main-font fze">{{ $data->payment_transaction_id ?? 'N/A' }}</td>
                             </tr>
                             <tr>
+                                <td class="text-capitalize main-font fze">payment date / bank / amount</td>
+                                <td class="main-font fze">{{ $data->payment_date?->format('d-m-Y') ?? 'N/A' }} / {{ $data->payment_bank ?: 'N/A' }} / {{ $data->payment_amount ? '₹' . number_format($data->payment_amount, 2) : 'N/A' }}</td>
+                            </tr>
+                            <tr>
                                 <td class="text-capitalize main-font fze">payment screenshot</td>
                                 <td class="text-capitalize main-font fze">
                                     @if($data->payment_document)
@@ -194,7 +216,25 @@
                                 <td class="text-capitalize main-font fze">last qualification</td>
                                 <td class="text-capitalize main-font fze">
                                     {{ $data->academicDetails?->last_qualification ?? 'N/A' }}
-                                    <div class="d-flex align-items-center">
+                                    @if($data->academicDetails && count($data->academicDetails->qualificationRows()))
+                                    <div class="table-responsive my-2">
+                                        <table class="table table-sm table-bordered mb-0 fze">
+                                            <thead><tr><th>Exam</th><th>School / College</th><th>Board / University</th><th>Passing</th><th>Marks</th><th>%</th></tr></thead>
+                                            <tbody>
+                                            @foreach($data->academicDetails->qualificationRows() as $q)
+                                                <tr><td>{{ $q['label'] }}@if($q['name']) ({{ $q['name'] }})@endif</td><td>{{ $q['school'] }}</td><td>{{ $q['board'] }}</td><td>{{ $q['passing'] }}</td><td>{{ $q['marks'] }}</td><td>{{ $q['percentage'] }}</td></tr>
+                                            @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    @endif
+                                    <div class="d-flex align-items-center flex-wrap gap-2">
+                                        @if($data->academicDetails?->professional_document)
+                                        <a href="{{ asset('storage/'. $data->academicDetails->professional_document) }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0">professional</a>
+                                        @endif
+                                        @if($data->academicDetails?->experience_document)
+                                        <a href="{{ asset('storage/'. $data->academicDetails->experience_document) }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0">experience</a>
+                                        @endif
                                         <a href="{{ $data->academicDetails?->diploma ? asset('storage/'. $data->academicDetails->diploma) : 'javascript:void(0)' }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 me-2 {{ !$data->academicDetails?->diploma ? 'disabled opacity-50' : '' }}">Diploma or Equivalent</a>
                                         <a href="{{ $data->academicDetails?->class_twelveth ? asset('storage/'. $data->academicDetails->class_twelveth) : 'javascript:void(0)' }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 me-2 {{ !$data->academicDetails?->class_twelveth ? 'disabled opacity-50' : '' }}">class 12th</a>
                                         <a href="{{ $data->academicDetails?->class_tenth ? asset('storage/'. $data->academicDetails->class_tenth) : 'javascript:void(0)' }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 {{ !$data->academicDetails?->class_tenth ? 'disabled opacity-50' : '' }}">class 10th</a>

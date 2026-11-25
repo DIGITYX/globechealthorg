@@ -3854,6 +3854,8 @@ class AdminController extends Controller
             'applicant_institute as institute_name',
             'status', 'rejected_reason',
             'payment_status', 'payment_mode', 'payment_transaction_id', 'payment_document',
+            'admission_type', 'semester_applied', 'marital_status', 'whatsapp_no', 'experience',
+            'reference_through', 'reference_contact', 'payment_date', 'payment_bank', 'payment_amount',
         );
 
         if ($request->filled('institute')) {

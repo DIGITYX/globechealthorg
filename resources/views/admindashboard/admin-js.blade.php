@@ -13696,6 +13696,7 @@ function dsFormatDisplay(dateStr) {
             }
             var html = '';
             data.forEach(function(s, i) {
+                (window.onlineAdmissionRows = window.onlineAdmissionRows || {})[s.application_no] = s;
                 html += '<tr>';
                 html += '<td class="fze">' + (i+1) + '</td>';
                 html += '<td class="fze">' + s.application_no + '</td>';
@@ -13728,6 +13729,7 @@ function dsFormatDisplay(dateStr) {
             }
             var html = '';
             data.forEach(function(s, i) {
+                (window.onlineAdmissionRows = window.onlineAdmissionRows || {})[s.application_no] = s;
                 var photoSrc = s.profile ? '/storage/' + s.profile : '';
                 html += '<tr>';
                 html += '<td class="fze">' + (i+1) + '</td>';
@@ -13769,6 +13771,7 @@ function dsFormatDisplay(dateStr) {
             }
             var html = '';
             data.forEach(function(s, i) {
+                (window.onlineAdmissionRows = window.onlineAdmissionRows || {})[s.application_no] = s;
                 html += '<tr>';
                 html += '<td class="fze">' + (i+1) + '</td>';
                 html += '<td class="fze">' + s.application_no + '</td>';
@@ -13822,6 +13825,18 @@ function dsFormatDisplay(dateStr) {
         $('#online-view-batch').text(d.batch || '—');
         $('#online-view-year').text(d.year || '—');
         $('#online-view-institute').text(d.institute || '—');
+        // Fields of the printed admission form (from the loaded row).
+        var row = (window.onlineAdmissionRows || {})[d.id] || {};
+        $('#online-view-admission-type').text(row.admission_type || '—');
+        $('#online-view-semester').text(row.semester_applied || '—');
+        $('#online-view-marital').text(row.marital_status || '—');
+        $('#online-view-whatsapp').text(row.whatsapp_no || '—');
+        $('#online-view-experience').text(row.experience || '—');
+        $('#online-view-reference').text(row.reference_through ? row.reference_through + (row.reference_contact ? ' (' + row.reference_contact + ')' : '') : '—');
+        var payDate = row.payment_date ? String(row.payment_date).slice(0, 10).split('-').reverse().join('-') : '—';
+        var payAmt = row.payment_amount ? '\u20B9' + parseFloat(row.payment_amount).toLocaleString('en-IN', { minimumFractionDigits: 2 }) : '—';
+        $('#online-view-payment-extra').text(payDate + ' / ' + (row.payment_bank || '—') + ' / ' + payAmt);
+        $('#online-view-form-pdf').attr('href', '{{ url('download-admission-pdf') }}/' + encodeURIComponent(d.id));
         // Payment info
         var payStatus = d.paymentStatus || 'not submitted';
         var payColor = payStatus === 'submitted' ? '#28a745' : '#dc3545';

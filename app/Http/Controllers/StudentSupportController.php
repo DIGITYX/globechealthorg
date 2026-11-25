@@ -204,6 +204,11 @@ public function onlineApplication(Request $request)
                 "applicant-CHMonths" => "required",
                 'applicant-CYear' => 'required',
                 "applicant-DOB" => "required",
+                "applicant-admission-type" => "required|in:" . implode(',', OnlineApplication::ADMISSION_TYPES),
+                "applicant-semester" => "required|string|max:50",
+                "applicant-marital" => "required|in:" . implode(',', OnlineApplication::MARITAL_STATUSES),
+                "applicant-whatsapp" => "nullable|digits:10",
+                "applicant-experience" => "nullable|string|max:255",
                 "applicant-profile" => "required|mimes:jpg,png,jpeg|max:300",
                 "applicant-aadhaar" => "required|mimes:pdf|max:300",
                 "applicant-signature" => "required|mimes:jpg,png,jpeg|max:300",
@@ -275,6 +280,10 @@ public function onlineApplication(Request $request)
                 "applicant-CHMonths.required" => "Please select your month.",
                 "applicant-DOB.required" => "Please select your date of birth.",
                 'applicant-CYear.required' => 'Please select your year.',
+                "applicant-admission-type.required" => "Please choose Fresh, Lateral or On Demand admission.",
+                "applicant-semester.required" => "Please choose the semester / year you are applying for.",
+                "applicant-marital.required" => "Please select your marital status.",
+                "applicant-whatsapp.digits" => "WhatsApp number must be 10 digits.",
                 "applicant-profile.required" =>
                     "Please upload your profile picture.",
                 "applicant-profile.mimes" =>
@@ -344,6 +353,11 @@ public function onlineApplication(Request $request)
             "online_applicant_post" => $getData["online-applicant-post"],
             "online_applicant_state" => $getData["online-applicant-state"],
             "applicant_institute" => $getData["applicant-institute"],
+            "admission_type" => $getData["applicant-admission-type"],
+            "semester_applied" => $getData["applicant-semester"],
+            "marital_status" => $getData["applicant-marital"],
+            "whatsapp_no" => $getData["applicant-whatsapp"] ?? null,
+            "experience" => $getData["applicant-experience"] ?? null,
         ];
 
         if ($request->hasFile("applicant-profile")) {
@@ -375,6 +389,42 @@ public function onlineApplication(Request $request)
                 "pdf_generated",
                 "Your admission form PDF will be generated when you download it from the status check page.",
             );
+    }
+
+    /**
+     * Validation for the printed form's qualification table: school, month and
+     * year of passing and marks for each row, plus the optional professional /
+     * other rows, experience certificate, reference and declaration.
+     */
+    private static function paperFormAcademicRules(array $required): array
+    {
+        $rules = [];
+        $month = 'date_format:Y-m|before_or_equal:' . now()->format('Y-m');
+        $marks = function (string $row) use (&$rules) {
+            $rules[$row . '_marks_obtained'] = 'nullable|numeric|min:0|lte:' . $row . '_marks_total';
+            $rules[$row . '_marks_total'] = 'nullable|numeric|gt:0|required_with:' . $row . '_marks_obtained';
+        };
+        foreach ($required as $row => $isRequired) {
+            $req = $isRequired ? 'required' : 'nullable';
+            $rules[$row . '_school'] = $req . '|string|max:255';
+            $rules[$row . '_passing'] = $req . '|' . $month;
+            $marks($row);
+        }
+        foreach (['professional', 'others'] as $row) {
+            foreach (['_name', '_school', '_board_council'] as $suffix) {
+                $rules[$row . $suffix] = 'nullable|string|max:255';
+            }
+            $rules[$row . '_passing'] = 'nullable|' . $month;
+            $rules[$row . '_percentage'] = 'nullable|numeric|min:0|max:100';
+            $marks($row);
+        }
+        $rules['professional-document'] = 'nullable|mimes:pdf|max:300';
+        $rules['experience-document'] = 'nullable|mimes:pdf|max:300';
+        $rules['reference-through'] = 'nullable|string|max:255';
+        $rules['reference-contact'] = 'nullable|digits:10';
+        $rules['declaration'] = 'accepted';
+
+        return $rules;
     }
 
     public function OnlineapplyAcademicdetails()
@@ -435,17 +485,22 @@ public function onlineApplication(Request $request)
                 "last-qualification" => "required",
                 "class-tenth-board" => "required|string|max:255",
                 "class-tenth-percentage" => "required|numeric|min:0|max:100",
-                "class-tenth-document" => "required|max:300",
+                "class-tenth-document" => "required|mimes:pdf|max:300",
                 "class-twelveth-board" => ($twelveRequired ? "required" : "nullable") . "|string|max:255",
                 "class-twelveth-percentage" => ($twelveRequired ? "required" : "nullable") . "|numeric|min:0|max:100",
-                "class-twelveth-document" => ($twelveRequired ? "required" : "nullable") . "|max:300",
+                "class-twelveth-document" => ($twelveRequired ? "required" : "nullable") . "|mimes:pdf|max:300",
                 "diploma-board" => ($diplomaRequired ? "required" : "nullable") . "|string|max:255",
                 "diploma-percentage" => ($diplomaRequired ? "required" : "nullable") . "|numeric|min:0|max:100",
-                "diploma-document" => ($diplomaRequired ? "required" : "nullable") . "|max:300",
+                "diploma-document" => ($diplomaRequired ? "required" : "nullable") . "|mimes:pdf|max:300",
                 "master-board" => ($masterRequired ? "required" : "nullable") . "|string|max:255",
                 "master-percentage" => ($masterRequired ? "required" : "nullable") . "|numeric|min:0|max:100",
-                "master-document" => ($masterRequired ? "required" : "nullable") . "|max:300",
-            ],
+                "master-document" => ($masterRequired ? "required" : "nullable") . "|mimes:pdf|max:300",
+            ] + self::paperFormAcademicRules([
+                'class_tenth' => true,
+                'class_twelveth' => $twelveRequired,
+                'diploma' => $diplomaRequired,
+                'master' => $masterRequired,
+            ]),
             [
                 "last-qualification.required" =>
                     "Please select your last qualification",
@@ -505,6 +560,15 @@ public function onlineApplication(Request $request)
                     "Please upload master document",
                 "master-document.max" =>
                     "File size should not be greater than 300KB for master document",
+                "*.mimes" => "Please upload a PDF file.",
+                "*_school.required" => "Please enter the name of the school / college.",
+                "*_passing.required" => "Please enter the month and year of passing.",
+                "*_passing.date_format" => "Please enter the month and year of passing.",
+                "*_passing.before_or_equal" => "The year of passing cannot be in the future.",
+                "*_marks_total.required_with" => "Please enter the total marks as well.",
+                "*_marks_obtained.lte" => "Marks obtained cannot be more than the total marks.",
+                "reference-contact.digits" => "Reference contact number must be 10 digits.",
+                "declaration.accepted" => "Please accept the declaration to continue.",
             ],
         );
 
@@ -564,6 +628,18 @@ public function onlineApplication(Request $request)
             "master_board_council" => $request->input("master-board"),
             "master_percentage" => $request->input("master-percentage"),
         ];
+        foreach (['class_tenth', 'class_twelveth', 'diploma', 'master', 'professional', 'others'] as $row) {
+            $matchData[$row . '_school'] = $request->input($row . '_school');
+            $matchData[$row . '_passing'] = $request->input($row . '_passing');
+            $got = $request->input($row . '_marks_obtained');
+            $total = $request->input($row . '_marks_total');
+            $matchData[$row . '_marks'] = ($got !== null && $got !== '' && $total) ? ($got + 0) . ' / ' . ($total + 0) : null;
+        }
+        foreach (['professional', 'others'] as $row) {
+            $matchData[$row . '_name'] = $request->input($row . '_name');
+            $matchData[$row . '_board_council'] = $request->input($row . '_board_council');
+            $matchData[$row . '_percentage'] = $request->input($row . '_percentage');
+        }
 
         if ($request->hasFile("class-tenth-document")) {
             $matchData["class_tenth"] = $request
@@ -585,8 +661,20 @@ public function onlineApplication(Request $request)
                 ->file("master-document")
                 ->store("studentdetails", "public");
         }
+        if ($request->hasFile("professional-document")) {
+            $matchData["professional_document"] = $request->file("professional-document")->store("studentdetails", "public");
+        }
+        if ($request->hasFile("experience-document")) {
+            $matchData["experience_document"] = $request->file("experience-document")->store("studentdetails", "public");
+        }
 
-        $result = AdmissionAcademicDetails::create($matchData);
+        $result = AdmissionAcademicDetails::updateOrCreate(['application_no' => $applicationNo], $matchData);
+
+        $onlineApplication->update([
+            'reference_through' => $request->input('reference-through'),
+            'reference_contact' => $request->input('reference-contact'),
+            'declaration_accepted_at' => now(),
+        ]);
 
         return redirect()
             ->route('online-payment-page')
@@ -639,7 +727,12 @@ public function onlineApplication(Request $request)
             'payment_mode' => 'required|in:qr,bank_transfer',
             'payment_transaction_id' => 'required_if:payment_mode,bank_transfer|nullable|string|max:100',
             'payment_document' => 'required|mimes:png,jpg,jpeg,pdf|max:2048',
+            'payment_date' => 'required|date|before_or_equal:today|after_or_equal:' . now()->subMonths(3)->toDateString(),
+            'payment_bank' => 'nullable|string|max:255',
         ], [
+            'payment_date.required' => 'Please enter the date of payment.',
+            'payment_date.before_or_equal' => 'Payment date cannot be in the future.',
+            'payment_date.after_or_equal' => 'Payment date looks too old. Please check it.',
             'payment_mode.required' => 'Please select a payment option.',
             'payment_mode.in' => 'Invalid payment mode.',
             'payment_transaction_id.required_if' => 'Please enter Transaction ID / UTR Number.',
@@ -648,6 +741,11 @@ public function onlineApplication(Request $request)
             'payment_document.mimes' => 'File must be PNG, JPG, JPEG, or PDF.',
             'payment_document.max' => 'File size must not exceed 2 MB.',
         ]);
+
+        // Only the application started in this browser can be paid for here.
+        if ((string) $request->application_no !== (string) session('applicationo')) {
+            return response()->json(['status' => 'error', 'message' => 'Your session has expired. Please start the application again.'], 419);
+        }
 
         $application = OnlineApplication::where('online_applicant_applicstion_no', $request->application_no)->first();
 
@@ -673,6 +771,9 @@ public function onlineApplication(Request $request)
             'payment_status' => 'submitted',
             'payment_mode' => $request->payment_mode,
             'payment_transaction_id' => $request->payment_transaction_id,
+            'payment_date' => $request->payment_date,
+            'payment_bank' => $request->payment_bank,
+            'payment_amount' => self::amountDue($application),
         ];
 
         if ($request->hasFile('payment_document')) {
@@ -707,10 +808,27 @@ public function onlineApplication(Request $request)
         ]);
     }
 
+    /** What the applicant pays now: the full fee for full-payment departments, else admission + registration. */
+    public static function amountDue(OnlineApplication $application): ?float
+    {
+        $course = CreateCourse::where('academic_course_name', $application->online_applicant_chcourse)->first();
+        if (!$course) {
+            return null;
+        }
+        $dept = \App\Models\CreateDepartment::where('academic_department_name', $course->department)->first();
+        if ($dept && $dept->full_payment) {
+            return (float) $course->academic_total_fees;
+        }
+
+        return (float) $course->academic_admission_fees + (float) $course->academic_registration_fees;
+    }
+
     public function generateAdmissionPDF($application)
     {
         $logoPath = public_path("assets/images/logo.png");
         $logoBase64 = file_exists($logoPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath)) : null;
+        $headerPath = public_path("assets/images/admission-form-header.png");
+        $headerBase64 = file_exists($headerPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($headerPath)) : null;
 
         $photoBase64 = null;
         if ($application->online_applicant_profile) {
@@ -742,6 +860,9 @@ public function onlineApplication(Request $request)
         $data = [
             "application" => $application,
             "logoBase64" => $logoBase64,
+            "headerBase64" => $headerBase64,
+            "centreCode" => optional($application->institute)->institute_code,
+            "amountDue" => $application->payment_amount ?? self::amountDue($application),
             "photoBase64" => $photoBase64,
             "signatureBase64" => $signatureBase64,
             "academicDetails" => $academicDetails,
@@ -751,14 +872,16 @@ public function onlineApplication(Request $request)
 
         $pdf = Pdf::loadView("studentsupport.admission-form-pdf", $data);
         $pdf->setPaper("A4", "portrait");
+        $pdf->setOption("isFontSubsettingEnabled", true);
 
-        $filename =
-            "admission-form-" .
-            $application->online_applicant_applicstion_no .
-            ".pdf";
-        $path = "studentdetails/pdfs/" . $filename;
+        // Random suffix: the public storage folder must not serve a form (with
+        // Aadhaar number) to anyone who guesses an application number.
+        $path = "studentdetails/pdfs/admission-form-" . $application->online_applicant_applicstion_no . "-" . \Illuminate\Support\Str::random(24) . ".pdf";
 
         Storage::disk("public")->put($path, $pdf->output());
+        if ($application->admission_pdf && $application->admission_pdf !== $path) {
+            Storage::disk("public")->delete($application->admission_pdf);
+        }
 
         $application->update(["admission_pdf" => $path]);
 
@@ -772,16 +895,20 @@ public function onlineApplication(Request $request)
             $applicationNo,
         )->first();
 
-        if (!$application) {
-            return back()->with(
+        $allowed = \Illuminate\Support\Facades\Auth::guard('admin')->check()
+            || in_array((string) $applicationNo, (array) session('admission_pdf_allowed', []), true)
+            || (string) session('applicationo') === (string) $applicationNo;
+
+        if (!$application || !$allowed) {
+            return redirect()->route('online-application-status-check')->with(
                 "error",
-                "No application found with this number.",
+                "Please check your application status first (application number, date of birth and institute), then download the form.",
             );
         }
 
-        if (!$application->admission_pdf) {
-            $this->generateAdmissionPDF($application);
-        }
+        // Always rebuild so the form shows the latest details and status.
+        $this->generateAdmissionPDF($application);
+        $application->refresh();
 
         $pdfPath = Storage::disk('public')->path($application->admission_pdf);
 
@@ -841,6 +968,11 @@ public function onlineApplication(Request $request)
                 "No application found with the provided details.",
             );
         }
+
+        $allowed = (array) session('admission_pdf_allowed', []);
+        $allowed[] = (string) $statusdata->online_applicant_applicstion_no;
+        session(['admission_pdf_allowed' => array_values(array_unique(array_slice($allowed, -5)))]);
+        session()->flash('checked_application_no', $statusdata->online_applicant_applicstion_no);
 
         if ($statusdata->status === "reject") {
             return back()

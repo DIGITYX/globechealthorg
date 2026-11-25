@@ -65,6 +65,29 @@
                 </div>
             </div>
             <div class="row">
+                <div class="col-md-6 pe-md-1 mb-1">
+                    <div class="form-floating">
+                        <input type="tel" inputmode="numeric" class="form-control shadow-none main-font fze" id="applicant-whatsapp"
+                            name="applicant-whatsapp" placeholder="WhatsApp number" value="{{ old('applicant-whatsapp') }}">
+                        <label for="applicant-whatsapp" class="main-font fze">WhatsApp No. (if different)</label>
+                    </div>
+                    @error('applicant-whatsapp')
+                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div class="col-md-6 ps-md-1 mb-1">
+                    <select aria-label="Marital Status" id="applicant-marital" class="form-select py-3 shadow-none main-font fze" name="applicant-marital">
+                        <option class="fze main-font" value="">Marital Status</option>
+                        @foreach(\App\Models\OnlineApplication::MARITAL_STATUSES as $ms)
+                            <option class="fze main-font" value="{{ $ms }}" {{ old('applicant-marital') == $ms ? 'selected' : '' }}>{{ $ms }}</option>
+                        @endforeach
+                    </select>
+                    @error('applicant-marital')
+                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+            <div class="row">
                 <div class="col me-1 mb-1">
                     <div class="form-floating">
                         <input type="number" class="form-control shadow-none main-font fze" id="aadhaar-no"
@@ -78,17 +101,17 @@
                 <div class="col ms-1 mb-1">
                     <select aria-label="Category" id="applicant-caste" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-caste" value="{{ old('applicant-caste') }}">
-                        <option class="fze main-font" value="">Category</option>
+                        <option class="fze main-font" value="">Community / Category</option>
                         <option class="fze main-font" value="Unreserved"
-                            {{ old('applicant-caste') == 'Unreserved' ? 'checked' : '' }}>Unreserved</option>
+                            {{ old('applicant-caste') == 'Unreserved' ? 'selected' : '' }}>General (Unreserved)</option>
                         <option class="fze main-font" value="ST"
-                            {{ old('applicant-caste') == 'ST' ? 'checked' : '' }}>ST</option>
+                            {{ old('applicant-caste') == 'ST' ? 'selected' : '' }}>ST</option>
                         <option class="fze main-font" value="SC"
-                            {{ old('applicant-caste') == 'SC' ? 'checked' : '' }}>SC</option>
+                            {{ old('applicant-caste') == 'SC' ? 'selected' : '' }}>SC</option>
                         <option class="fze main-font" value="OBC"
-                            {{ old('applicant-caste') == 'OBC' ? 'checked' : '' }}>OBC</option>
+                            {{ old('applicant-caste') == 'OBC' ? 'selected' : '' }}>OBC</option>
                         <option class="fze main-font" value="EWS"
-                            {{ old('applicant-caste') == 'EWS' ? 'checked' : '' }}>Economically Weaker Section</option>
+                            {{ old('applicant-caste') == 'EWS' ? 'selected' : '' }}>Economically Weaker Section</option>
                     </select>
                     @error('applicant-caste')
                         <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -97,24 +120,24 @@
             </div>
             <div class="row">
                 <div class="col me-1 mb-1">
-                    <P class="text-capitalize main-font fze">Gender</P>
+                    <p class="text-capitalize main-font fze mb-1">Sex</p>
                     <div class="form-check form-check-inline">
                         <input class="form-check-input shadow-none main-font fze" type="radio"
-                            name="inlineRadioOptions" id="applicant-Gender" value="Male"
+                            name="inlineRadioOptions" id="applicant-gender-male" value="Male"
                             {{ old('inlineRadioOptions') == 'Male' ? 'checked' : '' }}>
-                        <label class="form-check-label main-font fze" for="applicant-Gender">Male</label>
+                        <label class="form-check-label main-font fze" for="applicant-gender-male">Male</label>
                     </div>
                     <div class="form-check form-check-inline">
                         <input class="form-check-input shadow-none main-font fze" type="radio"
-                            name="inlineRadioOptions" id="applicant-Gender" value="Female"
+                            name="inlineRadioOptions" id="applicant-gender-female" value="Female"
                             {{ old('inlineRadioOptions') == 'Female' ? 'checked' : '' }}>
-                        <label class="form-check-label main-font fze" for="applicant-Gender">Female</label>
+                        <label class="form-check-label main-font fze" for="applicant-gender-female">Female</label>
                     </div>
                     <div class="form-check form-check-inline">
                         <input class="form-check-input shadow-none main-font fze" type="radio"
-                            name="inlineRadioOptions" id="applicant-Gender" value="Others"
+                            name="inlineRadioOptions" id="applicant-gender-others" value="Others"
                             {{ old('inlineRadioOptions') == 'Others' ? 'checked' : '' }}>
-                        <label class="form-check-label main-font fze" for="applicant-Gender">Others</label>
+                        <label class="form-check-label main-font fze" for="applicant-gender-others">Others</label>
                     </div>
                     @error('inlineRadioOptions')
                         <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -184,6 +207,18 @@
                             {{ old('applicant-BG') == 'O-' ? 'selected' : '' }}>O-</option>
                     </select>
                     @error('applicant-BG')
+                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 mb-1">
+                    <div class="form-floating">
+                        <input type="text" class="form-control shadow-none main-font fze" id="applicant-experience" maxlength="255"
+                            name="applicant-experience" placeholder="Experience" value="{{ old('applicant-experience') }}">
+                        <label for="applicant-experience" class="main-font fze">Work Experience (if any)</label>
+                    </div>
+                    @error('applicant-experience')
                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                     @enderror
                 </div>
@@ -291,6 +326,27 @@
                         <option class="fze main-font" value="">Choose Year</option>
                     </select>
                     @error('applicant-CYear')
+                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pe-1 mb-1">
+                    <select aria-label="Admission Type" id="applicant-admission-type" class="form-select py-3 shadow-none main-font fze" name="applicant-admission-type">
+                        <option class="fze main-font" value="">Admission Type (Fresh / Lateral / On Demand)</option>
+                        @foreach(\App\Models\OnlineApplication::ADMISSION_TYPES as $at)
+                            <option class="fze main-font" value="{{ $at }}" {{ old('applicant-admission-type', 'Fresh') == $at ? 'selected' : '' }}>{{ $at }}</option>
+                        @endforeach
+                    </select>
+                    @error('applicant-admission-type')
+                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div class="col-md-6 ps-1 mb-1">
+                    <select aria-label="Semester / Year Applied For" id="applicant-semester" class="form-select py-3 shadow-none main-font fze" name="applicant-semester">
+                        <option class="fze main-font" value="">Semester / Year Applied For</option>
+                    </select>
+                    @error('applicant-semester')
                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                     @enderror
                 </div>
@@ -479,6 +535,7 @@
             // ── Input restrictions ──
             $(document).on('input', '#applicant-mobile-number', function() { this.value = this.value.replace(/\D/g, '').slice(0, 10); });
             $(document).on('input', '#aadhaar-no', function() { this.value = this.value.replace(/\D/g, '').slice(0, 12); });
+            $(document).on('input', '#applicant-whatsapp', function() { this.value = this.value.replace(/\D/g, '').slice(0, 10); });
 
             // ── Name validation: only letters, spaces, dots, hyphens, apostrophes ──
             var nameRegex = /^[A-Za-z.'\s-]+$/;
@@ -650,6 +707,7 @@
                                         '" data-semyearly-fees="' + (value
                                             .academic_semoryearly_fees || '') +
                                         '" data-full-payment="' + deptFullPay + '"' +
+                                        ' data-sem-or-year="' + (value.choose_sem_or_year || '') + '" data-sem-count="' + (value.choose_sem_or_year_count || '') + '"' +
                                         ' class="text-capitalize main-font fze">' +
                                         value.academic_course_name + '</option>');
                                 });
@@ -725,6 +783,31 @@
                 });
 
                 populateBatchMonths('#applicant-CHcourse', '#applicant-CSession', '#applicant-CHMonths');
+
+                // Semester / Year applied for: from the chosen course ("Semester" × 4 →
+                // 1st … 4th Semester). Fresh admission starts at the first one.
+                var oldSemester = @json(old('applicant-semester'));
+                function ordinal(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+                function populateSemesters() {
+                    var $opt = $('#applicant-CHcourse option:selected');
+                    var unit = String($opt.data('sem-or-year') || '').toLowerCase().indexOf('year') !== -1 ? 'Year' : 'Semester';
+                    var count = parseInt($opt.data('sem-count'), 10);
+                    if (!count || count < 1 || count > 12) count = unit === 'Year' ? 5 : 8;
+                    var html = '<option value="">Semester / Year Applied For</option>';
+                    for (var i = 1; i <= count; i++) {
+                        var label = ordinal(i) + ' ' + unit;
+                        html += '<option value="' + label + '">' + label + '</option>';
+                    }
+                    $('#applicant-semester').html(html);
+                    var type = $('#applicant-admission-type').val();
+                    if (oldSemester) { $('#applicant-semester').val(oldSemester); oldSemester = null; }
+                    else if (type === 'Fresh' || !type) { $('#applicant-semester').val(ordinal(1) + ' ' + unit); }
+                }
+                $(this).on('change', '#applicant-CHcourse', populateSemesters);
+                $(this).on('change', '#applicant-admission-type', function () {
+                    if ($(this).val() === 'Fresh') { $('#applicant-semester option').eq(1).prop('selected', true); }
+                });
+                populateSemesters();
 
                 // ── Deep-link prefill (department-courses page → Apply Now) ──
                 // ?department=…&course=… select the department (which AJAX-loads

@@ -252,8 +252,19 @@
             <p class="fze main-font mb-1"><strong>Payment Status:</strong> <span id="online-view-payment-status">—</span></p>
             <p class="fze main-font mb-1"><strong>Payment Mode:</strong> <span id="online-view-payment-mode">—</span></p>
             <p class="fze main-font mb-1"><strong>Transaction ID:</strong> <span id="online-view-payment-txid">—</span></p>
-            <p class="fze main-font mb-1"><a id="online-view-payment-doc-link" href="" target="_blank" class="btn btn-sm btn-outline-primary" style="display:none;"><i class="bi bi-file-earmark-image me-1"></i>View Payment Document</a></p>
+            <p class="fze main-font mb-1"><strong>Paid on / Bank / Amount:</strong> <span id="online-view-payment-extra">—</span></p>
+            <p class="fze main-font mb-1"><a id="online-view-payment-doc-link" href="" target="_blank" class="btn btn-sm btn-outline-primary" style="display:none;"><i class="bi bi-file-earmark-image me-1"></i>View Payment Document</a>
+              <a id="online-view-form-pdf" href="" target="_blank" class="btn btn-sm web-btn-2 ms-1"><i class="bi bi-file-earmark-pdf me-1"></i>Filled Admission Form (PDF)</a></p>
           </div>
+        </div>
+        <hr>
+        <div class="row">
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Admission Type:</strong> <span id="online-view-admission-type">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Semester / Year:</strong> <span id="online-view-semester">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Marital Status:</strong> <span id="online-view-marital">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>WhatsApp:</strong> <span id="online-view-whatsapp">—</span></p></div>
+          <div class="col-md-8"><p class="fze main-font mb-1"><strong>Experience:</strong> <span id="online-view-experience">—</span></p></div>
+          <div class="col-12"><p class="fze main-font mb-1"><strong>Reference Through:</strong> <span id="online-view-reference">—</span></p></div>
         </div>
         <hr>
         <div class="row">

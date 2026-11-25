@@ -32,6 +32,9 @@
                         @if($application->payment_transaction_id)
                         <p class="fze main-font mb-1"><strong>Transaction ID:</strong> {{ $application->payment_transaction_id }}</p>
                         @endif
+                        @if($application->payment_amount)
+                        <p class="fze main-font mb-1"><strong>Amount:</strong> &#8377;{{ number_format($application->payment_amount, 2) }}</p>
+                        @endif
                         <p class="fze main-font mb-0"><strong>Status:</strong> <span class="badge bg-warning text-dark">Pending Approval</span></p>
                     </div>
                 </div>
@@ -151,6 +154,18 @@
             <input type="hidden" name="application_no" value="{{ $application->online_applicant_applicstion_no }}">
             <input type="hidden" name="payment_mode" id="payment-mode-hidden" value="">
 
+            {{-- Shown with either option: the printed form's payment row (date and bank). --}}
+            <div id="payment-common-fields" class="row g-2 mb-3" style="display:none;">
+                <div class="col-md-6">
+                    <label for="payment-date" class="form-label fze main-font font-500">Date of Payment <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control shadow-none fze main-font" id="payment-date" name="payment_date" value="{{ now()->toDateString() }}" max="{{ now()->toDateString() }}">
+                </div>
+                <div class="col-md-6">
+                    <label for="payment-bank" class="form-label fze main-font font-500">Paid from Bank / UPI App</label>
+                    <input type="text" maxlength="255" class="form-control shadow-none fze main-font" id="payment-bank" name="payment_bank" placeholder="e.g. SBI, Dumdum / PhonePe">
+                </div>
+            </div>
+
             {{-- QR Code Section --}}
             <div id="qr-payment-section" style="display:none;">
                 <div class="card border-0 shadow-sm mb-3">
@@ -260,6 +275,7 @@
             $('.payment-option-card').css('border', '2px solid transparent');
             $('#qr-payment-section, #bank-payment-section').hide();
             $('#payment-mode-hidden').val('');
+            $('#payment-common-fields').show();
 
             if (option === 'qr') {
                 $('#qr-option-card').css('border', '2px solid #7a0202');
@@ -315,6 +331,8 @@
                 formData.append('_token', '{{ csrf_token() }}');
                 formData.append('application_no', '{{ $application->online_applicant_applicstion_no }}');
                 formData.append('payment_mode', mode);
+                formData.append('payment_date', $('#payment-date').val());
+                formData.append('payment_bank', $('#payment-bank').val().trim());
                 if (mode === 'qr') {
                     formData.append('payment_document', $('#qr-screenshot')[0].files[0]);
                 } else {

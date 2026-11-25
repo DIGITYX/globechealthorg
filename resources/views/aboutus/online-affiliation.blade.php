@@ -182,7 +182,9 @@
                             <p>Your Application Form for Affiliation has been received.</p>
                             <div class="af-ref">Affiliation Application Reference<b id="af-ref">—</b></div>
                             <p>The Council will verify all documents and then arrange an inspection of the institute. The affiliation certificate is provided after verification, inspection and receipt of the affiliation fee.</p>
-                            <button class="af-btn af-btn-o" type="button" onclick="window.print()">Print Acknowledgement</button>
+                            {{-- Downloads the application as a PDF (signed link set by
+                                 the submit handler) instead of printing the whole page. --}}
+                            <a class="af-btn af-btn-o" id="af-ack" href="#">Print Acknowledgement</a>
                         </div>
                     </div>
                 </div>
@@ -1809,6 +1811,9 @@
                     if (result.ok && result.body.reference) {
                         try { localStorage.removeItem(draftKey); } catch (e) {}
                         document.getElementById('af-ref').textContent = result.body.reference;
+                        if (result.body.acknowledgement_url) {
+                            document.getElementById('af-ack').href = result.body.acknowledgement_url;
+                        }
                         form.style.display = 'none';
                         if (ok) ok.style.display = 'block';
                         if (bar) bar.style.width = '100%';

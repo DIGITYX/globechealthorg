@@ -459,12 +459,28 @@ class Duplicate226Service
             $barcodeImg = null;
         }
 
+        // Documents dated on/after the legacy cutover encode the public verify
+        // link (the duplicate's own DP row); earlier ones keep the inline details.
+        $nameParts = preg_split('/\s+/', trim((string) $student->old_name), 2);
+        $qrText = app(\App\Services\DocumentAuthenticationService::class)->legacyQrUrl(
+            $issueDate,
+            '22_26',
+            preg_replace('/-\d+$/', '', (string) $student->enrollment_no),
+            'DP',
+            $dupDoc->getTable(),
+            (int) $dupDoc->getKey(),
+            [
+                'student_name' => trim(($nameParts[0] ?? '') . ' ' . ($nameParts[1] ?? '')),
+                'course' => $student->old_course ?? '',
+                'issue_date' => $issueDate,
+            ],
+            true
+        ) ?: 'NAME: ' . trim(($nameParts[0] ?? '') . ' ' . ($nameParts[1] ?? ''))
+            . ', ENROLLMENT NO: ' . preg_replace('/-\d+$/', '', (string) $student->enrollment_no)
+            . ', COURSE NAME: ' . ($student->old_course ?? '');
+
         $qrImg = null;
         try {
-            $nameParts = preg_split('/\s+/', trim((string) $student->old_name), 2);
-            $qrText = 'NAME: ' . trim(($nameParts[0] ?? '') . ' ' . ($nameParts[1] ?? ''))
-                . ', ENROLLMENT NO: ' . preg_replace('/-\d+$/', '', (string) $student->enrollment_no)
-                . ', COURSE NAME: ' . ($student->old_course ?? '');
             $qrOptions = new \chillerlan\QRCode\QROptions([
                 'outputInterface' => \chillerlan\QRCode\Output\QRGdImagePNG::class,
                 'outputBase64'    => false,
@@ -491,7 +507,7 @@ class Duplicate226Service
         return compact(
             'student', 'sign', 'serialNo', 'barcodeValue', 'certificateNo',
             'issueDate', 'validUpto', 'duration', 'examMonthYear',
-            'barcodeImg', 'qrImg', 'dupDoc',
+            'barcodeImg', 'qrImg', 'qrText', 'dupDoc',
         );
     }
 

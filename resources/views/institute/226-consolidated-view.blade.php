@@ -168,7 +168,23 @@
             ));
         } catch (\Throwable $e) { $barcodeImg = null; }
 
-        $qrText = 'NAME: ' . ($consolidated->student_name ?? '') . ', ENROLLMENT NO: ' . ($consolidated->enrollment_no ?? '') .
+        // Documents dated on/after the legacy cutover encode the public verify
+        // link; earlier ones keep the inline-details QR they were printed with.
+        $__qrSource = !empty($dupDoc) ? $dupDoc : ($consolidated instanceof \Illuminate\Database\Eloquent\Model ? $consolidated : null);
+        $qrText = app(\App\Services\DocumentAuthenticationService::class)->legacyQrUrl(
+            $shownDate,
+            '22_26',
+            $consolidated->enrollment_no ?? null,
+            !empty($dupDoc) ? 'DP' : 'CM',
+            $__qrSource?->getTable(),
+            $__qrSource ? (int) $__qrSource->getKey() : null,
+            [
+                'student_name' => $consolidated->student_name ?? '',
+                'course' => $consolidated->course ?? '',
+                'issue_date' => $shownDate,
+            ],
+            !empty($dupDoc)
+        ) ?: 'NAME: ' . ($consolidated->student_name ?? '') . ', ENROLLMENT NO: ' . ($consolidated->enrollment_no ?? '') .
             ', COURSE: ' . ($consolidated->course ?? '') .
             ', DATE OF ISSUE: ' . $shownDate;
         $qrSrc = 'https://quickchart.io/qr?text=' . urlencode($qrText);

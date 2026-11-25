@@ -492,6 +492,12 @@ class AdminController extends Controller
                 'items.*.image' => 'nullable|string|max:2000',
                 // Social posts carry the platform tag and the post link.
                 'items.*.platform' => 'nullable|string|max:100',
+                // Live events carry their kind, start date & time and the
+                // optional registration link.
+                'items.*.type' => 'nullable|string|max:100',
+                'items.*.date' => 'nullable|string|max:50',
+                // Press coverage carries its publication and year/date.
+                'items.*.outlet' => 'nullable|string|max:200',
                 // Activity images — handled separately via file upload.
                 'images' => 'nullable|array',
                 'existing_images' => 'nullable|string',
@@ -666,6 +672,196 @@ class AdminController extends Controller
                 }
 
                 $items = $barItems;
+            }
+
+            // Live Events & Webinars: the rows are the sessions themselves —
+            // a title, its kind, the start date/time and an optional
+            // registration link. No files are involved, so the posted rows are
+            // the whole list and a removed card disappears from the page.
+            if ($sectionType === 'events_crud') {
+                $request->validate([
+                    'image_files' => 'nullable|array',
+                    'image_files.*' => 'nullable|file|mimes:png,jpg,jpeg|max:100',
+                ], [
+                    'image_files.*.mimes' => 'Each event photo must be a PNG, JPG or JPEG file.',
+                    'image_files.*.max' => 'Each event photo must not be larger than 100 KB.',
+                ]);
+
+                $postedFiles = $request->file('image_files', []);
+                $postedFiles = is_array($postedFiles) ? $postedFiles : [];
+
+                $eventItems = [];
+                $keptImages = [];
+                foreach ((array) $request->input('items', []) as $index => $row) {
+                    $title = trim((string) ($row['title'] ?? ''));
+                    if ($title === '') {
+                        continue; // a card without a title has nothing to show
+                    }
+
+                    // The card's photo is optional; a new upload replaces the
+                    // event's current one (and deletes the old file).
+                    $imagePath = trim((string) ($row['image'] ?? ''));
+                    $file = $postedFiles[$index] ?? null;
+                    if ($file instanceof \Illuminate\Http\UploadedFile) {
+                        if ($imagePath !== '') {
+                            Storage::disk('public')->delete($imagePath);
+                        }
+                        $imagePath = $file->store('activity-images', 'public');
+                    }
+
+                    // datetime-local posts "YYYY-MM-DDTHH:MM"; store what the
+                    // admin picked (blank when no date is set yet).
+                    $start = trim((string) ($row['date'] ?? ''));
+                    $eventItems[] = [
+                        'title' => $title,
+                        'type' => trim((string) ($row['type'] ?? '')),
+                        'date' => $start !== '' && strtotime($start) !== false ? $start : '',
+                        'url' => trim((string) ($row['url'] ?? '')),
+                        'image' => $imagePath,
+                    ];
+                    if ($imagePath !== '') {
+                        $keptImages[] = $imagePath;
+                    }
+                }
+
+                // Remove the photos of events the admin deleted.
+                $previous = \App\Models\AboutUsContent::query()
+                    ->where('page', $page)
+                    ->where('section', $data['section'])
+                    ->first();
+                foreach ((array) ($previous->items ?? []) as $oldItem) {
+                    $oldPath = is_array($oldItem) ? trim((string) ($oldItem['image'] ?? '')) : '';
+                    if ($oldPath !== '' && !in_array($oldPath, $keptImages, true)) {
+                        Storage::disk('public')->delete($oldPath);
+                    }
+                }
+
+                $items = $eventItems;
+                $images = [];
+            }
+
+            // Press & Media Coverage: one coverage item per row — headline,
+            // publication, date/year, optional photo and the article link. The
+            // posted rows are the whole list; a removed item's photo is deleted.
+            if ($sectionType === 'press_crud') {
+                $request->validate([
+                    'image_files' => 'nullable|array',
+                    'image_files.*' => 'nullable|file|mimes:png,jpg,jpeg|max:100',
+                ], [
+                    'image_files.*.mimes' => 'Each coverage photo must be a PNG, JPG or JPEG file.',
+                    'image_files.*.max' => 'Each coverage photo must not be larger than 100 KB.',
+                ]);
+
+                $postedFiles = $request->file('image_files', []);
+                $postedFiles = is_array($postedFiles) ? $postedFiles : [];
+
+                $pressItems = [];
+                $keptImages = [];
+                foreach ((array) $request->input('items', []) as $index => $row) {
+                    $title = trim((string) ($row['title'] ?? ''));
+                    if ($title === '') {
+                        continue; // a card without a headline has nothing to show
+                    }
+
+                    // The thumbnail is optional; a new upload replaces the
+                    // item's current photo (and deletes the old file).
+                    $imagePath = trim((string) ($row['image'] ?? ''));
+                    $file = $postedFiles[$index] ?? null;
+                    if ($file instanceof \Illuminate\Http\UploadedFile) {
+                        if ($imagePath !== '') {
+                            Storage::disk('public')->delete($imagePath);
+                        }
+                        $imagePath = $file->store('activity-images', 'public');
+                    }
+
+                    $pressItems[] = [
+                        'title' => $title,
+                        'outlet' => trim((string) ($row['outlet'] ?? '')),
+                        'date' => trim((string) ($row['date'] ?? '')),
+                        'url' => trim((string) ($row['url'] ?? '')),
+                        'image' => $imagePath,
+                    ];
+                    if ($imagePath !== '') {
+                        $keptImages[] = $imagePath;
+                    }
+                }
+
+                // Remove the photos of coverage items the admin deleted.
+                $previous = \App\Models\AboutUsContent::query()
+                    ->where('page', $page)
+                    ->where('section', $data['section'])
+                    ->first();
+                foreach ((array) ($previous->items ?? []) as $oldItem) {
+                    $oldPath = is_array($oldItem) ? trim((string) ($oldItem['image'] ?? '')) : '';
+                    if ($oldPath !== '' && !in_array($oldPath, $keptImages, true)) {
+                        Storage::disk('public')->delete($oldPath);
+                    }
+                }
+
+                $items = $pressItems;
+                $images = [];
+            }
+
+            // Publications & Research Papers: one paper per row — title, the
+            // publishing cell/year line and an optional link. No files are
+            // involved, so the posted rows are the whole list.
+            if ($sectionType === 'publication_crud') {
+                $request->validate([
+                    'image_files' => 'nullable|array',
+                    'image_files.*' => 'nullable|file|mimes:png,jpg,jpeg|max:100',
+                ], [
+                    'image_files.*.mimes' => 'Each cover image must be a PNG, JPG or JPEG file.',
+                    'image_files.*.max' => 'Each cover image must not be larger than 100 KB.',
+                ]);
+
+                $postedFiles = $request->file('image_files', []);
+                $postedFiles = is_array($postedFiles) ? $postedFiles : [];
+
+                $publicationItems = [];
+                $keptImages = [];
+                foreach ((array) $request->input('items', []) as $index => $row) {
+                    $title = trim((string) ($row['title'] ?? ''));
+                    if ($title === '') {
+                        continue; // a cover without a title has nothing to show
+                    }
+
+                    // The cover image is optional; without one the page draws
+                    // the generated gradient cover. An upload replaces the
+                    // paper's current cover (and deletes the old file).
+                    $imagePath = trim((string) ($row['image'] ?? ''));
+                    $file = $postedFiles[$index] ?? null;
+                    if ($file instanceof \Illuminate\Http\UploadedFile) {
+                        if ($imagePath !== '') {
+                            Storage::disk('public')->delete($imagePath);
+                        }
+                        $imagePath = $file->store('activity-images', 'public');
+                    }
+
+                    $publicationItems[] = [
+                        'title' => $title,
+                        'subtitle' => trim((string) ($row['subtitle'] ?? '')),
+                        'url' => trim((string) ($row['url'] ?? '')),
+                        'image' => $imagePath,
+                    ];
+                    if ($imagePath !== '') {
+                        $keptImages[] = $imagePath;
+                    }
+                }
+
+                // Remove the cover images of papers the admin deleted.
+                $previous = \App\Models\AboutUsContent::query()
+                    ->where('page', $page)
+                    ->where('section', $data['section'])
+                    ->first();
+                foreach ((array) ($previous->items ?? []) as $oldItem) {
+                    $oldPath = is_array($oldItem) ? trim((string) ($oldItem['image'] ?? '')) : '';
+                    if ($oldPath !== '' && !in_array($oldPath, $keptImages, true)) {
+                        Storage::disk('public')->delete($oldPath);
+                    }
+                }
+
+                $items = $publicationItems;
+                $images = [];
             }
 
             \App\Models\AboutUsContent::updateOrCreate(
@@ -10386,11 +10582,29 @@ class AdminController extends Controller
 
         // QR as an inline base64 PNG — the external quickchart QR is dropped by
         // html2canvas (the JPG download), so it must be a raster data URI.
+        // Documents dated on/after the legacy cutover encode the public verify
+        // link; earlier ones keep the inline-details QR they were printed with.
+        $__qrIssue = $issueDate instanceof \DateTimeInterface
+            ? $issueDate->format('Y-m-d')
+            : (string) $issueDate;
+        $qrText = app(\App\Services\DocumentAuthenticationService::class)->legacyQrUrl(
+            $__qrIssue,
+            '22_26',
+            $student->applicant_enrollment_no ?? null,
+            'CT',
+            null,
+            null,
+            [
+                'student_name' => trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')),
+                'course' => $student->applicant_course ?? '',
+                'issue_date' => $__qrIssue,
+            ]
+        ) ?: 'NAME: ' . trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? ''))
+            . ', ENROLLMENT NO: ' . ($student->applicant_enrollment_no ?? '')
+            . ', COURSE NAME: ' . ($student->applicant_course ?? '');
+
         $qrImg = null;
         try {
-            $qrText = 'NAME: ' . trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? ''))
-                . ', ENROLLMENT NO: ' . ($student->applicant_enrollment_no ?? '')
-                . ', COURSE NAME: ' . ($student->applicant_course ?? '');
             $qrOptions = new \chillerlan\QRCode\QROptions([
                 'outputInterface' => \chillerlan\QRCode\Output\QRGdImagePNG::class,
                 'outputBase64'    => false,
@@ -10403,7 +10617,7 @@ class AdminController extends Controller
 
         return view(
             "admindashboard.226-institute-certificate",
-            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "issueDate", "validUpto", "duration", "examMonthYear", "barcodeImg", "qrImg"),
+            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "issueDate", "validUpto", "duration", "examMonthYear", "barcodeImg", "qrImg", "qrText"),
         );
     }
 
@@ -11065,6 +11279,12 @@ class AdminController extends Controller
                 // Session normalized in PHP — see sessionMatches().
                 ->filter(fn ($ex) => $this->sessionMatches($student->old_session, $ex->session))
                 ->values();
+            // Only the exam-held row for THIS marksheet's year/semester (a 1st
+            // Year and a 2nd Year marksheet used to list the same two rows).
+            $examHeldRecords = $this->filterExamHeldBySemester(
+                $examHeldRecords,
+                $semSem->syllabus_year ?: $semSem->semester_label
+            );
             $examHeldOptions = $examHeldRecords->map(function ($ex) {
                 return [
                     'id' => $ex->id,
@@ -11077,6 +11297,10 @@ class AdminController extends Controller
                     // Session year (2025/2026) so two records for the same
                     // batch month (June 2025 vs June 2026) are tellable apart.
                     'year' => $ex->calendar_year,
+                    // Year/Sem + batch of the record itself, shown in the option
+                    // so a leftover row is never ambiguous.
+                    'term' => $this->formatExamHeldTerm($ex->year, $ex->semester),
+                    'batch' => $ex->batch,
                 ];
             });
         }
@@ -11214,6 +11438,67 @@ class AdminController extends Controller
         } catch (\Throwable $e) {
             return $value;
         }
+    }
+
+    /**
+     * True when an exam-held record belongs to the given marksheet year/semester
+     * label ("1st Year", "3rd Semester", "Term 2", ...). The exam-held table
+     * keeps the term in `semester` and the year of study in `year`; the term is
+     * what identifies the marksheet, so `year` only decides when no term is set
+     * (year-based courses store their value there). Records with neither column
+     * set never filter anything.
+     */
+    private function examHeldMatchesSemester(?string $semesterLabel, $examHeld): bool
+    {
+        $label = $this->normalizeOldTerm((string) $semesterLabel);
+        $term  = $this->normalizeOldTerm((string) $examHeld->semester);
+        if ($term === '') {
+            $term = $this->normalizeOldTerm((string) $examHeld->year);
+        }
+
+        if ($term === '') {
+            return true;
+        }
+
+        return $term === $label;
+    }
+
+    /**
+     * Keep only the exam-held records that belong to the marksheet's own
+     * year/semester. A student can hold a 1st Year and a 2nd Year marksheet in
+     * the same batch/session; listing every exam-held row in both approvals made
+     * the admin pick blind. Falls back to the untouched list when nothing
+     * matches (legacy rows often have no year/semester), so approval is never
+     * blocked by the filter.
+     */
+    private function filterExamHeldBySemester($records, ?string $semesterLabel)
+    {
+        $label = $this->normalizeOldTerm((string) $semesterLabel);
+        if ($label === '' || in_array($label, ['Final', 'General'], true)) {
+            return $records;
+        }
+
+        $matches = $records
+            ->filter(fn ($ex) => $this->examHeldMatchesSemester($label, $ex))
+            ->values();
+
+        return $matches->isNotEmpty() ? $matches : $records;
+    }
+
+    /**
+     * Display label for an exam-held record's year/semester, e.g.
+     * "2nd Year — Sem 4th Year". Collapses when both columns hold the same value.
+     */
+    private function formatExamHeldTerm(?string $year, ?string $semester): string
+    {
+        $year     = trim((string) $year);
+        $semester = trim((string) $semester);
+
+        if ($year !== '' && $semester !== '' && strcasecmp($year, $semester) !== 0) {
+            return $year . ' — Sem ' . $semester;
+        }
+
+        return $year !== '' ? $year : $semester;
     }
 
     /**
@@ -11990,11 +12275,19 @@ class AdminController extends Controller
         if ($student->old_months) {
             $examHeldQuery->where('batch', $student->old_months);
         }
-        $examHeldOptions = $examHeldQuery->orderBy('id', 'desc')->get()
+        $examHeldRecords = $examHeldQuery->orderBy('id', 'desc')->get()
             // Session normalized in PHP — students may store "2024" while
             // exam-held rows store "2022-23" style ranges.
             ->filter(fn ($ex) => $this->sessionMatches($student->old_session, $ex->session))
-            ->values()
+            ->values();
+        // Only the exam-held row for THIS marksheet's semester (a semester-based
+        // course submits one marksheet per semester, but the exam-held table has
+        // a row per term, so every approval listed all of them).
+        $examHeldRecords = $this->filterExamHeldBySemester(
+            $examHeldRecords,
+            $semSem->syllabus_year ?: $semSem->semester_label
+        );
+        $examHeldOptions = $examHeldRecords
             ->map(function ($ex) {
                 return [
                     'id' => $ex->id,
@@ -12007,6 +12300,10 @@ class AdminController extends Controller
                     // Session year (2025/2026) so two records for the same
                     // batch month (June 2025 vs June 2026) are tellable apart.
                     'year' => $ex->calendar_year,
+                    // Year/Sem + batch of the record itself, shown in the option
+                    // so a leftover row is never ambiguous.
+                    'term' => $this->formatExamHeldTerm($ex->year, $ex->semester),
+                    'batch' => $ex->batch,
                 ];
             });
         }
@@ -21547,6 +21844,130 @@ class AdminController extends Controller
     public function DownloadAffiliationFile($id, $field, $index = 0)
     {
         $application = \App\Models\AffiliationApplication::find($id);
+        if (!$application) {
+            abort(404);
+        }
+
+        $paths = $application->filesFor($field);
+        $path = $paths[(int) $index] ?? null;
+        if (!$path || !\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+            abort(404);
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk('public')->download($path);
+    }
+
+    /* ─── Online exam form applications (Navbar → Student Support) ──────────
+       The public /exam-form form stores ExamFormApplication rows. These
+       actions feed the "form" pane: the status tabs, the search, the full
+       review of one submission and the approve / reject decision. */
+
+    public function ExamFormApplicationsPage()
+    {
+        return view('admindashboard.exam-form-applications', [
+            'statuses' => \App\Models\ExamFormApplication::STATUSES,
+        ]);
+    }
+
+    public function FetchExamFormApplications(Request $request)
+    {
+        $status = (string) $request->query('status', 'pending');
+        $search = trim((string) $request->query('search', ''));
+
+        $query = \App\Models\ExamFormApplication::query()->orderByDesc('id');
+
+        if (isset(\App\Models\ExamFormApplication::STATUSES[$status])) {
+            $query->where('status', $status);
+        }
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('reference', 'like', '%' . $search . '%')
+                    ->orWhere('name', 'like', '%' . $search . '%')
+                    ->orWhere('email', 'like', '%' . $search . '%')
+                    ->orWhere('mobile', 'like', '%' . $search . '%')
+                    ->orWhere('enrollment_no', 'like', '%' . $search . '%')
+                    ->orWhere('department', 'like', '%' . $search . '%')
+                    ->orWhere('course', 'like', '%' . $search . '%');
+            });
+        }
+
+        $applications = $query->get()->map(function ($application) {
+            return [
+                'id' => $application->id,
+                'reference' => $application->reference,
+                'name' => $application->name,
+                'email' => $application->email,
+                'mobile' => $application->mobile,
+                'enrollment_no' => $application->enrollment_no,
+                'department' => $application->department,
+                'course' => $application->course,
+                'status' => $application->status,
+                'submitted_at' => $application->created_at?->timezone('Asia/Kolkata')->format('d M Y, h:i A'),
+            ];
+        });
+
+        return response()->json([
+            'status' => 200,
+            'applications' => $applications,
+            'counts' => [
+                'pending' => \App\Models\ExamFormApplication::where('status', 'pending')->count(),
+                'approved' => \App\Models\ExamFormApplication::where('status', 'approved')->count(),
+                'rejected' => \App\Models\ExamFormApplication::where('status', 'rejected')->count(),
+            ],
+        ]);
+    }
+
+    public function FetchExamFormApplication($id)
+    {
+        $application = \App\Models\ExamFormApplication::find($id);
+        if (!$application) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        }
+
+        return response()->json([
+            'status' => 200,
+            'application' => $application->reviewPayload(),
+            'labels' => \App\Models\ExamFormApplication::fieldLabels(),
+            'file_labels' => \App\Models\ExamFormApplication::fileLabels(),
+        ]);
+    }
+
+    /** Approve or reject one submitted examination form. */
+    public function UpdateExamFormApplicationStatus(Request $request)
+    {
+        $data = $request->validate([
+            'id' => 'required|integer',
+            'status' => 'required|in:approved,rejected',
+            'note' => 'nullable|string|max:2000',
+        ]);
+
+        $application = \App\Models\ExamFormApplication::find($data['id']);
+        if (!$application) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        }
+
+        if ($data['status'] === 'approved') {
+            $application->approve($data['note'] ?? null);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Examination form approved.',
+            ]);
+        }
+
+        $application->reject($data['note'] ?? null);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Examination form rejected.',
+        ]);
+    }
+
+    /** Download one uploaded document of a submitted examination form. */
+    public function DownloadExamFormFile($id, $field, $index = 0)
+    {
+        $application = \App\Models\ExamFormApplication::find($id);
         if (!$application) {
             abort(404);
         }

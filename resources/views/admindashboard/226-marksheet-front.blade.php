@@ -371,7 +371,24 @@
     $displayEnrollment = preg_replace('/-\d+$/', '', $semSem->enrollment_no ?? '');
 
     // ===== QR code (dynamic) =====
-    $qrText = 'NAME: ' . ($student->old_name ?? '') . ', ENROLLMENT NO: ' . $displayEnrollment . ', COURSE: ' . ($student->old_course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($student->old_dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
+    // Documents dated on/after the legacy cutover encode the public verify link
+    // (same rule as the old-student documents); earlier ones keep the
+    // inline-details QR they were printed with.
+    $__qrSource = !empty($dupDoc) ? $dupDoc : ($semSem instanceof \Illuminate\Database\Eloquent\Model ? $semSem : null);
+    $qrText = app(\App\Services\DocumentAuthenticationService::class)->legacyQrUrl(
+        $issueDate ?? null,
+        '22_26',
+        $semSem->enrollment_no ?? null,
+        !empty($dupDoc) ? 'DP' : 'MS',
+        $__qrSource?->getTable(),
+        $__qrSource ? (int) $__qrSource->getKey() : null,
+        [
+            'student_name' => $student->old_name ?? '',
+            'course' => $student->old_course ?? '',
+            'issue_date' => $issueDate ?? null,
+        ],
+        !empty($dupDoc)
+    ) ?: 'NAME: ' . ($student->old_name ?? '') . ', ENROLLMENT NO: ' . $displayEnrollment . ', COURSE: ' . ($student->old_course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($student->old_dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
     @endphp
 
     <div class="a4-container{{ !empty($dupDoc) ? ' dup' : '' }}" id="printableArea">

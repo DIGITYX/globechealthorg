@@ -754,7 +754,21 @@
             <div class="footer-section">
                 <div class="qr-code">
                     @php
-                        $qrText = 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($semSem->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
+                        // New documents scan to the public verify link; documents dated
+                        // before the legacy cutover keep the inline-data QR.
+                        $qrText = app(\App\Services\DocumentAuthenticationService::class)->legacyQrUrl(
+                            $issueDate ?? null,
+                            'old',
+                            $semSem->enrollment_no ?? null,
+                            'MS',
+                            null,
+                            null,
+                            [
+                                'student_name' => $studentData->student_name ?? '',
+                                'course' => $studentData->course ?? '',
+                                'issue_date' => $issueDate ?? null,
+                            ]
+                        ) ?: 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($semSem->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
                     @endphp
                     @if(!empty($qrImg))
                         {{-- Inline raster PNG: renders in browser, print AND the html2canvas JPG. --}}

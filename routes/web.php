@@ -558,6 +558,15 @@ Route::middleware("auth:admin")->group(function () {
     Route::post("update-affiliation-application-status", "UpdateAffiliationApplicationStatus")->name("update-affiliation-application-status");
     Route::post("toggle-affiliation-application-read", "ToggleAffiliationApplicationRead")->name("toggle-affiliation-application-read");
     Route::get("download-affiliation-file/{id}/{field}/{index?}", "DownloadAffiliationFile")->name("download-affiliation-file");
+
+    // Navbar → Student Support → online exam form fill up: the "form" pane
+    // listing forms submitted from the public /exam-form page, its review and
+    // the uploaded-document downloads.
+    Route::get("exam-form-applications", "ExamFormApplicationsPage")->name("exam-form-applications-page");
+    Route::get("exam-form-applications-data", "FetchExamFormApplications")->name("fetch-exam-form-applications");
+    Route::get("exam-form-application/{id}", "FetchExamFormApplication")->name("fetch-exam-form-application");
+    Route::post("update-exam-form-application-status", "UpdateExamFormApplicationStatus")->name("update-exam-form-application-status");
+    Route::get("download-exam-form-file/{id}/{field}/{index?}", "DownloadExamFormFile")->name("download-exam-form-file");
     // Bank Details
     Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
     Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
@@ -907,6 +916,8 @@ Route::controller(AboutUsController::class)->group(function () {
     // the slugs never collide with another group.
     Route::get("institute-zone/online-affiliation", "InstituteZoneOnlineAffiliation")->name("institute-zone-online-affiliation");
     Route::post("institute-zone/online-affiliation", [\App\Http\Controllers\AffiliationController::class, "Store"])->name("save-affiliation-application")->middleware("throttle:10,1");
+    // PDF acknowledgement of one submitted application (signed link, 7 days).
+    Route::get("institute-zone/online-affiliation/acknowledgement/{application}", [\App\Http\Controllers\AffiliationController::class, "Acknowledgement"])->name("affiliation-acknowledgement")->middleware("signed");
     Route::get("institute-zone/accreditations-recognitions", "InstituteZoneAccreditationsRecognitions")->name("institute-zone-accreditations-recognitions");
     Route::get("institute-zone/affiliation-process", "InstituteZoneAffiliationProcess")->name("institute-zone-affiliation-process");
     Route::get("institute-zone/campus-facilities", "InstituteZoneCampusFacilities")->name("institute-zone-campus-facilities");
@@ -947,8 +958,13 @@ Route::post("membership-application", [HomeController::class, "StoreMembershipAp
 Route::post("member-engagement", [HomeController::class, "StoreMemberEngagement"])->name("save-member-engagement")->middleware("throttle:10,1");
 // Membership sub-pages: recognition, nomination, honorary awards, community, consultant
 Route::get("awards-recognition", [HomeController::class, "AwardsRecognition"])->name("awards-recognition");
-Route::get("donate", [HomeController::class, "Donate"])->name("donate");
-Route::get("exam-form", [HomeController::class, "ExamForm"])->name("exam-form");
+Route::get("donate", [HomeController::class, "Donate"])->name("donate");Route::get("exam-form", [HomeController::class,"ExamForm"])->name("exam-form");
+// Submitted examination forms (the page above posts here) and the lookup its
+// "Check Status" box uses. Both are public: the reference plus the last ten
+// digits of the mobile number are needed to read a submission back.
+Route::post("exam-form", [\App\Http\Controllers\ExamFormController::class, "Store"])->name("save-exam-form")->middleware("throttle:10,1");
+Route::get("exam-form/status", [\App\Http\Controllers\ExamFormController::class, "Status"])->name("exam-form-status");
+Route::get("exam-form/print", [\App\Http\Controllers\ExamFormController::class, "Print"])->name("exam-form-print");
 Route::get("award-nomination", [HomeController::class, "AwardNomination"])->name("award-nomination");
 Route::get("honorary-awards", [HomeController::class, "HonoraryAwards"])->name("honorary-awards");
 Route::get("social-community-engagement", [HomeController::class, "SocialCommunityEngagement"])->name("social-community-engagement");

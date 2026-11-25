@@ -13,9 +13,38 @@ class ExamFormContent extends AboutUsContent
     public const PAGE = 'exam-form';
 
     /**
-     * The page is static for now, so only its text blocks are editable:
-     * hero copy, the "before you start" notice, the five steps, the fee
-     * cards and the FAQ list.
+     * The fee used by the form's automatic calculation, taken from the amounts
+     * the admin types on the fee cards (Rs. 500 → 500). Card order is fixed:
+     * theory, practical, processing. Changing a card's amount changes both what
+     * the page advertises and what the form charges — there is no second copy
+     * of these numbers.
+     *
+     * @param  array|null $content already-loaded page content, when available
+     */
+    public static function feeRates(?array $content = null): array
+    {
+        // Read through the parent: the rows live in about_us_contents, while
+        // self:: would resolve the table from this class's name.
+        $content = $content ?? AboutUsContent::map(self::PAGE);
+        $cards = array_values($content['fee_cards']['items'] ?? []);
+
+        $amount = function (int $index, float $fallback) use ($cards): float {
+            $text = (string) ($cards[$index]['text'] ?? '');
+
+            return preg_match('/(\d+(?:\.\d+)?)/', $text, $match) ? (float) $match[1] : $fallback;
+        };
+
+        return [
+            'theory' => $amount(0, 500),
+            'practical' => $amount(1, 300),
+            'processing' => $amount(2, 0),
+        ];
+    }
+
+    /**
+     * The page's text blocks are editable: hero copy, the "before you start"
+     * notice, the five steps, the fee cards (whose amounts also set the fee)
+     * and the FAQ list.
      */
     public static function pageConfig(): array
     {

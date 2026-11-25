@@ -356,7 +356,16 @@ class AboutUsController extends Controller
      */
     public function MediaLatestNewsAnnouncements()
     {
-        return view("aboutus.latest-news-announcements");
+        // Not a description page: the page lists the latest_news notifications
+        // the admin manages from Home menu → latest notifications (which also
+        // feed the landing page strip). Same selection as the landing strip:
+        // active notifications only, newest first.
+        $news = \App\Models\LatestNews::where('is_active', true)
+            ->orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view("aboutus.latest-news-announcements", compact('news'));
     }
 
     public function MediaVideoGallery()

@@ -334,6 +334,255 @@
                             </div>
                         </template>
                     </div>
+                    @elseif($sectionCfg['type'] === 'publication_crud')
+                    {{-- Publication cards (Publications & Research Papers): one
+                         paper per row — the title printed on its cover, the
+                         publishing cell/year line and an optional link to the
+                         paper. The cover colour/icon cycle by position. --}}
+                    @php($pbRows = collect($s['items'] ?? [])
+                        ->filter(fn ($i) => is_array($i) && trim((string) ($i['title'] ?? '')) !== '')->values())
+                    <div class="vg-admin-panel" data-section="{{ $sectionKey }}" data-row-label="Publication " data-file-prefix="image_files">
+                        <div class="vg-admin-title"><i class="bi bi-journal-text me-2"></i>{{ $cfg['nav'] }} <small class="vg-admin-count">({{ $pbRows->count() }} paper{{ $pbRows->count() === 1 ? '' : 's' }})</small></div>
+
+                        <div class="vg-admin-rows">
+                            @foreach($pbRows as $i => $pbRow)
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Paper {{ $loop->iteration }}</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[{{ $i }}][image]" value="{{ $pbRow['image'] ?? '' }}">
+                                @if(!empty($pbRow['image']))
+                                <img src="{{ asset('storage/' . $pbRow['image']) }}" alt="" class="vg-admin-photo">
+                                @endif
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Cover image <small>(PNG/JPG/JPEG, max 100 KB — optional)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[{{ $i }}]" accept=".png,.jpg,.jpeg">
+                                    <small class="vg-admin-hint">A 3:4 portrait cover fits best; without one the website draws the generated gradient cover.</small>
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Title</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][title]" value="{{ $pbRow['title'] ?? '' }}" placeholder="e.g. Skill gaps in allied healthcare">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Publishing cell / year</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][subtitle]" value="{{ $pbRow['subtitle'] ?? '' }}" placeholder="e.g. Globe Research Cell, 2025">
+                                    <small class="vg-admin-hint">Shown under the cover and included in the copied citation.</small>
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Paper link</label>
+                                    <input type="url" class="form-control shadow-none fze main-font" name="items[{{ $i }}][url]" value="{{ $pbRow['url'] ?? '' }}" placeholder="https://… (optional)">
+                                    <small class="vg-admin-hint">Makes the cover clickable on the website.</small>
+                                </div>
+                            </div>
+                            @endforeach
+                            @if($pbRows->isEmpty())
+                            <p class="vg-admin-empty">No paper yet — add one below; the website shows an empty state until then.</p>
+                            @endif
+                        </div>
+
+                        <button type="button" class="btn web-btn-2 fze vg-admin-add"><i class="bi bi-plus-circle me-1"></i>add paper</button>
+
+                        {{-- Blank row cloned by admin-js for "add paper". --}}
+                        <template class="vg-admin-row-template">
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Paper</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[0][image]" value="">
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Cover image <small>(PNG/JPG/JPEG, max 100 KB — optional)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[0]" accept=".png,.jpg,.jpeg">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Title</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][title]" value="" placeholder="e.g. Skill gaps in allied healthcare">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Publishing cell / year</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][subtitle]" value="" placeholder="e.g. Globe Research Cell, 2025">
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Paper link</label>
+                                    <input type="url" class="form-control shadow-none fze main-font" name="items[0][url]" value="" placeholder="https://… (optional)">
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    @elseif($sectionCfg['type'] === 'press_crud')
+                    {{-- Press cards (Press & Media Coverage): one coverage item per
+                         row — headline, publication, date/year, an optional photo
+                         and the article link. Rendered as the mock's timeline. --}}
+                    @php($prRows = collect($s['items'] ?? [])
+                        ->filter(fn ($i) => is_array($i) && trim((string) ($i['title'] ?? '')) !== '')->values())
+                    <div class="vg-admin-panel" data-section="{{ $sectionKey }}" data-row-label="Coverage " data-file-prefix="image_files">
+                        <div class="vg-admin-title"><i class="bi bi-newspaper me-2"></i>{{ $cfg['nav'] }} <small class="vg-admin-count">({{ $prRows->count() }} coverage item{{ $prRows->count() === 1 ? '' : 's' }})</small></div>
+
+                        <div class="vg-admin-rows">
+                            @foreach($prRows as $i => $prRow)
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Coverage {{ $loop->iteration }}</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[{{ $i }}][image]" value="{{ $prRow['image'] ?? '' }}">
+                                @if(!empty($prRow['image']))
+                                <img src="{{ asset('storage/' . $prRow['image']) }}" alt="" class="vg-admin-photo">
+                                @endif
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Photo <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[{{ $i }}]" accept=".png,.jpg,.jpeg">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Headline</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][title]" value="{{ $prRow['title'] ?? '' }}" placeholder="e.g. Council expands skill training in Bengal">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Publication</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][outlet]" value="{{ $prRow['outlet'] ?? '' }}" placeholder="e.g. The Telegraph">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Date / Year</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][date]" value="{{ $prRow['date'] ?? '' }}" placeholder="e.g. 2026 or 12 Oct 2026">
+                                    <small class="vg-admin-hint">Shown next to the publication, exactly as typed.</small>
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Article link</label>
+                                    <input type="url" class="form-control shadow-none fze main-font" name="items[{{ $i }}][url]" value="{{ $prRow['url'] ?? '' }}" placeholder="https://… (optional)">
+                                    <small class="vg-admin-hint">Makes the headline clickable on the website.</small>
+                                </div>
+                            </div>
+                            @endforeach
+                            @if($prRows->isEmpty())
+                            <p class="vg-admin-empty">No coverage yet — add one below; the website shows an empty state until then.</p>
+                            @endif
+                        </div>
+
+                        <button type="button" class="btn web-btn-2 fze vg-admin-add"><i class="bi bi-plus-circle me-1"></i>add coverage</button>
+
+                        {{-- Blank row cloned by admin-js for "add coverage". --}}
+                        <template class="vg-admin-row-template">
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Coverage</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[0][image]" value="">
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Photo <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[0]" accept=".png,.jpg,.jpeg">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Headline</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][title]" value="" placeholder="e.g. Council expands skill training in Bengal">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Publication</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][outlet]" value="" placeholder="e.g. The Telegraph">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Date / Year</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][date]" value="" placeholder="e.g. 2026">
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Article link</label>
+                                    <input type="url" class="form-control shadow-none fze main-font" name="items[0][url]" value="" placeholder="https://… (optional)">
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    @elseif($sectionCfg['type'] === 'events_crud')
+                    {{-- Live event cards (Live Events & Webinars): one session per
+                         row — title, kind (Webinar / Workshop / …), the start
+                         date & time and an optional registration link. Rows can
+                         be added, edited and removed freely; the page shows the
+                         sessions in date order and counts down to each start. --}}
+                    @php($evRows = collect($s['items'] ?? [])
+                        ->filter(fn ($i) => is_array($i) && trim((string) ($i['title'] ?? '')) !== '')->values())
+                    <div class="vg-admin-panel" data-section="{{ $sectionKey }}" data-row-label="Event " data-file-prefix="image_files">
+                        <div class="vg-admin-title"><i class="bi bi-calendar-event me-2"></i>{{ $cfg['nav'] }} <small class="vg-admin-count">({{ $evRows->count() }} event{{ $evRows->count() === 1 ? '' : 's' }})</small></div>
+
+                        <div class="vg-admin-rows">
+                            @foreach($evRows as $i => $evRow)
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Event {{ $loop->iteration }}</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[{{ $i }}][image]" value="{{ $evRow['image'] ?? '' }}">
+                                @if(!empty($evRow['image']))
+                                <img src="{{ asset('storage/' . $evRow['image']) }}" alt="" class="vg-admin-photo">
+                                @endif
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Photo <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[{{ $i }}]" accept=".png,.jpg,.jpeg">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Title</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][title]" value="{{ $evRow['title'] ?? '' }}" placeholder="e.g. Allied health career talk">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Type</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[{{ $i }}][type]" value="{{ $evRow['type'] ?? '' }}" placeholder="e.g. Webinar" list="le-type-suggestions">
+                                    <small class="vg-admin-hint">Webinar, Workshop, Placement, Event — shown as the card's tag.</small>
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Starts</label>
+                                    <input type="datetime-local" class="form-control shadow-none fze main-font" name="items[{{ $i }}][date]" value="{{ $evRow['date'] ?? '' }}">
+                                    <small class="vg-admin-hint">The website counts down to this date and time. Leave blank for "date to be announced".</small>
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Registration link</label>
+                                    <input type="url" class="form-control shadow-none fze main-font" name="items[{{ $i }}][url]" value="{{ $evRow['url'] ?? '' }}" placeholder="https://… (optional)">
+                                </div>
+                            </div>
+                            @endforeach
+                            @if($evRows->isEmpty())
+                            <p class="vg-admin-empty">No event yet — add one below; the website shows an empty state until then.</p>
+                            @endif
+                        </div>
+
+                        <datalist id="le-type-suggestions">
+                            <option value="Webinar">
+                            <option value="Workshop">
+                            <option value="Placement">
+                            <option value="Event">
+                        </datalist>
+
+                        <button type="button" class="btn web-btn-2 fze vg-admin-add"><i class="bi bi-plus-circle me-1"></i>add event</button>
+
+                        {{-- Blank row cloned by admin-js for "add event". --}}
+                        <template class="vg-admin-row-template">
+                            <div class="vg-admin-row">
+                                <div class="vg-admin-row-head">
+                                    <span class="vg-admin-row-index">Event</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fze vg-admin-remove"><i class="bi bi-trash me-1"></i>remove</button>
+                                </div>
+                                <input type="hidden" name="items[0][image]" value="">
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Photo <small>(PNG/JPG/JPEG, max 100 KB)</small></label>
+                                    <input type="file" class="form-control shadow-none fze main-font" name="image_files[0]" accept=".png,.jpg,.jpeg">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Title</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][title]" value="" placeholder="e.g. Allied health career talk">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Type</label>
+                                    <input type="text" class="form-control shadow-none fze main-font" name="items[0][type]" value="" placeholder="e.g. Webinar" list="le-type-suggestions">
+                                </div>
+                                <div class="vg-admin-field">
+                                    <label class="form-label fze main-font font-500 mb-1">Starts</label>
+                                    <input type="datetime-local" class="form-control shadow-none fze main-font" name="items[0][date]" value="">
+                                </div>
+                                <div class="vg-admin-field mb-0">
+                                    <label class="form-label fze main-font font-500 mb-1">Registration link</label>
+                                    <input type="url" class="form-control shadow-none fze main-font" name="items[0][url]" value="" placeholder="https://… (optional)">
+                                </div>
+                            </div>
+                        </template>
+                    </div>
                     @elseif($sectionCfg['type'] === 'social_crud')
                     {{-- Social posts (Social Media Highlights): one photo, one
                          platform tag, one text and the post's link per card,

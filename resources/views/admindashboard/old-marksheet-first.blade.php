@@ -89,9 +89,13 @@
                                                 </table>
                                                 @php
                                                 $firstYear = $groupedByYear->first();
-                                                $firstYearExamDate = optional($firstYear->first())->exam_held_date;
-                                                $firstYearIssueDate = optional($firstYear->first())->date_of_issue;
-                                                $firstYearSemester = optional($firstYear->first())->syllabus_year;
+                                                $firstYearExamDate = optional($firstYear)->first()?->exam_held_date;
+                                                $firstYearIssueDate = optional($firstYear)->first()?->date_of_issue;
+                                                $firstYearSemester = optional($firstYear)->first()?->syllabus_year;
+                                                // Date of issue printed in the footer and encoded in the QR.
+                                                // The subject loop below re-assigns it per row; this keeps it
+                                                // defined when this sheet has no subject table.
+                                                $studentissueDate = $firstYearIssueDate ?: ($student->date_of_issue ?? null);
                                                 $totalTheoryMarks = 0;
                                                 $totalPracticalMarks = 0;
                                                 $subjectcode = $course->academic_course_short_name;
@@ -182,7 +186,7 @@
                                                         $totalMaxMarks = 0;
                                                         @endphp
 
-                                                        @foreach($firstYear as $value)
+                                                        @foreach($firstYear ?? [] as $value)
                                                         @php
                                                         $totalTheoryMarks += $value->theory_marks;
                                                         $totalPracticalMarks += $value->practical_marks;
@@ -359,7 +363,24 @@
                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top: 10px;">
                                         <tr>
                                             <td style="margin: 0;padding:0; width:33%;">
-                                                <img style="height: 100px; mix-blend-mode: multiply; margin-left: 30px;" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}, DATE OF ISSUE : {{ $studentissueDate }}, COURSE : {{ $studentsprofile->old_course }}" alt="qr-code" />
+                                                @php
+                                                    // New documents scan to the public verify link; documents
+                                                    // dated before the legacy cutover keep the inline-data QR.
+                                                    $__qrText = app(\App\Services\DocumentAuthenticationService::class)->legacyQrUrl(
+                                                        $studentissueDate ?? null,
+                                                        'old',
+                                                        $studentsprofile->enrollment_no ?? null,
+                                                        'MS',
+                                                        null,
+                                                        null,
+                                                        [
+                                                            'student_name' => $studentsprofile->old_name ?? '',
+                                                            'course' => $studentsprofile->old_course ?? '',
+                                                            'issue_date' => $studentissueDate ?? null,
+                                                        ]
+                                                    ) ?: 'Name : ' . ($studentsprofile->old_name ?? '') . ', DATE OF ISSUE : ' . ($studentissueDate ?? '') . ', COURSE : ' . ($studentsprofile->old_course ?? '');
+                                                @endphp
+                                                <img style="height: 100px; mix-blend-mode: multiply; margin-left: 30px;" src="https://quickchart.io/qr?text={{ urlencode($__qrText) }}" alt="qr-code" />
                                             </td>
                                             <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:25%;">
 

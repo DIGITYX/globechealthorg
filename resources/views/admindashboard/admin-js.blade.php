@@ -757,10 +757,12 @@
             },
             // Navbar → Media dropdown content pages: parallel to the Student
             // Support pages above (Description + image upload), rendered into
-            // the same Navbar menu view.
+            // the same Navbar menu view. Latest News & Announcements is not a
+            // description page: it lists the latest_news notifications, so it
+            // opens their manager instead of the description editor.
             {
                 nav: '.nav-media-latest-news-announcements',
-                view: '.navbar-content-main-view'
+                view: '.latest-news-view-data'
             },
             {
                 nav: '.nav-media-video-gallery',
@@ -1467,8 +1469,16 @@
                 view: '.exam-form-content-view-data'
             },
             {
-                nav: '.nav-exam-form-submissions',
-                view: '.exam-form-submissions-view-data'
+                // Online exam form fill up → form: the submitted forms pane,
+                // loaded from its own page (same pattern as affiliation).
+                nav: '.nav-exam-form-applications',
+                view: '.navbar-content-main-view'
+            },
+            {
+                // Online exam form fill up → form: the submitted forms pane,
+                // loaded from its own page (same pattern as affiliation).
+                nav: '.nav-exam-form-applications',
+                view: '.navbar-content-main-view'
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
@@ -1815,8 +1825,11 @@
         });
 
         $(document).on('click', '.vg-admin-remove', function () {
-            if (!confirm('Remove this video? Save to apply the change.')) return;
             var $panel = $(this).closest('.vg-admin-panel');
+            // The list markup is shared by every CRUD panel (videos, photos,
+            // social posts, profiles, live events), so name what is removed.
+            var label = ($panel.attr('data-row-label') || ($panel.attr('data-file-prefix') === 'image_files' ? 'photo' : 'video')).trim().toLowerCase();
+            if (!confirm('Remove this ' + label + '? Save to apply the change.')) return;
             $(this).closest('.vg-admin-row').remove();
             vgAdminReindex($panel);
         });
@@ -7852,7 +7865,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     }
 
                     if (inst.institute_logo) {
-                        var logoPath = inst.institute_logo.indexOf('institute_logos/') === -1 ? 'institute_logos/' + inst.institute_logo : inst.institute_logo;
+                        // Older rows stored a bare file name; approved online
+                        // applications store the full affiliation-documents path.
+                        var logoPath = inst.institute_logo.indexOf('/') === -1 ? 'institute_logos/' + inst.institute_logo : inst.institute_logo;
                         $('#edit-current-logo').attr('src', '/storage/' + logoPath).show();
                         $('#edit-no-logo').hide();
                     } else {
@@ -13294,6 +13309,12 @@ function dsFormatDisplay(dateStr) {
         $('#approve-semester-id').val(semesterId);
         $('#approve-exam-held-select').html('<option value="">Loading exam held records...</option>');
         $('#approve-semester-modal-msg').html('');
+        $('#approve-semester-label').text('');
+        // The confirm button is shared by the new / old / 22-26 flows and keeps
+        // its last context in jQuery data — set 'new' explicitly, otherwise a
+        // previously opened old/22-26 modal leaves the stale context behind and
+        // this semester id gets posted to the wrong table's approve endpoint.
+        $('#approve-confirm-btn').data('context', 'new');
         $('#approve-confirm-btn').prop('disabled', true);
 
         // Fetch exam held options
@@ -13301,6 +13322,9 @@ function dsFormatDisplay(dateStr) {
             url: '{{ url("admin/institute-marksheet/exam-held-options") }}/' + semesterId,
             type: 'GET',
             success: function(response) {
+                if (response.syllabus_year) {
+                    $('#approve-semester-label').text('Marksheet: ' + response.syllabus_year + ' — ');
+                }
                 if (response.status === 200 && response.records && response.records.length > 0) {
                     let opts = '<option value="">-- Select Exam Held --</option>';
                     response.records.forEach(function(r) {
@@ -15484,7 +15508,7 @@ function dsFormatDisplay(dateStr) {
         }
         $(document).on('click', '#donate-nav', loadDonateContent);
 
-        // ─── EXAM FORM PAGE CONTENT (Online Student) ────────────────────
+        // ─── EXAM FORM PAGE CONTENT (Navbar → Student Support) ──────────
         function loadExamFormContent() {
             $('.exam-form-content-body').html('<p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>');
             $.get('{{ route("about-content-page") }}', { page: 'exam-form', _t: Date.now() }, function(html) {
@@ -15715,6 +15739,197 @@ function dsFormatDisplay(dateStr) {
             $('#aff-detail').empty();
             affOpenId = null;
         });
+
+        // ─── ONLINE EXAM FORM APPLICATIONS (Navbar → Student Support) ────────
+        // Forms submitted on the public /exam-form page (ExamFormApplication).
+        // This pane lists them by status, opens one in full (answers, papers,
+        // documents) and approves or rejects it.
+        let efTab = 'pending';
+        let efSearchTimer = null;
+
+        $(document).on('click', '.nav-exam-form-applications', function () {
+            $('.navbar-content-main-view').html('<p class="text-muted fze m-3"><i class="bi bi-hourglass-split me-2"></i>Loading examination forms...</p>');
+            $.get('{{ route("exam-form-applications-page") }}', { _t: Date.now() }, function (html) {
+                $('.navbar-content-main-view').html(html);
+                efTab = 'pending';
+                $('#ef-detail').empty();
+                loadExamFormApplications();
+            }).fail(function () {
+                $('.navbar-content-main-view').html('<div class="alert alert-danger fze m-3">Failed to load the examination forms.</div>');
+            });
+        });
+
+        function efStatusBadge(status) {
+            const map = { pending: 'bg-warning text-dark', approved: 'bg-success', rejected: 'bg-danger' };
+            return '<span class="badge ' + (map[status] || 'bg-secondary') + ' fze text-capitalize">' + adminInfoEsc(status) + '</span>';
+        }
+
+        function loadExamFormApplications() {
+            $.get('{{ route("fetch-exam-form-applications") }}', {
+                status: efTab,
+                search: $('#ef-search').val() || '',
+                _t: Date.now()
+            }, function (res) {
+                const rows = (res.applications || []).map(function (app, index) {
+                    const actions = '<button type="button" class="btn btn-sm btn-outline-primary fze me-1 ef-view" data-id="' + app.id + '" title="View form"><i class="bi bi-eye"></i></button>' +
+                        (app.status === 'pending'
+                            ? '<button type="button" class="btn btn-sm btn-success fze me-1 ef-approve" data-id="' + app.id + '" title="Approve"><i class="bi bi-check2-circle"></i></button>' +
+                              '<button type="button" class="btn btn-sm btn-danger fze ef-reject" data-id="' + app.id + '" title="Reject"><i class="bi bi-x-circle"></i></button>'
+                            : '');
+
+                    return '<tr>' +
+                        '<td class="fze text-center">' + (index + 1) + '</td>' +
+                        '<td class="fze">' + adminInfoEsc(app.reference) + '</td>' +
+                        '<td class="fze">' + adminInfoEsc(app.name || '—') + (app.enrollment_no ? '<br><small class="text-muted">' + adminInfoEsc(app.enrollment_no) + '</small>' : '') + '</td>' +
+                        '<td class="fze">' + adminInfoEsc(app.department || '—') + (app.course ? '<br><small class="text-muted">' + adminInfoEsc(app.course) + '</small>' : '') + '</td>' +
+                        '<td class="fze">' + adminInfoEsc(app.submitted_at) + '</td>' +
+                        '<td class="fze text-center">' + efStatusBadge(app.status) + '</td>' +
+                        '<td class="fze text-center">' + actions + '</td>' +
+                        '</tr>';
+                }).join('');
+
+                $('#ef-rows').html(rows || '<tr><td colspan="7" class="text-center fze text-muted py-4">No examination form in this tab yet.</td></tr>');
+
+                Object.keys(res.counts || {}).forEach(function (key) {
+                    $('[data-ef-count="' + key + '"]').text(res.counts[key]);
+                });
+            }).fail(function () {
+                $('#ef-rows').html('<tr><td colspan="7" class="text-center fze text-danger py-4">Failed to load the examination forms.</td></tr>');
+            });
+        }
+
+        $(document).on('click', '#ef-refresh', function () {
+            loadExamFormApplications();
+        });
+
+        $(document).on('click', '#ef-tabs [data-ef-tab]', function () {
+            efTab = $(this).data('ef-tab');
+            $('#ef-tabs [data-ef-tab]').removeClass('btn-danger').addClass('btn-outline-danger');
+            $(this).removeClass('btn-outline-danger').addClass('btn-danger');
+            $('#ef-detail').empty();
+            loadExamFormApplications();
+        });
+
+        $(document).on('input', '#ef-search', function () {
+            clearTimeout(efSearchTimer);
+            efSearchTimer = setTimeout(loadExamFormApplications, 350);
+        });
+
+        $(document).on('click', '.ef-view, .ef-approve, .ef-reject', function () {
+            const id = $(this).data('id');
+            if ($(this).hasClass('ef-approve')) { decideExamForm(id, 'approved'); return; }
+            if ($(this).hasClass('ef-reject')) { decideExamForm(id, 'rejected'); return; }
+            openExamFormApplication(id);
+        });
+
+        function efDetailRow(label, value) {
+            if (value === null || value === undefined || value === '') return '';
+            return '<div class="d-flex flex-wrap gap-2 border-bottom py-1 fze"><b class="text-capitalize" style="color:#7a0202;min-width:210px;">' + adminInfoEsc(label) + '</b><span style="flex:1 1 240px;word-break:break-word;">' + adminInfoEsc(value) + '</span></div>';
+        }
+
+        function openExamFormApplication(id) {
+            $('#ef-detail').html('<p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading form...</p>');
+
+            $.get('{{ route("fetch-exam-form-application", ":id") }}'.replace(':id', id), { _t: Date.now() }, function (res) {
+                const app = res.application || {};
+                const payload = app.payload || {};
+                const labels = res.labels || {};
+                const fileLabels = res.file_labels || {};
+                const files = app.files || {};
+
+                let answers = '';
+                Object.keys(labels).forEach(function (key) {
+                    if (key === 'papers') return;
+                    const value = payload[key];
+                    if (value === null || value === undefined || value === '') return;
+                    answers += efDetailRow(labels[key] || key, value);
+                });
+
+                const papers = (app.papers || []).map(function (paper) {
+                    return efDetailRow('Paper', [paper.code, paper.name, paper.type].filter(Boolean).join(' – '));
+                }).join('');
+
+                let documents = '';
+                Object.keys(files).forEach(function (key) {
+                    files[key].forEach(function (path, index) {
+                        const url = '{{ route("download-exam-form-file", ["id" => ":id", "field" => ":field", "index" => ":index"]) }}'
+                            .replace(':id', id).replace(':field', key).replace(':index', index);
+                        documents += '<div class="d-flex flex-wrap gap-2 border-bottom py-1 fze"><b class="text-capitalize" style="color:#7a0202;min-width:210px;">' + adminInfoEsc(fileLabels[key] || key) + '</b>' +
+                            '<span style="flex:1 1 240px;"><a href="' + url + '" target="_blank" class="fze">download ' + adminInfoEsc(path.split('/').pop()) + '</a></span></div>';
+                    });
+                });
+
+                let decision = '';
+                if (app.status === 'pending') {
+                    decision = '<div class="border rounded-3 p-3 mb-3">' +
+                        '<h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Decision</h6>' +
+                        '<textarea id="ef-note" class="form-control shadow-none fze main-font mb-2" rows="2" placeholder="Note for the record (optional)"></textarea>' +
+                        '<button type="button" class="btn btn-success fze me-2 ef-approve" data-id="' + id + '"><i class="bi bi-check2-circle me-1"></i>approve</button>' +
+                        '<button type="button" class="btn btn-danger fze ef-reject" data-id="' + id + '"><i class="bi bi-x-circle me-1"></i>reject</button>' +
+                        '</div>';
+                } else if (app.review_note || app.decided_at) {
+                    decision = '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Decision</h6>' +
+                        efDetailRow('Status', app.status_label) + efDetailRow('Decided', app.decided_at) + efDetailRow('Note', app.review_note) +
+                        '</div>';
+                }
+
+                $('#ef-detail').html(
+                    '<div class="border rounded-3 p-3">' +
+                        '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">' +
+                            '<h6 class="main-font fw-bold fze mb-0">' + adminInfoEsc(app.reference) + ' — ' + adminInfoEsc(app.name || '') + ' ' + efStatusBadge(app.status) + '</h6>' +
+                            '<button type="button" class="btn btn-sm btn-outline-secondary fze" id="ef-close-detail">close</button>' +
+                        '</div>' +
+                        '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Form</h6>' +
+                            efDetailRow('Reference', app.reference) +
+                            efDetailRow('Submitted', app.submitted_at) +
+                            efDetailRow('Candidate', app.name) +
+                            efDetailRow('Enrollment No.', app.enrollment_no) +
+                            efDetailRow('Department', app.department) +
+                            efDetailRow('Course', app.course) +
+                            efDetailRow('Exam', [app.exam_type, app.term, app.session].filter(Boolean).join(' · ')) +
+                            efDetailRow('Study Center', app.center) +
+                            efDetailRow('Fee', app.fee_total) +
+                            efDetailRow('Payment', [app.pay_mode, app.pay_state].filter(Boolean).join(' · ')) +
+                        '</div>' +
+                        '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Answers</h6>' + (answers || '<span class="fze text-muted">No answers stored.</span>') + '</div>' +
+                        (papers ? '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Papers</h6>' + papers + '</div>' : '') +
+                        (documents ? '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Documents</h6>' + documents + '</div>' : '') +
+                        decision +
+                    '</div>'
+                );
+
+                loadExamFormApplications();
+            }).fail(function () {
+                $('#ef-detail').html('<div class="alert alert-danger fze">Could not load this examination form.</div>');
+            });
+        }
+
+        $(document).on('click', '#ef-close-detail', function () {
+            $('#ef-detail').empty();
+        });
+
+        function decideExamForm(id, status) {
+            const note = $('#ef-note').length ? $('#ef-note').val() : '';
+            if (!confirm(status === 'approved' ? 'Approve this examination form?' : 'Reject this examination form?')) return;
+
+            $.post('{{ route("update-exam-form-application-status") }}', {
+                _token: '{{ csrf_token() }}',
+                id: id,
+                status: status,
+                note: note
+            }, function (res) {
+                if (res.status === 200) {
+                    showLiveToast('success', status === 'approved' ? 'Form approved' : 'Form rejected', res.message);
+                    $('#ef-detail').empty();
+                    loadExamFormApplications();
+                } else {
+                    showLiveToast('error', 'Could not update', res.message || 'Please try again.');
+                }
+            }).fail(function (xhr) {
+                const message = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Please try again.';
+                showLiveToast('error', 'Could not update', message);
+            });
+        }
 
         // ─── BANK DETAILS CRUD ──────────────────────────────────────────
 
@@ -20000,6 +20215,7 @@ function dsFormatDisplay(dateStr) {
         $('#approve-semester-id').val(semesterId);
         $('#approve-exam-held-select').html('<option value="">Loading exam held records...</option>');
         $('#approve-semester-modal-msg').html('');
+        $('#approve-semester-label').text('');
         $('#approve-confirm-btn').prop('disabled', true);
 
         // Fetch exam held options from old endpoint
@@ -20008,12 +20224,17 @@ function dsFormatDisplay(dateStr) {
             type: 'GET',
             success: function(response) {
                 var records = response.exam_held_options || response.records || [];
+                if (response.semester && response.semester.syllabus_year) {
+                    $('#approve-semester-label').text('Marksheet: ' + response.semester.syllabus_year + ' — ');
+                }
                 if (response.status === 200 && records.length > 0) {
                     let opts = '<option value="">-- Select Exam Held --</option>';
                     records.forEach(function(r) {
                         opts += '<option value="' + r.id + '">';
                         opts += 'Exam: ' + r.exam_held;
                         if (r.year) opts += ' | Year: ' + r.year;
+                        if (r.term) opts += ' | Year/Sem: ' + r.term;
+                        if (r.batch) opts += ' | Batch: ' + r.batch;
                         if (r.date_of_publication) opts += ' | Pub: ' + r.date_of_publication;
                         if (r.date_of_issue) opts += ' | Issue: ' + r.date_of_issue;
                         opts += '</option>';
@@ -20218,6 +20439,7 @@ function dsFormatDisplay(dateStr) {
         $('#approve-semester-id').val(semesterId);
         $('#approve-exam-held-select').html('<option value="">Loading exam held records...</option>');
         $('#approve-semester-modal-msg').html('');
+        $('#approve-semester-label').text('');
         $('#approve-confirm-btn').prop('disabled', true);
 
         $.ajax({
@@ -20225,12 +20447,17 @@ function dsFormatDisplay(dateStr) {
             type: 'GET',
             success: function(response) {
                 var records = response.exam_held_options || response.records || [];
+                if (response.semester && response.semester.syllabus_year) {
+                    $('#approve-semester-label').text('Marksheet: ' + response.semester.syllabus_year + ' — ');
+                }
                 if (response.status === 200 && records.length > 0) {
                     let opts = '<option value="">-- Select Exam Held --</option>';
                     records.forEach(function(r) {
                         opts += '<option value="' + r.id + '">';
                         opts += 'Exam: ' + r.exam_held;
                         if (r.year) opts += ' | Year: ' + r.year;
+                        if (r.term) opts += ' | Year/Sem: ' + r.term;
+                        if (r.batch) opts += ' | Batch: ' + r.batch;
                         if (r.date_of_publication) opts += ' | Pub: ' + r.date_of_publication;
                         if (r.date_of_issue) opts += ' | Issue: ' + r.date_of_issue;
                         opts += '</option>';

@@ -837,6 +837,7 @@
         <input type="hidden" id="approve-semester-id">
         <div class="alert alert-info fze">
           <i class="bi bi-info-circle me-2"></i>
+          <span id="approve-semester-label" class="fw-bold"></span>
           Select the Exam Held record to apply to this semester's marksheet. The exam held date, publication date, and issue date will be applied to all marks in this semester.
         </div>
         <div class="mb-3">

@@ -59,7 +59,7 @@
                     @empty
                     <tr class="pn-empty-row">
                         <td colspan="3">
-                            <div class="pn-empty">No notice has been published yet. They are added from Admin Panel &rarr; Home &rarr; notices.</div>
+                            <div class="pn-empty">No notice has been published yet. Please check back soon.</div>
                         </td>
                     </tr>
                     @endforelse

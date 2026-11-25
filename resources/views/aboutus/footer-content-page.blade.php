@@ -94,7 +94,7 @@
                             @if(trim($descriptionHtml) !== '')
                                 {!! $descriptionHtml !!}
                             @else
-                                <p class="text-muted">Content for this page has not been added yet. Add it from Admin Panel &rarr; {{ $pageTitle }} &rarr; Description (HTML).</p>
+                                <p class="text-muted">Content for this page has not been added yet. Please check back soon.</p>
                             @endif
                         </article>
                     </div>

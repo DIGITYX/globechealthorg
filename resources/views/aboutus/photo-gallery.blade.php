@@ -58,7 +58,7 @@
         </div>
         @else
         <div class="pg-empty">
-            No photo has been uploaded yet. Add them from Admin Panel &rarr; About Us &rarr; Media &rarr; photo gallery.
+            No photo has been uploaded yet. Please check back soon.
         </div>
         @endif
     </main>

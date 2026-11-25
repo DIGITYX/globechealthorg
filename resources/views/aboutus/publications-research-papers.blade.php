@@ -79,8 +79,7 @@
         </div>
         @else
         <div class="pb-empty">
-            No paper has been published yet. Papers are added from Admin Panel &rarr; About Us &rarr; Media &rarr;
-            publications &amp; research papers.
+            No paper has been published yet. Please check back soon.
         </div>
         @endif
     </main>

@@ -82,7 +82,7 @@
         </div>
         @else
         <div class="sm-empty">
-            No social post has been added yet. Add them from Admin Panel &rarr; About Us &rarr; Media &rarr; social media highlights.
+            No social post has been added yet. Please check back soon.
         </div>
         @endif
     </main>

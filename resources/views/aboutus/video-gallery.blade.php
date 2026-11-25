@@ -62,7 +62,7 @@
                 </div>
                 @else
                 <div class="vg-empty">
-                    No video has been uploaded yet. Add them from Admin Panel &rarr; About Us &rarr; Media &rarr; video gallery.
+                    No video has been uploaded yet. Please check back soon.
                 </div>
                 @endif
             </div>

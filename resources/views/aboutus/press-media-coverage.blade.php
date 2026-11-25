@@ -76,8 +76,7 @@
         </div>
         @else
         <div class="pc-empty">
-            No coverage has been added yet. Articles are added from Admin Panel &rarr; About Us &rarr; Media &rarr;
-            press &amp; media coverage.
+            No coverage has been added yet. Please check back soon.
         </div>
         @endif
     </main>

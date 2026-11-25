@@ -100,8 +100,7 @@
         </div>
         @else
         <div class="le-empty">
-            No event has been scheduled yet. Sessions are added from Admin Panel &rarr; About Us &rarr; Media &rarr;
-            live events &amp; webinars.
+            No event has been scheduled yet. Please check back soon.
         </div>
         @endif
     </main>

@@ -65,7 +65,7 @@
         </div>
         @else
         <div class="sa-empty">
-            No spotlight profile has been added yet. Add them from Admin Panel &rarr; About Us &rarr; Media &rarr; student &amp; alumni spotlight.
+            No spotlight profile has been added yet. Please check back soon.
         </div>
         @endif
     </main>

@@ -31,8 +31,7 @@
 
         @if($news->isEmpty())
         <div class="ln-empty">
-            <i class="bi bi-megaphone me-2"></i>No news has been announced yet. Announcements are added from
-            Admin Panel &rarr; Home &rarr; latest notifications.
+            <i class="bi bi-megaphone me-2"></i>No news has been announced yet. Please check back soon.
         </div>
         @else
         @if($news->count() > 1)

@@ -74,7 +74,7 @@
         </div>
         @else
         <div class="ir-empty">
-            No progress bar has been added yet. Add them from Admin Panel &rarr; About Us &rarr; Media &rarr; infographics &amp; reports.
+            No progress bar has been added yet. Please check back soon.
         </div>
         @endif
 

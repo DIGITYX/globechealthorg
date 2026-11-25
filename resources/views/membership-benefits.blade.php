@@ -59,7 +59,7 @@
     }
 @endphp
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ route('membership') }}">&larr; Back to Membership</a>
 </div></div>
 
@@ -195,7 +195,7 @@
     @endforeach
   </div>
 </div></section>
-<footer>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

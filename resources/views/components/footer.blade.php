@@ -21,6 +21,10 @@
     $footTel       = preg_replace('/[^0-9+]/', '', $footPhone);
 @endphp
 <footer style="background-color: #7A0202;">
+    <div class="footer-brand d-flex align-items-center justify-content-center gap-3 px-3 pt-4 pb-2 text-center">
+        <img loading="lazy" decoding="async" src="{{ asset('assets/images/logo-web.png') }}" alt="" width="64" height="59" style="width:64px;height:auto;background:#fff;border-radius:50%;padding:3px;">
+        <x-org-name variant="footer" />
+    </div>
     <div class="container-fluid p-3">
         <div class="row">
             <div class="col-md-3">

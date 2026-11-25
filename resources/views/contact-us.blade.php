@@ -131,7 +131,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
 {{-- Contact details, office hours and FAQs below all come from Admin Info
      (Home menu → Admin Info); nothing on this page is hardcoded. --}}
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ url('/') }}">&larr; Back to Home</a>
 </div></div>
 
@@ -227,7 +227,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
   <section class="cta rv"><h2>Ready to start your journey?</h2><p>Explore our healthcare and paramedical courses and apply online today.</p><a href="{{ route('online-application') }}">Apply Now</a></section>
 </div>
 
-<footer>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
 
 <script>
 /* Office hours and the open/closed badge are rendered by the server from

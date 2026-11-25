@@ -8,7 +8,9 @@
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:8px;">
         <tr>
             <td style="background:#7A0202;color:#FBD13A;padding:16px 24px;border-radius:8px 8px 0 0;font-size:16px;font-weight:bold;">
-                {{ config('app.name') }}
+                {{ config('organization.name.en') }}
+                <div style="font-size:13px;font-weight:600;margin-top:3px;color:#ffffff;">{{ config('organization.name.hi') }}</div>
+                <div style="font-size:13px;font-weight:600;margin-top:1px;color:#ffffff;">{{ config('organization.name.bn') }}</div>
             </td>
         </tr>
         <tr>

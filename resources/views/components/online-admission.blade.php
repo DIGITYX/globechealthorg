@@ -35,7 +35,7 @@
                             <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <div class="paper-head">
-                                        <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="paper-head-img" width="1800" height="300">
+                                        <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="paper-head-img" width="1800" height="360">
                                         <p class="paper-head-sub">An Autonomous Council Registered by Government of India</p>
                                         <div class="paper-head-title">APPLICATION FOR ADMISSION</div>
                                     </div>

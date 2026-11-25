@@ -72,8 +72,8 @@
     {!! json_encode([
         '@context' => 'https://schema.org',
         '@type' => 'EducationalOrganization',
-        'name' => config('app.name'),
-        'alternateName' => 'GAHSC',
+        'name' => config('organization.name.en'),
+        'alternateName' => [config('organization.name.hi'), config('organization.name.bn'), config('organization.short')],
         'url' => url('/'),
         'logo' => $seoImage,
         'email' => 'globechealth@gmail.com',

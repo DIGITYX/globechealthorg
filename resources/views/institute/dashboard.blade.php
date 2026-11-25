@@ -41,6 +41,7 @@
 
                     <h6 class="fze main-font text-capitalize mb-0 fw-semibold text-center" style="font-size:1.5vh;">{{ $instituteDocuments->institute_name }}</h6>
                     <small class="fze main-font text-muted text-center d-block" style="font-size:1.5vh; line-height:1.2;">Code: {{ $legacyAffiliation && $legacyAffiliation['latest_center_code'] ? $legacyAffiliation['latest_center_code'] : $instituteDocuments->institute_code }}</small>
+                    <div class="text-center mt-2 mb-1 px-1"><small class="d-block text-muted" style="font-size:11px;">Study Centre of</small><x-org-name variant="panel" /></div>
 
 
 

@@ -23,7 +23,7 @@
 @endphp
 
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ route('awards-recognition') }}">&larr; Awards &amp; Recognition</a>
 </div></div>
 
@@ -139,7 +139,7 @@
     <div class="card rv"><div class="ic">🌐</div><h3>Website</h3><p><a href="https://globechealth.ac.in/">globechealth.ac.in</a></p></div>
   </div>
 </div></section>
-<footer>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=s=>s.split("|");
 const CATS=[["📘","Excellence in Education","For distinguished educational contribution.","Education"],["🩺","Healthcare Contribution","For meaningful contribution to healthcare-related development, education or awareness.","Healthcare"],["🧪","Allied Healthcare Contribution","For notable contribution to allied healthcare education, training or development.","Allied Healthcare"],["🛠️","Skill Development","For significant contribution towards skill development and vocational learning.","Skill Development"],["🔬","Research & Innovation","For notable research, innovation or knowledge-development contribution.","Research & Innovation"],["🤲","Social Service","For meaningful social and community contribution.","Social Service"],["🕊️","Humanitarian Contribution","For notable humanitarian or public-oriented service.","Humanitarian Contribution"],["🧭","Leadership","For distinguished leadership and positive impact.","Leadership"],["💡","Entrepreneurship","For notable entrepreneurial achievement and innovation.","Entrepreneurship"],["🏘️","Community Development","For sustained contribution towards community development.","Community Development"],["💼","Professional Excellence","For distinguished professional contribution.","Professional Excellence"],["✨","Special Honorary Recognition","For exceptional contributions that may not fit within a standard category.","Special Honorary Recognition"]];

@@ -29,7 +29,7 @@
     };
 @endphp
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ route('membership') }}">&larr; Back to Membership</a>
 </div></div>
 
@@ -82,7 +82,7 @@
   <div class="help rv"><h2>{{ $sec('help', 'title') }}</h2><p>{{ $sec('help', 'body') }}</p>
     <div class="acts"><a class="btn orange" href="{{ route('contact-us') }}">Contact Membership Support</a><a class="btn o" href="{{ route('membership-benefits') }}" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Membership Benefits</a></div></div>
 </div></section>
-<footer>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

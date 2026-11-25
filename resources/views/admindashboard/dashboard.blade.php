@@ -8,6 +8,7 @@
                             <div class="d-flex justify-content-center align-items-center">
                                 <img src="{{ asset('assets/images/logo-web.png') }}" alt="main-logo" class="main-logo">
                             </div>
+                            <div class="text-center mt-2"><x-org-name variant="panel" /></div>
                             <h4 class="text-center mt-2 mb-4 main-font fze fw-bold">Admin Panel</h4>
                         </a>
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

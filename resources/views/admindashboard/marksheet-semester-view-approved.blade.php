@@ -194,18 +194,15 @@
             font-weight: 600;
             padding: 1px 0px;
         }
-
-        /* ---- Print: isolate the marksheet card to ONE clean A4 page ---- */
         @media print {
             @page { size: A4 portrait; margin: 0; }
             html, body { margin: 0 !important; padding: 0 !important; background: #fff !important;
                 -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            /* `visibility:hidden` keeps the admin layout's height, which pushed a
-               blank 2nd page. Clamp the printed document to exactly one A4. */
             html, body { width: 210mm !important; height: 297mm !important; min-height: 0 !important;
                 overflow: hidden !important; }
-            /* Hide the whole admin layout, then reveal only the marksheet. */
             body * { visibility: hidden !important; }
+            html, body { height: 298.5mm !important; }
+            #admin-marksheet-view { left: -4mm !important; }
             #admin-marksheet-view, #admin-marksheet-view * { visibility: visible !important; }
             #admin-marksheet-view { position: absolute !important; left: 0; top: 0; width: 210mm; height: auto;
                 margin: 0 !important; padding: 0 !important; }
@@ -217,18 +214,16 @@
             #admin-marksheet-view .container .card .card-body {
                 background-size: 100% 100%;
                 -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            /* Thin, single table rules: 2px borders double up (border-collapse not
-               set) and print heavy — collapse them and drop to 1px. */
+                 
             #admin-marksheet-view table { border-collapse: collapse !important; }
             #admin-marksheet-view table,
             #admin-marksheet-view th,
             #admin-marksheet-view td,
             #admin-marksheet-view .border-right { border-width: 1px !important; }
-            /* Action buttons never print — and their row (mt-3) must not keep its
-               16px margin, or the sheet becomes 1139px and spills a blank 2nd page. */
             #admin-marksheet-view .btn, #admin-marksheet-view button, #admin-marksheet-view a { display: none !important; }
             #admin-marksheet-view .container > :not(.card) { display: none !important; }
             #admin-marksheet-view, #admin-marksheet-view .container { height: 297mm !important; overflow: hidden !important; }
+           
         }
     </style>
     @endsection

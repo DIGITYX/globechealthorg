@@ -22,6 +22,7 @@ class AdminOverview
         'membership_submissions'   => 'Membership & awards',
         'affiliation_applications' => 'Affiliation applications',
         'employer_registrations'   => 'Employer registrations',
+        'exam_form_applications'   => 'Examination forms',
     ];
 
     /** Messages that are only "read / unread". */
@@ -30,7 +31,7 @@ class AdminOverview
         'career_applications' => 'Unread job applications',
     ];
 
-    private const APPLICATIONS = ['online_applications', 'enrollment_verifications', 'pledges', 'membership_submissions', 'affiliation_applications', 'employer_registrations'];
+    private const APPLICATIONS = ['online_applications', 'enrollment_verifications', 'pledges', 'membership_submissions', 'affiliation_applications', 'employer_registrations', 'exam_form_applications'];
     private const ENQUIRIES = ['contact_messages', 'career_applications'];
 
     public static function data(): array

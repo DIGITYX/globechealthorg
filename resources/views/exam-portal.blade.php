@@ -187,7 +187,7 @@
                             <p id="okmsg"></p>
                             <div class="ref">Application Reference No.<b id="refno">—</b></div>
                             <div id="oksum" style="max-width:520px;margin:6px auto 14px;text-align:left"></div>
-                            <p><button class="btn o" type="button" onclick="window.print()">Print Acknowledgement</button> <button class="btn m" type="button" id="gostat">Check Status</button></p>
+                            <p><button class="btn o" type="button" onclick="downloadPdf()">Print / Download PDF</button> <button class="btn m" type="button" id="gostat">Check Status</button></p>
                         </div>
                     </div>
                 </div>
@@ -214,7 +214,7 @@
             <div class="center rv"><span class="eyebrow">Examination Fee &amp; Payment</span><h2 class="t">{{ $content['fees']['title'] ?? 'Pay Online or Offline' }}</h2><p class="lead">{{ $content['fees']['body'] ?? '' }}</p></div>
             <div class="grid g4" id="feec" style="margin-top:28px"></div>
             <div class="center rv" style="margin-top:40px"><h3 style="color:var(--maroon);font-size:22px">Payment Options</h3></div>
-            <ul class="chips rv" style="margin-top:16px" data-list="Online Payment (UPI / Card / Net Banking)|Bank Transfer (NEFT / IMPS / UPI)|DD / Cheque|Cash at Centre"></ul>
+            <ul class="chips rv" style="margin-top:16px" data-list="Online Payment (QR Code)|Bank Transfer (NEFT / IMPS / UPI)"></ul>
             <div class="bnote rv" style="text-align:center;margin-top:18px">Online payments are confirmed instantly. Offline payments are verified by the Council, so your status stays at "payment verification" until then.</div>
         </div></section>
 
@@ -234,6 +234,25 @@
         </div></section>
     </div>
 
+    {{-- QR enlarge modal — the payment step's QR image opens this, the same
+         way the pledge page enlarges its QR code. --}}
+    @if(!empty($bank['qr_url']))
+    <div class="modal fade" id="examQrModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color:#ffcbc8;">
+                    <h5 class="modal-title main-font fw-bold fze"><i class="bi bi-qr-code me-2"></i>Scan QR Code to Pay</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <img src="{{ $bank['qr_url'] }}" alt="QR Code" style="max-width:100%; max-height:500px; border:2px solid #ddd; padding:15px; border-radius:12px;">
+                    <p class="fze main-font text-muted mt-3 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
+
     <x-Footer />
 
     @section('extrajs')
@@ -243,10 +262,16 @@
         (function () {
             const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], L = s => s.split("|");
             /* ===== CONFIG (developer) ===== */
-            const ENDPOINT = "";        /* POST multipart/form-data → { ref } . Empty = demo mode. */
-            const STATUS_ENDPOINT = ""; /* GET ?ref=&mobile= → record JSON. Empty = demo (browser-local). */
-            const FEE = { theory: 500, practical: 300, processing: 0 };
-            const YN = L("Yes|No"), DOC = ".pdf,.jpg,.jpeg,.png", MODES = L("Online Payment|Bank Transfer (NEFT/IMPS/UPI)|DD / Cheque|Cash at Centre"), OFFL = MODES.slice(1).join("|");
+            const ENDPOINT = "{{ route('save-exam-form') }}";       /* POST multipart/form-data → { reference }. */
+            const STATUS_ENDPOINT = "{{ route('exam-form-status') }}"; /* GET ?ref=&mobile= → record JSON. */
+            const PRINT_ENDPOINT = "{{ route('exam-form-print') }}";   /* GET ?ref=&mobile= → PDF download of the form. */
+            /* Theory / practical / processing amounts come from the admin's
+               fee cards on this page's content — no hardcoded rates here. */
+            const FEE = @json($feeRates);
+            /* Bank account + QR code shown for the two payment modes (admin →
+               Bank Details). Null when the admin has not saved them yet. */
+            const BANK = @json($bank);
+            const YN = L("Yes|No"), DOC = ".pdf,.jpg,.jpeg", MODES = L("Online Payment|Bank Transfer (NEFT/IMPS/UPI)");
             const INR = n => "Rs. " + Number(n).toLocaleString("en-IN");
             const STEPS5 = @json($steps);
             const FAQ = @json($faqs);
@@ -258,41 +283,42 @@
             $("#faqs").innerHTML = FAQ.map(q => `<div class="q rv"><button type="button">${q[0]}</button><div class="a"><p>${q[1]}</p></div></div>`).join("");
             $("#faqs").onclick = e => { const b = e.target.closest("button"); if (!b) return; const q = b.parentNode, a = $(".a", q), o = q.classList.toggle("open"); a.style.maxHeight = o ? a.scrollHeight + "px" : 0 };
             /* ===== form config ===== */
-            const COURSES = L("Cardiac Care Associate|Medical Lab Associate|Blood and Pathological Sample Collection Associate|Other");
+            /* Department → course come from the Academics master, so the list
+               always matches the new-student records. */
+            const DEPTS = @json($departments);
             const ST = [
-                { n: "Exam Details", h: "Course and examination details.", f: [
-                    { k: "course", l: "Course / Programme", t: "select", r: 1, o: COURSES, w: 1 }, { k: "course_other", l: "Course Name", t: "text", r: 1, w: 1, s: "course=Other" },
+                { n: "Exam Details", h: "Department, course and examination details.", f: [
+                    { k: "department", l: "Department", t: "select", r: 1, o: DEPTS.map(d => d.name) },
+                    { k: "course", l: "Course / Programme", t: "select", r: 1, dyn: 1 }, { k: "course_other", l: "Course Name", t: "text", r: 1, w: 1, s: "course=Other" },
                     { k: "exam_type", l: "Examination Type", t: "select", r: 1, o: L("Regular|Supplementary / Backlog|Improvement") },
                     { k: "term", l: "Semester / Year", h: "e.g. 1st Semester, 2nd Year", t: "text", r: 1 },
                     { k: "session", l: "Examination / Session", h: "e.g. June 2026", t: "text", r: 1 },
                     { k: "enroll", l: "Enrollment / Registration No.", t: "text", r: 1, uc: 1 }, { k: "roll", l: "Roll No. (if allotted)", t: "text" },
                     { k: "center", l: "Study Center Name", t: "text", r: 1, w: 1 }, { k: "center_code", l: "Study Center Code", t: "text" }, { k: "exam_city", l: "Preferred Exam Center City", t: "text" }] },
                 { n: "Personal", h: "Candidate details, as per your records.", f: [
-                    { k: "name", l: "Candidate's Name", h: "Block letters", t: "text", r: 1, w: 1, uc: 1 }, { k: "father", l: "Father's Name", t: "text", r: 1, uc: 1 }, { k: "mother", l: "Mother's Name", t: "text", uc: 1 },
-                    { k: "dob", l: "Date of Birth", t: "date", r: 1 }, { k: "gender", l: "Gender", t: "radio", r: 1, o: L("Male|Female|Other") },
-                    { k: "mobile", l: "Mobile No.", h: "Used for status check", t: "tel", r: 1 }, { k: "email", l: "Email Address", t: "email", r: 1 },
+                    { k: "name", l: "Candidate's Name", h: "Letters and spaces only", t: "text", r: 1, w: 1, uc: 1 }, { k: "father", l: "Father's Name", h: "Letters and spaces only", t: "text", r: 1, uc: 1 }, { k: "mother", l: "Mother's Name", h: "Letters and spaces only", t: "text", uc: 1 },
+                    { k: "dob", l: "Date of Birth", h: "Candidate must be 18 or older", t: "date", r: 1 }, { k: "gender", l: "Gender", t: "radio", r: 1, o: L("Male|Female|Other") },
+                    { k: "mobile", l: "Mobile No.", h: "Exactly 10 digits — used for status check", t: "tel", r: 1, mx: 10 }, { k: "email", l: "Email Address", t: "email", r: 1 },
                     { k: "address", l: "Address", t: "area", r: 1, w: 1 }, { k: "city", l: "City", t: "text", r: 1 }, { k: "state", l: "State", t: "text", r: 1 }, { k: "pin", l: "PIN Code", t: "text", r: 1 }] },
                 { n: "Papers", h: "Add every paper you will appear for.", f: [
                     { rep: "papers", l: "Papers / Subjects", h: "Add at least one paper. Fee is calculated from paper type.", r: 1, add: "+ Add paper", cols: [["code", "Paper code", "text"], ["name", "Paper name *", "text"], ["type", "Type", ["Theory", "Practical"]]] }] },
-                { n: "Documents", h: "Upload clear scans. JPG/PNG/PDF, max 5 MB each.", f: [
-                    { k: "photo", l: "Passport-size Photograph", t: "file", r: 1, acc: "image/*", img: 1 }, { k: "sign", l: "Signature", t: "file", r: 1, acc: "image/*", img: 1 },
-                    { k: "idproof", l: "Photo ID Proof", h: "Aadhaar / Voter ID / PAN / Passport / Driving Licence", t: "file", r: 1, acc: DOC, w: 1 },
-                    { k: "prev", l: "Previous Admit Card / Marksheet (if any)", t: "file", acc: DOC, w: 1 }] },
-                { n: "Fee & Payment", h: "Review the fee and choose how you will pay.", f: [
+                { n: "Documents", h: "Photograph and signature: JPG/JPEG max 100 KB. ID proof and admit card: JPG/JPEG max 100 KB or PDF max 300 KB.", f: [
+                    { k: "photo", l: "Passport-size Photograph", h: "JPG/JPEG only, max 100 KB", t: "file", r: 1, acc: ".jpg,.jpeg", img: 1 }, { k: "sign", l: "Signature", h: "JPG/JPEG only, max 100 KB", t: "file", r: 1, acc: ".jpg,.jpeg", img: 1 },
+                    { k: "idproof", l: "Photo ID Proof", h: "Aadhaar / Voter ID / PAN / Passport / Driving Licence — JPG/JPEG max 100 KB or PDF max 300 KB", t: "file", r: 1, acc: DOC, w: 1 },
+                    { k: "prev", l: "Previous Admit Card / Marksheet (if any)", h: "JPG/JPEG max 100 KB or PDF max 300 KB", t: "file", acc: DOC, w: 1 }] },
+                { n: "Fee & Payment", h: "Pay the fee, then enter the transaction ID and upload the receipt.", f: [
                     { html: "feebox" },
                     { k: "pay_mode", l: "Payment Mode", t: "radio", r: 1, w: 1, o: MODES },
-                    { k: "pay_method", l: "Preferred Online Method", h: "You will choose the exact method on the secure payment page.", t: "radio", w: 1, o: L("UPI|Card|Net Banking"), s: "pay_mode=Online Payment" },
                     { html: "paybox" },
-                    { k: "pay_ref", l: "Transaction / UTR / DD / Cheque / Receipt No.", t: "text", r: 1, s: "pay_mode=" + OFFL }, { k: "pay_date", l: "Payment Date", t: "date", r: 1, s: "pay_mode=" + OFFL },
-                    { k: "pay_bank", l: "Bank / Branch Name", t: "text", s: "pay_mode=" + OFFL }, { k: "pay_amount", l: "Amount Paid (Rs.)", t: "number", r: 1, s: "pay_mode=" + OFFL },
-                    { k: "pay_proof", l: "Payment Receipt / Proof", h: "Screenshot, scan or photo", t: "file", acc: DOC, w: 1, s: "pay_mode=" + OFFL },
-                    { note: "Offline payments are verified by the Council before your form is approved. Keep the original receipt." }] },
+                    { k: "pay_ref", l: "Transaction ID / UTR Number", h: "As shown in your payment app or bank receipt", t: "text", r: 1, w: 1 },
+                    { k: "pay_proof", l: "Upload Payment Screenshot / Receipt", h: "JPG/JPEG max 100 KB or PDF max 300 KB", t: "file", r: 1, acc: DOC, w: 1 },
+                    { note: "Every payment is verified by the Council before your form is approved. Keep the original receipt." }] },
                 { n: "Declaration", h: "Review and declare.", f: [{ rev: 1 },
                     { k: "dc1", t: "consent", r: 1, w: 1, l: "I declare that the information provided in this examination form is true, correct and complete." },
                     { k: "dc2", t: "consent", r: 1, w: 1, l: "I confirm that the documents uploaded by me are genuine and belong to me." },
                     { k: "dc3", t: "consent", r: 1, w: 1, l: "I will follow the examination rules and instructions issued by the Council." },
                     { k: "dc4", t: "consent", r: 1, w: 1, l: "I confirm that the payment details provided are correct and understand that payment is subject to verification by the Council." }] }];
-            const LBL = { papers: "Papers", fee_total: "Total Fee (Rs.)", txn_id: "Online Transaction ID", pay_state: "Payment Status" };
+            const LBL = { papers: "Papers", fee_total: "Total Fee (Rs.)", txn_id: "Transaction ID", pay_state: "Payment Status" };
             ST.forEach(s => s.f.forEach(f => f.k && (LBL[f.k] = f.l)));
             function rowHtml(f, n) { return `<div class="rrow">${n ? '<button type="button" class="rm" aria-label="Remove row">✕</button>' : ""}<div class="rg">${f.cols.map(c => Array.isArray(c[2]) ? `<select name="${f.rep}_${c[0]}" aria-label="${c[1]}">${c[2].map(v => `<option>${v}</option>`).join("")}</select>` : `<input type="${c[2]}" name="${f.rep}_${c[0]}" placeholder="${c[1]}" aria-label="${c[1]}">`).join("")}</div></div>` }
             function repHtml(f) { return `<div class="fld full" data-k="${f.rep}" data-t="rep" data-r="${f.r ? 1 : 0}"><div class="lb">${f.l}${f.r ? ' <span class="rq">*</span>' : ""}<span class="hint">${f.h}</span></div><div class="reps">${rowHtml(f, 0)}</div><button type="button" class="btn o" data-add="${f.rep}" style="padding:9px 18px;font-size:13px">${f.add}</button><div class="em">At least one paper name is required</div></div>` }
@@ -306,27 +332,84 @@
                 const rq = f.r ? ' <span class="rq">*</span>' : "", h = f.h ? `<span class="hint">${f.h}</span>` : "", o = f.o || [];
                 let i;
                 if (f.t == "consent") return `<div ${d}><label class="cons"><input type="checkbox" name="${f.k}" value="Yes"><span>${f.l}${rq}</span></label><div class="em">Required</div></div>`;
-                if (f.t == "select") i = `<select name="${f.k}" id="${f.k}"><option value="">Select…</option>${o.map(v => `<option>${v}</option>`).join("")}</select>`;
+                if (f.t == "select") i = f.dyn
+                    ? `<select name="${f.k}" id="${f.k}"><option value="">Select department first</option></select>`
+                    : `<select name="${f.k}" id="${f.k}"><option value="">Select…</option>${o.map(v => `<option>${v}</option>`).join("")}</select>`;
                 else if (f.t == "area") i = `<textarea name="${f.k}" id="${f.k}"${f.uc ? ' data-uc="1" style="text-transform:uppercase"' : ""}></textarea>`;
                 else if (f.t == "radio" || f.t == "check") i = `<div class="opts">${o.map(v => `<label class="opt"><input type="${f.t == "radio" ? "radio" : "checkbox"}" name="${f.k}" value="${v}"><span>${v}</span></label>`).join("")}</div>`;
                 else if (f.t == "file") i = `<label class="upl"><input type="file" name="${f.k}" accept="${f.acc || ""}"${f.multi ? " multiple" : ""}${f.img ? ' data-img="1"' : ""}>📎 <b>Click to upload</b> or drag &amp; drop</label><div class="fl"></div>`;
-                else i = `<input type="${f.t == "year" ? "number" : f.t}" name="${f.k}" id="${f.k}"${f.uc ? ' data-uc="1" style="text-transform:uppercase"' : ""}${f.t == "tel" ? ' inputmode="tel"' : ""}${f.t == "year" ? ' min="1950" max="2100"' : ""}>`;
+                else i = `<input type="${f.t == "year" ? "number" : f.t}" name="${f.k}" id="${f.k}"${f.uc ? ' data-uc="1" style="text-transform:uppercase"' : ""}${f.mx ? ' maxlength="' + f.mx + '"' : ""}${f.t == "tel" ? ' inputmode="tel"' : ""}${f.t == "year" ? ' min="1950" max="2100"' : ""}>`;
                 const lab = (f.t == "radio" || f.t == "check" || f.t == "file") ? `<div class="lb">${f.l}${rq}${h}</div>` : `<label class="lb" for="${f.k}">${f.l}${rq}${h}</label>`;
                 return `<div ${d}>${lab}${i}<div class="em">This field is required</div></div>`
             }
             const NF = $("#nf");
+            /* Course options follow the selected department. */
+            function fillCourses(keep) {
+                const sel = $("[name=course]"); if (!sel) return;
+                const dept = $("[name=department]").value, d = DEPTS.find(x => x.name === dept);
+                const want = keep !== undefined ? keep : sel.value;
+                sel.innerHTML = `<option value="">${d ? "Select…" : "Select department first"}</option>` +
+                    (d ? d.courses.concat(["Other"]).map(c => `<option>${c}</option>`).join("") : "");
+                if (want && [...sel.options].some(o => o.value === want)) sel.value = want;
+            }
             NF.innerHTML = ST.map((s, i) => `<div class="step" data-i="${i}"><h3>${i + 1}. ${s.n}</h3><p class="sub">${s.h}</p><div class="fgrid">${s.f.map(field).join("")}</div></div>`).join("") +
                 `<div class="nav"><button type="button" class="btn o" id="bk">← Back</button><button type="button" class="btn m" id="nx">Next →</button></div>`;
             $("#sl").innerHTML = ST.map((s, i) => `<li data-i="${i}"><b>${i + 1}</b>${s.n}</li>`).join("");
             const cond = () => $$("[data-s]").forEach(e => { const [k, v] = e.dataset.s.split("="); e.classList.toggle("show", $$(`[name=${k}]:checked`).some(c => v.split("|").includes(c.value)) || (e.dataset.s.startsWith("course=") && $("[name=course]").value == v)) });
             const VAL = { email: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || "Enter a valid email address", tel: v => /^[+\d][\d\s()-]{7,16}$/.test(v) || "Enter a valid phone number", url: v => /^https?:\/\/.+\..+/.test(v) || "Enter a full URL starting with http(s)://", year: v => (+v >= 1950 && +v <= new Date().getFullYear()) || "Enter a valid year" };
+            /* Field-specific checks: names, mobile, age and the upload limits. */
+            const NAME_OK = /^[A-Za-z][A-Za-z ]*$/;
+            const ageOk = v => {
+                const d = new Date(v); if (isNaN(d.getTime())) return false;
+                const t = new Date(); let age = t.getFullYear() - d.getFullYear();
+                const m = t.getMonth() - d.getMonth();
+                if (m < 0 || (m === 0 && t.getDate() < d.getDate())) age--;
+                return age >= 18;
+            };
+            const KEYVAL = {
+                name: v => NAME_OK.test(v) || "Name may contain letters and spaces only",
+                father: v => NAME_OK.test(v) || "Father's name may contain letters and spaces only",
+                mother: v => NAME_OK.test(v) || "Mother's name may contain letters and spaces only",
+                mobile: v => /^[0-9]{10}$/.test(v) || "Enter exactly 10 digits",
+                dob: v => ageOk(v) || "Candidate must be at least 18 years old"
+            };
+            const FILE_RULES = {
+                photo: { types: ["jpg", "jpeg"], kb: 100, msg: "Photograph must be a JPG/JPEG of 100 KB or less" },
+                sign: { types: ["jpg", "jpeg"], kb: 100, msg: "Signature must be a JPG/JPEG of 100 KB or less" },
+                idproof: { types: ["jpg", "jpeg", "pdf"], msg: "ID proof: JPG/JPEG up to 100 KB or PDF up to 300 KB" },
+                prev: { types: ["jpg", "jpeg", "pdf"], msg: "Admit card: JPG/JPEG up to 100 KB or PDF up to 300 KB" },
+                pay_proof: { types: ["jpg", "jpeg", "pdf"], msg: "Payment proof: JPG/JPEG up to 100 KB or PDF up to 300 KB" }
+            };
+            function fileOk(key, fs) {
+                const rule = FILE_RULES[key]; if (!rule) return [true, ""];
+                for (const f of fs) {
+                    const ext = (f.name.split(".").pop() || "").toLowerCase();
+                    if (!rule.types.includes(ext)) return [false, rule.msg];
+                    const cap = rule.kb || (ext == "pdf" ? 300 : 100);
+                    if (f.size > cap * 1024) return [false, rule.msg];
+                }
+                return [true, ""];
+            }
             function chk(e) {
                 if (e.dataset.s && !e.classList.contains("show")) return true;
                 const t = e.dataset.t, req = e.dataset.r == "1", em = $(".em", e); let ok = true, msg = "This field is required";
                 if (t == "radio" || t == "check") ok = !req || !!$("input:checked", e);
                 else if (t == "consent") ok = !req || $("input", e).checked;
-                else if (t == "file") { const fs = [...$("input", e).files]; ok = !req || fs.length > 0; if (fs.some(f => f.size > 5 * 1048576)) { ok = false; msg = "Each file must be 5 MB or smaller" } }
-                else { const v = $("input,select,textarea", e).value.trim(); if (!v) ok = !req; else if (VAL[t]) { const r = VAL[t](v); if (r !== true) { ok = false; msg = r } } }
+                else if (t == "file") {
+                    const fs = [...$("input", e).files];
+                    ok = !req || fs.length > 0;
+                    const [fo, fm] = fileOk(e.dataset.k, fs);
+                    if (!fo) { ok = false; msg = fm }
+                }
+                else {
+                    const v = $("input,select,textarea", e).value.trim();
+                    if (!v) ok = !req;
+                    else {
+                        const kv = KEYVAL[e.dataset.k];
+                        if (kv) { const r = kv(v); if (r !== true) { ok = false; msg = r } }
+                        else if (VAL[t]) { const r = VAL[t](v); if (r !== true) { ok = false; msg = r } }
+                    }
+                }
                 e.classList.toggle("err", !ok); em.textContent = msg; return ok
             }
             const vstep = i => { let ok = true, first; $$(".fld", $$(".step")[i]).forEach(e => { if (!chk(e)) { ok = false; first = first || e } }); first && first.scrollIntoView({ behavior: "smooth", block: "center" }); return ok };
@@ -340,10 +423,10 @@
                 if (cur == ST.length - 1) review(); if (typeof onStep == "function") onStep(cur); if (scroll) $("#fc").scrollIntoView({ behavior: "smooth", block: "start" })
             }
             $("#bk").onclick = () => go(cur - 1);
-            $("#nx").onclick = () => { if (!vstep(cur) || !xcheck(cur)) return; done.add(cur); cur == ST.length - 1 ? submit() : go(cur + 1) };
+            $("#nx").onclick = () => { if (!vstep(cur)) return; done.add(cur); cur == ST.length - 1 ? submit() : go(cur + 1) };
             $("#sl").onclick = e => { const li = e.target.closest("li"); if (!li) return; const k = +li.dataset.i; if (k <= cur || done.has(k - 1)) go(k) };
             NF.addEventListener("input", e => { e.target.closest(".fld")?.classList.remove("err"); cond(); sched() });
-            NF.addEventListener("change", e => { cond(); sched(); const u = e.target.closest(".upl"); if (u) files(u) });
+            NF.addEventListener("change", e => { if (e.target.name == "department") fillCourses(""); cond(); sched(); const u = e.target.closest(".upl"); if (u) files(u) });
             function files(u) {
                 const inp = $("input", u), box = u.nextElementSibling, fs = [...inp.files];
                 box.innerHTML = fs.map((f, i) => `<span>${f.name} (${Math.round(f.size / 1024)} KB)<button type="button" data-i="${i}" aria-label="Remove">✕</button></span>`).join("");
@@ -359,7 +442,6 @@
                 const u = e.target.closest(".upl"); if (!u) return; e.preventDefault(); u.classList.toggle("over", ev == "dragover");
                 if (ev == "drop") { const inp = $("input", u); inp.files = e.dataTransfer.files; files(u) }
             }));
-            const IDX_PAY = 4; let PAY = { paid: false, txn: "", amount: 0 };
             const papers = () => $$("[data-k=papers] .rrow").map(r => ({ code: $("[name=papers_code]", r).value.trim(), name: $("[name=papers_name]", r).value.trim(), type: $("[name=papers_type]", r).value })).filter(p => p.name);
             function fee() { const p = papers(), t = p.filter(x => x.type == "Theory").length, pr = p.length - t; return { t, pr, total: t * FEE.theory + pr * FEE.practical + FEE.processing } }
             const mode = () => ($("[name=pay_mode]:checked") || {}).value || "";
@@ -372,16 +454,29 @@
 <div style="display:flex;justify-content:space-between;padding:10px 0 2px;font-size:17px;color:var(--maroon)"><b>Total Payable</b><b>${INR(f.total)}</b></div></div>`;
                 renderPay()
             }
+            /* Paying is done outside the form: a QR code for online payment or
+               the Council's bank details for a transfer. Both ask for the
+               transaction id and a receipt upload below. */
             function renderPay() {
-                const f = fee(), m = mode(); if (PAY.paid && PAY.amount != f.total) PAY = { paid: false, txn: "", amount: 0 };
+                const f = fee(), m = mode(), box = $("#paybox"); if (!box) return;
+                const details = rows => rows.filter(r => r[1]).map(r =>
+                    `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("");
                 let h = "";
-                if (m == "Online Payment") h = PAY.paid ? `<div class="nonote">✅ Payment of <b>${INR(PAY.amount)}</b> received. Transaction ID: <b>${PAY.txn}</b></div>` : `<div class="review" style="text-align:center"><p style="margin-bottom:10px">You will be redirected to a secure payment page.</p><button type="button" class="btn m" id="paybtn">Pay ${INR(f.total)} Securely</button><div class="em" id="payerr" style="text-align:center">Please complete the online payment to continue.</div></div>`;
-                $("#paybox").innerHTML = h;
-                const b = $("#paybtn");
-                if (b) b.onclick = () => { b.disabled = true; b.textContent = "Processing…"; setTimeout(() => { PAY = { paid: true, txn: "TXN" + String(Date.now()).slice(-9), amount: f.total }; renderPay() }, 1200) }
+                if (m == "Online Payment") {
+                    h = `<div class="review" style="text-align:center"><b style="color:var(--maroon)">Scan the QR code to pay ${INR(f.total)}</b>` +
+                        (BANK && BANK.qr_url
+                            ? `<div style="margin:12px 0"><img src="${BANK.qr_url}" alt="Payment QR code" title="Click to enlarge" data-bs-toggle="modal" data-bs-target="#examQrModal" style="max-height:240px;border:2px solid var(--orange);border-radius:12px;padding:8px;background:#fff;cursor:zoom-in"></div><small style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px"><i class="bi bi-zoom-in me-1"></i>Click the QR to enlarge</small><p style="font-size:13px;color:var(--muted)">Scan with any UPI app, then enter the transaction ID / UTR number below.</p>`
+                            : `<div class="bnote" style="margin-top:10px">QR code is not available right now. Please use Bank Transfer or contact the Council.</div>`) + `</div>`;
+                } else if (m == "Bank Transfer (NEFT/IMPS/UPI)") {
+                    h = `<div class="review"><b style="color:var(--maroon)">Bank Transfer Details</b>` +
+                        (BANK && (BANK.account || BANK.ifsc)
+                            ? details([["Account holder", BANK.holder], ["Account number", BANK.account], ["IFSC code", BANK.ifsc], ["Bank", BANK.bank], ["Branch", BANK.branch]]) +
+                              `<p style="font-size:13px;color:var(--muted);margin-top:8px">Transfer ${INR(f.total)}, then enter the transaction ID / UTR number below.</p>`
+                            : `<div class="bnote" style="margin-top:10px">Bank details are not available right now. Please use the QR code option or contact the Council.</div>`) + `</div>`;
+                }
+                box.innerHTML = h;
             }
-            function xcheck(i) { if (i == IDX_PAY && mode() == "Online Payment" && !PAY.paid) { const e = $("#payerr"); if (e) { e.style.display = "block"; e.scrollIntoView({ behavior: "smooth", block: "center" }) } return false } return true }
-            function onStep(i) { if (i == IDX_PAY) renderFee() }
+            function onStep(i) { if (ST[i] && ST[i].n == "Fee & Payment") renderFee() }
             $("#nf").addEventListener("change", e => { if (e.target.name == "pay_mode") renderPay() });
             const SKIP = /^papers_/;
             function data(full) {
@@ -393,8 +488,8 @@
                 if (full) {
                     const p = papers();
                     if (p.length) d.papers = p.map((x, i) => `${i + 1}) ${[x.code, x.name, x.type].filter(Boolean).join(" – ")}`).join(" | ");
-                    d.fee_total = INR(fee().total); d.pay_state = mode() == "Online Payment" ? (PAY.paid ? "Paid online" : "Not paid") : "Pending verification (offline)";
-                    if (PAY.paid) d.txn_id = PAY.txn
+                    d.fee_total = INR(fee().total); d.pay_state = "Pending verification";
+                    d.txn_id = ($("[name=pay_ref]") || {}).value || ""
                 }
                 return d
             }
@@ -409,6 +504,7 @@
                 try {
                     const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (!d) return;
                     Object.entries(d).forEach(([k, v]) => $$(`[name=${k}]`).forEach(e => { if (e.type == "radio") e.checked = e.value == v; else if (e.type == "checkbox") e.checked = v.split(", ").includes(e.value); else e.value = v }))
+                    if (d.department) fillCourses(d.course || "");
                 } catch (e) { }
             })();
             NF.addEventListener("input", e => { if (e.target.dataset.uc) { const p = e.target.selectionStart; e.target.value = e.target.value.toUpperCase(); try { e.target.setSelectionRange(p, p) } catch (x) { } } });
@@ -419,22 +515,40 @@
             });
             const RK = "gahsc_exam_records", recs = () => { try { return JSON.parse(localStorage.getItem(RK) || "[]") } catch (e) { return [] } };
             function saveRecord(ref) {
-                const d = data(1), r = { ref, mobile: d.mobile, name: d.name, father: d.father, enroll: d.enroll, course: d.course == "Other" ? d.course_other : d.course, exam_type: d.exam_type, term: d.term, session: d.session, center: d.center, papers: papers(), fee_total: fee().total, pay_mode: mode(), pay_state: d.pay_state, txn: PAY.txn || d.pay_ref || "", submitted: new Date().toISOString(), stage: PAY.paid ? 1 : 0, status: PAY.paid ? "Payment Verified" : "Submitted – Payment Verification Pending", remarks: "" };
+                const d = data(1), r = { ref, mobile: d.mobile, name: d.name, father: d.father, enroll: d.enroll, department: d.department, course: d.course == "Other" ? d.course_other : d.course, exam_type: d.exam_type, term: d.term, session: d.session, center: d.center, papers: papers(), fee_total: fee().total, pay_mode: mode(), pay_state: d.pay_state, txn: d.pay_ref || "", submitted: new Date().toISOString(), stage: 0, status: "Submitted – Payment Verification Pending", remarks: "" };
                 try { const a = recs(); a.push(r); localStorage.setItem(RK, JSON.stringify(a)) } catch (e) { } return r
             }
             async function submit() {
                 const b = $("#nx"); b.disabled = true; b.textContent = "Submitting…";
-                const fd = new FormData(NF), ref = "GAHSC-EXM-" + new Date().getFullYear() + "-" + String(Math.floor(Math.random() * 900000) + 100000);
-                fd.append("reference", ref); fd.append("fee_total", fee().total); fd.append("pay_state", PAY.paid ? "paid_online" : "pending_verification"); fd.append("txn_id", PAY.txn); fd.append("papers_json", JSON.stringify(papers()));
+                const fd = new FormData(NF);
+                fd.append("fee_total", fee().total); fd.append("pay_state", "pending_verification"); fd.append("txn_id", ($("[name=pay_ref]") || {}).value || ""); fd.append("papers_json", JSON.stringify(papers()));
+                let ref = "";
                 try {
-                    if (ENDPOINT) { const r = await fetch(ENDPOINT, { method: "POST", body: fd }); if (!r.ok) throw 0 } else { await new Promise(r => setTimeout(r, 700)) }
+                    if (ENDPOINT) {
+                        const r = await fetch(ENDPOINT, {
+                            method: "POST",
+                            headers: { "X-CSRF-TOKEN": "{{ csrf_token() }}", "Accept": "application/json" },
+                            body: fd
+                        });
+                        const j = await r.json().catch(() => ({}));
+                        if (!r.ok) {
+                            const errors = j.errors ? Object.values(j.errors).flat() : [];
+                            throw new Error(errors.join(" ") || j.message || "Submission failed.");
+                        }
+                        ref = j.reference;
+                    } else {
+                        await new Promise(r => setTimeout(r, 700));
+                        ref = "GAHSC-EXM-" + new Date().getFullYear() + "-" + String(Math.floor(Math.random() * 900000) + 100000);
+                    }
                     const rec = saveRecord(ref); try { localStorage.removeItem(KEY) } catch (e) { }
-                    $("#okmsg").textContent = PAY.paid ? "Your payment was received and your examination form has been submitted." : "Your examination form has been submitted. Your payment will be verified by the Council.";
-                    $("#oksum").innerHTML = [["Candidate", rec.name], ["Enrollment No.", rec.enroll], ["Course", rec.course], ["Papers", rec.papers.length], ["Total Fee", INR(rec.fee_total)], ["Payment", rec.pay_state]].map(x => row(x[0], x[1])).join("");
+                    LASTREF = ref; LASTMOB = rec.mobile || "";
+                    $("#okmsg").textContent = "Your examination form has been submitted. Your payment will be verified by the Council.";
+                    $("#oksum").innerHTML = [["Candidate", rec.name], ["Enrollment No.", rec.enroll], ["Department", rec.department], ["Course", rec.course], ["Papers", rec.papers.length], ["Total Fee", INR(rec.fee_total)], ["Payment", rec.pay_state]].map(x => row(x[0], x[1])).join("");
                     $("#refno").textContent = ref; NF.style.display = "none"; $("#ok").style.display = "block"; $("#pb").style.width = "100%"; $("#pct").textContent = "Submitted ✓"; $("#fc").scrollIntoView({ behavior: "smooth" });
                     $("#gostat").onclick = () => { box("status"); $("#sref").value = ref; $("#smob").value = rec.mobile || ""; $("#join").scrollIntoView({ behavior: "smooth" }) }
-                } catch (e) { alert("Submission failed. Please check your connection and try again."); b.disabled = false; b.textContent = "SUBMIT EXAMINATION FORM" }
+                } catch (e) { alert(e.message && e.message !== "Submission failed." ? e.message : "Submission failed. Please check your connection and try again."); b.disabled = false; b.textContent = "SUBMIT EXAMINATION FORM" }
             }
+            let LASTREF = "", LASTMOB = "";
             const STAGES = [["Form Submitted", "Your examination form has been received."], ["Payment Verification", "Your payment is verified by the Council."], ["Form Verification", "Your form details are verified by the Council."], ["Approved", "Your examination form is approved."]];
             const last10 = s => String(s || "").replace(/\D/g, "").slice(-10);
             async function lookup(ref, mob) {
@@ -447,19 +561,28 @@
                 const pp = (r.papers || []).map(p => `<li>${esc([p.code, p.name].filter(Boolean).join(" – "))} <small>(${p.type})</small></li>`).join("");
                 $("#sres").innerHTML = `<div class="card" style="box-shadow:var(--shadow)"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><span class="eyebrow">Application Reference</span><h3 style="font-size:20px">${esc(r.ref)}</h3></div><span style="background:${col};color:#fff;padding:7px 18px;border-radius:30px;font-weight:600;font-size:13.5px">${esc(r.status)}</span></div>
  ${r.remarks ? `<div class="bnote">Remarks: ${esc(r.remarks)}</div>` : ""}
- <div class="grid g2" style="margin-top:16px;gap:0 24px">${[["Candidate", r.name], ["Father's Name", r.father], ["Enrollment No.", r.enroll], ["Course", r.course], ["Examination", [r.exam_type, r.term, r.session].filter(Boolean).join(" · ")], ["Study Center", r.center], ["Submitted On", new Date(r.submitted).toLocaleString("en-IN")], ["Total Fee", INR(r.fee_total)], ["Payment Mode", r.pay_mode], ["Payment Status", r.pay_state], ["Transaction / Reference", r.txn || "—"]].map(x => row(x[0], x[1] || "—")).join("")}</div>
+ <div class="grid g2" style="margin-top:16px;gap:0 24px">${[["Candidate", r.name], ["Father's Name", r.father], ["Enrollment No.", r.enroll], ["Department", r.department || "—"], ["Course", r.course], ["Examination", [r.exam_type, r.term, r.session].filter(Boolean).join(" · ")], ["Study Center", r.center], ["Submitted On", new Date(r.submitted).toLocaleString("en-IN")], ["Total Fee", INR(r.fee_total)], ["Payment Mode", r.pay_mode], ["Payment Status", r.pay_state], ["Transaction / Reference", r.txn || "—"]].map(x => row(x[0], x[1] || "—")).join("")}</div>
  <h4 style="color:var(--maroon);margin:16px 0 4px">Papers (${(r.papers || []).length})</h4><ul class="chk two">${pp}</ul></div>
  <h4 style="color:var(--maroon);margin:26px 0 0;text-align:center">Application Progress</h4><div class="tl">${tl}</div>
- <div style="text-align:center;margin-top:10px"><button type="button" class="btn o" onclick="window.print()">Print Status</button></div>`
+ <div style="text-align:center;margin-top:10px"><button type="button" class="btn o" onclick="downloadPdf()">Print / Download PDF</button></div>`
             }
             $("#sf").onsubmit = async e => {
                 e.preventDefault(); const ref = $("#sref").value.trim().toUpperCase(), mob = $("#smob").value.trim(), ok1 = !!ref, ok2 = last10(mob).length == 10;
+                LASTREF = ref; LASTMOB = mob;
                 $("[data-k=sref]").classList.toggle("err", !ok1); $("[data-k=smob]").classList.toggle("err", !ok2); if (!ok1 || !ok2) return;
                 const b = $("#sbtn"); b.disabled = true; b.textContent = "Checking…"; $("#sres").innerHTML = "";
                 try { const r = await lookup(ref, mob); r ? showStatus(r) : $("#sres").innerHTML = `<div class="notice"><h3>No record found</h3><p>Please check the reference number and mobile number and try again. If the problem continues, contact the Council.</p></div>` }
                 catch (x) { $("#sres").innerHTML = `<div class="notice"><h3>Could not check status</h3><p>Please check your connection and try again.</p></div>` }
                 b.disabled = false; b.textContent = "CHECK STATUS"; $("#sres").scrollIntoView({ behavior: "smooth", block: "nearest" })
             };
+            function downloadPdf(ref, mob) {
+                ref = ref || LASTREF; mob = mob || LASTMOB;
+                if (!PRINT_ENDPOINT || !ref || !mob) { window.print(); return; }
+                window.location.href = PRINT_ENDPOINT + "?ref=" + encodeURIComponent(ref) + "&mobile=" + encodeURIComponent(mob);
+            }
+            /* The print buttons are rendered as inline onclick attributes, so the
+               handler has to be reachable from the global scope. */
+            window.downloadPdf = downloadPdf;
             $("#sf").addEventListener("input", e => e.target.closest(".fld")?.classList.remove("err"));
             $("#demohint").style.display = STATUS_ENDPOINT ? "none" : "block";
             function box(n) { $$(".toggle button").forEach(b => b.classList.toggle("on", b.dataset.box == n)); $$(".box").forEach(b => b.classList.toggle("on", b.id == "b-" + n)) }

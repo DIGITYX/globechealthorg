@@ -48,6 +48,8 @@ class AffiliationApplication extends Model
     public const DOC_SIZE_HINT = 'JPG/JPEG max 100 KB · PDF max 300 KB';
     /** Hint under the head's photograph (images only). */
     public const PHOTO_SIZE_HINT = 'JPG/JPEG max 100 KB';
+    /** Hint under the institute logo upload (images only). */
+    public const LOGO_SIZE_HINT = 'JPG/JPEG max 100 KB';
 
 
     /** Size cap (KB) enforced for one file extension. */
@@ -129,6 +131,7 @@ class AffiliationApplication extends Model
         return [
             ['n' => 'Institute', 'h' => 'Institute information.', 'f' => [
                 ['k' => 'org_name', 'l' => 'Name of the Organization', 't' => 'text', 'r' => 1, 'w' => 1],
+                ['k' => 'logo', 'l' => 'Institute Logo', 't' => 'file', 'r' => 1, 'w' => 1, 'img' => 1, 'acc' => '.jpg,.jpeg', 'h' => self::LOGO_SIZE_HINT],
                 ['k' => 'address', 'l' => 'Postal Address', 't' => 'area', 'r' => 1, 'w' => 1],
                 ['k' => 'landline', 'l' => 'Institute Landline No.', 't' => 'tel'],
                 ['k' => 'mobile', 'l' => 'Institute Mobile No.', 't' => 'tel', 'r' => 1],
@@ -344,6 +347,9 @@ class AffiliationApplication extends Model
             'head_name' => $this->head_name,
             'head_position' => $this->value('head_desig'),
             'head_pic' => $this->filesFor('head_photo')[0] ?? null,
+            // The logo uploaded with the application becomes the institute's
+            // logo, which View Institute and the institute panel already show.
+            'institute_logo' => $this->filesFor('logo')[0] ?? null,
         ]);
 
         $this->markApproved($institute, $note);

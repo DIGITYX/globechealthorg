@@ -110,7 +110,9 @@
                             <img src="data:image/png;base64,{{ $qrImg }}"
                                  alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
                         @else
-                            <img src="https://quickchart.io/qr?text=NAME: {{ $student->applicant_first_name }} {{ $student->applicant_last_name }}, ENROLLMENT NO: {{ $student->applicant_enrollment_no }}, COURSE NAME: {{ $student->applicant_course }}"
+                            {{-- $qrText carries the verify link for documents dated on/after
+                                 the legacy cutover, and the old inline details otherwise. --}}
+                            <img src="https://quickchart.io/qr?text={{ urlencode($qrText ?? ('NAME: ' . $student->applicant_first_name . ' ' . $student->applicant_last_name . ', ENROLLMENT NO: ' . $student->applicant_enrollment_no . ', COURSE NAME: ' . $student->applicant_course)) }}"
                                  alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
                         @endif
 

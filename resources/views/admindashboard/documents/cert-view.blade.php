@@ -47,7 +47,17 @@
     <title>{{ $docLabel }}_{{ $pdfName }}</title>
     <style>
         body { margin: 0; background: #d9d4c7; }
-        @media print { body { background: #fff !important; } }
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            html, body { width: 210mm !important; height: 297mm !important; min-height: 0 !important;
+                margin: 0 !important; padding: 0 !important; overflow: hidden !important;
+                background: #fff !important;
+                -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            /* Printers place the sheet a fraction of a millimetre left of the
+               paper edge, which trims the outer frame — nudge the whole sheet
+               back so the border stays flush when printed. */
+            .page-wrap { position: relative !important; left: -3mm !important; width: 210mm !important; }
+        }
     </style>
 </head>
 <body>

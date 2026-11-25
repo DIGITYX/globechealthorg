@@ -555,15 +555,50 @@ class HomeController extends Controller
 
     /**
      * Online examination form page (Student Support → online exam form fill
-     * up). The page is static for now; its text blocks are admin-editable
-     * through ExamFormContent (Admin → Online Student → Exam Form).
+     * up). Its text blocks are admin-editable through ExamFormContent
+     * (Admin → Online Student → Exam Form), and the Exam Details step reads
+     * its department / course options from the Academics master
+     * (create_department / create_courses) — the same records the new-student
+     * flow uses. Submitting stays client-side (demo mode) until an endpoint is
+     * connected.
      */
     public function ExamForm()
     {
         $content = \App\Models\AboutUsContent::map(\App\Models\ExamFormContent::PAGE);
 
+        // Department → course for the course dropdown; fetching the courses
+        // once and grouping avoids a query per department.
+        $coursesByDepartment = CreateCourse::orderBy('academic_course_name')
+            ->get(['department', 'academic_course_name'])
+            ->groupBy('department');
+
+        $departments = CreateDepartment::orderBy('academic_department_name')
+            ->pluck('academic_department_name')
+            ->map(fn ($name) => [
+                'name' => $name,
+                'courses' => $coursesByDepartment->get($name, collect())
+                    ->pluck('academic_course_name')->values()->all(),
+            ])->values();
+
+        // Payment step: the QR code and bank details the admin saved under
+        // Bank Details, the same block the pledge page shows.
+        $bank = \App\Models\BankDetail::first();
+        $bank = $bank ? [
+            'qr_url' => $bank->qr_image ? asset('storage/' . $bank->qr_image) : null,
+            'holder' => $bank->holder_name,
+            'account' => $bank->account_number,
+            'ifsc' => $bank->ifsc_code,
+            'bank' => $bank->bank_name,
+            'branch' => $bank->branch_name,
+        ] : null;
+
         return view('exam-portal', [
             'content' => $content,
+            'departments' => $departments,
+            // Theory / practical / processing amounts, read from the page's
+            // admin-editable fee cards.
+            'feeRates' => \App\Models\ExamFormContent::feeRates($content),
+            'bank' => $bank,
             'steps' => array_values(array_map(
                 fn ($i) => [(string) ($i['title'] ?? ''), (string) ($i['text'] ?? '')],
                 array_filter($content['steps']['items'] ?? [], fn ($i) => trim((string) ($i['title'] ?? '')) !== '')

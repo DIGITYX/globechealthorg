@@ -71,7 +71,8 @@ class DocumentAuthenticationService
         ?int $sourceId = null,
         array $snapshot = [],
         ?int $issueYear = null,
-        ?string $qrToken = null
+        ?string $qrToken = null,
+        bool $allowLogicalReuse = true
     ): DocumentAuthentication {
         $sectionCfg = $this->resolveSection($section);
         $documentCode = strtoupper(trim($documentCode));
@@ -93,8 +94,10 @@ class DocumentAuthenticationService
         }
 
         // 2. Already issued for this logical document (section + enrollment +
-        //    document type) → reuse.
-        if ($enrollmentNo !== null && $enrollmentNo !== '') {
+        //    document type) → reuse. Skipped for documents that repeat per
+        //    student (e.g. one marksheet per semester), which must each get
+        //    their own row.
+        if ($allowLogicalReuse && $enrollmentNo !== null && $enrollmentNo !== '') {
             $existing = DocumentAuthentication::where('student_section', $sectionCfg['key'])
                 ->where('enrollment_no', $enrollmentNo)
                 ->where('document_code', $documentCode)
@@ -116,6 +119,9 @@ class DocumentAuthenticationService
                     ->where('enrollment_no', $enrollmentNo)
                     ->where('document_code', $documentCode)
                     ->where('document_version', 1)
+                    ->when($sourceTable !== null && $sourceId !== null, fn ($q) => $q
+                        ->where('source_table', $sourceTable)
+                        ->where('source_id', $sourceId))
                     ->first();
                 if ($existing) {
                     return $existing;
@@ -313,6 +319,91 @@ class DocumentAuthenticationService
         }
 
         return $session;
+    }
+
+    /**
+     * Public verify URL for a LEGACY (old-student) document's QR, or null when
+     * that document must keep its legacy inline-data QR.
+     *
+     * Old-student marksheets and certificates printed before
+     * `document_codes.legacy_qr_cutover` carry the student's details as plain
+     * text in the QR. Those already generated/printed documents are left
+     * untouched. Documents dated on/after the cutover get a registry row and a
+     * link QR (verify/{auth_no}) — the same behaviour as the 22-26 and
+     * new-student documents, so scanning no longer reveals every field.
+     *
+     * @param  string|null $issueDate          the document's own date of issue
+     * @param  bool        $requireExistingRow only link when a registry row is
+     *                                         already registered (duplicates)
+     */
+    public function legacyQrUrl(
+        ?string $issueDate,
+        string $section,
+        ?string $enrollmentNo,
+        string $documentCode,
+        ?string $sourceTable = null,
+        ?int $sourceId = null,
+        array $snapshot = [],
+        bool $requireExistingRow = false
+    ): ?string {
+        if (!$this->isOnOrAfterCutover($issueDate)) {
+            return null;
+        }
+
+        try {
+            $hasSource = $sourceTable !== null && $sourceId !== null;
+            $row = $this->forSource($sourceTable, $sourceId, $documentCode);
+
+            // One document per enrollment (certificate, year-wise marksheet):
+            // reuse its existing row so re-rendering the page never re-codes it.
+            if (!$row && !$hasSource) {
+                $row = $this->forLogical($section, $enrollmentNo, $documentCode);
+            }
+
+            if (!$row && $requireExistingRow) {
+                // A duplicate whose DP row was never minted keeps its legacy QR.
+                return null;
+            }
+
+            if (!$row) {
+                // Per-student-repeating documents (one marksheet per semester)
+                // are keyed by their source row, so logical reuse is skipped.
+                $row = $this->issue(
+                    $section,
+                    $enrollmentNo,
+                    $documentCode,
+                    $sourceTable,
+                    $sourceId,
+                    $snapshot,
+                    null,
+                    null,
+                    !$hasSource
+                );
+            }
+
+            return $row->auth_no ? $this->verifyUrl($row->auth_no) : null;
+        } catch (\Throwable $e) {
+            // Never break a printed document because the registry is unavailable.
+            return null;
+        }
+    }
+
+    /** True when the document's date of issue is on/after the legacy QR cutover. */
+    private function isOnOrAfterCutover(?string $issueDate): bool
+    {
+        $cutover = trim((string) config('document_codes.legacy_qr_cutover', ''));
+        $issueDate = trim((string) $issueDate);
+
+        if ($cutover === '' || $issueDate === '') {
+            return false;
+        }
+
+        try {
+            return \Carbon\Carbon::parse($issueDate)->startOfDay()
+                ->greaterThanOrEqualTo(\Carbon\Carbon::parse($cutover)->startOfDay());
+        } catch (\Throwable $e) {
+            return false;
+        }
     }
 
     /** Public verify URL encoded into the QR. */

@@ -132,8 +132,49 @@
                         <div class="fw-bold" style="color: #7A0202;">ENROLLMENT NO : {{ $student->applicant_enrollment_no }}</div>
                     </div>
                 </div>
-                <div class="pt-2 fs-5" style="line-height: normal; font-family: serif;">
-                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $student->applicant_first_name }} {{ $student->applicant_last_name }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $student->applicant_father_name }}</strong><br>has successfully completed <strong class="text-uppercase">{{ $student->applicant_course }}</strong><br>from <strong class="text-uppercase">{{ $student->institute_name }}</strong><br>He/She completed all requirements and criteria for
+                {{-- Course / examination summary printed under the institute line:
+                     duration and training hours come from the course master, the
+                     exam date from the student's marksheet, the result from the
+                     submitted marksheet rows (PASS when every row passes). --}}
+                @php
+                    $courseMaster    = \App\Models\CreateCourse::where('academic_course_name', $student->applicant_course)->first();
+                    $courseDuration  = $student->applicant_course_duration ?: ($courseMaster->choose_duration ?? '');
+                    $trainingHours   = $courseMaster->course_hours ?? '';
+                    $msRows          = \Illuminate\Support\Facades\DB::table('marksheet_submits')
+                        ->where('enrollment_no', $student->applicant_enrollment_no)
+                        ->get(['main_examheld', 'exam_held_date', 'result', 'theory_max_marks', 'theory_marks', 'practical_max_marks', 'practical_marks']);
+                    // Examination Held prints the exam-held MONTH + YEAR (e.g. Nov, 2026),
+                    // taken from the marksheet's main exam-held month, then its exam date,
+                    // then the semester row.
+                    $rawExamHeld     = $msRows->pluck('main_examheld')->filter()->map(fn ($d) => (string) $d)->sort()->last()
+                        ?: $msRows->pluck('exam_held_date')->filter()->map(fn ($d) => (string) $d)->sort()->last()
+                        ?: ($dates->main_examheld ?? $dates->exam_held_date ?? null);
+                    $examDate        = $rawExamHeld ? \Illuminate\Support\Carbon::parse($rawExamHeld)->format('M Y') : '';
+                    $resultValues    = $msRows->pluck('result')->filter()->map(fn ($r) => strtoupper((string) $r))->unique();
+                    $resultText      = $resultValues->count() === 1 ? $resultValues->first() : ($resultValues->count() > 1 ? 'PASS' : '');
+                    // Result prints as PASS / GRADE (e.g. PASS / A). The grade is the same
+                    // overall grade the student's marksheet shows: percentage of the summed
+                    // theory + practical marks, mapped 90/80/70/60/50 -> A+/A/B+/B/C, else F.
+                    $totalFullMarks     = $msRows->sum(fn ($r) => (int) ($r->theory_max_marks ?? 0) + (int) ($r->practical_max_marks ?? 0));
+                    $totalObtainedMarks = $msRows->sum(fn ($r) => (int) ($r->theory_marks ?? 0) + (int) ($r->practical_marks ?? 0));
+                    $gradeText       = '';
+                    if ($totalFullMarks > 0 && $totalObtainedMarks > 0) {
+                        $percentage  = round(($totalObtainedMarks / $totalFullMarks) * 100, 2);
+                        $gradeText   = $percentage >= 90 ? 'A+' : ($percentage >= 80 ? 'A' : ($percentage >= 70 ? 'B+' : ($percentage >= 60 ? 'B' : ($percentage >= 50 ? 'C' : 'F'))));
+                    }
+                    $resultDisplay   = $resultText . ($gradeText ? ($resultText ? ' / ' : '') . $gradeText : '');
+                @endphp
+                <div class="pt-2 fs-5" style="line-height: normal; font-family: serif; font-size: 1rem !important;">
+                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $student->applicant_first_name }} {{ $student->applicant_last_name }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $student->applicant_father_name }}</strong><br>has successfully completed <strong class="text-uppercase">{{ $student->applicant_course }}</strong><br>from <strong class="text-uppercase">{{ $student->institute_name }}</strong>
+                    </p>
+                    <br>
+                    <div style="width: 65%; background-color: #ffe7c4; margin-top: -14px; border: 1px solid #edae53; border-radius: 10px; padding: 4px 15px; display: grid; grid-template-columns: 1fr 1fr; row-gap: 1px; column-gap: 20px; color: #7A0202; font-size: 14px; line-height: 1.5;">
+                        <div>Course Duration : <strong class="text-uppercase">{{ $courseDuration ?: '—' }}</strong></div>
+                        <div>Total Training Hours : <strong>{{ $trainingHours ?: '—' }}</strong></div>
+                        <div>Examination Held : <strong>{{ $examDate ?: '—' }}</strong></div>
+                        <div>Result : <strong class="text-uppercase">{{ $resultDisplay ?: '—' }}</strong></div>
+                    </div>
+                    <p class="mb-0" style="color: #7A0202;">He/She completed all requirements and criteria for
                         the said certification <br>through examination. <br>His/Her conduct as per our official record is
                         satisfactory.
                     </p>
@@ -146,7 +187,7 @@
 
                     </div>
                 </div>
-                <div class="font" style=" font-family: serif; line-height: normal; width: 70%;">
+                <div class="font" style=" font-family: serif; line-height: normal; width: 70%;font-size: 0.8rem;">
                     <div>
                         <p style="color: #7A0202; margin: 0px;">1. The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks.
                         </p>

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\AffiliationApplication;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 
 /**
  * Public "Application for Affiliation" form (Institute Zone → online
@@ -45,12 +47,16 @@ class AffiliationController extends Controller
 
                     if ($type === 'file') {
                         $base = [self::fileSizeRule()];
+                        // Photograph / logo fields are images only, exactly as
+                        // their `accept` attribute says; every other upload is
+                        // a document (JPG or PDF).
+                        $mimes = !empty($field['img']) ? 'jpg,jpeg' : AffiliationApplication::DOC_MIMES;
                         if (!empty($field['multi'])) {
                             $rules[$key] = ($required ? 'required' : 'nullable') . '|array';
-                            $rules[$key . '.*'] = array_merge(['file', 'mimes:' . AffiliationApplication::DOC_MIMES], $base);
+                            $rules[$key . '.*'] = array_merge(['file', 'mimes:' . $mimes], $base);
                         } else {
                             $rules[$key] = array_merge(
-                                [$required ? 'required' : 'nullable', 'file', 'mimes:' . AffiliationApplication::DOC_MIMES],
+                                [$required ? 'required' : 'nullable', 'file', 'mimes:' . $mimes],
                                 $base
                             );
                         }
@@ -247,6 +253,28 @@ class AffiliationController extends Controller
             'status' => 200,
             'message' => 'Your application for affiliation has been received.',
             'reference' => $application->reference,
+            // The success panel's "Print Acknowledgement" downloads this PDF
+            // instead of printing the whole web page. Temporary and signed, so
+            // no login is needed and the link is not guessable.
+            'acknowledgement_url' => URL::temporarySignedRoute(
+                'affiliation-acknowledgement',
+                now()->addDays(7),
+                ['application' => $application->id]
+            ),
         ]);
+    }
+
+    /**
+     * Download one submitted application as a PDF acknowledgement — the form
+     * with its answers, not the website around it. Reached through the signed
+     * URL returned by Store().
+     */
+    public function Acknowledgement(AffiliationApplication $application)
+    {
+        $pdf = Pdf::loadView('aboutus.affiliation-acknowledgement-pdf', [
+            'application' => $application,
+        ]);
+
+        return $pdf->download('Affiliation-Acknowledgement-' . $application->reference . '.pdf');
     }
 }

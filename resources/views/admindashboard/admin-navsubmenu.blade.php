@@ -56,6 +56,12 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-health-wellbeing-services"><i class="bi bi-heart-pulse me-2"></i>health & wellbeing services</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-grievances"><i class="bi bi-chat-left-dots me-2"></i>grievances</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-support-faqs-help-center"><i class="bi bi-question-circle me-2"></i>faqs & help center</li>
+            {{-- Online exam form fill up — the form is filled on the public
+                 /exam-form page; "form" lists what candidates submitted there
+                 and "page content" edits the page itself. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-ui-checks me-2"></i>online exam form fill up</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-applications"><i class="bi bi-file-earmark-text me-2"></i>form</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
 
             {{-- Placement group — parallel to the Student Support pages above,
                  same admin behavior (Description only, no image upload),
@@ -244,9 +250,6 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-add-sign"><i class="bi bi-pen me-2"></i>add sign</li>
-            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-journal-check me-2"></i>exam form</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-submissions"><i class="bi bi-file-earmark-text me-2"></i>form</li>
         </ul>
     </div>
 

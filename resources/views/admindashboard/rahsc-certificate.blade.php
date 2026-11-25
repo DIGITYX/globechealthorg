@@ -243,7 +243,21 @@
 
   <div class="abs qr-box">
     @php
-        $qrText = 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($studentData->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($studentData->serial_no ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($studentData->date_of_issue ? \Carbon\Carbon::parse($studentData->date_of_issue)->format('d-m-Y') : '');
+        // New documents scan to the public verify link; documents dated before
+        // the legacy cutover keep the inline-data QR they were printed with.
+        $qrText = app(\App\Services\DocumentAuthenticationService::class)->legacyQrUrl(
+            $studentData->date_of_issue ?? null,
+            'old',
+            $studentData->enrollment_no ?? null,
+            'CT',
+            null,
+            null,
+            [
+                'student_name' => $studentData->student_name ?? '',
+                'course' => $studentData->course ?? '',
+                'issue_date' => $studentData->date_of_issue ?? null,
+            ]
+        ) ?: 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($studentData->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($studentData->serial_no ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($studentData->date_of_issue ? \Carbon\Carbon::parse($studentData->date_of_issue)->format('d-m-Y') : '');
     @endphp
     <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
   </div>

@@ -445,6 +445,7 @@
                                     {{-- Latest News Section --}}
                                     <div class="latest-news-view-data">
                                         <div class="container-fluid">
+                                            <p class="fze main-font text-muted mb-3"><i class="bi bi-info-circle me-2"></i>These notifications also power the landing page strip and the website's Media &rarr; Latest News &amp; Announcements page — add, edit, deactivate or delete them here once.</p>
                                             <form id="latest-news-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
                                                 @csrf
                                                 <div class="latest-news-view-data-form-result"></div>
@@ -1428,19 +1429,6 @@
                                             </div>
                                             <div class="exam-form-content-body">
                                                 <p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="exam-form-submissions-view-data">
-                                        <div class="container-fluid">
-                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
-                                                <div class="card-body">
-                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-file-earmark-text me-2"></i>exam form — submitted forms</h5>
-                                                    <small class="text-muted fze">Applications submitted from the Online Examination Form page.</small>
-                                                </div>
-                                            </div>
-                                            <div class="exam-form-submissions-body">
-                                                <div class="alert alert-info fze m-3 mb-0"><i class="bi bi-info-circle me-2"></i>The examination form is static for now. Submitted forms will be listed here once the portal form is connected to the server.</div>
                                             </div>
                                         </div>
                                     </div>

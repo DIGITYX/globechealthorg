@@ -780,7 +780,23 @@
                         <img src="data:image/png;base64,{{ $qrImg }}" alt="QR Code">
                     @else
                         @php
-                            $qrText = 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($semSem->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
+                            // Documents dated before the legacy cutover keep the inline-data
+                            // QR; newer ones encode the public verify link instead.
+                            $__qrSource = !empty($dupDoc) ? $dupDoc : ($semSem instanceof \Illuminate\Database\Eloquent\Model ? $semSem : null);
+                            $qrText = app(\App\Services\DocumentAuthenticationService::class)->legacyQrUrl(
+                                $issueDate ?? null,
+                                'old',
+                                $semSem->enrollment_no ?? null,
+                                !empty($dupDoc) ? 'DP' : 'MS',
+                                $__qrSource?->getTable(),
+                                $__qrSource ? (int) $__qrSource->getKey() : null,
+                                [
+                                    'student_name' => $studentData->student_name ?? '',
+                                    'course' => $studentData->course ?? '',
+                                    'issue_date' => $issueDate ?? null,
+                                ],
+                                !empty($dupDoc)
+                            ) ?: 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($semSem->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
                         @endphp
                         <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
                     @endif

@@ -748,6 +748,70 @@ HTML,
             ],
         ];
 
+        // Live Events & Webinars — not a description page: a CRUD list of
+        // sessions, one card per event (title, kind, start date & time and an
+        // optional registration link). Rendered by
+        // aboutus/live-events-webinars.blade.php, which counts down to each
+        // start and moves past sessions to an "ended" state.
+        $pages['media-live-events-webinars'] = [
+            'nav' => $links['live-events-webinars'],
+            'sections' => [
+                'link' => [
+                    'type' => 'events_crud',
+                    'label' => $links['live-events-webinars'] . ' — Media',
+                    'defaults' => [
+                        'title' => '',
+                        // The page's own fixed internal route.
+                        'body' => '/media/live-events-webinars',
+                        'items' => [],
+                        'images' => [],
+                    ],
+                ],
+            ],
+        ];
+
+        // Press & Media Coverage — a CRUD list of coverage items, one card per
+        // article: headline, publication, date/year, an optional photo and the
+        // link to the article. Rendered by
+        // aboutus/press-media-coverage.blade.php as the mock's timeline.
+        $pages['media-press-media-coverage'] = [
+            'nav' => $links['press-media-coverage'],
+            'sections' => [
+                'link' => [
+                    'type' => 'press_crud',
+                    'label' => $links['press-media-coverage'] . ' — Media',
+                    'defaults' => [
+                        'title' => '',
+                        // The page's own fixed internal route.
+                        'body' => '/media/press-media-coverage',
+                        'items' => [],
+                        'images' => [],
+                    ],
+                ],
+            ],
+        ];
+
+        // Publications & Research Papers — a CRUD list of papers, one card per
+        // paper: the title (on its cover), the publishing cell/year line and an
+        // optional link to the paper. Rendered by
+        // aboutus/publications-research-papers.blade.php.
+        $pages['media-publications-research-papers'] = [
+            'nav' => $links['publications-research-papers'],
+            'sections' => [
+                'link' => [
+                    'type' => 'publication_crud',
+                    'label' => $links['publications-research-papers'] . ' — Media',
+                    'defaults' => [
+                        'title' => '',
+                        // The page's own fixed internal route.
+                        'body' => '/media/publications-research-papers',
+                        'items' => [],
+                        'images' => [],
+                    ],
+                ],
+            ],
+        ];
+
         // Infographics & Reports — impact stat tiles + progress bars + the
         // annual report PDF. The stat tiles are NOT this page's content: they
         // are fed by the same landing statistics the admin home menu manages

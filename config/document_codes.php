@@ -59,6 +59,7 @@ return [
         'TC' => 'Transfer Certificate',
         'CT' => 'Course Completion Certificate',
         'AT' => 'Attendance Certificate',
+        'MS' => 'Marksheet',
         'DF' => 'Document Fee',
         'DP' => 'Duplicate',
     ],
@@ -84,4 +85,16 @@ return [
         'DOCUMENT_VERIFY_URL',
         rtrim((string) env('APP_URL', 'https://globechealth.ac.in'), '/') . '/verify'
     ), '/'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Legacy (old-student) QR cutover
+    |--------------------------------------------------------------------------
+    | Old-student marksheets and certificates printed BEFORE this date keep the
+    | legacy QR that carries the student's details as plain text, so documents
+    | already in circulation are unchanged. Documents dated on/after this date
+    | encode the public verify link (verify/{auth_no}) instead, exactly like the
+    | 22-26 and new-student documents.
+    */
+    'legacy_qr_cutover' => (string) env('LEGACY_QR_CUTOVER', '2026-11-04'),
 ];

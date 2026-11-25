@@ -1543,6 +1543,9 @@
                 $editorDiv.data('quill', quill);
             });
         }
+        // Donate, membership, employer and exam form content panes live in
+        // other script blocks and call this too.
+        window.initAboutDescriptionEditors = initAboutDescriptionEditors;
 
         // Clicking any About Us page in the submenu loads its section forms
         // into the shared .about-content-main-view container.

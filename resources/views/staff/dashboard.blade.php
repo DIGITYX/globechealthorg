@@ -24,7 +24,7 @@
                         <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-camera-video me-2"></i>Live invigilation</span><span class="badge text-bg-light">Coming soon</span></li>
                     @endif
                     @if(in_array($staff->role, ['academic_admin', 'teacher'], true))
-                        <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-google me-2"></i>Online classes (Google Meet)</span><span class="badge text-bg-light">Coming soon</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-google me-2"></i>Online classes (Google Meet)</span><a href="{{ route('class-manage') }}" class="stretched-link small">Open</a></li>
                     @endif
                 </ul>
             </div>

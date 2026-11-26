@@ -407,6 +407,7 @@
         Shownavsubmenubar('#wallet-nav', '#wallet-navsubmenu');
         Shownavsubmenubar('#audit-log-nav', '#audit-log-navsubmenu');
         Shownavsubmenubar('#online-exam-nav', '#online-exam-navsubmenu');
+        Shownavsubmenubar('#online-class-nav', '#online-class-navsubmenu');
 
         // ─── ONLINE EXAM (pages load inside the dashboard) ─────────────
         // Requests carry X-Embed: 1, so the server sends only the page body.
@@ -486,6 +487,8 @@
         Hideonclick('#membership-navsubmenu');
         Hideonclick('#online-exam-navsubmenu');
         $('#online-exam-navsubmenu').hide();
+        Hideonclick('#online-class-navsubmenu');
+        $('#online-class-navsubmenu').hide();
 
         $('#dashboard #admin-submenus .list-group-item').on('mouseover', function() {
             $(this).css({

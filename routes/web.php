@@ -850,6 +850,26 @@ Route::controller(\App\Http\Controllers\StudentExamController::class)->group(fun
     Route::post("online-exam/attempt/{attemptId}/event", "event")->whereNumber('attemptId')->middleware('throttle:60,1');
     Route::post("online-exam/attempt/{attemptId}/submit", "submit")->whereNumber('attemptId')->middleware('throttle:20,1');
 });
+// Online Class (Google Meet). Students: only through the portal Join button.
+Route::controller(\App\Http\Controllers\StudentClassController::class)->group(function () {
+    Route::get("online-class", "index")->name("online-class");
+    Route::get("online-class/{id}/join", "join")->whereNumber('id')->name("online-class-join")->middleware('throttle:30,1');
+    Route::get("online-class/{id}/material/{materialId}", "material")->whereNumber(['id', 'materialId'])->name("online-class-material");
+});
+Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('class-manage')->controller(\App\Http\Controllers\OnlineClassController::class)->group(function () {
+    Route::get("/", "index")->name("class-manage");
+    Route::get("new", "create")->name("class-create");
+    Route::post("/", "store")->name("class-store");
+    Route::get("{id}", "show")->whereNumber('id')->name("class-show");
+    Route::get("{id}/edit", "edit")->whereNumber('id')->name("class-edit");
+    Route::post("{id}", "update")->whereNumber('id')->name("class-update");
+    Route::post("{id}/cancel", "cancel")->whereNumber('id')->name("class-cancel");
+    Route::post("{id}/link", "updateLink")->whereNumber('id')->name("class-link");
+    Route::post("{id}/attendance", "markAttendance")->whereNumber('id')->name("class-attendance");
+    Route::post("{id}/materials", "addMaterial")->whereNumber('id')->name("class-material-add");
+    Route::post("{id}/materials/{materialId}/remove", "deleteMaterial")->whereNumber(['id', 'materialId'])->name("class-material-delete");
+    Route::get("{id}/materials/{materialId}", "downloadMaterial")->whereNumber(['id', 'materialId'])->name("class-material");
+});
 // Online Exam: written-answer evaluation (admin, Exam Controller or Examiner).
 Route::middleware(\App\Http\Middleware\EnsureExamEvaluator::class)->prefix('exam-evaluate')->controller(\App\Http\Controllers\ExamEvaluationController::class)->group(function () {
     Route::get("/", "index")->name("exam-eval");

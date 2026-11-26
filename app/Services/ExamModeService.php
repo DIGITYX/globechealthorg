@@ -187,6 +187,51 @@ class ExamModeService
         return $n;
     }
 
+    /** Course, session, batch month and centre of one signed-in student (any of the seven sources). */
+    public function profile(string $source, string $enrollmentNo): ?array
+    {
+        if (!isset(self::SOURCES[$source], self::COURSE_COLS[$source])) {
+            return null;
+        }
+        [$table, $enrollCol, , $instCol] = self::SOURCES[$source];
+        [$courseCol, $sessionCol, $batchCol] = self::COURSE_COLS[$source];
+        if (!Schema::hasTable($table)) {
+            return null;
+        }
+        $row = DB::table($table)->where($enrollCol, $enrollmentNo)->first([$courseCol . ' as course', $sessionCol . ' as session', $batchCol . ' as batch_month', $instCol . ' as institute']);
+
+        return $row ? (array) $row : null;
+    }
+
+    /**
+     * Every enrolled student of a course (all seven sources; online
+     * admissions only once approved), optionally narrowed by session, batch
+     * month and centre. Used for online-class rosters.
+     */
+    public function studentsForCourse(string $course, ?string $session = null, ?string $batch = null, ?string $institute = null): array
+    {
+        $out = [];
+        foreach (self::SOURCES as $source => [$table, $enrollCol, $nameExpr, $instCol, $channel]) {
+            if (!Schema::hasTable($table)) {
+                continue;
+            }
+            [$courseCol, $sessionCol, $batchCol] = self::COURSE_COLS[$source];
+            $q = DB::table($table)->where($courseCol, $course)->whereNotNull($enrollCol)->where($enrollCol, '!=', '')
+                ->when($session, fn ($w) => $w->where($sessionCol, $session))
+                ->when($batch, fn ($w) => $w->where($batchCol, $batch))
+                ->when($institute, fn ($w) => $w->where($instCol, $institute))
+                ->selectRaw("'$source' AS source, $enrollCol AS enrollment_no, $nameExpr AS name, $instCol AS institute");
+            if ($channel === 'online') {
+                $q->where('status', 'approved');
+            }
+            foreach ($q->orderBy($enrollCol)->get() as $row) {
+                $out[] = (array) $row;
+            }
+        }
+
+        return $out;
+    }
+
     /** True when the student exists in that source table (guards the admin form). */
     public function exists(string $source, string $enrollmentNo): bool
     {

@@ -62,14 +62,6 @@ html.translated-ltr .btn { white-space: normal !important; }
     html.translated-ltr header .navbar-nav .nav-link { padding-left: .35rem; padding-right: .35rem; font-size: 14px; }
 }
 
-/* --- "Online Class" header button: not live yet -------------------------- */
-.online-class-soon { cursor: default; }
-.online-class-soon .soon-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 10px; background: #7A0202; color: #FBD13A; font-size: 10px; font-weight: 600; line-height: 1.5; vertical-align: middle; text-transform: none; }
-@media (max-width: 1199.98px) {
-    .online-class-soon { position: relative; overflow: visible; }
-    .online-class-soon .soon-badge { position: absolute; top: -6px; right: -3px; margin: 0; padding: 0 4px; font-size: 8px; line-height: 1.4; box-shadow: 0 0 0 1px #FBD13A; }
-}
-
 /* --- News ticker (replaces the old <marquee>) ------------------------------ */
 .news-ticker { overflow: hidden; white-space: nowrap; }
 .news-ticker-track {

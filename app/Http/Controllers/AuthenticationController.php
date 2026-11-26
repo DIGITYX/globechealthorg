@@ -119,7 +119,14 @@ class AuthenticationController extends Controller
             ]
         );
 
-        return back()->with('failed', 'Employee login is not available yet.');
+        // Exam staff and teachers. A correct password only sends the emailed code.
+        $email = strtolower(trim($request->input('employee-email')));
+        $staff = \App\Models\StaffMember::where('email', $email)->first();
+        if (!$staff || !$staff->is_active || !\Illuminate\Support\Facades\Hash::check($request->input('employee-password'), $staff->password)) {
+            return back()->withInput($request->only('employee-email'))->with('failed', 'Invalid email or password.');
+        }
+
+        return TwoFactorController::start('staff', $staff, $staff->email);
     }
 
     public function CenterCheck(Request $request)

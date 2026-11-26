@@ -62,6 +62,10 @@
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-ui-checks me-2"></i>online exam form fill up</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-applications"><i class="bi bi-file-earmark-text me-2"></i>form</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
+            {{-- Online Exam portal (new module): staff accounts and exam-mode review open as their own pages. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-laptop me-2"></i>online exam portal</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('admin-staff') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-people me-2"></i>staff &amp; roles</a></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('admin-exam-mode') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-diagram-3 me-2"></i>exam mode (online / offline)</a></li>
 
             {{-- Placement group — parallel to the Student Support pages above,
                  same admin behavior (Description only, no image upload),

@@ -1,0 +1,44 @@
+<x-panel-page title="Staff Portal">
+    <x-slot:actions>
+        <form method="POST" action="{{ route('staff-logout') }}">@csrf<button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-box-arrow-right me-1"></i>Sign out</button></form>
+    </x-slot:actions>
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="pp-card mb-3">
+                <h2 class="mb-1">Welcome, {{ $staff->name }}</h2>
+                <p class="mb-2"><span class="badge badge-role">{{ $staff->roleLabel() }}</span>@if($staff->institute_name) <span class="badge text-bg-light">{{ $staff->institute_name }}</span>@endif</p>
+                <p class="small text-muted mb-0">{{ $duties }}</p>
+            </div>
+            <div class="pp-card">
+                <h2 class="mb-2">Your tools</h2>
+                <p class="small text-muted">These open here as each part of the Online Exam Portal and Online Class goes live.</p>
+                <ul class="list-group">
+                    @if(in_array($staff->role, ['exam_controller'], true))
+                        <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-journal-text me-2"></i>Question bank and exam builder</span><span class="badge text-bg-light">Coming next</span></li>
+                    @endif
+                    @if(in_array($staff->role, ['exam_controller', 'examiner'], true))
+                        <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-pencil-square me-2"></i>Written answer evaluation</span><span class="badge text-bg-light">Coming soon</span></li>
+                    @endif
+                    @if(in_array($staff->role, ['exam_controller', 'invigilator'], true))
+                        <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-camera-video me-2"></i>Live invigilation</span><span class="badge text-bg-light">Coming soon</span></li>
+                    @endif
+                    @if(in_array($staff->role, ['academic_admin', 'teacher'], true))
+                        <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-google me-2"></i>Online classes (Google Meet)</span><span class="badge text-bg-light">Coming soon</span></li>
+                    @endif
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="pp-card">
+                <h2 class="mb-3">Change password</h2>
+                <form method="POST" action="{{ route('staff-password') }}">
+                    @csrf
+                    <div class="mb-2"><label class="form-label small fw-semibold" for="cp">Current password</label><input type="password" class="form-control" id="cp" name="current_password" required autocomplete="current-password"></div>
+                    <div class="mb-2"><label class="form-label small fw-semibold" for="np">New password</label><input type="password" class="form-control" id="np" name="password" required minlength="10" autocomplete="new-password"></div>
+                    <div class="mb-3"><label class="form-label small fw-semibold" for="np2">Repeat new password</label><input type="password" class="form-control" id="np2" name="password_confirmation" required autocomplete="new-password"></div>
+                    <button class="btn btn-brand w-100" type="submit">Save password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</x-panel-page>

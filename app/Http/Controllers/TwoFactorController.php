@@ -26,8 +26,8 @@ class TwoFactorController extends Controller
     private const MAX_ATTEMPTS = 5;
     private const RESEND_SECONDS = 60;
 
-    private const DASHBOARD = ['admin' => 'admindashboard', 'center' => 'center-dashboard'];
-    private const LOGIN = ['admin' => 'Adminlogin', 'center' => 'Centerlogin'];
+    private const DASHBOARD = ['admin' => 'admindashboard', 'center' => 'center-dashboard', 'staff' => 'staff-dashboard'];
+    private const LOGIN = ['admin' => 'Adminlogin', 'center' => 'Centerlogin', 'staff' => 'Employeelogin'];
 
     /** Is the emailed code required for this panel ('admin' or 'center')? */
     public static function enabled(string $guard): bool
@@ -36,7 +36,8 @@ class TwoFactorController extends Controller
             return false;
         }
         $guards = array_map('trim', explode(',', (string) config('security.two_factor.guards', 'admin')));
-        return in_array($guard, $guards, true);
+        // Exam staff always use the emailed code (they can reach exam papers and marks).
+        return $guard === 'staff' || in_array($guard, $guards, true);
     }
 
     /** Called after the password was checked. Sends the code and opens the code page. */
@@ -126,6 +127,11 @@ class TwoFactorController extends Controller
             'session_id' => session()->getId(),
         ]);
 
+        if ($guard === 'staff') {
+            $user->forceFill(['last_login_at' => now()])->save();
+            return redirect()->route(self::DASHBOARD['staff'])->with('success', 'Signed in.');
+        }
+
         return $guard === 'admin'
             ? redirect()->route(self::DASHBOARD['admin'])->with('adminLoginSuccess', 'Admin login successfully!')
             : redirect()->route(self::DASHBOARD['center'])->with('success', 'Institute login successfully!');
@@ -174,7 +180,7 @@ class TwoFactorController extends Controller
     private static function send(string $email, string $code, string $guard): bool
     {
         try {
-            Mail::to($email)->send(new LoginOtpMail($code, self::ttl(), $guard === 'admin' ? 'Admin Panel' : 'Institute Panel'));
+            Mail::to($email)->send(new LoginOtpMail($code, self::ttl(), ['admin' => 'Admin Panel', 'center' => 'Institute Panel', 'staff' => 'Staff Portal'][$guard] ?? 'Panel'));
             return true;
         } catch (Throwable $e) {
             report($e);

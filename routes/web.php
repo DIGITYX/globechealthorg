@@ -819,10 +819,24 @@ Route::controller(AuthenticationController::class)->group(function () {
     Route::post("admin-verify", "AdminCheck")->name("admin-login-form")->middleware('throttle:login');
     Route::post("employee-verify", "EmployeeCheck")->name(
         "employee-login-form",
-    );
+    )->middleware('throttle:login');
     Route::post("center-verify", "CenterCheck")->name("center-login-form")->middleware('throttle:login');
     Route::post("student-verify", "StudentCheck")->name("student-login-form");
     Route::post("member-verify", "MemberCheck")->name("member-login-form");
+});
+// Staff portal (Employee Login): exam staff and teachers.
+Route::middleware(\App\Http\Middleware\EnsureStaff::class)->controller(\App\Http\Controllers\StaffController::class)->group(function () {
+    Route::get("staff-dashboard", "dashboard")->name("staff-dashboard");
+    Route::post("staff/password", "changePassword")->name("staff-password")->middleware('throttle:10,1');
+    Route::post("staff/logout", "logout")->name("staff-logout");
+});
+// Admin: staff accounts / roles and exam-mode review (Online Exam, step 1).
+Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminStaffController::class)->group(function () {
+    Route::get("admin/staff", "index")->name("admin-staff");
+    Route::post("admin/staff", "store")->name("admin-staff-store");
+    Route::post("admin/staff/{staff}", "update")->name("admin-staff-update");
+    Route::get("admin/exam-mode", "examModes")->name("admin-exam-mode");
+    Route::post("admin/exam-mode", "decideExamMode")->name("admin-exam-mode-decide");
 });
 // Second login step (emailed code) for the admin and institute panels.
 Route::controller(\App\Http\Controllers\TwoFactorController::class)->group(function () {

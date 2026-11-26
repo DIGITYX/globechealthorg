@@ -14,7 +14,8 @@
                 <p class="small text-muted">These open here as each part of the Online Exam Portal and Online Class goes live.</p>
                 <ul class="list-group">
                     @if(in_array($staff->role, ['exam_controller'], true))
-                        <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-journal-text me-2"></i>Question bank and exam builder</span><span class="badge text-bg-light">Coming next</span></li>
+                        <a href="{{ route('exam-questions') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-journal-text me-2"></i>Question bank</span><i class="bi bi-arrow-right"></i></a>
+                        <a href="{{ route('exam-exams') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-calendar-check me-2"></i>Exams (builder, allotment, publish)</span><i class="bi bi-arrow-right"></i></a>
                     @endif
                     @if(in_array($staff->role, ['exam_controller', 'examiner'], true))
                         <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-pencil-square me-2"></i>Written answer evaluation</span><span class="badge text-bg-light">Coming soon</span></li>

@@ -66,6 +66,8 @@
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-laptop me-2"></i>online exam portal</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('admin-staff') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-people me-2"></i>staff &amp; roles</a></li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('admin-exam-mode') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-diagram-3 me-2"></i>exam mode (online / offline)</a></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('exam-questions') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-journal-text me-2"></i>question bank</a></li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('exam-exams') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-calendar-check me-2"></i>exams</a></li>
 
             {{-- Placement group — parallel to the Student Support pages above,
                  same admin behavior (Description only, no image upload),

@@ -838,6 +838,33 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminStaffCont
     Route::get("admin/exam-mode", "examModes")->name("admin-exam-mode");
     Route::post("admin/exam-mode", "decideExamMode")->name("admin-exam-mode-decide");
 });
+// Online Exam: question bank and exam builder (admin or Exam Controller).
+Route::middleware(\App\Http\Middleware\EnsureExamManager::class)->prefix('exam-manage')->group(function () {
+    Route::controller(\App\Http\Controllers\ExamQuestionController::class)->group(function () {
+        Route::get("questions", "index")->name("exam-questions");
+        Route::get("questions/new", "create")->name("exam-questions-create");
+        Route::post("questions", "store")->name("exam-questions-store");
+        Route::get("questions/{id}/edit", "edit")->whereNumber('id')->name("exam-questions-edit");
+        Route::post("questions/{id}", "update")->whereNumber('id')->name("exam-questions-update");
+        Route::post("questions/{id}/review", "review")->whereNumber('id')->name("exam-questions-review");
+        Route::post("questions/{id}/revise", "revise")->whereNumber('id')->name("exam-questions-revise");
+        Route::post("questions/{id}/retire", "retire")->whereNumber('id')->name("exam-questions-retire");
+    });
+    Route::controller(\App\Http\Controllers\ExamBuilderController::class)->group(function () {
+        Route::get("exams", "index")->name("exam-exams");
+        Route::get("exams/new", "create")->name("exam-exams-create");
+        Route::post("exams", "store")->name("exam-exams-store");
+        Route::get("exams/{id}", "show")->whereNumber('id')->name("exam-exams-show");
+        Route::get("exams/{id}/edit", "edit")->whereNumber('id')->name("exam-exams-edit");
+        Route::post("exams/{id}", "update")->whereNumber('id')->name("exam-exams-update");
+        Route::post("exams/{id}/rules", "addRule")->whereNumber('id')->name("exam-exams-rule-add");
+        Route::post("exams/{id}/rules/{ruleId}/remove", "removeRule")->whereNumber(['id', 'ruleId'])->name("exam-exams-rule-remove");
+        Route::post("exams/{id}/allocations", "addAllocation")->whereNumber('id')->name("exam-exams-alloc-add");
+        Route::post("exams/{id}/allocations/{allocationId}/cancel", "cancelAllocation")->whereNumber(['id', 'allocationId'])->name("exam-exams-alloc-cancel");
+        Route::post("exams/{id}/publish", "publish")->whereNumber('id')->name("exam-exams-publish");
+        Route::post("exams/{id}/cancel", "cancel")->whereNumber('id')->name("exam-exams-cancel");
+    });
+});
 // Second login step (emailed code) for the admin and institute panels.
 Route::controller(\App\Http\Controllers\TwoFactorController::class)->group(function () {
     Route::get("login-verify", "show")->name("two-factor");

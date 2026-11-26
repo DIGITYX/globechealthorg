@@ -123,6 +123,70 @@ class ExamModeService
         return $out;
     }
 
+    /** Course / session / batch columns per source (for exam allotment). */
+    private const COURSE_COLS = [
+        'online' => ['online_applicant_chcourse', 'online_applicant_csession', 'online_applicant_chmonths'],
+        'admin' => ['applicant_course', 'applicant_course_session', 'applicant_course_month'],
+        'old_admin' => ['old_course', 'old_session', 'old_months'],
+        '226_admin' => ['old_course', 'old_session', 'old_months'],
+        'institute' => ['applicant_course', 'applicant_course_session', 'applicant_course_month'],
+        'old_institute' => ['old_course', 'old_session', 'old_months'],
+        '226_institute' => ['old_course', 'old_session', 'old_months'],
+    ];
+
+    /**
+     * Students of a course who take the ONLINE exam: approved online
+     * admissions with an enrollment number, plus head-office students the
+     * admin has set to online. Each row: source, enrollment_no, name,
+     * session, batch_month, institute.
+     */
+    public function onlineStudents(string $courseName): array
+    {
+        $out = [];
+        foreach (self::SOURCES as $source => [$table, $enrollCol, $nameExpr, $instCol, $channel]) {
+            if (!in_array($channel, ['online', 'head_office'], true) || !Schema::hasTable($table)) {
+                continue;
+            }
+            [$courseCol, $sessionCol, $batchCol] = self::COURSE_COLS[$source];
+            $q = DB::table($table . ' as s')
+                ->where('s.' . $courseCol, $courseName)
+                ->whereNotNull('s.' . $enrollCol)->where('s.' . $enrollCol, '!=', '')
+                ->selectRaw("'$source' AS source, s.$enrollCol AS enrollment_no, $nameExpr AS name, s.$sessionCol AS session, s.$batchCol AS batch_month, s.$instCol AS institute");
+            if ($channel === 'online') {
+                $q->where('s.status', 'approved');
+            } else {
+                $q->join('exam_mode_overrides as o', function ($j) use ($source, $enrollCol) {
+                    $j->on('o.enrollment_no', '=', 's.' . $enrollCol)->where('o.student_source', '=', $source);
+                })->where('o.mode', self::ONLINE);
+            }
+            foreach ($q->get() as $row) {
+                $out[] = (array) $row;
+            }
+        }
+
+        return $out;
+    }
+
+    /** How many students of a course take the OFFLINE exam (shown so nobody is surprised they are not allotted). */
+    public function offlineCount(string $courseName): int
+    {
+        $n = 0;
+        foreach (self::SOURCES as $source => [$table, $enrollCol, , , $channel]) {
+            if (!Schema::hasTable($table) || $channel === 'online') {
+                continue;
+            }
+            $courseCol = self::COURSE_COLS[$source][0];
+            $q = DB::table($table)->where($courseCol, $courseName)->whereNotNull($enrollCol)->where($enrollCol, '!=', '');
+            if ($channel === 'head_office') {
+                $offline = DB::table('exam_mode_overrides')->where('student_source', $source)->where('mode', self::OFFLINE)->pluck('enrollment_no');
+                $q->whereIn($enrollCol, $offline);
+            }
+            $n += $q->count();
+        }
+
+        return $n;
+    }
+
     /** True when the student exists in that source table (guards the admin form). */
     public function exists(string $source, string $enrollmentNo): bool
     {

@@ -19,6 +19,7 @@
     $footYoutube   = $useInfo && $useInfo->youtube ? $useInfo->youtube : 'javascript:void(0)';
     $footThread    = $useInfo && $useInfo->thread ? $useInfo->thread : 'https://www.threads.net/@globechealth';
     $footTel       = preg_replace('/[^0-9+]/', '', $footPhone);
+    $visitorDigits = str_pad($uniqueVisitors ?? 0, 5, '0', STR_PAD_LEFT);
 @endphp
 <footer style="background-color: #7A0202;">
     <div class="container-fluid p-3">
@@ -47,24 +48,13 @@
                             <h6 class="fze web-font-2 mb-5"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">{{ $footEmail }}</span></h6>
                         </a>
                         <h5 class="text-capitalize fze-1 text-light mb-2">follow us:</h5>
-                        <div class="d-flex align-items-center mb-5">
+                        <div class="d-flex align-items-center mb-3">
                             <a href="{{ $footFacebook }}" target="_blank" rel="noopener" aria-label="Facebook" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #1877F2;"><i class="bi bi-facebook"></i></a>
                             <a href="{{ $footTwitter }}" target="_blank" rel="noopener" aria-label="X (Twitter)" class="me-2 fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
                             <a href="{{ $footLinkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #0077B5;"><i class="bi bi-linkedin"></i></a>
                             <a href="{{ $footInstagram }}" target="_blank" rel="noopener" aria-label="Instagram" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: rgb(188, 42, 141)"><i class="bi bi-instagram"></i></a>
                             <a href="{{ $footYoutube }}" target="_blank" rel="noopener" aria-label="YouTube" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #FF0000;"><i class="bi bi-youtube"></i></a>
                             <a href="{{ $footThread }}" target="_blank" rel="noopener" aria-label="Threads" class="fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-threads"></i></a>
-                        </div>
-                        <div class="d-flex align-items-center" style="margin-top: 4vh;">
-                            <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>
-                            <div id="visitor-counter" class="d-flex align-items-center">
-                                @php
-                                    $visitorDigits = str_pad($uniqueVisitors ?? 0, 5, '0', STR_PAD_LEFT);
-                                @endphp
-                                @foreach(str_split($visitorDigits) as $digit)
-                                <button class="btn web-btn-3 border-0 shadow-none me-1 font-500 visitor-digit" type="button">{{ $digit }}</button>
-                                @endforeach
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -112,6 +102,14 @@
                         <div class="card shadow rounded-2 border-0" style="height: 38vh; width: 50vh;">
                             <div class="card-body">
                                 <iframe title="Our location on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3682.8788119123624!2d88.408240576!3d22.621000231193452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02753f09f54a6f%3A0x8914b87f94089b60!2sGLOBE%20ALLIED%20HEALTHCARE%20SKILL%20COUNCIL!5e0!3m2!1sen!2sin!4v1739424644964!5m2!1sen!2sin" class="h-100 w-100 rounded-2" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center flex-wrap gap-2 mt-4">
+                            <h4 class="text-light text-capitalize fze-1 font-500 me-2 mb-0">website visitors</h4>
+                            <div id="visitor-counter" class="d-flex align-items-center">
+                                @foreach(str_split($visitorDigits) as $digit)
+                                <button class="btn web-btn-3 border-0 shadow-none me-1 font-500 visitor-digit" type="button">{{ $digit }}</button>
+                                @endforeach
                             </div>
                         </div>
                     </div>

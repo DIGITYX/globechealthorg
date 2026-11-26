@@ -38,3 +38,6 @@
     }
     @media print { .whatsapp-float { display: none; } }
 </style>
+
+{{-- Every public page that shows this button also gets the copy guard. --}}
+<x-copy-guard />

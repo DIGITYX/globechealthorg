@@ -1,87 +1,72 @@
-<div class="modal fade" id="loginPannel" tabindex="-1" aria-labelledby="loginPannelLabel">
+{{-- Login chooser (header person icon). Whole cards are links; on phones the
+     five options become compact rows so all fit on one screen. --}}
+@php
+    $loginOptions = [
+        ['Adminlogin', 'Admin Login', 'Council head office', 'fa-user-tie'],
+        ['Employeelogin', 'Employee Login', 'Council staff', 'fa-clipboard-user'],
+        ['Centerlogin', 'Center Login', 'Study centres / institutes', 'fa-school-circle-check'],
+        ['Studentlogin', 'Student Login', 'Results, documents, profile', 'fa-user-doctor'],
+        ['Memberlogin', 'Member Login', 'Council members', 'fa-user-group'],
+    ];
+@endphp
+<div class="modal fade" id="loginPannel" tabindex="-1" aria-labelledby="loginPannelLabel" aria-hidden="true">
     <div class="modal-dialog modal-fullscreen">
-        <div class="modal-content">
-            <div class="modal-header border-bottom-0">
-                <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content lp-content">
+            <div class="modal-header lp-header">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                    <img src="{{ asset('assets/images/logo-web.png') }}" alt="" class="lp-logo" width="56" height="52">
+                    <x-org-name variant="header" />
+                </div>
+                <button type="button" class="btn-close shadow-none ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body d-flex justify-content-center align-items-center">
-                <div class="card border-0 bg-transparent">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-center align-items-center mb-2">
-                            <img src="{{ asset('assets/images/logo-web.png') }}" alt="web-logo" class="web-logo">
-                        </div>
-                        <h2 class="main-font fze-3 text-capitalize fw-bold text-center mb-2">globe allied healthcare skill council</h2>
-                        <h4 class="main-font fze-1 fw-bold text-center">Welcome to Login Portal</h4>
-                        <div class="row mt-5 px-5 mb-5 mx-5">
-                            <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
-                                    <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
-                                    </div>
-                                    <div class="card-body">
-                                        <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">admin login</p>
-                                        <div class="d-flex justify-content-center align-items-center">
-                                            <a href="{{ route('Adminlogin') }}" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
-                                    <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-clipboard-user main-font fze-1 p-3 shadow rounded-circle"></i>
-                                    </div>
-                                    <div class="card-body">
-                                        <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">employee login</p>
-                                        <div class="d-flex justify-content-center align-items-center">
-                                            <a href="{{ route('Employeelogin') }}" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
-                                    <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-school-circle-check main-font fze-1 p-3 shadow rounded-circle"></i>
-                                    </div>
-                                    <div class="card-body">
-                                        <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">center login</p>
-                                        <div class="d-flex justify-content-center align-items-center">
-                                            <a href="{{ route('Centerlogin') }}" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
-                                    <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-user-doctor main-font fze-1 p-3 shadow rounded-circle"></i>
-                                    </div>
-                                    <div class="card-body">
-                                        <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">student login</p>
-                                        <div class="d-flex justify-content-center align-items-center">
-                                            <a href="{{ route('Studentlogin') }}" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
-                                    <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-user-group main-font fze-1 p-3 shadow rounded-circle"></i>
-                                    </div>
-                                    <div class="card-body">
-                                        <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">member login</p>
-                                        <div class="d-flex justify-content-center align-items-center">
-                                            <a href="{{ route('Memberlogin') }}" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <div class="modal-body lp-body">
+                <h2 class="lp-title" id="loginPannelLabel">Welcome to the Login Portal</h2>
+                <p class="lp-sub">Choose how you want to sign in.</p>
+                <div class="lp-grid">
+                    @foreach($loginOptions as [$routeName, $label, $hint, $icon])
+                    <a href="{{ route($routeName) }}" class="lp-card">
+                        <span class="lp-icon" aria-hidden="true"><i class="fa-solid {{ $icon }}"></i></span>
+                        <span class="lp-text"><span class="lp-label">{{ $label }}</span><span class="lp-hint">{{ $hint }}</span></span>
+                        <span class="lp-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    @endforeach
                 </div>
             </div>
         </div>
     </div>
 </div>
+<style>
+    #loginPannel .lp-content { background: #F9EFC8; }
+    #loginPannel .lp-header { border-bottom: 1px solid rgba(122, 2, 2, .12); padding: 10px 16px; background: #fff8e1; }
+    #loginPannel .lp-header .min-w-0 { min-width: 0; }
+    #loginPannel .lp-logo { width: 52px; height: auto; flex: 0 0 auto; }
+    #loginPannel .lp-body { display: flex; flex-direction: column; align-items: center; padding: 32px 16px 40px; }
+    #loginPannel .lp-title { font-family: Montserrat, sans-serif; font-weight: 800; color: #7A0202; font-size: clamp(22px, 2.6vw, 32px); text-align: center; margin: 8px 0 4px; }
+    #loginPannel .lp-sub { color: #6b5b5b; text-align: center; margin: 0 0 28px; }
+    #loginPannel .lp-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 1100px; }
+    #loginPannel .lp-card {
+        display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+        background: #fff; border-radius: 16px; padding: 24px 14px 20px; text-decoration: none; color: #2b1a1a;
+        box-shadow: 0 8px 24px rgba(122, 2, 2, .10); border-top: 4px solid #FBD13A;
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+    #loginPannel .lp-card:hover, #loginPannel .lp-card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(122, 2, 2, .18); border-top-color: #7A0202; }
+    #loginPannel .lp-icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #F9EFC8; color: #7A0202; font-size: 22px; flex: 0 0 auto; }
+    #loginPannel .lp-text { display: flex; flex-direction: column; gap: 2px; }
+    #loginPannel .lp-label { font-weight: 800; font-size: 16px; color: #7A0202; }
+    #loginPannel .lp-hint { font-size: 13px; color: #6b5b5b; }
+    #loginPannel .lp-go { margin-top: 6px; background: #7A0202; color: #FBD13A; border-radius: 10px; padding: 6px 16px; font-size: 13px; }
+    @media (max-width: 1199.98px) { #loginPannel .lp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; } }
+    @media (max-width: 575.98px) {
+        #loginPannel .lp-body { padding: 20px 12px 28px; justify-content: flex-start; }
+        #loginPannel .lp-sub { margin-bottom: 16px; }
+        #loginPannel .lp-grid { grid-template-columns: 1fr; gap: 10px; }
+        #loginPannel .lp-card { flex-direction: row; text-align: left; padding: 12px 14px; gap: 12px; border-top: 0; border-left: 4px solid #FBD13A; }
+        #loginPannel .lp-card:hover, #loginPannel .lp-card:focus-visible { transform: none; border-left-color: #7A0202; }
+        #loginPannel .lp-icon { width: 44px; height: 44px; font-size: 18px; }
+        #loginPannel .lp-text { flex: 1 1 auto; min-width: 0; }
+        #loginPannel .lp-label { font-size: 15px; }
+        #loginPannel .lp-go { margin: 0; padding: 6px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { #loginPannel .lp-card { transition: none; } #loginPannel .lp-card:hover { transform: none; } }
+</style>

@@ -406,6 +406,62 @@
         Shownavsubmenubar('#passout-students-nav', '#passout-students-navsubmenu');
         Shownavsubmenubar('#wallet-nav', '#wallet-navsubmenu');
         Shownavsubmenubar('#audit-log-nav', '#audit-log-navsubmenu');
+        Shownavsubmenubar('#online-exam-nav', '#online-exam-navsubmenu');
+
+        // ─── ONLINE EXAM (pages load inside the dashboard) ─────────────
+        // Requests carry X-Embed: 1, so the server sends only the page body.
+        // fetch (not $.ajax) keeps them ordinary requests: Laravel's "back"
+        // redirects and validation messages then work as on a normal page.
+        window.oeLoad = function (url, options) {
+            var $main = $('#online-exam-main');
+            $main.attr('aria-busy', 'true').css('opacity', .55);
+            options = options || {};
+            options.headers = Object.assign({ 'X-Embed': '1' }, options.headers || {});
+            options.credentials = 'same-origin';
+            // Laravel's back() follows the Referer: point it at the Online Exam page on screen, not the dashboard.
+            var current = $main.find('.oe-embed').first().data('oe-url');
+            if (current) options.referrer = current;
+            fetch(url, options).then(function (r) {
+                if (r.redirected && /admin-login|employee-login/.test(r.url)) { window.location.href = r.url; return null; }
+                return r.text().then(function (t) { return { ok: r.ok, status: r.status, text: t }; });
+            }).then(function (res) {
+                if (!res) return;
+                if (!res.ok) {
+                    var msg = 'Something went wrong (' + res.status + ').';
+                    try { var j = JSON.parse(res.text); if (j.message) msg = j.message; } catch (e) {}
+                    $main.prepend('<div class="alert alert-danger alert-dismissible fade show fze">' + $('<div>').text(msg).html() + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    return;
+                }
+                if (/<html[\s>]/i.test(res.text)) {   // a whole page, not an Online Exam body: never nest it
+                    $main.prepend('<div class="alert alert-warning fze">That page cannot be shown here. Please reopen it from the Online Exam menu.</div>');
+                    return;
+                }
+                $main.html(res.text);   // jQuery runs the page's inline scripts
+                var top = $main.offset().top - 90;
+                if ($(window).scrollTop() > top) window.scrollTo({ top: top, behavior: 'smooth' });
+            }).catch(function () {
+                $main.prepend('<div class="alert alert-danger fze">Could not reach the server. Check the connection and try again.</div>');
+            }).finally(function () { $main.attr('aria-busy', 'false').css('opacity', 1); });
+        };
+        $(document).on('click', '.nav-online-exam', function () { window.oeLoad($(this).data('oe-url')); });
+        $(document).on('click', '#online-exam-main a[href]', function (e) {
+            var href = this.getAttribute('href');
+            if (!href || href.charAt(0) === '#' || this.target === '_blank' || this.hasAttribute('data-bs-toggle') || this.origin !== window.location.origin) return;
+            e.preventDefault();
+            window.oeLoad(this.href);
+        });
+        $(document).on('submit', '#online-exam-main form', function (e) {
+            if (e.isDefaultPrevented()) return;     // e.g. a confirm() answered "Cancel"
+            e.preventDefault();
+            var form = this, submitter = e.originalEvent && e.originalEvent.submitter;
+            var data = submitter ? new FormData(form, submitter) : new FormData(form);
+            var method = (form.getAttribute('method') || 'GET').toUpperCase();
+            if (method === 'GET') {
+                window.oeLoad(form.action.split('?')[0] + '?' + new URLSearchParams(data).toString());
+            } else {
+                window.oeLoad(form.action, { method: 'POST', body: data });
+            }
+        });
 
         function Hideonclick(navsubmenuName) {
             $(navsubmenuName).on('click', '.list-group-item', function() {
@@ -428,6 +484,8 @@
         Hideonclick('#student-new-navsubmenu');
         Hideonclick('#employer-registration-navsubmenu');
         Hideonclick('#membership-navsubmenu');
+        Hideonclick('#online-exam-navsubmenu');
+        $('#online-exam-navsubmenu').hide();
 
         $('#dashboard #admin-submenus .list-group-item').on('mouseover', function() {
             $(this).css({
@@ -1467,6 +1525,10 @@
             {
                 nav: '.nav-exam-form-content',
                 view: '.exam-form-content-view-data'
+            },
+            {
+                nav: '.nav-online-exam',
+                view: '.online-exam-view-data'
             },
             {
                 // Online exam form fill up → form: the submitted forms pane,

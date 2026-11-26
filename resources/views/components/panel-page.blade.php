@@ -1,6 +1,27 @@
 {{-- Plain page shell for panel pages (admin Online Exam pages, staff portal): no public header,
      footer, WhatsApp button or copy guard. Not indexed. --}}
 @props(['title' => 'Panel', 'back' => null, 'backLabel' => 'Back'])
+@if(request()->header('X-Embed') === '1')
+{{-- Loaded inside the admin dashboard (Online Exam menu): content only. --}}
+<div class="oe-embed" data-oe-url="{{ url()->full() }}">
+    <style>
+        .oe-embed .pp-card { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(122,2,2,.08); padding: 20px; }
+        .oe-embed .pp-card h2 { font-size: 18px; font-weight: 800; color: #7A0202; }
+        .oe-embed .btn-brand { background: #7A0202; color: #FBD13A; font-weight: 700; }
+        .oe-embed .btn-brand:hover { background: #5c0101; color: #FBD13A; }
+        .oe-embed .table thead th { font-size: 13px; color: #7A0202; white-space: nowrap; }
+        .oe-embed .table td { font-size: 14px; vertical-align: middle; }
+        .oe-embed .badge-role { background: #F9EFC8; color: #7A0202; font-weight: 700; }
+        .oe-embed .row.g-3 { margin-left: -.5rem; margin-right: -.5rem; row-gap: 1rem; }
+        .oe-embed .row.g-3 > * { padding-left: .5rem !important; padding-right: .5rem !important; }
+    </style>
+    <h2 class="main-font fw-bold mb-3" style="color:#7A0202;font-size:1.35rem;">{{ $title }}</h2>
+    @if(session('success'))<div class="alert alert-success" role="status">{{ session('success') }}</div>@endif
+    @if(session('failed'))<div class="alert alert-danger" role="alert">{{ session('failed') }}</div>@endif
+    @if($errors->any())<div class="alert alert-danger" role="alert"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
+    {{ $slot }}
+</div>
+@else
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,3 +72,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+@endif

@@ -62,12 +62,6 @@
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-ui-checks me-2"></i>online exam form fill up</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-applications"><i class="bi bi-file-earmark-text me-2"></i>form</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-exam-form-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
-            {{-- Online Exam portal (new module): staff accounts and exam-mode review open as their own pages. --}}
-            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-laptop me-2"></i>online exam portal</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('admin-staff') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-people me-2"></i>staff &amp; roles</a></li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('admin-exam-mode') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-diagram-3 me-2"></i>exam mode (online / offline)</a></li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('exam-questions') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-journal-text me-2"></i>question bank</a></li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize"><a href="{{ route('exam-exams') }}" class="text-reset text-decoration-none d-block"><i class="bi bi-calendar-check me-2"></i>exams</a></li>
 
             {{-- Placement group — parallel to the Student Support pages above,
                  same admin behavior (Description only, no image upload),
@@ -164,6 +158,17 @@
     {{-- Placement → Employer Registration gets its own top-level menu: the
          submitted registrations (pending / approved / rejected) and the
          admin-editable page content. --}}
+    {{-- Online Exam (own top-level menu). Every item loads inside the dashboard. --}}
+    <div id="online-exam-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-laptop me-2"></i>online exam portal</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('exam-exams') }}"><i class="bi bi-calendar-check me-2"></i>exams</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('exam-questions') }}"><i class="bi bi-journal-text me-2"></i>question bank</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-exam-mode') }}"><i class="bi bi-diagram-3 me-2"></i>exam mode (online / offline)</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-staff') }}"><i class="bi bi-people me-2"></i>staff &amp; roles</li>
+        </ul>
+    </div>
+
     <div id="employer-registration-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-employer-registrations d-flex justify-content-between align-items-center"><span><i class="bi bi-building-add me-2"></i>registrations</span><span class="badge bg-danger d-none" id="employer-registrations-unread-badge">0</span></li>

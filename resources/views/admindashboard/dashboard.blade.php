@@ -247,6 +247,17 @@
                                         </div>
                                     </a>
                                 </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="online-exam-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-laptop me-2"></i>
+                                                online exam
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -1431,6 +1442,12 @@
                                             <div class="exam-form-content-body">
                                                 <p class="text-muted fze"><i class="bi bi-hourglass-split me-2"></i>Loading page sections...</p>
                                             </div>
+                                        </div>
+                                    </div>
+                                    {{-- Online Exam: each submenu page is loaded here (inside the dashboard). --}}
+                                    <div class="online-exam-view-data">
+                                        <div class="container-fluid">
+                                            <div id="online-exam-main" aria-live="polite"><p class="text-muted fze">Choose an Online Exam item from the menu.</p></div>
                                         </div>
                                     </div>
                                     <div class="donate-content-view-data">

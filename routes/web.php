@@ -1320,12 +1320,6 @@ Route::middleware("auth:center")->group(function () {
         "institute/old-marksheet-review/list",
     "FetchInstituteOldMarksheetReviewList",
         )->name("institute-old-marksheet-review-list");
-    Route::get("institute/passout", "InstitutePassoutIndex");
-    Route::get("institute/passout/check/{enrollmentNo}", "InstituteEligibilityCheck");
-    Route::post("institute/passout/request", "InstituteSubmitPassout");
-    Route::get("institute/passout/consolidated-marksheet/{enrollmentno}", "InstitutePassoutConsolidatedMarksheet");
-    Route::get("institute/passout/migration-card/{enrollmentno}", "InstitutePassoutMigrationCard");
-    Route::get("institute/passout/transcript-card/{enrollmentno}", "InstitutePassoutTranscriptCard");
     // Old Student Transcript (institute side)
     Route::post("institute/old-transcript/request", "InstituteRequestTranscript")->name("institute-old-transcript-request");
     Route::get("institute/old-transcripts", "InstituteTranscriptLists")->name("institute-old-transcripts");

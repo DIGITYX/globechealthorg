@@ -22,6 +22,11 @@
     $visitorDigits = str_pad($uniqueVisitors ?? 0, 5, '0', STR_PAD_LEFT);
 @endphp
 <footer style="background-color: #7A0202;">
+    <style>
+        footer .footer-map { width: 100%; max-width: 340px; height: 190px; }
+        footer .footer-visitors { max-width: 340px; }
+        footer .footer-visitors .visitor-digit { min-width: 40px; font-size: 18px; }
+    </style>
     <div class="container-fluid p-3">
         <div class="row">
             <div class="col-md-3">
@@ -98,14 +103,14 @@
             <div class="col-md-3">
                 <div class="card border-0 bg-transparent d-flex float-end align-items-center">
                     <div class="card-body">
-                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">our location</h4>
-                        <div class="card shadow rounded-2 border-0" style="height: 38vh; width: 50vh;">
-                            <div class="card-body">
+                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-3">our location</h4>
+                        <div class="card shadow rounded-2 border-0 footer-map">
+                            <div class="card-body p-2">
                                 <iframe title="Our location on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3682.8788119123624!2d88.408240576!3d22.621000231193452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02753f09f54a6f%3A0x8914b87f94089b60!2sGLOBE%20ALLIED%20HEALTHCARE%20SKILL%20COUNCIL!5e0!3m2!1sen!2sin!4v1739424644964!5m2!1sen!2sin" class="h-100 w-100 rounded-2" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                             </div>
                         </div>
-                        <div class="d-flex align-items-center flex-wrap gap-2 mt-4">
-                            <h4 class="text-light text-capitalize fze-1 font-500 me-2 mb-0">website visitors</h4>
+                        <div class="footer-visitors mt-3">
+                            <h4 class="text-light text-capitalize fze-1 font-500 mb-2">website visitors</h4>
                             <div id="visitor-counter" class="d-flex align-items-center">
                                 @foreach(str_split($visitorDigits) as $digit)
                                 <button class="btn web-btn-3 border-0 shadow-none me-1 font-500 visitor-digit" type="button">{{ $digit }}</button>

@@ -336,6 +336,12 @@ class AuthenticationController extends Controller
         }
         session()->put('student_name', $studentName);
 
+        // Came from the Online Exam Portal? Go back there.
+        $return = session()->pull('student_return');
+        if ($return && str_starts_with($return, url('/'))) {
+            return redirect($return)->with('success', 'Student login successful!');
+        }
+
         return redirect()->route('student-portal')->with('success', 'Student login successful!');
     }
 

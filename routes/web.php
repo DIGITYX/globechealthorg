@@ -838,6 +838,18 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminStaffCont
     Route::get("admin/exam-mode", "examModes")->name("admin-exam-mode");
     Route::post("admin/exam-mode", "decideExamMode")->name("admin-exam-mode-decide");
 });
+// Online Exam Portal (students). Only these exam pages are time-gated; the student portal is always open.
+Route::controller(\App\Http\Controllers\StudentExamController::class)->group(function () {
+    Route::get("online-exam", "index")->name("online-exam");
+    Route::get("online-exam/results", "results")->name("online-exam-results");
+    Route::post("online-exam/{examId}/start", "start")->whereNumber('examId')->name("online-exam-start")->middleware('throttle:20,1');
+    Route::get("online-exam/attempt/{attemptId}", "take")->whereNumber('attemptId')->name("online-exam-take");
+    Route::get("online-exam/attempt/{attemptId}/paper", "paper")->whereNumber('attemptId')->middleware('throttle:60,1');
+    Route::post("online-exam/attempt/{attemptId}/save", "save")->whereNumber('attemptId')->middleware('throttle:300,1');
+    Route::post("online-exam/attempt/{attemptId}/ping", "ping")->whereNumber('attemptId')->middleware('throttle:30,1');
+    Route::post("online-exam/attempt/{attemptId}/event", "event")->whereNumber('attemptId')->middleware('throttle:60,1');
+    Route::post("online-exam/attempt/{attemptId}/submit", "submit")->whereNumber('attemptId')->middleware('throttle:20,1');
+});
 // Online Exam: question bank and exam builder (admin or Exam Controller).
 Route::middleware(\App\Http\Middleware\EnsureExamManager::class)->prefix('exam-manage')->group(function () {
     Route::controller(\App\Http\Controllers\ExamQuestionController::class)->group(function () {

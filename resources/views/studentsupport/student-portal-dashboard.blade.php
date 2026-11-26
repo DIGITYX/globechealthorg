@@ -3,6 +3,7 @@
         <div class="container py-5">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="main-font fw-bold fze-4">Student Portal</h2>
+                <a href="{{ route('online-exam') }}" class="btn btn-sm fw-semibold mb-2" style="background:#7a0202;color:#FBD13A;"><i class="bi bi-laptop me-1"></i>Online Exam Portal</a>
                 <div>
                     <span class="main-font fze me-3">Welcome, <strong>{{ session('student_name') }}</strong></span>
                     <form method="POST" action="{{ route('student-logout') }}" class="d-inline">

@@ -60,7 +60,7 @@
                 <div class="d-flex justify-content-start align-items-center">
                     <a href="{{ route('online-application') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-address-book me-2 fa-bounce"></i>online admission</a>
                     <span role="link" aria-disabled="true" title="Online classes are coming soon" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius online-class-soon"><i class="fa-solid fa-chalkboard-user me-2"></i>online class <span class="soon-badge">Coming soon</span></span>
-                    <a href="{{ route('exam-form') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 no-radius"><i class="fa-solid fa-laptop-medical fa-beat me-2"></i>online exam</a>
+                    <a href="{{ route('online-exam') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 no-radius"><i class="fa-solid fa-laptop-medical fa-beat me-2"></i>online exam</a>
                 </div>
             </div>
             <div class="col-md-6">

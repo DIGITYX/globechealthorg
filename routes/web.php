@@ -907,6 +907,8 @@ Route::middleware(\App\Http\Middleware\EnsureExamManager::class)->prefix('exam-m
         Route::post("exams/{id}/examiners/{rowId}/remove", "removeExaminer")->whereNumber(['id', 'rowId'])->name("exam-exams-examiner-remove");
         Route::post("exams/{id}/release", "release")->whereNumber('id')->name("exam-exams-release");
         Route::get("exams/{id}/results.csv", "exportCsv")->whereNumber('id')->name("exam-exams-export");
+        Route::post("exams/{id}/mail/retry", "mailRetry")->whereNumber('id')->name("exam-exams-mail-retry");
+        Route::post("exams/{id}/mail/send", "mailSend")->whereNumber('id')->name("exam-exams-mail-send")->middleware('throttle:6,1');
     });
 });
 // Second login step (emailed code) for the admin and institute panels.

@@ -116,4 +116,7 @@ return [
     // Office inbox that receives an alert for every public form (see App\Support\FormNotifier).
     'notify_address' => env('ADMIN_NOTIFY_EMAIL'),
 
+    // Off the live domain, Online Exam emails go here instead of to students (App\Support\ExamMailer).
+    'exam_test_to' => env('EXAM_MAIL_TEST_TO'),
+
 ];

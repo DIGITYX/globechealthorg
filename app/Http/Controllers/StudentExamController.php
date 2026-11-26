@@ -16,6 +16,7 @@ class StudentExamController extends Controller
 
     public function index()
     {
+        \App\Support\ExamMailer::tick();
         $student = $this->svc->student();
         if (!$student) {
             session(['student_return' => route('online-exam')]);

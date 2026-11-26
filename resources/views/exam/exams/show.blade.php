@@ -100,7 +100,7 @@
                 <form method="POST" action="{{ route('exam-exams-cancel', $exam->id) }}" class="d-flex gap-2" onsubmit="return confirm('Cancel this exam?');">@csrf<input class="form-control form-control-sm" name="reason" placeholder="Reason to cancel" required minlength="5" aria-label="Reason to cancel"><button class="btn btn-outline-danger btn-sm" type="submit">Cancel exam</button></form>
             @endif
         </div>
-        <p class="small text-muted mt-3 mb-0">Students take the exam in the Online Exam Portal, which opens for them only during the exam window. That part comes in the next step.</p>
+        <p class="small text-muted mt-3 mb-0">Publishing emails every allotted student the date, time and how to join. Students allotted later get the same email; a reminder goes out about 24 hours before the start.</p>
     </div>
 <div class="row g-3 mt-0">
         <div class="col-lg-4">
@@ -167,6 +167,42 @@
                 @endif
             </div>
         </div>
+    </div>
+    @php
+        $mailTotals = ['sent' => 0, 'queued' => 0, 'failed' => 0, 'no_email' => 0, 'skipped' => 0];
+        foreach ($mailStats as $byStatus) { foreach ($byStatus as $st => $n) { $mailTotals[$st] = ($mailTotals[$st] ?? 0) + $n; } }
+    @endphp
+    <div class="pp-card mt-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="mb-0">6. Email notifications</h2>
+            <div class="d-flex gap-2">
+                @if($mailTotals['queued'])<form method="POST" action="{{ route('exam-exams-mail-send', $exam->id) }}">@csrf<button class="btn btn-sm btn-brand" type="submit"><i class="bi bi-send me-1"></i>Send {{ $mailTotals['queued'] }} waiting now</button></form>@endif
+                @if($mailTotals['failed'])<form method="POST" action="{{ route('exam-exams-mail-retry', $exam->id) }}">@csrf<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-arrow-repeat me-1"></i>Retry {{ $mailTotals['failed'] }} failed</button></form>@endif
+            </div>
+        </div>
+        @if(!$mailStats)
+            <p class="small text-muted mb-0">No emails yet. They start when the exam is published.</p>
+        @else
+            <div class="table-responsive">
+                <table class="table table-sm mb-2">
+                    <thead><tr><th>Email</th><th class="text-end">Sent</th><th class="text-end">Waiting</th><th class="text-end">Failed</th><th class="text-end">No email address</th></tr></thead>
+                    <tbody>
+                    @foreach(\App\Support\ExamMailer::KIND_LABELS as $k => $label)
+                        @continue(!isset($mailStats[$k]))
+                        <tr><td><small>{{ $label }}</small></td><td class="text-end">{{ $mailStats[$k]['sent'] ?? 0 }}</td><td class="text-end">{{ $mailStats[$k]['queued'] ?? 0 }}</td><td class="text-end {{ ($mailStats[$k]['failed'] ?? 0) ? 'text-danger fw-bold' : '' }}">{{ $mailStats[$k]['failed'] ?? 0 }}</td><td class="text-end">{{ $mailStats[$k]['no_email'] ?? 0 }}</td></tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @if($mailRecent->isNotEmpty())
+                <details class="small"><summary>Students without a valid email, and failed emails ({{ $mailRecent->count() }} latest)</summary>
+                    <ul class="mt-2 mb-0">
+                        @foreach($mailRecent as $m)<li>{{ $m->to_name ?: '—' }} @if($m->enrollment_no)({{ $m->enrollment_no }})@endif · {{ \App\Support\ExamMailer::KIND_LABELS[$m->kind] ?? $m->kind }} · {{ $m->status === 'no_email' ? 'no valid email on record' : 'failed: ' . \Illuminate\Support\Str::limit($m->last_error, 90) }}</li>@endforeach
+                    </ul>
+                </details>
+            @endif
+            <p class="small text-muted mt-2 mb-0">Emails go out a few at a time in the background. Students without a valid email still see everything in the Online Exam Portal.</p>
+        @endif
     </div>
 </x-panel-page>
 

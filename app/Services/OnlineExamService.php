@@ -331,7 +331,8 @@ class OnlineExamService
     /** Server scoring. Idempotent: only an in-progress attempt is finalised, once. */
     public function finalize(int $attemptId, string $as = 'submitted'): void
     {
-        DB::transaction(function () use ($attemptId, $as) {
+        $done = false;
+        DB::transaction(function () use ($attemptId, $as, &$done) {
             $a = DB::table('exam_attempts')->where('id', $attemptId)->lockForUpdate()->first();
             if (!$a || $a->status !== 'in_progress') {
                 return;
@@ -371,6 +372,10 @@ class OnlineExamService
                 'correct_count' => $correct, 'incorrect_count' => $wrong, 'unanswered_count' => $blank, 'desc_pending' => $pending,
                 'updated_at' => now(),
             ]);
+            $done = true;
         });
+        if ($done) {
+            \App\Support\ExamMailer::submitted($attemptId);
+        }
     }
 }

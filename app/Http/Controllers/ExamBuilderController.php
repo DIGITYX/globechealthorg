@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\ExamModeService;
 use App\Support\ExamActor;
+use App\Support\ExamMailer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -25,6 +26,7 @@ class ExamBuilderController extends Controller
 
     public function index()
     {
+        ExamMailer::tick();
         $actor = ExamActor::current();
         $exams = DB::table('exam_exams')->orderByRaw("FIELD(status,'draft','published','cancelled','archived')")->orderByDesc('start_at')->get();
         $alloc = DB::table('exam_allocations')->where('status', 'active')->select('exam_id', DB::raw('COUNT(*) n'))->groupBy('exam_id')->pluck('n', 'exam_id');
@@ -99,6 +101,8 @@ class ExamBuilderController extends Controller
             'examinerChoices' => DB::table('staff_members')->where('is_active', true)->whereIn('role', ['examiner', 'exam_controller'])->orderBy('name')->get(['id', 'name', 'role']),
             'results' => $this->results($exam),
             'releaseBlockers' => $this->releaseBlockers($exam),
+            'mailStats' => ExamMailer::stats($id),
+            'mailRecent' => DB::table('exam_mail_outbox')->where('exam_id', $id)->whereIn('status', ['failed', 'no_email'])->orderByDesc('id')->limit(15)->get(['kind', 'to_name', 'enrollment_no', 'status', 'last_error']),
         ]);
     }
 
@@ -112,8 +116,9 @@ class ExamBuilderController extends Controller
         }
         DB::table('exam_examiners')->updateOrInsert(['exam_id' => $id, 'staff_id' => $data['staff_id']], ['created_at' => now(), 'updated_at' => now()]);
         ExamActor::audit('exam.examiner_assigned', 'exam:' . $id, $data);
+        ExamMailer::examiner($this->find($id), (int) $data['staff_id']);
 
-        return back()->with('success', 'Examiner assigned.');
+        return back()->with('success', 'Examiner assigned. They get an email about it.');
     }
 
     public function removeExaminer(int $id, int $rowId)
@@ -133,8 +138,9 @@ class ExamBuilderController extends Controller
         }
         DB::table('exam_exams')->where('id', $id)->update(['result_released_at' => now('UTC'), 'updated_at' => now()]);
         ExamActor::audit('exam.results_released', 'exam:' . $id, ['students' => count($this->results($exam))]);
+        $mails = ExamMailer::results($exam);
 
-        return back()->with('success', 'Results released. Students now see their marks in the Online Exam Portal.');
+        return back()->with('success', "Results released. Students now see their marks in the Online Exam Portal; $mails result email(s) are being sent.");
     }
 
     public function exportCsv(int $id)
@@ -246,8 +252,12 @@ class ExamBuilderController extends Controller
         ExamActor::audit('exam.allotted', 'exam:' . $id, $row);
 
         $count = count($this->eligible($exam, collect([(object) $row])));
+        $note = '';
+        if ($exam->status === 'published') {
+            $note = ' ' . ExamMailer::published($exam) . ' new student(s) are being emailed the schedule.';
+        }
 
-        return back()->with('success', "Allotment added: $count student(s) match it.");
+        return back()->with('success', "Allotment added: $count student(s) match it." . $note);
     }
 
     public function cancelAllocation(int $id, int $allocationId)
@@ -274,8 +284,9 @@ class ExamBuilderController extends Controller
         $actor = ExamActor::current();
         DB::table('exam_exams')->where('id', $id)->update(['status' => 'published', 'published_by_type' => $actor['type'], 'published_by' => $actor['id'], 'published_at' => now('UTC'), 'updated_at' => now()]);
         ExamActor::audit('exam.published', 'exam:' . $id, ['students' => count($eligible)]);
+        $mails = ExamMailer::published($this->find($id));
 
-        return back()->with('success', 'Exam published for ' . count($eligible) . ' student(s).');
+        return back()->with('success', 'Exam published for ' . count($eligible) . " student(s); $mails schedule email(s) are being sent.");
     }
 
     public function cancel(Request $request, int $id)
@@ -285,8 +296,30 @@ class ExamBuilderController extends Controller
         $data = $request->validate(['reason' => 'required|string|min:5|max:500']);
         DB::table('exam_exams')->where('id', $id)->update(['status' => 'cancelled', 'updated_at' => now()]);
         ExamActor::audit('exam.cancelled', 'exam:' . $id, $data);
+        if ($exam->status === 'published') {
+            ExamMailer::cancelled($exam, $data['reason']);
+        }
 
         return redirect()->route('exam-exams')->with('success', 'Exam cancelled.');
+    }
+
+    /** Put failed exam emails back in the queue. */
+    public function mailRetry(int $id)
+    {
+        $this->find($id);
+        $n = ExamMailer::retry($id);
+        ExamActor::audit('exam.mail_retry', 'exam:' . $id, ['emails' => $n]);
+
+        return back()->with('success', "$n email(s) queued again.");
+    }
+
+    /** Send waiting exam emails now (instead of a few at a time in the background). */
+    public function mailSend(int $id)
+    {
+        $this->find($id);
+        [$sent, $failed] = ExamMailer::drain(40, 40);
+
+        return back()->with($failed ? 'failed' : 'success', "$sent email(s) sent" . ($failed ? ", $failed could not be sent (they will be tried again)." : '.'));
     }
 
     // ---------------------------------------------------------------------

@@ -232,6 +232,27 @@ class ExamModeService
         return $out;
     }
 
+    /** Email column per source (for exam notifications). */
+    private const EMAIL_COLS = [
+        'institute' => 'applicant_email_id', 'admin' => 'applicant_email_id', 'online' => 'online_applicant_email_id',
+        'old_institute' => 'old_email', '226_institute' => 'old_email', 'old_admin' => 'old_email', '226_admin' => 'old_email',
+    ];
+
+    /** Name and email of one student, or null when not found. */
+    public function contact(string $source, string $enrollmentNo): ?array
+    {
+        if (!isset(self::SOURCES[$source], self::EMAIL_COLS[$source])) {
+            return null;
+        }
+        [$table, $enrollCol, $nameExpr] = self::SOURCES[$source];
+        if (!Schema::hasTable($table)) {
+            return null;
+        }
+        $row = DB::table($table)->where($enrollCol, $enrollmentNo)->selectRaw("$nameExpr AS name, " . self::EMAIL_COLS[$source] . ' AS email')->first();
+
+        return $row ? (array) $row : null;
+    }
+
     /** True when the student exists in that source table (guards the admin form). */
     public function exists(string $source, string $enrollmentNo): bool
     {

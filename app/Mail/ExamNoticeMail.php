@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Mail;
+
+use Illuminate\Bus\Queueable;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Queue\SerializesModels;
+
+/** One Online Exam notification (see App\Support\ExamMailer for the kinds). */
+class ExamNoticeMail extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public function __construct(
+        public string $kind,
+        public string $subjectLine,
+        public ?string $name,
+        public array $d,
+    ) {
+    }
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(subject: $this->subjectLine);
+    }
+
+    public function content(): Content
+    {
+        return new Content(view: 'emails.exam-notice');
+    }
+}

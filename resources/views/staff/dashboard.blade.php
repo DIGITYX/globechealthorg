@@ -18,7 +18,7 @@
                         <a href="{{ route('exam-exams') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-calendar-check me-2"></i>Exams (builder, allotment, publish)</span><i class="bi bi-arrow-right"></i></a>
                     @endif
                     @if(in_array($staff->role, ['exam_controller', 'examiner'], true))
-                        <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-pencil-square me-2"></i>Written answer evaluation</span><span class="badge text-bg-light">Coming soon</span></li>
+                        <a href="{{ route('exam-eval') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-pencil-square me-2"></i>Written answer evaluation</span><i class="bi bi-arrow-right"></i></a>
                     @endif
                     @if(in_array($staff->role, ['exam_controller', 'invigilator'], true))
                         <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-camera-video me-2"></i>Live invigilation</span><span class="badge text-bg-light">Coming soon</span></li>

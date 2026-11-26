@@ -850,6 +850,14 @@ Route::controller(\App\Http\Controllers\StudentExamController::class)->group(fun
     Route::post("online-exam/attempt/{attemptId}/event", "event")->whereNumber('attemptId')->middleware('throttle:60,1');
     Route::post("online-exam/attempt/{attemptId}/submit", "submit")->whereNumber('attemptId')->middleware('throttle:20,1');
 });
+// Online Exam: written-answer evaluation (admin, Exam Controller or Examiner).
+Route::middleware(\App\Http\Middleware\EnsureExamEvaluator::class)->prefix('exam-evaluate')->controller(\App\Http\Controllers\ExamEvaluationController::class)->group(function () {
+    Route::get("/", "index")->name("exam-eval");
+    Route::get("{examId}", "exam")->whereNumber('examId')->name("exam-eval-exam");
+    Route::get("{examId}/script/{attemptId}", "script")->whereNumber(['examId', 'attemptId'])->name("exam-eval-script");
+    Route::post("{examId}/script/{attemptId}/mark", "mark")->whereNumber(['examId', 'attemptId'])->name("exam-eval-mark")->middleware('throttle:120,1');
+    Route::post("{examId}/script/{attemptId}/review", "review")->whereNumber(['examId', 'attemptId'])->name("exam-eval-review");
+});
 // Online Exam: question bank and exam builder (admin or Exam Controller).
 Route::middleware(\App\Http\Middleware\EnsureExamManager::class)->prefix('exam-manage')->group(function () {
     Route::controller(\App\Http\Controllers\ExamQuestionController::class)->group(function () {
@@ -875,6 +883,10 @@ Route::middleware(\App\Http\Middleware\EnsureExamManager::class)->prefix('exam-m
         Route::post("exams/{id}/allocations/{allocationId}/cancel", "cancelAllocation")->whereNumber(['id', 'allocationId'])->name("exam-exams-alloc-cancel");
         Route::post("exams/{id}/publish", "publish")->whereNumber('id')->name("exam-exams-publish");
         Route::post("exams/{id}/cancel", "cancel")->whereNumber('id')->name("exam-exams-cancel");
+        Route::post("exams/{id}/examiners", "assignExaminer")->whereNumber('id')->name("exam-exams-examiner-add");
+        Route::post("exams/{id}/examiners/{rowId}/remove", "removeExaminer")->whereNumber(['id', 'rowId'])->name("exam-exams-examiner-remove");
+        Route::post("exams/{id}/release", "release")->whereNumber('id')->name("exam-exams-release");
+        Route::get("exams/{id}/results.csv", "exportCsv")->whereNumber('id')->name("exam-exams-export");
     });
 });
 // Second login step (emailed code) for the admin and institute panels.

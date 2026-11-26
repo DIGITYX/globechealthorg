@@ -164,6 +164,7 @@
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-laptop me-2"></i>online exam portal</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('exam-exams') }}"><i class="bi bi-calendar-check me-2"></i>exams</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('exam-questions') }}"><i class="bi bi-journal-text me-2"></i>question bank</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('exam-eval') }}"><i class="bi bi-pencil-square me-2"></i>evaluate written answers</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-exam-mode') }}"><i class="bi bi-diagram-3 me-2"></i>exam mode (online / offline)</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-staff') }}"><i class="bi bi-people me-2"></i>staff &amp; roles</li>
         </ul>

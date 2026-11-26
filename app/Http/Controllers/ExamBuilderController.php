@@ -95,7 +95,103 @@ class ExamBuilderController extends Controller
             'topics' => DB::table('exam_questions')->where('is_current', true)->where('status', 'approved')->where(fn ($w) => $w->whereNull('course_name')->orWhere('course_name', $exam->course_name))->whereNotNull('topic')->distinct()->orderBy('topic')->pluck('topic'),
             'checks' => $this->publishChecks($exam, $rules, $eligible),
             'tz' => self::TZ,
+            'examiners' => DB::table('exam_examiners as x')->join('staff_members as s', 's.id', '=', 'x.staff_id')->where('x.exam_id', $id)->get(['x.id', 's.name', 's.email', 's.role']),
+            'examinerChoices' => DB::table('staff_members')->where('is_active', true)->whereIn('role', ['examiner', 'exam_controller'])->orderBy('name')->get(['id', 'name', 'role']),
+            'results' => $this->results($exam),
+            'releaseBlockers' => $this->releaseBlockers($exam),
         ]);
+    }
+
+    public function assignExaminer(Request $request, int $id)
+    {
+        $this->find($id);
+        $data = $request->validate(['staff_id' => 'required|integer']);
+        $ok = DB::table('staff_members')->where('id', $data['staff_id'])->where('is_active', true)->whereIn('role', ['examiner', 'exam_controller'])->exists();
+        if (!$ok) {
+            return back()->with('failed', 'Choose an active Examiner or Exam Controller.');
+        }
+        DB::table('exam_examiners')->updateOrInsert(['exam_id' => $id, 'staff_id' => $data['staff_id']], ['created_at' => now(), 'updated_at' => now()]);
+        ExamActor::audit('exam.examiner_assigned', 'exam:' . $id, $data);
+
+        return back()->with('success', 'Examiner assigned.');
+    }
+
+    public function removeExaminer(int $id, int $rowId)
+    {
+        DB::table('exam_examiners')->where('exam_id', $id)->where('id', $rowId)->delete();
+        ExamActor::audit('exam.examiner_removed', 'exam:' . $id, ['row' => $rowId]);
+
+        return back()->with('success', 'Examiner removed from this exam.');
+    }
+
+    public function release(int $id)
+    {
+        $exam = $this->find($id);
+        $blockers = $this->releaseBlockers($exam);
+        if ($blockers) {
+            return back()->with('failed', 'Results cannot be released yet: ' . implode('; ', $blockers) . '.');
+        }
+        DB::table('exam_exams')->where('id', $id)->update(['result_released_at' => now('UTC'), 'updated_at' => now()]);
+        ExamActor::audit('exam.results_released', 'exam:' . $id, ['students' => count($this->results($exam))]);
+
+        return back()->with('success', 'Results released. Students now see their marks in the Online Exam Portal.');
+    }
+
+    public function exportCsv(int $id)
+    {
+        $exam = $this->find($id);
+        $rows = $this->results($exam);
+        $safe = fn ($v) => is_string($v) && preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v;   // spreadsheet formula injection
+        ExamActor::audit('exam.results_exported', 'exam:' . $id, ['rows' => count($rows)]);
+
+        return response()->streamDownload(function () use ($rows, $exam, $safe) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['Exam', 'Script', 'Enrollment no', 'Name', 'Status', 'MCQ score', 'Written score', 'Final score', 'Result', 'Submitted (IST)']);
+            foreach ($rows as $r) {
+                fputcsv($out, array_map($safe, [$exam->code, 'S-' . $r->id, $r->enrollment_no, $r->student_name, $r->status, $r->mcq_score, $r->written_score, $r->final_score, $r->result,
+                    $r->submitted_at ? Carbon::parse($r->submitted_at, 'UTC')->tz(self::TZ)->format('Y-m-d H:i') : '']));
+            }
+            fclose($out);
+        }, 'results-' . $exam->code . '.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /** Every attempt of the exam with its scores (in-progress attempts past their deadline are closed first). */
+    private function results(object $exam)
+    {
+        $svc = app(\App\Services\OnlineExamService::class);
+        DB::table('exam_attempts')->where('exam_id', $exam->id)->where('status', 'in_progress')->get()->each(fn ($a) => $svc->expireIfDue($a));
+        $written = DB::table('exam_answer_evaluations as v')->join('exam_attempts as a', 'a.id', '=', 'v.attempt_id')
+            ->where('a.exam_id', $exam->id)->where('v.status', 'approved')->select('v.attempt_id', DB::raw('SUM(v.marks) s'))->groupBy('v.attempt_id')->pluck('s', 'attempt_id');
+
+        return DB::table('exam_attempts')->where('exam_id', $exam->id)->orderBy('enrollment_no')->get()->map(function ($a) use ($written, $exam) {
+            $a->written_score = isset($written[$a->id]) ? (float) $written[$a->id] : null;
+            $a->result = $a->final_score === null ? ($a->status === 'in_progress' ? 'In progress' : 'Pending evaluation') : ((float) $a->final_score >= (float) $exam->pass_marks ? 'PASS' : 'NOT PASSED');
+            return $a;
+        });
+    }
+
+    private function releaseBlockers(object $exam): array
+    {
+        $b = [];
+        if ($exam->status !== 'published') {
+            $b[] = 'the exam is not published';
+        }
+        if (Carbon::parse($exam->end_at, 'UTC')->isFuture()) {
+            $b[] = 'the exam window has not closed';
+        }
+        if ($exam->result_released_at) {
+            $b[] = 'results are already released';
+        }
+        $pending = DB::table('exam_attempts')->where('exam_id', $exam->id)->where(fn ($w) => $w->where('status', 'in_progress')->orWhere('desc_pending', '>', 0))->count();
+        if ($pending) {
+            $b[] = "$pending script(s) still in progress or awaiting written-answer marks";
+        }
+        if (!DB::table('exam_attempts')->where('exam_id', $exam->id)->exists()) {
+            $b[] = 'nobody has taken the exam';
+        }
+
+        return $b;
     }
 
     public function addRule(Request $request, int $id)

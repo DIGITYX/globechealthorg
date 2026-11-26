@@ -311,6 +311,23 @@ class OnlineExamService
         return $attempt;
     }
 
+    /**
+     * After written answers are marked: final score = MCQ score + approved
+     * written marks, set only when every written answer is approved.
+     */
+    public function recomputeFinal(int $attemptId): void
+    {
+        $a = DB::table('exam_attempts')->where('id', $attemptId)->first();
+        if (!$a || $a->status === 'in_progress') {
+            return;
+        }
+        $written = DB::table('exam_attempt_questions')->where('attempt_id', $attemptId)->whereNotIn('type', self::OBJECTIVE)->pluck('question_id');
+        $approved = DB::table('exam_answer_evaluations')->where('attempt_id', $attemptId)->whereIn('question_id', $written)->where('status', 'approved');
+        $pending = $written->count() - (clone $approved)->count();
+        $final = $pending === 0 ? round((float) $a->mcq_score + (float) $approved->sum('marks'), 2) : null;
+        DB::table('exam_attempts')->where('id', $attemptId)->update(['desc_pending' => $pending, 'final_score' => $final, 'updated_at' => now()]);
+    }
+
     /** Server scoring. Idempotent: only an in-progress attempt is finalised, once. */
     public function finalize(int $attemptId, string $as = 'submitted'): void
     {

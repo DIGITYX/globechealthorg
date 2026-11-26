@@ -26,6 +26,24 @@ class ExamActor
         return null;
     }
 
+    /**
+     * Who may mark written answers: the admin, an Exam Controller, or an
+     * Examiner (staff login). 'manager' is true for admin / Exam Controller.
+     */
+    public static function evaluator(): ?array
+    {
+        $staff = Auth::guard('staff')->user();
+        if ($staff && $staff->is_active && in_array($staff->role, ['exam_controller', 'examiner'], true)) {
+            return ['type' => 'staff', 'id' => (int) $staff->id, 'name' => $staff->name, 'manager' => $staff->role === 'exam_controller'];
+        }
+        $admin = Auth::guard('admin')->user();
+        if ($admin) {
+            return ['type' => 'admin', 'id' => (int) $admin->getAuthIdentifier(), 'name' => 'Admin', 'manager' => true];
+        }
+
+        return null;
+    }
+
     public static function same(array $actor, ?string $type, $id): bool
     {
         return $actor['type'] === $type && (int) $actor['id'] === (int) $id;
@@ -51,7 +69,7 @@ class ExamActor
 
     public static function audit(string $action, ?string $subject = null, array $meta = []): void
     {
-        $actor = self::current();
+        $actor = self::current() ?? self::evaluator();
         DB::table('exam_audit_logs')->insert([
             'actor_type' => $actor['type'] ?? 'system',
             'actor_id' => $actor['id'] ?? null,

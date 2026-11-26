@@ -102,4 +102,71 @@
         </div>
         <p class="small text-muted mt-3 mb-0">Students take the exam in the Online Exam Portal, which opens for them only during the exam window. That part comes in the next step.</p>
     </div>
+<div class="row g-3 mt-0">
+        <div class="col-lg-4">
+            <div class="pp-card h-100">
+                <h2>4. Examiners</h2>
+                <p class="small text-muted">Examiners mark written answers of this exam without seeing student names. MCQs are marked automatically.</p>
+                @if($examiners->isNotEmpty())
+                    <ul class="list-group mb-2">
+                        @foreach($examiners as $x)
+                            <li class="list-group-item d-flex justify-content-between align-items-center small"><span>{{ $x->name }} <span class="text-muted">({{ $x->role === 'exam_controller' ? 'Exam Controller' : 'Examiner' }})</span></span>
+                                <form method="POST" action="{{ route('exam-exams-examiner-remove', [$exam->id, $x->id]) }}">@csrf<button class="btn btn-sm btn-link text-danger p-0" type="submit" aria-label="Remove examiner"><i class="bi bi-x-lg"></i></button></form></li>
+                        @endforeach
+                    </ul>
+                @endif
+                @if($examinerChoices->isEmpty())
+                    <p class="small mb-0">No Examiner account yet. Create one in <strong>Staff &amp; Roles</strong>.</p>
+                @else
+                    <form method="POST" action="{{ route('exam-exams-examiner-add', $exam->id) }}" class="d-flex gap-2">
+                        @csrf
+                        <label class="visually-hidden" for="ex-staff">Examiner</label>
+                        <select class="form-select form-select-sm" id="ex-staff" name="staff_id">@foreach($examinerChoices as $c)<option value="{{ $c->id }}">{{ $c->name }} ({{ $c->role === 'exam_controller' ? 'Exam Controller' : 'Examiner' }})</option>@endforeach</select>
+                        <button class="btn btn-sm btn-brand" type="submit">Assign</button>
+                    </form>
+                @endif
+                <a href="{{ route('exam-eval-exam', $exam->id) }}" class="btn btn-sm btn-outline-secondary mt-3"><i class="bi bi-pencil-square me-1"></i>Open evaluation</a>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="pp-card h-100">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <h2 class="mb-0">5. Results</h2>
+                    <div class="d-flex gap-2">
+                        @if($results->isNotEmpty())<a href="{{ route('exam-exams-export', $exam->id) }}" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener"><i class="bi bi-download me-1"></i>CSV</a>@endif
+                        @if($exam->result_released_at)
+                            <span class="badge text-bg-success align-self-center">Released {{ $fmt($exam->result_released_at) }}</span>
+                        @else
+                            <form method="POST" action="{{ route('exam-exams-release', $exam->id) }}" onsubmit="return confirm('Release results? Students will see their marks.');">@csrf<button class="btn btn-sm btn-brand" type="submit" {{ $releaseBlockers ? 'disabled' : '' }}><i class="bi bi-megaphone me-1"></i>Release results</button></form>
+                        @endif
+                    </div>
+                </div>
+                @if(!$exam->result_released_at && $releaseBlockers)
+                    <p class="small text-muted mb-2">Release possible when: {{ implode('; ', $releaseBlockers) }} — is resolved.</p>
+                @endif
+                @if($results->isEmpty())
+                    <p class="text-muted mb-0">Nobody has taken this exam yet.</p>
+                @else
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th>Student</th><th>Status</th><th class="text-end">MCQ</th><th class="text-end">Written</th><th class="text-end">Final</th><th>Result</th></tr></thead>
+                        <tbody>
+                        @foreach($results as $r)
+                            <tr>
+                                <td><small><strong>{{ $r->student_name }}</strong><br>{{ $r->enrollment_no }} · S-{{ $r->id }}</small></td>
+                                <td><small>{{ ucfirst(str_replace('_', ' ', $r->status)) }}</small></td>
+                                <td class="text-end">{{ $r->mcq_score !== null ? (float) $r->mcq_score : '—' }}</td>
+                                <td class="text-end">{{ $r->written_score !== null ? $r->written_score : ($r->desc_pending ? '…' : '—') }}</td>
+                                <td class="text-end fw-bold">{{ $r->final_score !== null ? (float) $r->final_score : '—' }}</td>
+                                <td><span class="badge {{ $r->result === 'PASS' ? 'text-bg-success' : ($r->result === 'NOT PASSED' ? 'text-bg-danger' : 'text-bg-light') }}">{{ $r->result }}</span></td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                @endif
+            </div>
+        </div>
+    </div>
 </x-panel-page>
+

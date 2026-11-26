@@ -32,25 +32,25 @@
             <div class="col-md-3">
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
-                        <div class="footer-brand d-flex align-items-center gap-3 mb-4">
+                        <div class="footer-brand d-flex align-items-center gap-3 mb-3">
                             <img loading="lazy" decoding="async" src="{{ asset('assets/images/logo-web.png') }}" alt="" width="60" height="55" style="width:60px;height:auto;background:#fff;border-radius:50%;padding:3px;flex:0 0 auto;">
                             <x-org-name variant="footer" style="white-space:normal;" />
                         </div>
-                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">
+                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-3">
                             <div class="d-flex align-items-center">
                                 <img loading="lazy" decoding="async" src="{{ asset('assets/images/footer-office.png') }}" alt="office-img" class="office-img me-2">
                                 head office
                             </div>
                         </h4>
-                        <h6 class="fze text-capitalize web-font-2 mb-4 d-flex">
+                        <h6 class="fze text-capitalize web-font-2 mb-2 d-flex">
                             <i class="bi bi-pin-map-fill me-2"></i>
                             <span class="text-light">{{ $footAddress }}</span>
                         </h6>
                         <a href="tel:{{ $footTel }}">
-                            <h6 class="fze text-capitalize web-font-2 mb-4"><i class="bi bi-telephone-plus-fill me-2"></i><span class="text-light">{{ $footPhone }}</span></h6>
+                            <h6 class="fze text-capitalize web-font-2 mb-2"><i class="bi bi-telephone-plus-fill me-2"></i><span class="text-light">{{ $footPhone }}</span></h6>
                         </a>
                         <a href="mailto:{{ $footEmail }}">
-                            <h6 class="fze web-font-2 mb-5"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">{{ $footEmail }}</span></h6>
+                            <h6 class="fze web-font-2 mb-3"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">{{ $footEmail }}</span></h6>
                         </a>
                         <h5 class="text-capitalize fze-1 text-light mb-2">follow us:</h5>
                         <div class="d-flex align-items-center mb-3">

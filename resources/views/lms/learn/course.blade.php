@@ -1,6 +1,8 @@
 <x-DefaultLayout :subheading="$course['title'] . ' — My Learning'">
     @php
-        $icons = ['video' => 'bi-play-circle', 'pdf' => 'bi-file-earmark-pdf', 'text' => 'bi-file-text', 'link' => 'bi-link-45deg'];
+        $icons = ['video' => 'bi-play-circle', 'pdf' => 'bi-file-earmark-pdf', 'text' => 'bi-file-text', 'link' => 'bi-link-45deg', 'quiz' => 'bi-patch-question'];
+        $res = $quiz['result'] ?? null;
+        $letters = ['A', 'B', 'C', 'D', 'E', 'F'];
         $pct = $total ? (int) floor(100 * $completed / $total) : 0;
         $isDone = isset($done[$current->id]);
     @endphp
@@ -13,6 +15,9 @@
                 <div class="lp-prog"><div class="lp-bar" role="progressbar" aria-valuenow="{{ $pct }}" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress"><span style="width: {{ $pct }}%"></span></div><span class="small"><strong>{{ $pct }}%</strong> · {{ $completed }}/{{ $total }}</span></div>
             </div>
             @if(session('success'))<div class="alert alert-success py-2" role="status">{{ session('success') }}</div>@endif
+            @if($total && $completed >= $total)
+                <div class="lp-cert"><i class="bi bi-award-fill" aria-hidden="true"></i><div class="flex-grow-1"><strong>Course completed!</strong> Your certificate of completion is ready.</div><a href="{{ route('learn-certificate', $course['id']) }}" class="btn btn-lp">Get certificate</a></div>
+            @endif
 
             <div class="lp-grid">
                 <article class="lp-main">
@@ -28,6 +33,32 @@
                             <p class="small mt-2 mb-0"><a href="{{ route('learn-pdf', [$course['id'], $current->id]) }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Open the PDF in a new tab</a></p>
                         @elseif($current->type === 'link')
                             <div class="lp-link"><i class="bi bi-globe2"></i><div><p class="mb-2">This lesson is on another website.</p><a href="{{ $current->url }}" target="_blank" rel="noopener nofollow" class="btn btn-lp">Open the link <i class="bi bi-box-arrow-up-right ms-1"></i></a></div></div>
+                        @elseif($current->type === 'quiz' && $quiz)
+                            <div class="lp-quiz">
+                                <p class="small text-muted">{{ count($quiz['questions']) }} question(s) · pass mark {{ $current->quiz_pass_pct ?? 60 }}%@if($quiz['tries']) · your best {{ $quiz['best'] }}% in {{ $quiz['tries'] }} attempt(s)@endif. You can try as many times as you like.</p>
+                                @if($res)
+                                    <div class="lp-score {{ $res['passed'] ? 'ok' : 'no' }}" role="status"><strong>{{ $res['score'] }}/{{ $res['total'] }} ({{ $res['pct'] }}%)</strong> — {{ $res['passed'] ? 'Passed! This lesson is complete.' : 'Not passed yet. Read the explanations and try again.' }}</div>
+                                @endif
+                                <form method="POST" action="{{ route('learn-quiz', [$course['id'], $current->id]) }}">
+                                    @csrf
+                                    @foreach($quiz['questions'] as $qi => $q)
+                                        @php($r = $res['review'][$q['id']] ?? null)
+                                        <fieldset class="lp-q {{ $r ? ($r['ok'] ? 'ok' : 'no') : '' }}">
+                                            <legend><span>{{ $qi + 1 }}.</span> {{ $q['question'] }} @if($q['multi'])<small class="text-muted">(choose all that apply)</small>@endif</legend>
+                                            @foreach($q['options'] as $oi => $o)
+                                                @php($picked = $r ? in_array($oi, $r['mine'], true) : false)
+                                                @php($right = $r ? in_array($oi, $r['correct'], true) : false)
+                                                <label class="lp-opt {{ $r && $right ? 'right' : '' }} {{ $r && $picked && !$right ? 'wrong' : '' }}">
+                                                    <input type="{{ $q['multi'] ? 'checkbox' : 'radio' }}" name="a[{{ $q['id'] }}][]" value="{{ $oi }}" {{ $picked ? 'checked' : '' }} {{ $q['multi'] ? '' : 'required' }}>
+                                                    <span><strong>{{ $letters[$oi] ?? '' }}.</strong> {{ $o }}</span>
+                                                </label>
+                                            @endforeach
+                                            @if($r && $r['explanation'])<p class="lp-expl"><i class="bi bi-lightbulb me-1"></i>{{ $r['explanation'] }}</p>@endif
+                                        </fieldset>
+                                    @endforeach
+                                    <button class="btn btn-lp mt-2" type="submit"><i class="bi bi-send-check me-1"></i>{{ $res ? 'Try again' : 'Submit answers' }}</button>
+                                </form>
+                            </div>
                         @else
                             <div class="lp-text">@foreach(preg_split("/\R{2,}/", trim((string) $current->body)) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div>
                         @endif
@@ -35,7 +66,10 @@
                     <div class="lp-actions">
                         @if($prev)<a href="{{ route('learn-lesson', [$course['id'], $prev->id]) }}" class="btn btn-outline-secondary"><i class="bi bi-chevron-left"></i> Previous</a>@else<span></span>@endif
                         <div class="d-flex gap-2 flex-wrap justify-content-end">
-                            @if($isDone)
+                            @if($current->type === 'quiz')
+                                @if($isDone)<span class="btn btn-outline-success disabled"><i class="bi bi-check2-circle me-1"></i>Quiz passed</span>@endif
+                                @if($next)<a href="{{ route('learn-lesson', [$course['id'], $next->id]) }}" class="btn {{ $isDone ? 'btn-lp' : 'btn-outline-secondary' }}">Next lesson <i class="bi bi-chevron-right"></i></a>@endif
+                            @elseif($isDone)
                                 <form method="POST" action="{{ route('learn-complete', [$course['id'], $current->id]) }}">@csrf<input type="hidden" name="undo" value="1"><button class="btn btn-outline-success" type="submit"><i class="bi bi-check2-circle me-1"></i>Completed — undo</button></form>
                                 @if($next)<a href="{{ route('learn-lesson', [$course['id'], $next->id]) }}" class="btn btn-lp">Next lesson <i class="bi bi-chevron-right"></i></a>@endif
                             @else
@@ -110,6 +144,18 @@
         #lms-player .lp-mod li a:hover { background: #fbf4df; }
         #lms-player .lp-mod li.on a { background: #7a0202; color: #fff; }
         #lms-player .lp-mod li.on a i { color: #FBD13A !important; }
+        #lms-player .lp-cert { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: linear-gradient(135deg, #fff7d6, #ffe9a8); border: 1px solid #f0cf6a; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; }
+        #lms-player .lp-cert > i { font-size: 30px; color: #b8860b; }
+        #lms-player .lp-score { border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 15px; }
+        #lms-player .lp-score.ok { background: #e6f4e8; color: #1B6F1B; } #lms-player .lp-score.no { background: #fdecec; color: #8a1010; }
+        #lms-player .lp-q { border: 1px solid #f0e3c4; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+        #lms-player .lp-q.ok { border-color: #8fc79a; } #lms-player .lp-q.no { border-color: #e7a3a3; }
+        #lms-player .lp-q legend { float: none; width: auto; font: 700 15px/1.45 Montserrat, sans-serif; color: #2b1a1a; margin-bottom: 8px; }
+        #lms-player .lp-q legend span { color: #7a0202; }
+        #lms-player .lp-opt { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid #e6d8c0; border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; cursor: pointer; background: #fffdf8; }
+        #lms-player .lp-opt input { margin-top: 4px; accent-color: #7a0202; }
+        #lms-player .lp-opt.right { border-color: #1B6F1B; background: #eef8ef; } #lms-player .lp-opt.wrong { border-color: #b00020; background: #fdf0f0; }
+        #lms-player .lp-expl { font-size: 13.5px; background: #fbf4df; border-radius: 8px; padding: 8px 10px; margin: 4px 0 0; }
         @media (max-width: 991.98px) {
             #lms-player .lp-grid { grid-template-columns: 1fr; }
             #lms-player .lp-side { position: static; max-height: none; }

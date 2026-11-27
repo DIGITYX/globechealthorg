@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Services\ExamModeService;
+use App\Services\StudentDocumentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 /**
  * LMS for students ("My Learning"): the published learning course of the
- * student's own course, a lesson player, and progress (opened / completed).
+ * student's own course, a lesson player, practice quizzes, progress and a
+ * completion certificate (QR-verifiable) once every lesson is done.
  */
 class LmsLearnController extends Controller
 {
@@ -39,12 +41,11 @@ class LmsLearnController extends Controller
         abort_unless($course, 404);
 
         $modules = DB::table('lms_modules')->where('lms_course_id', $id)->orderBy('position')->orderBy('id')->get();
-        $lessons = DB::table('lms_lessons')->whereIn('lms_module_id', $modules->pluck('id'))->where('is_published', true)->orderBy('position')->orderBy('id')->get();
+        $lessons = $this->visibleLessons($modules->pluck('id'));
         $byModule = $lessons->groupBy('lms_module_id');
         $ordered = $modules->flatMap(fn ($m) => $byModule[$m->id] ?? collect())->values();
         abort_if($ordered->isEmpty(), 404);
-        $done = DB::table('lms_progress')->whereIn('lms_lesson_id', $lessons->pluck('id'))->where('student_source', $student['source'])->where('enrollment_no', $student['enrollment_no'])
-            ->whereNotNull('completed_at')->pluck('lms_lesson_id')->flip();
+        $done = $this->doneIds($lessons->pluck('id'), $student);
 
         // Open the requested lesson, else the first one not completed.
         $current = $lessonId ? $ordered->firstWhere('id', $lessonId) : ($ordered->first(fn ($l) => !isset($done[$l->id])) ?? $ordered->first());
@@ -52,10 +53,21 @@ class LmsLearnController extends Controller
         $this->touch($current->id, $student, false);
         $i = $ordered->search(fn ($l) => $l->id === $current->id);
 
+        $quiz = null;
+        if ($current->type === 'quiz') {
+            $quiz = [
+                'questions' => DB::table('lms_quiz_questions')->where('lms_lesson_id', $current->id)->orderBy('position')->orderBy('id')->get()
+                    ->map(fn ($q) => ['id' => $q->id, 'question' => $q->question, 'options' => json_decode($q->options, true) ?: [], 'multi' => count(json_decode($q->correct, true) ?: []) > 1]),
+                'best' => DB::table('lms_quiz_attempts')->where('lms_lesson_id', $current->id)->where('student_source', $student['source'])->where('enrollment_no', $student['enrollment_no'])->max('pct'),
+                'tries' => DB::table('lms_quiz_attempts')->where('lms_lesson_id', $current->id)->where('student_source', $student['source'])->where('enrollment_no', $student['enrollment_no'])->count(),
+                'result' => session('quiz_result.' . $current->id),
+            ];
+        }
+
         return view('lms.learn.course', [
             'student' => $student, 'course' => $course, 'modules' => $modules, 'byModule' => $byModule, 'done' => $done,
             'current' => $current, 'prev' => $ordered[$i - 1] ?? null, 'next' => $ordered[$i + 1] ?? null,
-            'total' => $ordered->count(), 'completed' => $done->count(),
+            'total' => $ordered->count(), 'completed' => $done->count(), 'quiz' => $quiz,
         ]);
     }
 
@@ -64,6 +76,7 @@ class LmsLearnController extends Controller
         $student = $this->student();
         abort_unless($student && $this->courses($student)->firstWhere('id', $id), 403);
         $lesson = $this->lessonOf($id, $lessonId);
+        abort_if($lesson->type === 'quiz', 409, 'A quiz is completed by passing it.');
         $undo = $request->boolean('undo');
         $this->touch($lesson->id, $student, !$undo);
         if ($undo) {
@@ -75,12 +88,73 @@ class LmsLearnController extends Controller
         return $next && ctype_digit((string) $next) ? redirect()->route('learn-lesson', [$id, (int) $next]) : redirect()->route('learn-lesson', [$id, $lessonId])->with('success', 'Lesson completed.');
     }
 
+    /** Mark a practice quiz on the server; passing it completes the lesson. */
+    public function quiz(Request $request, int $id, int $lessonId)
+    {
+        $student = $this->student();
+        abort_unless($student && $this->courses($student)->firstWhere('id', $id), 403);
+        $lesson = $this->lessonOf($id, $lessonId);
+        abort_unless($lesson->type === 'quiz', 404);
+        $questions = DB::table('lms_quiz_questions')->where('lms_lesson_id', $lesson->id)->orderBy('position')->orderBy('id')->get();
+        abort_if($questions->isEmpty(), 404);
+
+        $given = (array) $request->input('a', []);
+        $score = 0;
+        $review = [];
+        foreach ($questions as $q) {
+            $correct = json_decode($q->correct, true) ?: [];
+            $mine = array_values(array_unique(array_map('intval', (array) ($given[$q->id] ?? []))));
+            sort($mine);
+            $ok = $mine === $correct;
+            $score += $ok ? 1 : 0;
+            $review[$q->id] = ['ok' => $ok, 'mine' => $mine, 'correct' => $correct, 'explanation' => $q->explanation];
+        }
+        $total = $questions->count();
+        $pct = (int) floor(100 * $score / $total);
+        $passed = $pct >= (int) ($lesson->quiz_pass_pct ?: 60);
+        DB::table('lms_quiz_attempts')->insert([
+            'lms_lesson_id' => $lesson->id, 'student_source' => $student['source'], 'enrollment_no' => $student['enrollment_no'],
+            'score' => $score, 'total' => $total, 'pct' => $pct, 'passed' => $passed, 'answers' => json_encode($given), 'created_at' => now('UTC'),
+        ]);
+        if ($passed) {
+            $this->touch($lesson->id, $student, true);
+        }
+
+        return redirect()->route('learn-lesson', [$id, $lessonId])
+            ->with('quiz_result.' . $lesson->id, ['score' => $score, 'total' => $total, 'pct' => $pct, 'passed' => $passed, 'review' => $review]);
+    }
+
     public function pdf(int $id, int $lessonId)
     {
         $student = $this->student();
         abort_unless($student && $this->courses($student)->firstWhere('id', $id), 403);
 
         return LmsManageController::streamPdf($this->lessonOf($id, $lessonId));
+    }
+
+    /** Certificate of completion, issued once every lesson is done (QR-verifiable, same record on every visit). */
+    public function certificate(int $id)
+    {
+        $student = $this->student();
+        if (!$student) {
+            return redirect()->route('Studentlogin');
+        }
+        $course = $this->courses($student)->firstWhere('id', $id);
+        abort_unless($course, 404);
+        $stats = $this->stats($id, $student);
+        if (!$stats['total'] || $stats['done'] < $stats['total']) {
+            return redirect()->route('learn-course', $id)->with('success', 'Complete every lesson to get your certificate (' . $stats['done'] . ' of ' . $stats['total'] . ' done).');
+        }
+        $completedOn = DB::table('lms_progress as p')->join('lms_lessons as l', 'l.id', '=', 'p.lms_lesson_id')->join('lms_modules as m', 'm.id', '=', 'l.lms_module_id')
+            ->where('m.lms_course_id', $id)->where('p.student_source', $student['source'])->where('p.enrollment_no', $student['enrollment_no'])->max('p.completed_at');
+
+        $docs = app(StudentDocumentService::class);
+        $doc = $docs->issue($student['enrollment_no'], $student['source'], 'lms_certificate', 'lms:' . $id, null, [
+            'student_name' => $student['name'], 'course_title' => $course['title'], 'course_name' => $course['course_name'],
+            'completed_on' => \Illuminate\Support\Carbon::parse($completedOn)->tz('Asia/Kolkata')->toDateString(), 'lessons' => $stats['total'],
+        ]);
+
+        return view('lms.learn.certificate', ['doc' => $doc, 'meta' => $doc->metadata ?? [], 'qr' => $docs->qrImagePng($doc), 'course' => $course]);
     }
 
     // ---------------------------------------------------------------------
@@ -103,10 +177,25 @@ class LmsLearnController extends Controller
             ->orderBy('title')->get()->map(fn ($c) => (array) $c);
     }
 
+    /** Published lessons; a quiz counts only once it has questions. */
+    private function visibleLessons($moduleIds)
+    {
+        $withQuestions = DB::table('lms_quiz_questions')->distinct()->pluck('lms_lesson_id')->flip();
+
+        return DB::table('lms_lessons')->whereIn('lms_module_id', $moduleIds)->where('is_published', true)->orderBy('position')->orderBy('id')->get()
+            ->filter(fn ($l) => $l->type !== 'quiz' || isset($withQuestions[$l->id]))->values();
+    }
+
+    private function doneIds($lessonIds, array $s)
+    {
+        return DB::table('lms_progress')->whereIn('lms_lesson_id', $lessonIds)->where('student_source', $s['source'])->where('enrollment_no', $s['enrollment_no'])
+            ->whereNotNull('completed_at')->pluck('lms_lesson_id')->flip();
+    }
+
     private function stats(int $courseId, array $s): array
     {
-        $ids = DB::table('lms_lessons as l')->join('lms_modules as m', 'm.id', '=', 'l.lms_module_id')->where('m.lms_course_id', $courseId)->where('l.is_published', true)->pluck('l.id');
-        $done = DB::table('lms_progress')->whereIn('lms_lesson_id', $ids)->where('student_source', $s['source'])->where('enrollment_no', $s['enrollment_no'])->whereNotNull('completed_at')->count();
+        $ids = $this->visibleLessons(DB::table('lms_modules')->where('lms_course_id', $courseId)->pluck('id'))->pluck('id');
+        $done = $this->doneIds($ids, $s)->count();
 
         return ['total' => $ids->count(), 'done' => $done, 'pct' => $ids->count() ? (int) floor(100 * $done / $ids->count()) : 0];
     }

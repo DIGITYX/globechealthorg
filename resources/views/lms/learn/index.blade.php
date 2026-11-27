@@ -16,6 +16,7 @@
                             <div class="lm-bar" role="progressbar" aria-valuenow="{{ $c['pct'] }}" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress"><span style="width: {{ $c['pct'] }}%"></span></div>
                             <div class="small mt-1"><strong>{{ $c['pct'] }}%</strong> complete · {{ $c['done'] }} of {{ $c['total'] }} lessons</div>
                         </div>
+                        @if($c['total'] && $c['done'] >= $c['total'])<a href="{{ route('learn-certificate', $c['id']) }}" class="btn btn-outline-warning text-dark px-3 align-self-center"><i class="bi bi-award me-1"></i>Certificate</a>@endif
                         <a href="{{ route('learn-course', $c['id']) }}" class="btn btn-lm px-4 align-self-center">{{ $c['done'] ? ($c['done'] >= $c['total'] ? 'Review' : 'Continue') : 'Start' }} <i class="bi bi-arrow-right ms-1"></i></a>
                     </div>
                 @empty

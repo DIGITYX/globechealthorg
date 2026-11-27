@@ -17,7 +17,7 @@ use Illuminate\Validation\Rule;
  */
 class LmsManageController extends Controller
 {
-    public const TYPES = ['video' => 'Video (YouTube)', 'pdf' => 'PDF notes', 'text' => 'Reading (text)', 'link' => 'Web link'];
+    public const TYPES = ['video' => 'Video (YouTube)', 'pdf' => 'PDF notes', 'text' => 'Reading (text)', 'link' => 'Web link', 'quiz' => 'Practice quiz'];
 
     public function index()
     {
@@ -69,10 +69,12 @@ class LmsManageController extends Controller
         $course = $this->findCourse($id);
         $modules = DB::table('lms_modules')->where('lms_course_id', $id)->orderBy('position')->orderBy('id')->get();
         $lessons = DB::table('lms_lessons')->whereIn('lms_module_id', $modules->pluck('id'))->orderBy('position')->orderBy('id')->get()->groupBy('lms_module_id');
+        $questions = DB::table('lms_quiz_questions')->whereIn('lms_lesson_id', $lessons->flatten()->where('type', 'quiz')->pluck('id'))->orderBy('position')->orderBy('id')->get()
+            ->map(function ($q) { $q->options = json_decode($q->options, true) ?: []; $q->correct = json_decode($q->correct, true) ?: []; return $q; })->groupBy('lms_lesson_id');
         $learners = DB::table('lms_progress as p')->join('lms_lessons as l', 'l.id', '=', 'p.lms_lesson_id')->join('lms_modules as m', 'm.id', '=', 'l.lms_module_id')
             ->where('m.lms_course_id', $id)->distinct()->count(DB::raw("CONCAT(p.student_source,'|',p.enrollment_no)"));
 
-        return view('lms.manage.course', ['actor' => OnlineClassController::actor(), 'course' => $course, 'modules' => $modules, 'lessons' => $lessons, 'types' => self::TYPES, 'learners' => $learners]);
+        return view('lms.manage.course', ['actor' => OnlineClassController::actor(), 'course' => $course, 'modules' => $modules, 'lessons' => $lessons, 'questions' => $questions, 'types' => self::TYPES, 'learners' => $learners]);
     }
 
     public function update(Request $request, int $id)
@@ -169,6 +171,47 @@ class LmsManageController extends Controller
         return back();
     }
 
+    /** Quiz question: text, 2-6 options (one per line), the correct option number(s), optional explanation. */
+    public function addQuestion(Request $request, int $id, int $lessonId)
+    {
+        $lesson = $this->findLesson($id, $lessonId);
+        abort_unless($lesson->type === 'quiz', 409);
+        $data = $request->validate([
+            'question' => 'required|string|max:2000',
+            'options' => 'required|string|max:3000',
+            'correct' => ['required', 'string', 'max:20', 'regex:/^\s*\d(\s*,\s*\d)*\s*$/'],
+            'explanation' => 'nullable|string|max:2000',
+        ], ['correct.regex' => 'Write the number of the correct option, e.g. 2 (or 1,3 when more than one is correct).']);
+        $options = array_values(array_filter(array_map('trim', preg_split('/\R/', $data['options'])), fn ($o) => $o !== ''));
+        if (count($options) < 2 || count($options) > 6) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['options' => 'Give 2 to 6 options, one per line.']);
+        }
+        $correct = array_values(array_unique(array_map(fn ($n) => (int) trim($n) - 1, explode(',', $data['correct']))));
+        foreach ($correct as $c) {
+            if ($c < 0 || $c >= count($options)) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['correct' => 'The correct option number must be between 1 and ' . count($options) . '.']);
+            }
+        }
+        sort($correct);
+        DB::table('lms_quiz_questions')->insert([
+            'lms_lesson_id' => $lessonId, 'question' => $data['question'], 'options' => json_encode($options), 'correct' => json_encode($correct),
+            'explanation' => $data['explanation'] ?? null, 'position' => (int) DB::table('lms_quiz_questions')->where('lms_lesson_id', $lessonId)->max('position') + 1,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        return back()->with('success', 'Question added.');
+    }
+
+    public function deleteQuestion(int $id, int $questionId)
+    {
+        $q = DB::table('lms_quiz_questions')->where('id', $questionId)->first();
+        abort_unless($q, 404);
+        $this->findLesson($id, (int) $q->lms_lesson_id);
+        DB::table('lms_quiz_questions')->where('id', $questionId)->delete();
+
+        return back()->with('success', 'Question removed.');
+    }
+
     /** PDF of a lesson for staff preview. */
     public function file(int $id, int $lessonId)
     {
@@ -199,9 +242,11 @@ class LmsManageController extends Controller
             'url' => 'nullable|required_if:type,link|url|max:500',
             'body' => 'nullable|required_if:type,text|string|max:60000',
             'duration_min' => 'nullable|integer|min:1|max:600',
+            'quiz_pass_pct' => 'nullable|integer|min:1|max:100',
             'is_published' => 'nullable|boolean',
         ]);
         $row = ['title' => $data['title'], 'type' => $data['type'], 'duration_min' => $data['duration_min'] ?? null, 'is_published' => (bool) ($data['is_published'] ?? true),
+            'quiz_pass_pct' => $data['type'] === 'quiz' ? (int) ($data['quiz_pass_pct'] ?? 60) : null,
             'youtube_id' => null, 'url' => null, 'body' => null];
         if ($data['type'] === 'video') {
             $yid = YoutubeChannel::idFromUrl($data['youtube']) ?? (preg_match('/^[A-Za-z0-9_-]{11}$/', trim($data['youtube'])) ? trim($data['youtube']) : null);

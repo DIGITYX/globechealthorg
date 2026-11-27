@@ -878,6 +878,8 @@ Route::controller(\App\Http\Controllers\LmsLearnController::class)->group(functi
     Route::get("learn/{id}/lesson/{lessonId}", "course")->whereNumber(['id', 'lessonId'])->name("learn-lesson");
     Route::post("learn/{id}/lesson/{lessonId}/complete", "complete")->whereNumber(['id', 'lessonId'])->name("learn-complete")->middleware('throttle:60,1');
     Route::get("learn/{id}/lesson/{lessonId}/pdf", "pdf")->whereNumber(['id', 'lessonId'])->name("learn-pdf");
+    Route::post("learn/{id}/lesson/{lessonId}/quiz", "quiz")->whereNumber(['id', 'lessonId'])->name("learn-quiz")->middleware('throttle:30,1');
+    Route::get("learn/{id}/certificate", "certificate")->whereNumber('id')->name("learn-certificate");
 });
 // LMS — authoring (admin, Academic Admin, Teacher).
 Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('lms-manage')->controller(\App\Http\Controllers\LmsManageController::class)->group(function () {
@@ -894,6 +896,8 @@ Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('lms-man
     Route::post("{id}/lessons/{lessonId}/delete", "deleteLesson")->whereNumber(['id', 'lessonId'])->name("lms-lesson-delete");
     Route::post("{id}/lessons/{lessonId}/move", "moveLesson")->whereNumber(['id', 'lessonId'])->name("lms-lesson-move");
     Route::get("{id}/lessons/{lessonId}/file", "file")->whereNumber(['id', 'lessonId'])->name("lms-lesson-file");
+    Route::post("{id}/lessons/{lessonId}/questions", "addQuestion")->whereNumber(['id', 'lessonId'])->name("lms-question-store");
+    Route::post("{id}/questions/{questionId}/delete", "deleteQuestion")->whereNumber(['id', 'questionId'])->name("lms-question-delete");
 });
 // Online Exam: written-answer evaluation (admin, Exam Controller or Examiner).
 Route::middleware(\App\Http\Middleware\EnsureExamEvaluator::class)->prefix('exam-evaluate')->controller(\App\Http\Controllers\ExamEvaluationController::class)->group(function () {

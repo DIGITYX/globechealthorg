@@ -1,6 +1,6 @@
 <x-panel-page :title="'LMS — ' . $course->title" :back="route('lms-manage')" back-label="All learning courses">
     @php
-        $icons = ['video' => 'bi-play-btn-fill text-danger', 'pdf' => 'bi-file-earmark-pdf-fill text-danger', 'text' => 'bi-file-text-fill text-primary', 'link' => 'bi-link-45deg text-success'];
+        $icons = ['video' => 'bi-play-btn-fill text-danger', 'pdf' => 'bi-file-earmark-pdf-fill text-danger', 'text' => 'bi-file-text-fill text-primary', 'link' => 'bi-link-45deg text-success', 'quiz' => 'bi-patch-question-fill text-warning'];
         $total = $lessons->flatten()->count();
     @endphp
     <div class="pp-card mb-3">
@@ -48,6 +48,30 @@
                             <form method="POST" action="{{ route('lms-lesson-move', [$course->id, $l->id]) }}" class="d-inline">@csrf<input type="hidden" name="dir" value="down"><button class="btn btn-sm btn-outline-secondary py-0" type="submit" aria-label="Move lesson down" {{ $loop->last ? 'disabled' : '' }}><i class="bi bi-arrow-down"></i></button></form>
                             <form method="POST" action="{{ route('lms-lesson-delete', [$course->id, $l->id]) }}" class="d-inline" onsubmit="return confirm('Remove this lesson?');">@csrf<button class="btn btn-sm btn-outline-danger py-0" type="submit" aria-label="Remove lesson"><i class="bi bi-trash"></i></button></form>
                         </div>
+                        @if($l->type === 'quiz')
+                            @php($qs = $questions[$l->id] ?? collect())
+                            <details class="mt-1" {{ $qs->isEmpty() ? 'open' : '' }}><summary class="small fw-semibold" style="color:#7a0202">Questions ({{ $qs->count() }}) · pass {{ $l->quiz_pass_pct ?? 60 }}%</summary>
+                                @if($qs->isEmpty())<p class="small text-danger mt-2 mb-1">No question yet — students see this quiz only after you add questions.</p>@endif
+                                <ol class="small mt-2">
+                                    @foreach($qs as $q)
+                                        <li class="mb-2">{{ $q->question }}
+                                            <form method="POST" action="{{ route('lms-question-delete', [$course->id, $q->id]) }}" class="d-inline" onsubmit="return confirm('Remove this question?');">@csrf<button class="btn btn-link btn-sm text-danger p-0 ms-1 align-baseline" type="submit" aria-label="Remove question"><i class="bi bi-x-circle"></i></button></form>
+                                            <ul class="mb-0">@foreach($q->options as $oi => $o)<li class="{{ in_array($oi, $q->correct, true) ? 'fw-bold text-success' : '' }}">{{ $o }}@if(in_array($oi, $q->correct, true)) ✓@endif</li>@endforeach</ul>
+                                        </li>
+                                    @endforeach
+                                </ol>
+                                <form method="POST" action="{{ route('lms-question-store', [$course->id, $l->id]) }}" class="row g-2 border-top pt-2">
+                                    @csrf
+                                    <div class="col-12"><label class="form-label small" for="qq-{{ $l->id }}">Question</label><textarea class="form-control form-control-sm" id="qq-{{ $l->id }}" name="question" rows="2" required maxlength="2000"></textarea></div>
+                                    <div class="col-md-7"><label class="form-label small" for="qo-{{ $l->id }}">Options (one per line, 2–6)</label><textarea class="form-control form-control-sm" id="qo-{{ $l->id }}" name="options" rows="4" required maxlength="3000"></textarea></div>
+                                    <div class="col-md-5">
+                                        <label class="form-label small" for="qc-{{ $l->id }}">Correct option number(s)</label><input class="form-control form-control-sm" id="qc-{{ $l->id }}" name="correct" required maxlength="20" placeholder="e.g. 2 or 1,3">
+                                        <label class="form-label small mt-2" for="qe-{{ $l->id }}">Explanation (shown after answering)</label><textarea class="form-control form-control-sm" id="qe-{{ $l->id }}" name="explanation" rows="2" maxlength="2000"></textarea>
+                                    </div>
+                                    <div class="col-12"><button class="btn btn-sm btn-brand" type="submit">Add question</button></div>
+                                </form>
+                            </details>
+                        @endif
                         <details class="mt-1"><summary class="small text-muted">Edit</summary>
                             <div class="mt-2"><x-lms-lesson-form :action="route('lms-lesson-update', [$course->id, $l->id])" :types="$types" :lesson="$l" :uid="'e' . $l->id" /></div>
                         </details>

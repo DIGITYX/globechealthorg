@@ -32,6 +32,7 @@ class StaffMember extends Authenticatable
         'academic_admin' => 'Academic Admin',
         'teacher' => 'Teacher',
         'accounts' => 'Accounts',
+        'counsellor' => 'Admission Counsellor',
     ];
 
     public const ROLE_DUTIES = [
@@ -40,6 +41,7 @@ class StaffMember extends Authenticatable
         'invigilator' => 'Watches live exams of their scope and reports incidents; cannot change marks.',
         'academic_admin' => 'Courses, timetable, online classes and teacher assignment.',
         'accounts' => 'Student fee plans, fee accounts, receipts and the dues report.',
+        'counsellor' => 'Admission enquiries: follow-ups, counselling notes and conversions.',
         'teacher' => 'Own Google Meet classes, class materials and attendance.',
     ];
 

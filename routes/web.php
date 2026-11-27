@@ -892,6 +892,15 @@ Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/fees'
     Route::get("receipts/{receiptId}", "receipt")->whereNumber('receiptId')->name("erp-receipt");
     Route::get("dues", "dues")->name("erp-dues");
 });
+// ERP — admission enquiries / CRM (admin or Admission Counsellor).
+Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm')->controller(\App\Http\Controllers\ErpCrmController::class)->group(function () {
+    Route::get("/", "index")->name("erp-crm");
+    Route::post("/", "store")->name("erp-crm-store");
+    Route::post("import", "import")->name("erp-crm-import");
+    Route::get("{id}", "show")->whereNumber('id')->name("erp-lead");
+    Route::post("{id}", "update")->whereNumber('id')->name("erp-lead-update");
+    Route::post("{id}/activity", "activity")->whereNumber('id')->name("erp-lead-activity");
+});
 // Students: own fees and receipts.
 Route::get("my-fees", [\App\Http\Controllers\StudentFeeController::class, "index"])->name("my-fees");
 Route::get("my-fees/receipt/{receiptId}", [\App\Http\Controllers\StudentFeeController::class, "receipt"])->whereNumber('receiptId')->name("my-fees-receipt");

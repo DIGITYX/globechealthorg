@@ -89,7 +89,7 @@ class ExamActor
 
     public static function audit(string $action, ?string $subject = null, array $meta = []): void
     {
-        $actor = self::current() ?? self::evaluator() ?? self::invigilator() ?? \App\Http\Controllers\OnlineClassController::actor() ?? \App\Http\Controllers\ErpFeeController::actor();
+        $actor = self::current() ?? self::evaluator() ?? self::invigilator() ?? \App\Http\Controllers\OnlineClassController::actor() ?? \App\Http\Controllers\ErpFeeController::actor() ?? \App\Http\Controllers\ErpCrmController::actor();
         DB::table('exam_audit_logs')->insert([
             'actor_type' => $actor['type'] ?? 'system',
             'actor_id' => $actor['id'] ?? null,

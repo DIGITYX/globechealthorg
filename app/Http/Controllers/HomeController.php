@@ -1064,6 +1064,9 @@ class HomeController extends Controller
             'is_read' => false,
         ]);
 
+        // Admission enquiries (CRM): every website message becomes a lead (or a note on the same phone's lead).
+        \App\Support\LeadService::fromContactMessage($contactMessage);
+
         \App\Support\FormNotifier::submitted('contact message', [
             'Topic' => $topic,
             'Name' => $contactMessage->name,

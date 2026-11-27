@@ -23,6 +23,9 @@
                     @if(in_array($staff->role, ['exam_controller', 'invigilator'], true))
                         <a href="{{ route('invigilate') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-camera-video me-2"></i>Live invigilation</span><i class="bi bi-chevron-right"></i></a>
                     @endif
+                    @if($staff->role === 'counsellor')
+                        <a href="{{ route('erp-crm') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-person-rolodex me-2"></i>Admission enquiries (CRM)</span><i class="bi bi-chevron-right"></i></a>
+                    @endif
                     @if($staff->role === 'accounts')
                         <a href="{{ route('erp-fees') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-cash-coin me-2"></i>Fees &amp; Accounts (ERP)</span><i class="bi bi-chevron-right"></i></a>
                     @endif

@@ -1,0 +1,25 @@
+{{-- Signed-in student strip for the student pages outside the portal (Online Exam, Online Class): who is signed in, quick links and Logout. --}}
+@if(session('student_login'))
+<div class="stu-bar d-flex flex-wrap align-items-center gap-2 mb-3" role="region" aria-label="Signed-in student">
+    <div class="stu-bar-who me-auto">
+        <i class="bi bi-person-circle me-1" aria-hidden="true"></i>
+        <strong>{{ session('student_name') ?: 'Student' }}</strong>
+        <span class="text-muted">({{ session('student_enrollment') }})</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('student-portal') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('student-portal') ? 'active' : '' }}"><i class="bi bi-grid me-1" aria-hidden="true"></i>Student Portal</a>
+        <a href="{{ route('online-exam') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('online-exam*') ? 'active' : '' }}"><i class="bi bi-laptop me-1" aria-hidden="true"></i>Online Exam</a>
+        <a href="{{ route('online-class') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('online-class*') ? 'active' : '' }}"><i class="bi bi-camera-video me-1" aria-hidden="true"></i>Online Class</a>
+        <form method="POST" action="{{ route('student-logout') }}" class="m-0">
+            @csrf
+            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Logout</button>
+        </form>
+    </div>
+</div>
+<style>
+    .stu-bar { background: #fff7e6; border: 1px solid #f0dfc0; border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+    .stu-bar .stu-bar-btn { border: 1px solid #7a0202; color: #7a0202; background: #fff; }
+    .stu-bar .stu-bar-btn:hover, .stu-bar .stu-bar-btn.active { background: #7a0202; color: #FBD13A; }
+    @media (max-width: 575.98px) { .stu-bar .stu-bar-who { width: 100%; } .stu-bar .btn { flex: 1 1 auto; } }
+</style>
+@endif

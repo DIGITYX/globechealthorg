@@ -17,7 +17,6 @@
             <p class="mb-0">The exam office is confirming whether you take the online or the offline exam. Please check again later or contact the office.</p>
         </div>
     @else
-        <p class="mb-3">Signed in as <strong>{{ $student['name'] }}</strong> ({{ $student['enrollment_no'] }}).</p>
         @forelse($exams as $exam)
             @php
                 $tz = 'Asia/Kolkata';

@@ -11,6 +11,7 @@
                     <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="ocp-head-img" width="1800" height="360">
                     <div class="ocp-head-title">ONLINE CLASS</div>
                 </div>
+                <x-student-bar />
                 @if(session('error'))<div class="alert alert-danger" role="alert">{{ session('error') }}</div>@endif
                 @if(session('success'))<div class="alert alert-success" role="status">{{ session('success') }}</div>@endif
 
@@ -21,7 +22,7 @@
                         <a href="{{ route('Studentlogin') }}" class="btn btn-ocp px-4"><i class="bi bi-box-arrow-in-right me-1"></i>Student Login</a>
                     </div>
                 @else
-                    <p class="mb-3">Signed in as <strong>{{ $student['name'] }}</strong> ({{ $student['enrollment_no'] }}) · {{ $student['course'] }}</p>
+                    <p class="mb-3 small text-muted"><i class="bi bi-mortarboard me-1"></i>{{ $student['course'] }}</p>
                     @foreach(['Today' => $today, 'Upcoming' => $upcoming] as $heading => $list)
                         <h2 class="ocp-h2">{{ $heading }}</h2>
                         @forelse($list as $c)

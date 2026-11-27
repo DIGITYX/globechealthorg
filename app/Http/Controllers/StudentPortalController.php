@@ -89,6 +89,100 @@ class StudentPortalController extends Controller
         return redirect()->route('student-portal')->with('success', 'Profile updated successfully!');
     }
 
+    /**
+     * The signed-in student's official ID card, in the same design the office
+     * and the study centre issue (Print / Save Image on the page).
+     *   institute         → new-student card (centre students)
+     *   admin, online     → the same new-student card, built from their own table
+     *   226_institute/226_admin → the 22-26 card
+     * Old (pre-2022) students have no card in the new design; the portal tab
+     * shows their record card instead.
+     * ?embed=1 hides the buttons (portal preview); ?download=1 saves the PNG on load.
+     */
+    public function idCard()
+    {
+        $profile = $this->authenticate();
+        if ($profile instanceof \Illuminate\Http\RedirectResponse) return $profile;
+
+        $enr = $profile->enrollment_no;
+        $type = $profile->student_type;
+        $admin = app(AdminController::class);
+
+        return match ($type) {
+            'institute' => $admin->GenerateIdCard($enr),
+            '226_institute', '226_admin' => $admin->Generate226StudentIdCard($enr),
+            'admin', 'online' => $this->newDesignCard($enr, $type),
+            default => redirect()->route('student-portal')->with('failed', 'The ID card in the new design is not available for your batch. Please contact the office.'),
+        };
+    }
+
+    /** Which card design the portal shows: landscape (new), portrait (22-26) or null (none). */
+    public static function idCardLayout(string $type): ?string
+    {
+        return match ($type) {
+            'institute', 'admin', 'online' => 'landscape',
+            '226_institute', '226_admin' => 'portrait',
+            default => null,
+        };
+    }
+
+    /** New-design card for head-office and online-admission students (same view as centre students). */
+    private function newDesignCard(string $enr, string $type)
+    {
+        $record = StudentPortalProfile::findStudentRecord($enr, $type);
+        abort_unless($record, 404);
+        if ($type === 'online') {
+            // Same field names as the other new-student tables, so the one card view fits.
+            $student = new \Illuminate\Support\Fluent([
+                'applicant_enrollment_no' => $record->online_applicant_enrollment_no,
+                'applicant_first_name' => $record->online_applicant_name,
+                'applicant_last_name' => '',
+                'applicant_father_name' => $record->online_applicant_father_name,
+                'applicant_dob' => $record->online_applicant_dob,
+                'applicant_profile' => $record->online_applicant_profile,
+                'applicant_course' => $record->online_applicant_chcourse,
+                'applicant_course_session' => $record->online_applicant_csession,
+                'applicant_course_year' => $record->online_applicant_cyear,
+                'applicant_course_month' => $record->online_applicant_chmonths,
+                'applicant_blood_grp' => $record->online_applicant_blood_grp ?? null,
+                'institute_name' => $record->applicant_institute ?: 'Online',
+                'created_at' => $record->created_at,
+            ]);
+        } else {
+            $student = $record;
+        }
+
+        $instituteName = $student->institute_name ?: 'Head Office';
+        $institute = \App\Models\AddInstitute::where('institute_name', $instituteName)->first();
+        $sign = AddSign::first();
+        $dates = \App\Services\IdCardService::cardDates($student);
+
+        $docs = app(\App\Services\StudentDocumentService::class);
+        $document = $docs->issueIdCard($enr, $type);
+        $docs->freezeSigns($document);
+        $signs = $docs->signPaths($document);
+
+        return view('idcard.student-id-card', [
+            'student' => $student,
+            'institute_name' => $instituteName,
+            'institute_logo' => $institute->institute_logo ?? null,
+            'institute_address' => $institute->institute_address ?? '',
+            'institute_code' => $institute->institute_code ?? '',
+            'theme' => ['primary' => '#7A0C12', 'secondary' => '#F4B400', 'primary_light' => '#A3151E'],
+            'director_signature' => $signs['director_academics'] ?? ($sign->director_academics ?? null),
+            'official_stamp' => $signs['stamp_pic'] ?? ($sign->stamp_pic ?? null),
+            'batch' => '',
+            'year' => $student->applicant_course_year ?? '—',
+            'session' => $student->applicant_course_session ?? '—',
+            'validity_from' => $student->applicant_course_session ?? 'Issue Date',
+            'issued_on' => $dates['issued_on'],
+            'validity_to' => $dates['valid_to'] ?? 'Ongoing',
+            'blood_group' => $student->applicant_blood_grp ?? '—',
+            'course_code' => $student->applicant_course ?? '—',
+            'id_card_qr' => $docs->qrImagePng($document),
+        ]);
+    }
+
     // ═══════════════════════════════════════════════════════════════════
     // HELPERS
     // ═══════════════════════════════════════════════════════════════════

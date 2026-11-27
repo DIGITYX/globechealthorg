@@ -332,6 +332,13 @@
             box-shadow:0 2px 10px rgba(0,0,0,.15);
         }
     </style>
+@if(request()->boolean('embed'))
+<style>
+  .btn-ctrl{display:none!important;}
+  html,body{background:transparent!important;}
+  body{padding:10px!important;min-height:0!important;display:block!important;}
+</style>
+@endif
 </head>
 <body>
 
@@ -572,5 +579,14 @@ document.addEventListener('keydown', function(e) {
     }
 });
 </script>
+@if(request()->boolean('download'))
+<script>
+  // Opened from the student portal's Download button: save the PNG once fonts and images are ready.
+  window.addEventListener('load', function () {
+    var go = function () { var b = document.querySelectorAll('.btn-ctrl button')[1]; if (b) saveImage(b); };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(go, 400); });
+  });
+</script>
+@endif
 </body>
 </html>

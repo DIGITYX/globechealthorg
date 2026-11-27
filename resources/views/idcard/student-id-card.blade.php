@@ -428,6 +428,13 @@
     box-shadow:0 2px 10px rgba(0,0,0,.15);
   }
 </style>
+@if(request()->boolean('embed'))
+<style>
+  .btn-ctrl{display:none!important;}
+  html,body{background:transparent!important;}
+  body{padding:10px!important;min-height:0!important;display:block!important;}
+</style>
+@endif
 </head>
 <body>
 
@@ -482,7 +489,7 @@ $studentPhotoBase64 = $cardImage($student->applicant_profile ?? null);
 $studentName = strtoupper(trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? ''))) ?: '—';
 
 // Date of birth
-$dob = $student->applicant_dob ? \Carbon\Carbon::parse($student->applicant_dob)->format('d/m/Y') : '—';
+$dob = !empty($student->applicant_dob) ? \Carbon\Carbon::parse($student->applicant_dob)->format('d/m/Y') : '—';
 
 // Director signature
 $directorSigBase64 = $cardImage($director_signature ?? null);
@@ -742,5 +749,14 @@ $emergency = $useInfo && $useInfo->emergency_contact ? $useInfo->emergency_conta
         }
     });
 </script>
+@if(request()->boolean('download'))
+<script>
+  // Opened from the student portal's Download button: save the PNG once fonts and images are ready.
+  window.addEventListener('load', function () {
+    var go = function () { var b = document.querySelectorAll('.btn-ctrl button')[1]; if (b) saveImage(b); };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(go, 400); });
+  });
+</script>
+@endif
 </body>
 </html>

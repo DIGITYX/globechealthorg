@@ -1091,6 +1091,7 @@ Route::controller(StudentSupportController::class)->group(function () {
     Route::get("studentcertificate", "StudentCertificate");
     Route::get("student-portal", [\App\Http\Controllers\StudentPortalController::class, 'index'])->name("student-portal");
     Route::post("student-portal/profile/update", [\App\Http\Controllers\StudentPortalController::class, 'updateProfile'])->name('student-portal.profile.update');
+    Route::get("student-portal/id-card", [\App\Http\Controllers\StudentPortalController::class, 'idCard'])->name('student-portal.id-card');
     Route::post("student-logout", "StudentLogout")->name("student-logout");
     Route::get("verify-enrollment", "VerifyEnrollment")->name("verify-enrollment");
     Route::post("verify-enrollment-check", "VerifyEnrollmentCheck")->name("verify-enrollment-check");

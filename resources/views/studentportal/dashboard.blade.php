@@ -800,13 +800,53 @@
                         </div>
                     </div>
 
+                    <script>
+                    // Phones: the menu sits above the content, so bring the chosen section into view.
+                    document.querySelectorAll('#v-pills-tab [data-bs-toggle="pill"]').forEach(function (b) {
+                        b.addEventListener('shown.bs.tab', function () {
+                            if (window.innerWidth < 768) {
+                                var pane = document.querySelector(b.getAttribute('data-bs-target'));
+                                if (pane) pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }
+                        });
+                    });
+                    </script>
+
                     {{-- ═══════ ID CARD TAB ═══════ --}}
                     <div class="tab-pane fade" id="v-pills-idcard-view" role="tabpanel" aria-labelledby="v-pills-idcard-tab" tabindex="0">
                         <div class="container-fluid py-3">
                             <div class="card border-0 shadow">
                                 <div class="card-body">
                                     <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-person-badge me-1"></i> Student ID Card</h5>
-                                    @if($student)
+                                    @if($student && ($cardLayout = \App\Http\Controllers\StudentPortalController::idCardLayout($profile->student_type)))
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <a href="{{ route('student-portal.id-card', ['download' => 1]) }}" target="_blank" rel="noopener" class="btn btn-sm text-white" style="background:#7a0202;"><i class="bi bi-download me-1"></i>Download ID Card (PNG)</a>
+                                        <a href="{{ route('student-portal.id-card') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer me-1"></i>Open &amp; Print</a>
+                                    </div>
+                                    <div id="idc-wrap" class="mx-auto" style="max-width:100%; overflow:hidden;" data-w="{{ $cardLayout === 'portrait' ? 455 : 1020 }}" data-h="{{ $cardLayout === 'portrait' ? 700 : 650 }}">
+                                        <iframe id="idc-frame" title="Your ID card" data-src="{{ route('student-portal.id-card', ['embed' => 1]) }}" width="{{ $cardLayout === 'portrait' ? 455 : 1020 }}" height="{{ $cardLayout === 'portrait' ? 700 : 650 }}" style="border:0; display:block; transform-origin:0 0;"></iframe>
+                                    </div>
+                                    <p class="small text-muted text-center mt-2 mb-0">This is your official ID card. The QR code on it lets anyone verify it on our website.</p>
+                                    <script>
+                                    (function () {
+                                        var wrap = document.getElementById('idc-wrap'), frame = document.getElementById('idc-frame');
+                                        var W = +wrap.dataset.w, H = +wrap.dataset.h;
+                                        function fit() {
+                                            var host = wrap.parentElement, cs = getComputedStyle(host);
+                                            var avail = (host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) || W;
+                                            var k = Math.min(1, avail / W);
+                                            frame.style.transform = 'scale(' + k + ')';
+                                            wrap.style.width = Math.round(W * k) + 'px';
+                                            wrap.style.height = Math.round(H * k) + 'px';
+                                        }
+                                        function load() { if (!frame.src) frame.src = frame.dataset.src; fit(); }
+                                        var tab = document.getElementById('v-pills-idcard-tab');
+                                        if (tab) tab.addEventListener('shown.bs.tab', load);
+                                        if (document.getElementById('v-pills-idcard-view').classList.contains('active')) load();
+                                        window.addEventListener('resize', fit);
+                                    })();
+                                    </script>
+                                    @elseif($student)
                                     @php
                                         // Calculate issue date and valid upto
                                         $oldMonths = $student->old_months ?? $student->applicant_months ?? null;

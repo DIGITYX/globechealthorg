@@ -1047,6 +1047,7 @@ Route::get("courses", [HomeController::class, "AllCourses"])->name("all-courses"
 Route::get("course/{id}", [HomeController::class, "CourseDetail"])->name("course-detail");
 Route::get("department-courses/{department}", [HomeController::class, "DepartmentCourses"])->name("department-courses");
 Route::get("partners", [HomeController::class, "AllPartners"])->name("all-partners");
+Route::get("videos", [HomeController::class, "videos"])->name("youtube-videos");
 Route::get("contact-us", [HomeController::class, "ContactUs"])->name("contact-us");
 Route::post("contact-message", [HomeController::class, "StoreContactMessage"])->name("save-contact-message")->middleware("throttle:10,1");
 Route::get("careers", [HomeController::class, "Careers"])->name("careers");

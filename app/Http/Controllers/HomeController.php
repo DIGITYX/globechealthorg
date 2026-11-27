@@ -40,7 +40,8 @@ class HomeController extends Controller
         });
         $landingCourses = CourseContent::orderBy("id", "desc")->take(4)->get();
         $totalCourses = CourseContent::count();
-        $landingVideos = YoutubeContent::orderBy("id", "desc")->get();
+        $landingVideos = collect();   // old field, kept for views that still read it
+        $landingStories = \App\Support\YoutubeChannel::stories(12);
         $landingTraingpartner = [];
         PlacementpartnerContent::chunk(8, function ($chunk) use (
             &$landingTraingpartner,
@@ -88,6 +89,7 @@ class HomeController extends Controller
                 "landingCourses",
                 "totalCourses",
                 "landingVideos",
+                "landingStories",
                 "landingTraingpartner",
                 "totalPartners",
                 "landingmember",
@@ -213,6 +215,12 @@ class HomeController extends Controller
             )->pluck('choose_duration');
 
         return view('department-courses', compact('departmentRow', 'courses', 'durations', 'duration'));
+    }
+
+    /** Popular Stories: every video from the council's YouTube channel. */
+    public function videos()
+    {
+        return view('videos', ['stories' => \App\Support\YoutubeChannel::stories()]);
     }
 
     public function AllPartners()

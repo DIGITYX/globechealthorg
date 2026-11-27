@@ -3370,15 +3370,17 @@
             $.get('{{ route("fetch-video-content") }}', (response) => {
                 const content = response.length ?
                     response.map((item, index) => {
-                        const VideoImg = '{{ asset("storage") }}/' + item.video_img;
+                        const VideoImg = item.video_id ? 'https://i.ytimg.com/vi/' + encodeURIComponent(item.video_id) + '/mqdefault.jpg' : '{{ asset("storage") }}/' + item.video_img;
+                        const ytEsc = (v) => $('<div>').text(v == null ? '' : String(v)).html();
+                        const ytLabel = ytEsc(item.title || item.video_img_tag);
                         const deleteUrl = '{{ route("delete-video-content", ":id") }}'.replace(':id', item.id);
                         return `
                                 <tr>
                                     <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="text-capitalize fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.video_img_tag}</td>
-                                    <td class="fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.video_url}</td>
+                                    <td class="text-capitalize fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 100px;" title="${ytLabel}">${ytLabel}${item.source === 'youtube' ? ' <span class="badge text-bg-danger">YouTube</span>' : ''}</td>
+                                    <td class="fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${ytEsc(item.video_url)}</td>
                                     <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">
-                                        <img src="${VideoImg}" alt="${item.video_img_tag}" class="img-fluid" style="height: 15vh; width: 100%; object-fit: contain;">
+                                        <img src="${VideoImg}" alt="${ytLabel}" loading="lazy" class="img-fluid" style="height: 15vh; width: 100%; object-fit: contain;">
                                     </td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">

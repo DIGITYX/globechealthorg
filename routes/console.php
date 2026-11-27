@@ -27,3 +27,6 @@ Schedule::call(fn () => Artisan::call('exam:mail'))->everyFiveMinutes()->name('e
 
 // Live invigilation photos: delete them 30 days after results are released.
 Schedule::call(fn () => \App\Http\Controllers\InvigilationController::purgeOldPhotos())->dailyAt('03:00')->name('proctor-photo-purge')->withoutOverlapping();
+
+// Popular Stories: pick up new uploads from the YouTube channel's RSS feed.
+Schedule::call(fn () => \App\Support\YoutubeChannel::sync())->dailyAt('04:30')->name('youtube-sync')->withoutOverlapping();

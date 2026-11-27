@@ -1364,7 +1364,7 @@ class AdminController extends Controller
 
     public function FetchVideoContent()
     {
-        $fetchVideocontent = YoutubeContent::all();
+        $fetchVideocontent = YoutubeContent::orderByRaw('published_at IS NULL')->orderByDesc('published_at')->orderByDesc('id')->get();
         return response()->json($fetchVideocontent);
     }
 

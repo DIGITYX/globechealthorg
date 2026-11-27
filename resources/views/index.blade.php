@@ -525,42 +525,82 @@
         </div>
     </section>
 
-    <section id="videos">
-        <div class="container-fluid px-0">
-            <div class="card no-radius border-0" style="background-color: #F9EFC8;">
-                <div class="row g-0 align-items-center px-5">
-                    <div class="col-md-2 py-5 d-flex justify-content-center align-items-center shadow-sm-end" style="background-color: #fbd13a;  clip-path: polygon(0% 0%, 80% 0%, 100% 50%, -135% 847%);">
-                        <h2 class="fw-bold fze-4 main-font text-capitalize"><span class="font-s-2 fze-4">popular</span> <br>stories</h2>
-                    </div>
-                    <div class="col-md-10">
-                        <div class="card-body p-0">
-                            <div class="row videos">
-                                @forelse($landingVideos as $video)
-                                <a href="{{ $video->video_url }}" target="_blank">
-                                    <div class="col px-2" style="padding-top: .6vh;">
-                                        <div class="card border-0 bg-transparent shadow-sm no-radius">
-                                            <div class="card-body p-0">
-                                                <img loading="lazy" decoding="async" src="{{ asset('storage/' . $video->video_img) }}" alt="{{ $video->video_img_tag }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                                @empty
-                                <div class="col px-2" style="padding-top: .6vh;">
-                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
-                                        <div class="card-body p-0">
-                                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
-                                        </div>
-                                    </div>
-                                </div>
-                                @endforelse
-                            </div>
-                        </div>
-                    </div>
+    <section id="yt-stories" aria-labelledby="yts-title">
+        <div class="yts-in">
+            <div class="yts-head">
+                <div>
+                    <p class="yts-eyebrow"><i class="fa-brands fa-youtube me-1" aria-hidden="true"></i>From our YouTube channel</p>
+                    <h2 class="yts-h2" id="yts-title">Popular Stories</h2>
+                    <p class="yts-sub">Classes, practical training, course guides and campus moments.</p>
+                </div>
+                <div class="yts-actions">
+                    <button type="button" class="yts-nav" data-dir="-1" aria-label="Previous videos" aria-controls="yts-rail"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" class="yts-nav" data-dir="1" aria-label="Next videos" aria-controls="yts-rail"><i class="fa-solid fa-chevron-right"></i></button>
+                    <a href="{{ route('youtube-videos') }}" class="yts-all">View all videos <i class="fa-solid fa-arrow-right ms-1"></i></a>
                 </div>
             </div>
+            @if($landingStories->isNotEmpty())
+            <div class="yts-rail" id="yts-rail" tabindex="0" aria-label="Latest videos">
+                @foreach($landingStories as $v)
+                    <div class="yts-item"><x-yt-card :v="$v" /></div>
+                @endforeach
+                <div class="yts-item">
+                    <a class="yts-more" href="{{ route('youtube-videos') }}">
+                        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                        <strong>See all our videos</strong>
+                        <span>Classes, courses &amp; shorts</span>
+                    </a>
+                </div>
+            </div>
+            @else
+            <p class="yts-sub">Videos are on our <a href="https://www.youtube.com/@globechealth" target="_blank" rel="noopener">YouTube channel</a>.</p>
+            @endif
         </div>
+        <style>
+            #yt-stories { background: #F9EFC8; padding: 2.5rem 0 2.8rem; }
+            #yt-stories .yts-in { max-width: 1320px; margin: 0 auto; padding: 0 16px; }
+            #yt-stories .yts-head { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; margin-bottom: 1.2rem; }
+            #yt-stories .yts-eyebrow { margin: 0 0 4px; color: #e21b1b; font: 700 12.5px Montserrat, sans-serif; letter-spacing: .5px; text-transform: uppercase; }
+            #yt-stories .yts-h2 { margin: 0; font: 800 clamp(24px, 3.2vw, 36px)/1.1 Montserrat, sans-serif; color: #7a0202; position: relative; padding-bottom: 8px; }
+            #yt-stories .yts-h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 64px; height: 4px; border-radius: 4px; background: #FBD13A; }
+            #yt-stories .yts-sub { margin: 8px 0 0; color: #5b4a3a; font: 500 14.5px Montserrat, sans-serif; }
+            #yt-stories .yts-actions { display: flex; gap: 8px; align-items: center; }
+            #yt-stories .yts-nav { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #7a0202; background: #fff; color: #7a0202; }
+            #yt-stories .yts-nav:hover, #yt-stories .yts-nav:focus-visible { background: #7a0202; color: #FBD13A; outline: none; }
+            #yt-stories .yts-nav:disabled { opacity: .35; }
+            #yt-stories .yts-all { background: #7a0202; color: #FBD13A; font: 700 13.5px Montserrat, sans-serif; padding: 10px 18px; border-radius: 30px; text-decoration: none; white-space: nowrap; }
+            #yt-stories .yts-all:hover { background: #5c0101; color: #FBD13A; }
+            #yt-stories .yts-rail { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 18px) / 4); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 14px; scrollbar-width: thin; scrollbar-color: #d8c48f transparent; }
+            #yt-stories .yts-rail:focus-visible { outline: 3px solid #FBD13A; outline-offset: 4px; border-radius: 8px; }
+            #yt-stories .yts-item { scroll-snap-align: start; min-width: 0; }
+            #yt-stories .yts-more { height: 100%; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 14px; background: linear-gradient(135deg, #7a0202, #4d0101); color: #fff; text-decoration: none; padding: 18px; }
+            #yt-stories .yts-more i { font-size: 44px; color: #e21b1b; background: #fff; border-radius: 12px; padding: 2px 8px; }
+            #yt-stories .yts-more strong { font: 800 17px Montserrat, sans-serif; color: #FBD13A; }
+            #yt-stories .yts-more span { font: 500 13px Montserrat, sans-serif; color: rgba(255,255,255,.85); }
+            @media (max-width: 1199.98px) { #yt-stories .yts-rail { grid-auto-columns: calc((100% - 2 * 18px) / 3); } }
+            @media (max-width: 991.98px) { #yt-stories .yts-rail { grid-auto-columns: 42%; } }
+            @media (max-width: 575.98px) {
+                #yt-stories { padding: 1.8rem 0 2rem; }
+                #yt-stories .yts-rail { grid-auto-columns: 78%; gap: 12px; }
+                #yt-stories .yts-nav { display: none; }
+                #yt-stories .yts-head { align-items: flex-start; }
+                #yt-stories .yts-actions { width: 100%; }
+                #yt-stories .yts-all { width: 100%; text-align: center; }
+            }
+        </style>
+        <script>
+        (function () {
+            var rail = document.getElementById('yts-rail'); if (!rail) return;
+            var navs = document.querySelectorAll('#yt-stories .yts-nav');
+            function step() { var it = rail.querySelector('.yts-item'); return it ? it.getBoundingClientRect().width + 18 : 300; }
+            function sync() { navs[0].disabled = rail.scrollLeft < 8; navs[1].disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; }
+            navs.forEach(function (b) { b.addEventListener('click', function () { rail.scrollBy({ left: step() * (+b.dataset.dir) * (window.innerWidth >= 1200 ? 2 : 1), behavior: 'smooth' }); }); });
+            rail.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+            window.addEventListener('resize', sync); sync();
+        })();
+        </script>
     </section>
+    <x-yt-player />
     {{--videos end--}}
 
     {{--training and placement partners--}}

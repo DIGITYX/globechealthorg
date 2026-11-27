@@ -2514,6 +2514,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         });
 
         // ─── Student Lookup ─────────────────────────────────────
+        $('#student-lookup-input').on('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('#student-lookup-btn').trigger('click'); } });
         $('#student-lookup-btn').on('click', function() {
             var id = $('#student-lookup-input').val().trim();
             if (!id) {
@@ -2522,14 +2523,21 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             var btn = $(this);
             btn.prop('disabled', true).text('Searching...');
-            $.ajax({            url: "{{ url('institute/student/lookup') }}/" + id,
+            $.ajax({            url: "{{ url('institute/student/lookup') }}/" + encodeURIComponent(id),
                     method: 'GET',
                 success: function(data) {
                     btn.prop('disabled', false).text('Search');
                     if (data.status === 200) {
                         var s = data.student;
                         $('#student-lookup-result').html('');
-                        $('#student-lookup-details').show().html('<div class="card border-0 bg-light"><div class="card-body"><table class="table table-bordered mb-0"><tr><th class="fze main-font" style="width:30%;">Name</th><td class="fze main-font text-capitalize">' + s.name + '</td></tr><tr><th class="fze main-font">Father Name</th><td class="fze main-font text-capitalize">' + s.father_name + '</td></tr><tr><th class="fze main-font">Enrollment No</th><td class="fze main-font">' + s.enrollment_no + '</td></tr><tr><th class="fze main-font">Course</th><td class="fze main-font text-capitalize">' + s.course + '</td></tr><tr><th class="fze main-font">Institute</th><td class="fze main-font text-capitalize">' + s.institute + '</td></tr><tr><th class="fze main-font">Status</th><td><span class="badge ' + (s.status === 'approved' ? 'bg-success' : 'bg-secondary') + '">' + s.status + '</span></td></tr><tr><th class="fze main-font">Student Type</th><td class="fze main-font text-capitalize">' + s.type.replace(/_/g, ' ') + '</td></tr></table></div></div>');
+                        var esc = function (v) { return $('<div>').text(v == null || v === '' ? '—' : String(v)).html(); };
+                        var row = function (k, v) { return '<tr><th class="fze main-font" style="width:30%;">' + k + '</th><td class="fze main-font">' + esc(v) + '</td></tr>'; };
+                        var st = String(s.status || '').toLowerCase();
+                        $('#student-lookup-details').show().html('<div class="card border-0 bg-light"><div class="card-body"><div class="table-responsive"><table class="table table-bordered mb-0">'
+                            + row('Name', s.name) + row('Father Name', s.father_name) + row('Enrollment No', s.enrollment_no) + row('Application No', s.application_no)
+                            + row('Course', s.course) + row('Session', s.session) + row('Batch', s.batch) + row('Institute', s.institute)
+                            + '<tr><th class="fze main-font">Status</th><td><span class="badge ' + (st === 'approved' ? 'bg-success' : (st === 'rejected' ? 'bg-danger' : 'bg-secondary')) + '">' + esc(s.status) + '</span></td></tr>'
+                            + row('Student Type', s.type) + '</table></div></div></div>');
                     } else {
                         $('#student-lookup-details').hide();
                         $('#student-lookup-result').html('<div class="alert alert-warning fze">' + data.message + '</div>');

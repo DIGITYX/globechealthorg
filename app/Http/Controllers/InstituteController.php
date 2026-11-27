@@ -41,7 +41,6 @@ use App\Models\WalletCreditRequest;
 use App\Models\InstituteRenewalPlan;
 use App\Models\InstituteRenewalRequest;
 use App\Services\WalletService;
-use App\Services\PassoutService;
 use App\Services\StudentDocumentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -4455,73 +4454,62 @@ class InstituteController extends Controller
         ]);
     }
 
+    /**
+     * Centre panel "Student lookup": one of this centre's own students by
+     * enrollment or application number, from any of the seven student
+     * tables (new, old, 22-26 — entered by the centre or the head office —
+     * and online admissions). Students of other centres are never shown.
+     */
     public function LookupStudent($identifier)
     {
         $institute = Auth::guard('center')->user();
-        $identifier = trim($identifier);
-        $service = new PassoutService();
-        $resolved = $service->resolveStudent($identifier);
-
-        if (!$resolved['type'] || !$resolved['student']) {
-            return response()->json(['status' => 404, 'message' => 'No student found with this enrollment/application number.']);
+        $id = trim((string) $identifier);
+        if ($id === '' || mb_strlen($id) > 60) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid enrollment or application number.']);
         }
 
-        $s = $resolved['student'];
-        $type = $resolved['type'];
-
-        $studentInfo = [
-            'type' => $type,
-            'name' => '',
-            'father_name' => '',
-            'course' => '',
-            'institute' => $resolved['institute_name'] ?? '',
-            'enrollment_no' => '',
-            'status' => '',
+        // source => [table, enrollment, application no, name expr, father, course, session, batch, centre column, label]
+        $new = ['applicant_enrollment_no', 'application_no', "CONCAT_WS(' ', applicant_first_name, applicant_last_name)", 'applicant_father_name', 'applicant_course', 'applicant_course_session', 'applicant_course_month', 'institute_name'];
+        $old = ['enrollment_no', 'application_no', 'old_name', 'old_fathername', 'old_course', 'old_session', 'old_months', 'old_centre'];
+        $sources = [
+            'institute' => array_merge(['institutestudentpersonaldetails'], $new, ['New student (entered by centre)']),
+            'admin' => array_merge(['studentpersonaldetails'], $new, ['New student (head office)']),
+            '226_institute' => array_merge(['oldstudents_fromnew_institute_22_26'], $old, ['Student 22-26 (entered by centre)']),
+            '226_admin' => array_merge(['oldstudents_fromnew_22_26'], $old, ['Student 22-26 (head office)']),
+            'old_institute' => array_merge(['oldstudents_fromnew_institute'], $old, ['Old student (entered by centre)']),
+            'old_admin' => array_merge(['oldstudents_fromnew'], $old, ['Old student (head office)']),
+            'online' => ['online_applications', 'online_applicant_enrollment_no', 'online_applicant_applicstion_no', 'online_applicant_name', 'online_applicant_father_name', 'online_applicant_chcourse', 'online_applicant_csession', 'online_applicant_chmonths', 'applicant_institute', 'Online admission'],
         ];
 
-        if ($type === 'admin_student') {
-            $studentInfo['name'] = ($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '');
-            $studentInfo['father_name'] = $s->applicant_father_name ?? '';
-            $studentInfo['course'] = $s->applicant_course ?? '';
-            $studentInfo['enrollment_no'] = $s->applicant_enrollment_no ?? '';
-            $studentInfo['status'] = $s->status ?? '';
-        } elseif ($type === 'institute_student') {
-            // Must belong to this institute
-            if ($resolved['institute_id'] !== $institute->id) {
-                return response()->json(['status' => 403, 'message' => 'This student does not belong to your institute.']);
+        $elsewhere = false;
+        foreach ($sources as $source => [$table, $enr, $app, $name, $father, $course, $session, $batch, $centre, $label]) {
+            if (!\Illuminate\Support\Facades\Schema::hasTable($table)) {
+                continue;
             }
-            $studentInfo['name'] = ($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '');
-            $studentInfo['father_name'] = $s->applicant_father_name ?? '';
-            $studentInfo['course'] = $s->applicant_course ?? '';
-            $studentInfo['enrollment_no'] = $s->applicant_enrollment_no ?? '';
-            $studentInfo['status'] = $s->status ?? '';
-        } elseif ($type === 'old_admin') {
-            $studentInfo['name'] = $s->old_name ?? '';
-            $studentInfo['father_name'] = $s->old_fathername ?? '';
-            $studentInfo['course'] = $s->old_course ?? '';
-            $studentInfo['enrollment_no'] = $s->enrollment_no ?? '';
-            $studentInfo['status'] = $s->status ?? '';
-        } elseif ($type === 'old_institute') {
-            if ($resolved['institute_id'] !== $institute->id) {
-                return response()->json(['status' => 403, 'message' => 'This student does not belong to your institute.']);
+            $match = fn ($q) => $q->where($enr, $id)->orWhere($app, $id);
+            $row = \Illuminate\Support\Facades\DB::table($table)->where($match)->where($centre, $institute->institute_name)
+                ->selectRaw("$enr AS enrollment_no, $app AS application_no, $name AS name, $father AS father_name, $course AS course, $session AS session, $batch AS batch, $centre AS institute, status")
+                ->first();
+            if ($row) {
+                return response()->json(['status' => 200, 'student' => [
+                    'type' => $label,
+                    'name' => trim((string) $row->name),
+                    'father_name' => (string) $row->father_name,
+                    'enrollment_no' => (string) $row->enrollment_no,
+                    'application_no' => (string) $row->application_no,
+                    'course' => (string) $row->course,
+                    'session' => (string) $row->session,
+                    'batch' => (string) $row->batch,
+                    'institute' => (string) $row->institute,
+                    'status' => (string) ($row->status ?: '—'),
+                ]]);
             }
-            $studentInfo['name'] = $s->old_name ?? '';
-            $studentInfo['father_name'] = $s->old_fathername ?? '';
-            $studentInfo['course'] = $s->old_course ?? '';
-            $studentInfo['enrollment_no'] = $s->enrollment_no ?? '';
-            $studentInfo['status'] = $s->status ?? '';
-        } elseif ($type === 'online') {
-            if ($resolved['institute_id'] !== $institute->id) {
-                return response()->json(['status' => 403, 'message' => 'This student does not belong to your institute.']);
-            }
-            $studentInfo['name'] = $s->online_applicant_name ?? '';
-            $studentInfo['father_name'] = $s->online_applicant_father_name ?? '';
-            $studentInfo['course'] = $s->online_applicant_chcourse ?? '';
-            $studentInfo['enrollment_no'] = $s->online_applicant_enrollment_no ?? '';
-            $studentInfo['status'] = $s->status ?? '';
+            $elsewhere = $elsewhere || \Illuminate\Support\Facades\DB::table($table)->where($match)->exists();
         }
 
-        return response()->json(['status' => 200, 'student' => $studentInfo]);
+        return response()->json($elsewhere
+            ? ['status' => 403, 'message' => 'This student is not registered at your centre.']
+            : ['status' => 404, 'message' => 'No student found with this enrollment / application number.']);
     }
 
     public function FetchWalletBalance()

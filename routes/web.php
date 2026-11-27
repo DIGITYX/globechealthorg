@@ -1445,7 +1445,7 @@ Route::middleware("auth:center")->group(function () {
     Route::post("institute/new-duplicate/apply", "InstituteNewApplyDuplicate")->name("institute-new-duplicate-apply");
     Route::get("institute/new-duplicates", "InstituteNewDuplicateLists")->name("institute-new-duplicates");
     Route::get("institute/new-duplicate/view/{dupId}", "InstituteNewViewDuplicate")->name("institute-new-duplicate-view");
-    Route::get("institute/student/lookup/{identifier}", "LookupStudent");
+    Route::get("institute/student/lookup/{identifier}", "LookupStudent")->middleware('throttle:60,1');
     // Syllabus (read-only for institute)
     Route::get("institute/syllabus", "InstituteSyllabus")->name("institute-syllabus");
     Route::get("institute/syllabus/pdf", "InstituteSyllabusPdf")->name("institute-syllabus-pdf");

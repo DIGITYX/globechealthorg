@@ -1,0 +1,121 @@
+<x-DefaultLayout :subheading="$course['title'] . ' — My Learning'">
+    @php
+        $icons = ['video' => 'bi-play-circle', 'pdf' => 'bi-file-earmark-pdf', 'text' => 'bi-file-text', 'link' => 'bi-link-45deg'];
+        $pct = $total ? (int) floor(100 * $completed / $total) : 0;
+        $isDone = isset($done[$current->id]);
+    @endphp
+    <main id="lms-player">
+        <div class="lp-wrap">
+            <x-student-bar />
+            <div class="lp-top">
+                <a href="{{ route('learn') }}" class="lp-back"><i class="bi bi-arrow-left me-1"></i>My Learning</a>
+                <h1 class="lp-course">{{ $course['title'] }}</h1>
+                <div class="lp-prog"><div class="lp-bar" role="progressbar" aria-valuenow="{{ $pct }}" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress"><span style="width: {{ $pct }}%"></span></div><span class="small"><strong>{{ $pct }}%</strong> · {{ $completed }}/{{ $total }}</span></div>
+            </div>
+            @if(session('success'))<div class="alert alert-success py-2" role="status">{{ session('success') }}</div>@endif
+
+            <div class="lp-grid">
+                <article class="lp-main">
+                    <div class="lp-lesson-head">
+                        <span class="lp-type"><i class="bi {{ $icons[$current->type] ?? 'bi-file' }} me-1"></i>{{ \App\Http\Controllers\LmsManageController::TYPES[$current->type] ?? '' }}@if($current->duration_min) · {{ $current->duration_min }} min @endif</span>
+                        <h2 class="lp-title">{{ $current->title }}</h2>
+                    </div>
+                    <div class="lp-content">
+                        @if($current->type === 'video' && $current->youtube_id)
+                            <div class="lp-video"><iframe src="https://www.youtube-nocookie.com/embed/{{ $current->youtube_id }}?rel=0&modestbranding=1&playsinline=1" title="{{ $current->title }}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
+                        @elseif($current->type === 'pdf')
+                            <div class="lp-pdf"><iframe src="{{ route('learn-pdf', [$course['id'], $current->id]) }}#view=FitH" title="{{ $current->title }}"></iframe></div>
+                            <p class="small mt-2 mb-0"><a href="{{ route('learn-pdf', [$course['id'], $current->id]) }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Open the PDF in a new tab</a></p>
+                        @elseif($current->type === 'link')
+                            <div class="lp-link"><i class="bi bi-globe2"></i><div><p class="mb-2">This lesson is on another website.</p><a href="{{ $current->url }}" target="_blank" rel="noopener nofollow" class="btn btn-lp">Open the link <i class="bi bi-box-arrow-up-right ms-1"></i></a></div></div>
+                        @else
+                            <div class="lp-text">@foreach(preg_split("/\R{2,}/", trim((string) $current->body)) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div>
+                        @endif
+                    </div>
+                    <div class="lp-actions">
+                        @if($prev)<a href="{{ route('learn-lesson', [$course['id'], $prev->id]) }}" class="btn btn-outline-secondary"><i class="bi bi-chevron-left"></i> Previous</a>@else<span></span>@endif
+                        <div class="d-flex gap-2 flex-wrap justify-content-end">
+                            @if($isDone)
+                                <form method="POST" action="{{ route('learn-complete', [$course['id'], $current->id]) }}">@csrf<input type="hidden" name="undo" value="1"><button class="btn btn-outline-success" type="submit"><i class="bi bi-check2-circle me-1"></i>Completed — undo</button></form>
+                                @if($next)<a href="{{ route('learn-lesson', [$course['id'], $next->id]) }}" class="btn btn-lp">Next lesson <i class="bi bi-chevron-right"></i></a>@endif
+                            @else
+                                <form method="POST" action="{{ route('learn-complete', [$course['id'], $current->id]) }}">@csrf
+                                    @if($next)<input type="hidden" name="next" value="{{ $next->id }}">@endif
+                                    <button class="btn btn-lp" type="submit"><i class="bi bi-check2 me-1"></i>{{ $next ? 'Mark complete & next' : 'Mark complete' }}</button>
+                                </form>
+                            @endif
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="lp-side" aria-label="Course contents">
+                    <h2 class="lp-side-h">Course contents</h2>
+                    @foreach($modules as $m)
+                        @php($ls = $byModule[$m->id] ?? collect())
+                        @continue($ls->isEmpty())
+                        @php($mDone = $ls->filter(fn ($l) => isset($done[$l->id]))->count())
+                        <details class="lp-mod" {{ $ls->contains('id', $current->id) ? 'open' : '' }}>
+                            <summary><span>{{ $m->title }}</span><small>{{ $mDone }}/{{ $ls->count() }}</small></summary>
+                            <ol>
+                                @foreach($ls as $l)
+                                    <li class="{{ $l->id === $current->id ? 'on' : '' }}">
+                                        <a href="{{ route('learn-lesson', [$course['id'], $l->id]) }}" @if($l->id === $current->id) aria-current="page" @endif>
+                                            <i class="bi {{ isset($done[$l->id]) ? 'bi-check-circle-fill text-success' : ($icons[$l->type] ?? 'bi-circle') }}" aria-hidden="true"></i>
+                                            <span>{{ $l->title }}</span>
+                                            @if(isset($done[$l->id]))<span class="visually-hidden">(completed)</span>@endif
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ol>
+                        </details>
+                    @endforeach
+                </aside>
+            </div>
+        </div>
+    </main>
+    @section('extracss')
+    <style>
+        #lms-player { background: #F9EFC8; }
+        #lms-player .lp-wrap { max-width: 1320px; margin: 0 auto; padding: 1.6rem 16px 2.5rem; }
+        #lms-player .lp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 14px; }
+        #lms-player .lp-back { color: #7a0202; font-weight: 600; text-decoration: none; font-size: 14px; }
+        #lms-player .lp-course { flex: 1 1 260px; margin: 0; font: 800 clamp(18px, 2.4vw, 26px)/1.2 Montserrat, sans-serif; color: #7a0202; }
+        #lms-player .lp-prog { display: flex; align-items: center; gap: 8px; }
+        #lms-player .lp-bar, #lms-player .lp-bar span { height: 8px; border-radius: 8px; }
+        #lms-player .lp-bar { width: 160px; background: #eadcb3; overflow: hidden; }
+        #lms-player .lp-bar span { display: block; background: linear-gradient(90deg, #1B6F1B, #3fa34d); }
+        #lms-player .lp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
+        #lms-player .lp-main, #lms-player .lp-side { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(122, 2, 2, .08); }
+        #lms-player .lp-main { padding: 18px; }
+        #lms-player .lp-type { font: 700 12px Montserrat, sans-serif; color: #7a0202; background: #F9EFC8; padding: 4px 10px; border-radius: 20px; }
+        #lms-player .lp-title { font: 800 clamp(17px, 2vw, 22px)/1.3 Montserrat, sans-serif; color: #2b1a1a; margin: 10px 0 14px; }
+        #lms-player .lp-video, #lms-player .lp-pdf { position: relative; border-radius: 12px; overflow: hidden; background: #000; }
+        #lms-player .lp-video { aspect-ratio: 16 / 9; }
+        #lms-player .lp-pdf { height: min(78vh, 900px); background: #f4f4f4; }
+        #lms-player .lp-video iframe, #lms-player .lp-pdf iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        #lms-player .lp-text { font-size: 16px; line-height: 1.75; color: #2b1a1a; max-width: 75ch; }
+        #lms-player .lp-link { display: flex; gap: 14px; align-items: center; padding: 18px; border: 1px dashed #d9c48f; border-radius: 12px; background: #fffdf6; }
+        #lms-player .lp-link > i { font-size: 34px; color: #7a0202; }
+        #lms-player .lp-actions { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f0e3c4; }
+        #lms-player .btn-lp { background: #7a0202; color: #FBD13A; font-weight: 700; }
+        #lms-player .btn-lp:hover { background: #5c0101; color: #FBD13A; }
+        #lms-player .lp-side { padding: 14px; position: sticky; top: calc(var(--site-header-h, 0px) + 12px); max-height: calc(100vh - var(--site-header-h, 0px) - 24px); overflow: auto; }
+        #lms-player .lp-side-h { font: 800 15px Montserrat, sans-serif; color: #7a0202; margin: 0 0 8px; }
+        #lms-player .lp-mod { border-top: 1px solid #f0e3c4; padding: 6px 0; }
+        #lms-player .lp-mod summary { display: flex; justify-content: space-between; gap: 8px; cursor: pointer; font: 700 13.5px Montserrat, sans-serif; color: #2b1a1a; padding: 6px 2px; list-style: none; }
+        #lms-player .lp-mod summary::-webkit-details-marker { display: none; }
+        #lms-player .lp-mod small { color: #7b6a5a; font-weight: 600; white-space: nowrap; }
+        #lms-player .lp-mod ol { list-style: none; margin: 0; padding: 0 0 4px; }
+        #lms-player .lp-mod li a { display: flex; gap: 8px; align-items: flex-start; padding: 7px 8px; border-radius: 8px; color: #4a3a2a; text-decoration: none; font-size: 13.5px; line-height: 1.35; }
+        #lms-player .lp-mod li a:hover { background: #fbf4df; }
+        #lms-player .lp-mod li.on a { background: #7a0202; color: #fff; }
+        #lms-player .lp-mod li.on a i { color: #FBD13A !important; }
+        @media (max-width: 991.98px) {
+            #lms-player .lp-grid { grid-template-columns: 1fr; }
+            #lms-player .lp-side { position: static; max-height: none; }
+            #lms-player .lp-pdf { height: 70vh; }
+        }
+        @media (max-width: 575.98px) { #lms-player .lp-main { padding: 12px; } #lms-player .lp-actions .btn { width: 100%; } #lms-player .lp-actions form { width: 100%; } }
+    </style>
+    @endsection
+</x-DefaultLayout>

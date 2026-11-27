@@ -177,6 +177,7 @@
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-camera-video me-2"></i>online class (google meet)</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('class-manage') }}"><i class="bi bi-calendar-week me-2"></i>classes</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('class-create') }}"><i class="bi bi-plus-circle me-2"></i>schedule a class</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('lms-manage') }}"><i class="bi bi-collection-play me-2"></i>learning courses (LMS)</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-staff') }}"><i class="bi bi-person-video3 me-2"></i>teachers (staff &amp; roles)</li>
         </ul>
     </div>

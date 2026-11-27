@@ -9,6 +9,7 @@
     <div class="d-flex flex-wrap gap-2">
         <a href="{{ route('student-portal') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('student-portal') ? 'active' : '' }}"><i class="bi bi-grid me-1" aria-hidden="true"></i>Student Portal</a>
         <a href="{{ route('online-exam') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('online-exam*') ? 'active' : '' }}"><i class="bi bi-laptop me-1" aria-hidden="true"></i>Online Exam</a>
+        <a href="{{ route('learn') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('learn*') ? 'active' : '' }}"><i class="bi bi-collection-play me-1" aria-hidden="true"></i>My Learning</a>
         <a href="{{ route('online-class') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('online-class*') ? 'active' : '' }}"><i class="bi bi-camera-video me-1" aria-hidden="true"></i>Online Class</a>
         <form method="POST" action="{{ route('student-logout') }}" class="m-0">
             @csrf

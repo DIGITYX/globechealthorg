@@ -34,6 +34,7 @@
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-syllabus-tab" data-bs-toggle="pill" data-bs-target="#v-pills-syllabus-view" type="button" role="tab" aria-controls="v-pills-syllabus-view" aria-selected="false"><i class="bi bi-journal-text me-1"></i>syllabus</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-results-tab" data-bs-toggle="pill" data-bs-target="#v-pills-results-view" type="button" role="tab" aria-controls="v-pills-results-view" aria-selected="false"><i class="bi bi-clipboard-data me-1"></i>results</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-idcard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-idcard-view" type="button" role="tab" aria-controls="v-pills-idcard-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('learn') }}"><i class="bi bi-collection-play me-1"></i>my learning</a>
                     @if($profile->student_type === 'online' || $offlinePayment)
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-fee-tab" data-bs-toggle="pill" data-bs-target="#v-pills-fee-view" type="button" role="tab" aria-controls="v-pills-fee-view" aria-selected="false"><i class="bi bi-wallet2 me-1"></i>fee / due</button>
                     @endif

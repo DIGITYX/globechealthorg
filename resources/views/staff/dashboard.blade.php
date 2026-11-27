@@ -25,6 +25,7 @@
                     @endif
                     @if(in_array($staff->role, ['academic_admin', 'teacher'], true))
                         <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-google me-2"></i>Online classes (Google Meet)</span><a href="{{ route('class-manage') }}" class="stretched-link small">Open</a></li>
+                        <a href="{{ route('lms-manage') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-collection-play me-2"></i>Learning courses (LMS)</span><i class="bi bi-chevron-right"></i></a>
                     @endif
                 </ul>
             </div>

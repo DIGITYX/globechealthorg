@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 class SitemapController extends Controller
 {
     /** URI prefixes/words that are never public pages (panels, logins, JSON endpoints, forms' result steps). */
-    private const SKIP = '#^(_|api|sanctum|storage|up$|sitemap|robots|admin|institute|center|student-portal|studentmarksheet|studentcertificate|login-verify|track-visitor|landing|online-payment|online-admission/|enrollment-verification/|employer-registration/|staff|exam-manage|exam-evaluate|exam-invigilate|class-manage|online-exam/|exam-form/print)|login|logout|verify-|fetch|download|export|generate|delete|status#';
+    private const SKIP = '#^(_|api|sanctum|storage|up$|sitemap|robots|admin|institute|center|student-portal|studentmarksheet|studentcertificate|login-verify|track-visitor|landing|online-payment|online-admission/|enrollment-verification/|employer-registration/|staff|exam-manage|exam-evaluate|exam-invigilate|class-manage|lms-manage|learn|online-exam/|exam-form/print)|login|logout|verify-|fetch|download|export|generate|delete|status#';
 
     public function index()
     {

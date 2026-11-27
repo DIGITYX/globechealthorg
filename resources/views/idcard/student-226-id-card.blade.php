@@ -97,12 +97,12 @@
         .photo-area {
             display: flex;
             justify-content: center;
-            padding: 16px 22px 10px 22px;
+            padding: 10px 22px 6px 22px;
         }
 
         .photo-circle {
-            width: 170px;
-            height: 160px;
+            width: 142px;
+            height: 134px;
             border-radius: 50%;
             border: 4px solid rgba(140, 25, 25, 0.75);
             padding: 4px;
@@ -136,7 +136,7 @@
         }
 
         .name-row {
-            margin-bottom: 13px;
+            margin-bottom: 8px;
             padding-left: 3px;
         }
         .value{
@@ -159,7 +159,7 @@
         .info-row {
             display: flex;
             align-items: baseline;
-            margin-bottom: 8px;
+            margin-bottom: 5px;
             padding: 0 3px;
             gap: 6px;
         }
@@ -179,8 +179,12 @@
             line-height: 1.4;
         }
 
+        /* At most three lines (the text is also shortened in PHP, so the PNG export matches). */
         .address-value {
-            display: inline-block;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
             padding-left: 4px;
         }
 
@@ -393,6 +397,8 @@ $addrParts = array_filter([
     $student->old_zip ? ('- ' . $student->old_zip) : null,
 ], fn ($v) => $v !== null && trim((string) $v) !== '');
 $studentAddress = implode(', ', $addrParts) ?: '—';
+// Long addresses pushed Issue Date / Valid Upto under the red wave: keep it to about three lines.
+$studentAddress = \Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', $studentAddress), 115, '…');
 
 // ===== Issue / Valid dates (resolved by the controller) =====
 $issueDateFormatted = null;

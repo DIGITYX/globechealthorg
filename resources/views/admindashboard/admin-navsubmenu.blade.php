@@ -171,6 +171,17 @@
         </ul>
     </div>
 
+    {{-- ERP — Fees & Accounts. Loads inside the dashboard like Online Exam. --}}
+    <div id="erp-fees-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-cash-coin me-2"></i>fees &amp; accounts (erp)</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-fees') }}"><i class="bi bi-speedometer2 me-2"></i>overview</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-students') }}"><i class="bi bi-person-lines-fill me-2"></i>students &amp; receipts</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-plans') }}"><i class="bi bi-list-check me-2"></i>fee plans</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-dues') }}"><i class="bi bi-exclamation-diamond me-2"></i>dues report</li>
+        </ul>
+    </div>
+
     {{-- Online Class (Google Meet). Loads inside the dashboard like Online Exam. --}}
     <div id="online-class-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">

@@ -871,6 +871,30 @@ Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('class-m
     Route::post("{id}/materials/{materialId}/remove", "deleteMaterial")->whereNumber(['id', 'materialId'])->name("class-material-delete");
     Route::get("{id}/materials/{materialId}", "downloadMaterial")->whereNumber(['id', 'materialId'])->name("class-material");
 });
+// ERP — student fees (admin or Accounts staff).
+Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/fees')->controller(\App\Http\Controllers\ErpFeeController::class)->group(function () {
+    Route::get("/", "dashboard")->name("erp-fees");
+    Route::get("plans", "plans")->name("erp-plans");
+    Route::post("plans", "storePlan")->name("erp-plan-store");
+    Route::get("plans/{id}", "plan")->whereNumber('id')->name("erp-plan");
+    Route::post("plans/{id}", "updatePlan")->whereNumber('id')->name("erp-plan-update");
+    Route::post("plans/{id}/items", "addItem")->whereNumber('id')->name("erp-plan-item-store");
+    Route::post("plans/{id}/items/{itemId}/delete", "deleteItem")->whereNumber(['id', 'itemId'])->name("erp-plan-item-delete");
+    Route::get("students", "students")->name("erp-students");
+    Route::post("accounts", "openAccount")->name("erp-account-open");
+    Route::post("bulk", "bulkAssign")->name("erp-bulk");
+    Route::get("accounts/{id}", "account")->whereNumber('id')->name("erp-account");
+    Route::post("accounts/{id}", "updateAccount")->whereNumber('id')->name("erp-account-update");
+    Route::post("accounts/{id}/dues", "addDue")->whereNumber('id')->name("erp-due-store");
+    Route::post("accounts/{id}/dues/{dueId}/delete", "deleteDue")->whereNumber(['id', 'dueId'])->name("erp-due-delete");
+    Route::post("accounts/{id}/receipts", "storeReceipt")->whereNumber('id')->name("erp-receipt-store")->middleware('throttle:30,1');
+    Route::post("accounts/{id}/receipts/{receiptId}/cancel", "cancelReceipt")->whereNumber(['id', 'receiptId'])->name("erp-receipt-cancel");
+    Route::get("receipts/{receiptId}", "receipt")->whereNumber('receiptId')->name("erp-receipt");
+    Route::get("dues", "dues")->name("erp-dues");
+});
+// Students: own fees and receipts.
+Route::get("my-fees", [\App\Http\Controllers\StudentFeeController::class, "index"])->name("my-fees");
+Route::get("my-fees/receipt/{receiptId}", [\App\Http\Controllers\StudentFeeController::class, "receipt"])->whereNumber('receiptId')->name("my-fees-receipt");
 // LMS — students ("My Learning").
 Route::controller(\App\Http\Controllers\LmsLearnController::class)->group(function () {
     Route::get("learn", "index")->name("learn");

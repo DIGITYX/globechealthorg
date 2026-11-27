@@ -10,6 +10,8 @@ Disallow: /exam-invigilate
 Disallow: /class-manage
 Disallow: /lms-manage
 Disallow: /learn
+Disallow: /erp
+Disallow: /my-fees
 Disallow: /online-exam/
 
 Sitemap: https://globechealth.ac.in/sitemap.xml

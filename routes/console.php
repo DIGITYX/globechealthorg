@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote')->hourly();
+})->purpose('Display an inspiring quote');
 
 // Run daily at 2 AM to free up pending seats without payment
 Schedule::call(function () {
@@ -21,4 +21,6 @@ Artisan::command('exam:mail {--limit=60}', function () {
     [$sent, $failed] = \App\Support\ExamMailer::drain((int) $this->option('limit'), 50);
     $this->info("reminders queued: $r, sent: $sent, failed: $failed");
 })->purpose('Send Online Exam email notifications');
-Schedule::command('exam:mail')->everyFiveMinutes()->withoutOverlapping()->name('exam-mail');
+// Schedule::call (in-process): Hostinger's PHP has proc_open disabled, so Schedule::command
+// (which starts a child process) fails there.
+Schedule::call(fn () => Artisan::call('exam:mail'))->everyFiveMinutes()->name('exam-mail')->withoutOverlapping();

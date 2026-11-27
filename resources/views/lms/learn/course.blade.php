@@ -1,6 +1,7 @@
 <x-DefaultLayout :subheading="$course['title'] . ' — My Learning'">
     @php
-        $icons = ['video' => 'bi-play-circle', 'pdf' => 'bi-file-earmark-pdf', 'text' => 'bi-file-text', 'link' => 'bi-link-45deg', 'quiz' => 'bi-patch-question'];
+        $icons = ['video' => 'bi-play-circle', 'pdf' => 'bi-file-earmark-pdf', 'text' => 'bi-file-text', 'link' => 'bi-link-45deg', 'quiz' => 'bi-patch-question', 'assignment' => 'bi-journal-arrow-up'];
+        $tz = 'Asia/Kolkata';
         $res = $quiz['result'] ?? null;
         $letters = ['A', 'B', 'C', 'D', 'E', 'F'];
         $pct = $total ? (int) floor(100 * $completed / $total) : 0;
@@ -33,6 +34,39 @@
                             <p class="small mt-2 mb-0"><a href="{{ route('learn-pdf', [$course['id'], $current->id]) }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Open the PDF in a new tab</a></p>
                         @elseif($current->type === 'link')
                             <div class="lp-link"><i class="bi bi-globe2"></i><div><p class="mb-2">This lesson is on another website.</p><a href="{{ $current->url }}" target="_blank" rel="noopener nofollow" class="btn btn-lp">Open the link <i class="bi bi-box-arrow-up-right ms-1"></i></a></div></div>
+                        @elseif($current->type === 'assignment')
+                            @php($due = $current->due_at ? \Illuminate\Support\Carbon::parse($current->due_at, 'UTC')->tz($tz) : null)
+                            <div class="lp-assign">
+                                <div class="lp-assign-meta">
+                                    <span><i class="bi bi-award me-1"></i>Full marks {{ $current->max_marks ?? 10 }}</span>
+                                    @if($due)<span class="{{ $due->isPast() ? 'text-danger' : '' }}"><i class="bi bi-calendar-event me-1"></i>Due {{ $due->format('d M Y, h:i A') }}{{ $due->isPast() ? ' (passed)' : '' }}</span>@endif
+                                </div>
+                                <div class="lp-text">@foreach(preg_split("/\R{2,}/", trim((string) $current->body)) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div>
+                                @if($submission)
+                                    <div class="lp-sub lp-sub-{{ $submission->status }}" role="status">
+                                        @if($submission->status === 'graded')
+                                            <strong><i class="bi bi-check2-circle me-1"></i>Marked: {{ rtrim(rtrim(number_format((float) $submission->marks, 2), '0'), '.') }} / {{ $current->max_marks ?? 10 }}</strong>
+                                        @elseif($submission->status === 'returned')
+                                            <strong><i class="bi bi-arrow-counterclockwise me-1"></i>Returned for rework — please submit again.</strong>
+                                        @else
+                                            <strong><i class="bi bi-hourglass-split me-1"></i>Submitted — waiting for your teacher to mark it.</strong>
+                                        @endif
+                                        <div class="small mt-1">Sent {{ \Illuminate\Support\Carbon::parse($submission->submitted_at, 'UTC')->tz($tz)->format('d M Y, h:i A') }}@if($submission->is_late) · <span class="text-danger">late</span>@endif @if($submission->file_path) · <a href="{{ route('learn-my-file', [$course['id'], $current->id]) }}">{{ $submission->file_name ?: 'your file' }}</a>@endif</div>
+                                        @if($submission->feedback)<div class="lp-feedback"><strong>Teacher's feedback:</strong> {{ $submission->feedback }}</div>@endif
+                                    </div>
+                                @endif
+                                @if(!$submission || $submission->status !== 'graded')
+                                <form method="POST" action="{{ route('learn-submit', [$course['id'], $current->id]) }}" enctype="multipart/form-data" class="mt-3">
+                                    @csrf
+                                    @if($errors->any())<div class="alert alert-danger py-2">{{ $errors->first() }}</div>@endif
+                                    <label class="form-label fw-semibold" for="lp-ans">Your answer</label>
+                                    <textarea class="form-control" id="lp-ans" name="answer" rows="6" maxlength="20000">{{ old('answer', $submission->answer ?? '') }}</textarea>
+                                    <label class="form-label fw-semibold mt-3" for="lp-file">Attach a file (PDF, Word or photo, max 10 MB){{ $submission && $submission->file_path ? ' — leave empty to keep your file' : '' }}</label>
+                                    <input type="file" class="form-control" id="lp-file" name="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                                    <button class="btn btn-lp mt-3" type="submit"><i class="bi bi-upload me-1"></i>{{ $submission ? 'Submit again' : 'Submit assignment' }}</button>
+                                </form>
+                                @endif
+                            </div>
                         @elseif($current->type === 'quiz' && $quiz)
                             <div class="lp-quiz">
                                 <p class="small text-muted">{{ count($quiz['questions']) }} question(s) · pass mark {{ $current->quiz_pass_pct ?? 60 }}%@if($quiz['tries']) · your best {{ $quiz['best'] }}% in {{ $quiz['tries'] }} attempt(s)@endif. You can try as many times as you like.</p>
@@ -66,8 +100,8 @@
                     <div class="lp-actions">
                         @if($prev)<a href="{{ route('learn-lesson', [$course['id'], $prev->id]) }}" class="btn btn-outline-secondary"><i class="bi bi-chevron-left"></i> Previous</a>@else<span></span>@endif
                         <div class="d-flex gap-2 flex-wrap justify-content-end">
-                            @if($current->type === 'quiz')
-                                @if($isDone)<span class="btn btn-outline-success disabled"><i class="bi bi-check2-circle me-1"></i>Quiz passed</span>@endif
+                            @if(in_array($current->type, ['quiz', 'assignment'], true))
+                                @if($isDone)<span class="btn btn-outline-success disabled"><i class="bi bi-check2-circle me-1"></i>{{ $current->type === 'quiz' ? 'Quiz passed' : 'Submitted' }}</span>@endif
                                 @if($next)<a href="{{ route('learn-lesson', [$course['id'], $next->id]) }}" class="btn {{ $isDone ? 'btn-lp' : 'btn-outline-secondary' }}">Next lesson <i class="bi bi-chevron-right"></i></a>@endif
                             @elseif($isDone)
                                 <form method="POST" action="{{ route('learn-complete', [$course['id'], $current->id]) }}">@csrf<input type="hidden" name="undo" value="1"><button class="btn btn-outline-success" type="submit"><i class="bi bi-check2-circle me-1"></i>Completed — undo</button></form>
@@ -155,6 +189,10 @@
         #lms-player .lp-opt { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid #e6d8c0; border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; cursor: pointer; background: #fffdf8; }
         #lms-player .lp-opt input { margin-top: 4px; accent-color: #7a0202; }
         #lms-player .lp-opt.right { border-color: #1B6F1B; background: #eef8ef; } #lms-player .lp-opt.wrong { border-color: #b00020; background: #fdf0f0; }
+        #lms-player .lp-assign-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; font-weight: 600; color: #5b4a3a; margin-bottom: 10px; }
+        #lms-player .lp-sub { border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
+        #lms-player .lp-sub-submitted { background: #fff7e0; } #lms-player .lp-sub-graded { background: #e6f4e8; color: #1B6F1B; } #lms-player .lp-sub-returned { background: #fdecec; color: #8a1010; }
+        #lms-player .lp-feedback { margin-top: 8px; font-size: 14px; color: #2b1a1a; background: rgba(255,255,255,.7); border-radius: 8px; padding: 8px 10px; white-space: pre-line; }
         #lms-player .lp-expl { font-size: 13.5px; background: #fbf4df; border-radius: 8px; padding: 8px 10px; margin: 4px 0 0; }
         @media (max-width: 991.98px) {
             #lms-player .lp-grid { grid-template-columns: 1fr; }

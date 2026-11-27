@@ -17,7 +17,7 @@ use Illuminate\Validation\Rule;
  */
 class LmsManageController extends Controller
 {
-    public const TYPES = ['video' => 'Video (YouTube)', 'pdf' => 'PDF notes', 'text' => 'Reading (text)', 'link' => 'Web link', 'quiz' => 'Practice quiz'];
+    public const TYPES = ['video' => 'Video (YouTube)', 'pdf' => 'PDF notes', 'text' => 'Reading (text)', 'link' => 'Web link', 'quiz' => 'Practice quiz', 'assignment' => 'Assignment'];
 
     public function index()
     {
@@ -212,6 +212,72 @@ class LmsManageController extends Controller
         return back()->with('success', 'Question removed.');
     }
 
+    /** Assignment submissions of a learning course (pending first). */
+    public function submissions(Request $request, int $id)
+    {
+        $course = $this->findCourse($id);
+        $assignments = DB::table('lms_lessons as l')->join('lms_modules as m', 'm.id', '=', 'l.lms_module_id')
+            ->where('m.lms_course_id', $id)->where('l.type', 'assignment')->orderBy('m.position')->orderBy('l.position')->get(['l.*', 'm.title as module_title']);
+        $filter = in_array($request->query('show'), ['pending', 'graded', 'returned', 'all'], true) ? $request->query('show') : 'pending';
+        $subs = DB::table('lms_submissions')->whereIn('lms_lesson_id', $assignments->pluck('id'))
+            ->when($filter === 'pending', fn ($q) => $q->where('status', 'submitted'))
+            ->when(in_array($filter, ['graded', 'returned'], true), fn ($q) => $q->where('status', $filter))
+            ->orderByRaw("FIELD(status, 'submitted', 'returned', 'graded')")->orderBy('submitted_at')->get()->groupBy('lms_lesson_id');
+        $counts = DB::table('lms_submissions')->whereIn('lms_lesson_id', $assignments->pluck('id'))->select('status', DB::raw('COUNT(*) n'))->groupBy('status')->pluck('n', 'status');
+
+        return view('lms.manage.submissions', ['actor' => OnlineClassController::actor(), 'course' => $course, 'assignments' => $assignments, 'subs' => $subs, 'filter' => $filter, 'counts' => $counts]);
+    }
+
+    /** Mark a submission, or return it for rework (the lesson becomes incomplete again for the student). */
+    public function grade(Request $request, int $id, int $submissionId)
+    {
+        $actor = OnlineClassController::actor();
+        $sub = $this->findSubmission($id, $submissionId);
+        $lesson = DB::table('lms_lessons')->where('id', $sub->lms_lesson_id)->first();
+        $data = $request->validate([
+            'action' => 'required|in:grade,return',
+            'marks' => 'nullable|required_if:action,grade|numeric|min:0|max:' . (int) ($lesson->max_marks ?: 1000),
+            'feedback' => 'nullable|required_if:action,return|string|max:3000',
+        ], ['feedback.required_if' => 'Write what the student should change.']);
+        DB::table('lms_submissions')->where('id', $sub->id)->update([
+            'status' => $data['action'] === 'grade' ? 'graded' : 'returned',
+            'marks' => $data['action'] === 'grade' ? $data['marks'] : null,
+            'feedback' => $data['feedback'] ?? null,
+            'graded_by_type' => $actor['type'], 'graded_by' => $actor['id'], 'graded_at' => now('UTC'), 'updated_at' => now(),
+        ]);
+        if ($data['action'] === 'return') {
+            DB::table('lms_progress')->where('lms_lesson_id', $sub->lms_lesson_id)->where('student_source', $sub->student_source)->where('enrollment_no', $sub->enrollment_no)->update(['completed_at' => null]);
+        }
+        ExamActor::audit('lms.submission_' . $data['action'], 'lms:' . $id, ['submission' => $sub->id]);
+
+        return back()->with('success', $data['action'] === 'grade' ? 'Marks saved.' : 'Returned to the student for rework.');
+    }
+
+    public function submissionFile(int $id, int $submissionId)
+    {
+        $sub = $this->findSubmission($id, $submissionId);
+
+        return self::streamSubmission($sub);
+    }
+
+    public static function streamSubmission(object $sub)
+    {
+        abort_unless($sub->file_path && Storage::disk('local')->exists($sub->file_path), 404);
+        $name = preg_replace('/[^A-Za-z0-9._ -]/', '_', (string) ($sub->file_name ?: 'submission'));
+
+        return response()->download(Storage::disk('local')->path($sub->file_path), $name, ['X-Content-Type-Options' => 'nosniff']);
+    }
+
+    private function findSubmission(int $id, int $submissionId): object
+    {
+        $this->findCourse($id);
+        $sub = DB::table('lms_submissions as s')->join('lms_lessons as l', 'l.id', '=', 's.lms_lesson_id')->join('lms_modules as m', 'm.id', '=', 'l.lms_module_id')
+            ->where('s.id', $submissionId)->where('m.lms_course_id', $id)->select('s.*')->first();
+        abort_unless($sub, 404);
+
+        return $sub;
+    }
+
     /** PDF of a lesson for staff preview. */
     public function file(int $id, int $lessonId)
     {
@@ -240,14 +306,18 @@ class LmsManageController extends Controller
             'youtube' => 'nullable|required_if:type,video|string|max:300',
             'pdf' => [$lesson && $lesson->file_path ? 'nullable' : 'required_if:type,pdf', 'nullable', 'file', 'mimes:pdf', 'max:15360'],
             'url' => 'nullable|required_if:type,link|url|max:500',
-            'body' => 'nullable|required_if:type,text|string|max:60000',
+            'body' => 'nullable|required_if:type,text,assignment|string|max:60000',
+            'due_local' => 'nullable|date',
+            'max_marks' => 'nullable|integer|min:1|max:1000',
             'duration_min' => 'nullable|integer|min:1|max:600',
             'quiz_pass_pct' => 'nullable|integer|min:1|max:100',
             'is_published' => 'nullable|boolean',
         ]);
         $row = ['title' => $data['title'], 'type' => $data['type'], 'duration_min' => $data['duration_min'] ?? null, 'is_published' => (bool) ($data['is_published'] ?? true),
             'quiz_pass_pct' => $data['type'] === 'quiz' ? (int) ($data['quiz_pass_pct'] ?? 60) : null,
-            'youtube_id' => null, 'url' => null, 'body' => null];
+            'youtube_id' => null, 'url' => null, 'body' => null,
+            'due_at' => $data['type'] === 'assignment' && !empty($data['due_local']) ? \Illuminate\Support\Carbon::parse($data['due_local'], 'Asia/Kolkata')->utc() : null,
+            'max_marks' => $data['type'] === 'assignment' ? (int) ($data['max_marks'] ?? 10) : null];
         if ($data['type'] === 'video') {
             $yid = YoutubeChannel::idFromUrl($data['youtube']) ?? (preg_match('/^[A-Za-z0-9_-]{11}$/', trim($data['youtube'])) ? trim($data['youtube']) : null);
             if (!$yid) {
@@ -256,7 +326,7 @@ class LmsManageController extends Controller
             $row['youtube_id'] = $yid;
         } elseif ($data['type'] === 'link') {
             $row['url'] = $data['url'];
-        } elseif ($data['type'] === 'text') {
+        } elseif (in_array($data['type'], ['text', 'assignment'], true)) {
             $row['body'] = $data['body'];
         }
         if ($data['type'] === 'pdf' && $request->hasFile('pdf')) {

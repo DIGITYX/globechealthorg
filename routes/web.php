@@ -880,6 +880,8 @@ Route::controller(\App\Http\Controllers\LmsLearnController::class)->group(functi
     Route::get("learn/{id}/lesson/{lessonId}/pdf", "pdf")->whereNumber(['id', 'lessonId'])->name("learn-pdf");
     Route::post("learn/{id}/lesson/{lessonId}/quiz", "quiz")->whereNumber(['id', 'lessonId'])->name("learn-quiz")->middleware('throttle:30,1');
     Route::get("learn/{id}/certificate", "certificate")->whereNumber('id')->name("learn-certificate");
+    Route::post("learn/{id}/lesson/{lessonId}/submit", "submit")->whereNumber(['id', 'lessonId'])->name("learn-submit")->middleware('throttle:10,1');
+    Route::get("learn/{id}/lesson/{lessonId}/my-file", "myFile")->whereNumber(['id', 'lessonId'])->name("learn-my-file");
 });
 // LMS — authoring (admin, Academic Admin, Teacher).
 Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('lms-manage')->controller(\App\Http\Controllers\LmsManageController::class)->group(function () {
@@ -898,6 +900,9 @@ Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('lms-man
     Route::get("{id}/lessons/{lessonId}/file", "file")->whereNumber(['id', 'lessonId'])->name("lms-lesson-file");
     Route::post("{id}/lessons/{lessonId}/questions", "addQuestion")->whereNumber(['id', 'lessonId'])->name("lms-question-store");
     Route::post("{id}/questions/{questionId}/delete", "deleteQuestion")->whereNumber(['id', 'questionId'])->name("lms-question-delete");
+    Route::get("{id}/submissions", "submissions")->whereNumber('id')->name("lms-submissions");
+    Route::post("{id}/submissions/{submissionId}", "grade")->whereNumber(['id', 'submissionId'])->name("lms-submission-grade");
+    Route::get("{id}/submissions/{submissionId}/file", "submissionFile")->whereNumber(['id', 'submissionId'])->name("lms-submission-file");
 });
 // Online Exam: written-answer evaluation (admin, Exam Controller or Examiner).
 Route::middleware(\App\Http\Middleware\EnsureExamEvaluator::class)->prefix('exam-evaluate')->controller(\App\Http\Controllers\ExamEvaluationController::class)->group(function () {

@@ -64,10 +64,14 @@ class LmsLearnController extends Controller
             ];
         }
 
+        $submission = $current->type === 'assignment'
+            ? DB::table('lms_submissions')->where('lms_lesson_id', $current->id)->where('student_source', $student['source'])->where('enrollment_no', $student['enrollment_no'])->first()
+            : null;
+
         return view('lms.learn.course', [
             'student' => $student, 'course' => $course, 'modules' => $modules, 'byModule' => $byModule, 'done' => $done,
             'current' => $current, 'prev' => $ordered[$i - 1] ?? null, 'next' => $ordered[$i + 1] ?? null,
-            'total' => $ordered->count(), 'completed' => $done->count(), 'quiz' => $quiz,
+            'total' => $ordered->count(), 'completed' => $done->count(), 'quiz' => $quiz, 'submission' => $submission,
         ]);
     }
 
@@ -76,7 +80,7 @@ class LmsLearnController extends Controller
         $student = $this->student();
         abort_unless($student && $this->courses($student)->firstWhere('id', $id), 403);
         $lesson = $this->lessonOf($id, $lessonId);
-        abort_if($lesson->type === 'quiz', 409, 'A quiz is completed by passing it.');
+        abort_if(in_array($lesson->type, ['quiz', 'assignment'], true), 409, 'This lesson is completed by passing the quiz or submitting the assignment.');
         $undo = $request->boolean('undo');
         $this->touch($lesson->id, $student, !$undo);
         if ($undo) {
@@ -122,6 +126,56 @@ class LmsLearnController extends Controller
 
         return redirect()->route('learn-lesson', [$id, $lessonId])
             ->with('quiz_result.' . $lesson->id, ['score' => $score, 'total' => $total, 'pct' => $pct, 'passed' => $passed, 'review' => $review]);
+    }
+
+    /** Hand in (or re-submit) an assignment: text and/or one file. Allowed until it is marked; a returned one can be sent again. */
+    public function submit(Request $request, int $id, int $lessonId)
+    {
+        $student = $this->student();
+        abort_unless($student && $this->courses($student)->firstWhere('id', $id), 403);
+        $lesson = $this->lessonOf($id, $lessonId);
+        abort_unless($lesson->type === 'assignment', 404);
+        $key = ['lms_lesson_id' => $lesson->id, 'student_source' => $student['source'], 'enrollment_no' => $student['enrollment_no']];
+        $existing = DB::table('lms_submissions')->where($key)->first();
+        if ($existing && $existing->status === 'graded') {
+            return back()->with('success', 'This assignment is already marked.');
+        }
+        $data = $request->validate([
+            'answer' => 'nullable|string|max:20000',
+            'file' => 'nullable|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240',
+        ]);
+        $hasFile = $request->hasFile('file');
+        if (trim((string) ($data['answer'] ?? '')) === '' && !$hasFile && !($existing && $existing->file_path)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['answer' => 'Write your answer or attach a file.']);
+        }
+        $now = now('UTC');
+        $row = ['student_name' => $student['name'], 'answer' => $data['answer'] ?? null, 'submitted_at' => $now,
+            'is_late' => $lesson->due_at && $now->gt(\Illuminate\Support\Carbon::parse($lesson->due_at, 'UTC')), 'status' => 'submitted', 'updated_at' => now()];
+        if ($hasFile) {
+            if ($existing && $existing->file_path) {
+                \Illuminate\Support\Facades\Storage::disk('local')->delete($existing->file_path);
+            }
+            $row['file_path'] = $request->file('file')->store('lms-submissions/' . $lesson->id, 'local');
+            $row['file_name'] = \Illuminate\Support\Str::limit($request->file('file')->getClientOriginalName(), 180, '');
+        }
+        if ($existing) {
+            DB::table('lms_submissions')->where('id', $existing->id)->update($row + ['times_submitted' => $existing->times_submitted + 1]);
+        } else {
+            DB::table('lms_submissions')->insert($key + $row + ['created_at' => now()]);
+        }
+        $this->touch($lesson->id, $student, true);
+
+        return redirect()->route('learn-lesson', [$id, $lessonId])->with('success', 'Assignment submitted. Your teacher will mark it.');
+    }
+
+    public function myFile(int $id, int $lessonId)
+    {
+        $student = $this->student();
+        abort_unless($student && $this->courses($student)->firstWhere('id', $id), 403);
+        $sub = DB::table('lms_submissions')->where('lms_lesson_id', $lessonId)->where('student_source', $student['source'])->where('enrollment_no', $student['enrollment_no'])->first();
+        abort_unless($sub, 404);
+
+        return LmsManageController::streamSubmission($sub);
     }
 
     public function pdf(int $id, int $lessonId)

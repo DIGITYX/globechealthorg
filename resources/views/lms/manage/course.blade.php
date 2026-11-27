@@ -1,11 +1,12 @@
 <x-panel-page :title="'LMS — ' . $course->title" :back="route('lms-manage')" back-label="All learning courses">
     @php
-        $icons = ['video' => 'bi-play-btn-fill text-danger', 'pdf' => 'bi-file-earmark-pdf-fill text-danger', 'text' => 'bi-file-text-fill text-primary', 'link' => 'bi-link-45deg text-success', 'quiz' => 'bi-patch-question-fill text-warning'];
+        $icons = ['video' => 'bi-play-btn-fill text-danger', 'pdf' => 'bi-file-earmark-pdf-fill text-danger', 'text' => 'bi-file-text-fill text-primary', 'link' => 'bi-link-45deg text-success', 'quiz' => 'bi-patch-question-fill text-warning', 'assignment' => 'bi-journal-arrow-up text-info'];
+        $pendingAll = \Illuminate\Support\Facades\DB::table('lms_submissions')->whereIn('lms_lesson_id', $lessons->flatten()->where('type', 'assignment')->pluck('id'))->where('status', 'submitted')->count();
         $total = $lessons->flatten()->count();
     @endphp
     <div class="pp-card mb-3">
         <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
-            <div class="small text-muted">{{ $course->course_name }} · {{ $modules->count() }} module(s) · {{ $total }} lesson(s) · {{ $learners }} student(s) started</div>
+            <div class="small text-muted">{{ $course->course_name }} · {{ $modules->count() }} module(s) · {{ $total }} lesson(s) · {{ $learners }} student(s) started · <a href="{{ route('lms-submissions', $course->id) }}">Assignment submissions @if($pendingAll) <span class="badge text-bg-danger">{{ $pendingAll }} to mark</span>@endif</a></div>
             <span class="badge {{ $course->status === 'published' ? 'text-bg-success' : 'text-bg-light border' }} align-self-start">{{ ucfirst($course->status) }}</span>
         </div>
         @if($actor['manager'])
@@ -91,7 +92,7 @@
     </div>
     <script>
     (function () {
-        function sync(form) { var t = form.querySelector('.lms-type').value; form.querySelectorAll('[data-show]').forEach(function (el) { el.style.display = el.getAttribute('data-show') === t ? '' : 'none'; }); }
+        function sync(form) { var t = form.querySelector('.lms-type').value; form.querySelectorAll('[data-show]').forEach(function (el) { el.style.display = el.getAttribute('data-show').split(' ').indexOf(t) !== -1 ? '' : 'none'; }); }
         document.querySelectorAll('.lms-lf').forEach(sync);
         if (!window.__lmsLf) { window.__lmsLf = 1; document.addEventListener('change', function (e) { if (e.target.classList && e.target.classList.contains('lms-type')) sync(e.target.closest('.lms-lf')); }); }
     })();

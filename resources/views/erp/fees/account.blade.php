@@ -1,6 +1,6 @@
 <x-panel-page :title="'Fee account — ' . ($a->student_name ?: $a->enrollment_no)" :back="route('erp-students')" back-label="Students">
     @php
-        $inr = fn ($v) => '₹' . number_format((float) $v, 2);
+        $inr = fn ($v) => \App\Services\FeeService::inr($v);
         $badge = ['paid' => 'text-bg-success', 'part' => 'text-bg-warning', 'overdue' => 'text-bg-danger', 'due' => 'text-bg-light border'];
         $label = ['paid' => 'Paid', 'part' => 'Part paid', 'overdue' => 'Overdue', 'due' => 'Due'];
     @endphp

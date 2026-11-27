@@ -1,5 +1,5 @@
 <x-panel-page title="ERP — Dues report" :back="route('erp-fees')" back-label="Fees & Accounts">
-    @php($inr = fn ($v) => '₹' . number_format((float) $v, 2))
+    @php($inr = fn ($v) => \App\Services\FeeService::inr($v))
     <div class="pp-card mb-3">
         <form method="GET" action="{{ route('erp-dues') }}" class="row g-2 align-items-end">
             <div class="col-md-4"><label class="form-label small" for="dc">Course</label><select class="form-select form-select-sm" id="dc" name="course"><option value="">All</option>@foreach($courses as $c)<option {{ ($f['course'] ?? '') === $c ? 'selected' : '' }}>{{ $c }}</option>@endforeach</select></div>

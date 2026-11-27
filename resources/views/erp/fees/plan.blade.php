@@ -9,14 +9,14 @@
         <p class="small text-muted mt-2 mb-0">{{ $plan->course_name }}</p>
     </div>
     <div class="pp-card">
-        <h2>Instalments <small class="text-muted fw-normal">· total ₹{{ number_format((float) $items->sum('amount'), 2) }}</small></h2>
+        <h2>Instalments <small class="text-muted fw-normal">· total {{ \App\Services\FeeService::inr((float) $items->sum('amount')) }}</small></h2>
         <div class="table-responsive"><table class="table table-sm align-middle">
             <thead><tr><th>Instalment</th><th class="text-end">Amount</th><th>Due</th><th></th></tr></thead>
             <tbody>
             @forelse($items as $it)
                 <tr>
                     <td>{{ $it->label }}</td>
-                    <td class="text-end">₹{{ number_format((float) $it->amount, 2) }}</td>
+                    <td class="text-end">{{ \App\Services\FeeService::inr((float) $it->amount) }}</td>
                     <td><small>{{ $it->due_after_months ? $it->due_after_months . ' month(s) after the start date' : 'On the start date' }}</small></td>
                     <td class="text-end"><form method="POST" action="{{ route('erp-plan-item-delete', [$plan->id, $it->id]) }}" onsubmit="return confirm('Remove this instalment from the plan?');">@csrf<button class="btn btn-sm btn-link text-danger p-0" type="submit" aria-label="Remove"><i class="bi bi-x-circle"></i></button></form></td>
                 </tr>

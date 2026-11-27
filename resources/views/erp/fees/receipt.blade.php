@@ -48,9 +48,9 @@
             <div><span>Course</span>{{ $r->course_name ?: '—' }}@if($r->session) ({{ $r->session }})@endif</div>
             <div><span>Centre</span>{{ $r->centre_name ?: 'Head office' }}</div>
             <div><span>Paid by</span>{{ $modes[$r->mode] ?? $r->mode }}@if($r->reference) · {{ $r->reference }}@endif</div>
-            <div><span>Balance after</span>₹{{ number_format(max(0, $balance), 2) }} <small>(as of today)</small></div>
+            <div><span>Balance after</span>{{ \App\Services\FeeService::inr(max(0, $balance)) }} <small>(as of today)</small></div>
         </div>
-        <div class="amt"><div class="v">₹{{ number_format((float) $r->amount, 2) }}</div><div class="words">{{ $words }}</div></div>
+        <div class="amt"><div class="v">{{ \App\Services\FeeService::inr((float) $r->amount) }}</div><div class="words">{{ $words }}</div></div>
         @if($r->note)<div style="font-size:13px"><span style="color:#6b5b5b">Note:</span> {{ $r->note }}</div>@endif
         @if($r->cancelled_at)<div style="font-size:13px;color:#b00020;margin-top:6px">Cancelled on {{ \Illuminate\Support\Carbon::parse($r->cancelled_at, 'UTC')->tz('Asia/Kolkata')->format('d M Y') }}: {{ $r->cancel_reason }}</div>@endif
         <div class="ft">

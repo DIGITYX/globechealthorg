@@ -223,7 +223,7 @@ class ErpFeeController extends Controller
             'mode' => ['required', Rule::in(array_keys(FeeService::MODES))],
             'reference' => 'nullable|required_unless:mode,cash|string|max:120',
             'note' => 'nullable|string|max:500',
-        ], ['amount.max' => 'The amount is more than the balance due (₹' . number_format($balance, 2) . ').', 'reference.required_unless' => 'Write the UPI / bank / cheque reference.']);
+        ], ['amount.max' => 'The amount is more than the balance due (' . FeeService::inr($balance) . ').', 'reference.required_unless' => 'Write the UPI / bank / cheque reference.']);
         $rid = DB::transaction(function () use ($data, $id, $actor) {
             $no = $this->fees->nextReceiptNo(Carbon::parse($data['paid_on']));
 

@@ -892,6 +892,15 @@ Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/fees'
     Route::get("receipts/{receiptId}", "receipt")->whereNumber('receiptId')->name("erp-receipt");
     Route::get("dues", "dues")->name("erp-dues");
 });
+// ERP — expenses, other income, income & expense report (admin or Accounts staff).
+Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/finance')->controller(\App\Http\Controllers\ErpFinanceController::class)->group(function () {
+    Route::get("/", "report")->name("erp-report");
+    Route::get("entries", "entries")->name("erp-entries");
+    Route::post("entries", "store")->name("erp-entry-store")->middleware('throttle:60,1');
+    Route::post("entries/{id}/void", "void")->whereNumber('id')->name("erp-entry-void");
+    Route::get("entries/{id}/bill", "bill")->whereNumber('id')->name("erp-entry-bill");
+    Route::post("categories", "addCategory")->name("erp-category-store");
+});
 // ERP — admission enquiries / CRM (admin or Admission Counsellor).
 Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm')->controller(\App\Http\Controllers\ErpCrmController::class)->group(function () {
     Route::get("/", "index")->name("erp-crm");

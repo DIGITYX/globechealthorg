@@ -112,6 +112,28 @@ class FeeService
         return $out->take($limit)->values();
     }
 
+    /** ₹ with Indian digit grouping: 117000 → ₹1,17,000.00 */
+    public static function inr($v): string
+    {
+        $n = round((float) $v, 2);
+        [$int, $dec] = explode('.', number_format(abs($n), 2, '.', ''));
+        if (strlen($int) > 3) {
+            $last = substr($int, -3);
+            $rest = substr($int, 0, -3);
+            $groups = [];
+            while (strlen($rest) > 2) {
+                array_unshift($groups, substr($rest, -2));
+                $rest = substr($rest, 0, -2);
+            }
+            if ($rest !== '') {
+                array_unshift($groups, $rest);
+            }
+            $int = implode(',', $groups) . ',' . $last;
+        }
+
+        return ($n < 0 ? '-' : '') . '₹' . $int . '.' . $dec;
+    }
+
     /** Rupees in words, Indian system: 125050.5 → "One Lakh Twenty Five Thousand Fifty Rupees and Fifty Paise Only". */
     public static function words(float $amount): string
     {

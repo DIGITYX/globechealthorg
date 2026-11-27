@@ -1,6 +1,6 @@
 <x-DefaultLayout subheading="My Fees">
     @php
-        $inr = fn ($v) => '₹' . number_format((float) $v, 2);
+        $inr = fn ($v) => \App\Services\FeeService::inr($v);
         $badge = ['paid' => 'text-bg-success', 'part' => 'text-bg-warning', 'overdue' => 'text-bg-danger', 'due' => 'text-bg-light border'];
         $label = ['paid' => 'Paid', 'part' => 'Part paid', 'overdue' => 'Overdue', 'due' => 'Due'];
     @endphp

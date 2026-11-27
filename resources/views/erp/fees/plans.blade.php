@@ -21,7 +21,7 @@
                 <tr>
                     <td><strong>{{ $p->name }}</strong></td>
                     <td><small>{{ $p->course_name }}</small></td>
-                    <td class="text-end">₹{{ number_format((float) $p->total, 2) }}</td>
+                    <td class="text-end">{{ \App\Services\FeeService::inr((float) $p->total) }}</td>
                     <td class="text-end">{{ $p->students }}</td>
                     <td><span class="badge {{ $p->is_active ? 'text-bg-success' : 'text-bg-light border' }}">{{ $p->is_active ? 'Active' : 'Inactive' }}</span></td>
                     <td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{{ route('erp-plan', $p->id) }}">Open</a></td>

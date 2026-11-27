@@ -1,5 +1,5 @@
 <x-panel-page title="ERP — Fees & Accounts" :back="\App\Support\ExamActor::homeUrl($actor)" back-label="{{ $actor['type'] === 'staff' ? 'Staff portal' : 'Admin panel' }}">
-    @php($inr = fn ($v) => '₹' . number_format((float) $v, 2))
+    @php($inr = fn ($v) => \App\Services\FeeService::inr($v))
     <style>
         .erp-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
         .erp-kpi { background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 18px rgba(122,2,2,.07); border-left: 5px solid #7a0202; }
@@ -12,6 +12,8 @@
         <a class="btn btn-brand" href="{{ route('erp-students') }}"><i class="bi bi-person-lines-fill me-1"></i>Students &amp; receipts</a>
         <a class="btn btn-outline-secondary" href="{{ route('erp-plans') }}"><i class="bi bi-list-check me-1"></i>Fee plans</a>
         <a class="btn btn-outline-secondary" href="{{ route('erp-dues') }}"><i class="bi bi-exclamation-diamond me-1"></i>Dues report</a>
+        <a class="btn btn-outline-secondary" href="{{ route('erp-entries') }}"><i class="bi bi-wallet me-1"></i>Expenses &amp; other income</a>
+        <a class="btn btn-outline-secondary" href="{{ route('erp-report') }}"><i class="bi bi-graph-up me-1"></i>Income &amp; expense</a>
     </nav>
     <div class="erp-kpis">
         <div class="erp-kpi ok"><div class="k">Collected today</div><div class="v">{{ $inr($stats['today']) }}</div></div>

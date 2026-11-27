@@ -528,9 +528,13 @@ html.translated-ltr .btn { white-space: normal !important; }
    transparent PNGs and logos with coloured edges look even on the cream page. */
 img.partner-logo {
     background: #fff;
-    padding: 10px 14px;
+    padding: 6px 10px;
     border: 1px solid #eadfc4;
     border-radius: 10px;
     box-sizing: border-box;
     object-fit: contain;
 }
+
+/* Partner cards: logo boxes on one line whatever the name length. */
+#training-placement .carousel-item .card-body,
+#all-partners-listing .card-body { justify-content: flex-start !important; }

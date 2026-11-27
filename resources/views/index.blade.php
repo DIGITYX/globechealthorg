@@ -582,7 +582,7 @@
                             <div class="col-md-3">
                                 <div class="card border-0 bg-transparent h-100">
                                     <div class="card-body text-center d-flex flex-column justify-content-center" style="min-height: 28vh;">
-                                        <img loading="lazy" decoding="async" src="{{ asset('storage/' . $partner->partner_img) }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm mx-auto" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 16vh; width: 100%; object-fit: contain;">
+                                        <img loading="lazy" decoding="async" src="{{ asset('storage/' . $partner->partner_img) }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm mx-auto partner-logo" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 16vh; width: 100%; object-fit: contain;">
                                         <p class="main-font fze text-center mt-2 text-capitalize fw-bold mb-0" style="color: #7a0202; font-size: 0.85rem;">{{ $partner->partner_name }}</p>
                                     </div>
                                 </div>

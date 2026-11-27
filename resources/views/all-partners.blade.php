@@ -17,7 +17,7 @@
                         <div class="col-md-3 mb-3">
                             <div class="card rounded-2 overflow-hidden shadow p-3 h-100" style="background-color: #7a020224; border: 1px solid #7a020254;">
                                 <div class="card-body text-center d-flex flex-column justify-content-center" style="min-height: 25vh;">
-                                    <img src="{{ asset('storage/' . $partner->partner_img) }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm mx-auto" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 18vh; width: 100%; object-fit: contain;">
+                                    <img src="{{ asset('storage/' . $partner->partner_img) }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm mx-auto partner-logo" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 18vh; width: 100%; object-fit: contain;">
                                     <h6 class="main-font fze text-center mt-3 text-capitalize fw-bold mb-0" style="color: #7a0202;">{{ $partner->partner_name }}</h6>
                                 </div>
                             </div>

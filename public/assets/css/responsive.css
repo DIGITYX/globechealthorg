@@ -523,3 +523,14 @@ html.translated-ltr .btn { white-space: normal !important; }
     #functional-area .btn:not([data-bs-toggle="modal"]) i { display: none; }
     #functional-area .btn { font-size: 11px; }
 }
+
+/* Partner logos (home carousel, /partners): every logo on the same white box, so
+   transparent PNGs and logos with coloured edges look even on the cream page. */
+img.partner-logo {
+    background: #fff;
+    padding: 10px 14px;
+    border: 1px solid #eadfc4;
+    border-radius: 10px;
+    box-sizing: border-box;
+    object-fit: contain;
+}

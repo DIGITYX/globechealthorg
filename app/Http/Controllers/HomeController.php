@@ -57,6 +57,10 @@ class HomeController extends Controller
         $ahaEdgeItems = AhaEdgeContent::where("is_visible", true)->orderBy("id", "asc")->take(5)->get();
         $landingContent = \App\Models\LandingContents::first();
         $ahaEdgeImage = $landingContent ? $landingContent->aha_edge_image : null;
+        // An uploaded image that is no longer on disk would leave an empty card: use the default picture.
+        if ($ahaEdgeImage && !\Illuminate\Support\Facades\Storage::disk('public')->exists($ahaEdgeImage)) {
+            $ahaEdgeImage = null;
+        }
         $landingblogs->each(function ($singleblog) {
             $plainText = strip_tags($singleblog->blog_content);
             $words = str_word_count($plainText, 1);

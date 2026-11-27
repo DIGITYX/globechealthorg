@@ -149,7 +149,7 @@
                 @else
                 <div class="table-responsive">
                     <table class="table table-sm">
-                        <thead><tr><th>Student</th><th>Status</th><th class="text-end">MCQ</th><th class="text-end">Written</th><th class="text-end">Final</th><th>Result</th></tr></thead>
+                        <thead><tr><th>Student</th><th>Status</th><th class="text-end">MCQ</th><th class="text-end">Written</th><th class="text-end">Final</th><th>Result</th><th>Invigilation</th></tr></thead>
                         <tbody>
                         @foreach($results as $r)
                             <tr>
@@ -159,6 +159,7 @@
                                 <td class="text-end">{{ $r->written_score !== null ? $r->written_score : ($r->desc_pending ? '…' : '—') }}</td>
                                 <td class="text-end fw-bold">{{ $r->final_score !== null ? (float) $r->final_score : '—' }}</td>
                                 <td><span class="badge {{ $r->result === 'PASS' ? 'text-bg-success' : ($r->result === 'NOT PASSED' ? 'text-bg-danger' : 'text-bg-light') }}">{{ $r->result }}</span></td>
+                                <td><a href="{{ route('invigilate-attempt', [$exam->id, $r->id]) }}" class="small">{!! $r->review_status === 'concern' ? '<span class="badge text-bg-danger">Concern</span>' : ($r->review_status === 'cleared' ? '<span class="badge text-bg-success">Cleared</span>' : 'Open') !!}</a></td>
                             </tr>
                         @endforeach
                         </tbody>

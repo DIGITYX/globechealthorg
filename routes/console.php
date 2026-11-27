@@ -24,3 +24,6 @@ Artisan::command('exam:mail {--limit=60}', function () {
 // Schedule::call (in-process): Hostinger's PHP has proc_open disabled, so Schedule::command
 // (which starts a child process) fails there.
 Schedule::call(fn () => Artisan::call('exam:mail'))->everyFiveMinutes()->name('exam-mail')->withoutOverlapping();
+
+// Live invigilation photos: delete them 30 days after results are released.
+Schedule::call(fn () => \App\Http\Controllers\InvigilationController::purgeOldPhotos())->dailyAt('03:00')->name('proctor-photo-purge')->withoutOverlapping();

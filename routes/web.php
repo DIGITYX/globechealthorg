@@ -848,6 +848,7 @@ Route::controller(\App\Http\Controllers\StudentExamController::class)->group(fun
     Route::post("online-exam/attempt/{attemptId}/save", "save")->whereNumber('attemptId')->middleware('throttle:300,1');
     Route::post("online-exam/attempt/{attemptId}/ping", "ping")->whereNumber('attemptId')->middleware('throttle:30,1');
     Route::post("online-exam/attempt/{attemptId}/event", "event")->whereNumber('attemptId')->middleware('throttle:60,1');
+    Route::post("online-exam/attempt/{attemptId}/snap", "snap")->whereNumber('attemptId')->middleware('throttle:12,1');
     Route::post("online-exam/attempt/{attemptId}/submit", "submit")->whereNumber('attemptId')->middleware('throttle:20,1');
 });
 // Online Class (Google Meet). Students: only through the portal Join button.
@@ -877,6 +878,17 @@ Route::middleware(\App\Http\Middleware\EnsureExamEvaluator::class)->prefix('exam
     Route::get("{examId}/script/{attemptId}", "script")->whereNumber(['examId', 'attemptId'])->name("exam-eval-script");
     Route::post("{examId}/script/{attemptId}/mark", "mark")->whereNumber(['examId', 'attemptId'])->name("exam-eval-mark")->middleware('throttle:120,1');
     Route::post("{examId}/script/{attemptId}/review", "review")->whereNumber(['examId', 'attemptId'])->name("exam-eval-review");
+});
+// Online Exam: live invigilation (admin, Exam Controller or Invigilator). Evidence for review only.
+Route::middleware(\App\Http\Middleware\EnsureInvigilator::class)->prefix('exam-invigilate')->controller(\App\Http\Controllers\InvigilationController::class)->group(function () {
+    Route::get("/", "index")->name("invigilate");
+    Route::get("{examId}", "exam")->whereNumber('examId')->name("invigilate-exam");
+    Route::get("{examId}/live", "live")->whereNumber('examId')->name("invigilate-live")->middleware('throttle:30,1');
+    Route::get("{examId}/attempt/{attemptId}", "attempt")->whereNumber(['examId', 'attemptId'])->name("invigilate-attempt");
+    Route::get("{examId}/photo/{snapId}", "photo")->whereNumber(['examId', 'snapId'])->name("invigilate-photo");
+    Route::post("{examId}/attempt/{attemptId}/warn", "warn")->whereNumber(['examId', 'attemptId'])->name("invigilate-warn")->middleware('throttle:20,1');
+    Route::post("{examId}/attempt/{attemptId}/note", "note")->whereNumber(['examId', 'attemptId'])->name("invigilate-note");
+    Route::post("{examId}/attempt/{attemptId}/review", "review")->whereNumber(['examId', 'attemptId'])->name("invigilate-review");
 });
 // Online Exam: question bank and exam builder (admin or Exam Controller).
 Route::middleware(\App\Http\Middleware\EnsureExamManager::class)->prefix('exam-manage')->group(function () {

@@ -36,6 +36,11 @@
         .btn-brand:hover { background: #5c0101; color: #FBD13A; }
         .save-state { font-size: 12.5px; }
         :focus-visible { outline: 3px solid #7A0202; outline-offset: 2px; }
+        .cam-box { position: fixed; right: 12px; bottom: 12px; z-index: 20; width: 132px; background: #2b1a1a; border-radius: 10px; padding: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+        .cam-box video { width: 124px; height: 93px; object-fit: cover; border-radius: 7px; display: block; transform: scaleX(-1); background: #000; }
+        .cam-box .cam-state { color: #fff; font-size: 11px; text-align: center; padding-top: 3px; }
+        .cam-box.bad { outline: 3px solid #b00020; }
+        @media (max-width: 575.98px) { .cam-box { width: 96px; } .cam-box video { width: 88px; height: 66px; } }
     </style>
 </head>
 <body>
@@ -50,6 +55,10 @@
 
     <main class="container-xl px-3 py-3">
         <div id="net-alert" class="alert alert-warning d-none" role="alert"><i class="bi bi-wifi-off me-1"></i>No connection. Keep this page open; answers will save when the connection is back.</div>
+        <div id="warn-box" aria-live="assertive"></div>
+        @if($exam->require_webcam)
+        <div id="cam-alert" class="alert alert-danger d-none" role="alert"></div>
+        @endif
         <div class="row g-3">
             <div class="col-lg-8">
                 <div class="ex-card" id="q-card" aria-live="polite">
@@ -74,6 +83,9 @@
         </div>
     </main>
 
+    @if($exam->require_webcam)
+    <div class="cam-box" id="cam-box" aria-label="Your camera"><video id="cam-video" muted playsinline autoplay></video><div class="cam-state" id="cam-state">Starting camera…</div></div>
+    @endif
     <x-copy-guard />
     <script>
     (function () {
@@ -183,10 +195,75 @@
         var hiddenAt = 0;
         document.addEventListener('visibilitychange', function () {
             if (document.hidden) { hiddenAt = Date.now(); }
-            else if (hiddenAt) { post('/event', { type: 'tab_hidden', seconds: Math.round((Date.now() - hiddenAt) / 1000) }); hiddenAt = 0; }
+            else if (hiddenAt) { post('/event', { type: 'tab_hidden', seconds: Math.round((Date.now() - hiddenAt) / 1000) }); hiddenAt = 0; P.afterTab(); }
         });
         window.addEventListener('offline', function () { $('net-alert').classList.remove('d-none'); });
         window.addEventListener('online', function () { $('net-alert').classList.add('d-none'); post('/event', { type: 'offline' }); });
+
+        function showWarnings(list) {
+            (list || []).forEach(function (m) {
+                $('warn-box').insertAdjacentHTML('beforeend', '<div class="alert alert-danger alert-dismissible" role="alert"><i class="bi bi-exclamation-triangle-fill me-1"></i><strong>Message from the invigilator:</strong> ' + esc(m) + '<button type="button" class="btn-close" aria-label="Close" onclick="this.parentNode.remove()"></button></div>');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Webcam (only when the exam needs it). Nothing is decided automatically: the page
+        // reports camera state and face count, and sends a photo only at the start and
+        // when there is a signal. A person reviews them.
+        var P = (function (on) {
+            var cam = on ? 'off' : null, faces = null, video = $('cam-video'), detector = null, stream = null;
+            var lastUp = {}, noFace = 0, pendingTab = false, started = false;
+            var canvas = document.createElement('canvas'); canvas.width = 320; canvas.height = 240;
+            function setState(t, bad) { if (!$('cam-state')) return; $('cam-state').textContent = t; $('cam-box').classList.toggle('bad', !!bad); }
+            function camAlert(html) { var a = $('cam-alert'); if (!a) return; if (html) { a.innerHTML = html; a.classList.remove('d-none'); } else a.classList.add('d-none'); }
+            function frame() { if (!video || !video.videoWidth) return null; canvas.getContext('2d').drawImage(video, 0, 0, 320, 240); return canvas; }
+            function upload(reason) {
+                var now = Date.now(); if (lastUp[reason] && now - lastUp[reason] < 120000) return; // one photo per signal every 2 min
+                var c = frame(); if (!c) return; lastUp[reason] = now;
+                c.toBlob(function (b) {
+                    if (!b) return;
+                    var fd = new FormData(); fd.append('photo', b, 'snap.jpg'); fd.append('reason', reason); if (faces != null) fd.append('faces', faces);
+                    fetch(base + '/snap', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' }, body: fd }).catch(function () {});
+                }, 'image/jpeg', 0.6);
+            }
+            function check() {
+                if (cam !== 'on' || ended) return;
+                if (!detector) { if (pendingTab) { pendingTab = false; upload('after_tab'); } return; }
+                var c = frame(); if (!c) return;
+                try { faces = detector.detect(c).detections.length; } catch (e) { return; }
+                if (faces === 0) { noFace++; setState('Face not visible', true); if (noFace >= 2) upload('no_face'); }
+                else { noFace = 0; setState(faces > 1 ? faces + ' faces seen' : 'Camera on', faces > 1); if (faces > 1) upload('multi_face'); }
+                if (pendingTab) { pendingTab = false; upload('after_tab'); }
+            }
+            function loadDetector() {
+                import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs').then(function (m) {
+                    return m.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm').then(function (fs) {
+                        return m.FaceDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: @json(asset('assets/models/blaze_face_short_range.tflite')), delegate: 'CPU' }, runningMode: 'IMAGE', minDetectionConfidence: 0.5 });
+                    });
+                }).then(function (d) { detector = d; check(); }).catch(function () { /* face count unavailable on this device: camera state is still reported */ });
+            }
+            function begin() {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { cam = 'none'; setState('No camera support', true); camAlert('<strong>Camera not available.</strong> This exam needs a webcam. Use an up-to-date Chrome, Edge or Firefox on a device with a camera.'); post('/event', { type: 'camera_denied', reason: 'unsupported' }); return; }
+                navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 320 }, height: { ideal: 240 }, facingMode: 'user' }, audio: false }).then(function (st) {
+                    var wasOff = started && cam !== 'on';
+                    stream = st; video.srcObject = st; cam = 'on'; started = true; camAlert(''); setState('Camera on');
+                    st.getVideoTracks().forEach(function (t) { t.addEventListener('ended', function () { cam = 'off'; setState('Camera off', true); camAlert('<strong>Your camera stopped.</strong> Turn it back on, then <button type="button" class="btn btn-sm btn-light" id="cam-retry">try again</button>.'); bindRetry(); post('/event', { type: 'camera_off' }); }); });
+                    video.onloadeddata = function () { setTimeout(function () { upload(wasOff ? 'camera_back' : 'start'); }, 1500); };
+                    if (!detector) loadDetector();
+                }).catch(function (e) {
+                    var denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+                    cam = denied ? 'denied' : 'none'; setState(denied ? 'Camera blocked' : 'No camera found', true);
+                    camAlert('<strong>' + (denied ? 'Camera permission is blocked.' : 'No camera was found.') + '</strong> This exam needs your webcam. ' + (denied ? 'Allow the camera for this site (lock icon in the address bar), then ' : 'Connect a camera, then ') + '<button type="button" class="btn btn-sm btn-light" id="cam-retry">try again</button>. You can keep answering meanwhile; the exam office will see that the camera was off.');
+                    bindRetry(); post('/event', { type: 'camera_denied', reason: e && e.name ? String(e.name).slice(0, 40) : 'error' });
+                });
+            }
+            function bindRetry() { var b = $('cam-retry'); if (b) b.addEventListener('click', begin); }
+            return {
+                start: function () { if (!on) return; begin(); setInterval(check, 30000); setTimeout(check, 8000); },
+                state: function () { return on ? { cam: cam, faces: cam === 'on' ? faces : null } : {}; },
+                afterTab: function () { if (on) pendingTab = true; }
+            };
+        })(@json((bool) $exam->require_webcam));
 
         fetch(base + '/paper', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
             .then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); })
@@ -194,7 +271,9 @@
                 if (d._status === 409 || !d.questions) { endExam(d.message, d.redirect); return; }
                 Q = d.questions; sync(d.remaining_s); state('All answers saved'); render();
                 setInterval(tick, 1000); tick();
-                setInterval(function () { post('/ping').then(function (r) { if (r._status === 409) endExam(r.message, r.redirect); else if (r.remaining_s != null) sync(r.remaining_s); }).catch(function () {}); }, 30000);
+                var beat = function () { post('/ping', P.state()).then(function (r) { if (r._status === 409) { endExam(r.message, r.redirect); return; } if (r.remaining_s != null) sync(r.remaining_s); showWarnings(r.warnings); }).catch(function () {}); };
+                setInterval(beat, 30000); setTimeout(beat, 5000);
+                P.start();
             }).catch(function () { $('q-card').innerHTML = '<div class="alert alert-danger">Could not load your paper. Check the connection and reload this page.</div>'; });
         window.addEventListener('beforeunload', function (e) { if (!ended && Object.keys(pending).length) { flush(); e.preventDefault(); e.returnValue = ''; } });
     })();

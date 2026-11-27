@@ -44,6 +44,26 @@ class ExamActor
         return null;
     }
 
+    /**
+     * Who may watch live exams: the admin, an Exam Controller, or an
+     * Invigilator. 'manager' (admin / Exam Controller) may record the review;
+     * 'institute' limits an Invigilator to one centre's students.
+     */
+    public static function invigilator(): ?array
+    {
+        $staff = Auth::guard('staff')->user();
+        if ($staff && $staff->is_active && in_array($staff->role, ['exam_controller', 'invigilator'], true)) {
+            return ['type' => 'staff', 'id' => (int) $staff->id, 'name' => $staff->name, 'manager' => $staff->role === 'exam_controller',
+                'institute' => $staff->role === 'invigilator' ? ($staff->institute_name ?: null) : null];
+        }
+        $admin = Auth::guard('admin')->user();
+        if ($admin) {
+            return ['type' => 'admin', 'id' => (int) $admin->getAuthIdentifier(), 'name' => 'Admin', 'manager' => true, 'institute' => null];
+        }
+
+        return null;
+    }
+
     public static function same(array $actor, ?string $type, $id): bool
     {
         return $actor['type'] === $type && (int) $actor['id'] === (int) $id;
@@ -69,7 +89,7 @@ class ExamActor
 
     public static function audit(string $action, ?string $subject = null, array $meta = []): void
     {
-        $actor = self::current() ?? self::evaluator() ?? \App\Http\Controllers\OnlineClassController::actor();
+        $actor = self::current() ?? self::evaluator() ?? self::invigilator() ?? \App\Http\Controllers\OnlineClassController::actor();
         DB::table('exam_audit_logs')->insert([
             'actor_type' => $actor['type'] ?? 'system',
             'actor_id' => $actor['id'] ?? null,

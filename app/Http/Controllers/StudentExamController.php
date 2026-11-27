@@ -59,7 +59,9 @@ class StudentExamController extends Controller
         }
         $exam = DB::table('exam_exams')->where('id', $attempt->exam_id)->first();
 
-        return view('studentsupport.online-exam.take', compact('attempt', 'exam', 'student'));
+        // The site blocks the camera everywhere (SecurityHeaders); only the exam page may use it, for invigilation.
+        return response()->view('studentsupport.online-exam.take', compact('attempt', 'exam', 'student'))
+            ->header('Permissions-Policy', ($exam->require_webcam ? 'camera=(self)' : 'camera=()') . ', microphone=(), geolocation=()');
     }
 
     public function paper(int $attemptId)
@@ -91,20 +93,61 @@ class StudentExamController extends Controller
         return response()->json($res + ['remaining_s' => $this->svc->remainingSeconds($attempt)]);
     }
 
-    public function ping(int $attemptId)
+    /** Heartbeat every 30 s: camera state and face count for the invigilator; returns warnings to show. */
+    public function ping(Request $request, int $attemptId)
     {
         $attempt = $this->liveAttempt($attemptId);
-        DB::table('exam_attempts')->where('id', $attempt->id)->update(['last_seen_at' => $this->svc->now()]);
+        $data = $request->validate(['cam' => 'nullable|in:on,off,denied,none', 'faces' => 'nullable|integer|min:0|max:20']);
+        $update = ['last_seen_at' => $this->svc->now()];
+        if (!empty($data['cam'])) {
+            $update['cam_state'] = $data['cam'];
+            $update['last_faces'] = $data['cam'] === 'on' ? ($data['faces'] ?? null) : null;
+        }
+        DB::table('exam_attempts')->where('id', $attempt->id)->update($update);
 
-        return response()->json(['remaining_s' => $this->svc->remainingSeconds($attempt)]);
+        $warnings = DB::table('exam_proctor_notes')->where('attempt_id', $attempt->id)->where('kind', 'warning')->whereNull('seen_at')->orderBy('id')->get(['id', 'body']);
+        if ($warnings->isNotEmpty()) {
+            DB::table('exam_proctor_notes')->whereIn('id', $warnings->pluck('id'))->update(['seen_at' => $this->svc->now()]);
+        }
+
+        return response()->json(['remaining_s' => $this->svc->remainingSeconds($attempt), 'warnings' => $warnings->pluck('body')]);
+    }
+
+    /**
+     * Webcam photo. The page sends one only at the start and when there is a
+     * signal (no face, more than one face, back from another tab, camera back).
+     * Stored on the private disk; deleted 30 days after results are released.
+     */
+    public function snap(Request $request, int $attemptId)
+    {
+        $attempt = $this->liveAttempt($attemptId);
+        $data = $request->validate([
+            'photo' => 'required|file|mimetypes:image/jpeg|max:300',
+            'reason' => 'required|in:start,no_face,multi_face,after_tab,camera_back',
+            'faces' => 'nullable|integer|min:0|max:20',
+        ]);
+        $now = $this->svc->now();
+        $recent = DB::table('exam_proctor_snapshots')->where('attempt_id', $attempt->id)->where('reason', $data['reason'])
+            ->where('created_at', '>', \Illuminate\Support\Carbon::parse($now, 'UTC')->subSeconds($data['reason'] === 'start' ? 3600 * 24 : 50))->exists();
+        if ($recent || DB::table('exam_proctor_snapshots')->where('attempt_id', $attempt->id)->count() >= 150) {
+            return response()->json(['ok' => true, 'stored' => false]);
+        }
+        $path = $request->file('photo')->storeAs('proctor/' . $attempt->exam_id . '/' . $attempt->id,
+            \Illuminate\Support\Carbon::parse($now)->format('YmdHis') . '-' . $data['reason'] . '-' . \Illuminate\Support\Str::random(6) . '.jpg', 'local');
+        DB::table('exam_proctor_snapshots')->insert(['attempt_id' => $attempt->id, 'reason' => $data['reason'], 'faces' => $data['faces'] ?? null, 'path' => $path, 'bytes' => (int) $request->file('photo')->getSize(), 'created_at' => $now]);
+        if (in_array($data['reason'], ['no_face', 'multi_face'], true)) {
+            $this->svc->event((int) $attempt->id, $data['reason'], $data['reason'] === 'multi_face' ? 'high' : 'med', ['faces' => $data['faces'] ?? null]);
+        }
+
+        return response()->json(['ok' => true, 'stored' => true]);
     }
 
     public function event(Request $request, int $attemptId)
     {
         $attempt = $this->liveAttempt($attemptId);
-        $data = $request->validate(['type' => 'required|in:tab_hidden,window_blur,fullscreen_exit,copy_paste,offline', 'seconds' => 'nullable|integer|min:0|max:86400']);
-        $severity = in_array($data['type'], ['tab_hidden', 'fullscreen_exit'], true) ? 'med' : 'low';
-        $this->svc->event((int) $attempt->id, $data['type'], $severity, ['seconds' => $data['seconds'] ?? null]);
+        $data = $request->validate(['type' => 'required|in:tab_hidden,window_blur,fullscreen_exit,copy_paste,offline,camera_off,camera_denied', 'reason' => 'nullable|string|max:40', 'seconds' => 'nullable|integer|min:0|max:86400']);
+        $severity = in_array($data['type'], ['camera_off', 'camera_denied'], true) ? 'high' : (in_array($data['type'], ['tab_hidden', 'fullscreen_exit'], true) ? 'med' : 'low');
+        $this->svc->event((int) $attempt->id, $data['type'], $severity, array_filter(['seconds' => $data['seconds'] ?? null, 'reason' => $data['reason'] ?? null], fn ($v) => $v !== null));
 
         return response()->json(['ok' => true]);
     }

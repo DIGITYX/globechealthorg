@@ -28,6 +28,6 @@ class ExamNoticeMail extends Mailable
 
     public function content(): Content
     {
-        return new Content(view: 'emails.exam-notice');
+        return new Content(view: str_starts_with($this->kind, 'class_') ? 'emails.class-notice' : 'emails.exam-notice');
     }
 }

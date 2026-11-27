@@ -34,6 +34,7 @@ class StudentClassController extends Controller
 
     public function index()
     {
+        \App\Support\ExamMailer::tick();
         $student = $this->student();
         if (!$student) {
             session(['student_return' => route('online-class')]);

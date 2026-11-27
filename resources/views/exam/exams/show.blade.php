@@ -201,7 +201,8 @@
                     </ul>
                 </details>
             @endif
-            <p class="small text-muted mt-2 mb-0">Emails go out a few at a time in the background. Students without a valid email still see everything in the Online Exam Portal.</p>
+            <p class="small text-muted mt-2 mb-0">Emails go out a few at a time in the background. Students without a valid email still see everything in the Online Exam Portal.
+                @if($cron = \App\Support\ExamMailer::cronLastRun()) Background sender last ran {{ $cron }}.@else The background sender (cron job) has not run yet, so emails go out when exam pages are opened.@endif</p>
         @endif
     </div>
 </x-panel-page>

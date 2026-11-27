@@ -154,6 +154,7 @@ class ExamMailer
         }
         \Illuminate\Support\defer(function () {
             self::queueDueReminders();
+            ClassMailer::queueDueReminders();
             self::drain();
         });
     }
@@ -176,6 +177,10 @@ class ExamMailer
                 if (in_array($row->kind, ['published', 'reminder'], true)
                     && DB::table('exam_exams')->where('id', $row->exam_id)->value('status') !== 'published') {
                     DB::table('exam_mail_outbox')->where('id', $row->id)->update(['status' => 'skipped', 'last_error' => 'Exam no longer published', 'updated_at' => now()]);
+                    continue;
+                }
+                if (str_starts_with($row->kind, 'class_') && !ClassMailer::stillValid($row)) {
+                    DB::table('exam_mail_outbox')->where('id', $row->id)->update(['status' => 'skipped', 'last_error' => 'Class cancelled, moved or over', 'updated_at' => now()]);
                     continue;
                 }
                 $to = self::deliverTo($row->to_email);
@@ -225,6 +230,14 @@ class ExamMailer
         }
 
         return $out;
+    }
+
+    /** When the cron job last ran the sender (null = never; then only page visits send). */
+    public static function cronLastRun(): ?string
+    {
+        $v = Cache::get('mail-cron-last-run');
+
+        return $v ? Carbon::parse($v)->tz(self::TZ)->format('d M Y, h:i A') . ' IST' : null;
     }
 
     /** Real address on the live site; the test inbox anywhere else. */

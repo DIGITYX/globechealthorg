@@ -16,7 +16,8 @@ Schedule::call(function () {
 // Online Exam emails: queue 24-hour reminders and send waiting emails.
 // Also runs from exam pages, so it works even without a cron job.
 Artisan::command('exam:mail {--limit=60}', function () {
-    $r = \App\Support\ExamMailer::queueDueReminders();
+    \Illuminate\Support\Facades\Cache::put('mail-cron-last-run', now('UTC')->toIso8601String(), 7 * 86400);
+    $r = \App\Support\ExamMailer::queueDueReminders() + \App\Support\ClassMailer::queueDueReminders();
     [$sent, $failed] = \App\Support\ExamMailer::drain((int) $this->option('limit'), 50);
     $this->info("reminders queued: $r, sent: $sent, failed: $failed");
 })->purpose('Send Online Exam email notifications');

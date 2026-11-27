@@ -20,6 +20,14 @@
             </div>
         </div>
         @if($class->status === 'cancelled')<div class="alert alert-secondary small mt-2 mb-0">Cancelled: {{ $class->cancel_reason }}</div>@endif
+        @if($mailStats = \App\Support\ClassMailer::stats($class->id))
+            <div class="small text-muted mt-2"><i class="bi bi-envelope me-1"></i>Emails to students:
+                @foreach(\App\Support\ClassMailer::KIND_LABELS as $k => $label)
+                    @continue(!isset($mailStats[$k]))
+                    <span class="me-2">{{ $label }}: {{ $mailStats[$k]['sent'] ?? 0 }} sent{{ ($mailStats[$k]['queued'] ?? 0) ? ', ' . $mailStats[$k]['queued'] . ' waiting' : '' }}{{ ($mailStats[$k]['failed'] ?? 0) ? ', ' . $mailStats[$k]['failed'] . ' failed' : '' }}{{ ($mailStats[$k]['no_email'] ?? 0) ? ', ' . $mailStats[$k]['no_email'] . ' without email' : '' }}.</span>
+                @endforeach
+            </div>
+        @endif
     </div>
 
     <div class="row g-3">

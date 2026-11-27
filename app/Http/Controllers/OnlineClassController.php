@@ -83,37 +83,47 @@ class OnlineClassController extends Controller
         $series = $repeat > 1 ? Str::random(20) : null;
         $start = Carbon::parse($data['starts_local'], self::TZ)->utc();
         $firstId = null;
+        $ids = [];
         for ($i = 0; $i < $repeat; $i++) {
             $id = DB::table('online_classes')->insertGetId($this->row($data) + [
                 'starts_at' => $start->copy()->addWeeks($i), 'series_key' => $series, 'status' => 'scheduled', 'link_source' => 'manual',
                 'created_by_type' => $actor['type'], 'created_by' => $actor['id'], 'created_at' => now(), 'updated_at' => now(),
             ]);
             $firstId ??= $id;
+            $ids[] = $id;
         }
         ExamActor::audit('class.scheduled', 'class:' . $firstId, ['count' => $repeat]);
+        $mails = \App\Support\ClassMailer::scheduled($ids);
 
-        return redirect()->route('class-manage')->with('success', $repeat > 1 ? "$repeat weekly classes scheduled." : 'Class scheduled.');
+        return redirect()->route('class-manage')->with('success', ($repeat > 1 ? "$repeat weekly classes scheduled." : 'Class scheduled.') . " $mails student email(s) are being sent.");
     }
 
     public function update(Request $request, int $id)
     {
         abort_unless(self::actor()['manager'], 403);
-        $this->find($id);
+        $before = $this->find($id);
         $data = $this->validated($request, false);
         DB::table('online_classes')->where('id', $id)->update($this->row($data) + ['starts_at' => Carbon::parse($data['starts_local'], self::TZ)->utc(), 'updated_at' => now()]);
         ExamActor::audit('class.updated', 'class:' . $id);
+        $after = $this->find($id);
+        $note = '';
+        if ($before->status === 'scheduled' && Carbon::parse($before->starts_at, 'UTC')->ne(Carbon::parse($after->starts_at, 'UTC'))) {
+            $note = ' ' . \App\Support\ClassMailer::changed($after, $before->starts_at) . ' student(s) are being emailed the new time.';
+        }
 
-        return redirect()->route('class-show', $id)->with('success', 'Class updated.');
+        return redirect()->route('class-show', $id)->with('success', 'Class updated.' . $note);
     }
 
     public function cancel(Request $request, int $id)
     {
         abort_unless(self::actor()['manager'], 403);
         $data = $request->validate(['reason' => 'required|string|min:3|max:255']);
+        $class = $this->find($id);
         DB::table('online_classes')->where('id', $id)->update(['status' => 'cancelled', 'cancel_reason' => $data['reason'], 'updated_at' => now()]);
         ExamActor::audit('class.cancelled', 'class:' . $id, $data);
+        $mails = $class->status === 'scheduled' ? \App\Support\ClassMailer::cancelled($class, $data['reason']) : 0;
 
-        return back()->with('success', 'Class cancelled. Students see it as cancelled.');
+        return back()->with('success', "Class cancelled. Students see it as cancelled; $mails email(s) are being sent.");
     }
 
     /** Roster, attendance, materials and the Meet link of one class. */

@@ -18,6 +18,7 @@ class StaffController extends Controller
         return view('staff.dashboard', [
             'staff' => $staff,
             'duties' => StaffMember::ROLE_DUTIES[$staff->role] ?? '',
+            'desk' => in_array($staff->role, ['teacher', 'academic_admin'], true) ? \App\Support\TeacherDesk::for($staff) : null,
         ]);
     }
 

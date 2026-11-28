@@ -44,7 +44,7 @@ class StaffMember extends Authenticatable
         'accounts' => 'Student fee plans, fee accounts, receipts and the dues report.',
         'counsellor' => 'Admission enquiries: follow-ups, counselling notes and conversions.',
         'hr' => 'Employees, attendance and payroll (payslips).',
-        'teacher' => 'Own Google Meet classes, class materials and attendance.',
+        'teacher' => 'Own online classes (free Jitsi rooms or Google Meet), class materials, attendance, student doubts and assignment marking.',
     ];
 
     public function roleLabel(): string

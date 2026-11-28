@@ -2,6 +2,9 @@
     <x-slot:actions>
         <form method="POST" action="{{ route('staff-logout') }}">@csrf<button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-box-arrow-right me-1"></i>Sign out</button></form>
     </x-slot:actions>
+    @if($desk)
+        @include('staff._teacher-desk')
+    @endif
     <div class="row g-3">
         <div class="col-lg-8">
             <div class="pp-card mb-3">

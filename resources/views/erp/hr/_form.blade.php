@@ -1,0 +1,20 @@
+{{-- Employee add / edit form. $e = null when adding. --}}
+<form method="POST" action="{{ $action }}" class="row g-2 mt-1">
+    @csrf
+    <div class="col-md-4"><label class="form-label small" for="hn">Full name</label><input class="form-control form-control-sm" id="hn" name="name" required maxlength="250" value="{{ old('name', $e->name ?? '') }}"></div>
+    <div class="col-md-4"><label class="form-label small" for="hd">Designation</label><input class="form-control form-control-sm" id="hd" name="designation" maxlength="120" value="{{ old('designation', $e->designation ?? '') }}" placeholder="e.g. Lab instructor"></div>
+    <div class="col-md-4"><label class="form-label small" for="hp">Department</label><input class="form-control form-control-sm" id="hp" name="department" maxlength="120" value="{{ old('department', $e->department ?? '') }}" placeholder="e.g. Academics, Office"></div>
+    <div class="col-md-3"><label class="form-label small" for="hm">Phone</label><input class="form-control form-control-sm" id="hm" name="phone" maxlength="20" value="{{ old('phone', $e->phone ?? '') }}"></div>
+    <div class="col-md-4"><label class="form-label small" for="he">Email</label><input type="email" class="form-control form-control-sm" id="he" name="email" maxlength="250" value="{{ old('email', $e->email ?? '') }}"></div>
+    <div class="col-md-2"><label class="form-label small" for="hj">Joined on</label><input type="date" class="form-control form-control-sm" id="hj" name="joined_on" required value="{{ old('joined_on', $e->joined_on ?? now('Asia/Kolkata')->toDateString()) }}"></div>
+    <div class="col-md-3"><label class="form-label small" for="ht">Type</label><select class="form-select form-select-sm" id="ht" name="employment_type">@foreach(\App\Http\Controllers\ErpHrController::TYPES as $k => $v)<option value="{{ $k }}" {{ old('employment_type', $e->employment_type ?? 'full_time') === $k ? 'selected' : '' }}>{{ $v }}</option>@endforeach</select></div>
+    <div class="col-md-3"><label class="form-label small" for="hs">Monthly salary (₹)</label><input type="number" step="0.01" min="0" class="form-control form-control-sm" id="hs" name="monthly_salary" required value="{{ old('monthly_salary', isset($e) ? (float) $e->monthly_salary : '') }}"></div>
+    <div class="col-md-3"><label class="form-label small" for="hb">Bank account no.{{ isset($e) && $e->bank_account ? ' (blank = keep)' : '' }}</label><input class="form-control form-control-sm" id="hb" name="bank_account" inputmode="numeric" maxlength="20" autocomplete="off"></div>
+    <div class="col-md-2"><label class="form-label small" for="hi">IFSC</label><input class="form-control form-control-sm" id="hi" name="bank_ifsc" maxlength="11" value="{{ old('bank_ifsc', $e->bank_ifsc ?? '') }}"></div>
+    <div class="col-md-4"><label class="form-label small" for="hl">Staff login (optional)</label><select class="form-select form-select-sm" id="hl" name="staff_member_id"><option value="">Not linked</option>@if(isset($e) && $e->staff_member_id)<option value="{{ $e->staff_member_id }}" selected>{{ \App\Support\ExamActor::label('staff', $e->staff_member_id) }} (linked)</option>@endif @foreach($staff as $s)<option value="{{ $s->id }}">{{ $s->name }} ({{ $s->role }})</option>@endforeach</select></div>
+    @isset($e)
+        <div class="col-md-3"><label class="form-label small" for="hst">Status</label><select class="form-select form-select-sm" id="hst" name="status"><option value="active" {{ $e->status === 'active' ? 'selected' : '' }}>Working</option><option value="left" {{ $e->status === 'left' ? 'selected' : '' }}>Left</option></select></div>
+        <div class="col-md-3"><label class="form-label small" for="hlo">Left on</label><input type="date" class="form-control form-control-sm" id="hlo" name="left_on" value="{{ $e->left_on }}"></div>
+    @endisset
+    <div class="col-12"><button class="btn btn-sm btn-brand" type="submit">{{ isset($e) ? 'Save' : 'Add employee' }}</button> <span class="small text-muted ms-2">Bank account numbers are stored encrypted and shown masked.</span></div>
+</form>

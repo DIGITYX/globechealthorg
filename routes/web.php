@@ -830,6 +830,10 @@ Route::middleware(\App\Http\Middleware\EnsureStaff::class)->controller(\App\Http
     Route::post("staff/password", "changePassword")->name("staff-password")->middleware('throttle:10,1');
     Route::post("staff/logout", "logout")->name("staff-logout");
 });
+Route::middleware(\App\Http\Middleware\EnsureStaff::class)->controller(\App\Http\Controllers\StaffPayslipController::class)->group(function () {
+    Route::get("staff/payslips", "index")->name("staff-payslips");
+    Route::get("staff/payslips/{id}", "show")->whereNumber('id')->name("staff-payslip");
+});
 // Admin: staff accounts / roles and exam-mode review (Online Exam, step 1).
 Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminStaffController::class)->group(function () {
     Route::get("admin/staff", "index")->name("admin-staff");
@@ -900,6 +904,21 @@ Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/finan
     Route::post("entries/{id}/void", "void")->whereNumber('id')->name("erp-entry-void");
     Route::get("entries/{id}/bill", "bill")->whereNumber('id')->name("erp-entry-bill");
     Route::post("categories", "addCategory")->name("erp-category-store");
+});
+// ERP — HR and payroll (admin, HR or Accounts staff).
+Route::middleware(\App\Http\Middleware\EnsureHr::class)->prefix('erp/hr')->controller(\App\Http\Controllers\ErpHrController::class)->group(function () {
+    Route::get("/", "employees")->name("erp-employees");
+    Route::post("employees", "storeEmployee")->name("erp-employee-store");
+    Route::get("employees/{id}", "employee")->whereNumber('id')->name("erp-employee");
+    Route::post("employees/{id}", "updateEmployee")->whereNumber('id')->name("erp-employee-update");
+    Route::get("attendance", "attendance")->name("erp-attendance");
+    Route::post("attendance", "saveAttendance")->name("erp-attendance-save");
+    Route::get("payroll", "payroll")->name("erp-payroll");
+    Route::post("payroll/generate", "generate")->name("erp-payroll-generate");
+    Route::post("payroll/finalize", "finalize")->name("erp-payroll-finalize");
+    Route::post("payslips/{id}", "updateSlip")->whereNumber('id')->name("erp-payslip-update");
+    Route::post("payslips/{id}/pay", "pay")->whereNumber('id')->name("erp-payslip-pay");
+    Route::get("payslips/{id}", "payslip")->whereNumber('id')->name("erp-payslip");
 });
 // ERP — admission enquiries / CRM (admin or Admission Counsellor).
 Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm')->controller(\App\Http\Controllers\ErpCrmController::class)->group(function () {

@@ -182,6 +182,9 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-entries') }}"><i class="bi bi-wallet me-2"></i>expenses &amp; other income</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-report') }}"><i class="bi bi-graph-up me-2"></i>income &amp; expense report</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-crm') }}"><i class="bi bi-person-rolodex me-2"></i>admission enquiries (crm)</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-employees') }}"><i class="bi bi-people me-2"></i>employees (hr)</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-attendance') }}"><i class="bi bi-calendar-check me-2"></i>staff attendance</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-payroll') }}"><i class="bi bi-cash-stack me-2"></i>payroll</li>
         </ul>
     </div>
 

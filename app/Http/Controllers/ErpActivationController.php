@@ -85,5 +85,6 @@ class ErpActivationController extends Controller
         PortalAccess::forget($r->student_source, $r->enrollment_no);
         DB::table('exam_audit_logs')->insert(['actor_type' => $actor['type'], 'actor_id' => $actor['id'], 'action' => 'portal.activation_' . $status, 'subject' => 'activation:' . $id,
             'meta' => json_encode(['enrollment' => $r->enrollment_no, 'until' => $until?->toDateString()]), 'ip' => request()->ip(), 'created_at' => now('UTC')]);
+        \App\Support\PortalNotifier::decided($id);
     }
 }

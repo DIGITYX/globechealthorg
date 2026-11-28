@@ -39,11 +39,23 @@ class PortalAccess
         if (!Schema::hasTable($table)) {
             return null;
         }
-        $cols = array_values(array_filter(array_merge([$monthCol, 'created_at'], $yearCols), fn ($c) => Schema::hasColumn($table, $c)));
-        $row = DB::table($table)->where($enrollCol, $enrollmentNo)->first($cols);
-        if (!$row) {
-            return null;
-        }
+        $row = DB::table($table)->where($enrollCol, $enrollmentNo)->first(self::columns($source));
+
+        return $row ? self::admissionFromRow($source, $row) : null;
+    }
+
+    /** Columns needed to work out the admission date of a student table. */
+    public static function columns(string $source): array
+    {
+        [$table] = ExamModeService::SOURCES[$source];
+        [$monthCol, $yearCols] = self::ADMISSION[$source];
+
+        return array_values(array_filter(array_merge([$monthCol, 'created_at'], $yearCols), fn ($c) => Schema::hasColumn($table, $c)));
+    }
+
+    public static function admissionFromRow(string $source, object $row): ?Carbon
+    {
+        [$monthCol, $yearCols] = self::ADMISSION[$source];
         $year = null;
         foreach ($yearCols as $c) {
             if (isset($row->$c) && preg_match('/(19|20)\d{2}/', (string) $row->$c, $m)) {
@@ -91,6 +103,43 @@ class PortalAccess
         $from = $s['until'] && $s['until']->gte($today) ? $s['until']->copy()->addDay() : $today;
 
         return [$from, $from->copy()->addYear()->subDay()];
+    }
+
+    /**
+     * Portal state for many students at once (one query per student table +
+     * one for activations). $institute limits it to one centre's students.
+     * Each row: source, enrollment_no, name, course, admission, until, active, days_left.
+     */
+    public static function bulk(?string $institute = null): \Illuminate\Support\Collection
+    {
+        $paid = DB::table('portal_activations')->where('status', 'approved')
+            ->select('student_source', 'enrollment_no', DB::raw('MAX(valid_until) u'))->groupBy('student_source', 'enrollment_no')->get()
+            ->mapWithKeys(fn ($r) => [$r->student_source . '|' . $r->enrollment_no => $r->u]);
+        $pending = DB::table('portal_activations')->where('status', 'pending')->get(['student_source', 'enrollment_no'])
+            ->mapWithKeys(fn ($r) => [$r->student_source . '|' . $r->enrollment_no => true]);
+        $today = Carbon::today('Asia/Kolkata');
+        $free = (int) config('portal.free_months', 12);
+        $out = collect();
+        foreach (ExamModeService::SOURCES as $source => [$table, $enrollCol, $nameExpr, $instCol]) {
+            if (!isset(self::ADMISSION[$source]) || !Schema::hasTable($table)) {
+                continue;
+            }
+            $courseCol = ['online' => 'online_applicant_chcourse', 'institute' => 'applicant_course', 'admin' => 'applicant_course'][$source] ?? 'old_course';
+            $rows = DB::table($table)->whereNotNull($enrollCol)->where($enrollCol, '!=', '')
+                ->when($institute, fn ($q) => $q->where($instCol, $institute))
+                ->select(array_merge(self::columns($source), [DB::raw("$enrollCol AS enr"), DB::raw("$nameExpr AS nm"), DB::raw("$courseCol AS crs")]))->get();
+            foreach ($rows as $r) {
+                $adm = self::admissionFromRow($source, $r);
+                $freeUntil = $adm ? $adm->copy()->addMonths($free)->subDay() : null;
+                $p = $paid[$source . '|' . $r->enr] ?? null;
+                $until = collect([$freeUntil, $p ? Carbon::parse($p, 'Asia/Kolkata') : null])->filter()->max();
+                $active = $adm === null && !$p ? true : ($until !== null && $today->lte($until));
+                $out->push(['source' => $source, 'enrollment_no' => $r->enr, 'name' => trim((string) $r->nm), 'course' => $r->crs, 'admission' => $adm, 'until' => $until,
+                    'active' => $active, 'days_left' => $until ? (int) $today->diffInDays($until, false) : null, 'pending' => isset($pending[$source . '|' . $r->enr])]);
+            }
+        }
+
+        return $out;
     }
 
     public static function forget(string $source, string $enrollmentNo): void

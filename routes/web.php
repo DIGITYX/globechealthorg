@@ -1272,6 +1272,7 @@ Route::middleware("auth:center")->group(function () {
     // ─── All other routes — blocked when expired ───
     Route::middleware("check.institute.expiry")->group(function () {
     Route::get("institute/my-students", "FetchMyStudents")->name("institute-my-students");
+    Route::get("institute/portal-status", [\App\Http\Controllers\InstitutePortalStatusController::class, "index"])->name("institute-portal-status");
     Route::get("institute/fetch-academic-details/{enrollmentNo}", "InstituteFetchAcademicDetails")->name("institute-fetch-academic-details");
     Route::get("institute/student-details/{id}", "GetStudentDetails")->name("institute-student-details");
     Route::get("institute/edit-student/{enrollment}", "EditInstituteStudent")->name("institute-edit-student");

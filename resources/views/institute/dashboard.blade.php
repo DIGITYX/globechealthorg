@@ -220,6 +220,7 @@
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-wallet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-wallet-view" type="button" role="tab" aria-controls="v-pills-wallet-view" aria-selected="false">wallet</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-renewal-tab" data-bs-toggle="pill" data-bs-target="#v-pills-renewal-view" type="button" role="tab" aria-controls="v-pills-renewal-view" aria-selected="false"><i class="bi bi-arrow-repeat me-1"></i>renewal</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-center-fee-tab" data-bs-toggle="pill" data-bs-target="#v-pills-center-fee-view" type="button" role="tab" aria-controls="v-pills-center-fee-view" aria-selected="false"><i class="bi bi-currency-rupee me-1"></i>center fee</button>
+                    <a href="{{ route('institute-portal-status') }}" class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-person-lock me-1"></i>student portal status</a>
                     <button class="nav-link d-none" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile-view" type="button" role="tab" aria-controls="v-pills-profile-view"></button>
 
 

@@ -23,6 +23,7 @@ class AdminOverview
         'affiliation_applications' => 'Affiliation applications',
         'employer_registrations'   => 'Employer registrations',
         'exam_form_applications'   => 'Examination forms',
+        'portal_activations'       => 'Portal activation requests',
     ];
 
     /** Messages that are only "read / unread". */

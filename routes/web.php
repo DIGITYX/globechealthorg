@@ -861,6 +861,21 @@ Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\A
     Route::get("online-class/{id}/join", "join")->whereNumber('id')->name("online-class-join")->middleware('throttle:30,1');
     Route::get("online-class/{id}/material/{materialId}", "material")->whereNumber(['id', 'materialId'])->name("online-class-material");
 });
+// Doubt clearance: students ask, teachers answer.
+Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\App\Http\Controllers\DoubtController::class)->group(function () {
+    Route::get("doubts", "index")->name("doubts");
+    Route::post("doubts", "store")->name("doubt-store")->middleware('throttle:10,1');
+    Route::get("doubts/{id}", "show")->whereNumber('id')->name("doubt");
+    Route::post("doubts/{id}/reply", "reply")->whereNumber('id')->name("doubt-reply")->middleware('throttle:20,1');
+    Route::post("doubts/{id}/solved", "solve")->whereNumber('id')->name("doubt-solve");
+});
+Route::get("doubts/file/{messageId}", [\App\Http\Controllers\DoubtController::class, "file"])->whereNumber('messageId')->name("doubt-file");
+Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('doubt-desk')->controller(\App\Http\Controllers\DoubtController::class)->group(function () {
+    Route::get("/", "desk")->name("doubt-desk");
+    Route::get("{id}", "deskShow")->whereNumber('id')->name("doubt-desk-show");
+    Route::post("{id}/answer", "answer")->whereNumber('id')->name("doubt-answer")->middleware('throttle:60,1');
+    Route::post("{id}/assign", "assign")->whereNumber('id')->name("doubt-assign");
+});
 Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('class-manage')->controller(\App\Http\Controllers\OnlineClassController::class)->group(function () {
     Route::get("/", "index")->name("class-manage");
     Route::get("new", "create")->name("class-create");

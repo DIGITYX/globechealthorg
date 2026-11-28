@@ -37,6 +37,8 @@
                     @if(in_array($staff->role, ['academic_admin', 'teacher'], true))
                         <li class="list-group-item d-flex justify-content-between"><span><i class="bi bi-camera-video me-2"></i>Online classes</span><a href="{{ route('class-manage') }}" class="stretched-link small">Open</a></li>
                         <a href="{{ route('lms-manage') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-collection-play me-2"></i>Learning courses (LMS)</span><i class="bi bi-chevron-right"></i></a>
+                        @php $openDoubts = \App\Http\Controllers\DoubtController::openCount(); @endphp
+                        <a href="{{ route('doubt-desk') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-question-circle me-2"></i>Student doubts @if($openDoubts)<span class="badge text-bg-danger ms-1">{{ $openDoubts }} waiting</span>@endif</span><i class="bi bi-chevron-right"></i></a>
                     @endif
                 </ul>
             </div>

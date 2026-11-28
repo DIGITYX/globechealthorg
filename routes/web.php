@@ -861,6 +861,17 @@ Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\A
     Route::get("online-class/{id}/join", "join")->whereNumber('id')->name("online-class-join")->middleware('throttle:30,1');
     Route::get("online-class/{id}/material/{materialId}", "material")->whereNumber(['id', 'materialId'])->name("online-class-material");
 });
+// Attendance register: teachers / academic admins / admin / study centres take it; students see their own.
+Route::middleware(\App\Http\Middleware\EnsureAttendanceTaker::class)->prefix('attendance')->controller(\App\Http\Controllers\AttendanceController::class)->group(function () {
+    Route::get("/", "index")->name("attendance");
+    Route::post("/", "start")->name("attendance-start");
+    Route::get("register", "register")->name("attendance-register");
+    Route::get("{id}", "take")->whereNumber('id')->name("attendance-take");
+    Route::post("{id}/save", "save")->whereNumber('id')->name("attendance-save");
+    Route::post("{id}/delete", "destroy")->whereNumber('id')->name("attendance-delete");
+});
+Route::get("my-attendance", [\App\Http\Controllers\AttendanceController::class, "mine"])->name("my-attendance")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
+
 // Notification bell (students, staff, admin).
 Route::controller(\App\Http\Controllers\NotificationController::class)->group(function () {
     Route::get("notifications", "index")->name("notifications");

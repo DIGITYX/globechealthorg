@@ -12,6 +12,7 @@
         <a href="{{ route('learn') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('learn*') ? 'active' : '' }}"><i class="bi bi-collection-play me-1" aria-hidden="true"></i>My Learning</a>
         <a href="{{ route('my-fees') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('my-fees*') ? 'active' : '' }}"><i class="bi bi-wallet2 me-1" aria-hidden="true"></i>My Fees</a>
         <a href="{{ route('online-class') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('online-class*') ? 'active' : '' }}"><i class="bi bi-camera-video me-1" aria-hidden="true"></i>Online Class</a>
+        <a href="{{ route('my-attendance') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('my-attendance') ? 'active' : '' }}"><i class="bi bi-calendar-check me-1" aria-hidden="true"></i>Attendance</a>
         <a href="{{ route('doubts') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('doubt*') ? 'active' : '' }}"><i class="bi bi-question-circle me-1" aria-hidden="true"></i>Ask a Doubt</a>
         <a href="{{ route('refer') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('refer') ? 'active' : '' }}"><i class="bi bi-gift me-1" aria-hidden="true"></i>Refer a Friend</a>
         <x-notification-bell />

@@ -12,6 +12,7 @@ Disallow: /lms-manage
 Disallow: /learn
 Disallow: /erp
 Disallow: /my-fees
+Disallow: /portal-activation
 Disallow: /online-exam/
 
 Sitemap: https://globechealth.ac.in/sitemap.xml

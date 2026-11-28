@@ -11,6 +11,7 @@
     <nav class="erp-nav" aria-label="Fees sections">
         <a class="btn btn-brand" href="{{ route('erp-students') }}"><i class="bi bi-person-lines-fill me-1"></i>Students &amp; receipts</a>
         <a class="btn btn-outline-secondary" href="{{ route('erp-plans') }}"><i class="bi bi-list-check me-1"></i>Fee plans</a>
+        <a class="btn btn-outline-secondary" href="{{ route('erp-activations') }}"><i class="bi bi-unlock me-1"></i>Portal activation</a>
         <a class="btn btn-outline-secondary" href="{{ route('erp-dues') }}"><i class="bi bi-exclamation-diamond me-1"></i>Dues report</a>
         <a class="btn btn-outline-secondary" href="{{ route('erp-entries') }}"><i class="bi bi-wallet me-1"></i>Expenses &amp; other income</a>
         <a class="btn btn-outline-secondary" href="{{ route('erp-report') }}"><i class="bi bi-graph-up me-1"></i>Income &amp; expense</a>

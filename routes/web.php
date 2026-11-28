@@ -843,7 +843,7 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminStaffCont
     Route::post("admin/exam-mode", "decideExamMode")->name("admin-exam-mode-decide");
 });
 // Online Exam Portal (students). Only these exam pages are time-gated; the student portal is always open.
-Route::controller(\App\Http\Controllers\StudentExamController::class)->group(function () {
+Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\App\Http\Controllers\StudentExamController::class)->group(function () {
     Route::get("online-exam", "index")->name("online-exam");
     Route::get("online-exam/results", "results")->name("online-exam-results");
     Route::post("online-exam/{examId}/start", "start")->whereNumber('examId')->name("online-exam-start")->middleware('throttle:20,1');
@@ -856,7 +856,7 @@ Route::controller(\App\Http\Controllers\StudentExamController::class)->group(fun
     Route::post("online-exam/attempt/{attemptId}/submit", "submit")->whereNumber('attemptId')->middleware('throttle:20,1');
 });
 // Online Class (Google Meet). Students: only through the portal Join button.
-Route::controller(\App\Http\Controllers\StudentClassController::class)->group(function () {
+Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\App\Http\Controllers\StudentClassController::class)->group(function () {
     Route::get("online-class", "index")->name("online-class");
     Route::get("online-class/{id}/join", "join")->whereNumber('id')->name("online-class-join")->middleware('throttle:30,1');
     Route::get("online-class/{id}/material/{materialId}", "material")->whereNumber(['id', 'materialId'])->name("online-class-material");
@@ -905,6 +905,16 @@ Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/finan
     Route::get("entries/{id}/bill", "bill")->whereNumber('id')->name("erp-entry-bill");
     Route::post("categories", "addCategory")->name("erp-category-store");
 });
+// Student portal activation: students send payment proof; the office approves (admin or Accounts).
+Route::get("portal-activation", [\App\Http\Controllers\PortalActivationController::class, "show"])->name("portal-activation");
+Route::post("portal-activation", [\App\Http\Controllers\PortalActivationController::class, "store"])->name("portal-activation-store")->middleware('throttle:6,1');
+Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/activations')->controller(\App\Http\Controllers\ErpActivationController::class)->group(function () {
+    Route::get("/", "index")->name("erp-activations");
+    Route::post("manual", "manual")->name("erp-activation-manual");
+    Route::post("{id}/approve", "approve")->whereNumber('id')->name("erp-activation-approve");
+    Route::post("{id}/reject", "reject")->whereNumber('id')->name("erp-activation-reject");
+    Route::get("{id}/proof", "screenshot")->whereNumber('id')->name("erp-activation-file");
+});
 // ERP — HR and payroll (admin, HR or Accounts staff).
 Route::middleware(\App\Http\Middleware\EnsureHr::class)->prefix('erp/hr')->controller(\App\Http\Controllers\ErpHrController::class)->group(function () {
     Route::get("/", "employees")->name("erp-employees");
@@ -930,10 +940,10 @@ Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm')->con
     Route::post("{id}/activity", "activity")->whereNumber('id')->name("erp-lead-activity");
 });
 // Students: own fees and receipts.
-Route::get("my-fees", [\App\Http\Controllers\StudentFeeController::class, "index"])->name("my-fees");
-Route::get("my-fees/receipt/{receiptId}", [\App\Http\Controllers\StudentFeeController::class, "receipt"])->whereNumber('receiptId')->name("my-fees-receipt");
+Route::get("my-fees", [\App\Http\Controllers\StudentFeeController::class, "index"])->name("my-fees")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
+Route::get("my-fees/receipt/{receiptId}", [\App\Http\Controllers\StudentFeeController::class, "receipt"])->whereNumber('receiptId')->name("my-fees-receipt")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
 // LMS — students ("My Learning").
-Route::controller(\App\Http\Controllers\LmsLearnController::class)->group(function () {
+Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\App\Http\Controllers\LmsLearnController::class)->group(function () {
     Route::get("learn", "index")->name("learn");
     Route::get("learn/{id}", "course")->whereNumber('id')->name("learn-course");
     Route::get("learn/{id}/lesson/{lessonId}", "course")->whereNumber(['id', 'lessonId'])->name("learn-lesson");
@@ -1196,9 +1206,9 @@ Route::controller(AdminController::class)->group(function () {
 Route::controller(StudentSupportController::class)->group(function () {
     Route::get("studentmarksheet", "StudentMarkSheet");
     Route::get("studentcertificate", "StudentCertificate");
-    Route::get("student-portal", [\App\Http\Controllers\StudentPortalController::class, 'index'])->name("student-portal");
-    Route::post("student-portal/profile/update", [\App\Http\Controllers\StudentPortalController::class, 'updateProfile'])->name('student-portal.profile.update');
-    Route::get("student-portal/id-card", [\App\Http\Controllers\StudentPortalController::class, 'idCard'])->name('student-portal.id-card');
+    Route::get("student-portal", [\App\Http\Controllers\StudentPortalController::class, 'index'])->name("student-portal")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
+    Route::post("student-portal/profile/update", [\App\Http\Controllers\StudentPortalController::class, 'updateProfile'])->name('student-portal.profile.update')->middleware(\App\Http\Middleware\EnsurePortalActive::class);
+    Route::get("student-portal/id-card", [\App\Http\Controllers\StudentPortalController::class, 'idCard'])->name('student-portal.id-card')->middleware(\App\Http\Middleware\EnsurePortalActive::class);
     Route::post("student-logout", "StudentLogout")->name("student-logout");
     Route::get("verify-enrollment", "VerifyEnrollment")->name("verify-enrollment");
     Route::post("verify-enrollment-check", "VerifyEnrollmentCheck")->name("verify-enrollment-check");

@@ -103,9 +103,12 @@ class ErpFinanceController extends Controller
             ->get(['e.entry_date as d', 'e.direction', 'e.amount', 'e.mode', 'e.party', 'e.reference as ref', 'c.name as category']);
 
         $centrePaid = $wallet->where('type', 'credit')->where('purpose', 'credit_request_approved');
+        $activations = DB::table('portal_activations')->where('status', 'approved')->whereBetween('actioned_at', [$fromUtc, $toUtc])
+            ->get(['actioned_at', 'amount', 'payment_mode', 'payment_reference', 'student_name', 'enrollment_no']);
         $income = [
             'Student fees (receipts)' => (float) $receipts->sum('amount'),
             'Centre wallet payments' => (float) $centrePaid->sum('amount'),
+            'Student portal activation' => (float) $activations->sum('amount'),
         ];
         foreach ($entries->where('direction', 'in')->groupBy('category') as $cat => $rows) {
             $income[$cat] = (float) $rows->sum('amount');
@@ -121,6 +124,7 @@ class ErpFinanceController extends Controller
         $book = collect()
             ->concat($receipts->map(fn ($r) => ['d' => $r->d, 'in' => (float) $r->amount, 'out' => 0, 'what' => 'Fee receipt', 'party' => $r->party, 'mode' => $r->mode, 'ref' => $r->ref]))
             ->concat($centrePaid->map(fn ($w) => ['d' => Carbon::parse($w->created_at, 'UTC')->tz(self::TZ)->toDateString(), 'in' => (float) $w->amount, 'out' => 0, 'what' => 'Centre wallet payment', 'party' => $w->institute_name, 'mode' => 'bank', 'ref' => $w->reference_id]))
+            ->concat($activations->map(fn ($a) => ['d' => Carbon::parse($a->actioned_at, 'UTC')->tz(self::TZ)->toDateString(), 'in' => (float) $a->amount, 'out' => 0, 'what' => 'Portal activation', 'party' => $a->student_name ?: $a->enrollment_no, 'mode' => $a->payment_mode, 'ref' => $a->payment_reference]))
             ->concat($entries->map(fn ($e) => ['d' => $e->d, 'in' => $e->direction === 'in' ? (float) $e->amount : 0, 'out' => $e->direction === 'out' ? (float) $e->amount : 0, 'what' => $e->category, 'party' => $e->party, 'mode' => $e->mode, 'ref' => $e->ref]))
             ->when($request->query('mode'), fn ($c, $m) => $c->where('mode', $m))
             ->sortBy('d')->values();

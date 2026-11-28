@@ -861,6 +861,17 @@ Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\A
     Route::get("online-class/{id}/join", "join")->whereNumber('id')->name("online-class-join")->middleware('throttle:30,1');
     Route::get("online-class/{id}/material/{materialId}", "material")->whereNumber(['id', 'materialId'])->name("online-class-material");
 });
+// Referral system: students refer new students; the office approves and pays the reward.
+Route::get("refer", [\App\Http\Controllers\ReferralController::class, "index"])->name("refer")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
+Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/referrals')->controller(\App\Http\Controllers\ErpReferralController::class)->group(function () {
+    Route::get("/", "index")->name("erp-referrals");
+    Route::post("/", "store")->name("erp-referral-store");
+    Route::post("rates", "rates")->name("erp-referral-rates");
+    Route::post("{id}/approve", "approve")->whereNumber('id')->name("erp-referral-approve");
+    Route::post("{id}/reject", "reject")->whereNumber('id')->name("erp-referral-reject");
+    Route::post("{id}/pay", "pay")->whereNumber('id')->name("erp-referral-pay");
+});
+
 // Doubt clearance: students ask, teachers answer.
 Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\App\Http\Controllers\DoubtController::class)->group(function () {
     Route::get("doubts", "index")->name("doubts");

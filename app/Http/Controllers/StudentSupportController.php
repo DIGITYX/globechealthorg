@@ -166,6 +166,9 @@ class StudentSupportController extends Controller
 
     public function Onlineapply()
     {
+        if (request()->filled('ref')) {
+            session(['referral_code' => substr(strtoupper(trim((string) request('ref'))), 0, 100)]);
+        }
         $allDepartments = CreateDepartment::all();
         $allInstitute = AddInstitute::select("institute_name")->get();
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
@@ -185,6 +188,9 @@ class StudentSupportController extends Controller
 
 public function onlineApplication(Request $request)
     {
+        if ($request->filled('referral_code') && !\App\Support\ReferralService::referrer($request->input('referral_code'))) {
+            return back()->withInput()->withErrors(['referral_code' => 'This referral code was not found. Check the enrollment number, or leave it empty.']);
+        }
         $getData = $request->validate(
             [
                 "applicant-name" => "required|min:2",
@@ -380,6 +386,7 @@ public function onlineApplication(Request $request)
 
         session()->forget("applicationo");
         $onlineApplication = OnlineApplication::create($matchData);
+        \App\Support\ReferralService::fromOnlineForm($request->input('referral_code'), $onlineApplication);
         $application_no = $onlineApplication->online_applicant_applicstion_no;
         session()->put("applicationo", $application_no);
 

@@ -314,6 +314,15 @@
                 </div>
             </div>
 
+            <div class="row g-3 mt-1">
+                <div class="col-md-4">
+                    <label for="referral-code" class="form-label">Referral code <span class="text-muted small">(optional)</span></label>
+                    <input type="text" class="form-control shadow-none" id="referral-code" name="referral_code" maxlength="100" value="{{ old('referral_code', session('referral_code')) }}" aria-describedby="ref-hint" autocomplete="off">
+                    <small id="ref-hint" class="text-muted small">Referred by a student of ours? Enter their enrollment number.</small>
+                    @if($err('referral_code'))<p class="field-error">{{ $err('referral_code') }}</p>@endif
+                </div>
+            </div>
+
             <button class="btn web-btn-2 shadow-none w-100 next-btn mt-4 py-2 fw-bold" type="submit">Save &amp; Continue to Academic Qualification <i class="bi bi-arrow-right ms-1"></i></button>
         </div>
     </form>

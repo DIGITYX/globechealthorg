@@ -870,6 +870,11 @@ Route::middleware(\App\Http\Middleware\EnsureAttendanceTaker::class)->prefix('at
     Route::post("{id}/save", "save")->whereNumber('id')->name("attendance-save");
     Route::post("{id}/delete", "destroy")->whereNumber('id')->name("attendance-delete");
 });
+Route::middleware(\App\Http\Middleware\EnsureAttendanceTaker::class)->controller(\App\Http\Controllers\PerformanceController::class)->group(function () {
+    Route::get("performance", "index")->name("performance");
+    Route::get("performance/{source}/{enr}", "show")->where(['source' => '[a-z0-9_]+', 'enr' => '[A-Za-z0-9/_-]+'])->name("performance-student");
+});
+Route::get("my-progress", [\App\Http\Controllers\PerformanceController::class, "mine"])->name("my-progress")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
 Route::get("my-attendance", [\App\Http\Controllers\AttendanceController::class, "mine"])->name("my-attendance")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
 
 // Notification bell (students, staff, admin).

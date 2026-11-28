@@ -46,6 +46,7 @@
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('online-exam') }}"><i class="bi bi-laptop me-1"></i>online exam</a>
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('online-class') }}"><i class="bi bi-camera-video me-1"></i>online class</a>
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-attendance') }}"><i class="bi bi-calendar-check me-1"></i>my attendance</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-progress') }}"><i class="bi bi-graph-up-arrow me-1"></i>my progress</a>
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('doubts') }}"><i class="bi bi-question-circle me-1"></i>ask a doubt</a>
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('refer') }}"><i class="bi bi-gift me-1"></i>refer a friend</a>
                     @if($profile->student_type === 'online' || $offlinePayment)

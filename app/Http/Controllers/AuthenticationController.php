@@ -335,6 +335,8 @@ class AuthenticationController extends Controller
             $studentName = $student->online_applicant_name ?? $student->old_name ?? '';
         }
         session()->put('student_name', $studentName);
+        // Single device sign-in: this browser becomes the student's only signed-in device.
+        \App\Support\StudentDevice::signIn($studentType, (string) $enrollment);
 
         // Came from the Online Exam Portal? Go back there.
         $return = session()->pull('student_return');

@@ -91,7 +91,10 @@ class StudentSupportController extends Controller
 
     public function StudentLogout(Request $request)
     {
-        session()->forget(['student_login', 'student_enrollment', 'student_type', 'student_name']);
+        if (session('student_type') && session('student_enrollment')) {
+            \App\Support\StudentDevice::signOut((string) session('student_type'), (string) session('student_enrollment'), session('student_device_token'));
+        }
+        session()->forget(['student_login', 'student_enrollment', 'student_type', 'student_name', 'student_device_token']);
         return redirect()->route('Studentlogin')->with('success', 'Logged out successfully.');
     }
 

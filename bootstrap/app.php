@@ -23,6 +23,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Browser security headers on every response (see App\Http\Middleware\SecurityHeaders).
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
+        // Students: one signed-in device at a time (needs the session, so it runs in the web group).
+        $middleware->web(append: [\App\Http\Middleware\EnforceStudentSingleDevice::class]);
+
         $middleware->alias([
             'check.institute.expiry' => \App\Http\Middleware\CheckInstituteExpiry::class,
         ]);

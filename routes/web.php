@@ -908,6 +908,8 @@ Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/finan
 // Student portal activation: students send payment proof; the office approves (admin or Accounts).
 Route::get("portal-activation", [\App\Http\Controllers\PortalActivationController::class, "show"])->name("portal-activation");
 Route::post("portal-activation", [\App\Http\Controllers\PortalActivationController::class, "store"])->name("portal-activation-store")->middleware('throttle:6,1');
+Route::get('erp/mis', [\App\Http\Controllers\ErpMisController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAccounts::class)->name('erp-mis');
+
 Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/activations')->controller(\App\Http\Controllers\ErpActivationController::class)->group(function () {
     Route::get("/", "index")->name("erp-activations");
     Route::post("manual", "manual")->name("erp-activation-manual");

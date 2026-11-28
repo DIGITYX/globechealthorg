@@ -31,6 +31,7 @@
                         <a href="{{ route('erp-crm') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-person-rolodex me-2"></i>Admission enquiries (CRM)</span><i class="bi bi-chevron-right"></i></a>
                     @endif
                     @if($staff->role === 'accounts')
+                        <a href="{{ route('erp-mis') }}" class="list-group-item list-group-item-action"><i class="bi bi-bar-chart-line me-2"></i>MIS dashboard (all figures)</a>
                         <a href="{{ route('erp-fees') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-cash-coin me-2"></i>Fees &amp; Accounts (ERP)</span><i class="bi bi-chevron-right"></i></a>
                     @endif
                     @if(in_array($staff->role, ['academic_admin', 'teacher'], true))

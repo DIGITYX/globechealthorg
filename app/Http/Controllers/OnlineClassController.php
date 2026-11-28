@@ -22,7 +22,19 @@ use Illuminate\Support\Str;
 class OnlineClassController extends Controller
 {
     public const TZ = 'Asia/Kolkata';
-    public const MEET_PATTERN = '#^https://meet\.google\.com/[a-z]{3,4}-[a-z]{4}-[a-z]{3,4}([/?].*)?$#i';
+    public const MEET_PATTERN = '#^https://(meet\.google\.com/[a-z]{3,4}-[a-z]{4}-[a-z]{3,4}([/?].*)?|meet\.jit\.si/[A-Za-z0-9_-]{8,80})$#i';
+    public const LINK_HELP = 'Use a Google Meet link (https://meet.google.com/abc-defg-hij) or a Jitsi link (https://meet.jit.si/…), or leave it empty for a free Jitsi room.';
+
+    /** A free, private Jitsi Meet room (no account or API key needed; no time limit). */
+    public static function jitsiLink(): string
+    {
+        return 'https://meet.jit.si/GAHSC-' . Str::random(24);
+    }
+
+    public static function linkKind(?string $url): ?string
+    {
+        return !$url ? null : (str_contains($url, 'meet.jit.si') ? 'jitsi' : 'meet');
+    }
 
     public function __construct(private ExamModeService $students)
     {
@@ -85,8 +97,13 @@ class OnlineClassController extends Controller
         $firstId = null;
         $ids = [];
         for ($i = 0; $i < $repeat; $i++) {
-            $id = DB::table('online_classes')->insertGetId($this->row($data) + [
-                'starts_at' => $start->copy()->addWeeks($i), 'series_key' => $series, 'status' => 'scheduled', 'link_source' => 'manual',
+            $row = $this->row($data);
+            $auto = !$row['meet_url'];
+            if ($auto) {
+                $row['meet_url'] = self::jitsiLink();   // each class gets its own room
+            }
+            $id = DB::table('online_classes')->insertGetId($row + [
+                'starts_at' => $start->copy()->addWeeks($i), 'series_key' => $series, 'status' => 'scheduled', 'link_source' => $auto ? 'jitsi' : 'manual',
                 'created_by_type' => $actor['type'], 'created_by' => $actor['id'], 'created_at' => now(), 'updated_at' => now(),
             ]);
             $firstId ??= $id;
@@ -103,7 +120,15 @@ class OnlineClassController extends Controller
         abort_unless(self::actor()['manager'], 403);
         $before = $this->find($id);
         $data = $this->validated($request, false);
-        DB::table('online_classes')->where('id', $id)->update($this->row($data) + ['starts_at' => Carbon::parse($data['starts_local'], self::TZ)->utc(), 'updated_at' => now()]);
+        $row = $this->row($data);
+        if (!$row['meet_url']) {
+            // Blank keeps a Jitsi room the class already has, else makes one.
+            $row['meet_url'] = $before->link_source === 'jitsi' && $before->meet_url ? $before->meet_url : self::jitsiLink();
+            $row['link_source'] = 'jitsi';
+        } elseif ($row['meet_url'] !== $before->meet_url) {
+            $row['link_source'] = 'manual';
+        }
+        DB::table('online_classes')->where('id', $id)->update($row + ['starts_at' => Carbon::parse($data['starts_local'], self::TZ)->utc(), 'updated_at' => now()]);
         ExamActor::audit('class.updated', 'class:' . $id);
         $after = $this->find($id);
         $note = '';
@@ -143,8 +168,14 @@ class OnlineClassController extends Controller
     {
         $actor = self::actor();
         $this->allowed($actor, $id);
-        $data = $request->validate(['meet_url' => ['required', 'url', 'max:255', 'regex:' . self::MEET_PATTERN]], ['meet_url.regex' => 'Use a Google Meet link, e.g. https://meet.google.com/abc-defg-hij']);
-        DB::table('online_classes')->where('id', $id)->update(['meet_url' => $data['meet_url'], 'link_source' => 'manual', 'updated_at' => now()]);
+        if ($request->input('use') === 'jitsi') {
+            DB::table('online_classes')->where('id', $id)->update(['meet_url' => self::jitsiLink(), 'link_source' => 'jitsi', 'updated_at' => now()]);
+            ExamActor::audit('class.link_updated', 'class:' . $id, ['kind' => 'jitsi']);
+
+            return back()->with('success', 'A new free Jitsi room was made for this class.');
+        }
+        $data = $request->validate(['meet_url' => ['required', 'url', 'max:255', 'regex:' . self::MEET_PATTERN]], ['meet_url.regex' => self::LINK_HELP]);
+        DB::table('online_classes')->where('id', $id)->update(['meet_url' => $data['meet_url'], 'link_source' => self::linkKind($data['meet_url']) === 'jitsi' ? 'jitsi' : 'manual', 'updated_at' => now()]);
         ExamActor::audit('class.link_updated', 'class:' . $id);
 
         return back()->with('success', 'Meet link saved.');
@@ -262,7 +293,7 @@ class OnlineClassController extends Controller
             'meet_url' => ['nullable', 'url', 'max:255', 'regex:' . self::MEET_PATTERN],
             'description' => 'nullable|string|max:3000',
             'repeat_weeks' => 'nullable|integer|min:1|max:26',
-        ], ['meet_url.regex' => 'Use a Google Meet link, e.g. https://meet.google.com/abc-defg-hij', 'starts_local.after' => 'Choose a start time in the future.']);
+        ], ['meet_url.regex' => self::LINK_HELP, 'starts_local.after' => 'Choose a start time in the future.']);
     }
 
     private function row(array $d): array

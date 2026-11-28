@@ -40,7 +40,7 @@
                                             <span class="badge text-bg-secondary fs-6">Cancelled</span><div class="small text-muted mt-1">{{ $c->cancel_reason }}</div>
                                         @elseif($c->state === 'open')
                                             <a href="{{ route('online-class-join', $c->id) }}" class="btn btn-ocp btn-lg" target="_blank" rel="noopener"><i class="bi bi-camera-video me-1"></i>Join class</a>
-                                            <div class="small text-muted mt-1">Opens Google Meet</div>
+                                            <div class="small text-muted mt-1">Opens the class video meeting</div>
                                         @else
                                             <span class="badge text-bg-warning fs-6">Join from {{ $start->copy()->subMinutes(\App\Http\Controllers\StudentClassController::JOIN_EARLY_MIN)->format('h:i A') }}</span>
                                         @endif
@@ -72,7 +72,7 @@
                             </tbody>
                         </table></div>
                     @endif
-                    <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Join with the button on this page; it opens Google Meet. Use your real name in Meet so the teacher can mark your attendance.</p>
+                    <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Join with the button on this page; it opens the class video meeting (Jitsi or Google Meet). Use your real name so the teacher can mark your attendance.</p>
                 @endif
             </div></div>
         </section>

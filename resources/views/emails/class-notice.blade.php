@@ -34,7 +34,7 @@
 
                 @switch($kind)
                     @case('class_scheduled')
-                        <p style="margin:0 0 12px;">{{ count($dates) > 1 ? 'New online classes have' : 'A new online class has' }} been scheduled for you on Google Meet.</p>
+                        <p style="margin:0 0 12px;">{{ count($dates) > 1 ? 'New online classes have' : 'A new online class has' }} been scheduled for you.</p>
                         @break
                     @case('class_changed')
                         <p style="margin:0 0 12px;">The <strong>time of your online class has changed</strong>. Please note the new time.</p>
@@ -69,7 +69,7 @@
                 @endif
 
                 @if($kind !== 'class_cancelled')
-                <p style="margin:0 0 14px;font-size:14px;">Sign in with your student login and open <strong>Online Class</strong>. The <strong>Join class</strong> button opens from {{ $kind === 'class_scheduled' && count($dates) > 1 ? '15 minutes before each class' : $d['join_from'] }} and takes you to Google Meet. Use your real name in Meet so your teacher can mark attendance.</p>
+                <p style="margin:0 0 14px;font-size:14px;">Sign in with your student login and open <strong>Online Class</strong>. The <strong>Join class</strong> button opens from {{ $kind === 'class_scheduled' && count($dates) > 1 ? '15 minutes before each class' : $d['join_from'] }} and takes you to the class video meeting. Use your real name in Meet so your teacher can mark attendance.</p>
                 <p style="margin:0 0 16px;">
                     <a href="{{ $d['portal_url'] }}" style="display:inline-block;background:#7A0202;color:#FBD13A;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:6px;">Open Online Class</a>
                 </p>

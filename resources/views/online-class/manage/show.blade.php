@@ -33,14 +33,18 @@
     <div class="row g-3">
         <div class="col-lg-5">
             <div class="pp-card mb-3">
-                <h2>Google Meet link <span class="badge text-bg-light border align-middle" style="font-size:11px">MANUAL LINK</span></h2>
+                <h2>Class link <span class="badge {{ $class->link_source === 'jitsi' ? 'text-bg-success' : 'text-bg-light border' }} align-middle" style="font-size:11px">{{ $class->link_source === 'jitsi' ? 'JITSI (AUTO, FREE)' : 'GOOGLE MEET' }}</span></h2>
                 @if($class->meet_url)<p class="small mb-2"><a href="{{ $class->meet_url }}" target="_blank" rel="noopener">{{ $class->meet_url }}</a> (teacher / host)</p>@endif
                 <form method="POST" action="{{ route('class-link', $class->id) }}" class="d-flex gap-2">
                     @csrf
-                    <label class="visually-hidden" for="meet">Google Meet link</label>
+                    <label class="visually-hidden" for="meet">Class link</label>
                     <input type="url" class="form-control form-control-sm" id="meet" name="meet_url" value="{{ $class->meet_url }}" placeholder="https://meet.google.com/abc-defg-hij" required>
                     <button class="btn btn-sm btn-brand" type="submit">Save</button>
                 </form>
+                <form method="POST" action="{{ route('class-link', $class->id) }}" class="mt-2">@csrf<input type="hidden" name="use" value="jitsi"><button class="btn btn-sm btn-outline-success" type="submit"><i class="bi bi-camera-video me-1"></i>{{ $class->link_source === 'jitsi' ? 'Make a new Jitsi room' : 'Use a free Jitsi room instead' }}</button></form>
+                @if($class->link_source === 'jitsi')
+                    <div class="small mt-2 p-2 rounded" style="background:#f3faf4"><strong>Teacher, to start the class:</strong> open the link above a few minutes early, press <em>"I am the host"</em> and sign in once with a Google or GitHub account. Students wait until you start, then join with the button on their Online Class page (their name is filled in).</div>
+                @endif
                 <p class="small text-muted mt-2 mb-0">Students join through the portal button only (from 15 minutes before the start), which records who joined.</p>
             </div>
             <div class="pp-card">

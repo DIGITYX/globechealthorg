@@ -1,4 +1,4 @@
-<x-panel-page title="Online Class (Google Meet)" :back="$actor['type'] === 'staff' ? route('staff-dashboard') : route('admindashboard')" back-label="{{ $actor['type'] === 'staff' ? 'Staff portal' : 'Admin panel' }}">
+<x-panel-page title="Online Class" :back="$actor['type'] === 'staff' ? route('staff-dashboard') : route('admindashboard')" back-label="{{ $actor['type'] === 'staff' ? 'Staff portal' : 'Admin panel' }}">
     <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
         @if($actor['manager'])<a href="{{ route('class-create') }}" class="btn btn-brand"><i class="bi bi-plus-lg me-1"></i>Schedule class</a>@endif
         <a href="{{ route('class-manage', ['when' => 'upcoming']) }}" class="btn {{ $when !== 'past' ? 'btn-secondary' : 'btn-outline-secondary' }}">Today &amp; upcoming</a>
@@ -19,7 +19,7 @@
                         <td><strong>{{ $c->title }}</strong>@if($c->subject)<br><small class="text-muted">{{ $c->subject }}</small>@endif</td>
                         <td><small>{{ $c->course_name }}<br><span class="text-muted">{{ $c->session ?: 'any session' }} · {{ $c->batch_month ?: 'any batch' }} · {{ $c->institute_name ?: 'all centres' }}</span></small></td>
                         <td><small>{{ $c->teacher_name ?: '—' }}</small></td>
-                        <td>{!! $c->meet_url ? '<span class="badge text-bg-light border">MANUAL LINK</span>' : '<span class="badge text-bg-warning">No link yet</span>' !!}</td>
+                        <td>{!! $c->meet_url ? ($c->link_source === 'jitsi' ? '<span class="badge text-bg-success">JITSI (AUTO)</span>' : '<span class="badge text-bg-light border">GOOGLE MEET</span>') : '<span class="badge text-bg-warning">No link yet</span>' !!}</td>
                         <td><span class="badge {{ $c->status === 'cancelled' ? 'text-bg-secondary' : 'text-bg-success' }}">{{ ucfirst($c->status) }}</span></td>
                         <td class="text-end"><a href="{{ route('class-show', $c->id) }}" class="btn btn-sm btn-outline-secondary">Open</a></td>
                     </tr>

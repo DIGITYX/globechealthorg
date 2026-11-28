@@ -5676,6 +5676,14 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             loadInstS226EditMonths();
         });
 
+        // The three student edit modals are shared by every student. A file picked
+        // for one student must never be sent with the next student's edit, so the
+        // file inputs are emptied whenever one of these modals opens or closes.
+        $(document).on('show.bs.modal hidden.bs.modal', '#instStudentEditModal, #instOldStudentEditModal, #instS226StudentEditModal', function (e) {
+            if (e.target !== this) return;
+            $(this).find('input[type=file]').val('');
+        });
+
         $(document).on('click', '.inst-s226-edit-std-btn', function() {
             var id = $(this).data('id');
             if (!id) {

@@ -1,5 +1,5 @@
 <div id="admin-submenus">
-    <div id="footer-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="footer-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-digital-library"><i class="bi bi-link-45deg me-2"></i>digital library</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-footer-students-welfare"><i class="bi bi-link-45deg me-2"></i>student's welfare</li>
@@ -28,7 +28,7 @@
         </ul>
     </div>
 
-    <div id="navbar-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="navbar-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         {{-- Navbar Academics dropdown content pages — parallel to the footer
              panel above, page = 'navbar-<slug>' in AboutUsContent. --}}
         <ul class="list-group border-0">
@@ -132,7 +132,7 @@
         </ul>
     </div>
 
-    <div id="home-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="home-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-info"><i class="bi bi-info-circle me-2"></i>admin info</li>
@@ -159,7 +159,7 @@
          submitted registrations (pending / approved / rejected) and the
          admin-editable page content. --}}
     {{-- Online Exam (own top-level menu). Every item loads inside the dashboard. --}}
-    <div id="online-exam-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="online-exam-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-laptop me-2"></i>online exam portal</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('exam-exams') }}"><i class="bi bi-calendar-check me-2"></i>exams</li>
@@ -172,7 +172,7 @@
     </div>
 
     {{-- ERP — Fees & Accounts. Loads inside the dashboard like Online Exam. --}}
-    <div id="erp-fees-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="erp-fees-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-cash-coin me-2"></i>fees &amp; accounts (erp)</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-mis') }}"><i class="bi bi-bar-chart-line me-2"></i>MIS dashboard</li>
@@ -192,7 +192,7 @@
     </div>
 
     {{-- Online Class (Google Meet). Loads inside the dashboard like Online Exam. --}}
-    <div id="online-class-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="online-class-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary"><i class="bi bi-camera-video me-2"></i>online class (google meet)</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('class-manage') }}"><i class="bi bi-calendar-week me-2"></i>classes</li>
@@ -206,7 +206,7 @@
         </ul>
     </div>
 
-    <div id="employer-registration-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="employer-registration-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-employer-registrations d-flex justify-content-between align-items-center"><span><i class="bi bi-building-add me-2"></i>registrations</span><span class="badge bg-danger d-none" id="employer-registrations-unread-badge">0</span></li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-employer-registration-content"><i class="bi bi-pencil-square me-2"></i>page content</li>
@@ -217,7 +217,7 @@
          its page content, and a "form" entry appears only where the public
          page actually has a form to review
          (see MembershipContent::PAGE_FORMS). --}}
-    <div id="membership-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="membership-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         @php($memHeadingIcons = [
             'membership' => 'bi-people',
             'become-a-member' => 'bi-person-plus',
@@ -244,7 +244,7 @@
         </ul>
     </div>
 
-    <div id="academics-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="academics-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-department">add department</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-course">add course</li>
@@ -262,7 +262,7 @@
         </ul>
     </div>
 
-    <div id="academics-old-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="academics-old-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-add-department"><i class="bi bi-building me-2"></i>add department</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-add-course"><i class="bi bi-book me-2"></i>add course</li>
@@ -277,7 +277,7 @@
         </ul>
     </div>
 
-    <div id="academics-22-26-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="academics-22-26-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-add-department"><i class="bi bi-building me-2"></i>add department</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-add-course"><i class="bi bi-book me-2"></i>add course</li>
@@ -292,7 +292,7 @@
         </ul>
     </div>
 
-    <div id="students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-pending"><i class="bi bi-hourglass-split me-2"></i>admission pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
@@ -301,7 +301,7 @@
         </ul>
     </div>
 
-    <div id="pledge-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="pledge-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-pledge-pending"><i class="bi bi-hourglass-split me-2"></i>pledge pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-pledge-approved"><i class="bi bi-patch-check me-2"></i>pledge approved</li>
@@ -310,7 +310,7 @@
         </ul>
     </div>
 
-    <div id="enrollment-verification-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="enrollment-verification-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-verification-pending"><i class="bi bi-hourglass-split me-2"></i>verification pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-verification-approved"><i class="bi bi-patch-check me-2"></i>verification approved</li>
@@ -319,7 +319,7 @@
         </ul>
     </div>
 
-    <div id="old-students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="old-students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students">old students view - old</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students-admission">old students admission</li>
@@ -336,7 +336,7 @@
         </ul>
     </div>
 
-    <div id="about-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="about-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             @foreach(\App\Models\AboutUsContent::pages() as $aboutPageSlug => $aboutPageCfg)
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-about-{{ $aboutPageSlug }}"><i class="bi bi-info-square me-2"></i>{{ $aboutPageCfg['nav'] }}</li>
@@ -344,7 +344,7 @@
         </ul>
     </div>
 
-    <div id="student-22-26-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="student-22-26-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-admission"><i class="bi bi-person-plus me-2"></i>students admission</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-syllabus"><i class="bi bi-journal-text me-2"></i>syllabus</li>
@@ -368,7 +368,7 @@
         </ul>
     </div>
 
-    <div id="student-new-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="student-new-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-new-transcript"><i class="bi bi-file-earmark-text me-2"></i>transcript</li>
             
@@ -384,7 +384,7 @@
         </ul>
     </div>
 
-    <div id="institutes-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="institutes-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-add"><i class="bi bi-building-add me-2"></i>add institute</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-view"><i class="bi bi-building me-2"></i>view institute</li>
@@ -405,7 +405,7 @@
         </ul>
     </div>
 
-    <div id="passout-students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="passout-students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-passout-apply"><i class="bi bi-person-check me-2"></i>apply for passout</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-passout-pending"><i class="bi bi-hourglass-split me-2"></i>pending applications</li>
@@ -417,14 +417,14 @@
         </ul>
     </div>
 
-    <div id="wallet-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="wallet-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-wallet-overview"><i class="bi bi-wallet2 me-2"></i>wallet overview</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-wallet-pending"><i class="bi bi-hourglass-split me-2"></i>pending credit requests</li>
         </ul>
     </div>
 
-    <div id="audit-log-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+    <div id="audit-log-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="display: none; width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-audit-log-admin"><i class="bi bi-clock-history me-2"></i>admin audit log</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-audit-log-center"><i class="bi bi-clock-history me-2"></i>center audit log</li>

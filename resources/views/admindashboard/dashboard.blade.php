@@ -354,6 +354,9 @@
                     <div class="card border-0 no-radius h-100">
                         <div class="card-body">
                             <div class="card border-0 h-100" style="background-color: #FFF9F9;">
+                                {{-- Only the overview shows on load; every other section stays hidden
+                                     until its menu item opens it (no flash of all sections on refresh). --}}
+                                <style>#dashboard .all-details > :not(.dashboard-view-data) { display: none; }</style>
                                 <div class="card-body all-details">
                                     <div class="dashboard-view-data">
                                         @include('admindashboard.partials.overview')

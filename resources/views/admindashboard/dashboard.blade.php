@@ -313,7 +313,7 @@
                             </ul>
                             <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
                                 <li class="nav-item me-2">
-                                    <a class="nav-link fze main-font" href="javascript:void(0)"><i class="fa-regular fa-bell"></i></a>
+                                    <x-notification-bell tone="plain" />
                                 </li>
                                 <li class="nav-item me-2">
                                     <div class="btn-group">

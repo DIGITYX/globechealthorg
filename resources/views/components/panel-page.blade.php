@@ -55,7 +55,7 @@
         <div class="container-xl d-flex align-items-center gap-3 py-2 px-3">
             <img src="{{ asset('assets/images/logo-web.png') }}" alt="" class="pp-logo" width="48" height="44">
             <x-org-name variant="header" />
-            <div class="ms-auto d-flex gap-2 align-items-center">{{ $actions ?? '' }}
+            <div class="ms-auto d-flex gap-2 align-items-center"><x-notification-bell />{{ $actions ?? '' }}
                 @if($back)<a href="{{ $back }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>{{ $backLabel }}</a>@endif
             </div>
         </div>

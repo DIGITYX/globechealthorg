@@ -861,6 +861,13 @@ Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\A
     Route::get("online-class/{id}/join", "join")->whereNumber('id')->name("online-class-join")->middleware('throttle:30,1');
     Route::get("online-class/{id}/material/{materialId}", "material")->whereNumber(['id', 'materialId'])->name("online-class-material");
 });
+// Notification bell (students, staff, admin).
+Route::controller(\App\Http\Controllers\NotificationController::class)->group(function () {
+    Route::get("notifications", "index")->name("notifications");
+    Route::get("notifications/feed", "feed")->name("notifications-feed")->middleware('throttle:120,1');
+    Route::post("notifications/seen", "seen")->name("notifications-seen")->middleware('throttle:60,1');
+});
+
 // Referral system: students refer new students; the office approves and pays the reward.
 Route::get("refer", [\App\Http\Controllers\ReferralController::class, "index"])->name("refer")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
 Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/referrals')->controller(\App\Http\Controllers\ErpReferralController::class)->group(function () {

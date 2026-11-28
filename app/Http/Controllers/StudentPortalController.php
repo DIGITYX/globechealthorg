@@ -210,18 +210,18 @@ class StudentPortalController extends Controller
 
     private function getMarksForYear($profile, $syllabusYear)
     {
+        // marksheet_submits has no subject_code column: order by it only where it exists.
+        $order = fn ($q) => \Illuminate\Support\Facades\Schema::hasColumn($q->getModel()->getTable(), 'subject_code') ? $q->orderBy('subject_code') : $q->orderBy('id');
+
         return match ($profile->student_type) {
-            'admin', 'institute', 'online' => MarksheetSubmit::where('enrollment_no', $profile->enrollment_no)
-                ->where('syllabus_year', $syllabusYear)
-                ->orderBy('subject_code')
+            'admin', 'institute', 'online' => $order(MarksheetSubmit::where('enrollment_no', $profile->enrollment_no)
+                ->where('syllabus_year', $syllabusYear))
                 ->get(),
-            'old_institute', 'old_admin' => OldMarksheetSubmit::where('enrollment_no', $profile->enrollment_no)
-                ->where('syllabus_year', $syllabusYear)
-                ->orderBy('subject_code')
+            'old_institute', 'old_admin' => $order(OldMarksheetSubmit::where('enrollment_no', $profile->enrollment_no)
+                ->where('syllabus_year', $syllabusYear))
                 ->get(),
-            '226_institute', '226_admin' => OldMarksheetSubmit226::where('enrollment_no', $profile->enrollment_no)
-                ->where('syllabus_year', $syllabusYear)
-                ->orderBy('subject_code')
+            '226_institute', '226_admin' => $order(OldMarksheetSubmit226::where('enrollment_no', $profile->enrollment_no)
+                ->where('syllabus_year', $syllabusYear))
                 ->get(),
             default => collect(),
         };

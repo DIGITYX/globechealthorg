@@ -67,6 +67,10 @@ class DoubtController extends Controller
             return $id;
         });
 
+        $msg = ($student['name'] ?: $student['enrollment_no']) . ($student['course'] ?? null ? ' · ' . $student['course'] : '');
+        \App\Support\Notify::roles(['teacher', 'academic_admin'], 'New doubt: ' . $data['title'], $msg, route('doubt-desk-show', $id), 'question-circle');
+        \App\Support\Notify::admin('New doubt: ' . $data['title'], $msg, route('doubt-desk-show', $id), 'question-circle');
+
         return redirect()->route('doubt', $id)->with('success', 'Your doubt was sent to the teachers. You will get an email when it is answered.');
     }
 
@@ -88,6 +92,10 @@ class DoubtController extends Controller
         $data = $request->validate(['body' => 'required|string|min:2|max:5000', 'file' => self::FILE_RULE]);
         $this->addMessage($id, 'student', null, $student['name'], $data['body'], $request);
         DB::table('doubts')->where('id', $id)->update(['status' => 'open', 'solved_at' => null, 'last_activity_at' => now('UTC'), 'updated_at' => now()]);
+        $title = 'Student replied: ' . $doubt->title;
+        $doubt->assigned_staff_id
+            ? \App\Support\Notify::staff((int) $doubt->assigned_staff_id, $title, $student['name'] ?: $student['enrollment_no'], route('doubt-desk-show', $id), 'chat-left-text')
+            : \App\Support\Notify::roles(['teacher', 'academic_admin'], $title, $student['name'] ?: $student['enrollment_no'], route('doubt-desk-show', $id), 'chat-left-text');
 
         return back()->with('success', $doubt->status === 'solved' ? 'Your doubt is open again. A teacher will answer.' : 'Reply sent.');
     }

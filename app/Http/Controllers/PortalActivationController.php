@@ -43,6 +43,10 @@ class PortalActivationController extends Controller
             'status' => 'pending', 'requested_at' => now('UTC'), 'created_at' => now(), 'updated_at' => now(),
         ]);
 
+        $who = ($me['name'] ?: '') . ' (' . $me['enrollment_no'] . ')';
+        \App\Support\Notify::admin('Portal activation request', trim($who) . ' sent payment proof ' . $data['payment_reference'], route('erp-activations'), 'unlock');
+        \App\Support\Notify::roles(['accounts'], 'Portal activation request', trim($who) . ' sent payment proof ' . $data['payment_reference'], route('erp-activations'), 'unlock');
+
         return redirect()->route('portal-activation')->with('success', 'Request sent. Your portal opens as soon as the office confirms the payment.');
     }
 

@@ -249,6 +249,9 @@ class LmsManageController extends Controller
             DB::table('lms_progress')->where('lms_lesson_id', $sub->lms_lesson_id)->where('student_source', $sub->student_source)->where('enrollment_no', $sub->enrollment_no)->update(['completed_at' => null]);
         }
         ExamActor::audit('lms.submission_' . $data['action'], 'lms:' . $id, ['submission' => $sub->id]);
+        \App\Support\Notify::student($sub->student_source, $sub->enrollment_no,
+            ($data['action'] === 'grade' ? 'Assignment marked: ' : 'Assignment returned for rework: ') . ($lesson->title ?? 'assignment'),
+            $data['action'] === 'grade' ? null : 'Please read the teacher\'s comments and submit again.', route('learn'), 'journal-check');
 
         return back()->with('success', $data['action'] === 'grade' ? 'Marks saved.' : 'Returned to the student for rework.');
     }

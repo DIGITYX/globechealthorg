@@ -100,6 +100,7 @@ class ErpReferralController extends Controller
         DB::table('referrals')->where('id', $id)->update(['status' => 'approved', 'amount' => round((float) $data['amount'], 2), 'approved_at' => now('UTC'),
             'approved_by_type' => $actor['type'], 'approved_by' => $actor['id'], 'updated_at' => now()]);
         ExamActor::audit('referral.approved', 'referral:' . $id, ['amount' => $data['amount']]);
+        \App\Support\Notify::student($r->referrer_source, $r->referrer_enrollment, 'Referral reward approved: ' . \App\Services\FeeService::inr($data['amount']), 'For referring ' . ($r->referred_name ?: 'your friend') . '. The office will pay you soon.', route('refer'), 'gift');
 
         return back()->with('success', 'Approved. ' . \App\Services\FeeService::inr($data['amount']) . ' to be paid to ' . ($r->referrer_name ?: $r->referrer_enrollment) . '.');
     }
@@ -133,6 +134,7 @@ class ErpReferralController extends Controller
             DB::table('referrals')->where('id', $r->id)->update($data + ['status' => 'paid', 'erp_finance_entry_id' => $entry, 'updated_at' => now()]);
         });
         ExamActor::audit('referral.paid', 'referral:' . $id, ['amount' => $r->amount]);
+        \App\Support\Notify::student($r->referrer_source, $r->referrer_enrollment, 'Referral reward paid: ' . \App\Services\FeeService::inr($r->amount), 'For referring ' . ($r->referred_name ?: 'your friend') . '.', route('refer'), 'gift');
 
         return back()->with('success', 'Paid ' . \App\Services\FeeService::inr($r->amount) . ' on ' . Carbon::parse($data['paid_on'])->format('d M Y') . '. Booked under Finance → Referral rewards.');
     }

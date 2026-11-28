@@ -1,10 +1,17 @@
 <x-DefaultLayout subheading="Student Portal">
 
+    <style>
+        @media (max-width: 767.98px) {
+            .sp-side { position: static !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+            .sp-side .mt-auto { padding-top: 1rem !important; }
+            .sp-main { height: auto !important; overflow: visible !important; }
+        }
+    </style>
     <main class="w-100">
         <div class="row w-100 m-0 p-0" style="min-height:100vh;">
 
             {{-- ═══════ SIDEBAR ═══════ --}}
-            <div class="col-md-2 shadow pt-4 d-flex flex-column" style="min-height:100vh; position:sticky; top:0; height:100vh; overflow-y:auto;">
+            <div class="col-md-2 shadow pt-4 d-flex flex-column sp-side" style="min-height:100vh; position:sticky; top:0; height:100vh; overflow-y:auto;">
                 <div class="d-flex flex-column align-items-center mb-3 px-2">
                     @php
                         $profileImg = $profile->profile_image ?? '';
@@ -36,6 +43,10 @@
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-idcard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-idcard-view" type="button" role="tab" aria-controls="v-pills-idcard-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('learn') }}"><i class="bi bi-collection-play me-1"></i>my learning</a>
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-fees') }}"><i class="bi bi-wallet2 me-1"></i>my fees</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('online-exam') }}"><i class="bi bi-laptop me-1"></i>online exam</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('online-class') }}"><i class="bi bi-camera-video me-1"></i>online class</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('doubts') }}"><i class="bi bi-question-circle me-1"></i>ask a doubt</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('refer') }}"><i class="bi bi-gift me-1"></i>refer a friend</a>
                     @if($profile->student_type === 'online' || $offlinePayment)
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-fee-tab" data-bs-toggle="pill" data-bs-target="#v-pills-fee-view" type="button" role="tab" aria-controls="v-pills-fee-view" aria-selected="false"><i class="bi bi-wallet2 me-1"></i>fee / due</button>
                     @endif
@@ -50,12 +61,13 @@
             </div>
 
             {{-- ═══════ MAIN CONTENT ═══════ --}}
-            <div class="col-md-10 p-0" style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
+            <div class="col-md-10 p-0 sp-main" style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
 
                 {{-- Top Navbar --}}
                 <nav class="navbar navbar-expand-lg bg-white shadow sticky-top" style="flex-shrink:0;">
                     <div class="container-fluid">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center flex-row gap-2">
+                            <li class="nav-item"><x-notification-bell /></li>
                             <li class="nav-item">
                                 <div class="btn-group">
                                     <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">

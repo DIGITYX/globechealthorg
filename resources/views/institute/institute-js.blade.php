@@ -1772,6 +1772,9 @@
                     },
                     success: function(response) {
                         if (response.status == 'success') {
+                            // The files are saved: empty the inputs so the next student's
+                            // application can never carry this student's documents.
+                            $(submitForm).find('input[type=file]').val('');
                             $('#personal-details-form-show').find('.personal-details-form-show-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
                             showLiveToast('success', 'Success', response.message);
                             // If the institute wallet can't cover this course, warn about it
@@ -1885,6 +1888,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 contentType: false,
                 success: function(response) {
                     if (response.status == 'success') {
+                        // Saved: empty the document inputs so they never reach the next student.
+                        $('#academic-basic-details-form-view').find('input[type=file]').val('');
                         var appNo = response.enrollment_no || response.application_no || '';
                         var successMsg = response.message;
                         if (appNo) {

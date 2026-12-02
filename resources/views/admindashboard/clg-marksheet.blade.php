@@ -561,7 +561,7 @@
                 <div class="logo-container">
                     <div style="display: flex; align-items: center; gap: 5px;">
                         <!-- RAHSC Logo -->
-                        <img src="{{ asset('assets/images/old-logo.webp') }}" alt="RAHSC Logo" class="logo-img">
+                        <img src="{{ brand_asset('assets/images/old-logo.webp') }}" alt="RAHSC Logo" class="logo-img">
                     </div>
                     <!-- <div class="rahsc-text">Rural Allied<br>Healthcare Skill<br>Council of India<br><span style="font-size: 7px;">Registered &amp; Approved by Govt. of India</span></div> -->
                 </div>

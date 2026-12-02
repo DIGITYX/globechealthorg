@@ -187,13 +187,13 @@
             padding: 12px;
             color: inherit;
             text-decoration: none;
-            box-shadow: 0 6px 18px rgba(122, 2, 2, .05);
+            box-shadow: 0 6px 18px rgba({{ brand_rgb('primary', '122, 2, 2') }}, .05);
             transition: transform .2s, box-shadow .2s;
         }
 
         a.sm-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(122, 2, 2, .12);
+            box-shadow: 0 12px 26px rgba({{ brand_rgb('primary', '122, 2, 2') }}, .12);
         }
 
         .sm-head {

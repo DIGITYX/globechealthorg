@@ -220,7 +220,7 @@
             <div class="af-wrap">
                 <div class="af-center">
                     <span class="af-eyebrow">Contact Us</span>
-                    <h2 class="af-t">Globe Allied Healthcare Skill Council (GAHSC)</h2>
+                    <h2 class="af-t">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</h2>
                 </div>
                 <div class="af-grid af-g4" style="margin-top:24px">
                     @php($afContactIcons = ['📍', '📞', '✉️', '🌐'])

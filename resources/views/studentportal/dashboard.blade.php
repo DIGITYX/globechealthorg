@@ -110,7 +110,7 @@
                                         <div class="card-body text-center py-4">
                                             <i class="bi bi-calendar-check"></i>
                                             <h6 class="fze main-font text-capitalize text-muted mt-2">completed semesters</h6>
-                                            <h2 class="fw-bold main-font mb-0" style="color:#7a0202;">{{ $semesters->count() }}</h2>
+                                            <h2 class="fw-bold main-font mb-0" style="color:{{ brand('primary', '#7a0202') }};">{{ $semesters->count() }}</h2>
                                         </div>
                                     </div>
                                 </div>
@@ -140,7 +140,7 @@
                                     <div class="card border-0 shadow">
                                         <div class="card-body text-center py-4">
                                             @if($imgPath)
-                                                <img src="{{ $imgPath }}" alt="Photo" class="rounded-circle mb-3" style="width:80px; height:80px; object-fit:cover; border:3px solid #7a0202;">
+                                                <img src="{{ $imgPath }}" alt="Photo" class="rounded-circle mb-3" style="width:80px; height:80px; object-fit:cover; border:3px solid {{ brand('primary', '#7a0202') }};">
                                             @else
                                                 <img src="{{ asset('assets/images/placeholder.jpg') }}" alt="Photo" class="rounded-circle mb-3" style="width:80px; height:80px;">
                                             @endif
@@ -168,7 +168,7 @@
                                 <div class="col-md-8 mb-4">
                                     <div class="card border-0 shadow">
                                         <div class="card-body">
-                                            <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;">Application Status</h5>
+                                            <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};">Application Status</h5>
                                             <div class="row">
                                                 <div class="col-md-6 mb-3">
                                                     <span class="main-font font-500">Enrollment No</span><br>
@@ -193,12 +193,12 @@
                                             </div>
 
                                             {{-- Recent Results --}}
-                                            <h6 class="main-font fw-bold fze mt-3 mb-2" style="color:#7a0202;">Recent Results</h6>
+                                            <h6 class="main-font fw-bold fze mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};">Recent Results</h6>
                                             @if($semesters->isNotEmpty())
                                             <div class="table-responsive">
                                                 <table class="table table-bordered fze mb-0">
                                                     <thead>
-                                                        <tr style="background:#7a0202; color:#fff;">
+                                                        <tr style="background:{{ brand('primary', '#7a0202') }}; color:#fff;">
                                                             <th>Semester/Year</th>
                                                             <th class="text-center">Status</th>
                                                         </tr>
@@ -237,14 +237,14 @@
                             {{-- Student Info + Personal Details --}}
                             <div class="row g-3 mb-3">
                                 <div class="col-md-4">
-                                    <div class="card border-0 shadow-sm h-100" style="background-color:white; border-radius:10px; border-left:4px solid #7a0202 !important;">
+                                    <div class="card border-0 shadow-sm h-100" style="background-color:white; border-radius:10px; border-left:4px solid {{ brand('primary', '#7a0202') }} !important;">
                                         <div class="card-body py-3 text-center">
                                             <div class="mb-2">
                                                 @if($imgPath)
                                                     <img src="{{ $imgPath }}" alt="Profile" class="rounded-circle shadow-sm" style="width:80px; height:80px; object-fit:cover; border:3px solid #ffcbc8;">
                                                 @endif
                                             </div>
-                                            <h6 class="main-font fw-bold fze mb-1 text-capitalize" style="color:#7a0202;">{{ $profile->full_name }}</h6>
+                                            <h6 class="main-font fw-bold fze mb-1 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">{{ $profile->full_name }}</h6>
                                             <small class="text-muted fze main-font d-block">{{ $profile->enrollment_no }}</small>
                                             @php
                                                 $statusColor = ($profile->status ?? 'pending') === 'approved' ? '#28a745' : (($profile->status ?? '') === 'rejected' ? '#dc3545' : '#ffc107');
@@ -257,9 +257,9 @@
                                 <div class="col-md-8">
                                     <div class="row g-2">
                                         <div class="col-md-6">
-                                            <div class="card border-0 shadow-sm h-100" style="background-color:white; border-radius:8px; border-left:3px solid #7a0202 !important;">
+                                            <div class="card border-0 shadow-sm h-100" style="background-color:white; border-radius:8px; border-left:3px solid {{ brand('primary', '#7a0202') }} !important;">
                                                 <div class="card-body py-2 px-3">
-                                                    <small class="text-muted fze main-font d-block text-capitalize"><i class="bi bi-person me-1" style="color:#7a0202;"></i>father's name</small>
+                                                    <small class="text-muted fze main-font d-block text-capitalize"><i class="bi bi-person me-1" style="color:{{ brand('primary', '#7a0202') }};"></i>father's name</small>
                                                     <p class="fze main-font fw-semibold mb-0 text-capitalize">{{ $profile->father_name ?: '—' }}</p>
                                                 </div>
                                             </div>
@@ -273,9 +273,9 @@
                                             </div>
                                         </div>
                                         <div class="col-md-6">
-                                            <div class="card border-0 shadow-sm h-100" style="background-color:white; border-radius:8px; border-left:3px solid #7a0202 !important;">
+                                            <div class="card border-0 shadow-sm h-100" style="background-color:white; border-radius:8px; border-left:3px solid {{ brand('primary', '#7a0202') }} !important;">
                                                 <div class="card-body py-2 px-3">
-                                                    <small class="text-muted fze main-font d-block text-capitalize"><i class="bi bi-calendar me-1" style="color:#7a0202;"></i>date of birth</small>
+                                                    <small class="text-muted fze main-font d-block text-capitalize"><i class="bi bi-calendar me-1" style="color:{{ brand('primary', '#7a0202') }};"></i>date of birth</small>
                                                     <p class="fze main-font fw-semibold mb-0">{{ $profile->dob ? date('d-m-Y', strtotime($profile->dob)) : '—' }}</p>
                                                 </div>
                                             </div>
@@ -294,9 +294,9 @@
                             </div>
 
                             {{-- Course & Application Details --}}
-                            <div class="card border-0 shadow-sm mb-3" style="background-color:white; border-radius:10px; border-left:4px solid #7a0202 !important;">
+                            <div class="card border-0 shadow-sm mb-3" style="background-color:white; border-radius:10px; border-left:4px solid {{ brand('primary', '#7a0202') }} !important;">
                                 <div class="card-body py-3">
-                                    <h6 class="fze main-font fw-bold mb-2 text-capitalize" style="color:#7a0202;"><i class="bi bi-book me-1"></i>course &amp; application details</h6>
+                                    <h6 class="fze main-font fw-bold mb-2 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-book me-1"></i>course &amp; application details</h6>
                                     <div class="row g-2">
                                         <div class="col-md-3">
                                             <small class="text-muted fze main-font d-block">Application No</small>
@@ -465,7 +465,7 @@
                                                 }
                                             @endphp
                                             @if($profileUrl)
-                                                <a href="{{ $profileUrl }}" target="_blank" class="btn btn-sm fze" style="background-color:#7a0202; color:white;"><i class="bi bi-eye me-1"></i>View</a>
+                                                <a href="{{ $profileUrl }}" target="_blank" class="btn btn-sm fze" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;"><i class="bi bi-eye me-1"></i>View</a>
                                             @else
                                                 <span class="fze main-font text-muted small">Not available</span>
                                             @endif
@@ -485,7 +485,7 @@
                                                 }
                                             @endphp
                                             @if($aadhaarUrl)
-                                                <a href="{{ $aadhaarUrl }}" target="_blank" class="btn btn-sm fze" style="background-color:#7a0202; color:white;"><i class="bi bi-eye me-1"></i>View</a>
+                                                <a href="{{ $aadhaarUrl }}" target="_blank" class="btn btn-sm fze" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;"><i class="bi bi-eye me-1"></i>View</a>
                                             @else
                                                 <span class="fze main-font text-muted small">Not available</span>
                                             @endif
@@ -495,9 +495,9 @@
                             </div>
 
                             {{-- Edit Profile Form --}}
-                            <div class="card border-0 shadow-sm" style="background-color:white; border-radius:10px; border-left:4px solid #7a0202 !important;">
+                            <div class="card border-0 shadow-sm" style="background-color:white; border-radius:10px; border-left:4px solid {{ brand('primary', '#7a0202') }} !important;">
                                 <div class="card-body py-3">
-                                    <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#7a0202;"><i class="bi bi-pencil-square me-1"></i>edit profile</h6>
+                                    <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-pencil-square me-1"></i>edit profile</h6>
                                     <form action="{{ route('student-portal.profile.update') }}" method="POST">
                                         @csrf
                                         <div class="row">
@@ -540,7 +540,7 @@
                         <div class="container-fluid py-3">
                             <div class="card border-0 shadow">
                                 <div class="card-body">
-                                    <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-book me-1"></i> My Course</h5>
+                                    <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-book me-1"></i> My Course</h5>
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <span class="main-font font-500">Course Name</span><br>
@@ -571,7 +571,7 @@
                                     </div>
 
                                     {{-- Semester Timeline --}}
-                                    <h6 class="main-font fw-bold fze mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-calendar3 me-1"></i> Semester Timeline</h6>
+                                    <h6 class="main-font fw-bold fze mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-calendar3 me-1"></i> Semester Timeline</h6>
                                     @if($semesters->isNotEmpty())
                                         @foreach($semesters as $sem)
                                         <div class="d-flex align-items-center mb-3">
@@ -605,7 +605,7 @@
                         <div class="container-fluid py-3">
                             <div class="card border-0 shadow">
                                 <div class="card-body">
-                                    <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-journal-text me-1"></i> Syllabus — {{ $profile->course }}</h5>
+                                    <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-journal-text me-1"></i> Syllabus — {{ $profile->course }}</h5>
                                     @if($subjects->isNotEmpty())
                                         @foreach($subjects as $term => $termSubjects)
                                         @php
@@ -619,7 +619,7 @@
                                             <div class="table-responsive">
                                                 <table class="table table-bordered fze mb-0">
                                                     <thead>
-                                                        <tr style="background:#7a0202; color:#fff;">
+                                                        <tr style="background:{{ brand('primary', '#7a0202') }}; color:#fff;">
                                                             <th>#</th>
                                                             <th>Subject Name</th>
                                                             @if($showHours)
@@ -659,13 +659,13 @@
                         <div class="container-fluid py-3">
                             <div class="card border-0 shadow">
                                 <div class="card-body">
-                                    <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-clipboard-data me-1"></i> Results</h5>
+                                    <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-clipboard-data me-1"></i> Results</h5>
                                     @if($semestersWithMarks->isNotEmpty())
                                         @foreach($semestersWithMarks as $sem)
                                         <div class="card border-0 shadow-sm mb-4">
                                             <div class="card-body">
                                                 <div class="d-flex justify-content-between align-items-center mb-3">
-                                                    <h6 class="main-font fw-bold fze mb-0" style="color:#7a0202;">{{ $sem->syllabus_year }}</h6>
+                                                    <h6 class="main-font fw-bold fze mb-0" style="color:{{ brand('primary', '#7a0202') }};">{{ $sem->syllabus_year }}</h6>
                                                     @if($sem->marksheet_status === 'approved')
                                                         <span class="badge bg-success">Approved</span>
                                                     @elseif($sem->marksheet_status === 'submitted')
@@ -691,7 +691,7 @@
                                                     <div class="table-responsive">
                                                         <table class="table table-bordered fze mb-0">
                                                             <thead>
-                                                                <tr style="background:#7a0202; color:#fff;">
+                                                                <tr style="background:{{ brand('primary', '#7a0202') }}; color:#fff;">
                                                                     <th class="fze text-center">#</th>
                                                                     <th class="fze text-center">Code</th>
                                                                     <th class="fze">Subject</th>
@@ -833,10 +833,10 @@
                         <div class="container-fluid py-3">
                             <div class="card border-0 shadow">
                                 <div class="card-body">
-                                    <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-person-badge me-1"></i> Student ID Card</h5>
+                                    <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-person-badge me-1"></i> Student ID Card</h5>
                                     @if($student && ($cardLayout = \App\Http\Controllers\StudentPortalController::idCardLayout($profile->student_type)))
                                     <div class="d-flex flex-wrap gap-2 mb-3">
-                                        <a href="{{ route('student-portal.id-card', ['download' => 1]) }}" target="_blank" rel="noopener" class="btn btn-sm text-white" style="background:#7a0202;"><i class="bi bi-download me-1"></i>Download ID Card (PNG)</a>
+                                        <a href="{{ route('student-portal.id-card', ['download' => 1]) }}" target="_blank" rel="noopener" class="btn btn-sm text-white" style="background:{{ brand('primary', '#7a0202') }};"><i class="bi bi-download me-1"></i>Download ID Card (PNG)</a>
                                         <a href="{{ route('student-portal.id-card') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer me-1"></i>Open &amp; Print</a>
                                     </div>
                                     <div id="idc-wrap" class="mx-auto" style="max-width:100%; overflow:hidden;" data-w="{{ $cardLayout === 'portrait' ? 455 : 1020 }}" data-h="{{ $cardLayout === 'portrait' ? 700 : 650 }}">
@@ -885,25 +885,25 @@
                                     @endphp
                                     <div class="row justify-content-center">
                                         <div class="col-md-6">
-                                            <div class="card border-0 shadow" style="border-left:4px solid #7a0202;">
+                                            <div class="card border-0 shadow" style="border-left:4px solid {{ brand('primary', '#7a0202') }};">
                                                 <div class="card-body py-4">
                                                     <div class="text-center mb-3">
                                                         @if($isOld)
                                                             @if(!empty($sign->old_logo))
                                                                 <img src="{{ asset('storage/' . $sign->old_logo) }}" alt="Logo" style="height:50px;">
                                                             @else
-                                                                <img src="{{ asset('assets/images/old-logo.webp') }}" alt="Logo" style="height:50px;">
+                                                                <img src="{{ brand_asset('assets/images/old-logo.webp') }}" alt="Logo" style="height:50px;">
                                                             @endif
                                                             <h6 class="main-font fw-bold mt-2">RURAL ALLIED HEALTHCARE SKILL COUNCIL OF INDIA</h6>
                                                         @else
-                                                            <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" style="height:50px;">
+                                                            <img src="{{ brand_asset('assets/images/logo.png') }}" alt="Logo" style="height:50px;">
                                                             <h6 class="main-font fw-bold mt-2">GLOBE ALLIED HEALTH SCIENCES COUNCIL</h6>
                                                         @endif
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-4 text-center">
                                                             @if($imgPath)
-                                                                <img src="{{ $imgPath }}" alt="Photo" class="rounded-circle" style="width:70px; height:70px; object-fit:cover; border:2px solid #7a0202;">
+                                                                <img src="{{ $imgPath }}" alt="Photo" class="rounded-circle" style="width:70px; height:70px; object-fit:cover; border:2px solid {{ brand('primary', '#7a0202') }};">
                                                             @else
                                                                 <img src="{{ asset('assets/images/placeholder.jpg') }}" alt="Photo" class="rounded-circle" style="width:70px; height:70px;">
                                                             @endif
@@ -943,7 +943,7 @@
                         <div class="container-fluid py-3">
                             <div class="card border-0 shadow">
                                 <div class="card-body">
-                                    <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-wallet2 me-1"></i> Fee / Payment Details</h5>
+                                    <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-wallet2 me-1"></i> Fee / Payment Details</h5>
                                     @if($payment)
                                     <div class="row">
                                         <div class="col-md-6 mb-3">

@@ -4,7 +4,7 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/x-icon">
+    <link rel="icon" href="{{ brand_asset('assets/images/logo.png') }}" type="image/x-icon">
     <title>Student Certificate - {{ $student->applicant_first_name }} {{ $student->applicant_last_name }}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
@@ -87,17 +87,17 @@
                 </div>
                 <div style="display: flex;justify-content: space-between; align-items: center; padding: 0px 90px; margin-top: 40px;">
                     <div>
-                        <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="" style="max-height: 100px;">
+                        <img src="{{ brand_asset('assets/images/logo.png') }}" alt="logo" class="" style="max-height: 100px;">
                     </div>
                     <div style="margin-left: 40px; margin-top: -35px;">
-                        <h1 class="font fs-3 fw-bold" style="margin-bottom: 0px; color: #7A0202;">GLOBE ALLIED</h1>
+                        <h1 class="font fs-3 fw-bold" style="margin-bottom: 0px; color: {{ brand('primary', '#7A0202') }};">GLOBE ALLIED</h1>
                         <div>
-                            <h1 class="font fs-3 fw-bold" style="background-color: #f59b29; color: #7A0202; padding: 5px 15px; border-radius: 25px;">HEALTHCARE SKILL
+                            <h1 class="font fs-3 fw-bold" style="background-color: #f59b29; color: {{ brand('primary', '#7A0202') }}; padding: 5px 15px; border-radius: 25px;">HEALTHCARE SKILL
                                 COUNCIL</h1>
                         </div>
                     </div>
                     <div style="margin-right: 15px;">
-                        <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $document->serial_no ?? '' }}</p>
+                        <p class="col fw-bold mb-1" style="margin-top: 20px; color: {{ brand('primary', '#7A0202') }};  font-family: serif;">SL NO. {{ $document->serial_no ?? '' }}</p>
 
                         {{-- Verification QR: the same rule as the marksheet — it encodes
                              the PUBLIC verify link for the issued certificate document, so
@@ -118,18 +118,18 @@
                     </div>
                 </div>
                 <div>
-                    <h2 style="color: #7A0202; font-size: 55px; margin-top: -61px; font-family: serif; margin-bottom: 0px;">CERTIFICATE</h2>
-                    <h1 style="color: #7A0202; font-size: 25px; margin-top: -10px; margin-bottom: -1px; font-family: serif;">OF COMPLETION</h1>
+                    <h2 style="color: {{ brand('primary', '#7A0202') }}; font-size: 55px; margin-top: -61px; font-family: serif; margin-bottom: 0px;">CERTIFICATE</h2>
+                    <h1 style="color: {{ brand('primary', '#7A0202') }}; font-size: 25px; margin-top: -10px; margin-bottom: -1px; font-family: serif;">OF COMPLETION</h1>
 
-                    <img src="{{ asset('assets/images/logo2.webp') }}" alt="name" style="max-height: 30px;">
+                    <img src="{{ brand_asset('assets/images/logo2.webp') }}" alt="name" style="max-height: 30px;">
                 </div>
                 @include('verification._dup-gen-note', ['dupDoc' => $dupDoc ?? null])
                 <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : {{ $certificateNo ?? $document->serial_no ?? '' }}</div>
+                        <div class="fw-bold" style="color: {{ brand('primary', '#7A0202') }};">CERTIFICATE NO : {{ $certificateNo ?? $document->serial_no ?? '' }}</div>
                     </div>
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">ENROLLMENT NO : {{ $student->applicant_enrollment_no }}</div>
+                        <div class="fw-bold" style="color: {{ brand('primary', '#7A0202') }};">ENROLLMENT NO : {{ $student->applicant_enrollment_no }}</div>
                     </div>
                 </div>
                 {{-- Course / examination summary printed under the institute line:
@@ -165,23 +165,23 @@
                     $resultDisplay   = $resultText . ($gradeText ? ($resultText ? ' / ' : '') . $gradeText : '');
                 @endphp
                 <div class="pt-2 fs-5" style="line-height: normal; font-family: serif; font-size: 1rem !important;">
-                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $student->applicant_first_name }} {{ $student->applicant_last_name }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $student->applicant_father_name }}</strong><br>has successfully completed <strong class="text-uppercase">{{ $student->applicant_course }}</strong><br>from <strong class="text-uppercase">{{ $student->institute_name }}</strong>
+                    <p class="mb-0" style="color: {{ brand('primary', '#7A0202') }};">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $student->applicant_first_name }} {{ $student->applicant_last_name }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $student->applicant_father_name }}</strong><br>has successfully completed <strong class="text-uppercase">{{ $student->applicant_course }}</strong><br>from <strong class="text-uppercase">{{ $student->institute_name }}</strong>
                     </p>
                     <br>
-                    <div style="width: 65%; background-color: #ffe7c4; margin-top: -14px; border: 1px solid #edae53; border-radius: 10px; padding: 4px 15px; display: grid; grid-template-columns: 1fr 1fr; row-gap: 1px; column-gap: 20px; color: #7A0202; font-size: 14px; line-height: 1.5;">
+                    <div style="width: 65%; background-color: #ffe7c4; margin-top: -14px; border: 1px solid #edae53; border-radius: 10px; padding: 4px 15px; display: grid; grid-template-columns: 1fr 1fr; row-gap: 1px; column-gap: 20px; color: {{ brand('primary', '#7A0202') }}; font-size: 14px; line-height: 1.5;">
                         <div>Course Duration : <strong class="text-uppercase">{{ $courseDuration ?: '—' }}</strong></div>
                         <div>Total Training Hours : <strong>{{ $trainingHours ?: '—' }}</strong></div>
                         <div>Examination Held : <strong>{{ $examDate ?: '—' }}</strong></div>
                         <div>Result : <strong class="text-uppercase">{{ $resultDisplay ?: '—' }}</strong></div>
                     </div>
-                    <p class="mb-0" style="color: #7A0202;">He/She completed all requirements and criteria for
+                    <p class="mb-0" style="color: {{ brand('primary', '#7A0202') }};">He/She completed all requirements and criteria for
                         the said certification <br>through examination. <br>His/Her conduct as per our official record is
                         satisfactory.
                     </p>
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">NOTE :</div>
+                        <div class="fw-bold" style="color: {{ brand('primary', '#7A0202') }};">NOTE :</div>
                     </div>
                     <div>
 
@@ -189,9 +189,9 @@
                 </div>
                 <div class="font" style=" font-family: serif; line-height: normal; width: 70%;font-size: 0.8rem;">
                     <div>
-                        <p style="color: #7A0202; margin: 0px;">1. The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks.
+                        <p style="color: {{ brand('primary', '#7A0202') }}; margin: 0px;">1. The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks.
                         </p>
-                        <p style="color: #7A0202; margin: 0px;">2. Employers are requested/advised to obtain a verified photocopy of the Advanced Diploma, Diploma, or Certificate from the Council Head Office. Until the Council Head Office has verified the document, employers are requested/advised not to appoint or consider the individual for any position.
+                        <p style="color: {{ brand('primary', '#7A0202') }}; margin: 0px;">2. Employers are requested/advised to obtain a verified photocopy of the Advanced Diploma, Diploma, or Certificate from the Council Head Office. Until the Council Head Office has verified the document, employers are requested/advised not to appoint or consider the individual for any position.
                         </p>
                     </div>
 
@@ -214,10 +214,10 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 140px;  margin-top: {{ !empty($dupDoc) ? '-15px' : '0px' }}; align-items: center;">
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">DATE : {{ $dates->date_of_issue ?? $dates->approved_at ? date('d-m-Y', strtotime($dates->approved_at)) : date('d-m-Y') }}</div>
+                        <div class="fw-bold" style="color: {{ brand('primary', '#7A0202') }};">DATE : {{ $dates->date_of_issue ?? $dates->approved_at ? date('d-m-Y', strtotime($dates->approved_at)) : date('d-m-Y') }}</div>
                     </div>
                     <div>
-                        <div class="col fw-bold" style="color: #7A0202;">Director (Academic)<br>Globe Allied Healthcare Skill Council</div>
+                        <div class="col fw-bold" style="color: {{ brand('primary', '#7A0202') }};">Director (Academic)<br>{{ org_name('Globe Allied Healthcare Skill Council') }}</div>
                     </div>
                 </div>
             </div>

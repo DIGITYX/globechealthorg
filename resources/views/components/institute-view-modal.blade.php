@@ -3,10 +3,10 @@
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow" style="border-radius: 12px; overflow: hidden;">
             <!-- Header -->
-            <div class="modal-header" style="background: linear-gradient(135deg, #7a0202 0%, #5a0101 100%); border-bottom: none; padding: 1.2rem 1.5rem;">
+            <div class="modal-header" style="background: linear-gradient(135deg, {{ brand('primary', '#7a0202') }} 0%, #5a0101 100%); border-bottom: none; padding: 1.2rem 1.5rem;">
                 <div class="d-flex align-items-center">
                     <div class="rounded-circle bg-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
-                        <i class="bi bi-building" style="color: #7a0202; font-size: 1.2rem;"></i>
+                        <i class="bi bi-building" style="color: {{ brand('primary', '#7a0202') }}; font-size: 1.2rem;"></i>
                     </div>
                     <div>
                         <h5 class="modal-title fze main-font fw-bold text-white mb-0" id="viewInstituteModalLabel">Institute Details</h5>
@@ -31,7 +31,7 @@
                                             <i class="bi bi-building" style="font-size: 3rem; color: #ccc;"></i>
                                         </div>
                                     </div>
-                                    <h5 class="main-font fw-bold fze mb-1 text-capitalize" id="view-inst-name" style="color: #7a0202;">—</h5>
+                                    <h5 class="main-font fw-bold fze mb-1 text-capitalize" id="view-inst-name" style="color: {{ brand('primary', '#7a0202') }};">—</h5>
                                     <span class="badge fze px-3 py-1" id="view-inst-status-badge" style="background-color: #28a745; color:white;">active</span>
                                 </div>
                             </div>
@@ -39,10 +39,10 @@
                         <div class="col-md-8">
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <div class="card border-0 shadow-sm h-100" style="background-color: white; border-radius: 10px; border-left: 3px solid #7a0202 !important;">
+                                    <div class="card border-0 shadow-sm h-100" style="background-color: white; border-radius: 10px; border-left: 3px solid {{ brand('primary', '#7a0202') }} !important;">
                                         <div class="card-body py-3">
                                             <small class="text-muted fze text-capitalize main-font d-block mb-1">
-                                                <i class="bi bi-envelope me-1" style="color: #7a0202;"></i>email
+                                                <i class="bi bi-envelope me-1" style="color: {{ brand('primary', '#7a0202') }};"></i>email
                                             </small>
                                             <p class="fze main-font fw-semibold mb-0" id="view-inst-email">—</p>
                                         </div>
@@ -59,10 +59,10 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="card border-0 shadow-sm h-100" style="background-color: white; border-radius: 10px; border-left: 3px solid #7a0202 !important;">
+                                    <div class="card border-0 shadow-sm h-100" style="background-color: white; border-radius: 10px; border-left: 3px solid {{ brand('primary', '#7a0202') }} !important;">
                                         <div class="card-body py-3">
                                             <small class="text-muted fze text-capitalize main-font d-block mb-1">
-                                                <i class="bi bi-upc-scan me-1" style="color: #7a0202;"></i>institute code
+                                                <i class="bi bi-upc-scan me-1" style="color: {{ brand('primary', '#7a0202') }};"></i>institute code
                                             </small>
                                             <p class="fze main-font fw-semibold mb-0 text-uppercase" id="view-inst-code">—</p>
                                         </div>
@@ -83,10 +83,10 @@
                     </div>
 
                     <!-- Address Card -->
-                    <div class="card border-0 shadow-sm mb-3" style="background-color: white; border-radius: 10px; border-left: 3px solid #7a0202 !important;">
+                    <div class="card border-0 shadow-sm mb-3" style="background-color: white; border-radius: 10px; border-left: 3px solid {{ brand('primary', '#7a0202') }} !important;">
                         <div class="card-body py-3">
                             <small class="text-muted fze text-capitalize main-font d-block mb-1">
-                                <i class="bi bi-geo-alt me-1" style="color: #7a0202;"></i>address
+                                <i class="bi bi-geo-alt me-1" style="color: {{ brand('primary', '#7a0202') }};"></i>address
                             </small>
                             <p class="fze main-font mb-0" id="view-inst-address">—</p>
                         </div>
@@ -128,7 +128,7 @@
                     <!-- Head Details Card -->
                     <div class="card border-0 shadow-sm mt-3" style="background-color: white; border-radius: 10px; overflow: hidden;">
                         <div class="card-header py-2" style="background-color: #ffcbc8; border-bottom: none;">
-                            <h6 class="main-font fze mb-0 fw-semibold" style="color: #7a0202;">
+                            <h6 class="main-font fze mb-0 fw-semibold" style="color: {{ brand('primary', '#7a0202') }};">
                                 <i class="bi bi-person-badge me-2"></i>Institute Head Details
                             </h6>
                         </div>
@@ -146,13 +146,13 @@
                                             </div>
                                         </div>
                                         <div>
-                                            <p class="fze main-font fw-bold mb-0 text-capitalize" id="view-head-name" style="color: #7a0202;">—</p>
+                                            <p class="fze main-font fw-bold mb-0 text-capitalize" id="view-head-name" style="color: {{ brand('primary', '#7a0202') }};">—</p>
                                             <small class="fze main-font text-muted text-capitalize" id="view-head-position">—</small>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
-                                    <small class="text-muted fze main-font d-block mb-1"><i class="bi bi-credit-card me-1" style="color: #7a0202;"></i>Aadhaar</small>
+                                    <small class="text-muted fze main-font d-block mb-1"><i class="bi bi-credit-card me-1" style="color: {{ brand('primary', '#7a0202') }};"></i>Aadhaar</small>
                                     <a id="view-head-aadhaar-link" href="#" target="_blank" class="fze main-font d-inline-block" style="display:none;">
                                         <img id="view-head-aadhaar-img" src="" alt="Aadhaar document" class="rounded border mb-1" style="width: 90px; height: 56px; object-fit: cover; border-color:#ffcbc8 !important;">
                                         <span class="d-block"><i class="bi bi-file-earmark me-1"></i>View Document</span>
@@ -174,14 +174,14 @@
                     <!-- Affiliation Details Card -->
                     <div class="card border-0 shadow-sm mt-3" style="background-color: white; border-radius: 10px; overflow: hidden;">
                         <div class="card-header py-2" style="background-color: #ffcbc8; border-bottom: none;">
-                            <h6 class="main-font fze mb-0 fw-semibold" style="color: #7a0202;">
+                            <h6 class="main-font fze mb-0 fw-semibold" style="color: {{ brand('primary', '#7a0202') }};">
                                 <i class="bi bi-patch-check me-2"></i>Affiliation Details
                             </h6>
                         </div>
                         <div class="card-body">
                             <div class="row g-3">
                                 <div class="col-md-4">
-                                    <small class="text-muted fze main-font text-capitalize d-block mb-1"><i class="bi bi-tag me-1" style="color: #7a0202;"></i>affiliation type</small>
+                                    <small class="text-muted fze main-font text-capitalize d-block mb-1"><i class="bi bi-tag me-1" style="color: {{ brand('primary', '#7a0202') }};"></i>affiliation type</small>
                                     <p class="fze main-font fw-semibold mb-0" id="view-inst-aff-type">—</p>
                                 </div>
                                 <div class="col-md-4">

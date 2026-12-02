@@ -4,7 +4,7 @@
         $tabs = ['pending' => 'Waiting', 'approved' => 'To be paid', 'paid' => 'Paid', 'rejected' => 'Not eligible', 'all' => 'All', 'rates' => 'Amount per course'];
     @endphp
     <div class="row g-3 mb-3">
-        <div class="col-6 col-md-3"><div class="pp-card h-100"><div class="small text-muted">To be paid</div><div class="fs-5 fw-bold" style="color:#7A0202">{{ $inr($owed) }}</div></div></div>
+        <div class="col-6 col-md-3"><div class="pp-card h-100"><div class="small text-muted">To be paid</div><div class="fs-5 fw-bold" style="color:{{ brand('primary', '#7A0202') }}">{{ $inr($owed) }}</div></div></div>
         <div class="col-6 col-md-3"><div class="pp-card h-100"><div class="small text-muted">Paid so far</div><div class="fs-5 fw-bold" style="color:#1d7a3a">{{ $inr($paid) }}</div></div></div>
         <div class="col-12 col-md-6"><div class="pp-card h-100 small">A student's referral code is their <strong>enrollment number</strong>. Online applicants enter it on the admission form (or open the student's share link). For office or study-centre admissions, record the referral below. Approve once the new student is enrolled, then pay.</div></div>
     </div>
@@ -33,7 +33,7 @@
         </div>
     @else
         <details class="pp-card mb-3" @if($errors->any() || session('failed')) open @endif>
-            <summary class="fw-bold" style="color:#7A0202;cursor:pointer">Record a referral (office / study-centre admission)</summary>
+            <summary class="fw-bold" style="color:{{ brand('primary', '#7A0202') }};cursor:pointer">Record a referral (office / study-centre admission)</summary>
             <form method="POST" action="{{ route('erp-referral-store') }}" class="row g-2 align-items-end mt-2">
                 @csrf
                 <div class="col-12 col-md-4"><label class="form-label small mb-1" for="rf-a">Referred by (enrollment no. = code)</label><input class="form-control form-control-sm" id="rf-a" name="referrer" value="{{ old('referrer') }}" required maxlength="100"></div>

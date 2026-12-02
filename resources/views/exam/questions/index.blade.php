@@ -17,7 +17,7 @@
         @foreach($statusLabels as $key => $label)
             <div class="col-6 col-md">
                 <a href="{{ route('exam-questions', ['status' => $key]) }}" class="pp-card d-block text-decoration-none py-2 px-3 {{ ($filters['status'] ?? '') === $key ? 'border border-2 border-danger' : '' }}">
-                    <div class="h4 mb-0" style="color:#7A0202">{{ $counts[$key] ?? 0 }}</div><div class="small text-muted">{{ $label }}</div>
+                    <div class="h4 mb-0" style="color:{{ brand('primary', '#7A0202') }}">{{ $counts[$key] ?? 0 }}</div><div class="small text-muted">{{ $label }}</div>
                 </a>
             </div>
         @endforeach

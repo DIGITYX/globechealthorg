@@ -10,7 +10,7 @@
 <div class="modal fade" id="viewClgCertificateModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-sm">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze fw-semibold text-white">
                     <i class="bi bi-person-lines-fill me-2"></i>Student Certificate Details
                 </h5>
@@ -25,7 +25,7 @@
                         </div>
                     </div>
                     <div class="col-12">
-                        <h6 class="fw-bold mb-2 text-capitalize" style="color:#7a0202;border-bottom:2px solid #7a0202;padding-bottom:5px;">
+                        <h6 class="fw-bold mb-2 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};border-bottom:2px solid {{ brand('primary', '#7a0202') }};padding-bottom:5px;">
                             <i class="bi bi-person-badge me-1"></i>Personal Information
                         </h6>
                         <div class="row">
@@ -44,7 +44,7 @@
                         </div>
                     </div>
                     <div class="col-12">
-                        <h6 class="fw-bold mb-2 text-capitalize" style="color:#7a0202;border-bottom:2px solid #7a0202;padding-bottom:5px;">
+                        <h6 class="fw-bold mb-2 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};border-bottom:2px solid {{ brand('primary', '#7a0202') }};padding-bottom:5px;">
                             <i class="bi bi-book me-1"></i>Course & Center Details
                         </h6>
                         <div class="row">
@@ -80,7 +80,7 @@
 <div class="modal fade" id="editClgStudentModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-sm">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze fw-semibold text-white">
                     <i class="bi bi-pencil-square me-2"></i>Edit Student — Image & Serial No.
                 </h5>
@@ -118,7 +118,7 @@
                 <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">
                     <i class="bi bi-x-circle me-1"></i>Cancel
                 </button>
-                <button type="button" class="btn fze text-white" id="clg-edit-save-btn" style="background-color:#7a0202;">
+                <button type="button" class="btn fze text-white" id="clg-edit-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};">
                     <i class="bi bi-check-circle me-1"></i>Save Changes
                 </button>
             </div>

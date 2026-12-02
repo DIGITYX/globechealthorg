@@ -76,14 +76,14 @@
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 8.6px; color: #222; line-height: 1.3; }
         table { border-collapse: collapse; width: 100%; }
         td, th { vertical-align: top; }
-        .maroon { color: #7A0202; }
+        .maroon { color: {{ brand('primary', '#7A0202') }}; }
         .lbl { font-weight: bold; font-size: 8.4px; padding: 5px 0 2px; }
         .val { border: 1px solid #333; height: 17px; padding: 2px 4px; font-size: 9px; font-weight: bold; text-transform: uppercase; }
         .val-tall { height: 46px; }
         .boxes td { border: 1px solid #333; height: 15px; text-align: center; font-size: 8.4px; font-weight: bold; padding: 0; width: 2.5%; }
         .boxes td.wide { text-align: left; padding: 2px 4px; width: 100%; }
-        .bar { background: #F39A2B; color: #7A0202; text-align: center; font-weight: bold; padding: 5px 4px; font-size: 9.5px; }
-        .title { background: #F39A2B; color: #7A0202; font-weight: bold; font-size: 17px; padding: 5px 16px; display: inline-block; }
+        .bar { background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7A0202') }}; text-align: center; font-weight: bold; padding: 5px 4px; font-size: 9.5px; }
+        .title { background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7A0202') }}; font-weight: bold; font-size: 17px; padding: 5px 16px; display: inline-block; }
         .photo { border: 1.2px solid #333; width: 30mm; height: 36mm; text-align: center; vertical-align: middle; font-size: 13px; color: #333; }
         .photo img { width: 29mm; height: 35mm; }
         .small { font-size: 7.4px; }
@@ -92,15 +92,15 @@
         .grid td { border: 1px solid #333; padding: 3px 3px; height: 19px; font-size: 8.2px; vertical-align: middle; }
         .grid td.head { font-weight: bold; text-align: center; }
         ul.decl { margin: 4px 0 0; padding: 0; list-style: none; }
-        ul.decl li { color: #7A0202; font-weight: bold; font-size: 8px; margin: 0 0 3px 12px; text-indent: -12px; }
+        ul.decl li { color: {{ brand('primary', '#7A0202') }}; font-weight: bold; font-size: 8px; margin: 0 0 3px 12px; text-indent: -12px; }
         .tick { font-size: 10px; }
-        .sig { text-align: center; color: #7A0202; font-weight: bold; font-size: 8.6px; }
+        .sig { text-align: center; color: {{ brand('primary', '#7A0202') }}; font-weight: bold; font-size: 8.6px; }
         .sig img { max-width: 40mm; max-height: 11mm; }
         .dash { border-top: 1px dashed #333; margin: 6px 0 4px; }
         .page-break { page-break-after: always; }
         .footer { position: fixed; bottom: -8mm; left: 0; right: 0; font-size: 7px; color: #777; }
         .fee td, .fee th { border: 1px solid #333; padding: 3px 5px; height: 17px; font-size: 9px; vertical-align: middle; }
-        .fee th { color: #7A0202; font-size: 10.5px; }
+        .fee th { color: {{ brand('primary', '#7A0202') }}; font-size: 10.5px; }
         .fee .yr { color: #222; font-weight: bold; font-size: 12px; text-align: center; }
         .fee .inst { font-weight: bold; width: 22%; }
         .line { border-bottom: 1px solid #333; height: 14px; font-weight: bold; text-transform: uppercase; padding-left: 4px; }
@@ -118,9 +118,9 @@
     @if($headerBase64)
         <img src="{{ $headerBase64 }}" style="width:100%;">
     @elseif($logoBase64)
-        <div style="text-align:center;"><img src="{{ $logoBase64 }}" style="height:22mm;"><div class="maroon" style="font-size:16px;font-weight:bold;">GLOBE ALLIED HEALTHCARE SKILL COUNCIL</div></div>
+        <div style="text-align:center;"><img src="{{ $logoBase64 }}" style="height:22mm;"><div class="maroon" style="font-size:16px;font-weight:bold;">{{ org_name('GLOBE ALLIED HEALTHCARE SKILL COUNCIL') }}</div></div>
     @endif
-    <div class="maroon" style="text-align:center;font-weight:bold;font-size:11px;margin:4px 0 6px;">An Autonomous Council Registered by Government of India</div>
+    <div class="maroon" style="text-align:center;font-weight:bold;font-size:11px;margin:4px 0 6px;">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</div>
 
     <table>
         <tr>
@@ -155,7 +155,7 @@
     <div class="lbl">Name of the Study Centre/ Branch :</div>
     {!! $boxes($a->applicant_institute ?: 'Head Office') !!}
     <div class="lbl">University / Council / Board :</div>
-    {!! $boxes('Globe Allied Healthcare Skill Council') !!}
+    {!! $boxes(org_name('Globe Allied Healthcare Skill Council')) !!}
     <div class="lbl">Name of the Applicant in English as in the Birth Certificate or Marks Sheet of SSC/ 10th Exam :</div>
     {!! $boxes($a->online_applicant_name) !!}
     <div class="lbl">Father's Name :</div>
@@ -259,7 +259,7 @@
     <div class="bar" style="margin-top:6px;">DECLARATION BY THE STUDENT</div>
     <ul class="decl">
         @foreach(\App\Models\OnlineApplication::DECLARATION as $line)
-            <li>&#9670;&nbsp; {{ $line }}</li>
+            <li>&#9670;&nbsp; {{ org_text($line) }}</li>
         @endforeach
     </ul>
     @if($a->declaration_accepted_at)

@@ -4,7 +4,7 @@
             <div class="card">
                 <div class="card-body py-1">
                     <div class="d-flex justify-content-between align-items-center">
-                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+                        <img class="website-logo" src="{{ brand_asset('assets/images/logo.png') }}" alt="web-logo">
                         <div>
                             <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
                             <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
@@ -14,20 +14,20 @@
                         </div>
                     </div>
                     <div class="mt-2 text-center">
-                        <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
+                        <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</p>
                         <h5 class="text-center my-3 main-font fw-bold" style="font-size: 28px; font-family: serif; word-spacing: 5px;">COURSE COMPLETION CERTIFICATE</h5>
                     </div>
                     <div class="mt-4 text-center">
                         <p class="main-font" style="font-size: 18px; font-family: serif;">This is to certify that</p>
-                        <h3 class="main-font fw-bold my-3" style="font-size: 24px; color: #7a0202;">{{ ($studentData->applicant_first_name ?? '') . ' ' . ($studentData->applicant_last_name ?? '') }}</h3>
+                        <h3 class="main-font fw-bold my-3" style="font-size: 24px; color: {{ brand('primary', '#7a0202') }};">{{ ($studentData->applicant_first_name ?? '') . ' ' . ($studentData->applicant_last_name ?? '') }}</h3>
                         <p class="main-font" style="font-size: 16px; font-family: serif;">Son/Daughter of <strong>{{ $studentData->applicant_father_name ?? '' }}</strong></p>
                         <p class="main-font" style="font-size: 16px; font-family: serif;">has successfully completed the course</p>
-                        <h4 class="main-font fw-bold my-3" style="font-size: 20px; color: #7a0202;">{{ $studentData->applicant_course ?? '' }}</h4>
-                        <p class="main-font" style="font-size: 16px; font-family: serif;">from <strong>{{ $studentData->institute_name ?? 'Globe Allied Healthcare Skill Council' }}</strong></p>
+                        <h4 class="main-font fw-bold my-3" style="font-size: 20px; color: {{ brand('primary', '#7a0202') }};">{{ $studentData->applicant_course ?? '' }}</h4>
+                        <p class="main-font" style="font-size: 16px; font-family: serif;">from <strong>{{ $studentData->institute_name ?? org_name('Globe Allied Healthcare Skill Council') }}</strong></p>
                         <p class="main-font" style="font-size: 16px; font-family: serif;">and has been declared as a <strong>PASSOUT STUDENT</strong></p>
                         <p class="main-font" style="font-size: 16px; font-family: serif;">on <strong>{{ $passout && $passout->passout_date ? date('F d, Y', strtotime($passout->passout_date)) : date('F d, Y') }}</strong></p>
                     </div>
-                    <div class="mt-4" style="border: 2px solid #7a0202; padding: 15px;">
+                    <div class="mt-4" style="border: 2px solid {{ brand('primary', '#7a0202') }}; padding: 15px;">
                         <h6 class="main-font fw-bold text-center mb-3">Course Details</h6>
                         <div class="row">
                             <div class="col-md-6">

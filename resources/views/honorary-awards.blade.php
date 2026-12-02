@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Honorary Awards | Globe Allied Healthcare Skill Council</title>
+<title>Honorary Awards | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/honorary-awards.css') }}">
@@ -23,7 +23,7 @@
 @endphp
 
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ route('awards-recognition') }}">&larr; Awards &amp; Recognition</a>
 </div></div>
 
@@ -55,7 +55,7 @@
 </div></section>
 
 <section class="s alt" id="categories"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Honorary Recognition Categories</span><h2 class="t">Find the Category That Fits</h2><p class="lead">GAHSC may introduce suitable honorary recognition categories based on the nature of the contribution. Choose "Apply in this category" to start your application.</p></div>
+  <div class="center rv"><span class="eyebrow">Honorary Recognition Categories</span><h2 class="t">Find the Category That Fits</h2><p class="lead">{{ org_short('GAHSC') }} may introduce suitable honorary recognition categories based on the nature of the contribution. Choose "Apply in this category" to start your application.</p></div>
   <div class="grid g4" id="catg" style="margin-top:30px"></div>
 </div></section>
 
@@ -63,7 +63,7 @@
   <div class="center rv"><span class="eyebrow">Routes &amp; Eligibility</span><h2 class="t">How Recognition May Be Considered</h2></div>
   <div class="grid g2" style="margin-top:28px">
     <div class="card bar4 rv"><div class="ico">🛤️</div><h3>Nomination-Based Recognition</h3><p style="margin-bottom:6px">Honorary recognition may be considered through:</p><ul class="chk two" data-list="Self-nomination, where permitted|Third-party nomination|Institutional recommendation|Organisational recommendation|Internal recommendation|Special recognition process"></ul><div class="bnote">The applicable route may vary according to the nature of the recognition.</div></div>
-    <div class="card bar4 rv"><div class="ico">🤝</div><h3>Who Can Recommend a Candidate?</h3><ul class="chk two" data-list="Educational institutions|Professional organisations|Employers|Industry representatives|Academic professionals|Healthcare professionals|GAHSC members|Community organisations|Colleagues|Other eligible persons"></ul><div class="bnote">A recommendation does not guarantee honorary recognition.</div></div>
+    <div class="card bar4 rv"><div class="ico">🤝</div><h3>Who Can Recommend a Candidate?</h3><ul class="chk two" data-list="Educational institutions|Professional organisations|Employers|Industry representatives|Academic professionals|Healthcare professionals|{{ org_short('GAHSC') }} members|Community organisations|Colleagues|Other eligible persons"></ul><div class="bnote">A recommendation does not guarantee honorary recognition.</div></div>
     <div class="card bar4 rv"><div class="ico">⚖️</div><h3>Eligibility Considerations</h3><p style="margin-bottom:6px">The following may be considered:</p><ul class="chk two" data-list="Nature of contribution|Duration of contribution|Professional achievement|Educational contribution|Social impact|Research or innovation|Leadership|Community benefit|Public benefit|Professional reputation|Supporting evidence|Overall significance of contribution"></ul><div class="bnote">Different honorary recognition categories may have different criteria.</div></div>
     <div class="card bar4 rv"><div class="ico">📏</div><h3>Minimum Contribution Requirement</h3><p style="margin-bottom:6px">Where applicable, a particular Honorary Award may specify minimum:</p><ul class="chk two" data-list="Years of experience|Professional contribution|Research contribution|Community service|Educational service|Leadership experience|Achievement level"></ul><div class="bnote">Such requirements should be clearly mentioned in the relevant award announcement.</div></div>
   </div>
@@ -98,7 +98,7 @@
   <div class="split" style="margin-top:40px">
     <div class="rv"><h3 style="color:var(--maroon);margin-bottom:10px">Evaluation Framework</h3><p style="color:var(--muted);font-size:14px;margin-bottom:12px">A suitable honorary recognition framework may consider:</p>
       <div class="tw"><table><thead><tr><th>Criteria</th><th>Consideration</th></tr></thead><tbody id="etab"></tbody></table></div><div class="bnote">The actual criteria and weightage may vary by programme.</div></div>
-    <div class="card rv"><div class="ico">🔍</div><h3>Verification</h3><p style="margin-bottom:6px">GAHSC may request verification of:</p><ul class="chk two" data-list="Professional experience|Academic qualifications|Research|Publications|Awards|Community work|Institutional affiliation|Projects|Other claimed achievements"></ul><div class="bnote">Where appropriate, supporting organisations or institutions may be contacted for verification.</div></div>
+    <div class="card rv"><div class="ico">🔍</div><h3>Verification</h3><p style="margin-bottom:6px">{{ org_short('GAHSC') }} may request verification of:</p><ul class="chk two" data-list="Professional experience|Academic qualifications|Research|Publications|Awards|Community work|Institutional affiliation|Projects|Other claimed achievements"></ul><div class="bnote">Where appropriate, supporting organisations or institutions may be contacted for verification.</div></div>
   </div>
 </div></section>
 
@@ -106,10 +106,10 @@
   <div class="center rv"><span class="eyebrow">Terms &amp; Guidelines</span><h2 class="t">Important Terms Before You Apply</h2></div>
   <div class="grid g3" style="margin-top:28px">
     <div class="card bar4 rv" style="border-top-color:#d9534f"><div class="ico">🎓</div><h3>Honorary Recognition is Not an Academic Degree</h3><p style="margin-bottom:6px">An honorary recognition issued under an organisational recognition programme should not be represented as a regular academic qualification or degree. It should not be used to claim:</p><ul class="chk x" data-list="Completion of a university programme|Academic qualification|Professional licence|Statutory registration|Government appointment|Professional practice authorisation"></ul><div class="bnote">Any academic degree or regulated professional qualification must be obtained through the appropriate recognised educational or regulatory route.</div></div>
-    <div class="card bar4 rv"><div class="ico">🏷️</div><h3>Use of Honorary Title / Designation</h3><p>If an honorary recognition includes any title or designation, recipients must use it only in the exact form officially communicated by GAHSC and should not represent it as a statutory professional qualification.</p><div class="bnote">Recipients should avoid using honorary recognition in a way that could mislead students, clients, employers, regulators or the public.</div></div>
+    <div class="card bar4 rv"><div class="ico">🏷️</div><h3>Use of Honorary Title / Designation</h3><p>If an honorary recognition includes any title or designation, recipients must use it only in the exact form officially communicated by {{ org_short('GAHSC') }} and should not represent it as a statutory professional qualification.</p><div class="bnote">Recipients should avoid using honorary recognition in a way that could mislead students, clients, employers, regulators or the public.</div></div>
     <div class="card bar4 rv" style="border-top-color:#d9534f"><div class="ico">🚫</div><h3>No Guaranteed Professional Benefit</h3><p style="margin-bottom:6px">Honorary recognition does not automatically provide:</p><ul class="chk x two" data-list="Employment|Promotion|Salary|Professional registration|Government recognition|Clinical practice rights|Academic equivalence|Immigration benefits|Visa benefits|Professional licensing"></ul><div class="bnote">Any professional or regulatory benefit must be independently established by the competent authority.</div></div>
-    <div class="card bar4 rv"><div class="ico">👥</div><h3>Recognition &amp; Membership</h3><p>A person does not necessarily need to be a GAHSC member unless a particular recognition programme specifies membership as an eligibility requirement.</p><div class="bnote">Likewise, membership does not automatically qualify a person for an Honorary Award.</div></div>
-    <div class="card bar4 rv"><div class="ico">📣</div><h3>Public Recognition</h3><p style="margin-bottom:6px">Where appropriate and subject to applicable consent, selected recipients may be featured through:</p><ul class="chk two" data-list="GAHSC website|Official announcements|Award events|Recognition pages|Organisational publications|Social media communication"></ul><div class="bnote">Information published should be relevant to the recognition and handled according to applicable privacy requirements.</div></div>
+    <div class="card bar4 rv"><div class="ico">👥</div><h3>Recognition &amp; Membership</h3><p>A person does not necessarily need to be a {{ org_short('GAHSC') }} member unless a particular recognition programme specifies membership as an eligibility requirement.</p><div class="bnote">Likewise, membership does not automatically qualify a person for an Honorary Award.</div></div>
+    <div class="card bar4 rv"><div class="ico">📣</div><h3>Public Recognition</h3><p style="margin-bottom:6px">Where appropriate and subject to applicable consent, selected recipients may be featured through:</p><ul class="chk two" data-list="{{ org_short('GAHSC') }} website|Official announcements|Award events|Recognition pages|Organisational publications|Social media communication"></ul><div class="bnote">Information published should be relevant to the recognition and handled according to applicable privacy requirements.</div></div>
     <div class="card bar4 rv"><div class="ico">↩️</div><h3>Withdrawal / Review of Recognition</h3><p style="margin-bottom:6px">Recognition may be reviewed if substantial evidence subsequently establishes:</p><ul class="chk" data-list="False information|Forged documents|Material misrepresentation|Fraudulent claims|Serious misconduct|Other significant issues affecting the basis of the recognition"></ul><div class="bnote">Any such action should follow the applicable organisational process.</div></div>
   </div>
   <div class="card bar4 rv" style="margin-top:20px"><div class="ico">💳</div><h3>Fees</h3><p>If a particular honorary recognition programme involves any administrative, event, documentation or other applicable fee, the fee and terms should be clearly disclosed before payment.</p><div class="bnote">No payment should be represented as a guarantee of honorary recognition.</div></div>
@@ -131,15 +131,15 @@
 </div></section>
 
 <section class="s" id="contact"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">Globe Allied Healthcare Skill Council (GAHSC)</h2></div>
+  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</h2></div>
   <div class="grid g4 ct" style="margin-top:24px">
-    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India</p></div>
-    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:+919432719713">+91 94327 19713</a></p></div>
-    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:globechealth@gmail.com">globechealth@gmail.com</a></p></div>
+    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>{{ org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India') }}</p></div>
+    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:{{ org_contact('phone', '+919432719713') }}">+91 94327 19713</a></p></div>
+    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:{{ org_contact('email', 'globechealth@gmail.com') }}">{{ org_contact('email', 'globechealth@gmail.com') }}</a></p></div>
     <div class="card rv"><div class="ic">🌐</div><h3>Website</h3><p><a href="https://globechealth.ac.in/">globechealth.ac.in</a></p></div>
   </div>
 </div></section>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=s=>s.split("|");
 const CATS=[["📘","Excellence in Education","For distinguished educational contribution.","Education"],["🩺","Healthcare Contribution","For meaningful contribution to healthcare-related development, education or awareness.","Healthcare"],["🧪","Allied Healthcare Contribution","For notable contribution to allied healthcare education, training or development.","Allied Healthcare"],["🛠️","Skill Development","For significant contribution towards skill development and vocational learning.","Skill Development"],["🔬","Research & Innovation","For notable research, innovation or knowledge-development contribution.","Research & Innovation"],["🤲","Social Service","For meaningful social and community contribution.","Social Service"],["🕊️","Humanitarian Contribution","For notable humanitarian or public-oriented service.","Humanitarian Contribution"],["🧭","Leadership","For distinguished leadership and positive impact.","Leadership"],["💡","Entrepreneurship","For notable entrepreneurial achievement and innovation.","Entrepreneurship"],["🏘️","Community Development","For sustained contribution towards community development.","Community Development"],["💼","Professional Excellence","For distinguished professional contribution.","Professional Excellence"],["✨","Special Honorary Recognition","For exceptional contributions that may not fit within a standard category.","Special Honorary Recognition"]];
@@ -165,12 +165,12 @@ if(reduce)playing=false;showStep(0);tick();
 const STATES=L("Andaman and Nicobar Islands|Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chandigarh|Chhattisgarh|Dadra and Nagar Haveli and Daman and Diu|Delhi|Goa|Gujarat|Haryana|Himachal Pradesh|Jammu and Kashmir|Jharkhand|Karnataka|Kerala|Ladakh|Lakshadweep|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Puducherry|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal|Outside India");
 const YN=L("Yes|No"),IMG="image/jpeg,image/png",DOC=".pdf,.jpg,.jpeg,.png,.doc,.docx";
 const V=n=>{const e=document.querySelector(`[name="${n}"]:checked`)||document.querySelector(`[name="${n}"]`);return e?e.value:""};
-const self=()=>V("hType")==="Self-Nomination", rec=()=>!!V("hType")&&!["Self-Nomination","GAHSC Recommendation"].includes(V("hType"));
+const self=()=>V("hType")==="Self-Nomination", rec=()=>!!V("hType")&&!["Self-Nomination","{{ org_short('GAHSC') }} Recommendation"].includes(V("hType"));
 const rifFns=[];
 const STEPS=[
 {n:"Application Type & Category",d:"Tell us how this application is being made and for which category.",f:[
  {sec:"Section A – Application Type"},
- {k:"hType",l:"Application Type",t:"radio",r:1,w:1,o:L("Self-Nomination|Third-Party Nomination|Institutional Recommendation|Organisational Recommendation|GAHSC Recommendation|Other")},
+ {k:"hType",l:"Application Type",t:"radio",r:1,w:1,o:L("Self-Nomination|Third-Party Nomination|Institutional Recommendation|Organisational Recommendation|{{ org_short('GAHSC') }} Recommendation|Other")},
  {sec:"Section B – Honorary Recognition Category"},
  {k:"hcat",l:"Category",t:"select",r:1,w:1,o:L("Education|Healthcare|Allied Healthcare|Skill Development|Research & Innovation|Social Service|Humanitarian Contribution|Leadership|Entrepreneurship|Community Development|Professional Excellence|Special Honorary Recognition|Other")}]},
 {n:"Candidate Information",d:"Details of the person being considered for honorary recognition.",f:[
@@ -219,7 +219,7 @@ const STEPS=[
  {sec:"Section M – Declaration & Consent"},
  {k:"decC",t:"consent",r:1,w:1,m:"Candidate declaration is required",l:"Candidate Declaration: I declare that the information submitted in this application is accurate and complete to the best of my knowledge."},
  {k:"decD",t:"consent",r:1,w:1,m:"Document declaration is required",l:"Document Declaration: I confirm that the documents submitted are genuine and relate to the candidate/application."},
- {k:"decV",t:"consent",r:1,w:1,m:"Verification consent is required",l:"Verification Consent: I understand that GAHSC may request additional information or verify the submitted information where appropriate."},
+ {k:"decV",t:"consent",r:1,w:1,m:"Verification consent is required",l:"Verification Consent: I understand that {{ org_short('GAHSC') }} may request additional information or verify the submitted information where appropriate."},
  {k:"terms",t:"consent",r:1,w:1,m:"Please accept the Terms & Conditions",l:"I agree to the applicable Honorary Awards Terms & Conditions."},
  {k:"priv",t:"consent",r:1,w:1,m:"Privacy acknowledgement is required",l:"I acknowledge the applicable privacy and data-handling provisions."}]}
 ];

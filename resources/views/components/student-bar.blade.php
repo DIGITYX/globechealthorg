@@ -25,8 +25,8 @@
 </div>
 <style>
     .stu-bar { background: #fff7e6; border: 1px solid #f0dfc0; border-radius: 10px; padding: 8px 12px; font-size: 14px; }
-    .stu-bar .stu-bar-btn { border: 1px solid #7a0202; color: #7a0202; background: #fff; }
-    .stu-bar .stu-bar-btn:hover, .stu-bar .stu-bar-btn.active { background: #7a0202; color: #FBD13A; }
+    .stu-bar .stu-bar-btn { border: 1px solid {{ brand('primary', '#7a0202') }}; color: {{ brand('primary', '#7a0202') }}; background: #fff; }
+    .stu-bar .stu-bar-btn:hover, .stu-bar .stu-bar-btn.active { background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; }
     @media (max-width: 575.98px) { .stu-bar .stu-bar-who { width: 100%; } .stu-bar .btn { flex: 1 1 auto; } }
 </style>
 @endif

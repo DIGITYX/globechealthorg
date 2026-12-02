@@ -20,7 +20,7 @@
             overflow: hidden;
         }
         .header-badge {
-            background: linear-gradient(135deg, #7a0202, #a00202);
+            background: linear-gradient(135deg, {{ brand('primary', '#7a0202') }}, #a00202);
             color: white;
             padding: 25px 30px;
             text-align: center;
@@ -84,9 +84,9 @@
 <body>
     <div class="verification-card">
         <div class="header-badge">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" style="height: 50px; margin-bottom: 10px; background: white; padding: 5px; border-radius: 8px;">
+            <img src="{{ brand_asset('assets/images/logo.png') }}" alt="Logo" style="height: 50px; margin-bottom: 10px; background: white; padding: 5px; border-radius: 8px;">
             <h2>Document Verification</h2>
-            <p>Globe Allied Healthcare Skill Council</p>
+            <p>{{ org_name('Globe Allied Healthcare Skill Council') }}</p>
         </div>
         <div class="body-content">
             @if($document->revoked_at)
@@ -138,7 +138,7 @@
 
             <div class="footer-note">
                 <p>This verification was performed on {{ now()->format('d-m-Y H:i:s') }}</p>
-                <p>For any discrepancies, please contact Globe Allied Healthcare Skill Council.</p>
+                <p>For any discrepancies, please contact {{ org_name('Globe Allied Healthcare Skill Council') }}.</p>
             </div>
         </div>
     </div>

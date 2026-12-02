@@ -38,7 +38,7 @@
                     @endforelse
                     </tbody>
                 </table></div>
-                <details><summary class="small fw-semibold" style="color:#7a0202"><i class="bi bi-plus-circle me-1"></i>Add a charge (exam fee, late fee…)</summary>
+                <details><summary class="small fw-semibold" style="color:{{ brand('primary', '#7a0202') }}"><i class="bi bi-plus-circle me-1"></i>Add a charge (exam fee, late fee…)</summary>
                     <form method="POST" action="{{ route('erp-due-store', $a->id) }}" class="row g-2 mt-1">@csrf
                         <div class="col-md-5"><input class="form-control form-control-sm" name="label" required maxlength="255" placeholder="Charge" aria-label="Charge"></div>
                         <div class="col-md-3"><input type="number" step="0.01" min="1" class="form-control form-control-sm" name="amount" required placeholder="₹" aria-label="Amount"></div>
@@ -46,7 +46,7 @@
                         <div class="col-md-2"><button class="btn btn-sm btn-outline-secondary w-100" type="submit">Add</button></div>
                     </form>
                 </details>
-                <details class="mt-2"><summary class="small fw-semibold" style="color:#7a0202"><i class="bi bi-percent me-1"></i>Discount / concession</summary>
+                <details class="mt-2"><summary class="small fw-semibold" style="color:{{ brand('primary', '#7a0202') }}"><i class="bi bi-percent me-1"></i>Discount / concession</summary>
                     <form method="POST" action="{{ route('erp-account-update', $a->id) }}" class="row g-2 mt-1">@csrf
                         <div class="col-md-3"><input type="number" step="0.01" min="0" class="form-control form-control-sm" name="discount" value="{{ (float) $a->discount }}" aria-label="Discount amount"></div>
                         <div class="col-md-7"><input class="form-control form-control-sm" name="discount_note" value="{{ $a->discount_note }}" maxlength="255" placeholder="Reason (scholarship, sibling…)" aria-label="Discount reason"></div>

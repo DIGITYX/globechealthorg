@@ -1,7 +1,7 @@
 <div class="academics-examheld-view-data">
 
     {{-- Header --}}
-    <div class="px-3 py-3 mb-3 rounded shadow-sm d-flex justify-content-between align-items-center" style="background-color:#7a0202;">
+    <div class="px-3 py-3 mb-3 rounded shadow-sm d-flex justify-content-between align-items-center" style="background-color:{{ brand('primary', '#7a0202') }};">
         <div>
             <h5 class="fw-bold mb-0 text-white text-capitalize">
                 <i class="bi bi-calendar-check me-2"></i>Exam Held
@@ -130,7 +130,7 @@
 
     {{-- Saved Records Table (always visible) --}}
     <div class="card border-0 shadow-sm">
-        <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background-color:#7a0202;">
+        <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background-color:{{ brand('primary', '#7a0202') }};">
             <span class="fze fw-semibold text-white">
                 <i class="bi bi-table me-2"></i>Saved Records
             </span>
@@ -138,7 +138,7 @@
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-bordered table-hover mb-0">
-                    <thead style="background-color:#ffcbc8; border-bottom:2px solid #7a0202;">
+                    <thead style="background-color:#ffcbc8; border-bottom:2px solid {{ brand('primary', '#7a0202') }};">
                         <tr>
                             <th class="fze fw-bold main-font py-2 text-center">#</th>
                             <th class="fze fw-bold main-font py-2">Department</th>
@@ -167,7 +167,7 @@
 <div class="modal fade" id="edit-exam-held-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-sm">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze fw-semibold text-white" id="edit-exam-held-modalLabel">
                     <i class="bi bi-pencil-square me-1"></i>Edit Exam Held
                 </h5>

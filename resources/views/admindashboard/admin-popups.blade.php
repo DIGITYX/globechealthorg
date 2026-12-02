@@ -512,7 +512,7 @@
 
           {{-- Programme Details --}}
           <hr class="my-4">
-          <h5 class="main-font fw-bold mb-3" style="color:#7a0202;">Programme Details</h5>
+          <h5 class="main-font fw-bold mb-3" style="color:{{ brand('primary', '#7a0202') }};">Programme Details</h5>
           <div class="mb-3">
             <label class="form-label main-font fze text-capitalize">Programme Overview</label>
             <div id="edit-programme-overview-editor" style="min-height:120px;background:#fff;"></div>
@@ -679,7 +679,7 @@
 <div class="modal fade" id="edit-session-modal" tabindex="-1" aria-labelledby="edit-session-modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze main-font text-white text-capitalize" id="edit-session-modalLabel"><i class="bi bi-pencil-square me-2"></i>Edit Session</h5>
                 <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -714,7 +714,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn fze text-white px-4" id="edit-session-save-btn" style="background-color:#7a0202;">
+                <button type="button" class="btn fze text-white px-4" id="edit-session-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};">
                     <i class="bi bi-save me-2"></i>Save Changes
                 </button>
             </div>
@@ -725,7 +725,7 @@
 <div class="modal fade" id="edit-batch-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-calendar2-week me-2"></i>edit batch schedule</h5>
                 <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -761,7 +761,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn fze text-white px-4" id="edit-batch-save-btn" style="background-color:#7a0202;">
+                <button type="button" class="btn fze text-white px-4" id="edit-batch-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};">
                     <i class="bi bi-save me-2"></i>Save Changes
                 </button>
             </div>
@@ -772,7 +772,7 @@
 <div class="modal fade" id="editCenterFeeModal" tabindex="-1" aria-labelledby="editCenterFeeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze main-font text-white text-capitalize" id="editCenterFeeModalLabel">
                     <i class="bi bi-pencil-square me-2"></i>Edit Center Fee
                 </h5>
@@ -784,11 +784,11 @@
                 <input type="hidden" id="cf-edit-duration">
                 <div class="mb-3">
                     <label class="form-label fze main-font text-capitalize fw-bold">Course</label>
-                    <p class="fze main-font mb-0 text-capitalize" id="cf-edit-course-name" style="font-size:1rem; color:#7a0202;"></p>
+                    <p class="fze main-font mb-0 text-capitalize" id="cf-edit-course-name" style="font-size:1rem; color:{{ brand('primary', '#7a0202') }};"></p>
                 </div>
                 <div class="mb-3">
                     <label class="form-label fze main-font text-capitalize fw-bold">Course Duration</label>
-                    <p class="fze main-font mb-0" id="cf-edit-course-duration" style="font-size:1rem; color:#7a0202;"></p>
+                    <p class="fze main-font mb-0" id="cf-edit-course-duration" style="font-size:1rem; color:{{ brand('primary', '#7a0202') }};"></p>
                 </div>
                 <hr>
                 <div class="row g-3">
@@ -824,7 +824,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn fze text-white px-4" id="cf-edit-save-btn" style="background-color:#7a0202;">
+                <button type="button" class="btn fze text-white px-4" id="cf-edit-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};">
                     <i class="bi bi-save me-2"></i>Save Changes
                 </button>
             </div>
@@ -837,7 +837,7 @@
 <div class="modal fade" id="approveSemesterModal" tabindex="-1" aria-labelledby="approveSemesterModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
-      <div class="modal-header" style="background-color:#7a0202;">
+      <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
         <h5 class="modal-title fze main-font text-white text-capitalize" id="approveSemesterModalLabel">
           <i class="bi bi-check-circle me-2"></i>Approve Semester Marksheet
         </h5>
@@ -872,7 +872,7 @@
 <div class="modal fade" id="rejectSemesterModal" tabindex="-1" aria-labelledby="rejectSemesterModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header" style="background-color:#7a0202;">
+      <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
         <h5 class="modal-title fze main-font text-white text-capitalize" id="rejectSemesterModalLabel">
           <i class="bi bi-x-circle me-2"></i>Reject Semester Marksheet
         </h5>
@@ -888,7 +888,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn fze text-white px-4" id="confirm-reject-sem-btn" style="background-color:#7a0202;">
+        <button type="button" class="btn fze text-white px-4" id="confirm-reject-sem-btn" style="background-color:{{ brand('primary', '#7a0202') }};">
           <i class="bi bi-x-circle me-2"></i>Confirm Rejection
         </button>
       </div>
@@ -920,7 +920,7 @@
         font-weight: 700;
         letter-spacing: 0.05em;
         text-transform: uppercase;
-        color: #7a0202;
+        color: {{ brand('primary', '#7a0202') }};
         margin-bottom: 1rem;
     }
 </style>
@@ -1081,7 +1081,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        color: #7a0202;
+        color: {{ brand('primary', '#7a0202') }};
         margin-bottom: 14px;
     }
 </style>

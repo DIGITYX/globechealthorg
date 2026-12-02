@@ -2,7 +2,7 @@
     <x-Navbar />
     <section id="aha-edge-detail">
         <div class="container-fluid p-5">
-            <div class="card border-0 py-2 shadow-sm mb-4" style="background-color: #7a0202;">
+            <div class="card border-0 py-2 shadow-sm mb-4" style="background-color: {{ brand('primary', '#7a0202') }};">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <h2 class="fw-bold fze-4 second-font text-capitalize text-white">{{ $ahaEdge->title }}</h2>
@@ -21,7 +21,7 @@
     @section('extracss')
     <style>
         #aha-edge-detail {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
             min-height: 100vh;
             padding-top: 175px;
         }
@@ -46,13 +46,13 @@
         #aha-edge-detail .main-font h6 {
             margin-top: 1rem;
             margin-bottom: 0.5rem;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
         }
         #aha-edge-detail .main-font p {
             margin-bottom: 1rem;
         }
         #aha-edge-detail .main-font a {
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
         }
         #aha-edge-detail .main-font img {
             max-width: 100%;

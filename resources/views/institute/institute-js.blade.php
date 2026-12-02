@@ -7,7 +7,7 @@
         padding: .375rem .75rem; font-size: .8125rem; font-weight: 400; line-height: 1.5;
         color: #212529; background-color: #fff; border: 1px solid #ced4da; border-radius: .375rem;
     }
-    .dataTables_filter input:focus { border-color: #7a0202; box-shadow: 0 0 0 .2rem rgba(122, 2, 2, .12); outline: 0; }
+    .dataTables_filter input:focus { border-color: {{ brand('primary', '#7a0202') }}; box-shadow: 0 0 0 .2rem rgba({{ brand_rgb('primary', '122, 2, 2') }}, .12); outline: 0; }
 </style>
 <script>
     // Global toast helper (declared at top-level scope so all blocks — inside and
@@ -207,10 +207,10 @@
                     rows += '<td class="fze text-center">';
                     rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
                     // View button
-                    rows += '<button class="btn btn-sm inst-view-std-btn" data-id="' + student.id + '" data-enrollment="' + (student.applicant_enrollment_no || '') + '" data-application="' + (student.application_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                    rows += '<button class="btn btn-sm inst-view-std-btn" data-id="' + student.id + '" data-enrollment="' + (student.applicant_enrollment_no || '') + '" data-application="' + (student.application_no || '') + '" title="View Details" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'{{ brand('primary', '#7a0202') }}\'"><i class="bi bi-eye"></i></button>';
                     // ID Card button (for approved students)
                     if (student.status === 'approved') {
-                        rows += '<a href="{{ url("institute/id-card") }}/' + student.applicant_enrollment_no + '" target="_blank" style="background-color:#7a0202; color:white; margin-left:4px;" class="btn btn-sm" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'" title="View ID Card"><i class="bi bi-person-vcard"></i></a>';
+                        rows += '<a href="{{ url("institute/id-card") }}/' + student.applicant_enrollment_no + '" target="_blank" style="background-color:{{ brand('primary', '#7a0202') }}; color:white; margin-left:4px;" class="btn btn-sm" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'{{ brand('primary', '#7a0202') }}\'" title="View ID Card"><i class="bi bi-person-vcard"></i></a>';
                     }
 
                     // Edit button (pending or rejected → resubmission)
@@ -221,7 +221,7 @@
                     rows += '<td class="fze text-center">';
                     rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
                     // View button only
-                    rows += '<button class="btn btn-sm inst-view-std-btn" data-id="' + student.id + '" data-enrollment="' + (student.applicant_enrollment_no || '') + '" data-application="' + (student.application_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                    rows += '<button class="btn btn-sm inst-view-std-btn" data-id="' + student.id + '" data-enrollment="' + (student.applicant_enrollment_no || '') + '" data-application="' + (student.application_no || '') + '" title="View Details" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'{{ brand('primary', '#7a0202') }}\'"><i class="bi bi-eye"></i></button>';
                     rows += '</div>';
                     rows += '</td>';
                 }
@@ -395,7 +395,7 @@
                     rows += '<td class="fze">' + (s.year || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
                     rows += '<td class="fze text-center">';
-                    rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                    rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'{{ brand('primary', '#7a0202') }}\'"><i class="bi bi-eye"></i></button>';
                     rows += '</td>';
                     rows += '</tr>';
                 } else {
@@ -416,14 +416,14 @@
                         // Edit & resubmit button for rejected applications
                         rows += '<td class="fze text-center">';
                         rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
-                        rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                        rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'{{ brand('primary', '#7a0202') }}\'"><i class="bi bi-eye"></i></button>';
                         rows += '<button class="btn btn-sm btn-primary inst-old-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit & Resubmit"><i class="bi bi-pencil-square"></i></button>';
                         rows += '</div>';
                         rows += '</td>';
                     } else {
                         rows += '<td class="fze text-center">';
                         rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
-                        rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                        rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'{{ brand('primary', '#7a0202') }}\'"><i class="bi bi-eye"></i></button>';
                         if (status === 'pending') {
                             rows += '<button class="btn btn-sm btn-primary inst-old-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit Application"><i class="bi bi-pencil-square"></i></button>';
                         }
@@ -2683,7 +2683,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
                         if (tab === 'request') {
                             actions = r.status === 'rejected'
-                                ? '<button class="btn btn-sm text-white fze inst-a-re-request" style="background-color:#7a0202;" data-id="' + r.id + '" data-enrollment="' + esc(r.enrollment_no) + '" data-mode="' + esc(r.mode || 'normal') + '" data-section="' + section + '" ' + (r.status === 'rejected' ? '' : 'disabled') + '>Re-request</button>'
+                                ? '<button class="btn btn-sm text-white fze inst-a-re-request" style="background-color:{{ brand('primary', '#7a0202') }};" data-id="' + r.id + '" data-enrollment="' + esc(r.enrollment_no) + '" data-mode="' + esc(r.mode || 'normal') + '" data-section="' + section + '" ' + (r.status === 'rejected' ? '' : 'disabled') + '>Re-request</button>'
                                 : '<span class="text-muted fze">Awaiting admin approval</span>';
                             if (r.rejection_reason) {
                                 actions += '<div class="fze text-danger mt-1" style="font-size:11px;">' + r.rejection_reason + '</div>';
@@ -2702,7 +2702,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         if (tab === 'pending') {
                             var canEnter = r.status === 'pending';
                             actions = canEnter
-                                ? '<button class="btn btn-sm text-white fze inst-a-enter" style="background-color:#7a0202;" data-id="' + r.id + '" data-section="' + section + '"><i class="bi bi-pencil me-1"></i>Enter Hours</button>'
+                                ? '<button class="btn btn-sm text-white fze inst-a-enter" style="background-color:{{ brand('primary', '#7a0202') }};" data-id="' + r.id + '" data-section="' + section + '"><i class="bi bi-pencil me-1"></i>Enter Hours</button>'
                                 : '<span class="text-muted fze">Awaiting admin approval</span>';
                             var filled = r.subjects_count > 0 ? (r.subjects_count - r.hours_missing) + '/' + r.subjects_count : '0/0';
                             var cols2 = '<td class="fze text-center">' + (i + 1) + '</td>' +
@@ -3571,7 +3571,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $.each(r.data, function(i, s) {
                         var pdfUrl = "{{ route('institute-subject-syllabus-pdf', '__ID__') }}".replace('__ID__', s.id);
                         html += '<tr>' +
-                            '<th scope="row" class="fze text-center" style="color:#7a0202;">' + (i + 1) + '</th>' +'<td class="fze text-capitalize fw-medium">' + s.subject_name + '</td>' +
+                            '<th scope="row" class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">' + (i + 1) + '</th>' +'<td class="fze text-capitalize fw-medium">' + s.subject_name + '</td>' +
 '<td class="fze text-center">' + (s.subject_code || '—') + '</td>' +
 '<td class="fze text-capitalize">' + (s.course || '—') + '</td>' +
                             '<td class="fze text-center"><button class="btn btn-outline-danger shadow-none border-0 fze py-0 px-1 inst-subject-pdf-btn" data-pdf="' + pdfUrl + '" title="Download PDF for ' + s.subject_name + '"><i class="bi bi-file-earmark-pdf fs-6"></i></button></td>' +
@@ -3863,7 +3863,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         var downloadBtn = '<button class="btn btn-sm shadow-none fze me-1 inst-ds-download-btn" style="background-color:#F59B29;color:white;" title="Download Datesheet PDF" data-department="' + escapeHtml(g.dept) + '" data-course="' + escapeHtml(g.course || '') + '" data-session="' + escapeHtml(g.session || '') + '" data-batch="' + escapeHtml(g.batch || '') + '" data-year="' + (g.year || '') + '" data-semester="' + (g.semester || '') + '" data-exam-held="' + escapeHtml(g.exam_held || '') + '"><i class="bi bi-download"></i></button>';
                         // Flat row per course — matching admin panel columns
                         html += '<tr>' +
-                            '<td class="fze main-font text-center fw-bold" style="color:#7a0202;">' + globalIndex + '</td>' +
+                            '<td class="fze main-font text-center fw-bold" style="color:{{ brand('primary', '#7a0202') }};">' + globalIndex + '</td>' +
                             '<td class="fze main-font">' + escapeHtml(g.dept) + '</td>' +
                             '<td class="fze main-font">' + escapeHtml(courseName) + '</td>' +
                             '<td class="fze main-font text-center">' + (yearSem || '—') + '</td>' +
@@ -3932,14 +3932,14 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             return '<tr>'
                 + '<td class="fze main-font text-capitalize align-middle">' + f.course + '</td>'
                 + '<td class="fze main-font text-center align-middle">' + duration + '</td>'
-                + '<td class="fze main-font text-center align-middle fw-bold" style="color:#7a0202;">' + instCfMoney(f.current_fee) + '</td>'
+                + '<td class="fze main-font text-center align-middle fw-bold" style="color:{{ brand('primary', '#7a0202') }};">' + instCfMoney(f.current_fee) + '</td>'
                 + '<td class="fze main-font text-center align-middle">' + instCfMoney(f.old_fee) + '</td>'
                 + '</tr>';
         }
         return '<tr>'
             + '<td class="fze main-font text-capitalize align-middle">' + f.course + '</td>'
             + '<td class="fze main-font text-center align-middle">' + duration + '</td>'
-            + '<td class="fze main-font text-center align-middle fw-bold" style="color:#7a0202;">' + instCfMoney(f.fee) + '</td>'
+            + '<td class="fze main-font text-center align-middle fw-bold" style="color:{{ brand('primary', '#7a0202') }};">' + instCfMoney(f.fee) + '</td>'
             + '</tr>';
     }
 
@@ -4960,7 +4960,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     rows += '<td class="fze">' + (s.year || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
                     rows += '<td class="fze text-center">';
-                    rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                    rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'{{ brand('primary', '#7a0202') }}\'"><i class="bi bi-eye"></i></button>';
                     rows += '</td>';
                     rows += '</tr>';
                 } else {
@@ -4982,14 +4982,14 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         // Edit & resubmit button for rejected applications
                         rows += '<td class="fze text-center">';
                         rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
-                        rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                        rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'{{ brand('primary', '#7a0202') }}\'"><i class="bi bi-eye"></i></button>';
                         rows += '<button class="btn btn-sm btn-primary inst-s226-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit & Resubmit"><i class="bi bi-pencil-square"></i></button>';
                         rows += '</div>';
                         rows += '</td>';
                     } else {
                         rows += '<td class="fze text-center">';
                         rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
-                        rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                        rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'{{ brand('primary', '#7a0202') }}\'"><i class="bi bi-eye"></i></button>';
                         if (status === 'pending') {
                             rows += '<button class="btn btn-sm btn-primary inst-s226-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit Application"><i class="bi bi-pencil-square"></i></button>';
                         }
@@ -5457,7 +5457,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         html += '<td class="fze text-capitalize">' + (s.applicant_course_department || '-') + '</td>';
                         html += '<td class="fze text-capitalize">' + (s.applicant_course || '-') + '</td>';
                         html += '<td class="fze text-capitalize">' + (s.applicant_course_session || '-') + '</td>';
-                        html += '<td class="text-center"><a href="{{ url('institute/id-card') }}/' + s.applicant_enrollment_no + '" target="_blank" style="background-color:#7a0202; color:white;" class="btn btn-sm" title="View ID Card"><i class="bi bi-person-vcard"></i></a></td>';
+                        html += '<td class="text-center"><a href="{{ url('institute/id-card') }}/' + s.applicant_enrollment_no + '" target="_blank" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" class="btn btn-sm" title="View ID Card"><i class="bi bi-person-vcard"></i></a></td>';
                         html += '</tr>';
                     });
                     $tbody.html(html);

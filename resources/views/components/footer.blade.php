@@ -9,9 +9,9 @@
     // panel "Home → Admin Info" section when it is active; otherwise fall back
     // to the static defaults below.
     $useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
-    $footAddress   = $useInfo && $useInfo->address ? $useInfo->address : 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074';
-    $footPhone     = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 9432 719 713';
-    $footEmail     = $useInfo && $useInfo->email ? $useInfo->email : 'globechealth@gmail.com';
+    $footAddress   = $useInfo && $useInfo->address ? $useInfo->address : org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074');
+    $footPhone     = $useInfo && $useInfo->phone ? $useInfo->phone : org_contact('phone', '+91 9432 719 713');
+    $footEmail     = $useInfo && $useInfo->email ? $useInfo->email : org_contact('email', 'globechealth@gmail.com');
     $footFacebook  = $useInfo && $useInfo->facebook ? $useInfo->facebook : 'javascript:void(0)';
     $footTwitter   = $useInfo && $useInfo->twitter ? $useInfo->twitter : 'javascript:void(0)';
     $footLinkedin  = $useInfo && $useInfo->linkedin ? $useInfo->linkedin : 'javascript:void(0)';
@@ -21,7 +21,7 @@
     $footTel       = preg_replace('/[^0-9+]/', '', $footPhone);
     $visitorDigits = str_pad($uniqueVisitors ?? 0, 5, '0', STR_PAD_LEFT);
 @endphp
-<footer style="background-color: #7A0202;">
+<footer style="background-color: {{ brand('primary', '#7A0202') }};">
     <style>
         footer .footer-map { width: 100%; max-width: 340px; height: 190px; }
         footer .footer-visitors { max-width: 340px; }
@@ -33,7 +33,7 @@
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
                         <div class="footer-brand d-flex align-items-center gap-3 mb-3">
-                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/logo-web.png') }}" alt="" width="60" height="55" style="width:60px;height:auto;background:#fff;border-radius:50%;padding:3px;flex:0 0 auto;">
+                            <img loading="lazy" decoding="async" src="{{ brand_asset('assets/images/logo-web.png') }}" alt="" width="60" height="55" style="width:60px;height:auto;background:#fff;border-radius:50%;padding:3px;flex:0 0 auto;">
                             <x-org-name variant="footer" style="white-space:normal;" />
                         </div>
                         <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-3">
@@ -54,12 +54,12 @@
                         </a>
                         <h5 class="text-capitalize fze-1 text-light mb-2">follow us:</h5>
                         <div class="d-flex align-items-center mb-3">
-                            <a href="{{ $footFacebook }}" target="_blank" rel="noopener" aria-label="Facebook" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #1877F2;"><i class="bi bi-facebook"></i></a>
-                            <a href="{{ $footTwitter }}" target="_blank" rel="noopener" aria-label="X (Twitter)" class="me-2 fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
-                            <a href="{{ $footLinkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #0077B5;"><i class="bi bi-linkedin"></i></a>
-                            <a href="{{ $footInstagram }}" target="_blank" rel="noopener" aria-label="Instagram" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: rgb(188, 42, 141)"><i class="bi bi-instagram"></i></a>
-                            <a href="{{ $footYoutube }}" target="_blank" rel="noopener" aria-label="YouTube" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #FF0000;"><i class="bi bi-youtube"></i></a>
-                            <a href="{{ $footThread }}" target="_blank" rel="noopener" aria-label="Threads" class="fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-threads"></i></a>
+                            <a href="{{ $footFacebook }}" target="_blank" rel="noopener" aria-label="Facebook" class="me-2 fze _links rounded-circle" style="background-color: {{ brand('accent', '#fbd13a') }}; color: #1877F2;"><i class="bi bi-facebook"></i></a>
+                            <a href="{{ $footTwitter }}" target="_blank" rel="noopener" aria-label="X (Twitter)" class="me-2 fze _links rounded-circle text-black" style="background-color: {{ brand('accent', '#fbd13a') }};"><i class="bi bi-twitter-x"></i></a>
+                            <a href="{{ $footLinkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="me-2 fze _links rounded-circle" style="background-color: {{ brand('accent', '#fbd13a') }}; color: #0077B5;"><i class="bi bi-linkedin"></i></a>
+                            <a href="{{ $footInstagram }}" target="_blank" rel="noopener" aria-label="Instagram" class="me-2 fze _links rounded-circle" style="background-color: {{ brand('accent', '#fbd13a') }}; color: rgb(188, 42, 141)"><i class="bi bi-instagram"></i></a>
+                            <a href="{{ $footYoutube }}" target="_blank" rel="noopener" aria-label="YouTube" class="me-2 fze _links rounded-circle" style="background-color: {{ brand('accent', '#fbd13a') }}; color: #FF0000;"><i class="bi bi-youtube"></i></a>
+                            <a href="{{ $footThread }}" target="_blank" rel="noopener" aria-label="Threads" class="fze _links rounded-circle text-black" style="background-color: {{ brand('accent', '#fbd13a') }};"><i class="bi bi-threads"></i></a>
                         </div>
                     </div>
                 </div>
@@ -125,7 +125,7 @@
             </div>
             <div class="col-md-12 d-flex align-items-center justify-content-between my-3 px-3">
                 <h6 class="fze text-capitalize text-light">design & developed by <a href="https://digityxindiaa.in/" target="_blank" class="web-font-2 fw-bold">DIGITYX</a></h6>
-                <h6 class="fze text-capitalize text-light">copyright @ 2017-{{ date('Y') }}, globe allied healthcare skill council, all rights reserved</h6>
+                <h6 class="fze text-capitalize text-light">copyright @ 2017-{{ date('Y') }}, {{ org_name('globe allied healthcare skill council') }}, all rights reserved</h6>
             </div>
         </div>
     </div>

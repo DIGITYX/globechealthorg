@@ -19,15 +19,15 @@
     .ytp-backdrop { position: absolute; inset: 0; background: rgba(20, 6, 6, .82); backdrop-filter: blur(3px); }
     .ytp-box { position: relative; width: min(960px, 100%); background: #1c1010; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
     .ytp-box.is-short { width: min(400px, 100%); }
-    .ytp-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #7a0202; }
+    .ytp-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: {{ brand('primary', '#7a0202') }}; }
     .ytp-title { flex: 1; margin: 0; color: #fff; font: 700 14px/1.35 Montserrat, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ytp-close { border: 0; background: rgba(255, 255, 255, .15); color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
-    .ytp-close:hover, .ytp-close:focus-visible { background: #FBD13A; color: #7a0202; outline: none; }
+    .ytp-close:hover, .ytp-close:focus-visible { background: {{ brand('accent', '#FBD13A') }}; color: {{ brand('primary', '#7a0202') }}; outline: none; }
     .ytp-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
     .ytp-box.is-short .ytp-frame { aspect-ratio: 9 / 16; max-height: 72vh; margin: 0 auto; }
     .ytp-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .ytp-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 10px 14px; }
-    .ytp-link { color: #FBD13A; font: 600 13px Montserrat, sans-serif; text-decoration: none; }
+    .ytp-link { color: {{ brand('accent', '#FBD13A') }}; font: 600 13px Montserrat, sans-serif; text-decoration: none; }
     .ytp-sub { background: #e21b1b; color: #fff; font: 700 13px Montserrat, sans-serif; padding: 7px 16px; border-radius: 20px; text-decoration: none; }
     .ytp-sub:hover { background: #b81414; color: #fff; }
     body.ytp-open { overflow: hidden; }

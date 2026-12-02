@@ -36,10 +36,10 @@
     <meta charset="UTF-8">
     <title>{{ $subjectLine }}</title>
 </head>
-<body style="margin:0;padding:24px;background:#F9EFC8;font-family:Arial,Helvetica,sans-serif;color:#333;">
+<body style="margin:0;padding:24px;background:{{ brand('soft', '#F9EFC8') }};font-family:Arial,Helvetica,sans-serif;color:#333;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:8px;">
         <tr>
-            <td style="background:#7A0202;color:#FBD13A;padding:16px 24px;border-radius:8px 8px 0 0;font-size:16px;font-weight:bold;">
+            <td style="background:{{ brand('primary', '#7A0202') }};color:{{ brand('accent', '#FBD13A') }};padding:16px 24px;border-radius:8px 8px 0 0;font-size:16px;font-weight:bold;">
                 {{ config('organization.name.en') }}
                 <div style="font-size:13px;font-weight:600;margin-top:3px;color:#ffffff;">{{ config('organization.name.hi') }}</div>
                 <div style="font-size:13px;font-weight:600;margin-top:1px;color:#ffffff;">{{ config('organization.name.bn') }}</div>
@@ -59,7 +59,7 @@
                     @case('cancelled')
                         <p style="margin:0 0 12px;">The online exam below has been <strong>cancelled</strong>. You do not need to appear at the scheduled time. We will tell you the new date.</p>
                         @if(!empty($d['reason']))
-                        <p style="margin:0 0 12px;padding:10px 12px;background:#FFF5F5;border-left:4px solid #7A0202;white-space:pre-line;"><strong>Reason:</strong> {{ $d['reason'] }}</p>
+                        <p style="margin:0 0 12px;padding:10px 12px;background:#FFF5F5;border-left:4px solid {{ brand('primary', '#7A0202') }};white-space:pre-line;"><strong>Reason:</strong> {{ $d['reason'] }}</p>
                         @endif
                         @break
                     @case('submitted')
@@ -77,7 +77,7 @@
                     @foreach($rows as $label => $value)
                         @if($value !== '' && $value !== null)
                         <tr>
-                            <td style="border-bottom:1px solid #eee;color:#7A0202;width:40%;">{{ $label }}</td>
+                            <td style="border-bottom:1px solid #eee;color:{{ brand('primary', '#7A0202') }};width:40%;">{{ $label }}</td>
                             <td style="border-bottom:1px solid #eee;"><strong @if($label === 'Result') style="color:{{ $value === 'PASS' ? '#1B6F1B' : '#7A0202' }}" @endif>{{ $value }}</strong></td>
                         </tr>
                         @endif
@@ -85,7 +85,7 @@
                 </table>
 
                 @if(in_array($kind, ['published', 'reminder'], true))
-                <p style="margin:0 0 6px;font-weight:bold;color:#7A0202;">Before the exam</p>
+                <p style="margin:0 0 6px;font-weight:bold;color:{{ brand('primary', '#7A0202') }};">Before the exam</p>
                 <ul style="margin:0 0 14px;padding-left:20px;font-size:14px;line-height:1.5;">
                     <li>Use a laptop or a phone with a stable internet connection, fully charged.</li>
                     <li>Sign in with your student login, then open the Online Exam Portal. The exam appears there only during the window above.</li>
@@ -96,13 +96,13 @@
 
                 @if($button && $button[1])
                 <p style="margin:0 0 16px;">
-                    <a href="{{ $button[1] }}" style="display:inline-block;background:#7A0202;color:#FBD13A;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:6px;">{{ $button[0] }}</a>
+                    <a href="{{ $button[1] }}" style="display:inline-block;background:{{ brand('primary', '#7A0202') }};color:{{ brand('accent', '#FBD13A') }};text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:6px;">{{ $button[0] }}</a>
                 </p>
                 @endif
 
                 <p style="margin:0;font-size:13px;color:#666;">
                     This is an automatic email; please do not reply to it.
-                    For help, call +91 9432 719 713 or email globechealth@gmail.com.
+                    For help, call {{ org_contact('phone', '+91 9432 719 713') }} or email {{ org_contact('email', 'globechealth@gmail.com') }}.
                 </p>
             </td>
         </tr>

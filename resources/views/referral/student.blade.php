@@ -1,13 +1,13 @@
 <x-DefaultLayout subheading="Refer a Friend">
     @php
         $inr = fn ($v) => \App\Services\FeeService::inr($v);
-        $share = 'Join Globe Allied Healthcare Skill Council. Apply online with my referral code ' . $student['enrollment_no'] . ': ' . $link;
+        $share = ('Join ' . org_name('Globe Allied Healthcare Skill Council') . '. Apply online with my referral code ') . $student['enrollment_no'] . ': ' . $link;
     @endphp
     <main id="refer">
         <section class="rf-wrap">
             <div class="card border-0 shadow-sm"><div class="card-body">
                 <div class="rf-head">
-                    <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="rf-head-img" width="1800" height="360">
+                    <img src="{{ brand_asset('assets/images/admission-form-header.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="rf-head-img" width="1800" height="360">
                     <div class="rf-head-title">REFER A FRIEND</div>
                 </div>
                 <x-student-bar />
@@ -79,19 +79,19 @@
     </main>
     @section('extracss')
     <style>
-        #refer { background: #7a020221; }
+        #refer { background: {{ brand('primary', '#7a0202') }}21; }
         #refer .rf-wrap { padding: 2.5rem clamp(12px, 4vw, 72px); }
         #refer .rf-head { text-align: center; margin-bottom: 18px; }
         #refer .rf-head-img { display: block; margin: 0 auto; width: 100%; max-width: 560px; height: auto; }
-        #refer .rf-head-title { display: inline-block; margin-top: 8px; background: #F39A2B; color: #7a0202; font-weight: 800; font-size: 18px; padding: 6px 18px; }
+        #refer .rf-head-title { display: inline-block; margin-top: 8px; background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7a0202') }}; font-weight: 800; font-size: 18px; padding: 6px 18px; }
         #refer .rf-box { border: 1px solid #f0dfc0; border-radius: 14px; padding: 18px; background: #fffdf6; margin-bottom: 14px; }
-        #refer .rf-box h2 { font-size: 18px; font-weight: 800; color: #7a0202; margin: 0 0 10px; }
-        #refer .rf-hero { background: linear-gradient(135deg, #7a0202, #a8251b); color: #fff; border: 0; }
-        #refer .rf-hero h2 { color: #FBD13A; }
+        #refer .rf-box h2 { font-size: 18px; font-weight: 800; color: {{ brand('primary', '#7a0202') }}; margin: 0 0 10px; }
+        #refer .rf-hero { background: linear-gradient(135deg, {{ brand('primary', '#7a0202') }}, #a8251b); color: #fff; border: 0; }
+        #refer .rf-hero h2 { color: {{ brand('accent', '#FBD13A') }}; }
         #refer .rf-code-label { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #ffe9a8; font-weight: 700; display: block; margin-bottom: 4px; }
-        #refer .rf-code { font-size: 26px; font-weight: 800; letter-spacing: .06em; background: #fff; color: #7a0202; border-radius: 10px; padding: 4px 14px; word-break: break-all; }
+        #refer .rf-code { font-size: 26px; font-weight: 800; letter-spacing: .06em; background: #fff; color: {{ brand('primary', '#7a0202') }}; border-radius: 10px; padding: 4px 14px; word-break: break-all; }
         #refer .rf-k { background: #fff; border: 1px solid #f0dfc0; border-radius: 12px; padding: 12px 8px; text-align: center; height: 100%; }
-        #refer .rf-k .v { font-size: 18px; font-weight: 800; color: #7a0202; word-break: break-word; }
+        #refer .rf-k .v { font-size: 18px; font-weight: 800; color: {{ brand('primary', '#7a0202') }}; word-break: break-word; }
         #refer .rf-k .l { font-size: 12px; color: #6b6b6b; }
         #refer .rf-item { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #f0dfc0; }
         #refer .rf-item:first-of-type { border-top: 0; }
@@ -100,7 +100,7 @@
         #refer .rf-st-approved { background: #e3efff; color: #1d4f91; }
         #refer .rf-st-paid { background: #dff3e4; color: #1b6f1b; }
         #refer .rf-st-rejected { background: #ececec; color: #555; }
-        #refer .rf-copied { color: #FBD13A; }
+        #refer .rf-copied { color: {{ brand('accent', '#FBD13A') }}; }
         #refer .rf-steps { list-style: decimal; padding-left: 1.2rem; }
         #refer .rf-steps li { margin-bottom: 4px; }
         @media (max-width: 767.98px) { #refer .rf-wrap { padding: 1rem; } #refer .rf-code { font-size: 20px; } }

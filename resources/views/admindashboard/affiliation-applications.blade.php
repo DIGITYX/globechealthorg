@@ -15,7 +15,7 @@
     .aff-admin .aff-tabs .nav-link {
         display: inline-block;
         border: 1.5px solid #ffcbc8;
-        color: #7a0202;
+        color: {{ brand('primary', '#7a0202') }};
         background: #fff;
         font-family: "Montserrat", serif;
         font-weight: 600;
@@ -29,19 +29,19 @@
         background: #fff4f4;
     }
 
-    /* `#dashboard .nav-link { color: #7a0202 !important }` in the shell would
+    /* `#dashboard .nav-link { color: {{ brand('primary', '#7a0202') }} !important }` in the shell would
        otherwise paint the selected tab's label in the same maroon as its
        background and make it disappear. */
     #dashboard .aff-admin .aff-tabs .nav-link.active,
     #dashboard .aff-admin .aff-tabs .nav-link.active:hover {
-        background: #7a0202 !important;
-        border-color: #7a0202 !important;
+        background: {{ brand('primary', '#7a0202') }} !important;
+        border-color: {{ brand('primary', '#7a0202') }} !important;
         color: #fff !important;
     }
 
     #dashboard .aff-admin .aff-tabs .nav-link.active .badge {
         background: #fff !important;
-        color: #7a0202 !important;
+        color: {{ brand('primary', '#7a0202') }} !important;
     }
 
     .aff-admin .aff-tabs .badge {
@@ -66,7 +66,7 @@
     }
 
     .aff-admin .aff-detail-row b {
-        color: #7a0202;
+        color: {{ brand('primary', '#7a0202') }};
         min-width: 210px;
         font-weight: 600;
     }
@@ -85,7 +85,7 @@
     }
 
     .aff-admin .aff-section h6 {
-        color: #7a0202;
+        color: {{ brand('primary', '#7a0202') }};
         font-family: "Montserrat", serif;
         font-weight: 700;
         font-size: 13px;
@@ -124,13 +124,13 @@
         <table class="table table-bordered table-striped table-hover mb-0 align-middle">
             <thead style="background-color:#ffcbc8;">
                 <tr>
-                    <th class="fze text-center" style="color:#7a0202;width:56px;">Sr. No.</th>
-                    <th class="fze" style="color:#7a0202;">Reference</th>
-                    <th class="fze" style="color:#7a0202;">Institute</th>
-                    <th class="fze" style="color:#7a0202;">Contact</th>
-                    <th class="fze" style="color:#7a0202;">Submitted</th>
-                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                    <th class="fze text-center" style="color:#7a0202;width:190px;">Action</th>
+                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};width:56px;">Sr. No.</th>
+                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Reference</th>
+                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Institute</th>
+                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Contact</th>
+                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Submitted</th>
+                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};width:190px;">Action</th>
                 </tr>
             </thead>
             <tbody id="aff-rows">

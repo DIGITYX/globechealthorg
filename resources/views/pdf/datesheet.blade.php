@@ -13,11 +13,11 @@
         .header {
             text-align: center;
             margin-bottom: 25px;
-            border-bottom: 2px solid #7a0202;
+            border-bottom: 2px solid {{ brand('primary', '#7a0202') }};
             padding-bottom: 15px;
         }
         .header h2 {
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-size: 20px;
             margin: 0 0 5px 0;
             text-transform: uppercase;
@@ -42,7 +42,7 @@
         }
         .info-row .label {
             font-weight: bold;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             width: 120px;
         }
         table.data {
@@ -51,7 +51,7 @@
             margin-top: 10px;
         }
         table.data th {
-            background-color: #7a0202;
+            background-color: {{ brand('primary', '#7a0202') }};
             color: white;
             padding: 8px 6px;
             font-size: 11px;
@@ -81,7 +81,7 @@
         .badge {
             display: inline-block;
             padding: 2px 8px;
-            background-color: #7a0202;
+            background-color: {{ brand('primary', '#7a0202') }};
             color: white;
             border-radius: 3px;
             font-size: 10px;

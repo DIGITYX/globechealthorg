@@ -1,7 +1,7 @@
 <x-DefaultLayout subheading="Edit Student Application">
     <div class="container-fluid py-3">
         <div class="card shadow border-0">
-            <div class="card-header" style="background: linear-gradient(135deg, #7a0202 0%, #5a0101 100%);">
+            <div class="card-header" style="background: linear-gradient(135deg, {{ brand('primary', '#7a0202') }} 0%, #5a0101 100%);">
                 <h5 class="main-font fw-bold mb-0 fze text-white text-capitalize">
                     <i class="bi bi-pencil-square me-2"></i>Edit Student Application
                 </h5>
@@ -13,7 +13,7 @@
                     @csrf
                     <input type="hidden" name="edit-student-id" value="{{ $student->id }}">
                     
-                    <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#7a0202;"><i class="bi bi-person me-2"></i>personal details</h6>
+                    <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-person me-2"></i>personal details</h6>
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label class="form-label fze main-font text-capitalize">first name</label>

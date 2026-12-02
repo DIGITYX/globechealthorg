@@ -12,7 +12,7 @@
     .pf .pf-k .v { font-size: 26px; font-weight: 800; line-height: 1.2; }
     .pf .pf-k .s { font-size: 12px; color: #6b6b6b; }
     .pf .pf-box { background: #fff; border: 1px solid #f0dfc0; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    .pf .pf-box h2 { font-size: 17px; font-weight: 800; color: #7a0202; margin: 0 0 10px; }
+    .pf .pf-box h2 { font-size: 17px; font-weight: 800; color: {{ brand('primary', '#7a0202') }}; margin: 0 0 10px; }
     .pf .pf-bar { height: 8px; background: #f1e6c8; border-radius: 4px; overflow: hidden; }
     .pf .pf-bar span { display: block; height: 100%; }
     .pf .pf-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid #f4ead0; font-size: 14px; }

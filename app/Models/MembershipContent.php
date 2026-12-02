@@ -169,7 +169,7 @@ class MembershipContent extends AboutUsContent
     {
         return [
             'hero' => ['type' => 'single', 'label' => 'Hero banner', 'defaults' => [
-                'subtitle' => 'GAHSC Membership',
+                'subtitle' => ('' . org_short('GAHSC') . ' Membership'),
                 'title' => 'Become Part of a Growing Professional Community',
                 'body' => 'Connect, learn, participate, contribute and grow with students, professionals, educators, consultants and organisations.',
             ]],
@@ -179,7 +179,7 @@ class MembershipContent extends AboutUsContent
             'overview' => ['type' => 'single', 'label' => 'Overview', 'defaults' => [
                 'subtitle' => 'Overview',
                 'title' => 'A Community Built on Connection & Contribution',
-                'body' => "The Membership Programme of Globe Allied Healthcare Skill Council (GAHSC) gives eligible individuals, professionals, educators, organisations and other relevant stakeholders an opportunity to become part of a growing professional and educational community.\n\nMembership encourages professional networking, knowledge sharing, participation, recognition, community engagement, skill development and collaborative initiatives, helping members connect with like-minded individuals and organisations.",
+                'body' => ("The Membership Programme of " . org_name('Globe Allied Healthcare Skill Council') . " (" . org_short('GAHSC') . ") gives eligible individuals, professionals, educators, organisations and other relevant stakeholders an opportunity to become part of a growing professional and educational community.\n\nMembership encourages professional networking, knowledge sharing, participation, recognition, community engagement, skill development and collaborative initiatives, helping members connect with like-minded individuals and organisations."),
             ]],
             'vision' => ['type' => 'single', 'label' => 'Vision card', 'defaults' => [
                 'subtitle' => 'Our Vision',
@@ -221,7 +221,7 @@ class MembershipContent extends AboutUsContent
             'categories' => ['type' => 'single', 'label' => 'Categories — heading', 'defaults' => [
                 'subtitle' => 'Categories',
                 'title' => 'Membership Categories',
-                'body' => 'GAHSC may offer different membership categories based on the nature, qualification, professional background and intended engagement of the applicant.',
+                'body' => ('' . org_short('GAHSC') . ' may offer different membership categories based on the nature, qualification, professional background and intended engagement of the applicant.'),
             ]],
             'category_cards' => ['type' => 'items', 'label' => 'Membership category cards', 'fields' => ['title', 'text'], 'defaults' => self::r([
                 ['Student Member', 'For eligible students currently pursuing education or training.'],
@@ -234,12 +234,12 @@ class MembershipContent extends AboutUsContent
                 ['Corporate / Industry Member', 'For eligible companies, employers, healthcare organisations and industry stakeholders.'],
             ])],
             'categories_note' => ['type' => 'single', 'label' => 'Categories — note', 'defaults' => [
-                'body' => "Note: Final membership categories, eligibility criteria, fees, validity, rights and privileges are defined by GAHSC's applicable membership policy.",
+                'body' => ("Note: Final membership categories, eligibility criteria, fees, validity, rights and privileges are defined by " . org_short('GAHSC') . "'s applicable membership policy."),
             ]],
             'eligibility' => ['type' => 'single', 'label' => 'Eligibility — heading', 'defaults' => [
                 'subtitle' => 'Eligibility',
                 'title' => 'Membership Eligibility',
-                'body' => 'Applicants may be required to meet the eligibility criteria applicable to their selected category. GAHSC may request supporting documents where necessary.',
+                'body' => ('Applicants may be required to meet the eligibility criteria applicable to their selected category. ' . org_short('GAHSC') . ' may request supporting documents where necessary.'),
             ]],
             'eligibility_chips' => ['type' => 'items', 'label' => 'Eligibility factors', 'fields' => ['title'], 'defaults' => self::r([
                 ['Educational qualification'], ['Professional background'], ['Current occupation'],
@@ -287,7 +287,7 @@ class MembershipContent extends AboutUsContent
                 'subtitle' => 'Recognition',
             ]],
             'recognition_cards' => ['type' => 'items', 'label' => 'Recognition cards', 'fields' => ['title', 'text', 'body', 'note'], 'defaults' => self::r([
-                ['Member Recognition', 'GAHSC may recognise eligible members for appropriate achievements and contributions relating to:', self::lines([
+                ['Member Recognition', ('' . org_short('GAHSC') . ' may recognise eligible members for appropriate achievements and contributions relating to:'), self::lines([
                     'Professional achievement', 'Educational contribution', 'Community contribution',
                     'Leadership', 'Innovation', 'Voluntary service', 'Skill development', 'Social contribution',
                 ]), 'Recognition is subject to applicable criteria and review.'],
@@ -322,7 +322,7 @@ class MembershipContent extends AboutUsContent
                     'Academic achievements', 'Professional achievements', 'Awards', 'Certifications',
                     'Research contributions', 'Entrepreneurship', 'Community service', 'Innovation', 'Leadership',
                 ]), 'Selected achievements may be featured on the website or in Council communications, subject to verification and consent.'],
-                ['Member Success Stories', 'GAHSC may feature selected member journeys to highlight:', self::lines([
+                ['Member Success Stories', ('' . org_short('GAHSC') . ' may feature selected member journeys to highlight:'), self::lines([
                     'Educational growth', 'Professional development', 'Career progression', 'Entrepreneurship',
                     'Community contribution', 'Innovation', 'Skill development',
                 ]), 'Publication will be subject to appropriate verification and consent.'],
@@ -343,7 +343,7 @@ class MembershipContent extends AboutUsContent
                     'Respect intellectual property.', 'Avoid misleading representation.',
                     'Use membership responsibly.', 'Follow applicable laws and regulations.',
                 ]), ''],
-                ['Membership Does Not Mean Professional Licence', 'Membership of GAHSC should not automatically be interpreted as:', self::lines([
+                ['Membership Does Not Mean Professional Licence', ('Membership of ' . org_short('GAHSC') . ' should not automatically be interpreted as:'), self::lines([
                     'Government employment', 'Professional licence', 'Statutory registration',
                     'Professional registration', 'Government recognition', 'Academic degree',
                     'Qualification equivalence', 'Permission to practise a regulated profession',
@@ -353,10 +353,10 @@ class MembershipContent extends AboutUsContent
                     'Overseas employment', 'Business opportunities',
                 ]), 'However, members may participate in appropriate career, networking, employer, internship and professional activities where available.'],
                 ['Membership & Awards', "Membership may provide opportunities to participate in relevant recognition initiatives, subject to eligibility and selection criteria.\n\nBeing a member does not automatically qualify an individual for an award or honorary award. All awards and recognition remain subject to the relevant criteria, nomination process, review and decision-making procedure.", '', ''],
-                ['Membership Validity', 'Membership validity, renewal requirements, applicable fees, category-specific conditions and other terms will be determined according to the applicable GAHSC membership policy. Members may be required to renew their membership where applicable.', '', ''],
+                ['Membership Validity', ('Membership validity, renewal requirements, applicable fees, category-specific conditions and other terms will be determined according to the applicable ' . org_short('GAHSC') . ' membership policy. Members may be required to renew their membership where applicable.'), '', ''],
                 ['Suspension or Termination', 'Membership may be reviewed, suspended or terminated in accordance with applicable policy where there are serious concerns relating to:', self::lines([
                     'False information', 'Misrepresentation', 'Serious misconduct', 'Misuse of membership',
-                    'Violation of applicable policies', 'Unauthorised use of GAHSC identity',
+                    'Violation of applicable policies', ('Unauthorised use of ' . org_short('GAHSC') . ' identity'),
                     'Other serious breaches of applicable terms',
                 ]), 'Any action will be subject to the relevant policy and circumstances.'],
             ], ['title', 'text', 'body', 'note'])],
@@ -374,7 +374,7 @@ class MembershipContent extends AboutUsContent
                 'body' => 'Members may explore additional opportunities:',
             ]],
             'involve_cards' => ['type' => 'items', 'label' => 'Get involved cards', 'fields' => ['title', 'text'], 'defaults' => self::r([
-                ['Become a Member', 'Join the GAHSC community.'],
+                ['Become a Member', ('Join the ' . org_short('GAHSC') . ' community.')],
                 ['Seek Recognition', 'Participate in suitable awards and recognition initiatives.'],
                 ['Volunteer', 'Contribute your time and skills to suitable initiatives.'],
                 ['Become a Consultant', 'Share your professional expertise where appropriate.'],
@@ -383,7 +383,7 @@ class MembershipContent extends AboutUsContent
             ])],
             'journey' => ['type' => 'single', 'label' => 'Membership journey — heading', 'defaults' => [
                 'subtitle' => 'Membership Journey',
-                'title' => 'Your Path With GAHSC',
+                'title' => ('Your Path With ' . org_short('GAHSC') . ''),
             ]],
             'journey_steps' => ['type' => 'items', 'label' => 'Membership journey steps', 'fields' => ['title'], 'defaults' => self::r([
                 ['Explore Membership'], ['Choose Category'], ['Apply Online'], ['Application Review'],
@@ -412,7 +412,7 @@ class MembershipContent extends AboutUsContent
             ]],
             'contact' => ['type' => 'single', 'label' => 'Contact heading', 'defaults' => [
                 'subtitle' => 'Contact Us',
-                'title' => 'Globe Allied Healthcare Skill Council (GAHSC)',
+                'title' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ')'),
             ]],
             'cta' => ['type' => 'single', 'label' => 'Closing call to action', 'defaults' => [
                 'title' => 'Become a Member',
@@ -428,8 +428,8 @@ class MembershipContent extends AboutUsContent
         return [
             'hero' => ['type' => 'single', 'label' => 'Hero banner', 'defaults' => [
                 'subtitle' => 'Online Membership Registration',
-                'title' => 'Join the GAHSC Community',
-                'body' => 'Apply for membership of Globe Allied Healthcare Skill Council and take part in suitable professional, educational, networking, recognition, volunteer and community-engagement initiatives.',
+                'title' => ('Join the ' . org_short('GAHSC') . ' Community'),
+                'body' => ('Apply for membership of ' . org_name('Globe Allied Healthcare Skill Council') . ' and take part in suitable professional, educational, networking, recognition, volunteer and community-engagement initiatives.'),
             ]],
             'who' => ['type' => 'single', 'label' => 'Who can apply — heading', 'defaults' => [
                 'subtitle' => 'Who Can Apply?',
@@ -470,9 +470,9 @@ class MembershipContent extends AboutUsContent
     {
         return [
             'hero' => ['type' => 'single', 'label' => 'Hero banner', 'defaults' => [
-                'subtitle' => 'Globe Allied Healthcare Skill Council',
+                'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
                 'title' => 'Membership Benefits',
-                'body' => 'Membership of GAHSC gives students, professionals, educators, trainers, consultants, researchers, institutions and other eligible individuals a place in a professional and educational community, built for networking, knowledge sharing, skill development, community participation, recognition and meaningful engagement.',
+                'body' => ('Membership of ' . org_short('GAHSC') . ' gives students, professionals, educators, trainers, consultants, researchers, institutions and other eligible individuals a place in a professional and educational community, built for networking, knowledge sharing, skill development, community participation, recognition and meaningful engagement.'),
             ]],
             'motto' => ['type' => 'items', 'label' => 'Hero motto words', 'fields' => ['title'], 'defaults' => self::r([
                 ['Build Connections.'], ['Share Knowledge.'], ['Grow Together.'],
@@ -483,7 +483,7 @@ class MembershipContent extends AboutUsContent
             ]],
             'why' => ['type' => 'single', 'label' => 'Why join — heading', 'defaults' => [
                 'subtitle' => 'Why Join?',
-                'title' => 'Why Become a GAHSC Member?',
+                'title' => ('Why Become a ' . org_short('GAHSC') . ' Member?'),
                 'body' => 'Becoming a member can help eligible individuals and organisations:',
             ]],
             'why_chips' => ['type' => 'items', 'label' => 'Why join — chips', 'fields' => ['title'], 'defaults' => self::r([
@@ -504,16 +504,16 @@ class MembershipContent extends AboutUsContent
             ]],
             'benefit_cards' => ['type' => 'items', 'label' => 'Benefit cards', 'fields' => ['title', 'text', 'body', 'note'], 'defaults' => self::r([
                 ['Professional Networking', 'Members may get opportunities to connect with:', self::lines(['Students', 'Educators', 'Trainers', 'Healthcare and allied healthcare professionals', 'Researchers', 'Consultants', 'Entrepreneurs', 'Institutions', 'Industry representatives', 'Community contributors']), 'Networking may support professional learning, collaboration and exchange of ideas.'],
-                ['Knowledge Sharing', 'Members can contribute their knowledge and experience through appropriate GAHSC activities. Possible opportunities:', self::lines(['Knowledge-sharing sessions', 'Expert interactions', 'Academic discussions', 'Professional presentations', 'Training support', 'Mentoring', 'Educational content contribution', 'Workshops and seminars', 'Research discussions']), 'Participation depends on the nature of the programme and applicable eligibility requirements.'],
+                ['Knowledge Sharing', ('Members can contribute their knowledge and experience through appropriate ' . org_short('GAHSC') . ' activities. Possible opportunities:'), self::lines(['Knowledge-sharing sessions', 'Expert interactions', 'Academic discussions', 'Professional presentations', 'Training support', 'Mentoring', 'Educational content contribution', 'Workshops and seminars', 'Research discussions']), 'Participation depends on the nature of the programme and applicable eligibility requirements.'],
                 ['Skill Development Opportunities', 'Members may participate in suitable:', self::lines(['Training programmes', 'Skill-development activities', 'Workshops', 'Seminars', 'Webinars', 'Awareness programmes', 'Professional development sessions', 'Capacity-building initiatives']), 'The availability of programmes may vary from time to time.'],
                 ['Academic Engagement', 'Students, educators and academic professionals may participate in appropriate academic activities such as:', self::lines(['Academic discussions', 'Knowledge-sharing sessions', 'Student engagement activities', 'Faculty interactions', 'Educational workshops', 'Mentoring activities', 'Research-oriented discussions', 'Academic networking']), ''],
                 ['Professional Development', 'Membership may support continuous professional development through exposure to:', self::lines(['Industry knowledge', 'Professional discussions', 'Expert sessions', 'Skill-development activities', 'Career awareness', 'Networking', 'Mentoring', 'Knowledge exchange']), 'Members are encouraged to take an active role rather than treating membership as only a certificate or identity.'],
                 ['Community Engagement', 'Members may participate in appropriate social and community-oriented initiatives. Possible areas:', self::lines(['Community education', 'Healthcare awareness', 'Social welfare', 'Educational support', 'Skill-development initiatives', 'Awareness campaigns', 'Community volunteering', 'Outreach activities', 'Youth engagement', 'Social responsibility activities']), 'Participation may be voluntary and subject to programme-specific requirements.'],
-                ['Volunteer Opportunities', 'Interested members may express their willingness to volunteer in suitable GAHSC initiatives:', self::lines(['Event support', 'Community outreach', 'Educational support', 'Awareness activities', 'Digital support', 'Skill-development programmes', 'Social welfare initiatives', 'Administrative/event assistance', 'Knowledge-sharing support']), 'Volunteer participation does not automatically create an employment relationship with GAHSC.'],
+                ['Volunteer Opportunities', ('Interested members may express their willingness to volunteer in suitable ' . org_short('GAHSC') . ' initiatives:'), self::lines(['Event support', 'Community outreach', 'Educational support', 'Awareness activities', 'Digital support', 'Skill-development programmes', 'Social welfare initiatives', 'Administrative/event assistance', 'Knowledge-sharing support']), ('Volunteer participation does not automatically create an employment relationship with ' . org_short('GAHSC') . '.')],
                 ['Recognition & Awards', 'Eligible members may have opportunities to participate in appropriate:', self::lines(['Recognition programmes', 'Member appreciation activities', 'Achievement showcases', 'Award nominations', 'Professional recognition initiatives', 'Community contribution recognition']), 'Selection, nomination and award decisions are based on applicable criteria and organisational processes. Membership does not guarantee an award or recognition.'],
-                ['Member Achievement Showcase', 'Subject to consent and verification, GAHSC may highlight suitable member achievements through appropriate organisational platforms, such as:', self::lines(['Academic achievements', 'Professional achievements', 'Research work', 'Community contributions', 'Volunteer activities', 'Entrepreneurship', 'Innovation', 'Professional milestones', 'Awards received from other organisations']), 'Members should provide accurate information and supporting documentation where requested.'],
+                ['Member Achievement Showcase', ('Subject to consent and verification, ' . org_short('GAHSC') . ' may highlight suitable member achievements through appropriate organisational platforms, such as:'), self::lines(['Academic achievements', 'Professional achievements', 'Research work', 'Community contributions', 'Volunteer activities', 'Entrepreneurship', 'Innovation', 'Professional milestones', 'Awards received from other organisations']), 'Members should provide accurate information and supporting documentation where requested.'],
                 ['Mentoring & Guidance', 'Where suitable programmes are available, members may participate in mentoring and guidance in:', self::lines(['Academic guidance', 'Career awareness', 'Skill development', 'Professional development', 'Industry exposure', 'Entrepreneurship', 'Research guidance', 'Peer learning']), 'Mentoring availability depends on the programme, mentor expertise and organisational arrangements.'],
-                ['Industry & Professional Connect', 'GAHSC membership may provide opportunities to engage with relevant professional and industry communities through:', self::lines(['Industry interaction', 'Professional networking', 'Knowledge sessions', 'Expert discussions', 'Career awareness activities', 'Institutional interaction', 'Professional events']), 'Such activities are intended to promote learning and professional exposure.'],
+                ['Industry & Professional Connect', ('' . org_short('GAHSC') . ' membership may provide opportunities to engage with relevant professional and industry communities through:'), self::lines(['Industry interaction', 'Professional networking', 'Knowledge sessions', 'Expert discussions', 'Career awareness activities', 'Institutional interaction', 'Professional events']), 'Such activities are intended to promote learning and professional exposure.'],
                 ['Research & Innovation Engagement', 'Members interested in research and innovation may participate in suitable activities such as:', self::lines(['Research discussions', 'Knowledge exchange', 'Innovation activities', 'Research presentations', 'Academic collaboration', 'Professional discussions', 'Project-oriented activities']), 'Any research collaboration is subject to applicable academic, ethical, institutional and intellectual-property requirements.'],
                 ['Consultant Engagement Opportunities', 'Members with relevant expertise may express interest in working as consultants. Possible areas:', self::lines(['Academic consultancy', 'Training', 'Skill development', 'Healthcare and allied healthcare', 'Research', 'Career guidance', 'Industry engagement', 'Digital technology', 'Marketing', 'Professional development']), 'Consultant engagement is separate from ordinary membership and may require a separate application, qualification verification and approval.'],
                 ['Digital & Online Engagement', 'Members may receive information about suitable online activities such as:', self::lines(['Webinars', 'Online discussions', 'Expert sessions', 'Digital learning activities', 'Online networking', 'Virtual knowledge-sharing programmes']), 'Participation may require separate registration.'],
@@ -568,10 +568,10 @@ class MembershipContent extends AboutUsContent
                 'title' => 'Important Clarifications',
             ]],
             'limit_cards' => ['type' => 'items', 'label' => 'Clarification cards', 'fields' => ['title', 'text', 'body', 'note'], 'defaults' => self::r([
-                ['Membership Does Not Guarantee Employment', 'Membership of GAHSC does not guarantee:', self::lines(['Employment', 'Placement', 'Salary', 'Internship', 'Promotion', 'Government employment', 'Professional registration', 'Professional licence', 'Visa', 'Migration', 'Overseas employment', 'Admission to any institution']), 'Any employment or professional opportunity depends on the concerned employer, institution, authority and applicable eligibility requirements.'],
+                ['Membership Does Not Guarantee Employment', ('Membership of ' . org_short('GAHSC') . ' does not guarantee:'), self::lines(['Employment', 'Placement', 'Salary', 'Internship', 'Promotion', 'Government employment', 'Professional registration', 'Professional licence', 'Visa', 'Migration', 'Overseas employment', 'Admission to any institution']), 'Any employment or professional opportunity depends on the concerned employer, institution, authority and applicable eligibility requirements.'],
                 ['Not Automatic Professional Recognition', 'Membership should not be interpreted as:', self::lines(['A government licence', 'Statutory registration', 'Professional council registration', 'Clinical practice authorisation', 'University degree', 'Academic equivalence', 'Government employment eligibility']), 'Members must independently satisfy all applicable legal, professional, academic and regulatory requirements.'],
-                ['Member Responsibilities', 'Members are expected to:', self::lines(['Provide accurate information', 'Maintain professional conduct', 'Respect other members', 'Follow applicable GAHSC policies', 'Respect confidentiality', 'Avoid misleading claims', 'Avoid misuse of GAHSC name or identity', 'Avoid unauthorised representation of GAHSC', 'Follow event/programme rules', 'Respect intellectual property', 'Provide genuine supporting documents when requested']), ''],
-                ['Misuse of Membership', 'Membership may be reviewed, suspended or terminated where there is evidence of:', self::lines(['False information', 'Forged documents', 'Misrepresentation', 'Fraudulent activity', 'Misuse of membership identity', 'Unauthorised use of GAHSC name/logo', 'Serious misconduct', 'Harassment', 'Unlawful activity', 'Conduct that materially harms the organisation or its members']), 'Action will depend on the circumstances and applicable organisational procedures.'],
+                ['Member Responsibilities', 'Members are expected to:', self::lines(['Provide accurate information', 'Maintain professional conduct', 'Respect other members', ('Follow applicable ' . org_short('GAHSC') . ' policies'), 'Respect confidentiality', 'Avoid misleading claims', ('Avoid misuse of ' . org_short('GAHSC') . ' name or identity'), ('Avoid unauthorised representation of ' . org_short('GAHSC') . ''), 'Follow event/programme rules', 'Respect intellectual property', 'Provide genuine supporting documents when requested']), ''],
+                ['Misuse of Membership', 'Membership may be reviewed, suspended or terminated where there is evidence of:', self::lines(['False information', 'Forged documents', 'Misrepresentation', 'Fraudulent activity', 'Misuse of membership identity', ('Unauthorised use of ' . org_short('GAHSC') . ' name/logo'), 'Serious misconduct', 'Harassment', 'Unlawful activity', 'Conduct that materially harms the organisation or its members']), 'Action will depend on the circumstances and applicable organisational procedures.'],
                 ['Privacy & Personal Information', 'Information submitted during membership registration may be processed for legitimate membership-related purposes, including:', self::lines(['Application processing', 'Identity verification', 'Membership administration', 'Communication', 'Programme participation', 'Record maintenance', 'Recognition activities where consent is applicable']), "Personal information will be handled according to the organisation's applicable privacy practices."],
             ], ['title', 'text', 'body', 'note'])],
             'how' => ['type' => 'single', 'label' => 'How to join — heading', 'defaults' => [
@@ -582,7 +582,7 @@ class MembershipContent extends AboutUsContent
                 ['Visit the Membership section.'], ['Select Become a Member.'],
                 ['Complete the online application form.'], ['Upload required documents, where applicable.'],
                 ['Review and submit your application.'], ['Receive your application/reference number.'],
-                ['GAHSC may review the submitted information and documents.'],
+                [('' . org_short('GAHSC') . ' may review the submitted information and documents.')],
                 ['If approved, membership details will be communicated through the applicable channel.'],
             ])],
             'cta' => ['type' => 'single', 'label' => 'Closing call to action', 'defaults' => [
@@ -594,7 +594,7 @@ class MembershipContent extends AboutUsContent
                 'title' => 'Frequently Asked Questions',
             ]],
             'faqs' => ['type' => 'items', 'label' => 'FAQ questions', 'fields' => ['title', 'text'], 'defaults' => self::r([
-                ['Who can become a GAHSC member?', 'Eligible students, professionals, educators, trainers, consultants, researchers, institutions, organisations and other suitable applicants may apply, depending on the membership category.'],
+                [('Who can become a ' . org_short('GAHSC') . ' member?'), 'Eligible students, professionals, educators, trainers, consultants, researchers, institutions, organisations and other suitable applicants may apply, depending on the membership category.'],
                 ['Is membership available to students?', 'Yes, a Student Member category may be available.'],
                 ['Can a professional become a member?', 'Yes, eligible professionals may apply under the relevant membership category.'],
                 ['Can an organisation become a member?', 'Institutional and Corporate/Industry membership categories may be available.'],
@@ -609,10 +609,10 @@ class MembershipContent extends AboutUsContent
             ])],
             'explore' => ['type' => 'single', 'label' => 'Explore more — heading', 'defaults' => [
                 'subtitle' => 'Explore More',
-                'title' => 'Get Involved With GAHSC',
+                'title' => ('Get Involved With ' . org_short('GAHSC') . ''),
             ]],
             'explore_cards' => ['type' => 'items', 'label' => 'Explore more cards', 'fields' => ['title', 'text'], 'defaults' => self::r([
-                ['Become a Member', 'Join the GAHSC professional and educational community.'],
+                ['Become a Member', ('Join the ' . org_short('GAHSC') . ' professional and educational community.')],
                 ['Member Engagement', 'Explore ways to participate, contribute and connect.'],
                 ['Awards & Recognition', 'Explore opportunities for member recognition.'],
                 ['Volunteer With Us', 'Contribute your time, skills and knowledge to meaningful initiatives.'],
@@ -620,11 +620,11 @@ class MembershipContent extends AboutUsContent
             ])],
             'notice' => ['type' => 'single', 'label' => 'Important notice', 'defaults' => [
                 'title' => 'Important Notice',
-                'body' => "Membership of Globe Allied Healthcare Skill Council (GAHSC) is intended to facilitate educational, professional, networking, knowledge-sharing and community engagement opportunities.\n\nMembership does not by itself constitute government recognition, statutory professional registration, a professional licence, employment, placement, academic equivalence or permission to undertake any regulated activity.\n\nApplicants and members are responsible for complying with all applicable laws, regulations, professional registration requirements and institutional requirements.",
+                'body' => ("Membership of " . org_name('Globe Allied Healthcare Skill Council') . " (" . org_short('GAHSC') . ") is intended to facilitate educational, professional, networking, knowledge-sharing and community engagement opportunities.\n\nMembership does not by itself constitute government recognition, statutory professional registration, a professional licence, employment, placement, academic equivalence or permission to undertake any regulated activity.\n\nApplicants and members are responsible for complying with all applicable laws, regulations, professional registration requirements and institutional requirements."),
             ]],
             'contact' => ['type' => 'single', 'label' => 'Contact heading', 'defaults' => [
                 'subtitle' => 'Contact Us',
-                'title' => 'Globe Allied Healthcare Skill Council (GAHSC)',
+                'title' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ')'),
             ]],
         ];
     }
@@ -635,7 +635,7 @@ class MembershipContent extends AboutUsContent
     {
         return [
             'hero' => ['type' => 'single', 'label' => 'Hero banner', 'defaults' => [
-                'subtitle' => 'Globe Allied Healthcare Skill Council',
+                'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
                 'title' => 'Member Engagement',
                 'body' => 'Membership becomes more meaningful when members actively take part in educational, professional, networking and community-oriented activities. This framework helps you share your interests, contribute your knowledge and skills, and build meaningful professional connections.',
             ]],
@@ -645,7 +645,7 @@ class MembershipContent extends AboutUsContent
             'what' => ['type' => 'single', 'label' => 'What is member engagement', 'defaults' => [
                 'subtitle' => 'What is Member Engagement?',
                 'title' => 'Active Participation, Your Way',
-                'body' => 'Member Engagement refers to the active participation of GAHSC members in suitable organisational, educational, professional, community and knowledge-sharing activities.',
+                'body' => ('Member Engagement refers to the active participation of ' . org_short('GAHSC') . ' members in suitable organisational, educational, professional, community and knowledge-sharing activities.'),
             ]],
             'participate_chips' => ['type' => 'items', 'label' => 'Members may participate according to', 'fields' => ['title'], 'defaults' => self::r([
                 ['Qualification'], ['Professional background'], ['Skills'], ['Experience'],
@@ -691,7 +691,7 @@ class MembershipContent extends AboutUsContent
             ]],
             'way_cards' => ['type' => 'items', 'label' => 'Ways to engage cards', 'fields' => ['title', 'text', 'body', 'note'], 'defaults' => self::r([
                 ['Knowledge Sharing', 'Members with relevant knowledge and experience may contribute through:', self::lines(['Presentations', 'Expert sessions', 'Knowledge-sharing programmes', 'Articles and educational content', 'Workshops', 'Seminars', 'Webinars', 'Mentoring sessions']), 'All contributions may be reviewed for suitability before publication or inclusion in an official programme.'],
-                ['Professional Networking', 'GAHSC may facilitate opportunities for members to connect with other members and relevant professionals. Networking may support:', self::lines(['Experience sharing', 'Professional discussions', 'Collaboration', 'Peer learning', 'Industry interaction', 'Academic interaction', 'Professional development']), 'Networking does not guarantee employment, business contracts or professional appointments.'],
+                ['Professional Networking', ('' . org_short('GAHSC') . ' may facilitate opportunities for members to connect with other members and relevant professionals. Networking may support:'), self::lines(['Experience sharing', 'Professional discussions', 'Collaboration', 'Peer learning', 'Industry interaction', 'Academic interaction', 'Professional development']), 'Networking does not guarantee employment, business contracts or professional appointments.'],
                 ['Member-to-Member Learning', 'Members may contribute to peer learning by sharing:', self::lines(['Professional experiences', 'Academic knowledge', 'Practical insights', 'Skill-based knowledge', 'Career experiences', 'Research interests', 'Industry perspectives']), 'Such interactions should remain respectful, accurate and professionally appropriate.'],
                 ['Mentoring Opportunities', 'Experienced members may express interest in mentoring suitable participants in:', self::lines(['Academic development', 'Career awareness', 'Skill development', 'Professional development', 'Entrepreneurship', 'Research', 'Industry awareness']), 'Mentoring arrangements may be subject to separate approval and availability.'],
                 ['Volunteer Engagement', 'Members interested in volunteering may participate in suitable activities:', self::lines(['Community support', 'Educational support', 'Healthcare awareness', 'Skill-development activities', 'Event assistance', 'Outreach', 'Digital support', 'Social welfare activities']), 'Indicate your volunteer interest through the Volunteer With Us section.'],
@@ -733,9 +733,9 @@ class MembershipContent extends AboutUsContent
                 'title' => 'Records, Recognition & Responsible Participation',
             ]],
             'guideline_cards' => ['type' => 'items', 'label' => 'Guideline cards', 'fields' => ['title', 'text', 'body', 'note'], 'defaults' => self::r([
-                ['Member Engagement Record', 'GAHSC may maintain an internal participation record for members, where appropriate. Possible records:', self::lines(['Programme attended', 'Volunteer activity', 'Knowledge-sharing activity', 'Training participation', 'Mentoring activity', 'Community contribution', 'Research participation', 'Event participation', 'Recognition received']), 'This can help maintain an organised record of member involvement.'],
+                ['Member Engagement Record', ('' . org_short('GAHSC') . ' may maintain an internal participation record for members, where appropriate. Possible records:'), self::lines(['Programme attended', 'Volunteer activity', 'Knowledge-sharing activity', 'Training participation', 'Mentoring activity', 'Community contribution', 'Research participation', 'Event participation', 'Recognition received']), 'This can help maintain an organised record of member involvement.'],
                 ['Recognition of Member Contribution', 'Meaningful contributions may be considered for appropriate:', self::lines(['Appreciation', 'Certificates', 'Member recognition', 'Achievement showcases', 'Awards', 'Special acknowledgements']), 'Recognition depends on applicable criteria and organisational decisions. Participation does not automatically qualify a member for recognition or an award.'],
-                ['Professional Conduct During Engagement', 'Members participating in GAHSC activities should:', self::lines(['Maintain professional behaviour', 'Respect other participants', 'Avoid discrimination or harassment', 'Provide accurate information', 'Respect confidentiality', 'Follow event instructions', 'Respect intellectual property', 'Avoid unauthorised representation of GAHSC', 'Avoid misleading professional claims']), ''],
+                ['Professional Conduct During Engagement', ('Members participating in ' . org_short('GAHSC') . ' activities should:'), self::lines(['Maintain professional behaviour', 'Respect other participants', 'Avoid discrimination or harassment', 'Provide accurate information', 'Respect confidentiality', 'Follow event instructions', 'Respect intellectual property', ('Avoid unauthorised representation of ' . org_short('GAHSC') . ''), 'Avoid misleading professional claims']), ''],
                 ['Intellectual Property', 'Where members contribute:', self::lines(['Presentations', 'Articles', 'Training materials', 'Research content', 'Images', 'Videos', 'Educational resources', 'Other intellectual property']), 'Ownership and permitted use should be clearly established where required. Members should not submit material that infringes the rights of another person or organisation.'],
                 ['Privacy & Data Protection', 'Information submitted through the form may be used for:', self::lines(['Processing the engagement request', 'Contacting the member', 'Identifying suitable activities', 'Maintaining engagement records', 'Programme administration', 'Internal coordination']), "Any public use of a member's personal profile, photograph, achievement or contribution is handled according to applicable consent and organisational policy."],
                 ['Important Clarification', 'Member Engagement creates opportunities for participation and contribution. It does not automatically create:', self::lines(['Employment', 'Consultancy', 'Partnership', 'Agency', 'Professional appointment', 'Government appointment', 'Clinical authorisation', 'Professional registration', 'Financial entitlement']), 'Any separate engagement requires appropriate approval and documentation where applicable.'],
@@ -762,7 +762,7 @@ class MembershipContent extends AboutUsContent
             ]],
             'contact' => ['type' => 'single', 'label' => 'Contact heading', 'defaults' => [
                 'subtitle' => 'Contact',
-                'title' => 'Globe Allied Healthcare Skill Council (GAHSC)',
+                'title' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ')'),
             ]],
         ];
     }

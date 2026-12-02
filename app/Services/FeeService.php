@@ -81,7 +81,7 @@ class FeeService
     public function nextReceiptNo(Carbon $paidOn): string
     {
         $y = $paidOn->month >= 4 ? $paidOn->year : $paidOn->year - 1;
-        $prefix = 'GAHSC/' . $y . '-' . substr((string) ($y + 1), 2) . '/';
+        $prefix = ('' . org_short('GAHSC') . '/') . $y . '-' . substr((string) ($y + 1), 2) . '/';
         $last = DB::table('erp_receipts')->where('receipt_no', 'like', $prefix . '%')->lockForUpdate()->orderByDesc('receipt_no')->value('receipt_no');
         $n = $last ? (int) substr($last, strlen($prefix)) + 1 : 1;
 

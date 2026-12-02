@@ -86,7 +86,7 @@
             </div>
 </div>
 <div class="mt-3">
-    <h6 class="main-font fw-bold mb-3" style="color:#7a0202;">Programme Details <small class="text-muted fw-normal">(optional)</small></h6>
+    <h6 class="main-font fw-bold mb-3" style="color:{{ brand('primary', '#7a0202') }};">Programme Details <small class="text-muted fw-normal">(optional)</small></h6>
     <div class="mb-2">
         <label class="form-label main-font fze text-capitalize">Programme Overview</label>
         <div id="add-programme-overview-editor" style="min-height:120px;background:#fff;"></div>

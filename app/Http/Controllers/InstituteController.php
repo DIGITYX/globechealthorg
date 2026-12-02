@@ -4306,7 +4306,7 @@ class InstituteController extends Controller
         // Load sign & stamp from admin panel — downscaled
         $signBase64 = null;
         $stampBase64 = null;
-        $signName = 'Globe Allied Healthcare Skill Council';
+        $signName = org_name('Globe Allied Healthcare Skill Council');
         $sign = \App\Models\AddSign::first();
         if ($sign) {
             if ($sign->director_academics) {
@@ -5093,9 +5093,9 @@ class InstituteController extends Controller
                 $controllerSignature = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $sign->examination_controller), 400);
             }
 
-            $appName = config('app.name', 'Globe Allied Healthcare Skill Council (GAHSC)');
+            $appName = config('app.name', ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ')'));
 
-            $appName = config('app.name', 'Globe Allied Healthcare Skill Council (GAHSC)');
+            $appName = config('app.name', ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ')'));
 
             $documentService = app(StudentDocumentService::class);
             $document = $documentService->issue(

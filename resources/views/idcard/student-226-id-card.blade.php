@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Globe Allied Healthcare Skill Council - Student ID Card (22-26)</title>
+    <title>{{ org_name('Globe Allied Healthcare Skill Council') }} - Student ID Card (22-26)</title>
     {{-- Project font (same as the admin panel: Montserrat) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -440,7 +440,7 @@ if (!empty($director_signature)) {
 // address into many lines and broke the card layout.
 $footerAddress = (($adminInfo ?? null) && !empty($adminInfo->address))
     ? $adminInfo->address
-    : 'Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074';
+    : ('' . org_contact('address', 'Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum') . ', Motijheel, Kolkata-700074');
 @endphp
 
 <div class="print-page">
@@ -449,7 +449,7 @@ $footerAddress = (($adminInfo ?? null) && !empty($adminInfo->address))
     <!-- HEADER: Logo (left) + Titles (right) -->
     <div class="header">
         <div class="logo">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Globe Allied Logo" onerror="this.style.display='none'">
+            <img src="{{ brand_asset('assets/images/logo.png') }}" alt="Globe Allied Logo" onerror="this.style.display='none'">
         </div>
         <div class="header-text">
             <div class="globe-allied">GLOBE ALLIED</div>

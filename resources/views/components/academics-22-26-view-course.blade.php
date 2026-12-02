@@ -1,5 +1,5 @@
 <div class="academics-22-26-view-course-view h-100">
-    <h5 class="main-font fw-bold mb-3 fze text-capitalize" style="color:#7a0202;">
+    <h5 class="main-font fw-bold mb-3 fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
         <i class="bi bi-eye me-2"></i>View Courses (22-26)
     </h5>
     <div class="row mb-3">
@@ -18,14 +18,14 @@
         <table class="table table-bordered table-hover table-striped mb-0">
             <thead style="background-color:#ffcbc8;">
                 <tr>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">ID</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Short Name</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Department</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Eligibility</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fees</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:60px;">ID</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Short Name</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Department</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Eligibility</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Fees</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                         </tr>
                     </thead>
                     <tbody id="academics-22-26-view-course-tbody">
@@ -50,43 +50,43 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-6 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Course ID</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Course ID</label>
                         <p class="fze main-font" id="view-course-226-id"></p>
                     </div>
                     <div class="col-md-6 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Short Name</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Short Name</label>
                         <p class="fze main-font" id="view-course-226-short"></p>
                     </div>
                     <div class="col-md-12 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Course Full Name</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Course Full Name</label>
                         <p class="fze main-font" id="view-course-226-name"></p>
                     </div>
                     <div class="col-md-6 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Department</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Department</label>
                         <p class="fze main-font" id="view-course-226-dept"></p>
                     </div>
                     <div class="col-md-6 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Duration</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Duration</label>
                         <p class="fze main-font" id="view-course-226-duration"></p>
                     </div>
                     <div class="col-md-6 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Eligibility</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Eligibility</label>
                         <p class="fze main-font" id="view-course-226-eligibility"></p>
                     </div>
                     <div class="col-md-6 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Student Fees</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Student Fees</label>
                         <p class="fze main-font" id="view-course-226-sfees"></p>
                     </div>
                     <div class="col-md-6 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Center New Student Fees</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Center New Student Fees</label>
                         <p class="fze main-font" id="view-course-226-cnfees"></p>
                     </div>
                     <div class="col-md-6 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Center Old Student Fees</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Center Old Student Fees</label>
                         <p class="fze main-font" id="view-course-226-cofees"></p>
                     </div>
                     <div class="col-md-6 mb-2">
-                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:#7a0202;">Consultant Fees</label>
+                        <label class="form-label text-capitalize main-font fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">Consultant Fees</label>
                         <p class="fze main-font" id="view-course-226-consfees"></p>
                     </div>
                 </div>

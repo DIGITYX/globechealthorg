@@ -6,7 +6,7 @@
     <main id="quality-policy">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center h-100">
             <div>
-                <h1 style="text-shadow:2px 2px  #7a02028a; font-size: 10vh;" class="fw-bold text-uppercase text-center main-font">Quality Policy</h1>
+                <h1 style="text-shadow:2px 2px  {{ brand('primary', '#7a0202') }}8a; font-size: 10vh;" class="fw-bold text-uppercase text-center main-font">Quality Policy</h1>
                 <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
@@ -27,7 +27,7 @@
                     <img src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="" class="single-img px-3">
                 </div>
                 <div class="col-md-6 px-3">
-                    <h1 class="main-font fw-bold text-uppercase fze-4 pb-3">{{ $qp['intro']['title'] ?? 'Quality Policy of Globe Allied Healthcare Skill Council' }}</h1>
+                    <h1 class="main-font fw-bold text-uppercase fze-4 pb-3">{{ $qp['intro']['title'] ?? ('Quality Policy of ' . org_name('Globe Allied Healthcare Skill Council') . '') }}</h1>
                     @foreach($qpParas as $qpPara)
                     <p class="main-font  fze pb-3">{{ $qpPara }}</p>
                     @endforeach
@@ -39,7 +39,7 @@
     {{--Our QualityPolicy Info End--}}
 
     {{--Our QualityPolicy product Start--}}
-    <section id="quality-policy-product" style="background-color: #F9EFC8;">
+    <section id="quality-policy-product" style="background-color: {{ brand('soft', '#F9EFC8') }};">
         <div class="container-fluid">
             <div class="row p-3 align-items-center">
                 <div class="col-md-4 pe-3 mb-3">

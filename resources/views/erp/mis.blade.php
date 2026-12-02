@@ -5,14 +5,14 @@
         $net = $m['fy_in'] - $m['fy_out'];
     @endphp
     <style>
-        .mis-k { background:#fff; border-radius:12px; box-shadow:0 6px 18px rgba(122,2,2,.07); padding:14px 16px; height:100%; }
+        .mis-k { background:#fff; border-radius:12px; box-shadow:0 6px 18px rgba({{ brand_rgb('primary', '122,2,2') }},.07); padding:14px 16px; height:100%; }
         .mis-k .l { font-size:12px; color:#6b6b6b; font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
-        .mis-k .v { font-size:22px; font-weight:800; color:#7A0202; line-height:1.25; word-break:break-word; }
+        .mis-k .v { font-size:22px; font-weight:800; color:{{ brand('primary', '#7A0202') }}; line-height:1.25; word-break:break-word; }
         .mis-k .s { font-size:12px; color:#6b6b6b; }
-        .mis-h { font-size:15px; font-weight:800; color:#7A0202; margin:22px 0 10px; }
+        .mis-h { font-size:15px; font-weight:800; color:{{ brand('primary', '#7A0202') }}; margin:22px 0 10px; }
         .mis-chart { position:relative; height:260px; }
         .mis-bar { height:8px; border-radius:4px; background:#f1e6c2; overflow:hidden; }
-        .mis-bar > span { display:block; height:100%; background:#7A0202; }
+        .mis-bar > span { display:block; height:100%; background:{{ brand('primary', '#7A0202') }}; }
         .mis-k a { color:inherit; }
     </style>
     <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mb-2">
@@ -95,12 +95,12 @@
                 scales: { y: { beginAtZero: true, ticks: { precision: 0, callback: function (v) { return money ? inr(v) : v; } } } } }; };
             var mk = function (id, cfg) { var el = document.getElementById(id); if (!el) return; var old = window.Chart.getChart(el); if (old) old.destroy(); new window.Chart(el, cfg); };
             mk('mis-money', { type: 'bar', data: { labels: labels, datasets: [
-                { label: 'Student fees', data: d.fees, backgroundColor: '#7A0202', stack: 'in' },
+                { label: 'Student fees', data: d.fees, backgroundColor: '{{ brand('primary', '#7A0202') }}', stack: 'in' },
                 { label: 'Portal activation', data: d.portal, backgroundColor: '#C9A227', stack: 'in' },
                 { label: 'Other income', data: d.other, backgroundColor: '#E8C766', stack: 'in' },
                 { label: 'Spending', data: d.expense, backgroundColor: '#9aa4b1', stack: 'out' } ] }, options: Object.assign(opts(true), { scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { callback: function (v) { return inr(v); } } } } }) });
             mk('mis-people', { type: 'line', data: { labels: labels, datasets: [
-                { label: 'New students', data: d.students, borderColor: '#7A0202', backgroundColor: '#7A0202', tension: .3 },
+                { label: 'New students', data: d.students, borderColor: '{{ brand('primary', '#7A0202') }}', backgroundColor: '{{ brand('primary', '#7A0202') }}', tension: .3 },
                 { label: 'New enquiries', data: d.leads, borderColor: '#C9A227', backgroundColor: '#C9A227', tension: .3 },
                 { label: 'Enquiries admitted', data: d.admitted, borderColor: '#1d7a3a', backgroundColor: '#1d7a3a', tension: .3 } ] }, options: opts(false) });
         }

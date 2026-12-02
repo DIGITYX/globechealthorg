@@ -1,7 +1,7 @@
 <x-DefaultLayout subheading="Verify Login">
     <section id="two-factor">
         <div class="d-flex justify-content-center align-items-center w-100 h-100" style="min-height: 100vh;">
-            <div class="card shadow-sm border-0 rounded p-4" style="width: 35%; background-color: #fbd13a9c;">
+            <div class="card shadow-sm border-0 rounded p-4" style="width: 35%; background-color: {{ brand('accent', '#fbd13a') }}9c;">
                 <div class="card-body">
                     <h2 class="text-uppercase fze-3 main-font text-center fw-bold mb-3">verify login</h2>
                     <p class="main-font fze text-center mb-4">

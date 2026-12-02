@@ -58,8 +58,8 @@
 
     /* ---------- 2. Council header ---------- */
     $sectionCfg = collect(config('document_codes.sections'))->firstWhere('key', $section) ?: [];
-    $orgName = $auth?->organisationLabel() ?: ($sectionCfg['organisation'] ?? 'Globe Allied Healthcare Skill Council');
-    $orgCode = $sectionCfg['org_code'] ?? 'GAHSC';
+    $orgName = $auth?->organisationLabel() ?: ($sectionCfg['organisation'] ?? org_name('Globe Allied Healthcare Skill Council'));
+    $orgCode = $sectionCfg['org_code'] ?? org_short('GAHSC');
 
     $adminInfo  = \App\Models\AdminInfo::where('is_active', 1)->first() ?: \App\Models\AdminInfo::first();
     $orgWeb     = rtrim((string) ($adminInfo->website ?? ''), '/') ?: 'https://globechealth.ac.in';

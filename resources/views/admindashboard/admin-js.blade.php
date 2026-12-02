@@ -7,7 +7,7 @@
         padding: .375rem .75rem; font-size: .8125rem; font-weight: 400; line-height: 1.5;
         color: #212529; background-color: #fff; border: 1px solid #ced4da; border-radius: .375rem;
     }
-    .dataTables_filter input:focus { border-color: #7a0202; box-shadow: 0 0 0 .2rem rgba(122, 2, 2, .12); outline: 0; }
+    .dataTables_filter input:focus { border-color: {{ brand('primary', '#7a0202') }}; box-shadow: 0 0 0 .2rem rgba({{ brand_rgb('primary', '122, 2, 2') }}, .12); outline: 0; }
 
     /* Activity image thumbnails + delete badge in the admin content form */
     .activity-image-item { position: relative; display: inline-block; }
@@ -2034,10 +2034,10 @@
                 var badgeColor = String(status).toLowerCase() === 'approved' ? '#28a745' : (String(status).toLowerCase() === 'rejected' || String(status).toLowerCase() === 'reject' ? '#dc3545' : '#ffc107');
                 var typeLabel = adm.type === 'new' ? 'New Student' : (adm.type === '226' ? 'Student 22-26' : 'Old Student');
 
-                var html = '<div class="card border-0 shadow-sm mb-3" style="background-color: white; border-radius: 10px; border-left: 4px solid #7a0202 !important;">';
+                var html = '<div class="card border-0 shadow-sm mb-3" style="background-color: white; border-radius: 10px; border-left: 4px solid {{ brand('primary', '#7a0202') }} !important;">';
                 html += '<div class="card-body py-3">';
                 html += '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">';
-                html += '<h6 class="fze main-font fw-bold mb-0 text-capitalize" style="color:#7a0202;"><i class="bi bi-book me-1"></i>Admission #' + adm.sr_no + ' — ' + typeLabel + '</h6>';
+                html += '<h6 class="fze main-font fw-bold mb-0 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-book me-1"></i>Admission #' + adm.sr_no + ' — ' + typeLabel + '</h6>';
                 html += '<span class="badge fze px-3 py-1" style="background-color:' + badgeColor + '; color:#fff;">' + status + '</span>';
                 html += '</div>';
 
@@ -2370,7 +2370,7 @@
                             '<td class="text-center fze">' + (i + 1) + '</td>' +
                             '<td class="fze text-capitalize">' + (name.trim() || '&mdash;') + '</td>' +
                             '<td class="fze">' + (student.applicant_enrollment_no || '&mdash;') + '</td>' +
-                            '<td class="fze fw-bold" style="color:#7a0202;">' + (student.admit_card_roll_no || student.roll_no || '&mdash;') + '</td>' +
+                            '<td class="fze fw-bold" style="color:{{ brand('primary', '#7a0202') }};">' + (student.admit_card_roll_no || student.roll_no || '&mdash;') + '</td>' +
                             '<td class="fze text-capitalize">' + (student.institute_name || '&mdash;') + '</td>' +
                             '<td class="fze">' + (student.applicant_course_session || '&mdash;') + '</td>' +
                             '<td class="fze text-center">' + (student.applicant_course_month || '&mdash;') + '</td>' +
@@ -3180,16 +3180,16 @@
                         <div class="row g-4 align-items-start">
                             <div class="col-md-5">
                                 <div class="mb-3">
-                                    <p class="fze main-font fw-bold mb-1 text-capitalize" style="color:#7a0202"><i class="bi bi-type me-2"></i>Headline</p>
+                                    <p class="fze main-font fw-bold mb-1 text-capitalize" style="color:{{ brand('primary', '#7a0202') }}"><i class="bi bi-type me-2"></i>Headline</p>
                                     <p class="fze main-font border rounded-2 p-2 bg-light mb-0">${item.landing_headline ?? '—'}</p>
                                 </div>
                                 <div>
-                                    <p class="fze main-font fw-bold mb-1 text-capitalize" style="color:#7a0202"><i class="bi bi-chat-text me-2"></i>Video Tagline</p>
+                                    <p class="fze main-font fw-bold mb-1 text-capitalize" style="color:{{ brand('primary', '#7a0202') }}"><i class="bi bi-chat-text me-2"></i>Video Tagline</p>
                                     <p class="fze main-font border rounded-2 p-2 bg-light mb-0">${item.landing_videotagline ?? '—'}</p>
                                 </div>
                             </div>
                             <div class="col-md-7">
-                                <p class="fze main-font fw-bold mb-1 text-capitalize" style="color:#7a0202"><i class="bi bi-camera-video me-2"></i>Banner Video</p>
+                                <p class="fze main-font fw-bold mb-1 text-capitalize" style="color:{{ brand('primary', '#7a0202') }}"><i class="bi bi-camera-video me-2"></i>Banner Video</p>
                                 <video controls class="w-100 rounded-2 shadow-sm" style="max-height:32vh; object-fit:cover; background:#000;">
                                     <source src="${videoUrl}" type="video/mp4">
                                     Your browser does not support the video tag.
@@ -3213,20 +3213,20 @@
                             ? '{{ asset("storage") }}/' + item.testimonial_image
                             : '{{ asset("assets/images/placeholder.jpg") }}';
                         const stars = Array.from({length: 5}, (_, i) =>
-                            `<i class="fa-${i < item.testimonial_rating ? 'solid' : 'regular'} fa-star" style="color:#fbd13a;"></i>`
+                            `<i class="fa-${i < item.testimonial_rating ? 'solid' : 'regular'} fa-star" style="color:{{ brand('accent', '#fbd13a') }};"></i>`
                         ).join('');
                         const deleteUrl = '{{ route("delete-testimonial-content", ":id") }}'.replace(':id', item.id);
                         return `
                             <tr>
-                                <th class="fze text-center" style="color:#7a0202;">${index + 1}</th>
-                                <td class="fze" style="color:#7a0202;">${item.testimonial_name}</td>
-                                <td class="fze" style="color:#7a0202;">${item.testimonial_designation}</td>
-                                <td class="fze" style="color:#7a0202; max-width:200px;" class="text-truncate">${item.testimonial_review}</td>
-                                <td class="fze text-center" style="color:#7a0202;">${stars}</td>
-                                <td class="text-center" style="color:#7a0202;">
+                                <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">${index + 1}</th>
+                                <td class="fze" style="color:{{ brand('primary', '#7a0202') }};">${item.testimonial_name}</td>
+                                <td class="fze" style="color:{{ brand('primary', '#7a0202') }};">${item.testimonial_designation}</td>
+                                <td class="fze" style="color:{{ brand('primary', '#7a0202') }}; max-width:200px;" class="text-truncate">${item.testimonial_review}</td>
+                                <td class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">${stars}</td>
+                                <td class="text-center" style="color:{{ brand('primary', '#7a0202') }};">
                                     <img src="${photoUrl}" alt="${item.testimonial_name}" style="height:5vh;width:5vh;object-fit:cover;border-radius:50%;" onerror="this.style.display='none'">
                                 </td>
-                                <td class="text-center" style="color:#7a0202;">
+                                <td class="text-center" style="color:{{ brand('primary', '#7a0202') }};">
                                     <div class="d-flex justify-content-center align-items-center gap-1">
                                         <button class="btn web-btn-2 fze update-testimonial-tr" data-id="${item.id}" data-name="${item.testimonial_name}" data-designation="${item.testimonial_designation}" data-review="${item.testimonial_review}" data-rating="${item.testimonial_rating}" type="button" data-bs-toggle="modal" data-bs-target="#update-testimonial-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="testimonial-delete mb-0">
@@ -3255,12 +3255,12 @@
                         const deleteUrl = '{{ route("delete-campus-content", ":id") }}'.replace(':id', item.id);
                         return `
                                 <tr>
-                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="text-capitalize fze col-md-5 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.img_tag}</td>
-                                    <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">
+                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-5 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">${item.img_tag}</td>
+                                    <td class="text-capitalize fze col-md-3" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid" style="height: 15vh; width: 100%; object-fit: contain;">
                                     </td>
-                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-campus-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="campus-img-delete me-2">
@@ -3293,15 +3293,15 @@
                         const deleteUrl = '{{ route("delete-notice-content", ":id") }}'.replace(':id', item.id);
                         return `
                                 <tr>
-                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.notice_content}</td>
-                                    <td class="text-capitalize fze col-md-3 text-center" style="color: #7a0202 !important;">
+                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">${item.notice_content}</td>
+                                    <td class="text-capitalize fze col-md-3 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                          <a href="${NoticeFileUrl}" target="_blank" class="fze main-font"><i class="bi bi-filetype-pdf"></i></a>
                                     </td>
-                                    <td class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         ${item.new_until ? '<span class="badge bg-success fze">Until ' + item.new_until.split('-').reverse().join('/') + '</span>' : '<span class="text-muted fze">&#8212;</span>'}
                                     </td>
-                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-notice-tr" data-id="${item.id}" data-new-until="${item.new_until || ''}" type="button" data-bs-toggle="modal" data-bs-target="#update-notice-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="notice-delete me-2">
@@ -3342,13 +3342,13 @@
                         const deleteUrl = '{{ route("delete-course-content", ":id") }}'.replace(':id', item.id);
                         return `
                                 <tr>
-                                    <th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="fze col-md-4" style="color: #7a0202 !important;">${item.about_course}</td>
-                                    <td class="fze col-md-3 text-center" style="color: #7a0202 !important;">
+                                    <th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">${index + 1}</th>
+                                    <td class="fze col-md-4" style="color: {{ brand('primary', '#7a0202') }} !important;">${item.about_course}</td>
+                                    <td class="fze col-md-3 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         <img src="${CourseImg}" alt="${item.course_img_tags}" class="img-fluid rounded-2 shadow-sm" style="height: 8vh; width: 100%; object-fit: cover;" onerror="this.style.display='none'">
                                     </td>
-                                    <td class="fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 120px;">${item.course_img_tags}</td>
-                                    <td class="fze col-md-2" style="color: #7a0202 !important;">
+                                    <td class="fze col-md-2 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 120px;">${item.course_img_tags}</td>
+                                    <td class="fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         <div class="d-flex justify-content-center align-items-center gap-1">
                                             <button class="btn web-btn-2 fze update-course-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-course-modal"><i class="bi bi-pencil-square"></i></button>
                                             <form action="${deleteUrl}" method="POST" class="course-delete mb-0">
@@ -3379,13 +3379,13 @@
                         const deleteUrl = '{{ route("delete-video-content", ":id") }}'.replace(':id', item.id);
                         return `
                                 <tr>
-                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="text-capitalize fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 100px;" title="${ytLabel}">${ytLabel}${item.source === 'youtube' ? ' <span class="badge text-bg-danger">YouTube</span>' : ''}</td>
-                                    <td class="fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${ytEsc(item.video_url)}</td>
-                                    <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">
+                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-2 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;" title="${ytLabel}">${ytLabel}${item.source === 'youtube' ? ' <span class="badge text-bg-danger">YouTube</span>' : ''}</td>
+                                    <td class="fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">${ytEsc(item.video_url)}</td>
+                                    <td class="text-capitalize fze col-md-3" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         <img src="${VideoImg}" alt="${ytLabel}" loading="lazy" class="img-fluid" style="height: 15vh; width: 100%; object-fit: contain;">
                                     </td>
-                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-youtube-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-youtube-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="youtube-video-delete me-2">
@@ -3412,12 +3412,12 @@
                         const deleteUrl = '{{ route("delete-placement-content", ":id") }}'.replace(':id', item.id);
                         return `
                                 <tr>
-                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="text-capitalize fze col-md-5 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.partner_name}</td>
-                                    <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">
+                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-5 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">${item.partner_name}</td>
+                                    <td class="text-capitalize fze col-md-3" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         <img src="${PartnerImg}" alt="${item.partner_name}" class="img-fluid" style="height: 15vh; width: 100%; object-fit: contain;">
                                     </td>
-                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-placement-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-placement-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="placement-delete me-2">
@@ -3444,12 +3444,12 @@
                         const deleteUrl = '{{ route("delete-member-content", ":id") }}'.replace(':id', item.id);
                         return `
                                 <tr>
-                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="text-capitalize fze col-md-5 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.member_name}</td>
-                                    <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">
+                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-5 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">${item.member_name}</td>
+                                    <td class="text-capitalize fze col-md-3" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         <img src="${MemberImg}" alt="${item.member_name}" class="img-fluid" style="height: 15vh; width: 100%; object-fit: contain;">
                                     </td>
-                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-member-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-member-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="member-delete me-2">
@@ -3650,13 +3650,13 @@
                         const deleteUrl = '{{ route("delete-blogs-content", ":id") }}'.replace(':id', item.id);
                         return `
                                 <tr>
-                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.blog_title}</td>
-                                    <td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.blog_content}</td>
-                                    <td class="fze col-md-2 text-center" style="color: #7a0202 !important;">
+                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">${item.blog_title}</td>
+                                    <td class="text-capitalize fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">${item.blog_content}</td>
+                                    <td class="fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         <img src="${BlogImg}" alt="${item.blog_title}" class="img-fluid rounded-2 shadow-sm" style="height: 8vh; width: 100%; object-fit: cover;" onerror="this.style.display='none'">
                                     </td>
-                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-blogs-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-blog-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="blogs-delete me-2">
@@ -3701,12 +3701,12 @@
                         const displayVal = item.use_dynamic ? item.dynamic_count : item.stat_value;
                         return `
                                 <tr>
-                                    <td class="text-capitalize fze text-center" style="color: #7a0202 !important;"><i class="bi ${icon} me-1"></i>${label}</td>
-                                    <td class="fze text-center" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze text-center" style="color: {{ brand('primary', '#7a0202') }} !important;"><i class="bi ${icon} me-1"></i>${label}</td>
+                                    <td class="fze text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         <input type="number" class="form-control form-control-sm shadow-none fze text-center stat-value-input" data-key="${item.stat_key}" value="${item.stat_value}" min="0" style="max-width:100px;margin:0 auto;">
                                     </td>
                                     <td class="fze text-center fw-bold" style="color: #1B6F1B !important;">${item.dynamic_count}</td>
-                                    <td class="fze text-center fw-bold" style="color: #7a0202 !important;">${displayVal}</td>
+                                    <td class="fze text-center fw-bold" style="color: {{ brand('primary', '#7a0202') }} !important;">${displayVal}</td>
                                     <td class="fze text-center">
                                         <div class="form-check form-switch d-flex justify-content-center">
                                             <input class="form-check-input stat-dynamic-toggle" type="checkbox" data-key="${item.stat_key}" ${checked}>
@@ -7584,7 +7584,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         // DOWNLOAD syllabus PDF — renders offscreen, downloads as .pdf immediately
         $(document).on('click', '.download-syllabus-pdf', function() {
             const d        = $(this).data();
-            const logoUrl  = "{{ asset('assets/images/logo.png') }}";
+            const logoUrl  = "{{ brand_asset('assets/images/logo.png') }}";
             const yearSem  = [d.year, d.semester].filter(function(v){ return v && v !== '\u2014' && v !== ''; }).join(' \u00a0|\u00a0 ') || '\u2014';
             const topicHtml = d.topic || '<p style="color:#999;font-style:italic;">No topic content added.</p>';
             const fileName  = 'syllabus-' + (d.subject || 'doc').replace(/[^a-z0-9]/gi, '-').toLowerCase() + '.pdf';
@@ -7602,7 +7602,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 fontFamily: 'Arial, sans-serif',
                 color:      '#222',
                 padding:    '40px',
-                border:     '2px solid #7a0202',
+                border:     '2px solid {{ brand('primary', '#7a0202') }}',
                 zIndex:     -1
             });
 
@@ -7611,27 +7611,27 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 '<div style="text-align:center;margin-bottom:14px;">' +
                   '<img src="' + logoUrl + '" style="height:70px;margin-bottom:8px;" crossorigin="anonymous">' +
                   '<div>' +
-                    '<h5 style="color:#7a0202;font-weight:800;font-size:18px;text-transform:uppercase;margin:0 0 4px 0;letter-spacing:1px;">GLOBE ALLIED</h5>' +
-                    '<p style="background:#f59b29;color:#7a0202;font-weight:800;font-size:14px;padding:4px 18px;border-radius:20px;display:inline-block;margin:0;text-transform:uppercase;letter-spacing:0.5px;">HEALTHCARE SKILL COUNCIL</p>' +
+                    '<h5 style="color:{{ brand('primary', '#7a0202') }};font-weight:800;font-size:18px;text-transform:uppercase;margin:0 0 4px 0;letter-spacing:1px;">GLOBE ALLIED</h5>' +
+                    '<p style="background:#f59b29;color:{{ brand('primary', '#7a0202') }};font-weight:800;font-size:14px;padding:4px 18px;border-radius:20px;display:inline-block;margin:0;text-transform:uppercase;letter-spacing:0.5px;">HEALTHCARE SKILL COUNCIL</p>' +
                   '</div>' +
                 '</div>' +
                 // Title
-                '<div style="background:#7a0202;color:#fff;text-align:center;padding:10px 20px;font-size:20px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">SYLLABUS</div>' +
-                '<div style="text-align:center;font-size:12px;color:#7a0202;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;">Academic Subject Details</div>' +
+                '<div style="background:{{ brand('primary', '#7a0202') }};color:#fff;text-align:center;padding:10px 20px;font-size:20px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">SYLLABUS</div>' +
+                '<div style="text-align:center;font-size:12px;color:{{ brand('primary', '#7a0202') }};font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;">Academic Subject Details</div>' +
                 // Info table
                 '<table style="width:100%;border-collapse:collapse;margin-bottom:20px;">' +
-                  '<tr><td style="padding:6px 10px;font-size:13px;font-weight:700;width:40%;color:#7a0202;">Department</td><td style="padding:6px 2px;font-size:13px;width:4%;">:</td><td style="padding:6px 10px;font-size:13px;">' + d.department + '</td></tr>' +
-                  '<tr><td style="padding:6px 10px;font-size:13px;font-weight:700;color:#7a0202;">Course</td><td style="padding:6px 2px;font-size:13px;">:</td><td style="padding:6px 10px;font-size:13px;">' + d.course + '</td></tr>' +
-                  '<tr><td style="padding:6px 10px;font-size:13px;font-weight:700;color:#7a0202;">Year / Semester</td><td style="padding:6px 2px;font-size:13px;">:</td><td style="padding:6px 10px;font-size:13px;">' + yearSem + '</td></tr>' +
-                  '<tr><td style="padding:6px 10px;font-size:13px;font-weight:700;color:#7a0202;">Subject Name</td><td style="padding:6px 2px;font-size:13px;">:</td><td style="padding:6px 10px;font-size:13px;font-weight:700;">' + d.subject + '</td></tr>' +
+                  '<tr><td style="padding:6px 10px;font-size:13px;font-weight:700;width:40%;color:{{ brand('primary', '#7a0202') }};">Department</td><td style="padding:6px 2px;font-size:13px;width:4%;">:</td><td style="padding:6px 10px;font-size:13px;">' + d.department + '</td></tr>' +
+                  '<tr><td style="padding:6px 10px;font-size:13px;font-weight:700;color:{{ brand('primary', '#7a0202') }};">Course</td><td style="padding:6px 2px;font-size:13px;">:</td><td style="padding:6px 10px;font-size:13px;">' + d.course + '</td></tr>' +
+                  '<tr><td style="padding:6px 10px;font-size:13px;font-weight:700;color:{{ brand('primary', '#7a0202') }};">Year / Semester</td><td style="padding:6px 2px;font-size:13px;">:</td><td style="padding:6px 10px;font-size:13px;">' + yearSem + '</td></tr>' +
+                  '<tr><td style="padding:6px 10px;font-size:13px;font-weight:700;color:{{ brand('primary', '#7a0202') }};">Subject Name</td><td style="padding:6px 2px;font-size:13px;">:</td><td style="padding:6px 10px;font-size:13px;font-weight:700;">' + d.subject + '</td></tr>' +
                 '</table>' +
                 // Marks table
                 '<table style="width:100%;border-collapse:collapse;margin-bottom:24px;">' +
                   '<thead><tr>' +
-                    '<th style="background:#7a0202;color:#fff;font-size:12px;padding:8px 10px;text-align:center;border:1px solid #7a0202;">Theory Max Marks</th>' +
-                    '<th style="background:#7a0202;color:#fff;font-size:12px;padding:8px 10px;text-align:center;border:1px solid #7a0202;">Theory Max Hours</th>' +
-                    '<th style="background:#7a0202;color:#fff;font-size:12px;padding:8px 10px;text-align:center;border:1px solid #7a0202;">Practical Max Marks</th>' +
-                    '<th style="background:#7a0202;color:#fff;font-size:12px;padding:8px 10px;text-align:center;border:1px solid #7a0202;">Practical Max Hours</th>' +
+                    '<th style="background:{{ brand('primary', '#7a0202') }};color:#fff;font-size:12px;padding:8px 10px;text-align:center;border:1px solid {{ brand('primary', '#7a0202') }};">Theory Max Marks</th>' +
+                    '<th style="background:{{ brand('primary', '#7a0202') }};color:#fff;font-size:12px;padding:8px 10px;text-align:center;border:1px solid {{ brand('primary', '#7a0202') }};">Theory Max Hours</th>' +
+                    '<th style="background:{{ brand('primary', '#7a0202') }};color:#fff;font-size:12px;padding:8px 10px;text-align:center;border:1px solid {{ brand('primary', '#7a0202') }};">Practical Max Marks</th>' +
+                    '<th style="background:{{ brand('primary', '#7a0202') }};color:#fff;font-size:12px;padding:8px 10px;text-align:center;border:1px solid {{ brand('primary', '#7a0202') }};">Practical Max Hours</th>' +
                   '</tr></thead>' +
                   '<tbody><tr>' +
                     '<td style="font-size:13px;padding:8px 10px;text-align:center;border:1px solid #e0c0c0;">' + d.tmmarks + '</td>' +
@@ -7642,7 +7642,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 '</table>' +
                 // Topic section
                 '<div style="margin-bottom:30px;">' +
-                  '<div style="font-weight:800;font-size:13px;color:#7a0202;text-transform:uppercase;border-bottom:2px solid #7a0202;padding-bottom:5px;margin-bottom:12px;letter-spacing:1px;">Topics / Syllabus Content</div>' +
+                  '<div style="font-weight:800;font-size:13px;color:{{ brand('primary', '#7a0202') }};text-transform:uppercase;border-bottom:2px solid {{ brand('primary', '#7a0202') }};padding-bottom:5px;margin-bottom:12px;letter-spacing:1px;">Topics / Syllabus Content</div>' +
                   '<div style="font-size:13px;color:#333;line-height:1.8;padding:14px 16px;border:1px solid #f0d0d0;border-radius:4px;background:#fffafa;">' +
                     '<style>.syl-tc p{margin:0 0 8px 0;}.syl-tc ul,.syl-tc ol{margin:0 0 8px 20px;padding:0;}.syl-tc li{margin-bottom:4px;}</style>' +
                     '<div class="syl-tc">' + topicHtml + '</div>' +
@@ -7650,9 +7650,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 '</div>' +
 
                 // Footer
-                '<div style="background:#7a0202;color:#fff;text-align:center;padding:8px;font-size:11px;margin-top:20px;">' +
-                  'Globe Allied Healthcare Skill Council &bull; Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074<br>' +
-                  '<span style="font-weight:600;color:#fbd13a;">Developed &amp; Designed by <a href="https://digityxindiaa.in/" target="_blank" style="color:#fbd13a;font-weight:700;">DIGITYX</a></span>' +
+                '<div style="background:{{ brand('primary', '#7a0202') }};color:#fff;text-align:center;padding:8px;font-size:11px;margin-top:20px;">' +
+                  '{{ org_name('Globe Allied Healthcare Skill Council') }} &bull; {{ org_contact('address', 'Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074') }}<br>' +
+                  '<span style="font-weight:600;color:{{ brand('accent', '#fbd13a') }};">Developed &amp; Designed by <a href="https://digityxindiaa.in/" target="_blank" style="color:{{ brand('accent', '#fbd13a') }};font-weight:700;">DIGITYX</a></span>' +
                 '</div>'
             );
 
@@ -8523,7 +8523,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     if (r.can_fix) {
                         $result.html('<div class="alert alert-warning fze py-2 mb-2 d-flex align-items-center justify-content-between flex-wrap gap-2">' +
                             '<span><i class="bi bi-exclamation-triangle me-2"></i>Total subject hours (' + r.total_hours + ' hrs) do not match the course duration (' + r.course_hours + ' hrs). Click "Edit Hours" to set each subject\u2019s hours manually.</span>' +
-                            '<button type="button" class="btn btn-sm shadow-none fze edit-syllabus-hours-btn" style="background-color:#7a0202;color:#fff;">Edit Hours</button>' +
+                            '<button type="button" class="btn btn-sm shadow-none fze edit-syllabus-hours-btn" style="background-color:{{ brand('primary', '#7a0202') }};color:#fff;">Edit Hours</button>' +
                         '</div>');
                         return;
                     }
@@ -8566,7 +8566,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '</tbody></table></div>';
                     html += '<div class="d-flex gap-2 justify-content-end">';
                     html += '<button type="button" class="btn btn-secondary btn-sm fze syl-hours-cancel-btn">Cancel</button>';
-                    html += '<button type="button" class="btn btn-sm fze syl-hours-save-btn" style="background-color:#7a0202;color:#fff;" disabled>Save Hours</button>';
+                    html += '<button type="button" class="btn btn-sm fze syl-hours-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};color:#fff;" disabled>Save Hours</button>';
                     html += '</div></div></div>';
                     $('#syllabus-hours-editor').html(html).removeClass('d-none');
                     updateSyllabusHoursLiveTotal();
@@ -9960,7 +9960,7 @@ $(document).on('click', '.edit-session-btn', function() {
                         </td>
                         <td class="fze text-center">
                             ${item.is_current
-                                ? `<span class="badge text-white fze px-2 py-1" style="background-color:#7a0202;"><i class="bi bi-check-circle-fill me-1"></i>Current</span>`
+                                ? `<span class="badge text-white fze px-2 py-1" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-check-circle-fill me-1"></i>Current</span>`
                                 : `<button class="btn btn-sm btn-outline-secondary fze set-current-session-btn" data-id="${item.id}" data-name="${item.session_name}" data-status="${item.status}">
                                        <i class="bi bi-toggle-off me-1"></i>Set Current
                                    </button>`
@@ -10527,7 +10527,7 @@ function dsFormatDisplay(dateStr) {
                 row.innerHTML =
                     '<td class="text-center fze py-2 align-middle">' + (i+1) + '</td>' +
                     '<td class="fze py-2 align-middle fw-semibold text-capitalize">' + sub.subject_name + '<input type="hidden" class="ds-subject-name" value="' + sub.subject_name + '"><input type="hidden" class="ds-subject-code" value="' + (sub.subject_code || '') + '"></td>' +
-                    '<td class="text-center fze py-2 align-middle"><span class="badge rounded-pill fze" style="background-color:#ffcbc8;color:#7a0202;">' + ys + '</span></td>' +
+                    '<td class="text-center fze py-2 align-middle"><span class="badge rounded-pill fze" style="background-color:#ffcbc8;color:{{ brand('primary', '#7a0202') }};">' + ys + '</span></td>' +
                     '<td class="fze py-2"><input type="date" class="form-control form-control-sm ds-exam-date shadow-none fze main-font"></td>' +
                     '<td class="fze py-2"><input type="time" class="form-control form-control-sm ds-start-time shadow-none fze main-font"></td>' +
                     '<td class="fze py-2"><input type="time" class="form-control form-control-sm ds-end-time shadow-none fze main-font"></td>' +
@@ -11943,7 +11943,7 @@ function dsFormatDisplay(dateStr) {
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-old-fee3 text-center" min="0" step="0.01" value="${vo3}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-consultant-fee text-center" min="0" step="0.01" value="${vc}" placeholder="0"></td>
                                 <td class="text-center align-middle">
-                                    <button class="btn btn-sm text-white fze cf-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-duration="${cfDuration}" data-dept="${dept}">
+                                    <button class="btn btn-sm text-white fze cf-row-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};" data-course="${courseName}" data-duration="${cfDuration}" data-dept="${dept}">
                                         <i class="bi bi-save me-1"></i>Save
                                     </button>
                                 </td>
@@ -12580,7 +12580,7 @@ function dsFormatDisplay(dateStr) {
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-consultant-fee text-center" min="0" step="0.01" value="${vc}" placeholder="0"></td>
                                 <td class="text-center align-middle">
-                                    <button class="btn btn-sm text-white fze ocf-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-duration="${ocfDuration}" data-dept="${dept}">
+                                    <button class="btn btn-sm text-white fze ocf-row-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};" data-course="${courseName}" data-duration="${ocfDuration}" data-dept="${dept}">
                                         <i class="bi bi-save me-1"></i>Save
                                     </button>
                                 </td>
@@ -14104,7 +14104,7 @@ function dsFormatDisplay(dateStr) {
                 const content = response.length ? response.map((item, index) => {
                     const deleteUrl = '{{ route("delete-career-path-content", ":id") }}'.replace(':id', item.id);
                     const checked = item.is_visible ? 'checked' : '';
-                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: #7a0202 !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input career-path-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-career-path-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-career-path-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="career-path-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
+                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input career-path-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-career-path-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-career-path-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="career-path-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
                 }).join('') : '<p>No content found.</p>';
                 $('#career-path-content-view-data-table tbody').html(content);
             }).fail(function() { alert('An error occurred while fetching career path data.'); });
@@ -14272,7 +14272,7 @@ function dsFormatDisplay(dateStr) {
                 const content = response.length ? response.map((item, index) => {
                     const deleteUrl = '{{ route("delete-aha-edge-content", ":id") }}'.replace(':id', item.id);
                     const checked = item.is_visible ? 'checked' : '';
-                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: #7a0202 !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input aha-edge-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-aha-edge-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-aha-edge-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="aha-edge-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
+                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input aha-edge-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-aha-edge-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-aha-edge-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="aha-edge-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
                 }).join('') : '<p>No content found.</p>';
                 $('#aha-edge-content-view-data-table tbody').html(content);
             }).fail(function() { alert('An error occurred while fetching AHA Edge data.'); });
@@ -14617,7 +14617,7 @@ function dsFormatDisplay(dateStr) {
                         '<td class="fze">' +
                         '<div class="fw-bold">' + adminInfoEsc(job.title) + '</div>' +
                         '<div class="text-muted">' + adminInfoEsc(job.organization) +
-                        (job.is_own ? ' <span class="badge bg-danger">GAHSC</span>' : ' <span class="badge bg-secondary">Partner</span>') + '</div>' +
+                        (job.is_own ? ' <span class="badge bg-danger">{{ org_short('GAHSC') }}</span>' : ' <span class="badge bg-secondary">Partner</span>') + '</div>' +
                         '</td>' +
                         '<td class="fze">' + adminInfoEsc(job.job_type || '—') +
                         '<div class="text-muted">' + adminInfoEsc(job.location || '—') + '</div></td>' +
@@ -15050,7 +15050,7 @@ function dsFormatDisplay(dateStr) {
         function employerDetailRow(label, value) {
             if (value === null || value === undefined || value === '') return '';
             return '<div class="d-flex flex-wrap gap-2 border-bottom py-1">' +
-                '<b class="fze" style="min-width:180px;color:#7a0202;">' + adminInfoEsc(label) + '</b>' +
+                '<b class="fze" style="min-width:180px;color:{{ brand('primary', '#7a0202') }};">' + adminInfoEsc(label) + '</b>' +
                 '<span class="fze" style="word-break:break-word;flex:1 1 220px;">' + value + '</span></div>';
         }
 
@@ -15061,7 +15061,7 @@ function dsFormatDisplay(dateStr) {
             const jobsHtml = jobs.length
                 ? '<div class="table-responsive"><table class="table table-sm table-bordered align-middle"><thead style="background-color:#ffcbc8;"><tr>' +
                   ['#', 'Job title', 'Qualification', 'Skills', 'Experience', 'Vacancies', 'Location', 'Type'].map(function(h) {
-                      return '<th class="fze text-capitalize" style="color:#7a0202;">' + h + '</th>';
+                      return '<th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">' + h + '</th>';
                   }).join('') + '</tr></thead><tbody>' +
                   jobs.map(function(j, i) {
                       return '<tr><td class="fze">' + (i + 1) + '</td>' +
@@ -15077,7 +15077,7 @@ function dsFormatDisplay(dateStr) {
 
             const declarations = [
                 'Organisational information is accurate and up to date',
-                'GAHSC is authorised to review and verify the information',
+                '{{ org_short('GAHSC') }} is authorised to review and verify the information',
                 'Opportunities shared will be genuine; no inappropriate candidate payments',
                 'Candidate information will be used and protected appropriately',
                 'Registration is not approval or a placement guarantee',
@@ -15087,7 +15087,7 @@ function dsFormatDisplay(dateStr) {
                 ? '<a class="btn btn-sm btn-outline-primary shadow-none fze" href="' + esc(r.org_doc_url) + '"><i class="bi bi-download me-1"></i>Download ' + esc(r.org_doc_name || 'organisation proof') + '</a>'
                 : '<span class="text-muted fze">Not uploaded</span>';
 
-            return '<h6 class="fw-bold text-capitalize mb-2" style="color:#7a0202;"><i class="bi bi-building me-2"></i>Organisation</h6>' +
+            return '<h6 class="fw-bold text-capitalize mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-building me-2"></i>Organisation</h6>' +
                 employerDetailRow('Application number', esc(r.reference)) +
                 employerDetailRow('Employer ID number', r.employer_id ? '<span class="fw-bold text-success">' + esc(r.employer_id) + '</span>' : '<span class="text-muted">Generated when approved</span>') +
                 employerDetailRow('Organisation name', esc(r.org_name)) +
@@ -15096,32 +15096,32 @@ function dsFormatDisplay(dateStr) {
                 employerDetailRow('International employer', esc(r.intl || 'No')) +
                 employerDetailRow('Website', r.website ? '<a href="' + esc(r.website) + '" target="_blank" rel="noopener">' + esc(r.website) + '</a>' : '') +
                 employerDetailRow('Proof of organisation', doc) +
-                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-geo-alt me-2"></i>Registered / business address</h6>' +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-geo-alt me-2"></i>Registered / business address</h6>' +
                 employerDetailRow('Address', esc(place)) +
-                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-person-lines-fill me-2"></i>Authorised contact</h6>' +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-person-lines-fill me-2"></i>Authorised contact</h6>' +
                 employerDetailRow('Contact person', esc(r.contact_name)) +
                 employerDetailRow('Designation', esc(r.designation)) +
                 employerDetailRow('Official email', '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>') +
                 employerDetailRow('Phone', '<a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a>') +
                 employerDetailRow('Alternate number', esc(r.alt_phone)) +
                 employerDetailRow('Alternate email', esc(r.alt_email)) +
-                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-diagram-3 me-2"></i>Areas of collaboration</h6>' +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-diagram-3 me-2"></i>Areas of collaboration</h6>' +
                 employerDetailRow('Selected areas', (r.collab || []).map(function(c) { return '<span class="badge bg-secondary me-1">' + esc(c) + '</span>'; }).join('') || '—') +
                 employerDetailRow('Other collaboration', esc(r.collab_other)) +
-                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-briefcase me-2"></i>Job openings</h6>' + jobsHtml +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-briefcase me-2"></i>Job openings</h6>' + jobsHtml +
                 employerDetailRow('Additional recruitment information', esc(r.job_note).replace(/\n/g, '<br>')) +
                 ((r.int_area || r.int_dur || r.int_num || r.int_elig || r.int_loc || r.int_sup) ?
-                    '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-mortarboard me-2"></i>Internship information</h6>' +
+                    '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-mortarboard me-2"></i>Internship information</h6>' +
                     employerDetailRow('Internship area', esc(r.int_area)) +
                     employerDetailRow('Duration', esc(r.int_dur)) +
                     employerDetailRow('Eligibility', esc(r.int_elig)) +
                     employerDetailRow('Number of interns', esc(r.int_num)) +
                     employerDetailRow('Location', esc(r.int_loc)) +
                     employerDetailRow('Supervision arrangements', esc(r.int_sup)) : '') +
-                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-stars me-2"></i>Skills &amp; remarks</h6>' +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-stars me-2"></i>Skills &amp; remarks</h6>' +
                 employerDetailRow('Skills expected', esc(r.skills_req).replace(/\n/g, '<br>')) +
                 employerDetailRow('Remarks', esc(r.remarks).replace(/\n/g, '<br>')) +
-                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-check2-square me-2"></i>Declaration</h6>' +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-check2-square me-2"></i>Declaration</h6>' +
                 '<ul class="fze mb-2">' + declarations + '</ul>' +
                 '<small class="text-muted fze">Submitted ' + esc(r.received_at) + ' (IST)' +
                 (r.decided_at ? ' · Decided ' + esc(r.decided_at) + ' (IST)' : '') + '</small>' +
@@ -15430,7 +15430,7 @@ function dsFormatDisplay(dateStr) {
         function membershipDetailRow(label, value) {
             if (value === null || value === undefined || value === '') return '';
             return '<div class="d-flex flex-wrap gap-2 border-bottom py-1">' +
-                '<b class="fze" style="min-width:180px;color:#7a0202;">' + adminInfoEsc(label) + '</b>' +
+                '<b class="fze" style="min-width:180px;color:{{ brand('primary', '#7a0202') }};">' + adminInfoEsc(label) + '</b>' +
                 '<span class="fze" style="word-break:break-word;flex:1 1 220px;">' + value + '</span></div>';
         }
 
@@ -15455,7 +15455,7 @@ function dsFormatDisplay(dateStr) {
                 }).join('')
                 : '<span class="text-muted fze">No documents uploaded</span>';
 
-            return '<h6 class="fw-bold text-capitalize mb-2" style="color:#7a0202;"><i class="bi bi-person-vcard me-2"></i>Submission</h6>' +
+            return '<h6 class="fw-bold text-capitalize mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-person-vcard me-2"></i>Submission</h6>' +
                 membershipDetailRow('Application number', esc(r.reference)) +
                 membershipDetailRow('Membership number', r.membership_no ? '<span class="fw-bold text-success">' + esc(r.membership_no) + '</span>' : '<span class="text-muted">Generated on approval</span>') +
                 membershipDetailRow('Type', esc(r.type_label)) +
@@ -15464,9 +15464,9 @@ function dsFormatDisplay(dateStr) {
                 membershipDetailRow('Category', esc(r.category)) +
                 membershipDetailRow('Email', '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>') +
                 membershipDetailRow('Mobile', '<a href="tel:' + esc(r.mobile) + '">' + esc(r.mobile) + '</a>') +
-                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-list-check me-2"></i>Submitted details</h6>' +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-list-check me-2"></i>Submitted details</h6>' +
                 (fields || '<p class="text-muted fze mb-0">No additional details were submitted.</p>') +
-                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:#7a0202;"><i class="bi bi-paperclip me-2"></i>Documents</h6>' + docs +
+                '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-paperclip me-2"></i>Documents</h6>' + docs +
                 '<small class="text-muted fze d-block mt-2">Submitted ' + esc(r.received_at) + ' (IST)' +
                 (r.decided_at ? ' · Decided ' + esc(r.decided_at) + ' (IST)' : '') + '</small>' +
                 (r.admin_note ? '<div class="alert alert-secondary fze mt-3 mb-0"><b>Admin note:</b><br>' + esc(r.admin_note).replace(/\n/g, '<br>') + '</div>' : '');
@@ -15912,7 +15912,7 @@ function dsFormatDisplay(dateStr) {
 
         function efDetailRow(label, value) {
             if (value === null || value === undefined || value === '') return '';
-            return '<div class="d-flex flex-wrap gap-2 border-bottom py-1 fze"><b class="text-capitalize" style="color:#7a0202;min-width:210px;">' + adminInfoEsc(label) + '</b><span style="flex:1 1 240px;word-break:break-word;">' + adminInfoEsc(value) + '</span></div>';
+            return '<div class="d-flex flex-wrap gap-2 border-bottom py-1 fze"><b class="text-capitalize" style="color:{{ brand('primary', '#7a0202') }};min-width:210px;">' + adminInfoEsc(label) + '</b><span style="flex:1 1 240px;word-break:break-word;">' + adminInfoEsc(value) + '</span></div>';
         }
 
         function openExamFormApplication(id) {
@@ -15942,7 +15942,7 @@ function dsFormatDisplay(dateStr) {
                     files[key].forEach(function (path, index) {
                         const url = '{{ route("download-exam-form-file", ["id" => ":id", "field" => ":field", "index" => ":index"]) }}'
                             .replace(':id', id).replace(':field', key).replace(':index', index);
-                        documents += '<div class="d-flex flex-wrap gap-2 border-bottom py-1 fze"><b class="text-capitalize" style="color:#7a0202;min-width:210px;">' + adminInfoEsc(fileLabels[key] || key) + '</b>' +
+                        documents += '<div class="d-flex flex-wrap gap-2 border-bottom py-1 fze"><b class="text-capitalize" style="color:{{ brand('primary', '#7a0202') }};min-width:210px;">' + adminInfoEsc(fileLabels[key] || key) + '</b>' +
                             '<span style="flex:1 1 240px;"><a href="' + url + '" target="_blank" class="fze">download ' + adminInfoEsc(path.split('/').pop()) + '</a></span></div>';
                     });
                 });
@@ -15950,13 +15950,13 @@ function dsFormatDisplay(dateStr) {
                 let decision = '';
                 if (app.status === 'pending') {
                     decision = '<div class="border rounded-3 p-3 mb-3">' +
-                        '<h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Decision</h6>' +
+                        '<h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:{{ brand('primary', '#7a0202') }};">Decision</h6>' +
                         '<textarea id="ef-note" class="form-control shadow-none fze main-font mb-2" rows="2" placeholder="Note for the record (optional)"></textarea>' +
                         '<button type="button" class="btn btn-success fze me-2 ef-approve" data-id="' + id + '"><i class="bi bi-check2-circle me-1"></i>approve</button>' +
                         '<button type="button" class="btn btn-danger fze ef-reject" data-id="' + id + '"><i class="bi bi-x-circle me-1"></i>reject</button>' +
                         '</div>';
                 } else if (app.review_note || app.decided_at) {
-                    decision = '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Decision</h6>' +
+                    decision = '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:{{ brand('primary', '#7a0202') }};">Decision</h6>' +
                         efDetailRow('Status', app.status_label) + efDetailRow('Decided', app.decided_at) + efDetailRow('Note', app.review_note) +
                         '</div>';
                 }
@@ -15967,7 +15967,7 @@ function dsFormatDisplay(dateStr) {
                             '<h6 class="main-font fw-bold fze mb-0">' + adminInfoEsc(app.reference) + ' — ' + adminInfoEsc(app.name || '') + ' ' + efStatusBadge(app.status) + '</h6>' +
                             '<button type="button" class="btn btn-sm btn-outline-secondary fze" id="ef-close-detail">close</button>' +
                         '</div>' +
-                        '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Form</h6>' +
+                        '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:{{ brand('primary', '#7a0202') }};">Form</h6>' +
                             efDetailRow('Reference', app.reference) +
                             efDetailRow('Submitted', app.submitted_at) +
                             efDetailRow('Candidate', app.name) +
@@ -15979,9 +15979,9 @@ function dsFormatDisplay(dateStr) {
                             efDetailRow('Fee', app.fee_total) +
                             efDetailRow('Payment', [app.pay_mode, app.pay_state].filter(Boolean).join(' · ')) +
                         '</div>' +
-                        '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Answers</h6>' + (answers || '<span class="fze text-muted">No answers stored.</span>') + '</div>' +
-                        (papers ? '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Papers</h6>' + papers + '</div>' : '') +
-                        (documents ? '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:#7a0202;">Documents</h6>' + documents + '</div>' : '') +
+                        '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:{{ brand('primary', '#7a0202') }};">Answers</h6>' + (answers || '<span class="fze text-muted">No answers stored.</span>') + '</div>' +
+                        (papers ? '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:{{ brand('primary', '#7a0202') }};">Papers</h6>' + papers + '</div>' : '') +
+                        (documents ? '<div class="border rounded-3 p-3 mb-3"><h6 class="main-font fw-bold fze text-uppercase mb-2" style="color:{{ brand('primary', '#7a0202') }};">Documents</h6>' + documents + '</div>' : '') +
                         decision +
                     '</div>'
                 );
@@ -16290,14 +16290,14 @@ function dsFormatDisplay(dateStr) {
                     var html = '<table class="table table-bordered table-striped table-hover mb-0">' +
                         '<thead style="background-color:#ffcbc8;">' +
                             '<tr>' +
-                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>' +
-                                '<th class="text-capitalize fze" style="color:#7a0202;">Institute Name</th>' +
-                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Centre Code</th>' +
-                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Renewal Year</th>' +
-                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Duration</th>' +
-                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Approved On</th>' +
-                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">New Expiry</th>' +
-                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Actions</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>' +
+                                '<th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">Institute Name</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Centre Code</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Renewal Year</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Approved On</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }};">New Expiry</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Actions</th>' +
                             '</tr>' +
                         '</thead><tbody>';
                     res.requests.forEach(function(req, i) {
@@ -16307,12 +16307,12 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-center">' + (i + 1) + '</td>' +
                             '<td class="fze text-capitalize"><strong>' + req.institute_name + '</strong>' + sourceBadge + '</td>' +
                             '<td class="fze text-center">' + req.institute_code + '</td>' +
-                            '<td class="fze text-center"><span class="badge" style="background-color:#7a0202;">' + req.renewal_year + '</span></td>' +
+                            '<td class="fze text-center"><span class="badge" style="background-color:{{ brand('primary', '#7a0202') }};">' + req.renewal_year + '</span></td>' +
                             '<td class="fze text-center">' + durationText + '</td>' +
                             '<td class="fze text-center">' + req.actioned_at + '</td>' +
                             '<td class="fze text-center">' + req.new_expiry_date + '</td>' +
                             '<td class="fze text-center">' +
-                                '<button class="btn btn-sm me-1 fze" style="background-color:#7a0202;color:white;" onclick="window.open(\'{{ url("admin/renewal/certificate") }}/' + req.id + '\', \'_blank\')"><i class="bi bi-file-earmark-pdf me-1"></i>Certificate</button>' +
+                                '<button class="btn btn-sm me-1 fze" style="background-color:{{ brand('primary', '#7a0202') }};color:white;" onclick="window.open(\'{{ url("admin/renewal/certificate") }}/' + req.id + '\', \'_blank\')"><i class="bi bi-file-earmark-pdf me-1"></i>Certificate</button>' +
                             '</td>' +
                             '</tr>';
                     });
@@ -18135,7 +18135,7 @@ function dsFormatDisplay(dateStr) {
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-new-fee text-center" min="0" step="0.01" value="${vn}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-consultant-fee text-center" min="0" step="0.01" value="${vc}" placeholder="0"></td>
                                 <td class="text-center align-middle">
-                                    <button class="btn btn-sm text-white fze ocf226-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-duration="${duration226}" data-dept="${dept}">
+                                    <button class="btn btn-sm text-white fze ocf226-row-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};" data-course="${courseName}" data-duration="${duration226}" data-dept="${dept}">
                                         <i class="bi bi-save me-1"></i>Save
                                     </button>
                                 </td>
@@ -18972,7 +18972,7 @@ function dsFormatDisplay(dateStr) {
                         $.each(res.data, function(i, item) {
                             var statusBadge = item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
                             var currentBadge = item.is_current
-                                ? '<span class="badge text-white fze px-2 py-1" style="background-color:#7a0202;"><i class="bi bi-check-circle-fill me-1"></i>Current</span>'
+                                ? '<span class="badge text-white fze px-2 py-1" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-check-circle-fill me-1"></i>Current</span>'
                                 : '<button class="btn btn-sm btn-outline-secondary fze set-226-current-session-btn" data-id="' + item.id + '" data-name="' + (item.session_name || '') + '" data-status="' + (item.status || '') + '"><i class="bi bi-toggle-off me-1"></i>Set Current</button>';
                             tbody.append(
                                 '<tr>' +
@@ -20602,7 +20602,7 @@ function dsFormatDisplay(dateStr) {
                     '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-md-express" min="0" step="0.01" value="' + v3e + '"></td>' +
                     '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-cd" min="0" step="0.01" value="' + v4 + '"></td>' +
                     '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-cd-express" min="0" step="0.01" value="' + v4e + '"></td>' +
-                    '<td class="text-center align-middle"><button class="btn btn-sm text-white fze docfee-save" style="background-color:#7a0202;"><i class="bi bi-save me-1"></i>Save</button></td>';
+                    '<td class="text-center align-middle"><button class="btn btn-sm text-white fze docfee-save" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-save me-1"></i>Save</button></td>';
                 $('#docfee-tbody').html('<tr>' + rows + '</tr>');
             }).fail(function () {
                 $('#docfee-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load document fees.</td></tr>');
@@ -23519,7 +23519,7 @@ function dsFormatDisplay(dateStr) {
                     html += '<td class="fze text-center">' + pctCell(r.total_percentage) + '</td>';
                     html += '<td class="fze text-center">' + esc(r.issue_date) + '</td>';
                     // Approved section: a single View action that opens the record
-                    // as the printable GAHSC document (print / save-PDF lives inside it).
+                    // as the printable {{ org_short('GAHSC') }} document (print / save-PDF lives inside it).
                     html += '<td class="fze text-center">'
                         + '<a href="{{ url("admin/attendance-record/view") }}/' + r.id + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary fze"><i class="bi bi-eye me-1"></i>View</a>'
                         + '</td></tr>';

@@ -3,10 +3,10 @@
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow" style="border-radius: 12px; overflow: hidden;">
             <!-- Header -->
-            <div class="modal-header" style="background: linear-gradient(135deg, #7a0202 0%, #5a0101 100%); border-bottom: none; padding: 1.2rem 1.5rem;">
+            <div class="modal-header" style="background: linear-gradient(135deg, {{ brand('primary', '#7a0202') }} 0%, #5a0101 100%); border-bottom: none; padding: 1.2rem 1.5rem;">
                 <div class="d-flex align-items-center">
                     <div class="rounded-circle bg-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
-                        <i class="bi bi-pencil-square" style="color: #7a0202; font-size: 1.2rem;"></i>
+                        <i class="bi bi-pencil-square" style="color: {{ brand('primary', '#7a0202') }}; font-size: 1.2rem;"></i>
                     </div>
                     <div>
                         <h5 class="modal-title fze main-font fw-bold mb-0" id="instOldStudentEditModalLabel" style="color: #fff !important;">Edit Old Student Application</h5>
@@ -19,7 +19,7 @@
             <div class="modal-body" style="background-color: #FFF9F9; padding: 1.5rem;">
                 <!-- Loading Spinner -->
                 <div id="inst-old-edit-modal-loading" class="text-center py-5" style="display: none;">
-                    <div class="spinner-border" style="color: #7a0202; width: 3rem; height: 3rem;" role="status">
+                    <div class="spinner-border" style="color: {{ brand('primary', '#7a0202') }}; width: 3rem; height: 3rem;" role="status">
                         <span class="visually-hidden">Loading...</span>
                     </div>
                     <p class="fze main-font text-muted mt-2 mb-0">Loading student details...</p>
@@ -30,7 +30,7 @@
                         @csrf
                         <input type="hidden" name="old-student-id" id="inst-old-edit-student-id">
 
-                        <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#7a0202;"><i class="bi bi-person me-2"></i>personal details</h6>
+                        <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-person me-2"></i>personal details</h6>
                         <div class="row g-3 mb-3">
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">full name</label>

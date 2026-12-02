@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Become a Member | Globe Allied Healthcare Skill Council</title>
+<title>Become a Member | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<meta name="description" content="Apply online for membership of Globe Allied Healthcare Skill Council (GAHSC).">
+<meta name="description" content="Apply online for membership of {{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }}).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/membership.css') }}">
@@ -29,7 +29,7 @@
     };
 @endphp
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ route('membership') }}">&larr; Back to Membership</a>
 </div></div>
 
@@ -37,7 +37,7 @@
   <div class="blob b1"></div><div class="blob b2"></div><div class="ribbon"><i></i><i></i></div>
   <div class="wrap">
     <span class="tag">{{ $sec('hero', 'subtitle') }}</span>
-    <h1>{!! $hl($sec('hero', 'title'), 'GAHSC') !!}</h1>
+    <h1>{!! $hl($sec('hero', 'title'), org_short('GAHSC')) !!}</h1>
     <p>{{ $sec('hero', 'body') }}</p>
     <div class="acts"><a class="btn green" href="#apply">Apply for Membership</a><a class="btn blue" href="{{ route('membership-benefits') }}">Membership Benefits</a><a class="btn orange" href="{{ route('contact-us') }}">Have Questions?</a></div>
   </div>
@@ -68,7 +68,7 @@
       <div class="ok" id="ok">
         <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
         <h3>Application Submitted Successfully</h3>
-        <p>Thank you for applying for membership of Globe Allied Healthcare Skill Council (GAHSC). Your membership application has been successfully received.</p>
+        <p>Thank you for applying for membership of {{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }}). Your membership application has been successfully received.</p>
         <div class="ref">Application Reference No.<b id="refno">—</b></div>
         <p>Our team may review the information and documents submitted by you. If additional information or clarification is required, you may be contacted using the contact details provided in your application.</p>
         <h4 style="color:var(--maroon);margin-top:18px">What happens next?</h4>
@@ -82,7 +82,7 @@
   <div class="help rv"><h2>{{ $sec('help', 'title') }}</h2><p>{{ $sec('help', 'body') }}</p>
     <div class="acts"><a class="btn orange" href="{{ route('contact-us') }}">Contact Membership Support</a><a class="btn o" href="{{ route('membership-benefits') }}" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Membership Benefits</a></div></div>
 </div></section>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -144,22 +144,22 @@ const STEPS=[
  {k:"portfolio",l:"Portfolio / Professional Profile",t:"url"},{k:"social",l:"Social / Professional Profile",t:"url"},
  {note:"Please avoid submitting unnecessary personal or sensitive information through public-profile fields."}]},
 {n:"Contribution, Volunteer & Consultant",d:"How would you like to give back to the community?",f:[
- {k:"contribute",l:"How can you contribute to GAHSC?",h:"Select one or more",t:"check",w:"full",o:L("Knowledge Sharing|Training|Mentoring|Professional Expertise|Community Service|Volunteering|Industry Networking|Career Guidance|Research|Innovation|Entrepreneurship|Event Support|Digital/Technology Support|Other")},
+ {k:"contribute",l:"How can you contribute to {{ org_short('GAHSC') }}?",h:"Select one or more",t:"check",w:"full",o:L("Knowledge Sharing|Training|Mentoring|Professional Expertise|Community Service|Volunteering|Industry Networking|Career Guidance|Research|Innovation|Entrepreneurship|Event Support|Digital/Technology Support|Other")},
  {k:"contribDesc",l:"Please describe how you would like to contribute",t:"area",w:"full"},
  {k:"volunteer",l:"Are you interested in volunteering?",t:"radio",o:L("Yes|No|Maybe in future"),w:"full"},
  {k:"volAreas",l:"Preferred Volunteer Areas",t:"check",w:"full",show:["volunteer","Yes"],o:L("Community Service|Educational Support|Healthcare Awareness|Social Welfare|Skill Development|Event Support|Digital Support|Outreach Activities|Other")},
  {k:"availability",l:"Availability",t:"radio",w:"full",show:["volunteer","Yes"],o:L("Weekdays|Weekends|Both|Flexible")},
- {k:"consultant",l:"Are you interested in working with GAHSC as a Consultant?",t:"radio",o:L("Yes|No|Maybe in future"),w:"full"},
+ {k:"consultant",l:"Are you interested in working with {{ org_short('GAHSC') }} as a Consultant?",t:"radio",o:L("Yes|No|Maybe in future"),w:"full"},
  {k:"consultAreas",l:"Area of Consultancy",t:"check",w:"full",show:["consultant","Yes"],o:L("Academic|Healthcare|Allied Healthcare|Skill Development|Training|Career|Industry|Research|Digital / Technology|Marketing|International Career / Education|Legal / Compliance|Other")},
  {k:"consultProfile",l:"Consultant Profile / Experience",t:"area",w:"full",show:["consultant","Yes"]},
  {note:"Detailed consultant application should be submitted through the separate Join as a Consultant form.",show:["consultant","Yes"]}]},
 {n:"Declaration & Consent",d:"Almost done. Please confirm and submit.",f:[
  {k:"commPref",l:"Preferred Communication Method",t:"radio",o:L("Email|Phone|WhatsApp|Any of the above")},
  {k:"prefLang",l:"Preferred Language",t:"radio",o:L("English|Bengali|Hindi|Other")},
- {k:"decl",t:"consent",r:1,w:"full",l:"I hereby declare that the information provided by me in this membership application is true, accurate, and complete to the best of my knowledge. I understand that GAHSC may request supporting documents or clarification for verification purposes.",m:"Please accept the declaration"},
- {k:"terms",t:"consent",r:1,w:"full",l:"I have read and agree to the applicable Membership Terms & Conditions, policies, and requirements of Globe Allied Healthcare Skill Council.",m:"Please accept the Terms & Conditions"},
+ {k:"decl",t:"consent",r:1,w:"full",l:"I hereby declare that the information provided by me in this membership application is true, accurate, and complete to the best of my knowledge. I understand that {{ org_short('GAHSC') }} may request supporting documents or clarification for verification purposes.",m:"Please accept the declaration"},
+ {k:"terms",t:"consent",r:1,w:"full",l:"I have read and agree to the applicable Membership Terms & Conditions, policies, and requirements of {{ org_name('Globe Allied Healthcare Skill Council') }}.",m:"Please accept the Terms & Conditions"},
  {k:"privacy",t:"consent",r:1,w:"full",l:"I consent to the processing and use of the information submitted by me for membership administration, verification, communication, and relevant member-related activities, subject to the applicable privacy policy.",m:"Privacy consent is required"},
- {k:"commConsent",t:"consent",w:"full",l:"I agree to receive relevant communications regarding membership, programmes, activities, opportunities, recognition initiatives, and other applicable GAHSC updates. (Optional)"},
+ {k:"commConsent",t:"consent",w:"full",l:"I agree to receive relevant communications regarding membership, programmes, activities, opportunities, recognition initiatives, and other applicable {{ org_short('GAHSC') }} updates. (Optional)"},
  {sec:"Applicant Confirmation"},
  {k:"signName",l:"Applicant Name",t:"text",r:1},{k:"signDate",l:"Date",t:"date",r:1},{k:"place",l:"Place",t:"text",r:1}]}
 ];

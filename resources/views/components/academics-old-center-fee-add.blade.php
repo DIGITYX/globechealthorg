@@ -27,14 +27,14 @@
                         <table class="table table-bordered table-hover mb-0" id="ocf-add-table">
                             <thead style="background-color:#ffcbc8;">
                                 <tr>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">Sr. No.</th>
-                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Course Duration</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 1</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 2</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 3</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Consultant Fee</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:60px;">Sr. No.</th>
+                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Course Duration</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Old Fee 1</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Old Fee 2</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Old Fee 3</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Consultant Fee</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="ocf-add-tbody"></tbody>

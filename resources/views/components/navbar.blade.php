@@ -1,5 +1,5 @@
 {{-- Responsive layer for the public site (phones, tablets, laptops). Bump ?v= after editing the file. --}}
-<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261127b">
+<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261202a">
 <a href="#page-content" class="skip-link">Skip to content</a>
 <header class="shadow fixed-top bg-light">
     <div id="notification-area">
@@ -72,9 +72,9 @@
             </div>
         </div>
     </div>
-    <nav class="navbar navbar-expand-xl position-relative" style="background-color: #fbd13a42;">
+    <nav class="navbar navbar-expand-xl position-relative" style="background-color: {{ brand('accent', '#fbd13a') }}42;">
         <div class="container-fluid px-3">
-            <a class="navbar-brand d-flex align-items-center me-2" href="{{ url('/') }}" aria-label="{{ config('organization.name.en') }} – Home"><img src="{{ asset('assets/images/logo-web.png') }}" alt="" class="web-logo" width="240" height="222"><x-org-name variant="header" /></a>
+            <a class="navbar-brand d-flex align-items-center me-2" href="{{ url('/') }}" aria-label="{{ config('organization.name.en') }} – Home"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="" class="web-logo" width="240" height="222"><x-org-name variant="header" /></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>

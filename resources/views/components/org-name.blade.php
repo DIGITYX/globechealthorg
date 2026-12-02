@@ -13,18 +13,18 @@
         .org-name .on-en { font-family: Montserrat, sans-serif; font-weight: 800; letter-spacing: .2px; }
         .org-name .on-hi { font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif; font-weight: 600; }
         .org-name .on-bn { font-family: 'Noto Sans Bengali', 'Nirmala UI', 'Vrinda', sans-serif; font-weight: 600; }
-        .org-name--header { color: #7A0202; margin-left: 10px; }
+        .org-name--header { color: {{ brand('primary', '#7A0202') }}; margin-left: 10px; }
         .org-name--header .on-en { font-size: 16px; text-transform: uppercase; }
-        .org-name--header .on-hi, .org-name--header .on-bn { font-size: 13px; color: #8a3b00; }
-        .org-name--ondark { color: #FBD13A; margin-left: 10px; }
+        .org-name--header .on-hi, .org-name--header .on-bn { font-size: 13px; color: {{ brand('text_alt', '#8a3b00') }}; }
+        .org-name--ondark { color: {{ brand('accent', '#FBD13A') }}; margin-left: 10px; }
         .org-name--ondark .on-en { font-size: 16px; text-transform: uppercase; }
         .org-name--ondark .on-hi, .org-name--ondark .on-bn { font-size: 13px; color: #fff; }
-        .org-name--footer { color: #FBD13A; }
+        .org-name--footer { color: {{ brand('accent', '#FBD13A') }}; }
         .org-name--footer .on-en { font-size: 17px; text-transform: uppercase; }
         .org-name--footer .on-hi, .org-name--footer .on-bn { font-size: 14px; color: #fff; }
-        .org-name--panel { color: #7A0202; text-align: center; align-items: center; white-space: normal; }
+        .org-name--panel { color: {{ brand('primary', '#7A0202') }}; text-align: center; align-items: center; white-space: normal; }
         .org-name--panel .on-en { font-size: 12.5px; text-transform: uppercase; }
-        .org-name--panel .on-hi, .org-name--panel .on-bn { font-size: 11.5px; color: #8a3b00; }
+        .org-name--panel .on-hi, .org-name--panel .on-bn { font-size: 11.5px; color: {{ brand('text_alt', '#8a3b00') }}; }
         .org-name--inline { flex-direction: row; flex-wrap: wrap; gap: 0 .5em; white-space: normal; }
         .org-name--inline > span + span::before { content: '·'; margin-right: .5em; opacity: .6; }
         /* Laptops: English name on two lines and a tighter menu, so the menu stays on one row */

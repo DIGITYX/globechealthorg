@@ -96,6 +96,9 @@ class TenantManager
                 }
             }
             config($paths + [
+                // The Turnstile site key belongs to the primary domain only; other
+                // institutes rely on login throttling (and 2FA) until they add their own keys.
+                'security.turnstile.enabled' => false,
                 'filesystems.disks.public.url' => '/storage/' . $dir,
                 'session.cookie' => 'inst_' . str_replace('-', '_', $tenant->slug) . '_session',
             ]);

@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     @endsection
     @section('extracss')
-    <link rel="stylesheet" href="{{ asset('assets/css/home.css') }}?v=20261125c">
+    <link rel="stylesheet" href="{{ asset('assets/css/home.css') }}?v=20261202a">
     <style>
         /* main-content */
         #main-content {
@@ -20,7 +20,7 @@
 
         /* welcome start */
         #welcome {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
 
         /* welcome end */
@@ -34,7 +34,7 @@
 
         /* social start */
         #social {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
 
         #social .gallery {
@@ -55,7 +55,7 @@
         /* tranding-courses start */
 
         #trending-courses {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
 
         #trending-courses .slick-next {
@@ -63,8 +63,8 @@
             right: 3vh;
             height: 35px;
             width: 35px;
-            background-color: #7a0202;
-            border: 1px solid #fbd13a;
+            background-color: {{ brand('primary', '#7a0202') }};
+            border: 1px solid {{ brand('accent', '#fbd13a') }};
         }
 
         #trending-courses .slick-prev {
@@ -72,8 +72,8 @@
             left: 88vw;
             height: 35px;
             width: 35px;
-            background-color: #7a0202;
-            border: 1px solid #fbd13a;
+            background-color: {{ brand('primary', '#7a0202') }};
+            border: 1px solid {{ brand('accent', '#fbd13a') }};
         }
 
         #trending-courses .trending-courses {
@@ -109,7 +109,7 @@
 
         /* training-placement start */
         #training-placement {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
 
         #training-placement #carouselExampleFade .carousel-item img {
@@ -122,7 +122,7 @@
 
         /* recognition-membership start */
         #recognition-membership {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
 
         #recognition-membership .recognition .card img {
@@ -139,7 +139,7 @@
 
         /* testimonials start */
         #testimonials {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
 
         #testimonials .swiper {
@@ -167,19 +167,19 @@
 
 
         #testimonials .swiper-button-next {
-            color: #fbd13a;
-            background-color: #7a0202;
+            color: {{ brand('accent', '#fbd13a') }};
+            background-color: {{ brand('primary', '#7a0202') }};
             padding: 30px 28px 30px 34px;
             border-radius: 50%;
-            border: 1px solid #fbd13a;
+            border: 1px solid {{ brand('accent', '#fbd13a') }};
         }
 
         #testimonials .swiper-button-prev {
-            color: #fbd13a;
-            background-color: #7a0202;
+            color: {{ brand('accent', '#fbd13a') }};
+            background-color: {{ brand('primary', '#7a0202') }};
             padding: 30px 31px 30px 30px;
             border-radius: 50%;
-            border: 1px solid #fbd13a;
+            border: 1px solid {{ brand('accent', '#fbd13a') }};
         }
 
         #testimonials .testimonials .review-person-image {
@@ -195,14 +195,14 @@
         /* testimonials end */
         /* getintouch start */
         #getintouch {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
 
         /* getintouch end */
 
         /* latest-blogs start */
         #latest-blogs {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
 
         #latest-blogs .blogs-img {
@@ -218,7 +218,7 @@
             transition: background-color 0.3s ease;
         }
         #latest-notifications .latest-news-item:hover {
-            background-color: #fbd13a33;
+            background-color: {{ brand('accent', '#fbd13a') }}33;
         }
         #latest-notifications .latest-news-item:last-child {
             border-bottom: none !important;
@@ -250,7 +250,7 @@
         <div class="hero-media" id="hero-media" aria-hidden="true"></div>
         <div class="hero-inner">
             <div class="hero-copy">
-                <span class="hero-chip"><i class="bi bi-patch-check-fill"></i> An Autonomous Council Registered by Government of India</span>
+                <span class="hero-chip"><i class="bi bi-patch-check-fill"></i> {{ org_tagline('An Autonomous Council Registered by Government of India') }}</span>
                 <h1 id="hero-headline">Career-Oriented Skill Development Courses for the <span class="hl">Modern Workforce</span></h1>
                 <p class="hero-lead">Allied healthcare and skill development programmes built for today's hospitals, labs and care settings. Apply online, study at a study centre near you, and verify every certificate instantly.</p>
                 <div class="hero-ctas">
@@ -281,45 +281,45 @@
                 <div class="card-body px-0">
                     <div class="row">
                             <div class="col me-4">
-                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: {{ brand('accent', '#fbd13a') }};">
                                 <div class="card-body">
-                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
+                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid {{ brand('primary', '#7a0202') }}36;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">{{ $statsCourses }}</h2>
                                     <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
                                 </div>
                             </div>
                         </div>
                         <div class="col me-4">
-                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: {{ brand('accent', '#fbd13a') }};">
                                 <div class="card-body">
-                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-user-doctor" style="border: 1px solid #7a020236;"></i></p>
+                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-user-doctor" style="border: 1px solid {{ brand('primary', '#7a0202') }}36;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">{{ $statsStudents }}</h2>
                                     <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">students</h3>
                                 </div>
                             </div>
                         </div>
                         <div class="col me-4">
-                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: {{ brand('accent', '#fbd13a') }};">
                                 <div class="card-body">
-                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-graduation-cap" style="border: 1px solid #7a020236;"></i></p>
+                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-graduation-cap" style="border: 1px solid {{ brand('primary', '#7a0202') }}36;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">{{ $statsPlacements }}</h2>
                                     <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">placements</h3>
                                 </div>
                             </div>
                         </div>
                         <div class="col me-4">
-                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: {{ brand('accent', '#fbd13a') }};">
                                 <div class="card-body">
-                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-user-group" style="border: 1px solid #7a020236;"></i></p>
+                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-user-group" style="border: 1px solid {{ brand('primary', '#7a0202') }}36;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">{{ $statsMembers }}</h2>
                                     <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">members</h3>
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: {{ brand('accent', '#fbd13a') }};">
                                 <div class="card-body">
-                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-school-circle-check" style="border: 1px solid #7a020236;"></i></p>
+                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-school-circle-check" style="border: 1px solid {{ brand('primary', '#7a0202') }}36;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">{{ $statsCenters }}</h2>
                                     <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">study centers</h3>
                                 </div>
@@ -368,7 +368,7 @@
                 <ul>
                     <li><a href="{{ route('employer-registration') }}">Register as an employer <i class="bi bi-arrow-right"></i></a></li>
                     <li><a href="{{ route('placement-hiring-partners-hospitals') }}">Hiring partners <i class="bi bi-arrow-right"></i></a></li>
-                    <li><a href="{{ route('careers') }}">Careers at GAHSC <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('careers') }}">Careers at {{ org_short('GAHSC') }} <i class="bi bi-arrow-right"></i></a></li>
                 </ul>
             </div>
             <div class="path-card">
@@ -388,7 +388,7 @@
         <div class="container-fluid p-5 pt-0">
             <div class="row">
                 <div class="col-md-6 pe-3">
-                    <div class="card border-0 py-2 mb-5 no-radius" style="background-color: #fbd13a; clip-path: polygon(0% 0%, 95% 0%, 100% 55%, 0% 985%);">
+                    <div class="card border-0 py-2 mb-5 no-radius" style="background-color: {{ brand('accent', '#fbd13a') }}; clip-path: polygon(0% 0%, 95% 0%, 100% 55%, 0% 985%);">
                         <div class="card-body">
                             <h2 class="fw-bold fze-4 main-font text-capitalize">take a campus tour<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
@@ -416,12 +416,12 @@
                     </div>
                 </div>
                 <div class="col-md-6 ps-2">
-                    <div class="card border-0 py-2 mb-5 no-radius" style="background-color: #fbd13a; clip-path: polygon(0% 0%, 95% 0%, 100% 55%, 0% 985%);">
+                    <div class="card border-0 py-2 mb-5 no-radius" style="background-color: {{ brand('accent', '#fbd13a') }}; clip-path: polygon(0% 0%, 95% 0%, 100% 55%, 0% 985%);">
                         <div class="card-body">
                             <h2 class="fw-bold fze-4 main-font text-capitalize">important notices<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
                     </div>
-                    <div class="card border-0 shadow-sm rounded-2 overflow-hidden" style="height: 50vh !important; background-color: #fbd13a;">
+                    <div class="card border-0 shadow-sm rounded-2 overflow-hidden" style="height: 50vh !important; background-color: {{ brand('accent', '#fbd13a') }};">
                         {{-- notice-card-body is a flex column (see extracss) so the
                              viewport fills the card's fixed 50vh via flex:1 and clips
                              the notices — height:100% won't resolve against a
@@ -444,7 +444,7 @@
         <div class="container-fluid p-5 py-3">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="card border-0 py-2 shadow-sm" style="background-color: #7a0202; margin-bottom: 4vh;">
+                    <div class="card border-0 py-2 shadow-sm" style="background-color: {{ brand('primary', '#7a0202') }}; margin-bottom: 4vh;">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h2 class="fw-bold fze-4 second-font text-capitalize">trending courses</h2>
@@ -454,9 +454,9 @@
                     <div class="row our-courses">
                         @forelse($landingCourses as $course)
                         <div class="col p-2 pb-4">
-                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
+                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: {{ brand('primary', '#7a0202') }}24; border: 1px solid {{ brand('primary', '#7a0202') }}54;">
                                 <img loading="lazy" decoding="async" src="{{ asset('storage/' . $course->course_img) }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="{{ $course->course_img_tags }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
-                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
+                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: {{ brand('primary', '#7a0202') }};">
                                     <a href="{{ route('course-detail', $course->id) }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
                                     <a href="{{ route('online-application') }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
                                 </div>
@@ -464,9 +464,9 @@
                         </div>
                         @empty
                         <div class="col p-2 pb-4">
-                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
+                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: {{ brand('primary', '#7a0202') }}24; border: 1px solid {{ brand('primary', '#7a0202') }}54;">
                                 <img loading="lazy" decoding="async" src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
-                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
+                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: {{ brand('primary', '#7a0202') }};">
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
                                     <a href="{{ route('online-application') }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
                                 </div>
@@ -557,25 +557,25 @@
             @endif
         </div>
         <style>
-            #yt-stories { background: #F9EFC8; padding: 2.5rem 0 2.8rem; }
+            #yt-stories { background: {{ brand('soft', '#F9EFC8') }}; padding: 2.5rem 0 2.8rem; }
             #yt-stories .yts-in { max-width: 1320px; margin: 0 auto; padding: 0 16px; }
             #yt-stories .yts-head { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; margin-bottom: 1.2rem; }
             #yt-stories .yts-eyebrow { margin: 0 0 4px; color: #e21b1b; font: 700 12.5px Montserrat, sans-serif; letter-spacing: .5px; text-transform: uppercase; }
-            #yt-stories .yts-h2 { margin: 0; font: 800 clamp(24px, 3.2vw, 36px)/1.1 Montserrat, sans-serif; color: #7a0202; position: relative; padding-bottom: 8px; }
-            #yt-stories .yts-h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 64px; height: 4px; border-radius: 4px; background: #FBD13A; }
+            #yt-stories .yts-h2 { margin: 0; font: 800 clamp(24px, 3.2vw, 36px)/1.1 Montserrat, sans-serif; color: {{ brand('primary', '#7a0202') }}; position: relative; padding-bottom: 8px; }
+            #yt-stories .yts-h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 64px; height: 4px; border-radius: 4px; background: {{ brand('accent', '#FBD13A') }}; }
             #yt-stories .yts-sub { margin: 8px 0 0; color: #5b4a3a; font: 500 14.5px Montserrat, sans-serif; }
             #yt-stories .yts-actions { display: flex; gap: 8px; align-items: center; }
-            #yt-stories .yts-nav { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #7a0202; background: #fff; color: #7a0202; }
-            #yt-stories .yts-nav:hover, #yt-stories .yts-nav:focus-visible { background: #7a0202; color: #FBD13A; outline: none; }
+            #yt-stories .yts-nav { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid {{ brand('primary', '#7a0202') }}; background: #fff; color: {{ brand('primary', '#7a0202') }}; }
+            #yt-stories .yts-nav:hover, #yt-stories .yts-nav:focus-visible { background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; outline: none; }
             #yt-stories .yts-nav:disabled { opacity: .35; }
-            #yt-stories .yts-all { background: #7a0202; color: #FBD13A; font: 700 13.5px Montserrat, sans-serif; padding: 10px 18px; border-radius: 30px; text-decoration: none; white-space: nowrap; }
-            #yt-stories .yts-all:hover { background: #5c0101; color: #FBD13A; }
+            #yt-stories .yts-all { background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; font: 700 13.5px Montserrat, sans-serif; padding: 10px 18px; border-radius: 30px; text-decoration: none; white-space: nowrap; }
+            #yt-stories .yts-all:hover { background: {{ brand('primary_dark', '#5c0101') }}; color: {{ brand('accent', '#FBD13A') }}; }
             #yt-stories .yts-rail { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 18px) / 4); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 14px; scrollbar-width: thin; scrollbar-color: #d8c48f transparent; }
-            #yt-stories .yts-rail:focus-visible { outline: 3px solid #FBD13A; outline-offset: 4px; border-radius: 8px; }
+            #yt-stories .yts-rail:focus-visible { outline: 3px solid {{ brand('accent', '#FBD13A') }}; outline-offset: 4px; border-radius: 8px; }
             #yt-stories .yts-item { scroll-snap-align: start; min-width: 0; }
-            #yt-stories .yts-more { height: 100%; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 14px; background: linear-gradient(135deg, #7a0202, #4d0101); color: #fff; text-decoration: none; padding: 18px; }
+            #yt-stories .yts-more { height: 100%; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 14px; background: linear-gradient(135deg, {{ brand('primary', '#7a0202') }}, #4d0101); color: #fff; text-decoration: none; padding: 18px; }
             #yt-stories .yts-more i { font-size: 44px; color: #e21b1b; background: #fff; border-radius: 12px; padding: 2px 8px; }
-            #yt-stories .yts-more strong { font: 800 17px Montserrat, sans-serif; color: #FBD13A; }
+            #yt-stories .yts-more strong { font: 800 17px Montserrat, sans-serif; color: {{ brand('accent', '#FBD13A') }}; }
             #yt-stories .yts-more span { font: 500 13px Montserrat, sans-serif; color: rgba(255,255,255,.85); }
             @media (max-width: 1199.98px) { #yt-stories .yts-rail { grid-auto-columns: calc((100% - 2 * 18px) / 3); } }
             @media (max-width: 991.98px) { #yt-stories .yts-rail { grid-auto-columns: 42%; } }
@@ -606,7 +606,7 @@
     {{--training and placement partners--}}
     <section id="training-placement">
         <div class="container-fluid p-5">
-            <div class="card border-0 py-2 shadow-sm" style="background-color: #7a0202; margin-bottom: 4vh;">
+            <div class="card border-0 py-2 shadow-sm" style="background-color: {{ brand('primary', '#7a0202') }}; margin-bottom: 4vh;">
                 <div class="card-body">
                     <div class="d-flex justify-content-center align-items-center">
                         <h2 class="fw-bold fze-4 second-font text-capitalize">Our Training and Placement Partners</h2>
@@ -623,7 +623,7 @@
                                 <div class="card border-0 bg-transparent h-100">
                                     <div class="card-body text-center d-flex flex-column justify-content-center" style="min-height: 28vh;">
                                         <img loading="lazy" decoding="async" src="{{ asset('storage/' . $partner->partner_img) }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm mx-auto partner-logo" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 16vh; width: 100%; object-fit: contain;">
-                                        <p class="main-font fze text-center mt-2 text-capitalize fw-bold mb-0" style="color: #7a0202; font-size: 0.85rem;">{{ $partner->partner_name }}</p>
+                                        <p class="main-font fze text-center mt-2 text-capitalize fw-bold mb-0" style="color: {{ brand('primary', '#7a0202') }}; font-size: 0.85rem;">{{ $partner->partner_name }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -645,7 +645,7 @@
     {{--recognitionmembership start--}}
     <section id="recognition-membership">
         <div class="container-fluid pt-3 p-5 position-relative">
-            <div class="card border-0 position-absolute z-1 no-radius w-25" style="background-color: #fbd13a; top: 11%; left: 2.5%; clip-path: polygon(0% 0%, 80% 0%, 100% 0%, -135% 847%); height: 20vh;">
+            <div class="card border-0 position-absolute z-1 no-radius w-25" style="background-color: {{ brand('accent', '#fbd13a') }}; top: 11%; left: 2.5%; clip-path: polygon(0% 0%, 80% 0%, 100% 0%, -135% 847%); height: 20vh;">
                 <div class="card-body d-flex justify-content-center align-items-center">
                     <h2 class="font-500 fze-4 main-font font-s-2 text-capitalize"><span class="fw-bold">recognition</span>, <span class="fw-bold">membership</span> & <span class="fw-bold">approvals</span></h2>
                 </div>
@@ -687,10 +687,10 @@
                         <div class="card border-0 shadow-sm p-3 pt-4">
                             <div class="d-flex justify-content-center align-items-center mb-3">
                                 @if($testimonial->testimonial_image)
-                                <img loading="lazy" decoding="async" src="{{ asset('storage/' . $testimonial->testimonial_image) }}" alt="{{ $testimonial->testimonial_name }}" class="review-person-image p-2 border shadow-sm me-2" style="border-color: #7a020236 !important;" onerror="this.src='{{ asset('assets/images/placeholder.jpg') }}'">
+                                <img loading="lazy" decoding="async" src="{{ asset('storage/' . $testimonial->testimonial_image) }}" alt="{{ $testimonial->testimonial_name }}" class="review-person-image p-2 border shadow-sm me-2" style="border-color: {{ brand('primary', '#7a0202') }}36 !important;" onerror="this.src='{{ asset('assets/images/placeholder.jpg') }}'">
                                 @else
-                                <div class="review-person-image p-2 border shadow-sm me-2 d-flex justify-content-center align-items-center" style="border-color:#7a020236;background-color:#ffcbc8;">
-                                    <i class="fa-solid fa-user-circle fa-2x" style="color:#7a0202;"></i>
+                                <div class="review-person-image p-2 border shadow-sm me-2 d-flex justify-content-center align-items-center" style="border-color:{{ brand('primary', '#7a0202') }}36;background-color:#ffcbc8;">
+                                    <i class="fa-solid fa-user-circle fa-2x" style="color:{{ brand('primary', '#7a0202') }};"></i>
                                 </div>
                                 @endif
                                 <div>
@@ -714,8 +714,8 @@
                     <div class="swiper-slide">
                         <div class="card border-0 shadow-sm p-3 pt-4">
                             <div class="d-flex justify-content-center align-items-center mb-3">
-                                <div class="review-person-image p-2 border shadow-sm me-2 d-flex justify-content-center align-items-center" style="border-color:#7a020236;background-color:#ffcbc8;">
-                                    <i class="fa-solid fa-user-circle fa-2x" style="color:#7a0202;"></i>
+                                <div class="review-person-image p-2 border shadow-sm me-2 d-flex justify-content-center align-items-center" style="border-color:{{ brand('primary', '#7a0202') }}36;background-color:#ffcbc8;">
+                                    <i class="fa-solid fa-user-circle fa-2x" style="color:{{ brand('primary', '#7a0202') }};"></i>
                                 </div>
                                 <div>
                                     <h4 class="text-capitalize fze font-500 main-font mb-1">No testimonials yet</h4>
@@ -740,7 +740,7 @@
     {{--testimonials end--}}
 
     {{-- The AHA Edge --}}
-    <section id="aha-edge" style="background-color: #F9EFC8;">
+    <section id="aha-edge" style="background-color: {{ brand('soft', '#F9EFC8') }};">
         <div class="container-fluid p-5 pt-3">
             <style>
                 #aha-edge .aha-header {
@@ -750,14 +750,14 @@
                 #aha-edge .aha-main-title {
                     font-size: 42px;
                     font-weight: bold;
-                    color: #7a0202;
+                    color: {{ brand('primary', '#7a0202') }};
                     letter-spacing: 2px;
                     margin-bottom: 10px;
                     text-transform: uppercase;
                 }
                 #aha-edge .aha-subtitle {
                     font-size: 18px;
-                    color: #7a0202;
+                    color: {{ brand('primary', '#7a0202') }};
                     font-weight: 600;
                     text-transform: uppercase;
                     letter-spacing: 1px;
@@ -786,17 +786,17 @@
                     box-shadow: 0 8px 20px rgba(0,0,0,0.15);
                 }
                 #aha-edge .aha-card-primary {
-                    background-color: #7a0202;
+                    background-color: {{ brand('primary', '#7a0202') }};
                     color: #ffffff;
                 }
                 #aha-edge .aha-card-secondary {
-                    background-color: #fbd13a;
+                    background-color: {{ brand('accent', '#fbd13a') }};
                     color: #2c3e50;
                 }
                 #aha-edge .aha-card-light {
                     background-color: #ffffff;
                     color: #2c3e50;
-                    border-color: #fbd13a;
+                    border-color: {{ brand('accent', '#fbd13a') }};
                 }
                 #aha-edge .aha-card-title {
                     font-size: 24px;
@@ -888,7 +888,7 @@
             </style>
 
             <div class="aha-header">
-                <h1 class="aha-main-title">THE GAHSC EDGE</h1>
+                <h1 class="aha-main-title">THE {{ org_short('GAHSC') }} EDGE</h1>
                 <p class="aha-subtitle">Why We Are The Gold Standard In Allied Health</p>
             </div>
 
@@ -931,7 +931,7 @@
     </section>
 
     {{-- Careers After Allied Health --}}
-    <section id="careers-allied-health" style="background-color: #F9EFC8;">
+    <section id="careers-allied-health" style="background-color: {{ brand('soft', '#F9EFC8') }};">
         <div class="container-fluid p-5 pt-3">
             <style>
                 #careers-allied-health .cah-header {
@@ -941,7 +941,7 @@
                 #careers-allied-health .cah-main-title {
                     font-size: 42px;
                     font-weight: bold;
-                    color: #7a0202;
+                    color: {{ brand('primary', '#7a0202') }};
                     letter-spacing: 1px;
                     margin-bottom: 15px;
                     text-transform: uppercase;
@@ -975,17 +975,17 @@
                     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
                 }
                 #careers-allied-health .cah-primary {
-                    background-color: #7a0202;
+                    background-color: {{ brand('primary', '#7a0202') }};
                     color: #ffffff;
                 }
                 #careers-allied-health .cah-secondary {
-                    background-color: #fbd13a;
+                    background-color: {{ brand('accent', '#fbd13a') }};
                     color: #2c3e50;
                 }
                 #careers-allied-health .cah-light {
                     background-color: #ffffff;
                     color: #2c3e50;
-                    border-color: #7a0202;
+                    border-color: {{ brand('primary', '#7a0202') }};
                 }
                 #careers-allied-health .cah-big {
                     flex: 3.5;
@@ -1002,7 +1002,7 @@
                 #careers-allied-health .cah-loading {
                     text-align: center;
                     padding: 40px 0;
-                    color: #7a0202;
+                    color: {{ brand('primary', '#7a0202') }};
                 }
                 @media (max-width: 700px) {
                     #careers-allied-health .cah-row {
@@ -1160,11 +1160,11 @@
             $('#trending-courses').find('.slick-next, .slick-prev').addClass('shadow-sm rounded-2');
             $(document).on('click', '#trending-courses .slick-arrow', function() {
                 $(this).css({
-                    'background-color': '#fbd13a',
-                    'border-color': '#7a0202'
+                    'background-color': '{{ brand('accent', '#fbd13a') }}',
+                    'border-color': '{{ brand('primary', '#7a0202') }}'
                 }).siblings('.slick-arrow').css({
-                    'background-color': '#7a0202',
-                    'border-color': '#fbd13a'
+                    'background-color': '{{ brand('primary', '#7a0202') }}',
+                    'border-color': '{{ brand('accent', '#fbd13a') }}'
                 });
             });
 
@@ -1303,7 +1303,7 @@
                             ? '<span class="badge bg-danger ms-2" style="font-size: 0.6rem;">NEW</span>'
                             : '';
                         return `
-                                    <p class="py-2 px-2 rounded-2 mb-3 text-center" style="background-color: #7a0202;"><a href="${NoticeFile}" target="_blank" class="second-font fze">${item.notice_content}${badge}</a></p>
+                                    <p class="py-2 px-2 rounded-2 mb-3 text-center" style="background-color: {{ brand('primary', '#7a0202') }};"><a href="${NoticeFile}" target="_blank" class="second-font fze">${item.notice_content}${badge}</a></p>
                             `;
                     }).join('') :
                     '<p>No content found.</p>';
@@ -1371,7 +1371,7 @@
                         return `
                             <div class="d-flex align-items-center py-3 border-bottom latest-news-item">
                                 <div class="me-3">
-                                    <i class="fa-regular fa-bell fze-2" style="color: #7a0202;"></i>
+                                    <i class="fa-regular fa-bell fze-2" style="color: {{ brand('primary', '#7a0202') }};"></i>
                                 </div>
                                 <div class="flex-grow-1">
                                     <p class="mb-0 fze main-font">${badgeHtml}${item.news_content}</p>

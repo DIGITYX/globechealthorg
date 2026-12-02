@@ -2,7 +2,7 @@
     @php($inr = fn ($v) => \App\Services\FeeService::inr($v))
     <style>
         .erp-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
-        .erp-kpi { background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 18px rgba(122,2,2,.07); border-left: 5px solid #7a0202; }
+        .erp-kpi { background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 18px rgba({{ brand_rgb('primary', '122,2,2') }},.07); border-left: 5px solid {{ brand('primary', '#7a0202') }}; }
         .erp-kpi .k { font-size: 12.5px; color: #6b5b5b; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; }
         .erp-kpi .v { font-size: 22px; font-weight: 800; color: #2b1a1a; margin-top: 2px; font-variant-numeric: tabular-nums; }
         .erp-kpi.warn { border-left-color: #b00020; } .erp-kpi.ok { border-left-color: #1B6F1B; } .erp-kpi.gold { border-left-color: #d4a72c; }

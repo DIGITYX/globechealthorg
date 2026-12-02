@@ -4,7 +4,7 @@
             <div class="card">
                 <div class="card-body py-1">
                     <div class="d-flex justify-content-between align-items-center">
-                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+                        <img class="website-logo" src="{{ brand_asset('assets/images/logo.png') }}" alt="web-logo">
                         <div>
                             <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
                             <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
@@ -14,7 +14,7 @@
                         </div>
                     </div>
                     <div class="mt-3 text-center">
-                        <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
+                        <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</p>
                         <h5 class="text-center my-3 main-font fw-bold" style="font-size: 28px; font-family: serif; word-spacing: 5px;">MIGRATION CERTIFICATE</h5>
                     </div>
                     <div class="mt-4" style="font-size: 15px; font-family: serif; line-height: 2;">
@@ -23,7 +23,7 @@
                             son/daughter of <strong>{{ $studentsprofile->applicant_father_name ?? '' }}</strong>,
                             bearing Enrollment No. <strong>{{ $studentsprofile->applicant_enrollment_no ?? $studentsprofile->online_applicant_enrollment_no ?? '' }}</strong>
                             has successfully completed the course <strong>{{ $studentsprofile->applicant_course ?? '' }}</strong>
-                            from <strong>{{ $studentsprofile->institute_name ?? 'Globe Allied Healthcare Skill Council' }}</strong>.
+                            from <strong>{{ $studentsprofile->institute_name ?? org_name('Globe Allied Healthcare Skill Council') }}</strong>.
                         </p>
                         <p class="main-font">
                             The candidate has passed all the required examinations and has been declared as a <strong>PASSOUT STUDENT</strong>

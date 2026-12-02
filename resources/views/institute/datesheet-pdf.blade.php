@@ -30,7 +30,7 @@
         /* ── Header ── */
         .header {
             text-align: center;
-            border-bottom: 3px double #7a0202;
+            border-bottom: 3px double {{ brand('primary', '#7a0202') }};
             padding-bottom: 14px;
             margin-bottom: 16px;
         }
@@ -100,7 +100,7 @@
             border-radius: 4px;
             font-size: 9px;
             color: #5a0101;
-            border-left: 3px solid #7a0202;
+            border-left: 3px solid {{ brand('primary', '#7a0202') }};
         }
         .meta-bar strong {
             font-weight: 700;
@@ -113,7 +113,7 @@
             margin-bottom: 4px;
         }
         table thead th {
-            background: #7a0202;
+            background: {{ brand('primary', '#7a0202') }};
             color: #fff;
             font-weight: 600;
             text-transform: uppercase;

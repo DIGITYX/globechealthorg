@@ -156,7 +156,7 @@
             padding: 0;
             margin: 0;
             background: #fff;
-            box-shadow: 0 6px 18px rgba(122, 2, 2, .06);
+            box-shadow: 0 6px 18px rgba({{ brand_rgb('primary', '122, 2, 2') }}, .06);
             overflow: hidden;
             cursor: zoom-in;
             text-align: left;
@@ -165,7 +165,7 @@
 
         .pg-photo:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(122, 2, 2, .12);
+            box-shadow: 0 12px 26px rgba({{ brand_rgb('primary', '122, 2, 2') }}, .12);
         }
 
         .pg-photo-media {

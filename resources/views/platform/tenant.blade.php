@@ -18,14 +18,23 @@
     </div>
     <div class="row g-3">
         <div class="col-lg-7">
-            <form method="POST" action="{{ route('platform-tenant-update', $tenant->id) }}" class="pf-card mb-3">
+            <form method="POST" action="{{ route('platform-tenant-update', $tenant->id) }}" class="pf-card mb-3" enctype="multipart/form-data">
                 @csrf
                 <h2>Name, branding &amp; contact</h2>
+                <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded" style="background:{{ $tenant->primary_color }}">
+                    <img src="{{ $tenant->logo_path ? asset('storage/' . $tenant->logo_path) : asset('assets/images/institute-default-logo.svg') }}" alt="Current logo" style="height:56px;width:56px;object-fit:contain;background:#fff;border-radius:10px;padding:4px">
+                    <div class="flex-grow-1">
+                        <label class="form-label small fw-semibold mb-1" for="lg" style="color:{{ $tenant->accent_color }}">Logo (PNG, JPG or WEBP, up to 2 MB)</label>
+                        <input type="file" class="form-control form-control-sm" id="lg" name="logo" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+                    </div>
+                    @if($tenant->logo_path)<div class="form-check text-white small"><input class="form-check-input" type="checkbox" id="rl" name="remove_logo" value="1"><label class="form-check-label" for="rl">Remove</label></div>@endif
+                </div>
                 <div class="row g-2">
                     <div class="col-md-8"><label class="form-label small fw-semibold" for="n">Full name</label><input class="form-control" id="n" name="name" value="{{ old('name', $tenant->name) }}" required maxlength="200"></div>
                     <div class="col-md-4"><label class="form-label small fw-semibold" for="sn">Short name</label><input class="form-control" id="sn" name="short_name" value="{{ old('short_name', $tenant->short_name) }}" maxlength="40"></div>
                     <div class="col-md-6"><label class="form-label small fw-semibold" for="hi">Hindi name</label><input class="form-control" id="hi" name="name_hi" value="{{ old('name_hi', $tenant->name_hi) }}" maxlength="200"></div>
                     <div class="col-md-6"><label class="form-label small fw-semibold" for="bn">Bengali name</label><input class="form-control" id="bn" name="name_bn" value="{{ old('name_bn', $tenant->name_bn) }}" maxlength="200"></div>
+                    <div class="col-12"><label class="form-label small fw-semibold" for="tg">Tagline under the name <span class="text-secondary fw-normal">(e.g. "Affiliated to …"; empty = none)</span></label><input class="form-control" id="tg" name="tagline" value="{{ old('tagline', $tenant->tagline) }}" maxlength="160"></div>
                     <div class="col-6 col-md-3"><label class="form-label small fw-semibold" for="pc">Main colour</label><input type="color" class="form-control form-control-color w-100" id="pc" name="primary_color" value="{{ old('primary_color', $tenant->primary_color) }}"></div>
                     <div class="col-6 col-md-3"><label class="form-label small fw-semibold" for="ac">Accent colour</label><input type="color" class="form-control form-control-color w-100" id="ac" name="accent_color" value="{{ old('accent_color', $tenant->accent_color) }}"></div>
                     <div class="col-md-6"><label class="form-label small fw-semibold" for="pl">Plan</label><select class="form-select" id="pl" name="plan_id"><option value="">None</option>@foreach($plans as $p)<option value="{{ $p->id }}" @selected($tenant->plan_id == $p->id)>{{ $p->name }}</option>@endforeach</select></div>

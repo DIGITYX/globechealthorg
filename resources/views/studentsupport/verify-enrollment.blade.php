@@ -3,7 +3,7 @@
         <div class="container py-5">
             <div class="row justify-content-center">
                 <div class="col-md-6">
-                    <div class="card border-0 shadow-sm" style="background-color: #fbd13a;">
+                    <div class="card border-0 shadow-sm" style="background-color: {{ brand('accent', '#fbd13a') }};">
                         <div class="card-body p-4">
                             <h3 class="main-font fw-bold text-center mb-4">Enrollment Verification</h3>
                             <p class="main-font fze text-center mb-4">Verify your enrollment status and documents without login.</p>
@@ -92,7 +92,7 @@
     <style>
         #verify-enrollment {
             min-height: 100vh;
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
     </style>
     @endsection

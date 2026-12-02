@@ -631,18 +631,18 @@ if (!empty($institute_logo)) {
 
   <!-- Watermark - Admin logo in center bg -->
   <div class="watermark">
-    <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo Watermark">
+    <img src="{{ brand_asset('assets/images/logo.png') }}" alt="{{ org_short('GAHSC') }} Logo Watermark">
   </div>
 
   <!-- TOP SECTION -->
   <div class="top-section">
 
-    <!-- Logo Area - Admin GAHSC logo -->
+    <!-- Logo Area - Admin {{ org_short('GAHSC') }} logo -->
     <div class="logo-area">
       <div class="logo-arc-1"></div>
       <div class="logo-arc-2"></div>
       <div class="logo-arc-3"></div>
-      <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo" class="admin-logo-img">
+      <img src="{{ brand_asset('assets/images/logo.png') }}" alt="{{ org_short('GAHSC') }} Logo" class="admin-logo-img">
     </div>
 
     <!-- Title Area -->
@@ -834,7 +834,7 @@ $instPhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 844 844 0444';
     <div class="footer-right">
       <div class="footer-right-bar">
         <i class="fa-solid fa-globe" style="font-size:28px;color:#7b0000;opacity:.9;flex-shrink:0;"></i>
-        <p class="footer-right-text">This card is the property of GAHSC<br>and is valid only for the period<br>mentioned above.</p>
+        <p class="footer-right-text">This card is the property of {{ org_short('GAHSC') }}<br>and is valid only for the period<br>mentioned above.</p>
       </div>
     </div>
   </div>

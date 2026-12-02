@@ -48,7 +48,7 @@
     $d_name = trim(preg_replace('/\s+/', ' ', (string) $d_name)) ?: '—';
 
     // QR payload — enrollment number if available, else a fallback
-    $qrText = $d_enroll ? 'ENROLLMENT NO: ' . $d_enroll : 'GLOBE ALLIED HEALTHCARE SKILL COUNCIL';
+    $qrText = $d_enroll ? 'ENROLLMENT NO: ' . $d_enroll : org_name('GLOBE ALLIED HEALTHCARE SKILL COUNCIL');
     $qrSrc = 'https://quickchart.io/qr?text=' . urlencode($qrText);
 @endphp
 <!DOCTYPE html>
@@ -78,13 +78,13 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 2px solid #7a0202;
+            border-bottom: 2px solid {{ brand('primary', '#7a0202') }};
             padding-bottom: 12px;
         }
         .head img { max-height: 70px; width: auto; }
         .head .council {
             text-align: right;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-size: 15px;
             font-weight: bold;
             line-height: 1.4;
@@ -93,7 +93,7 @@
         .badge-strip {
             margin: 10px 0 0;
             background: #F59B29;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-size: 12px;
             font-weight: bold;
             text-align: center;
@@ -103,7 +103,7 @@
         }
         h1 {
             text-align: center;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             margin: 26px 0 22px;
             font-size: 24px;
             text-transform: uppercase;
@@ -136,10 +136,10 @@
 <body>
     <div class="sheet">
         <div class="head">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Council Logo" onerror="this.style.display='none'">
+            <img src="{{ brand_asset('assets/images/logo.png') }}" alt="Council Logo" onerror="this.style.display='none'">
             <div class="council">
-                GLOBE ALLIED HEALTHCARE SKILL COUNCIL
-                <small>An Autonomous Council Registered by Government of India</small>
+                {{ org_name('GLOBE ALLIED HEALTHCARE SKILL COUNCIL') }}
+                <small>{{ org_tagline('An Autonomous Council Registered by Government of India') }}</small>
             </div>
         </div>
 

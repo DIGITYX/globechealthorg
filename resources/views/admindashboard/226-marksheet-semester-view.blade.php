@@ -46,17 +46,17 @@
                         <table class="table table-bordered table-hover mb-0">
                             <thead style="background-color:#ffcbc8;">
                                 <tr>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Code</th>
-                                    <th class="fze text-capitalize" style="color:#7a0202;">Subject</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Theory Max</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Practical Max</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Theory Marks</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Practical Marks</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Total</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Result</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Grade</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Grade Point</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Code</th>
+                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Subject</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Theory Max</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Practical Max</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Theory Marks</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Practical Marks</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Total</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Result</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Grade</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Grade Point</th>
                                 </tr>
                             </thead>
                             <tbody>

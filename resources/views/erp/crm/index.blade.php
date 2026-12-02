@@ -9,7 +9,7 @@
     @endphp
     <style>
         .crm-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
-        .crm-kpi { background: #fff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 18px rgba(122,2,2,.07); border-left: 5px solid #7a0202; text-decoration: none; color: inherit; display: block; }
+        .crm-kpi { background: #fff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 18px rgba({{ brand_rgb('primary', '122,2,2') }},.07); border-left: 5px solid {{ brand('primary', '#7a0202') }}; text-decoration: none; color: inherit; display: block; }
         .crm-kpi .k { font-size: 12px; color: #6b5b5b; font-weight: 600; text-transform: uppercase; } .crm-kpi .v { font-size: 22px; font-weight: 800; }
         .crm-kpi.warn { border-left-color: #b00020; } .crm-kpi.ok { border-left-color: #1B6F1B; } .crm-kpi.gold { border-left-color: #d4a72c; }
         .crm-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
@@ -28,7 +28,7 @@
     </div>
 
     <div class="pp-card mb-3">
-        <details {{ $leads->total() === 0 && !array_filter($f) ? 'open' : '' }}><summary class="fw-semibold" style="color:#7a0202"><i class="bi bi-person-plus me-1"></i>Add an enquiry (walk-in, phone call…)</summary>
+        <details {{ $leads->total() === 0 && !array_filter($f) ? 'open' : '' }}><summary class="fw-semibold" style="color:{{ brand('primary', '#7a0202') }}"><i class="bi bi-person-plus me-1"></i>Add an enquiry (walk-in, phone call…)</summary>
             <form method="POST" action="{{ route('erp-crm-store') }}" class="row g-2 mt-1">
                 @csrf
                 <div class="col-md-4"><label class="form-label small" for="ln">Name</label><input class="form-control form-control-sm" id="ln" name="name" required maxlength="250" value="{{ old('name') }}"></div>

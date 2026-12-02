@@ -200,7 +200,7 @@
         $commence    = $student->old_course_start ?? '';
         $completion  = $student->old_course_end ?? '';
         $pctText     = $percentage !== null ? $percentage . '%' : '';
-        $logo        = asset('assets/images/old-logo.webp');
+        $logo        = brand_asset('assets/images/old-logo.webp');
         $signImg     = asset('assets/images/old-sign.png');
         $totalYears  = count($yearData);
         $pdfName     = 'Transcript_' . trim(preg_replace('/[^A-Za-z0-9]+/', '_',

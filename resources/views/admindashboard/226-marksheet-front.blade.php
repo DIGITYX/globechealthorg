@@ -398,7 +398,7 @@
         <div class="content-wrapper">
 
             <div class="header">
-                <img class="logo" src="{{ asset('assets/images/logo.png') }}" alt="Logo" onerror="this.style.display='none'">
+                <img class="logo" src="{{ brand_asset('assets/images/logo.png') }}" alt="Logo" onerror="this.style.display='none'">
 
                 <div class="header-center">
                     <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 24px; font-weight: 800 !important;">GLOBE ALLIED</h5>
@@ -408,7 +408,7 @@
                 <div class="serial-no">Sr No.: {{ $serialNo }}</div>
             </div>
 
-            <div class="subtitle">An Autonomous Council Registered by Government of India</div>
+            <div class="subtitle">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</div>
 
             <div class="title-section">
                 <div class="title-left">

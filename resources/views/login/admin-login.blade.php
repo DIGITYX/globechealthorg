@@ -4,7 +4,7 @@
         #admin{
             height: 100vh;
             width: 100%;
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
     </style>
     @endsection

@@ -4868,7 +4868,7 @@ class AdminController extends Controller
         // Load sign & stamp from admin panel
         $signBase64 = null;
         $stampBase64 = null;
-        $signName = 'Globe Allied Healthcare Skill Council';
+        $signName = org_name('Globe Allied Healthcare Skill Council');
         $sign = \App\Models\AddSign::first();
         if ($sign) {
             if ($sign->director_academics) {
@@ -14045,9 +14045,9 @@ class AdminController extends Controller
 
             // Exam Centre data from student's institute
             $instituteData = \App\Models\AddInstitute::where('institute_name', $student->institute_name)->first();
-            $appName = config('app.name', 'Globe Allied Healthcare Skill Council (GAHSC)');
+            $appName = config('app.name', ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ')'));
 
-            $appName = config('app.name', 'Globe Allied Healthcare Skill Council (GAHSC)');
+            $appName = config('app.name', ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ')'));
 
             $documentService = app(StudentDocumentService::class);
             $document = $documentService->issue(

@@ -36,13 +36,13 @@
         }
         .brand { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #9a2d2d; padding-bottom: 10px; }
         .brand img { height: 62px; width: auto; }
-        .brand .title { font-size: 17px; font-weight: bold; color: #7a0202; line-height: 1.25; }
+        .brand .title { font-size: 17px; font-weight: bold; color: {{ brand('primary', '#7a0202') }}; line-height: 1.25; }
         .brand .sub { font-size: 10.5px; color: #555; font-style: italic; }
 
         .doc-title { text-align: center; margin: 22px 0 4px; }
         .doc-title span {
             display: inline-block; font-size: 21px; font-weight: bold; letter-spacing: 2.5px;
-            color: #7a0202; border-bottom: 2.5px solid #9a2d2d; padding: 0 22px 6px;
+            color: {{ brand('primary', '#7a0202') }}; border-bottom: 2.5px solid #9a2d2d; padding: 0 22px 6px;
         }
         .doc-sub { text-align: center; font-size: 11px; color: #777; margin-bottom: 18px; letter-spacing: 1px; }
 

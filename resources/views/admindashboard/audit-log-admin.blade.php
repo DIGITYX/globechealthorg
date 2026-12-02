@@ -34,13 +34,13 @@
         <table class="table table-bordered table-striped table-hover mb-0">
             <thead style="background-color:#ffcbc8;">
                 <tr>
-                    <th class="text-capitalize fze text-center" style="color:#7a0202; width:80px;">#</th>
-                    <th class="text-capitalize fze" style="color:#7a0202;">Date & Time</th>
-                    <th class="text-capitalize fze" style="color:#7a0202;">Email</th>
-                    <th class="text-capitalize fze" style="color:#7a0202;">Action</th>
-                    <th class="text-capitalize fze" style="color:#7a0202;">Reason</th>
-                    <th class="text-capitalize fze" style="color:#7a0202;">IP Address</th>
-                    <th class="text-capitalize fze" style="color:#7a0202;">User Agent</th>
+                    <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:80px;">#</th>
+                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">Date & Time</th>
+                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">Email</th>
+                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
+                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">Reason</th>
+                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">IP Address</th>
+                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">User Agent</th>
                 </tr>
             </thead>
             <tbody>

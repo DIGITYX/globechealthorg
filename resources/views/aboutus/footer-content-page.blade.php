@@ -106,7 +106,7 @@
         /* ── Hero (same recipe as the Student's Welfare page) ── */
         #pp-hero {
             --bs-text-opacity: 1;
-            background-color: #7A0202;
+            background-color: {{ brand('primary', '#7A0202') }};
             color: rgba(var(--bs-light-rgb), var(--bs-text-opacity)) !important;
             padding: 12vh 0 8vh;
             position: relative;
@@ -143,7 +143,7 @@
             background: #fff;
             border: 1px solid #f1e8d2;
             border-radius: 18px;
-            box-shadow: 0 6px 24px rgba(122, 2, 2, 0.06);
+            box-shadow: 0 6px 24px rgba({{ brand_rgb('primary', '122, 2, 2') }}, 0.06);
             padding: 2.5rem;
         }
 
@@ -161,12 +161,12 @@
 
         .pp-article h1,
         .pp-article h2 {
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-weight: 800;
             font-size: 1.35rem;
             margin: 2.25rem 0 0.9rem;
             padding-bottom: 0.5rem;
-            border-bottom: 2px solid #F9EFC8;
+            border-bottom: 2px solid {{ brand('soft', '#F9EFC8') }};
             scroll-margin-top: 90px;
         }
 
@@ -177,7 +177,7 @@
 
         .pp-article h3,
         .pp-article h4 {
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-weight: 700;
             font-size: 1.05rem;
             margin: 1.25rem 0 0.6rem;
@@ -220,7 +220,7 @@
         }
 
         .pp-article a {
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-weight: 600;
             text-decoration: underline;
             text-decoration-color: #FEBCBD;
@@ -236,8 +236,8 @@
         }
 
         .pp-article blockquote {
-            border-left: 4px solid #7a0202;
-            background: #F9EFC8;
+            border-left: 4px solid {{ brand('primary', '#7a0202') }};
+            background: {{ brand('soft', '#F9EFC8') }};
             padding: 0.75rem 1rem;
             margin: 0 0 0.9rem;
             border-radius: 0 10px 10px 0;
@@ -257,8 +257,8 @@
         }
 
         .pp-article table th {
-            background: #F9EFC8;
-            color: #7a0202;
+            background: {{ brand('soft', '#F9EFC8') }};
+            color: {{ brand('primary', '#7a0202') }};
         }
 
         .pp-article img {
@@ -290,7 +290,7 @@
 
         .activity-gallery-section .section-heading h2 {
             font-family: "Montserrat", serif;
-            color: #7A0202;
+            color: {{ brand('primary', '#7A0202') }};
             font-weight: 800;
             font-size: 1.75rem;
             margin: 0 0 0.4rem;
@@ -346,7 +346,7 @@
             padding: 0;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 14px rgba(122, 2, 2, 0.12);
+            box-shadow: 0 4px 14px rgba({{ brand_rgb('primary', '122, 2, 2') }}, 0.12);
             cursor: pointer;
             aspect-ratio: 4 / 3;
             background: #f3eadf;
@@ -377,7 +377,7 @@
         .activity-gallery-item .img-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(122, 2, 2, 0.45);
+            background: rgba({{ brand_rgb('primary', '122, 2, 2') }}, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;

@@ -8,10 +8,10 @@
             // council name + logo; old transcripts keep the Rural Allied header.
             $__isGlobeSection = in_array($transcript->section ?? '', ['22_26', 'new'], true);
             $__organisation = $__isGlobeSection
-                ? 'GLOBE ALLIED HEALTHCARE SKILL COUNCIL'
+                ? org_name('GLOBE ALLIED HEALTHCARE SKILL COUNCIL')
                 : 'Rural Allied Healthcare Skill Council of India';
-            $__organisationTagline = $__organisation === 'GLOBE ALLIED HEALTHCARE SKILL COUNCIL'
-                ? 'An Autonomous Council Registered by Government of India'
+            $__organisationTagline = $__organisation === org_name('GLOBE ALLIED HEALTHCARE SKILL COUNCIL')
+                ? org_tagline('An Autonomous Council Registered by Government of India')
                 : '(An Autonomous Institution, Recognized by the Government of India)';
             $__serial = null;
             try {
@@ -35,11 +35,11 @@
                     <div style="text-align: center; margin-bottom: 20px;">
                         <div style="width: 100px; height: 100px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;">
                             @if($__isGlobeSection)
-                                <img src="{{ asset('assets/images/logo.png') }}" alt="Globe Allied Healthcare Skill Council Logo" style="width: 100%; height: 100%; object-fit: contain;">
+                                <img src="{{ brand_asset('assets/images/logo.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }} Logo" style="width: 100%; height: 100%; object-fit: contain;">
                             @elseif(!empty($sign->old_logo))
                                 <img src="{{ asset('storage/' . $sign->old_logo) }}" alt="Organization Logo" style="width: 100%; height: 100%; object-fit: contain;">
                             @else
-                                <img src="{{ asset('assets/images/old-logo.webp') }}" alt="Organization Logo" style="width: 100%; height: 100%; object-fit: contain;">
+                                <img src="{{ brand_asset('assets/images/old-logo.webp') }}" alt="Organization Logo" style="width: 100%; height: 100%; object-fit: contain;">
                             @endif
                         </div>
                     </div>

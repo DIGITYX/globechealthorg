@@ -55,7 +55,7 @@
             <td class="logo"><img src="{{ $appLogoData }}" alt="Institute Logo"></td>
             @endif
             <td>
-                <div class="council">Globe Allied Healthcare Skill Council (GAHSC)</div>
+                <div class="council">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</div>
                 @php($__orgHiBn = public_path('assets/images/org-name-hi-bn.png'))
                 @if(is_file($__orgHiBn))<div style="margin:1px 0 2px;"><img src="data:image/png;base64,{{ base64_encode(file_get_contents($__orgHiBn)) }}" alt="" style="height:26px;"></div>@endif
                 <div class="doc">Application for Affiliation — Acknowledgement</div>
@@ -167,7 +167,7 @@
 
     <div class="foot">
         Computer-generated acknowledgement · {{ $application->reference }} ·
-        Globe Allied Healthcare Skill Council
+        {{ org_name('Globe Allied Healthcare Skill Council') }}
     </div>
 </body>
 </html>

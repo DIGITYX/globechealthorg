@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact Us | Globe Allied Healthcare Skill Council</title>
-<meta name="description" content="Get in touch with Globe Allied Healthcare Skill Council, Kolkata.">
+<title>Contact Us | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
+<meta name="description" content="Get in touch with {{ org_name('Globe Allied Healthcare Skill Council') }}, Kolkata.">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -131,7 +131,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
 {{-- Contact details, office hours and FAQs below all come from Admin Info
      (Home menu → Admin Info); nothing on this page is hardcoded. --}}
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ url('/') }}">&larr; Back to Home</a>
 </div></div>
 
@@ -191,7 +191,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
     </div>
 
     <aside class="side">
-      <div class="map rv"><iframe title="Globe Allied Healthcare Skill Council location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      <div class="map rv"><iframe title="{{ org_name('Globe Allied Healthcare Skill Council') }} location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3682.8788119123624!2d88.408240576!3d22.621000231193452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02753f09f54a6f%3A0x8914b87f94089b60!2sGLOBE%20ALLIED%20HEALTHCARE%20SKILL%20COUNCIL!5e0!3m2!1sen!2sin!4v1739424644964!5m2!1sen!2sin"></iframe></div>
       <div class="panel rv">
         <h2 style="font-size:22px">Office Hours</h2>
@@ -227,7 +227,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
   <section class="cta rv"><h2>Ready to start your journey?</h2><p>Explore our healthcare and paramedical courses and apply online today.</p><a href="{{ route('online-application') }}">Apply Now</a></section>
 </div>
 
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 
 <script>
 /* Office hours and the open/closed badge are rendered by the server from

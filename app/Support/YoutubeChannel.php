@@ -91,7 +91,7 @@ class YoutubeChannel
     public static function sync(): int
     {
         try {
-            $res = Http::timeout(15)->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; GAHSC-site/1.0)'])
+            $res = Http::timeout(15)->withHeaders(['User-Agent' => ('Mozilla/5.0 (compatible; ' . org_short('GAHSC') . '-site/1.0)')])
                 ->get('https://www.youtube.com/feeds/videos.xml', ['channel_id' => self::CHANNEL_ID]);
             if (!$res->ok()) {
                 return 0;

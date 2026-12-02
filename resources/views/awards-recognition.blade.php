@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Awards Recognition | Globe Allied Healthcare Skill Council</title>
+<title>Awards Recognition | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/awards-recognition.css') }}">
@@ -23,7 +23,7 @@
 @endphp
 
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ url('/') }}">&larr; Back to Home</a>
 </div></div>
 
@@ -64,7 +64,7 @@
 
 <section class="s alt" id="categories"><div class="wrap">
   <div class="center rv"><span class="eyebrow">Award Categories</span><h2 class="t">Find the Award That Fits</h2>
-    <p class="lead">GAHSC may introduce or operate different award categories according to its annual recognition framework. Suggested categories include:</p></div>
+    <p class="lead">{{ org_short('GAHSC') }} may introduce or operate different award categories according to its annual recognition framework. Suggested categories include:</p></div>
   <div class="tools rv"><div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="aq" type="search" placeholder="Search awards (e.g. educator, research)" aria-label="Search awards"></div>
     <div class="fil" id="fil" role="group" aria-label="Filter by group"></div></div>
   <div class="count" id="acount" aria-live="polite"></div>
@@ -81,7 +81,7 @@
 <section class="s alt" id="nominate"><div class="wrap">
   <div class="center rv"><span class="eyebrow">Award Nomination</span><h2 class="t">How Nominations Work</h2><p class="lead">Eligible individuals or organisations may be nominated for suitable recognition. The nomination process may vary according to the award category.</p></div>
   <div class="grid g3" style="margin-top:30px">
-    <div class="card bar4 rv"><div class="ico">🙋</div><h3>Who Can Nominate</h3><ul class="chk" data-list="Self|GAHSC members|Faculty|Professionals|Institutions|Organisations|Colleagues|Community members|Other eligible nominators"></ul></div>
+    <div class="card bar4 rv"><div class="ico">🙋</div><h3>Who Can Nominate</h3><ul class="chk" data-list="Self|{{ org_short('GAHSC') }} members|Faculty|Professionals|Institutions|Organisations|Colleagues|Community members|Other eligible nominators"></ul></div>
     <div class="card bar4 rv"><div class="ico">📝</div><h3>Self-Nomination</h3><p>Where permitted, applicants may nominate themselves. Self-nomination does not provide any advantage in the evaluation process.</p><p style="margin:8px 0 6px">All nominations are expected to meet the applicable:</p><ul class="chk" data-list="Eligibility criteria|Documentation requirements|Submission requirements|Evaluation criteria"></ul></div>
     <div class="card bar4 rv"><div class="ico">👥</div><h3>Third-Party Nomination</h3><p>A person may nominate another eligible individual or organisation where third-party nomination is permitted.</p><p style="margin-top:8px">The nominator should provide genuine and verifiable information. False, misleading or unsupported claims may result in rejection of the nomination.</p></div>
   </div>
@@ -100,7 +100,7 @@
   <div class="tw rv" style="margin-top:28px"><table><thead><tr><th>Evaluation Area</th><th>Indicative Consideration</th></tr></thead><tbody id="etab"></tbody></table></div>
   <div class="bnote rv">The weightage may vary by award category.</div>
   <div class="grid g2" style="margin-top:34px">
-    <div class="card rv"><span class="eyebrow">Fairness</span><h3>Transparency &amp; Fairness</h3><p style="margin-bottom:8px">GAHSC aims to maintain a fair and structured recognition process. Applicants should understand that:</p>
+    <div class="card rv"><span class="eyebrow">Fairness</span><h3>Transparency &amp; Fairness</h3><p style="margin-bottom:8px">{{ org_short('GAHSC') }} aims to maintain a fair and structured recognition process. Applicants should understand that:</p>
       <ul class="chk" data-list="Submission does not guarantee selection.|Every nomination may not result in an award.|Incomplete applications may not be considered.|False information may lead to rejection.|Supporting evidence may be requested.|The applicable selection process may vary by award.|The final decision depends on the relevant evaluation process."></ul></div>
     <div class="grid" style="gap:20px">
       <div class="card rv"><span class="eyebrow">Panel</span><h3>Award Selection Committee</h3><p style="margin-bottom:8px">Where applicable, an appropriate review or selection panel may be constituted. The panel may consider:</p>
@@ -122,7 +122,7 @@
   <div class="center rv"><span class="eyebrow">Who Is Recognised</span><h2 class="t">Recognition by Group</h2></div>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="panel rv" id="panes"></div>
-  <div class="card rv" style="margin-top:26px"><span class="eyebrow">Annual Recognition Programme</span><h3>Periodic &amp; Annual Initiatives</h3><p style="margin-bottom:10px">GAHSC may organise periodic or annual recognition initiatives. These may include:</p>
+  <div class="card rv" style="margin-top:26px"><span class="eyebrow">Annual Recognition Programme</span><h3>Periodic &amp; Annual Initiatives</h3><p style="margin-bottom:10px">{{ org_short('GAHSC') }} may organise periodic or annual recognition initiatives. These may include:</p>
     <ul class="chips" style="justify-content:flex-start" data-list="Annual Awards|Member Recognition|Excellence Awards|Special Recognition|Community Contribution Awards|Professional Achievement Recognition"></ul>
     <div class="bnote">Dates, categories and eligibility requirements may be announced separately.</div></div>
 </div></section>
@@ -145,7 +145,7 @@
 
 <section class="s"><div class="wrap">
   <div class="phil rv"><span class="eyebrow">Our Recognition Philosophy</span><h2>Recognise Achievement. Appreciate Contribution. Inspire Excellence.</h2>
-    <p>GAHSC seeks to encourage a culture where genuine achievements and meaningful contributions are appreciated. The objective is not simply to distribute awards, but to encourage individuals and organisations to continue contributing towards:</p>
+    <p>{{ org_short('GAHSC') }} seeks to encourage a culture where genuine achievements and meaningful contributions are appreciated. The objective is not simply to distribute awards, but to encourage individuals and organisations to continue contributing towards:</p>
     <ul class="chips" data-list="Education|Healthcare|Skills|Innovation|Professional Development|Community|Society"></ul></div>
   <div class="notice rv" style="margin-top:34px"><h3>⚠ Important Notice</h3>
     <p>Awards and recognition are subject to the applicable category-specific criteria, verification requirements and selection procedures.</p>
@@ -156,15 +156,15 @@
 <section class="s alt" id="contact"><div class="wrap">
   <div class="center rv"><span class="eyebrow">Explore More</span><h2 class="t">More Ways to Get Involved</h2></div>
   <div class="grid g5" id="hl" style="margin-top:28px"></div>
-  <div class="center rv" style="margin-top:56px"><span class="eyebrow">Contact Us</span><h2 class="t">Globe Allied Healthcare Skill Council (GAHSC)</h2></div>
+  <div class="center rv" style="margin-top:56px"><span class="eyebrow">Contact Us</span><h2 class="t">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</h2></div>
   <div class="grid g4 ct" style="margin-top:24px">
-    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India</p></div>
-    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:+919432719713">+91 94327 19713</a></p></div>
-    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:globechealth@gmail.com">globechealth@gmail.com</a></p></div>
+    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>{{ org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India') }}</p></div>
+    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:{{ org_contact('phone', '+919432719713') }}">+91 94327 19713</a></p></div>
+    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:{{ org_contact('email', 'globechealth@gmail.com') }}">{{ org_contact('email', 'globechealth@gmail.com') }}</a></p></div>
     <div class="card rv"><div class="ic">🌐</div><h3>Website</h3><p><a href="https://globechealth.ac.in/">globechealth.ac.in</a></p></div>
   </div>
 </div></section>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 
 <div class="mob"><a class="btn m" href="{{ route('award-nomination') }}">Nominate Now</a><a class="btn o" href="#categories">Categories</a></div>
 <button class="top" id="top" aria-label="Back to top">↑</button>
@@ -181,16 +181,16 @@ const GROUPS=[["Students","Student-related recognition may consider:",L("Academi
 ["Educators & Trainers","Educators and trainers may be considered based on:",L("Teaching contribution|Training quality|Mentoring|Innovation in education|Student development|Skill-development contribution|Academic contribution|Community education"),""],
 ["Research & Innovation","Recognition may be considered for:",L("Research projects|Innovative solutions|Educational innovation|Healthcare-related innovation|Skill-development innovation|Technology-based initiatives|Publications|Research contributions"),"Any research-related submission must comply with applicable ethical and intellectual-property requirements."],
 ["Institutions","Institutions and organisations may be considered based on:",L("Educational contribution|Skill development|Community engagement|Innovation|Professional development|Social responsibility|Industry collaboration|Sustainable initiatives"),""],
-["Community","GAHSC may consider recognition for individuals or organisations contributing to:",L("Education|Healthcare awareness|Skill development|Community development|Social welfare|Volunteer initiatives|Youth development|Awareness programmes|Educational outreach"),"The focus should be on genuine contribution and demonstrable impact."]];
+["Community","{{ org_short('GAHSC') }} may consider recognition for individuals or organisations contributing to:",L("Education|Healthcare awareness|Skill development|Community development|Social welfare|Volunteer initiatives|Youth development|Awareness programmes|Educational outreach"),"The focus should be on genuine contribution and demonstrable impact."]];
 const RULES=[
 ["🚫","No Guaranteed Award","Participation in a nomination process does not guarantee:",L("Award selection|Shortlisting|Certificate|Trophy|Public recognition|Publication|Media coverage"),"Selection depends on the applicable criteria and review process.",1],
-["🔍","Verification of Achievements","GAHSC may request verification where necessary. This may include:",L("Original documents|Institutional confirmation|Professional registration details|Published work|Recommendation|Project evidence|Other supporting material"),"Providing false or fabricated information may result in disqualification.",0],
+["🔍","Verification of Achievements","{{ org_short('GAHSC') }} may request verification where necessary. This may include:",L("Original documents|Institutional confirmation|Professional registration details|Published work|Recommendation|Project evidence|Other supporting material"),"Providing false or fabricated information may result in disqualification.",0],
 ["💳","Award Nomination Fee","If any award programme involves an application or processing fee, the applicable fee, payment method and terms are clearly displayed on the relevant award page or nomination form.","","Submission of a nomination should not be interpreted as a guarantee of selection or award.",0],
-["🏷️","Use of Award & Recognition","Recipients may mention an award from GAHSC only in an accurate and non-misleading manner. Recipients should not represent an award as:",L("Government approval|Statutory recognition|Professional licence|Academic degree|University qualification|Regulatory registration"),"…unless separately supported by the competent authority.",1],
+["🏷️","Use of Award & Recognition","Recipients may mention an award from {{ org_short('GAHSC') }} only in an accurate and non-misleading manner. Recipients should not represent an award as:",L("Government approval|Statutory recognition|Professional licence|Academic degree|University qualification|Regulatory registration"),"…unless separately supported by the competent authority.",1],
 ["📣","Publicity & Consent","Subject to applicable consent and organisational policy, recipients may be featured through suitable channels. Possible information:",L("Name|Award category|Professional profile|Achievement|Photograph|Organisation|Recognition details"),"Sensitive personal information should not be unnecessarily published.",0],
 ["↩️","Withdrawal of Recognition","Where serious issues are subsequently established, recognition may be reviewed. Examples:",L("False information|Forged documents|Misrepresentation|Fraud|Serious misconduct|Material breach of applicable terms"),"Any action should follow the applicable organisational procedure.",1],
 ["©️","Intellectual Property","Nominees must ensure that submitted material does not unlawfully infringe third-party intellectual-property rights:",L("Images|Articles|Research|Presentations|Videos|Documents|Project materials"),"",0],
-["🤝","Awards & Membership","GAHSC membership may provide access to information about applicable recognition opportunities.","","Membership does not automatically qualify a person for an award. Members and non-members may be considered where the particular award programme permits.",0]];
+["🤝","Awards & Membership","{{ org_short('GAHSC') }} membership may provide access to information about applicable recognition opportunities.","","Membership does not automatically qualify a person for an award. Members and non-members may be considered where the particular award programme permits.",0]];
 const FAQ=@json($faqPairs);
 const HL=[["🏆","Awards & Recognition","Explore available recognition categories and programmes.","VIEW AWARDS","#categories"],["📝","Award Nomination","Nominate yourself or an eligible individual where permitted.","NOMINATE NOW","{{ route('award-nomination') }}"],["🌟","Honorary Awards","Learn about honorary recognition and eligibility.","VIEW HONORARY AWARDS","{{ route('honorary-awards') }}"],["🤝","Volunteer Recognition","Discover opportunities to contribute and be recognised for meaningful service.","VOLUNTEER WITH US","{{ route('become-a-volunteer') }}"],["👤","Member Recognition","Explore ways members may participate in recognition initiatives.","MEMBER RECOGNITION","{{ route('member-engagement') }}"]];
 

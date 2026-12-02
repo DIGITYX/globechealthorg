@@ -378,7 +378,7 @@ class HomeController extends Controller
             'int_area.required' => 'Please enter the internship area.',
             'int_dur.required' => 'Please enter the internship duration.',
             'dc1.required' => 'Please confirm that the organisational information is accurate.',
-            'dc2.required' => 'Please authorise GAHSC to review and verify the information.',
+            'dc2.required' => ('Please authorise ' . org_short('GAHSC') . ' to review and verify the information.'),
             'dc3.required' => 'Please confirm that opportunities shared will be genuine.',
             'dc4.required' => 'Please accept the candidate information and privacy declaration.',
             'dc5.required' => 'Please accept the registration disclaimer.',

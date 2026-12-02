@@ -51,7 +51,7 @@
                         </div>
                         @if($l->type === 'quiz')
                             @php($qs = $questions[$l->id] ?? collect())
-                            <details class="mt-1" {{ $qs->isEmpty() ? 'open' : '' }}><summary class="small fw-semibold" style="color:#7a0202">Questions ({{ $qs->count() }}) · pass {{ $l->quiz_pass_pct ?? 60 }}%</summary>
+                            <details class="mt-1" {{ $qs->isEmpty() ? 'open' : '' }}><summary class="small fw-semibold" style="color:{{ brand('primary', '#7a0202') }}">Questions ({{ $qs->count() }}) · pass {{ $l->quiz_pass_pct ?? 60 }}%</summary>
                                 @if($qs->isEmpty())<p class="small text-danger mt-2 mb-1">No question yet — students see this quiz only after you add questions.</p>@endif
                                 <ol class="small mt-2">
                                     @foreach($qs as $q)
@@ -80,7 +80,7 @@
                 @endforeach
             </ul>
             @endif
-            <details {{ $list->isEmpty() ? 'open' : '' }}><summary class="small fw-semibold" style="color:#7a0202"><i class="bi bi-plus-circle me-1"></i>Add a lesson to this module</summary>
+            <details {{ $list->isEmpty() ? 'open' : '' }}><summary class="small fw-semibold" style="color:{{ brand('primary', '#7a0202') }}"><i class="bi bi-plus-circle me-1"></i>Add a lesson to this module</summary>
                 <div class="mt-2"><x-lms-lesson-form :action="route('lms-lesson-store', [$course->id, $m->id])" :types="$types" :uid="'n' . $m->id" /></div>
             </details>
         </div>

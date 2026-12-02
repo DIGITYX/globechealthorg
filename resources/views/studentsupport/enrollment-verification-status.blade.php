@@ -8,7 +8,7 @@
                             <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <center>
-                                        <img src="{{ asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
+                                        <img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">enrollment verification</h4>
                                     </center>
                                     <div class="stepper mt-3">
@@ -29,7 +29,7 @@
                                 <div class="card-body">
 
                                     <div id="enrollment-verification-status-section">
-                                        <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-search me-2"></i>Check Verification Status</h5>
+                                        <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-search me-2"></i>Check Verification Status</h5>
 
                                         <div class="card border-0 shadow-sm mb-3" style="background-color: #f9f0c9;">
                                             <div class="card-body">
@@ -60,7 +60,7 @@
     <style>
         #enrollment-verification-portal {
             height: 100%;
-            background-color: #7a020221;
+            background-color: {{ brand('primary', '#7a0202') }}21;
         }
 
         #enrollment-verification-portal .col-md-3 .card {
@@ -86,7 +86,7 @@
             position: relative;
             padding: 20px 0px 20px 10px;
             margin: 0;
-            background-color: #fbd13a2b;
+            background-color: {{ brand('accent', '#fbd13a') }}2b;
             margin-bottom: 2.5vh;
             width: 100%;
             text-decoration: none;
@@ -100,8 +100,8 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background-color: #7a0202;
-            color: #FBD13A;
+            background-color: {{ brand('primary', '#7a0202') }};
+            color: {{ brand('accent', '#FBD13A') }};
             display: flex;
             justify-content: center;
             align-items: center;
@@ -111,7 +111,7 @@
 
         #enrollment-verification-portal .step span {
             font-size: 2vh;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-weight: 600;
         }
     </style>

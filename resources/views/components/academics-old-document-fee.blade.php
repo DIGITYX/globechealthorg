@@ -13,15 +13,15 @@
                     <table class="table table-bordered table-striped table-hover mb-0">
                         <thead style="background-color:#ffcbc8;">
                             <tr>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript Normal Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript Express Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript Dup. Normal Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Transcript Dup. Express Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Marksheet Dup. Normal Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Marksheet Dup. Express Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Certificate Dup. Normal Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Certificate Dup. Express Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;width:120px;">Action</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Transcript Normal Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Transcript Express Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Transcript Dup. Normal Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Transcript Dup. Express Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Marksheet Dup. Normal Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Marksheet Dup. Express Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Certificate Dup. Normal Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Certificate Dup. Express Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:120px;">Action</th>
                             </tr>
                         </thead>
                         <tbody id="docfee-tbody">

@@ -8,7 +8,7 @@
         <section class="pa-wrap">
             <div class="card border-0 shadow-sm"><div class="card-body">
                 <div class="pa-head">
-                    <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="pa-head-img" width="1800" height="360">
+                    <img src="{{ brand_asset('assets/images/admission-form-header.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="pa-head-img" width="1800" height="360">
                     <div class="pa-head-title">STUDENT PORTAL ACTIVATION</div>
                 </div>
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -49,7 +49,7 @@
                                         <tr><th>IFSC</th><td>{{ $bank->ifsc_code }}</td></tr>
                                     </table>
                                 @endif
-                                @if(!$bank)<p class="small text-muted mb-0">Payment details are not set yet. Please contact the office: +91 9432 719 713.</p>@endif
+                                @if(!$bank)<p class="small text-muted mb-0">Payment details are not set yet. Please contact the office: {{ org_contact('phone', '+91 9432 719 713') }}.</p>@endif
                             </div>
                         </div>
                         <div class="col-lg-7">
@@ -81,19 +81,19 @@
     </main>
     @section('extracss')
     <style>
-        #portal-act { background: #7a020221; }
+        #portal-act { background: {{ brand('primary', '#7a0202') }}21; }
         #portal-act .pa-wrap { padding: 2.5rem clamp(12px, 4vw, 72px); }
         #portal-act .pa-head { text-align: center; margin-bottom: 18px; }
         #portal-act .pa-head-img { display: block; margin: 0 auto; width: 100%; max-width: 560px; height: auto; }
-        #portal-act .pa-head-title { display: inline-block; margin-top: 8px; background: #F39A2B; color: #7a0202; font-weight: 800; font-size: 18px; padding: 6px 18px; }
+        #portal-act .pa-head-title { display: inline-block; margin-top: 8px; background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7a0202') }}; font-weight: 800; font-size: 18px; padding: 6px 18px; }
         #portal-act .pa-state { display: flex; gap: 12px; align-items: flex-start; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
         #portal-act .pa-state > i { font-size: 26px; }
-        #portal-act .pa-state.no { background: #fdecec; color: #7a0202; } #portal-act .pa-state.ok { background: #e6f4e8; color: #1B6F1B; } #portal-act .pa-state.wait { background: #fff7e0; color: #6b4a00; }
+        #portal-act .pa-state.no { background: #fdecec; color: {{ brand('primary', '#7a0202') }}; } #portal-act .pa-state.ok { background: #e6f4e8; color: #1B6F1B; } #portal-act .pa-state.wait { background: #fff7e0; color: #6b4a00; }
         #portal-act .pa-box { border: 1px solid #f0dfc0; border-radius: 14px; padding: 16px; background: #fffdf6; }
-        #portal-act .pa-box h2, #portal-act .pa-h2 { font-size: 17px; font-weight: 800; color: #7a0202; margin: 0 0 10px; }
+        #portal-act .pa-box h2, #portal-act .pa-h2 { font-size: 17px; font-weight: 800; color: {{ brand('primary', '#7a0202') }}; margin: 0 0 10px; }
         #portal-act .pa-qr { width: 100%; max-width: 240px; border: 2px solid #eee; border-radius: 10px; padding: 8px; background: #fff; display: block; }
-        #portal-act .btn-pa { background: #7a0202; color: #FBD13A; font-weight: 700; }
-        #portal-act .btn-pa:hover { background: #5c0101; color: #FBD13A; }
+        #portal-act .btn-pa { background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; font-weight: 700; }
+        #portal-act .btn-pa:hover { background: {{ brand('primary_dark', '#5c0101') }}; color: {{ brand('accent', '#FBD13A') }}; }
         @media (max-width: 767.98px) { #portal-act .pa-wrap { padding: 1rem; } }
     </style>
     @endsection

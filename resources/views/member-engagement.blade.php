@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Member Engagement | Globe Allied Healthcare Skill Council</title>
+<title>Member Engagement | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<meta name="description" content="Connect, participate, contribute and grow with GAHSC member engagement activities.">
+<meta name="description" content="Connect, participate, contribute and grow with {{ org_short('GAHSC') }} member engagement activities.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/membership.css') }}">
@@ -56,7 +56,7 @@
     }
 @endphp
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ route('membership') }}">&larr; Back to Membership</a>
 </div></div>
 
@@ -138,7 +138,7 @@
     <div class="bnote" id="eferr" style="display:none;margin-top:14px;color:#a00;border-color:#e3b0b0;background:#fff5f5"></div>
     <div class="ok" id="ok"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
       <h3>Engagement Interest Submitted Successfully</h3>
-      <p>Thank you for expressing your interest in participating in GAHSC activities. Your engagement request has been received successfully.</p>
+      <p>Thank you for expressing your interest in participating in {{ org_short('GAHSC') }} activities. Your engagement request has been received successfully.</p>
       <div class="ref">Reference No.<b id="refno">—</b></div>
       <p>Our team may review your information and contact you regarding suitable opportunities.</p>
       <div class="bnote" style="max-width:560px;margin:14px auto;text-align:left"><b>Note:</b> Submission of this form does not guarantee selection, appointment, consultancy, volunteering, participation in a specific programme or any other engagement opportunity.</div>
@@ -178,7 +178,7 @@
     @endforeach
   </div>
 </div></section>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=s=>s.split("|");
@@ -200,10 +200,10 @@ const F=[
 {k:"avail",l:"Preferred Availability",t:"radio",o:L("Weekdays|Weekends|Both|Flexible")},{k:"mode",l:"Preferred Participation Mode",t:"radio",o:L("Online|Offline|Hybrid|Any")},
 {k:"comm",l:"Preferred Communication",t:"radio",o:L("Email|Phone|WhatsApp|Any")},{k:"lang",l:"Preferred Language",t:"radio",o:L("English|Bengali|Hindi|Other")},
 {sec:"Contribution Statement"},
-{k:"contrib",l:"How would you like to contribute to GAHSC?",t:"area",w:1,ph:"Please briefly describe how your knowledge, skills, experience or professional network could contribute to GAHSC activities."},
+{k:"contrib",l:"How would you like to contribute to {{ org_short('GAHSC') }}?",t:"area",w:1,ph:"Please briefly describe how your knowledge, skills, experience or professional network could contribute to {{ org_short('GAHSC') }} activities."},
 {sec:"Member Engagement Consent"},
-{k:"c1",t:"consent",r:1,w:1,l:"I confirm that the information provided by me is accurate and I am interested in participating in suitable GAHSC member engagement activities. I understand that participation is subject to eligibility, availability, programme requirements and organisational approval."},
-{k:"c2",t:"consent",r:1,w:1,l:"I agree to follow applicable GAHSC policies, professional conduct requirements and programme-specific guidelines."}];
+{k:"c1",t:"consent",r:1,w:1,l:"I confirm that the information provided by me is accurate and I am interested in participating in suitable {{ org_short('GAHSC') }} member engagement activities. I understand that participation is subject to eligibility, availability, programme requirements and organisational approval."},
+{k:"c2",t:"consent",r:1,w:1,l:"I agree to follow applicable {{ org_short('GAHSC') }} policies, professional conduct requirements and programme-specific guidelines."}];
 const fld=f=>{if(f.sec)return`<div class="sec">${f.sec}</div>`;
  if(f.t==="consent")return`<div class="fld full"><label class="cons"><input type="checkbox" name="${f.k}" data-req><span>${f.l} <span class="rq" style="color:#d33">*</span></span></label><div class="em">This confirmation is required</div></div>`;
  const lab=`<label class="lb" for="${f.k}">${f.l}${f.r?' <span class="rq">*</span>':""}${f.h?`<span class="hint">${f.h}</span>`:""}</label>`;let c;

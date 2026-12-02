@@ -8,7 +8,7 @@
         <section class="ocp-wrap">
             <div class="card border-0 shadow-sm"><div class="card-body">
                 <div class="ocp-head">
-                    <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="ocp-head-img" width="1800" height="360">
+                    <img src="{{ brand_asset('assets/images/admission-form-header.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="ocp-head-img" width="1800" height="360">
                     <div class="ocp-head-title">ONLINE CLASS</div>
                 </div>
                 <x-student-bar />
@@ -79,16 +79,16 @@
     </main>
     @section('extracss')
     <style>
-        #online-class-portal { background: #7a020221; }
+        #online-class-portal { background: {{ brand('primary', '#7a0202') }}21; }
         #online-class-portal .ocp-wrap { padding: 2.5rem clamp(12px, 4vw, 72px); }
         #online-class-portal .ocp-head { text-align: center; margin-bottom: 18px; }
         #online-class-portal .ocp-head-img { display: block; margin: 0 auto; width: 100%; max-width: 560px; height: auto; }
-        #online-class-portal .ocp-head-title { display: inline-block; margin-top: 8px; background: #F39A2B; color: #7a0202; font-weight: 800; font-size: 18px; padding: 6px 18px; }
-        #online-class-portal .ocp-h2 { font-size: 17px; font-weight: 800; color: #7a0202; margin: 18px 0 10px; text-transform: uppercase; letter-spacing: .4px; }
+        #online-class-portal .ocp-head-title { display: inline-block; margin-top: 8px; background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7a0202') }}; font-weight: 800; font-size: 18px; padding: 6px 18px; }
+        #online-class-portal .ocp-h2 { font-size: 17px; font-weight: 800; color: {{ brand('primary', '#7a0202') }}; margin: 18px 0 10px; text-transform: uppercase; letter-spacing: .4px; }
         #online-class-portal .ocp-card { border: 1px solid #f0dfc0; border-radius: 12px; padding: 16px; background: #fffdf6; margin-bottom: 12px; }
-        #online-class-portal .ocp-card h3 { font-size: 17px; font-weight: 800; color: #7a0202; margin: 0 0 2px; }
-        #online-class-portal .btn-ocp { background: #7a0202; color: #FBD13A; font-weight: 700; }
-        #online-class-portal .btn-ocp:hover { background: #5c0101; color: #FBD13A; }
+        #online-class-portal .ocp-card h3 { font-size: 17px; font-weight: 800; color: {{ brand('primary', '#7a0202') }}; margin: 0 0 2px; }
+        #online-class-portal .btn-ocp { background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; font-weight: 700; }
+        #online-class-portal .btn-ocp:hover { background: {{ brand('primary_dark', '#5c0101') }}; color: {{ brand('accent', '#FBD13A') }}; }
         @media screen and (max-width: 767.98px) { #online-class-portal .ocp-wrap { padding: 1rem; } }
     </style>
     @endsection

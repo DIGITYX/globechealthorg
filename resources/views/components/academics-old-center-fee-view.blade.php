@@ -22,14 +22,14 @@
                         <table class="table table-bordered table-striped table-hover mb-0">
                             <thead style="background-color:#ffcbc8;">
                                 <tr>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">Sr. No.</th>
-                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Course Duration</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 1</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 2</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 3</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Consultant Fee</th>
-                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:60px;">Sr. No.</th>
+                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Course Duration</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Old Fee 1</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Old Fee 2</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Old Fee 3</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Consultant Fee</th>
+                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="ocf-view-tbody"></tbody>
@@ -51,7 +51,7 @@
 <div class="modal fade" id="editOldCenterFeeModal" tabindex="-1" aria-labelledby="editOldCenterFeeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze main-font text-white text-capitalize" id="editOldCenterFeeModalLabel">
                     <i class="bi bi-pencil-square me-2"></i>Edit Old Center Fee
                 </h5>
@@ -63,11 +63,11 @@
                 <input type="hidden" id="ocf-edit-duration">
                 <div class="mb-3">
                     <label class="form-label fze main-font text-capitalize fw-bold">Course</label>
-                    <p class="fze main-font mb-0 text-capitalize" id="ocf-edit-course-name" style="font-size:1rem; color:#7a0202;"></p>
+                    <p class="fze main-font mb-0 text-capitalize" id="ocf-edit-course-name" style="font-size:1rem; color:{{ brand('primary', '#7a0202') }};"></p>
                 </div>
                 <div class="mb-3">
                     <label class="form-label fze main-font text-capitalize fw-bold">Course Duration</label>
-                    <p class="fze main-font mb-0" id="ocf-edit-course-duration" style="font-size:1rem; color:#7a0202;"></p>
+                    <p class="fze main-font mb-0" id="ocf-edit-course-duration" style="font-size:1rem; color:{{ brand('primary', '#7a0202') }};"></p>
                 </div>
                 <hr>
                 <div class="row g-3">
@@ -91,7 +91,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn fze text-white px-4" id="ocf-edit-save-btn" style="background-color:#7a0202;">
+                <button type="button" class="btn fze text-white px-4" id="ocf-edit-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};">
                     <i class="bi bi-save me-2"></i>Save Changes
                 </button>
             </div>

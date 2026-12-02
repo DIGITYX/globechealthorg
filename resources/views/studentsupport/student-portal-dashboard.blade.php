@@ -3,7 +3,7 @@
         <div class="container py-5">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="main-font fw-bold fze-4">Student Portal</h2>
-                <a href="{{ route('online-exam') }}" class="btn btn-sm fw-semibold mb-2" style="background:#7a0202;color:#FBD13A;"><i class="bi bi-laptop me-1"></i>Online Exam Portal</a>
+                <a href="{{ route('online-exam') }}" class="btn btn-sm fw-semibold mb-2" style="background:{{ brand('primary', '#7a0202') }};color:{{ brand('accent', '#FBD13A') }};"><i class="bi bi-laptop me-1"></i>Online Exam Portal</a>
                 <div>
                     <span class="main-font fze me-3">Welcome, <strong>{{ session('student_name') }}</strong></span>
                     <form method="POST" action="{{ route('student-logout') }}" class="d-inline">
@@ -22,7 +22,7 @@
 
             <div class="row">
                 <div class="col-md-4">
-                    <div class="card border-0 shadow-sm mb-4" style="background-color: #fbd13a;">
+                    <div class="card border-0 shadow-sm mb-4" style="background-color: {{ brand('accent', '#fbd13a') }};">
                         <div class="card-body text-center">
                             @php
                                 $profileImg = '';
@@ -32,7 +32,7 @@
                                     $profileImg = $student->applicant_profile ?? '';
                                 }
                             @endphp
-                            <img src="{{ $profileImg ? asset('storage/' . $profileImg) : asset('assets/images/placeholder.jpg') }}" class="rounded-circle mb-3" style="height: 120px; width: 120px; object-fit: cover; border: 3px solid #7a0202;" alt="Student Photo">
+                            <img src="{{ $profileImg ? asset('storage/' . $profileImg) : asset('assets/images/placeholder.jpg') }}" class="rounded-circle mb-3" style="height: 120px; width: 120px; object-fit: cover; border: 3px solid {{ brand('primary', '#7a0202') }};" alt="Student Photo">
                             <h5 class="main-font fw-bold">{{ $student->applicant_first_name ?? $student->online_applicant_name ?? '' }} {{ $student->applicant_last_name ?? '' }}</h5>
                             <p class="main-font fze mb-1">{{ $student->applicant_course ?? $student->online_applicant_chcourse ?? '' }}</p>
                             <p class="main-font fze">{{ $student->institute_name ?? $student->applicant_institute ?? 'Online' }}</p>
@@ -126,7 +126,7 @@
     @section('extracss')
     <style>
         #student-portal {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
             min-height: 100vh;
         }
     </style>

@@ -58,7 +58,7 @@
 
         @foreach($qualRows as $key => [$p, $boardName, $pctName, $docName, $heading])
         <fieldset class="qualification-block {{ $key }}-block border rounded-2 p-3 mb-3" style="display:none;">
-            <legend class="float-none w-auto px-2 mb-0 fze main-font fw-bold" style="color:#7a0202;font-size:15px;" id="{{ $key }}-heading">{{ $heading }}</legend>
+            <legend class="float-none w-auto px-2 mb-0 fze main-font fw-bold" style="color:{{ brand('primary', '#7a0202') }};font-size:15px;" id="{{ $key }}-heading">{{ $heading }}</legend>
             <div class="row g-2">
                 <div class="col-md-6">
                     <label for="{{ $p }}-school" class="form-label main-font fze small mb-1">Name of the School / College</label>
@@ -102,7 +102,7 @@
 
         @foreach($optRows as $p => $heading)
         <details class="border rounded-2 p-3 mb-3" {{ old($p . '_name') || old($p . '_school') ? 'open' : '' }}>
-            <summary class="fze main-font fw-bold" style="color:#7a0202;">{{ $heading }}</summary>
+            <summary class="fze main-font fw-bold" style="color:{{ brand('primary', '#7a0202') }};">{{ $heading }}</summary>
             <div class="row g-2 mt-1">
                 <div class="col-md-4">
                     <label for="{{ $p }}-name" class="form-label main-font fze small mb-1">Examination / Course Passed</label>
@@ -173,7 +173,7 @@
             <legend class="visually-hidden">Declaration by the Student</legend>
             <ul class="fze main-font small mb-2 ps-3" style="color:#5a1a1a;">
                 @foreach(\App\Models\OnlineApplication::DECLARATION as $line)
-                <li class="mb-1">{{ $line }}</li>
+                <li class="mb-1">{{ org_text($line) }}</li>
                 @endforeach
             </ul>
             <p class="fze main-font small mb-2 text-muted">The admission granted by the Institute is provisional and subject to scrutiny. If any statement in the application form is found incorrect or some important information concealed or misrepresented, the admission is liable to be cancelled without refund of fee.</p>

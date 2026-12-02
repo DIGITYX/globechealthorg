@@ -3,12 +3,12 @@
 <html lang="{{ app()->getLocale() }}">
 
 <head>
-    <meta charset="UTF-8">
+    @if(brand_tenant())<style>:root{--brand-primary:{{ brand('primary', '#7A0202') }};--brand-accent:{{ brand('accent', '#FBD13A') }};--brand-primary-dark:{{ brand('primary_dark', '#5c0101') }};--brand-soft:{{ brand('soft', '#F9EFC8') }};--brand-orange:{{ brand('orange', '#F39A2B') }};--brand-text-alt:{{ brand('text_alt', '#8a3b00') }};--brand-primary-rgb:{{ brand_rgb('primary', '122, 2, 2') }};--brand-accent-rgb:{{ brand_rgb('accent', '251, 209, 58') }};--brand-primary-light:{{ brand_mix(brand('primary', '#7A0202'), '#FFFFFF', 0.18) }};--brand-primary-deep-rgb:{{ brand_rgb('primary_dark', '60, 0, 0') }}}</style>@endif<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="Csrf-token" content="{{ csrf_token() }}">
     <title>@if($subheading){{ $subheading }} |@endif {{ config('app.name') }}</title>
-    <link rel="icon" href="{{ asset('assets/images/logo-icon.png') }}" type="image/png">
-    <link rel="apple-touch-icon" href="{{ asset('assets/images/logo-web.png') }}">
+    <link rel="icon" href="{{ brand_asset('assets/images/logo-icon.png') }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ brand_asset('assets/images/logo-web.png') }}">
 
     {{--bootstrap css cdn--}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -45,8 +45,8 @@
     {{--page meta tags (description / keywords / open graph) — SEO, never rendered--}}
     @php
         $seoTitle = ($subheading ? $subheading . ' | ' : '') . config('app.name');
-        $seoDescription = 'Globe Allied Healthcare Skill Council (GAHSC), Kolkata: allied healthcare and paramedical skill courses with hands-on hospital training. Affiliated to WBSCTVESD, Government of West Bengal. Apply online.';
-        $seoImage = asset('assets/images/logo.png');
+        $seoDescription = ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . '), Kolkata: allied healthcare and paramedical skill courses with hands-on hospital training. Affiliated to WBSCTVESD, Government of West Bengal. Apply online.');
+        $seoImage = brand_asset('assets/images/logo.png');
         // Only the real site is indexed; the test copy (deploy.*) stays out of search engines.
         $seoIndexable = parse_url((string) config('app.url'), PHP_URL_HOST) === 'globechealth.ac.in'
             && !request()->is('admin*', 'institute*', 'login-verify', 'student-portal*', '*-dashboard');
@@ -76,14 +76,14 @@
         'alternateName' => [config('organization.name.hi'), config('organization.name.bn'), config('organization.short')],
         'url' => url('/'),
         'logo' => $seoImage,
-        'email' => 'globechealth@gmail.com',
-        'telephone' => '+91 9432 719 713',
+        'email' => org_contact('email', 'globechealth@gmail.com'),
+        'telephone' => org_contact('phone', '+91 9432 719 713'),
         'address' => [
             '@type' => 'PostalAddress',
-            'streetAddress' => 'Ground Flr Right Side Blk, 4 No Debinibas Road, Motijheel, Telipukur, Dumdum',
-            'addressLocality' => 'Kolkata',
-            'postalCode' => '700074',
-            'addressRegion' => 'West Bengal',
+            'streetAddress' => org_contact('address', 'Ground Flr Right Side Blk, 4 No Debinibas Road, Motijheel, Telipukur, Dumdum'),
+            'addressLocality' => brand_tenant() ? '' : 'Kolkata',
+            'postalCode' => brand_tenant() ? '' : '700074',
+            'addressRegion' => brand_tenant() ? '' : 'West Bengal',
             'addressCountry' => 'IN',
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
@@ -148,11 +148,11 @@
         }
 
         .main-font {
-            color: #7A0202 !important;
+            color: {{ brand('primary', '#7A0202') }} !important;
         }
 
         .second-font {
-            color: #FBD13A;
+            color: {{ brand('accent', '#FBD13A') }};
         }
 
         .third-font {
@@ -166,45 +166,45 @@
         }
 
         .web-btn {
-            background-color: #7A0202;
-            color: #FBD13A;
+            background-color: {{ brand('primary', '#7A0202') }};
+            color: {{ brand('accent', '#FBD13A') }};
             transition: 0.3s ease-in-out;
             border: 1px solid transparent;
         }
 
         .web-btn:hover {
-            background-color: #7A0202;
-            color: #FBD13A;
+            background-color: {{ brand('primary', '#7A0202') }};
+            color: {{ brand('accent', '#FBD13A') }};
             transition: 0.3s ease-in-out;
             border: 1px solid transparent;
         }
 
         .web-btn-2 {
-            color: #7A0202;
-            background-color: #FBD13A;
+            color: {{ brand('primary', '#7A0202') }};
+            background-color: {{ brand('accent', '#FBD13A') }};
             transition: 0.3s ease-in-out;
             border: 1px solid transparent;
         }
 
         .web-btn-2:hover {
-            color: #FBD13A;
-            background-color: #7A0202;
+            color: {{ brand('accent', '#FBD13A') }};
+            background-color: {{ brand('primary', '#7A0202') }};
             transition: 0.3s ease-in-out;
-            border: 1px solid #FBD13A;
+            border: 1px solid {{ brand('accent', '#FBD13A') }};
         }
 
         .web-btn-3 {
-            color: #FBD13A;
-            background-color: #7A0202;
+            color: {{ brand('accent', '#FBD13A') }};
+            background-color: {{ brand('primary', '#7A0202') }};
             transition: 0.3s ease-in-out;
             border: 1px solid transparent;
         }
 
         .web-btn-3:hover {
-            color: #7A0202;
-            background-color: #FBD13A;
+            color: {{ brand('primary', '#7A0202') }};
+            background-color: {{ brand('accent', '#FBD13A') }};
             transition: 0.3s ease-in-out;
-            border: 1px solid #7A0202;
+            border: 1px solid {{ brand('primary', '#7A0202') }};
         }
 
         .fze {
@@ -232,20 +232,20 @@
         }
 
         #functional-area {
-            background-color: #7A0202;
+            background-color: {{ brand('primary', '#7A0202') }};
         }
 
         #functional-area .web-btn {
-            background-color: #FBD13A;
-            color: #7A0202;
+            background-color: {{ brand('accent', '#FBD13A') }};
+            color: {{ brand('primary', '#7A0202') }};
             transition: 0.3s ease-in-out;
             border: 1px solid transparent;
         }
 
         #functional-area .web-btn:hover {
-            color: #FBD13A;
-            background-color: #7A0202;
-            border: 1px solid #FBD13A;
+            color: {{ brand('accent', '#FBD13A') }};
+            background-color: {{ brand('primary', '#7A0202') }};
+            border: 1px solid {{ brand('accent', '#FBD13A') }};
         }
 
         .navbar .web-logo {
@@ -264,7 +264,7 @@
         }
 
         footer .web-font-2 {
-            color: #FBD13A;
+            color: {{ brand('accent', '#FBD13A') }};
         }
 
         footer .office-img {
@@ -273,14 +273,14 @@
         }
 
         footer .web-btn-3 {
-            background-color: #FBD13A;
-            color: #7A0202;
+            background-color: {{ brand('accent', '#FBD13A') }};
+            color: {{ brand('primary', '#7A0202') }};
             transition: 0.3s ease-in-out;
         }
 
         footer ._line {
             height: .5vh;
-            background-color: #FBD13A;
+            background-color: {{ brand('accent', '#FBD13A') }};
             width: 98%;
         }
 
@@ -291,7 +291,7 @@
 
         /* loginPannel start */
         #loginPannel .modal-content {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
         }
 
         #loginPannel .web-logo {
@@ -305,10 +305,10 @@
            overrides Bootstrap's white toast, making it render black. The ID
            selector below pins the theme maroon background with white text on
            every page. `!important` is required because the toast markup carries
-           the `.main-font` class whose `color: #7A0202 !important` would
+           the `.main-font` class whose `color: {{ brand('primary', '#7A0202') }} !important` would
            otherwise paint maroon text on the maroon background (unreadable). ── */
         #liveToast {
-            background-color: #7a0202 !important;
+            background-color: {{ brand('primary', '#7a0202') }} !important;
             color: #fff !important;
             border: 1px solid rgba(255, 255, 255, 0.15) !important;
         }

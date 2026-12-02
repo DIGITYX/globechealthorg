@@ -8,7 +8,7 @@
                             <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <center>
-                                        <img src="{{ asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
+                                        <img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">pledge</h4>
                                     </center>
                                     <div class="stepper mt-3">
@@ -30,7 +30,7 @@
 
                                     {{-- ────────── SECTION 1: PLEDGE FORM ────────── --}}
                                     <div id="pledge-form-section">
-                                        <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-hand-thumbs-up me-2"></i>Take a Pledge</h5>
+                                        <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-hand-thumbs-up me-2"></i>Take a Pledge</h5>
 
                                         @if(session('pledge_success'))
                                         <div class="alert alert-success fze alert-dismissible fade show" role="alert">
@@ -54,7 +54,7 @@
                                         <form id="pledge-form" action="{{ route('pledge-submit') }}" method="POST" enctype="multipart/form-data">
                                             @csrf
 
-                                            <h6 class="main-font fw-bold fze text-uppercase mt-2 mb-2" style="color:#7a0202;">Personal Details</h6>
+                                            <h6 class="main-font fw-bold fze text-uppercase mt-2 mb-2" style="color:{{ brand('primary', '#7a0202') }};">Personal Details</h6>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
                                                     <label for="pledge-name" class="form-label fze main-font font-500">Name <span class="text-danger">*</span></label>
@@ -189,18 +189,18 @@
                                                 </div>
                                             </div>
 
-                                            <h6 class="main-font fw-bold fze text-uppercase mt-3 mb-2" style="color:#7a0202;">Payment Details</h6>
+                                            <h6 class="main-font fw-bold fze text-uppercase mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};">Payment Details</h6>
                                             @if($pledgeAmount > 0)
                                             <div class="alert fze main-font mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background-color:#f9f0c9; border:1px solid #f1e4b0;">
-                                                <span><i class="bi bi-cash-coin me-2" style="color:#7a0202;"></i>You have to pay the pledge amount of</span>
-                                                <span class="fw-bold" style="color:#7a0202; font-size:1.15rem;">₹{{ number_format($pledgeAmount, 2) }}</span>
+                                                <span><i class="bi bi-cash-coin me-2" style="color:{{ brand('primary', '#7a0202') }};"></i>You have to pay the pledge amount of</span>
+                                                <span class="fw-bold" style="color:{{ brand('primary', '#7a0202') }}; font-size:1.15rem;">₹{{ number_format($pledgeAmount, 2) }}</span>
                                             </div>
                                             @endif
                                             <div class="row g-3 mb-3">
                                                 <div class="col-md-6">
                                                     <div class="card border-0 shadow-sm h-100 pledge-payment-option" id="pledge-qr-card" style="cursor:pointer; border:2px solid transparent; transition:0.3s;" onclick="selectPledgePayment('qr')">
                                                         <div class="card-body text-center py-3">
-                                                            <i class="bi bi-qr-code-scan" style="font-size:2.5rem; color:#7a0202;"></i>
+                                                            <i class="bi bi-qr-code-scan" style="font-size:2.5rem; color:{{ brand('primary', '#7a0202') }};"></i>
                                                             <h6 class="main-font fw-bold mt-2">Scan QR Code</h6>
                                                             <p class="fze text-muted mb-0">Pay via UPI / QR Code</p>
                                                         </div>
@@ -209,7 +209,7 @@
                                                 <div class="col-md-6">
                                                     <div class="card border-0 shadow-sm h-100 pledge-payment-option" id="pledge-bank-card" style="cursor:pointer; border:2px solid transparent; transition:0.3s;" onclick="selectPledgePayment('bank')">
                                                         <div class="card-body text-center py-3">
-                                                            <i class="bi bi-bank" style="font-size:2.5rem; color:#7a0202;"></i>
+                                                            <i class="bi bi-bank" style="font-size:2.5rem; color:{{ brand('primary', '#7a0202') }};"></i>
                                                             <h6 class="main-font fw-bold mt-2">NEFT / RTGS / Bank Transfer</h6>
                                                             <p class="fze text-muted mb-0">Pay via bank transfer</p>
                                                         </div>
@@ -318,7 +318,7 @@
     <style>
         #pledge-portal {
             height: 100%;
-            background-color: #7a020221;
+            background-color: {{ brand('primary', '#7a0202') }}21;
         }
 
         #pledge-portal .col-md-3 .card {
@@ -344,7 +344,7 @@
             position: relative;
             padding: 20px 0px 20px 10px;
             margin: 0;
-            background-color: #fbd13a2b;
+            background-color: {{ brand('accent', '#fbd13a') }}2b;
             margin-bottom: 2.5vh;
             width: 100%;
             text-decoration: none;
@@ -358,8 +358,8 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background-color: #7a0202;
-            color: #FBD13A;
+            background-color: {{ brand('primary', '#7a0202') }};
+            color: {{ brand('accent', '#FBD13A') }};
             display: flex;
             justify-content: center;
             align-items: center;
@@ -369,7 +369,7 @@
 
         #pledge-portal .step span {
             font-size: 2vh;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-weight: 600;
         }
     </style>
@@ -379,12 +379,12 @@
         function selectPledgePayment(option) {
             $('.pledge-payment-option').css('border', '2px solid transparent');
             if (option === 'qr') {
-                $('#pledge-qr-card').css('border', '2px solid #7a0202');
+                $('#pledge-qr-card').css('border', '2px solid {{ brand('primary', '#7a0202') }}');
                 $('#pledge-qr-section').slideDown(200);
                 $('#pledge-bank-section').slideUp(200);
                 $('#pledge-payment-mode').val('qr');
             } else if (option === 'bank') {
-                $('#pledge-bank-card').css('border', '2px solid #7a0202');
+                $('#pledge-bank-card').css('border', '2px solid {{ brand('primary', '#7a0202') }}');
                 $('#pledge-bank-section').slideDown(200);
                 $('#pledge-qr-section').slideUp(200);
                 $('#pledge-payment-mode').val('bank_transfer');

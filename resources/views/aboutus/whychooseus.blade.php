@@ -5,7 +5,7 @@
     <main id="why-choose-us">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div>
-                <h1 style="text-shadow: 2px 2px #7a02028a; font-size: 13vh;" class="main-font fw-bold text-uppercase">Why Choose Us</h1>
+                <h1 style="text-shadow: 2px 2px {{ brand('primary', '#7a0202') }}8a; font-size: 13vh;" class="main-font fw-bold text-uppercase">Why Choose Us</h1>
                 <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
@@ -29,12 +29,12 @@
                         <button class="btn web-btn-2 no-radius font-500 me-lg-5 me-3 fze">View More<i class="bi bi-box-arrow-in-up-right ms-2"></i></button>
                         <div class="d-flex align-items-center">
                             <div class="me-2">
-                                <a href="tel:+919432719713" class="fze-3 main-font fw-bold"><i class="fa-solid fa-phone"></i></a>
+                                <a href="tel:{{ org_contact('phone', '+919432719713') }}" class="fze-3 main-font fw-bold"><i class="fa-solid fa-phone"></i></a>
                             </div>
                             <div>
                                 <p class="second-font fze font-500">Contact With Us</p>
 @php($useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null)
-                                @php($wcuPhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 9432 719 713')
+                                @php($wcuPhone = $useInfo && $useInfo->phone ? $useInfo->phone : org_contact('phone', '+91 9432 719 713'))
                                 <a class="main-font fze">{{ $wcuPhone }}</a>
                             </div>
                         </div>
@@ -105,8 +105,8 @@
                     <img src="https://img.freepik.com/free-photo/people-with-laptops-office_23-2147656717.jpg?t=st=1742793974~exp=1742797574~hmac=e5ea0e9f72ececb23cac3035b33fe7c6d6e78769af749e043d4df0575681a8fc&w=996" alt="" class="float-end rounded-4 product-img">
                 </div>
                 <div class="col-md-6 mt-lg-0 mt-3">
-                    <h2 class="main-font fw-bold fze-6 mb-3">{{ $wcu['product']['title'] ?? 'Globe Allied Healthcare Skill Council' }}</h2>
-                    <p class="text-center fze-3 fw-bold" style="color: #FBD13A;">{{ $wcu['product']['subtitle'] ?? 'Why Choose Us' }}</p>
+                    <h2 class="main-font fw-bold fze-6 mb-3">{{ $wcu['product']['title'] ?? org_name('Globe Allied Healthcare Skill Council') }}</h2>
+                    <p class="text-center fze-3 fw-bold" style="color: {{ brand('accent', '#FBD13A') }};">{{ $wcu['product']['subtitle'] ?? 'Why Choose Us' }}</p>
                     <p class="main-font mb-3 px-lg-0 px-3 fze">{{ $wcu['product']['body'] ?? 'Our industry-aligned courses, led by experienced healthcare professionals, combine practical training, career guidance, and affordable education. With hands-on learning, clinical internships, and diverse healthcare programs, we prepare students for successful careers in the medical field.' }}
                     </p>
                     <div class="row mb-4 ps-lg-0 ps-3">

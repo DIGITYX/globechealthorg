@@ -28,7 +28,7 @@ class OnlineClassController extends Controller
     /** A free, private Jitsi Meet room (no account or API key needed; no time limit). */
     public static function jitsiLink(): string
     {
-        return 'https://meet.jit.si/GAHSC-' . Str::random(24);
+        return ('https://meet.jit.si/' . org_short('GAHSC') . '-') . Str::random(24);
     }
 
     public static function linkKind(?string $url): ?string

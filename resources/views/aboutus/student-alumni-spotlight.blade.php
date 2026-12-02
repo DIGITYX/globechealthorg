@@ -157,7 +157,7 @@
             border: 1px solid #f1e8d2;
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 6px 18px rgba(122, 2, 2, .06);
+            box-shadow: 0 6px 18px rgba({{ brand_rgb('primary', '122, 2, 2') }}, .06);
         }
 
         .sa-photo {

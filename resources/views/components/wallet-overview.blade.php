@@ -1,7 +1,7 @@
 <div class="wallet-overview-view-data">
     <div class="card border-0 shadow w-100 mb-3">
         <div class="card-body">
-            <h5 class="text-capitalize main-font fze fw-bold mb-0" style="color:#7a0202">
+            <h5 class="text-capitalize main-font fze fw-bold mb-0" style="color:{{ brand('primary', '#7a0202') }}">
                 <i class="bi bi-wallet2 me-2"></i>institute wallet overview
             </h5>
         </div>
@@ -12,7 +12,7 @@
 <div class="wallet-pending-requests-view-data">
     <div class="card border-0 shadow w-100 mb-3">
         <div class="card-body">
-            <h5 class="text-capitalize main-font fze fw-bold mb-0" style="color:#7a0202">
+            <h5 class="text-capitalize main-font fze fw-bold mb-0" style="color:{{ brand('primary', '#7a0202') }}">
                 <i class="bi bi-hourglass-split me-2"></i>pending credit requests
             </h5>
         </div>

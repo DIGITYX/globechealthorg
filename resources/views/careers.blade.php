@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Careers | Globe Allied Healthcare Skill Council</title>
-<meta name="description" content="Browse healthcare job openings from Globe Allied Healthcare Skill Council and partner organizations.">
+<title>Careers | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
+<meta name="description" content="Browse healthcare job openings from {{ org_name('Globe Allied Healthcare Skill Council') }} and partner organizations.">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -135,7 +135,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
 <body>
 
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ url('/') }}">&larr; Back to Home</a>
 </div></div>
 
@@ -144,7 +144,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
   <div class="wrap">
     <span class="tag">Careers</span>
     <h1>Find Your Next <span>Healthcare Opportunity</span></h1>
-    <p>Openings from Globe Allied Healthcare Skill Council and our partner organizations. Choose a role and apply in a minute.</p>
+    <p>Openings from {{ org_name('Globe Allied Healthcare Skill Council') }} and our partner organizations. Choose a role and apply in a minute.</p>
   </div>
   <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#fffdee" d="M0 80V40C240 0 480 0 720 30s480 40 720 0v50z"/></svg>
 </header>
@@ -159,7 +159,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
 
   <div class="tabs rv" id="tabs">
     <button class="tab on" data-o="all">All Openings <em id="c-all">0</em></button>
-    <button class="tab" data-o="own">Globe Allied Healthcare (GAHSC) <em id="c-own">0</em></button>
+    <button class="tab" data-o="own">Globe Allied Healthcare ({{ org_short('GAHSC') }}) <em id="c-own">0</em></button>
     <button class="tab" data-o="partner">Partner Organizations <em id="c-partner">0</em></button>
     <button class="tab" data-o="saved">Saved <em id="c-saved">0</em></button>
     <div class="tools">Sort by
@@ -172,7 +172,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
 
   <section class="cta rv"><h2>Don't see the right role?</h2><p>Share your resume with us and we'll contact you when a matching position opens.</p><button id="gen">Submit General Application</button></section>
 </div>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 
 <!-- modal -->
 <div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -201,7 +201,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
 
 <script>
 /* Openings come from the admin panel (Home → Careers); only published jobs
-   are sent, newest first. own:true = GAHSC's own opening. */
+   are sent, newest first. own:true = {{ org_short('GAHSC') }}'s own opening. */
 const JOBS=@json($jobs);
 
 const $=id=>document.getElementById(id),PAGE=6;
@@ -227,7 +227,7 @@ function render(){
   $("jobs").innerHTML=vis.length?vis.map((j,i)=>`
    <article class="job ${j.own?"own":""}" style="animation-delay:${i*60}ms">
     <div class="jt"><div class="logo">${ini(j.org)}</div>
-      <div><h3>${esc(j.title)}</h3><div class="org">${esc(j.org)} <span class="badge">${j.own?"GAHSC":"Partner"}</span></div></div>
+      <div><h3>${esc(j.title)}</h3><div class="org">${esc(j.org)} <span class="badge">${j.own?"{{ org_short('GAHSC') }}":"Partner"}</span></div></div>
       <button class="save ${saved.includes(j.id)?"on":""}" data-s="${j.id}" aria-label="Save job"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     <div class="meta"><span>📍 ${j.loc}</span><span>💼 ${j.type}</span><span>🎓 ${j.exp}</span><span>💰 ${j.sal}</span></div>
     <p class="d">${esc(j.desc)}</p>
@@ -248,7 +248,7 @@ $("jobs").onclick=e=>{
 
 /* modal */
 function openJob(id,general){
-  const j=general?{id:0,title:"General Application",org:"Globe Allied Healthcare Skill Council",loc:"Any",type:"Any",exp:"",sal:"",desc:"Submit your resume and we will contact you when a suitable opening is available.",req:[],res:[]}:JOBS.find(x=>x.id===id);
+  const j=general?{id:0,title:"General Application",org:"{{ org_name('Globe Allied Healthcare Skill Council') }}",loc:"Any",type:"Any",exp:"",sal:"",desc:"Submit your resume and we will contact you when a suitable opening is available.",req:[],res:[]}:JOBS.find(x=>x.id===id);
   state.cur=j;$("mt").textContent=j.title;$("ms").textContent=general?j.org:`${j.org} · ${j.loc} · ${j.type}`;
   $("det").innerHTML=`<h4>About the role</h4><p>${esc(j.desc)}</p>`+
     (j.res.length?`<h4>Responsibilities</h4><ul>${j.res.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+

@@ -6,12 +6,12 @@
             </div>
             <div class="col-md-10 vh-100 overflow-auto">
                 <div class="p-3">
-                    <h4 class="main-font fw-bold fze-4 mb-3 text-capitalize" style="color:#7a0202;">passout students management</h4>
+                    <h4 class="main-font fw-bold fze-4 mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">passout students management</h4>
 
                     {{-- Direct Passout --}}
                     <div class="card border-0 bg-light shadow mb-4">
                         <div class="card-body">
-                            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:#7a0202;"><i class="bi bi-person-check me-2"></i>direct passout</h5>
+                            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-person-check me-2"></i>direct passout</h5>
                             <div class="passout-direct-result mb-2"></div>
                             <div class="row">
                                 <div class="col-md-6 mb-2">
@@ -33,7 +33,7 @@
                     {{-- Pending Requests --}}
                     <div class="card border-0 bg-light shadow mb-4">
                         <div class="card-body">
-                            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:#7a0202;"><i class="bi bi-hourglass-split me-2"></i>pending requests</h5>
+                            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-hourglass-split me-2"></i>pending requests</h5>
                             <div class="table-responsive" id="passout-pending-table">
                                 <table class="table table-bordered table-hover table-striped">
                                     <thead><tr><th class="fze main-font text-capitalize text-center">enrollment no</th><th class="fze main-font text-capitalize text-center">name</th><th class="fze main-font text-capitalize text-center">course</th><th class="fze main-font text-capitalize text-center">institute</th><th class="fze main-font text-capitalize text-center">type</th><th class="fze main-font text-capitalize text-center">date</th><th class="fze main-font text-capitalize text-center">actions</th></tr></thead>
@@ -46,7 +46,7 @@
                     {{-- Approved --}}
                     <div class="card border-0 bg-light shadow mb-4">
                         <div class="card-body">
-                            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:#7a0202;"><i class="bi bi-check-circle me-2"></i>approved passouts</h5>
+                            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-check-circle me-2"></i>approved passouts</h5>
                             <div class="table-responsive" id="passout-approved-table">
                                 <table class="table table-bordered table-hover table-striped">
                                     <thead><tr><th class="fze main-font text-capitalize text-center">enrollment no</th><th class="fze main-font text-capitalize text-center">name</th><th class="fze main-font text-capitalize text-center">course</th><th class="fze main-font text-capitalize text-center">% | division</th><th class="fze main-font text-capitalize text-center">date</th><th class="fze main-font text-capitalize text-center">documents</th></tr></thead>
@@ -59,7 +59,7 @@
                     {{-- Rejected --}}
                     <div class="card border-0 bg-light shadow">
                         <div class="card-body">
-                            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:#7a0202;"><i class="bi bi-x-circle me-2"></i>rejected</h5>
+                            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-x-circle me-2"></i>rejected</h5>
                             <div class="table-responsive" id="passout-rejected-table">
                                 <table class="table table-bordered table-hover table-striped">
                                     <thead><tr><th class="fze main-font text-capitalize text-center">enrollment no</th><th class="fze main-font text-capitalize text-center">name</th><th class="fze main-font text-capitalize text-center">course</th><th class="fze main-font text-capitalize text-center">reason</th><th class="fze main-font text-capitalize text-center">date</th></tr></thead>

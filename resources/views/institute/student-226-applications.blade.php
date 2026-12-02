@@ -16,15 +16,15 @@
                 <table class="table table-bordered table-hover mb-0 old-application-student-table">
                     <thead style="background-color:#ffcbc8;">
                         <tr>
-                            <th class="fze text-capitalize" style="color:#7a0202;">#</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">App No</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Name</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Year</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Batch</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                         </tr>
                     </thead>
                     <tbody id="inst-s226-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
@@ -36,16 +36,16 @@
                 <table class="table table-bordered table-hover mb-0 old-application-student-table">
                     <thead style="background-color:#d1e7dd;">
                         <tr>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Sl. No.</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Photo</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Father's Name</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">DOB</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Month</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Sl. No.</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Photo</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Name</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Father's Name</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">DOB</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Year</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Month</th>
                             <th class="fze text-capitalize text-center" style="width:10%;">Action</th>
                         </tr>
                     </thead>
@@ -58,14 +58,14 @@
                 <table class="table table-bordered table-hover mb-0 old-application-student-table">
                     <thead style="background-color:#f8d7da;">
                         <tr>
-                            <th class="fze text-capitalize" style="color:#7a0202;">#</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Reason</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">App No</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Name</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Batch</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Reason</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                         </tr>
                     </thead>
                     <tbody id="inst-s226-rejected-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>

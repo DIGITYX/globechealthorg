@@ -102,14 +102,14 @@
 
     /* ---------- 2. Council header (admin info) ---------- */
     $sectionCfg = collect(config('document_codes.sections'))->firstWhere('key', $section) ?: [];
-    $orgName  = $auth?->organisationLabel() ?: ($sectionCfg['organisation'] ?? 'Globe Allied Healthcare Skill Council');
-    $orgCode  = $sectionCfg['org_code'] ?? 'GAHSC';
+    $orgName  = $auth?->organisationLabel() ?: ($sectionCfg['organisation'] ?? org_name('Globe Allied Healthcare Skill Council'));
+    $orgCode  = $sectionCfg['org_code'] ?? org_short('GAHSC');
 
     $adminInfo = \App\Models\AdminInfo::where('is_active', 1)->first()
         ?: \App\Models\AdminInfo::first();
-    $orgAddress = $adminInfo->address ?? 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074';
-    $orgPhone   = $adminInfo->phone   ?? '+91 9432 719 713';
-    $orgEmail   = $adminInfo->email   ?? 'globechealth@gmail.com';
+    $orgAddress = $adminInfo->address ?? ('' . org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074'));
+    $orgPhone   = $adminInfo->phone   ?? org_contact('phone', '+91 9432 719 713');
+    $orgEmail   = $adminInfo->email   ?? org_contact('email', 'globechealth@gmail.com');
     $orgWeb     = rtrim((string) ($adminInfo->website ?? ''), '/') ?: 'https://globechealth.ac.in';
 
     /* ---------- 3. Signatory + official seal (add_sign) ---------- */
@@ -238,7 +238,7 @@
         . '<circle cx="32" cy="32" r="4.5" fill="#7a0f14" stroke="#c9a24d" stroke-width="1.5"/></g>';
 @endphp
 <style>
-    /* ================= GAHSC certificate sheet (design) ================= */
+    /* ================= {{ org_short('GAHSC') }} certificate sheet (design) ================= */
     :root {
         --maroon: #7a0f14; --gold: #c9a24d; --green: #1d5a2e;
         --paper: #fdf7e6; --ink: #2b2320;
@@ -334,7 +334,7 @@
     @media (max-width: 520px) { .page-wrap { zoom: .45; } }
 
     /* =====================================================================
-       GAHSC CERTIFICATE SERIES
+       {{ org_short('GAHSC') }} CERTIFICATE SERIES
        Provisional / Character / Bonafide / Transfer / Course Completion /
        Attendance Certificate / Consolidated Marksheet.
        The shared classes below are the ones the approved design files reuse;
@@ -600,7 +600,7 @@
     <div class="page-wrap"><div class="page {{ $docClass }}{{ !empty($dupDoc) ? ' dup' : '' }}">
         <div class="frame-1"></div><div class="frame-2"></div>
         <div class="watermark">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="" onerror="this.style.display='none'">
+            <img src="{{ brand_asset('assets/images/logo.png') }}" alt="" onerror="this.style.display='none'">
         </div>
         <div class="corner tl"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">{!! $ornInner !!}</svg></div>
         <div class="corner tr"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">{!! $ornInner !!}</svg></div>

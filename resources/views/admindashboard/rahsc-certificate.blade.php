@@ -105,7 +105,7 @@
 
   <div class="abs sr-no">SR. NO. {{ $studentData->serial_no ?? 'N/A' }}</div>
 
-  <img class="abs logo" src="{{ asset('assets/images/old-logo.webp') }}" alt="RAHSC Logo">
+  <img class="abs logo" src="{{ brand_asset('assets/images/old-logo.webp') }}" alt="RAHSC Logo">
 
   <div class="abs photo-box">
     @php

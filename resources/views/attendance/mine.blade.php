@@ -7,7 +7,7 @@
         <section class="ma-wrap">
             <div class="card border-0 shadow-sm"><div class="card-body">
                 <div class="ma-head">
-                    <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="ma-head-img" width="1800" height="360">
+                    <img src="{{ brand_asset('assets/images/admission-form-header.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="ma-head-img" width="1800" height="360">
                     <div class="ma-head-title">MY ATTENDANCE</div>
                 </div>
                 <x-student-bar />
@@ -52,16 +52,16 @@
     </main>
     @section('extracss')
     <style>
-        #my-att { background: #7a020221; }
+        #my-att { background: {{ brand('primary', '#7a0202') }}21; }
         #my-att .ma-wrap { padding: 2.5rem clamp(12px, 4vw, 72px); }
         #my-att .ma-head { text-align: center; margin-bottom: 18px; }
         #my-att .ma-head-img { display: block; margin: 0 auto; width: 100%; max-width: 560px; height: auto; }
-        #my-att .ma-head-title { display: inline-block; margin-top: 8px; background: #F39A2B; color: #7a0202; font-weight: 800; font-size: 18px; padding: 6px 18px; }
+        #my-att .ma-head-title { display: inline-block; margin-top: 8px; background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7a0202') }}; font-weight: 800; font-size: 18px; padding: 6px 18px; }
         #my-att .ma-box { border: 1px solid #f0dfc0; border-radius: 14px; padding: 18px; background: #fffdf6; margin-bottom: 14px; }
-        #my-att .ma-box h2 { font-size: 18px; font-weight: 800; color: #7a0202; margin: 0 0 6px; }
+        #my-att .ma-box h2 { font-size: 18px; font-weight: 800; color: {{ brand('primary', '#7a0202') }}; margin: 0 0 6px; }
         #my-att .ma-ring { --size: 150px; width: var(--size); height: var(--size); border-radius: 50%; margin: 0 auto; display: grid; place-items: center;
             background: conic-gradient(var(--c) calc(var(--p) * 1%), #f1e6c8 0); }
-        #my-att .ma-ring span { width: 118px; height: 118px; border-radius: 50%; background: #fffdf6; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: #7a0202; }
+        #my-att .ma-ring span { width: 118px; height: 118px; border-radius: 50%; background: #fffdf6; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: {{ brand('primary', '#7a0202') }}; }
         #my-att .ma-bar { height: 8px; border-radius: 4px; background: #f1e6c8; overflow: hidden; }
         #my-att .ma-bar span { display: block; height: 100%; }
         @media (max-width: 767.98px) { #my-att .ma-wrap { padding: 1rem; } }

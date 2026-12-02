@@ -1,7 +1,7 @@
 <x-DefaultLayout>
     <section id="blogs-listing" class="py-5">
         <div class="container-fluid p-5">
-            <div class="card border-0 py-2 shadow-sm mb-4" style="background-color: #7a0202;">
+            <div class="card border-0 py-2 shadow-sm mb-4" style="background-color: {{ brand('primary', '#7a0202') }};">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <h2 class="fw-bold fze-4 second-font text-capitalize text-white">all blogs</h2>
@@ -39,7 +39,7 @@
     @section('extracss')
     <style>
         #blogs-listing {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
             min-height: 100vh;
         }
     </style>

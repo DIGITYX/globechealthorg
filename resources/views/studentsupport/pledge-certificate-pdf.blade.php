@@ -11,7 +11,7 @@
             color: #333;
         }
         .border-frame {
-            border: 6px double #7a0202;
+            border: 6px double {{ brand('primary', '#7a0202') }};
             padding: 30px 40px;
             margin: 10px;
         }
@@ -25,7 +25,7 @@
         .org-name {
             font-size: 20px;
             font-weight: bold;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             margin: 8px 0 2px 0;
         }
         .org-sub {
@@ -36,7 +36,7 @@
             text-align: center;
             font-size: 26px;
             font-weight: bold;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             letter-spacing: 4px;
             margin: 24px 0 6px 0;
             text-transform: uppercase;
@@ -50,7 +50,7 @@
         .photo-box {
             width: 100px;
             height: 120px;
-            border: 2px solid #7a0202;
+            border: 2px solid {{ brand('primary', '#7a0202') }};
             text-align: center;
             color: #999;
             font-size: 10px;
@@ -65,7 +65,7 @@
         .highlight-name {
             font-size: 17px;
             font-weight: bold;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             text-decoration: underline;
         }
         .details-table {
@@ -86,7 +86,7 @@
             margin: 22px 30px;
             padding: 14px 18px;
             background-color: #fff8e1;
-            border-left: 4px solid #FBD13A;
+            border-left: 4px solid {{ brand('accent', '#FBD13A') }};
             font-size: 12px;
             text-align: justify;
             font-style: italic;
@@ -108,7 +108,7 @@
         }
         .cert-footer {
             margin-top: 30px;
-            border-top: 2px solid #7a0202;
+            border-top: 2px solid {{ brand('primary', '#7a0202') }};
             padding-top: 10px;
             text-align: center;
             font-size: 10px;
@@ -128,8 +128,8 @@
             @if($logoBase64)
             <img src="{{ $logoBase64 }}" class="logo" alt="Logo">
             @endif
-            <div class="org-name">GLOBE ALLIED HEALTHCARE SKILL COUNCIL</div>
-            <div class="org-sub">An Autonomous Council Registered by Government of India</div>
+            <div class="org-name">{{ org_name('GLOBE ALLIED HEALTHCARE SKILL COUNCIL') }}</div>
+            <div class="org-sub">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</div>
         </div>
 
         <div class="cert-title">Certificate of Pledge</div>
@@ -191,7 +191,7 @@
     </div>
 
     <div class="cert-footer">
-        <p><strong>Globe Allied Healthcare Skill Council</strong> — Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074</p>
+        <p><strong>{{ org_name('Globe Allied Healthcare Skill Council') }}</strong> — {{ org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074') }}</p>
         <p style="font-size: 9px; margin-top: 6px;">This is a computer-generated certificate and does not require a physical signature.</p>
     </div>
 </body>

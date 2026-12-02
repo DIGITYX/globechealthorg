@@ -4,7 +4,7 @@
             <div class="card">
                 <div class="card-body py-1">
                     <div class="d-flex justify-content-between align-items-center">
-                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+                        <img class="website-logo" src="{{ brand_asset('assets/images/logo.png') }}" alt="web-logo">
                         <div>
                             <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
                             <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
@@ -17,7 +17,7 @@
                     <div class="d-flex mt-2 justify-content-between">
                         <div></div>
                         <div class="ps-5 ms-5">
-                            <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
+                            <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">CONSOLIDATED STATEMENT OF MARKS</h5>
                             <p class="text-center mt-2 main-font" style="font-weight: 700;">Complete Course Record</p>
                         </div>
@@ -67,23 +67,23 @@
                         <h6 class="main-font fw-bold text-center" style="background-color: #F59B29; color: white; padding: 5px;">
                             {{ $year }} ({{ $firstMark->exam_held_date ?? '' }})
                         </h6>
-                        <table class="mt-1" style="border: 2px solid #7a0202; width: 100%;">
+                        <table class="mt-1" style="border: 2px solid {{ brand('primary', '#7a0202') }}; width: 100%;">
                             <tr>
-                                <th rowspan="2" class="main-font p-1 border-right" style="border: 1px solid #7a0202;">SL NO.</th>
-                                <th rowspan="2" class="main-font p-1 border-right" style="border: 1px solid #7a0202;">SUBJECT CODE</th>
-                                <th rowspan="2" class="main-font p-1 border-right" style="border: 1px solid #7a0202;">SUBJECT NAME</th>
-                                <th colspan="2" class="main-font p-1 text-center" style="border: 1px solid #7a0202;">MAXIMUM MARKS</th>
-                                <th colspan="2" class="main-font p-1 text-center" style="border: 1px solid #7a0202;">MARKS OBTAINED</th>
-                                <th rowspan="2" class="main-font p-1 text-center" style="border: 1px solid #7a0202;">TOTAL</th>
-                                <th rowspan="2" class="main-font p-1 text-center" style="border: 1px solid #7a0202;">RESULT</th>
-                                <th rowspan="2" class="main-font p-1 text-center" style="border: 1px solid #7a0202;">GRADE</th>
-                                <th rowspan="2" class="main-font p-1 text-center" style="border: 1px solid #7a0202;">GRADE POINT</th>
+                                <th rowspan="2" class="main-font p-1 border-right" style="border: 1px solid {{ brand('primary', '#7a0202') }};">SL NO.</th>
+                                <th rowspan="2" class="main-font p-1 border-right" style="border: 1px solid {{ brand('primary', '#7a0202') }};">SUBJECT CODE</th>
+                                <th rowspan="2" class="main-font p-1 border-right" style="border: 1px solid {{ brand('primary', '#7a0202') }};">SUBJECT NAME</th>
+                                <th colspan="2" class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">MAXIMUM MARKS</th>
+                                <th colspan="2" class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">MARKS OBTAINED</th>
+                                <th rowspan="2" class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">TOTAL</th>
+                                <th rowspan="2" class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">RESULT</th>
+                                <th rowspan="2" class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">GRADE</th>
+                                <th rowspan="2" class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">GRADE POINT</th>
                             </tr>
                             <tr>
-                                <th class="main-font p-1 text-center" style="border: 1px solid #7a0202;">THEORY</th>
-                                <th class="main-font p-1 text-center" style="border: 1px solid #7a0202;">PRACTICAL</th>
-                                <th class="main-font p-1 text-center" style="border: 1px solid #7a0202;">THEORY</th>
-                                <th class="main-font p-1 text-center" style="border: 1px solid #7a0202;">PRACTICAL</th>
+                                <th class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">THEORY</th>
+                                <th class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">PRACTICAL</th>
+                                <th class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">THEORY</th>
+                                <th class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">PRACTICAL</th>
                             </tr>
                             @foreach($yearMarks as $index => $mark)
                             @php
@@ -95,27 +95,27 @@
                                 if (strtolower($mark->result ?? '') === 'fail') $overallResult = 'FAIL';
                             @endphp
                             <tr>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ $index + 1 }}</td>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ ($course->academic_course_short_name ?? 'SUB') }}-{{ $index + 1 }}</td>
-                                <td class="main-font p-1" style="border: 1px solid #7a0202;">{{ $mark->subject_name }}</td>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ $mark->theory_max_marks }}</td>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ $mark->practical_max_marks }}</td>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ $mark->theory_marks }}</td>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ $mark->practical_marks }}</td>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ $mark->total_marks }}</td>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ $mark->result }}</td>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ $mark->grade }}</td>
-                                <td class="main-font p-1 text-center" style="border: 1px solid #7a0202;">{{ $mark->grade_point }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $index + 1 }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ ($course->academic_course_short_name ?? 'SUB') }}-{{ $index + 1 }}</td>
+                                <td class="main-font p-1" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $mark->subject_name }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $mark->theory_max_marks }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $mark->practical_max_marks }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $mark->theory_marks }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $mark->practical_marks }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $mark->total_marks }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $mark->result }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $mark->grade }}</td>
+                                <td class="main-font p-1 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $mark->grade_point }}</td>
                             </tr>
                             @endforeach
                             <tr style="background-color: #f9f0c9;">
-                                <td colspan="3" class="main-font p-1 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $year }} TOTAL</td>
-                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $yearTotalTheoryMax }}</td>
-                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $yearTotalPracticalMax }}</td>
-                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $yearTotalTheory }}</td>
-                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $yearTotalPractical }}</td>
-                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $yearTotalTheory + $yearTotalPractical }}</td>
-                                <td colspan="3" class="main-font p-1 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $yearTotalTheory + $yearTotalPractical >= ($yearTotalTheoryMax + $yearTotalPracticalMax) * 0.4 ? 'PASS' : 'FAIL' }}</td>
+                                <td colspan="3" class="main-font p-1 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $year }} TOTAL</td>
+                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $yearTotalTheoryMax }}</td>
+                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $yearTotalPracticalMax }}</td>
+                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $yearTotalTheory }}</td>
+                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $yearTotalPractical }}</td>
+                                <td class="main-font p-1 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $yearTotalTheory + $yearTotalPractical }}</td>
+                                <td colspan="3" class="main-font p-1 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $yearTotalTheory + $yearTotalPractical >= ($yearTotalTheoryMax + $yearTotalPracticalMax) * 0.4 ? 'PASS' : 'FAIL' }}</td>
                             </tr>
                         </table>
                     </div>
@@ -135,20 +135,20 @@
 
                     {{-- Grand Total --}}
                     <div class="mt-4">
-                        <table style="border: 2px solid #7a0202; width: 100%;">
-                            <tr style="background-color: #7a0202; color: white;">
-                                <td colspan="3" class="main-font p-2 text-center fw-bold" style="border: 1px solid #7a0202;">GRAND TOTAL (All Years Combined)</td>
-                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $grandTotalTheoryMax }}</td>
-                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $grandTotalPracticalMax }}</td>
-                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $grandTotalTheory }}</td>
-                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $grandTotalPractical }}</td>
-                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid #7a0202;">{{ $grandTotalTheory + $grandTotalPractical }}</td>
-                                <td colspan="3" class="main-font p-2 text-center fw-bold" style="border: 1px solid #7a0202;">
+                        <table style="border: 2px solid {{ brand('primary', '#7a0202') }}; width: 100%;">
+                            <tr style="background-color: {{ brand('primary', '#7a0202') }}; color: white;">
+                                <td colspan="3" class="main-font p-2 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">GRAND TOTAL (All Years Combined)</td>
+                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $grandTotalTheoryMax }}</td>
+                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $grandTotalPracticalMax }}</td>
+                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $grandTotalTheory }}</td>
+                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $grandTotalPractical }}</td>
+                                <td class="main-font p-2 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">{{ $grandTotalTheory + $grandTotalPractical }}</td>
+                                <td colspan="3" class="main-font p-2 text-center fw-bold" style="border: 1px solid {{ brand('primary', '#7a0202') }};">
                                     OVERALL: {{ $overallResult }}
                                 </td>
                             </tr>
                             <tr>
-                                <td colspan="11" class="main-font p-2 text-center" style="border: 1px solid #7a0202;">
+                                <td colspan="11" class="main-font p-2 text-center" style="border: 1px solid {{ brand('primary', '#7a0202') }};">
                                     <strong>Percentage:</strong> {{ $grandTotalTheoryMax + $grandTotalPracticalMax > 0 ? round((($grandTotalTheory + $grandTotalPractical) / ($grandTotalTheoryMax + $grandTotalPracticalMax)) * 100, 2) : 0 }}%
                                     | <strong>Total Subjects:</strong> {{ $grandTotalSubjects }}
                                     | <strong>Total Marks:</strong> {{ $grandTotalTheory + $grandTotalPractical }} / {{ $grandTotalTheoryMax + $grandTotalPracticalMax }}
@@ -194,7 +194,7 @@
         #consolidated-marksheet .student-photo {
             height: 120px;
             width: 100px;
-            border: 2px solid #7a0202;
+            border: 2px solid {{ brand('primary', '#7a0202') }};
         }
         @media print {
             #consolidated-marksheet .container {

@@ -1,7 +1,7 @@
 <div class="academics-datesheet-view-data">
 
     {{-- Header --}}
-    <div class="px-3 py-3 mb-3 rounded shadow-sm d-flex justify-content-between align-items-center" style="background-color:#7a0202;">
+    <div class="px-3 py-3 mb-3 rounded shadow-sm d-flex justify-content-between align-items-center" style="background-color:{{ brand('primary', '#7a0202') }};">
         <div>
             <h5 class="fw-bold mb-0 text-white text-capitalize">
                 <i class="bi bi-calendar2-week me-2"></i>Datesheet
@@ -102,23 +102,23 @@
 
     {{-- Entry Table (shown when filters are complete) --}}
     <div id="ds-entry-section" style="display:none;" class="card border-0 shadow-sm mb-3">
-        <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background-color:#7a0202;">
+        <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background-color:{{ brand('primary', '#7a0202') }};">
             <span class="fze fw-semibold text-white">
                 <i class="bi bi-pencil-square me-2"></i>Fill Exam Schedule
             </span>
-            <span id="ds-entry-label" class="fze" style="color:#FBD13A;"></span>
+            <span id="ds-entry-label" class="fze" style="color:{{ brand('accent', '#FBD13A') }};"></span>
         </div>
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-bordered table-hover mb-0" id="ds-entry-table">
-                    <thead style="background-color:#ffcbc8; border-bottom:2px solid #7a0202;">
+                    <thead style="background-color:#ffcbc8; border-bottom:2px solid {{ brand('primary', '#7a0202') }};">
                         <tr>
-                            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid #7a0202; width:4%;">#</th>
-                            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">Subject</th>
-                            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid #7a0202; width:10%;">Year / Sem</th>            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">Exam Date <span class="text-danger">*</span></th>
-            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">Start Time <span class="text-danger">*</span></th>
-            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">End Time <span class="text-danger">*</span></th>
-            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid #7a0202; width:8%;">Max Hours</th>
+                            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid {{ brand('primary', '#7a0202') }}; width:4%;">#</th>
+                            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid {{ brand('primary', '#7a0202') }};">Subject</th>
+                            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid {{ brand('primary', '#7a0202') }}; width:10%;">Year / Sem</th>            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid {{ brand('primary', '#7a0202') }};">Exam Date <span class="text-danger">*</span></th>
+            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid {{ brand('primary', '#7a0202') }};">Start Time <span class="text-danger">*</span></th>
+            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid {{ brand('primary', '#7a0202') }};">End Time <span class="text-danger">*</span></th>
+            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid {{ brand('primary', '#7a0202') }}; width:8%;">Max Hours</th>
                         </tr>
                     </thead>
                     <tbody id="ds-entry-tbody"></tbody>
@@ -141,7 +141,7 @@
 
     {{-- Saved Records Table (always visible) --}}
     <div class="card border-0 shadow-sm">
-        <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background-color:#7a0202;">
+        <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background-color:{{ brand('primary', '#7a0202') }};">
             <span class="fze fw-semibold text-white">
                 <i class="bi bi-table me-2"></i>Saved Datesheets
             </span>
@@ -149,7 +149,7 @@
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-bordered table-hover mb-0">
-                    <thead style="background-color:#ffcbc8; border-bottom:2px solid #7a0202;">
+                    <thead style="background-color:#ffcbc8; border-bottom:2px solid {{ brand('primary', '#7a0202') }};">
                         <tr>
                             <th class="fze fw-bold main-font py-2 text-center">#</th>
                             <th class="fze fw-bold main-font py-2">Department</th>
@@ -177,7 +177,7 @@
 <div class="modal fade" id="edit-datesheet-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-sm">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze fw-semibold text-white" id="edit-datesheet-modalLabel">
                     <i class="bi bi-pencil-square me-1"></i>Edit Datesheet Entry
                 </h5>

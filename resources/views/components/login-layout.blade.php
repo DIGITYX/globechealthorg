@@ -5,7 +5,7 @@
     @endif
     <section id="{{ $pagename }}">
         <div class="d-flex justify-content-center align-items-center w-100 h-100">
-            <div class="card shadow-sm border-0 rounded p-4" style="width: 35%; background-color: #fbd13a9c;">
+            <div class="card shadow-sm border-0 rounded p-4" style="width: 35%; background-color: {{ brand('accent', '#fbd13a') }}9c;">
                 <div class="card-body">
                     <h2 class="text-uppercase fze-3 main-font text-center fw-bold mb-4">{{ $pagename }} login</h2>
                     <form method="POST" @if($pagename)action="{{ route($pagename . '-login-form') }}" @endif>

@@ -5,7 +5,7 @@
         <span class="ms-auto small text-muted align-self-center">Monthly salary bill (active): <strong>{{ \App\Services\FeeService::inr($payroll) }}</strong></span>
     </div>
     <div class="pp-card mb-3">
-        <details {{ $emps->isEmpty() && $show === 'active' ? 'open' : '' }}><summary class="fw-semibold" style="color:#7a0202"><i class="bi bi-person-plus me-1"></i>Add an employee</summary>
+        <details {{ $emps->isEmpty() && $show === 'active' ? 'open' : '' }}><summary class="fw-semibold" style="color:{{ brand('primary', '#7a0202') }}"><i class="bi bi-person-plus me-1"></i>Add an employee</summary>
             @include('erp.hr._form', ['e' => null, 'action' => route('erp-employee-store')])
         </details>
     </div>

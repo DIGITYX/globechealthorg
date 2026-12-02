@@ -25,9 +25,9 @@ class MembershipSubContent
         'label' => 'Hero banner',
         'defaults' => 
         array (
-          'subtitle' => 'Globe Allied Healthcare Skill Council',
+          'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
           'title' => 'Awards &amp; <span>Recognition</span>',
-          'body' => 'GAHSC believes that meaningful achievements, professional contribution, educational excellence, innovation and community service deserve appropriate appreciation. Explore our recognition framework, award categories and nomination process.',
+          'body' => ('' . org_short('GAHSC') . ' believes that meaningful achievements, professional contribution, educational excellence, innovation and community service deserve appropriate appreciation. Explore our recognition framework, award categories and nomination process.'),
         ),
       ),
       'motto' => 
@@ -156,9 +156,9 @@ class MembershipSubContent
         'label' => 'Hero banner',
         'defaults' => 
         array (
-          'subtitle' => 'Globe Allied Healthcare Skill Council',
+          'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
           'title' => 'Award <span>Nomination</span>',
-          'body' => 'GAHSC gives eligible individuals and organisations the opportunity to nominate deserving candidates for appropriate awards and recognition programmes, recognising meaningful achievement in education, healthcare, skill development, research, innovation, community service and more.',
+          'body' => ('' . org_short('GAHSC') . ' gives eligible individuals and organisations the opportunity to nominate deserving candidates for appropriate awards and recognition programmes, recognising meaningful achievement in education, healthcare, skill development, research, innovation, community service and more.'),
         ),
       ),
       'motto' => 
@@ -218,7 +218,7 @@ class MembershipSubContent
             ),
             3 => 
             array (
-              'title' => 'Do I need to be a GAHSC member to nominate someone?',
+              'title' => ('Do I need to be a ' . org_short('GAHSC') . ' member to nominate someone?'),
               'text' => 'Not necessarily. The requirement depends on the particular award programme.',
             ),
             4 => 
@@ -239,7 +239,7 @@ class MembershipSubContent
             7 => 
             array (
               'title' => 'Can supporting documents be requested later?',
-              'text' => 'Yes. GAHSC may request additional information or evidence during verification.',
+              'text' => ('Yes. ' . org_short('GAHSC') . ' may request additional information or evidence during verification.'),
             ),
             8 => 
             array (
@@ -277,9 +277,9 @@ class MembershipSubContent
         'label' => 'Hero banner',
         'defaults' => 
         array (
-          'subtitle' => 'Globe Allied Healthcare Skill Council',
+          'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
           'title' => 'Honorary <span>Awards</span>',
-          'body' => 'GAHSC may provide Honorary Awards / Honorary Recognition to suitably distinguished individuals whose achievements, professional contribution, educational service, research, innovation, leadership, humanitarian contribution or social impact are considered worthy of special recognition.',
+          'body' => ('' . org_short('GAHSC') . ' may provide Honorary Awards / Honorary Recognition to suitably distinguished individuals whose achievements, professional contribution, educational service, research, innovation, leadership, humanitarian contribution or social impact are considered worthy of special recognition.'),
         ),
       ),
       'motto' => 
@@ -349,7 +349,7 @@ class MembershipSubContent
             ),
             5 => 
             array (
-              'title' => 'Is GAHSC membership compulsory?',
+              'title' => ('Is ' . org_short('GAHSC') . ' membership compulsory?'),
               'text' => 'Not necessarily. The requirement depends on the particular programme.',
             ),
             6 => 
@@ -360,7 +360,7 @@ class MembershipSubContent
             7 => 
             array (
               'title' => 'Will documents be verified?',
-              'text' => 'GAHSC may request verification where appropriate.',
+              'text' => ('' . org_short('GAHSC') . ' may request verification where appropriate.'),
             ),
             8 => 
             array (
@@ -408,9 +408,9 @@ class MembershipSubContent
         'label' => 'Hero banner',
         'defaults' => 
         array (
-          'subtitle' => 'Globe Allied Healthcare Skill Council',
+          'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
           'title' => 'Social &amp; Community <span>Engagement</span>',
-          'body' => 'GAHSC recognises the importance of community participation, social responsibility and meaningful engagement beyond the classroom and workplace. Eligible members, volunteers, professionals, students, institutions and other contributors can take part in suitable activities that support education, awareness, skill development and community development.',
+          'body' => ('' . org_short('GAHSC') . ' recognises the importance of community participation, social responsibility and meaningful engagement beyond the classroom and workplace. Eligible members, volunteers, professionals, students, institutions and other contributors can take part in suitable activities that support education, awareness, skill development and community development.'),
         ),
       ),
       'motto' => 
@@ -464,7 +464,7 @@ class MembershipSubContent
             ),
             1 => 
             array (
-              'title' => 'Do I have to be a GAHSC member?',
+              'title' => ('Do I have to be a ' . org_short('GAHSC') . ' member?'),
               'text' => 'Not necessarily. Requirements may vary by activity.',
             ),
             2 => 
@@ -517,7 +517,7 @@ class MembershipSubContent
         'defaults' => 
         array (
           'title' => '',
-          'body' => 'GAHSC encourages eligible individuals and organisations to contribute responsibly towards meaningful educational, professional and community initiatives.',
+          'body' => ('' . org_short('GAHSC') . ' encourages eligible individuals and organisations to contribute responsibly towards meaningful educational, professional and community initiatives.'),
         ),
       ),
     ),
@@ -533,9 +533,9 @@ class MembershipSubContent
         'label' => 'Hero banner',
         'defaults' => 
         array (
-          'subtitle' => 'Globe Allied Healthcare Skill Council',
+          'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
           'title' => 'Join as a <span>Consultant</span>',
-          'body' => 'GAHSC invites suitably qualified and experienced professionals to contribute as Consultants, Subject Experts, Trainers, Advisors or Professional Resource Persons across academic, skill-development, healthcare, allied healthcare, research, technology and organisational activities.',
+          'body' => ('' . org_short('GAHSC') . ' invites suitably qualified and experienced professionals to contribute as Consultants, Subject Experts, Trainers, Advisors or Professional Resource Persons across academic, skill-development, healthcare, allied healthcare, research, technology and organisational activities.'),
         ),
       ),
       'motto' => 
@@ -585,7 +585,7 @@ class MembershipSubContent
             ),
             1 => 
             array (
-              'title' => 'Do I need to be a GAHSC member?',
+              'title' => ('Do I need to be a ' . org_short('GAHSC') . ' member?'),
               'text' => 'Not necessarily, unless a particular consultancy opportunity specifies membership as a requirement.',
             ),
             2 => 
@@ -664,9 +664,9 @@ class MembershipSubContent
         'label' => 'Hero banner',
         'defaults' => 
         array (
-          'subtitle' => 'Globe Allied Healthcare Skill Council',
+          'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
           'title' => 'Volunteer <span>With Us</span>',
-          'body' => 'GAHSC welcomes eligible individuals who are interested in contributing their time, knowledge, skills and experience to suitable educational, professional, community and social initiatives, while developing teamwork, communication, leadership and practical organisational skills.',
+          'body' => ('' . org_short('GAHSC') . ' welcomes eligible individuals who are interested in contributing their time, knowledge, skills and experience to suitable educational, professional, community and social initiatives, while developing teamwork, communication, leadership and practical organisational skills.'),
         ),
       ),
       'motto' => 
@@ -720,7 +720,7 @@ class MembershipSubContent
             ),
             1 => 
             array (
-              'title' => 'Do I need to be a GAHSC member?',
+              'title' => ('Do I need to be a ' . org_short('GAHSC') . ' member?'),
               'text' => 'Not necessarily, unless a particular volunteer activity requires membership.',
             ),
             2 => 

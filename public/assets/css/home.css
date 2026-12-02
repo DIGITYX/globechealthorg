@@ -1,22 +1,22 @@
 /*
  * Home page design layer (loaded only on the home page).
- * Brand: maroon #7A0202, yellow #FBD13A, cream #F9EFC8, green #1B6F1B, orange #F39A2B. Font: Montserrat.
+ * Brand: maroon var(--brand-primary, #7A0202), yellow var(--brand-accent, #FBD13A), cream var(--brand-soft, #F9EFC8), green #1B6F1B, orange var(--brand-orange, #F39A2B). Font: Montserrat.
  * Every existing section and its admin-managed content stays; this file only adds
  * the hero, the three new sections and a consistent look for the rest.
  */
 :root {
-    --h-maroon: #7A0202;
-    --h-maroon-dark: #4d0101;
-    --h-yellow: #FBD13A;
-    --h-cream: #F9EFC8;
+    --h-maroon: var(--brand-primary, #7A0202);
+    --h-maroon-dark: var(--brand-primary-dark, #4d0101);
+    --h-yellow: var(--brand-accent, #FBD13A);
+    --h-cream: var(--brand-soft, #F9EFC8);
     --h-cream-2: #FFF8E4;
     --h-green: #1B6F1B;
-    --h-orange: #F39A2B;
+    --h-orange: var(--brand-orange, #F39A2B);
     --h-ink: #2b1a1a;
     --h-muted: #6b5b5b;
     --h-radius: 16px;
-    --h-shadow: 0 10px 30px rgba(122, 2, 2, .10);
-    --h-shadow-hover: 0 16px 40px rgba(122, 2, 2, .18);
+    --h-shadow: 0 10px 30px rgba(var(--brand-primary-rgb, 122, 2, 2), .10);
+    --h-shadow-hover: 0 16px 40px rgba(var(--brand-primary-rgb, 122, 2, 2), .18);
 }
 
 /* ---------- Hero ---------- */
@@ -30,7 +30,7 @@
         display: flex;
         align-items: center;
         overflow: hidden;
-        background: radial-gradient(1200px 600px at 80% 20%, #a3150f 0%, var(--h-maroon) 45%, var(--h-maroon-dark) 100%);
+        background: radial-gradient(1200px 600px at 80% 20%, var(--brand-primary-light, #a3150f) 0%, var(--h-maroon) 45%, var(--h-maroon-dark) 100%);
         color: #fff;
     }
     .home-hero .hero-media { position: absolute; inset: 0; z-index: 0; }
@@ -39,13 +39,13 @@
     .home-hero::before {
         content: '';
         position: absolute; inset: 0; z-index: 1;
-        background: linear-gradient(100deg, rgba(60, 0, 0, .85) 0%, rgba(122, 2, 2, .6) 34%, rgba(122, 2, 2, .12) 62%, rgba(0, 0, 0, 0) 100%);
+        background: linear-gradient(100deg, rgba(var(--brand-primary-deep-rgb, 60, 0, 0), .85) 0%, rgba(var(--brand-primary-rgb, 122, 2, 2), .6) 34%, rgba(var(--brand-primary-rgb, 122, 2, 2), .12) 62%, rgba(0, 0, 0, 0) 100%);
     }
     .home-hero .hero-inner { position: relative; z-index: 2; width: 100%; padding: 56px clamp(16px, 5vw, 72px); }
     .home-hero .hero-copy { max-width: 760px; }
     .home-hero .hero-chip {
         display: inline-flex; align-items: center; gap: 8px;
-        background: rgba(251, 209, 58, .14); border: 1px solid rgba(251, 209, 58, .45);
+        background: rgba(var(--brand-accent-rgb, 251, 209, 58), .14); border: 1px solid rgba(var(--brand-accent-rgb, 251, 209, 58), .45);
         color: var(--h-yellow); font-weight: 600; font-size: 13px; letter-spacing: .3px;
         padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
     }
@@ -61,8 +61,8 @@
         padding: 13px 22px; border-radius: 12px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
     }
     .hbtn:hover { transform: translateY(-2px); }
-    .hbtn-primary { background: var(--h-yellow); color: var(--h-maroon); box-shadow: 0 8px 24px rgba(251, 209, 58, .35); }
-    .hbtn-primary:hover { color: var(--h-maroon); box-shadow: 0 12px 30px rgba(251, 209, 58, .5); }
+    .hbtn-primary { background: var(--h-yellow); color: var(--h-maroon); box-shadow: 0 8px 24px rgba(var(--brand-accent-rgb, 251, 209, 58), .35); }
+    .hbtn-primary:hover { color: var(--h-maroon); box-shadow: 0 12px 30px rgba(var(--brand-accent-rgb, 251, 209, 58), .5); }
     .hbtn-ghost { border: 1.5px solid rgba(255, 255, 255, .75); color: #fff; }
     .hbtn-ghost:hover { background: #fff; color: var(--h-maroon); }
     .hbtn-text { color: var(--h-yellow); padding-left: 6px; padding-right: 6px; }
@@ -79,7 +79,7 @@
 
     @media (max-width: 767.98px) {
         #main-content.home-hero { min-height: 0; }
-        .home-hero::before { background: linear-gradient(180deg, rgba(60, 0, 0, .55) 0%, rgba(122, 2, 2, .72) 55%, rgba(77, 1, 1, .9) 100%); }
+        .home-hero::before { background: linear-gradient(180deg, rgba(var(--brand-primary-deep-rgb, 60, 0, 0), .55) 0%, rgba(var(--brand-primary-rgb, 122, 2, 2), .72) 55%, rgba(var(--brand-primary-deep-rgb, 77, 1, 1), .9) 100%); }
         .home-hero .hero-inner { padding: 36px 16px 44px; }
         .home-hero .hero-ctas .hbtn { flex: 1 1 100%; justify-content: center; }
         .home-hero .hero-ctas .hbtn-text { flex: 0 0 auto; margin: 0 auto; }
@@ -121,7 +121,7 @@
 /* ---------- Future careers ---------- */
 .future-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; }
 .future-intro { position: sticky; top: calc(var(--site-header-h, 120px) + 16px); background: var(--h-maroon); color: #fff; border-radius: var(--h-radius); padding: 30px 26px; box-shadow: var(--h-shadow); }
-.future-intro .sec-eyebrow { color: var(--h-yellow); background: rgba(251, 209, 58, .14); }
+.future-intro .sec-eyebrow { color: var(--h-yellow); background: rgba(var(--brand-accent-rgb, 251, 209, 58), .14); }
 .future-intro h2 { font-weight: 800; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.2; margin: 0 0 12px; color: #fff; }
 .future-intro p { color: #f6dede; line-height: 1.65; font-size: 15px; }
 .future-intro .hbtn { margin-top: 6px; }

@@ -14,29 +14,29 @@
             body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
         body { font-family: 'Montserrat', sans-serif; background: #f5f5f5; }
-        .card-wrapper { max-width: 750px; margin: 30px auto; background: #fff; border: 2px solid #7a0202; padding: 40px; }
+        .card-wrapper { max-width: 750px; margin: 30px auto; background: #fff; border: 2px solid {{ brand('primary', '#7a0202') }}; padding: 40px; }
         .header-logo { height: 80px; }
-        .title-bar { background-color: #7a0202; color: #fff; padding: 8px 20px; text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 2px; margin: 15px 0; }
-        .sub-title { text-align: center; font-size: 13px; color: #7a0202; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; }
+        .title-bar { background-color: {{ brand('primary', '#7a0202') }}; color: #fff; padding: 8px 20px; text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 2px; margin: 15px 0; }
+        .sub-title { text-align: center; font-size: 13px; color: {{ brand('primary', '#7a0202') }}; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; }
         .info-table td { padding: 5px 10px; font-size: 13px; }
-        .info-table td:first-child { font-weight: 700; width: 38%; color: #7a0202; }
+        .info-table td:first-child { font-weight: 700; width: 38%; color: {{ brand('primary', '#7a0202') }}; }
         .info-table td:nth-child(2) { width: 5%; }
-        .marks-table th { background-color: #7a0202; color: #fff; font-size: 12px; text-align: center; padding: 6px; }
+        .marks-table th { background-color: {{ brand('primary', '#7a0202') }}; color: #fff; font-size: 12px; text-align: center; padding: 6px; }
         .marks-table td { font-size: 12px; text-align: center; padding: 5px; }
-        .sign-section { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px dashed #7a0202; }
+        .sign-section { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px dashed {{ brand('primary', '#7a0202') }}; }
         .sign-box { text-align: center; }
         .sign-box img { height: 40px; display: block; margin: 0 auto 5px; }
-        .sign-label { font-size: 11px; font-weight: 700; color: #7a0202; text-transform: uppercase; }
-        .footer-bar { background-color: #7a0202; color: #fff; text-align: center; padding: 6px; font-size: 11px; margin-top: 20px; }
+        .sign-label { font-size: 11px; font-weight: 700; color: {{ brand('primary', '#7a0202') }}; text-transform: uppercase; }
+        .footer-bar { background-color: {{ brand('primary', '#7a0202') }}; color: #fff; text-align: center; padding: 6px; font-size: 11px; margin-top: 20px; }
     </style>
 </head>
 <body>
     <div class="card-wrapper" id="printableArea">
         <div class="d-flex justify-content-between align-items-center mb-2">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="header-logo">
+            <img src="{{ brand_asset('assets/images/logo.png') }}" alt="logo" class="header-logo">
             <div class="text-end">
-                <div style="color:#7a0202; font-weight:800; font-size:18px;">GLOBE ALLIED</div>
-                <div style="background:#f59b29; color:#7a0202; font-weight:800; font-size:13px; padding:3px 12px; border-radius:20px;">HEALTHCARE SKILL COUNCIL</div>
+                <div style="color:{{ brand('primary', '#7a0202') }}; font-weight:800; font-size:18px;">GLOBE ALLIED</div>
+                <div style="background:#f59b29; color:{{ brand('primary', '#7a0202') }}; font-weight:800; font-size:13px; padding:3px 12px; border-radius:20px;">HEALTHCARE SKILL COUNCIL</div>
             </div>
         </div>
 
@@ -55,7 +55,7 @@
         {{-- Marks Table --}}
         @if($marksheets->isNotEmpty())
         @foreach($marksheets->groupBy('syllabus_year') as $year => $subjects)
-        <div class="mb-1" style="font-weight:700; color:#7a0202; font-size:13px;">{{ $year }}</div>
+        <div class="mb-1" style="font-weight:700; color:{{ brand('primary', '#7a0202') }}; font-size:13px;">{{ $year }}</div>
         <table class="marks-table table table-bordered mb-3">
             <thead>
                 <tr>
@@ -88,7 +88,7 @@
         </table>
         @endforeach
         @else
-        <p class="text-center" style="color:#7a0202;">No marks available</p>
+        <p class="text-center" style="color:{{ brand('primary', '#7a0202') }};">No marks available</p>
         @endif
 
         <div class="sign-section">
@@ -108,11 +108,11 @@
                 @if($sign && $sign->director_academics)
                 <img src="{{ url('storage') . '/' . $sign->director_academics }}" alt="sign">
                 @endif
-                <div class="sign-label">Globe Allied Healthcare Skill Council</div>
+                <div class="sign-label">{{ org_name('Globe Allied Healthcare Skill Council') }}</div>
             </div>
         </div>
 
-        <div class="footer-bar">Globe Allied Healthcare Skill Council &bull; Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074</div>
+        <div class="footer-bar">{{ org_name('Globe Allied Healthcare Skill Council') }} &bull; {{ org_contact('address', 'Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074') }}</div>
     </div>
 
     <div class="no-print text-center mt-3 mb-5">

@@ -45,7 +45,7 @@ class AboutUsContent extends Model
                         'title' => '',
                     ]],
                     'about_block' => ['type' => 'single', 'label' => 'About Block (heading + text)', 'defaults' => [
-                        'title' => 'About Us', 'subtitle' => 'Globe Allied Healthcare Skill Council', 'body' => 'Globe Allied Healthcare Skill Council (GAHSC) is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.',
+                        'title' => 'About Us', 'subtitle' => org_name('Globe Allied Healthcare Skill Council'), 'body' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.'),
                     ]],
                     'mission' => ['type' => 'single', 'label' => 'Our Mission', 'defaults' => [
                         'title' => 'Our Mission', 'body' => 'We strive to develop a skilled workforce equipped with practical knowledge and hands-on experience in various healthcare domains. Our programs focus on producing competent professionals ready to contribute effectively to hospitals, clinics, and healthcare institutions.',
@@ -106,7 +106,7 @@ class AboutUsContent extends Model
                 'nav' => 'Our Vision & Mission',
                 'sections' => [
                     'intro' => ['type' => 'single', 'label' => 'Intro Card (heading + paragraph)', 'defaults' => [
-                        'title' => 'Globe Allied Healthcare Skill Council', 'body' => 'Globe Allied Healthcare Skill Council (GAHSC) is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.',
+                        'title' => org_name('Globe Allied Healthcare Skill Council'), 'body' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.'),
                     ]],
                     'top_cards' => ['type' => 'items', 'label' => 'Top 3 Cards (title + text) — fixed 3, left to right', 'fields' => ['title', 'text'], 'defaults' => [
                         'items' => [
@@ -132,21 +132,21 @@ class AboutUsContent extends Model
                 'nav' => 'Director Message',
                 'sections' => [
                     'message' => ['type' => 'single', 'label' => 'Signature (name + designation)', 'defaults' => [
-                        'title' => 'Mr. Prasenjit N Sahu', 'subtitle' => 'Director, Globe Allied Healthcare Skill Council',
+                        'title' => 'Mr. Prasenjit N Sahu', 'subtitle' => ('Director, ' . org_name('Globe Allied Healthcare Skill Council') . ''),
                     ]],
                     'paras' => ['type' => 'items', 'label' => 'Message Paragraphs (text only) — fixed 5, in order', 'fields' => ['text'], 'defaults' => [
                         'items' => [
-                            ['text' => 'Welcome to the Globe Allied Healthcare Skill Council (GAHSC), where we are committed to shaping the future of healthcare by equipping aspiring professionals with industry-relevant skills and knowledge.'],
-                            ['text' => 'The healthcare sector is rapidly evolving, demanding skilled individuals who can contribute effectively to patient care and medical advancements. At GAHSC, we bridge the gap between academic learning and practical expertise.'],
-                            ['text' => 'At GAHSC, we bridge the gap between academic learning and practical expertise through our high-quality vocational training programs. Our diverse range of courses, from nursing assistance to advanced medical technology, ensures that learners gain the necessary competencies to excel in the healthcare industry.'],
+                            ['text' => ('Welcome to the ' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . '), where we are committed to shaping the future of healthcare by equipping aspiring professionals with industry-relevant skills and knowledge.')],
+                            ['text' => ('The healthcare sector is rapidly evolving, demanding skilled individuals who can contribute effectively to patient care and medical advancements. At ' . org_short('GAHSC') . ', we bridge the gap between academic learning and practical expertise.')],
+                            ['text' => ('At ' . org_short('GAHSC') . ', we bridge the gap between academic learning and practical expertise through our high-quality vocational training programs. Our diverse range of courses, from nursing assistance to advanced medical technology, ensures that learners gain the necessary competencies to excel in the healthcare industry.')],
                             ['text' => 'Our mission is to empower students with hands-on training, modern infrastructure, and expert mentorship. With affiliations to top healthcare institutions and real-world exposure through internships and practical training, we prepare candidates to be job-ready from day one.'],
                             ['text' => 'We invite students, healthcare aspirants, and professionals to join us in revolutionizing healthcare education. Together, we can create a skilled workforce dedicated to providing quality medical services to society.'],
                         ],
                     ]],
                     'highlights' => ['type' => 'items', 'label' => 'Highlights (title + text) — fixed 3, left to right', 'fields' => ['title', 'text'], 'defaults' => [
                         'items' => [
-                            ['title' => 'Academia Meets Industry', 'text' => 'GAHSC provides vocational training, bridging academia and industry to develop skilled healthcare professionals through our diverse range of courses.'],
-                            ['title' => 'Job-Ready Empowerment', 'text' => 'GAHSC empowers students with hands-on training, modern infrastructure, and expert mentorship, ensuring they are job-ready from day one.'],
+                            ['title' => 'Academia Meets Industry', 'text' => ('' . org_short('GAHSC') . ' provides vocational training, bridging academia and industry to develop skilled healthcare professionals through our diverse range of courses.')],
+                            ['title' => 'Job-Ready Empowerment', 'text' => ('' . org_short('GAHSC') . ' empowers students with hands-on training, modern infrastructure, and expert mentorship, ensuring they are job-ready from day one.')],
                             ['title' => 'Healthcare Revolution', 'text' => 'We invite students, healthcare aspirants, and professionals to join us in revolutionizing healthcare education. Together, we can create a skilled workforce dedicated to providing quality medical services to society.'],
                         ],
                     ]],
@@ -156,7 +156,7 @@ class AboutUsContent extends Model
                 'nav' => 'Why Choose Us',
                 'sections' => [
                     'intro' => ['type' => 'single', 'label' => 'Intro (heading + paragraph)', 'defaults' => [
-                        'title' => 'Why Choose Us', 'body' => 'Globe Allied Healthcare Skill Council (GAHSC) prepares students for real healthcare jobs. Our courses follow an industry-aligned curriculum, most of the practical training happens in hospitals and clinical settings, and our team supports every student from admission through to placement.',
+                        'title' => 'Why Choose Us', 'body' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') prepares students for real healthcare jobs. Our courses follow an industry-aligned curriculum, most of the practical training happens in hospitals and clinical settings, and our team supports every student from admission through to placement.'),
                     ]],
                     'stats' => ['type' => 'items', 'label' => 'Stat Card (value + label) — fixed 1', 'fields' => ['value', 'title'], 'defaults' => [
                         'items' => [
@@ -171,7 +171,7 @@ class AboutUsContent extends Model
                         ],
                     ]],
                     'product' => ['type' => 'single', 'label' => 'Detail Block (heading + sub + paragraph)', 'defaults' => [
-                        'title' => 'Globe Allied Healthcare Skill Council', 'subtitle' => 'Why Choose Us', 'body' => 'Our industry-aligned courses, led by experienced healthcare professionals, combine practical training, career guidance, and affordable education. With hands-on learning, clinical internships, and diverse healthcare programs, we prepare students for successful careers in the medical field.',
+                        'title' => org_name('Globe Allied Healthcare Skill Council'), 'subtitle' => 'Why Choose Us', 'body' => 'Our industry-aligned courses, led by experienced healthcare professionals, combine practical training, career guidance, and affordable education. With hands-on learning, clinical internships, and diverse healthcare programs, we prepare students for successful careers in the medical field.',
                     ]],
                 ],
             ],
@@ -179,7 +179,7 @@ class AboutUsContent extends Model
                 'nav' => 'Accreditations & Affiliations',
                 'sections' => [
                     'intro' => ['type' => 'single', 'label' => 'Recognitions & Approvals (heading + paragraph)', 'defaults' => [
-                        'title' => 'Recognitions & Approvals', 'body' => 'Globe Allied Healthcare Skill Council (GAHSC) is recognized and approved by leading authorities. We are empowering healthcare professionals with authentic and industry-recognized certifications. Our programs meet industry standards and regulatory requirements.',
+                        'title' => 'Recognitions & Approvals', 'body' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') is recognized and approved by leading authorities. We are empowering healthcare professionals with authentic and industry-recognized certifications. Our programs meet industry standards and regulatory requirements.'),
                     ]],
                     'stats' => ['type' => 'items', 'label' => 'Stats (value + label) — fixed 3, left to right', 'fields' => ['value', 'title'], 'defaults' => [
                         'items' => [
@@ -196,7 +196,7 @@ class AboutUsContent extends Model
                             ['title' => 'Accreditations & Certifications', 'text' => 'Certified Skill Development Partner. Quality-Assured Certification Standards. Recognized under vocational and skill-based education initiatives.'],
                             ['title' => 'Memberships & Alliances', 'text' => 'Member of Healthcare Training Networks. Collaboration with Vocational Training & Skill Development Boards. Partnership with Government & Private Skill Development Organizations.'],
                             ['title' => 'Hospitals & Healthcare Centers', 'text' => 'Our affiliations with leading hospitals and healthcare centers provide students with hands-on practical exposure and internships.'],
-                            ['title' => 'Development & Training Partners', 'text' => 'GAHSC is associated with multiple skill development partners, ensuring the best training resources and methodologies.'],
+                            ['title' => 'Development & Training Partners', 'text' => ('' . org_short('GAHSC') . ' is associated with multiple skill development partners, ensuring the best training resources and methodologies.')],
                         ],
                     ]],
                 ],
@@ -205,20 +205,20 @@ class AboutUsContent extends Model
                 'nav' => 'Student Success Stories',
                 'sections' => [
                     'banner' => ['type' => 'single', 'label' => 'Banner (heading + 2 paragraphs)', 'defaults' => [
-                        'title' => 'GAHSC provides world-class healthcare training with hands-on experience for career success.',
-                        'subtitle' => 'Globe Allied Healthcare Skill Council is dedicated to delivering world-class education an hands-on practical training to aspiring healthcare professionals.',
+                        'title' => ('' . org_short('GAHSC') . ' provides world-class healthcare training with hands-on experience for career success.'),
+                        'subtitle' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' is dedicated to delivering world-class education an hands-on practical training to aspiring healthcare professionals.'),
                         'body' => 'We also provide 100% placement support, ensuring our students achieve successful careers. Join us today and become part of our ever-growing family of accomplished alumni!',
                     ]],
                     'story_card' => ['type' => 'single', 'label' => 'Story Card (heading + text)', 'defaults' => [
                         'title' => 'Student Success Story',
-                        'body' => 'Globe Allied Healthcare Skill Council offers world-class education, hands-on training, and guaranteed placement support for aspiring healthcare professionals.',
+                        'body' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' offers world-class education, hands-on training, and guaranteed placement support for aspiring healthcare professionals.'),
                     ]],
                     'infra' => ['type' => 'single', 'label' => 'Infrastructure (heading + paragraph)', 'defaults' => [
                         'title' => 'State-of-the-Art Infrastructure',
                         'body' => 'Equipped with smart boards, projectors, and ergonomic seating for an enhanced learning experience.Well-equipped labs for medical, diagnostic, and allied healthcare training, including:',
                     ]],
                     'quote' => ['type' => 'single', 'label' => 'Quote (paragraph)', 'defaults' => [
-                        'body' => 'At Globe Allied Healthcare Skill Council (GAHSC), we are committed to social responsibility by fostering healthcare education, improving community well-being, and enhancing skill development for a healthier society.',
+                        'body' => ('At ' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . '), we are committed to social responsibility by fostering healthcare education, improving community well-being, and enhancing skill development for a healthier society.'),
                     ]],
                 ],
             ],
@@ -229,7 +229,7 @@ class AboutUsContent extends Model
                         'title' => 'Our Facilities', 'body' => 'We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.',
                     ]],
                     'banner' => ['type' => 'single', 'label' => 'Banner (left heading + right paragraph)', 'defaults' => [
-                        'title' => 'Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare.', 'subtitle' => 'Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.',
+                        'title' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') offers world-class training and skill development in healthcare.'), 'subtitle' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.'),
                     ]],
                     'facilities' => ['type' => 'items', 'label' => 'Facility Cards (title + paragraph 1 + paragraph 2) — fixed 3', 'fields' => ['title', 'text', 'body'], 'defaults' => [
                         'items' => [
@@ -244,7 +244,7 @@ class AboutUsContent extends Model
                 'nav' => 'Quality Policy',
                 'sections' => [
                     'intro' => ['type' => 'single', 'label' => 'Intro (heading + paragraphs — blank line between paragraphs)', 'defaults' => [
-                        'title' => 'Quality Policy of Globe Allied Healthcare Skill Council', 'body' => "At Globe Allied Healthcare Skill Council (GAHSC), we are committed to providing high-quality healthcare skill education that meets national and international standards. Our goal is to equip healthcare professionals with the knowledge, skills, and ethical values needed to excel in their respective fields.\n\nOur quality policy is centered around excellence, continuous improvement, and industry-relevant training to ensure that our students meet the highest standards of healthcare practice.",
+                        'title' => ('Quality Policy of ' . org_name('Globe Allied Healthcare Skill Council') . ''), 'body' => ("At " . org_name('Globe Allied Healthcare Skill Council') . " (" . org_short('GAHSC') . "), we are committed to providing high-quality healthcare skill education that meets national and international standards. Our goal is to equip healthcare professionals with the knowledge, skills, and ethical values needed to excel in their respective fields.\n\nOur quality policy is centered around excellence, continuous improvement, and industry-relevant training to ensure that our students meet the highest standards of healthcare practice."),
                     ]],
                     'points' => ['type' => 'items', 'label' => 'Policy Cards (title + text) — fixed 6', 'fields' => ['title', 'text'], 'defaults' => [
                         'items' => [
@@ -271,10 +271,10 @@ class AboutUsContent extends Model
                 'nav' => 'Social Responsibility',
                 'sections' => [
                     'main' => ['type' => 'single', 'label' => 'Main Block (small line + effective date + heading)', 'defaults' => [
-                        'title' => 'Social Responsibility at GAHSC', 'subtitle' => 'Our Commitment', 'body' => 'Healthcare Skills for a Healthier Community',
+                        'title' => ('Social Responsibility at ' . org_short('GAHSC') . ''), 'subtitle' => 'Our Commitment', 'body' => 'Healthcare Skills for a Healthier Community',
                     ]],
                     'points' => ['type' => 'single_with_items', 'label' => 'Intro Paragraph + Bullet Points — fixed 4 bullets', 'fields' => ['text'], 'defaults' => [
-                        'body' => 'At Globe Allied Healthcare Skill Council (GAHSC), we believe skilled healthcare workers make communities healthier. Alongside our courses, we work to bring health awareness, basic care and training opportunities to the people who need them most.',
+                        'body' => ('At ' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . '), we believe skilled healthcare workers make communities healthier. Alongside our courses, we work to bring health awareness, basic care and training opportunities to the people who need them most.'),
                         'items' => [
                             ['text' => 'Health awareness and screening camps'],
                             ['text' => 'Skill training for rural and underprivileged youth'],
@@ -310,7 +310,7 @@ class AboutUsContent extends Model
                         ],
                     ]],
                     'cta' => ['type' => 'single', 'label' => 'Bottom CTA (heading + paragraph)', 'defaults' => [
-                        'title' => 'Start Your Healthcare Career With GAHSC',
+                        'title' => ('Start Your Healthcare Career With ' . org_short('GAHSC') . ''),
                         'body' => 'Choose a course, train with experienced professionals and get support all the way to your first job. Apply online today or contact us to find the right course for you.',
                     ]],
                 ],
@@ -997,15 +997,15 @@ HTML,
                 ]],
                 'hero' => ['type' => 'single', 'label' => 'Hero — tag, heading and intro', 'defaults' => [
                     'title' => 'Application for Affiliation',
-                    'subtitle' => 'An Autonomous Council Registered by Government of India',
-                    'body' => 'Institutes and colleges can apply to become affiliated with Globe Allied Healthcare Skill Council. Submit your institute, centre head, infrastructure, staff and governing body details online, with supporting documents.',
+                    'subtitle' => org_tagline('An Autonomous Council Registered by Government of India'),
+                    'body' => ('Institutes and colleges can apply to become affiliated with ' . org_name('Globe Allied Healthcare Skill Council') . '. Submit your institute, centre head, infrastructure, staff and governing body details online, with supporting documents.'),
                 ]],
                 'notice' => ['type' => 'single', 'label' => 'Important note above the fees (heading + text)', 'defaults' => [
                     'title' => 'Please Note',
-                    'body' => 'The “For Head Office Use Only” section of the paper form (date of approval, study centre code, fees received, receipt/draft/cheque no.) is completed by GAHSC and is not part of this online form.',
+                    'body' => ('The “For Head Office Use Only” section of the paper form (date of approval, study centre code, fees received, receipt/draft/cheque no.) is completed by ' . org_short('GAHSC') . ' and is not part of this online form.'),
                 ]],
                 'fees' => ['type' => 'single_with_items', 'label' => 'Affiliation Fees — intro paragraph + fee cards (name, amount, amount in words)', 'fields' => ['title', 'value', 'text'], 'defaults' => [
-                    'body' => 'As per norms of the Council. Payable in Cash / DD / Cheque / NEFT / Online Payment in favour of “Globe Allied Healthcare Skill Council”, payable at Kolkata.',
+                    'body' => ('As per norms of the Council. Payable in Cash / DD / Cheque / NEFT / Online Payment in favour of “' . org_name('Globe Allied Healthcare Skill Council') . '”, payable at Kolkata.'),
                     'items' => [
                         ['title' => 'Affiliation Fee', 'value' => 'Rs. 30,000', 'text' => 'Thirty Thousand'],
                         ['title' => 'Renewal (every 5 years)', 'value' => 'Rs. 10,000', 'text' => 'Ten Thousand'],
@@ -1026,7 +1026,7 @@ HTML,
                     'items' => [
                         ['title' => 'Submit Form & Documents', 'text' => 'Submit the affiliation form with all required documents.'],
                         ['title' => 'Verification & Inspection', 'text' => 'The Council verifies all documents and goes to the institute for inspection.'],
-                        ['title' => 'Affiliation Certificate', 'text' => 'After verification and inspection, Globe Allied Healthcare Skill Council provides the affiliation certificate.'],
+                        ['title' => 'Affiliation Certificate', 'text' => ('After verification and inspection, ' . org_name('Globe Allied Healthcare Skill Council') . ' provides the affiliation certificate.')],
                         ['title' => 'Follow Council Rules', 'text' => 'The affiliated institution/college follows the rules of the Council.'],
                         ['title' => 'Promote Training', 'text' => 'The institution works for the promotion, development, teaching and training of Globe Allied / paramedical.'],
                     ],
@@ -1048,9 +1048,9 @@ HTML,
                 ]],
                 'contact' => ['type' => 'items', 'label' => 'Contact cards (title + text)', 'fields' => ['title', 'text'], 'defaults' => [
                     'items' => [
-                        ['title' => 'Address', 'text' => 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India'],
+                        ['title' => 'Address', 'text' => ('' . org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India'))],
                         ['title' => 'Phone', 'text' => '+91 94327 19713'],
-                        ['title' => 'Email', 'text' => 'globechealth@gmail.com'],
+                        ['title' => 'Email', 'text' => org_contact('email', 'globechealth@gmail.com')],
                         ['title' => 'Website', 'text' => 'globechealth.ac.in'],
                     ],
                 ]],

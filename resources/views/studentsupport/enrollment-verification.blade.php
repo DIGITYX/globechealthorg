@@ -8,7 +8,7 @@
                             <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <center>
-                                        <img src="{{ asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
+                                        <img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">enrollment verification</h4>
                                     </center>
                                     <div class="stepper mt-3">
@@ -22,7 +22,7 @@
                                         </a>
                                     </div>
                                     <div class="evf-info mt-4 fze main-font">
-                                        <p class="fw-bold mb-2" style="color:#7a0202;"><i class="bi bi-info-circle me-1"></i>How it works</p>
+                                        <p class="fw-bold mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-info-circle me-1"></i>How it works</p>
                                         <ol class="ps-3 mb-3">
                                             <li class="mb-1">Fill the form below.</li>
                                             <li class="mb-1">Pay the verification fee (Government applicants are exempt).</li>
@@ -30,7 +30,7 @@
                                             <li class="mb-1">Wait for admin approval — a reference number is issued on approval.</li>
                                             <li>Track everything from the Check Status tab.</li>
                                         </ol>
-                                        <p class="fw-bold mb-2" style="color:#7a0202;"><i class="bi bi-file-earmark-check me-1"></i>Documents needed</p>
+                                        <p class="fw-bold mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-file-earmark-check me-1"></i>Documents needed</p>
                                         <ul class="ps-3 mb-0">
                                             <li>Verification document (all marksheet and certificate in PDF)</li>
                                             <li>ID proof of applicant (JPG / JPEG / PNG)</li>
@@ -45,7 +45,7 @@
                                 <div class="card-body">
 
                                     <div id="enrollment-verification-form-section">
-                                        <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-patch-check me-2"></i>Enrollment Verification Request</h5>
+                                        <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-patch-check me-2"></i>Enrollment Verification Request</h5>
 
                                         @if(session('verification_success'))
                                         <div class="alert alert-success fze alert-dismissible fade show" role="alert">
@@ -63,7 +63,7 @@
                                         <form id="enrollment-verification-form" action="{{ route('enrollment-verification-submit') }}" method="POST" enctype="multipart/form-data">
                                             @csrf
 
-                                            <h6 class="main-font fw-bold fze text-uppercase mt-2 mb-2" style="color:#7a0202;">Applicant Details</h6>
+                                            <h6 class="main-font fw-bold fze text-uppercase mt-2 mb-2" style="color:{{ brand('primary', '#7a0202') }};">Applicant Details</h6>
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
                                                     <label for="evf-applicant-name" class="form-label fze main-font font-500">Applicant Name <span class="text-danger">*</span></label>
@@ -117,7 +117,7 @@
                                                 </div>
                                             </div>
 
-                                            <h6 class="main-font fw-bold fze text-uppercase mt-3 mb-2" style="color:#7a0202;">Verification Details</h6>
+                                            <h6 class="main-font fw-bold fze text-uppercase mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};">Verification Details</h6>
                                             {{-- Enrollment No. comes first: entering it auto-shows the student name. --}}
                                             <div class="row">
                                                 <div class="col-md-6 pe-1 mb-2">
@@ -192,12 +192,12 @@
                                                 $oldPayingRelationship = in_array(old('relationship'), \App\Models\EnrollmentVerification::PAYING_RELATIONSHIPS, true);
                                             @endphp
                                             <div id="evf-payment-section" style="display:{{ $oldPayingRelationship ? 'block' : 'none' }};">
-                                                <h6 class="main-font fw-bold fze text-uppercase mt-3 mb-2" style="color:#7a0202;">Payment Details</h6>
+                                                <h6 class="main-font fw-bold fze text-uppercase mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};">Payment Details</h6>
 
                                                 @if($feeAmount > 0)
                                                 <div class="alert fze main-font mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background-color:#f9f0c9; border:1px solid #f1e4b0;">
-                                                    <span><i class="bi bi-cash-coin me-2" style="color:#7a0202;"></i>You have to pay the verification amount of</span>
-                                                    <span class="fw-bold" style="color:#7a0202; font-size:1.15rem;">₹{{ number_format($feeAmount, 2) }}</span>
+                                                    <span><i class="bi bi-cash-coin me-2" style="color:{{ brand('primary', '#7a0202') }};"></i>You have to pay the verification amount of</span>
+                                                    <span class="fw-bold" style="color:{{ brand('primary', '#7a0202') }}; font-size:1.15rem;">₹{{ number_format($feeAmount, 2) }}</span>
                                                 </div>
                                                 @else
                                                 <div id="evf-fee-not-set" class="alert alert-warning fze mb-3">
@@ -209,7 +209,7 @@
                                                     <div class="col-md-6">
                                                         <div class="card border-0 shadow-sm h-100 evf-payment-option" id="evf-qr-card" style="cursor:pointer; border:2px solid transparent; transition:0.3s;" onclick="selectVerificationPayment('qr')">
                                                             <div class="card-body text-center py-3">
-                                                                <i class="bi bi-qr-code-scan" style="font-size:2.5rem; color:#7a0202;"></i>
+                                                                <i class="bi bi-qr-code-scan" style="font-size:2.5rem; color:{{ brand('primary', '#7a0202') }};"></i>
                                                                 <h6 class="main-font fw-bold mt-2">Scan QR Code</h6>
                                                                 <p class="fze text-muted mb-0">Pay via UPI / QR Code</p>
                                                             </div>
@@ -218,7 +218,7 @@
                                                     <div class="col-md-6">
                                                         <div class="card border-0 shadow-sm h-100 evf-payment-option" id="evf-bank-card" style="cursor:pointer; border:2px solid transparent; transition:0.3s;" onclick="selectVerificationPayment('bank')">
                                                             <div class="card-body text-center py-3">
-                                                                <i class="bi bi-bank" style="font-size:2.5rem; color:#7a0202;"></i>
+                                                                <i class="bi bi-bank" style="font-size:2.5rem; color:{{ brand('primary', '#7a0202') }};"></i>
                                                                 <h6 class="main-font fw-bold mt-2">NEFT / RTGS / Bank Transfer</h6>
                                                                 <p class="fze text-muted mb-0">Pay via bank transfer</p>
                                                             </div>
@@ -327,7 +327,7 @@
     <style>
         #enrollment-verification-portal {
             height: 100%;
-            background-color: #7a020221;
+            background-color: {{ brand('primary', '#7a0202') }}21;
         }
 
         #enrollment-verification-portal .col-md-3 .card {
@@ -362,7 +362,7 @@
             position: relative;
             padding: 20px 0px 20px 10px;
             margin: 0;
-            background-color: #fbd13a2b;
+            background-color: {{ brand('accent', '#fbd13a') }}2b;
             margin-bottom: 2.5vh;
             width: 100%;
             text-decoration: none;
@@ -376,8 +376,8 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background-color: #7a0202;
-            color: #FBD13A;
+            background-color: {{ brand('primary', '#7a0202') }};
+            color: {{ brand('accent', '#FBD13A') }};
             display: flex;
             justify-content: center;
             align-items: center;
@@ -387,7 +387,7 @@
 
         #enrollment-verification-portal .step span {
             font-size: 2vh;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-weight: 600;
         }
     </style>
@@ -401,12 +401,12 @@
         function selectVerificationPayment(option) {
             $('.evf-payment-option').css('border', '2px solid transparent');
             if (option === 'qr') {
-                $('#evf-qr-card').css('border', '2px solid #7a0202');
+                $('#evf-qr-card').css('border', '2px solid {{ brand('primary', '#7a0202') }}');
                 $('#evf-qr-section').slideDown(200);
                 $('#evf-bank-section').slideUp(200);
                 $('#evf-payment-mode').val('qr');
             } else if (option === 'bank') {
-                $('#evf-bank-card').css('border', '2px solid #7a0202');
+                $('#evf-bank-card').css('border', '2px solid {{ brand('primary', '#7a0202') }}');
                 $('#evf-bank-section').slideDown(200);
                 $('#evf-qr-section').slideUp(200);
                 $('#evf-payment-mode').val('bank_transfer');

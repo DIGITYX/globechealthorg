@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Social Community Engagement | Globe Allied Healthcare Skill Council</title>
+<title>Social Community Engagement | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/social-community-engagement.css') }}">
@@ -23,7 +23,7 @@
 @endphp
 
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ route('member-engagement') }}">&larr; Member Engagement</a>
 </div></div>
 
@@ -50,7 +50,7 @@
       <ul class="chk two" data-list="Encourage social responsibility|Promote community participation|Support educational awareness|Encourage knowledge sharing|Develop volunteerism|Promote skill development|Support community learning|Encourage professional contribution|Connect members with meaningful initiatives|Encourage youth participation|Promote responsible citizenship|Create opportunities for collaboration"></ul></div>
   </div>
   <div class="center rv" style="margin-top:54px"><span class="eyebrow">Who Can Participate?</span><h2 class="t">Open to Eligible Participants</h2><p class="lead">Depending on the programme, participation may be open to:</p></div>
-  <ul class="chips rv" style="margin-top:20px" data-list="GAHSC Members|Students|Professionals|Educators|Trainers|Healthcare professionals|Allied healthcare professionals|Volunteers|Researchers|Consultants|Institutions|Organisations|Community contributors|Other eligible participants"></ul>
+  <ul class="chips rv" style="margin-top:20px" data-list="{{ org_short('GAHSC') }} Members|Students|Professionals|Educators|Trainers|Healthcare professionals|Allied healthcare professionals|Volunteers|Researchers|Consultants|Institutions|Organisations|Community contributors|Other eligible participants"></ul>
   <p class="lead center" style="margin-top:14px;font-size:13.5px">Individual programmes may have separate eligibility requirements.</p>
 </div></section>
 
@@ -115,7 +115,7 @@
 </div></section>
 
 <section class="s"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Impact &amp; Feedback</span><h2 class="t">Measuring What Matters</h2><p class="lead">Where appropriate, GAHSC may record indicators such as:</p></div>
+  <div class="center rv"><span class="eyebrow">Impact &amp; Feedback</span><h2 class="t">Measuring What Matters</h2><p class="lead">Where appropriate, {{ org_short('GAHSC') }} may record indicators such as:</p></div>
   <div class="imp rv" style="margin-top:24px" id="imp"></div>
   <div class="bnote rv" style="text-align:center">The purpose is to understand activity outcomes and improve future initiatives.</div>
   <div class="center rv" style="margin-top:46px"><h3 style="color:var(--maroon);font-size:24px">Share Your Feedback</h3><p class="lead" style="margin-top:6px">Participants and volunteers may be invited to provide feedback on activity quality, organisation, relevance, learning, community benefit and suggestions for improvement.</p></div>
@@ -143,15 +143,15 @@
 </div></section>
 
 <section class="s" id="contact"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">Globe Allied Healthcare Skill Council (GAHSC)</h2></div>
+  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</h2></div>
   <div class="grid g4 ct" style="margin-top:24px">
-    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India</p></div>
-    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:+919432719713">+91 94327 19713</a></p></div>
-    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:globechealth@gmail.com">globechealth@gmail.com</a></p></div>
+    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>{{ org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India') }}</p></div>
+    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:{{ org_contact('phone', '+919432719713') }}">+91 94327 19713</a></p></div>
+    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:{{ org_contact('email', 'globechealth@gmail.com') }}">{{ org_contact('email', 'globechealth@gmail.com') }}</a></p></div>
     <div class="card rv"><div class="ic">🌐</div><h3>Website</h3><p><a href="https://globechealth.ac.in/">globechealth.ac.in</a></p></div>
   </div>
 </div></section>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=s=>s.split("|");
 const lis=(a,c="")=>`<ul class="chk ${c}">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
@@ -163,19 +163,19 @@ const MORE=[["🛠️","Skill Development & Employability Awareness","Community 
 ["🎒","Student Engagement","Students may contribute through:",L("Volunteering|Awareness activities|Educational support|Peer learning|Event assistance|Digital activities|Community outreach"),"Participation can help students develop communication, teamwork, leadership, organisation, responsibility and community awareness."],
 ["💼","Professional Contribution","Professionals may contribute their expertise through suitable:",L("Knowledge sessions|Mentoring|Awareness programmes|Training support|Career guidance|Community education|Professional interaction"),"Any regulated professional service must be undertaken only by appropriately qualified and authorised persons."],
 ["🏘️","Community Outreach","Community outreach may involve engaging with:",L("Local communities|Educational groups|Youth groups|Students|Community organisations|Social organisations|Professional communities|Other eligible groups"),"Activities should be planned according to the needs and suitability of the target community."],
-["🌍","Social Responsibility","GAHSC encourages members and volunteers to contribute towards responsible community participation through:",L("Education|Awareness|Skill development|Volunteering|Community support|Knowledge sharing|Responsible digital engagement"),""]];
+["🌍","Social Responsibility","{{ org_short('GAHSC') }} encourages members and volunteers to contribute towards responsible community participation through:",L("Education|Awareness|Skill development|Volunteering|Community support|Knowledge sharing|Responsible digital engagement"),""]];
 const MODEL=[["Identify","Identify an appropriate community need or engagement opportunity."],["Connect","Connect with relevant community representatives."],["Understand","Understand the activity's purpose, requirements and limitations."],["Plan","Develop an appropriate activity plan."],["Participate","Conduct the activity through authorised participants."],["Evaluate","Review participation, outcomes and learning."]];
 const TYPES=[["📢","Awareness-Based Participation","Sharing appropriate educational and awareness information."],["📚","Educational Participation","Supporting learning and educational activities."],["🧰","Skill-Based Participation","Contributing professional or technical skills."],["🙌","Volunteer Participation","Supporting suitable community initiatives."],["🎓","Professional Participation","Providing appropriate professional knowledge or guidance."],["🏛️","Institutional Participation","Supporting initiatives through eligible institutions or organisations."]];
 /* [icon,title,intro,items,note,isX] */
 const REV=[["🔎","Community Initiative Review","Proposals may be reviewed based on:",L("Relevance|Community need|Feasibility|Safety|Educational/social value|Available resources|Legal and regulatory considerations|Organisational suitability"),"Submission of a proposal does not mean automatic approval.",0],
-["🤝","Community Partner Engagement","Where appropriate, GAHSC may engage with:",L("Educational institutions|Community organisations|NGOs|Professional organisations|Healthcare organisations|Skill-development organisations|Local groups|Other suitable organisations"),"Any formal partnership should be separately documented where required.",0],
+["🤝","Community Partner Engagement","Where appropriate, {{ org_short('GAHSC') }} may engage with:",L("Educational institutions|Community organisations|NGOs|Professional organisations|Healthcare organisations|Skill-development organisations|Local groups|Other suitable organisations"),"Any formal partnership should be separately documented where required.",0],
 ["📋","Volunteer Coordination","Community initiatives may involve volunteers for:",L("Registration|Participant support|Documentation|Awareness activities|Educational assistance|Event support|Digital communication|Community outreach"),"Volunteers should only perform tasks within their assigned responsibilities.",0]];
 const SAF=[["🛡️","Community Safety","All community activities should consider:",L("Participant safety|Volunteer safety|Venue suitability|Child and vulnerable-person safeguards where applicable|Emergency arrangements|Appropriate supervision|Privacy|Responsible communication"),"Activities involving children or vulnerable persons should follow applicable safeguarding requirements.",0],
-["🩺","Healthcare-Related Activities","Healthcare-related community activities require particular care. GAHSC volunteers and participants should not:",L("Diagnose individuals|Prescribe medicines|Claim to cure diseases|Perform restricted procedures without authorisation|Represent awareness activities as clinical treatment"),"Where healthcare professionals are involved, they must operate within their applicable qualifications, registration and legal scope of practice.",1],
+["🩺","Healthcare-Related Activities","Healthcare-related community activities require particular care. {{ org_short('GAHSC') }} volunteers and participants should not:",L("Diagnose individuals|Prescribe medicines|Claim to cure diseases|Perform restricted procedures without authorisation|Represent awareness activities as clinical treatment"),"Where healthcare professionals are involved, they must operate within their applicable qualifications, registration and legal scope of practice.",1],
 ["🔒","Community Data & Privacy","Only information genuinely required for the activity should be collected. Where applicable:",L("Inform participants about data use|Obtain appropriate consent|Limit access|Protect records|Avoid unnecessary publication|Follow applicable privacy requirements"),"",0],
-["📸","Photography & Video","Before publicly publishing identifiable images, appropriate consent should be considered, particularly for:",L("Children|Vulnerable individuals|Patients|Beneficiaries|Sensitive community situations"),"Volunteers should not independently publish community-related content on behalf of GAHSC without authorisation.",0],
-["🎭","Responsible Representation","Participants must not claim that they:",L("Represent GAHSC without authorisation|Are government representatives|Are statutory authorities|Can provide regulatory approval|Can issue government certificates|Can guarantee employment or professional registration"),"Any official representation must be specifically authorised.",1],
-["⛔","Prohibited Conduct","Community participants must not engage in:",L("Harassment|Discrimination|Fraud|Misrepresentation|Political campaigning on behalf of GAHSC without authorisation|Unauthorised fundraising|Unauthorised collection of money|Misuse of participant information|Unauthorised photography/publication|Unauthorised healthcare practice|Any unlawful activity"),"",1]];
+["📸","Photography & Video","Before publicly publishing identifiable images, appropriate consent should be considered, particularly for:",L("Children|Vulnerable individuals|Patients|Beneficiaries|Sensitive community situations"),"Volunteers should not independently publish community-related content on behalf of {{ org_short('GAHSC') }} without authorisation.",0],
+["🎭","Responsible Representation","Participants must not claim that they:",L("Represent {{ org_short('GAHSC') }} without authorisation|Are government representatives|Are statutory authorities|Can provide regulatory approval|Can issue government certificates|Can guarantee employment or professional registration"),"Any official representation must be specifically authorised.",1],
+["⛔","Prohibited Conduct","Community participants must not engage in:",L("Harassment|Discrimination|Fraud|Misrepresentation|Political campaigning on behalf of {{ org_short('GAHSC') }} without authorisation|Unauthorised fundraising|Unauthorised collection of money|Misuse of participant information|Unauthorised photography/publication|Unauthorised healthcare practice|Any unlawful activity"),"",1]];
 const IMPACT=L("Number of participants|Number of volunteers|Activities conducted|Educational sessions|Awareness sessions|Communities reached|Learning resources distributed|Volunteer participation|Feedback received");
 const REC=[["🏆","Recognition for Community Contribution","Meaningful contributions may be considered for appropriate:",L("Certificate of Appreciation|Volunteer Recognition|Community Contribution Recognition|Special Recognition|Awards & Recognition programmes"),"Recognition is not automatic and will depend on applicable criteria.",0],
 ["💼","Does Not Guarantee Employment","Participation does not automatically provide:",L("Employment|Salary|Internship|Placement|Consultancy|Professional registration|Government appointment"),"Any separate engagement will be governed by its own terms.",1]];
@@ -210,7 +210,7 @@ const STEPS=[
 {n:"Participant Information",d:"Tell us who you are and how to reach you.",f:[
  {sec:"Section A – Participant Information"},
  {k:"name",l:"Full Name",t:"text",r:1},
- {k:"atype",l:"Applicant Type",t:"select",r:1,o:L("GAHSC Member|Student|Professional|Educator|Trainer|Healthcare Professional|Allied Healthcare Professional|Volunteer|Researcher|Consultant|Institution|Organisation|Community Contributor|Other")},
+ {k:"atype",l:"Applicant Type",t:"select",r:1,o:L("{{ org_short('GAHSC') }} Member|Student|Professional|Educator|Trainer|Healthcare Professional|Allied Healthcare Professional|Volunteer|Researcher|Consultant|Institution|Organisation|Community Contributor|Other")},
  {k:"memNo",l:"Membership Number, if applicable",t:"text"},{k:"mobile",l:"Mobile Number",t:"tel",r:1},
  {k:"email",l:"Email",t:"email",r:1,w:1},{k:"addr",l:"Address",t:"area",r:1,w:1},
  {k:"city",l:"City",t:"text",r:1},{k:"district",l:"District",t:"text"},
@@ -239,7 +239,7 @@ const STEPS=[
 {n:"Declaration",d:"Almost done. Please confirm and submit.",f:[
  {sec:"Section H – Declaration"},
  {k:"d1",t:"consent",r:1,w:1,m:"Please confirm this declaration",l:"I confirm that the information provided by me is accurate."},
- {k:"d2",t:"consent",r:1,w:1,m:"Please confirm this declaration",l:"I agree to follow applicable GAHSC policies and instructions during participation."},
+ {k:"d2",t:"consent",r:1,w:1,m:"Please confirm this declaration",l:"I agree to follow applicable {{ org_short('GAHSC') }} policies and instructions during participation."},
  {k:"d3",t:"consent",r:1,w:1,m:"Please confirm this declaration",l:"I understand that participation is subject to programme availability, eligibility and organisational approval."},
  {k:"d4",t:"consent",r:1,w:1,m:"Please confirm this declaration",l:"I understand that participation does not automatically constitute employment or professional appointment."},
  {k:"d5",t:"consent",r:1,w:1,m:"Privacy acknowledgement is required",l:"I acknowledge the applicable privacy provisions."}]}

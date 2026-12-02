@@ -5,7 +5,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center ps-2 pe-3">
                         <div>
-                            <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="website logo">
+                            <img class="website-logo" src="{{ brand_asset('assets/images/logo.png') }}" alt="website logo">
                         </div>
                         <div>
                             <h5 class="card-title text-uppercase text-center main-font" style="font-size: 23px; font-weight: 800 !important;">Globe Allied</h5>
@@ -87,7 +87,7 @@
                         </div>
 @php
 $useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
-$idCardAddr = $useInfo && $useInfo->address ? $useInfo->address : 'Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074';
+$idCardAddr = $useInfo && $useInfo->address ? $useInfo->address : org_contact('address', 'Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074');
 @endphp
                         <div style="width: 65%;">
                             <p class="main-font text-center">{{ $idCardAddr }}</p>

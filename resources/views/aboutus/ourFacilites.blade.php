@@ -5,7 +5,7 @@
     <main id="our-facilites">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center h-100">
             <div>
-                <h1 style="text-shadow:2px 2px  #7a02028a; font-size: 10vh;" class="fw-bold text-uppercase text-center main-font">Our Facilities</h1>
+                <h1 style="text-shadow:2px 2px  {{ brand('primary', '#7a0202') }}8a; font-size: 10vh;" class="fw-bold text-uppercase text-center main-font">Our Facilities</h1>
                 <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
@@ -69,21 +69,21 @@
     {{--Our Facilities product Start--}}
     <section id="our-facilites-product">
         <div class="container-fluid px-0">
-            <div class="row px-5 py-5" style="background-color: #F9EFC8;">
+            <div class="row px-5 py-5" style="background-color: {{ brand('soft', '#F9EFC8') }};">
                 <div class="col-md-6 my-lg-5 pe-lg-5">
-                    <h3 class="main-font fw-bold text-capitalize fze-3">{{ $of['banner']['title'] ?? 'Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare.' }}</h3>
+                    <h3 class="main-font fw-bold text-capitalize fze-3">{{ $of['banner']['title'] ?? ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') offers world-class training and skill development in healthcare.') }}</h3>
                     <button class="btn fze shadow-sm rounded-pill text-capitalize web-btn-2 fw-bold mt-lg-5 mt-3 mb-lg-0 mb-3
                     "><u>Learn More</u><i class="bi bi-arrow-up-right"></i></button>
                 </div>
                 <div class="col-md-6 my-lg-5">
                     <p class="main-font fw-bold text-capitalize fze">
-                        {{ $of['banner']['subtitle'] ?? 'Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.' }}
+                        {{ $of['banner']['subtitle'] ?? ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.') }}
                     </p>
                 </div>
             </div>
             <div class="row" style="height: 30vh;">
                 <div class="col-md-6">
-                    <h1 class="fw-bold text-capitalize text-center fze-4 mt-2 me-0 text-uppercase text-center" style="color: #fff; text-shadow:2px 2px #7a020273;">
+                    <h1 class="fw-bold text-capitalize text-center fze-4 mt-2 me-0 text-uppercase text-center" style="color: #fff; text-shadow:2px 2px {{ brand('primary', '#7a0202') }}73;">
                         Our Commitment to Social Responsibility
                     </h1>
                 </div>
@@ -109,7 +109,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 px-3">
-                    <div class="card border-0 shadow px-3" style="background-color: #7A0202;">
+                    <div class="card border-0 shadow px-3" style="background-color: {{ brand('primary', '#7A0202') }};">
                         <div class="card-body">
                             <h2 class="text-light fze-3 fw-bold text-capitalize pb-3">{{ $of['facilities']['items'][1]['title'] ?? 'Library & Research Facilities' }}</h2>
                             <p class="text-light fze  text-capitalize py-3">{{ $of['facilities']['items'][1]['text'] ?? '1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies.' }}</p>

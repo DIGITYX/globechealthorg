@@ -4,14 +4,14 @@
     $now = now('UTC');
 @endphp
 <style>
-    .td-k { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(122,2,2,.08); padding: 14px 16px; height: 100%; display: block; color: inherit; text-decoration: none; }
-    a.td-k:hover { box-shadow: 0 10px 28px rgba(122,2,2,.16); color: inherit; }
+    .td-k { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba({{ brand_rgb('primary', '122,2,2') }},.08); padding: 14px 16px; height: 100%; display: block; color: inherit; text-decoration: none; }
+    a.td-k:hover { box-shadow: 0 10px 28px rgba({{ brand_rgb('primary', '122,2,2') }},.16); color: inherit; }
     .td-k .l { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #6b6b6b; font-weight: 700; }
-    .td-k .v { font-size: 26px; font-weight: 800; color: #7A0202; line-height: 1.2; }
+    .td-k .v { font-size: 26px; font-weight: 800; color: {{ brand('primary', '#7A0202') }}; line-height: 1.2; }
     .td-k .s { font-size: 12px; color: #6b6b6b; }
     .td-row { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #f4ead0; font-size: 14px; }
     .td-row:first-of-type { border-top: 0; }
-    .td-time { width: 74px; flex: 0 0 74px; font-weight: 700; color: #7A0202; }
+    .td-time { width: 74px; flex: 0 0 74px; font-weight: 700; color: {{ brand('primary', '#7A0202') }}; }
     .td-live { background: #1d7a3a; color: #fff; border-radius: 20px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
 </style>
 <div class="row g-3 mb-3">

@@ -36,13 +36,13 @@
         }
         .brand { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #9a2d2d; padding-bottom: 10px; }
         .brand img { height: 62px; width: auto; }
-        .brand .title { font-size: 17px; font-weight: bold; color: #7a0202; line-height: 1.25; }
+        .brand .title { font-size: 17px; font-weight: bold; color: {{ brand('primary', '#7a0202') }}; line-height: 1.25; }
         .brand .sub { font-size: 10.5px; color: #555; font-style: italic; }
 
         .doc-title { text-align: center; margin: 22px 0 4px; }
         .doc-title span {
             display: inline-block; font-size: 21px; font-weight: bold; letter-spacing: 2.5px;
-            color: #7a0202; border-bottom: 2.5px solid #9a2d2d; padding: 0 22px 6px;
+            color: {{ brand('primary', '#7a0202') }}; border-bottom: 2.5px solid #9a2d2d; padding: 0 22px 6px;
         }
         .doc-sub { text-align: center; font-size: 11px; color: #777; margin-bottom: 18px; letter-spacing: 1px; }
 
@@ -50,7 +50,7 @@
             font-size: 14.5px; line-height: 1.95; text-align: justify; color: #222;
             margin: 8px 0 16px; text-indent: 34px;
         }
-        .certify b { color: #7a0202; }
+        .certify b { color: {{ brand('primary', '#7a0202') }}; }
 
         table.info { width: 100%; border-collapse: collapse; margin: 4px 0 16px; font-size: 12.5px; }
         table.info td { border: 1px solid #b9b9c4; padding: 6px 11px; }
@@ -58,10 +58,10 @@
 
         table.marks { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 14px; }
         table.marks th, table.marks td { border: 1px solid #9a9aa6; padding: 5px 7px; text-align: center; }
-        table.marks thead th { background: #f7ecec; color: #7a0202; font-weight: bold; }
+        table.marks thead th { background: #f7ecec; color: {{ brand('primary', '#7a0202') }}; font-weight: bold; }
         table.marks td.sub { text-align: left; font-weight: 500; }
         table.marks tr.year-row td {
-            background: #fdf3f3; color: #7a0202; font-weight: bold; text-align: left;
+            background: #fdf3f3; color: {{ brand('primary', '#7a0202') }}; font-weight: bold; text-align: left;
             letter-spacing: .5px; padding: 5px 9px;
         }
         table.marks td.total-row { background: #faf6f6; font-weight: bold; }
@@ -78,7 +78,7 @@
 
         .ids-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-top: 18px; }
         .id-box { font-size: 11px; color: #333; }
-        .id-box .lbl { color: #7a0202; font-weight: bold; letter-spacing: .5px; }
+        .id-box .lbl { color: {{ brand('primary', '#7a0202') }}; font-weight: bold; letter-spacing: .5px; }
         .id-box img.barcode { height: 44px; width: 190px; mix-blend-mode: multiply; }
         .qr-wrap img { height: 74px; width: 74px; }
 
@@ -118,7 +118,7 @@
         $shownDate   = !empty($dupDoc)
             ? ($dupDoc->date_of_issue ? \Carbon\Carbon::parse($dupDoc->date_of_issue)->format('d-m-Y') : '')
             : ($consolidated->issue_date ? \Carbon\Carbon::parse($consolidated->issue_date)->format('d-m-Y') : '');
-        $logo        = asset('assets/images/old-logo.webp');
+        $logo        = brand_asset('assets/images/old-logo.webp');
         $signImg     = asset('assets/images/old-sign.png');
         $pdfName     = 'Consolidated_Marksheet_' . trim(preg_replace('/[^A-Za-z0-9]+/', '_',
                         ($consolidated->enrollment_no ?? '') . '_' . ($consolidated->student_name ?? '')), '_');

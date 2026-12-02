@@ -3,7 +3,7 @@
         <section class="dc-wrap">
             <div class="card border-0 shadow-sm"><div class="card-body">
                 <div class="dc-head">
-                    <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="dc-head-img" width="1800" height="360">
+                    <img src="{{ brand_asset('assets/images/admission-form-header.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="dc-head-img" width="1800" height="360">
                     <div class="dc-head-title">ASK A DOUBT</div>
                 </div>
                 <x-student-bar />

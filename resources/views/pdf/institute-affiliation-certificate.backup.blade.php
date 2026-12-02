@@ -14,14 +14,14 @@
             color: #333;
         }
         .certificate-wrapper {
-            border: 4px double #7a0202;
+            border: 4px double {{ brand('primary', '#7a0202') }};
             padding: 30px 25px;
             min-height: 90%;
             position: relative;
         }
         .header {
             text-align: center;
-            border-bottom: 2px solid #7a0202;
+            border-bottom: 2px solid {{ brand('primary', '#7a0202') }};
             padding-bottom: 15px;
             margin-bottom: 20px;
             position: relative;
@@ -40,7 +40,7 @@
             object-fit: contain;
         }
         .header h1 {
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-size: 22px;
             margin: 5px 0;
             text-transform: uppercase;
@@ -82,7 +82,7 @@
         .institute-details td.label {
             font-weight: bold;
             width: 35%;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
         }
         .institute-details td.value {
             width: 65%;
@@ -133,7 +133,7 @@
             left: 50%;
             transform: translate(-50%, -50%) rotate(-30deg);
             font-size: 60px;
-            color: rgba(122, 2, 2, 0.06);
+            color: rgba({{ brand_rgb('primary', '122, 2, 2') }}, 0.06);
             font-weight: bold;
             text-transform: uppercase;
             pointer-events: none;

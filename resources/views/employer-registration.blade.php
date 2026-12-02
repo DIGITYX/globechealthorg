@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Employer Registration | Globe Allied Healthcare Skill Council</title>
+<title>Employer Registration | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<meta name="description" content="Register your organisation with GAHSC for recruitment, internships, industry interaction, skill development and professional networking.">
+<meta name="description" content="Register your organisation with {{ org_short('GAHSC') }} for recruitment, internships, industry interaction, skill development and professional networking.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -267,7 +267,7 @@ footer{text-align:center;padding:24px;font-size:13px;color:var(--muted);border-t
     $heroLead = implode(' ', $heroWords);
 @endphp
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ url('/') }}">&larr; Back to Website</a>
 </div></div>
 
@@ -378,14 +378,14 @@ footer{text-align:center;padding:24px;font-size:13px;color:var(--muted);border-t
 {{-- The Contact Us block is deliberately not editable page content: its
      address, phone, email and website come from Home → Admin Info. --}}
 <section class="s alt" id="contact"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">Globe Allied Healthcare Skill Council (GAHSC)</h2><p class="lead">For Employer Registration, Recruitment, Internship Opportunities, Industry Collaboration, Career Events, Skill Development or Professional Networking, contact the Council.</p></div>
+  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</h2><p class="lead">For Employer Registration, Recruitment, Internship Opportunities, Industry Collaboration, Career Events, Skill Development or Professional Networking, contact the Council.</p></div>
   <div class="grid g4 ct" style="margin-top:24px">
     @foreach($contactCards as $card)
     <div class="card rv"><div class="ic">{{ $card['icon'] }}</div><h3>{{ $card['title'] }}</h3><p>@if($card['href'])<a href="{{ $card['href'] }}">{{ $card['text'] }}</a>@else{{ $card['text'] }}@endif</p></div>
     @endforeach
   </div>
 </div></section>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],L=s=>s.split("|");
 const ENDPOINT="{{ route('save-employer-registration') }}",CSRF="{{ csrf_token() }}";
@@ -429,11 +429,11 @@ const ST=[
 {k:"address",l:"Address",t:"area",r:1,w:1},{k:"city",l:"City",t:"text",r:1},{k:"state",l:"State",t:"text",r:1},{k:"country",l:"Country",t:"text",r:1},{k:"pin",l:"PIN / ZIP Code",t:"text"},
 {k:"website",l:"Website",t:"url",w:1},
 {k:"org_doc",l:"Organisation Proof (optional)",h:"Registration certificate / business proof. PDF or image, max 5 MB.",t:"file",acc:DOC,w:1}]},
-{n:"Authorised Contact",h:"Who should GAHSC contact?",f:[
+{n:"Authorised Contact",h:"Who should {{ org_short('GAHSC') }} contact?",f:[
 {k:"contact_name",l:"Contact Person's Name",t:"text",r:1}, {k:"designation",l:"Designation",t:"text",r:1},
 {k:"email",l:"Official Email",h:"Use an organisation email address.",t:"email",r:1},{k:"phone",l:"Contact Number",t:"tel",r:1},
 {k:"alt_phone",l:"Alternate Number",t:"tel"},{k:"alt_email",l:"Alternate Email",t:"email"}]},
-{n:"Collaboration",h:"What would you like to do with GAHSC?",f:[
+{n:"Collaboration",h:"What would you like to do with {{ org_short('GAHSC') }}?",f:[
 {k:"collab",l:"Areas of Collaboration",h:"Select all that apply.",t:"check",r:1,w:1,o:L("Recruitment|Internship|Industry Visit|Expert Session|Workshop|Career Programme|Skill Development|Other Collaboration")},
 {k:"collab_other",l:"Other Collaboration — details",t:"text",w:1,s:"collab=Other Collaboration"},
 {sec:"Job Requirements"},
@@ -448,7 +448,7 @@ const ST=[
 {k:"remarks",l:"Job / Internship Requirements — Remarks",t:"area",w:1}]},
 {n:"Declaration",h:"Review and declare.",f:[{rev:1},
 {k:"dc1",t:"consent",r:1,w:1,l:"I confirm that the organisational information provided is accurate and up to date."},
-{k:"dc2",t:"consent",r:1,w:1,l:"I authorise GAHSC to review and, where appropriate, verify the information submitted before facilitating employer-related activities."},
+{k:"dc2",t:"consent",r:1,w:1,l:"I authorise {{ org_short('GAHSC') }} to review and, where appropriate, verify the information submitted before facilitating employer-related activities."},
 {k:"dc3",t:"consent",r:1,w:1,l:"I confirm that opportunities shared will be genuine, will follow applicable employment laws, and that no inappropriate payment will be demanded from candidates."},
 {k:"dc4",t:"consent",r:1,w:1,l:"I will use candidate information only for authorised recruitment or internship purposes and protect it in line with applicable data-protection requirements."},
 {k:"dc5",t:"consent",r:1,w:1,l:"I understand that registration does not constitute approval, accreditation, endorsement or statutory recognition, and does not guarantee recruitment, placement, internship or employment."}]}];

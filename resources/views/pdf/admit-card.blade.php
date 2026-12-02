@@ -235,11 +235,11 @@
                         @if($university_logo)
                         <img src="{{ $university_logo }}" alt="Logo">
                         @else
-                        GAHSC<br>LOGO
+                        {{ org_short('GAHSC') }}<br>LOGO
                         @endif
                     </td>
                     <td style="text-align:center;">
-                        <div class="org-name">Globe Allied Healthcare Skill Council</div>
+                        <div class="org-name">{{ org_name('Globe Allied Healthcare Skill Council') }}</div>
                         <div class="org-tag">(A Global Autonomous Body for Healthcare Education &amp; Skills Development)</div>
                         <div class="org-addr">
 @php
@@ -440,7 +440,7 @@ $helplineWeb = $useInfo && $useInfo->website ? $useInfo->website : 'www.gahsc.or
                                 <div class="sign-line"></div>
                                 <div class="sign-caption">Controller of Examinations</div>
                             </div>
-                            <div style="font-size:7px; color:#555; margin-top:2px;">Globe Allied Healthcare Skill Council</div>
+                            <div style="font-size:7px; color:#555; margin-top:2px;">{{ org_name('Globe Allied Healthcare Skill Council') }}</div>
                         </td>
                     </tr>
                 </table>
@@ -472,7 +472,7 @@ $helplineWeb = $useInfo && $useInfo->website ? $useInfo->website : 'www.gahsc.or
                 </tr>
             </table>
 
-            <div class="bottom-bar">Note: This Admit Card is confidential. If found, please return to the nearest Globe Allied Healthcare Skill Council office.</div>
+            <div class="bottom-bar">Note: This Admit Card is confidential. If found, please return to the nearest {{ org_name('Globe Allied Healthcare Skill Council') }} office.</div>
 
         </div>
     </div>

@@ -516,7 +516,7 @@ $qrCodeBase64 = $id_card_qr ?? null;
 
   <!-- watermark - admin logo -->
   <div class="watermark">
-    <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo Watermark">
+    <img src="{{ brand_asset('assets/images/logo.png') }}" alt="{{ org_short('GAHSC') }} Logo Watermark">
   </div>
 
   <div class="side-strip"><span>STUDENT ID CARD</span></div>
@@ -524,7 +524,7 @@ $qrCodeBase64 = $id_card_qr ?? null;
   <!-- header -->
   <div class="header">
     <div class="logo">
-      <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo" onerror="this.style.display='none'">
+      <img src="{{ brand_asset('assets/images/logo.png') }}" alt="{{ org_short('GAHSC') }} Logo" onerror="this.style.display='none'">
       <span class="logo-placeholder" style="display:none">LOGO</span>
     </div>
     <div class="divider"></div>

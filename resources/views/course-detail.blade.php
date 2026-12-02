@@ -11,7 +11,7 @@
     <x-Navbar />
     <section id="course-detail" class="py-5">
         <div class="container-fluid p-5">
-            <div class="card border-0 py-2 shadow-sm mb-4" style="background-color: #7a0202;">
+            <div class="card border-0 py-2 shadow-sm mb-4" style="background-color: {{ brand('primary', '#7a0202') }};">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <h2 class="fw-bold fze-4 second-font text-capitalize">course details</h2>
@@ -28,7 +28,7 @@
                     <div class="col-md-6 d-flex align-items-center" style="background-color: #fff3e3;">
                         <div class="card-body p-5">
                             <h3 class="main-font fw-bold fze-3 text-capitalize mb-3">about the course</h3>
-                            <div class="mb-4" style="height: 4px; width: 80px; background-color: #7a0202;"></div>
+                            <div class="mb-4" style="height: 4px; width: 80px; background-color: {{ brand('primary', '#7a0202') }};"></div>
                             <p class="main-font fze-1 mb-4" style="line-height: 1.8;">{{ $course->about_course }}</p>
                             <div class="d-flex gap-3">
                                 <a href="{{ route('online-application') }}" class="btn web-btn-3 fze-1 font-500 rounded-2 shadow-sm px-4"><i class="bi bi-pencil-square me-1"></i>Apply Now</a>
@@ -59,7 +59,7 @@
     @section('extracss')
     <style>
         #course-detail {
-            background-color: #F9EFC8;
+            background-color: {{ brand('soft', '#F9EFC8') }};
             min-height: 100vh;
         }
         #course-detail .main-font ul,
@@ -89,7 +89,7 @@
             margin-bottom: 1rem;
         }
         #course-detail .main-font a {
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
         }
         #course-detail .main-font img {
             max-width: 100%;

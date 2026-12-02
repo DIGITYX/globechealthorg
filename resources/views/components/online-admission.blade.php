@@ -9,7 +9,7 @@
                             <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <center>
-                                        <img src="{{ asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
+                                        <img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">online admission</h4>
                                     </center>
                                     @php
@@ -35,8 +35,8 @@
                             <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <div class="paper-head">
-                                        <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="paper-head-img" width="1800" height="360">
-                                        <p class="paper-head-sub">An Autonomous Council Registered by Government of India</p>
+                                        <img src="{{ brand_asset('assets/images/admission-form-header.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="paper-head-img" width="1800" height="360">
+                                        <p class="paper-head-sub">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</p>
                                         <div class="paper-head-title">APPLICATION FOR ADMISSION</div>
                                     </div>
                                     <div id="show-onlineapplicationfromresult"></div>
@@ -53,7 +53,7 @@
     <style>
         #online-admission-portal {
             height: 100%;
-            background-color: #7a020221;
+            background-color: {{ brand('primary', '#7a0202') }}21;
         }
 
         #online-admission-portal .col-md-3 .card {
@@ -79,7 +79,7 @@
             position: relative;
             padding: 20px 0px 20px 10px;
             margin: 0;
-            background-color: #fbd13a2b;
+            background-color: {{ brand('accent', '#fbd13a') }}2b;
             margin-bottom: 2.5vh;
             width: 100%;
             text-decoration: none;
@@ -93,8 +93,8 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background-color: #7a0202;
-            color: #FBD13A;
+            background-color: {{ brand('primary', '#7a0202') }};
+            color: {{ brand('accent', '#FBD13A') }};
             display: flex;
             justify-content: center;
             align-items: center;
@@ -102,21 +102,21 @@
             margin-right: 15px;
         }
 
-        #online-admission-portal .step span { color: #7a0202; font-weight: 600; }
+        #online-admission-portal .step span { color: {{ brand('primary', '#7a0202') }}; font-weight: 600; }
         #online-admission-portal .step .step-title { display: block; font-size: 15px; line-height: 1.25; }
         #online-admission-portal .step .step-sub { display: block; font-size: 12px; font-weight: 500; color: #8a5a00; margin-top: 2px; }
-        #online-admission-portal .step.is-current { background-color: #7a0202; }
-        #online-admission-portal .step.is-current .circle { background-color: #FBD13A; color: #7a0202; }
+        #online-admission-portal .step.is-current { background-color: {{ brand('primary', '#7a0202') }}; }
+        #online-admission-portal .step.is-current .circle { background-color: {{ brand('accent', '#FBD13A') }}; color: {{ brand('primary', '#7a0202') }}; }
         #online-admission-portal .step.is-current span, #online-admission-portal .step.is-current .step-sub { color: #fff; }
-        #online-admission-portal .step:hover:not(.is-current) { background-color: #fbd13a66; }
+        #online-admission-portal .step:hover:not(.is-current) { background-color: {{ brand('accent', '#fbd13a') }}66; }
 
         /* Printed-form look */
         #online-admission-portal .paper-head { text-align: center; margin-bottom: 14px; }
         #online-admission-portal .paper-head-img { width: 100%; max-width: 560px; height: auto; }
-        #online-admission-portal .paper-head-sub { color: #7a0202; font-weight: 700; font-size: 13px; margin: 4px 0 8px; }
-        #online-admission-portal .paper-head-title { display: inline-block; background: #F39A2B; color: #7a0202; font-weight: 800; font-size: 18px; letter-spacing: .5px; padding: 6px 18px; }
-        #online-admission-portal .paper-note { background: #fff7e6; border-left: 4px solid #F39A2B; padding: 8px 12px; margin-bottom: 12px; font-size: 13px; }
-        #online-admission-portal .paper-bar { background: #F39A2B; color: #7a0202; font-weight: 700; font-size: 14px; letter-spacing: .3px; text-transform: uppercase; text-align: center; padding: 7px 10px; margin: 18px 0 10px; border-radius: 3px; }
+        #online-admission-portal .paper-head-sub { color: {{ brand('primary', '#7a0202') }}; font-weight: 700; font-size: 13px; margin: 4px 0 8px; }
+        #online-admission-portal .paper-head-title { display: inline-block; background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7a0202') }}; font-weight: 800; font-size: 18px; letter-spacing: .5px; padding: 6px 18px; }
+        #online-admission-portal .paper-note { background: #fff7e6; border-left: 4px solid {{ brand('orange', '#F39A2B') }}; padding: 8px 12px; margin-bottom: 12px; font-size: 13px; }
+        #online-admission-portal .paper-bar { background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7a0202') }}; font-weight: 700; font-size: 14px; letter-spacing: .3px; text-transform: uppercase; text-align: center; padding: 7px 10px; margin: 18px 0 10px; border-radius: 3px; }
         #online-admission-portal .paper-form .form-label { font-size: 13px; font-weight: 600; color: #3d1a1a; margin-bottom: 3px; }
         #online-admission-portal .paper-form .form-control, #online-admission-portal .paper-form .form-select { font-size: 14px; border-color: #b9a6a6; }
         #online-admission-portal .paper-form .caps { text-transform: uppercase; }

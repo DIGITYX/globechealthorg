@@ -55,7 +55,7 @@ class ErpHrController extends Controller
         $id = DB::transaction(function () use ($data) {
             $next = (int) DB::table('erp_employees')->lockForUpdate()->max('id') + 1;
 
-            return DB::table('erp_employees')->insertGetId($data + ['emp_code' => 'GAHSC-E' . str_pad((string) $next, 4, '0', STR_PAD_LEFT), 'status' => 'active', 'created_at' => now(), 'updated_at' => now()]);
+            return DB::table('erp_employees')->insertGetId($data + ['emp_code' => ('' . org_short('GAHSC') . '-E') . str_pad((string) $next, 4, '0', STR_PAD_LEFT), 'status' => 'active', 'created_at' => now(), 'updated_at' => now()]);
         });
         $this->audit('hr.employee_added', 'employee:' . $id);
 

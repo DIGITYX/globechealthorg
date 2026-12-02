@@ -8,22 +8,22 @@
     <div class="card border-0 shadow-sm">
         <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
             <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-building me-2"></i>view institutes</h5>
-            <span class="badge fze px-3 py-1" style="background-color:#7a0202; color:white;">{{ count($instituteView) }} Institutes</span>
+            <span class="badge fze px-3 py-1" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;">{{ count($instituteView) }} Institutes</span>
         </div>
         <div class="card-body p-0">
             <table class="table table-bordered table-striped table-hover mb-0 institute-view-table align-middle w-100" style="table-layout: fixed;">
                 <thead style="background-color:#ffcbc8;">
                     <tr>
-                        <th class="text-capitalize fze text-center" style="color:#7a0202; width:4%;">Sr. No.</th>
-                        <th class="text-capitalize fze text-center" style="color:#7a0202; width:6%;">logo</th>
-                        <th class="text-capitalize fze" style="color:#7a0202; width:18%;">institute name</th>
-                        <th class="text-capitalize fze text-center" style="color:#7a0202; width:9%;">center fee</th>
-                        <th class="text-capitalize fze text-center" style="color:#7a0202; width:11%;">start date</th>
-                        <th class="text-capitalize fze text-center" style="color:#7a0202; width:11%;">end date</th>
-                        <th class="text-capitalize fze text-center" style="color:#7a0202; width:7%;">years</th>
-                        <th class="text-capitalize fze text-center" style="color:#7a0202; width:11%;">head name</th>
-                        <th class="text-capitalize fze text-center" style="color:#7a0202; width:8%;">status</th>
-                        <th class="text-capitalize fze text-center" style="color:#7a0202; width:15%;">action</th>
+                        <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:4%;">Sr. No.</th>
+                        <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:6%;">logo</th>
+                        <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }}; width:18%;">institute name</th>
+                        <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:9%;">center fee</th>
+                        <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:11%;">start date</th>
+                        <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:11%;">end date</th>
+                        <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:7%;">years</th>
+                        <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:11%;">head name</th>
+                        <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:8%;">status</th>
+                        <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }}; width:15%;">action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -106,9 +106,9 @@
                                     data-aff-scope="{{ $institute->affiliations->where('field_type','scope_of_affiliation')->pluck('value')->implode(', ') }}"
                                     data-aff-level="{{ $institute->affiliations->where('field_type','level_of_courses')->pluck('value')->implode(', ') }}"
                                     title="View Details"
-                                    style="background-color:#7a0202; color:white;"
+                                    style="background-color:{{ brand('primary', '#7a0202') }}; color:white;"
                                     onmouseover="this.style.backgroundColor='#5a0101'"
-                                    onmouseout="this.style.backgroundColor='#7a0202'">
+                                    onmouseout="this.style.backgroundColor='{{ brand('primary', '#7a0202') }}'">
                                     <i class="fa-solid fa-eye"></i>
                                 </button>
                                 <!-- Edit Button -->

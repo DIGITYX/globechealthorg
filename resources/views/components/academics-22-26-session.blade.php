@@ -1,6 +1,6 @@
 <div class="academics-22-26-session-view h-100">
     <div class="d-flex align-items-center justify-content-between mb-3">
-        <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:#7a0202;">
+        <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
             <i class="bi bi-calendar-range me-2"></i>Session (22-26)
         </h5>
         <button type="button" id="clear-226-current-sessions-btn" class="btn btn-outline-danger fze shadow-none" disabled title="Unset the current session flag on every session. 22-26 admissions will then use the allotted old fee.">
@@ -30,13 +30,13 @@
         <table class="table table-bordered table-hover table-striped mb-0">
             <thead style="background-color:#ffcbc8;">
                 <tr>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">ID</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Session Name</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Start Date</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">End Date</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Current</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:200px;">Actions</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:60px;">ID</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session Name</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Start Date</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">End Date</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Current</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:200px;">Actions</th>
                 </tr>
             </thead>
             <tbody id="academics-22-26-session-tbody">
@@ -53,7 +53,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header" style="background-color:#ffcbc8;">
-                    <h5 class="modal-title main-font fw-bold fze" style="color:#7a0202;"><i class="bi bi-pencil-square me-2"></i>Edit Session</h5>
+                    <h5 class="modal-title main-font fw-bold fze" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-pencil-square me-2"></i>Edit Session</h5>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">

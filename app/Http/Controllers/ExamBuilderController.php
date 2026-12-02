@@ -414,7 +414,7 @@ class ExamBuilderController extends Controller
     {
         $prefix = strtoupper(Str::limit(preg_replace('/[^A-Za-z]/', '', Str::of($course)->explode(' ')->map(fn ($w) => substr($w, 0, 1))->implode('')), 6, ''));
         do {
-            $code = 'GAHSC-OE-' . ($prefix ?: 'EX') . '-' . now()->format('ym') . '-' . random_int(1000, 9999);
+            $code = ('' . org_short('GAHSC') . '-OE-') . ($prefix ?: 'EX') . '-' . now()->format('ym') . '-' . random_int(1000, 9999);
         } while (DB::table('exam_exams')->where('code', $code)->exists());
 
         return $code;

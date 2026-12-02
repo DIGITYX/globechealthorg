@@ -176,7 +176,7 @@
             padding: 18px;
             display: grid;
             gap: 12px;
-            box-shadow: 0 6px 18px rgba(122, 2, 2, .05);
+            box-shadow: 0 6px 18px rgba({{ brand_rgb('primary', '122, 2, 2') }}, .05);
         }
 
         .ir-bar {

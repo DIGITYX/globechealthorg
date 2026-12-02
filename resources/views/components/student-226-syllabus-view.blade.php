@@ -1,10 +1,10 @@
 <div class="nav-student-226-syllabus-view h-100">
     <div class="card border-0 shadow bg-light">
         <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
-            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:#7a0202;">
+            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
                 <i class="bi bi-journal-text me-2"></i>Syllabus — Student 22-26
             </h5>
-            <button type="button" class="btn fze text-white shadow-none" id="s226-syllabus-add-btn" data-bs-toggle="modal" data-bs-target="#s226-syllabus-add-modal" style="background-color:#7a0202;">
+            <button type="button" class="btn fze text-white shadow-none" id="s226-syllabus-add-btn" data-bs-toggle="modal" data-bs-target="#s226-syllabus-add-modal" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <i class="bi bi-plus-lg me-1"></i>Add Syllabus
             </button>
         </div>
@@ -37,14 +37,14 @@
                 <table class="table table-bordered table-hover table-striped mb-0">
                     <thead style="background-color:#ffcbc8;">
                         <tr>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">ID</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Subject</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Subject Code</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Department</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Course Name</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Term</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:60px;">ID</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Subject</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Subject Code</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Department</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course Name</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Term</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                         </tr>
                     </thead>
                     <tbody id="s226-subjects-tbody">
@@ -64,7 +64,7 @@
 <div class="modal fade" id="s226-syllabus-add-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-sm">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze fw-semibold text-white"><i class="bi bi-plus-circle me-2"></i>Add Syllabus Subject</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
@@ -135,7 +135,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn fze text-white" id="s226-syllabus-save-btn" style="background-color:#7a0202;">
+                <button type="button" class="btn fze text-white" id="s226-syllabus-save-btn" style="background-color:{{ brand('primary', '#7a0202') }};">
                     <i class="bi bi-check-circle me-1"></i>Save Subject
                 </button>
             </div>
@@ -147,7 +147,7 @@
 <div class="modal fade" id="s226-subject-topic-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-sm">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze fw-semibold text-white"><i class="bi bi-journal-text me-2"></i>Subject Details</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>

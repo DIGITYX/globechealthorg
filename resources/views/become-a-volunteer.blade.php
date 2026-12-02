@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Become a Volunteer | Globe Allied Healthcare Skill Council</title>
+<title>Become a Volunteer | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/become-a-volunteer.css') }}">
@@ -23,7 +23,7 @@
 @endphp
 
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ route('member-engagement') }}">&larr; Member Engagement</a>
 </div></div>
 
@@ -43,7 +43,7 @@
 <section class="s"><div class="wrap">
   <div class="split">
     <div class="rv"><span class="eyebrow">About Volunteering</span><h2 class="t">Meaningful Participation</h2>
-      <p class="lead" style="margin-bottom:14px">GAHSC volunteering may involve participation in suitable:</p>
+      <p class="lead" style="margin-bottom:14px">{{ org_short('GAHSC') }} volunteering may involve participation in suitable:</p>
       <ul class="chips" style="justify-content:flex-start" data-list="Educational initiatives|Skill-development activities|Healthcare awareness programmes|Community outreach|Social welfare initiatives|Student support|Event support|Awareness campaigns|Digital activities|Administrative support|Knowledge-sharing activities|Professional networking initiatives"></ul>
       <div class="bnote">Volunteer opportunities may vary according to organisational requirements and programme availability.</div></div>
     <div class="rv"><span class="eyebrow">Who Can Volunteer?</span><h2 class="t">Open to Eligible Individuals</h2>
@@ -51,7 +51,7 @@
       <ul class="chips" style="justify-content:flex-start" data-list="Students|Members|Professionals|Educators|Trainers|Healthcare professionals|Allied healthcare professionals|Researchers|Consultants|Entrepreneurs|Community contributors|Retired professionals|Other interested individuals"></ul>
       <div class="bnote">Specific activities may have additional eligibility requirements.</div></div>
   </div>
-  <div class="center rv" style="margin-top:56px"><span class="eyebrow">Why Volunteer With GAHSC?</span><h2 class="t">What You Can Gain &amp; Give</h2><p class="lead">Volunteering can provide opportunities to:</p></div>
+  <div class="center rv" style="margin-top:56px"><span class="eyebrow">Why Volunteer With {{ org_short('GAHSC') }}?</span><h2 class="t">What You Can Gain &amp; Give</h2><p class="lead">Volunteering can provide opportunities to:</p></div>
   <div class="grid g4" id="whyg" style="margin-top:26px"></div>
   <div class="bnote rv" style="text-align:center;margin-top:22px">Volunteer participation does not guarantee employment or paid engagement.</div>
 </div></section>
@@ -63,12 +63,12 @@
 </div></section>
 
 <section class="s"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Volunteer Categories</span><h2 class="t">Choose Your Volunteer Type</h2><p class="lead">GAHSC may organise volunteer participation into suitable categories.</p></div>
+  <div class="center rv"><span class="eyebrow">Volunteer Categories</span><h2 class="t">Choose Your Volunteer Type</h2><p class="lead">{{ org_short('GAHSC') }} may organise volunteer participation into suitable categories.</p></div>
   <div class="grid g4" id="cats" style="margin-top:28px"></div>
 </div></section>
 
 <section class="s alt" id="match"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Volunteer Matching</span><h2 class="t">How Your Skills Fit</h2><p class="lead">GAHSC may match volunteers according to:</p>
+  <div class="center rv"><span class="eyebrow">Volunteer Matching</span><h2 class="t">How Your Skills Fit</h2><p class="lead">{{ org_short('GAHSC') }} may match volunteers according to:</p>
     <div class="formula"><span>Skills</span><i>+</i><span>Interest</span><i>+</i><span>Availability</span><i>+</i><span>Location</span><i>+</i><span>Activity Requirement</span></div></div>
   <div class="mt rv"><div><h3 style="color:var(--maroon);margin-bottom:12px">Pick a skill to see possible engagement</h3><div class="sk" id="sk"></div></div>
     <div class="res" id="res" aria-live="polite"><small>Possible Engagement</small><h3 id="rt">Select a skill</h3><p id="rp">Choose a skill on the left to see how it may be used.</p></div></div>
@@ -90,7 +90,7 @@
       <div class="ok" id="ok">
         <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
         <h3>Volunteer Application Submitted Successfully</h3>
-        <p>Thank you for your interest in volunteering with GAHSC. Your application has been successfully received.</p>
+        <p>Thank you for your interest in volunteering with {{ org_short('GAHSC') }}. Your application has been successfully received.</p>
         <div class="ref">Volunteer Reference No.<b id="refno">—</b></div>
         <p>Your skills and interests may be reviewed for suitable volunteer opportunities. You may be contacted when a relevant opportunity becomes available.</p>
         <a class="btn m" href="{{ route('member-engagement') }}" style="margin-top:8px">View Member Engagement</a>
@@ -106,7 +106,7 @@
   </div>
   <div class="vs" style="margin-top:20px">
     <div class="card rv" style="border-top:5px solid var(--green)"><div class="ico">✅</div><h3>Volunteer Responsibilities</h3><p style="margin-bottom:6px">Volunteers are expected to:</p><ul class="chk" data-list="Be punctual|Follow instructions|Maintain professional conduct|Respect beneficiaries and participants|Protect confidential information|Avoid discrimination or harassment|Use organisational resources responsibly|Avoid unauthorised commitments|Report issues promptly|Complete assigned responsibilities properly"></ul></div>
-    <div class="card rv" style="border-top:5px solid #d9534f"><div class="ico">⛔</div><h3>Volunteer Restrictions</h3><p style="margin-bottom:6px">Volunteers should not:</p><ul class="chk x" data-list="Misrepresent themselves as employees or authorised officials|Use the GAHSC name/logo without permission|Make unauthorised public statements on behalf of GAHSC|Collect money without written authorisation|Access confidential systems without permission|Share confidential information|Provide regulated healthcare services without appropriate qualification/authorisation|Make promises to beneficiaries or participants on behalf of GAHSC without approval"></ul></div>
+    <div class="card rv" style="border-top:5px solid #d9534f"><div class="ico">⛔</div><h3>Volunteer Restrictions</h3><p style="margin-bottom:6px">Volunteers should not:</p><ul class="chk x" data-list="Misrepresent themselves as employees or authorised officials|Use the {{ org_short('GAHSC') }} name/logo without permission|Make unauthorised public statements on behalf of {{ org_short('GAHSC') }}|Collect money without written authorisation|Access confidential systems without permission|Share confidential information|Provide regulated healthcare services without appropriate qualification/authorisation|Make promises to beneficiaries or participants on behalf of {{ org_short('GAHSC') }} without approval"></ul></div>
   </div>
 </div></section>
 
@@ -114,7 +114,7 @@
   <div class="center rv"><span class="eyebrow">Terms &amp; Guidelines</span><h2 class="t">Employment, Certificates &amp; Conduct</h2></div>
   <div class="grid g3" style="margin-top:28px">
     <div class="card bar4 rv"><div class="ico">💼</div><h3>Volunteer &amp; Employment</h3><p style="margin-bottom:6px">Volunteering does not automatically establish an employment relationship, and does not guarantee:</p><ul class="chk x two" data-list="Salary|Stipend|Employment|Internship|Placement|Consultancy|Promotion"></ul><div class="bnote">If a separate paid position becomes available, it will be subject to its own recruitment or engagement process.</div></div>
-    <div class="card bar4 rv"><div class="ico">📜</div><h3>Volunteer &amp; Certificate</h3><p style="margin-bottom:6px">Where appropriate, GAHSC may consider issuing:</p><ul class="chk" data-list="Volunteer Participation Certificate|Appreciation Certificate|Letter of Appreciation|Volunteer Recognition|Special Recognition"></ul><div class="bnote">Issuance depends on the nature and completion of the relevant activity.</div></div>
+    <div class="card bar4 rv"><div class="ico">📜</div><h3>Volunteer &amp; Certificate</h3><p style="margin-bottom:6px">Where appropriate, {{ org_short('GAHSC') }} may consider issuing:</p><ul class="chk" data-list="Volunteer Participation Certificate|Appreciation Certificate|Letter of Appreciation|Volunteer Recognition|Special Recognition"></ul><div class="bnote">Issuance depends on the nature and completion of the relevant activity.</div></div>
     <div class="card bar4 rv"><div class="ico">🏆</div><h3>Volunteer Recognition</h3><p style="margin-bottom:6px">Meaningful volunteer contribution may be considered for:</p><ul class="chk" data-list="Volunteer of the Month|Volunteer Excellence Recognition|Community Contribution Recognition|Certificate of Appreciation|Special Volunteer Recognition"></ul><div class="bnote">Such recognition is not automatic and may depend on applicable criteria.</div></div>
     <div class="card bar4 rv"><div class="ico">🔒</div><h3>Privacy &amp; Confidentiality</h3><p style="margin-bottom:6px">Volunteers may receive access to information necessary for their assigned activity. Volunteers must:</p><ul class="chk" data-list="Keep confidential information private|Not share participant information without permission|Not copy or misuse confidential documents|Follow applicable data-handling instructions|Return or delete organisational information when instructed"></ul></div>
     <div class="card bar4 rv"><div class="ico">📸</div><h3>Photography &amp; Media</h3><p>Some activities may involve photographs, videos or other media. Where applicable, separate consent should be obtained for identifiable participant images or public use.</p><div class="bnote">Volunteers should not independently publish organisational or participant photographs without appropriate permission.</div></div>
@@ -138,15 +138,15 @@
 </div></section>
 
 <section class="s" id="contact"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">Globe Allied Healthcare Skill Council (GAHSC)</h2></div>
+  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</h2></div>
   <div class="grid g4 ct" style="margin-top:24px">
-    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India</p></div>
-    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:+919432719713">+91 94327 19713</a></p></div>
-    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:globechealth@gmail.com">globechealth@gmail.com</a></p></div>
+    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>{{ org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India') }}</p></div>
+    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:{{ org_contact('phone', '+919432719713') }}">+91 94327 19713</a></p></div>
+    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:{{ org_contact('email', 'globechealth@gmail.com') }}">{{ org_contact('email', 'globechealth@gmail.com') }}</a></p></div>
     <div class="card rv"><div class="ic">🌐</div><h3>Website</h3><p><a href="https://globechealth.ac.in/">globechealth.ac.in</a></p></div>
   </div>
 </div></section>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=s=>s.split("|");
 const WHY=[["🌍","Contribute to society"],["📚","Support educational initiatives"],["🛠️","Develop practical experience"],["🗣️","Improve communication skills"],["🤝","Develop teamwork"],["🧭","Strengthen leadership abilities"],["🔗","Expand professional networks"],["💡","Share knowledge"],["🏘️","Support community activities"],["🎯","Participate in meaningful projects"],["🏢","Gain exposure to organisational activities"],["✨","Contribute according to your skills and interests"]];
@@ -159,7 +159,7 @@ const AREAS=[["🎓","Educational Support","Volunteers may assist with suitable:
 ["💻","Digital & Technology Support","Individuals with relevant skills may support:",L("Website-related activities|Digital communication|Social media support|Graphic design|Documentation|Data/technology support|Online event assistance"),"Specific access to organisational systems will be granted only where authorised."]];
 const CATS=[["🎒","Student Volunteer","For eligible students interested in educational and community activities."],["🏘️","Community Volunteer","For individuals interested in social and community initiatives."],["💼","Professional Volunteer","For professionals willing to contribute their expertise."],["🎪","Event Volunteer","For individuals assisting with events and programmes."],["💻","Digital Volunteer","For individuals with digital, technology, design or communication skills."],["📘","Academic Volunteer","For eligible educators, trainers and academic contributors."],["🩺","Healthcare Awareness Volunteer","For appropriately qualified or authorised persons supporting suitable awareness initiatives."]];
 const MATCH=[["Graphic Design","Event/social media design support"],["Digital Marketing","Digital communication support"],["Healthcare Knowledge","Appropriate awareness activities"],["Teaching","Educational support"],["Event Management","Event coordination"],["IT / Technology","Digital/technical support"],["Research","Research support"],["Communication","Outreach and awareness"],["Administration","Event/documentation support"]];
-const STEPS_P=[["Submit Application","Complete the online Volunteer Registration Form."],["Application Review","The submitted information may be reviewed."],["Skill & Interest Matching","Your skills and interests may be matched with suitable activities."],["Communication","GAHSC may contact you regarding relevant opportunities."],["Orientation","Certain activities may require orientation or briefing."],["Volunteer Participation","Selected volunteers participate according to the activity requirements."],["Completion","Participation may be recorded where appropriate."],["Recognition","Eligible contributions may be considered for appropriate appreciation or recognition."]];
+const STEPS_P=[["Submit Application","Complete the online Volunteer Registration Form."],["Application Review","The submitted information may be reviewed."],["Skill & Interest Matching","Your skills and interests may be matched with suitable activities."],["Communication","{{ org_short('GAHSC') }} may contact you regarding relevant opportunities."],["Orientation","Certain activities may require orientation or briefing."],["Volunteer Participation","Selected volunteers participate according to the activity requirements."],["Completion","Participation may be recorded where appropriate."],["Recognition","Eligible contributions may be considered for appropriate appreciation or recognition."]];
 const FAQ=@json($faqPairs);
 $$("[data-list]").forEach(el=>el.innerHTML=el.dataset.list.split("|").map(t=>`<li>${t}</li>`).join(""));
 const lis=(a,c="")=>`<ul class="chk ${c}">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
@@ -221,7 +221,7 @@ const STEPS=[
  {k:"hours",l:"Approximate Time You Can Contribute",t:"radio",o:L("Less than 2 hours|2–5 hours|5–10 hours|10+ hours|Flexible"),w:1}]},
 {n:"Motivation & Documents",d:"Tell us why you want to volunteer. Only relevant documents should be uploaded.",f:[
  {sec:"Section K – Motivation"},
- {k:"why",l:"Why do you want to volunteer with GAHSC?",t:"area",r:1,w:1},{k:"contrib",l:"What contribution can you make?",t:"area",r:1,w:1},{k:"pref",l:"Preferred Volunteer Activity",t:"area",w:1},
+ {k:"why",l:"Why do you want to volunteer with {{ org_short('GAHSC') }}?",t:"area",r:1,w:1},{k:"contrib",l:"What contribution can you make?",t:"area",r:1,w:1},{k:"pref",l:"Preferred Volunteer Activity",t:"area",w:1},
  {sec:"Section L – Supporting Documents (where applicable)"},
  {k:"docs",l:"Supporting Documents",h:"Identity proof, educational or professional qualification, experience certificate, volunteer certificate, CV/Resume, portfolio, other. Up to 10 files, max 5 MB each (PDF, JPG, PNG, DOC).",t:"file",multi:1,acc:DOC,max:5,w:1}]},
 {n:"Emergency Contact",d:"Optional. This information is collected only where genuinely necessary for the relevant volunteer activity.",f:[
@@ -230,7 +230,7 @@ const STEPS=[
 {n:"Declaration & Consent",d:"Almost done. Please confirm and submit.",f:[
  {sec:"Section N – Declaration & Consent"},
  {k:"decA",t:"consent",r:1,w:1,m:"Applicant declaration is required",l:"Applicant Declaration: I declare that the information provided by me is true and accurate to the best of my knowledge."},
- {k:"conduct",t:"consent",r:1,w:1,m:"Please accept the volunteer conduct requirement",l:"Volunteer Conduct: I agree to follow applicable GAHSC policies, instructions, safety requirements and professional conduct standards while participating in volunteer activities."},
+ {k:"conduct",t:"consent",r:1,w:1,m:"Please accept the volunteer conduct requirement",l:"Volunteer Conduct: I agree to follow applicable {{ org_short('GAHSC') }} policies, instructions, safety requirements and professional conduct standards while participating in volunteer activities."},
  {k:"actc",t:"consent",r:1,w:1,m:"Activity consent is required",l:"Activity Consent: I understand that volunteer participation depends on availability, suitability and organisational requirements."},
  {k:"priv",t:"consent",r:1,w:1,m:"Privacy acknowledgement is required",l:"Privacy Consent: I acknowledge the applicable privacy and data-handling provisions."},
  {k:"commc",t:"consent",w:1,l:"Communication Consent: I agree to receive relevant volunteer opportunity updates. (Optional)"}]}

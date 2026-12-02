@@ -40,12 +40,12 @@
 
     /* ---------- Council identity (mirror the LOR sheet) ---------- */
     $sectionCfg = collect(config('document_codes.sections'))->firstWhere('key', $section) ?: [];
-    $orgName    = $auth?->organisationLabel() ?: ($sectionCfg['organisation'] ?? 'Globe Allied Healthcare Skill Council');
-    $orgCode    = $sectionCfg['org_code'] ?? 'GAHSC';
+    $orgName    = $auth?->organisationLabel() ?: ($sectionCfg['organisation'] ?? org_name('Globe Allied Healthcare Skill Council'));
+    $orgCode    = $sectionCfg['org_code'] ?? org_short('GAHSC');
     $adminInfo  = \App\Models\AdminInfo::where('is_active', 1)->first() ?: \App\Models\AdminInfo::first();
-    $orgAddress = $adminInfo->address ?? 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074';
-    $orgPhone   = $adminInfo->phone   ?? '+91 9432 719 713';
-    $orgEmail   = $adminInfo->email   ?? 'globechealth@gmail.com';
+    $orgAddress = $adminInfo->address ?? ('' . org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074'));
+    $orgPhone   = $adminInfo->phone   ?? org_contact('phone', '+91 9432 719 713');
+    $orgEmail   = $adminInfo->email   ?? org_contact('email', 'globechealth@gmail.com');
     $orgWeb     = rtrim((string) ($adminInfo->website ?? ''), '/') ?: 'https://globechealth.ac.in';
 
     /* ---------- Candidate identity (student row) ---------- */
@@ -235,7 +235,7 @@
   <div class="corner bl"><svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">{!! $ornInner !!}</svg></div>
   <div class="corner br"><svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">{!! $ornInner !!}</svg></div>
 
-  <div class="watermark"><img src="{{ asset('assets/images/logo.png') }}" alt="" onerror="this.style.display='none'"></div>
+  <div class="watermark"><img src="{{ brand_asset('assets/images/logo.png') }}" alt="" onerror="this.style.display='none'"></div>
 
   <div class="content">
    <div class="fit">

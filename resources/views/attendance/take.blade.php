@@ -7,7 +7,7 @@
         .att-opts input { position: absolute; opacity: 0; pointer-events: none; }
         .att-opts label { padding: 5px 11px; font-size: 13px; font-weight: 700; cursor: pointer; border-left: 1px solid #ddd; margin: 0; background: #fff; }
         .att-opts label:first-of-type { border-left: 0; }
-        .att-opts input:focus-visible + label { outline: 2px solid #7A0202; outline-offset: -2px; }
+        .att-opts input:focus-visible + label { outline: 2px solid {{ brand('primary', '#7A0202') }}; outline-offset: -2px; }
         .att-opts input[value=P]:checked + label { background: #1d7a3a; color: #fff; }
         .att-opts input[value=L]:checked + label { background: #c99a06; color: #fff; }
         .att-opts input[value=A]:checked + label { background: #b42318; color: #fff; }
@@ -18,7 +18,7 @@
     <div class="pp-card mb-3 small">
         <div class="d-flex flex-wrap gap-2 align-items-start">
             <div class="me-auto">
-                <div class="fw-bold fs-6" style="color:#7A0202">{{ $s->course_name }} — {{ \Illuminate\Support\Carbon::parse($s->held_on)->format('l, d M Y') }}@if($s->period) · {{ $s->period }}@endif</div>
+                <div class="fw-bold fs-6" style="color:{{ brand('primary', '#7A0202') }}">{{ $s->course_name }} — {{ \Illuminate\Support\Carbon::parse($s->held_on)->format('l, d M Y') }}@if($s->period) · {{ $s->period }}@endif</div>
                 <div class="text-muted">{{ collect([$s->subject, $s->session ? 'Session ' . $s->session : null, $s->batch_month ? $s->batch_month . ' batch' : null, $s->institute_name ?: 'All centres'])->filter()->implode(' · ') }}</div>
                 @if($s->topic)<div>Topic: {{ $s->topic }}</div>@endif
             </div>

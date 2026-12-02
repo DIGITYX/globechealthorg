@@ -2,22 +2,22 @@
     <style>
         /* Video cards editor — light panel matching the rest of the admin. */
         .vg-admin-panel { background: #fff; border: 1px solid #ffcbc8; border-radius: 12px; padding: 18px; margin-bottom: 8px; }
-        .vg-admin-title { color: #7a0202; font-family: "Montserrat", serif; font-weight: 700; font-size: 15px; margin-bottom: 14px; }
+        .vg-admin-title { color: {{ brand('primary', '#7a0202') }}; font-family: "Montserrat", serif; font-weight: 700; font-size: 15px; margin-bottom: 14px; }
         .vg-admin-count { color: #6c757d; font-size: 12px; font-weight: 500; }
         .vg-admin-rows { display: grid; gap: 12px; margin-bottom: 14px; }
         .vg-admin-row { background: #fffaf7; border: 1px solid #f1dcd6; border-radius: 10px; padding: 12px; }
         .vg-admin-row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-        .vg-admin-row-index { color: #7a0202; font-size: 13px; font-weight: 700; }
+        .vg-admin-row-index { color: {{ brand('primary', '#7a0202') }}; font-size: 13px; font-weight: 700; }
         .vg-admin-player { display: block; width: 100%; max-width: 420px; max-height: 240px; border-radius: 8px; background: #000; margin-bottom: 10px; }
         .vg-admin-photo { display: block; width: 100%; max-width: 220px; max-height: 160px; object-fit: cover; border-radius: 8px; border: 1px solid #f1dcd6; margin-bottom: 10px; }
         .vg-admin-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 13px; color: #4b4b4b; }
         .vg-admin-empty { border: 1.5px dashed #e0cfc9; border-radius: 8px; padding: 18px; text-align: center; color: #6c757d; font-size: 13px; margin-bottom: 4px; }
         .vg-admin-field { margin-bottom: 12px; }
-        .vg-admin-panel .form-label { color: #7a0202; }
+        .vg-admin-panel .form-label { color: {{ brand('primary', '#7a0202') }}; }
         .vg-admin-hint { display: block; margin-top: 4px; font-size: 11px; color: #6c757d; }
         .vg-admin-fields-2 { display: grid; grid-template-columns: 1fr 130px; gap: 10px; align-items: end; }
         .vg-admin-bar-preview { height: 14px; border-radius: 7px; background: #f4e7d2; margin-top: 10px; overflow: hidden; }
-        .vg-admin-bar-preview span { display: block; height: 100%; border-radius: 7px; background: #7a0202; }
+        .vg-admin-bar-preview span { display: block; height: 100%; border-radius: 7px; background: {{ brand('primary', '#7a0202') }}; }
     </style>
     <div class="container-fluid">
         @if(!$page)

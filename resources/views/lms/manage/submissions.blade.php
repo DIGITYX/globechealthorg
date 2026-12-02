@@ -38,7 +38,7 @@
                         @if($s->answer)<div class="small mt-2 p-2 rounded" style="background:#fbf7ea;white-space:pre-line;max-height:240px;overflow:auto">{{ $s->answer }}</div>@endif
                         @if($s->file_path)<div class="small mt-2"><a href="{{ route('lms-submission-file', [$course->id, $s->id]) }}" target="_blank" rel="noopener"><i class="bi bi-paperclip me-1"></i>{{ $s->file_name ?: 'Attached file' }}</a></div>@endif
                         @if($s->feedback)<div class="small mt-2 text-muted"><strong>Feedback:</strong> {{ $s->feedback }}</div>@endif
-                        <details class="mt-2" {{ $s->status === 'submitted' ? 'open' : '' }}><summary class="small fw-semibold" style="color:#7a0202">{{ $s->status === 'submitted' ? 'Mark this' : 'Change marking' }}</summary>
+                        <details class="mt-2" {{ $s->status === 'submitted' ? 'open' : '' }}><summary class="small fw-semibold" style="color:{{ brand('primary', '#7a0202') }}">{{ $s->status === 'submitted' ? 'Mark this' : 'Change marking' }}</summary>
                             <form method="POST" action="{{ route('lms-submission-grade', [$course->id, $s->id]) }}" class="row g-2 mt-1">
                                 @csrf
                                 <div class="col-md-2"><label class="form-label small" for="mk-{{ $s->id }}">Marks (of {{ $a->max_marks ?? 10 }})</label><input type="number" step="0.5" min="0" max="{{ $a->max_marks ?? 10 }}" class="form-control form-control-sm" id="mk-{{ $s->id }}" name="marks" value="{{ $s->marks !== null ? (float) $s->marks : '' }}"></div>

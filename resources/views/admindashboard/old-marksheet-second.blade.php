@@ -5,7 +5,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="{{ asset('assets/images/old-logo.webp') }}" type="image/x-icon">
+    <link rel="icon" href="{{ brand_asset('assets/images/old-logo.webp') }}" type="image/x-icon">
     <title>Old Marksheet</title>
 
     <style type="text/css">
@@ -75,10 +75,10 @@
                                                 <table width="100%" cellpadding="0" cellspacing="0" align="">
                                                     <tr>
                                                         <td style="width:12%; padding-right:10px;">
-                                                            <img style="width:100%" src="{{ asset('assets/images/old-logo.webp') }}" alt="old-logo" />
+                                                            <img style="width:100%" src="{{ brand_asset('assets/images/old-logo.webp') }}" alt="old-logo" />
                                                         </td>
                                                         <td style="width:70%; text-align:center;">
-                                                            <img style="width:90%" src="{{ asset('assets/images/header-text.webp') }}" alt="header-text" /><br />
+                                                            <img style="width:90%" src="{{ brand_asset('assets/images/header-text.webp') }}" alt="header-text" /><br />
 
                                                             <h3 style="text-transform: uppercase; margin: 10px 0 0 0; color: #9a2d2d; font-weight: 800; font-size: 16px;">(AN AUTONOMOUS INSTITUTION, RECOGNIZED BY THE GOVERNMENT OF INDIA)</h3>
                                                         </td>
@@ -407,7 +407,7 @@ $useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminIn
 $oldWeb = $useInfo && $useInfo->website ? $useInfo->website : 'http://rahsc-india.org';
 $oldEmail = $useInfo && $useInfo->email ? $useInfo->email : 'info.rahscindia@gmail.com';
 @endphp
-<td style="text-align:right; color: #7a0202;">Website: {{ $oldWeb }} / Email: {{ $oldEmail }}</td>
+<td style="text-align:right; color: {{ brand('primary', '#7a0202') }};">Website: {{ $oldWeb }} / Email: {{ $oldEmail }}</td>
                                         </tr>
                                     </table>
                                 </td>

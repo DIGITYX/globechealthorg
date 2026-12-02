@@ -8,12 +8,12 @@
         <section class="mf-wrap">
             <div class="card border-0 shadow-sm"><div class="card-body">
                 <div class="mf-head">
-                    <img src="{{ asset('assets/images/admission-form-header.png') }}" alt="Globe Allied Healthcare Skill Council" class="mf-head-img" width="1800" height="360">
+                    <img src="{{ brand_asset('assets/images/admission-form-header.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="mf-head-img" width="1800" height="360">
                     <div class="mf-head-title">MY FEES</div>
                 </div>
                 <x-student-bar />
                 @if(!$a)
-                    <div class="mf-box text-center"><h2>No fee account yet</h2><p class="small text-muted mb-0">Your fee details will appear here once the office sets them up. For questions call +91 9432 719 713.</p></div>
+                    <div class="mf-box text-center"><h2>No fee account yet</h2><p class="small text-muted mb-0">Your fee details will appear here once the office sets them up. For questions call {{ org_contact('phone', '+91 9432 719 713') }}.</p></div>
                 @else
                     <div class="mf-kpis">
                         <div><span>Total fees</span><strong>{{ $inr($s['charges']) }}</strong></div>
@@ -52,13 +52,13 @@
     </main>
     @section('extracss')
     <style>
-        #my-fees { background: #7a020221; }
+        #my-fees { background: {{ brand('primary', '#7a0202') }}21; }
         #my-fees .mf-wrap { padding: 2.5rem clamp(12px, 4vw, 72px); }
         #my-fees .mf-head { text-align: center; margin-bottom: 18px; }
         #my-fees .mf-head-img { display: block; margin: 0 auto; width: 100%; max-width: 560px; height: auto; }
-        #my-fees .mf-head-title { display: inline-block; margin-top: 8px; background: #F39A2B; color: #7a0202; font-weight: 800; font-size: 18px; padding: 6px 18px; }
+        #my-fees .mf-head-title { display: inline-block; margin-top: 8px; background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7a0202') }}; font-weight: 800; font-size: 18px; padding: 6px 18px; }
         #my-fees .mf-box { border: 1px solid #f0dfc0; border-radius: 14px; padding: 18px; background: #fffdf6; }
-        #my-fees .mf-box h2, #my-fees .mf-h2 { font-size: 17px; font-weight: 800; color: #7a0202; margin: 16px 0 8px; }
+        #my-fees .mf-box h2, #my-fees .mf-h2 { font-size: 17px; font-weight: 800; color: {{ brand('primary', '#7a0202') }}; margin: 16px 0 8px; }
         #my-fees .mf-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
         #my-fees .mf-kpis > div { background: #fffdf6; border: 1px solid #f0dfc0; border-radius: 12px; padding: 12px 14px; }
         #my-fees .mf-kpis span { display: block; font-size: 12px; color: #6b5b5b; font-weight: 600; text-transform: uppercase; }

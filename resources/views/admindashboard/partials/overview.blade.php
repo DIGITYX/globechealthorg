@@ -41,8 +41,8 @@
         border-radius: 10px;
         background: #fff;
     }
-    .admin-overview-card.has-items { border-color: #7a0202; background: #fff7f6; }
-    .admin-overview-count { font-size: 28px; font-weight: 700; line-height: 1.1; color: #7a0202; }
+    .admin-overview-card.has-items { border-color: {{ brand('primary', '#7a0202') }}; background: #fff7f6; }
+    .admin-overview-count { font-size: 28px; font-weight: 700; line-height: 1.1; color: {{ brand('primary', '#7a0202') }}; }
     .admin-overview-card:not(.has-items) .admin-overview-count { color: #9a9a9a; }
     .admin-overview-label { margin-top: 4px; font-size: 14px; color: #444; }
     .admin-overview-chart { height: 100%; padding: 12px; border: 1px solid #eee; border-radius: 10px; background: #fff; }
@@ -67,7 +67,7 @@
         data: {
             labels: labels,
             datasets: [
-                { label: 'Applications', data: series['Applications'], backgroundColor: '#7a0202' },
+                { label: 'Applications', data: series['Applications'], backgroundColor: '{{ brand('primary', '#7a0202') }}' },
                 { label: 'Enquiries', data: series['Enquiries'], backgroundColor: '#e0a100' }
             ]
         },

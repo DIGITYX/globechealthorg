@@ -13,11 +13,11 @@
         .header .statement { font-size: 22px; font-weight: bold; margin: 8px 0; }
         .student-info { width: 100%; margin-bottom: 8px; font-size: 11px; font-weight: 600; }
         .student-info td { vertical-align: top; padding: 1px 5px; }
-        .marks-table { width: 100%; border-collapse: collapse; border: 2px solid #7a0202; margin-bottom: 5px; }
-        .marks-table th, .marks-table td { border: 1px solid #7a0202; padding: 3px 4px; text-align: center; font-size: 10px; }
+        .marks-table { width: 100%; border-collapse: collapse; border: 2px solid {{ brand('primary', '#7a0202') }}; margin-bottom: 5px; }
+        .marks-table th, .marks-table td { border: 1px solid {{ brand('primary', '#7a0202') }}; padding: 3px 4px; text-align: center; font-size: 10px; }
         .marks-table th { background-color: #f0f0f0; font-weight: bold; }
-        .summary-table { width: 100%; border-collapse: collapse; border: 2px solid #7a0202; }
-        .summary-table th, .summary-table td { border: 1px solid #7a0202; padding: 3px 6px; text-align: center; font-size: 10px; }
+        .summary-table { width: 100%; border-collapse: collapse; border: 2px solid {{ brand('primary', '#7a0202') }}; }
+        .summary-table th, .summary-table td { border: 1px solid {{ brand('primary', '#7a0202') }}; padding: 3px 6px; text-align: center; font-size: 10px; }
         .summary-table th { background-color: #f0f0f0; font-weight: bold; }
         .footer { margin-top: 15px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
         .text-left { text-align: left; }
@@ -58,7 +58,7 @@
     <div class="header">
         <h2>GLOBE ALLIED</h2>
         <div class="sub-title">HEALTHCARE SKILL COUNCIL</div>
-        <p class="tagline">An Autonomous Council Registered by Government of India</p>
+        <p class="tagline">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</p>
         <div class="statement">STATEMENT OF MARKS</div>
         @if($examHeldDate)
         <p style="font-weight:700;margin:2px 0;">

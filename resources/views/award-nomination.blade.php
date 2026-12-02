@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Award Nomination | Globe Allied Healthcare Skill Council</title>
+<title>Award Nomination | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/award-nomination.css') }}">
@@ -23,7 +23,7 @@
 @endphp
 
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ route('awards-recognition') }}">&larr; Awards &amp; Recognition</a>
 </div></div>
 
@@ -44,7 +44,7 @@
   <div class="split">
     <div class="rv"><span class="eyebrow">Who Can Submit?</span><h2 class="t">Who Can Submit a Nomination?</h2>
       <p class="lead" style="margin-bottom:14px">Depending on the applicable award category, nominations may be submitted by:</p>
-      <ul class="chips" style="justify-content:flex-start" data-list="The candidate themselves, where self-nomination is permitted|GAHSC members|Students|Faculty members|Professionals|Employers|Institutions|Organisations|Colleagues|Community members|Other eligible persons"></ul>
+      <ul class="chips" style="justify-content:flex-start" data-list="The candidate themselves, where self-nomination is permitted|{{ org_short('GAHSC') }} members|Students|Faculty members|Professionals|Employers|Institutions|Organisations|Colleagues|Community members|Other eligible persons"></ul>
       <div class="bnote">The nomination process and eligibility may vary according to the specific award.</div></div>
     <div class="rv"><span class="eyebrow">Who Can Be Nominated?</span><h2 class="t">Eligible Candidates</h2>
       <ul class="chips" style="justify-content:flex-start" data-list="Students|Teachers|Faculty members|Trainers|Healthcare professionals|Allied healthcare professionals|Researchers|Consultants|Entrepreneurs|Volunteers|Social workers|Community contributors|Industry professionals|Educational professionals|Institutions|Organisations|Other deserving contributors"></ul></div>
@@ -92,7 +92,7 @@
     <div class="formula"><span>Achievement</span><i>+</i><span>Impact</span><i>+</i><span>Contribution</span><i>+</i><span>Innovation</span><i>+</i><span>Evidence</span><i>+</i><span>Relevance</span></div>
     <p class="lead" style="font-size:13.5px">The exact criteria and weightage may differ according to the award category.</p></div>
   <div class="split" style="margin-top:34px">
-    <div class="card rv"><div class="ico">🔍</div><h3>Verification Process</h3><p style="margin-bottom:6px">Where necessary, GAHSC may verify:</p><ul class="chk two" data-list="Qualifications|Employment/experience|Awards|Publications|Research|Community contribution|Project information|Institutional affiliation|Supporting documents"></ul><div class="bnote">The organisation may contact relevant institutions or persons where verification is appropriate and legally permissible.</div></div>
+    <div class="card rv"><div class="ico">🔍</div><h3>Verification Process</h3><p style="margin-bottom:6px">Where necessary, {{ org_short('GAHSC') }} may verify:</p><ul class="chk two" data-list="Qualifications|Employment/experience|Awards|Publications|Research|Community contribution|Project information|Institutional affiliation|Supporting documents"></ul><div class="bnote">The organisation may contact relevant institutions or persons where verification is appropriate and legally permissible.</div></div>
     <div class="card rv"><div class="ico">⭐</div><h3>Shortlisting</h3><p>Shortlisted candidates may be contacted through the details provided in the application. Shortlisting does not necessarily mean final selection. A shortlisted candidate may be asked to provide:</p><ul class="chk two" style="margin-top:8px" data-list="Additional evidence|Recommendation|Clarification|Interview/presentation, where applicable|Additional documents"></ul></div>
     <div class="card rv"><div class="ico">⚖️</div><h3>Final Selection</h3><p style="margin-bottom:6px">Final selection depends on the applicable award framework. The final decision may consider:</p><ul class="chk two" data-list="Eligibility|Quality of achievement|Evidence|Impact|Contribution|Award-specific criteria|Verification results"></ul></div>
     <div class="card rv"><div class="ico">🏆</div><h3>Award Presentation</h3><p style="margin-bottom:6px">Depending on the programme, recognition may be provided through:</p><ul class="chk two" data-list="Award ceremony|Special event|Certificate presentation|Digital recognition|Institutional communication|Other suitable formats"></ul><div class="bnote">Details will be communicated to selected recipients.</div></div>
@@ -103,13 +103,13 @@
   <div class="center rv"><span class="eyebrow">Terms &amp; Guidelines</span><h2 class="t">Please Read Before You Submit</h2></div>
   <div class="grid g2" style="margin-top:28px">
     <div class="card bar4 rv"><div class="ico">💳</div><h3>Nomination Fee &amp; Payment</h3><p>If a particular award programme requires a nomination or processing fee, the applicable amount and payment terms are clearly displayed before submission.</p><div class="bnote">A payment, where applicable, does not guarantee award selection.</div></div>
-    <div class="card bar4 rv"><div class="ico">↩️</div><h3>Cancellation / Withdrawal</h3><p style="margin-bottom:6px">A nomination may be withdrawn by the nominator or nominee where permitted and subject to the status of the evaluation. GAHSC may also close a nomination where:</p><ul class="chk" data-list="Information is incomplete|Required documents are not provided|Information cannot be verified|Eligibility requirements are not met|False or misleading information is identified"></ul></div>
+    <div class="card bar4 rv"><div class="ico">↩️</div><h3>Cancellation / Withdrawal</h3><p style="margin-bottom:6px">A nomination may be withdrawn by the nominator or nominee where permitted and subject to the status of the evaluation. {{ org_short('GAHSC') }} may also close a nomination where:</p><ul class="chk" data-list="Information is incomplete|Required documents are not provided|Information cannot be verified|Eligibility requirements are not met|False or misleading information is identified"></ul></div>
     <div class="card bar4 rv"><div class="ico">🚫</div><h3>False or Misleading Information</h3><p style="margin-bottom:6px">Submission of the following may result in rejection and appropriate action under organisational policies:</p><ul class="chk x" data-list="False certificates|Forged documents|Misleading claims|Fabricated achievements|Incorrect professional information"></ul></div>
     <div class="card bar4 rv"><div class="ico">🏷️</div><h3>Use of Recognition</h3><p style="margin-bottom:6px">Recipients may use their recognition in professional profiles only in an accurate and non-misleading manner. An award should not be presented as:</p><ul class="chk x two" data-list="Government approval|Government employment|Statutory registration|Professional licence|University degree|Regulatory approval|Academic equivalence"></ul><div class="bnote">…unless separately established by the competent authority.</div></div>
   </div>
   <div class="notice rv" style="margin-top:34px"><h3>⚠ Important Notice</h3><p>Award nomination is an application for consideration, not a guarantee of recognition.</p>
     <p>All nominations are subject to the applicable eligibility criteria, documentation requirements, verification, evaluation and selection procedure.</p>
-    <p>GAHSC reserves the right to determine whether a nomination meets the applicable requirements for consideration.</p></div>
+    <p>{{ org_short('GAHSC') }} reserves the right to determine whether a nomination meets the applicable requirements for consideration.</p></div>
 </div></section>
 
 <section class="s alt" id="faq"><div class="wrap">
@@ -127,22 +127,22 @@
 <section class="s alt" id="contact"><div class="wrap">
   <div class="center rv"><span class="eyebrow">Explore More</span><h2 class="t">More Ways to Get Involved</h2></div>
   <div class="grid g5" id="hl" style="margin-top:28px"></div>
-  <div class="center rv" style="margin-top:54px"><span class="eyebrow">Contact Us</span><h2 class="t">Globe Allied Healthcare Skill Council (GAHSC)</h2></div>
+  <div class="center rv" style="margin-top:54px"><span class="eyebrow">Contact Us</span><h2 class="t">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</h2></div>
   <div class="grid g4 ct" style="margin-top:24px">
-    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India</p></div>
-    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:+919432719713">+91 94327 19713</a></p></div>
-    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:globechealth@gmail.com">globechealth@gmail.com</a></p></div>
+    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>{{ org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India') }}</p></div>
+    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:{{ org_contact('phone', '+919432719713') }}">+91 94327 19713</a></p></div>
+    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:{{ org_contact('email', 'globechealth@gmail.com') }}">{{ org_contact('email', 'globechealth@gmail.com') }}</a></p></div>
     <div class="card rv"><div class="ic">🌐</div><h3>Website</h3><p><a href="https://globechealth.ac.in/">globechealth.ac.in</a></p></div>
   </div>
 </div></section>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=s=>s.split("|");
 const AREAS=[["📘","Academic Excellence","Outstanding academic performance or educational contribution."],["💼","Professional Excellence","Meaningful professional achievement or contribution."],["🩺","Healthcare & Allied Healthcare","Contribution to healthcare or allied healthcare education, training, awareness or development."],["🛠️","Skill Development","Contribution to vocational education, training and skill development."],["🔬","Research & Innovation","Research, innovation, new ideas, projects or knowledge contribution."],["👩‍🏫","Education & Training","Contribution to teaching, training, mentoring or educational development."],["🌍","Community Service","Meaningful service to communities."],["🤲","Social Welfare","Contribution to social welfare and public-oriented initiatives."],["❤️","Volunteering","Consistent and meaningful voluntary service."],["🧭","Leadership","Demonstrated leadership and positive impact."],["💡","Entrepreneurship","Entrepreneurial achievement and innovation."],["🚀","Youth Achievement","Noteworthy achievement by eligible young individuals."]];
 const FLOW=[["Submission","Nomination is submitted through the applicable form."],["Acknowledgement","A nomination reference number is generated."],["Preliminary Review","The submission may be checked for completeness and basic eligibility."],["Document Verification","Supporting documents may be reviewed where required."],["Evaluation","The nomination may be evaluated against the applicable criteria."],["Shortlisting","Eligible nominations may be shortlisted."],["Final Review","The final selection may be made through the applicable internal process."],["Notification","Selected applicants may be contacted through the registered communication details."]];
 const FAQ=@json($faqPairs);
-const HL=[["🏆","Awards & Recognition","Explore available awards and recognition programmes.","VIEW AWARDS","{{ route('awards-recognition') }}"],["📝","Award Nomination","Nominate a deserving individual or organisation.","NOMINATE NOW","#nominate"],["🌟","Honorary Awards","Explore honorary recognition opportunities.","VIEW HONORARY AWARDS","{{ route('honorary-awards') }}"],["🤝","Volunteer With Us","Contribute your skills and time to meaningful initiatives.","BECOME A VOLUNTEER","{{ route('become-a-volunteer') }}"],["👥","Membership","Become part of the GAHSC professional community.","BECOME A MEMBER","{{ route('become-a-member') }}"]];
+const HL=[["🏆","Awards & Recognition","Explore available awards and recognition programmes.","VIEW AWARDS","{{ route('awards-recognition') }}"],["📝","Award Nomination","Nominate a deserving individual or organisation.","NOMINATE NOW","#nominate"],["🌟","Honorary Awards","Explore honorary recognition opportunities.","VIEW HONORARY AWARDS","{{ route('honorary-awards') }}"],["🤝","Volunteer With Us","Contribute your skills and time to meaningful initiatives.","BECOME A VOLUNTEER","{{ route('become-a-volunteer') }}"],["👥","Membership","Become part of the {{ org_short('GAHSC') }} professional community.","BECOME A MEMBER","{{ route('become-a-member') }}"]];
 $$("[data-list]").forEach(el=>el.innerHTML=el.dataset.list.split("|").map(t=>`<li>${t}</li>`).join(""));
 $("#areas").innerHTML=AREAS.map(a=>`<article class="card bar4 area rv"><div class="ico">${a[0]}</div><h3>${a[1]}</h3><p>${a[2]}</p></article>`).join("");
 $("#tl").innerHTML=FLOW.map(s=>`<div class="ts rv"><b>${s[0]}</b><p>${s[1]}</p></div>`).join("");
@@ -211,9 +211,9 @@ const STEPS=[
 {n:"Consent & Declaration",d:"Almost done. Please confirm and submit.",f:[
  {sec:"Section M – Nominee Consent",show:third},
  {k:"nConsent",t:"consent",w:1,show:third,l:"I confirm that I have authorised/consented to the submission of this nomination, where such consent is required."},
- {note:"Where advance consent is not possible, GAHSC may contact the nominee for confirmation.",show:third},
+ {note:"Where advance consent is not possible, {{ org_short('GAHSC') }} may contact the nominee for confirmation.",show:third},
  {sec:"Section N – Declaration"},
- {k:"decN",t:"consent",r:1,w:1,show:third,m:"Nominator declaration is required",l:"Nominator Declaration: I declare that the information submitted in this nomination is true and accurate to the best of my knowledge. I understand that GAHSC may request supporting evidence or verification."},
+ {k:"decN",t:"consent",r:1,w:1,show:third,m:"Nominator declaration is required",l:"Nominator Declaration: I declare that the information submitted in this nomination is true and accurate to the best of my knowledge. I understand that {{ org_short('GAHSC') }} may request supporting evidence or verification."},
  {k:"decS",t:"consent",r:1,w:1,show:self,m:"Nominee declaration is required",l:"Nominee Declaration: I confirm that the information provided about my achievements and contributions is accurate and that any documents submitted are genuine."},
  {k:"terms",t:"consent",r:1,w:1,m:"Please accept the Terms & Conditions",l:"I agree to the applicable Award Nomination Terms & Conditions."},
  {k:"priv",t:"consent",r:1,w:1,m:"Privacy acknowledgement is required",l:"I acknowledge the applicable privacy and data-handling provisions relating to this nomination."}]}

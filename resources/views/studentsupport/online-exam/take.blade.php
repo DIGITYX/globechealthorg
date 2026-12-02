@@ -6,36 +6,36 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $exam->title }} | Online Exam</title>
-    <link rel="icon" href="{{ asset('assets/images/logo-icon.png') }}">
+    <link rel="icon" href="{{ brand_asset('assets/images/logo-icon.png') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Montserrat, sans-serif; background: #F9EFC8; color: #2b1a1a; }
-        .ex-top { position: sticky; top: 0; z-index: 10; background: #7A0202; color: #fff; }
+        body { font-family: Montserrat, sans-serif; background: {{ brand('soft', '#F9EFC8') }}; color: #2b1a1a; }
+        .ex-top { position: sticky; top: 0; z-index: 10; background: {{ brand('primary', '#7A0202') }}; color: #fff; }
         .ex-top .title { font-weight: 700; font-size: 15px; }
-        .ex-timer { background: #FBD13A; color: #7A0202; font-weight: 800; font-size: 20px; border-radius: 10px; padding: 4px 14px; font-variant-numeric: tabular-nums; min-width: 110px; text-align: center; }
+        .ex-timer { background: {{ brand('accent', '#FBD13A') }}; color: {{ brand('primary', '#7A0202') }}; font-weight: 800; font-size: 20px; border-radius: 10px; padding: 4px 14px; font-variant-numeric: tabular-nums; min-width: 110px; text-align: center; }
         .ex-timer.low { background: #fff; color: #b00020; animation: blink 1s steps(2) infinite; }
         @keyframes blink { 50% { opacity: .55; } }
         @media (prefers-reduced-motion: reduce) { .ex-timer.low { animation: none; } }
-        .ex-card { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(122,2,2,.08); padding: 22px; }
-        .q-head { color: #7A0202; font-weight: 800; }
+        .ex-card { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba({{ brand_rgb('primary', '122,2,2') }},.08); padding: 22px; }
+        .q-head { color: {{ brand('primary', '#7A0202') }}; font-weight: 800; }
         .q-body { font-size: 17px; line-height: 1.6; white-space: pre-line; }
         .opt { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid #e6d8c0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; background: #fffdf8; }
-        .opt:hover { border-color: #7A0202; }
-        .opt input { margin-top: 4px; transform: scale(1.25); accent-color: #7A0202; }
-        .opt.picked { border-color: #7A0202; background: #fff4ef; }
+        .opt:hover { border-color: {{ brand('primary', '#7A0202') }}; }
+        .opt input { margin-top: 4px; transform: scale(1.25); accent-color: {{ brand('primary', '#7A0202') }}; }
+        .opt.picked { border-color: {{ brand('primary', '#7A0202') }}; background: #fff4ef; }
         .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
         .palette button { height: 40px; border-radius: 8px; border: 1.5px solid #d9c9b0; background: #fff; font-weight: 700; color: #6b5b5b; }
         .palette button.answered { background: #1B6F1B; border-color: #1B6F1B; color: #fff; }
-        .palette button.flagged { background: #F39A2B; border-color: #F39A2B; color: #3d1a00; }
-        .palette button.current { outline: 3px solid #7A0202; outline-offset: 1px; }
+        .palette button.flagged { background: {{ brand('orange', '#F39A2B') }}; border-color: {{ brand('orange', '#F39A2B') }}; color: #3d1a00; }
+        .palette button.current { outline: 3px solid {{ brand('primary', '#7A0202') }}; outline-offset: 1px; }
         .legend span { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; font-size: 12.5px; }
         .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-        .btn-brand { background: #7A0202; color: #FBD13A; font-weight: 700; }
-        .btn-brand:hover { background: #5c0101; color: #FBD13A; }
+        .btn-brand { background: {{ brand('primary', '#7A0202') }}; color: {{ brand('accent', '#FBD13A') }}; font-weight: 700; }
+        .btn-brand:hover { background: {{ brand('primary_dark', '#5c0101') }}; color: {{ brand('accent', '#FBD13A') }}; }
         .save-state { font-size: 12.5px; }
-        :focus-visible { outline: 3px solid #7A0202; outline-offset: 2px; }
+        :focus-visible { outline: 3px solid {{ brand('primary', '#7A0202') }}; outline-offset: 2px; }
         .cam-box { position: fixed; right: 12px; bottom: 12px; z-index: 20; width: 132px; background: #2b1a1a; border-radius: 10px; padding: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
         .cam-box video { width: 124px; height: 93px; object-fit: cover; border-radius: 7px; display: block; transform: scaleX(-1); background: #000; }
         .cam-box .cam-state { color: #fff; font-size: 11px; text-align: center; padding-top: 3px; }
@@ -46,7 +46,7 @@
 <body>
     <header class="ex-top">
         <div class="container-xl d-flex flex-wrap align-items-center gap-2 py-2 px-3">
-            <img src="{{ asset('assets/images/logo-web.png') }}" alt="" width="36" height="33" style="background:#fff;border-radius:50%;padding:2px">
+            <img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="" width="36" height="33" style="background:#fff;border-radius:50%;padding:2px">
             <div class="me-auto"><div class="title">{{ $exam->title }}</div><div class="small opacity-75">{{ $student['name'] }} · {{ $student['enrollment_no'] }}</div></div>
             <span class="save-state" id="save-state" aria-live="polite">Loading…</span>
             <div class="ex-timer" id="timer" role="timer" aria-live="off" aria-label="Time left">--:--</div>
@@ -72,9 +72,9 @@
             </div>
             <div class="col-lg-4">
                 <div class="ex-card">
-                    <h2 class="h6 fw-bold mb-2" style="color:#7A0202">Questions</h2>
+                    <h2 class="h6 fw-bold mb-2" style="color:{{ brand('primary', '#7A0202') }}">Questions</h2>
                     <div class="palette mb-3" id="palette" role="navigation" aria-label="Question palette"></div>
-                    <div class="legend mb-3"><span><i style="background:#1B6F1B"></i>Answered</span><span><i style="background:#F39A2B"></i>For review</span><span><i style="border:1.5px solid #d9c9b0"></i>Not answered</span></div>
+                    <div class="legend mb-3"><span><i style="background:#1B6F1B"></i>Answered</span><span><i style="background:{{ brand('orange', '#F39A2B') }}"></i>For review</span><span><i style="border:1.5px solid #d9c9b0"></i>Not answered</span></div>
                     <p class="small mb-3" id="counts"></p>
                     <button class="btn btn-brand w-100" id="submit" type="button"><i class="bi bi-send-check me-1"></i>Submit exam</button>
                     <p class="small text-muted mt-2 mb-0">The exam submits itself when the time ends. Leaving this tab is recorded for the exam office.</p>

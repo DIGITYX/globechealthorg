@@ -159,7 +159,7 @@
   .accred-col img { width:95px; height:auto; max-height:95px; object-fit:contain; }
 
   .no-print { display: flex; justify-content: center; gap: 10px; margin: 15px 0; z-index: 100; position: relative; }
-  .no-print button { padding: 10px 30px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; background-color: #7A0202; color: white; font-weight: 600; transition: all 0.3s ease; }
+  .no-print button { padding: 10px 30px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; background-color: {{ brand('primary', '#7A0202') }}; color: white; font-weight: 600; transition: all 0.3s ease; }
   .no-print button:hover { background-color: #a00202; transform: scale(1.05); }
   .no-print button.btn-download { background-color: #f59b29; }
   .no-print button.btn-download:hover { background-color: #d4851e; }
@@ -214,11 +214,11 @@ function printCertificate() {
 <div class="cert" id="certificate-download">
 
   <div class="abs watermark">
-    <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo Watermark">
+    <img src="{{ brand_asset('assets/images/logo.png') }}" alt="{{ org_short('GAHSC') }} Logo Watermark">
   </div>
 
   <div class="abs logo-badge">
-    <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo">
+    <img src="{{ brand_asset('assets/images/logo.png') }}" alt="{{ org_short('GAHSC') }} Logo">
   </div>
 
   <div class="abs head-center maroon">
@@ -269,7 +269,7 @@ function printCertificate() {
     <div class="ornament"><div class="dot"></div></div>
     <div class="affil-detail">
       is hereby granted affiliation by<br>
-      <strong>GLOBE ALLIED HEALTHCARE SKILL COUNCIL</strong><br>
+      <strong>{{ org_name('GLOBE ALLIED HEALTHCARE SKILL COUNCIL') }}</strong><br>
       to conduct the approved Allied Healthcare &amp; Paramedical Courses<br>
       as per the rules, regulations and norms of the Council.
     </div>
@@ -279,7 +279,7 @@ function printCertificate() {
     $affiliationDate = $institute->institute_date ? \Carbon\Carbon::parse($institute->institute_date)->format('d-m-Y') : '—';
     $validFrom = $institute->institute_date ? \Carbon\Carbon::parse($institute->institute_date)->format('d-m-Y') : '—';
     $validTo = $institute->institute_end_date ? \Carbon\Carbon::parse($institute->institute_end_date)->format('d-m-Y') : '—';
-    $certNo = $document->certificate_no ?? 'GAHSC/AF/' . date('Y') . '/' . ($institute->institute_code ?? '000000');
+    $certNo = $document->certificate_no ?? ('' . org_short('GAHSC') . '/AF/') . date('Y') . '/' . ($institute->institute_code ?? '000000');
     // Ticked affiliation values (fall back to defaults when nothing selected)
     $affilGroups = $affiliationGroups ?? collect();
     $affilType = ($affilGroups['affiliation_type'] ?? collect())->implode(' / ');
@@ -357,7 +357,7 @@ function printCertificate() {
       </div>
       <div class="sig-line"></div>
       <div class="sig-name">AUTHORISED SIGNATORY</div>
-      <div class="sig-title">Globe Allied Healthcare Skill Council</div>
+      <div class="sig-title">{{ org_name('Globe Allied Healthcare Skill Council') }}</div>
     </div>
   </div>
 

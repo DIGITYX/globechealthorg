@@ -1,7 +1,7 @@
 <div class="academics-22-26-occupied-view h-100">
     <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
         <div class="card-body">
-            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:#7a0202;">
+            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
                 <i class="bi bi-people me-2"></i>Seat Configuration (22-26)
             </h5>
         </div>
@@ -89,17 +89,17 @@
             <table class="table table-bordered table-striped table-hover">
                 <thead style="background-color:#ffcbc8;">
                     <tr>
-                        <th class="fze text-center" style="color:#7a0202">#</th>
-                        <th class="fze text-capitalize" style="color:#7a0202">Department</th>
-                        <th class="fze text-capitalize" style="color:#7a0202">Course</th>
-                        <th class="fze text-capitalize" style="color:#7a0202">Session</th>
-                        <th class="fze text-capitalize text-center" style="color:#7a0202">Year</th>
-                        <th class="fze text-capitalize text-center" style="color:#7a0202">Month</th>
-                        <th class="fze text-center" style="color:#7a0202">Total Seats</th>
-                        <th class="fze text-center" style="color:#7a0202">Occupied</th>
-                        <th class="fze text-center" style="color:#7a0202">Available</th>
-                        <th class="fze text-center" style="color:#7a0202">Status</th>
-                        <th class="fze text-center" style="color:#7a0202;width:120px;">Action</th>
+                        <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }}">#</th>
+                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }}">Department</th>
+                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }}">Course</th>
+                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }}">Session</th>
+                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}">Year</th>
+                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}">Month</th>
+                        <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }}">Total Seats</th>
+                        <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }}">Occupied</th>
+                        <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }}">Available</th>
+                        <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }}">Status</th>
+                        <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};width:120px;">Action</th>
                     </tr>
                 </thead>
                 <tbody id="academics-22-26-occ-tbody">
@@ -117,7 +117,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header" style="background-color:#ffcbc8;">
-                    <h5 class="modal-title main-font fw-bold fze" style="color:#7a0202;"><i class="bi bi-pencil-square me-2"></i>Edit Seat Config</h5>
+                    <h5 class="modal-title main-font fw-bold fze" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-pencil-square me-2"></i>Edit Seat Config</h5>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">

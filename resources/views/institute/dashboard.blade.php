@@ -61,7 +61,7 @@
 
 
 
-                            <div class="card border-0 text-center shadow-sm" style="background-color: #FFF9F9; border-left: 4px solid #7a0202 !important; cursor: pointer;" onclick="document.getElementById('v-pills-renewal-tab').click();">
+                            <div class="card border-0 text-center shadow-sm" style="background-color: #FFF9F9; border-left: 4px solid {{ brand('primary', '#7a0202') }} !important; cursor: pointer;" onclick="document.getElementById('v-pills-renewal-tab').click();">
 
 
 
@@ -73,7 +73,7 @@
 
 
 
-                                        <small class="main-font font-500" style="color: #7a0202; font-size: 0.72rem;">
+                                        <small class="main-font font-500" style="color: {{ brand('primary', '#7a0202') }}; font-size: 0.72rem;">
 
 
 
@@ -426,7 +426,7 @@
 
 
 
-                                            <i class="bi bi-wallet2" style="font-size:2rem; color:#7a0202;"></i>
+                                            <i class="bi bi-wallet2" style="font-size:2rem; color:{{ brand('primary', '#7a0202') }};"></i>
 
 
 
@@ -434,7 +434,7 @@
 
 
 
-                                            <h2 class="fw-bold main-font mb-0" id="dashboard-wallet-balance" style="color:#7a0202;">--</h2>
+                                            <h2 class="fw-bold main-font mb-0" id="dashboard-wallet-balance" style="color:{{ brand('primary', '#7a0202') }};">--</h2>
 
 
 
@@ -746,7 +746,7 @@
 
 
 
-                                    <h5 class="main-font fw-bold fze mb-3 text-capitalize" style="color:#7a0202;">student lookup</h5>
+                                    <h5 class="main-font fw-bold fze mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">student lookup</h5>
 
 
 
@@ -2581,8 +2581,8 @@
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">App No</th>
 
 
 
@@ -2591,31 +2591,31 @@
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Name</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
 
 
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Year</th>
 
 
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Batch</th>
 
 
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">Action</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:12%;">Action</th>
 
 
 
@@ -2663,7 +2663,7 @@
 
 
                                                     <th class="fze text-capitalize">#</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">App No</th>
 
 
 
@@ -2740,7 +2740,7 @@
 
 
                     <th class="fze text-capitalize">#</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">App No</th>
 
 
 
@@ -2988,15 +2988,15 @@
                                         <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">App No</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Year</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Batch</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-old-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
@@ -3008,16 +3008,16 @@
                                         <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                             <thead style="background-color:#d1e7dd;">
                                                 <tr>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Sl. No.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Photo</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Father's Name</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">DOB</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Month</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Sl. No.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Photo</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Father's Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">DOB</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Year</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Month</th>
                                                     <th class="fze text-capitalize text-center" style="width:10%;">Action</th>
                                                 </tr>
                                             </thead>
@@ -3051,15 +3051,15 @@
                                         <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                             <thead style="background-color:#f8d7da;">
                                                 <tr>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Reason</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">App No</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Year</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Batch</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Reason</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-old-rejected-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
@@ -3145,13 +3145,13 @@
                                 <table class="table table-bordered table-striped table-hover mb-0 old-application-student-table">
                                     <thead style="background-color:#ffcbc8;">
                                         <tr>
-                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Rejection Reason</th>
-                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Semester</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Rejection Reason</th>
+                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody id="inst-226-marksheet-review-tbody">
@@ -3239,13 +3239,13 @@
                                 <table class="table table-bordered table-striped table-hover mb-0 old-application-student-table">
                                     <thead style="background-color:#ffcbc8;">
                                         <tr>
-                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Rejection Reason</th>
-                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Semester</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Rejection Reason</th>
+                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody id="inst-old-marksheet-review-tbody">
@@ -3398,13 +3398,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-old-t-request-tbody"></tbody>
@@ -3417,14 +3417,14 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee Paid (₹)</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sent On</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Fee Paid (₹)</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sent On</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-old-t-pending-tbody"></tbody>
@@ -3437,13 +3437,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Transcript No</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Transcript No</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-old-t-approved-tbody"></tbody>
@@ -3459,7 +3459,7 @@
                     <div class="modal fade" id="instOldTHoursModal" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-xl">
                             <div class="modal-content border-0 shadow">
-                                <div class="modal-header" style="background-color:#7a0202;">
+                                <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                                     <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-clock-history me-2"></i>Enter Subject Hours</h5>
                                     <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
@@ -3472,7 +3472,7 @@
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
                                     <button type="button" class="btn web-btn-2 fze px-3" id="inst-old-t-save-hours-btn"><i class="bi bi-save me-1"></i>Save Hours</button>
-                                    <button type="button" class="btn text-white fze px-3" id="inst-old-t-send-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
+                                    <button type="button" class="btn text-white fze px-3" id="inst-old-t-send-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
                                 </div>
                             </div>
                         </div>
@@ -3499,7 +3499,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-226-t-enrollment" placeholder="e.g. G241000002">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-t-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-t-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-226-t-request mt-2"></div>
                                         </div>
@@ -3508,13 +3508,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-t-request-tbody"></tbody>
@@ -3527,14 +3527,14 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Fee Paid (₹)</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sent On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Fee Paid (₹)</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sent On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-t-pending-tbody"></tbody>
@@ -3547,12 +3547,12 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>                                                            <th class="fze" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                            <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>                                                            <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Issue Date</th>
+                                                            <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-t-approved-tbody"></tbody>
@@ -3584,7 +3584,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-226-a-enrollment" placeholder="e.g. G241000002">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-a-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-a-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="fze text-muted mt-2" id="inst-226-a-mode-note" style="display:none;"></div>
                                             <div class="result-inst-226-a-request mt-2"></div>
@@ -3594,13 +3594,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-a-request-tbody"></tbody>
@@ -3613,15 +3613,15 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Fee Paid (₹)</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Hours Filled</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Overall %</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Fee Paid (₹)</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Hours Filled</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Overall %</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-a-pending-tbody"></tbody>
@@ -3634,14 +3634,14 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Overall %</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Overall %</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Issue Date</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-a-approved-tbody"></tbody>
@@ -3674,7 +3674,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-new-a-enrollment" placeholder="e.g. G251000002">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-a-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-a-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="fze text-muted mt-2" id="inst-new-a-mode-note" style="display:none;"></div>
                                             <div class="result-inst-new-a-request mt-2"></div>
@@ -3684,13 +3684,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-a-request-tbody"></tbody>
@@ -3703,15 +3703,15 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Fee Paid (₹)</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Hours Filled</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Overall %</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Fee Paid (₹)</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Hours Filled</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Overall %</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-a-pending-tbody"></tbody>
@@ -3724,14 +3724,14 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Overall %</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Overall %</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Issue Date</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-a-approved-tbody"></tbody>
@@ -3763,7 +3763,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-226-l-enrollment" placeholder="e.g. G241000002">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-l-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-l-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-226-l-request mt-2"></div>
                                         </div>
@@ -3774,13 +3774,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-l-request-tbody"></tbody>
@@ -3797,13 +3797,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-l-approved-tbody"></tbody>
@@ -3837,7 +3837,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-226-m-enrollment" placeholder="e.g. G241000002">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-m-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-m-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-226-m-request mt-2"></div>
                                         </div>
@@ -3848,13 +3848,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-m-request-tbody"></tbody>
@@ -3871,13 +3871,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-m-approved-tbody"></tbody>
@@ -3911,7 +3911,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-226-mig-enrollment" placeholder="e.g. G241000002">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-mig-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-mig-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-226-mig-request mt-2"></div>
                                         </div>
@@ -3922,13 +3922,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-mig-request-tbody"></tbody>
@@ -3945,13 +3945,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-mig-approved-tbody"></tbody>
@@ -3985,7 +3985,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-226-c-enrollment" placeholder="e.g. G241000002">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-c-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-c-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-226-c-request mt-2"></div>
                                         </div>
@@ -3996,13 +3996,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-c-request-tbody"></tbody>
@@ -4019,13 +4019,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-c-approved-tbody"></tbody>
@@ -4062,7 +4062,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="{{ $certPane }}-enrollment" placeholder="e.g. G241000002">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="{{ $certPane }}-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="{{ $certPane }}-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-{{ $certPane }}-request mt-2"></div>
                                         </div>
@@ -4073,13 +4073,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="{{ $certPane }}-request-tbody"></tbody>
@@ -4096,13 +4096,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="{{ $certPane }}-approved-tbody"></tbody>
@@ -4141,7 +4141,7 @@
                                         <div id="inst-226-d-docs-list"></div>
                                         <p class="fze mt-2 mb-1"><b>Total Fee (debited from your wallet on approval): <span id="inst-226-d-total">Rs 0.00</span></b></p>
                                         <div class="result-inst-226-d-apply mt-1"></div>
-                                        <button class="btn text-white fze mt-1" id="inst-226-d-apply-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Apply for Duplicate</button>
+                                        <button class="btn text-white fze mt-1" id="inst-226-d-apply-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Apply for Duplicate</button>
                                     </div>
                                 </div>
                             </div>
@@ -4155,15 +4155,15 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Total Fee</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Documents</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Total Fee</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-d-req-tbody"></tbody>
@@ -4176,13 +4176,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>                                                            <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Documents</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-d-app-tbody"></tbody>
@@ -4216,7 +4216,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-new-t-enrollment" placeholder="e.g. G274550387">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-t-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-t-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-new-t-request mt-2"></div>
                                         </div>
@@ -4225,13 +4225,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-t-request-tbody"></tbody>
@@ -4244,14 +4244,14 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Fee Paid (₹)</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sent On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Fee Paid (₹)</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sent On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-t-pending-tbody"></tbody>
@@ -4264,12 +4264,12 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>                                                            <th class="fze" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                            <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>                                                            <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Issue Date</th>
+                                                            <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-new-t-approved-tbody"></tbody>
@@ -4301,7 +4301,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-new-l-enrollment" placeholder="e.g. G274550387">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-l-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-l-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-new-l-request mt-2"></div>
                                         </div>
@@ -4310,13 +4310,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-l-request-tbody"></tbody>
@@ -4329,12 +4329,12 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Issue Date</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-l-approved-tbody"></tbody>
@@ -4366,7 +4366,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-new-m-enrollment" placeholder="e.g. G274550387">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-m-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-m-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-new-m-request mt-2"></div>
                                         </div>
@@ -4375,13 +4375,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-m-request-tbody"></tbody>
@@ -4394,12 +4394,12 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Issue Date</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-m-approved-tbody"></tbody>
@@ -4431,7 +4431,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-new-mg-enrollment" placeholder="e.g. G274550387">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-mg-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-mg-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-new-mg-request mt-2"></div>
                                         </div>
@@ -4440,13 +4440,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-mg-request-tbody"></tbody>
@@ -4459,12 +4459,12 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Issue Date</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-mg-approved-tbody"></tbody>
@@ -4496,7 +4496,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="inst-new-c-enrollment" placeholder="e.g. G274550387">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-c-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-new-c-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-inst-new-c-request mt-2"></div>
                                         </div>
@@ -4505,13 +4505,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-c-request-tbody"></tbody>
@@ -4524,12 +4524,12 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze" style="color:#7a0202;">Enrollment No</th>
-                                                    <th class="fze" style="color:#7a0202;">Student Name</th>
-                                                    <th class="fze" style="color:#7a0202;">Document Serial No</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Issue Date</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Issue Date</th>
+                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-c-approved-tbody"></tbody>
@@ -4565,7 +4565,7 @@
                                         <div id="inst-new-d-docs-list"></div>
                                         <p class="fze mt-2 mb-1"><b>Total Fee (debited from your wallet on approval): <span id="inst-new-d-total">Rs 0.00</span></b></p>
                                         <div class="result-inst-new-d-apply mt-1"></div>
-                                        <button class="btn text-white fze mt-1" id="inst-new-d-apply-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Apply for Duplicate</button>
+                                        <button class="btn text-white fze mt-1" id="inst-new-d-apply-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Apply for Duplicate</button>
                                     </div>
                                 </div>
                             </div>
@@ -4579,15 +4579,15 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Total Fee</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Documents</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Total Fee</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-d-req-tbody"></tbody>
@@ -4600,13 +4600,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>                                                            <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Documents</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-new-d-app-tbody"></tbody>
@@ -4622,7 +4622,7 @@
                     <div class="modal fade" id="inst226THoursModal" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-xl">
                             <div class="modal-content border-0 shadow">
-                                <div class="modal-header" style="background-color:#7a0202;">
+                                <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                                     <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-clock-history me-2"></i>Enter Subject Hours</h5>
                                     <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
@@ -4635,7 +4635,7 @@
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
                                     <button type="button" class="btn web-btn-2 fze px-3" id="inst-226-t-save-hours-btn"><i class="bi bi-save me-1"></i>Save Hours</button>
-                                    <button type="button" class="btn text-white fze px-3" id="inst-226-t-send-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
+                                    <button type="button" class="btn text-white fze px-3" id="inst-226-t-send-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
                                 </div>
                             </div>
                         </div>
@@ -4645,7 +4645,7 @@
                     <div class="modal fade" id="instNewTHoursModal" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-xl">
                             <div class="modal-content border-0 shadow">
-                                <div class="modal-header" style="background-color:#7a0202;">
+                                <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                                     <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-clock-history me-2"></i>Enter Subject Hours</h5>
                                     <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
@@ -4658,7 +4658,7 @@
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
                                     <button type="button" class="btn web-btn-2 fze px-3" id="inst-new-t-save-hours-btn"><i class="bi bi-save me-1"></i>Save Hours</button>
-                                    <button type="button" class="btn text-white fze px-3" id="inst-new-t-send-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
+                                    <button type="button" class="btn text-white fze px-3" id="inst-new-t-send-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
                                 </div>
                             </div>
                         </div>
@@ -4668,7 +4668,7 @@
                     <div class="modal fade" id="inst226AHoursModal" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-xl">
                             <div class="modal-content border-0 shadow">
-                                <div class="modal-header" style="background-color:#7a0202;">
+                                <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                                     <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-calendar-check me-2"></i>Enter Subject Attendance Hours</h5>
                                     <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
@@ -4681,7 +4681,7 @@
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
                                     <button type="button" class="btn web-btn-2 fze px-3" id="inst-226-a-save-hours-btn"><i class="bi bi-save me-1"></i>Save Hours</button>
-                                    <button type="button" class="btn text-white fze px-3" id="inst-226-a-send-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
+                                    <button type="button" class="btn text-white fze px-3" id="inst-226-a-send-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
                                 </div>
                             </div>
                         </div>
@@ -4691,7 +4691,7 @@
                     <div class="modal fade" id="instNewAHoursModal" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-xl">
                             <div class="modal-content border-0 shadow">
-                                <div class="modal-header" style="background-color:#7a0202;">
+                                <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                                     <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-calendar-check me-2"></i>Enter Subject Attendance Hours</h5>
                                     <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
@@ -4704,7 +4704,7 @@
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
                                     <button type="button" class="btn web-btn-2 fze px-3" id="inst-new-a-save-hours-btn"><i class="bi bi-save me-1"></i>Save Hours</button>
-                                    <button type="button" class="btn text-white fze px-3" id="inst-new-a-send-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
+                                    <button type="button" class="btn text-white fze px-3" id="inst-new-a-send-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Save &amp; Send for Approval</button>
                                 </div>
                             </div>
                         </div>
@@ -4732,7 +4732,7 @@
                                             <label class="form-label fze main-font text-capitalize">enrollment number</label>
                                             <div class="d-flex gap-2">
                                                 <input type="text" class="form-control shadow-none fze main-font" id="{{ $certPane }}-enrollment" placeholder="e.g. G274550387">
-                                                <button class="btn text-white fze px-3 text-nowrap" id="{{ $certPane }}-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                                <button class="btn text-white fze px-3 text-nowrap" id="{{ $certPane }}-request-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Request</button>
                                             </div>
                                             <div class="result-{{ $certPane }}-request mt-2"></div>
                                         </div>
@@ -4743,13 +4743,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="{{ $certPane }}-request-tbody"></tbody>
@@ -4766,13 +4766,13 @@
                                                 <table class="table table-hover align-middle mb-0">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Document Serial No</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Document Serial No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="{{ $certPane }}-approved-tbody"></tbody>
@@ -4810,7 +4810,7 @@
                                         <div id="inst-old-d-docs-list"></div>
                                         <p class="fze mt-2 mb-1"><b>Total Fee (debited from your wallet on approval): <span id="inst-old-d-total">Rs 0.00</span></b></p>
                                         <div class="result-inst-old-d-apply mt-1"></div>
-                                        <button class="btn text-white fze mt-1" id="inst-old-d-apply-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Apply for Duplicate</button>
+                                        <button class="btn text-white fze mt-1" id="inst-old-d-apply-btn" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-send me-1"></i>Apply for Duplicate</button>
                                     </div>
                                 </div>
                             </div>
@@ -4824,15 +4824,15 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Total Fee</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Documents</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Total Fee</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Requested On</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-old-d-req-tbody"></tbody>
@@ -4845,13 +4845,13 @@
                                         <table class="table table-bordered table-striped table-hover mb-0">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Duplicate No.</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Actions</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Duplicate No.</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Date of Issue</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Actions</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-old-d-app-tbody"></tbody>
@@ -4917,7 +4917,7 @@
 
 
 
-                                                <h3 class="fw-bold main-font mb-0" id="wallet-balance" style="color:#7a0202;">--</h3>
+                                                <h3 class="fw-bold main-font mb-0" id="wallet-balance" style="color:{{ brand('primary', '#7a0202') }};">--</h3>
 
 
 
@@ -5202,7 +5202,7 @@
 
 
 
-                                        <h5 class="main-font fw-bold fze mb-3 text-capitalize" style="color:#7a0202">recent transactions</h5>
+                                        <h5 class="main-font fw-bold fze mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }}">recent transactions</h5>
 
 
 
@@ -5234,7 +5234,7 @@
 
 
 
-                                        <h5 class="main-font fw-bold fze mb-3 text-capitalize" style="color:#7a0202">credit requests</h5>
+                                        <h5 class="main-font fw-bold fze mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }}">credit requests</h5>
 
 
 
@@ -5326,7 +5326,7 @@
 
 
 
-                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:#7a0202;">
+                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
 
 
 
@@ -5430,7 +5430,7 @@
 
 
 
-                                        <h5 class="main-font fze font-500 mb-0 text-capitalize" style="color:#7a0202;">
+                                        <h5 class="main-font fze font-500 mb-0 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
 
 
 
@@ -5472,16 +5472,16 @@
 
 
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th><th class="fze text-capitalize text-start" style="color:#7a0202; width:14%;">subject</th>
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:9%;">subject code</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:4%;">#</th><th class="fze text-capitalize text-start" style="color:{{ brand('primary', '#7a0202') }}; width:14%;">subject</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:9%;">subject code</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202; width:20%;">course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }}; width:20%;">course</th>
 
 
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:6%;"><i class="bi bi-file-earmark-pdf"></i></th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:6%;"><i class="bi bi-file-earmark-pdf"></i></th>
 
 
 
@@ -5582,10 +5582,10 @@
                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                 <thead style="background-color:#ffcbc8;">
                                                     <tr>
-                                                        <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
-                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Current Session (₹)</th>
-                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Session (₹)</th>
+                                                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>
+                                                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Current Session (₹)</th>
+                                                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Old Session (₹)</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="inst-cf-new-tbody"><tr><td colspan="4" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
@@ -5615,9 +5615,9 @@
                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                 <thead style="background-color:#d1e7dd;">
                                                     <tr>
-                                                        <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
-                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>
+                                                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Fee (₹)</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="inst-cf-old-tbody"><tr><td colspan="3" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
@@ -5647,10 +5647,10 @@
                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                 <thead style="background-color:#fff3cd;">
                                                     <tr>
-                                                        <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
-                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Current Session (₹)</th>
-                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Session (₹)</th>
+                                                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>
+                                                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Current Session (₹)</th>
+                                                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Old Session (₹)</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="inst-cf-s226-tbody"><tr><td colspan="4" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
@@ -5699,7 +5699,7 @@
 
 
 
-                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:#7a0202;">
+                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
 
 
 
@@ -5875,7 +5875,7 @@
 
 
 
-                                        <h5 class="main-font fze font-500 mb-0 text-capitalize" style="color:#7a0202;">
+                                        <h5 class="main-font fze font-500 mb-0 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
 
 
 
@@ -5913,25 +5913,25 @@
 
                                     <div class="table-responsive"><table class="table table-bordered table-hover table-striped mb-0 table-sm">
     <thead style="background-color:#ffcbc8;">
-        <tr>                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th>
+        <tr>                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:4%;">#</th>
 
-                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:12%;">Department</th>
+                                                    <th class="fze text-capitalize text-start" style="color:{{ brand('primary', '#7a0202') }}; width:12%;">Department</th>
 
-                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:12%;">Course</th>
+                                                    <th class="fze text-capitalize text-start" style="color:{{ brand('primary', '#7a0202') }}; width:12%;">Course</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">Year/Sem</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:8%;">Year/Sem</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">Session</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:8%;">Session</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">Batch</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:10%;">Batch</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">Exam Held</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:8%;">Exam Held</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">Subjects</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:10%;">Subjects</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:15%;" colspan="2">Exam Period</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:15%;" colspan="2">Exam Period</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">Action</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:12%;">Action</th>
 
 
 
@@ -6015,7 +6015,7 @@
 
 
 
-                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:#7a0202;">
+                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
 
 
 
@@ -6221,31 +6221,31 @@
 
 
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:5%;">Sr.</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:5%;">Sr.</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Batch</th>
 
 
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">Action</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:12%;">Action</th>
 
 
 
@@ -6369,31 +6369,31 @@
 
 
 
-                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr.</th>
 
 
 
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
 
 
 
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
 
 
 
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
 
 
 
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Semester</th>
 
 
 
-                                            <th class="fze text-capitalize" style="color:#7a0202;">Rejection Reason</th>
+                                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Rejection Reason</th>
 
 
 
-                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
 
 
 
@@ -6594,7 +6594,7 @@
 
 
 
-                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:#7a0202;">
+                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
 
 
 
@@ -6745,27 +6745,27 @@
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">#</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Name</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
 
 
 
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
 
 
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">ID Card</th>
+                                                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:10%;">ID Card</th>
 
 
 
@@ -6811,7 +6811,7 @@
                                                 <td class="text-center">
 
 
-                                                    <a href="{{ url('institute/id-card') }}/{{ $student->applicant_enrollment_no }}" target="_blank" style="background-color:#7a0202; color:white;" class="btn btn-sm" onmouseover="this.style.backgroundColor='#5a0101'" onmouseout="this.style.backgroundColor='#7a0202'" title="View ID Card"><i class="bi bi-person-vcard"></i></a>
+                                                    <a href="{{ url('institute/id-card') }}/{{ $student->applicant_enrollment_no }}" target="_blank" style="background-color:{{ brand('primary', '#7a0202') }}; color:white;" class="btn btn-sm" onmouseover="this.style.backgroundColor='#5a0101'" onmouseout="this.style.backgroundColor='{{ brand('primary', '#7a0202') }}'" title="View ID Card"><i class="bi bi-person-vcard"></i></a>
 
 
                                                 </td>
@@ -7105,7 +7105,7 @@
 
 
 
-                                                    <h5 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#7a0202;"><i class="bi bi-patch-check me-2"></i>affiliation details</h5>
+                                                    <h5 class="fze main-font fw-bold mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-patch-check me-2"></i>affiliation details</h5>
 
 
 
@@ -7281,7 +7281,7 @@
 
 
 
-                                                    <h5 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#7a0202;">change password</h5>
+                                                    <h5 class="fze main-font fw-bold mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">change password</h5>
 
 
 
@@ -7397,7 +7397,7 @@
 
 
 
-                                                    <h5 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#7a0202;">update logo</h5>
+                                                    <h5 class="fze main-font fw-bold mb-3 text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">update logo</h5>
 
 
 
@@ -7507,7 +7507,7 @@
                 <div class="container-fluid">
                     <span class="navbar-text w-100 text-center fze main-font">
                         Developed &amp; Designed by 
-                        <a href="https://digityxindiaa.in/" target="_blank" class="fw-bold text-decoration-none" style="color:#7a0202;">DIGITYX</a>
+                        <a href="https://digityxindiaa.in/" target="_blank" class="fw-bold text-decoration-none" style="color:{{ brand('primary', '#7a0202') }};">DIGITYX</a>
                     </span>
                 </div>
             </nav>
@@ -7798,8 +7798,8 @@
                 width: 44px;
                 height: 44px;
                 font-size: 26px;
-                color: #7a0202;
-                border: 1px solid #7a020240;
+                color: {{ brand('primary', '#7a0202') }};
+                border: 1px solid {{ brand('primary', '#7a0202') }}40;
                 border-radius: 10px;
             }
             .inst-sidebar:not(.menu-open) #v-pills-tab,
@@ -7811,7 +7811,7 @@
 
         .nav .active {
             background-color: #FFCBC8 !important;
-            color: #7a0202 !important;
+            color: {{ brand('primary', '#7a0202') }} !important;
         }
 
         /* ── Document mode pickers (Normal/Express) + doc checkboxes ──
@@ -7837,7 +7837,7 @@
 
         /* Sidebar pills — theme colors, no Bootstrap blue */
         #v-pills-tab.nav-pills .nav-link {
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             background-color: transparent !important;
             border-radius: 6px;
             text-align: center;
@@ -7845,15 +7845,15 @@
         }
         #v-pills-tab.nav-pills .nav-link:hover {
             background-color: #FFF9F9 !important;
-            color: #7a0202 !important;
+            color: {{ brand('primary', '#7a0202') }} !important;
         }
         #v-pills-tab.nav-pills .nav-link.active {
             background-color: #ffcbc8 !important;
-            color: #7a0202 !important;
+            color: {{ brand('primary', '#7a0202') }} !important;
         }
 
         .sidebar-group-header {
-            color: #7a0202 !important;
+            color: {{ brand('primary', '#7a0202') }} !important;
             letter-spacing: 0.04em;
             font-size: 0.78rem;
             border-bottom: 1px solid #f0c9c7 !important;

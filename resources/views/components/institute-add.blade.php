@@ -1,6 +1,6 @@
 <div class="nav-institute-add-view">
     <div class="card border-0 shadow bg-light">
-        <div class="card-header" style="background-color: #7a0202;">
+        <div class="card-header" style="background-color: {{ brand('primary', '#7a0202') }};">
             <h5 class="main-font fw-bold mb-0 fze text-white text-capitalize"><i class="bi bi-building-add me-2"></i>add institute</h5>
         </div>
         @php $affiliationGroups = $affiliationEntitiesByField ?? []; @endphp

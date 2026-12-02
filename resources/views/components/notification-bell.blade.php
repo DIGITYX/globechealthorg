@@ -13,18 +13,18 @@
 @once
 <style>
     .nb-wrap { position: relative; display: inline-block; }
-    .nb-btn { position: relative; border: 1px solid #7a0202; background: #fff; color: #7a0202; border-radius: 50%; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1; }
-    .nb-btn:hover, .nb-btn[aria-expanded="true"] { background: #7a0202; color: #FBD13A; }
+    .nb-btn { position: relative; border: 1px solid {{ brand('primary', '#7a0202') }}; background: #fff; color: {{ brand('primary', '#7a0202') }}; border-radius: 50%; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1; }
+    .nb-btn:hover, .nb-btn[aria-expanded="true"] { background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; }
     .nb-btn.nb-plain { border-color: transparent; background: transparent; }
     .nb-count { position: absolute; top: -5px; right: -6px; background: #d62828; color: #fff; border-radius: 10px; font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; padding: 0 5px; display: flex; align-items: center; justify-content: center; }
     .nb-menu { width: 340px; max-width: calc(100vw - 24px); padding: 0; border: 0; border-radius: 12px; overflow: hidden; }
-    .nb-head { padding: 10px 14px; background: #7a0202; color: #FBD13A; }
+    .nb-head { padding: 10px 14px; background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; }
     .nb-head a { color: #fff; }
     .nb-list { max-height: 380px; overflow-y: auto; }
     .nb-item { display: flex; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #f1e6c8; color: #2b1a1a; text-decoration: none; font-size: 13px; }
     .nb-item:hover { background: #fff7e6; color: #2b1a1a; }
     .nb-item.nb-new { background: #fffbea; }
-    .nb-item .nb-ic { flex: 0 0 30px; height: 30px; border-radius: 50%; background: #f9efc8; color: #7a0202; display: flex; align-items: center; justify-content: center; }
+    .nb-item .nb-ic { flex: 0 0 30px; height: 30px; border-radius: 50%; background: {{ brand('soft', '#f9efc8') }}; color: {{ brand('primary', '#7a0202') }}; display: flex; align-items: center; justify-content: center; }
     .nb-item .nb-t { font-weight: 600; overflow-wrap: anywhere; }
     .nb-item .nb-b { color: #555; overflow-wrap: anywhere; }
     .nb-item .nb-a { color: #888; font-size: 11px; }

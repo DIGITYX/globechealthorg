@@ -197,7 +197,7 @@ class AffiliationApplication extends Model
                 ['k' => 'd_photos', 'l' => 'Photographs of Theory Classroom, Practical Classroom, Laboratory, Conference Room, Library, Reception & Building Front View', 't' => 'file', 'r' => 1, 'w' => 1, 'multi' => 1, 'acc' => self::DOC_ACCEPT, 'h' => 'You can select several files'],
                 ['k' => 'd_staff', 'l' => 'Self-attested qualification, Aadhaar photo copy and 3 passport size photos of all teaching, non-teaching staff and governing body members', 't' => 'file', 'r' => 1, 'w' => 1, 'multi' => 1, 'acc' => self::DOC_ACCEPT, 'h' => 'You can select several files (JPG/PDF)'],
                 ['sec' => 'Affiliation Fee Payment (optional, if already paid)'],
-                ['note' => 'Affiliation fee: Rs. 30,000/- payable in Cash / DD / Cheque / NEFT / Online Payment in favour of “Globe Allied Healthcare Skill Council”, payable at Kolkata. Non-refundable.'],
+                ['note' => ('Affiliation fee: Rs. 30,000/- payable in Cash / DD / Cheque / NEFT / Online Payment in favour of “' . org_name('Globe Allied Healthcare Skill Council') . '”, payable at Kolkata. Non-refundable.')],
                 ['k' => 'pay_mode', 'l' => 'Payment Mode', 't' => 'select', 'o' => ['Cash', 'DD', 'Cheque', 'NEFT', 'Online Payment']],
                 // Optional while nothing is chosen; once a mode is picked the
                 // reference number and the date have to be filled in too
@@ -262,7 +262,7 @@ class AffiliationApplication extends Model
         $year = now()->format('Y');
 
         do {
-            $reference = 'GAHSC-AFF-' . $year . '-' . str_pad((string) random_int(100000, 999999), 6, '0', STR_PAD_LEFT);
+            $reference = ('' . org_short('GAHSC') . '-AFF-') . $year . '-' . str_pad((string) random_int(100000, 999999), 6, '0', STR_PAD_LEFT);
         } while (static::where('reference', $reference)->exists());
 
         return $reference;

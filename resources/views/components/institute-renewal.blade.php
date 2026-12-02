@@ -1,7 +1,7 @@
 <!-- Institute Renewal Section -->
 <div class="card fze main-font mb-4 shadow-sm">
     <div class="card-header" style="background-color: #ffcbc8;">
-        <h5 class="mb-0 fw-bold fze text-capitalize" style="color: #7a0202;"><i class="bi bi-arrow-repeat me-2"></i>account renewal</h5>
+        <h5 class="mb-0 fw-bold fze text-capitalize" style="color: {{ brand('primary', '#7a0202') }};"><i class="bi bi-arrow-repeat me-2"></i>account renewal</h5>
     </div>
     <div class="card-body">
         <ul class="nav nav-pills mb-3" id="institutePills" role="tablist">
@@ -26,10 +26,10 @@
                 <div id="renewalReqContent" style="display:none;">
                     <div class="row mb-3">
                         <div class="col-md-6 mb-2">
-                            <div class="card border-0 shadow-sm" style="background-color: #FFF9F9; border-left: 3px solid #7a0202 !important;">
+                            <div class="card border-0 shadow-sm" style="background-color: #FFF9F9; border-left: 3px solid {{ brand('primary', '#7a0202') }} !important;">
                                 <div class="card-body py-2">
                                     <small class="main-font font-500 text-muted text-capitalize"><i class="bi bi-calendar me-1"></i>current expiry</small><br>
-                                    <span id="currentExpiry" class="fze fw-bold main-font" style="color: #7a0202;">--</span>
+                                    <span id="currentExpiry" class="fze fw-bold main-font" style="color: {{ brand('primary', '#7a0202') }};">--</span>
                                 </div>
                             </div>
                         </div>
@@ -37,7 +37,7 @@
                             <div class="card border-0 shadow-sm" style="background-color: #FFF9F9; border-left: 3px solid #F59B29 !important;">
                                 <div class="card-body py-2">
                                     <small class="main-font font-500 text-muted text-capitalize"><i class="bi bi-wallet2 me-1"></i>wallet balance</small><br>
-                                    <span id="walletBal" class="fze fw-bold main-font" style="color: #7a0202;">--</span>
+                                    <span id="walletBal" class="fze fw-bold main-font" style="color: {{ brand('primary', '#7a0202') }};">--</span>
                                 </div>
                             </div>
                         </div>
@@ -71,15 +71,15 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header" style="background-color: #ffcbc8;">
-                <h5 class="modal-title main-font font-500 fze text-capitalize" style="color: #7a0202;">confirm renewal</h5>
+                <h5 class="modal-title main-font font-500 fze text-capitalize" style="color: {{ brand('primary', '#7a0202') }};">confirm renewal</h5>
                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body main-font">
                 <p class="mb-2 fze"><strong>Duration:</strong> <span id="confirmDur"></span> years</p>
                 <p class="mb-3 fze"><strong>Cost:</strong> ₹<span id="confirmCost"></span></p>
-                <div class="card border-0 shadow-sm" style="background-color: #FFF9F9; border-left: 3px solid #7a0202 !important;">
+                <div class="card border-0 shadow-sm" style="background-color: #FFF9F9; border-left: 3px solid {{ brand('primary', '#7a0202') }} !important;">
                     <div class="card-body py-2">
-                        <small class="main-font fze"><i class="bi bi-info-circle me-1" style="color: #7a0202;"></i>This will be deducted from your wallet after admin approval</small>
+                        <small class="main-font fze"><i class="bi bi-info-circle me-1" style="color: {{ brand('primary', '#7a0202') }};"></i>This will be deducted from your wallet after admin approval</small>
                     </div>
                 </div>
             </div>
@@ -95,7 +95,7 @@
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
     <div id="instituteRenewalToast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #FFF9F9;">
         <div class="toast-header" id="instituteRenewalToastHeader" style="background-color: #ffcbc8;">
-            <strong class="me-auto main-font fze text-capitalize" style="color: #7a0202;">notification</strong>
+            <strong class="me-auto main-font fze text-capitalize" style="color: {{ brand('primary', '#7a0202') }};">notification</strong>
             <button type="button" class="btn-close shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
         <div class="toast-body main-font fze" id="instituteRenewalToastBody"></div>
@@ -104,14 +104,14 @@
 
 <style>
 .renewal-history-item {
-    border-left: 3px solid #7a0202;
+    border-left: 3px solid {{ brand('primary', '#7a0202') }};
     padding: 0.75rem 1rem;
     margin-bottom: 0.75rem;
     border-radius: 4px;
     background-color: #FFF9F9;
     transition: box-shadow 0.2s ease;
 }
-.renewal-history-item:hover { box-shadow: 0 2px 8px rgba(122,2,2,0.1); }
+.renewal-history-item:hover { box-shadow: 0 2px 8px rgba({{ brand_rgb('primary', '122,2,2') }},0.1); }
 .renewal-history-item.approved { border-left-color: #28a745; background-color: #f0f8f5; }
 .renewal-history-item.rejected { border-left-color: #dc3545; background-color: #fdf5f5; }
 .renewal-history-item.pending  { border-left-color: #F59B29; background-color: #fffbf0; }
@@ -126,7 +126,7 @@ window.showInstituteRenewalToast = function(message, type = 'info') {
     const toastBody   = document.getElementById('instituteRenewalToastBody');
 
     let headerBg = '#ffcbc8';
-    let textColor = '#7a0202';
+    let textColor = '{{ brand('primary', '#7a0202') }}';
 
     if (type === 'success') { headerBg = '#d4edda'; textColor = '#155724'; }
     else if (type === 'error')   { headerBg = '#f8d7da'; textColor = '#721c24'; }

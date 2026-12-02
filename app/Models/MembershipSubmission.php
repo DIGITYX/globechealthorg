@@ -96,15 +96,15 @@ class MembershipSubmission extends Model
     public static function makeReference(string $type): string
     {
         $prefixes = [
-            self::TYPE_MEMBERSHIP => 'GAHSC-MEM-',
-            self::TYPE_ENGAGEMENT => 'GAHSC-ENG-',
-            self::TYPE_NOMINATION => 'GAHSC-AN-',
-            self::TYPE_HONORARY => 'GAHSC-HON-',
-            self::TYPE_COMMUNITY => 'GAHSC-SCE-',
-            self::TYPE_CONSULTANT => 'GAHSC-CON-',
-            self::TYPE_VOLUNTEER => 'GAHSC-VOL-',
+            self::TYPE_MEMBERSHIP => ('' . org_short('GAHSC') . '-MEM-'),
+            self::TYPE_ENGAGEMENT => ('' . org_short('GAHSC') . '-ENG-'),
+            self::TYPE_NOMINATION => ('' . org_short('GAHSC') . '-AN-'),
+            self::TYPE_HONORARY => ('' . org_short('GAHSC') . '-HON-'),
+            self::TYPE_COMMUNITY => ('' . org_short('GAHSC') . '-SCE-'),
+            self::TYPE_CONSULTANT => ('' . org_short('GAHSC') . '-CON-'),
+            self::TYPE_VOLUNTEER => ('' . org_short('GAHSC') . '-VOL-'),
         ];
-        $prefix = $prefixes[$type] ?? 'GAHSC-MEM-';
+        $prefix = $prefixes[$type] ?? ('' . org_short('GAHSC') . '-MEM-');
         $year = now()->format('Y');
 
         do {
@@ -121,7 +121,7 @@ class MembershipSubmission extends Model
     public static function makeMembershipNo(): string
     {
         $year = now()->format('Y');
-        $prefix = 'GAHSC-M-' . $year . '-';
+        $prefix = ('' . org_short('GAHSC') . '-M-') . $year . '-';
 
         $last = static::where('membership_no', 'like', $prefix . '%')
             ->orderByDesc('membership_no')

@@ -33,12 +33,23 @@ class AppServiceProvider extends ServiceProvider
             )->by($key);
         });
 
-        // Share admin info globally so all document views can use it
-        try {
-            $adminInfo = AdminInfo::first();
-        } catch (\Exception $e) {
-            $adminInfo = null;
-        }
-        View::share('adminInfo', $adminInfo);
+        // Admin info (address, phone, email, social links) for every view. Loaded when a
+        // view renders, i.e. after the institute is chosen (SaaS), once per request; a
+        // controller that passes its own 'adminInfo' keeps it.
+        View::composer('*', function ($view) {
+            if (array_key_exists('adminInfo', $view->getData())) {
+                return;
+            }
+            static $loaded = false, $info = null;
+            if (!$loaded) {
+                try {
+                    $info = AdminInfo::first();
+                } catch (\Exception $e) {
+                    $info = null;
+                }
+                $loaded = true;
+            }
+            $view->with('adminInfo', $info);
+        });
     }
 }

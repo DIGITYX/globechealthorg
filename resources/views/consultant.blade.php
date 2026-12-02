@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Consultant | Globe Allied Healthcare Skill Council</title>
+<title>Consultant | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/consultant.css') }}">
@@ -23,7 +23,7 @@
 @endphp
 
 <div class="bar"><div class="wrap">
-  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ asset('assets/images/logo-web.png') }}" alt="Globe Allied Healthcare Skill Council"><x-org-name variant="ondark" /></a>
+  <a href="{{ url('/') }}" style="display:flex;align-items:center;text-decoration:none;min-width:0;"><img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}"><x-org-name variant="ondark" /></a>
   <a class="back" href="{{ url('/') }}">&larr; Back to Website</a>
 </div></div>
 
@@ -72,9 +72,9 @@
       <div class="ok" id="ok">
         <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
         <h3>Consultant Application Submitted Successfully</h3>
-        <p>Thank you for applying to join the GAHSC Consultant Network. Your application has been successfully received.</p>
+        <p>Thank you for applying to join the {{ org_short('GAHSC') }} Consultant Network. Your application has been successfully received.</p>
         <div class="ref">Consultant Application Reference<b id="refno">—</b></div>
-        <p>Your profile may be reviewed against current or future consultancy requirements. If your expertise matches a suitable requirement, GAHSC may contact you. Submission does not guarantee consultant appointment or assignment.</p>
+        <p>Your profile may be reviewed against current or future consultancy requirements. If your expertise matches a suitable requirement, {{ org_short('GAHSC') }} may contact you. Submission does not guarantee consultant appointment or assignment.</p>
         <button class="btn o" type="button" onclick="window.print()">Print Acknowledgement</button>
       </div>
     </div>
@@ -99,7 +99,7 @@
 </div></section>
 
 <section class="s alt"><div class="wrap">
-  <div class="cta rv"><span class="eyebrow" style="position:relative">Become a GAHSC Consultant</span>
+  <div class="cta rv"><span class="eyebrow" style="position:relative">Become a {{ org_short('GAHSC') }} Consultant</span>
     <div class="slogan"><span>Your Expertise Can Create Value.</span><span>Your Experience Can Guide Learners.</span><span>Your Knowledge Can Build Careers.</span></div>
     <p>{{ $sec('cta','body') }}</p>
     <div class="acts"><a class="btn p" href="#join">APPLY AS A CONSULTANT</a><a class="btn g" href="https://globechealth.ac.in/member-login">MEMBERSHIP</a><a class="btn g" href="#contact">CONTACT US</a></div></div>
@@ -109,28 +109,28 @@
 </div></section>
 
 <section class="s" id="contact"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">Globe Allied Healthcare Skill Council (GAHSC)</h2></div>
+  <div class="center rv"><span class="eyebrow">Contact Us</span><h2 class="t">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</h2></div>
   <div class="grid g4 ct" style="margin-top:24px">
-    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India</p></div>
-    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:+919432719713">+91 94327 19713</a></p></div>
-    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:globechealth@gmail.com">globechealth@gmail.com</a></p></div>
+    <div class="card rv"><div class="ic">📍</div><h3>Address</h3><p>{{ org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India') }}</p></div>
+    <div class="card rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:{{ org_contact('phone', '+919432719713') }}">+91 94327 19713</a></p></div>
+    <div class="card rv"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:{{ org_contact('email', 'globechealth@gmail.com') }}">{{ org_contact('email', 'globechealth@gmail.com') }}</a></p></div>
     <div class="card rv"><div class="ic">🌐</div><h3>Website</h3><p><a href="https://globechealth.ac.in/">globechealth.ac.in</a></p></div>
   </div>
 </div></section>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} Globe Allied Healthcare Skill Council. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=s=>s.split("|");
 const ENDPOINT="{{ route('save-membership-form','consultant') }}";
 const YN=L("Yes|No"),DOC=".pdf,.jpg,.jpeg,.png,.doc,.docx";
 const CATS=[["🎓","Academic Consultant","Relevant academic knowledge and experience."],["🩺","Healthcare Consultant","Appropriately qualified healthcare professionals."],["🧪","Allied Healthcare Consultant","Relevant allied healthcare expertise."],["🛠️","Skill Development Consultant","Vocational education, training and skill development."],["🧑‍🏫","Training Consultant","Experienced trainers and professional educators."],["🧭","Career Consultant","Career guidance and counselling experience."],["🔬","Research Consultant","Researchers and subject experts."],["🏭","Industry Consultant","Experienced industry professionals."],["💻","Digital & Technology Consultant","IT, software, digital and technology experts."],["📣","Marketing & Communication Consultant","Marketing, branding, communication, digital media."],["🌍","International Education & Career Consultant","International education or career experience."],["🗂️","Management / Operations Consultant","Organisational systems, administration, operations."],["📚","Subject Matter Expert","Specialised expertise in a subject or domain."],["⭐","Other Specialist Consultant","Expertise outside the above categories."]];
-const PROC=[["Apply Online","Complete the Consultant Application Form."],["Profile Review","GAHSC reviews your qualifications, experience and expertise."],["Document Verification","Supporting documents requested or verified where necessary."],["Expertise Assessment","Profile assessed against available requirements."],["Discussion / Interview","Online or offline discussion where appropriate."],["Selection","Shortlisted for specific consultancy requirements."],["Engagement Terms","Scope, duration and commercial terms communicated separately."],["Onboarding","Approved consultants receive onboarding information."]];
+const PROC=[["Apply Online","Complete the Consultant Application Form."],["Profile Review","{{ org_short('GAHSC') }} reviews your qualifications, experience and expertise."],["Document Verification","Supporting documents requested or verified where necessary."],["Expertise Assessment","Profile assessed against available requirements."],["Discussion / Interview","Online or offline discussion where appropriate."],["Selection","Shortlisted for specific consultancy requirements."],["Engagement Terms","Scope, duration and commercial terms communicated separately."],["Onboarding","Approved consultants receive onboarding information."]];
 const TL=[["Requirement Identified","A consultancy requirement is identified."],["Expertise Matching","Suitable consultant profiles are reviewed."],["Shortlisting","One or more consultants may be shortlisted."],["Discussion","Scope and requirements are discussed."],["Commercial Terms","Fees and payment terms agreed where applicable."],["Engagement Documentation","Appropriate agreement documentation may be executed."],["Assignment","Consultant performs the agreed responsibilities."],["Completion & Review","Completion and feedback may be recorded."]];
 const TRM=[["💰","Professional Fees","Fees may depend on:",L("Expertise|Experience|Assignment scope|Duration|Complexity|Deliverables|Mode of engagement"),"Fees are mutually agreed before a paid assignment begins."],
 ["📝","Scope of Assignment","Every assignment should ideally define:",L("Objective & scope of work|Deliverables & timeline|Responsibilities & reporting|Professional fees & payment terms|Confidentiality & IP|Termination provisions"),""],
 ["🤝","Code of Conduct","Consultants should:",L("Provide accurate information|Maintain professional integrity|Respect confidentiality|Avoid conflicts of interest|Deliver agreed responsibilities|Respect intellectual property|Follow applicable laws"),""],
 ["🔒","Confidentiality","Consultants should not:",L("Share confidential documents|Disclose personal information|Use confidential data for personal purposes|Share passwords or system access|Publish confidential project information"),"A separate confidentiality agreement may be used where required.",1],
 ["©️","Intellectual Property","Assignments may involve:",L("Reports|Training materials|Curriculum inputs|Research|Designs|Software|Presentations|Digital assets"),"Ownership and permitted use are defined in the engagement agreement."],
-["⚖️","Licensing & Employment","Please note:",L("GAHSC approval does not replace statutory registration or licence|Consultant ID is not a government registration|Joining the network does not create employment|Engagement may be project, advisory, contractual or part-time"),"Consultants remain responsible for maintaining all required registrations."],
+["⚖️","Licensing & Employment","Please note:",L("{{ org_short('GAHSC') }} approval does not replace statutory registration or licence|Consultant ID is not a government registration|Joining the network does not create employment|Engagement may be project, advisory, contractual or part-time"),"Consultants remain responsible for maintaining all required registrations."],
 ["🌐","International Consultancy","Additional requirements may apply:",L("Country-specific regulations|Professional licensing|Tax requirements|Immigration requirements|Contract & data protection|Cross-border payments"),"Consultants must meet requirements applicable to their jurisdiction."],
 ["⚠️","Conflict of Interest","Disclose any material conflict, such as:",L("Competing assignments|Financial interests|Existing contractual restrictions|Personal interests|Relationships affecting impartiality"),""],
 ["🚫","Suspension / Removal","Status may be reviewed or suspended for:",L("False information|Forged documents|Serious misconduct|Confidentiality breach|Conflict of interest|Unauthorised representation|Repeated failure to meet responsibilities|Fraudulent activity"),"",1]];
@@ -149,7 +149,7 @@ const AREAS=L("Academic Consultancy|Healthcare|Allied Healthcare|Skill Developme
 const ST=[
 {n:"Applicant",h:"Tell us who you are.",f:[{sec:"Applicant Type"},
 {k:"category",l:"Consultant Category",t:"select",r:1,o:CATS.map(c=>c[1])},
-{k:"applicant_type",l:"Applicant Type",t:"select",r:1,o:L("Individual Professional|Faculty / Educator|Trainer|Healthcare Professional|Allied Healthcare Professional|Researcher|Industry Expert|Subject Matter Expert|Entrepreneur|Technology Professional|Management Professional|Existing GAHSC Member|Other")},
+{k:"applicant_type",l:"Applicant Type",t:"select",r:1,o:L("Individual Professional|Faculty / Educator|Trainer|Healthcare Professional|Allied Healthcare Professional|Researcher|Industry Expert|Subject Matter Expert|Entrepreneur|Technology Professional|Management Professional|Existing {{ org_short('GAHSC') }} Member|Other")},
 {sec:"Personal Information"},{k:"full_name",l:"Full Name",t:"text",r:1},{k:"dob",l:"Date of Birth",t:"date"},
 {k:"gender",l:"Gender",t:"radio",w:1,o:L("Male|Female|Other|Prefer not to say")},
 {k:"photo",l:"Profile Photograph",h:"JPG or PNG, max 5 MB",t:"file",acc:"image/*",w:1,img:1}]},
@@ -157,7 +157,7 @@ const ST=[
 {k:"mobile",l:"Mobile Number",t:"tel",r:1},{k:"whatsapp",l:"WhatsApp Number",t:"tel"},{k:"email",l:"Email Address",t:"email",r:1},{k:"alt_email",l:"Alternate Email",t:"email"},
 {k:"address",l:"Address",t:"area",r:1,w:1},{k:"city",l:"City",t:"text",r:1},{k:"district",l:"District",t:"text"},{k:"state",l:"State",t:"text",r:1},{k:"country",l:"Country",t:"text",r:1},{k:"pin",l:"PIN / ZIP Code",t:"text",r:1}]},
 {n:"Education",h:"Membership and qualifications.",f:[{sec:"Membership Information"},
-{k:"member",l:"Are you a GAHSC Member?",h:"Membership is not mandatory unless a specific opportunity requires it.",t:"radio",w:1,o:YN},
+{k:"member",l:"Are you a {{ org_short('GAHSC') }} Member?",h:"Membership is not mandatory unless a specific opportunity requires it.",t:"radio",w:1,o:YN},
 {k:"member_no",l:"Membership Number",t:"text",s:"member=Yes"},{k:"member_cat",l:"Membership Category",t:"text",s:"member=Yes"},
 {sec:"Educational Qualifications"},
 {k:"qual",l:"Highest Educational Qualification",t:"select",r:1,o:L("Class 10|Class 12|Diploma|Undergraduate|Postgraduate|Doctoral|Professional Qualification|Other")},
@@ -189,7 +189,7 @@ const ST=[
 {k:"engage",l:"Preferred Engagement Type",t:"check",w:1,o:L("Project-Based|Short-Term|Long-Term|Part-Time|Full-Time, where applicable|Advisory|Training Assignment|Academic Assignment|Research Assignment|Remote|Offline|Hybrid")},
 {sec:"Availability"},{k:"avail",l:"Availability",t:"check",w:1,o:L("Weekdays|Weekends|Both|Flexible")},{k:"time",l:"Preferred Time",t:"check",w:1,o:L("Morning|Afternoon|Evening|Flexible")},
 {k:"mode",l:"Preferred Mode",t:"check",w:1,o:L("Online|Offline|Hybrid|Any")},{k:"pref_loc",l:"Preferred Location",t:"text",w:1},
-{sec:"Expected Consultancy Scope"},{k:"work",l:"Type of consultancy work you are interested in",t:"area",w:1},{k:"value",l:"What value can you bring to GAHSC?",t:"area",w:1},
+{sec:"Expected Consultancy Scope"},{k:"work",l:"Type of consultancy work you are interested in",t:"area",w:1},{k:"value",l:"What value can you bring to {{ org_short('GAHSC') }}?",t:"area",w:1},
 {k:"proj_type",l:"Preferred Project / Assignment Type",t:"area",w:1},{k:"addl",l:"Additional Information",t:"area",w:1},
 {sec:"Professional Fees / Commercial Terms"},
 {k:"model",l:"Preferred Engagement Model",t:"select",o:L("Per Project|Per Session|Per Day|Monthly|Contract-Based|Negotiable|To Be Discussed")},{k:"fee",l:"Expected Professional Fee (optional)",t:"text"},
@@ -203,8 +203,8 @@ const ST=[
 {n:"Declaration",h:"Review and declare.",f:[{rev:1},
 {k:"dc1",t:"consent",r:1,w:1,l:"I declare that the information provided in this application is true, accurate and complete to the best of my knowledge."},
 {k:"dc2",t:"consent",r:1,w:1,l:"I confirm that the documents and professional information submitted by me are genuine."},
-{k:"dc3",t:"consent",r:1,w:1,l:"I authorise GAHSC to review and, where appropriate, verify the information submitted for consultancy consideration."},
-{k:"dc4",t:"consent",r:1,w:1,l:"I agree to comply with applicable GAHSC policies, professional standards, confidentiality requirements and assignment-specific instructions."},
+{k:"dc3",t:"consent",r:1,w:1,l:"I authorise {{ org_short('GAHSC') }} to review and, where appropriate, verify the information submitted for consultancy consideration."},
+{k:"dc4",t:"consent",r:1,w:1,l:"I agree to comply with applicable {{ org_short('GAHSC') }} policies, professional standards, confidentiality requirements and assignment-specific instructions."},
 {k:"dc5",t:"consent",r:1,w:1,l:"I understand that I remain responsible for complying with all applicable professional, statutory, regulatory and legal requirements relevant to my field."},
 {k:"dc6",t:"consent",r:1,w:1,l:"I acknowledge the applicable privacy and data-handling provisions."}]}];
 const LBL={};ST.forEach(s=>s.f.forEach(f=>f.k&&(LBL[f.k]=f.l)));

@@ -36,7 +36,7 @@
                             @if(!empty($sign->old_logo))
                                 <img src="{{ asset('storage/' . $sign->old_logo) }}" alt="Organization Logo" style="width: 100%; height: 100%; object-fit: contain;">
                             @else
-                                <img src="{{ asset('assets/images/logo.png') }}" alt="Organization Logo" style="width: 100%; height: 100%; object-fit: contain;">
+                                <img src="{{ brand_asset('assets/images/logo.png') }}" alt="Organization Logo" style="width: 100%; height: 100%; object-fit: contain;">
                             @endif
                         </div>
                     </div>

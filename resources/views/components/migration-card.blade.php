@@ -1,7 +1,7 @@
     <div class="nav-admin-migration-card-view h-100">
     <div class="card border-0 bg-light shadow w-100 overflow-auto">
         <div class="card-body">
-            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:#7a0202">
+            <h5 class="text-capitalize main-font fze fw-bold mb-3" style="color:{{ brand('primary', '#7a0202') }}">
                 <i class="bi bi-file-earmark-arrow-up me-2"></i>migration card
             </h5>
             <table class="table table-bordered table-hover table-striped p-2">

@@ -7,7 +7,7 @@
             <div class="overlay opacity-25"></div>
             <div class="d-flex justify-content-center align-items-center h-100">
                 <div class="mt-lg-5 mt-0">
-                    <h1 style="text-shadow:2px 2px  #7a02028a; font-size: 10vh;" class="fw-bold text-uppercase text-center main-font">Student Success Story</h1>
+                    <h1 style="text-shadow:2px 2px  {{ brand('primary', '#7a0202') }}8a; font-size: 10vh;" class="fw-bold text-uppercase text-center main-font">Student Success Story</h1>
                     <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
@@ -51,13 +51,13 @@
             <div class="row" style="width: 85%;">
                 <div class="col-md-8 mb-4">
                     <h3 class="main-font fze-3 fw-bold text-uppercase">
-                        {{ $ss['banner']['title'] ?? 'GAHSC provides world-class healthcare training with hands-on experience for career success.' }}
+                        {{ $ss['banner']['title'] ?? ('' . org_short('GAHSC') . ' provides world-class healthcare training with hands-on experience for career success.') }}
                     </h3>
                 </div>
                 <div class="col-md-4"></div>
                 <div class="col-md-6 pe-5">
                     <p class="main-font fze">
-                        {{ $ss['banner']['subtitle'] ?? 'Globe Allied Healthcare Skill Council is dedicated to delivering world-class education an hands-on practical training to aspiring healthcare professionals.' }} </p>
+                        {{ $ss['banner']['subtitle'] ?? ('' . org_name('Globe Allied Healthcare Skill Council') . ' is dedicated to delivering world-class education an hands-on practical training to aspiring healthcare professionals.') }} </p>
                 </div>
                 <div class="col-md-6 pe-5">
                     <p class="main-font fze">
@@ -78,7 +78,7 @@
                     <div class="card position-absolute rounded-2 shadow-sm mt-lg-0 mt-4" style="top: 70%; left: 10%; width: 70%;">
                         <div class="card-body">
                             <h6 class="main-font fze-1 text-center fw-bold">{{ $ss['story_card']['title'] ?? 'Student Success Story' }}</h6>
-                            <p class="main-font fze">{{ $ss['story_card']['body'] ?? 'Globe Allied Healthcare Skill Council offers world-class education, hands-on training, and guaranteed placement support for aspiring healthcare professionals.' }}</p>
+                            <p class="main-font fze">{{ $ss['story_card']['body'] ?? ('' . org_name('Globe Allied Healthcare Skill Council') . ' offers world-class education, hands-on training, and guaranteed placement support for aspiring healthcare professionals.') }}</p>
                         </div>
                     </div>
                 </div>
@@ -88,7 +88,7 @@
                     </p>
                     <div class="row">
                         <div class="col-md-12 border-start border-4 mt-4">
-                            <p class="main-font ms-2 fw-bold" style="font-size: 1.5vh;">"{{ $ss['quote']['body'] ?? 'At Globe Allied Healthcare Skill Council (GAHSC), we are committed to social responsibility by fostering healthcare education, improving community well-being, and enhancing skill development for a healthier society.' }}"</p>
+                            <p class="main-font ms-2 fw-bold" style="font-size: 1.5vh;">"{{ $ss['quote']['body'] ?? ('At ' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . '), we are committed to social responsibility by fostering healthcare education, improving community well-being, and enhancing skill development for a healthier society.') }}"</p>
                         </div>
                     </div>
                 </div>

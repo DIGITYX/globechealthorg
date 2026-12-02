@@ -1,7 +1,7 @@
 <div class="nav-old-subjects-view h-100">
     <div class="card border-0 shadow bg-light">
         <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
-            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:#7a0202;">
+            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
                 <i class="bi bi-journal-text me-2"></i>Syllabus Old
             </h5>
         </div>
@@ -34,14 +34,14 @@
                 <table class="table table-bordered table-hover table-striped mb-0">
                     <thead style="background-color:#ffcbc8;">
                         <tr>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">ID</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Subject</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Subject Code</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Department</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Course Name</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Term</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:60px;">ID</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Subject</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Subject Code</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Department</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course Name</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Duration</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Term</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                         </tr>
                     </thead>
                     <tbody id="old-subjects-tbody">
@@ -61,7 +61,7 @@
 <div class="modal fade" id="old-subject-topic-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-sm">
-            <div class="modal-header" style="background-color:#7a0202;">
+            <div class="modal-header" style="background-color:{{ brand('primary', '#7a0202') }};">
                 <h5 class="modal-title fze fw-semibold text-white"><i class="bi bi-journal-text me-2"></i>Subject Details</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>

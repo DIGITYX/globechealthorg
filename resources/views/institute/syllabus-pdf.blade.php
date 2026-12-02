@@ -33,7 +33,7 @@
         /* ── Header ── */
         .header {
             text-align: center;
-            border-bottom: 3px double #7a0202;
+            border-bottom: 3px double {{ brand('primary', '#7a0202') }};
             padding-bottom: 14px;
             margin-bottom: 16px;
         }
@@ -46,7 +46,7 @@
         }
         .header .org-name {
             text-align: center;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-size: 16px;
             font-weight: 800;
             margin: 0 0 4px 0;
@@ -56,7 +56,7 @@
         }
         .header .council-badge {
             background: #f59b29;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-weight: 800;
             font-size: 14px;
             padding: 4px 18px;
@@ -100,7 +100,7 @@
             border-radius: 4px;
             font-size: 9px;
             color: #5a0101;
-            border-left: 3px solid #7a0202;
+            border-left: 3px solid {{ brand('primary', '#7a0202') }};
         }
         .meta-bar strong {
             font-weight: 700;
@@ -116,8 +116,8 @@
             margin-bottom: 16px;
         }
         .course-title {
-            background-color: #7a0202;
-            background: linear-gradient(to bottom, #a30505, #7a0202);
+            background-color: {{ brand('primary', '#7a0202') }};
+            background: linear-gradient(to bottom, #a30505, {{ brand('primary', '#7a0202') }});
             color: #fff;
             font-size: 10px;
             font-weight: 700;
@@ -133,10 +133,10 @@
         .semester-label {
             font-size: 9px;
             font-weight: 700;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             padding: 4px 10px;
             margin: 0 0 4px 0;
-            border-left: 4px solid #7a0202;
+            border-left: 4px solid {{ brand('primary', '#7a0202') }};
             background: #f8f0f0;
         }
 
@@ -147,7 +147,7 @@
             margin-bottom: 4px;
         }
         table thead th {
-            background: #7a0202;
+            background: {{ brand('primary', '#7a0202') }};
             color: #fff;
             font-weight: 600;
             text-transform: uppercase;
@@ -188,10 +188,10 @@
         .topic-subject-label {
             font-size: 8px;
             font-weight: 700;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             padding: 3px 8px;
             background: #f5ecec;
-            border-left: 3px solid #7a0202;
+            border-left: 3px solid {{ brand('primary', '#7a0202') }};
             margin: 0;
         }
         .topic-content {
@@ -219,7 +219,7 @@
             padding: 12px 14px;
             background: #f9f9f9;
             border: 1px solid #e0dcdc;
-            border-left: 4px solid #7a0202;
+            border-left: 4px solid {{ brand('primary', '#7a0202') }};
             border-radius: 4px;
             line-height: 2;
             font-size: 10px;

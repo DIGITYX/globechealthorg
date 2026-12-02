@@ -5,7 +5,7 @@
     <main id="social-responsibility">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div style="padding-top: 10vh;">
-                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Social Responsibility
+                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  {{ brand('primary', '#7a0202') }}8a; font-size: 9vh;">Social Responsibility
                 </h1>
                 <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                     <ol class="breadcrumb">
@@ -128,7 +128,7 @@
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
                             <div class="d-flex justify-content-center align-items-center">
-                                <div class="rounded-circle p-2 d-flex justify-content-center align-items-center" style="background-color: #7a0202; width: 50px; height: 50px;"><i class="fa-solid fa-quote-right text-light"></i></div>
+                                <div class="rounded-circle p-2 d-flex justify-content-center align-items-center" style="background-color: {{ brand('primary', '#7a0202') }}; width: 50px; height: 50px;"><i class="fa-solid fa-quote-right text-light"></i></div>
                             </div>
                             <p class="main-font fze p-4" style="font-weight: 500;">{{ $srQuote['text'] ?? '' }}</p>
                         </div>
@@ -198,7 +198,7 @@
         }
 
         .breadcrumb-item::before {
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
         }
 
         @media(max-width: 600px) {

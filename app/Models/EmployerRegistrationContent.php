@@ -34,8 +34,8 @@ class EmployerRegistrationContent extends AboutUsContent
                 'label' => 'Hero (top banner)',
                 'defaults' => [
                     'title' => 'Employer Registration',
-                    'subtitle' => 'Globe Allied Healthcare Skill Council',
-                    'body' => 'Hospitals, healthcare organisations, diagnostic centres, laboratories, rehabilitation centres, companies, institutions and other eligible employers can connect with GAHSC for recruitment, internships, industry interaction, skill development, career programmes and professional networking.',
+                    'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
+                    'body' => ('Hospitals, healthcare organisations, diagnostic centres, laboratories, rehabilitation centres, companies, institutions and other eligible employers can connect with ' . org_short('GAHSC') . ' for recruitment, internships, industry interaction, skill development, career programmes and professional networking.'),
                 ],
             ],
             'hero_tags' => [
@@ -245,7 +245,7 @@ class EmployerRegistrationContent extends AboutUsContent
                 'defaults' => [
                     'items' => [
                         ['title' => 'Employer Responsibilities', 'text' => 'Provide accurate organisational information, genuine opportunities, clear eligibility requirements and accurate job descriptions; follow employment laws; respect candidate privacy.'],
-                        ['title' => 'Employer Verification', 'text' => 'GAHSC may review organisation identity, contact information, nature of business, relevance to programmes, job/internship requirements and professional suitability.'],
+                        ['title' => 'Employer Verification', 'text' => ('' . org_short('GAHSC') . ' may review organisation identity, contact information, nature of business, relevance to programmes, job/internship requirements and professional suitability.')],
                         ['title' => 'Recruitment Transparency', 'text' => 'Be clear about job role and location, working hours, employment type, salary/compensation, responsibilities, qualification and the selection process.'],
                         ['title' => 'Recruitment Fraud Prevention', 'text' => 'Do not misrepresent opportunities or organisations, demand inappropriate candidate payments, publish misleading salary claims or misrepresent overseas employment.'],
                         ['title' => 'Candidate Information & Privacy', 'text' => 'Protect candidate information, avoid unauthorised disclosure and follow applicable data-protection requirements.'],
@@ -290,7 +290,7 @@ class EmployerRegistrationContent extends AboutUsContent
                 'label' => 'Important disclaimer',
                 'defaults' => [
                     'title' => 'Important Disclaimer',
-                    'body' => 'Employer Registration does not automatically mean that an organisation is an approved, accredited, certified, endorsed or government-recognised partner of GAHSC. Registration also does not guarantee candidate recruitment, placement, internship, employment, salary, business collaboration, government approval or professional recognition. For regulated healthcare roles, employers and candidates must comply with applicable qualification, registration, licensing, supervision and professional requirements.',
+                    'body' => ('Employer Registration does not automatically mean that an organisation is an approved, accredited, certified, endorsed or government-recognised partner of ' . org_short('GAHSC') . '. Registration also does not guarantee candidate recruitment, placement, internship, employment, salary, business collaboration, government approval or professional recognition. For regulated healthcare roles, employers and candidates must comply with applicable qualification, registration, licensing, supervision and professional requirements.'),
                 ],
             ],
         ];

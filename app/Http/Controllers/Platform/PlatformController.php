@@ -117,10 +117,27 @@ class PlatformController extends Controller
         $tenant = Tenant::findOrFail($id);
         $data = $request->validate([
             'name' => 'required|string|max:200', 'short_name' => 'nullable|string|max:40', 'name_hi' => 'nullable|string|max:200', 'name_bn' => 'nullable|string|max:200',
-            'primary_color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'accent_color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'tagline' => 'nullable|string|max:160', 'primary_color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'accent_color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'contact_name' => 'nullable|string|max:120', 'contact_email' => 'nullable|email|max:190', 'contact_phone' => 'nullable|string|max:30', 'address' => 'nullable|string|max:250',
             'plan_id' => 'nullable|exists:landlord.plans,id', 'trial_ends_on' => 'nullable|date', 'paid_until' => 'nullable|date',
+            'logo' => 'nullable|file|mimes:png,jpg,jpeg,webp|max:2048', 'remove_logo' => 'nullable|boolean',
         ]);
+        unset($data['logo'], $data['remove_logo']);
+        if ($request->boolean('remove_logo') && $tenant->logo_path) {
+            @unlink(public_path('storage/' . $tenant->logo_path));
+            $data['logo_path'] = null;
+        }
+        if ($request->hasFile('logo')) {
+            // Institute logo lives in the institute's own uploads folder (PNG/JPG/WEBP only, no SVG).
+            $dir = $tenant->is_primary ? 'branding' : 't/' . $tenant->slug . '/branding';
+            @mkdir(public_path('storage/' . $dir), 02775, true);
+            $file = 'logo-' . now()->format('YmdHis') . '.' . strtolower($request->file('logo')->extension());
+            $request->file('logo')->move(public_path('storage/' . $dir), $file);
+            if ($tenant->logo_path) {
+                @unlink(public_path('storage/' . $tenant->logo_path));
+            }
+            $data['logo_path'] = $dir . '/' . $file;
+        }
         $tenant->update($data);
         self::audit('tenant.updated', $tenant->slug);
 

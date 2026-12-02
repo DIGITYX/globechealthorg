@@ -5,7 +5,7 @@
         $counts = $stories->countBy('category');
         $shorts = $counts['shorts'] ?? 0;
         $ld = [
-            '@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Globe Allied Healthcare Skill Council — videos',
+            '@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => ('' . org_name('Globe Allied Healthcare Skill Council') . ' — videos'),
             'itemListElement' => $stories->filter(fn ($v) => $v['id'] && $v['date'])->values()->map(fn ($v, $i) => array_filter([
                 '@type' => 'VideoObject', 'position' => $i + 1, 'name' => $v['title'],
                 'description' => \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', $v['description'])) ?: $v['title'], 300),
@@ -20,7 +20,7 @@
             <div class="ytg-wrap">
                 <p class="ytg-eyebrow"><i class="fa-brands fa-youtube me-1"></i>Our YouTube channel</p>
                 <h1 class="ytg-h1">Popular Stories</h1>
-                <p class="ytg-sub">Classes, practical training, course guides and campus moments from Globe Allied Healthcare Skill Council.</p>
+                <p class="ytg-sub">Classes, practical training, course guides and campus moments from {{ org_name('Globe Allied Healthcare Skill Council') }}.</p>
                 <div class="ytg-stats">
                     <span><strong>{{ $stories->count() - $shorts }}</strong> videos</span>
                     <span><strong>{{ $shorts }}</strong> shorts</span>
@@ -68,35 +68,35 @@
 
     @section('extracss')
     <style>
-        #yt-page { background: #F9EFC8; padding-bottom: 3rem; }
+        #yt-page { background: {{ brand('soft', '#F9EFC8') }}; padding-bottom: 3rem; }
         .ytg-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
-        .ytg-hero { background: radial-gradient(1200px 400px at 85% -20%, rgba(251, 209, 58, .28), transparent 60%), linear-gradient(135deg, #7a0202, #4d0101); color: #fff; padding: 3rem 0 2.6rem; }
-        .ytg-eyebrow { color: #FBD13A; font: 700 13px Montserrat, sans-serif; letter-spacing: .5px; text-transform: uppercase; margin: 0 0 .4rem; }
+        .ytg-hero { background: radial-gradient(1200px 400px at 85% -20%, rgba({{ brand_rgb('accent', '251, 209, 58') }}, .28), transparent 60%), linear-gradient(135deg, {{ brand('primary', '#7a0202') }}, #4d0101); color: #fff; padding: 3rem 0 2.6rem; }
+        .ytg-eyebrow { color: {{ brand('accent', '#FBD13A') }}; font: 700 13px Montserrat, sans-serif; letter-spacing: .5px; text-transform: uppercase; margin: 0 0 .4rem; }
         .ytg-h1 { font: 800 clamp(28px, 4.5vw, 46px)/1.1 Montserrat, sans-serif; margin: 0 0 .6rem; color: #fff; }
         .ytg-sub { max-width: 720px; font: 500 clamp(14px, 1.6vw, 17px)/1.6 Montserrat, sans-serif; color: rgba(255, 255, 255, .86); margin: 0 0 1.2rem; }
         .ytg-stats { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
         .ytg-stats > span { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); padding: 7px 14px; border-radius: 30px; font: 500 13px Montserrat, sans-serif; }
-        .ytg-stats strong { color: #FBD13A; }
+        .ytg-stats strong { color: {{ brand('accent', '#FBD13A') }}; }
         .ytg-subscribe { background: #e21b1b; color: #fff; padding: 8px 18px; border-radius: 30px; font: 700 13px Montserrat, sans-serif; text-decoration: none; }
         .ytg-subscribe:hover { background: #b81414; color: #fff; }
         .ytg-bar { position: relative; z-index: 1; background: rgba(249, 239, 200, .95); backdrop-filter: blur(6px); border-bottom: 1px solid #ecdcae; }
         .ytg-bar-in { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
         .ytg-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
         .ytg-chips::-webkit-scrollbar { display: none; }
-        .ytg-chip { flex: 0 0 auto; border: 1.5px solid #7a0202; background: #fff; color: #7a0202; font: 600 13px Montserrat, sans-serif; padding: 7px 14px; border-radius: 30px; cursor: pointer; white-space: nowrap; }
-        .ytg-chip span { display: inline-block; margin-left: 4px; background: #F9EFC8; color: #7a0202; border-radius: 10px; padding: 1px 7px; font-size: 11.5px; }
-        .ytg-chip.on, .ytg-chip:hover { background: #7a0202; color: #FBD13A; }
-        .ytg-chip.on span { background: #FBD13A; color: #7a0202; }
+        .ytg-chip { flex: 0 0 auto; border: 1.5px solid {{ brand('primary', '#7a0202') }}; background: #fff; color: {{ brand('primary', '#7a0202') }}; font: 600 13px Montserrat, sans-serif; padding: 7px 14px; border-radius: 30px; cursor: pointer; white-space: nowrap; }
+        .ytg-chip span { display: inline-block; margin-left: 4px; background: {{ brand('soft', '#F9EFC8') }}; color: {{ brand('primary', '#7a0202') }}; border-radius: 10px; padding: 1px 7px; font-size: 11.5px; }
+        .ytg-chip.on, .ytg-chip:hover { background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; }
+        .ytg-chip.on span { background: {{ brand('accent', '#FBD13A') }}; color: {{ brand('primary', '#7a0202') }}; }
         .ytg-search { position: relative; flex: 0 1 300px; margin: 0; }
-        .ytg-search i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #7a0202; font-size: 13px; }
+        .ytg-search i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: {{ brand('primary', '#7a0202') }}; font-size: 13px; }
         .ytg-search input { width: 100%; border: 1.5px solid #e2cf9c; border-radius: 30px; padding: 8px 14px 8px 34px; font: 500 14px Montserrat, sans-serif; background: #fff; }
-        .ytg-search input:focus { outline: none; border-color: #7a0202; box-shadow: 0 0 0 3px rgba(122, 2, 2, .12); }
+        .ytg-search input:focus { outline: none; border-color: {{ brand('primary', '#7a0202') }}; box-shadow: 0 0 0 3px rgba({{ brand_rgb('primary', '122, 2, 2') }}, .12); }
         .ytg-list { padding-top: 1.6rem; }
         .ytg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
         .ytg-grid .ytc[hidden] { display: none; }
         .ytg-empty { text-align: center; color: #6b5b5b; font: 500 15px Montserrat, sans-serif; padding: 2rem 0; }
-        .ytg-more { background: #7a0202; color: #FBD13A; border: 0; font: 700 14px Montserrat, sans-serif; padding: 11px 26px; border-radius: 30px; }
-        .ytg-more:hover { background: #5c0101; }
+        .ytg-more { background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; border: 0; font: 700 14px Montserrat, sans-serif; padding: 11px 26px; border-radius: 30px; }
+        .ytg-more:hover { background: {{ brand('primary_dark', '#5c0101') }}; }
         @media (max-width: 575.98px) {
             .ytg-hero { padding: 2rem 0 1.8rem; }
             .ytg-bar-in { flex-direction: column; align-items: stretch; }

@@ -9,7 +9,7 @@
     @endphp
     <style>
         .fin-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
-        .fin-kpi { background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 18px rgba(122,2,2,.07); }
+        .fin-kpi { background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 18px rgba({{ brand_rgb('primary', '122,2,2') }},.07); }
         .fin-kpi .k { font-size: 12px; text-transform: uppercase; color: #6b5b5b; font-weight: 600; } .fin-kpi .v { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
         .fin-bar { height: 8px; background: #f1e6c8; border-radius: 6px; overflow: hidden; } .fin-bar span { display: block; height: 100%; background: #b00020; }
         .fin-t td, .fin-t th { font-variant-numeric: tabular-nums; }

@@ -154,7 +154,7 @@ class ExamFormApplication extends Model
         $year = now()->format('Y');
 
         do {
-            $reference = 'GAHSC-EXM-' . $year . '-' . str_pad((string) random_int(100000, 999999), 6, '0', STR_PAD_LEFT);
+            $reference = ('' . org_short('GAHSC') . '-EXM-') . $year . '-' . str_pad((string) random_int(100000, 999999), 6, '0', STR_PAD_LEFT);
         } while (static::where('reference', $reference)->exists());
 
         return $reference;

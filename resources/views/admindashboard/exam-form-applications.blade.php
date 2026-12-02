@@ -28,13 +28,13 @@
         <table class="table table-bordered table-striped table-hover mb-0 align-middle">
             <thead style="background-color:#ffcbc8;">
                 <tr>
-                    <th class="fze text-center" style="color:#7a0202;width:56px;">Sr. No.</th>
-                    <th class="fze" style="color:#7a0202;">Reference</th>
-                    <th class="fze" style="color:#7a0202;">Candidate</th>
-                    <th class="fze" style="color:#7a0202;">Department / Course</th>
-                    <th class="fze" style="color:#7a0202;">Submitted</th>
-                    <th class="fze text-center" style="color:#7a0202;">Status</th>
-                    <th class="fze text-center" style="color:#7a0202;width:190px;">Action</th>
+                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};width:56px;">Sr. No.</th>
+                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Reference</th>
+                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Candidate</th>
+                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Department / Course</th>
+                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Submitted</th>
+                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};width:190px;">Action</th>
                 </tr>
             </thead>
             <tbody id="ef-rows">

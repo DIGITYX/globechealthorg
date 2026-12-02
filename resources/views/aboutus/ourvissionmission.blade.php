@@ -5,7 +5,7 @@
         <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1 h-100 d-flex  justify-content-center align-items-center position-relative">
                 <div>
-                    <h1 class="fw-bold main-font text-center text-uppercase" style="font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Our vision &<br> Mission</h1>
+                    <h1 class="fw-bold main-font text-center text-uppercase" style="font-size: 13vh; text-shadow: 2px 2px {{ brand('primary', '#7a0202') }}8a;">Our vision &<br> Mission</h1>
                     <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
@@ -17,11 +17,11 @@
             </div>
         </div>
     </div>
-    <div class="card position-absolute w-75 main-font border-0 shadow-sm py-3" style="left: 30vh; top: 75vh;background-color: #F9EFC8;">
+    <div class="card position-absolute w-75 main-font border-0 shadow-sm py-3" style="left: 30vh; top: 75vh;background-color: {{ brand('soft', '#F9EFC8') }};">
         <div class="card-body main-font">
-            <h1 class="text-center main-font fw-bold mb-2">{{ $ovm['intro']['title'] ?? 'Globe Allied Healthcare Skill Council' }}</h1>
+            <h1 class="text-center main-font fw-bold mb-2">{{ $ovm['intro']['title'] ?? org_name('Globe Allied Healthcare Skill Council') }}</h1>
             <center>
-                <p class="text-center w-75">{{ $ovm['intro']['body'] ?? 'Globe Allied Healthcare Skill Council (GAHSC) is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.' }}</p>
+                <p class="text-center w-75">{{ $ovm['intro']['body'] ?? ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.') }}</p>
             </center>
             <center>
                 <button class="btn shadow-none border-0 fze" style="color: #E6B031;"><i class="fa-solid fa-angle-down"></i>
@@ -30,7 +30,7 @@
         </div>
 
     </div>
-    <div class="row px-5 step-3" style="background-color: #F9EFC84d; padding-top: 15vh; padding-bottom: 8vh;">
+    <div class="row px-5 step-3" style="background-color: {{ brand('soft', '#F9EFC8') }}4d; padding-top: 15vh; padding-bottom: 8vh;">
         <div class="col-md-12 text-center main-font fw-bold fze-4 my-5">Our Vision & Mission</div>
         <div class="col-md-4 ps-lg-5">
             <div class="card main-font border-0 bg-transparent">
@@ -47,7 +47,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card main-font border-0 shadow-lg rounded" style="background-color: #F9EFC8;">
+            <div class="card main-font border-0 shadow-lg rounded" style="background-color: {{ brand('soft', '#F9EFC8') }};">
                 <center>
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
                 </center>
@@ -75,7 +75,7 @@
             </div>
         </div>
     </div>
-    <div class="container-fluid py-5" style="background-color: #F9EFC84d;">
+    <div class="container-fluid py-5" style="background-color: {{ brand('soft', '#F9EFC8') }}4d;">
         <div class="row px-lg-5">
             <div class="col-md-12 text-center mb-4">
                 <h2 class="main-font fw-bold fze-4">Our Mission Pillars</h2>

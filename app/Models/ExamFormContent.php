@@ -62,7 +62,7 @@ class ExamFormContent extends AboutUsContent
             'nav' => 'exam form',
             'sections' => [
                 'hero' => ['type' => 'single', 'label' => 'Hero banner', 'defaults' => [
-                    'subtitle' => 'Globe Allied Healthcare Skill Council',
+                    'subtitle' => org_name('Globe Allied Healthcare Skill Council'),
                     'title' => 'Online Examination Portal',
                     'body' => 'Fill up your examination form, pay the examination fee online or offline, and track your application status with full details, all in one place.',
                 ]],

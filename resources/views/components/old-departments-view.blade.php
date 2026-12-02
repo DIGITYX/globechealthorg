@@ -1,7 +1,7 @@
 <div class="nav-old-departments-view h-100">
     <div class="card border-0 shadow bg-light">
         <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
-            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:#7a0202;">
+            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
                 <i class="bi bi-building me-2"></i>Department Old
             </h5>
         </div>
@@ -24,11 +24,11 @@
                 <table class="table table-bordered table-hover table-striped mb-0">
                     <thead style="background-color:#ffcbc8;">
                         <tr>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">SL No.</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Department</th>
-                            <th class="fze text-capitalize" style="color:#7a0202;">Description</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:60px;">SL No.</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Department</th>
+                            <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Description</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                            <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                         </tr>
                     </thead>
                     <tbody id="old-departments-tbody">

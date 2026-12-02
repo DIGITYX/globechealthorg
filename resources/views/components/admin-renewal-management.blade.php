@@ -2,7 +2,7 @@
 <div class="admin-renewal-management-view-data">
 <div class="card fze main-font mb-4 shadow-sm">
     <div class="card-header" style="background-color: #ffcbc8;">
-        <h5 class="mb-0 fw-bold fze text-capitalize" style="color: #7a0202;"><i class="bi bi-arrow-repeat me-2"></i>institute renewal management</h5>
+        <h5 class="mb-0 fw-bold fze text-capitalize" style="color: {{ brand('primary', '#7a0202') }};"><i class="bi bi-arrow-repeat me-2"></i>institute renewal management</h5>
     </div>
     <div class="card-body">
         <ul class="nav nav-pills mb-3" id="renewalPills" role="tablist">
@@ -21,12 +21,12 @@
         <div class="tab-content">
             <div class="tab-pane fade show active" id="renewal-pricing-pane" role="tabpanel">
                 <div class="mb-3">
-                    <h6 class="main-font font-500 fze text-capitalize" style="color: #7a0202;">configure renewal plans & pricing</h6>
+                    <h6 class="main-font font-500 fze text-capitalize" style="color: {{ brand('primary', '#7a0202') }};">configure renewal plans & pricing</h6>
                     <p class="text-muted small main-font fze">These prices will apply to all institutes</p>
                 </div>
                 <div id="pricingContainer" class="mb-3"></div>
                 <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-sm main-font font-500 fze text-capitalize" style="background-color: #ffcbc8; color: #7a0202; border: 1px solid #ffcbc8;" onclick="window.addPricingRow()">
+                    <button type="button" class="btn btn-sm main-font font-500 fze text-capitalize" style="background-color: #ffcbc8; color: {{ brand('primary', '#7a0202') }}; border: 1px solid #ffcbc8;" onclick="window.addPricingRow()">
                         <i class="bi bi-plus me-1"></i> add plan
                     </button>
                     <button type="button" class="btn btn-sm web-btn-2 main-font font-500 fze text-capitalize" onclick="window.savePricing()">
@@ -49,7 +49,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header" style="background-color: #ffcbc8;">
-                <h5 class="modal-title main-font font-500 fze text-capitalize" style="color: #7a0202;">approve renewal</h5>
+                <h5 class="modal-title main-font font-500 fze text-capitalize" style="color: {{ brand('primary', '#7a0202') }};">approve renewal</h5>
                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body main-font">
@@ -74,7 +74,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header" style="background-color: #ffcbc8;">
-                <h5 class="modal-title main-font font-500 fze text-capitalize" style="color: #7a0202;">reject renewal</h5>
+                <h5 class="modal-title main-font font-500 fze text-capitalize" style="color: {{ brand('primary', '#7a0202') }};">reject renewal</h5>
                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body main-font">
@@ -98,7 +98,7 @@
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
     <div id="renewalToast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #FFF9F9;">
         <div class="toast-header" id="renewalToastHeader" style="background-color: #ffcbc8;">
-            <strong class="me-auto main-font fze text-capitalize" style="color: #7a0202;">notification</strong>
+            <strong class="me-auto main-font fze text-capitalize" style="color: {{ brand('primary', '#7a0202') }};">notification</strong>
             <button type="button" class="btn-close shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
         <div class="toast-body main-font fze" id="renewalToastBody"></div>
@@ -110,24 +110,24 @@
     border-left: 3px solid #F59B29;
     transition: box-shadow 0.2s ease;
 }
-.renewal-card:hover { box-shadow: 0 4px 12px rgba(122,2,2,0.1); }
+.renewal-card:hover { box-shadow: 0 4px 12px rgba({{ brand_rgb('primary', '122,2,2') }},0.1); }
 .renewal-card.approved { border-left-color: #28a745; background-color: #f0f8f5; }
 .renewal-card.rejected { border-left-color: #dc3545; background-color: #fdf5f5; }
 .renewal-card.pending  { border-left-color: #F59B29; background-color: #fffbf0; }
 
 /* Override Bootstrap nav-pills active state with project theme */
 .nav-pills .nav-link {
-    color: #7a0202;
+    color: {{ brand('primary', '#7a0202') }};
     border-radius: 6px;
     transition: all 0.3s ease;
 }
 .nav-pills .nav-link:hover {
     background-color: #FFF9F9;
-    color: #7a0202;
+    color: {{ brand('primary', '#7a0202') }};
 }
 .nav-pills .nav-link.active {
     background-color: #ffcbc8 !important;
-    color: #7a0202 !important;
+    color: {{ brand('primary', '#7a0202') }} !important;
 }
 </style>
 
@@ -140,7 +140,7 @@ window.showRenewalToast = function(message, type = 'info') {
     const toastBody   = document.getElementById('renewalToastBody');
 
     let headerBg = '#ffcbc8';
-    let textColor = '#7a0202';
+    let textColor = '{{ brand('primary', '#7a0202') }}';
 
     if (type === 'success') { headerBg = '#d4edda'; textColor = '#155724'; }
     else if (type === 'error')   { headerBg = '#f8d7da'; textColor = '#721c24'; }
@@ -230,7 +230,7 @@ window.loadRenewalRequests = function() {
                     <div class="card renewal-card mb-2 p-3 main-font shadow-sm">
                         <div class="row align-items-center">
                             <div class="col">
-                                <strong class="fze" style="color: #7a0202;">${req.institute_name}</strong><br>
+                                <strong class="fze" style="color: {{ brand('primary', '#7a0202') }};">${req.institute_name}</strong><br>
                                 <small class="text-muted fze">${req.duration_years} years - ₹${parseFloat(req.amount).toFixed(2)}</small><br>
                                 <small class="text-muted fze">Expiry: ${req.current_expiry_date}</small>
                             </div>

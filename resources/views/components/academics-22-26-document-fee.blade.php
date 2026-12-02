@@ -13,11 +13,11 @@
                     <table class="table table-bordered table-striped table-hover mb-0">
                         <thead style="background-color:#ffcbc8;">
                             <tr>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Document</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Normal New Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Express New Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Normal Duplicate Fee (₹)</th>
-                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Express Duplicate Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Document</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Normal New Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Express New Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Normal Duplicate Fee (₹)</th>
+                                <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Express Duplicate Fee (₹)</th>
                             </tr>
                         </thead>
                         <tbody id="docfee226-tbody">
@@ -28,7 +28,7 @@
                     </table>
                 </div>
                 <div class="text-end mt-3">
-                    <button class="btn text-white fze px-4 docfee226-save" style="background-color:#7a0202;"><i class="bi bi-save me-1"></i>Save All Fees</button>
+                    <button class="btn text-white fze px-4 docfee226-save" style="background-color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-save me-1"></i>Save All Fees</button>
                 </div>
             </div>
         </div>

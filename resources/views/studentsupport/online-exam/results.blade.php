@@ -24,7 +24,7 @@
                         @elseif($a->final_score === null)
                             <span class="badge text-bg-info">Written answers being evaluated</span>
                         @else
-                            <div class="h4 mb-0" style="color:#7a0202">{{ rtrim(rtrim(number_format($a->final_score, 2), '0'), '.') }} marks</div>
+                            <div class="h4 mb-0" style="color:{{ brand('primary', '#7a0202') }}">{{ rtrim(rtrim(number_format($a->final_score, 2), '0'), '.') }} marks</div>
                             <span class="badge {{ $a->final_score >= $a->pass_marks ? 'text-bg-success' : 'text-bg-danger' }}">{{ $a->final_score >= $a->pass_marks ? 'PASS' : 'NOT PASSED' }}</span>
                         @endif
                     </div>

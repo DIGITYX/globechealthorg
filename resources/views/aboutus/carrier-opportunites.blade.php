@@ -5,7 +5,7 @@
     <main id="career-opportunites">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div style="padding-top: 10vh;">
-                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Career Opportunities
+                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  {{ brand('primary', '#7a0202') }}8a; font-size: 9vh;">Career Opportunities
                 </h1>
                 <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                     <ol class="breadcrumb">
@@ -23,7 +23,7 @@
             <div class="row p-lg-5">
                 <div class="col-md-6 p-lg-5 p-4">
                     @foreach(($co['cards']['items'] ?? []) as $coCard)
-                    <div class="card {{ !$loop->last ? 'mb-2' : '' }} border border-1 border-top-0 border-start-0 border-end-0" style="border-color: #7a0202 !important;">
+                    <div class="card {{ !$loop->last ? 'mb-2' : '' }} border border-1 border-top-0 border-start-0 border-end-0" style="border-color: {{ brand('primary', '#7a0202') }} !important;">
                         <div class="card-body">
                             <p class="p-2 main-font fw-bold">{{ $coCard['value'] ?? '' }}</p>
                             <h2 class="main-font py-2" style="font-weight: 500;">{{ $coCard['title'] ?? '' }}</h2>

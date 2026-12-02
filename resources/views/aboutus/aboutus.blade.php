@@ -35,8 +35,8 @@
             </div>
             <div class="col-md-8 main-section" style="padding-left: 8vh;">
                 <h2 class="main-font fw-bold text-capitalize mb-2 fze-5  main-section-heading">About Us</h2>
-                <h1 class="main-font fw-bold text-capitalize mb-4 main-section-subheading" style="font-size: 5vh;">Globe Allied Healthcare Skill Council</h1>
-                <p class="main-font fw-bold fze-2">Globe Allied Healthcare Skill Council (GAHSC) is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.
+                <h1 class="main-font fw-bold text-capitalize mb-4 main-section-subheading" style="font-size: 5vh;">{{ org_name('Globe Allied Healthcare Skill Council') }}</h1>
+                <p class="main-font fw-bold fze-2">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }}) is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.
                 </p>
             </div>
             <div style="height: 60px; background-color: #FEBCBD; margin-top: 15px;"></div>

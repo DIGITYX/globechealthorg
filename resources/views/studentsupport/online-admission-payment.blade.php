@@ -130,7 +130,7 @@
             <div class="col-md-6">
                 <div class="card border-0 shadow-sm h-100 payment-option-card" id="qr-option-card" style="cursor:pointer; border:2px solid transparent; transition:0.3s;" onclick="selectPaymentOption('qr')">
                     <div class="card-body text-center py-4">
-                        <i class="bi bi-qr-code-scan" style="font-size:3rem; color:#7a0202;"></i>
+                        <i class="bi bi-qr-code-scan" style="font-size:3rem; color:{{ brand('primary', '#7a0202') }};"></i>
                         <h5 class="main-font fw-bold mt-2">Scan QR Code</h5>
                         <p class="fze text-muted mb-0">Pay via UPI / QR Code</p>
                     </div>
@@ -139,7 +139,7 @@
             <div class="col-md-6">
                 <div class="card border-0 shadow-sm h-100 payment-option-card" id="bank-option-card" style="cursor:pointer; border:2px solid transparent; transition:0.3s;" onclick="selectPaymentOption('bank')">
                     <div class="card-body text-center py-4">
-                        <i class="bi bi-bank" style="font-size:3rem; color:#7a0202;"></i>
+                        <i class="bi bi-bank" style="font-size:3rem; color:{{ brand('primary', '#7a0202') }};"></i>
                         <h5 class="main-font fw-bold mt-2">NEFT / RTGS / Bank Transfer</h5>
                         <p class="fze text-muted mb-0">Pay via bank transfer</p>
                     </div>
@@ -278,11 +278,11 @@
             $('#payment-common-fields').show();
 
             if (option === 'qr') {
-                $('#qr-option-card').css('border', '2px solid #7a0202');
+                $('#qr-option-card').css('border', '2px solid {{ brand('primary', '#7a0202') }}');
                 $('#qr-payment-section').slideDown(300);
                 $('#payment-mode-hidden').val('qr');
             } else if (option === 'bank') {
-                $('#bank-option-card').css('border', '2px solid #7a0202');
+                $('#bank-option-card').css('border', '2px solid {{ brand('primary', '#7a0202') }}');
                 $('#bank-payment-section').slideDown(300);
                 $('#payment-mode-hidden').val('bank_transfer');
             }

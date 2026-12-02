@@ -12,7 +12,7 @@
                     $firstMark = $marks->first();
                     @endphp
                     <div class="d-flex justify-content-between align-items-center">
-                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+                        <img class="website-logo" src="{{ brand_asset('assets/images/logo.png') }}" alt="web-logo">
                         <div>
                             <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
                             <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
@@ -22,7 +22,7 @@
                     <div class="d-flex mt-2 justify-content-between">
                         <div></div>
                         <div class="ms-5" style="padding-left: {{ !empty($dupDoc) ? '0' : '5.1rem' }};">
-                            <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
+                            <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
                             {{-- Old-student band style (centred maroon bar, square
                                  bottom corners) — the marksheet's own header column
@@ -52,7 +52,7 @@
                             <p class="main-font text-capitalized">COURSE DURATION : {{ $student->course->choose_duration ?? '' }}</p>
                         </div>
                     </div>
-                    <table class="mt-2" style="border: 2px solid #7a0202;">
+                    <table class="mt-2" style="border: 2px solid {{ brand('primary', '#7a0202') }};">
                         <tr>
                             <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>
                             <th rowspan="2" class="main-font p-1 border-right">Subject Code</th>
@@ -60,7 +60,7 @@
                             <th colspan="2" class="main-font p-1 border-right">Theory Assessment</th>
                             <th colspan="2" class="main-font p-1 border-right">Practical / Internal Assessment</th>
                             <th rowspan="2" class="main-font p-1 border-right">Grade</th>
-                            <th rowspan="2" class="main-font p-1" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
+                            <th rowspan="2" class="main-font p-1" style="font-size: 12px; text-align: center; border-bottom:2px solid {{ brand('primary', '#7a0202') }};">Grade Point</th>
                         </tr>
                         <tr>
                             <td class="main-font border-right">F.M</td>
@@ -99,12 +99,12 @@
                     elseif ($overallPct >= 60) $overallGrade = 'B';
                     elseif ($overallPct >= 50) $overallGrade = 'C';
                     @endphp
-                    <table class="mt-2" style="border: 2px solid #7a0202;">
+                    <table class="mt-2" style="border: 2px solid {{ brand('primary', '#7a0202') }};">
                         <tr>
                             <th class="main-font p-2 border-right">Sem/Year</th>
                             <th class="main-font p-2 border-right">{{ $syllabusYear }}</th>
                             <th class="main-font p-2 border-right">Grand Total</th>
-                            <th colspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Result Overall</th>
+                            <th colspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid {{ brand('primary', '#7a0202') }};">Result Overall</th>
                         </tr>
                         <tr>
                             <td class="main-font border-right">FULL MARKS</td>
@@ -183,14 +183,14 @@
             background-repeat: no-repeat;
             background-size: contain;
         }
-        #admin-marksheet-view .student-photo { height: 115px; width: 115px; border: 2px solid #7a0202; }
+        #admin-marksheet-view .student-photo { height: 115px; width: 115px; border: 2px solid {{ brand('primary', '#7a0202') }}; }
         /* Accreditation logos sit vertically centred in the signature row. */
         #admin-marksheet-view .accred { align-self: center; }
         .border-right {
-            border-right: 2px solid #7a0202;
+            border-right: 2px solid {{ brand('primary', '#7a0202') }};
             text-align: center;
             font-size: 12px;
-            border-bottom: 2px solid #7a0202;
+            border-bottom: 2px solid {{ brand('primary', '#7a0202') }};
             font-weight: 600;
             padding: 1px 0px;
         }

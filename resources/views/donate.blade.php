@@ -180,7 +180,7 @@
 
             function mediaPage(key) {
                 const k = MEDIA[key] ? key : "news", [title, items] = MEDIA[k];
-                q("#app").innerHTML = `<h1>${esc(title)}</h1><p class="sub">Updates from Globe Allied Healthcare Skill Council.</p>
+                q("#app").innerHTML = `<h1>${esc(title)}</h1><p class="sub">Updates from {{ org_name('Globe Allied Healthcare Skill Council') }}.</p>
  <div class="mtabs" role="tablist">${Object.keys(MEDIA).map(x => `<a class="tab ${x == k ? "on" : ""}" href="#/media/${x}">${esc(MEDIA[x][0])}</a>`).join("")}</div>
  <div class="tools"><input id="q" type="search" placeholder="Search ${esc(title)}" aria-label="Search"></div><div class="items" id="list"></div>`;
                 const draw = term => {

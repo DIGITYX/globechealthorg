@@ -4,7 +4,7 @@
             <div class="card">
                 <div class="card-body py-1">
                     <div class="d-flex justify-content-between align-items-center">
-                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+                        <img class="website-logo" src="{{ brand_asset('assets/images/logo.png') }}" alt="web-logo">
                         <div>
                             <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
                             <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
@@ -14,7 +14,7 @@
                         </div>
                     </div>
                     <div class="mt-2 text-center">
-                        <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
+                        <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</p>
                         <h5 class="text-center my-3 main-font fw-bold" style="font-size: 28px; font-family: serif; word-spacing: 5px;">ACADEMIC TRANSCRIPT</h5>
                     </div>
                     <div class="d-flex justify-content-between mt-2" style="font-size: 14px; font-family: serif; font-weight: 600">
@@ -32,7 +32,7 @@
                     </div>
 
                     <div class="mt-4">
-                        <h6 class="main-font fw-bold text-center" style="background-color: #7a0202; color: white; padding: 5px;">Complete Academic Record</h6>
+                        <h6 class="main-font fw-bold text-center" style="background-color: {{ brand('primary', '#7a0202') }}; color: white; padding: 5px;">Complete Academic Record</h6>
                         
                         @php
                             $cgpaTotal = 0;
@@ -99,7 +99,7 @@
                             $finalCgpa = $cgpaCount > 0 ? round($cgpaTotal / $cgpaCount, 2) : 0;
                         @endphp
 
-                        <div class="mt-4 p-3" style="background-color: #7a0202; color: white;">
+                        <div class="mt-4 p-3" style="background-color: {{ brand('primary', '#7a0202') }}; color: white;">
                             <h5 class="text-center main-font fw-bold">Cumulative Grade Point Average (CGPA): {{ $finalCgpa }}</h5>
                             <p class="text-center main-font mb-0">Overall Performance: {{ $finalCgpa >= 7 ? 'Excellent' : ($finalCgpa >= 5 ? 'Good' : 'Average') }}</p>
                         </div>

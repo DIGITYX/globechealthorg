@@ -72,16 +72,16 @@
             <table class="table table-bordered table-striped table-hover mb-0" id="admit-card-table">
                 <thead style="background-color:#ffcbc8;">
                     <tr>
-                        <th class="fze text-capitalize text-center" style="color:#7a0202; width:5%;">Sr.</th>
-                        <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
-                        <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
-                        <th class="fze text-capitalize" style="color:#7a0202;">Roll No</th>
-                        <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
-                        <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
-                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
-                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                        <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">Hold</th>
-                        <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">Action</th>
+                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:5%;">Sr.</th>
+                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Student Name</th>
+                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Enrollment No</th>
+                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Roll No</th>
+                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Institute</th>
+                        <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
+                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Batch</th>
+                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:12%;">Hold</th>
+                        <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }}; width:12%;">Action</th>
                     </tr>
                 </thead>
                 <tbody id="admit-card-tbody">

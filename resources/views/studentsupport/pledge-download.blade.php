@@ -8,7 +8,7 @@
                             <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <center>
-                                        <img src="{{ asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
+                                        <img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="website-logo" class="website-logo">
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">pledge</h4>
                                     </center>
                                     <div class="stepper mt-3">
@@ -30,7 +30,7 @@
 
                                     {{-- ────────── DOWNLOAD CERTIFICATE ────────── --}}
                                     <div id="pledge-download-section">
-                                        <h5 class="main-font fw-bold fze mb-3" style="color:#7a0202;"><i class="bi bi-patch-check me-2"></i>Download Pledge Certificate</h5>
+                                        <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-patch-check me-2"></i>Download Pledge Certificate</h5>
 
                                         @if(session('pledge_error'))
                                         <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
@@ -71,7 +71,7 @@
     <style>
         #pledge-portal {
             height: 100%;
-            background-color: #7a020221;
+            background-color: {{ brand('primary', '#7a0202') }}21;
         }
 
         #pledge-portal .col-md-3 .card {
@@ -97,7 +97,7 @@
             position: relative;
             padding: 20px 0px 20px 10px;
             margin: 0;
-            background-color: #fbd13a2b;
+            background-color: {{ brand('accent', '#fbd13a') }}2b;
             margin-bottom: 2.5vh;
             width: 100%;
             text-decoration: none;
@@ -111,8 +111,8 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background-color: #7a0202;
-            color: #FBD13A;
+            background-color: {{ brand('primary', '#7a0202') }};
+            color: {{ brand('accent', '#FBD13A') }};
             display: flex;
             justify-content: center;
             align-items: center;
@@ -122,7 +122,7 @@
 
         #pledge-portal .step span {
             font-size: 2vh;
-            color: #7a0202;
+            color: {{ brand('primary', '#7a0202') }};
             font-weight: 600;
         }
     </style>

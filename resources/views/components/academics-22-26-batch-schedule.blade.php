@@ -1,7 +1,7 @@
 <div class="academics-22-26-batch-schedule-view h-100">
     <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
         <div class="card-body">
-            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:#7a0202;">
+            <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">
                 <i class="bi bi-collection me-2"></i>Batch Schedule (22-26)
             </h5>
         </div>
@@ -53,14 +53,14 @@
         <table class="table table-bordered table-hover table-striped mb-0">
             <thead style="background-color:#ffcbc8;">
                 <tr>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">#</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Department</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch Type</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Batch Months</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:200px;">Actions</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:60px;">#</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Department</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Session</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Batch Type</th>
+                    <th class="fze text-capitalize" style="color:{{ brand('primary', '#7a0202') }};">Batch Months</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Status</th>
+                    <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};width:200px;">Actions</th>
                 </tr>
             </thead>
             <tbody id="academics-22-26-batch-tbody">
@@ -77,7 +77,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header" style="background-color:#ffcbc8;">
-                    <h5 class="modal-title main-font fw-bold fze" style="color:#7a0202;"><i class="bi bi-pencil-square me-2"></i>Edit Batch Schedule</h5>
+                    <h5 class="modal-title main-font fw-bold fze" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-pencil-square me-2"></i>Edit Batch Schedule</h5>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">

@@ -112,7 +112,7 @@ class EmployerRegistration extends Model
         $year = now()->format('Y');
 
         do {
-            $reference = 'GAHSC-EMP-' . $year . '-' . str_pad((string) random_int(100000, 999999), 6, '0', STR_PAD_LEFT);
+            $reference = ('' . org_short('GAHSC') . '-EMP-') . $year . '-' . str_pad((string) random_int(100000, 999999), 6, '0', STR_PAD_LEFT);
         } while (static::where('reference', $reference)->exists());
 
         return $reference;
@@ -126,7 +126,7 @@ class EmployerRegistration extends Model
     public static function makeEmployerId(): string
     {
         $year = now()->format('Y');
-        $prefix = 'GAHSC-ER-' . $year . '-';
+        $prefix = ('' . org_short('GAHSC') . '-ER-') . $year . '-';
 
         $last = static::where('employer_id', 'like', $prefix . '%')
             ->orderByDesc('employer_id')

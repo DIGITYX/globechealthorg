@@ -5,7 +5,7 @@
     <main id="accreditations-affiliations">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div style="padding-top: 10vh;">
-                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Recognized & Approved by<br>
+                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  {{ brand('primary', '#7a0202') }}8a; font-size: 9vh;">Recognized & Approved by<br>
                     <center>
                         Leading Authorities
                     </center>
@@ -30,7 +30,7 @@
                 </div>
                 <div class="col-md-6 pt-lg-0 pt-3 ps-lg-5">
                     <h1 class="main-font fw-bold fze-4">{{ $aa['intro']['title'] ?? 'Recognitions & Approvals' }}</h1>
-                    <p class="main-font my-3 fze">{{ $aa['intro']['body'] ?? 'Globe Allied Healthcare Skill Council (GAHSC) is recognized and approved by leading authorities. We are empowering healthcare professionals with authentic and industry-recognized certifications. Our programs meet industry standards and regulatory requirements.' }}</p>
+                    <p class="main-font my-3 fze">{{ $aa['intro']['body'] ?? ('' . org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') is recognized and approved by leading authorities. We are empowering healthcare professionals with authentic and industry-recognized certifications. Our programs meet industry standards and regulatory requirements.') }}</p>
                     <div class="row pe-lg-0 pe-5">
                         @foreach(($aa['stats']['items'] ?? []) as $aaStat)
                         <div class="col-md-4">
@@ -52,7 +52,7 @@
     {{--Accreditations and Affiliations Info End--}}
     {{--Accreditations and Affiliations Product Start--}}
     <div id="accreditations-affiliations-product">
-        <div class="container-fluid py-4" style="background-color: #F9EFC8;">
+        <div class="container-fluid py-4" style="background-color: {{ brand('soft', '#F9EFC8') }};">
             <div class="text-center main-font">
                 <button class="btn fze shadow-sm my-2 my-4 px-4 py-2 text-capitalize web-btn-2 fw-bold">Get more</button>
                 <h1 class="fze-4 text-capitalize fw-bold main-font">Our Affiliations</h1>
@@ -165,7 +165,7 @@
         }
 
         #accreditations-affiliations-info {
-            background-color: #f9efc887;
+            background-color: {{ brand('soft', '#f9efc8') }}87;
         }
 
         /*Accreditations and Affiliations Info End css*/

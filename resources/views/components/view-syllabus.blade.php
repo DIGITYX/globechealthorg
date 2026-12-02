@@ -25,7 +25,7 @@
                     </select>
                 </div>
                 <div class="col-md-4 d-flex align-items-end">
-                    <button class="btn shadow-none fze" id="syllabus-download-all-btn" style="background-color:#7a0202;color:#fff;display:none;" disabled>
+                    <button class="btn shadow-none fze" id="syllabus-download-all-btn" style="background-color:{{ brand('primary', '#7a0202') }};color:#fff;display:none;" disabled>
                         <i class="fa-solid fa-file-pdf me-1"></i> Download All Syllabus
                     </button>
                 </div>

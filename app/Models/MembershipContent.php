@@ -408,7 +408,7 @@ class MembershipContent extends AboutUsContent
             ])],
             'notice' => ['type' => 'single', 'label' => 'Important notice', 'defaults' => [
                 'title' => 'Important Notice',
-                'body' => "Membership applications are subject to the applicable eligibility criteria, review process, membership terms and organisational requirements.\n\nSubmission of an application does not automatically confirm membership.\n\nGAHSC reserves the right to request additional information or supporting documents where necessary.\n\nMembership does not automatically confer any government recognition, statutory authority, professional licence, academic qualification, employment, placement or professional registration.",
+                'body' => org_text("Membership applications are subject to the applicable eligibility criteria, review process, membership terms and organisational requirements.\n\nSubmission of an application does not automatically confirm membership.\n\nGAHSC reserves the right to request additional information or supporting documents where necessary.\n\nMembership does not automatically confer any government recognition, statutory authority, professional licence, academic qualification, employment, placement or professional registration."),
             ]],
             'contact' => ['type' => 'single', 'label' => 'Contact heading', 'defaults' => [
                 'subtitle' => 'Contact Us',

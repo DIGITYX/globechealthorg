@@ -126,6 +126,11 @@ if (!function_exists('org_text')) {
         }
         $text = preg_replace_callback('/Globe Allied Healthcare Skill Council/i', fn ($m) => org_name($m[0]), $text);
         $text = preg_replace('/(?<![A-Za-z0-9_])GAHSC(?![A-Za-z0-9_])/', org_short('GAHSC'), $text);
+        $text = preg_replace('/An Autonomous Council Registered by Government of India/i', (string) $t->tagline, $text);
+        $text = preg_replace('/Ground Floor, Right Side Block,\s*\[4 No\. Debinibas Road\]\([^)]*\), Motijheel,\s*Telipukur, Dumdum, Kolkata\s*[\x{2013}-]\s*700074,\s*West Bengal, India/iu', (string) $t->address, $text);
+        $text = preg_replace('/(\+91(?:\s|%20|-)?)?9(?:\s|%20)?4(?:\s|%20)?3(?:\s|%20)?2(?:\s|%20)?7(?:\s|%20)?1(?:\s|%20)?9(?:\s|%20)?7(?:\s|%20)?1(?:\s|%20)?3/', (string) $t->contact_phone, $text);
+        $text = preg_replace('/(?<![@\w.])(?:https?:\/\/)?(?:www\.)?globechealth\.ac\.in\b/i', (string) $t->primaryDomain(), $text);
+        $text = preg_replace('/Ground (?:Floor|Flr)[^<>\n]*?Kolkata\s*[\x{2013}-]\s*700074(?:,\s*West Bengal,\s*India)?/iu', (string) $t->address, $text);
         $text = preg_replace('/globechealth@gmail\.com/i', (string) $t->contact_email, $text);
 
         return preg_replace('/(\+91[\s-]?)?9432[\s-]?719[\s-]?713/', (string) $t->contact_phone, $text);

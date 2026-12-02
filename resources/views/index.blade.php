@@ -1271,7 +1271,7 @@
                                 </div>
                             `;
                     }).join('') :
-                    '<p>No content found.</p>';
+                    {!! brand_tenant() ? "''" : "'<p>No content found.</p>'" !!};
 
                 $('#hero-media').html(content);
             }).fail(() => console.warn('Landing video could not be loaded.'));
@@ -1286,7 +1286,7 @@
                                 </div>
                             `;
                     }).join('') :
-                    '<p>No content found.</p>';
+                    {!! brand_tenant() ? "''" : "'<p>No content found.</p>'" !!};
 
                 $('.welcome').html(content);
                 // The admin's headline becomes the hero title.
@@ -1306,7 +1306,7 @@
                                     <p class="py-2 px-2 rounded-2 mb-3 text-center" style="background-color: {{ brand('primary', '#7a0202') }};"><a href="${NoticeFile}" target="_blank" class="second-font fze">${item.notice_content}${badge}</a></p>
                             `;
                     }).join('') :
-                    '<p>No content found.</p>';
+                    {!! brand_tenant() ? "''" : "'<p>No content found.</p>'" !!};
 
                 const $track = $('.notice-body');
                 const $viewport = $track.closest('.notice-scroll-viewport');

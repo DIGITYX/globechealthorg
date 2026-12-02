@@ -43,7 +43,7 @@
     $orgName    = $auth?->organisationLabel() ?: ($sectionCfg['organisation'] ?? org_name('Globe Allied Healthcare Skill Council'));
     $orgCode    = $sectionCfg['org_code'] ?? org_short('GAHSC');
     $adminInfo  = \App\Models\AdminInfo::where('is_active', 1)->first() ?: \App\Models\AdminInfo::first();
-    $orgAddress = $adminInfo->address ?? ('' . org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074'));
+    $orgAddress = $adminInfo->address ?? ('' . org_contact('address', ('' . org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum') . ', Kolkata-700074')));
     $orgPhone   = $adminInfo->phone   ?? org_contact('phone', '+91 9432 719 713');
     $orgEmail   = $adminInfo->email   ?? org_contact('email', 'globechealth@gmail.com');
     $orgWeb     = rtrim((string) ($adminInfo->website ?? ''), '/') ?: 'https://globechealth.ac.in';

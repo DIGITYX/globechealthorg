@@ -191,7 +191,7 @@
     </div>
 
     <div class="cert-footer">
-        <p><strong>{{ org_name('Globe Allied Healthcare Skill Council') }}</strong> — {{ org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074') }}</p>
+        <p><strong>{{ org_name('Globe Allied Healthcare Skill Council') }}</strong> — {{ org_contact('address', ('' . org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum') . ', Kolkata-700074')) }}</p>
         <p style="font-size: 9px; margin-top: 6px;">This is a computer-generated certificate and does not require a physical signature.</p>
     </div>
 </body>

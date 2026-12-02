@@ -9,7 +9,7 @@
     // panel "Home → Admin Info" section when it is active; otherwise fall back
     // to the static defaults below.
     $useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
-    $footAddress   = $useInfo && $useInfo->address ? $useInfo->address : org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074');
+    $footAddress   = $useInfo && $useInfo->address ? $useInfo->address : org_contact('address', ('' . org_contact('address', 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum') . ', Kolkata-700074'));
     $footPhone     = $useInfo && $useInfo->phone ? $useInfo->phone : org_contact('phone', '+91 9432 719 713');
     $footEmail     = $useInfo && $useInfo->email ? $useInfo->email : org_contact('email', 'globechealth@gmail.com');
     $footFacebook  = $useInfo && $useInfo->facebook ? $useInfo->facebook : 'javascript:void(0)';

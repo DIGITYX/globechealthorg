@@ -159,7 +159,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
 
   <div class="tabs rv" id="tabs">
     <button class="tab on" data-o="all">All Openings <em id="c-all">0</em></button>
-    <button class="tab" data-o="own">Globe Allied Healthcare ({{ org_short('GAHSC') }}) <em id="c-own">0</em></button>
+    <button class="tab" data-o="own">{{ brand_tenant() ? brand_tenant()->name : 'Globe Allied Healthcare' }} ({{ org_short('GAHSC') }}) <em id="c-own">0</em></button>
     <button class="tab" data-o="partner">Partner Organizations <em id="c-partner">0</em></button>
     <button class="tab" data-o="saved">Saved <em id="c-saved">0</em></button>
     <div class="tools">Sort by

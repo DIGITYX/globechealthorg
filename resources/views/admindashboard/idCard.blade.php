@@ -87,7 +87,7 @@
                         </div>
 @php
 $useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
-$idCardAddr = $useInfo && $useInfo->address ? $useInfo->address : org_contact('address', 'Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074');
+$idCardAddr = $useInfo && $useInfo->address ? $useInfo->address : org_contact('address', ('' . org_contact('address', 'Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum') . ', Motijheel, Kolkata-700074'));
 @endphp
                         <div style="width: 65%;">
                             <p class="main-font text-center">{{ $idCardAddr }}</p>

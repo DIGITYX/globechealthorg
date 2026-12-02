@@ -586,7 +586,7 @@ HTML,
 </ul>
 <p>Contact the admissions team to check your eligibility and apply.</p>
 HTML,
-            'anti-ragging-policy' => <<<'HTML'
+            'anti-ragging-policy' => org_text(<<<'HTML'
 <h2>Anti Ragging Policy</h2>
 <p>Globe Allied Healthcare Skill Council maintains a strict zero-tolerance approach towards ragging and any form of harassment or bullying.</p>
 <h3>Our commitment</h3>
@@ -597,7 +597,7 @@ HTML,
 <li>Strict disciplinary consequences for offenders</li>
 </ul>
 <p>Any student experiencing or witnessing ragging should report it immediately to the Anti-Ragging Committee or campus authorities.</p>
-HTML,
+HTML),
             'health-wellbeing-services' => <<<'HTML'
 <h2>Health &amp; Wellbeing Services</h2>
 <p>Student wellbeing is at the heart of our approach. We offer support that helps students stay healthy, balanced and focused.</p>
@@ -1048,8 +1048,8 @@ HTML,
                 ]],
                 'contact' => ['type' => 'items', 'label' => 'Contact cards (title + text)', 'fields' => ['title', 'text'], 'defaults' => [
                     'items' => [
-                        ['title' => 'Address', 'text' => ('' . org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India'))],
-                        ['title' => 'Phone', 'text' => '+91 94327 19713'],
+                        ['title' => 'Address', 'text' => ('' . org_contact('address', ('' . org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum') . ', Kolkata – 700074, West Bengal, India')))],
+                        ['title' => 'Phone', 'text' => org_contact('phone', '+91 94327 19713')],
                         ['title' => 'Email', 'text' => org_contact('email', 'globechealth@gmail.com')],
                         ['title' => 'Website', 'text' => 'globechealth.ac.in'],
                     ],
@@ -1068,7 +1068,7 @@ HTML,
     private static function defaultInstituteZoneDescriptions(): array
     {
         return [
-            'accreditations-recognitions' => <<<'HTML'
+            'accreditations-recognitions' => org_text(<<<'HTML'
 <h2>Accreditations &amp; Recognitions</h2>
 <p>Globe Allied Healthcare Skill Council is recognised and approved by leading authorities, and our programmes meet applicable industry and regulatory standards.</p>
 <ul>
@@ -1077,8 +1077,8 @@ HTML,
 <li>International recognitions and quality standards</li>
 <li>Industry tie-ups with leading healthcare brands</li>
 </ul>
-HTML,
-            'affiliation-process' => <<<'HTML'
+HTML),
+            'affiliation-process' => org_text(<<<'HTML'
 <h2>Affiliation Process</h2>
 <p>Institutes can partner with Globe Allied Healthcare Skill Council through a simple, transparent affiliation process.</p>
 <ol>
@@ -1089,7 +1089,7 @@ HTML,
 <li>Begin enrolling and training students under GAHSC programmes.</li>
 </ol>
 <p>For assistance at any step, contact the affiliation team.</p>
-HTML,
+HTML),
             'campus-facilities' => <<<'HTML'
 <h2>Campus &amp; Facilities</h2>
 <p>Our campuses offer modern classrooms, well-equipped laboratories, libraries, digital learning resources and a safe, supportive learning environment.</p>
@@ -1110,7 +1110,7 @@ HTML,
 <li>Adoption of emerging medical technologies</li>
 </ul>
 HTML,
-            'governance-policies' => <<<'HTML'
+            'governance-policies' => org_text(<<<'HTML'
 <h2>Governance &amp; Policies</h2>
 <p>Globe Allied Healthcare Skill Council is governed by established policies that ensure quality, transparency and accountability.</p>
 <ul>
@@ -1119,7 +1119,7 @@ HTML,
 <li>Quality assurance and compliance framework</li>
 <li>Grievance redressal mechanism</li>
 </ul>
-HTML,
+HTML),
             'industry-collaborations' => <<<'HTML'
 <h2>Industry Collaborations</h2>
 <p>We partner with hospitals, healthcare institutions and industry leaders to keep our training current and our students job-ready.</p>
@@ -1156,33 +1156,33 @@ HTML,
     private static function defaultMediaDescriptions(): array
     {
         return [
-            'latest-news-announcements' => <<<'HTML'
+            'latest-news-announcements' => org_text(<<<'HTML'
 <h2>Latest News &amp; Announcements</h2>
 <p>Stay up to date with the latest news, notices and announcements from Globe Allied Healthcare Skill Council.</p>
 <p>Admissions, examination schedules, results, events and important circulars are published here as they are released.</p>
-HTML,
-            'video-gallery' => <<<'HTML'
+HTML),
+            'video-gallery' => org_text(<<<'HTML'
 <h2>Video Gallery</h2>
 <p>Explore our video gallery for campus tours, classroom sessions, laboratory demonstrations, student testimonials and event highlights.</p>
 <p>Each video gives you an inside look at life and learning at GAHSC.</p>
-HTML,
+HTML),
             'photo-gallery' => <<<'HTML'
 <h2>Photo Gallery</h2>
 <p>A visual glimpse of our campus, classrooms, laboratories, workshops, convocations and student activities.</p>
 HTML,
-            'press-media-coverage' => <<<'HTML'
+            'press-media-coverage' => org_text(<<<'HTML'
 <h2>Press &amp; Media Coverage</h2>
 <p>Read the latest coverage of Globe Allied Healthcare Skill Council in newspapers, magazines and online media.</p>
-HTML,
+HTML),
             'live-events-webinars' => <<<'HTML'
 <h2>Live Events &amp; Webinars</h2>
 <p>Join our live webinars, guest lectures and online events featuring healthcare experts, faculty and industry leaders.</p>
 <p>Upcoming event links and schedules are posted here.</p>
 HTML,
-            'public-notices-circulars' => <<<'HTML'
+            'public-notices-circulars' => org_text(<<<'HTML'
 <h2>Public Notices &amp; Circulars</h2>
 <p>Official notices and circulars issued by Globe Allied Healthcare Skill Council are published here for students, institutes and the public.</p>
-HTML,
+HTML),
             'publications-research-papers' => <<<'HTML'
 <h2>Publications &amp; Research Papers</h2>
 <p>Browse research papers, articles and publications contributed by our faculty, students and collaborators.</p>
@@ -1211,7 +1211,7 @@ HTML,
      */
     private static function defaultStudentsWelfareDescription(): string
     {
-        return <<<'HTML'
+        return org_text(<<<'HTML'
 <h2>About Student Welfare at GAHSC</h2>
 <p>At Globe Allied Healthcare Skill Council (GAHSC), we believe that student development goes beyond classroom education. A successful healthcare professional needs not only academic knowledge and technical skills but also proper guidance, practical exposure, career support, a safe learning environment, emotional well-being, and opportunities for personal and professional growth.</p>
 <p>Our Student Welfare Programme is designed to support learners throughout their academic journey and help them become confident, skilled, responsible, and employable healthcare professionals.</p>
@@ -1520,7 +1520,7 @@ HTML,
 <p>If you are a student and need assistance regarding your academic programme, examination, internship, placement, certification, student portal, grievance or any other student-related matter, please contact the appropriate department or authorised study centre.</p>
 <p><strong>Student Support</strong><br>Globe Allied Healthcare Skill Council<br>Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata – 700074, West Bengal, India</p>
 <p>Phone: <a href="tel:+919432719713">+91 9432 719 713</a><br>Email: <a href="mailto:globechealth@gmail.com">globechealth@gmail.com</a><br>Student Portal: Available through the official website.</p>
-HTML;
+HTML);
     }
 
     /**
@@ -1530,7 +1530,7 @@ HTML;
      */
     private static function defaultDigitalLibraryDescription(): string
     {
-        return <<<'HTML'
+        return org_text(<<<'HTML'
 <h2>About the Digital Library</h2>
 <p>Access to appropriate learning resources is an important part of academic development at Globe Allied Healthcare Skill Council (GAHSC). The Digital Library brings together digital learning materials and online references that students can use alongside their academic programme.</p>
 
@@ -1548,7 +1548,7 @@ HTML;
 <h2>National Digital Library of India (NDL)</h2>
 <p>GAHSC also directs students to the National Digital Library of India — a national repository of learning resources covering a wide range of disciplines and education levels.</p>
 <p>Visit the NDL at <a href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener">https://ndl.iitkgp.ac.in/</a>.</p>
-HTML;
+HTML);
     }
 
     /**
@@ -1558,7 +1558,7 @@ HTML;
      */
     private static function defaultPrivacyPolicyText(): string
     {
-        return <<<'TEXT'
+        return org_text(<<<'TEXT'
 Effective Date: 30 September 2026
 At Globe Allied Healthcare Skill Council (GAHSC), we respect the privacy of our students, applicants, learners, parents/guardians, visitors, employees, partners and other users of our website.
 This Privacy Policy explains how we collect, use, store, protect and handle information when you visit or use our website:
@@ -1903,7 +1903,7 @@ Website:
 25. Acceptance of This Privacy Policy
 By accessing and using our website, submitting an enquiry, registering for a programme or voluntarily providing information to us, you acknowledge that you have read and understood this Privacy Policy.
 Where applicable, specific consent or additional notices may be provided at the point of data collection.
-TEXT;
+TEXT);
     }
 
     /**

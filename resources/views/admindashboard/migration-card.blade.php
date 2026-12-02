@@ -75,7 +75,7 @@
             </div>
         </div>
 
-        <div class="footer-bar">{{ org_name('Globe Allied Healthcare Skill Council') }} &bull; {{ org_contact('address', 'Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074') }}</div>
+        <div class="footer-bar">{{ org_name('Globe Allied Healthcare Skill Council') }} &bull; {{ org_contact('address', ('' . org_contact('address', 'Ground Floor, 4 Debinibas Road, Dumdum') . ', Kolkata-700074')) }}</div>
     </div>
 
     <div class="no-print text-center mt-3 mb-5">

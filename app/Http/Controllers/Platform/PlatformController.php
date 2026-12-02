@@ -154,6 +154,16 @@ class PlatformController extends Controller
         return back()->with('success', $domain . ' added. Point its A record to ' . config('tenancy.server_ip') . '; the secure certificate is issued after that.');
     }
 
+    /** Ask the server to try the certificate again on its next run (within 2 minutes). */
+    public function retryDomain(int $id, int $domainId)
+    {
+        $d = Tenant::findOrFail($id)->domains()->findOrFail($domainId);
+        $d->update(['ssl_status' => 'pending', 'ssl_attempts' => 0, 'ssl_checked_at' => null, 'ssl_note' => 'Waiting for the next check (within 2 minutes).']);
+        self::audit('domain.ssl_retry', $d->domain);
+
+        return back()->with('success', 'The server will check ' . $d->domain . ' again within 2 minutes.');
+    }
+
     public function removeDomain(int $id, int $domainId)
     {
         $tenant = Tenant::findOrFail($id);

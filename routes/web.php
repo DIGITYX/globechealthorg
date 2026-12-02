@@ -1664,6 +1664,7 @@ Route::prefix('platform')->controller(\App\Http\Controllers\Platform\PlatformCon
         Route::post('institutes/{id}', 'updateTenant')->whereNumber('id')->name('platform-tenant-update');
         Route::post('institutes/{id}/status', 'setStatus')->whereNumber('id')->name('platform-tenant-status');
         Route::post('institutes/{id}/domains', 'addDomain')->whereNumber('id')->name('platform-domain-add');
+        Route::post('institutes/{id}/domains/{domainId}/retry', 'retryDomain')->whereNumber(['id', 'domainId'])->name('platform-domain-retry');
         Route::post('institutes/{id}/domains/{domainId}/remove', 'removeDomain')->whereNumber(['id', 'domainId'])->name('platform-domain-remove');
         Route::post('institutes/{id}/subscriptions', 'storeSubscription')->whereNumber('id')->name('platform-subscription-store');
         Route::post('institutes/{id}/subscriptions/{subId}/paid', 'markPaid')->whereNumber(['id', 'subId'])->name('platform-subscription-paid');

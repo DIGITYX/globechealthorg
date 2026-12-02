@@ -76,13 +76,23 @@
             <div class="pf-card mb-3">
                 <h2>Web addresses</h2>
                 @foreach($tenant->domains as $d)
-                    <div class="d-flex align-items-center gap-2 border-top py-2 small">
+                    <div class="d-flex flex-wrap align-items-center gap-2 border-top py-2 small">
                         <a href="https://{{ $d->domain }}" target="_blank" rel="noopener" class="me-auto">{{ $d->domain }}</a>
                         @if($d->is_primary)<span class="badge text-bg-dark">Main</span>@endif
-                        <span class="badge {{ $d->ssl_status === 'active' ? 'text-bg-success' : 'text-bg-warning' }}">SSL {{ $d->ssl_status }}</span>
+                        <span class="badge {{ ['active' => 'text-bg-success', 'failed' => 'text-bg-danger'][$d->ssl_status] ?? 'text-bg-warning' }}">SSL {{ $d->ssl_status }}</span>
+                        @if($d->ssl_status !== 'active')
+                            <form method="POST" action="{{ route('platform-domain-retry', [$tenant->id, $d->id]) }}">@csrf<button class="btn btn-sm btn-link p-0">Retry now</button></form>
+                        @endif
                         @unless($tenant->is_primary && $tenant->domains->count() <= 1)
                             <form method="POST" action="{{ route('platform-domain-remove', [$tenant->id, $d->id]) }}" onsubmit="return confirm('Remove {{ $d->domain }}?');">@csrf<button class="btn btn-sm btn-link text-danger p-0" aria-label="Remove {{ $d->domain }}"><i class="bi bi-x-lg"></i></button></form>
                         @endunless
+                        @if($d->ssl_note || $d->ssl_checked_at || $d->ssl_expires_on)
+                            <div class="w-100 text-secondary" style="font-size:12px">
+                                {{ $d->ssl_note }}
+                                @if($d->ssl_checked_at) · checked {{ \Illuminate\Support\Carbon::parse($d->ssl_checked_at, 'UTC')->tz('Asia/Kolkata')->diffForHumans() }}@endif
+                                @if($d->ssl_status === 'active' && $d->ssl_expires_on) · renews automatically (valid to {{ \Illuminate\Support\Carbon::parse($d->ssl_expires_on)->format('d M Y') }})@endif
+                            </div>
+                        @endif
                     </div>
                 @endforeach
                 <form method="POST" action="{{ route('platform-domain-add', $tenant->id) }}" class="d-flex gap-2 mt-2">@csrf<label class="visually-hidden" for="nd">New web address</label><input class="form-control form-control-sm" id="nd" name="domain" placeholder="portal.institute.com" required><button class="btn btn-sm btn-outline-secondary">Add</button></form>

@@ -1,0 +1,126 @@
+#!/bin/bash
+# Secure certificates for institutes' own web addresses (runs as root from cron).
+#   /usr/local/sbin/gahsc-tenant-ssl            all environments in /etc/gahsc-tenancy.conf
+# For every web address in a platform database that still needs SSL:
+#   1. check the address already points to this server (A record),
+#   2. get a Let's Encrypt certificate (webroot, no downtime),
+#   3. write an nginx site for it (HTTP -> HTTPS, the institute app),
+#   4. record the result in tenant_domains (ssl_status / ssl_note).
+# Addresses no longer in any platform database lose their nginx site.
+set -u
+CONF=/etc/gahsc-tenancy.conf          # lines: env <platform db> <app dir> [private]
+WEBROOT=/var/www/letsencrypt
+SITES=/etc/nginx/sites-enabled
+LOG=/var/log/gahsc-tenant-ssl.log
+LOCK=/run/gahsc-tenant-ssl.lock
+IP=$(awk '/^ip /{print $2}' "$CONF" 2>/dev/null); IP=${IP:-189.72.186.191}
+
+exec 9>"$LOCK"; flock -n 9 || exit 0
+mkdir -p "$WEBROOT/.well-known/acme-challenge"
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+valid() { [[ "$1" =~ ^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$ ]] && [ ${#1} -le 190 ]; }
+sql() { mariadb -N -B "$1" -e "$2"; }
+esc() { printf "%s" "$1" | sed "s/'/''/g"; }
+changed=0
+wanted=""
+
+while read -r kind db app flag; do
+  [ "$kind" = "env" ] || continue
+  # private = test copy: password + never indexed
+  extra=""
+  [ "${flag:-}" = "private" ] && extra='    auth_basic "Test site";
+    auth_basic_user_file /etc/nginx/.staging-htpasswd;
+    add_header X-Robots-Tag "noindex, nofollow" always;'
+  sql "$db" "SELECT 1" >/dev/null 2>&1 || continue
+  # every address of this platform (to keep their sites), and the ones that need work
+  while IFS=$'\t' read -r id domain status checked attempts; do
+    valid "$domain" || { sql "$db" "UPDATE tenant_domains SET ssl_status='failed', ssl_note='Invalid web address', ssl_checked_at=UTC_TIMESTAMP() WHERE id=$id"; continue; }
+    wanted="$wanted $domain"
+    site="$SITES/tenant-$domain.conf"
+    cert="/etc/letsencrypt/live/tenant-$domain/fullchain.pem"
+    # Addresses of the primary institute have hand-made nginx sites; never touch them.
+    [ "$status" = "active" ] && [ ! -f "$site" ] && [ ! -f "$cert" ] && continue
+    if [ "$status" = "active" ] && [ -f "$site" ] && grep -q "^# env $db$" "$site"; then continue; fi
+    # back-off after failures: 2, 4, 8 ... minutes, at most every 6 hours
+    if [ "$status" = "failed" ] && [ "$checked" != "NULL" ]; then
+      wait=$(( 2 ** (attempts < 8 ? attempts : 8) )); [ $wait -gt 360 ] && wait=360
+      due=$(sql "$db" "SELECT UTC_TIMESTAMP() >= DATE_ADD('$checked', INTERVAL $wait MINUTE)")
+      [ "$due" = "1" ] || continue
+    fi
+    points=$(getent ahostsv4 "$domain" | awk '{print $1}' | sort -u | tr '\n' ' ')
+    if [[ " $points " != *" $IP "* ]]; then
+      note="The A record does not point to $IP yet (now: ${points:-none})."
+      sql "$db" "UPDATE tenant_domains SET ssl_status='pending', ssl_note='$(esc "$note")', ssl_checked_at=UTC_TIMESTAMP() WHERE id=$id"
+      continue
+    fi
+    if [ ! -f "$cert" ]; then
+      out=$(certbot certonly --webroot -w "$WEBROOT" -d "$domain" --cert-name "tenant-$domain" --non-interactive --agree-tos \
+            --register-unsafely-without-email --keep-until-expiring 2>&1); rc=$?
+      if [ $rc -ne 0 ]; then
+        note=$(echo "$out" | grep -iE "^ *detail:" | head -1 | sed 's/^ *//' | cut -c1-230)
+        [ -z "$note" ] && note=$(echo "$out" | grep -iE "error|problem" | head -1 | cut -c1-230)
+        sql "$db" "UPDATE tenant_domains SET ssl_status='failed', ssl_note='$(esc "${note:-Certificate request failed}")', ssl_checked_at=UTC_TIMESTAMP(), ssl_attempts=ssl_attempts+1 WHERE id=$id"
+        log "FAIL $domain: $note"; continue
+      fi
+    fi
+    cat > "$site" <<NGINX
+# Institute web address $domain (written by gahsc-tenant-ssl; do not edit)
+# env $db
+server {
+    listen 80;
+    listen [::]:80;
+    server_name $domain;
+    location ^~ /.well-known/acme-challenge/ { root $WEBROOT; }
+    location / { return 301 https://\$host\$request_uri; }
+}
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name $domain;
+    ssl_certificate /etc/letsencrypt/live/tenant-$domain/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/tenant-$domain/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    root $app/public;
+    index index.php;
+    charset utf-8;
+    client_max_body_size 130M;
+$extra
+    location ~ /\.(?!well-known) { deny all; }
+    location ~* \.(?:css|js|mjs|woff2?|ttf|svg|png|jpe?g|gif|webp|ico|pdf)\$ { expires 30d; access_log off; try_files \$uri /index.php?\$query_string; }
+    location / { try_files \$uri \$uri/ /index.php?\$query_string; }
+    location ~ \.php\$ {
+        fastcgi_pass unix:/run/php/php8.5-fpm-gahsc.sock;
+        fastcgi_param SCRIPT_FILENAME \$realpath_root\$fastcgi_script_name;
+        include fastcgi_params;
+        fastcgi_read_timeout 150;
+        fastcgi_hide_header X-Powered-By;
+    }
+}
+NGINX
+    if nginx -t >/dev/null 2>&1; then
+      changed=1
+      exp=$(openssl x509 -enddate -noout -in "$cert" 2>/dev/null | cut -d= -f2)
+      expd=$(date -d "$exp" +%F 2>/dev/null || echo "")
+      sql "$db" "UPDATE tenant_domains SET ssl_status='active', ssl_note=NULL, ssl_checked_at=UTC_TIMESTAMP(), ssl_attempts=0, ssl_expires_on=$( [ -n "$expd" ] && echo "'$expd'" || echo NULL ) WHERE id=$id"
+      log "OK $domain -> $app"
+    else
+      rm -f "$site"
+      sql "$db" "UPDATE tenant_domains SET ssl_status='failed', ssl_note='Server configuration test failed; the team has been told.', ssl_checked_at=UTC_TIMESTAMP(), ssl_attempts=ssl_attempts+1 WHERE id=$id"
+      log "NGINX-FAIL $domain"
+    fi
+  done < <(sql "$db" "SELECT id, domain, ssl_status, IFNULL(ssl_checked_at,'NULL'), ssl_attempts FROM tenant_domains")
+done < "$CONF"
+
+# Sites of addresses that were removed from every platform database.
+for f in "$SITES"/tenant-*.conf; do
+  [ -e "$f" ] || continue
+  d=$(basename "$f" .conf); d=${d#tenant-}
+  if [[ " $wanted " != *" $d "* ]]; then
+    rm -f "$f"; certbot delete --cert-name "tenant-$d" --non-interactive >/dev/null 2>&1
+    changed=1; log "REMOVED $d"
+  fi
+done
+
+[ $changed -eq 1 ] && nginx -t >/dev/null 2>&1 && systemctl reload nginx
+exit 0

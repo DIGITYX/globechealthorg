@@ -36,6 +36,7 @@
         <a href="{{ route('platform') }}" class="pf-brand me-3"><i class="bi bi-buildings me-1"></i>Institute Platform</a>
         <a href="{{ route('platform') }}" class="{{ request()->routeIs('platform', 'platform-tenant*') ? 'active' : '' }}">Institutes</a>
         <a href="{{ route('platform-plans') }}" class="{{ request()->routeIs('platform-plans') ? 'active' : '' }}">Plans</a>
+        <a href="{{ route('platform-settings') }}" class="{{ request()->routeIs('platform-settings') ? 'active' : '' }}">Settings</a>
         <span class="ms-auto small text-secondary d-none d-md-inline">{{ auth('platform')->user()->email }}</span>
         <form method="POST" action="{{ route('platform-logout') }}" class="m-0">@csrf<button class="btn btn-sm btn-outline-light">Sign out</button></form>
     </div>

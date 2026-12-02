@@ -69,7 +69,9 @@ class PlatformController extends Controller
         ];
         $soon = $tenants->filter(fn ($t) => !$t->is_primary && $t->isOpen() && ($t->status === 'trial' ? $t->trial_ends_on : $t->paid_until)?->lte(now('Asia/Kolkata')->addDays(15)))->values();
 
-        return view('platform.dashboard', compact('tenants', 'stats', 'soon'));
+        $proofs = Subscription::with('tenant')->where('status', 'pending')->whereNotNull('submitted_at')->orderBy('submitted_at')->get();
+
+        return view('platform.dashboard', compact('tenants', 'stats', 'soon', 'proofs'));
     }
 
     // ------------------------------------------------------------ institutes
@@ -233,6 +235,63 @@ class PlatformController extends Controller
         $tenant->update(['status' => $tenant->status === 'cancelled' ? 'cancelled' : 'active', 'plan_id' => $sub->plan_id, 'paid_until' => $until, 'suspend_reason' => null]);
     }
 
+    /** The payment screenshot an institute sent (private file). */
+    public function proof(int $id, int $subId)
+    {
+        $tenant = Tenant::findOrFail($id);
+        $sub = $tenant->subscriptions()->findOrFail($subId);
+        $path = $sub->proof_path ? storage_path('app/platform/proofs/' . $sub->proof_path) : null;
+        abort_unless($path && is_file($path) && str_starts_with(realpath($path), realpath(storage_path('app/platform/proofs'))), 404);
+
+        return response()->file($path, ['X-Content-Type-Options' => 'nosniff', 'Content-Security-Policy' => "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'"]);
+    }
+
+    /** A payment proof that is wrong: the institute sees it as not accepted. */
+    public function rejectProof(Request $request, int $id, int $subId)
+    {
+        $tenant = Tenant::findOrFail($id);
+        $sub = $tenant->subscriptions()->where('status', 'pending')->findOrFail($subId);
+        $reason = $request->validate(['reason' => 'required|string|max:200'])['reason'];
+        $sub->update(['status' => 'cancelled', 'notes' => \Illuminate\Support\Str::limit('Not accepted: ' . $reason . ' | ' . $sub->notes, 495)]);
+        self::audit('subscription.rejected', $tenant->slug, ['id' => $sub->id]);
+
+        return back()->with('success', 'Payment marked as not accepted. The institute will see the reason on its "My plan" page.');
+    }
+
+    // ------------------------------------------------------------ settings
+
+    public function settings()
+    {
+        return view('platform.settings', ['pay' => \App\Models\Platform\PlatformSetting::payment(), 'keys' => \App\Models\Platform\PlatformSetting::PAYMENT_KEYS]);
+    }
+
+    public function saveSettings(Request $request)
+    {
+        $rules = array_fill_keys(array_keys(\App\Models\Platform\PlatformSetting::PAYMENT_KEYS), 'nullable|string|max:190');
+        $rules['pay_note'] = 'nullable|string|max:600';
+        $data = $request->validate($rules + ['qr' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048', 'remove_qr' => 'nullable|boolean']);
+        foreach (array_keys(\App\Models\Platform\PlatformSetting::PAYMENT_KEYS) as $k) {
+            \App\Models\Platform\PlatformSetting::put($k, $data[$k] ?? null);
+        }
+        $old = \App\Models\Platform\PlatformSetting::get('pay_qr');
+        if ($request->hasFile('qr') || $request->boolean('remove_qr')) {
+            if ($old && is_file(public_path($old))) {
+                @unlink(public_path($old));
+            }
+            $new = null;
+            if ($request->hasFile('qr')) {
+                $f = $request->file('qr');
+                $name = 'qr-' . \Illuminate\Support\Str::random(10) . '.' . strtolower($f->getClientOriginalExtension());
+                $f->move(public_path('platform-assets'), $name);
+                $new = 'platform-assets/' . $name;
+            }
+            \App\Models\Platform\PlatformSetting::put('pay_qr', $new);
+        }
+        self::audit('settings.payment');
+
+        return back()->with('success', 'Payment details saved. Institutes see them on their "My plan" page.');
+    }
+
     // ------------------------------------------------------------ plans
 
     public function plans()
@@ -262,7 +321,7 @@ class PlatformController extends Controller
     // ------------------------------------------------------------ helpers
 
     /** Live numbers from the institute's own database. */
-    private static function usage(Tenant $tenant): array
+    public static function usage(Tenant $tenant): array
     {
         $out = ['students' => null, 'centres' => null, 'staff' => null, 'storage_mb' => null];
         try {
@@ -282,8 +341,7 @@ class PlatformController extends Controller
             $out['students'] = $students;
             $out['centres'] = $c->getSchemaBuilder()->hasTable('add_institute') ? $c->table('add_institute')->count() : 0;
             $out['staff'] = $c->getSchemaBuilder()->hasTable('staff_members') ? $c->table('staff_members')->count() : 0;
-            $dir = $tenant->is_primary ? public_path('storage') : public_path('storage/t/' . $tenant->slug);
-            $out['storage_mb'] = is_dir($dir) ? (int) round(self::dirSize($dir) / 1048576) : 0;
+            $out['storage_mb'] = \App\Support\Tenancy\PlanLimits::storageMb($tenant);
         } catch (Throwable $e) {
             report($e);
         } finally {
@@ -291,16 +349,6 @@ class PlatformController extends Controller
         }
 
         return $out;
-    }
-
-    private static function dirSize(string $dir): int
-    {
-        $n = 0;
-        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)) as $f) {
-            $n += $f->getSize();
-        }
-
-        return $n;
     }
 
     public static function audit(string $action, ?string $subject = null, array $meta = []): void

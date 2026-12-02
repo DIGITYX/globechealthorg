@@ -20,6 +20,12 @@ class TenantManager
 {
     private static ?Tenant $current = null;
     private static array $hostMemo = [];
+    /** Config as it was before any institute was switched on (restored when going back to the primary). */
+    private static ?array $baseline = null;
+    private const SWITCHED = [
+        'filesystems.disks.public.root', 'filesystems.disks.local.root', 'cache.stores.file.path', 'session.files',
+        'security.turnstile.enabled', 'filesystems.disks.public.url', 'session.cookie', 'organization.name', 'organization.short', 'app.name',
+    ];
 
     public static function enabled(): bool
     {
@@ -58,7 +64,10 @@ class TenantManager
 
     public static function activate(Tenant $tenant): void
     {
+        self::$baseline ??= collect(self::SWITCHED)->mapWithKeys(fn ($k) => [$k => config($k)])->all();
+        $wasOther = self::$current && !self::$current->is_primary;
         self::$current = $tenant;
+        config(array_intersect_key(self::$baseline, array_flip(['organization.name', 'organization.short', 'app.name'])));
         $db = $tenant->db_database;
         if (config('database.connections.mysql.database') !== $db) {
             config(['database.connections.mysql.database' => $db]);
@@ -102,12 +111,20 @@ class TenantManager
                 'filesystems.disks.public.url' => '/storage/' . $dir,
                 'session.cookie' => 'inst_' . str_replace('-', '_', $tenant->slug) . '_session',
             ]);
-            // Services already built with the old paths are dropped, including the
-            // copies the facades keep, so the next use builds them for this institute.
-            foreach (['cache', 'cache.store', 'filesystem', 'filesystem.disk', 'filesystem.cloud', 'session', 'session.store'] as $service) {
-                app()->forgetInstance($service);
-                Facade::clearResolvedInstance($service);
-            }
+            self::forgetServices();
+        } elseif ($wasOther) {
+            // Back to the primary in the same process (console loops): its own paths again.
+            config(self::$baseline);
+            self::forgetServices();
+        }
+    }
+
+    /** Services already built with the old paths are dropped, including the copies the facades keep. */
+    private static function forgetServices(): void
+    {
+        foreach (['cache', 'cache.store', 'filesystem', 'filesystem.disk', 'filesystem.cloud', 'session', 'session.store'] as $service) {
+            app()->forgetInstance($service);
+            Facade::clearResolvedInstance($service);
         }
     }
 

@@ -37,6 +37,11 @@ Route::middleware("auth:admin,center")->group(function () {
         Route::get('/academics/course-details', 'GetCourseDetails')->name('academics-course-details');
     });
 });
+// Other institutes on the platform: their own plan, renewal and payment proof.
+Route::middleware("auth:admin")->controller(\App\Http\Controllers\TenantBillingController::class)->group(function () {
+    Route::get("admin/plan", "show")->name("admin-plan");
+    Route::post("admin/plan/payment", "submit")->name("admin-plan-payment")->middleware('throttle:6,1');
+});
 Route::middleware("auth:admin")->group(function () {
     Route::controller(AdminController::class)->group(function () {
         Route::get("admin-dashboard", "index")->name("admindashboard");
@@ -1668,6 +1673,10 @@ Route::prefix('platform')->controller(\App\Http\Controllers\Platform\PlatformCon
         Route::post('institutes/{id}/domains/{domainId}/remove', 'removeDomain')->whereNumber(['id', 'domainId'])->name('platform-domain-remove');
         Route::post('institutes/{id}/subscriptions', 'storeSubscription')->whereNumber('id')->name('platform-subscription-store');
         Route::post('institutes/{id}/subscriptions/{subId}/paid', 'markPaid')->whereNumber(['id', 'subId'])->name('platform-subscription-paid');
+        Route::get('institutes/{id}/subscriptions/{subId}/proof', 'proof')->whereNumber(['id', 'subId'])->name('platform-subscription-proof');
+        Route::post('institutes/{id}/subscriptions/{subId}/reject', 'rejectProof')->whereNumber(['id', 'subId'])->name('platform-subscription-reject');
+        Route::get('settings', 'settings')->name('platform-settings');
+        Route::post('settings', 'saveSettings')->name('platform-settings-save');
         Route::get('plans', 'plans')->name('platform-plans');
         Route::post('plans', 'savePlan')->name('platform-plan-store');
         Route::post('plans/{id}', 'savePlan')->whereNumber('id')->name('platform-plan-update');

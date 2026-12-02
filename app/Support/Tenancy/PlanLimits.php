@@ -86,6 +86,27 @@ class PlanLimits
         return $n;
     }
 
+    /** Megabytes of uploads of the current institute (its own folders only). */
+    public static function storageMb(?\App\Models\Platform\Tenant $t = null): int
+    {
+        $t = $t ?? TenantManager::current();
+        if (!$t) {
+            return 0;
+        }
+        $dirs = $t->is_primary ? [public_path('storage')] : [public_path('storage/t/' . $t->slug), storage_path('app/t/' . $t->slug)];
+        $bytes = 0;
+        foreach ($dirs as $dir) {
+            if (!is_dir($dir)) {
+                continue;
+            }
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)) as $f) {
+                $bytes += $f->getSize();
+            }
+        }
+
+        return (int) round($bytes / 1048576);
+    }
+
     /** Throws PlanLimitReached when adding $n more would go over the plan. */
     public static function assertCanAdd(string $key, int $n = 1): void
     {

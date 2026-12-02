@@ -17,6 +17,7 @@
         <p>This website is temporarily unavailable.</p>
         <p><strong>{{ $reason }}</strong></p>
         @if($tenant->contact_email || $tenant->contact_phone)<p>Contact: {{ collect([$tenant->contact_phone, $tenant->contact_email])->filter()->implode(' · ') }}</p>@endif
+        <p style="margin-top:20px;font-size:14px"><a href="{{ url('admin-login') }}" style="color:{{ $tenant->primary_color }}">Institute admin? Sign in to renew</a></p>
     </div>
 </body>
 </html>

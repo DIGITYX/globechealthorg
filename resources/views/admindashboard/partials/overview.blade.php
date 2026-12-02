@@ -6,7 +6,7 @@
         <small class="text-muted">Updated {{ $overview['generated_at'] }} (refreshes every 5 minutes)</small>
     </div>
 
-    <h3 class="main-font fw-bold fze-1 mb-2">Waiting for your action</h3>
+@if($planTenant = brand_tenant())@include('platform.plan-notice', ['tenant' => $planTenant])@endif    <h3 class="main-font fw-bold fze-1 mb-2">Waiting for your action</h3>
     <div class="row g-3 mb-4" style="--bs-gutter-x: 1rem;">
         @foreach($overview['pending'] as $item)
         <div class="col-6 col-md-4 col-xl-3">

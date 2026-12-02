@@ -49,7 +49,7 @@
                 </div>
                 <button class="btn btn-pf mt-3" type="submit">Save</button>
             </form>
-            <div class="pf-card">
+            <div class="pf-card" id="subs">
                 <h2>Subscriptions</h2>
                 <form method="POST" action="{{ route('platform-subscription-store', $tenant->id) }}" class="row g-2 align-items-end border rounded p-2 mb-3">
                     @csrf
@@ -64,14 +64,22 @@
                 </form>
                 @forelse($tenant->subscriptions as $s)
                     <div class="d-flex flex-wrap gap-2 align-items-center border-top py-2 small">
-                        <div class="me-auto"><strong>{{ $s->plan?->name ?? '—' }}</strong> · {{ ucfirst($s->cycle) }} · {{ $s->starts_on->format('d M Y') }} – {{ $s->ends_on->format('d M Y') }}<div class="text-secondary">₹{{ number_format($s->amount, 0) }}@if($s->paid_on) · paid {{ $s->paid_on->format('d M Y') }} ({{ $modes[$s->payment_mode] ?? $s->payment_mode }}{{ $s->payment_ref ? ', ' . $s->payment_ref : '' }})@endif</div></div>
+                        <div class="me-auto"><strong>{{ $s->plan?->name ?? '—' }}</strong> · {{ ucfirst($s->cycle) }} · {{ $s->starts_on->format('d M Y') }} – {{ $s->ends_on->format('d M Y') }}<div class="text-secondary">₹{{ number_format($s->amount, 0) }}@if($s->paid_on) · paid {{ $s->paid_on->format('d M Y') }} ({{ $modes[$s->payment_mode] ?? $s->payment_mode }}{{ $s->payment_ref ? ', ' . $s->payment_ref : '' }})@endif</div>
+                            @if($s->submitted_at)<div class="text-primary">Sent by the institute ({{ $s->submitted_by }}) {{ \Illuminate\Support\Carbon::parse($s->submitted_at, 'UTC')->tz('Asia/Kolkata')->format('d M Y, h:i A') }}@if($s->status === 'pending') · {{ $modes[$s->payment_mode] ?? $s->payment_mode }} {{ $s->payment_ref }}@endif @if($s->proof_path)· <a href="{{ route('platform-subscription-proof', [$tenant->id, $s->id]) }}" target="_blank" rel="noopener">View proof</a>@endif</div>@endif
+                            @if($s->notes)<div class="text-secondary">{{ $s->notes }}</div>@endif</div>
                         @if($s->status === 'pending')
                             <form method="POST" action="{{ route('platform-subscription-paid', [$tenant->id, $s->id]) }}" class="d-flex gap-1">@csrf
-                                <select class="form-select form-select-sm" name="payment_mode" aria-label="Paid by">@foreach($modes as $k => $m)<option value="{{ $k }}">{{ $m }}</option>@endforeach</select>
-                                <input class="form-control form-control-sm" name="payment_ref" placeholder="UTR" aria-label="Reference" style="width:110px">
+                                <select class="form-select form-select-sm" name="payment_mode" aria-label="Paid by">@foreach($modes as $k => $m)<option value="{{ $k }}" @selected($s->payment_mode === $k)>{{ $m }}</option>@endforeach</select>
+                                <input class="form-control form-control-sm" name="payment_ref" value="{{ $s->payment_ref }}" placeholder="UTR" aria-label="Reference" style="width:110px">
                                 <input type="date" class="form-control form-control-sm" name="paid_on" value="{{ now('Asia/Kolkata')->toDateString() }}" aria-label="Paid on">
                                 <button class="btn btn-sm btn-success">Paid</button>
                             </form>
+                            @if($s->submitted_at)
+                                <form method="POST" action="{{ route('platform-subscription-reject', [$tenant->id, $s->id]) }}" class="d-flex gap-1" onsubmit="return confirm('Mark this payment as not accepted?');">@csrf
+                                    <input class="form-control form-control-sm" name="reason" placeholder="Why not accepted" aria-label="Reason not accepted" required maxlength="200" style="width:150px">
+                                    <button class="btn btn-sm btn-outline-danger">Not accepted</button>
+                                </form>
+                            @endif
                         @else
                             <span class="badge {{ $s->status === 'paid' ? 'text-bg-success' : 'text-bg-secondary' }}">{{ ucfirst($s->status) }}</span>
                         @endif

@@ -8,6 +8,9 @@
         <div class="col-6 col-lg-2"><div class="pf-card pf-k h-100"><div class="l">Received this year</div><div class="v">{{ $inr($stats['revenue_year']) }}</div></div></div>
         <div class="col-6 col-lg-2"><div class="pf-card pf-k h-100"><div class="l">Invoiced, unpaid</div><div class="v text-warning">{{ $inr($stats['due']) }}</div></div></div>
     </div>
+    @if($proofs->isNotEmpty())
+        <div class="alert alert-info small"><strong>Payments to check ({{ $proofs->count() }}):</strong> @foreach($proofs as $p)<a href="{{ route('platform-tenant', $p->tenant_id) }}#subs" class="me-2">{{ $p->tenant?->name }} ({{ $inr($p->amount) }})</a>@endforeach</div>
+    @endif
     @if($soon->isNotEmpty())
         <div class="alert alert-warning small"><strong>Ending within 15 days:</strong> @foreach($soon as $t)<a href="{{ route('platform-tenant', $t->id) }}" class="me-2">{{ $t->name }} ({{ ($t->status === 'trial' ? $t->trial_ends_on : $t->paid_until)->format('d M') }})</a>@endforeach</div>
     @endif

@@ -13,6 +13,8 @@ use Illuminate\Http\Request;
  */
 class IdentifyTenant
 {
+    public const RENEW_PATHS = ['admin-login', 'admin-verify', 'login-verify', 'login-verify/*', 'admin-dashboard', 'admin-logout', 'admin/plan', 'admin/plan/*'];
+
     public function handle(Request $request, Closure $next)
     {
         if (!TenantManager::enabled()) {
@@ -30,7 +32,8 @@ class IdentifyTenant
         }
 
         TenantManager::activate($tenant);
-        if (!$platformPath && !$tenant->isOpen()) {
+        // A closed institute's admin can still sign in and renew (EnforcePlanFeatures keeps them on "My plan").
+        if (!$platformPath && !$tenant->isOpen() && !$request->is(...self::RENEW_PATHS)) {
             return response()->view('platform.closed', ['tenant' => $tenant, 'reason' => $tenant->closedReason()], 503);
         }
 

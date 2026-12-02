@@ -1650,3 +1650,25 @@ Route::get("sitemap.xml", [\App\Http\Controllers\SitemapController::class, "inde
 Route::fallback(function () {
     return response()->view("error.notfound", [], 404);
 });
+
+// SaaS super-admin panel (platform database). Works only when TENANCY_ENABLED=true.
+Route::prefix('platform')->controller(\App\Http\Controllers\Platform\PlatformController::class)->group(function () {
+    Route::get('login', 'login')->name('platform-login');
+    Route::post('login', 'authenticate')->name('platform-login-post')->middleware('throttle:6,1');
+    Route::middleware(\App\Http\Middleware\EnsurePlatformUser::class)->group(function () {
+        Route::post('logout', 'logout')->name('platform-logout');
+        Route::get('/', 'dashboard')->name('platform');
+        Route::get('institutes/new', 'createTenant')->name('platform-tenant-create');
+        Route::post('institutes', 'storeTenant')->name('platform-tenant-store')->middleware('throttle:10,1');
+        Route::get('institutes/{id}', 'tenant')->whereNumber('id')->name('platform-tenant');
+        Route::post('institutes/{id}', 'updateTenant')->whereNumber('id')->name('platform-tenant-update');
+        Route::post('institutes/{id}/status', 'setStatus')->whereNumber('id')->name('platform-tenant-status');
+        Route::post('institutes/{id}/domains', 'addDomain')->whereNumber('id')->name('platform-domain-add');
+        Route::post('institutes/{id}/domains/{domainId}/remove', 'removeDomain')->whereNumber(['id', 'domainId'])->name('platform-domain-remove');
+        Route::post('institutes/{id}/subscriptions', 'storeSubscription')->whereNumber('id')->name('platform-subscription-store');
+        Route::post('institutes/{id}/subscriptions/{subId}/paid', 'markPaid')->whereNumber(['id', 'subId'])->name('platform-subscription-paid');
+        Route::get('plans', 'plans')->name('platform-plans');
+        Route::post('plans', 'savePlan')->name('platform-plan-store');
+        Route::post('plans/{id}', 'savePlan')->whereNumber('id')->name('platform-plan-update');
+    });
+});

@@ -26,6 +26,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // Students: one signed-in device at a time (needs the session, so it runs in the web group).
         $middleware->web(append: [\App\Http\Middleware\EnforceStudentSingleDevice::class]);
 
+        // SaaS: pick the institute from the web address before the session starts
+        // (each institute has its own database, cookies and session folder).
+        $middleware->web(prepend: [\App\Http\Middleware\IdentifyTenant::class]);
+
         $middleware->alias([
             'check.institute.expiry' => \App\Http\Middleware\CheckInstituteExpiry::class,
         ]);

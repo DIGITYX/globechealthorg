@@ -1,0 +1,138 @@
+<?php
+
+namespace App\Support\Tenancy;
+
+use App\Models\Platform\Tenant;
+use App\Models\Platform\TenantDomain;
+use Illuminate\Cache\FileStore;
+use Illuminate\Cache\Repository;
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Facade;
+use Throwable;
+
+/**
+ * Finds the institute (tenant) of a request and switches the app to it:
+ * its own database, name, uploads folder, cache folder and session cookie.
+ * The primary institute (GAHSC) keeps the paths it always had.
+ */
+class TenantManager
+{
+    private static ?Tenant $current = null;
+    private static array $hostMemo = [];
+
+    public static function enabled(): bool
+    {
+        return (bool) config('tenancy.enabled');
+    }
+
+    public static function current(): ?Tenant
+    {
+        return self::$current;
+    }
+
+    public static function isCentral(string $host): bool
+    {
+        return in_array(TenantDomain::normalise($host), array_map([TenantDomain::class, 'normalise'], config('tenancy.central_domains', [])), true);
+    }
+
+    /** Institute for a web address, cached for a minute (null = none). */
+    public static function findByHost(string $host): ?Tenant
+    {
+        $host = TenantDomain::normalise($host);
+        // Never touches Laravel's cache manager: it must not be resolved before
+        // activate() has pointed it at the institute's own cache folder.
+        $id = self::$hostMemo[$host] ?? null;
+        if ($id === null) {
+            try {
+                $id = self::hostCache()->remember('tenant-host:' . $host, 60, fn () => TenantDomain::where('domain', $host)->value('tenant_id') ?? 0);
+            } catch (Throwable $e) {
+                report($e);
+                return null;
+            }
+            self::$hostMemo[$host] = $id;
+        }
+
+        return $id ? Tenant::with('domains')->find($id) : null;
+    }
+
+    public static function activate(Tenant $tenant): void
+    {
+        self::$current = $tenant;
+        $db = $tenant->db_database;
+        if (config('database.connections.mysql.database') !== $db) {
+            config(['database.connections.mysql.database' => $db]);
+            DB::purge('mysql');
+        }
+
+        $names = config('organization.name');
+        config([
+            'organization.name' => [
+                'en' => $tenant->name ?: $names['en'],
+                'hi' => $tenant->name_hi ?: ($tenant->is_primary ? $names['hi'] : ''),
+                'bn' => $tenant->name_bn ?: ($tenant->is_primary ? $names['bn'] : ''),
+            ],
+            'organization.short' => $tenant->short_name ?: $tenant->slug,
+            'organization.primary_color' => $tenant->primary_color,
+            'organization.accent_color' => $tenant->accent_color,
+            'organization.logo' => $tenant->logo_path,
+            'app.name' => $tenant->name ?: config('app.name'),
+        ]);
+
+        if (!$tenant->is_primary) {
+            // Own uploads folder, cache folder and cookies for every other institute.
+            // Sessions get their own folder too: a session id from one institute can
+            // never be replayed at another (its login ids point to another database).
+            $dir = 't/' . $tenant->slug;
+            $paths = [
+                'filesystems.disks.public.root' => public_path('storage/' . $dir),
+                'filesystems.disks.local.root' => storage_path('app/' . $dir),
+                'cache.stores.file.path' => storage_path('framework/cache/data/' . $dir),
+                'session.files' => storage_path('framework/sessions/' . $dir),
+            ];
+            foreach ($paths as $path) {
+                if (!is_dir($path)) {
+                    @mkdir($path, 02775, true);
+                }
+            }
+            config($paths + [
+                'filesystems.disks.public.url' => '/storage/' . $dir,
+                'session.cookie' => 'inst_' . str_replace('-', '_', $tenant->slug) . '_session',
+            ]);
+            // Services already built with the old paths are dropped, including the
+            // copies the facades keep, so the next use builds them for this institute.
+            foreach (['cache', 'cache.store', 'filesystem', 'filesystem.disk', 'filesystem.cloud', 'session', 'session.store'] as $service) {
+                app()->forgetInstance($service);
+                Facade::clearResolvedInstance($service);
+            }
+        }
+    }
+
+    /** Run something inside every institute's database (console use). */
+    public static function eachTenant(callable $fn): void
+    {
+        $original = config('database.connections.mysql.database');
+        foreach (Tenant::orderBy('id')->get() as $tenant) {
+            self::activate($tenant);
+            $fn($tenant);
+        }
+        config(['database.connections.mysql.database' => $original]);
+        DB::purge('mysql');
+        self::$current = null;
+    }
+
+    public static function forgetHost(string $host): void
+    {
+        unset(self::$hostMemo[TenantDomain::normalise($host)]);
+        try {
+            self::hostCache()->forget('tenant-host:' . TenantDomain::normalise($host));
+        } catch (Throwable $e) {
+        }
+    }
+
+    /** The host lookup cache is shared by all institutes, so it never uses an institute's cache folder. */
+    private static function hostCache(): Repository
+    {
+        return new Repository(new FileStore(new Filesystem(), storage_path('framework/cache/data/_platform')));
+    }
+}

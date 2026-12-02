@@ -58,6 +58,23 @@ return [
             ]) : [],
         ],
 
+        // SaaS platform database: institutes, domains, plans, subscriptions, super admins.
+        'landlord' => [
+            'driver' => 'mysql',
+            'host' => env('LANDLORD_DB_HOST', env('DB_HOST', '127.0.0.1')),
+            'port' => env('LANDLORD_DB_PORT', env('DB_PORT', '3306')),
+            'database' => env('LANDLORD_DB_DATABASE', 'gahsc_landlord'),
+            'username' => env('LANDLORD_DB_USERNAME', env('DB_USERNAME', 'root')),
+            'password' => env('LANDLORD_DB_PASSWORD', env('DB_PASSWORD', '')),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+        ],
+
         'old_mysql' => [
             'driver' => 'mysql',
             'host' => env('OLD_DB_HOST', '127.0.0.1'),

@@ -1,0 +1,283 @@
+<?php
+
+namespace App\Http\Controllers\Platform;
+
+use App\Http\Controllers\Controller;
+use App\Models\Platform\Plan;
+use App\Models\Platform\Subscription;
+use App\Models\Platform\Tenant;
+use App\Models\Platform\TenantDomain;
+use App\Support\Tenancy\TenantManager;
+use App\Support\Tenancy\TenantProvisioner;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\Rule;
+use Throwable;
+
+/** SaaS super-admin panel: institutes, web addresses, plans and subscriptions. */
+class PlatformController extends Controller
+{
+    // ------------------------------------------------------------ login
+
+    public function login()
+    {
+        abort_unless(config('tenancy.enabled'), 404);
+
+        return Auth::guard('platform')->check() ? redirect()->route('platform') : view('platform.login');
+    }
+
+    public function authenticate(Request $request)
+    {
+        abort_unless(config('tenancy.enabled'), 404);
+        $data = $request->validate(['email' => 'required|email', 'password' => 'required|string']);
+        if (!Auth::guard('platform')->attempt(['email' => strtolower($data['email']), 'password' => $data['password']])) {
+            self::audit('login.failed', $data['email']);
+            return back()->withInput(['email' => $data['email']])->with('failed', 'Email or password is not correct.');
+        }
+        $request->session()->regenerate();
+        Auth::guard('platform')->user()->update(['last_login_at' => now()]);
+        self::audit('login');
+
+        return redirect()->intended(route('platform'));
+    }
+
+    public function logout(Request $request)
+    {
+        self::audit('logout');
+        Auth::guard('platform')->logout();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('platform-login');
+    }
+
+    // ------------------------------------------------------------ dashboard
+
+    public function dashboard()
+    {
+        $tenants = Tenant::with(['plan', 'domains'])->orderByDesc('is_primary')->orderBy('name')->get();
+        $year = Carbon::now('Asia/Kolkata')->startOfYear();
+        $stats = [
+            'total' => $tenants->where('is_primary', false)->count(),
+            'active' => $tenants->where('is_primary', false)->where('status', 'active')->count(),
+            'trial' => $tenants->where('status', 'trial')->count(),
+            'closed' => $tenants->reject(fn ($t) => $t->isOpen())->count(),
+            'revenue_year' => (float) Subscription::where('status', 'paid')->where('paid_on', '>=', $year->toDateString())->sum('amount'),
+            'due' => (float) Subscription::where('status', 'pending')->sum('amount'),
+        ];
+        $soon = $tenants->filter(fn ($t) => !$t->is_primary && $t->isOpen() && ($t->status === 'trial' ? $t->trial_ends_on : $t->paid_until)?->lte(now('Asia/Kolkata')->addDays(15)))->values();
+
+        return view('platform.dashboard', compact('tenants', 'stats', 'soon'));
+    }
+
+    // ------------------------------------------------------------ institutes
+
+    public function createTenant()
+    {
+        return view('platform.tenant-create', ['plans' => Plan::where('is_active', true)->orderBy('sort')->get(), 'serverIp' => config('tenancy.server_ip')]);
+    }
+
+    public function storeTenant(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:200', 'short_name' => 'nullable|string|max:40', 'slug' => 'required|string|max:39',
+            'name_hi' => 'nullable|string|max:200', 'name_bn' => 'nullable|string|max:200',
+            'contact_name' => 'nullable|string|max:120', 'contact_email' => 'nullable|email|max:190', 'contact_phone' => 'nullable|string|max:30',
+            'address' => 'nullable|string|max:250', 'plan_id' => 'nullable|exists:landlord.plans,id', 'trial_days' => 'required|integer|min:0|max:90',
+            'domain' => ['nullable', 'string', 'max:190', 'regex:/^(?=.{3,190}$)([a-z0-9-]+\.)+[a-z]{2,}$/i'],
+            'admin_email' => 'required|email|max:190', 'admin_password' => 'required|string|min:10|max:100',
+        ], ['domain.regex' => 'Write the web address like institute.com or portal.institute.com (no https://).']);
+        try {
+            $tenant = TenantProvisioner::create($data);
+        } catch (Throwable $e) {
+            if (!$e instanceof \RuntimeException || $e->getPrevious()) {
+                report($e);   // a real failure; plain "already exists" messages are not logged
+            }
+            return back()->withInput($request->except('admin_password'))->with('failed', $e->getMessage());
+        }
+        self::audit('tenant.created', $tenant->slug, ['db' => $tenant->db_database, 'domain' => $data['domain'] ?? null]);
+
+        return redirect()->route('platform-tenant', $tenant->id)->with('success', $tenant->name . ' is ready. Its admin can sign in at /admin-login on its web address.');
+    }
+
+    public function tenant(int $id)
+    {
+        $tenant = Tenant::with(['plan', 'domains', 'subscriptions.plan'])->findOrFail($id);
+
+        return view('platform.tenant', [
+            'tenant' => $tenant, 'plans' => Plan::orderBy('sort')->get(), 'usage' => self::usage($tenant),
+            'modes' => Subscription::MODES, 'serverIp' => config('tenancy.server_ip'),
+        ]);
+    }
+
+    public function updateTenant(Request $request, int $id)
+    {
+        $tenant = Tenant::findOrFail($id);
+        $data = $request->validate([
+            'name' => 'required|string|max:200', 'short_name' => 'nullable|string|max:40', 'name_hi' => 'nullable|string|max:200', 'name_bn' => 'nullable|string|max:200',
+            'primary_color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'accent_color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'contact_name' => 'nullable|string|max:120', 'contact_email' => 'nullable|email|max:190', 'contact_phone' => 'nullable|string|max:30', 'address' => 'nullable|string|max:250',
+            'plan_id' => 'nullable|exists:landlord.plans,id', 'trial_ends_on' => 'nullable|date', 'paid_until' => 'nullable|date',
+        ]);
+        $tenant->update($data);
+        self::audit('tenant.updated', $tenant->slug);
+
+        return back()->with('success', 'Saved.');
+    }
+
+    public function setStatus(Request $request, int $id)
+    {
+        $tenant = Tenant::findOrFail($id);
+        abort_if($tenant->is_primary, 403, 'The primary institute cannot be suspended here.');
+        $data = $request->validate(['status' => ['required', Rule::in(array_keys(Tenant::STATUSES))], 'reason' => 'nullable|string|max:250']);
+        $tenant->update(['status' => $data['status'], 'suspend_reason' => $data['status'] === 'suspended' ? ($data['reason'] ?: null) : null]);
+        self::audit('tenant.status', $tenant->slug, $data);
+
+        return back()->with('success', 'Status: ' . Tenant::STATUSES[$data['status']] . '.');
+    }
+
+    public function addDomain(Request $request, int $id)
+    {
+        $tenant = Tenant::findOrFail($id);
+        $data = $request->validate(['domain' => ['required', 'string', 'max:190', 'regex:/^(?=.{3,190}$)([a-z0-9-]+\.)+[a-z]{2,}$/i']],
+            ['domain.regex' => 'Write the web address like institute.com (no https://).']);
+        $domain = TenantDomain::normalise($data['domain']);
+        if (TenantDomain::where('domain', $domain)->exists()) {
+            return back()->with('failed', 'This web address is already used.');
+        }
+        $tenant->domains()->create(['domain' => $domain, 'is_primary' => !$tenant->domains()->exists()]);
+        TenantManager::forgetHost($domain);
+        self::audit('domain.added', $tenant->slug, ['domain' => $domain]);
+
+        return back()->with('success', $domain . ' added. Point its A record to ' . config('tenancy.server_ip') . '; the secure certificate is issued after that.');
+    }
+
+    public function removeDomain(int $id, int $domainId)
+    {
+        $tenant = Tenant::findOrFail($id);
+        $d = $tenant->domains()->findOrFail($domainId);
+        abort_if($tenant->is_primary && $tenant->domains()->count() <= 1, 403);
+        $d->delete();
+        TenantManager::forgetHost($d->domain);
+        self::audit('domain.removed', $tenant->slug, ['domain' => $d->domain]);
+
+        return back()->with('success', $d->domain . ' removed.');
+    }
+
+    // ------------------------------------------------------------ subscriptions
+
+    public function storeSubscription(Request $request, int $id)
+    {
+        $tenant = Tenant::findOrFail($id);
+        $data = $request->validate([
+            'plan_id' => 'required|exists:landlord.plans,id', 'cycle' => 'required|in:monthly,yearly', 'starts_on' => 'required|date',
+            'amount' => 'required|numeric|min:0|max:10000000', 'status' => 'required|in:pending,paid',
+            'payment_mode' => ['nullable', Rule::in(array_keys(Subscription::MODES))], 'payment_ref' => 'nullable|string|max:120', 'paid_on' => 'nullable|date', 'notes' => 'nullable|string|max:500',
+        ]);
+        $start = Carbon::parse($data['starts_on']);
+        $end = $data['cycle'] === 'monthly' ? $start->copy()->addMonth()->subDay() : $start->copy()->addYear()->subDay();
+        $sub = $tenant->subscriptions()->create($data + ['ends_on' => $end->toDateString(), 'created_by' => Auth::guard('platform')->id(),
+            'paid_on' => $data['status'] === 'paid' ? ($data['paid_on'] ?? now('Asia/Kolkata')->toDateString()) : null]);
+        if ($sub->status === 'paid') {
+            self::applyPaid($tenant, $sub);
+        }
+        self::audit('subscription.added', $tenant->slug, ['id' => $sub->id, 'status' => $sub->status, 'amount' => $sub->amount]);
+
+        return back()->with('success', 'Subscription recorded: ' . $start->format('d M Y') . ' to ' . $end->format('d M Y') . '.');
+    }
+
+    public function markPaid(Request $request, int $id, int $subId)
+    {
+        $tenant = Tenant::findOrFail($id);
+        $sub = $tenant->subscriptions()->findOrFail($subId);
+        $data = $request->validate(['payment_mode' => ['required', Rule::in(array_keys(Subscription::MODES))], 'payment_ref' => 'nullable|string|max:120', 'paid_on' => 'required|date']);
+        $sub->update($data + ['status' => 'paid']);
+        self::applyPaid($tenant, $sub);
+        self::audit('subscription.paid', $tenant->slug, ['id' => $sub->id]);
+
+        return back()->with('success', 'Marked as paid. Open until ' . $tenant->fresh()->paid_until->format('d M Y') . '.');
+    }
+
+    private static function applyPaid(Tenant $tenant, Subscription $sub): void
+    {
+        $until = $tenant->paid_until && $tenant->paid_until->gt($sub->ends_on) ? $tenant->paid_until : $sub->ends_on;
+        $tenant->update(['status' => $tenant->status === 'cancelled' ? 'cancelled' : 'active', 'plan_id' => $sub->plan_id, 'paid_until' => $until, 'suspend_reason' => null]);
+    }
+
+    // ------------------------------------------------------------ plans
+
+    public function plans()
+    {
+        return view('platform.plans', ['plans' => Plan::withCount('tenants')->orderBy('sort')->get(), 'limits' => Plan::LIMITS, 'features' => Plan::FEATURES]);
+    }
+
+    public function savePlan(Request $request, ?int $id = null)
+    {
+        $plan = $id ? Plan::findOrFail($id) : new Plan();
+        $data = $request->validate([
+            'code' => ['required', 'alpha_dash', 'max:40', Rule::unique('landlord.plans', 'code')->ignore($plan->id)], 'name' => 'required|string|max:100',
+            'tagline' => 'nullable|string|max:190', 'price_monthly' => 'required|numeric|min:0', 'price_yearly' => 'required|numeric|min:0',
+            'limits' => 'array', 'limits.*' => 'nullable|integer|min:0', 'features' => 'array', 'is_active' => 'nullable|boolean', 'sort' => 'nullable|integer|min:0',
+        ]);
+        $plan->fill([
+            'code' => $data['code'], 'name' => $data['name'], 'tagline' => $data['tagline'] ?? null, 'price_monthly' => $data['price_monthly'], 'price_yearly' => $data['price_yearly'],
+            'limits' => array_intersect_key(array_map(fn ($v) => $v === null || $v === '' ? null : (int) $v, $data['limits'] ?? []), Plan::LIMITS),
+            'features' => array_fill_keys(array_intersect(array_keys($data['features'] ?? []), array_keys(Plan::FEATURES)), true),
+            'is_active' => $request->boolean('is_active'), 'sort' => (int) ($data['sort'] ?? 0),
+        ])->save();
+        self::audit($id ? 'plan.updated' : 'plan.created', $plan->code);
+
+        return back()->with('success', 'Plan "' . $plan->name . '" saved.');
+    }
+
+    // ------------------------------------------------------------ helpers
+
+    /** Live numbers from the institute's own database. */
+    private static function usage(Tenant $tenant): array
+    {
+        $out = ['students' => null, 'centres' => null, 'staff' => null, 'storage_mb' => null];
+        try {
+            config(['database.connections._usage' => array_merge(config('database.connections.mysql'), ['database' => $tenant->db_database])]);
+            $c = DB::connection('_usage');
+            $students = 0;
+            foreach (['institutestudentpersonaldetails', 'oldstudents_fromnew_institute', 'oldstudents_fromnew_institute_22_26', 'online_applications', 'studentpersonaldetails', 'oldstudents_fromnew', 'oldstudents_fromnew_22_26'] as $t) {
+                $students += $c->getSchemaBuilder()->hasTable($t) ? $c->table($t)->count() : 0;
+            }
+            $out['students'] = $students;
+            $out['centres'] = $c->getSchemaBuilder()->hasTable('add_institute') ? $c->table('add_institute')->count() : 0;
+            $out['staff'] = $c->getSchemaBuilder()->hasTable('staff_members') ? $c->table('staff_members')->count() : 0;
+            $dir = $tenant->is_primary ? public_path('storage') : public_path('storage/t/' . $tenant->slug);
+            $out['storage_mb'] = is_dir($dir) ? (int) round(self::dirSize($dir) / 1048576) : 0;
+        } catch (Throwable $e) {
+            report($e);
+        } finally {
+            DB::purge('_usage');
+        }
+
+        return $out;
+    }
+
+    private static function dirSize(string $dir): int
+    {
+        $n = 0;
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)) as $f) {
+            $n += $f->getSize();
+        }
+
+        return $n;
+    }
+
+    public static function audit(string $action, ?string $subject = null, array $meta = []): void
+    {
+        try {
+            DB::connection('landlord')->table('platform_audit')->insert([
+                'user_id' => Auth::guard('platform')->id(), 'action' => $action, 'subject' => $subject,
+                'meta' => $meta ? json_encode($meta) : null, 'ip' => request()->ip(), 'created_at' => now('UTC'),
+            ]);
+        } catch (Throwable $e) {
+            report($e);
+        }
+    }
+}

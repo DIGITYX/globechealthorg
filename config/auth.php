@@ -3,6 +3,11 @@
 return [
 
     'guards' => [
+        // SaaS super admins (platform database), see App\Models\Platform\PlatformUser.
+        'platform' => [
+            'driver' => 'session',
+            'provider' => 'platform_users',
+        ],
         'admin' => [
             'driver' => 'session',
             'provider' => 'admins',
@@ -20,6 +25,10 @@ return [
 
 
     'providers' => [
+        'platform_users' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Platform\PlatformUser::class,
+        ],
         'admins' => [
             'driver' => 'eloquent',
             'model' => App\Models\Admin::class,

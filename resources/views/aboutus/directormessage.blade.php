@@ -1,5 +1,5 @@
 <x-DefaultLayout>
-    @php($dm = \App\Models\AboutUsContent::map('director-message'))
+    @php($dm = \App\Models\AboutUsContent::page('director-message'))
     <x-Navbar />
     {{--Director Message Start--}}
     <div id="directormessage">

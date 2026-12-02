@@ -36,6 +36,26 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        // SaaS: another institute's information page that its admin has not written yet
+        // (thrown inside a view, so it can arrive wrapped): "being prepared", never logged.
+        $notReady = function (\Throwable $e): ?\App\Exceptions\ContentNotReady {
+            for ($x = $e; $x; $x = $x->getPrevious()) {
+                if ($x instanceof \App\Exceptions\ContentNotReady) {
+                    return $x;
+                }
+            }
+            return null;
+        };
+        $exceptions->report(function (\Throwable $e) use ($notReady) {
+            if ($notReady($e)) {
+                return false;
+            }
+        });
+        $exceptions->render(function (\Throwable $e, Request $request) use ($notReady) {
+            $x = $notReady($e);
+            return $x ? response()->view('platform.content-not-ready', ['label' => $x->label], 404) : null;
+        });
+
         // SaaS plan limit (students / centres / staff): a clear message, not an error page.
         $exceptions->dontReport(\App\Exceptions\PlanLimitReached::class);
         $exceptions->render(function (\App\Exceptions\PlanLimitReached $e, Request $request) {

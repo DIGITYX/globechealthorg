@@ -1,5 +1,5 @@
 <x-DefaultLayout subheading="Student Success Story">
-    @php($ss = \App\Models\AboutUsContent::map('students-success-story'))
+    @php($ss = \App\Models\AboutUsContent::page('students-success-story'))
     <x-Navbar />
     {{--Student Success Story main section Start--}}
     <main id="student-success-story">

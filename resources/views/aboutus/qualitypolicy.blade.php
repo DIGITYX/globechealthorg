@@ -1,5 +1,5 @@
 <x-DefaultLayout subheading="Our Facilities">
-    @php($qp = \App\Models\AboutUsContent::map('quality-policy'))
+    @php($qp = \App\Models\AboutUsContent::page('quality-policy'))
     @php($qpParas = preg_split('/\n\s*\n/', trim($qp['intro']['body'] ?? '')))
     <x-Navbar />
     {{--Our QualityPolicy Start--}}

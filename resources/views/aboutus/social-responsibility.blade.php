@@ -1,5 +1,5 @@
 <x-DefaultLayout subheading="Social Responsibility">
-    @php($sr = \App\Models\AboutUsContent::map('social-responsibility'))
+    @php($sr = \App\Models\AboutUsContent::page('social-responsibility'))
     <x-Navbar />
     {{--Social-responsibility Start--}}
     <main id="social-responsibility">

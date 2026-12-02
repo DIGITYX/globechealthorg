@@ -9,7 +9,7 @@
      press & media coverage: headline, publication, date/year, an optional photo
      and an optional link to the article (which makes the headline clickable).
      Items are shown in the order the admin keeps them. --}}
-@php($pcPage = \App\Models\AboutUsContent::map('media-press-media-coverage'))
+@php($pcPage = \App\Models\AboutUsContent::page('media-press-media-coverage'))
 @php($pcItems = collect($pcPage['link']['items'] ?? [])
     ->filter(fn ($item) => is_array($item) && trim((string) ($item['title'] ?? '')) !== '')
     ->map(fn ($item) => [

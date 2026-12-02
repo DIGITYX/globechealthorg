@@ -9,7 +9,7 @@
      publications & research papers: title, publishing cell/year and an optional
      link (which makes the cover clickable). Cover colours and icons cycle by
      position, as in the mock. --}}
-@php($pbPage = \App\Models\AboutUsContent::map('media-publications-research-papers'))
+@php($pbPage = \App\Models\AboutUsContent::page('media-publications-research-papers'))
 @php($pbItems = collect($pbPage['link']['items'] ?? [])
     ->filter(fn ($item) => is_array($item) && trim((string) ($item['title'] ?? '')) !== '')
     ->map(fn ($item) => [

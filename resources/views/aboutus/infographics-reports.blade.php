@@ -10,7 +10,7 @@
      manages (Landing Statistics: static value or live DB count, per stat),
      so the website and the admin panel can never disagree. The bars and the
      annual report PDF are edited on this page in the admin panel. --}}
-@php($irPage = \App\Models\AboutUsContent::map('media-infographics-reports'))
+@php($irPage = \App\Models\AboutUsContent::page('media-infographics-reports'))
 @php($irReport = collect($irPage['link']['images'] ?? [])
     ->first(fn ($p) => is_string($p) && \Illuminate\Support\Str::endsWith(strtolower($p), '.pdf')))
 @php($irBars = collect($irPage['link']['items'] ?? [])

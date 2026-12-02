@@ -1,5 +1,5 @@
 <x-DefaultLayout subheading="Why Choose Us">
-    @php($wcu = \App\Models\AboutUsContent::map('why-choose-us'))
+    @php($wcu = \App\Models\AboutUsContent::page('why-choose-us'))
     <x-Navbar />
     {{--Why Choose Us Start--}}
     <main id="why-choose-us">

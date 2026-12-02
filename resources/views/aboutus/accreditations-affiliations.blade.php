@@ -1,5 +1,5 @@
 <x-DefaultLayout subheading="Accreditations and Affiliations">
-    @php($aa = \App\Models\AboutUsContent::map('accreditations-affiliations'))
+    @php($aa = \App\Models\AboutUsContent::page('accreditations-affiliations'))
     <x-Navbar />
     {{--Accreditations and Affiliations Start--}}
     <main id="accreditations-affiliations">

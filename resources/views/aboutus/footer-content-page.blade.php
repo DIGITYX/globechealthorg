@@ -19,7 +19,7 @@
      AboutUsContent::footerPages()/activityPages() for the starting defaults. --}}
 @php($heroSub = $heroSub ?? '')
 @php($pageKey = $pageKey ?? ('footer-' . $footerSlug))
-@php($fp = \App\Models\AboutUsContent::map($pageKey))
+@php($fp = \App\Models\AboutUsContent::page($pageKey))
 @php($pageTitle = $fp['link']['title'] ?? $footerSlug)
 @php($descriptionHtml = $fp['link']['description'] ?? '')
 @php($activityImages = $fp['link']['images'] ?? [])

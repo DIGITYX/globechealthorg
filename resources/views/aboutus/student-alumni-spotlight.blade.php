@@ -9,7 +9,7 @@
      student & alumni spotlight: one photo, one name, one
      location/company/position line and one message per card. Rows saved before
      the list existed live in `images` and are still shown. --}}
-@php($saPage = \App\Models\AboutUsContent::map('media-student-alumni-spotlight'))
+@php($saPage = \App\Models\AboutUsContent::page('media-student-alumni-spotlight'))
 @php($saItems = collect($saPage['link']['items'] ?? [])
     ->filter(fn ($item) => is_array($item) && !empty($item['image']))
     ->map(fn ($item) => [

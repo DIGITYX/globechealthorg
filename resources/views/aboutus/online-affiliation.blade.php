@@ -12,7 +12,7 @@
      AffiliationController::Store, and each submitted application is reviewed
      from Admin Panel → Institute Zone → online affiliation → form. Approving
      one creates the institute, which is why it then appears in View Institute. --}}
-@php($af = \App\Models\AboutUsContent::map('institute-zone-online-affiliation'))
+@php($af = \App\Models\AboutUsContent::page('institute-zone-online-affiliation'))
 @php($afHero = $af['hero'] ?? [])
 @php($afNotice = $af['notice'] ?? [])
 @php($afFees = $af['fees'] ?? [])

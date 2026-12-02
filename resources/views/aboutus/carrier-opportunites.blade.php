@@ -1,5 +1,5 @@
 <x-DefaultLayout subheading="Career Opportunities">
-    @php($co = \App\Models\AboutUsContent::map('carrier-opportunites'))
+    @php($co = \App\Models\AboutUsContent::page('carrier-opportunites'))
     <x-Navbar />
     {{--Career Opportunites Start--}}
     <main id="career-opportunites">

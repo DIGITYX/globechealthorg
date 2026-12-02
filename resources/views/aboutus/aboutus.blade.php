@@ -1,5 +1,5 @@
 <x-DefaultLayout>
-    @php($wwa = \App\Models\AboutUsContent::map('who-we-are'))
+    @php($wwa = \App\Models\AboutUsContent::page('who-we-are'))
     <x-Navbar />
     <section id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh; padding-top: 15vh;">
@@ -34,9 +34,9 @@
                 </div>
             </div>
             <div class="col-md-8 main-section" style="padding-left: 8vh;">
-                <h2 class="main-font fw-bold text-capitalize mb-2 fze-5  main-section-heading">About Us</h2>
-                <h1 class="main-font fw-bold text-capitalize mb-4 main-section-subheading" style="font-size: 5vh;">{{ org_name('Globe Allied Healthcare Skill Council') }}</h1>
-                <p class="main-font fw-bold fze-2">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }}) is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.
+                <h2 class="main-font fw-bold text-capitalize mb-2 fze-5  main-section-heading">{{ brand_tenant() ? ($wwa['about_block']['title'] ?? 'About Us') : 'About Us' }}</h2>
+                <h1 class="main-font fw-bold text-capitalize mb-4 main-section-subheading" style="font-size: 5vh;">{{ brand_tenant() ? ($wwa['about_block']['subtitle'] ?? config('organization.name.en')) : org_name('Globe Allied Healthcare Skill Council') }}</h1>
+                <p class="main-font fw-bold fze-2">{{ brand_tenant() ? ($wwa['about_block']['body'] ?? '') : org_name('Globe Allied Healthcare Skill Council') . ' (' . org_short('GAHSC') . ') is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.' }}
                 </p>
             </div>
             <div style="height: 60px; background-color: #FEBCBD; margin-top: 15px;"></div>
@@ -48,14 +48,14 @@
         </div>
         <div class=" col-md-6 main-font px-4">
             <h1 style="margin-bottom: 50px;" class="fw-bold fze-5">Our Mission</h1>
-            <p class=" fw-bold py-3 ps-5 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">We strive to develop a skilled workforce equipped with practical knowledge and hands-on experience in various healthcare domains. Our programs focus on producing competent professionals ready to contribute effectively to hospitals, clinics, and healthcare institutions.
+            <p class=" fw-bold py-3 ps-5 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">{{ brand_tenant() ? ($wwa['mission']['body'] ?? '') : 'We strive to develop a skilled workforce equipped with practical knowledge and hands-on experience in various healthcare domains. Our programs focus on producing competent professionals ready to contribute effectively to hospitals, clinics, and healthcare institutions.' }}
             </p>
         </div>
         </div>
         <div class="row align-items-center" style="background-color: #f9f0c9b0;">
             <div class=" col-md-6 main-font ps-4 pe-2">
                 <h1 class="fw-bold fze-5 mb-5 mt-4">Our Vission</h1>
-                <p class=" fw-bold py-3 ps-5 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">To become a globally recognized healthcare skill development council that provides high-quality training, fosters innovation, and supports employment opportunities in the healthcare sector.
+                <p class=" fw-bold py-3 ps-5 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">{{ brand_tenant() ? ($wwa['vision']['body'] ?? '') : 'To become a globally recognized healthcare skill development council that provides high-quality training, fosters innovation, and supports employment opportunities in the healthcare sector.' }}
                 </p>
             </div>
             <div class="col-md-6 overflow-hidden">

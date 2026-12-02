@@ -11,7 +11,7 @@
      an optional photo and an optional registration link per card. Cards are
      shown in date order; the countdown runs to each start and a session that
      already started says so instead of counting down. --}}
-@php($lePage = \App\Models\AboutUsContent::map('media-live-events-webinars'))
+@php($lePage = \App\Models\AboutUsContent::page('media-live-events-webinars'))
 @php($leItems = collect($lePage['link']['items'] ?? [])
     ->filter(fn ($item) => is_array($item) && trim((string) ($item['title'] ?? '')) !== '')
     ->map(function ($item) {

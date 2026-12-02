@@ -8,7 +8,7 @@
      Posts are a CRUD list managed in Admin Panel → About Us → Media → social
      media highlights: one photo, one platform tag, one text and the post's
      link per card. Clicking a card opens that social post in a new tab. --}}
-@php($smPage = \App\Models\AboutUsContent::map('media-social-media-highlights'))
+@php($smPage = \App\Models\AboutUsContent::page('media-social-media-highlights'))
 @php($smItems = collect($smPage['link']['items'] ?? [])
     ->filter(fn ($item) => is_array($item))
     ->map(fn ($item) => [

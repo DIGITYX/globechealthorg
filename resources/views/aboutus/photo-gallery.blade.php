@@ -8,7 +8,7 @@
      Photos are a CRUD list managed in Admin Panel → About Us → Media → photo
      gallery: one text (the caption) plus one image per card. Rows saved before
      the list existed live in `images` and are still shown. --}}
-@php($pgPage = \App\Models\AboutUsContent::map('media-photo-gallery'))
+@php($pgPage = \App\Models\AboutUsContent::page('media-photo-gallery'))
 @php($pgItems = collect($pgPage['link']['items'] ?? [])
     ->filter(fn ($item) => is_array($item) && !empty($item['image']))
     ->map(fn ($item) => ['title' => trim((string) ($item['title'] ?? '')), 'image' => $item['image']])

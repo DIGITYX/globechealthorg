@@ -1,5 +1,5 @@
 <x-DefaultLayout subheading="Our Vision Mission">
-    @php($ovm = \App\Models\AboutUsContent::map('our-vision-mission'))
+    @php($ovm = \App\Models\AboutUsContent::page('our-vision-mission'))
     <x-Navbar />
     <div id="our-vision-mision">
         <div class="container-fluid px-0" style="height: 100vh;">

@@ -7,7 +7,7 @@
      Cards are a CRUD list managed in Admin Panel → About Us → Media → video
      gallery: one text (the title) plus one .mp4 per card. Rows saved before
      the list existed live in `images` and are still shown as cards. --}}
-@php($vgPage = \App\Models\AboutUsContent::map('media-video-gallery'))
+@php($vgPage = \App\Models\AboutUsContent::page('media-video-gallery'))
 @php($vgItems = collect($vgPage['link']['items'] ?? [])
     ->filter(fn ($item) => is_array($item) && !empty($item['video']))
     ->map(fn ($item) => ['title' => trim((string) ($item['title'] ?? '')), 'video' => $item['video']])

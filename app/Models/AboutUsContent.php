@@ -1960,7 +1960,23 @@ TEXT);
      * fixed number of cards/tiles/paragraphs never collapses. Sections that
      * were never saved (or were reset) return exactly the hardcoded defaults.
      */
-    public static function map(string $page): array
+    /**
+     * Content for an information page shown to visitors. Another institute's page
+     * that its admin has not saved yet is not filled with GAHSC's text (which carries
+     * GAHSC's own accreditations and claims): ContentNotReady shows "being prepared".
+     */
+    public static function page(string $page): array
+    {
+        if (function_exists('brand_tenant') && brand_tenant() && !self::query()->where('page', $page)->exists()) {
+            $cfg = self::allPages()[$page] ?? [];
+            throw new \App\Exceptions\ContentNotReady((string) ($cfg['nav'] ?? $cfg['label'] ?? ucwords(str_replace('-', ' ', $page))));
+        }
+
+        // Other institutes: only what their admin saved, never GAHSC's default text.
+        return self::map($page, !(function_exists('brand_tenant') && brand_tenant()));
+    }
+
+    public static function map(string $page, bool $withDefaults = true): array
     {
         $sections = self::allPages()[$page]['sections'] ?? [];
 
@@ -1971,7 +1987,7 @@ TEXT);
 
         $map = [];
         foreach ($sections as $section => $cfg) {
-            $defaults = $cfg['defaults'] ?? [];
+            $defaults = $withDefaults ? ($cfg['defaults'] ?? []) : [];
             $row = isset($rows[$section]) ? $rows[$section]->sortByDesc('id')->first() : null;
 
             // Items: saved rows are merged over the default rows by position,
@@ -1985,7 +2001,7 @@ TEXT);
             $defaultItems = $defaults['items'] ?? [];
             $exactItems = $savedItems !== null && (bool) ($row->items_exact ?? false);
             if ($savedItems === null && $defaultItems === []) {
-                $items = null;
+                $items = $withDefaults ? null : [];
             } elseif ($exactItems) {
                 $items = [];
                 foreach ($savedItems as $i => $item) {

@@ -134,7 +134,8 @@ class MembershipContent extends AboutUsContent
     /** Saved-over-defaults view of one page, keyed by section. */
     public static function content(string $page): array
     {
-        return AboutUsContent::map($page);
+        // The donation form is a working form; the other pages describe GAHSC's own programmes.
+        return $page === self::PAGE_DONATE ? AboutUsContent::map($page) : AboutUsContent::page($page);
     }
 
     // ─────────────────────────── /donate ───────────────────────────

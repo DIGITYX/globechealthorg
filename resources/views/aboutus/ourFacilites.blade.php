@@ -1,5 +1,5 @@
 <x-DefaultLayout subheading="Our Facilities">
-    @php($of = \App\Models\AboutUsContent::map('our-facilites'))
+    @php($of = \App\Models\AboutUsContent::page('our-facilites'))
     <x-Navbar />
     {{--Our Facilities Section Start--}}
     <main id="our-facilites">

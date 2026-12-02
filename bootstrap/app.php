@@ -29,12 +29,22 @@ return Application::configure(basePath: dirname(__DIR__))
         // SaaS: pick the institute from the web address before the session starts
         // (each institute has its own database, cookies and session folder).
         $middleware->web(prepend: [\App\Http\Middleware\IdentifyTenant::class]);
+        $middleware->web(append: [\App\Http\Middleware\EnforcePlanFeatures::class]);
 
         $middleware->alias([
             'check.institute.expiry' => \App\Http\Middleware\CheckInstituteExpiry::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        // SaaS plan limit (students / centres / staff): a clear message, not an error page.
+        $exceptions->dontReport(\App\Exceptions\PlanLimitReached::class);
+        $exceptions->render(function (\App\Exceptions\PlanLimitReached $e, Request $request) {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['status' => 422, 'message' => $e->getMessage(), 'errors' => ['plan' => [$e->getMessage()]]], 422);
+            }
+
+            return back()->withInput($request->except(['password', 'password_confirmation']))->with('failed', $e->getMessage());
+        });
         $exceptions->render(function (TooManyRequestsHttpException $e, Request $request) {
             if ($request->is('admin-verify')) {
                 if (config('security.audit_log.enabled')) {

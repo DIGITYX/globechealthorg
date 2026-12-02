@@ -270,7 +270,14 @@ class PlatformController extends Controller
             $c = DB::connection('_usage');
             $students = 0;
             foreach (['institutestudentpersonaldetails', 'oldstudents_fromnew_institute', 'oldstudents_fromnew_institute_22_26', 'online_applications', 'studentpersonaldetails', 'oldstudents_fromnew', 'oldstudents_fromnew_22_26'] as $t) {
-                $students += $c->getSchemaBuilder()->hasTable($t) ? $c->table($t)->count() : 0;
+                if (!$c->getSchemaBuilder()->hasTable($t)) {
+                    continue;
+                }
+                $q = $c->table($t);
+                if ($t === 'institutestudentpersonaldetails') {   // copies of approved online applications count once
+                    $q->where(fn ($w) => $w->whereNull('application_no')->orWhereNotIn('application_no', $c->table('online_applications')->whereNotNull('online_applicant_applicstion_no')->select('online_applicant_applicstion_no')));
+                }
+                $students += $q->count();
             }
             $out['students'] = $students;
             $out['centres'] = $c->getSchemaBuilder()->hasTable('add_institute') ? $c->table('add_institute')->count() : 0;

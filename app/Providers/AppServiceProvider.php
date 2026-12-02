@@ -33,6 +33,25 @@ class AppServiceProvider extends ServiceProvider
             )->by($key);
         });
 
+        // SaaS plan limits: one place for every way a student, centre or staff login is created.
+        $limited = [
+            \App\Models\InstituteStudentPersonalDetails::class => 'students', \App\Models\OldStudentfromInstituteNew::class => 'students',
+            \App\Models\OldStudentfromInstituteNew226::class => 'students', \App\Models\OnlineApplication::class => 'students',
+            \App\Models\StudentPersonalDetails::class => 'students', \App\Models\OldStudentfromNew::class => 'students',
+            \App\Models\OldStudentfromNew226::class => 'students', \App\Models\AddInstitute::class => 'centres',
+            \App\Models\StaffMember::class => 'staff',
+        ];
+        foreach ($limited as $model => $key) {
+            $model::creating(function ($row) use ($key) {
+                // An approved online application is copied into the centre table: same student, no new seat.
+                if ($row instanceof \App\Models\InstituteStudentPersonalDetails && $row->application_no
+                    && \Illuminate\Support\Facades\DB::table('online_applications')->where('online_applicant_applicstion_no', $row->application_no)->exists()) {
+                    return;
+                }
+                \App\Support\Tenancy\PlanLimits::assertCanAdd($key);
+            });
+        }
+
         // Admin info (address, phone, email, social links) for every view. Loaded when a
         // view renders, i.e. after the institute is chosen (SaaS), once per request; a
         // controller that passes its own 'adminInfo' keeps it.

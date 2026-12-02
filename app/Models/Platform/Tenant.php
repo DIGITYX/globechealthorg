@@ -10,7 +10,14 @@ class Tenant extends Model
 {
     protected $connection = 'landlord';
     protected $guarded = ['id'];
-    protected $casts = ['is_primary' => 'boolean', 'trial_ends_on' => 'date', 'paid_until' => 'date'];
+    protected $casts = ['is_primary' => 'boolean', 'trial_ends_on' => 'date', 'paid_until' => 'date', 'mail_password' => 'encrypted'];
+    protected $hidden = ['mail_password'];
+
+    /** Has its own mail server been set up (emails go from its own address)? */
+    public function usesOwnMail(): bool
+    {
+        return !$this->is_primary && $this->mail_host && $this->mail_from_address;
+    }
 
     public const STATUSES = ['trial' => 'Trial', 'active' => 'Active', 'suspended' => 'Suspended', 'cancelled' => 'Cancelled'];
 

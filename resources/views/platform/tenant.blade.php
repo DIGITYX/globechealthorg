@@ -116,6 +116,21 @@
                 <p class="small text-secondary mt-2 mb-0">The institute points the address's <strong>A record</strong> to <code>{{ $serverIp }}</code>. The secure certificate is then issued on the server.</p>
             </div>
             @unless($tenant->is_primary)
+                <div class="pf-card mb-3">
+                    <h2>Email</h2>
+                    <p class="small text-secondary">Emails to its students and centres carry <strong>{{ $tenant->name }}</strong> as the sender name{{ $tenant->contact_email ? ' and replies go to ' . $tenant->contact_email : '' }}. To send from its own address, add its mail server (optional).</p>
+                    <form method="POST" action="{{ route('platform-tenant-mail', $tenant->id) }}" class="row g-2">
+                        @csrf
+                        <div class="col-12"><label class="form-label small mb-1" for="mf">Send from</label><input type="email" class="form-control form-control-sm" id="mf" name="mail_from_address" value="{{ old('mail_from_address', $tenant->mail_from_address) }}" placeholder="noreply@institute.com" maxlength="190"></div>
+                        <div class="col-8"><label class="form-label small mb-1" for="mh">Mail server</label><input class="form-control form-control-sm" id="mh" name="mail_host" value="{{ old('mail_host', $tenant->mail_host) }}" placeholder="smtp.hostinger.com" maxlength="190"></div>
+                        <div class="col-4"><label class="form-label small mb-1" for="mp">Port</label><select class="form-select form-select-sm" id="mp" name="mail_port">@foreach([587, 465, 25, 2525] as $p)<option value="{{ $p }}" @selected((int) old('mail_port', $tenant->mail_port ?: 587) === $p)>{{ $p }}</option>@endforeach</select></div>
+                        <div class="col-6"><label class="form-label small mb-1" for="mu">Username</label><input class="form-control form-control-sm" id="mu" name="mail_username" value="{{ old('mail_username', $tenant->mail_username) }}" maxlength="190" autocomplete="off"></div>
+                        <div class="col-6"><label class="form-label small mb-1" for="mw">Password</label><input type="password" class="form-control form-control-sm" id="mw" name="mail_password" maxlength="190" autocomplete="new-password" placeholder="{{ $tenant->mail_password ? 'Saved - leave empty to keep' : '' }}"></div>
+                        <div class="col-6"><label class="form-label small mb-1" for="me">Security</label><select class="form-select form-select-sm" id="me" name="mail_encryption"><option value="tls" @selected($tenant->mail_encryption !== 'ssl')>TLS (587)</option><option value="ssl" @selected($tenant->mail_encryption === 'ssl')>SSL (465)</option></select></div>
+                        <div class="col-6 d-flex align-items-end gap-2"><button class="btn btn-sm btn-pf" type="submit">Save</button>@if($tenant->mail_host)<button class="btn btn-sm btn-link text-danger p-0" type="submit" name="clear_mail" value="1" onclick="return confirm('Remove the own mail server?')">Remove</button>@endif</div>
+                    </form>
+                    <form method="POST" action="{{ route('platform-tenant-mail-test', $tenant->id) }}" class="mt-2">@csrf<button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-envelope me-1"></i>Send me a test email</button> <span class="small text-secondary">{{ $tenant->usesOwnMail() ? 'Uses its own mail server.' : 'Uses the platform mail server.' }}</span></form>
+                </div>
                 <form method="POST" action="{{ route('platform-tenant-status', $tenant->id) }}" class="pf-card">
                     @csrf
                     <h2>Account status</h2>

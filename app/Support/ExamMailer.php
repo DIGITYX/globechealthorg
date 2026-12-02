@@ -243,7 +243,8 @@ class ExamMailer
     /** Real address on the live site; the test inbox anywhere else. */
     public static function deliverTo(?string $email): string
     {
-        $host = strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST));
+        // The installation decides (live or test copy), not the institute whose job is running.
+        $host = strtolower((string) parse_url((string) \App\Support\Tenancy\TenantManager::primaryConfig('app.url'), PHP_URL_HOST));
 
         return $host === self::LIVE_HOST ? (string) $email : (config('mail.exam_test_to') ?: self::TEST_INBOX);
     }

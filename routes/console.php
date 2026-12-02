@@ -9,9 +9,13 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // Run daily at 2 AM to free up pending seats without payment
-Schedule::call(function () {
+// Jobs below run once for every institute on the platform (only GAHSC while tenancy is off).
+// $open = skip institutes whose site is closed.
+$forEach = fn (callable $job, bool $open = true) => fn () => \App\Support\Tenancy\TenantManager::eachTenant(fn () => $job(), $open);
+
+Schedule::call($forEach(function () {
     app(\App\Http\Controllers\AdminController::class)->FreePendingSeatsAfterExpiry();
-})->dailyAt('02:00')->name('free-pending-seats');
+}))->dailyAt('02:00')->name('free-pending-seats');
 
 // Online Exam emails: queue 24-hour reminders and send waiting emails.
 // Also runs from exam pages, so it works even without a cron job.
@@ -23,13 +27,14 @@ Artisan::command('exam:mail {--limit=60}', function () {
 })->purpose('Send Online Exam email notifications');
 // Schedule::call (in-process): Hostinger's PHP has proc_open disabled, so Schedule::command
 // (which starts a child process) fails there.
-Schedule::call(fn () => Artisan::call('exam:mail'))->everyFiveMinutes()->name('exam-mail')->withoutOverlapping();
+Schedule::call($forEach(fn () => Artisan::call('exam:mail')))->everyFiveMinutes()->name('exam-mail')->withoutOverlapping();
 
 // Live invigilation photos: delete them 30 days after results are released.
-Schedule::call(fn () => \App\Http\Controllers\InvigilationController::purgeOldPhotos())->dailyAt('03:00')->name('proctor-photo-purge')->withoutOverlapping();
+Schedule::call($forEach(fn () => \App\Http\Controllers\InvigilationController::purgeOldPhotos(), false))->dailyAt('03:00')->name('proctor-photo-purge')->withoutOverlapping();
 
 // Popular Stories: pick up new uploads from the YouTube channel's RSS feed.
 // Student portal: renewal reminders 30 and 7 days before the portal closes.
-Schedule::call(fn () => \App\Support\PortalNotifier::reminders())->dailyAt('09:00')->name('portal-reminders')->withoutOverlapping();
+Schedule::call($forEach(fn () => \App\Support\PortalNotifier::reminders()))->dailyAt('09:00')->name('portal-reminders')->withoutOverlapping();
 
+// GAHSC's own YouTube channel: primary site only.
 Schedule::call(fn () => \App\Support\YoutubeChannel::sync())->dailyAt('04:30')->name('youtube-sync')->withoutOverlapping();

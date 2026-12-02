@@ -258,6 +258,70 @@ class PlatformController extends Controller
         return back()->with('success', 'Payment marked as not accepted. The institute will see the reason on its "My plan" page.');
     }
 
+    // ------------------------------------------------------------ institute email
+
+    public function saveMail(Request $request, int $id)
+    {
+        $tenant = Tenant::findOrFail($id);
+        abort_if($tenant->is_primary, 404);
+        $data = $request->validate([
+            'mail_from_address' => 'nullable|email|max:190', 'mail_host' => 'nullable|string|max:190|regex:/^[A-Za-z0-9.-]+$/',
+            'mail_port' => 'nullable|integer|in:25,465,587,2525', 'mail_encryption' => 'nullable|in:tls,ssl',
+            'mail_username' => 'nullable|string|max:190', 'mail_password' => 'nullable|string|max:190', 'clear_mail' => 'nullable|boolean',
+        ]);
+        if ($request->boolean('clear_mail')) {
+            $tenant->update(array_fill_keys(['mail_from_address', 'mail_host', 'mail_port', 'mail_encryption', 'mail_username', 'mail_password'], null));
+            self::audit('tenant.mail.cleared', $tenant->slug);
+
+            return back()->with('success', "Own mail server removed. Emails go from the platform address with the institute's name.");
+        }
+        if (filled($data['mail_host'] ?? null) xor filled($data['mail_from_address'] ?? null)) {
+            return back()->withInput()->with('failed', 'Fill both "Send from" and "Mail server", or leave both empty.');
+        }
+        $fill = collect($data)->except(['mail_password', 'clear_mail'])->all();
+        if (filled($data['mail_password'] ?? null)) {
+            $fill['mail_password'] = $data['mail_password'];   // empty = keep the saved one
+        }
+        $tenant->update($fill);
+        self::audit('tenant.mail.saved', $tenant->slug, ['host' => $tenant->mail_host]);
+
+        return back()->with('success', 'Email settings saved.');
+    }
+
+    /** Sends one short test email through the institute's settings to the signed-in super admin. */
+    public function testMail(int $id)
+    {
+        $tenant = Tenant::with('domains')->findOrFail($id);
+        abort_if($tenant->is_primary, 404);
+        $to = Auth::guard('platform')->user()->email;
+        $back = TenantManager::current();
+        // Switching institutes drops the session services; this request keeps its own session.
+        $keep = ['session' => app('session'), 'session.store' => app('session.store'), 'redirect' => app('redirect')];
+        try {
+            TenantManager::activate($tenant);
+            $mailer = config('mail.default');
+            \Illuminate\Support\Facades\Mail::raw('This is a test email for ' . $tenant->name . '. If you can read this, its email settings work.', function ($m) use ($to, $tenant) {
+                $m->to($to)->subject('Test email - ' . $tenant->name);
+            });
+            $msg = $mailer === 'log' ? 'This copy only writes emails to the log (no real sending). Settings are saved.' : 'Test email sent to ' . $to . ' (' . ($mailer === 'tenant' ? 'own mail server' : 'platform mail server') . ').';
+            $ok = true;
+        } catch (Throwable $e) {
+            $msg = 'Could not send: ' . \Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', $e->getMessage()), 200);
+            $ok = false;
+        } finally {
+            if ($back) {
+                TenantManager::activate($back);
+            }
+            foreach ($keep as $name => $service) {
+                app()->instance($name, $service);
+                \Illuminate\Support\Facades\Facade::clearResolvedInstance($name);
+            }
+        }
+        self::audit('tenant.mail.test', $tenant->slug, ['ok' => $ok]);
+
+        return back()->with($ok ? 'success' : 'failed', $msg);
+    }
+
     // ------------------------------------------------------------ settings
 
     public function settings()

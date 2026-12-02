@@ -1675,6 +1675,8 @@ Route::prefix('platform')->controller(\App\Http\Controllers\Platform\PlatformCon
         Route::post('institutes/{id}/subscriptions/{subId}/paid', 'markPaid')->whereNumber(['id', 'subId'])->name('platform-subscription-paid');
         Route::get('institutes/{id}/subscriptions/{subId}/proof', 'proof')->whereNumber(['id', 'subId'])->name('platform-subscription-proof');
         Route::post('institutes/{id}/subscriptions/{subId}/reject', 'rejectProof')->whereNumber(['id', 'subId'])->name('platform-subscription-reject');
+        Route::post('institutes/{id}/mail', 'saveMail')->whereNumber('id')->name('platform-tenant-mail');
+        Route::post('institutes/{id}/mail/test', 'testMail')->whereNumber('id')->name('platform-tenant-mail-test')->middleware('throttle:5,1');
         Route::get('settings', 'settings')->name('platform-settings');
         Route::post('settings', 'saveSettings')->name('platform-settings-save');
         Route::get('plans', 'plans')->name('platform-plans');

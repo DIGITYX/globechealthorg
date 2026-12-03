@@ -1661,6 +1661,9 @@ Route::get("sitemap.xml", [\App\Http\Controllers\SitemapController::class, "inde
 
 // Unknown address: friendly page with a real 404 status (search engines must not index it).
 Route::fallback(function () {
+    if (request()->is('api/*')) {
+        return response()->json(['message' => 'Not found.', 'code' => 'not_found'], 404);
+    }
     return response()->view("error.notfound", [], 404);
 });
 

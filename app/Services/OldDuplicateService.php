@@ -257,7 +257,7 @@ class OldDuplicateService
 
         $subjectCodes = [];
         if ($studentRow && $studentRow->old_course) {
-            $subjectCodes = ClgSubjectOld::where('courseName', $studentRow->old_course)
+            $subjectCodes = ClgSubjectOld::forCourse($studentRow->old_course, $studentRow->old_duration ?? null)
                 ->where('deleted', 0)
                 ->pluck('subject_code', 'subject')
                 ->toArray();

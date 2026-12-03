@@ -295,7 +295,7 @@ class OldTranscriptService
             return [];
         }
 
-        return ClgSubjectOld::where('courseName', $student->old_course)
+        return ClgSubjectOld::forCourse($student->old_course, $student->old_duration ?? null)
             ->where('deleted', 0)
             ->when($student->old_course_department, function ($q, $dept) {
                 return $q->where('department', $dept);
@@ -314,7 +314,7 @@ class OldTranscriptService
             return [];
         }
 
-        return ClgSubjectOld::where('courseName', $student->old_course)
+        return ClgSubjectOld::forCourse($student->old_course, $student->old_duration ?? null)
             ->where('deleted', 0)
             ->when($student->old_course_department, function ($q, $dept) {
                 return $q->where('department', $dept);

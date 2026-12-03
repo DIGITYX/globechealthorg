@@ -7628,7 +7628,7 @@ class AdminController extends Controller
             // so every saved mark row carries its subject code.
             $subjectCodeMap = [];
             if ($courseName) {
-                $subjectCodeMap = ClgSubjectOld::where('courseName', $courseName)
+                $subjectCodeMap = ClgSubjectOld::forCourse($courseName, ClgSubjectOld::studentDurationOld($enrollmentNo))
                     ->where('deleted', 0)
                     ->whereNotNull('subject_code')
                     ->where('subject_code', '!=', '')
@@ -10908,7 +10908,7 @@ class AdminController extends Controller
 
         // Load subjects from ClgSubjectOld (old syllabus) — same as the institute edit page
         $courses = ClgSubjectOld::where('deleted', 0)
-            ->where('courseName', $data->old_course)
+            ->forCourse($data->old_course, $data->old_duration ?? null)
             ->when($data->old_course_department, function ($q, $dept) {
                 return $q->where('department', $dept);
             })
@@ -11015,7 +11015,7 @@ class AdminController extends Controller
         // so every saved mark row carries its subject code.
         $subjectCodeMap = [];
         if ($courseName) {
-            $subjectCodeMap = ClgSubjectOld::where('courseName', $courseName)
+            $subjectCodeMap = ClgSubjectOld::forCourse($courseName, ClgSubjectOld::studentDurationOld($enrollmentNo))
                 ->where('deleted', 0)
                 ->whereNotNull('subject_code')
                 ->where('subject_code', '!=', '')
@@ -11715,7 +11715,7 @@ class AdminController extends Controller
         // Subject codes from the old syllabus (clg_subject_old.subject_code).
         $subjectCodes = [];
         if ($student && $student->old_course) {
-            $subjectCodes = ClgSubjectOld::where('courseName', $student->old_course)
+            $subjectCodes = ClgSubjectOld::forCourse($student->old_course, $student->old_duration ?? null)
                 ->where('deleted', 0)
                 ->pluck('subject_code', 'subject')
                 ->toArray();

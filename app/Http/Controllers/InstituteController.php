@@ -2924,7 +2924,7 @@ class InstituteController extends Controller
         // (same pattern as the admin controller) so only relevant codes are shown.
         $subjectCodes = [];
         if ($studentsprofile->old_course) {
-            $subjectCodes = ClgSubjectOld::where('courseName', $studentsprofile->old_course)
+            $subjectCodes = ClgSubjectOld::forCourse($studentsprofile->old_course, $studentsprofile->old_duration ?? null)
                 ->where('deleted', 0)
                 ->whereNotNull('subject_code')
                 ->where('subject_code', '!=', '')
@@ -2963,7 +2963,7 @@ class InstituteController extends Controller
         // Course duration from the old syllabus (e.g. "2 Years").
         $courseDuration = '';
         if ($studentsprofile->old_course) {
-            $courseDuration = ClgSubjectOld::where('courseName', $studentsprofile->old_course)
+            $courseDuration = ClgSubjectOld::forCourse($studentsprofile->old_course, $studentsprofile->old_duration ?? null)
                 ->where('deleted', 0)
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')
@@ -3543,7 +3543,7 @@ class InstituteController extends Controller
 
         // Load subjects from ClgSubjectOld (old syllabus) instead of academic Syllabus
         $courses = ClgSubjectOld::where('deleted', 0)
-            ->where('courseName', $data->old_course)
+            ->forCourse($data->old_course, $data->old_duration ?? null)
             ->when($data->old_course_department, function ($q, $dept) {
                 return $q->where('department', $dept);
             })
@@ -3589,7 +3589,7 @@ class InstituteController extends Controller
             // so every saved mark row carries its subject code.
             $subjectCodeMap = [];
             if ($courseName) {
-                $subjectCodeMap = ClgSubjectOld::where('courseName', $courseName)
+                $subjectCodeMap = ClgSubjectOld::forCourse($courseName, ClgSubjectOld::studentDurationOld($enrollmentNo))
                     ->where('deleted', 0)
                     ->whereNotNull('subject_code')
                     ->where('subject_code', '!=', '')
@@ -3715,7 +3715,7 @@ class InstituteController extends Controller
         // Subject name => subject_code lookup from the old syllabus table.
         $subjectCodeMap = [];
         if ($courseName) {
-            $subjectCodeMap = ClgSubjectOld::where('courseName', $courseName)
+            $subjectCodeMap = ClgSubjectOld::forCourse($courseName, ClgSubjectOld::studentDurationOld($enrollmentNo))
                 ->where('deleted', 0)
                 ->whereNotNull('subject_code')
                 ->where('subject_code', '!=', '')

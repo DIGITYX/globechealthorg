@@ -11836,16 +11836,31 @@ function dsFormatDisplay(dateStr) {
         let cfAddFeesCache = {};        // dept -> { course||duration: feeRow }
         let cfAddPendingEdit = {};      // dept -> { course||duration: {fee1, fee2, fee3, old, consultant} }
 
-        // Capture any unsaved fee inputs on the current page before it is re-rendered.
+        // True when every typed value equals the saved one (0 when nothing is saved).
+        // Save All only sends rows that really changed, so a row shown from an old
+        // copy can never overwrite fees saved meanwhile.
+        // Global: the Academics Old and 22-26 fee editors (other script blocks) use it too.
+        window.feeRowUnchanged = function (vals, saved, map) {
+            saved = saved || {};
+            return Object.keys(map).every(function (k) {
+                return (parseFloat(vals[k]) || 0) === (parseFloat(saved[map[k]]) || 0);
+            });
+        };
+        const CF_FIELD_MAP = { fee1: 'center_fee1', fee2: 'center_fee2', fee3: 'center_fee3', old1: 'old_fee1', old2: 'old_fee2', old3: 'old_fee3', consultant: 'consultant_fee' };
+
+        // Capture changed fee inputs on the current page before it is re-rendered.
         function cacheCfAddPageEdits(dept) {
-            if (!dept || !cfAddPendingEdit[dept]) cfAddPendingEdit[dept] = {};
+            if (!dept) return;
+            if (!cfAddPendingEdit[dept]) cfAddPendingEdit[dept] = {};
+            const saved = cfAddFeesCache[dept] || {};
             $('#cf-add-tbody tr').each(function () {
                 const course = $(this).data('course');
                 if (!course) return;
                 // Key includes duration — same-name courses with different durations
                 // must cache their edits independently.
                 const duration = $(this).data('duration') || '';
-                cfAddPendingEdit[dept][course + '||' + duration] = {
+                const key = course + '||' + duration;
+                const vals = {
                     fee1: $(this).find('.cf-fee1').val(),
                     fee2: $(this).find('.cf-fee2').val(),
                     fee3: $(this).find('.cf-fee3').val(),
@@ -11854,6 +11869,11 @@ function dsFormatDisplay(dateStr) {
                     old3: $(this).find('.cf-old-fee3').val(),
                     consultant: $(this).find('.cf-consultant-fee').val()
                 };
+                if (feeRowUnchanged(vals, saved[key], CF_FIELD_MAP)) {
+                    delete cfAddPendingEdit[dept][key];
+                } else {
+                    cfAddPendingEdit[dept][key] = vals;
+                }
             });
         }
 
@@ -11994,6 +12014,7 @@ function dsFormatDisplay(dateStr) {
             if (!lastCfAddDept) return; // nothing to search until a department is chosen
             clearTimeout(cfAddSearchTimer);
             cfAddSearchTimer = setTimeout(function () {
+                cacheCfAddPageEdits(lastCfAddDept); // keep typed values before the rows change
                 loadCenterFeeAddTable(lastCfAddDept, 1);
             }, 300);
         });
@@ -12039,6 +12060,15 @@ function dsFormatDisplay(dateStr) {
                     if (cfAddPendingEdit[dept] && cfAddPendingEdit[dept][savedKey]) {
                         delete cfAddPendingEdit[dept][savedKey];
                     }
+                    // Keep the saved-fees copy current, so a page shown again
+                    // displays these values (not the ones from when it first loaded).
+                    if (!cfAddFeesCache[dept]) cfAddFeesCache[dept] = {};
+                    cfAddFeesCache[dept][savedKey] = Object.assign({}, cfAddFeesCache[dept][savedKey] || {}, {
+                        course: course, duration: duration,
+                        center_fee1: feeData.fee1, center_fee2: feeData.fee2, center_fee3: feeData.fee3,
+                        old_fee1: feeData.old1, old_fee2: feeData.old2, old_fee3: feeData.old3, consultant_fee: feeData.consultant
+                    });
+                    if (typeof cfViewFeesCache !== "undefined") delete cfViewFeesCache[dept]; // View Center Fee shows fresh values next time
                     if (btn) {
                         btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Saved');
                         const row = btn.closest('tr');
@@ -12419,19 +12449,28 @@ function dsFormatDisplay(dateStr) {
 
         // Capture any unsaved fee inputs on the current page before re-render.
         function cacheOcfAddPageEdits(dept) {
-            if (!dept || !ocfAddPendingEdit[dept]) ocfAddPendingEdit[dept] = {};
+            if (!dept) return;
+            if (!ocfAddPendingEdit[dept]) ocfAddPendingEdit[dept] = {};
+            const saved = ocfAddFeesCache[dept] || {};
             $('#ocf-add-tbody tr').each(function () {
                 const course = $(this).data('course');
                 if (!course) return;
                 // Key includes duration — same-name courses with different durations
                 // must cache their edits independently.
                 const duration = $(this).data('duration') || '';
-                ocfAddPendingEdit[dept][course + '||' + duration] = {
+                const key = course + '||' + duration;
+                const vals = {
                     old1: $(this).find('.ocf-old-fee1').val(),
                     old2: $(this).find('.ocf-old-fee2').val(),
                     old3: $(this).find('.ocf-old-fee3').val(),
                     consultant: $(this).find('.ocf-consultant-fee').val()
                 };
+                // Only rows that really changed (see feeRowUnchanged).
+                if (feeRowUnchanged(vals, saved[key], { old1: 'old_fee1', old2: 'old_fee2', old3: 'old_fee3', consultant: 'consultant_fee' })) {
+                    delete ocfAddPendingEdit[dept][key];
+                } else {
+                    ocfAddPendingEdit[dept][key] = vals;
+                }
             });
         }
 
@@ -17995,17 +18034,26 @@ function dsFormatDisplay(dateStr) {
 
         // Capture any unsaved fee inputs on the current page before re-render.
         function cacheOcf226AddPageEdits(dept) {
-            if (!dept || !ocf226AddPendingEdit[dept]) ocf226AddPendingEdit[dept] = {};
+            if (!dept) return;
+            if (!ocf226AddPendingEdit[dept]) ocf226AddPendingEdit[dept] = {};
+            const saved = ocf226AddFeesCache[dept] || {};
             $('#ocf226-add-tbody tr').each(function () {
                 const course = $(this).data('course');
                 if (!course) return;
-                ocf226AddPendingEdit[dept][course] = {
+                const key = course + '||' + ($(this).data('duration') || '');
+                const vals = {
                     old1: $(this).find('.ocf226-old-fee1').val(),
                     old2: $(this).find('.ocf226-old-fee2').val(),
                     old3: $(this).find('.ocf226-old-fee3').val(),
                     newfee: $(this).find('.ocf226-new-fee').val(),
                     consultant: $(this).find('.ocf226-consultant-fee').val()
                 };
+                // Only rows that really changed (see feeRowUnchanged).
+                if (feeRowUnchanged(vals, saved[key], { old1: 'old_fee1', old2: 'old_fee2', old3: 'old_fee3', newfee: 'new_fee', consultant: 'consultant_fee' })) {
+                    delete ocf226AddPendingEdit[dept][key];
+                } else {
+                    ocf226AddPendingEdit[dept][key] = vals;
+                }
             });
         }
 

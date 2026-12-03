@@ -1,6 +1,8 @@
 {{--
     Public pages: discourage copying of text and images (select, copy, cut,
-    right-click, image drag, Ctrl/Cmd + C, X, U, S, A). Form fields and anything
+    right-click, image drag, Ctrl/Cmd + C, X, U, S, A, P) and printing. A page that
+    must print the visitor's own receipt/acknowledgement opts in with an element
+    carrying data-allow-print. Form fields and anything
     inside .allow-copy keep working normally. This is a deterrent only: screenshots,
     view-source and browser tools cannot be blocked by any website.
 --}}
@@ -9,6 +11,10 @@
     body.copy-guard { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     body.copy-guard :is(input, textarea, select, [contenteditable="true"], .allow-copy, .allow-copy *) { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
     body.copy-guard img { -webkit-user-drag: none; }
+    @media print {
+        body.copy-guard:not(.allow-print) > * { display: none !important; }
+        body.copy-guard:not(.allow-print)::before { content: 'Printing of this page is not permitted.'; display: block; padding: 40px; font: 16px sans-serif; }
+    }
 </style>
 <script>
 (function () {
@@ -17,6 +23,8 @@
     };
     var start = function () {
         document.body.classList.add('copy-guard');
+        var allowPrint = !!document.querySelector('[data-allow-print]');
+        if (allowPrint) document.body.classList.add('allow-print');
         document.addEventListener('contextmenu', function (e) { if (!editable(e.target)) e.preventDefault(); });
         ['copy', 'cut'].forEach(function (type) {
             document.addEventListener(type, function (e) { if (!editable(e.target) && !editable(document.activeElement)) e.preventDefault(); });
@@ -25,7 +33,7 @@
         document.addEventListener('keydown', function (e) {
             if (!(e.ctrlKey || e.metaKey) || editable(e.target)) return;
             var k = (e.key || '').toLowerCase();
-            if (['c', 'x', 'u', 's', 'a'].indexOf(k) !== -1) e.preventDefault();
+            if (['c', 'x', 'u', 's', 'a'].indexOf(k) !== -1 || (k === 'p' && !allowPrint)) e.preventDefault();
         });
     };
     if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);

@@ -75,7 +75,7 @@
         <p>Thank you for applying to join the {{ org_short('GAHSC') }} Consultant Network. Your application has been successfully received.</p>
         <div class="ref">Consultant Application Reference<b id="refno">—</b></div>
         <p>Your profile may be reviewed against current or future consultancy requirements. If your expertise matches a suitable requirement, {{ org_short('GAHSC') }} may contact you. Submission does not guarantee consultant appointment or assignment.</p>
-        <button class="btn o" type="button" onclick="window.print()">Print Acknowledgement</button>
+        <button class="btn o" type="button" onclick="window.print()" data-allow-print>Print Acknowledgement</button>
       </div>
     </div>
   </div>

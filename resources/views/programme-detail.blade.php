@@ -38,7 +38,6 @@
                     </div>
                     <div class="d-flex flex-wrap gap-2 mt-4 no-print">
                         <a href="{{ route('online-application') }}?department={{ urlencode($course->department) }}&course={{ urlencode($course->academic_course_name) }}" class="btn web-btn-3 fze-1 font-500 rounded-2 shadow-sm px-4"><i class="bi bi-pencil-square me-1"></i>Apply Now</a>
-                        <button type="button" class="btn web-btn-2 fze-1 font-500 rounded-2 shadow-sm px-4" id="pd-print"><i class="bi bi-printer me-1"></i>Print / Save PDF</button>
                     </div>
                     @php
                         $sections = array_filter([
@@ -149,12 +148,6 @@
         #programme-detail .pd-name { font-weight: 600; flex: 1 1 260px; }
         #programme-detail .pd-meta { font-size: 13px; color: #6c5a5a; }
         #programme-detail .pd-topic { padding: 6px 16px 10px; }
-        @media print {
-            nav.navbar, header, footer, .no-print { display: none !important; }
-            #programme-detail { background: #fff; padding: 0 !important; }
-            #programme-detail .card { box-shadow: none !important; border: 0 !important; }
-            #programme-detail .pd-subject { break-inside: avoid-page; }
-        }
     </style>
     @endsection
     @section('extrajs')
@@ -167,14 +160,6 @@
                 all().forEach(function (d) { d.open = open; });
                 btn.textContent = open ? 'Collapse all' : 'Expand all';
             });
-            var opened = [];
-            window.addEventListener('beforeprint', function () {
-                opened = [];
-                all().forEach(function (d) { if (!d.open) { opened.push(d); d.open = true; } });
-            });
-            window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); });
-            var p = document.getElementById('pd-print');
-            if (p) p.addEventListener('click', function () { window.print(); });
         })();
     </script>
     @endsection

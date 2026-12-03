@@ -253,6 +253,7 @@
     </div>
     @endif
 
+    <span data-allow-print hidden></span>
     <x-Footer />
 
     @section('extrajs')

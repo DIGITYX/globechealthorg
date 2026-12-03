@@ -339,7 +339,7 @@ footer{text-align:center;padding:24px;font-size:13px;color:var(--muted);border-t
         <div class="ref">Your Application Number<b id="refno">—</b></div>
         <p style="font-size:13px">Keep this number. Enter it under <b>Your Progress → Check Application Status</b> anytime to see whether the Council has approved or rejected the registration.</p>
         <p>Your information may be reviewed before employer-related activities are facilitated. Registration does not automatically constitute approval, accreditation, certification, endorsement or statutory recognition.</p>
-        <button class="btn o" type="button" onclick="window.print()">Print Acknowledgement</button>
+        <button class="btn o" type="button" onclick="window.print()" data-allow-print>Print Acknowledgement</button>
       </div>
     </div>
   </div>

@@ -10497,11 +10497,12 @@ class AdminController extends Controller
         // (clg_skill_development_22_26.duration), NOT clg_subject_22_26 (which is
         // empty for many legacy courses). Fall back to the syllabus row only when
         // the course record has no duration.
-        $duration = \App\Models\ClgSkillDevelopment226::where('course', $student->old_course)
+        $duration = ClgSubject::matchedDuration($student->old_course, $student->old_duration ?? null)
+            ?: \App\Models\ClgSkillDevelopment226::where('course', $student->old_course)
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')
                 ->value('duration')
-            ?: ClgSubject::where('courseName', $student->old_course)
+            ?: ClgSubject::forCourse($student->old_course, $student->old_duration ?? null)
                 ->where('deleted', 0)
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')
@@ -11948,7 +11949,7 @@ class AdminController extends Controller
 
         // Load subjects from ClgSubject (clg_subject syllabus) — same as the institute edit page
         $courses = ClgSubject::where('deleted', 0)
-            ->where('courseName', $data->old_course)
+            ->forCourse($data->old_course, $data->old_duration ?? null)
             ->when($data->old_course_department, function ($q, $dept) {
                 return $q->where('department', $dept);
             })
@@ -12028,7 +12029,7 @@ class AdminController extends Controller
         // Subject name => subject_code lookup from the 22-26 syllabus table.
         $subjectCodeMap = [];
         if ($courseName) {
-            $subjectCodeMap = ClgSubject::where('courseName', $courseName)
+            $subjectCodeMap = ClgSubject::forCourse($courseName, ClgSubject::studentDuration226($enrollmentNo))
                 ->where('deleted', 0)
                 ->whereNotNull('subject_code')
                 ->where('subject_code', '!=', '')
@@ -12506,7 +12507,7 @@ class AdminController extends Controller
         // Subject codes from the 22-26 syllabus (clg_subject.subject_code).
         $subjectCodes = [];
         if ($student && $student->old_course) {
-            $subjectCodes = ClgSubject::where('courseName', $student->old_course)
+            $subjectCodes = ClgSubject::forCourse($student->old_course, $student->old_duration ?? null)
                 ->where('deleted', 0)
                 ->pluck('subject_code', 'subject')
                 ->toArray();
@@ -12588,7 +12589,7 @@ class AdminController extends Controller
         // Course duration from the 22-26 syllabus (e.g. "2 Years").
         $courseDuration = '';
         if ($student && $student->old_course) {
-            $courseDuration = ClgSubject::where('courseName', $student->old_course)
+            $courseDuration = ClgSubject::forCourse($student->old_course, $student->old_duration ?? null)
                 ->where('deleted', 0)
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')
@@ -14264,7 +14265,7 @@ class AdminController extends Controller
         // ── Course duration from syllabus (e.g. "3 Months", "2 Years") ──
         $courseDuration = '';
         if ($student->old_course) {
-            $courseDuration = \App\Models\ClgSubject::where('courseName', $student->old_course)
+            $courseDuration = \App\Models\ClgSubject::forCourse($student->old_course, $student->old_duration ?? null)
                 ->where('deleted', 0)
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')

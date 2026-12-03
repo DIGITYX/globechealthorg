@@ -3836,7 +3836,7 @@ class InstituteController extends Controller
         // (same pattern as the admin controller) so only relevant codes are shown.
         $subjectCodes = [];
         if ($studentsprofile->old_course) {
-            $subjectCodes = ClgSubject::where('courseName', $studentsprofile->old_course)
+            $subjectCodes = ClgSubject::forCourse($studentsprofile->old_course, $studentsprofile->old_duration ?? null)
                 ->where('deleted', 0)
                 ->whereNotNull('subject_code')
                 ->where('subject_code', '!=', '')
@@ -3875,7 +3875,7 @@ class InstituteController extends Controller
         // Course duration from the 22-26 syllabus (e.g. "2 Years").
         $courseDuration = '';
         if ($studentsprofile->old_course) {
-            $courseDuration = ClgSubject::where('courseName', $studentsprofile->old_course)
+            $courseDuration = ClgSubject::forCourse($studentsprofile->old_course, $studentsprofile->old_duration ?? null)
                 ->where('deleted', 0)
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')
@@ -3897,7 +3897,7 @@ class InstituteController extends Controller
 
         // Load subjects from ClgSubject (clg_subject syllabus)
         $courses = ClgSubject::where('deleted', 0)
-            ->where('courseName', $data->old_course)
+            ->forCourse($data->old_course, $data->old_duration ?? null)
             ->when($data->old_course_department, function ($q, $dept) {
                 return $q->where('department', $dept);
             })
@@ -3978,7 +3978,7 @@ class InstituteController extends Controller
         // Subject name => subject_code lookup from the 22-26 syllabus table.
         $subjectCodeMap = [];
         if ($courseName) {
-            $subjectCodeMap = ClgSubject::where('courseName', $courseName)
+            $subjectCodeMap = ClgSubject::forCourse($courseName, ClgSubject::studentDuration226($enrollmentNo))
                 ->where('deleted', 0)
                 ->whereNotNull('subject_code')
                 ->where('subject_code', '!=', '')

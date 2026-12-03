@@ -408,9 +408,10 @@ class Duplicate226Service
         $certificateNo = $dupNo;
 
         // Duration + exam month/year — same sources as the original certificate.
-        $duration = \App\Models\ClgSkillDevelopment226::where('course', $student->old_course)
+        $duration = ClgSubject::matchedDuration($student->old_course, $student->old_duration ?? null)
+            ?: \App\Models\ClgSkillDevelopment226::where('course', $student->old_course)
                 ->whereNotNull('duration')->where('duration', '!=', '')->value('duration')
-            ?: ClgSubject::where('courseName', $student->old_course)
+            ?: ClgSubject::forCourse($student->old_course, $student->old_duration ?? null)
                 ->where('deleted', 0)
                 ->whereNotNull('duration')->where('duration', '!=', '')
                 ->value('duration')
@@ -545,7 +546,7 @@ class Duplicate226Service
 
         $subjectCodes = [];
         if ($student && $student->old_course) {
-            $subjectCodes = ClgSubject::where('courseName', $student->old_course)
+            $subjectCodes = ClgSubject::forCourse($student->old_course, $student->old_duration ?? null)
                 ->where('deleted', 0)
                 ->pluck('subject_code', 'subject')
                 ->toArray();
@@ -597,7 +598,7 @@ class Duplicate226Service
         // Course duration from the 22-26 syllabus.
         $courseDuration = '';
         if ($student && $student->old_course) {
-            $courseDuration = ClgSubject::where('courseName', $student->old_course)
+            $courseDuration = ClgSubject::forCourse($student->old_course, $student->old_duration ?? null)
                 ->where('deleted', 0)
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')

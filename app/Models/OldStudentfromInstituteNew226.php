@@ -53,11 +53,11 @@ class OldStudentfromInstituteNew226 extends Model
 
     public function expectedSemesterTerms226(): \Illuminate\Support\Collection
     {
-        $key = ($this->old_course ?? '') . '|' . ($this->old_course_department ?? '');
+        $key = ($this->old_course ?? '') . '|' . ($this->old_course_department ?? '') . '|' . ($this->old_duration ?? '');
 
         if (!array_key_exists($key, self::$expectedTerms226Cache)) {
             self::$expectedTerms226Cache[$key] = ClgSubject::where('deleted', 0)
-                ->where('courseName', $this->old_course)
+                ->forCourse($this->old_course, $this->old_duration ?? null)
                 ->when($this->old_course_department, function ($q, $dept) {
                     return $q->where('department', $dept);
                 })

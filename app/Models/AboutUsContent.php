@@ -1965,9 +1965,33 @@ TEXT);
      * that its admin has not saved yet is not filled with GAHSC's text (which carries
      * GAHSC's own accreditations and claims): ContentNotReady shows "being prepared".
      */
+    /** All saved rows, read once per request (header, footer and page share them). */
+    private static array $rowsMemo = [];
+
+    public static function rowsFor(string $page): \Illuminate\Support\Collection
+    {
+        $key = (string) \Illuminate\Support\Facades\DB::connection()->getDatabaseName();
+        if (!isset(self::$rowsMemo[$key])) {
+            self::$rowsMemo = [$key => self::query()->orderBy('id')->get()->groupBy('page')];
+        }
+
+        return self::$rowsMemo[$key][$page] ?? new \Illuminate\Database\Eloquent\Collection();
+    }
+
+    public static function forgetRows(): void
+    {
+        self::$rowsMemo = [];
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => self::forgetRows());
+        static::deleted(fn () => self::forgetRows());
+    }
+
     public static function page(string $page): array
     {
-        if (function_exists('brand_tenant') && brand_tenant() && !self::query()->where('page', $page)->exists()) {
+        if (function_exists('brand_tenant') && brand_tenant() && self::rowsFor($page)->isEmpty()) {
             $cfg = self::allPages()[$page] ?? [];
             throw new \App\Exceptions\ContentNotReady((string) ($cfg['nav'] ?? $cfg['label'] ?? ucwords(str_replace('-', ' ', $page))));
         }
@@ -1980,10 +2004,7 @@ TEXT);
     {
         $sections = self::allPages()[$page]['sections'] ?? [];
 
-        $rows = self::query()
-            ->where('page', $page)
-            ->get()
-            ->groupBy('section');
+        $rows = self::rowsFor($page)->groupBy('section');
 
         $map = [];
         foreach ($sections as $section => $cfg) {
@@ -2037,10 +2058,7 @@ TEXT);
      */
     public static function mapRaw(string $page): array
     {
-        $rows = self::query()
-            ->where('page', $page)
-            ->get()
-            ->groupBy('section');
+        $rows = self::rowsFor($page)->groupBy('section');
 
         $map = [];
         foreach ($rows as $section => $group) {

@@ -31,7 +31,7 @@
 
 
 
-                        <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" class="rounded-circle mb-2" style="height:9vh; width:9vh;">
+                        <img loading="lazy" decoding="async" src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" class="rounded-circle mb-2" style="height:9vh; width:9vh;">
 
 
 
@@ -302,7 +302,7 @@
 
 
 
-                                            <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" style="height:5vh; width:5vh;" class="rounded-circle shadow-sm">
+                                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" style="height:5vh; width:5vh;" class="rounded-circle shadow-sm">
 
 
 
@@ -838,7 +838,7 @@
 
 
 
-                                                    <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="web-site-logo" style="width: 10vh; height: 10vh;">
+                                                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="web-site-logo" style="width: 10vh; height: 10vh;">
 
 
 
@@ -6953,7 +6953,7 @@
 
 
 
-                                                            <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" id="profile-logo-preview" class="rounded-circle mb-3" style="height: 12vh; width: 12vh;">
+                                                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" id="profile-logo-preview" class="rounded-circle mb-3" style="height: 12vh; width: 12vh;">
 
 
 
@@ -7417,7 +7417,7 @@
 
 
 
-                                                            <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" id="logo-upload-preview" class="rounded-circle mb-3" style="height: 15vh; width: 15vh;">
+                                                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" id="logo-upload-preview" class="rounded-circle mb-3" style="height: 15vh; width: 15vh;">
 
 
 

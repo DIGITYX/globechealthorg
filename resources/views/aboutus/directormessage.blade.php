@@ -70,7 +70,7 @@
                     <div class="card mb-lg-0 mb-5 border-0 shadow bg-transparent rounded-pill py-2">
                         <div class="row g-0">
                             <div class="col-md-4 d-flex justify-content-center align-items-center">
-                                <img src="https://img.freepik.com/free-photo/casual-coworkers-long-hair-executives-explaining_1134-692.jpg?t=st=1742536166~exp=1742539766~hmac=f44035da19d5839b03890aa049bf0efc9fe4c46dfd2a8814d3a506d4eeb08e99&w=996" class="img-fluid rounded-circle three-img" alt="insdustry">
+                                <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/casual-coworkers-long-hair-executives-explaining_1134-692.jpg?t=st=1742536166~exp=1742539766~hmac=f44035da19d5839b03890aa049bf0efc9fe4c46dfd2a8814d3a506d4eeb08e99&w=996" class="img-fluid rounded-circle three-img" alt="insdustry">
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
@@ -85,7 +85,7 @@
                     <div class="card mb-lg-0 mb-5 border-0 shadow bg-transparent rounded-pill py-2">
                         <div class="row g-0">
                             <div class="col-md-4 d-flex justify-content-center align-items-center">
-                                <img src="https://img.freepik.com/free-photo/happy-successful-businessman_53876-89038.jpg?t=st=1742536301~exp=1742539901~hmac=f2e28c74964341f231f57e95cbfb3b65a8a05b09768799a6ada2bd5f0d4de97d&w=996" class="img-fluid rounded-circle three-img" alt="jobready">
+                                <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/happy-successful-businessman_53876-89038.jpg?t=st=1742536301~exp=1742539901~hmac=f2e28c74964341f231f57e95cbfb3b65a8a05b09768799a6ada2bd5f0d4de97d&w=996" class="img-fluid rounded-circle three-img" alt="jobready">
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
@@ -100,7 +100,7 @@
                     <div class="card mb-lg-0 mb-5 border-0 shadow bg-transparent rounded-pill py-2">
                         <div class="row g-0">
                             <div class="col-md-4 d-flex justify-content-center align-items-center">
-                                <img src="https://img.freepik.com/free-photo/female-doctor-lab-coat-white-isolated-wearing-virtual-reality-glasses-touch-air_343596-6585.jpg?t=st=1742536382~exp=1742539982~hmac=e03e43d1bc9e7feb7c2acf7808df496a6765803eb34bc5f60645f98435628aca&w=996" class="img-fluid rounded-circle three-img" alt="health">
+                                <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/female-doctor-lab-coat-white-isolated-wearing-virtual-reality-glasses-touch-air_343596-6585.jpg?t=st=1742536382~exp=1742539982~hmac=e03e43d1bc9e7feb7c2acf7808df496a6765803eb34bc5f60645f98435628aca&w=996" class="img-fluid rounded-circle three-img" alt="health">
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
@@ -121,10 +121,10 @@
         <div class="container-fluid">
             <div class="row p-lg-5 p-3 mb-lg-4">
                 <div class="col-md-7 d-flex justify-content-end align-items-center ps-lg-5">
-                    <img src="https://img.freepik.com/free-photo/two-businessman-looking-smiling-woman-giving-presentation-flip-chart_23-2147923352.jpg?t=st=1742548156~exp=1742551756~hmac=b9d0f142c817abcc1e8cbe5eb1b9feb5f6ebd4a14b71ff435e34be00bb9dcdbf&w=996" alt="" class="drectorinfo-img-1 rounded-5 shadow-sm">
+                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/two-businessman-looking-smiling-woman-giving-presentation-flip-chart_23-2147923352.jpg?t=st=1742548156~exp=1742551756~hmac=b9d0f142c817abcc1e8cbe5eb1b9feb5f6ebd4a14b71ff435e34be00bb9dcdbf&w=996" alt="" class="drectorinfo-img-1 rounded-5 shadow-sm">
                 </div>
                 <div class="col-md-5 position-relative rounded-5">
-                    <img src="https://img.freepik.com/free-photo/successful-financier-showing-smartphone_1262-3117.jpg?t=st=1742548542~exp=1742552142~hmac=bf56cfe67035c24ff7ed4a24f3d896125d5fca9f4d5b6f48af6af8da066de30a&w=996" alt="" class="drectorinfo-img-2 position-absolute rounded-5 shadow-sm">
+                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/successful-financier-showing-smartphone_1262-3117.jpg?t=st=1742548542~exp=1742552142~hmac=bf56cfe67035c24ff7ed4a24f3d896125d5fca9f4d5b6f48af6af8da066de30a&w=996" alt="" class="drectorinfo-img-2 position-absolute rounded-5 shadow-sm">
                     <div class="video-overlay position-absolute rounded-5 d-flex justify-content-center align-items-center">
                         <a href="javascript:void(0)" class="btn shadow rounded-circle btn-outline-warning"><i class="fa-solid fa-circle-play"></i></a>
                     </div>

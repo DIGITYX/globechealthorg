@@ -7,7 +7,7 @@
 <meta name="description" content="Get in touch with {{ org_name('Globe Allied Healthcare Skill Council') }}, Kolkata.">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="/lib/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--maroon:#7a0000;--maroon-d:#4d0000;--green:#4cb54c;--green-d:#2f7d32;--orange:#f59e2c;--cream:#fffdee;--ink:#2a1d1d;--muted:#6f5f5f;--card:#fff;--line:#f0e3cf;--r:22px;--shadow:0 18px 50px rgba(122,0,0,.14)}
 *{box-sizing:border-box;margin:0;padding:0}

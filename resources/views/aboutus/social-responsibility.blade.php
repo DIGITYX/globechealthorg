@@ -24,7 +24,7 @@
                 <div class="col-md-6 ps-lg-5 px-3 px-lg-0 pt-4">
                     <div class="card border-0 shadow-sm rounded-5 mt-4">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/watercolor-background-with-hands-protecting-world-illustration_53876-103065.jpg?t=st=1746881054~exp=1746884654~hmac=8b7c6021528962e52f8581b49e9a9b925fd1b7cefd71a996bf1de7d10d59954a&w=740" class="img-1">
+                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/watercolor-background-with-hands-protecting-world-illustration_53876-103065.jpg?t=st=1746881054~exp=1746884654~hmac=8b7c6021528962e52f8581b49e9a9b925fd1b7cefd71a996bf1de7d10d59954a&w=740" class="img-1">
                         </div>
                     </div>
                 </div>
@@ -77,42 +77,42 @@
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-4">
+                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-4">
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/women-are-stand-holding-seedlings-are-dry-land-warming-world_1150-16297.jpg?t=st=1747041357~exp=1747044957~hmac=4daa37935889b16e0097855c60f9fbca12bbf2283556291712b4398d2367cf6f&w=996" alt="img-2" class="img-5">
+                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/women-are-stand-holding-seedlings-are-dry-land-warming-world_1150-16297.jpg?t=st=1747041357~exp=1747044957~hmac=4daa37935889b16e0097855c60f9fbca12bbf2283556291712b4398d2367cf6f&w=996" alt="img-2" class="img-5">
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/kids-holding-their-hands-clover_23-2148210500.jpg?t=st=1747029934~exp=1747033534~hmac=6a4468ab8e1000684aabb88f853191846c6686009ba008ec03c2d3fb67c96169&w=996" alt="img-2" class="img-6">
+                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/kids-holding-their-hands-clover_23-2148210500.jpg?t=st=1747029934~exp=1747033534~hmac=6a4468ab8e1000684aabb88f853191846c6686009ba008ec03c2d3fb67c96169&w=996" alt="img-2" class="img-6">
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-4">
+                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-4">
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/view-man-handling-money-funds-wealth-prosperity_23-2151660785.jpg?t=st=1747040903~exp=1747044503~hmac=377e6b2377b4e86db1ab143b2f46063930d17360626cea214abbbcfc2a680ae2&w=1380" alt="img-2" class="img-5">
+                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/view-man-handling-money-funds-wealth-prosperity_23-2151660785.jpg?t=st=1747040903~exp=1747044503~hmac=377e6b2377b4e86db1ab143b2f46063930d17360626cea214abbbcfc2a680ae2&w=1380" alt="img-2" class="img-5">
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/kids-holding-their-hands-clover_23-2148210500.jpg?t=st=1747029934~exp=1747033534~hmac=6a4468ab8e1000684aabb88f853191846c6686009ba008ec03c2d3fb67c96169&w=996" alt="img-2" class="img-6">
+                            <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/kids-holding-their-hands-clover_23-2148210500.jpg?t=st=1747029934~exp=1747033534~hmac=6a4468ab8e1000684aabb88f853191846c6686009ba008ec03c2d3fb67c96169&w=996" alt="img-2" class="img-6">
                         </div>
                     </div>
                 </div>
@@ -139,13 +139,13 @@
         </div>
     </section>
     @section('extracsscdns')
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css" integrity="sha512-17EgCFERpgZKcm0j0fEq1YCJuyAWdz9KUtv1EjVuaOz8pDnh/0nZxmU6BBXwaaxqoi9PQXnRWqlcDB027hgv9A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css" integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/lib/slick/1.9.0/slick-theme.min.css" integrity="sha512-17EgCFERpgZKcm0j0fEq1YCJuyAWdz9KUtv1EjVuaOz8pDnh/0nZxmU6BBXwaaxqoi9PQXnRWqlcDB027hgv9A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/lib/slick/1.9.0/slick.min.css" integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/lib/swiper/11/swiper-bundle.min.css" />
     @endsection
     @section('extrajscdns')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="/lib/slick/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="/lib/swiper/11/swiper-bundle.min.js"></script>
     @endsection
     @section('extracss')
     <style>

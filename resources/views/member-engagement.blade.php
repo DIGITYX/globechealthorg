@@ -7,7 +7,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="description" content="Connect, participate, contribute and grow with {{ org_short('GAHSC') }} member engagement activities.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="/lib/fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/membership.css') }}">
 </head>
 <body>

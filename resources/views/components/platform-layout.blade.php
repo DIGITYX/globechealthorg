@@ -7,8 +7,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Platform' }} · Institute Platform</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/lib/bootstrap/5.3.3/bootstrap.min.css" rel="stylesheet">
+    <link href="/lib/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root { --pf-ink: #0f172a; --pf-muted: #64748b; --pf-line: #e2e8f0; --pf-bg: #f6f7fb; --pf-brand: #4338ca; --pf-brand-2: #6366f1; }
@@ -49,6 +49,6 @@
     @if($errors->any())<div class="alert alert-danger" role="alert"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
     {{ $slot }}
 </main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/lib/bootstrap/5.3.3/bootstrap.bundle.min.js"></script>
 </body>
 </html>

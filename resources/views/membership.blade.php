@@ -6,7 +6,7 @@
 <title>Membership | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <meta name="description" content="Join the {{ org_short('GAHSC') }} membership community: connect, learn, participate, contribute and grow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="/lib/fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/membership.css') }}">
 </head>
 <body>

@@ -26,19 +26,19 @@
         <div class="container-fluid position-absolute three-container">
             <div class="row px-5 student-img">
                 <div class="col-md-3 pe-3">
-                    <img src="https://img.freepik.com/free-photo/group-six-indian-businessman-suits-posed-outdoor-winter-day-europe-looking-laptop_627829-13345.jpg?t=st=1743146702~exp=1743150302~hmac=3b1428aa9053b7c17bea3ff53effae7f3b8cfd96a7f25f6228ff29d7745eed58&w=996" alt="" class="img-three w-100">
+                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/group-six-indian-businessman-suits-posed-outdoor-winter-day-europe-looking-laptop_627829-13345.jpg?t=st=1743146702~exp=1743150302~hmac=3b1428aa9053b7c17bea3ff53effae7f3b8cfd96a7f25f6228ff29d7745eed58&w=996" alt="" class="img-three w-100">
                 </div>
                 <div class="col-md-3 pe-3">
-                    <img src="https://img.freepik.com/free-photo/focused-students-browsing-tablet-computer-talking_1262-14928.jpg?t=st=1743146501~exp=1743150101~hmac=8b9f67f197dee30f0072769da2b08bc559f0950b9a9a9b3cea18600367df038d&w=996" alt="" class="img-three w-100">
+                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/focused-students-browsing-tablet-computer-talking_1262-14928.jpg?t=st=1743146501~exp=1743150101~hmac=8b9f67f197dee30f0072769da2b08bc559f0950b9a9a9b3cea18600367df038d&w=996" alt="" class="img-three w-100">
                 </div>
                 <div class="col-md-3 pe-3">
-                    <img src="https://img.freepik.com/free-photo/cheerful-students-celebrating_23-2147656139.jpg?t=st=1743146827~exp=1743150427~hmac=fa429a871fd9367fe03443da7b499224bfffce4951b115a28bc12fa2073ec4c2&w=996" alt="" class="img-three w-100">
+                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/cheerful-students-celebrating_23-2147656139.jpg?t=st=1743146827~exp=1743150427~hmac=fa429a871fd9367fe03443da7b499224bfffce4951b115a28bc12fa2073ec4c2&w=996" alt="" class="img-three w-100">
                 </div>
                 <div class="col-md-3 pe-3">
-                    <img src="https://img.freepik.com/free-photo/financial-expert-explaining-interns-how-plan-corporate-budget_1262-14921.jpg?t=st=1743146873~exp=1743150473~hmac=faf052a71c261462ab5870027e20e8a90e640e7c0d1653c6cb885ee299931414&w=996" alt="" class="img-three w-100">
+                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/financial-expert-explaining-interns-how-plan-corporate-budget_1262-14921.jpg?t=st=1743146873~exp=1743150473~hmac=faf052a71c261462ab5870027e20e8a90e640e7c0d1653c6cb885ee299931414&w=996" alt="" class="img-three w-100">
                 </div>
                 <div class="col-md-3">
-                    <img src="https://img.freepik.com/free-photo/financial-expert-explaining-interns-how-plan-corporate-budget_1262-14921.jpg?t=st=1743146873~exp=1743150473~hmac=faf052a71c261462ab5870027e20e8a90e640e7c0d1653c6cb885ee299931414&w=996" alt="" class="img-three w-100">
+                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/financial-expert-explaining-interns-how-plan-corporate-budget_1262-14921.jpg?t=st=1743146873~exp=1743150473~hmac=faf052a71c261462ab5870027e20e8a90e640e7c0d1653c6cb885ee299931414&w=996" alt="" class="img-three w-100">
                 </div>
             </div>
         </div>
@@ -74,7 +74,7 @@
         <div class="container-fluid d-flex justify-content-center align-items-center">
             <div class="row w-75 align-items-center" style="padding-bottom: 20vh;">
                 <div class="col-md-6 d-lg-flex justify-content-end align-items-center pe-lg-5 py-3 position-relative">
-                    <img src="https://img.freepik.com/free-photo/group-six-south-asian-indian-mans-traditional-casual-business-wear-standing-making-selfie-mobile-phone-together_627829-1794.jpg?t=st=1743157773~exp=1743161373~hmac=af2cb56000cb958b0333ccc069847cb57c4d6d4257877d6936ef15f30dafb923&w=996" alt="" class="row-img rounded-3 shadow-sm ">
+                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/group-six-south-asian-indian-mans-traditional-casual-business-wear-standing-making-selfie-mobile-phone-together_627829-1794.jpg?t=st=1743157773~exp=1743161373~hmac=af2cb56000cb958b0333ccc069847cb57c4d6d4257877d6936ef15f30dafb923&w=996" alt="" class="row-img rounded-3 shadow-sm ">
                     <div class="card position-absolute rounded-2 shadow-sm mt-lg-0 mt-4" style="top: 70%; left: 10%; width: 70%;">
                         <div class="card-body">
                             <h6 class="main-font fze-1 text-center fw-bold">{{ $ss['story_card']['title'] ?? 'Student Success Story' }}</h6>
@@ -187,12 +187,12 @@
     @endsection
 
     @section('extracsscdns')
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css" integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css" integrity="sha512-17EgCFERpgZKcm0j0fEq1YCJuyAWdz9KUtv1EjVuaOz8pDnh/0nZxmU6BBXwaaxqoi9PQXnRWqlcDB027hgv9A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/lib/slick/1.9.0/slick.min.css" integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/lib/slick/1.9.0/slick-theme.min.css" integrity="sha512-17EgCFERpgZKcm0j0fEq1YCJuyAWdz9KUtv1EjVuaOz8pDnh/0nZxmU6BBXwaaxqoi9PQXnRWqlcDB027hgv9A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     @endsection
 
     @section('extrajscdns')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="/lib/slick/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     @endsection
     @section ('extrajs')
     <script>

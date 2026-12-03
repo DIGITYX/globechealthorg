@@ -252,7 +252,7 @@
     @section('extracss')
     <style>
         /* The mock's typeface (Poppins), loaded only for this page. */
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+        @import url('/lib/fonts/fonts.css');
 
         /* ── Page shell (mock: body/hero/sections) ── */
         .af-hero {

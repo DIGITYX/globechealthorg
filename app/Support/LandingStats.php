@@ -49,7 +49,9 @@ class LandingStats
     public static function values(?array $keys = null): array
     {
         $rows = LandingStatistic::all()->keyBy('stat_key');
-        $dynamic = self::dynamic();
+        // Visitors' pages: the live counts are cached for 5 minutes (the student
+        // count scans the certificate tables and was most of the home page time).
+        $dynamic = \Illuminate\Support\Facades\Cache::remember('landing-stats-dynamic', 300, fn () => self::dynamic());
         $keys = $keys ?? array_keys($dynamic);
 
         $values = [];

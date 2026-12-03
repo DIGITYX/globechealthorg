@@ -26,7 +26,7 @@
         <div class="container-fluid d-flex justify-content-center align-items-center py-4">
             <div class="row p-lg-5 px-3 align-items-center" style="width: 85%;">
                 <div class="col-md-6">
-                    <img src="https://img.freepik.com/free-photo/people-writing-new-project_23-2147656739.jpg?t=st=1742896784~exp=1742900384~hmac=f5808f9caad2ecbdf1f43055cbea5f068868fa7d69bc06f18a1edd30c675522a&w=996" alt="accre-img" class="row-img rounded-3">
+                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/people-writing-new-project_23-2147656739.jpg?t=st=1742896784~exp=1742900384~hmac=f5808f9caad2ecbdf1f43055cbea5f068868fa7d69bc06f18a1edd30c675522a&w=996" alt="accre-img" class="row-img rounded-3">
                 </div>
                 <div class="col-md-6 pt-lg-0 pt-3 ps-lg-5">
                     <h1 class="main-font fw-bold fze-4">{{ $aa['intro']['title'] ?? 'Recognitions & Approvals' }}</h1>
@@ -80,7 +80,7 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
+                        <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
                     </div>
                     @endforeach
                 </div>

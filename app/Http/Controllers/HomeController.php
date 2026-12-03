@@ -213,7 +213,9 @@ class HomeController extends Controller
                 "WHEN choose_duration LIKE '%month%' " .
                 "  THEN CAST(choose_duration AS UNSIGNED) " .
                 "ELSE 999999 END ASC"
-            )->pluck('choose_duration');
+            )->pluck('choose_duration')
+            // levels (e.g. "Level 4.5") after the durations
+            ->sortBy(fn ($d) => str_starts_with((string) $d, 'Level') ? 1 : 0)->values();
 
         return view('department-courses', compact('departmentRow', 'courses', 'durations', 'duration'));
     }

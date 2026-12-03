@@ -225,14 +225,14 @@ class LmsLearnController extends Controller
     }
 
     /** Published learning courses for the student's course (head-office content for now). */
-    private function courses(array $s)
+    public static function courses(array $s)
     {
         return DB::table('lms_courses')->where('status', 'published')->whereNull('institute_id')->where('course_name', $s['course'])
             ->orderBy('title')->get()->map(fn ($c) => (array) $c);
     }
 
     /** Published lessons; a quiz counts only once it has questions. */
-    private function visibleLessons($moduleIds)
+    public static function visibleLessons($moduleIds)
     {
         $withQuestions = DB::table('lms_quiz_questions')->distinct()->pluck('lms_lesson_id')->flip();
 
@@ -240,21 +240,21 @@ class LmsLearnController extends Controller
             ->filter(fn ($l) => $l->type !== 'quiz' || isset($withQuestions[$l->id]))->values();
     }
 
-    private function doneIds($lessonIds, array $s)
+    public static function doneIds($lessonIds, array $s)
     {
         return DB::table('lms_progress')->whereIn('lms_lesson_id', $lessonIds)->where('student_source', $s['source'])->where('enrollment_no', $s['enrollment_no'])
             ->whereNotNull('completed_at')->pluck('lms_lesson_id')->flip();
     }
 
-    private function stats(int $courseId, array $s): array
+    public static function stats(int $courseId, array $s): array
     {
-        $ids = $this->visibleLessons(DB::table('lms_modules')->where('lms_course_id', $courseId)->pluck('id'))->pluck('id');
-        $done = $this->doneIds($ids, $s)->count();
+        $ids = self::visibleLessons(DB::table('lms_modules')->where('lms_course_id', $courseId)->pluck('id'))->pluck('id');
+        $done = self::doneIds($ids, $s)->count();
 
         return ['total' => $ids->count(), 'done' => $done, 'pct' => $ids->count() ? (int) floor(100 * $done / $ids->count()) : 0];
     }
 
-    private function lessonOf(int $courseId, int $lessonId): object
+    public static function lessonOf(int $courseId, int $lessonId): object
     {
         $l = DB::table('lms_lessons as l')->join('lms_modules as m', 'm.id', '=', 'l.lms_module_id')
             ->where('l.id', $lessonId)->where('m.lms_course_id', $courseId)->where('l.is_published', true)->select('l.*')->first();
@@ -263,7 +263,7 @@ class LmsLearnController extends Controller
         return $l;
     }
 
-    private function touch(int $lessonId, array $s, bool $complete): void
+    public static function touch(int $lessonId, array $s, bool $complete): void
     {
         $now = now('UTC');
         $key = ['lms_lesson_id' => $lessonId, 'student_source' => $s['source'], 'enrollment_no' => $s['enrollment_no']];

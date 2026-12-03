@@ -9,6 +9,7 @@ use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
@@ -29,6 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // SaaS: pick the institute from the web address before the session starts
         // (each institute has its own database, cookies and session folder).
         $middleware->web(prepend: [\App\Http\Middleware\IdentifyTenant::class]);
+        $middleware->api(prepend: [\App\Http\Middleware\IdentifyTenant::class]);
         $middleware->web(append: [\App\Http\Middleware\EnforcePlanFeatures::class]);
 
         $middleware->alias([
@@ -36,6 +38,8 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        // Mobile app API: errors are always JSON.
+        $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*') || $request->expectsJson());
         // SaaS: another institute's information page that its admin has not written yet
         // (thrown inside a view, so it can arrive wrapped): "being prepared", never logged.
         $notReady = function (\Throwable $e): ?\App\Exceptions\ContentNotReady {

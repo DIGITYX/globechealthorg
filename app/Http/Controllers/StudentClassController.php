@@ -109,7 +109,7 @@ class StudentClassController extends Controller
     }
 
     /** Classes for this student's course, matching any session / batch / centre limit. */
-    private function mine(array $s)
+    public static function mine(array $s)
     {
         return DB::table('online_classes as c')->leftJoin('staff_members as t', 't.id', '=', 'c.teacher_id')
             ->select('c.*', 't.name as teacher_name')

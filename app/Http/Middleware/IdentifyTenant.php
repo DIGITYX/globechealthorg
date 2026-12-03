@@ -34,6 +34,9 @@ class IdentifyTenant
         TenantManager::activate($tenant);
         // A closed institute's admin can still sign in and renew (EnforcePlanFeatures keeps them on "My plan").
         if (!$platformPath && !$tenant->isOpen() && !$request->is(...self::RENEW_PATHS)) {
+            if ($request->is('api/*')) {
+                return response()->json(['message' => 'This institute is not available right now.', 'code' => 'institute_closed'], 503);
+            }
             return response()->view('platform.closed', ['tenant' => $tenant, 'reason' => $tenant->closedReason()], 503);
         }
 

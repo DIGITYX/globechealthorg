@@ -168,6 +168,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('invigilate') }}"><i class="bi bi-camera-video me-2"></i>live invigilation</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-exam-mode') }}"><i class="bi bi-diagram-3 me-2"></i>exam mode (online / offline)</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-staff') }}"><i class="bi bi-people me-2"></i>staff &amp; roles</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-app-signins') }}"><i class="bi bi-phone me-2"></i>mobile app sign-ins</li>
         </ul>
     </div>
 

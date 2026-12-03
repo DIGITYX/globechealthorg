@@ -845,6 +845,11 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminStaffCont
     Route::post("admin/staff", "store")->name("admin-staff-store");
     Route::post("admin/staff/{staff}", "update")->name("admin-staff-update");
     Route::get("admin/exam-mode", "examModes")->name("admin-exam-mode");
+});
+// Mobile app: students signed in on the app (admin can sign one out).
+Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminAppSigninController::class)->group(function () {
+    Route::get("admin/app-signins", "index")->name("admin-app-signins");
+    Route::post("admin/app-signins/{id}/revoke", "revoke")->whereNumber('id')->name("admin-app-signins-revoke");
     Route::post("admin/exam-mode", "decideExamMode")->name("admin-exam-mode-decide");
 });
 // Online Exam Portal (students). Only these exam pages are time-gated; the student portal is always open.

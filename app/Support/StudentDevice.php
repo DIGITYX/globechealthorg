@@ -26,20 +26,34 @@ class StudentDevice
 
     public static function signIn(string $source, string $enrollment): void
     {
+        $token = self::claim($source, $enrollment, (string) request()->userAgent(), request()->ip());
+        if ($token !== null) {
+            session(['student_device_token' => $token]);
+        }
+    }
+
+    /**
+     * Make a new device (a browser or the mobile app) the student's only signed-in
+     * device. Returns its device token, or null when the feature is off or failed.
+     */
+    public static function claim(string $source, string $enrollment, string $userAgent, ?string $ip, ?string $label = null): ?string
+    {
         if (!self::enabled()) {
-            return;
+            return null;
         }
         try {
             $token = Str::random(48);
             $key = self::key($source, $enrollment);
-            $row = ['token' => $token, 'device' => self::label((string) request()->userAgent()), 'ip' => request()->ip(), 'signed_in_at' => now('UTC'), 'updated_at' => now()];
+            $row = ['token' => $token, 'device' => Str::limit($label ?? self::label($userAgent), 120, ''), 'ip' => $ip, 'signed_in_at' => now('UTC'), 'updated_at' => now()];
             $updated = DB::table('student_devices')->where('student_key', $key)->update($row + ['sign_ins' => DB::raw('sign_ins + 1')]);
             if (!$updated) {
                 DB::table('student_devices')->insert($row + ['student_key' => $key, 'created_at' => now()]);
             }
-            session(['student_device_token' => $token]);
+
+            return $token;
         } catch (Throwable $e) {
             report($e);   // never block a sign-in because of this
+            return null;
         }
     }
 

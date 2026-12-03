@@ -38,3 +38,10 @@ Schedule::call($forEach(fn () => \App\Support\PortalNotifier::reminders()))->dai
 
 // GAHSC's own YouTube channel: primary site only.
 Schedule::call(fn () => \App\Support\YoutubeChannel::sync())->dailyAt('04:30')->name('youtube-sync')->withoutOverlapping();
+
+// Speed: WebP copies of the public images (nginx serves them to browsers that accept WebP).
+Artisan::command('images:webp {--limit=400}', function () {
+    $r = \App\Support\WebpImages::run((int) $this->option('limit'));
+    $this->info("converted: {$r['converted']}, kept original: {$r['skipped']}, failed: {$r['failed']}, saved: " . round($r['saved_bytes'] / 1048576, 1) . ' MB');
+})->purpose('Make WebP copies of public images');
+Schedule::call(fn () => \App\Support\WebpImages::run(100))->everyTenMinutes()->name('images-webp')->withoutOverlapping();

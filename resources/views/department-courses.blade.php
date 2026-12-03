@@ -63,7 +63,7 @@
                                 @forelse($courses as $course)
                                     <tr>
                                         <th scope="row" class="text-capitalize main-font fze text-center">{{ $loop->iteration }}</th>
-                                        <td class="text-capitalize main-font fze text-center">{{ $course->academic_course_name }}</td>
+                                        <td class="text-capitalize main-font fze text-center"><a href="{{ route('programme-detail', [$course->id, \Illuminate\Support\Str::slug($course->academic_course_name) ?: 'course']) }}" class="text-reset">{{ $course->academic_course_name }}</a></td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->academic_course_short_name }}</td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->choose_eligibility }}</td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->course_level ?: $course->choose_duration }}</td>
@@ -71,7 +71,9 @@
                                         <td class="text-capitalize main-font fze text-center">{{ $course->choose_sem_or_year }}</td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->choose_sem_or_year_count }}</td>
                                         <td class="text-capitalize main-font fze text-center">₹{{ number_format((float) $course->academic_total_fees, 2) }}</td>
-                                        <td class="text-capitalize main-font fze text-center">
+                                        <td class="text-capitalize main-font fze text-center text-nowrap">
+                                            <a href="{{ route('programme-detail', [$course->id, \Illuminate\Support\Str::slug($course->academic_course_name) ?: 'course']) }}"
+                                                class="btn btn-outline-secondary shadow-none fze font-500 me-1">Details</a>
                                             <a href="{{ route('online-application') }}?department={{ urlencode($course->department) }}&course={{ urlencode($course->academic_course_name) }}"
                                                 class="btn btn-primary shadow-none border-0 fze font-500">Apply Now</a>
                                         </td>

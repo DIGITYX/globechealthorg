@@ -1091,6 +1091,25 @@ class HomeController extends Controller
         return view('course-detail', compact('course'));
     }
 
+    /**
+     * Public programme page for an academic course (create_courses): key facts,
+     * overview, objectives, outcomes, the subject-wise syllabus and careers.
+     * The slug is cosmetic; a wrong or missing slug redirects to the canonical URL.
+     */
+    public function ProgrammeDetail($id, $slug = null)
+    {
+        $course = CreateCourse::findOrFail($id);
+        $canonical = route('programme-detail', [$course->id, \Illuminate\Support\Str::slug($course->academic_course_name) ?: 'course']);
+        if (url()->current() !== $canonical) {
+            return redirect($canonical, 301);
+        }
+        $subjects = \App\Models\Syllabus::where('course', $course->academic_course_name)->orderBy('id')->get();
+        $hours = $subjects->sum(fn ($s) => (is_numeric($s->theory_max_hours) ? (int) $s->theory_max_hours : 0) + (is_numeric($s->practical_max_hours) ? (int) $s->practical_max_hours : 0));
+        $terms = $subjects->groupBy(fn ($s) => trim(implode(' – ', array_filter([$s->year, $s->semester]))));
+
+        return view('programme-detail', compact('course', 'subjects', 'terms', 'hours', 'canonical'));
+    }
+
     public function CareerPaths()
     {
         $careerPaths = CareerPathContent::where("is_visible", true)

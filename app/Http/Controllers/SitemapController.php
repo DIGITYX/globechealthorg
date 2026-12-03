@@ -42,6 +42,9 @@ class SitemapController extends Controller
             foreach (CourseContent::pluck('id') as $id) {
                 $urls[] = ['loc' => route('course-detail', $id), 'priority' => '0.8'];
             }
+            foreach (\App\Models\CreateCourse::get(['id', 'academic_course_name']) as $course) {
+                $urls[] = ['loc' => route('programme-detail', [$course->id, \Illuminate\Support\Str::slug($course->academic_course_name) ?: 'course']), 'priority' => '0.8'];
+            }
             foreach (CreateDepartment::pluck('academic_department_name') as $department) {
                 $urls[] = ['loc' => route('department-courses', $department), 'priority' => '0.8'];
             }

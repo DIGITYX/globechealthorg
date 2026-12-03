@@ -215,7 +215,7 @@ class HomeController extends Controller
                 "ELSE 999999 END ASC"
             )->pluck('choose_duration')
             // levels (e.g. "Level 4.5") after the durations
-            ->sortBy(fn ($d) => str_starts_with((string) $d, 'Level') ? '1' . str_pad((string) (float) substr($d, 6), 8, '0', STR_PAD_LEFT) : '0', SORT_STRING)->values();
+            ->sortBy(fn ($d) => str_starts_with((string) $d, 'Level') ? '1' . sprintf('%08.2f', (float) substr((string) $d, 6)) : '0', SORT_STRING)->values();
 
         return view('department-courses', compact('departmentRow', 'courses', 'durations', 'duration'));
     }

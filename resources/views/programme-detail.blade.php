@@ -14,7 +14,7 @@
                 <div class="card-body">
                     <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                         <h2 class="fw-bold fze-4 second-font text-capitalize mb-0">programme details</h2>
-                        <a href="{{ route('department-courses', $course->department) }}" class="btn web-btn-2 fze font-500"><i class="bi bi-arrow-left me-1"></i>All {{ $course->department }}</a>
+                        <a href="{{ route('department-courses', $course->department) }}" class="btn web-btn-2 fze font-500 pd-back"><i class="bi bi-arrow-left me-1"></i>All {{ $course->department }}</a>
                     </div>
                 </div>
             </div>
@@ -120,6 +120,10 @@
     </section>
     @section('extracss')
     <style>
+        #programme-detail .pd-back { white-space: normal; text-align: left; max-width: 100%; }
+        #programme-detail .card, #programme-detail .card-body { min-width: 0; }
+        #programme-detail .pd-html, #programme-detail h1 { overflow-wrap: anywhere; }
+        #programme-detail .pd-subject summary .pd-name { min-width: 0; }
         #programme-detail { background-color: {{ brand('soft', '#F9EFC8') }}; min-height: 100vh; }
         #programme-detail .pd-fact { background: #fff3e3; border-radius: 8px; padding: 10px 14px; height: 100%; }
         #programme-detail .pd-fact span { display: block; font-size: 12px; color: #6c5a5a; text-transform: uppercase; letter-spacing: .03em; }

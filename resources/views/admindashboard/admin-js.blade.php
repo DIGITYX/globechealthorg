@@ -16,6 +16,18 @@
     .activity-delete-image i { font-size: 11px; color: #fff; }
 </style>
 <script>
+    // Compact page list for long paginations: 1 … 4 5 [6] 7 8 … 112 (null = gap).
+    window.gahscPageList = function (current, last) {
+        current = parseInt(current, 10) || 1; last = parseInt(last, 10) || 1;
+        var out = [], prev = 0;
+        for (var p = 1; p <= last; p++) {
+            if (p === 1 || p === last || Math.abs(p - current) <= 2) {
+                if (prev && p - prev > 1) out.push(null);
+                out.push(p); prev = p;
+            }
+        }
+        return out;
+    };
     // Global toast helper (declared at top-level scope so all blocks — inside and
     // outside $(document).ready — can use it)
     // Mobile & Aadhaar inputs — digits only, capped at 10 / 12 digits
@@ -6093,7 +6105,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         var currentPage = res.current_page || 1;
                         var pagination = '<nav><ul class="pagination pagination-sm">';
                         pagination += '<li class="page-item ' + (currentPage <= 1 ? 'disabled' : '') + '"><a class="page-link fze s226-subjects-page-link" href="javascript:void(0)" data-page="' + (currentPage - 1) + '">&laquo;</a></li>';
-                        for (var p = 1; p <= totalPages; p++) {
+                        for (const p of gahscPageList(currentPage, totalPages)) {
+                            if (p === null) { pagination += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                             pagination += '<li class="page-item ' + (p === currentPage ? 'active' : '') + '"><a class="page-link fze s226-subjects-page-link" href="javascript:void(0)" data-page="' + p + '">' + p + '</a></li>';
                         }
                         pagination += '<li class="page-item ' + (currentPage >= totalPages ? 'disabled' : '') + '"><a class="page-link fze s226-subjects-page-link" href="javascript:void(0)" data-page="' + (currentPage + 1) + '">&raquo;</a></li>';
@@ -8210,7 +8223,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         const current = response.current_page;
                         const last = response.last_page;
                         paginationHtml += `<li class="page-item ${current <= 1 ? 'disabled' : ''}"><a class="page-link course-page-link shadow-none fze" href="#" data-page="${current - 1}">Previous</a></li>`;
-                        for (let p = 1; p <= last; p++) {
+                        for (const p of gahscPageList(current, last)) {
+                            if (p === null) { paginationHtml += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                             paginationHtml += `<li class="page-item ${p === current ? 'active' : ''}"><a class="page-link course-page-link shadow-none fze" href="#" data-page="${p}">${p}</a></li>`;
                         }
                         paginationHtml += `<li class="page-item ${current >= last ? 'disabled' : ''}"><a class="page-link course-page-link shadow-none fze" href="#" data-page="${current + 1}">Next</a></li>`;
@@ -11982,7 +11996,8 @@ function dsFormatDisplay(dateStr) {
                     const last = res.last_page;
                     let paginationHtml = '<nav class="mt-3"><ul class="pagination pagination-sm justify-content-center mb-0">';
                     paginationHtml += `<li class="page-item ${current <= 1 ? 'disabled' : ''}"><a class="page-link cf-add-page-link shadow-none fze" href="#" data-page="${current - 1}">Previous</a></li>`;
-                    for (let p = 1; p <= last; p++) {
+                    for (const p of gahscPageList(current, last)) {
+                        if (p === null) { paginationHtml += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                         paginationHtml += `<li class="page-item ${p === current ? 'active' : ''}"><a class="page-link cf-add-page-link shadow-none fze" href="#" data-page="${p}">${p}</a></li>`;
                     }
                     paginationHtml += `<li class="page-item ${current >= last ? 'disabled' : ''}"><a class="page-link cf-add-page-link shadow-none fze" href="#" data-page="${current + 1}">Next</a></li>`;
@@ -12287,7 +12302,8 @@ function dsFormatDisplay(dateStr) {
                     const last = res.last_page;
                     let paginationHtml = '<nav class="mt-3"><ul class="pagination pagination-sm justify-content-center mb-0">';
                     paginationHtml += `<li class="page-item ${current <= 1 ? 'disabled' : ''}"><a class="page-link cf-view-page-link shadow-none fze" href="#" data-page="${current - 1}">Previous</a></li>`;
-                    for (let p = 1; p <= last; p++) {
+                    for (const p of gahscPageList(current, last)) {
+                        if (p === null) { paginationHtml += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                         paginationHtml += `<li class="page-item ${p === current ? 'active' : ''}"><a class="page-link cf-view-page-link shadow-none fze" href="#" data-page="${p}">${p}</a></li>`;
                     }
                     paginationHtml += `<li class="page-item ${current >= last ? 'disabled' : ''}"><a class="page-link cf-view-page-link shadow-none fze" href="#" data-page="${current + 1}">Next</a></li>`;
@@ -16184,7 +16200,8 @@ function dsFormatDisplay(dateStr) {
                 if (lastPage > 1) {
                     pagHtml += '<nav><ul class="pagination pagination-sm mb-0 fze">';
                     pagHtml += '<li class="page-item' + (response.current_page <= 1 ? ' disabled' : '') + '"><a class="page-link uni-course-page" href="#" data-page="' + (response.current_page - 1) + '">&laquo;</a></li>';
-                    for (let p = 1; p <= lastPage; p++) {
+                    for (const p of gahscPageList(response.current_page, lastPage)) {
+                        if (p === null) { pagHtml += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                         pagHtml += '<li class="page-item' + (p === response.current_page ? ' active' : '') + '"><a class="page-link uni-course-page" href="#" data-page="' + p + '">' + p + '</a></li>';
                     }
                     pagHtml += '<li class="page-item' + (response.current_page >= lastPage ? ' disabled' : '') + '"><a class="page-link uni-course-page" href="#" data-page="' + (response.current_page + 1) + '">&raquo;</a></li>';
@@ -16407,7 +16424,8 @@ function dsFormatDisplay(dateStr) {
                         if (res.prev_page_url) {
                             pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldDepartments(' + (res.current_page - 1) + ')">Previous</a></li>';
                         }
-                        for (var p = 1; p <= res.last_page; p++) {
+                        for (const p of gahscPageList(res.current_page, res.last_page)) {
+                            if (p === null) { pagination += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                             pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldDepartments(' + p + ')">' + p + '</a></li>';
                         }
                         if (res.next_page_url) {
@@ -16553,7 +16571,8 @@ function dsFormatDisplay(dateStr) {
                         if (res.prev_page_url) {
                             pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldCourses(' + (res.current_page - 1) + ')">Previous</a></li>';
                         }
-                        for (var p = 1; p <= res.last_page; p++) {
+                        for (const p of gahscPageList(res.current_page, res.last_page)) {
+                            if (p === null) { pagination += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                             pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldCourses(' + p + ')">' + p + '</a></li>';
                         }
                         if (res.next_page_url) {
@@ -16646,7 +16665,8 @@ function dsFormatDisplay(dateStr) {
                         if (res.prev_page_url) {
                             pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldSubjects(' + (res.current_page - 1) + ')">Previous</a></li>';
                         }
-                        for (var p = 1; p <= res.last_page; p++) {
+                        for (const p of gahscPageList(res.current_page, res.last_page)) {
+                            if (p === null) { pagination += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                             pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldSubjects(' + p + ')">' + p + '</a></li>';
                         }
                         if (res.next_page_url) {
@@ -16875,7 +16895,8 @@ function dsFormatDisplay(dateStr) {
                         if (res.prev_page_url) {
                             pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadAcademicsOldViewCourses(' + (res.current_page - 1) + ')">Previous</a></li>';
                         }
-                        for (var p = 1; p <= res.last_page; p++) {
+                        for (const p of gahscPageList(res.current_page, res.last_page)) {
+                            if (p === null) { pagination += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                             pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadAcademicsOldViewCourses(' + p + ')">' + p + '</a></li>';
                         }
                         if (res.next_page_url) {
@@ -18692,7 +18713,8 @@ function dsFormatDisplay(dateStr) {
                         if (res.prev_page_url) {
                             pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadDepartments226(' + (res.current_page - 1) + ')">Previous</a></li>';
                         }
-                        for (var p = 1; p <= res.last_page; p++) {
+                        for (const p of gahscPageList(res.current_page, res.last_page)) {
+                            if (p === null) { pagination += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                             pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadDepartments226(' + p + ')">' + p + '</a></li>';
                         }
                         if (res.next_page_url) {
@@ -18937,7 +18959,8 @@ function dsFormatDisplay(dateStr) {
                         if (res.prev_page_url) {
                             pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadAcademics226ViewCourses(' + (res.current_page - 1) + ')">Previous</a></li>';
                         }
-                        for (var p = 1; p <= res.last_page; p++) {
+                        for (const p of gahscPageList(res.current_page, res.last_page)) {
+                            if (p === null) { pagination += '<li class="page-item disabled"><span class="page-link fze">&hellip;</span></li>'; continue; }
                             pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadAcademics226ViewCourses(' + p + ')">' + p + '</a></li>';
                         }
                         if (res.next_page_url) {

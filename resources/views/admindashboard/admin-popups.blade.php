@@ -468,6 +468,10 @@
             <input type="text" class="form-control shadow-none text-capitalize main-font fze" id="course-hours" name="course-hours" placeholder="e.g. 360">
           </div>
           <div class="mb-3">
+            <label for="course-level" class="form-label main-font fze text-capitalize">level <small class="text-muted">(optional, e.g. Level 4.5 — shown on the website instead of the duration)</small></label>
+            <input type="text" class="form-control shadow-none main-font fze" id="course-level" name="course-level" maxlength="50" placeholder="e.g. Level 4.5">
+          </div>
+          <div class="mb-3">
             <label for="choose-sem-or-year" class="form-label main-font fze text-capitalize">choose semester/year</label>
             <select class="form-select shadow-none text-capitalize main-font fze" id="choose-sem-or-year" name="choose-sem-or-year">
               <option value="" class="text-capitalize main-font fze">Choose Semester or Year</option>

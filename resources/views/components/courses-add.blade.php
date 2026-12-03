@@ -69,6 +69,10 @@
                 <input type="text" class="form-control main-font fze shadow-none" id="course-hours" name="course-hours" placeholder="e.g. 360">
             </div>
             <div class="col-md-12 mb-2">
+                <label for="course-level" class="form-label text-capitalize main-font fze">level <small class="text-muted">(optional, e.g. Level 4.5 — shown on the website instead of the duration)</small></label>
+                <input type="text" class="form-control main-font fze shadow-none" id="course-level" name="course-level" maxlength="50" placeholder="e.g. Level 4.5">
+            </div>
+            <div class="col-md-12 mb-2">
                 <label for="academic-admission-fees" class="form-label text-capitalize main-font fze">admission fees</label>
                 <input type="text" class="form-control main-font fze shadow-none" id="academic-admission-fees" name="academic-admission-fees">
             </div>

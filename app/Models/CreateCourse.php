@@ -11,7 +11,7 @@ class CreateCourse extends Model
     public $table = 'create_courses';
     protected $fillable = [
         'department', 'choose_course', 'academic_course_name', 'academic_course_short_name',
-        'choose_eligibility', 'choose_duration', 'course_hours', 'choose_sem_or_year', 'choose_sem_or_year_count',
+        'choose_eligibility', 'choose_duration', 'course_hours', 'course_level', 'choose_sem_or_year', 'choose_sem_or_year_count',
         'academic_admission_fees', 'academic_registration_fees', 'academic_semoryearly_fees',
         'academic_total_fees',
         'programme_overview', 'programme_objectives', 'learning_outcomes',

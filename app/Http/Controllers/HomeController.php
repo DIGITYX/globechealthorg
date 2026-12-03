@@ -185,7 +185,8 @@ class HomeController extends Controller
         // Optional course-duration filter (?duration=3%20Months).
         $duration = trim((string) request()->query('duration', ''));
         if ($duration !== '') {
-            $query->where('choose_duration', $duration);
+            // Courses with a level are listed (and filtered) by that level.
+            $query->whereRaw("COALESCE(NULLIF(course_level, ''), choose_duration) = ?", [$duration]);
         }
 
         // Same duration-aware ordering as the admin view-course screen:
@@ -203,7 +204,7 @@ class HomeController extends Controller
 
         // Filter dropdown options — every duration offered in this department.
         $durations = CreateCourse::where('department', $departmentName)
-            ->select('choose_duration')->distinct()->orderByRaw(
+            ->selectRaw("COALESCE(NULLIF(course_level, ''), choose_duration) as choose_duration")->distinct()->orderByRaw(
                 "CASE " .
                 "WHEN choose_duration LIKE '%year%' AND choose_duration LIKE '%month%' " .
                 "  THEN CAST(choose_duration AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(choose_duration, ' ', -2), ' ', 1) AS UNSIGNED) " .

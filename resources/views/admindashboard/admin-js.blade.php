@@ -8172,7 +8172,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                     <td class="text-capitalize main-font fze">${value.academic_course_name}</td>
                                     <td class="text-capitalize main-font fze">${value.academic_course_short_name}</td>
                                     <td class="text-capitalize main-font fze">${value.choose_eligibility}</td>
-                                    <td class="text-capitalize main-font fze">${value.choose_duration}</td>
+                                    <td class="text-capitalize main-font fze">${value.choose_duration}${value.course_level ? '<br><small class="text-muted">' + String(value.course_level).replace(/[&<>"]/g, '') + '</small>' : ''}</td>
                                     <td class="text-capitalize main-font fze">${value.course_hours || '—'}</td>
                                     <td class="text-capitalize main-font fze">${value.choose_sem_or_year}</td>
                                     <td class="text-capitalize main-font fze">${value.choose_sem_or_year_count}</td>
@@ -8186,6 +8186,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                             data-eligibility="${value.choose_eligibility}"
                                             data-duration="${value.choose_duration}"
                                             data-coursehours="${value.course_hours || ''}"
+                                            data-courselevel="${String(value.course_level || '').replace(/[&<>"]/g, '')}"
                                             data-semoryear="${value.choose_sem_or_year}"
                                             data-semyearcount="${value.choose_sem_or_year_count}"
                                             data-admissionfee="${value.academic_admission_fees}"
@@ -8781,6 +8782,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let eligibility   = btn.data('eligibility');
             let duration      = btn.data('duration');
             let coursehours   = btn.data('coursehours');
+            let courselevel   = btn.attr('data-courselevel') || '';
             let semoryear     = btn.data('semoryear');
             let semyearcount  = btn.data('semyearcount');
             let admissionfee  = btn.data('admissionfee');
@@ -8807,6 +8809,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $eligSel.val(eligibility);
             form.find('#choose-duration').val(duration);
             form.find('#course-hours').val(coursehours);
+            form.find('#course-level').val(courselevel);
             form.find('#choose-sem-or-year').val(semoryear);
             form.find('#choose-sem-or-year-count').val(semyearcount);
             form.find('#academic-admission-fees').val(admissionfee);

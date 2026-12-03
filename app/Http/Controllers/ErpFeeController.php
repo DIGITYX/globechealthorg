@@ -69,8 +69,34 @@ class ErpFeeController extends Controller
             ->selectSub(DB::table('erp_fee_accounts')->whereColumn('erp_fee_plan_id', 'p.id')->selectRaw('COUNT(*)'), 'students')
             ->orderBy('p.course_name')->get();
         $courses = DB::table('create_courses')->orderBy('academic_course_name')->pluck('academic_course_name');
+        $missing = $courses->diff($plans->pluck('course_name'))->count();
 
-        return view('erp.fees.plans', ['actor' => self::actor(), 'plans' => $plans, 'courses' => $courses]);
+        return view('erp.fees.plans', ['actor' => self::actor(), 'plans' => $plans, 'courses' => $courses, 'missing' => $missing]);
+    }
+
+    /** A standard fee plan (from the course master) for every course that has no head-office plan yet. No student is charged. */
+    public function storeAllPlans()
+    {
+        $actor = self::actor();
+        $have = DB::table('erp_fee_plans')->whereNull('institute_id')->distinct()->pluck('course_name')->flip();
+        $made = 0;
+        foreach (DB::table('create_courses')->orderBy('academic_course_name')->pluck('academic_course_name') as $course) {
+            $items = isset($have[$course]) ? [] : $this->fees->itemsFromCourse($course);
+            if (!$items) {
+                continue;
+            }
+            DB::transaction(function () use ($course, $items, $actor) {
+                $id = DB::table('erp_fee_plans')->insertGetId(['course_name' => $course, 'name' => $course . ' — standard fees', 'is_active' => true,
+                    'created_by_type' => $actor['type'], 'created_by' => $actor['id'], 'created_at' => now(), 'updated_at' => now()]);
+                foreach ($items as $i => $it) {
+                    DB::table('erp_fee_plan_items')->insert($it + ['erp_fee_plan_id' => $id, 'position' => $i + 1]);
+                }
+            });
+            $made++;
+        }
+        $this->audit('erp.plans_built_from_courses', 'plans:all', ['created' => $made]);
+
+        return back()->with('success', "Fee plans created from the course master: {$made}. No student has been charged; open accounts when you are ready.");
     }
 
     public function storePlan(Request $request)

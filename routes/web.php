@@ -934,6 +934,7 @@ Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/fees'
     Route::get("/", "dashboard")->name("erp-fees");
     Route::get("plans", "plans")->name("erp-plans");
     Route::post("plans", "storePlan")->name("erp-plan-store");
+    Route::post("plans/build-all", "storeAllPlans")->name("erp-plan-store-all");
     Route::get("plans/{id}", "plan")->whereNumber('id')->name("erp-plan");
     Route::post("plans/{id}", "updatePlan")->whereNumber('id')->name("erp-plan-update");
     Route::post("plans/{id}/items", "addItem")->whereNumber('id')->name("erp-plan-item-store");

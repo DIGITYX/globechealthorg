@@ -39,7 +39,10 @@ class FeeService
         $isSem = stripos((string) $c->choose_sem_or_year, 'sem') !== false;
         if ($per > 0 && $count > 0) {
             for ($i = 0; $i < $count; $i++) {
-                $items[] = ['label' => ($isSem ? 'Semester ' : 'Year ') . ($i + 1) . ' fee', 'amount' => $per, 'due_after_months' => $i * ($isSem ? 6 : 12)];
+                $label = !$isSem && $count === 1 && stripos((string) $c->choose_duration, 'month') !== false
+                    ? 'Course fee'   // 3- and 6-month courses are stored as "1 Year" in the course master
+                    : ($isSem ? 'Semester ' : 'Year ') . ($i + 1) . ' fee';
+                $items[] = ['label' => $label, 'amount' => $per, 'due_after_months' => $i * ($isSem ? 6 : 12)];
             }
         }
         if (!$items && $num($c->academic_total_fees) > 0) {

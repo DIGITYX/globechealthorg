@@ -9,6 +9,13 @@
             <div class="col-md-2"><button class="btn btn-brand w-100" type="submit">Create</button></div>
             <div class="col-12 form-text">Instalments are filled in from the course master (admission, registration and each semester/year fee). You can change them after.</div>
         </form>
+        @if($missing > 0)
+        <form method="POST" action="{{ route('erp-plan-store-all') }}" class="mt-3 pt-3 border-top d-flex flex-wrap gap-2 align-items-center" onsubmit="return confirm('Create a standard fee plan for {{ $missing }} courses from the course master?')">
+            @csrf
+            <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-collection me-1"></i>Create plans for all courses ({{ $missing }})</button>
+            <span class="form-text m-0">One standard plan per course that has none yet, taken from the course master. No student is charged by this.</span>
+        </form>
+        @endif
     </div>
     <div class="pp-card">
         @if($plans->isEmpty())

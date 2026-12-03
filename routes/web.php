@@ -1014,6 +1014,7 @@ Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\A
 Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('lms-manage')->controller(\App\Http\Controllers\LmsManageController::class)->group(function () {
     Route::get("/", "index")->name("lms-manage");
     Route::post("/", "store")->name("lms-store");
+    Route::post("build-all", "storeAll")->name("lms-store-all");
     Route::get("{id}", "course")->whereNumber('id')->name("lms-course");
     Route::post("{id}", "update")->whereNumber('id')->name("lms-update");
     Route::post("{id}/modules", "addModule")->whereNumber('id')->name("lms-module-store");

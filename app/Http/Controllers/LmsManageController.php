@@ -29,9 +29,11 @@ class LmsManageController extends Controller
             ->orderBy('c.course_name')->get();
         $taken = $courses->pluck('course_name')->all();
         $choices = DB::table('create_courses')->whereNotIn('academic_course_name', $taken)->orderBy('academic_course_name')->pluck('academic_course_name');
-        $withSyllabus = DB::table('clg_subject')->where('deleted', 0)->distinct()->pluck('courseName')->flip();
+        $withSyllabus = DB::table('syllabus')->distinct()->pluck('course')
+            ->merge(DB::table('clg_subject')->where('deleted', 0)->distinct()->pluck('courseName'))->unique()->flip();
+        $buildable = $choices->filter(fn ($c) => isset($withSyllabus[$c]))->count();
 
-        return view('lms.manage.index', compact('actor', 'courses', 'choices', 'withSyllabus'));
+        return view('lms.manage.index', compact('actor', 'courses', 'choices', 'withSyllabus', 'buildable'));
     }
 
     /** New learning course; modules are created from the syllabus subjects (term order). */
@@ -41,27 +43,134 @@ class LmsManageController extends Controller
         $data = $request->validate(['course_name' => ['required', 'string', Rule::exists('create_courses', 'academic_course_name')]]);
         abort_if(DB::table('lms_courses')->whereNull('institute_id')->where('course_name', $data['course_name'])->exists(), 409, 'This course already has a learning course.');
 
-        $id = DB::transaction(function () use ($data, $actor) {
-            $id = DB::table('lms_courses')->insertGetId([
-                'course_name' => $data['course_name'], 'title' => $data['course_name'], 'status' => 'draft',
-                'summary' => DB::table('create_courses')->where('academic_course_name', $data['course_name'])->value('programme_overview'),
-                'created_by_type' => $actor['type'], 'created_by' => $actor['id'], 'created_at' => now(), 'updated_at' => now(),
-            ]);
-            $subjects = DB::table('clg_subject')->where('deleted', 0)->where('courseName', $data['course_name'])->orderBy('id')->get(['subject', 'subject_code', 'term']);
-            $termOrder = ['first year', 'second year', 'third year', '1st semester', 'first semester', '2nd semester', 'second semester', '3rd semester', 'third semester', '4th semester', 'fourth semester', '5th semester', 'fifth semester', '6th semester', 'sixth semester'];
-            $subjects = $subjects->sortBy(fn ($s) => [array_search(strtolower(trim((string) $s->term)), $termOrder, true) === false ? 99 : array_search(strtolower(trim((string) $s->term)), $termOrder, true), $s->subject_code])->values();
-            foreach ($subjects as $i => $s) {
-                DB::table('lms_modules')->insert(['lms_course_id' => $id, 'title' => $s->subject, 'term' => $s->term, 'subject_code' => $s->subject_code, 'position' => $i + 1, 'created_at' => now(), 'updated_at' => now()]);
-            }
-            if ($subjects->isEmpty()) {
-                DB::table('lms_modules')->insert(['lms_course_id' => $id, 'title' => 'Introduction', 'position' => 1, 'created_at' => now(), 'updated_at' => now()]);
-            }
-
-            return $id;
-        });
+        $id = DB::transaction(fn () => $this->buildCourse($data['course_name'], $actor));
         ExamActor::audit('lms.course_created', 'lms:' . $id, $data);
 
         return redirect()->route('lms-course', $id)->with('success', 'Learning course created as a draft. Add lessons to its modules, then publish.');
+    }
+
+    /**
+     * Draft learning courses for every course that has a syllabus but no learning
+     * course yet. A learning course that still has no lesson at all (e.g. one made
+     * before the syllabus existed) is rebuilt from the syllabus as well.
+     */
+    public function storeAll()
+    {
+        $actor = $this->manager();
+        $made = $rebuilt = 0;
+        $existing = DB::table('lms_courses')->whereNull('institute_id')->pluck('id', 'course_name');
+        foreach (DB::table('create_courses')->orderBy('academic_course_name')->pluck('academic_course_name') as $name) {
+            if ($this->subjectsFor($name)->isEmpty()) {
+                continue;
+            }
+            if (isset($existing[$name])) {
+                $cid = $existing[$name];
+                $moduleIds = DB::table('lms_modules')->where('lms_course_id', $cid)->pluck('id');
+                if (DB::table('lms_lessons')->whereIn('lms_module_id', $moduleIds)->exists()) {
+                    continue;
+                }
+                DB::transaction(function () use ($cid, $moduleIds, $name) {
+                    DB::table('lms_modules')->whereIn('id', $moduleIds)->delete();
+                    $this->addSyllabusModules($cid, $name);
+                });
+                $rebuilt++;
+                continue;
+            }
+            DB::transaction(fn () => $this->buildCourse($name, $actor));
+            $made++;
+        }
+        ExamActor::audit('lms.courses_built_from_syllabus', 'lms:all', ['created' => $made, 'rebuilt' => $rebuilt]);
+
+        return back()->with('success', "Draft learning courses created: {$made}" . ($rebuilt ? ", rebuilt from the syllabus: {$rebuilt}" : '') . '. Each subject is a module with a "Syllabus guide" lesson; add videos, notes and quizzes, then publish.');
+    }
+
+    /** Creates one draft learning course with its modules; returns its id. */
+    private function buildCourse(string $name, array $actor): int
+    {
+        $id = DB::table('lms_courses')->insertGetId([
+            'course_name' => $name, 'title' => $name, 'status' => 'draft',
+            'summary' => \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) DB::table('create_courses')->where('academic_course_name', $name)->value('programme_overview')), ENT_QUOTES | ENT_HTML5, 'UTF-8'))), 1000, '…') ?: null,
+            'created_by_type' => $actor['type'], 'created_by' => $actor['id'], 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        if (!$this->addSyllabusModules($id, $name)) {
+            DB::table('lms_modules')->insert(['lms_course_id' => $id, 'title' => 'Introduction', 'position' => 1, 'created_at' => now(), 'updated_at' => now()]);
+        }
+
+        return $id;
+    }
+
+    /** One module per syllabus subject, each with a "Syllabus guide" reading lesson. Returns the module count. */
+    private function addSyllabusModules(int $courseId, string $name): int
+    {
+        $subjects = $this->subjectsFor($name);
+        foreach ($subjects as $i => $s) {
+            $moduleId = DB::table('lms_modules')->insertGetId(['lms_course_id' => $courseId, 'title' => $s['title'], 'term' => $s['term'], 'subject_code' => $s['code'],
+                'position' => $i + 1, 'created_at' => now(), 'updated_at' => now()]);
+            if ($s['guide'] !== '') {
+                DB::table('lms_lessons')->insert(['lms_module_id' => $moduleId, 'title' => 'Syllabus guide – ' . $s['title'], 'type' => 'text', 'body' => $s['guide'],
+                    'position' => 1, 'is_published' => true, 'created_by_type' => 'system', 'created_by' => 0, 'created_at' => now(), 'updated_at' => now()]);
+            }
+        }
+
+        return $subjects->count();
+    }
+
+    /**
+     * Syllabus subjects of a course in teaching order: the New-course `syllabus`
+     * table first (it has the topic lists), else the 22-26 `clg_subject` table.
+     */
+    private function subjectsFor(string $name)
+    {
+        static $cache = [];
+        if (isset($cache[$name])) {
+            return $cache[$name];
+        }
+        $rows = DB::table('syllabus')->where('course', $name)->orderBy('id')->get(['subject_name', 'subject_code', 'year', 'semester', 'topic']);
+        if ($rows->isNotEmpty()) {
+            return $cache[$name] = $rows->map(fn ($r) => ['title' => self::niceTitle($r->subject_name), 'code' => $r->subject_code,
+                'term' => $r->semester ?: $r->year, 'guide' => self::htmlToText((string) $r->topic)])->values();
+        }
+        $subjects = DB::table('clg_subject')->where('deleted', 0)->where('courseName', $name)->orderBy('id')->get(['subject', 'subject_code', 'term']);
+        $termOrder = ['first year', 'second year', 'third year', '1st semester', 'first semester', '2nd semester', 'second semester', '3rd semester', 'third semester', '4th semester', 'fourth semester', '5th semester', 'fifth semester', '6th semester', 'sixth semester'];
+        $rank = fn ($t) => ($p = array_search(strtolower(trim((string) $t)), $termOrder, true)) === false ? 99 : $p;
+
+        return $cache[$name] = $subjects->sortBy(fn ($s) => [$rank($s->term), $s->subject_code])->values()
+            ->map(fn ($s) => ['title' => self::niceTitle($s->subject), 'code' => $s->subject_code, 'term' => $s->term, 'guide' => ''])->values();
+    }
+
+    /** "HUMAN ANATOMY & PHYSIOLOGY" → "Human Anatomy & Physiology" (known abbreviations stay upper case). */
+    private static function niceTitle(string $t): string
+    {
+        $t = trim($t);
+        if ($t === '' || mb_strtoupper($t) !== $t) {
+            return $t;
+        }
+        $keep = ['ICU', 'OT', 'CSSD', 'ECG', 'EEG', 'AI', 'IT', 'HR', 'EHR', 'EMR', 'BLS', 'ALS', 'IPC', 'HIV', 'AIDS', 'NIOS', 'CPR', 'AED', 'MCH', 'NCD', 'ECCE', 'IVF', 'ART', 'PPE', 'CT', 'MRI', 'ENT', 'OPD', 'IPD', 'ADL', 'CBR', 'IOT', 'ICD', 'CPT', 'TB', 'II', 'III', 'IV', 'I'];
+        $words = preg_split('/(\s+|-|\/|\()/u', mb_convert_case(mb_strtolower($t), MB_CASE_TITLE), -1, PREG_SPLIT_DELIM_CAPTURE);
+        foreach ($words as &$w) {
+            if (in_array(mb_strtoupper($w), $keep, true)) {
+                $w = mb_strtoupper($w);
+            } elseif (in_array($w, ['And', 'Of', 'In', 'For', 'The', 'To', 'With', 'On'], true)) {
+                $w = mb_strtolower($w);
+            }
+        }
+        $out = implode('', $words);
+
+        return mb_strtoupper(mb_substr($out, 0, 1)) . mb_substr($out, 1);
+    }
+
+    /** Syllabus topic HTML → plain text for a reading lesson (headings, paragraphs, bullet lines). */
+    private static function htmlToText(string $html): string
+    {
+        $h = preg_replace('#<h[1-6][^>]*>(.*?)</h[1-6]>#is', "\n\n$1\n", $html);
+        $h = preg_replace('#<li[^>]*>(.*?)</li>#is', "• $1\n", $h);
+        $h = preg_replace('#</(p|ul|ol)>#i', "\n\n", $h);
+        $h = preg_replace('#<br\s*/?>#i', "\n", $h);
+        $t = html_entity_decode(strip_tags($h), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $t = preg_replace("/[ \t]+\n/", "\n", $t);
+        $t = preg_replace("/\n{3,}/", "\n\n", $t);
+
+        return trim($t);
     }
 
     public function course(int $id)

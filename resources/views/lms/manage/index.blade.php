@@ -10,10 +10,17 @@
                     <option value="">Choose a course…</option>
                     @foreach($choices as $c)<option value="{{ $c }}">{{ $c }}{{ isset($withSyllabus[$c]) ? ' — syllabus ready' : '' }}</option>@endforeach
                 </select>
-                <div class="form-text">Modules are created from the course's syllabus subjects (courses marked "syllabus ready"); otherwise one "Introduction" module is made.</div>
+                <div class="form-text">Modules are created from the course's syllabus subjects, each with a "Syllabus guide" lesson (courses marked "syllabus ready"); otherwise one "Introduction" module is made.</div>
             </div>
             <div class="col-md-3"><button class="btn btn-brand w-100" type="submit"><i class="bi bi-plus-lg me-1"></i>Create</button></div>
         </form>
+        @if($buildable > 0)
+        <form method="POST" action="{{ route('lms-store-all') }}" class="mt-3 pt-3 border-top d-flex flex-wrap gap-2 align-items-center" onsubmit="return confirm('Create {{ $buildable }} draft learning courses from their syllabus?')">
+            @csrf
+            <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-collection me-1"></i>Create all from syllabus ({{ $buildable }})</button>
+            <span class="form-text m-0">Makes a draft learning course for every course with a syllabus: one module per subject, each with a "Syllabus guide" reading lesson. Nothing is shown to students until you publish.</span>
+        </form>
+        @endif
     </div>
     @endif
     <div class="pp-card">

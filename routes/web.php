@@ -1104,6 +1104,18 @@ Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm')->con
     Route::post("{id}", "update")->whereNumber('id')->name("erp-lead-update");
     Route::post("{id}/activity", "activity")->whereNumber('id')->name("erp-lead-activity");
 });
+// Telecalling inside the CRM (call from own phone, record outcome here).
+Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm/calls')->controller(\App\Http\Controllers\ErpCallController::class)->group(function () {
+    Route::get("/", "calls")->name("erp-calls");
+    Route::post("lead/{id}", "log")->whereNumber('id')->name("erp-call-log");
+    Route::post("lead/{id}/skip", "skip")->whereNumber('id')->name("erp-call-skip");
+    Route::get("report", "report")->name("erp-call-report");
+    Route::get("scripts", "scripts")->name("erp-call-scripts");
+    Route::post("scripts", "scriptSave")->name("erp-call-script-store");
+    Route::post("scripts/{id}", "scriptSave")->whereNumber('id')->name("erp-call-script-update");
+    Route::post("scripts/{id}/delete", "scriptDelete")->whereNumber('id')->name("erp-call-script-delete");
+    Route::post("auto-assign", "autoAssign")->name("erp-call-auto-assign");
+});
 // Students: own fees and receipts.
 Route::get("my-fees", [\App\Http\Controllers\StudentFeeController::class, "index"])->name("my-fees")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
 Route::get("my-fees/receipt/{receiptId}", [\App\Http\Controllers\StudentFeeController::class, "receipt"])->whereNumber('receiptId')->name("my-fees-receipt")->middleware(\App\Http\Middleware\EnsurePortalActive::class);

@@ -43,11 +43,18 @@
             @endif
         </div>
         <div class="col-lg-7">
+            @if(!in_array($l->stage, ['admitted'], true))
             <div class="pp-card mb-3">
-                <h2>Log what happened</h2>
+                <h2>Phone call result</h2>
+                @if($l->call_count)<p class="small text-muted mb-2">{{ $l->call_count }} call(s) so far @if($l->last_outcome) · last: {{ \App\Support\Telecalling::OUTCOMES[$l->last_outcome][0] ?? $l->last_outcome }}@endif.</p>@endif
+                @include('erp.crm._call-form', ['lead' => $l, 'outcomes' => \App\Support\Telecalling::OUTCOMES, 'from' => 'lead'])
+            </div>
+            @endif
+            <div class="pp-card mb-3">
+                <h2>Log something else</h2>
                 <form method="POST" action="{{ route('erp-lead-activity', $l->id) }}" class="row g-2">
                     @csrf
-                    <div class="col-md-4"><label class="visually-hidden" for="at">Type</label><select class="form-select form-select-sm" id="at" name="type"><option value="call">Phone call</option><option value="whatsapp">WhatsApp</option><option value="email">Email</option><option value="visit">Visit / counselling</option><option value="note">Note</option></select></div>
+                    <div class="col-md-4"><label class="visually-hidden" for="at">Type</label><select class="form-select form-select-sm" id="at" name="type"><option value="whatsapp">WhatsApp</option><option value="call">Phone call (other)</option><option value="email">Email</option><option value="visit">Visit / counselling</option><option value="note">Note</option></select></div>
                     <div class="col-md-8"><label class="visually-hidden" for="ab">What happened</label><input class="form-control form-control-sm" id="ab" name="body" required maxlength="2000" placeholder="e.g. Called, wants fee details, will visit Saturday"></div>
                     <div class="col-12"><button class="btn btn-sm btn-brand" type="submit">Add to timeline</button></div>
                 </form>

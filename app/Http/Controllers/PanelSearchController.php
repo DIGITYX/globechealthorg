@@ -41,6 +41,8 @@ class PanelSearchController extends Controller
         ['My 2-step login (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
         ['Attendance register', 'attendance', 'attendance'],
         ['Help desk (student & centre requests)', 'support-desk', 'support ticket complaint grievance help request'],
+        ['Telecalling — call queue', 'erp-calls', 'call telecalling phone enquiry follow-up dial counsellor'],
+        ['Telecalling — call report', 'erp-call-report', 'call report counsellor performance calls'],
         ['Visitor register (gate pass)', 'erp-visitors', 'visitor gate pass guest entry reception'],
         ['Asset register (equipment, furniture)', 'erp-assets', 'asset equipment furniture computer inventory stock repair warranty'],
     ];

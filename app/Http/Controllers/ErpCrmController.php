@@ -91,6 +91,7 @@ class ErpCrmController extends Controller
         unset($data['note']);
         $id = DB::table('erp_leads')->insertGetId($data + ['stage' => 'new', 'stage_changed_at' => now('UTC'), 'owner_staff_id' => $actor['type'] === 'staff' ? $actor['id'] : null, 'created_at' => now(), 'updated_at' => now()]);
         LeadService::log($id, 'system', 'Lead added by ' . $actor['name'] . ($note ? ': ' . $note : ''), $actor);
+        \App\Support\Telecalling::autoAssign($id);
 
         return redirect()->route('erp-lead', $id)->with('success', 'Lead added.');
     }

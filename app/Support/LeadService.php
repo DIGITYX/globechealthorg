@@ -55,6 +55,7 @@ class LeadService
                 'created_at' => $m->created_at ?? now(), 'updated_at' => now(),
             ]);
             self::log($id, 'system', 'Enquiry from the website contact form (CM-' . $m->id . '): ' . $text, null);
+            Telecalling::autoAssign($id);
             Notify::roles(['counsellor'], 'New enquiry: ' . trim((string) $m->name), Str::limit($text, 140), route('erp-lead', $id), 'person-rolodex');
             Notify::admin('New enquiry: ' . trim((string) $m->name), Str::limit($text, 140), route('erp-lead', $id), 'person-rolodex');
         } catch (Throwable $e) {

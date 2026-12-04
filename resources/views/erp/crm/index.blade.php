@@ -19,6 +19,11 @@
     @if($unimported > 0)
         <div class="alert alert-warning d-flex flex-wrap gap-2 align-items-center"><span class="me-auto">{{ $unimported }} website contact message(s) are not in the CRM yet.</span><form method="POST" action="{{ route('erp-crm-import') }}">@csrf<button class="btn btn-sm btn-brand" type="submit">Import them as leads</button></form></div>
     @endif
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a class="btn btn-brand" href="{{ route('erp-calls') }}"><i class="bi bi-telephone-outbound me-1"></i>Start calling (call queue)</a>
+        <a class="btn btn-outline-secondary" href="{{ route('erp-call-report') }}"><i class="bi bi-bar-chart me-1"></i>Call report</a>
+        <a class="btn btn-outline-secondary" href="{{ route('erp-call-scripts') }}"><i class="bi bi-card-text me-1"></i>Scripts{{ $actor['type'] === 'admin' ? ' & auto-sharing' : '' }}</a>
+    </div>
     <div class="crm-kpis">
         <a class="crm-kpi" href="{{ route('erp-crm') }}"><div class="k">New today</div><div class="v">{{ $kpi['new_today'] }}</div></a>
         <a class="crm-kpi gold" href="{{ route('erp-crm', ['due' => 'today']) }}"><div class="k">Follow-ups today</div><div class="v">{{ $kpi['due_today'] }}</div></a>

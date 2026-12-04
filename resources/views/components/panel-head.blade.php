@@ -24,6 +24,7 @@
     html[data-panel-theme=dark] iframe, html[data-panel-theme=dark] svg image, html[data-panel-theme=dark] .no-invert,
     html[data-panel-theme=dark] [style*="background-image"] { filter: invert(1) hue-rotate(180deg); }
     html[data-panel-theme=dark] picture img { filter: none; }
+    html[data-panel-theme=dark] body, html[data-panel-theme=dark] .pp-top { background: #fff !important; }
     html[data-panel-theme=dark] .modal-backdrop { opacity: .25 !important; }
     html[data-panel-theme=dark] .shadow, html[data-panel-theme=dark] .shadow-sm, html[data-panel-theme=dark] .shadow-lg { box-shadow: 0 0 0 1px rgba(0,0,0,.12) !important; }
 

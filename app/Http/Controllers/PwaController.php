@@ -33,7 +33,6 @@ class PwaController extends Controller
             'start_url' => '/panel/app?source=pwa',
             'scope' => '/',
             'display' => 'standalone',
-            'display_override' => ['window-controls-overlay', 'standalone'],
             'orientation' => 'any',
             'background_color' => brand('soft', '#F9EFC8'),
             'theme_color' => brand('primary', '#7A0202'),
@@ -96,7 +95,7 @@ class PwaController extends Controller
 
             return is_file($p) ? $p : null;
         }
-        $p = public_path('assets/images/logo-web.png');
+        $p = public_path('assets/images/logo.png');
 
         return $t ? null : (is_file($p) ? $p : null);
     }

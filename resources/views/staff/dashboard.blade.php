@@ -1,5 +1,6 @@
 <x-panel-page title="Staff Portal">
     <x-slot:actions>
+        <a class="btn btn-sm btn-outline-secondary me-1" href="{{ route('panel-security') }}"><i class="bi bi-shield-lock me-1"></i>Security</a>
         <form method="POST" action="{{ route('staff-logout') }}">@csrf<button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-box-arrow-right me-1"></i>Sign out</button></form>
     </x-slot:actions>
     @if($desk)

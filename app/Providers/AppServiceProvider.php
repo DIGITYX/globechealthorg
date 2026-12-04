@@ -33,6 +33,10 @@ class AppServiceProvider extends ServiceProvider
             )->by($key);
         });
 
+        // Panel security: record each admin / centre / staff sign-in (Security page, new-device alert).
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, fn ($e) => \App\Support\PanelSecurity::loggedIn($e->guard, $e->user));
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Logout::class, fn ($e) => \App\Support\PanelSecurity::loggedOut($e->guard));
+
         // SaaS plan limits: one place for every way a student, centre or staff login is created.
         $limited = [
             \App\Models\InstituteStudentPersonalDetails::class => 'students', \App\Models\OldStudentfromInstituteNew::class => 'students',

@@ -276,6 +276,7 @@
 
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
                             <li class="nav-item me-2"><a class="btn btn-sm btn-outline-light" href="{{ route('center-analytics') }}"><i class="bi bi-graph-up-arrow me-1"></i>Analytics</a></li>
+                            <li class="nav-item me-2"><a class="btn btn-sm btn-outline-light" href="{{ route('panel-security') }}"><i class="bi bi-shield-lock me-1"></i>Security</a></li>
 
 
 

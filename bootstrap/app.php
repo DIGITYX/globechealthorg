@@ -32,6 +32,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(prepend: [\App\Http\Middleware\IdentifyTenant::class]);
         $middleware->api(prepend: [\App\Http\Middleware\IdentifyTenant::class]);
         $middleware->web(append: [\App\Http\Middleware\EnforcePlanFeatures::class]);
+        // Admin / centre / staff: sessions signed out from the Security page end here.
+        $middleware->web(append: [\App\Http\Middleware\TrackPanelSessions::class]);
 
         $middleware->alias([
             'check.institute.expiry' => \App\Http\Middleware\CheckInstituteExpiry::class,

@@ -853,6 +853,24 @@ Route::get("institute/analytics", [\App\Http\Controllers\AnalyticsController::cl
 // Global search (Ctrl+K) and Student 360 for admins and study centres (checked in the controller).
 Route::get("panel/search", [\App\Http\Controllers\PanelSearchController::class, "search"])->middleware("throttle:90,1")->name("panel-search");
 Route::get("panel/student/{source}/{enrollment}", [\App\Http\Controllers\PanelSearchController::class, "student"])->where("enrollment", ".+")->name("student-360");
+
+// Security pro: own Security page (admin, centre or staff) and the admin audit log.
+Route::controller(\App\Http\Controllers\PanelSecurityController::class)->prefix("panel/security")->middleware("throttle:60,1")->group(function () {
+    Route::get("/", "index")->name("panel-security");
+    Route::post("app/start", "startApp")->name("panel-security-app-start");
+    Route::post("app/confirm", "confirmApp")->middleware("throttle:10,1")->name("panel-security-app-confirm");
+    Route::post("app/cancel", "cancelSetup")->name("panel-security-app-cancel");
+    Route::post("app/disable", "disableApp")->middleware("throttle:10,1")->name("panel-security-app-disable");
+    Route::post("app/recovery", "recoveryCodes")->middleware("throttle:10,1")->name("panel-security-recovery");
+    Route::post("sessions/{id}/end", "endSession")->whereNumber("id")->name("panel-security-end");
+    Route::post("sessions/end-others", "endOthers")->name("panel-security-end-others");
+});
+Route::controller(\App\Http\Controllers\SecurityAuditController::class)->prefix("admin/security-log")->middleware("auth:admin")->group(function () {
+    Route::get("/", "index")->name("admin-audit-log");
+    Route::post("sessions/{id}/end", "endSession")->whereNumber("id")->name("admin-session-end");
+    Route::post("users/{guard}/{userId}/sign-out", "endUser")->whereIn("guard", ["admin", "center", "staff"])->name("admin-user-signout");
+    Route::post("users/{guard}/{userId}/app-off", "appOff")->whereIn("guard", ["admin", "center", "staff"])->name("admin-app-off");
+});
 // Mobile app: students signed in on the app (admin can sign one out).
 Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminAppSigninController::class)->group(function () {
     Route::get("admin/app-signins", "index")->name("admin-app-signins");

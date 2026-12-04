@@ -35,12 +35,15 @@ class PanelSearchController extends Controller
         ['ERP fees', 'erp-fees', 'fee accounts dues receipts'],
         ['Fee plans', 'erp-plans', 'fee structure'],
         ['Mobile app sign-ins', 'admin-app-signins', 'app devices tokens'],
+        ['Security & audit log', 'admin-audit-log', 'audit log activity sessions failed login security'],
+        ['My security (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
         ['Attendance register', 'attendance', 'attendance'],
     ];
 
     private const CENTRE_PAGES = [
         ['Centre dashboard', 'center-dashboard', 'home'],
         ['Analytics', 'center-analytics', 'charts reports'],
+        ['Security (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
     ];
 
     public function search(Request $request, FeeService $fees)

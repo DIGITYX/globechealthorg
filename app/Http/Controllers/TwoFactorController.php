@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\LoginOtpMail;
 use App\Models\AuditLog;
+use App\Support\PanelSecurity;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -40,9 +41,19 @@ class TwoFactorController extends Controller
         return $guard === 'staff' || in_array($guard, $guards, true);
     }
 
-    /** Called after the password was checked. Sends the code and opens the code page. */
+    /** Called after the password was checked. Asks for the authenticator-app code, or emails a code. */
     public static function start(string $guard, Authenticatable $user, string $email): RedirectResponse
     {
+        if (PanelSecurity::totp($guard, $user->getAuthIdentifier())) {
+            session()->regenerate();
+            session([self::SESSION_KEY => [
+                'guard' => $guard, 'user_id' => $user->getAuthIdentifier(), 'email' => $email, 'method' => 'app',
+                'hash' => null, 'expires_at' => now()->addMinutes(self::ttl())->timestamp, 'attempts' => 0, 'sent_at' => 0,
+            ]]);
+
+            return redirect()->route('two-factor');
+        }
+
         $code = self::newCode();
         session()->regenerate();
         session([self::SESSION_KEY => [
@@ -53,6 +64,7 @@ class TwoFactorController extends Controller
             'expires_at' => now()->addMinutes(self::ttl())->timestamp,
             'attempts'   => 0,
             'sent_at'    => now()->timestamp,
+            'method'     => 'email',
         ]]);
 
         if (!self::send($email, $code, $guard)) {
@@ -77,6 +89,7 @@ class TwoFactorController extends Controller
             'maskedEmail' => self::mask($pending['email']),
             'loginRoute'  => self::LOGIN[$pending['guard']],
             'minutes'     => self::ttl(),
+            'method'      => $pending['method'] ?? 'email',
         ]);
     }
 
@@ -87,9 +100,10 @@ class TwoFactorController extends Controller
             return redirect()->route('Adminlogin')->with('failed', 'Your session has ended. Please log in again.');
         }
 
+        $byApp = ($pending['method'] ?? 'email') === 'app';
         $request->validate(
-            ['otp' => 'required|digits:6'],
-            ['otp.required' => 'Please enter the 6-digit code.', 'otp.digits' => 'The code must be 6 digits.']
+            ['otp' => $byApp ? ['required', 'string', 'regex:/^(\d{6}|[A-Za-z0-9]{5}-?[A-Za-z0-9]{5})$/'] : 'required|digits:6'],
+            ['otp.required' => 'Please enter the 6-digit code.', 'otp.digits' => 'The code must be 6 digits.', 'otp.regex' => 'Enter the 6-digit code from the app, or a recovery code like abcde-12345.']
         );
 
         $guard = $pending['guard'];
@@ -100,7 +114,8 @@ class TwoFactorController extends Controller
             return redirect()->route(self::LOGIN[$guard])->with('failed', 'The code has expired. Please log in again.');
         }
 
-        if (!Hash::check($request->input('otp'), $pending['hash'])) {
+        $used = $byApp ? PanelSecurity::checkCode($guard, $pending['user_id'], (string) $request->input('otp')) : null;
+        if ($byApp ? $used === null : !Hash::check($request->input('otp'), $pending['hash'])) {
             $pending['attempts']++;
             self::audit("$guard.login.failed", $pending['email'], null, $guard, ['reason' => 'otp_invalid', 'attempt' => $pending['attempts']]);
 
@@ -123,9 +138,12 @@ class TwoFactorController extends Controller
         session(['login_time' => now()]);
         self::audit("$guard.login.success", $pending['email'], $user->getAuthIdentifier(), $guard, [
             'guard'      => $guard,
-            'two_factor' => true,
+            'two_factor' => $byApp ? ($used === 'recovery' ? 'recovery_code' : 'authenticator_app') : 'email',
             'session_id' => session()->getId(),
         ]);
+        if ($used === 'recovery') {
+            session()->flash('failed', 'You signed in with a recovery code. Each code works once; make new ones on the Security page if you are running low.');
+        }
 
         if ($guard === 'staff') {
             $user->forceFill(['last_login_at' => now()])->save();
@@ -144,6 +162,10 @@ class TwoFactorController extends Controller
             return redirect()->route('Adminlogin')->with('failed', 'Your session has ended. Please log in again.');
         }
 
+        // With the authenticator app turned on there is no emailed code (a stolen mailbox must not be enough).
+        if (($pending['method'] ?? 'email') === 'app') {
+            return back()->with('failed', 'This account uses an authenticator app. Use a recovery code, or ask the administrator to turn the app off for you.');
+        }
         $wait = self::RESEND_SECONDS - (now()->timestamp - $pending['sent_at']);
         if ($wait > 0) {
             return back()->with('failed', "Please wait $wait seconds before asking for a new code.");
@@ -155,6 +177,7 @@ class TwoFactorController extends Controller
             'expires_at' => now()->addMinutes(self::ttl())->timestamp,
             'attempts'   => 0,
             'sent_at'    => now()->timestamp,
+            'method'     => 'email',
         ]);
         session([self::SESSION_KEY => $pending]);
 

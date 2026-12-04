@@ -220,9 +220,11 @@
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-wallet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-wallet-view" type="button" role="tab" aria-controls="v-pills-wallet-view" aria-selected="false">wallet</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-renewal-tab" data-bs-toggle="pill" data-bs-target="#v-pills-renewal-view" type="button" role="tab" aria-controls="v-pills-renewal-view" aria-selected="false"><i class="bi bi-arrow-repeat me-1"></i>renewal</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-center-fee-tab" data-bs-toggle="pill" data-bs-target="#v-pills-center-fee-view" type="button" role="tab" aria-controls="v-pills-center-fee-view" aria-selected="false"><i class="bi bi-currency-rupee me-1"></i>center fee</button>
-                    <a href="{{ route('attendance') }}" class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-calendar-check me-1"></i>student attendance</a>
-                    <a href="{{ route('performance') }}" class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-graph-up-arrow me-1"></i>student performance</a>
-                    <a href="{{ route('institute-portal-status') }}" class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-person-lock me-1"></i>student portal status</a>
+                    <a href="{{ route('attendance') }}" data-embed class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-calendar-check me-1"></i>student attendance</a>
+                    <a href="{{ route('performance') }}" data-embed class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-graph-up-arrow me-1"></i>student performance</a>
+                    <a href="{{ route('institute-portal-status') }}" data-embed class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-person-lock me-1"></i>student portal status</a>
+                    <a href="{{ route('panel-security') }}" data-embed class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-shield-lock me-1"></i>security (2-step login)</a>
+                    <button class="nav-link d-none" id="v-pills-embed-tab" data-bs-toggle="pill" data-bs-target="#v-pills-embed-view" type="button" role="tab" aria-controls="v-pills-embed-view"></button>
                     <button class="nav-link d-none" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile-view" type="button" role="tab" aria-controls="v-pills-profile-view"></button>
 
 
@@ -275,8 +277,6 @@
 
 
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
-                            <li class="nav-item me-2"><a class="btn btn-sm pp-topbtn" href="{{ route('center-analytics') }}"><i class="bi bi-graph-up-arrow me-1"></i>Analytics</a></li>
-                            <li class="nav-item me-2"><a class="btn btn-sm pp-topbtn" href="{{ route('panel-security') }}"><i class="bi bi-shield-lock me-1"></i>Security</a></li>
 
 
 
@@ -804,10 +804,17 @@
 
 
 
+                        {{-- Analytics is part of the Dashboard (loaded after the page opens). --}}
+                        <div class="container-fluid pb-3">
+                            <div id="inst-analytics" class="oe-host" data-oe-src="{{ route('center-analytics') }}" aria-live="polite">
+                                <p class="text-muted fze py-4 text-center"><span class="spinner-border spinner-border-sm me-2"></span>Loading analytics…</p>
+                            </div>
+                        </div>
                     </div>
-
-
-
+                    {{-- Panel pages (security, attendance, performance, portal status …) open here, inside the dashboard. --}}
+                    <div class="tab-pane fade" id="v-pills-embed-view" role="tabpanel" tabindex="0">
+                        <div class="container-fluid py-2"><div id="inst-embed-main" class="oe-host" aria-live="polite"></div></div>
+                    </div>
                     <div class="tab-pane fade" id="v-pills-new-students" role="tabpanel" aria-labelledby="v-pills-new-students-tab" tabindex="0">
 
 
@@ -7953,6 +7960,7 @@
 
 
     @include('institute.institute-js')
+    <x-panel-embed-js />
 
 
 

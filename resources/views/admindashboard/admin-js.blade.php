@@ -426,8 +426,9 @@
         // Requests carry X-Embed: 1, so the server sends only the page body.
         // fetch (not $.ajax) keeps them ordinary requests: Laravel's "back"
         // redirects and validation messages then work as on a normal page.
-        window.oeLoad = function (url, options) {
-            var $main = $('#online-exam-main');
+        // host: where to show it (default the Online Exam pane; any .oe-host works, e.g. the Analytics block on the Dashboard).
+        window.oeLoad = function (url, options, host) {
+            var $main = host ? $(host) : $('#online-exam-main');
             $main.attr('aria-busy', 'true').css('opacity', .55);
             options = options || {};
             options.headers = Object.assign({ 'X-Embed': '1' }, options.headers || {});
@@ -436,7 +437,7 @@
             var current = $main.find('.oe-embed').first().data('oe-url');
             if (current) options.referrer = current;
             fetch(url, options).then(function (r) {
-                if (r.redirected && /admin-login|employee-login/.test(r.url)) { window.location.href = r.url; return null; }
+                if (r.redirected && /admin-login|employee-login|login/.test(r.url)) { window.location.href = r.url; return null; }
                 return r.text().then(function (t) { return { ok: r.ok, status: r.status, text: t }; });
             }).then(function (res) {
                 if (!res) return;
@@ -458,22 +459,35 @@
             }).finally(function () { $main.attr('aria-busy', 'false').css('opacity', 1); });
         };
         $(document).on('click', '.nav-online-exam', function () { window.oeLoad($(this).data('oe-url')); });
-        $(document).on('click', '#online-exam-main a[href]', function (e) {
+        // dashboard#open=/path (Ctrl+K search): open that panel page here, inside the dashboard.
+        function oeOpenFromHash() {
+            var m = /^#open=(.+)$/.exec(window.location.hash || '');
+            if (!m) return;
+            var path = decodeURIComponent(m[1]);
+            if (path.charAt(0) !== '/' || path.charAt(1) === '/') return;
+            $('#dashboard .col-md-10 .all-details').find('.online-exam-view-data').show().siblings().hide();
+            window.oeLoad(path);
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        $(window).on('hashchange', oeOpenFromHash);
+        oeOpenFromHash();
+        $(document).on('click', '#online-exam-main a[href], .oe-host a[href]', function (e) {
             var href = this.getAttribute('href');
-            if (!href || href.charAt(0) === '#' || this.target === '_blank' || this.hasAttribute('data-bs-toggle') || this.origin !== window.location.origin) return;
+            if (!href || href.charAt(0) === '#' || this.target === '_blank' || this.hasAttribute('download') || this.hasAttribute('data-bs-toggle') || this.origin !== window.location.origin || /\/export|\.csv|\.pdf|[?&]export=/i.test(href)) return;
             e.preventDefault();
-            window.oeLoad(this.href);
+            window.oeLoad(this.href, null, $(this).closest('.oe-host, #online-exam-main'));
         });
-        $(document).on('submit', '#online-exam-main form', function (e) {
+        $(document).on('submit', '#online-exam-main form, .oe-host form', function (e) {
             if (e.isDefaultPrevented()) return;     // e.g. a confirm() answered "Cancel"
             e.preventDefault();
             var form = this, submitter = e.originalEvent && e.originalEvent.submitter;
             var data = submitter ? new FormData(form, submitter) : new FormData(form);
             var method = (form.getAttribute('method') || 'GET').toUpperCase();
+            var $host = $(form).closest('.oe-host, #online-exam-main');
             if (method === 'GET') {
-                window.oeLoad(form.action.split('?')[0] + '?' + new URLSearchParams(data).toString());
+                window.oeLoad(form.action.split('?')[0] + '?' + new URLSearchParams(data).toString(), null, $host);
             } else {
-                window.oeLoad(form.action, { method: 'POST', body: data });
+                window.oeLoad(form.action, { method: 'POST', body: data }, $host);
             }
         });
 

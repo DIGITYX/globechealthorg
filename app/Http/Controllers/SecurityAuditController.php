@@ -4,49 +4,57 @@ namespace App\Http\Controllers;
 
 use App\Support\PanelSecurity;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Admin: audit log viewer with filters and CSV download, plus the signed-in
- * panel sessions of every admin, centre and staff member (with sign-out) and
- * the list of people using an authenticator app (with "turn off" for a lost phone).
+ * Admin (Security & audit log menu): the signed-in panel sessions of every admin,
+ * centre and staff member (with sign-out), the people using an authenticator app
+ * (with "turn off" for a lost phone), and one-time help codes for a sign-in whose
+ * emailed code does not arrive.
  */
 class SecurityAuditController extends Controller
 {
-    private const RESULTS = ['success' => '%.success', 'failed' => '%.failed', 'security' => '%.security.%', 'new_device' => '%.new_device', 'logout' => '%.logout'];
 
+    /** Signed-in devices, authenticator apps, and one-time help codes. (The event log itself is the dashboard's Audit Log menu.) */
     public function index(Request $request)
     {
-        $f = $this->filters($request);
-        $q = $this->query($f);
-
-        if ($request->query('export') === 'csv') {
-            return $this->csv($q);
-        }
-
-        $people = $this->people();
+        $tab = in_array($request->query('tab'), ['sessions', 'apps', 'help'], true) ? $request->query('tab') : 'sessions';
 
         return view('panel.audit-log', [
-            'f' => $f,
-            'logs' => $q->paginate(50)->withQueryString(),
-            'types' => DB::table('audit_logs')->distinct()->orderBy('user_type')->pluck('user_type'),
-            'actions' => DB::table('audit_logs')->distinct()->orderBy('action')->pluck('action'),
+            'tab' => $tab,
             'stats' => [
-                'today' => DB::table('audit_logs')->where('created_at', '>=', now('Asia/Kolkata')->startOfDay()->utc())->count(),
                 'failed24' => DB::table('audit_logs')->where('action', 'like', '%.failed')->where('created_at', '>=', now()->subDay())->count(),
                 'sessions' => PanelSecurity::ready() ? DB::table('panel_sessions')->whereNull('revoked_at')->where('last_seen_at', '>', now()->subDays(30))->count() : 0,
                 'apps' => PanelSecurity::ready() ? DB::table('panel_two_factor')->whereNotNull('confirmed_at')->count() : 0,
             ],
             'sessions' => PanelSecurity::ready() ? DB::table('panel_sessions')->whereNull('revoked_at')->where('last_seen_at', '>', now()->subDays(30))->orderByDesc('last_seen_at')->limit(200)->get() : collect(),
             'apps' => PanelSecurity::ready() ? DB::table('panel_two_factor')->whereNotNull('confirmed_at')->orderBy('guard')->get() : collect(),
-            'people' => $people,
+            'people' => $this->people(),
             'mySession' => PanelSecurity::ready() ? PanelSecurity::currentId('admin') : null,
-            'topIps' => DB::table('audit_logs')->where('action', 'like', '%.failed')->where('created_at', '>=', now()->subDays(7))
-                ->groupBy('ip_address')->selectRaw('ip_address, COUNT(*) as n')->orderByDesc('n')->limit(5)->get(),
         ]);
     }
+
+    /** One-time help code for someone whose emailed code does not arrive. The admin tells it to them by phone. */
+    public function helpCode(Request $request)
+    {
+        $data = $request->validate(['guard' => 'required|in:admin,center,staff', 'email' => 'required|email|max:190']);
+        [$table, $col, $name] = self::ACCOUNTS[$data['guard']];
+        $user = DB::table($table)->where($col, trim($data['email']))->first();
+        if (!$user) {
+            return redirect()->route('admin-audit-log', ['tab' => 'help'])->withInput()->with('failed', 'No ' . PanelSecurity::PANEL[$data['guard']] . ' account has that email address.');
+        }
+        $code = PanelSecurity::makeHelpCode($data['guard'], $user->id);
+        $this->audit('admin.security.help_code_made', ['guard' => $data['guard'], 'user_id' => $user->id]);
+
+        return redirect()->route('admin-audit-log', ['tab' => 'help'])->with('help_code', [
+            'code' => $code, 'who' => (string) ($user->{$name} ?? $data['email']), 'email' => $data['email'], 'panel' => PanelSecurity::PANEL[$data['guard']],
+            'until' => now('Asia/Kolkata')->addMinutes(PanelSecurity::helpMinutes())->format('h:i A'),
+        ]);
+    }
+
+    /** guard => [table, email column, name column] */
+    public const ACCOUNTS = ['admin' => ['admins_credentials', 'adminemail', 'adminemail'], 'center' => ['add_institute', 'institute_email', 'institute_name'], 'staff' => ['staff_members', 'email', 'name']];
 
     public function endSession(int $id)
     {
@@ -76,67 +84,6 @@ class SecurityAuditController extends Controller
         $this->audit('admin.security.app_disabled_for_user', ['guard' => $guard, 'user_id' => $userId]);
 
         return redirect()->route('admin-audit-log', ['tab' => 'apps'])->with('success', 'Authenticator app turned off for that account. They will get an emailed code at the next sign-in.');
-    }
-
-    private function filters(Request $request): array
-    {
-        $date = fn ($v) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $v) ? (string) $v : null;
-
-        return [
-            'q' => trim((string) $request->query('q', '')),
-            'type' => (string) $request->query('type', ''),
-            'action' => (string) $request->query('action', ''),
-            'result' => array_key_exists((string) $request->query('result'), self::RESULTS) ? (string) $request->query('result') : '',
-            'from' => $date($request->query('from')),
-            'to' => $date($request->query('to')),
-            'tab' => in_array($request->query('tab'), ['log', 'sessions', 'apps'], true) ? $request->query('tab') : 'log',
-        ];
-    }
-
-    private function query(array $f)
-    {
-        $q = DB::table('audit_logs')->orderByDesc('id');
-        if ($f['q'] !== '') {
-            $like = '%' . addcslashes($f['q'], '%_') . '%';
-            $q->where(fn ($w) => $w->where('email', 'like', $like)->orWhere('ip_address', 'like', $like)->orWhere('action', 'like', $like)->orWhere('user_agent', 'like', $like));
-        }
-        if ($f['type'] !== '') {
-            $q->where('user_type', $f['type']);
-        }
-        if ($f['action'] !== '') {
-            $q->where('action', $f['action']);
-        }
-        if ($f['result'] !== '') {
-            $q->where('action', 'like', self::RESULTS[$f['result']]);
-        }
-        if ($f['from']) {
-            $q->where('created_at', '>=', Carbon::parse($f['from'], 'Asia/Kolkata')->startOfDay()->utc());
-        }
-        if ($f['to']) {
-            $q->where('created_at', '<=', Carbon::parse($f['to'], 'Asia/Kolkata')->endOfDay()->utc());
-        }
-
-        return $q;
-    }
-
-    private function csv($q)
-    {
-        $this->audit('admin.audit_log.exported');
-        $name = 'audit-log-' . now('Asia/Kolkata')->format('Y-m-d-His') . '.csv';
-
-        return response()->streamDownload(function () use ($q) {
-            $out = fopen('php://output', 'w');
-            fputcsv($out, ['Time (IST)', 'Panel', 'User ID', 'Email', 'Action', 'IP address', 'Device', 'Details']);
-            $q->limit(50000)->chunk(1000, function ($rows) use ($out) {
-                foreach ($rows as $r) {
-                    $cells = [Carbon::parse($r->created_at, 'UTC')->tz('Asia/Kolkata')->format('Y-m-d H:i:s'), $r->user_type, $r->user_id, $r->email, $r->action, $r->ip_address,
-                        \App\Support\StudentDevice::label((string) $r->user_agent), (string) $r->meta];
-                    // Stop spreadsheet formulas in cells.
-                    fputcsv($out, array_map(fn ($v) => is_string($v) && preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v, $cells));
-                }
-            });
-            fclose($out);
-        }, $name, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     /** Names for "guard|user_id", for the sessions and apps lists. */

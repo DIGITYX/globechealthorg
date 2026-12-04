@@ -32,11 +32,15 @@
                         <div class="mb-4">
                             <label for="otp" class="form-label fze font-500 main-font">Verification code</label>
                             <input type="text" class="form-control shadow-none text-center fw-bold" id="otp" name="otp"
-                                @if(($method ?? 'email') === 'app') maxlength="11" @else inputmode="numeric" pattern="[0-9]{6}" maxlength="6" @endif autocomplete="one-time-code"
+                                maxlength="11" autocomplete="one-time-code"
                                 autofocus required style="font-size: 24px; letter-spacing: 8px;">
                             @error('otp')
                             <p class="text-danger mb-0">{{ $message }}</p>
                             @enderror
+                        </div>
+                        <div class="form-check mb-3 text-start">
+                            <input class="form-check-input" type="checkbox" value="1" id="remember_device" name="remember_device">
+                            <label class="form-check-label small main-font" for="remember_device">Trust this device for {{ \App\Support\PanelSecurity::TRUST_DAYS }} days (do not ask for a code here again). Only on your own computer or phone.</label>
                         </div>
                         <div class="d-flex justify-content-center align-items-center">
                             <button type="submit" class="btn shadow-none border-0 web-btn-3 px-4 py-2 fze font-500 me-2">Verify</button>
@@ -45,12 +49,13 @@
                     </form>
 
                     @if(($method ?? 'email') === 'app')
-                    <p class="text-center main-font small mt-3 mb-0">No phone and no recovery code? Ask the administrator to turn off the authenticator app for your account.</p>
+                    <p class="text-center main-font small mt-3 mb-0">No phone and no recovery code? Call the administrator for a one-time help code (like ABCD-2345) and enter it above.</p>
                     @else
                     <form method="POST" action="{{ route('two-factor.resend') }}" class="text-center mt-3">
                         @csrf
                         <button type="submit" class="btn btn-link main-font fze p-0">Did not get the code? Send a new one</button>
                     </form>
+                    <p class="text-center main-font small mt-2 mb-0 text-muted">Check the Spam / Junk folder too. Email still not arriving? Call the administrator for a one-time help code (like ABCD-2345) and enter it in the box above.</p>
                     @endif
                 </div>
             </div>

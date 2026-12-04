@@ -1,82 +1,31 @@
-<x-panel-page title="Security & audit log" :back="route('admindashboard')" back-label="Admin panel">
+<x-panel-page title="Signed-in devices & login help" :back="route('admindashboard')" back-label="Admin panel">
 @php
     $ist = fn ($t) => $t ? \Illuminate\Support\Carbon::parse($t, 'UTC')->tz('Asia/Kolkata')->format('d M Y, h:i:s A') : '—';
-    $dev = fn ($ua) => \App\Support\StudentDevice::label((string) $ua);
-    $tone = fn ($a) => str_ends_with($a, '.failed') ? 'danger' : (str_ends_with($a, '.success') ? 'success' : (str_contains($a, '.security.') || str_ends_with($a, 'new_device') ? 'warning' : 'secondary'));
     $panel = ['admin' => 'Admin', 'center' => 'Centre', 'staff' => 'Staff'];
-    $tab = $f['tab'];
 @endphp
 <style>
     .al-card { background:#fff; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.06); padding:16px 18px; }
     .al-kpi .v { font-size:1.5rem; font-weight:800; color:{{ brand('primary', '#7A0202') }}; }
     .al-kpi .l { font-size:.8rem; color:#777; }
     .al-table td, .al-table th { font-size:.85rem; vertical-align:middle; }
-    .al-meta { font-family:ui-monospace,Consolas,monospace; font-size:.75rem; color:#666; max-width:280px; word-break:break-all; }
     .nav-pills .nav-link.active { background:{{ brand('primary', '#7A0202') }}; color:{{ brand('accent', '#FBD13A') }}; }
     .nav-pills .nav-link { color:{{ brand('primary', '#7A0202') }}; }
+    .al-code { font-family:ui-monospace,Consolas,monospace; font-size:2rem; font-weight:800; letter-spacing:.2em; color:{{ brand('primary', '#7A0202') }}; }
 </style>
 
 <div class="row g-3 mb-3 al-kpi">
-    <div class="col-6 col-md-3"><div class="al-card"><div class="v">{{ number_format($stats['today']) }}</div><div class="l">Events today</div></div></div>
-    <div class="col-6 col-md-3"><div class="al-card"><div class="v {{ $stats['failed24'] > 20 ? 'text-danger' : '' }}">{{ number_format($stats['failed24']) }}</div><div class="l">Failed sign-ins (24 h)</div></div></div>
-    <div class="col-6 col-md-3"><div class="al-card"><div class="v">{{ number_format($stats['sessions']) }}</div><div class="l">Signed-in panel sessions</div></div></div>
-    <div class="col-6 col-md-3"><div class="al-card"><div class="v">{{ number_format($stats['apps']) }}</div><div class="l">Using an authenticator app</div></div></div>
+    <div class="col-4"><div class="al-card"><div class="v {{ $stats['failed24'] > 20 ? 'text-danger' : '' }}">{{ number_format($stats['failed24']) }}</div><div class="l">Failed sign-ins (24 h) — details in Audit log</div></div></div>
+    <div class="col-4"><div class="al-card"><div class="v">{{ number_format($stats['sessions']) }}</div><div class="l">Signed-in panel sessions</div></div></div>
+    <div class="col-4"><div class="al-card"><div class="v">{{ number_format($stats['apps']) }}</div><div class="l">Using an authenticator app</div></div></div>
 </div>
 
 <ul class="nav nav-pills mb-3 gap-1">
-    <li class="nav-item"><a class="nav-link {{ $tab === 'log' ? 'active' : '' }}" href="{{ route('admin-audit-log') }}"><i class="bi bi-journal-text me-1"></i>Audit log</a></li>
-    <li class="nav-item"><a class="nav-link {{ $tab === 'sessions' ? 'active' : '' }}" href="{{ route('admin-audit-log', ['tab' => 'sessions']) }}"><i class="bi bi-laptop me-1"></i>Signed-in sessions</a></li>
+    <li class="nav-item"><a class="nav-link {{ $tab === 'sessions' ? 'active' : '' }}" href="{{ route('admin-audit-log', ['tab' => 'sessions']) }}"><i class="bi bi-laptop me-1"></i>Signed-in devices</a></li>
     <li class="nav-item"><a class="nav-link {{ $tab === 'apps' ? 'active' : '' }}" href="{{ route('admin-audit-log', ['tab' => 'apps']) }}"><i class="bi bi-phone-vibrate me-1"></i>Authenticator apps</a></li>
-    <li class="nav-item ms-auto"><a class="nav-link" href="{{ route('panel-security') }}"><i class="bi bi-shield-lock me-1"></i>My security</a></li>
+    <li class="nav-item"><a class="nav-link {{ $tab === 'help' ? 'active' : '' }}" href="{{ route('admin-audit-log', ['tab' => 'help']) }}"><i class="bi bi-life-preserver me-1"></i>Login help code</a></li>
 </ul>
 
-@if($tab === 'log')
-<div class="al-card mb-3">
-    <form method="GET" class="row g-2 align-items-end">
-        <div class="col-md-4"><label class="form-label small mb-0">Search</label><input name="q" value="{{ $f['q'] }}" class="form-control form-control-sm" placeholder="Email, IP, action…"></div>
-        <div class="col-6 col-md-2"><label class="form-label small mb-0">Panel</label><select name="type" class="form-select form-select-sm"><option value="">All</option>@foreach($types as $t)<option value="{{ $t }}" @selected($f['type'] === $t)>{{ $panel[$t] ?? $t }}</option>@endforeach</select></div>
-        <div class="col-6 col-md-3"><label class="form-label small mb-0">Result</label><select name="result" class="form-select form-select-sm"><option value="">All</option>
-            @foreach(['success' => 'Successful sign-ins', 'failed' => 'Failed', 'new_device' => 'New device', 'security' => 'Security changes', 'logout' => 'Sign-outs'] as $k => $v)<option value="{{ $k }}" @selected($f['result'] === $k)>{{ $v }}</option>@endforeach</select></div>
-        <div class="col-md-3"><label class="form-label small mb-0">Action</label><select name="action" class="form-select form-select-sm"><option value="">All</option>@foreach($actions as $a)<option @selected($f['action'] === $a)>{{ $a }}</option>@endforeach</select></div>
-        <div class="col-6 col-md-3"><label class="form-label small mb-0">From</label><input type="date" name="from" value="{{ $f['from'] }}" class="form-control form-control-sm"></div>
-        <div class="col-6 col-md-3"><label class="form-label small mb-0">To</label><input type="date" name="to" value="{{ $f['to'] }}" class="form-control form-control-sm"></div>
-        <div class="col-md-2 d-flex gap-1"><button class="btn btn-sm btn-dark w-100"><i class="bi bi-funnel me-1"></i>Filter</button></div>
-    </form>
-    <div class="d-flex justify-content-between align-items-center mt-2 small">
-        <span class="text-muted">{{ number_format($logs->total()) }} event(s){{ array_filter(\Illuminate\Support\Arr::except($f, 'tab')) ? ' match' : '' }}
-            @if(array_filter(\Illuminate\Support\Arr::except($f, 'tab'))) · <a href="{{ route('admin-audit-log') }}">clear filters</a>@endif</span>
-        <a class="btn btn-sm btn-outline-secondary" href="{{ request()->fullUrlWithQuery(['export' => 'csv', 'page' => null]) }}"><i class="bi bi-download me-1"></i>CSV</a>
-    </div>
-</div>
-
-@if($topIps->isNotEmpty())
-<div class="small mb-2 text-muted">Most failed sign-ins in the last 7 days:
-    @foreach($topIps as $ip)<a class="badge bg-danger-subtle text-danger text-decoration-none me-1" href="{{ route('admin-audit-log', ['q' => $ip->ip_address, 'result' => 'failed']) }}">{{ $ip->ip_address }} ({{ $ip->n }})</a>@endforeach</div>
-@endif
-
-<div class="al-card">
-    <div class="table-responsive">
-    <table class="table table-hover al-table mb-0">
-        <thead><tr><th>Time (IST)</th><th>Panel</th><th>Who</th><th>Action</th><th>IP / device</th><th>Details</th></tr></thead>
-        <tbody>
-        @forelse($logs as $l)
-            <tr>
-                <td class="text-nowrap">{{ $ist($l->created_at) }}</td>
-                <td>{{ $panel[$l->user_type] ?? $l->user_type }}</td>
-                <td class="text-break">{{ $l->email ?: '—' }}@if($l->user_id)<div class="small text-muted">#{{ $l->user_id }}</div>@endif</td>
-                <td><span class="badge bg-{{ $tone($l->action) }}-subtle text-{{ $tone($l->action) }}">{{ $l->action }}</span></td>
-                <td><a href="{{ route('admin-audit-log', ['q' => $l->ip_address]) }}" class="text-decoration-none">{{ $l->ip_address }}</a><div class="small text-muted">{{ $dev($l->user_agent) }}</div></td>
-                <td class="al-meta">{{ $l->meta && $l->meta !== '[]' ? \Illuminate\Support\Str::limit(preg_replace('/"session_id":"[^"]*",?/', '', (string) $l->meta), 160) : '' }}</td>
-            </tr>
-        @empty
-            <tr><td colspan="6" class="text-center text-muted py-4">No events match these filters.</td></tr>
-        @endforelse
-        </tbody>
-    </table>
-    </div>
-    <div class="mt-2">{{ $logs->links('pagination::bootstrap-5') }}</div>
-</div>
-@elseif($tab === 'sessions')
+@if($tab === 'sessions')
 <div class="al-card">
     <p class="small text-muted">Browsers signed in to a panel and active in the last 30 days. "Sign out" ends that browser's session at its next click.</p>
     <div class="table-responsive">
@@ -105,7 +54,7 @@
     </table>
     </div>
 </div>
-@else
+@elseif($tab === 'apps')
 <div class="al-card">
     <p class="small text-muted">Accounts that sign in with an authenticator app. If someone lost their phone and their recovery codes, turn the app off here; they then get an emailed code at the next sign-in and can set the app up again.</p>
     <div class="table-responsive">
@@ -127,6 +76,34 @@
         </tbody>
     </table>
     </div>
+</div>
+@else
+<div class="al-card mb-3">
+    <h2 class="h6 fw-bold">Email code not arriving? Give a one-time help code</h2>
+    <p class="small text-muted mb-3">When an admin, study centre or staff member cannot get the emailed code (email blocked, in spam, mailbox full), make a help code here and tell it to them <b>by phone</b>. They sign in with their password as usual, then type the help code in the code box. It works <b>once</b>, for {{ \App\Support\PanelSecurity::helpMinutes() }} minutes, and only for that account. Every help code is written to the audit log.</p>
+    @if($h = session('help_code'))
+    <div class="alert alert-success">
+        <div class="small">Help code for <b>{{ $h['who'] }}</b> ({{ $h['panel'] }}, {{ $h['email'] }}) — valid once, until {{ $h['until'] }} IST:</div>
+        <div class="al-code my-2">{{ $h['code'] }}</div>
+        <div class="small">Tell it by phone only. Do not send it to the same email that is not working.</div>
+    </div>
+    @endif
+    <form method="POST" action="{{ route('admin-login-help-code') }}" class="row g-2 align-items-end" autocomplete="off">@csrf
+        <div class="col-md-3"><label class="form-label small">Panel</label>
+            <select name="guard" class="form-select">
+                @foreach(['center' => 'Study centre', 'admin' => 'Admin', 'staff' => 'Staff'] as $k => $v)<option value="{{ $k }}" @selected(old('guard') === $k)>{{ $v }}</option>@endforeach
+            </select></div>
+        <div class="col-md-6"><label class="form-label small">Login email of the account</label><input type="email" name="email" value="{{ old('email') }}" class="form-control" required placeholder="centre@example.com"></div>
+        <div class="col-md-3"><button class="btn btn-brand w-100"><i class="bi bi-key me-1"></i>Make help code</button></div>
+    </form>
+</div>
+<div class="al-card small text-muted">
+    <b>Other ways in when email fails:</b>
+    <ul class="mb-0 mt-1">
+        <li><b>Authenticator app</b> (Google Authenticator / Microsoft Authenticator): each person turns it on from <a href="{{ route('panel-security') }}">My 2-step login</a>. Then no email is needed at all, and they also get 10 recovery codes.</li>
+        <li><b>Trust this device</b>: on the code screen, tick "Trust this device for {{ \App\Support\PanelSecurity::TRUST_DAYS }} days" on your own computer — that browser then signs in without a code. "Sign out everywhere" or a password change cancels it.</li>
+        <li>If the <b>main admin</b> is locked out, the server can make a help code too: <code>php artisan panel:help-code admin your@email</code>.</li>
+    </ul>
 </div>
 @endif
 </x-panel-page>

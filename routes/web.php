@@ -901,6 +901,7 @@ Route::controller(\App\Http\Controllers\SecurityAuditController::class)->prefix(
     Route::post("sessions/{id}/end", "endSession")->whereNumber("id")->name("admin-session-end");
     Route::post("users/{guard}/{userId}/sign-out", "endUser")->whereIn("guard", ["admin", "center", "staff"])->name("admin-user-signout");
     Route::post("users/{guard}/{userId}/app-off", "appOff")->whereIn("guard", ["admin", "center", "staff"])->name("admin-app-off");
+    Route::post("help-code", "helpCode")->middleware("throttle:20,1")->name("admin-login-help-code");
 });
 // Mobile app: students signed in on the app (admin can sign one out).
 Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminAppSigninController::class)->group(function () {

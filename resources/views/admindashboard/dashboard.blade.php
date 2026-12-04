@@ -205,8 +205,8 @@
                                     <a id="audit-log-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
-                                                <i class="bi bi-clock-history me-2"></i>
-                                                audit log
+                                                <i class="bi bi-shield-lock me-2"></i>
+                                                security &amp; audit log
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>
@@ -245,21 +245,6 @@
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>
-                                    </a>
-                                </li>
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="{{ route('admin-analytics') }}">
-                                        <div class="d-flex justify-content-start align-items-center"><i class="bi bi-graph-up-arrow me-2"></i>analytics</div>
-                                    </a>
-                                </li>
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="{{ route('admin-audit-log') }}">
-                                        <div class="d-flex justify-content-start align-items-center"><i class="bi bi-shield-lock me-2"></i>security &amp; audit log</div>
-                                    </a>
-                                </li>
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="{{ route('admin-integrations') }}">
-                                        <div class="d-flex justify-content-start align-items-center"><i class="bi bi-plug me-2"></i>integrations</div>
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">

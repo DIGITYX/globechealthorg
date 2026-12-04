@@ -18,18 +18,9 @@
         @endforeach
     </div>
 
-    <h3 class="main-font fw-bold fze-1 mb-2">Last 12 months</h3>
-    <div class="row g-3" style="--bs-gutter-x: 1rem;">
-        <div class="col-lg-8">
-            <div class="admin-overview-chart">
-                <canvas id="overview-activity" height="220" role="img" aria-label="Applications and enquiries per month for the last 12 months"></canvas>
-            </div>
-        </div>
-        <div class="col-lg-4">
-            <div class="admin-overview-chart">
-                <canvas id="overview-visitors" height="220" role="img" aria-label="Unique website visitors per month for the last 12 months"></canvas>
-            </div>
-        </div>
+    {{-- Analytics (charts, KPIs, date filter) is part of the Dashboard: loaded here after the page opens. --}}
+    <div id="overview-analytics" class="oe-host" data-oe-src="{{ route('admin-analytics') }}" aria-live="polite">
+        <p class="text-muted fze py-4 text-center"><span class="spinner-border spinner-border-sm me-2"></span>Loading analytics…</p>
     </div>
 </div>
 
@@ -48,35 +39,9 @@
     .admin-overview-chart { height: 100%; padding: 12px; border: 1px solid #eee; border-radius: 10px; background: #fff; }
 </style>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-(function () {
-    if (!window.Chart) return;
-    var labels = @json($overview['labels']);
-    var series = @json($overview['series']);
-    var common = {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom' } },
-        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-    };
-    document.getElementById('overview-activity').parentElement.style.height = '300px';
-    document.getElementById('overview-visitors').parentElement.style.height = '300px';
-    new Chart(document.getElementById('overview-activity'), {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [
-                { label: 'Applications', data: series['Applications'], backgroundColor: '{{ brand('primary', '#7a0202') }}' },
-                { label: 'Enquiries', data: series['Enquiries'], backgroundColor: '#e0a100' }
-            ]
-        },
-        options: common
-    });
-    new Chart(document.getElementById('overview-visitors'), {
-        type: 'line',
-        data: { labels: labels, datasets: [{ label: 'Visitors', data: series['Visitors'], borderColor: '#1b6f1b', backgroundColor: 'rgba(27,111,27,.12)', fill: true, tension: .3 }] },
-        options: common
-    });
-})();
+window.addEventListener('load', function () {
+    var host = document.getElementById('overview-analytics');
+    if (host && window.oeLoad) window.oeLoad(host.getAttribute('data-oe-src'), null, host);
+});
 </script>

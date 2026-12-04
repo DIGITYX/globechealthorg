@@ -15,13 +15,13 @@
     .an-chart { position:relative; height:280px; }
 </style>
 
-<form method="GET" class="d-flex flex-wrap gap-2 align-items-center mb-3">
+<form method="GET" action="{{ url()->current() }}" class="d-flex flex-wrap gap-2 align-items-center mb-3">
     <label class="small text-muted" for="an-months">Period</label>
-    <select class="form-select form-select-sm w-auto" id="an-months" name="months" onchange="this.form.submit()">
+    <select class="form-select form-select-sm w-auto" id="an-months" name="months" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
         @foreach($periods as $m => $label)<option value="{{ $m }}" @selected($m === $months)>{{ $label }}</option>@endforeach
     </select>
     <span class="small text-muted ms-auto">Updated {{ $d['generated_at'] }} · refreshes every 10 minutes</span>
-    <a class="btn btn-sm btn-outline-secondary" href="?months={{ $months }}&refresh=1"><i class="bi bi-arrow-clockwise"></i> Refresh</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{{ url()->current() }}?months={{ $months }}&refresh=1"><i class="bi bi-arrow-clockwise"></i> Refresh</a>
 </form>
 
 <div class="row g-3 mb-3">

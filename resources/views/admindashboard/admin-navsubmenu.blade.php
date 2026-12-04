@@ -422,6 +422,7 @@
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-wallet-overview"><i class="bi bi-wallet2 me-2"></i>wallet overview</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-wallet-pending"><i class="bi bi-hourglass-split me-2"></i>pending credit requests</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-online-payments') }}"><i class="bi bi-credit-card me-2"></i>online payments (razorpay)</li>
         </ul>
     </div>
 
@@ -429,6 +430,11 @@
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-audit-log-admin"><i class="bi bi-clock-history me-2"></i>admin audit log</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-audit-log-center"><i class="bi bi-clock-history me-2"></i>center audit log</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-audit-log', ['tab' => 'sessions']) }}"><i class="bi bi-laptop me-2"></i>signed-in devices</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-audit-log', ['tab' => 'apps']) }}"><i class="bi bi-phone-vibrate me-2"></i>authenticator apps</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-audit-log', ['tab' => 'help']) }}"><i class="bi bi-life-preserver me-2"></i>login help code (email not arriving)</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('panel-security') }}"><i class="bi bi-shield-lock me-2"></i>my 2-step login</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-integrations') }}"><i class="bi bi-plug me-2"></i>integrations (google, razorpay)</li>
         </ul>
     </div>
 </div>

@@ -44,6 +44,14 @@ class TwoFactorController extends Controller
     /** Called after the password was checked. Asks for the authenticator-app code, or emails a code. */
     public static function start(string $guard, Authenticatable $user, string $email): RedirectResponse
     {
+        // A browser the user chose to trust (code entered there in the last 30 days): no second step.
+        if (PanelSecurity::ready() && PanelSecurity::isTrusted($guard, $user)) {
+            session()->regenerate();
+            Auth::guard($guard)->login($user);
+
+            return self::finish($guard, $user, $email, 'trusted_device', null);
+        }
+
         if (PanelSecurity::totp($guard, $user->getAuthIdentifier())) {
             session()->regenerate();
             session([self::SESSION_KEY => [
@@ -101,10 +109,12 @@ class TwoFactorController extends Controller
         }
 
         $byApp = ($pending['method'] ?? 'email') === 'app';
+        // Besides the normal code, a one-time help code from the administrator (ABCD-2345) is accepted.
         $request->validate(
-            ['otp' => $byApp ? ['required', 'string', 'regex:/^(\d{6}|[A-Za-z0-9]{5}-?[A-Za-z0-9]{5})$/'] : 'required|digits:6'],
-            ['otp.required' => 'Please enter the 6-digit code.', 'otp.digits' => 'The code must be 6 digits.', 'otp.regex' => 'Enter the 6-digit code from the app, or a recovery code like abcde-12345.']
+            ['otp' => ['required', 'string', $byApp ? 'regex:/^(\d{6}|[A-Za-z0-9]{5}-?[A-Za-z0-9]{5}|[A-Za-z0-9]{4}-?[A-Za-z0-9]{4})$/' : 'regex:/^(\d{6}|[A-Za-z0-9]{4}-?[A-Za-z0-9]{4})$/']],
+            ['otp.required' => 'Please enter the 6-digit code.', 'otp.regex' => $byApp ? 'Enter the 6-digit code from the app, a recovery code like abcde-12345, or a help code like ABCD-2345.' : 'Enter the 6-digit code from the email, or a help code like ABCD-2345 from the administrator.']
         );
+        $otp = trim((string) $request->input('otp'));
 
         $guard = $pending['guard'];
 
@@ -114,8 +124,13 @@ class TwoFactorController extends Controller
             return redirect()->route(self::LOGIN[$guard])->with('failed', 'The code has expired. Please log in again.');
         }
 
-        $used = $byApp ? PanelSecurity::checkCode($guard, $pending['user_id'], (string) $request->input('otp')) : null;
-        if ($byApp ? $used === null : !Hash::check($request->input('otp'), $pending['hash'])) {
+        $isHelp = (bool) preg_match('/^[A-Za-z0-9]{4}-?[A-Za-z0-9]{4}$/', $otp) && !preg_match('/^\d{6}$/', $otp);
+        if ($isHelp) {
+            $used = PanelSecurity::ready() && PanelSecurity::useHelpCode($guard, $pending['user_id'], $otp) ? 'help' : null;
+        } else {
+            $used = $byApp ? PanelSecurity::checkCode($guard, $pending['user_id'], $otp) : (Hash::check($otp, (string) $pending['hash']) ? 'email' : null);
+        }
+        if ($used === null) {
             $pending['attempts']++;
             self::audit("$guard.login.failed", $pending['email'], null, $guard, ['reason' => 'otp_invalid', 'attempt' => $pending['attempts']]);
 
@@ -134,16 +149,26 @@ class TwoFactorController extends Controller
         if (!$user) {
             return redirect()->route(self::LOGIN[$guard])->with('failed', 'Login failed. Please try again.');
         }
-
-        session(['login_time' => now()]);
-        self::audit("$guard.login.success", $pending['email'], $user->getAuthIdentifier(), $guard, [
-            'guard'      => $guard,
-            'two_factor' => $byApp ? ($used === 'recovery' ? 'recovery_code' : 'authenticator_app') : 'email',
-            'session_id' => session()->getId(),
-        ]);
+        if ($request->boolean('remember_device') && PanelSecurity::ready()) {
+            PanelSecurity::trustDevice($guard, $user);
+        }
+        $how = ['app' => 'authenticator_app', 'recovery' => 'recovery_code', 'help' => 'admin_help_code', 'email' => 'email'][$used] ?? $used;
         if ($used === 'recovery') {
             session()->flash('failed', 'You signed in with a recovery code. Each code works once; make new ones on the Security page if you are running low.');
         }
+
+        return self::finish($guard, $user, $pending['email'], $how, $pending);
+    }
+
+    /** The user is signed in: note it and open their dashboard. */
+    private static function finish(string $guard, Authenticatable $user, ?string $email, string $how, ?array $pending): RedirectResponse
+    {
+        session(['login_time' => now()]);
+        self::audit("$guard.login.success", $email, $user->getAuthIdentifier(), $guard, [
+            'guard'      => $guard,
+            'two_factor' => $how,
+            'session_id' => session()->getId(),
+        ]);
 
         if ($guard === 'staff') {
             $user->forceFill(['last_login_at' => now()])->save();

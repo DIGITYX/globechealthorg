@@ -22,8 +22,7 @@ class PanelSearchController extends Controller
 {
     /** Admin pages offered by the search: [label, route name, extra words]. */
     private const ADMIN_PAGES = [
-        ['Analytics dashboard', 'admin-analytics', 'charts reports kpi statistics'],
-        ['Admin dashboard', 'admindashboard', 'home'],
+        ['Admin dashboard (with analytics)', 'admindashboard', 'home analytics charts reports kpi statistics'],
         ['Online exams', 'exam-exams', 'exam schedule'],
         ['Question bank', 'exam-questions', 'questions mcq'],
         ['Evaluate written answers', 'exam-eval', 'marking evaluation'],
@@ -37,16 +36,27 @@ class PanelSearchController extends Controller
         ['Mobile app sign-ins', 'admin-app-signins', 'app devices tokens'],
         ['Online payments (Razorpay)', 'admin-online-payments', 'razorpay payments upi online wallet topup'],
         ['Integrations (Google reviews, payment keys)', 'admin-integrations', 'api key google reviews razorpay settings'],
-        ['Security & audit log', 'admin-audit-log', 'audit log activity sessions failed login security'],
-        ['My security (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
+        ['Signed-in devices & login help code', 'admin-audit-log', 'sessions devices security otp email help code locked out'],
+        ['My 2-step login (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
         ['Attendance register', 'attendance', 'attendance'],
     ];
 
     private const CENTRE_PAGES = [
-        ['Centre dashboard', 'center-dashboard', 'home'],
-        ['Analytics', 'center-analytics', 'charts reports'],
+        ['Centre dashboard (with analytics)', 'center-dashboard', 'home analytics charts reports'],
         ['Security (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
     ];
+
+    /** Panel pages open inside the dashboard (dashboard#open=/path), never as a separate page. */
+    private static function inside(string $type, string $url): string
+    {
+        $home = $type === 'admin' ? route('admindashboard') : route('center-dashboard');
+        if (rtrim($url, '/') === rtrim($home, '/')) {
+            return $home;
+        }
+        $path = parse_url($url, PHP_URL_PATH) . (($q = parse_url($url, PHP_URL_QUERY)) ? '?' . $q : '');
+
+        return $home . '#open=' . rawurlencode($path);
+    }
 
     public function search(Request $request, FeeService $fees)
     {
@@ -62,7 +72,7 @@ class PanelSearchController extends Controller
                 continue;
             }
             if ($words === '' || str_contains(mb_strtolower($label . ' ' . $extra), $words)) {
-                $out['pages'][] = ['label' => $label, 'url' => route($name)];
+                $out['pages'][] = ['label' => $label, 'url' => self::inside($actor['type'], route($name))];
             }
         }
         if (mb_strlen($q) < 2) {
@@ -84,7 +94,7 @@ class PanelSearchController extends Controller
                 'name' => $s['name'] ?: '(no name)', 'enrollment_no' => $s['enrollment_no'],
                 'detail' => trim(implode(' · ', array_filter([$s['course'] ?? null, $s['session'] ?? null, $actor['centre'] === null ? ($s['institute'] ?? null) : null]))),
                 'source' => ExamModeService::SOURCE_LABELS[$s['source']] ?? $s['source'],
-                'url' => route('student-360', [$s['source'], $s['enrollment_no']]),
+                'url' => self::inside($actor['type'], route('student-360', [$s['source'], $s['enrollment_no']])),
             ];
         }
 

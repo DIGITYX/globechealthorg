@@ -8076,6 +8076,7 @@
 
     @endsection
 
+<x-panel-search />
 </x-DefaultLayout>
 
 

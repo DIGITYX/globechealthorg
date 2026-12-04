@@ -6211,4 +6211,5 @@
             </div>
         </div>
     </div>
+    <x-panel-search />
 </x-DefaultLayout>

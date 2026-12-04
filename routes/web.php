@@ -850,6 +850,9 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminStaffCont
 // Analytics dashboards (charts and KPIs).
 Route::get("admin/analytics", [\App\Http\Controllers\AnalyticsController::class, "admin"])->middleware("auth:admin")->name("admin-analytics");
 Route::get("institute/analytics", [\App\Http\Controllers\AnalyticsController::class, "centre"])->middleware("auth:center")->name("center-analytics");
+// Global search (Ctrl+K) and Student 360 for admins and study centres (checked in the controller).
+Route::get("panel/search", [\App\Http\Controllers\PanelSearchController::class, "search"])->middleware("throttle:90,1")->name("panel-search");
+Route::get("panel/student/{source}/{enrollment}", [\App\Http\Controllers\PanelSearchController::class, "student"])->where("enrollment", ".+")->name("student-360");
 // Mobile app: students signed in on the app (admin can sign one out).
 Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminAppSigninController::class)->group(function () {
     Route::get("admin/app-signins", "index")->name("admin-app-signins");

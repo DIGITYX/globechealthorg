@@ -70,6 +70,7 @@
         {{ $slot }}
     </main>
     <script src="/lib/bootstrap/5.3.3/bootstrap.bundle.min.js"></script>
+<x-panel-search />
 </body>
 </html>
 @endif

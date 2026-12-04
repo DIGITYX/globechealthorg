@@ -17,6 +17,8 @@ class IntegrationsController extends Controller
             'google' => ['key' => AppSecrets::hint('google_places_key') ?? ((string) config('services.google_places.key') !== '' ? '(set in .env)' : null),
                 'place' => GoogleReviews::configuredPlaceId()],
             'test' => session('google_test'),
+            'rzp' => ['id' => \App\Support\Razorpay::keyId(), 'secret' => AppSecrets::hint('razorpay_key_secret'), 'webhook' => AppSecrets::hint('razorpay_webhook_secret'),
+                'test' => \App\Support\Razorpay::testMode(), 'url' => route('rzp-webhook'), 'result' => session('rzp_test')],
             'tenant' => (bool) brand_tenant(),
         ]);
     }
@@ -58,6 +60,49 @@ class IntegrationsController extends Controller
                 : 'No key saved yet.'];
 
         return redirect()->route('admin-integrations')->with('google_test', $msg);
+    }
+
+    public function saveRazorpay(Request $request)
+    {
+        if ($request->input('remove') === '1') {
+            foreach (['razorpay_key_id', 'razorpay_key_secret', 'razorpay_webhook_secret'] as $n) {
+                AppSecrets::put($n, null);
+            }
+            $this->audit('admin.integrations.razorpay_removed');
+
+            return redirect()->route('admin-integrations')->withFragment('razorpay')->with('success', 'Razorpay keys removed. Online payment buttons are hidden.');
+        }
+        $data = $request->validate([
+            'key_id' => ['required', 'string', 'max:60', 'regex:/^rzp_(test|live)_[A-Za-z0-9]+$/'],
+            'key_secret' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9]+$/'],
+            'webhook_secret' => ['nullable', 'string', 'max:100'],
+        ], ['key_id.regex' => 'The Key ID starts with rzp_live_ or rzp_test_.', 'key_secret.regex' => 'That does not look like a Razorpay key secret.']);
+        if (empty($data['key_secret']) && !AppSecrets::has('razorpay_key_secret')) {
+            return back()->withErrors(['key_secret' => 'Enter the Key Secret.']);
+        }
+        $by = Auth::guard('admin')->id();
+        AppSecrets::put('razorpay_key_id', $data['key_id'], $by);
+        if (!empty($data['key_secret'])) {
+            AppSecrets::put('razorpay_key_secret', $data['key_secret'], $by);
+        }
+        if (!empty($data['webhook_secret'])) {
+            AppSecrets::put('razorpay_webhook_secret', $data['webhook_secret'], $by);
+        }
+        $this->audit('admin.integrations.razorpay_saved', ['mode' => str_starts_with($data['key_id'], 'rzp_test_') ? 'test' : 'live']);
+
+        return $this->testRazorpay();
+    }
+
+    public function testRazorpay()
+    {
+        try {
+            \App\Support\Razorpay::ping();
+            $msg = ['ok' => true, 'text' => 'Connected to Razorpay (' . (\App\Support\Razorpay::testMode() ? 'TEST mode — no real money' : 'LIVE mode') . '). The "Pay online" buttons are now shown to study centres (wallet) and students (portal activation).'];
+        } catch (\Throwable $e) {
+            $msg = ['ok' => false, 'text' => 'Razorpay did not accept the keys: ' . mb_substr($e->getMessage(), 0, 200)];
+        }
+
+        return redirect()->route('admin-integrations')->withFragment('razorpay')->with('rzp_test', $msg);
     }
 
     private function audit(string $action, array $meta = []): void

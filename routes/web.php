@@ -860,6 +860,18 @@ Route::controller(\App\Http\Controllers\IntegrationsController::class)->prefix("
     Route::get("/", "index")->name("admin-integrations");
     Route::post("google", "saveGoogle")->middleware("throttle:10,1")->name("admin-integrations-google");
     Route::post("google/test", "testGoogle")->middleware("throttle:10,1")->name("admin-integrations-google-test");
+    Route::post("razorpay", "saveRazorpay")->middleware("throttle:10,1")->name("admin-integrations-razorpay");
+    Route::post("razorpay/test", "testRazorpay")->middleware("throttle:10,1")->name("admin-integrations-razorpay-test");
+});
+
+// Online payments (Razorpay): centre wallet top-up, student portal activation.
+Route::controller(\App\Http\Controllers\RazorpayController::class)->group(function () {
+    Route::post("pay/wallet/order", "walletOrder")->middleware(["auth:center", "throttle:10,1"])->name("rzp-wallet-order");
+    Route::post("pay/portal/order", "portalOrder")->middleware("throttle:10,1")->name("rzp-portal-order");
+    Route::post("pay/verify", "verify")->middleware("throttle:30,1")->name("rzp-verify");
+    Route::post("pay/failed", "failed")->middleware("throttle:30,1")->name("rzp-failed");
+    Route::post("razorpay/webhook", "webhook")->middleware("throttle:120,1")->name("rzp-webhook");
+    Route::get("admin/online-payments", "index")->middleware("auth:admin")->name("admin-online-payments");
 });
 
 // Installable panels (PWA): manifest, icons, service worker, start and offline pages.

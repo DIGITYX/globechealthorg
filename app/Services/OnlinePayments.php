@@ -1,0 +1,133 @@
+<?php
+
+namespace App\Services;
+
+use App\Support\Notify;
+use App\Support\PortalAccess;
+use App\Support\Razorpay;
+use Illuminate\Support\Facades\DB;
+use RuntimeException;
+use Throwable;
+
+/**
+ * Online payments (Razorpay): open an order, then — after Checkout returns, or
+ * Razorpay's webhook arrives, whichever is first — check it with Razorpay and
+ * give what was paid for exactly once:
+ *  - wallet_topup: the amount is added to the study centre's wallet;
+ *  - portal_activation: the student's portal opens for the next year.
+ */
+class OnlinePayments
+{
+    public const MIN_TOPUP = 100;
+    public const MAX_TOPUP = 200000;
+
+    /** Opens a Razorpay order and records it. Returns the row. */
+    public function start(string $purpose, string $payerType, string $payerRef, ?string $payerName, float $rupees, array $meta = []): object
+    {
+        $paise = (int) round($rupees * 100);
+        if ($paise < 100) {
+            throw new RuntimeException('The amount is too small.');
+        }
+        $order = Razorpay::createOrder($paise, $purpose . ':' . substr(md5($payerRef . microtime()), 0, 12), [
+            'purpose' => $purpose, 'payer' => mb_substr($payerType . ' ' . $payerRef, 0, 250), 'site' => parse_url((string) config('app.url'), PHP_URL_HOST),
+        ]);
+        $id = DB::table('online_payments')->insertGetId([
+            'purpose' => $purpose, 'payer_type' => $payerType, 'payer_ref' => $payerRef, 'payer_name' => $payerName ? mb_substr($payerName, 0, 250) : null,
+            'amount_paise' => $paise, 'currency' => 'INR', 'rzp_order_id' => $order['id'], 'status' => 'created',
+            'meta' => json_encode($meta), 'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        return DB::table('online_payments')->where('id', $id)->first();
+    }
+
+    /**
+     * Confirms a payment for an order and fulfils it once. Safe to call many
+     * times (Checkout callback and webhook). Returns the updated row.
+     */
+    public function confirm(string $orderId, string $paymentId): object
+    {
+        $row = DB::table('online_payments')->where('rzp_order_id', $orderId)->first();
+        if (!$row) {
+            throw new RuntimeException('Unknown order.');
+        }
+        if ($row->status === 'paid') {
+            return $row;
+        }
+
+        $p = Razorpay::payment($paymentId);
+        if (($p['order_id'] ?? null) !== $orderId || (int) ($p['amount'] ?? 0) !== (int) $row->amount_paise || ($p['currency'] ?? '') !== 'INR') {
+            $this->fail($row->id, 'Payment does not match the order.');
+            throw new RuntimeException('Payment does not match the order.');
+        }
+        if (($p['status'] ?? '') === 'authorized') {
+            $p = Razorpay::capture($paymentId, (int) $row->amount_paise);
+        }
+        if (($p['status'] ?? '') !== 'captured') {
+            if (($p['status'] ?? '') === 'failed') {
+                $this->fail($row->id, (string) ($p['error_description'] ?? 'Payment failed.'));
+            }
+            throw new RuntimeException('Payment is not complete yet (' . ($p['status'] ?? 'unknown') . ').');
+        }
+
+        return DB::transaction(function () use ($row, $paymentId, $p) {
+            $r = DB::table('online_payments')->where('id', $row->id)->lockForUpdate()->first();
+            if ($r->status === 'paid') {
+                return $r;
+            }
+            $ref = $this->fulfil($r, $paymentId);
+            DB::table('online_payments')->where('id', $r->id)->update([
+                'status' => 'paid', 'rzp_payment_id' => $paymentId, 'method' => mb_substr((string) ($p['method'] ?? ''), 0, 20) ?: null,
+                'fulfil_ref' => $ref, 'error' => null, 'paid_at' => now(), 'updated_at' => now(),
+            ]);
+            $this->notify($r);
+
+            return DB::table('online_payments')->where('id', $r->id)->first();
+        });
+    }
+
+    public function fail(int $id, string $why): void
+    {
+        DB::table('online_payments')->where('id', $id)->where('status', '!=', 'paid')
+            ->update(['status' => 'failed', 'error' => mb_substr($why, 0, 250), 'updated_at' => now()]);
+    }
+
+    private function fulfil(object $r, string $paymentId): string
+    {
+        $rupees = $r->amount_paise / 100;
+        if ($r->purpose === 'wallet_topup') {
+            $t = app(WalletService::class)->credit((int) $r->payer_ref, $rupees, 'online_payment', 'Online payment (Razorpay ' . $paymentId . ')', 'system', null, 'rzp:' . $paymentId);
+
+            return 'wallet_txn:' . $t->id;
+        }
+        if ($r->purpose === 'portal_activation') {
+            [$source, $enrollment] = explode('|', $r->payer_ref, 2);
+            [$from, $until] = PortalAccess::nextPeriod($source, $enrollment);
+            $id = DB::table('portal_activations')->insertGetId([
+                'student_source' => $source, 'enrollment_no' => $enrollment, 'student_name' => $r->payer_name, 'amount' => $rupees,
+                'payment_mode' => 'online', 'payment_reference' => $paymentId, 'payment_date' => now('Asia/Kolkata')->toDateString(),
+                'status' => 'approved', 'admin_note' => 'Paid online (Razorpay)', 'valid_from' => $from->toDateString(), 'valid_until' => $until->toDateString(),
+                'requested_at' => now('UTC'), 'actioned_at' => now('UTC'), 'actioned_by_type' => 'online', 'actioned_by' => null, 'created_at' => now(), 'updated_at' => now(),
+            ]);
+            PortalAccess::forget($source, $enrollment);
+            DB::afterCommit(function () use ($id) {
+                \App\Support\PortalNotifier::decided($id);
+            });
+
+            return 'activation:' . $id;
+        }
+        throw new RuntimeException('Unknown payment purpose.');
+    }
+
+    private function notify(object $r): void
+    {
+        $rupees = FeeService::inr($r->amount_paise / 100);
+        DB::afterCommit(function () use ($r, $rupees) {
+            try {
+                $what = $r->purpose === 'wallet_topup' ? 'Wallet top-up' : 'Portal activation';
+                Notify::admin('Online payment received', "$what $rupees from " . ($r->payer_name ?: $r->payer_ref), route('admin-online-payments'), 'credit-card');
+            } catch (Throwable $e) {
+                report($e);
+            }
+        });
+    }
+}

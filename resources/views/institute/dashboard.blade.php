@@ -5003,6 +5003,7 @@
 
 
 
+                                <x-razorpay-pay purpose="wallet" />
                                 <div class="text-end mb-3">
 
 

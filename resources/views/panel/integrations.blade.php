@@ -43,8 +43,43 @@
     @endif
 </div>
 
-<div class="ig-card">
-    <h2><i class="bi bi-credit-card me-1"></i>Razorpay (online fee payment)</h2>
-    <p class="text-muted mb-0">Coming next. The keys will be entered here in the same safe way.</p>
+<div class="ig-card" id="razorpay">
+    <h2><i class="bi bi-credit-card me-1"></i>Razorpay — online payments</h2>
+    <p class="small text-muted">Study centres can top up their wallet and students can pay the portal activation fee online (UPI, cards, net banking). The money is credited or the portal opened at once, with no screenshot to check. <a href="{{ route('admin-online-payments') }}">See all online payments</a>.</p>
+    <p class="mb-2">Status:
+        @if($rzp['id'] && $rzp['secret'])<span class="badge {{ $rzp['test'] ? 'bg-warning text-dark' : 'bg-success-subtle text-success' }}">{{ $rzp['test'] ? 'TEST keys' : 'LIVE keys' }} saved · {{ $rzp['id'] }} · secret {{ $rzp['secret'] }}</span>
+            @if($rzp['webhook'])<span class="badge bg-success-subtle text-success">webhook secret saved</span>@else<span class="badge bg-warning-subtle text-warning-emphasis">no webhook secret</span>@endif
+        @else<span class="badge bg-secondary-subtle text-secondary">Not connected — the Pay online buttons are hidden</span>@endif
+    </p>
+    @if($rzp['result'])<div class="alert {{ $rzp['result']['ok'] ? 'alert-success' : 'alert-warning' }} py-2">{{ $rzp['result']['text'] }}</div>@endif
+
+    <details class="mb-3">
+        <summary class="fw-semibold">How to connect (start with TEST keys)</summary>
+        <ol class="small mt-2">
+            <li>Sign in at <a href="https://dashboard.razorpay.com/" target="_blank" rel="noopener">dashboard.razorpay.com</a>. Switch to <strong>Test mode</strong> (top bar) first.</li>
+            <li><strong>Account &amp; Settings → API Keys → Generate key</strong>. Paste the <strong>Key ID</strong> and <strong>Key Secret</strong> below and save. Try a payment with Razorpay's test UPI / test card; no real money moves.</li>
+            <li><strong>Account &amp; Settings → Webhooks → Add new webhook</strong>:
+                URL <code>{{ $rzp['url'] }}</code>, make up a long secret (write it here too), and tick the events <strong>payment.captured</strong>, <strong>payment.failed</strong> and <strong>order.paid</strong>. This credits a payment even if the payer closes the browser too early.</li>
+            <li>When the test works, switch Razorpay to <strong>Live mode</strong> (needs your KYC done), generate live keys, add the same webhook in live mode, and save the live keys here.</li>
+        </ol>
+    </details>
+
+    <form method="POST" action="{{ route('admin-integrations-razorpay') }}" class="row g-2" autocomplete="off">@csrf
+        <div class="col-md-4"><label class="form-label small mb-0">Key ID</label>
+            <input type="text" name="key_id" value="{{ old('key_id', $rzp['id']) }}" class="form-control" placeholder="rzp_live_…" spellcheck="false" required></div>
+        <div class="col-md-4"><label class="form-label small mb-0">Key Secret {{ $rzp['secret'] ? '(empty = keep saved)' : '' }}</label>
+            <input type="password" name="key_secret" class="form-control" autocomplete="new-password" spellcheck="false"></div>
+        <div class="col-md-4"><label class="form-label small mb-0">Webhook secret {{ $rzp['webhook'] ? '(empty = keep saved)' : '' }}</label>
+            <input type="password" name="webhook_secret" class="form-control" autocomplete="new-password" spellcheck="false"></div>
+        <div class="col-12 mt-2">
+            <button class="btn" style="background:{{ brand('primary', '#7A0202') }};color:{{ brand('accent', '#FBD13A') }};font-weight:600">Save and test</button>
+        </div>
+    </form>
+    @if($rzp['id'] && $rzp['secret'])
+    <div class="d-flex flex-wrap gap-2 mt-2">
+        <form method="POST" action="{{ route('admin-integrations-razorpay-test') }}">@csrf<button class="btn btn-sm btn-outline-secondary">Test again</button></form>
+        <form method="POST" action="{{ route('admin-integrations-razorpay') }}" onsubmit="return confirm('Remove the Razorpay keys? Online payment buttons will be hidden.')">@csrf<input type="hidden" name="remove" value="1"><button class="btn btn-sm btn-outline-danger">Remove keys</button></form>
+    </div>
+    @endif
 </div>
 </x-panel-page>

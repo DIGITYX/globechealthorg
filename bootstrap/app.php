@@ -18,7 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // browser AJAX calls from the admin dashboard (not external webhooks).
         // The admin/center is authenticated and should send CSRF tokens.
         $middleware->validateCsrfTokens(except: [
-            //
+            // Razorpay's server-to-server events: checked with the webhook signature instead.
+            'razorpay/webhook',
         ]);
 
         // Browser security headers on every response (see App\Http\Middleware\SecurityHeaders).

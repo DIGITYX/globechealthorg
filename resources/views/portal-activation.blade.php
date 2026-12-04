@@ -33,6 +33,8 @@
                     @if($last && $last->status === 'rejected')
                         <div class="alert alert-warning"><strong>Your last request was not approved:</strong> {{ $last->admin_note }}. Please check and send it again.</div>
                     @endif
+                    <div class="mt-3"><x-razorpay-pay purpose="portal" :fee="$fee" /></div>
+                    @if(\App\Support\Razorpay::enabled())<p class="small text-muted mb-0">Or pay by UPI / bank transfer yourself and send the proof below (the office checks it).</p>@endif
                     <div class="row g-3 mt-1">
                         <div class="col-lg-5">
                             <div class="pa-box h-100">

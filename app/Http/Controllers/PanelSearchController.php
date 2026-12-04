@@ -35,6 +35,7 @@ class PanelSearchController extends Controller
         ['ERP fees', 'erp-fees', 'fee accounts dues receipts'],
         ['Fee plans', 'erp-plans', 'fee structure'],
         ['Mobile app sign-ins', 'admin-app-signins', 'app devices tokens'],
+        ['Online payments (Razorpay)', 'admin-online-payments', 'razorpay payments upi online wallet topup'],
         ['Integrations (Google reviews, payment keys)', 'admin-integrations', 'api key google reviews razorpay settings'],
         ['Security & audit log', 'admin-audit-log', 'audit log activity sessions failed login security'],
         ['My security (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],

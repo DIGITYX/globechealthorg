@@ -82,4 +82,36 @@
     </div>
     @endif
 </div>
+
+<div class="ig-card" id="turnstile">
+    <h2><i class="bi bi-shield-check me-1"></i>Cloudflare Turnstile — "I am human" check on the login pages</h2>
+    <p class="small text-muted">The box that says <b>Success!</b> on the admin, study-centre and staff login pages stops robots from guessing passwords. It needs keys from a <b>free Cloudflare account</b>. Use keys from <b>your own</b> account: if the keys belong to someone else's account and they delete them, the check stops working.</p>
+    <p class="mb-2">Status:
+        @if($ts['broken'])<span class="badge bg-danger">Not working — switched off for a few minutes so nobody is locked out</span> <span class="small text-danger">{{ $ts['broken'] }}</span>
+        @elseif($ts['active'] && $ts['own'])<span class="badge bg-success-subtle text-success">On · your own keys · site key {{ \Illuminate\Support\Str::limit($ts['site'], 10, '…') }} · secret {{ $ts['secret'] }}</span>
+        @elseif($ts['active'])<span class="badge bg-warning text-dark">On · keys from the server settings (.env), set up by the previous developer — replace them with your own below</span>
+        @else<span class="badge bg-secondary-subtle text-secondary">Off</span>@endif
+    </p>
+    @if($ts['result'])<div class="alert {{ $ts['result']['ok'] ? 'alert-success' : 'alert-warning' }} py-2">{{ $ts['result']['text'] }}</div>@endif
+    <details class="mb-3" @if(!$ts['own']) open @endif>
+        <summary class="fw-semibold">How to get your own keys (5 minutes, free)</summary>
+        <ol class="small mt-2">
+            <li>Make a free account at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com/sign-up</a> with the institute's email. (You do <b>not</b> need to move the website or its DNS to Cloudflare.)</li>
+            <li>In the left menu open <b>Turnstile</b> (under "Protect &amp; Connect" / "Application security") → <b>Add widget</b>.</li>
+            <li>Widget name: <code>{{ config('app.name') }} login</code>. Hostnames: add <code>{{ request()->getHost() }}</code>@if(request()->getHost() !== 'globechealth.ac.in') and <code>globechealth.ac.in</code>@endif. Widget mode: <b>Managed</b>. Pre-clearance: <b>No</b>. Create.</li>
+            <li>Copy the <b>Site Key</b> and the <b>Secret Key</b> (both start with <code>0x</code>), paste them below and save. The secret is checked with Cloudflare before it is saved.</li>
+            <li>Open the admin login page in a private window: the box should say <b>Success!</b> Then sign in once to be sure.</li>
+        </ol>
+    </details>
+    <form method="POST" action="{{ route('admin-integrations-turnstile') }}" class="row g-2" autocomplete="off">@csrf
+        <div class="col-md-6"><label class="form-label small mb-0">Site Key</label>
+            <input type="text" name="site_key" value="{{ old('site_key', $ts['own'] ? $ts['site'] : '') }}" class="form-control" placeholder="0x4AAAAAAA…" spellcheck="false" required></div>
+        <div class="col-md-6"><label class="form-label small mb-0">Secret Key {{ $ts['own'] ? '(empty = keep saved)' : '' }}</label>
+            <input type="password" name="secret_key" class="form-control" autocomplete="new-password" spellcheck="false" placeholder="0x4AAAAAAA…"></div>
+        <div class="col-12 mt-2"><button class="btn" style="background:{{ brand('primary', '#7A0202') }};color:{{ brand('accent', '#FBD13A') }};font-weight:600">Check and save</button></div>
+    </form>
+    @if($ts['own'])
+    <form method="POST" action="{{ route('admin-integrations-turnstile') }}" class="mt-2" onsubmit="return confirm('Remove your Turnstile keys?')">@csrf<input type="hidden" name="remove" value="1"><button class="btn btn-sm btn-outline-danger">Remove my keys</button></form>
+    @endif
+</div>
 </x-panel-page>

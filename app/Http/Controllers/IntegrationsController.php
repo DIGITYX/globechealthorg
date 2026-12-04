@@ -8,7 +8,7 @@ use App\Support\PanelSecurity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-/** Admin: API keys for outside services (Google reviews; later Razorpay), saved encrypted. */
+/** Admin: keys for outside services (Google reviews, Razorpay, Cloudflare Turnstile), saved encrypted. */
 class IntegrationsController extends Controller
 {
     public function index()
@@ -19,6 +19,8 @@ class IntegrationsController extends Controller
             'test' => session('google_test'),
             'rzp' => ['id' => \App\Support\Razorpay::keyId(), 'secret' => AppSecrets::hint('razorpay_key_secret'), 'webhook' => AppSecrets::hint('razorpay_webhook_secret'),
                 'test' => \App\Support\Razorpay::testMode(), 'url' => route('rzp-webhook'), 'result' => session('rzp_test')],
+            'ts' => ['site' => \App\Support\Turnstile::siteKey(), 'own' => \App\Support\Turnstile::ownKeys(), 'active' => \App\Support\Turnstile::active(),
+                'broken' => \App\Support\Turnstile::brokenReason(), 'secret' => AppSecrets::hint('turnstile_secret_key'), 'result' => session('ts_test')],
             'tenant' => (bool) brand_tenant(),
         ]);
     }
@@ -103,6 +105,39 @@ class IntegrationsController extends Controller
         }
 
         return redirect()->route('admin-integrations')->withFragment('razorpay')->with('rzp_test', $msg);
+    }
+
+    /** Cloudflare Turnstile keys from the owner's own Cloudflare account. */
+    public function saveTurnstile(Request $request)
+    {
+        if ($request->input('remove') === '1') {
+            AppSecrets::put('turnstile_site_key', null);
+            AppSecrets::put('turnstile_secret_key', null);
+            \App\Support\Turnstile::clearBroken();
+            $this->audit('admin.integrations.turnstile_removed');
+
+            return redirect()->route('admin-integrations')->withFragment('turnstile')->with('success', 'Your Turnstile keys were removed; the keys in the server settings (.env) are used again, if any.');
+        }
+        $data = $request->validate([
+            'site_key' => ['required', 'string', 'max:100', 'regex:/^0x[A-Za-z0-9_\-]+$/'],
+            'secret_key' => ['nullable', 'string', 'max:100', 'regex:/^0x[A-Za-z0-9_\-]+$/'],
+        ], ['site_key.regex' => 'The Site Key starts with 0x.', 'secret_key.regex' => 'The Secret Key starts with 0x.']);
+        $secret = $data['secret_key'] ?? (AppSecrets::has('turnstile_secret_key') ? AppSecrets::get('turnstile_secret_key') : null);
+        if (!$secret) {
+            return back()->withErrors(['secret_key' => 'Enter the Secret Key.']);
+        }
+        // Never save a secret Cloudflare refuses: that would only switch the check off.
+        $test = \App\Support\Turnstile::testSecret($secret);
+        if (!$test['ok']) {
+            return redirect()->route('admin-integrations')->withFragment('turnstile')->with('ts_test', $test);
+        }
+        $by = Auth::guard('admin')->id();
+        AppSecrets::put('turnstile_site_key', $data['site_key'], $by);
+        AppSecrets::put('turnstile_secret_key', $secret, $by);
+        \App\Support\Turnstile::clearBroken();
+        $this->audit('admin.integrations.turnstile_saved');
+
+        return redirect()->route('admin-integrations')->withFragment('turnstile')->with('ts_test', $test);
     }
 
     private function audit(string $action, array $meta = []): void

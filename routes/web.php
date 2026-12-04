@@ -862,6 +862,7 @@ Route::controller(\App\Http\Controllers\IntegrationsController::class)->prefix("
     Route::post("google/test", "testGoogle")->middleware("throttle:10,1")->name("admin-integrations-google-test");
     Route::post("razorpay", "saveRazorpay")->middleware("throttle:10,1")->name("admin-integrations-razorpay");
     Route::post("razorpay/test", "testRazorpay")->middleware("throttle:10,1")->name("admin-integrations-razorpay-test");
+    Route::post("turnstile", "saveTurnstile")->middleware("throttle:10,1")->name("admin-integrations-turnstile");
 });
 
 // Online payments (Razorpay): centre wallet top-up, student portal activation.

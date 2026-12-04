@@ -1,6 +1,6 @@
 @props(['pagename' => ''])
 <x-DefaultLayout>
-    @if(config('security.turnstile.enabled'))
+    @if(\App\Support\Turnstile::active())
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     @endif
     <section id="{{ $pagename }}">
@@ -30,9 +30,9 @@
                             <p class="text-danger">{{ $message }}</p>
                             @enderror
                         </div>
-                        @if(config('security.turnstile.enabled'))
+                        @if(\App\Support\Turnstile::active())
                         <div class="mb-3 d-flex justify-content-center">
-                            <div class="cf-turnstile" data-sitekey="{{ config('security.turnstile.site_key') }}"></div>
+                            <div class="cf-turnstile" data-sitekey="{{ \App\Support\Turnstile::siteKey() }}"></div>
                         </div>
                         @endif
                         <div class="d-flex justify-content-center align-items-center">

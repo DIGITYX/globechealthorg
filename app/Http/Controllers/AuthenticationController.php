@@ -63,7 +63,7 @@ class AuthenticationController extends Controller
             'admin-password' => 'required|min:6',
         ];
 
-        if (config('security.turnstile.enabled')) {
+        if (\App\Support\Turnstile::active()) {
             $rules['cf-turnstile-response'] = ['required', new ValidTurnstile];
         }
 
@@ -136,7 +136,7 @@ class AuthenticationController extends Controller
             'center-password' => 'required|min:8',
         ];
 
-        if (config('security.turnstile.enabled')) {
+        if (\App\Support\Turnstile::active()) {
             $rules['cf-turnstile-response'] = ['required', new ValidTurnstile];
         }
 
@@ -203,7 +203,7 @@ class AuthenticationController extends Controller
             'student-mobile' => 'required|digits:10',
         ];
 
-        if (config('security.turnstile.enabled')) {
+        if (\App\Support\Turnstile::active()) {
             $rules['cf-turnstile-response'] = ['required', new ValidTurnstile];
         }
 

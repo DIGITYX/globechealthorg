@@ -2065,6 +2065,10 @@ class InstituteController extends Controller
 
     public function UpdateStudentAcademicDetails(Request $request)
     {
+        // Only documents (the form offers PDF / JPG / PNG): never any other file type on the public disk.
+        $doc = 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048';
+        $request->validate(['edit-class-ten-doc' => $doc, 'edit-class-twelve-doc' => $doc, 'edit-professional-doc' => $doc, 'edit-master-doc' => $doc],
+            ['mimes' => 'Documents must be PDF, JPG or PNG.', 'max' => 'Each document can be at most 2 MB.']);
         $institute = Auth::guard('center')->user();
         $id = $request->input('edit-student-id');
 

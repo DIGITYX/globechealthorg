@@ -1,4 +1,4 @@
-@props(['subheading' => ''])
+@props(['subheading' => '', 'panel' => false])
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 
@@ -8,7 +8,11 @@
     <meta name="Csrf-token" content="{{ csrf_token() }}">
     <title>@if($subheading){{ $subheading }} |@endif {{ config('app.name') }}</title>
     <link rel="icon" href="{{ brand_asset('assets/images/logo-icon.png') }}" type="image/png">
+    @if($panel)
+    <x-panel-head />
+    @else
     <link rel="apple-touch-icon" href="{{ brand_asset('assets/images/logo-web.png') }}">
+    @endif
 
     {{--bootstrap css cdn--}}
     <link href="/lib/bootstrap/5.3.3/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">

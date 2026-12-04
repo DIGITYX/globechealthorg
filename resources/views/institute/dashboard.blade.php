@@ -1,4 +1,4 @@
-<x-DefaultLayout subheading="Institute Dashboard">
+<x-DefaultLayout subheading="Institute Dashboard" :panel="true">
 
 
 
@@ -275,8 +275,8 @@
 
 
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
-                            <li class="nav-item me-2"><a class="btn btn-sm btn-outline-light" href="{{ route('center-analytics') }}"><i class="bi bi-graph-up-arrow me-1"></i>Analytics</a></li>
-                            <li class="nav-item me-2"><a class="btn btn-sm btn-outline-light" href="{{ route('panel-security') }}"><i class="bi bi-shield-lock me-1"></i>Security</a></li>
+                            <li class="nav-item me-2"><a class="btn btn-sm pp-topbtn" href="{{ route('center-analytics') }}"><i class="bi bi-graph-up-arrow me-1"></i>Analytics</a></li>
+                            <li class="nav-item me-2"><a class="btn btn-sm pp-topbtn" href="{{ route('panel-security') }}"><i class="bi bi-shield-lock me-1"></i>Security</a></li>
 
 
 
@@ -8078,6 +8078,8 @@
     @endsection
 
 <x-panel-search />
+<x-panel-app />
+<style>.pp-topbtn { border:1px solid {{ brand('primary', '#7A0202') }}; color:{{ brand('primary', '#7A0202') }}; background:#fff; font-weight:600; } .pp-topbtn:hover { background:{{ brand('primary', '#7A0202') }}; color:{{ brand('accent', '#FBD13A') }}; }</style>
 </x-DefaultLayout>
 
 

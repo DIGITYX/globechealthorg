@@ -49,6 +49,7 @@
         .badge-role { background: {{ brand('soft', '#F9EFC8') }}; color: {{ brand('primary', '#7A0202') }}; font-weight: 700; }
         :focus-visible { outline: 3px solid {{ brand('primary', '#7A0202') }}; outline-offset: 2px; }
     </style>
+    <x-panel-head />
 </head>
 <body>
     <header class="pp-top">
@@ -71,6 +72,7 @@
     </main>
     <script src="/lib/bootstrap/5.3.3/bootstrap.bundle.min.js"></script>
 <x-panel-search />
+<x-panel-app />
 </body>
 </html>
 @endif

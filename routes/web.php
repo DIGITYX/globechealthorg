@@ -854,6 +854,15 @@ Route::get("institute/analytics", [\App\Http\Controllers\AnalyticsController::cl
 Route::get("panel/search", [\App\Http\Controllers\PanelSearchController::class, "search"])->middleware("throttle:90,1")->name("panel-search");
 Route::get("panel/student/{source}/{enrollment}", [\App\Http\Controllers\PanelSearchController::class, "student"])->where("enrollment", ".+")->name("student-360");
 
+// Installable panels (PWA): manifest, icons, service worker, start and offline pages.
+Route::controller(\App\Http\Controllers\PwaController::class)->group(function () {
+    Route::get("manifest.webmanifest", "manifest")->name("pwa-manifest");
+    Route::get("pwa/icon/{size}/{purpose}.png", "icon")->whereNumber("size")->whereIn("purpose", ["any", "maskable"])->name("pwa-icon");
+    Route::get("sw.js", "worker")->name("pwa-worker");
+    Route::get("panel/app", "app")->name("pwa-app");
+    Route::get("offline", "offline")->name("pwa-offline");
+});
+
 // Security pro: own Security page (admin, centre or staff) and the admin audit log.
 Route::controller(\App\Http\Controllers\PanelSecurityController::class)->prefix("panel/security")->middleware("throttle:60,1")->group(function () {
     Route::get("/", "index")->name("panel-security");

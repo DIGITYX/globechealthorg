@@ -44,7 +44,7 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\TenantBillingC
 });
 Route::middleware("auth:admin")->group(function () {
     Route::controller(AdminController::class)->group(function () {
-        Route::get("admin-dashboard", "index")->name("admindashboard");
+        Route::get("admin-dashboard", "index")->middleware(\App\Http\Middleware\CompactHtml::class)->name("admindashboard");
         Route::post("admin-logout", "destroy")->name("logout");
         Route::post("update-landing-content", "UpdateLandingContent")->name(
             "update-landing-content",
@@ -1379,7 +1379,7 @@ Route::controller(PledgeController::class)->group(function () {
 Route::middleware("auth:center")->group(function () {
     Route::controller(InstituteController::class)->group(function () {
     // ─── Dashboard (always accessible) ───
-    Route::get("institute-dashboard", "index")->name("center-dashboard");
+    Route::get("institute-dashboard", "index")->middleware(\App\Http\Middleware\CompactHtml::class)->name("center-dashboard");
     Route::get("institute/dashboard/amount-due", "GetAmountDue")->name("institute-dashboard-amount-due");
     // ─── Wallet (always accessible when expired) ───
     Route::get("institute/wallet", "WalletDashboard")->name("institute-wallet-dashboard");

@@ -2847,57 +2847,7 @@
                                                 <th scope="col" class="fze text-capitalize main-font text-center">action</th>
                                             </tr>
                                         </thead>
-                                        <tbody id="inst-new-marks-entry-tbody">
-                                            @forelse($instituteMarksEntryStudents as $student)
-                                            @php
-                                                $semStatuses = $student->semesterStatuses;
-                                            @endphp
-                                            <tr>
-                                                <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
-                                                <td class="fze text-capitalize main-font text-center">{{ $student->applicant_enrollment_no }}</td>
-                                                <td class="fze text-capitalize main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
-                                                <td class="fze text-capitalize main-font text-center">{{ $student->applicant_course }}</td>
-                                                <td class="fze text-capitalize main-font text-center">
-                                                    @if($semStatuses->isNotEmpty())
-                                                        @foreach($semStatuses as $sem)
-                                                            @php
-                                                                $semBadge = match($sem->marksheet_status) {
-                                                                    'saved' => 'bg-info text-dark',
-                                                                    'submitted' => 'bg-warning text-dark',
-                                                                    'approved' => 'bg-success',
-                                                                    'rejected' => 'bg-danger',
-                                                                    default => 'bg-secondary'
-                                                                };
-                                                                $semIcon = match($sem->marksheet_status) {
-                                                                    'saved' => 'bi-save',
-                                                                    'submitted' => 'bi-hourglass-split',
-                                                                    'approved' => 'bi-check-circle',
-                                                                    'rejected' => 'bi-x-circle',
-                                                                    default => 'bi-clock'
-                                                                };
-                                                            @endphp
-                                                            <span class="badge {{ $semBadge }} fze me-1 mb-1" title="{{ $sem->marksheet_status }}">
-                                                                <i class="bi {{ $semIcon }} me-1"></i>{{ $sem->syllabus_year }}
-                                                            </span>
-                                                        @endforeach
-                                                    @else
-                                                        @if(in_array($student->applicant_course_department, $noMarksheetDepts ?? []))
-                                                        <span class="badge bg-secondary fze"><i class="bi bi-file-earmark-x me-1"></i>No marksheet needed — certificate issued</span>
-                                                        @else
-                                                        <span class="badge bg-secondary fze">No semesters yet</span>
-                                                        @endif
-                                                    @endif
-                                                </td>
-                                                <td class="fze text-capitalize main-font text-center">
-                                                    <a href="{{ route('marksheet-edit-institute', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>
-                                                </td>
-                                            </tr>
-                                            @empty
-                                            <tr>
-                                                <td colspan="6" class="text-center text-muted fze py-4">No approved students found for marks entry.</td>
-                                            </tr>
-                                            @endforelse
-                                        </tbody>
+                                        <tbody id="inst-new-marks-entry-tbody"><tr><td colspan="12" class="text-center text-muted fze py-4"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</td></tr>{{-- filled by institute-js when the tab opens --}}</tbody>
                                     </table>
                                 </div>
                             </div>
@@ -2917,62 +2867,7 @@
                                             <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="inst-new-result-tbody">
-                                        @forelse($instituteResultStudents as $student)
-                                        @php
-                                            $semStatuses = $student->semesterStatuses;
-                                        @endphp
-                                        <tr>
-                                            <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
-                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
-                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
-                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
-                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_year }}</td>
-                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_month }}</td>
-                                            <td class="text-capitalize fze main-font text-center">
-                                                @if($semStatuses->isNotEmpty())
-                                                    <div class="d-flex justify-content-center gap-2 flex-wrap">
-                                                    @foreach($semStatuses as $sem)
-                                                        @php
-                                                            $btnClass = match($sem->marksheet_status) {
-                                                                'approved' => 'btn-success',
-                                                                'submitted' => 'btn-warning',
-                                                                'saved' => 'btn-outline-primary',
-                                                                default => 'btn-outline-secondary disabled'
-                                                            };
-                                                            $canView = $sem->marksheet_status === 'approved';
-                                                        @endphp
-                                                        @if($canView)
-                                                        <a href="{{ route('marksheet-show-institute-semester', ['enrollmentno' => $student->applicant_enrollment_no, 'syllabus_year' => $sem->syllabus_year]) }}"
-                                                           target="_blank"
-                                                           class="btn {{ $btnClass }} shadow-none fze no-radius"
-                                                           data-bs-toggle="tooltip"
-                                                           data-bs-placement="top"
-                                                           title="STATEMENT OF MARKS — {{ $sem->syllabus_year }}">
-                                                            <i class="bi bi-file-text me-1"></i> View Result — {{ $sem->syllabus_year }}
-                                                        </a>
-                                                        @else
-                                                        <span class="btn btn-outline-secondary shadow-none fze no-radius disabled" data-bs-toggle="tooltip" title="Not available">
-                                                            <i class="bi bi-lock me-1"></i> {{ $sem->syllabus_year }}
-                                                        </span>
-                                                        @endif
-                                                    @endforeach
-                                                    </div>
-                                                @else
-                                                    @if(in_array($student->applicant_course_department, $noMarksheetDepts ?? []))
-                                                    <span class="text-muted fze"><i class="bi bi-file-earmark-x me-1"></i>No marksheet needed — certificate issued</span>
-                                                    @else
-                                                    <span class="text-muted fze">No marksheets yet</span>
-                                                    @endif
-                                                @endif
-                                            </td>
-                                        </tr>
-                                        @empty
-                                        <tr>
-                                            <td colspan="7" class="text-center text-muted fze py-4">No approved students found.</td>
-                                        </tr>
-                                        @endforelse
-                                    </tbody>
+                                    <tbody id="inst-new-result-tbody"><tr><td colspan="12" class="text-center text-muted fze py-4"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</td></tr>{{-- filled by institute-js when the tab opens --}}</tbody>
                                 </table>
                             </div>
                         </div>
@@ -3164,43 +3059,19 @@
                                         </tr>
                                     </thead>
                                     <tbody id="inst-226-marksheet-review-tbody">
-                                        @php $student226RejectedCount = 0; @endphp
-                                        @forelse($student226Students as $student226)
-                                            @if($student226->status == 'approved')
-                                                @php
-                                                    $rejected226Sems = $student226->semesterStatuses226->where('marksheet_status', 'rejected');
-                                                @endphp
-                                                @foreach($rejected226Sems as $rej226Sem)
-                                                    @php $student226RejectedCount++; @endphp
-                                                    <tr>
-                                                        <td class="text-center fze">{{ $student226RejectedCount }}</td>
-                                                        <td class="fze">{{ $student226->enrollment_no }}</td>
-                                                        <td class="fze">{{ $student226->old_name }}</td>
-                                                        <td class="fze">{{ $student226->old_course }}</td>
-                                                        <td class="fze">{{ $rej226Sem->syllabus_year }}</td>
-                                                        <td class="fze" title="{{ $rej226Sem->rejected_reason }}">
-                                                            <span class="text-truncate d-inline-block" style="max-width:200px;">
-                                                                {{ $rej226Sem->rejected_reason }}
-                                                            </span>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <a href="{{ route('institute-226-marksheet-edit', $student226->enrollment_no) }}" target="_blank" class="btn btn-outline-info shadow-none fze btn-sm">
-                                                                <i class="bi bi-pencil me-1"></i> Edit & Resubmit
-                                                            </a>
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
-                                            @endif
-                                        @empty
-                                        @endforelse
-                                        @if($student226RejectedCount === 0)
-                                        <tr>
-                                            <td colspan="7" class="text-center fze text-muted py-4">
-                                                <i class="bi bi-check-circle me-2"></i>No rejected 22-26 marksheets found.
-                                            </td>
-                                        </tr>
-                                        @endif
-                                    </tbody>
+@php
+    // Only the rejected semesters of approved students (one compact loop: no blank output per student).
+    $rejected226 = $student226Students->where('status', 'approved')
+        ->flatMap(fn ($st) => $st->semesterStatuses226->where('marksheet_status', 'rejected')->map(fn ($sem) => [$st, $sem]))->values();
+@endphp
+@forelse($rejected226 as [$student226, $rej226Sem])
+<tr><td class="text-center fze">{{ $loop->iteration }}</td><td class="fze">{{ $student226->enrollment_no }}</td><td class="fze">{{ $student226->old_name }}</td><td class="fze">{{ $student226->old_course }}</td><td class="fze">{{ $rej226Sem->syllabus_year }}</td>
+<td class="fze" title="{{ $rej226Sem->rejected_reason }}"><span class="text-truncate d-inline-block" style="max-width:200px;">{{ $rej226Sem->rejected_reason }}</span></td>
+<td class="text-center"><a href="{{ route('institute-226-marksheet-edit', $student226->enrollment_no) }}" target="_blank" class="btn btn-outline-info shadow-none fze btn-sm"><i class="bi bi-pencil me-1"></i> Edit & Resubmit</a></td></tr>
+@empty
+<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-check-circle me-2"></i>No rejected 22-26 marksheets found.</td></tr>
+@endforelse
+</tbody>
                                 </table>
                             </div>
                         </div>
@@ -3257,44 +3128,7 @@
                                             <th class="fze text-capitalize text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="inst-old-marksheet-review-tbody">
-                                        @php $oldRejectedCount = 0; @endphp
-                                        @forelse($newoldStudents as $oldStu)
-                                            @if($oldStu->status == 'approved')
-                                                @php
-                                                    $rejectedSems = $oldStu->semesterStatuses->where('marksheet_status', 'rejected');
-                                                @endphp
-                                                @foreach($rejectedSems as $rejSem)
-                                                    @php $oldRejectedCount++; @endphp
-                                                    <tr>
-                                                        <td class="text-center fze">{{ $oldRejectedCount }}</td>
-                                                        <td class="fze">{{ $oldStu->enrollment_no }}</td>
-                                                        <td class="fze">{{ $oldStu->old_name }}</td>
-                                                        <td class="fze">{{ $oldStu->old_course }}</td>
-                                                        <td class="fze">{{ $rejSem->syllabus_year }}</td>
-                                                        <td class="fze" title="{{ $rejSem->rejected_reason }}">
-                                                            <span class="text-truncate d-inline-block" style="max-width:200px;">
-                                                                {{ $rejSem->rejected_reason }}
-                                                            </span>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <a href="{{ route('institute-old-marksheet-edit', $oldStu->enrollment_no) }}" target="_blank" class="btn btn-outline-info shadow-none fze btn-sm">
-                                                                <i class="bi bi-pencil me-1"></i> Edit & Resubmit
-                                                            </a>
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
-                                            @endif
-                                        @empty
-                                        @endforelse
-                                        @if($oldRejectedCount === 0)
-                                        <tr>
-                                            <td colspan="7" class="text-center fze text-muted py-4">
-                                                <i class="bi bi-check-circle me-2"></i>No rejected old marksheets found.
-                                            </td>
-                                        </tr>
-                                        @endif
-                                    </tbody>
+                                    <tbody id="inst-old-marksheet-review-tbody"><tr><td colspan="12" class="text-center text-muted fze py-4"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</td></tr>{{-- filled by institute-js when the tab opens --}}</tbody>
                                 </table>
                             </div>
                         </div>
@@ -3317,49 +3151,7 @@
                                                 <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
                                             </tr>
                                         </thead>
-                                        <tbody id="inst-old-result-tbody">
-                                            @forelse($oldResultStudents as $oldStu)
-                                            @php
-                                                $semStatuses = $oldStu->semesterStatuses;
-                                            @endphp
-                                            <tr>
-                                                <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
-                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->enrollment_no }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_name }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_course }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->year }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_months }}</td>
-                                                <td class="text-capitalize fze main-font text-center">
-                                                    @if($semStatuses->isNotEmpty())
-                                                        <div class="d-flex justify-content-center gap-2 flex-wrap">
-                                                        @foreach($semStatuses as $sem)
-                                                            @if($sem->marksheet_status === 'approved')
-                                                            <a href="{{ route('old-marksheet-show-institute-semester', ['enrollmentno' => $oldStu->enrollment_no, 'syllabus_year' => $sem->syllabus_year]) }}"
-                                                               target="_blank"
-                                                               class="btn btn-success shadow-none fze no-radius"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="STATEMENT OF MARKS — {{ $sem->syllabus_year }}">
-                                                                <i class="bi bi-file-text me-1"></i> View Result — {{ $sem->syllabus_year }}
-                                                            </a>
-                                                            @else
-                                                            <span class="btn btn-outline-secondary shadow-none fze no-radius disabled" data-bs-toggle="tooltip" title="Not available">
-                                                                <i class="bi bi-lock me-1"></i> {{ $sem->syllabus_year }}
-                                                            </span>
-                                                            @endif
-                                                        @endforeach
-                                                        </div>
-                                                    @else
-                                                        <span class="text-muted fze">No marksheets yet</span>
-                                                    @endif
-                                                </td>
-                                            </tr>
-                                            @empty
-                                            <tr>
-                                                <td colspan="7" class="text-center text-muted fze py-4">No approved old students found.</td>
-                                            </tr>
-                                            @endforelse
-                                        </tbody>
+                                        <tbody id="inst-old-result-tbody"><tr><td colspan="12" class="text-center text-muted fze py-4"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</td></tr>{{-- filled by institute-js when the tab opens --}}</tbody>
                                     </table>
                                 </div>
                             </div>

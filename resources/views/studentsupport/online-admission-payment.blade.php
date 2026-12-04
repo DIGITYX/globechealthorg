@@ -28,7 +28,7 @@
                 <div class="card border-0 shadow-sm mt-3" style="background-color:#f8f9fa;">
                     <div class="card-body text-start">
                         <p class="fze main-font mb-1"><strong>Application No:</strong> {{ $application->online_applicant_applicstion_no }}</p>
-                        <p class="fze main-font mb-1"><strong>Payment Mode:</strong> {{ ucfirst($application->payment_mode) }}</p>
+                        <p class="fze main-font mb-1"><strong>Payment Mode:</strong> {{ $application->payment_mode === 'online' ? 'Online (Razorpay) — payment confirmed' : ucfirst($application->payment_mode) }}</p>
                         @if($application->payment_transaction_id)
                         <p class="fze main-font mb-1"><strong>Transaction ID:</strong> {{ $application->payment_transaction_id }}</p>
                         @endif
@@ -123,6 +123,13 @@
             <strong>Please pay ₹{{ number_format($firstDeposit, 2) }} now</strong> (Admission Fee ₹{{ number_format($admissionFees, 2) }} + Registration Fee ₹{{ number_format($registrationFees, 2) }}). Remaining semester fees of <strong>₹{{ number_format($remainingFees > 0 ? $remainingFees : 0, 2) }}</strong> will be collected after admin approval.
         </div>
         @endif
+        @endif
+
+        {{-- Razorpay (only when the admin has connected it): instant, no receipt upload. --}}
+        @php $rzpDue = $application ? \App\Http\Controllers\StudentSupportController::amountDue($application) : null; @endphp
+        @if($rzpDue && $rzpDue >= 1)
+            <x-razorpay-pay purpose="admission" :fee="$rzpDue" />
+            @if(\App\Support\Razorpay::enabled())<p class="fze text-muted mb-2">Or pay yourself by QR / bank transfer and upload the receipt:</p>@endif
         @endif
 
         {{-- Two Payment Options --}}

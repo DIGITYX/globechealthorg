@@ -257,6 +257,7 @@
     <x-Footer />
 
     @section('extrajs')
+    @if(\App\Support\Razorpay::enabled())<x-razorpay-core />@endif
     <script>
         /* The page script keeps its own scope: no global `$`, so jQuery in the
            layout keeps working for the navbar dropdowns. */
@@ -272,7 +273,7 @@
             /* Bank account + QR code shown for the two payment modes (admin →
                Bank Details). Null when the admin has not saved them yet. */
             const BANK = @json($bank);
-            const YN = L("Yes|No"), DOC = ".pdf,.jpg,.jpeg", MODES = L("Online Payment|Bank Transfer (NEFT/IMPS/UPI)");
+            const YN = L("Yes|No"), DOC = ".pdf,.jpg,.jpeg", MODES = @json(\App\Http\Controllers\ExamFormController::payModes()), ONLINE_NOW = @json(\App\Http\Controllers\ExamFormController::ONLINE_NOW), RZP_ORDER = @json(\App\Support\Razorpay::enabled() ? route('rzp-exam-order') : null);
             const INR = n => "Rs. " + Number(n).toLocaleString("en-IN");
             const STEPS5 = @json($steps);
             const FAQ = @json($faqs);
@@ -307,18 +308,18 @@
                     { k: "photo", l: "Passport-size Photograph", h: "JPG/JPEG only, max 100 KB", t: "file", r: 1, acc: ".jpg,.jpeg", img: 1 }, { k: "sign", l: "Signature", h: "JPG/JPEG only, max 100 KB", t: "file", r: 1, acc: ".jpg,.jpeg", img: 1 },
                     { k: "idproof", l: "Photo ID Proof", h: "Aadhaar / Voter ID / PAN / Passport / Driving Licence — JPG/JPEG max 100 KB or PDF max 300 KB", t: "file", r: 1, acc: DOC, w: 1 },
                     { k: "prev", l: "Previous Admit Card / Marksheet (if any)", h: "JPG/JPEG max 100 KB or PDF max 300 KB", t: "file", acc: DOC, w: 1 }] },
-                { n: "Fee & Payment", h: "Pay the fee, then enter the transaction ID and upload the receipt.", f: [
+                { n: "Fee & Payment", h: "Pay online after submitting, or pay by QR / bank transfer and enter the transaction ID and receipt.", f: [
                     { html: "feebox" },
                     { k: "pay_mode", l: "Payment Mode", t: "radio", r: 1, w: 1, o: MODES },
                     { html: "paybox" },
-                    { k: "pay_ref", l: "Transaction ID / UTR Number", h: "As shown in your payment app or bank receipt", t: "text", r: 1, w: 1 },
-                    { k: "pay_proof", l: "Upload Payment Screenshot / Receipt", h: "JPG/JPEG max 100 KB or PDF max 300 KB", t: "file", r: 1, acc: DOC, w: 1 },
+                    { k: "pay_ref", l: "Transaction ID / UTR Number", h: "As shown in your payment app or bank receipt", t: "text", r: 1, w: 1, s: "pay_mode=Online Payment|Bank Transfer (NEFT/IMPS/UPI)" },
+                    { k: "pay_proof", l: "Upload Payment Screenshot / Receipt", h: "JPG/JPEG max 100 KB or PDF max 300 KB", t: "file", r: 1, acc: DOC, w: 1, s: "pay_mode=Online Payment|Bank Transfer (NEFT/IMPS/UPI)" },
                     { note: "Every payment is verified by the Council before your form is approved. Keep the original receipt." }] },
                 { n: "Declaration", h: "Review and declare.", f: [{ rev: 1 },
                     { k: "dc1", t: "consent", r: 1, w: 1, l: "I declare that the information provided in this examination form is true, correct and complete." },
                     { k: "dc2", t: "consent", r: 1, w: 1, l: "I confirm that the documents uploaded by me are genuine and belong to me." },
                     { k: "dc3", t: "consent", r: 1, w: 1, l: "I will follow the examination rules and instructions issued by the Council." },
-                    { k: "dc4", t: "consent", r: 1, w: 1, l: "I confirm that the payment details provided are correct and understand that payment is subject to verification by the Council." }] }];
+                    { k: "dc4", t: "consent", r: 1, w: 1, l: "I confirm that the payment details provided are correct (or that I will pay online right after submitting) and understand that my form is processed only after the fee is received." }] }];
             const LBL = { papers: "Papers", fee_total: "Total Fee (Rs.)", txn_id: "Transaction ID", pay_state: "Payment Status" };
             ST.forEach(s => s.f.forEach(f => f.k && (LBL[f.k] = f.l)));
             function rowHtml(f, n) { return `<div class="rrow">${n ? '<button type="button" class="rm" aria-label="Remove row">✕</button>' : ""}<div class="rg">${f.cols.map(c => Array.isArray(c[2]) ? `<select name="${f.rep}_${c[0]}" aria-label="${c[1]}">${c[2].map(v => `<option>${v}</option>`).join("")}</select>` : `<input type="${c[2]}" name="${f.rep}_${c[0]}" placeholder="${c[1]}" aria-label="${c[1]}">`).join("")}</div></div>` }
@@ -463,7 +464,9 @@
                 const details = rows => rows.filter(r => r[1]).map(r =>
                     `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("");
                 let h = "";
-                if (m == "Online Payment") {
+                if (m == ONLINE_NOW) {
+                    h = `<div class="review" style="text-align:center"><b style="color:var(--maroon)">Pay ${INR(f.total)} online</b><p style="font-size:13px;color:var(--muted);margin:8px 0 0">After you submit the form, a secure Razorpay window opens. Pay by UPI, card or net banking — the payment is confirmed instantly. No screenshot or transaction ID is needed.</p></div>`;
+                } else if (m == "Online Payment") {
                     h = `<div class="review" style="text-align:center"><b style="color:var(--maroon)">Scan the QR code to pay ${INR(f.total)}</b>` +
                         (BANK && BANK.qr_url
                             ? `<div style="margin:12px 0"><img src="${BANK.qr_url}" alt="Payment QR code" title="Click to enlarge" data-bs-toggle="modal" data-bs-target="#examQrModal" style="max-height:240px;border:2px solid var(--orange);border-radius:12px;padding:8px;background:#fff;cursor:zoom-in"></div><small style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px"><i class="bi bi-zoom-in me-1"></i>Click the QR to enlarge</small><p style="font-size:13px;color:var(--muted)">Scan with any UPI app, then enter the transaction ID / UTR number below.</p>`
@@ -536,20 +539,33 @@
                             const errors = j.errors ? Object.values(j.errors).flat() : [];
                             throw new Error(errors.join(" ") || j.message || "Submission failed.");
                         }
-                        ref = j.reference;
+                        ref = j.reference; PAYNOW = !!j.pay_online;
                     } else {
                         await new Promise(r => setTimeout(r, 700));
                         ref = "{{ org_short('GAHSC') }}-EXM-" + new Date().getFullYear() + "-" + String(Math.floor(Math.random() * 900000) + 100000);
                     }
                     const rec = saveRecord(ref); try { localStorage.removeItem(KEY) } catch (e) { }
                     LASTREF = ref; LASTMOB = rec.mobile || "";
-                    $("#okmsg").textContent = "Your examination form has been submitted. Your payment will be verified by the Council.";
+                    $("#okmsg").textContent = PAYNOW ? "Your examination form has been saved. Complete the online payment below to finish." : "Your examination form has been submitted. Your payment will be verified by the Council.";
                     $("#oksum").innerHTML = [["Candidate", rec.name], ["Enrollment No.", rec.enroll], ["Department", rec.department], ["Course", rec.course], ["Papers", rec.papers.length], ["Total Fee", INR(rec.fee_total)], ["Payment", rec.pay_state]].map(x => row(x[0], x[1])).join("");
                     $("#refno").textContent = ref; NF.style.display = "none"; $("#ok").style.display = "block"; $("#pb").style.width = "100%"; $("#pct").textContent = "Submitted ✓"; $("#fc").scrollIntoView({ behavior: "smooth" });
                     $("#gostat").onclick = () => { box("status"); $("#sref").value = ref; $("#smob").value = rec.mobile || ""; $("#join").scrollIntoView({ behavior: "smooth" }) }
+                    if (PAYNOW) { $("#okmsg").insertAdjacentHTML("afterend", payBtn(ref, rec.mobile || "", "okpay")); payNow(ref, rec.mobile || "", "okpay") }
                 } catch (e) { alert(e.message && e.message !== "Submission failed." ? e.message : "Submission failed. Please check your connection and try again."); b.disabled = false; b.textContent = "SUBMIT EXAMINATION FORM" }
             }
-            let LASTREF = "", LASTMOB = "";
+            let LASTREF = "", LASTMOB = "", PAYNOW = false;
+            /* Online payment (Razorpay): the order is made on the server from the saved form's fee. */
+            const payBtn = (ref, mob, id) => RZP_ORDER ? `<div id="${id}" style="margin:14px 0;text-align:center"><button type="button" class="btn" data-pay="${esc(ref)}" data-mob="${esc(mob)}">Pay Online Now</button><p class="pmsg" style="font-size:13.5px;margin-top:8px"></p></div>` : "";
+            function payNow(ref, mob, id) {
+                const w = document.getElementById(id); if (!w || !window.GahscPay) return;
+                const b = $("button", w), msg = $(".pmsg", w);
+                GahscPay.start(RZP_ORDER, { ref, mobile: mob }, (st, text) => {
+                    msg.textContent = text || ""; msg.style.color = st == "ok" ? "var(--green-d)" : st == "error" ? "#d9534f" : "var(--muted)";
+                    b.disabled = st == "busy" || st == "ok" || st == "wait";
+                    if (st == "ok") { b.style.display = "none"; $("#okmsg") && w.id == "okpay" && ($("#okmsg").textContent = "Your examination form has been submitted and the fee is paid online."); if (w.id == "stpay") setTimeout(() => $("#sf").requestSubmit(), 1200) }
+                })
+            }
+            document.addEventListener("click", e => { const b = e.target.closest("[data-pay]"); if (b) payNow(b.dataset.pay, b.dataset.mob, b.parentElement.id) });
             const STAGES = [["Form Submitted", "Your examination form has been received."], ["Payment Verification", "Your payment is verified by the Council."], ["Form Verification", "Your form details are verified by the Council."], ["Approved", "Your examination form is approved."]];
             const last10 = s => String(s || "").replace(/\D/g, "").slice(-10);
             async function lookup(ref, mob) {
@@ -563,7 +579,7 @@
                 $("#sres").innerHTML = `<div class="card" style="box-shadow:var(--shadow)"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><span class="eyebrow">Application Reference</span><h3 style="font-size:20px">${esc(r.ref)}</h3></div><span style="background:${col};color:#fff;padding:7px 18px;border-radius:30px;font-weight:600;font-size:13.5px">${esc(r.status)}</span></div>
  ${r.remarks ? `<div class="bnote">Remarks: ${esc(r.remarks)}</div>` : ""}
  <div class="grid g2" style="margin-top:16px;gap:0 24px">${[["Candidate", r.name], ["Father's Name", r.father], ["Enrollment No.", r.enroll], ["Department", r.department || "—"], ["Course", r.course], ["Examination", [r.exam_type, r.term, r.session].filter(Boolean).join(" · ")], ["Study Center", r.center], ["Submitted On", new Date(r.submitted).toLocaleString("en-IN")], ["Total Fee", INR(r.fee_total)], ["Payment Mode", r.pay_mode], ["Payment Status", r.pay_state], ["Transaction / Reference", r.txn || "—"]].map(x => row(x[0], x[1] || "—")).join("")}</div>
- <h4 style="color:var(--maroon);margin:16px 0 4px">Papers (${(r.papers || []).length})</h4><ul class="chk two">${pp}</ul></div>
+ <h4 style="color:var(--maroon);margin:16px 0 4px">Papers (${(r.papers || []).length})</h4><ul class="chk two">${pp}</ul>${r.can_pay_online ? payBtn(r.ref, LASTMOB, "stpay") : ""}</div>
  <h4 style="color:var(--maroon);margin:26px 0 0;text-align:center">Application Progress</h4><div class="tl">${tl}</div>
  <div style="text-align:center;margin-top:10px"><button type="button" class="btn o" onclick="downloadPdf()">Print / Download PDF</button></div>`
             }

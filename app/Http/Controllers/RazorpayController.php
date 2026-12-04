@@ -52,6 +52,51 @@ class RazorpayController extends Controller
         ]);
     }
 
+    /** Exam form (public): pay the fee of a submitted form. Needs the reference and the form's mobile number. */
+    public function examOrder(Request $request)
+    {
+        abort_unless(Razorpay::enabled(), 403);
+        $data = $request->validate(['ref' => 'required|string|max:60', 'mobile' => 'required|string|max:20']);
+        $app = \App\Models\ExamFormApplication::where('reference', trim($data['ref']))->first();
+        $last10 = fn ($v) => substr(preg_replace('/\D/', '', (string) $v), -10);
+        if (!$app || strlen($last10($data['mobile'])) < 10 || $last10($data['mobile']) !== $last10($app->mobile)) {
+            return response()->json(['message' => 'No examination form found for that reference and mobile number.'], 404);
+        }
+        if ($app->pay_state === 'paid_online') {
+            return response()->json(['message' => 'This form is already paid.'], 422);
+        }
+        if ($app->pay_state !== 'awaiting_online_payment' || (float) $app->fee_total < 1) {
+            return response()->json(['message' => 'This form was sent with a payment receipt; it does not need an online payment.'], 422);
+        }
+
+        return $this->order('exam_form', 'public', (string) $app->id, (string) $app->name, (float) $app->fee_total, [
+            'description' => 'Examination fee · ' . $app->reference, 'email' => $app->email, 'contact' => $app->mobile, 'done' => null,
+        ]);
+    }
+
+    /** Online admission: pay the admission amount of the application started in this browser. */
+    public function admissionOrder()
+    {
+        abort_unless(Razorpay::enabled(), 403);
+        $no = (string) session('applicationo');
+        $app = $no !== '' ? \App\Models\OnlineApplication::where('online_applicant_applicstion_no', $no)->first() : null;
+        if (!$app) {
+            return response()->json(['message' => 'Your session has expired. Please start the application again.'], 419);
+        }
+        if ($app->payment_status === 'submitted' || !empty($app->payment_mode)) {
+            return response()->json(['message' => 'The payment for this application has already been sent.'], 422);
+        }
+        $amount = (float) (StudentSupportController::amountDue($app) ?? 0);
+        if ($amount < 1) {
+            return response()->json(['message' => 'The fee for this course is not set. Please pay by UPI / bank and upload the receipt.'], 422);
+        }
+
+        return $this->order('admission', 'public', (string) $app->id, (string) $app->online_applicant_name, $amount, [
+            'description' => 'Admission fee · ' . $no, 'email' => $app->online_applicant_email_id, 'contact' => $app->online_applicant_mobile_no,
+            'done' => route('online-application-status-check'),
+        ]);
+    }
+
     /** Checkout finished in the browser: check the signature and the payment, then fulfil. */
     public function verify(Request $request)
     {
@@ -71,9 +116,18 @@ class RazorpayController extends Controller
             return response()->json(['ok' => false, 'message' => 'Payment received by Razorpay but not confirmed yet. It is checked again automatically within a few minutes. Payment ID: ' . $data['razorpay_payment_id']], 202);
         }
 
-        return response()->json(['ok' => true, 'message' => $row->purpose === 'wallet_topup'
-            ? 'Payment successful. ' . \App\Services\FeeService::inr($row->amount_paise / 100) . ' has been added to your wallet.'
-            : 'Payment successful. Your student portal is now open.']);
+        $amount = \App\Services\FeeService::inr($row->amount_paise / 100);
+        if ($row->purpose === 'admission') {
+            session()->forget('applicationo');   // as after a receipt upload: the next visitor starts fresh
+        }
+
+        return response()->json(['ok' => true, 'payment_id' => $row->rzp_payment_id, 'message' => match ($row->purpose) {
+            'wallet_topup' => "Payment successful. $amount has been added to your wallet.",
+            'portal_activation' => 'Payment successful. Your student portal is now open.',
+            'exam_form' => "Payment of $amount received. Payment ID: {$row->rzp_payment_id}. The Council will now check your form.",
+            'admission' => "Payment of $amount received. Payment ID: {$row->rzp_payment_id}. Your application is now with the office for approval.",
+            default => 'Payment successful.',
+        }]);
     }
 
     /** Checkout closed or failed in the browser. */
@@ -133,6 +187,7 @@ class RazorpayController extends Controller
     {
         try {
             $row = $this->payments->start($purpose, $payerType, $payerRef, $name, $amount);
+            session()->push('rzp_orders', $row->rzp_order_id);
         } catch (Throwable $e) {
             report($e);
 
@@ -152,6 +207,9 @@ class RazorpayController extends Controller
     /** Only the payer may report on their own order. */
     private function owns(object $row): bool
     {
+        if (in_array($row->rzp_order_id, (array) session('rzp_orders', []), true)) {
+            return true;
+        }
         if ($row->payer_type === 'center') {
             return (string) Auth::guard('center')->id() === $row->payer_ref;
         }

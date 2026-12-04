@@ -171,6 +171,7 @@ class ExamFormApplication extends Model
     {
         return match ((string) $this->pay_state) {
             'paid_online' => 'Paid online',
+            'awaiting_online_payment' => 'Waiting for online payment',
             'pending_verification' => 'Pending verification',
             default => (string) $this->pay_state,
         };
@@ -279,7 +280,8 @@ class ExamFormApplication extends Model
             $status = 'Rejected';
         } else {
             $stage = $paid ? 1 : 0;
-            $status = $paid ? 'Submitted – Form Verification Pending' : 'Submitted – Payment Verification Pending';
+            $status = $paid ? 'Submitted – Form Verification Pending'
+                : ($this->pay_state === 'awaiting_online_payment' ? 'Submitted – Online Payment Not Done Yet' : 'Submitted – Payment Verification Pending');
         }
 
         return [
@@ -303,6 +305,7 @@ class ExamFormApplication extends Model
             'txn' => $this->value('txn_id') ?: $this->value('pay_ref'),
             'mobile' => $this->mobile,
             'submitted' => $this->created_at?->toIso8601String(),
+            'can_pay_online' => $this->pay_state === 'awaiting_online_payment' && $this->status === 'pending' && \App\Support\Razorpay::enabled(),
         ];
     }
 }

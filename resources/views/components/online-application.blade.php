@@ -168,7 +168,9 @@
                                 <td class="text-capitalize main-font fze">payment mode</td>
                                 <td class="text-capitalize main-font fze">
                                     @if($data->payment_mode)
-                                        @if($data->payment_mode === 'qr')
+                                        @if($data->payment_mode === 'online')
+                                            <span class="badge bg-success">Online (Razorpay) — confirmed</span>
+                                        @elseif($data->payment_mode === 'qr')
                                             <span class="badge bg-info">QR Code / UPI</span>
                                         @else
                                             <span class="badge bg-primary">NEFT / RTGS / Bank Transfer</span>

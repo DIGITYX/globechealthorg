@@ -20,6 +20,8 @@ class OnlinePayments
 {
     public const MIN_TOPUP = 100;
     public const MAX_TOPUP = 200000;
+    public const EXAM_MODE = 'Paid Online (Razorpay)';
+    public const PURPOSES = ['wallet_topup' => 'Wallet top-up', 'portal_activation' => 'Portal activation', 'exam_form' => 'Exam form fee', 'admission' => 'Admission fee'];
 
     /** Opens a Razorpay order and records it. Returns the row. */
     public function start(string $purpose, string $payerType, string $payerRef, ?string $payerName, float $rupees, array $meta = []): object
@@ -115,6 +117,41 @@ class OnlinePayments
 
             return 'activation:' . $id;
         }
+        if ($r->purpose === 'exam_form') {
+            $app = \App\Models\ExamFormApplication::lockForUpdate()->find((int) $r->payer_ref);
+            if (!$app) {
+                throw new RuntimeException('Exam form not found.');
+            }
+            $payload = (array) $app->payload;
+            $payload['txn_id'] = $paymentId;
+            $payload['pay_mode'] = self::EXAM_MODE;
+            $app->forceFill(['pay_state' => 'paid_online', 'pay_mode' => self::EXAM_MODE, 'payload' => $payload])->save();
+
+            return 'exam_form:' . $app->id;
+        }
+        if ($r->purpose === 'admission') {
+            $app = \App\Models\OnlineApplication::lockForUpdate()->find((int) $r->payer_ref);
+            if (!$app) {
+                throw new RuntimeException('Application not found.');
+            }
+            $app->forceFill([
+                'payment_status' => 'submitted', 'payment_mode' => 'online', 'payment_transaction_id' => $paymentId,
+                'payment_date' => now('Asia/Kolkata')->toDateString(), 'payment_bank' => 'Razorpay (online, verified)', 'payment_amount' => $rupees,
+            ])->save();
+            DB::afterCommit(function () use ($app, $paymentId) {
+                try {
+                    \App\Support\FormNotifier::submitted('online admission application', [
+                        'Application no.' => $app->online_applicant_applicstion_no, 'Name' => $app->online_applicant_name,
+                        'Course' => $app->online_applicant_chcourse, 'Department' => $app->online_applicant_cd, 'Session' => $app->online_applicant_csession,
+                        'Mobile' => $app->online_applicant_mobile_no, 'Email' => $app->online_applicant_email_id, 'Payment' => 'Paid online (Razorpay ' . $paymentId . ')',
+                    ], $app->online_applicant_email_id, $app->online_applicant_name, $app->online_applicant_applicstion_no);
+                } catch (Throwable $e) {
+                    report($e);
+                }
+            });
+
+            return 'admission:' . $app->id;
+        }
         throw new RuntimeException('Unknown payment purpose.');
     }
 
@@ -123,7 +160,7 @@ class OnlinePayments
         $rupees = FeeService::inr($r->amount_paise / 100);
         DB::afterCommit(function () use ($r, $rupees) {
             try {
-                $what = $r->purpose === 'wallet_topup' ? 'Wallet top-up' : 'Portal activation';
+                $what = self::PURPOSES[$r->purpose] ?? $r->purpose;
                 Notify::admin('Online payment received', "$what $rupees from " . ($r->payer_name ?: $r->payer_ref), route('admin-online-payments'), 'credit-card');
             } catch (Throwable $e) {
                 report($e);

@@ -50,9 +50,10 @@ class ExamFormController extends Controller
             'state' => 'nullable|string|max:100',
             'pin' => 'nullable|string|max:10',
             'papers_json' => 'required|string',
-            // Only two modes now; both require the transaction id and a receipt.
-            'pay_mode' => 'required|in:Online Payment,Bank Transfer (NEFT/IMPS/UPI)',
-            'pay_ref' => 'required|string|max:100',
+            // QR / bank transfer need the transaction id and a receipt; "Pay Online Now"
+            // (Razorpay, when connected) is paid right after the form is sent.
+            'pay_mode' => 'required|in:' . implode(',', self::payModes()),
+            'pay_ref' => 'required_unless:pay_mode,' . self::ONLINE_NOW . '|nullable|string|max:100',
             'fee_total' => 'nullable|numeric|min:0',
             'pay_state' => 'nullable|string|max:50',
             'txn_id' => 'nullable|string|max:100',
@@ -60,8 +61,21 @@ class ExamFormController extends Controller
             'sign' => ['nullable', 'file', 'mimes:' . ExamFormApplication::PHOTO_MIMES, 'max:' . ExamFormApplication::maxKb('jpg')],
             'idproof' => array_merge(['nullable', 'file', 'mimes:' . ExamFormApplication::DOC_MIMES], [self::docSizeRule()]),
             'prev' => array_merge(['nullable', 'file', 'mimes:' . ExamFormApplication::DOC_MIMES], [self::docSizeRule()]),
-            'pay_proof' => array_merge(['required', 'file', 'mimes:' . ExamFormApplication::DOC_MIMES], [self::docSizeRule()]),
+            'pay_proof' => array_merge(['required_unless:pay_mode,' . self::ONLINE_NOW, 'nullable', 'file', 'mimes:' . ExamFormApplication::DOC_MIMES], [self::docSizeRule()]),
         ];
+    }
+
+    /** The payment option that opens Razorpay right after the form is sent. */
+    public const ONLINE_NOW = 'Pay Online Now (UPI / Card / Net Banking)';
+
+    public static function payModes(): array
+    {
+        $modes = ['Online Payment', 'Bank Transfer (NEFT/IMPS/UPI)'];
+        if (\App\Support\Razorpay::enabled()) {
+            array_unshift($modes, self::ONLINE_NOW);
+        }
+
+        return $modes;
     }
 
     /** Messages shown for the rules above. */
@@ -83,7 +97,8 @@ class ExamFormController extends Controller
             'idproof.mimes' => 'ID proof must be a JPG/JPEG image or a PDF.',
             'prev.mimes' => 'Previous admit card must be a JPG/JPEG image or a PDF.',
             'pay_proof.mimes' => 'Payment proof must be a JPG/JPEG image or a PDF.',
-            'pay_proof.required' => 'Upload the payment screenshot / receipt.',
+            'pay_proof.required_unless' => 'Upload the payment screenshot / receipt.',
+            'pay_ref.required_unless' => 'Enter the transaction ID / UTR number.',
             'pay_mode.in' => 'Choose Online Payment or Bank Transfer.',
             'pay_ref.required' => 'Enter the transaction ID / UTR number.',
         ];
@@ -179,6 +194,7 @@ class ExamFormController extends Controller
         $feeTotal = $theoryPapers * $rates['theory'] + $practicalPapers * $rates['practical'] + $rates['processing'];
         $payload['fee_total'] = rtrim(rtrim(number_format($feeTotal, 2, '.', ''), '0'), '.');
 
+        $payOnline = ($payload['pay_mode'] ?? '') === self::ONLINE_NOW;
         $application = ExamFormApplication::create([
             'reference' => ExamFormApplication::makeReference(),
             'name' => $payload['name'] ?? null,
@@ -195,7 +211,7 @@ class ExamFormController extends Controller
             'pay_mode' => $payload['pay_mode'] ?? null,
             // Nothing is paid-and-confirmed inside the form any more: the
             // receipt is checked by the Council, so it starts unverified.
-            'pay_state' => 'pending_verification',
+            'pay_state' => $payOnline ? 'awaiting_online_payment' : 'pending_verification',
             'payload' => $payload,
             'status' => 'pending',
         ]);
@@ -229,13 +245,14 @@ class ExamFormController extends Controller
             'Exam' => trim($application->exam_type . ' ' . $application->term),
             'Session' => $application->session,
             'Centre' => $application->center,
-            'Fee' => 'Rs. ' . $payload['fee_total'] . ' (' . $application->pay_mode . ', receipt to be verified)',
+            'Fee' => 'Rs. ' . $payload['fee_total'] . ' (' . $application->pay_mode . ($payOnline ? ', to be paid online now' : ', receipt to be verified') . ')',
         ], $application->email, $application->name, $application->reference);
 
         return response()->json([
             'status' => 200,
             'message' => 'Your examination form has been received.',
             'reference' => $application->reference,
+            'pay_online' => $payOnline,
         ]);
     }
 

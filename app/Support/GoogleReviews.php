@@ -17,7 +17,23 @@ class GoogleReviews
 
     public static function enabled(): bool
     {
-        return !brand_tenant() && (string) config('services.google_places.key') !== '';
+        return !brand_tenant() && self::key() !== '';
+    }
+
+    public static function key(): string
+    {
+        return (string) AppSecrets::get('google_places_key', (string) config('services.google_places.key'));
+    }
+
+    public static function configuredPlaceId(): string
+    {
+        return trim((string) AppSecrets::get('google_place_id', (string) config('services.google_places.place_id')));
+    }
+
+    public static function forget(): void
+    {
+        Cache::forget('google-reviews:v1');
+        Cache::forget('google-place-id');
     }
 
     /** ['rating', 'count', 'maps_url', 'write_url', 'reviews' => [...]] or null. */
@@ -33,8 +49,8 @@ class GoogleReviews
                 if (!$id) {
                     return null;
                 }
-                $res = Http::timeout(8)->withHeaders([
-                    'X-Goog-Api-Key' => config('services.google_places.key'),
+                $res = Http::timeout(8)->withOptions(['force_ip_resolve' => 'v4'])->withHeaders([
+                    'X-Goog-Api-Key' => self::key(),
                     'X-Goog-FieldMask' => 'rating,userRatingCount,googleMapsUri,reviews',
                 ])->get('https://places.googleapis.com/v1/places/' . rawurlencode($id), ['languageCode' => 'en']);
                 if (!$res->ok()) {
@@ -75,7 +91,7 @@ class GoogleReviews
     /** "Write a review" link: needs the place ID, else falls back to the Maps page. */
     public static function writeUrl(): string
     {
-        $id = trim((string) config('services.google_places.place_id')) ?: (string) Cache::get('google-place-id', '');
+        $id = self::configuredPlaceId() ?: (string) Cache::get('google-place-id', '');
 
         return $id !== '' ? 'https://search.google.com/local/writereview?placeid=' . rawurlencode($id) : self::mapsUrl();
     }
@@ -89,14 +105,14 @@ class GoogleReviews
     /** The Google place ID: from .env, else looked up once by name (place IDs may be kept). */
     private static function placeId(): ?string
     {
-        $id = trim((string) config('services.google_places.place_id'));
+        $id = self::configuredPlaceId();
         if ($id !== '') {
             return $id;
         }
 
         return Cache::rememberForever('google-place-id', function () {
-            $res = Http::timeout(8)->withHeaders([
-                'X-Goog-Api-Key' => config('services.google_places.key'),
+            $res = Http::timeout(8)->withOptions(['force_ip_resolve' => 'v4'])->withHeaders([
+                'X-Goog-Api-Key' => self::key(),
                 'X-Goog-FieldMask' => 'places.id,places.displayName',
             ])->post('https://places.googleapis.com/v1/places:searchText', ['textQuery' => config('services.google_places.search')]);
 

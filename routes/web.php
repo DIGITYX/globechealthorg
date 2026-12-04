@@ -856,6 +856,12 @@ Route::get("panel/student/{source}/{enrollment}", [\App\Http\Controllers\PanelSe
 
 Route::get("google-reviews", [\App\Http\Controllers\GoogleReviewsController::class, "show"])->middleware("throttle:30,1")->name("google-reviews");
 
+Route::controller(\App\Http\Controllers\IntegrationsController::class)->prefix("admin/integrations")->middleware("auth:admin")->group(function () {
+    Route::get("/", "index")->name("admin-integrations");
+    Route::post("google", "saveGoogle")->middleware("throttle:10,1")->name("admin-integrations-google");
+    Route::post("google/test", "testGoogle")->middleware("throttle:10,1")->name("admin-integrations-google-test");
+});
+
 // Installable panels (PWA): manifest, icons, service worker, start and offline pages.
 Route::controller(\App\Http\Controllers\PwaController::class)->group(function () {
     Route::get("manifest.webmanifest", "manifest")->name("pwa-manifest");

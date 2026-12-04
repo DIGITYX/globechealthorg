@@ -124,7 +124,7 @@ class ExamModeService
     }
 
     /** Course / session / batch columns per source (for exam allotment). */
-    private const COURSE_COLS = [
+    public const COURSE_COLS = [
         'online' => ['online_applicant_chcourse', 'online_applicant_csession', 'online_applicant_chmonths'],
         'admin' => ['applicant_course', 'applicant_course_session', 'applicant_course_month'],
         'old_admin' => ['old_course', 'old_session', 'old_months'],

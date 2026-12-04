@@ -846,6 +846,9 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminStaffCont
     Route::post("admin/staff/{staff}", "update")->name("admin-staff-update");
     Route::get("admin/exam-mode", "examModes")->name("admin-exam-mode");
 });
+// Analytics dashboards (charts and KPIs).
+Route::get("admin/analytics", [\App\Http\Controllers\AnalyticsController::class, "admin"])->middleware("auth:admin")->name("admin-analytics");
+Route::get("institute/analytics", [\App\Http\Controllers\AnalyticsController::class, "centre"])->middleware("auth:center")->name("center-analytics");
 // Mobile app: students signed in on the app (admin can sign one out).
 Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminAppSigninController::class)->group(function () {
     Route::get("admin/app-signins", "index")->name("admin-app-signins");

@@ -1,0 +1,99 @@
+<x-panel-page :title="$centre ? 'Analytics — ' . $centre : 'Analytics'" :back="$back" :back-label="$backLabel">
+@php
+    $k = $d['kpi'];
+    $x = $d['extra_kpi'] ?? null;
+    $delta = $k['admitted_prev_period'] > 0 ? round(100 * ($k['admitted_in_period'] - $k['admitted_prev_period']) / $k['admitted_prev_period']) : null;
+    $inr = fn ($v) => '₹' . number_format((float) $v, 0, '.', ',');
+@endphp
+<style>
+    .an-kpi { background:#fff; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.06); padding:16px 18px; height:100%; }
+    .an-kpi .v { font-size:1.6rem; font-weight:800; color:{{ brand('primary', '#7A0202') }}; line-height:1.1; }
+    .an-kpi .l { font-size:.8rem; color:#6c757d; text-transform:uppercase; letter-spacing:.03em; }
+    .an-kpi .s { font-size:.8rem; }
+    .an-card { background:#fff; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.06); padding:16px; height:100%; }
+    .an-card h2 { font-size:1rem; font-weight:700; margin-bottom:.75rem; }
+    .an-chart { position:relative; height:280px; }
+</style>
+
+<form method="GET" class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <label class="small text-muted" for="an-months">Period</label>
+    <select class="form-select form-select-sm w-auto" id="an-months" name="months" onchange="this.form.submit()">
+        @foreach($periods as $m => $label)<option value="{{ $m }}" @selected($m === $months)>{{ $label }}</option>@endforeach
+    </select>
+    <span class="small text-muted ms-auto">Updated {{ $d['generated_at'] }} · refreshes every 10 minutes</span>
+    <a class="btn btn-sm btn-outline-secondary" href="?months={{ $months }}&refresh=1"><i class="bi bi-arrow-clockwise"></i> Refresh</a>
+</form>
+
+<div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3"><div class="an-kpi"><div class="l">Students (all time)</div><div class="v">{{ number_format($k['students']) }}</div></div></div>
+    <div class="col-6 col-lg-3"><div class="an-kpi"><div class="l">Admissions in period</div><div class="v">{{ number_format($k['admitted_in_period']) }}</div>
+        @if($delta !== null)<div class="s {{ $delta >= 0 ? 'text-success' : 'text-danger' }}"><i class="bi bi-arrow-{{ $delta >= 0 ? 'up' : 'down' }}-right"></i> {{ abs($delta) }}% vs previous {{ $months }} months</div>@endif
+    </div></div>
+    <div class="col-6 col-lg-3"><div class="an-kpi"><div class="l">Courses with students</div><div class="v">{{ number_format($k['courses_running']) }}</div></div></div>
+    @if($centre)
+        <div class="col-6 col-lg-3"><div class="an-kpi"><div class="l">Top course</div><div class="v" style="font-size:1rem">{{ array_key_first($d['by_course']) ?? '—' }}</div></div></div>
+    @else
+        <div class="col-6 col-lg-3"><div class="an-kpi"><div class="l">Study centres with students</div><div class="v">{{ number_format($k['centres_active']) }}</div></div></div>
+    @endif
+    @if($x)
+        <div class="col-6 col-lg-3"><div class="an-kpi"><div class="l">Centre wallet balance (total)</div><div class="v">{{ $inr($x['wallet_balance']) }}</div></div></div>
+        <div class="col-6 col-lg-3"><div class="an-kpi"><div class="l">Website visitors · 30 days</div><div class="v">{{ number_format($x['visitors_30d']) }}</div></div></div>
+        <div class="col-6 col-lg-3"><div class="an-kpi"><div class="l">Active learners (LMS) · 30 days</div><div class="v">{{ number_format($x['lms_learners_30d']) }}</div></div></div>
+        <div class="col-6 col-lg-3"><div class="an-kpi"><div class="l">Class joins / exam attempts · 30 days</div><div class="v">{{ number_format($x['class_joins_30d']) }} / {{ number_format($x['exam_attempts_30d']) }}</div></div></div>
+    @endif
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8"><div class="an-card"><h2>Admissions by month</h2><div class="an-chart"><canvas id="an-adm"></canvas></div>
+        <p class="small text-muted mb-0 mt-2">Month = the student's batch month and session.</p></div></div>
+    <div class="col-lg-4"><div class="an-card"><h2>Admission channel</h2><div class="an-chart"><canvas id="an-ch"></canvas></div></div></div>
+    <div class="col-lg-6"><div class="an-card"><h2>Top courses{{ $k['admitted_in_period'] ? ' (period)' : '' }}</h2><div class="an-chart" style="height:340px"><canvas id="an-course"></canvas></div></div></div>
+    @unless($centre)
+        <div class="col-lg-6"><div class="an-card"><h2>Top study centres{{ $k['admitted_in_period'] ? ' (period)' : '' }}</h2><div class="an-chart" style="height:340px"><canvas id="an-centre"></canvas></div></div></div>
+        <div class="col-lg-6"><div class="an-card"><h2>Centre wallet: top-ups and use (₹)</h2><div class="an-chart"><canvas id="an-wallet"></canvas></div></div></div>
+        <div class="col-lg-6"><div class="an-card"><h2>Website visitors · last 30 days</h2><div class="an-chart"><canvas id="an-vis"></canvas></div></div></div>
+        <div class="col-lg-6"><div class="an-card"><h2>Fees collected (ERP, ₹)</h2><div class="an-chart"><canvas id="an-fees"></canvas></div></div></div>
+        <div class="col-lg-6"><div class="an-card"><h2>Documents issued</h2><div class="an-chart"><canvas id="an-docs"></canvas></div></div></div>
+    @endunless
+</div>
+
+<script src="/lib/chart/4.4.1/chart.umd.min.js"></script>
+<script>
+(function () {
+    var D = @json($d);
+    var brand = '{{ brand('primary', '#7A0202') }}', accent = '{{ brand('accent', '#FBD13A') }}';
+    var palette = [brand, '#F39A2B', '#2E7D32', '#1565C0', '#6A1B9A', '#00838F', '#AD1457', '#5D4037', '#546E7A', '#9E9D24', '#BDBDBD'];
+    Chart.defaults.font.family = 'Montserrat, system-ui, sans-serif';
+    Chart.defaults.plugins.legend.labels.boxWidth = 12;
+    var made = [];
+    function make(id, cfg) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false }, cfg.options || {});
+        made.push(new Chart(el, cfg));
+    }
+    var money = { ticks: { callback: function (v) { return '₹' + Number(v).toLocaleString('en-IN'); } } };
+    make('an-adm', { type: 'bar', data: { labels: D.labels, datasets: [{ label: 'Admissions', data: D.admissions, backgroundColor: brand, borderRadius: 6 }] },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+    make('an-ch', { type: 'doughnut', data: { labels: Object.keys(D.by_channel), datasets: [{ data: Object.values(D.by_channel), backgroundColor: palette }] },
+        options: { plugins: { legend: { position: 'bottom' } }, cutout: '62%' } });
+    function hbar(id, obj) {
+        make(id, { type: 'bar', data: { labels: Object.keys(obj), datasets: [{ data: Object.values(obj), backgroundColor: Object.keys(obj).map(function (k) { return k === 'Others' ? '#BDBDBD' : brand; }), borderRadius: 4 }] },
+            options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { ticks: { callback: function (v) { var l = this.getLabelForValue(v); return l.length > 34 ? l.slice(0, 33) + '…' : l; } } } } } });
+    }
+    hbar('an-course', D.by_course);
+    hbar('an-centre', D.by_centre || {});
+    if (D.wallet_credit) {
+        make('an-wallet', { type: 'bar', data: { labels: D.labels, datasets: [
+            { label: 'Top-ups', data: D.wallet_credit, backgroundColor: '#2E7D32', borderRadius: 4 },
+            { label: 'Used', data: D.wallet_debit, backgroundColor: '#F39A2B', borderRadius: 4 }] }, options: { scales: { y: Object.assign({ beginAtZero: true }, money) } } });
+        make('an-vis', { type: 'line', data: { labels: Object.keys(D.visitors_30d), datasets: [{ label: 'Visitors', data: Object.values(D.visitors_30d), borderColor: brand, backgroundColor: 'rgba(122,2,2,.12)', fill: true, tension: .3, pointRadius: 2 }] },
+            options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+        make('an-fees', { type: 'line', data: { labels: D.labels, datasets: [{ label: 'Collected', data: D.fees_collected, borderColor: '#2E7D32', backgroundColor: 'rgba(46,125,50,.12)', fill: true, tension: .3 }] },
+            options: { plugins: { legend: { display: false } }, scales: { y: Object.assign({ beginAtZero: true }, money) } } });
+        make('an-docs', { type: 'bar', data: { labels: D.labels, datasets: [{ label: 'Documents', data: D.documents, backgroundColor: accent, borderColor: brand, borderWidth: 1, borderRadius: 4 }] },
+            options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+    }
+})();
+</script>
+</x-panel-page>

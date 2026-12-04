@@ -248,6 +248,11 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="{{ route('admin-analytics') }}">
+                                        <div class="d-flex justify-content-start align-items-center"><i class="bi bi-graph-up-arrow me-2"></i>analytics</div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="online-exam-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">

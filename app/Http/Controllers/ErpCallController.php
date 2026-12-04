@@ -116,9 +116,9 @@ class ErpCallController extends Controller
 
     public function autoAssign(Request $request)
     {
-        $this->adminOnly();
+        $actor = $this->adminOnly();
         $on = $request->boolean('on');
-        AppSecrets::put('crm_auto_assign', $on ? '1' : null, 'admin');
+        AppSecrets::put('crm_auto_assign', $on ? '1' : null, $actor['id']);
         ExamActor::audit('crm.auto_assign', 'crm', ['on' => $on]);
         $n = 0;
         if ($on && $request->boolean('existing')) {

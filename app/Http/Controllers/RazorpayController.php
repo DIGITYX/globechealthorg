@@ -207,8 +207,9 @@ class RazorpayController extends Controller
     /** Only the payer may report on their own order. */
     private function owns(object $row): bool
     {
-        if (in_array($row->rzp_order_id, (array) session('rzp_orders', []), true)) {
-            return true;
+        // Public forms (exam form, admission) have no login: the order must have been started in this browser session.
+        if ($row->payer_type === 'public') {
+            return in_array($row->rzp_order_id, (array) session('rzp_orders', []), true);
         }
         if ($row->payer_type === 'center') {
             return (string) Auth::guard('center')->id() === $row->payer_ref;

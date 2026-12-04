@@ -8,12 +8,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Makes a big HTML page lighter: removes line indentation and empty lines.
- * The browser shows the page exactly the same. Text inside <pre>, <textarea>,
- * <script> and <style> is left untouched. Used on the admin and centre dashboards.
+ * The browser shows the page exactly the same. Text inside <pre> and <textarea>
+ * is left untouched. Used on the admin and centre dashboards.
  */
 class CompactHtml
 {
-    private const KEEP = ['pre', 'textarea', 'script', 'style'];
+    // Only these keep their spacing. Scripts and styles are compacted too: indentation
+    // at the start of a line never changes what JavaScript or CSS means (a line break stays).
+    private const KEEP = ['pre', 'textarea'];
 
     public function handle(Request $request, Closure $next): Response
     {

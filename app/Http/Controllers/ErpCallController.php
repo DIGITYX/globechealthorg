@@ -139,8 +139,8 @@ class ErpCallController extends Controller
             [$from, $to] = [$to, $from];
         }
         [$a, $b] = [$from->copy()->startOfDay()->utc(), $to->copy()->endOfDay()->utc()];
-        $calls = DB::table('erp_lead_calls')->whereBetween('created_at', [$a, $b])
-            ->when($actor['type'] === 'staff', fn ($q) => $q->where('by_type', 'staff')->where('by_id', $actor['id']));
+        $calls = DB::table('erp_lead_calls')->whereBetween('erp_lead_calls.created_at', [$a, $b])
+            ->when($actor['type'] === 'staff', fn ($q) => $q->where('erp_lead_calls.by_type', 'staff')->where('erp_lead_calls.by_id', $actor['id']));
         $rows = (clone $calls)->selectRaw("by_type, by_id, COUNT(*) calls, SUM(connected) connected, COALESCE(SUM(minutes),0) minutes, COUNT(DISTINCT erp_lead_id) leads,
                 SUM(outcome IN ('interested','visit','applied')) positive")->groupBy('by_type', 'by_id')->orderByDesc('calls')->get()
             ->map(function ($r) use ($a, $b) {

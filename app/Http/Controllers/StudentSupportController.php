@@ -157,6 +157,8 @@ class StudentSupportController extends Controller
         }
 
         $passout = \App\Models\PassoutStudent::where('enrollment_no', $enrollment)->first();
+        // Enrollment no. + date of birth proven: this browser may open the passout documents of this student.
+        session()->put('passout_docs_ok', array_values(array_unique(array_merge((array) session('passout_docs_ok', []), [(string) $enrollment]))));
 
         return back()->with('verified', true)
             ->with('student_name', trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')) ?: ($student->old_name ?? ''))

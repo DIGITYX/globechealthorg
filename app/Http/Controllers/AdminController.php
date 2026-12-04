@@ -9680,8 +9680,34 @@ class AdminController extends Controller
         ]);
     }
 
+    /**
+     * Passout documents (certificate, transcript, migration, consolidated marksheet) show
+     * personal data, so they are not open to anyone who types an enrollment number: only
+     * the admin, the student's own study centre, the student signed in to the portal, or a
+     * browser that proved the enrollment number with the date of birth (Verify Enrollment).
+     */
+    public static function canSeePassoutDocs(string $enrollment): bool
+    {
+        if (Auth::guard('admin')->check()) {
+            return true;
+        }
+        if (session('student_login') && (string) session('student_enrollment') === $enrollment) {
+            return true;
+        }
+        if (in_array($enrollment, (array) session('passout_docs_ok', []), true)) {
+            return true;
+        }
+        if ($centre = Auth::guard('center')->user()) {
+            return PassoutStudent::where('enrollment_no', $enrollment)
+                ->where(fn ($q) => $q->where('institute_id', $centre->id)->orWhere('institute_name', $centre->institute_name))->exists();
+        }
+
+        return false;
+    }
+
     public function ConsolidatedMarksheet($enrollmentno)
     {
+        abort_unless(self::canSeePassoutDocs((string) $enrollmentno), 403, 'Please sign in to the student portal (or verify the enrollment number with the date of birth) to see this document.');
         $passout = PassoutStudent::where("enrollment_no", $enrollmentno)
             ->where("status", "approved")
             ->first();
@@ -9720,6 +9746,7 @@ class AdminController extends Controller
 
     public function PassoutMigrationCard($enrollmentno)
     {
+        abort_unless(self::canSeePassoutDocs((string) $enrollmentno), 403, 'Please sign in to the student portal (or verify the enrollment number with the date of birth) to see this document.');
         $passout = PassoutStudent::where("enrollment_no", $enrollmentno)
             ->where("status", "approved")
             ->first();
@@ -9749,6 +9776,7 @@ class AdminController extends Controller
 
     public function PassoutTranscriptCard($enrollmentno)
     {
+        abort_unless(self::canSeePassoutDocs((string) $enrollmentno), 403, 'Please sign in to the student portal (or verify the enrollment number with the date of birth) to see this document.');
         $passout = PassoutStudent::where("enrollment_no", $enrollmentno)
             ->where("status", "approved")
             ->first();
@@ -9786,6 +9814,7 @@ class AdminController extends Controller
 
     public function PassoutCertificate($enrollmentno)
     {
+        abort_unless(self::canSeePassoutDocs((string) $enrollmentno), 403, 'Please sign in to the student portal (or verify the enrollment number with the date of birth) to see this document.');
         $passout = PassoutStudent::where("enrollment_no", $enrollmentno)
             ->where("status", "approved")
             ->first();

@@ -1659,6 +1659,12 @@ Route::get("institute-logout", [InstituteController::class, "logout"])->name("ce
 // Search engines: list of public pages.
 Route::get("sitemap.xml", [\App\Http\Controllers\SitemapController::class, "index"])->name("sitemap");
 
+// Private uploads (Aadhaar, marksheets, payment proofs): nginx hands these folders to Laravel,
+// which opens them only for signed-in admins / centres / staff (profile photos stay public).
+Route::get("storage/{path}", [\App\Http\Controllers\ProtectedStorageController::class, "show"])
+    ->where('path', '(t/[^/]+/)?(' . implode('|', \App\Http\Controllers\ProtectedStorageController::FOLDERS) . ')/.+')
+    ->middleware('throttle:600,1')->name('protected-storage');
+
 // Unknown address: friendly page with a real 404 status (search engines must not index it).
 Route::fallback(function () {
     if (request()->is('api/*')) {

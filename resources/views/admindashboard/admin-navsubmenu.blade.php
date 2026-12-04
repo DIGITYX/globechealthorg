@@ -200,6 +200,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('class-create') }}"><i class="bi bi-plus-circle me-2"></i>schedule a class</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('lms-manage') }}"><i class="bi bi-collection-play me-2"></i>learning courses (LMS)</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('doubt-desk') }}"><i class="bi bi-question-circle me-2"></i>student doubts</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('support-desk') }}"><i class="bi bi-life-preserver me-2"></i>help desk (student &amp; centre requests)</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('attendance') }}"><i class="bi bi-calendar-check me-2"></i>student attendance</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('attendance-register') }}"><i class="bi bi-table me-2"></i>attendance register</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('performance') }}"><i class="bi bi-graph-up-arrow me-2"></i>student performance</li>

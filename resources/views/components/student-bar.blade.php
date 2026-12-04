@@ -15,6 +15,7 @@
         <a href="{{ route('my-attendance') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('my-attendance') ? 'active' : '' }}"><i class="bi bi-calendar-check me-1" aria-hidden="true"></i>Attendance</a>
         <a href="{{ route('my-progress') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('my-progress') ? 'active' : '' }}"><i class="bi bi-graph-up-arrow me-1" aria-hidden="true"></i>My Progress</a>
         <a href="{{ route('doubts') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('doubt*') ? 'active' : '' }}"><i class="bi bi-question-circle me-1" aria-hidden="true"></i>Ask a Doubt</a>
+        <a href="{{ route('support') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('support', 'support-show') ? 'active' : '' }}"><i class="bi bi-life-preserver me-1" aria-hidden="true"></i>Help &amp; Support</a>
         <a href="{{ route('refer') }}" class="btn btn-sm stu-bar-btn {{ request()->routeIs('refer') ? 'active' : '' }}"><i class="bi bi-gift me-1" aria-hidden="true"></i>Refer a Friend</a>
         <x-notification-bell />
         <form method="POST" action="{{ route('student-logout') }}" class="m-0">

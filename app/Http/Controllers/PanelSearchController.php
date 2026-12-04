@@ -39,11 +39,13 @@ class PanelSearchController extends Controller
         ['Signed-in devices & login help code', 'admin-audit-log', 'sessions devices security otp email help code locked out'],
         ['My 2-step login (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
         ['Attendance register', 'attendance', 'attendance'],
+        ['Help desk (student & centre requests)', 'support-desk', 'support ticket complaint grievance help request'],
     ];
 
     private const CENTRE_PAGES = [
         ['Centre dashboard (with analytics)', 'center-dashboard', 'home analytics charts reports'],
         ['Security (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
+        ['Help & support (ask the office)', 'center-support', 'support ticket complaint grievance help request'],
     ];
 
     /** Panel pages open inside the dashboard (dashboard#open=/path), never as a separate page. */

@@ -97,6 +97,7 @@
                                 <p class="text-muted">Content for this page has not been added yet. Please check back soon.</p>
                             @endif
                         </article>
+                        @if(!empty($afterBodyView))@include($afterBodyView)@endif
                     </div>
                 </div>
             </section>            {{--Body End--}}

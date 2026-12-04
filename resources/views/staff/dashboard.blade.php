@@ -46,6 +46,10 @@
                         @php $openDoubts = \App\Http\Controllers\DoubtController::openCount(); @endphp
                         <a href="{{ route('doubt-desk') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-question-circle me-2"></i>Student doubts @if($openDoubts)<span class="badge text-bg-danger ms-1">{{ $openDoubts }} waiting</span>@endif</span><i class="bi bi-chevron-right"></i></a>
                     @endif
+                    @if(in_array($staff->role, \App\Support\Helpdesk::staffRoles(), true))
+                        @php $openTickets = \App\Http\Controllers\SupportController::openCount(); @endphp
+                        <a href="{{ route('support-desk') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-life-preserver me-2"></i>Help desk (student &amp; centre requests) @if($openTickets)<span class="badge text-bg-danger ms-1">{{ $openTickets }} waiting</span>@endif</span><i class="bi bi-chevron-right"></i></a>
+                    @endif
                 </ul>
             </div>
         </div>

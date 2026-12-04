@@ -32,6 +32,7 @@ class ExamNoticeMail extends Mailable
             str_starts_with($this->kind, 'class_') => 'emails.class-notice',
             str_starts_with($this->kind, 'portal_') => 'emails.portal-notice',
             str_starts_with($this->kind, 'doubt_') => 'emails.doubt-notice',
+            str_starts_with($this->kind, 'support_') => 'emails.support-notice',
             default => 'emails.exam-notice',
         });
     }

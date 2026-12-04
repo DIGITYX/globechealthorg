@@ -977,6 +977,28 @@ Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\A
     Route::post("doubts/{id}/reply", "reply")->whereNumber('id')->name("doubt-reply")->middleware('throttle:20,1');
     Route::post("doubts/{id}/solved", "solve")->whereNumber('id')->name("doubt-solve");
 });
+// Help & support tickets: students (/support), study centres (/institute/support, inside the centre dashboard), office help desk.
+Route::controller(\App\Http\Controllers\SupportController::class)->group(function () {
+    Route::get("support", "index")->name("support");
+    Route::post("support", "store")->name("support-store")->middleware('throttle:10,1');
+    Route::get("support/{id}", "show")->whereNumber('id')->name("support-show");
+    Route::post("support/{id}/reply", "reply")->whereNumber('id')->name("support-reply")->middleware('throttle:20,1');
+    Route::post("support/{id}/resolve", "resolve")->whereNumber('id')->name("support-resolve");
+    Route::get("support/file/{messageId}", "file")->whereNumber('messageId')->name("support-file");
+    Route::prefix("support-desk")->group(function () {
+        Route::get("/", "desk")->name("support-desk");
+        Route::get("{id}", "deskShow")->whereNumber('id')->name("support-desk-show");
+        Route::post("{id}/reply", "deskReply")->whereNumber('id')->name("support-desk-reply")->middleware('throttle:60,1');
+        Route::post("{id}/update", "deskUpdate")->whereNumber('id')->name("support-desk-update");
+    });
+});
+Route::middleware("auth:center")->prefix("institute/support")->controller(\App\Http\Controllers\SupportController::class)->group(function () {
+    Route::get("/", "index")->defaults('as', 'centre')->name("center-support");
+    Route::post("/", "store")->defaults('as', 'centre')->name("center-support-store")->middleware('throttle:10,1');
+    Route::get("{id}", "show")->whereNumber('id')->defaults('as', 'centre')->name("center-support-show");
+    Route::post("{id}/reply", "reply")->whereNumber('id')->defaults('as', 'centre')->name("center-support-reply")->middleware('throttle:20,1');
+    Route::post("{id}/resolve", "resolve")->whereNumber('id')->defaults('as', 'centre')->name("center-support-resolve");
+});
 Route::get("doubts/file/{messageId}", [\App\Http\Controllers\DoubtController::class, "file"])->whereNumber('messageId')->name("doubt-file");
 Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('doubt-desk')->controller(\App\Http\Controllers\DoubtController::class)->group(function () {
     Route::get("/", "desk")->name("doubt-desk");

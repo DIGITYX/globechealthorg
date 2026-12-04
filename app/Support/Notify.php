@@ -17,7 +17,7 @@ use Throwable;
  */
 class Notify
 {
-    private const OUTBOX_LINKS = ['class_' => 'online-class', 'portal_' => 'portal-activation', 'doubt_' => 'doubts'];
+    private const OUTBOX_LINKS = ['class_' => 'online-class', 'portal_' => 'portal-activation', 'doubt_' => 'doubts', 'support_' => 'support'];
 
     public static function student(string $source, string $enrollment, string $title, ?string $body = null, ?string $url = null, string $icon = 'bell'): void
     {
@@ -139,6 +139,7 @@ class Notify
             str_starts_with($kind, 'class_') => 'camera-video',
             str_starts_with($kind, 'portal_') => 'unlock',
             str_starts_with($kind, 'doubt_') => 'chat-left-text',
+            str_starts_with($kind, 'support_') => 'life-preserver',
             $kind === 'result' => 'award',
             default => 'laptop',
         };

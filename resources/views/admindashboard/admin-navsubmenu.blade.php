@@ -190,6 +190,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-employees') }}"><i class="bi bi-people me-2"></i>employees (hr)</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-attendance') }}"><i class="bi bi-calendar-check me-2"></i>staff attendance</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-payroll') }}"><i class="bi bi-cash-stack me-2"></i>payroll</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-visitors') }}"><i class="bi bi-person-badge me-2"></i>visitor register</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('erp-assets') }}"><i class="bi bi-box-seam me-2"></i>asset register</li>
         </ul>
     </div>
 

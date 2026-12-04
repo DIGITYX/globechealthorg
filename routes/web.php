@@ -1080,6 +1080,21 @@ Route::middleware(\App\Http\Middleware\EnsureHr::class)->prefix('erp/hr')->contr
     Route::post("payslips/{id}/pay", "pay")->whereNumber('id')->name("erp-payslip-pay");
     Route::get("payslips/{id}", "payslip")->whereNumber('id')->name("erp-payslip");
 });
+// ERP — visitor register + asset register (admin, HR or accounts staff).
+Route::middleware(\App\Http\Middleware\EnsureHr::class)->prefix('erp/office')->controller(\App\Http\Controllers\ErpOfficeController::class)->group(function () {
+    Route::get("visitors", "visitors")->name("erp-visitors");
+    Route::post("visitors", "visitorStore")->name("erp-visitor-store");
+    Route::get("visitors/export", "visitorsCsv")->name("erp-visitors-export");
+    Route::post("visitors/{id}/status", "visitorStatus")->whereNumber('id')->name("erp-visitor-status");
+    Route::get("visitors/{id}/slip", "visitorSlip")->whereNumber('id')->name("erp-visitor-slip");
+    Route::get("assets", "assets")->name("erp-assets");
+    Route::post("assets", "assetStore")->name("erp-asset-store");
+    Route::get("assets/labels", "assetLabels")->name("erp-asset-labels");
+    Route::get("assets/{id}", "asset")->whereNumber('id')->name("erp-asset");
+    Route::post("assets/{id}", "assetUpdate")->whereNumber('id')->name("erp-asset-update");
+    Route::post("assets/{id}/event", "assetEvent")->whereNumber('id')->name("erp-asset-event");
+    Route::get("assets/{id}/bill", "assetBill")->whereNumber('id')->name("erp-asset-bill");
+});
 // ERP — admission enquiries / CRM (admin or Admission Counsellor).
 Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm')->controller(\App\Http\Controllers\ErpCrmController::class)->group(function () {
     Route::get("/", "index")->name("erp-crm");

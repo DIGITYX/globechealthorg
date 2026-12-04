@@ -31,6 +31,8 @@
                     @endif
                     @if(in_array($staff->role, ['hr', 'accounts'], true))
                         <a href="{{ route('erp-employees') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-people me-2"></i>HR &amp; payroll</span><i class="bi bi-chevron-right"></i></a>
+                        <a href="{{ route('erp-visitors') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-person-badge me-2"></i>Visitor register</span><i class="bi bi-chevron-right"></i></a>
+                        <a href="{{ route('erp-assets') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-box-seam me-2"></i>Asset register</span><i class="bi bi-chevron-right"></i></a>
                     @endif
                     <a href="{{ route('staff-payslips') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-receipt me-2"></i>My payslips</span><i class="bi bi-chevron-right"></i></a>
                     @if($staff->role === 'counsellor')

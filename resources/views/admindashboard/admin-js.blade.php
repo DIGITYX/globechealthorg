@@ -478,7 +478,7 @@
             window.oeLoad(this.href, null, $(this).closest('.oe-host, #online-exam-main'));
         });
         $(document).on('submit', '#online-exam-main form, .oe-host form', function (e) {
-            if (e.isDefaultPrevented()) return;     // e.g. a confirm() answered "Cancel"
+            if (e.isDefaultPrevented() || this.target === '_blank') return;     // e.g. a confirm() answered "Cancel"; downloads open in a new tab
             e.preventDefault();
             var form = this, submitter = e.originalEvent && e.originalEvent.submitter;
             var data = submitter ? new FormData(form, submitter) : new FormData(form);

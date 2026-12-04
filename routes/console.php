@@ -26,6 +26,8 @@ Schedule::call($forEach(fn () => Artisan::call('exam:mail')))->everyFiveMinutes(
 
 // Live invigilation photos: delete them 30 days after results are released.
 Schedule::call($forEach(fn () => \App\Http\Controllers\InvigilationController::purgeOldPhotos(), false))->dailyAt('03:00')->name('proctor-photo-purge')->withoutOverlapping();
+// Visitor phone numbers are cleared after 180 days (privacy); names and visit times stay.
+Schedule::call($forEach(fn () => \App\Http\Controllers\ErpOfficeController::prunePhones(), false))->dailyAt('03:30')->name('visitor-phone-prune')->withoutOverlapping();
 
 // Popular Stories: pick up new uploads from the YouTube channel's RSS feed.
 // Student portal: renewal reminders 30 and 7 days before the portal closes.

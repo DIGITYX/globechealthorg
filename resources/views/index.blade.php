@@ -739,6 +739,48 @@
     </section>
     {{--testimonials end--}}
 
+    {{-- Google reviews: the cards are loaded when this part scrolls into view (see GoogleReviewsController). --}}
+    @unless(brand_tenant())
+    <section id="google-reviews">
+        <div class="container p-4 pt-2 pb-5">
+            <h2 class="fw-bold fze-4 main-font text-center mb-2">Reviews on Google</h2>
+            <p class="font-500 fze-3 main-font text-center mb-4">What students and visitors say about us on Google Maps</p>
+            <div id="gr-body" data-src="{{ route('google-reviews') }}" aria-live="polite"></div>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                <a class="btn gr-btn" href="{{ \App\Support\GoogleReviews::mapsUrl() }}" target="_blank" rel="noopener"><i class="fa-brands fa-google me-2"></i>See all reviews on Google</a>
+                <a class="btn gr-btn-alt" href="{{ \App\Support\GoogleReviews::writeUrl() }}" target="_blank" rel="noopener"><i class="fa-solid fa-pen me-2"></i>Write a review</a>
+            </div>
+        </div>
+        <style>
+            #google-reviews .gr-card { background:#fff; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.07); padding:18px; }
+            #google-reviews .gr-author { font-weight:700; color:#222; text-decoration:none; }
+            #google-reviews .gr-avatar { width:40px; height:40px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:{{ brand('primary', '#7a0202') }}; color:#fff; font-weight:700; }
+            #google-reviews .gr-stars { color:#f4b400; }
+            #google-reviews .gr-text { font-size:15px; line-height:1.55; white-space:pre-line; }
+            #google-reviews .gr-score { font-size:2rem; font-weight:800; }
+            #google-reviews .gr-g { width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:800; color:#fff; background:conic-gradient(#4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0); }
+            #google-reviews .gr-btn { background:{{ brand('primary', '#7a0202') }}; color:{{ brand('accent', '#FBD13A') }}; font-weight:600; }
+            #google-reviews .gr-btn-alt { border:2px solid {{ brand('primary', '#7a0202') }}; color:{{ brand('primary', '#7a0202') }}; font-weight:600; }
+        </style>
+        <script>
+        (function () {
+            var box = document.getElementById('gr-body');
+            if (!box) return;
+            function load() {
+                fetch(box.getAttribute('data-src'), { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(function (r) { return r.ok ? r.text() : ''; })
+                    .then(function (html) { box.innerHTML = html; })
+                    .catch(function () {});
+            }
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '400px' });
+                io.observe(box);
+            } else { load(); }
+        })();
+        </script>
+    </section>
+    @endunless
+
     {{-- The AHA Edge --}}
     <section id="aha-edge" style="background-color: {{ brand('soft', '#F9EFC8') }};">
         <div class="container-fluid p-5 pt-3">

@@ -854,6 +854,8 @@ Route::get("institute/analytics", [\App\Http\Controllers\AnalyticsController::cl
 Route::get("panel/search", [\App\Http\Controllers\PanelSearchController::class, "search"])->middleware("throttle:90,1")->name("panel-search");
 Route::get("panel/student/{source}/{enrollment}", [\App\Http\Controllers\PanelSearchController::class, "student"])->where("enrollment", ".+")->name("student-360");
 
+Route::get("google-reviews", [\App\Http\Controllers\GoogleReviewsController::class, "show"])->middleware("throttle:30,1")->name("google-reviews");
+
 // Installable panels (PWA): manifest, icons, service worker, start and offline pages.
 Route::controller(\App\Http\Controllers\PwaController::class)->group(function () {
     Route::get("manifest.webmanifest", "manifest")->name("pwa-manifest");

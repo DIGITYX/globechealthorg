@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    // Google reviews on the home page (Places API, New). The key is restricted to the Places API
+    // in Google Cloud. GOOGLE_PLACE_ID is optional: it is looked up once from the name if empty.
+    'google_places' => [
+        'key' => env('GOOGLE_PLACES_KEY'),
+        'place_id' => env('GOOGLE_PLACE_ID'),
+        'search' => env('GOOGLE_PLACE_SEARCH', 'Globe Allied Healthcare Skill Council, Kolkata'),
+        'cid' => env('GOOGLE_PLACE_CID', '9877722740814289760'),
+    ],
+
 ];

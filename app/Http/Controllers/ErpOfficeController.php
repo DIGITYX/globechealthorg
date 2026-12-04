@@ -60,15 +60,17 @@ class ErpOfficeController extends Controller
         $expected = !empty($data['expected_on']);
         $day = $expected ? Carbon::parse($data['expected_on'], self::TZ) : Carbon::today(self::TZ);
         $id = DB::transaction(function () use ($data, $expected, $day, $actor) {
+            // Next number after the last pass issued for that day (a pre-registered visitor checked in early keeps its pass, so counting rows would clash).
+            $prefix = 'V-' . $day->format('ymd') . '-';
+            $last = DB::table('erp_visitors')->where('pass_no', 'like', $prefix . '%')->lockForUpdate()->pluck('pass_no')
+                ->map(fn ($p) => (int) substr($p, strlen($prefix)))->max() ?? 0;
             $id = DB::table('erp_visitors')->insertGetId([
-                'pass_no' => 'TMP-' . bin2hex(random_bytes(6)), 'name' => trim($data['name']), 'phone' => ($data['phone'] ?? null) ? preg_replace('/\D/', '', $data['phone']) : null,
+                'pass_no' => $prefix . str_pad((string) ($last + 1), 3, '0', STR_PAD_LEFT), 'name' => trim($data['name']), 'phone' => ($data['phone'] ?? null) ? preg_replace('/\D/', '', $data['phone']) : null,
                 'coming_from' => $data['coming_from'] ?? null, 'purpose' => $data['purpose'], 'to_meet' => $data['to_meet'] ?? null, 'people' => $data['people'] ?? 1,
                 'id_seen' => ($data['id_seen'] ?? '') ?: null, 'note' => $data['note'] ?? null, 'status' => $expected ? 'expected' : 'in',
                 'visit_date' => $day->toDateString(), 'in_at' => $expected ? null : now('UTC'),
                 'created_by_type' => $actor['type'], 'created_by' => $actor['id'], 'created_at' => now(), 'updated_at' => now(),
             ]);
-            $n = DB::table('erp_visitors')->where('visit_date', $day->toDateString())->where('id', '<=', $id)->count();
-            DB::table('erp_visitors')->where('id', $id)->update(['pass_no' => 'V-' . $day->format('ymd') . '-' . str_pad((string) $n, 3, '0', STR_PAD_LEFT) . ($n > 999 ? '-' . $id : '')]);
 
             return $id;
         });

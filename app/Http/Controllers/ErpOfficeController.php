@@ -233,6 +233,7 @@ class ErpOfficeController extends Controller
             'status' => ['required_if:type,status', 'nullable', Rule::in(['in_use', 'in_store', 'repair'])], 'next_service_on' => 'nullable|date',
             'condition' => ['nullable', Rule::in(array_keys(self::CONDITIONS))],
         ], ['note.required_if' => 'Write a short note.']);
+        $data += ['note' => null, 'cost' => null, 'status' => null, 'next_service_on' => null, 'condition' => null];
         $t = $data['type'];
         $upd = [];
         $msg = 'Saved.';

@@ -33,14 +33,14 @@
 @if($tab === 'log')
 <div class="al-card mb-3">
     <form method="GET" class="row g-2 align-items-end">
-        <div class="col-md-3"><label class="form-label small mb-0">Search</label><input name="q" value="{{ $f['q'] }}" class="form-control form-control-sm" placeholder="Email, IP, action…"></div>
+        <div class="col-md-4"><label class="form-label small mb-0">Search</label><input name="q" value="{{ $f['q'] }}" class="form-control form-control-sm" placeholder="Email, IP, action…"></div>
         <div class="col-6 col-md-2"><label class="form-label small mb-0">Panel</label><select name="type" class="form-select form-select-sm"><option value="">All</option>@foreach($types as $t)<option value="{{ $t }}" @selected($f['type'] === $t)>{{ $panel[$t] ?? $t }}</option>@endforeach</select></div>
-        <div class="col-6 col-md-2"><label class="form-label small mb-0">Result</label><select name="result" class="form-select form-select-sm"><option value="">All</option>
+        <div class="col-6 col-md-3"><label class="form-label small mb-0">Result</label><select name="result" class="form-select form-select-sm"><option value="">All</option>
             @foreach(['success' => 'Successful sign-ins', 'failed' => 'Failed', 'new_device' => 'New device', 'security' => 'Security changes', 'logout' => 'Sign-outs'] as $k => $v)<option value="{{ $k }}" @selected($f['result'] === $k)>{{ $v }}</option>@endforeach</select></div>
-        <div class="col-md-2"><label class="form-label small mb-0">Action</label><select name="action" class="form-select form-select-sm"><option value="">All</option>@foreach($actions as $a)<option @selected($f['action'] === $a)>{{ $a }}</option>@endforeach</select></div>
-        <div class="col-6 col-md-1"><label class="form-label small mb-0">From</label><input type="date" name="from" value="{{ $f['from'] }}" class="form-control form-control-sm"></div>
-        <div class="col-6 col-md-1"><label class="form-label small mb-0">To</label><input type="date" name="to" value="{{ $f['to'] }}" class="form-control form-control-sm"></div>
-        <div class="col-md-1 d-flex gap-1"><button class="btn btn-sm btn-dark w-100">Filter</button></div>
+        <div class="col-md-3"><label class="form-label small mb-0">Action</label><select name="action" class="form-select form-select-sm"><option value="">All</option>@foreach($actions as $a)<option @selected($f['action'] === $a)>{{ $a }}</option>@endforeach</select></div>
+        <div class="col-6 col-md-3"><label class="form-label small mb-0">From</label><input type="date" name="from" value="{{ $f['from'] }}" class="form-control form-control-sm"></div>
+        <div class="col-6 col-md-3"><label class="form-label small mb-0">To</label><input type="date" name="to" value="{{ $f['to'] }}" class="form-control form-control-sm"></div>
+        <div class="col-md-2 d-flex gap-1"><button class="btn btn-sm btn-dark w-100"><i class="bi bi-funnel me-1"></i>Filter</button></div>
     </form>
     <div class="d-flex justify-content-between align-items-center mt-2 small">
         <span class="text-muted">{{ number_format($logs->total()) }} event(s){{ array_filter(\Illuminate\Support\Arr::except($f, 'tab')) ? ' match' : '' }}

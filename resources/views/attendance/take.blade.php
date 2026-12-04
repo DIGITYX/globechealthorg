@@ -22,6 +22,9 @@
                 <div class="text-muted">{{ collect([$s->subject, $s->session ? 'Session ' . $s->session : null, $s->batch_month ? $s->batch_month . ' batch' : null, $s->institute_name ?: 'All centres'])->filter()->implode(' · ') }}</div>
                 @if($s->topic)<div>Topic: {{ $s->topic }}</div>@endif
             </div>
+            @if(\Illuminate\Support\Carbon::parse($s->held_on)->toDateString() === \Illuminate\Support\Carbon::today('Asia/Kolkata')->toDateString())
+                <a href="{{ route('attendance-qr', $s->id) }}" class="btn btn-sm btn-brand"><i class="bi bi-qr-code me-1"></i>QR attendance</a>
+            @endif
             @if($actor['type'] === 'admin' || ($actor['type'] === $s->taken_by_type && $actor['id'] === (int) $s->taken_by))
                 <form method="POST" action="{{ route('attendance-delete', $s->id) }}" onsubmit="return confirm('Delete this attendance?');">@csrf<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash me-1"></i>Delete</button></form>
             @endif
@@ -39,7 +42,7 @@
             @forelse($roster as $i => $r)
                 @php $key = $r['source'] . '|' . $r['enrollment_no']; $cur = $marks[$key]->status ?? 'P'; @endphp
                 <div class="att-row">
-                    <div class="who"><strong>{{ trim($r['name']) ?: '—' }}</strong> <span class="text-muted small">{{ $r['enrollment_no'] }}</span>@if(!$s->institute_name && $r['institute'])<div class="small text-muted">{{ $r['institute'] }}</div>@endif</div>
+                    <div class="who"><strong>{{ trim($r['name']) ?: '—' }}</strong> <span class="text-muted small">{{ $r['enrollment_no'] }}</span>@if(($marks[$key]->via ?? null) === 'qr')<span class="badge text-bg-light border ms-1" title="Scanned the QR at {{ \Illuminate\Support\Carbon::parse($marks[$key]->scanned_at)->tz('Asia/Kolkata')->format('h:i A') }}"><i class="bi bi-qr-code"></i> QR</span>@endif @if(!$s->institute_name && $r['institute'])<div class="small text-muted">{{ $r['institute'] }}</div>@endif</div>
                     <div class="att-opts" role="radiogroup" aria-label="Attendance of {{ trim($r['name']) }}">
                         @foreach($statuses as $code => $label)
                             <input type="radio" name="mark[{{ $key }}]" id="m{{ $i }}{{ $code }}" value="{{ $code }}" @checked($cur === $code)><label for="m{{ $i }}{{ $code }}" title="{{ $label }}">{{ $code }}<span class="visually-hidden"> {{ $label }}</span></label>

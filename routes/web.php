@@ -936,7 +936,14 @@ Route::middleware(\App\Http\Middleware\EnsureAttendanceTaker::class)->prefix('at
     Route::get("{id}", "take")->whereNumber('id')->name("attendance-take");
     Route::post("{id}/save", "save")->whereNumber('id')->name("attendance-save");
     Route::post("{id}/delete", "destroy")->whereNumber('id')->name("attendance-delete");
+    Route::get("{id}/qr", "qr")->whereNumber('id')->name("attendance-qr");
+    Route::post("{id}/qr", "qrToggle")->whereNumber('id')->name("attendance-qr-toggle");
+    Route::get("{id}/qr/live", "qrLive")->whereNumber('id')->name("attendance-qr-live")->middleware('throttle:60,1');
+    Route::post("{id}/qr/finish", "qrFinish")->whereNumber('id')->name("attendance-qr-finish");
 });
+// QR attendance: the link inside the class QR (students scan with their phone).
+Route::get("a/{token}", [\App\Http\Controllers\AttendanceController::class, "scan"])->where('token', '[0-9a-f-]{20,50}')->name("attendance-scan")->middleware('throttle:30,1');
+Route::match(['get', 'post'], "attendance-scan", [\App\Http\Controllers\AttendanceController::class, "scanConfirm"])->name("attendance-scan-confirm")->middleware('throttle:30,1');
 Route::middleware(\App\Http\Middleware\EnsureAttendanceTaker::class)->controller(\App\Http\Controllers\PerformanceController::class)->group(function () {
     Route::get("performance", "index")->name("performance");
     Route::get("performance/{source}/{enr}", "show")->where(['source' => '[a-z0-9_]+', 'enr' => '[A-Za-z0-9/_-]+'])->name("performance-student");

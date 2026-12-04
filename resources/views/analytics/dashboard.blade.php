@@ -72,14 +72,14 @@
         cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false }, cfg.options || {});
         made.push(new Chart(el, cfg));
     }
-    var money = { ticks: { callback: function (v) { return '₹' + Number(v).toLocaleString('en-IN'); } } };
+    var money = { ticks: { precision: 0, callback: function (v) { return '₹' + Number(v).toLocaleString('en-IN'); } } };
     make('an-adm', { type: 'bar', data: { labels: D.labels, datasets: [{ label: 'Admissions', data: D.admissions, backgroundColor: brand, borderRadius: 6 }] },
         options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
     make('an-ch', { type: 'doughnut', data: { labels: Object.keys(D.by_channel), datasets: [{ data: Object.values(D.by_channel), backgroundColor: palette }] },
         options: { plugins: { legend: { position: 'bottom' } }, cutout: '62%' } });
     function hbar(id, obj) {
         make(id, { type: 'bar', data: { labels: Object.keys(obj), datasets: [{ data: Object.values(obj), backgroundColor: Object.keys(obj).map(function (k) { return k === 'Others' ? '#BDBDBD' : brand; }), borderRadius: 4 }] },
-            options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { ticks: { callback: function (v) { var l = this.getLabelForValue(v); return l.length > 34 ? l.slice(0, 33) + '…' : l; } } } } } });
+            options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { ticks: { callback: function (v) { var l = this.getLabelForValue(v); return l.length > 26 ? l.slice(0, 25) + '…' : l; } } } } } });
     }
     hbar('an-course', D.by_course);
     hbar('an-centre', D.by_centre || {});
@@ -87,9 +87,9 @@
         make('an-wallet', { type: 'bar', data: { labels: D.labels, datasets: [
             { label: 'Top-ups', data: D.wallet_credit, backgroundColor: '#2E7D32', borderRadius: 4 },
             { label: 'Used', data: D.wallet_debit, backgroundColor: '#F39A2B', borderRadius: 4 }] }, options: { scales: { y: Object.assign({ beginAtZero: true }, money) } } });
-        make('an-vis', { type: 'line', data: { labels: Object.keys(D.visitors_30d), datasets: [{ label: 'Visitors', data: Object.values(D.visitors_30d), borderColor: brand, backgroundColor: 'rgba(122,2,2,.12)', fill: true, tension: .3, pointRadius: 2 }] },
+        make('an-vis', { type: 'line', data: { labels: Object.keys(D.visitors_30d), datasets: [{ label: 'Visitors', data: Object.values(D.visitors_30d), borderColor: brand, backgroundColor: 'rgba(122,2,2,.12)', fill: true, cubicInterpolationMode: 'monotone', pointRadius: 2 }] },
             options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
-        make('an-fees', { type: 'line', data: { labels: D.labels, datasets: [{ label: 'Collected', data: D.fees_collected, borderColor: '#2E7D32', backgroundColor: 'rgba(46,125,50,.12)', fill: true, tension: .3 }] },
+        make('an-fees', { type: 'line', data: { labels: D.labels, datasets: [{ label: 'Collected', data: D.fees_collected, borderColor: '#2E7D32', backgroundColor: 'rgba(46,125,50,.12)', fill: true, cubicInterpolationMode: 'monotone' }] },
             options: { plugins: { legend: { display: false } }, scales: { y: Object.assign({ beginAtZero: true }, money) } } });
         make('an-docs', { type: 'bar', data: { labels: D.labels, datasets: [{ label: 'Documents', data: D.documents, backgroundColor: accent, borderColor: brand, borderWidth: 1, borderRadius: 4 }] },
             options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });

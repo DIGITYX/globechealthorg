@@ -35,7 +35,8 @@
                                     <img src="{{ brand_asset('assets/images/admission-form-header.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="oep-head-img" width="1800" height="360">
                                     <div class="oep-head-title">ONLINE EXAMINATION PORTAL</div>
                                 </div>
-                                @if(session('error'))<div class="alert alert-danger" role="alert">{{ session('error') }}</div>@endif
+                                @if(session('error') || session('failed'))<div class="alert alert-danger" role="alert">{{ session('error') ?: session('failed') }}</div>@endif
+                                @if($errors->any())<div class="alert alert-danger" role="alert"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
                                 @if(session('success'))<div class="alert alert-success" role="status">{{ session('success') }}</div>@endif
                                 <x-student-bar />
                                 {{ $slot }}

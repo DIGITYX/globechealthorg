@@ -179,7 +179,9 @@ class StudentExamController extends Controller
                 ->get(['a.*', 'e.title', 'e.code', 'e.course_name', 'e.pass_marks', 'e.result_released_at']);
         }
 
-        return view('studentsupport.online-exam.results', compact('student', 'attempts'));
+        $reevals = DB::table('exam_reevaluations')->whereIn('attempt_id', $attempts->pluck('id'))->get()->keyBy('attempt_id');
+
+        return view('studentsupport.online-exam.results', compact('student', 'attempts', 'reevals'));
     }
 
     // ---------------------------------------------------------------------

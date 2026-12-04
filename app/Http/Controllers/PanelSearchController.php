@@ -26,6 +26,7 @@ class PanelSearchController extends Controller
         ['Online exams', 'exam-exams', 'exam schedule'],
         ['Question bank', 'exam-questions', 'questions mcq'],
         ['Evaluate written answers', 'exam-eval', 'marking evaluation'],
+        ['Re-evaluation requests', 'exam-reeval', 'recheck re-evaluation revaluation moderation second examiner'],
         ['Live invigilation', 'invigilate', 'proctor camera'],
         ['Exam mode (online / offline)', 'admin-exam-mode', 'centre exam mode'],
         ['Staff & roles', 'admin-staff', 'teacher employee users'],

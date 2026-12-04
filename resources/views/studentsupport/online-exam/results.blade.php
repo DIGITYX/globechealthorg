@@ -26,6 +26,13 @@
                         @else
                             <div class="h4 mb-0" style="color:{{ brand('primary', '#7a0202') }}">{{ rtrim(rtrim(number_format($a->final_score, 2), '0'), '.') }} marks</div>
                             <span class="badge {{ $a->final_score >= $a->pass_marks ? 'text-bg-success' : 'text-bg-danger' }}">{{ $a->final_score >= $a->pass_marks ? 'PASS' : 'NOT PASSED' }}</span>
+                            @php($rv = $reevals[$a->id] ?? null)
+                            @if($rv)
+                                <div class="small mt-1"><i class="bi bi-arrow-repeat me-1"></i>Re-evaluation: <strong>{{ \App\Http\Controllers\ExamReevalController::STATUSES[$rv->status] ?? $rv->status }}</strong>
+                                    @if($rv->status === 'done') ({{ \App\Http\Controllers\ExamReevalController::num($rv->old_score) }} → {{ \App\Http\Controllers\ExamReevalController::num($rv->new_score) }})@elseif($rv->status === 'rejected' && $rv->decision_note)<div class="text-muted">{{ $rv->decision_note }}</div>@endif</div>
+                            @elseif(!\App\Http\Controllers\ExamReevalController::notEligible($a))
+                                <div class="mt-1"><a href="{{ route('online-exam-reeval', $a->id) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-repeat me-1"></i>Ask for re-evaluation</a></div>
+                            @endif
                         @endif
                     </div>
                 </div>

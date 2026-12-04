@@ -913,6 +913,8 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\AdminAppSignin
 Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\App\Http\Controllers\StudentExamController::class)->group(function () {
     Route::get("online-exam", "index")->name("online-exam");
     Route::get("online-exam/results", "results")->name("online-exam-results");
+    Route::get("online-exam/results/{attemptId}/reevaluation", [\App\Http\Controllers\ExamReevalController::class, "form"])->whereNumber('attemptId')->name("online-exam-reeval");
+    Route::post("online-exam/results/{attemptId}/reevaluation", [\App\Http\Controllers\ExamReevalController::class, "request"])->whereNumber('attemptId')->name("online-exam-reeval-request")->middleware('throttle:10,1');
     Route::post("online-exam/{examId}/start", "start")->whereNumber('examId')->name("online-exam-start")->middleware('throttle:20,1');
     Route::get("online-exam/attempt/{attemptId}", "take")->whereNumber('attemptId')->name("online-exam-take");
     Route::get("online-exam/attempt/{attemptId}/paper", "paper")->whereNumber('attemptId')->middleware('throttle:60,1');
@@ -1131,6 +1133,12 @@ Route::middleware(\App\Http\Middleware\EnsureExamEvaluator::class)->prefix('exam
     Route::get("{examId}/script/{attemptId}", "script")->whereNumber(['examId', 'attemptId'])->name("exam-eval-script");
     Route::post("{examId}/script/{attemptId}/mark", "mark")->whereNumber(['examId', 'attemptId'])->name("exam-eval-mark")->middleware('throttle:120,1');
     Route::post("{examId}/script/{attemptId}/review", "review")->whereNumber(['examId', 'attemptId'])->name("exam-eval-review");
+    // Re-evaluation (second examiner, blind; a different manager approves).
+    Route::get("reevaluation", [\App\Http\Controllers\ExamReevalController::class, "index"])->name("exam-reeval");
+    Route::get("reevaluation/{id}", [\App\Http\Controllers\ExamReevalController::class, "show"])->whereNumber('id')->name("exam-reeval-show");
+    Route::post("reevaluation/{id}/decide", [\App\Http\Controllers\ExamReevalController::class, "decide"])->whereNumber('id')->name("exam-reeval-decide");
+    Route::post("reevaluation/{id}/mark", [\App\Http\Controllers\ExamReevalController::class, "mark"])->whereNumber('id')->name("exam-reeval-mark")->middleware('throttle:60,1');
+    Route::post("reevaluation/{id}/review", [\App\Http\Controllers\ExamReevalController::class, "review"])->whereNumber('id')->name("exam-reeval-review");
 });
 // Online Exam: live invigilation (admin, Exam Controller or Invigilator). Evidence for review only.
 Route::middleware(\App\Http\Middleware\EnsureInvigilator::class)->prefix('exam-invigilate')->controller(\App\Http\Controllers\InvigilationController::class)->group(function () {

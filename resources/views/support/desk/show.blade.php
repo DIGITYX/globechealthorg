@@ -24,6 +24,7 @@
                     @csrf
                     <label class="visually-hidden" for="a-body">Answer</label>
                     <textarea class="form-control mb-2" id="a-body" name="body" rows="6" required maxlength="8000" placeholder="The {{ $t->requester_type }} gets this by email too (unless it is a private note)."></textarea>
+                    <div class="mb-2">@include('ai._draft-button', ['kind' => 'support', 'id' => $t->id, 'target' => 'a-body'])</div>
                     <div class="d-flex flex-wrap gap-2 align-items-center">
                         <label class="visually-hidden" for="a-file">Photo or PDF</label>
                         <input class="form-control form-control-sm" style="max-width:300px" type="file" id="a-file" name="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf">

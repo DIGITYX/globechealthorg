@@ -30,6 +30,7 @@
                     @csrf
                     <label class="visually-hidden" for="a-body">Answer</label>
                     <textarea class="form-control mb-2" id="a-body" name="body" rows="6" required maxlength="8000" placeholder="Explain step by step. The student gets this by email too."></textarea>
+                    @unless(\App\Support\LocalAi::touchesNios((string) $doubt->course_name))<div class="mb-2">@include('ai._draft-button', ['kind' => 'doubt', 'id' => $doubt->id, 'target' => 'a-body'])</div>@endunless
                     <div class="d-flex flex-wrap gap-2 align-items-center">
                         <label class="visually-hidden" for="a-file">Photo or PDF</label>
                         <input class="form-control form-control-sm" style="max-width:300px" type="file" id="a-file" name="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf">

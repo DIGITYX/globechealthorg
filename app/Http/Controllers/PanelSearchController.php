@@ -41,6 +41,7 @@ class PanelSearchController extends Controller
         ['My 2-step login (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
         ['Attendance register', 'attendance', 'attendance'],
         ['Help desk (student & centre requests)', 'support-desk', 'support ticket complaint grievance help request'],
+        ['AI helper (MCQ, notice, reply drafts)', 'ai-helper', 'ai artificial intelligence draft mcq questions notice reply translate bengali'],
         ['WhatsApp to a class (ready messages)', 'wa-bulk', 'whatsapp message send students class reminder'],
         ['WhatsApp messages (edit)', 'wa-templates', 'whatsapp template message text'],
         ['Telecalling — call queue', 'erp-calls', 'call telecalling phone enquiry follow-up dial counsellor'],

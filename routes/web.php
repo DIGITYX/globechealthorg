@@ -1105,6 +1105,13 @@ Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm')->con
     Route::post("{id}", "update")->whereNumber('id')->name("erp-lead-update");
     Route::post("{id}/activity", "activity")->whereNumber('id')->name("erp-lead-activity");
 });
+// Local AI helper (admin and staff): drafts from the model on our own server; access checked in the controller.
+Route::controller(\App\Http\Controllers\AiController::class)->prefix('ai')->group(function () {
+    Route::get("/", "page")->name("ai-helper");
+    Route::post("run", "run")->middleware('throttle:20,1')->name("ai-run");
+    Route::get("job/{id}", "job")->whereNumber('id')->middleware('throttle:120,1')->name("ai-job");
+    Route::post("questions", "saveQuestions")->name("ai-save-questions");
+});
 // Free WhatsApp: ready messages opened on the sender's own WhatsApp (wa.me); access checked in the controller.
 Route::controller(\App\Http\Controllers\WhatsAppController::class)->prefix('wa')->group(function () {
     Route::post("send", "send")->middleware('throttle:120,1')->name("wa-send");

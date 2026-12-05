@@ -35,6 +35,7 @@
                         <a href="{{ route('erp-assets') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-box-seam me-2"></i>Asset register</span><i class="bi bi-chevron-right"></i></a>
                     @endif
                     <a href="{{ route('staff-payslips') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-receipt me-2"></i>My payslips</span><i class="bi bi-chevron-right"></i></a>
+                    <a href="{{ route('ai-helper') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-stars me-2"></i>AI helper (drafts)</span><i class="bi bi-chevron-right"></i></a>
                     @if($staff->role === 'counsellor')
                         <a href="{{ route('erp-crm') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-person-rolodex me-2"></i>Admission enquiries (CRM)</span><i class="bi bi-chevron-right"></i></a>
                         <a href="{{ route('erp-calls') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-telephone-outbound me-2"></i>Call queue (telecalling)</span><i class="bi bi-chevron-right"></i></a>

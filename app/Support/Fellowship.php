@@ -56,7 +56,7 @@ class Fellowship
     /**
      * Signatories printed on the certificate: name, title and a signature image URL.
      * An image uploaded in Fellowship settings wins; else the office signatures from "Add sign".
-     * A slot with neither a name nor a signature is left out.
+     * A slot with no name, title or signature is left out.
      */
     public static function signatories(): array
     {
@@ -67,7 +67,7 @@ class Fellowship
         for ($i = 1; $i <= self::SIGNATORY_SLOTS; $i++) {
             $img = $s["sign_{$i}_image"] ?: ($fallback[$i] ?? null);
             $row = ['slot' => $i, 'name' => trim((string) $s["sign_{$i}_name"]), 'title' => trim((string) $s["sign_{$i}_title"]), 'image' => $img ? url('storage/' . ltrim($img, '/')) : null];
-            if ($row['name'] !== '' || $row['image']) {
+            if ($row['name'] !== '' || $row['title'] !== '' || $row['image']) {
                 $out[] = $row;
             }
         }

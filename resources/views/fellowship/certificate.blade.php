@@ -27,13 +27,15 @@
         .corner.bl { bottom: 6.5mm; left: 6.5mm; transform: scaleY(-1); } .corner.br { bottom: 6.5mm; right: 6.5mm; transform: scale(-1); }
         .wm { position: absolute; left: 50%; top: 52%; width: 120mm; height: 120mm; transform: translate(-50%, -50%); opacity: .055; background: url('{{ brand_asset('assets/images/logo.png') }}') center / contain no-repeat; }
         .content { position: absolute; inset: 14mm 15mm 12mm; display: flex; flex-direction: column; }
+        .main { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
 
-        .topline { display: flex; justify-content: flex-end; font: 600 2.7mm 'Lora', serif; color: var(--m); margin-bottom: 1mm; }
+        .topline { display: flex; justify-content: flex-end; padding-right: 9mm; font: 600 2.7mm 'Lora', serif; color: var(--m); margin-bottom: 1mm; }
         .topline b { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .2mm; margin-left: 1.2mm; }
         .head { display: flex; align-items: center; gap: 4mm; }
         .head .logo { width: 25mm; height: 25mm; object-fit: contain; flex: none; }
         .head .txt { flex: 1; text-align: center; }
-        .head h1 { margin: 0; font: 700 6.6mm/1.05 'Oswald', sans-serif; color: var(--m); letter-spacing: .15mm; text-transform: uppercase; }
+        .head .txt { padding-right: 3mm; }
+        .head h1 { margin: 0; font: 700 6.2mm/1.05 'Oswald', sans-serif; color: var(--m); letter-spacing: .15mm; text-transform: uppercase; }
         .head .tag { font: italic 500 3.1mm 'Lora', serif; color: var(--g); margin-top: 1mm; }
         .head .addr { font-size: 2.55mm; margin-top: .8mm; color: #3c2a22; }
         .head .web { font-size: 2.55mm; margin-top: .4mm; color: var(--m); font-weight: 500; }
@@ -52,7 +54,7 @@
         .ribbon::before { left: -3.5mm; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%); }
         .ribbon::after { right: -3.5mm; clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%); }
 
-        .name { text-align: center; margin: 4.5mm 0 1mm; font: 700 9.6mm/1.1 'Playfair Display', Georgia, serif; color: var(--m); }
+        .name { text-align: center; margin: 0 0 1mm; font: 700 9.6mm/1.1 'Playfair Display', Georgia, serif; color: var(--m); }
         .name-rule { width: 120mm; margin: 0 auto 3mm; height: .35mm; background: linear-gradient(90deg, transparent, var(--g) 15%, var(--g) 85%, transparent); }
         .body { text-align: center; font: italic 400 3.9mm/1.55 'Lora', serif; padding: 0 6mm; }
         .body .big { display: block; font: 700 7mm/1.25 'Oswald', sans-serif; font-style: normal; color: var(--m); letter-spacing: 1.2mm; margin: .6mm 0 0; }
@@ -61,7 +63,7 @@
         .body .field::before, .body .field::after { content: '—'; color: var(--g); margin: 0 2.5mm; }
         .body .honour { display: block; margin-top: 1mm; }
 
-        .facts { display: grid; grid-template-columns: 1fr 30mm 34mm; gap: 4mm; align-items: center; margin-top: 4mm; }
+        .facts { display: grid; grid-template-columns: 1fr 30mm 34mm; gap: 4mm; align-items: center; }
         .facts table { border-collapse: collapse; font-size: 3.05mm; width: 100%; }
         .facts th { text-align: left; font-weight: 700; color: var(--m); padding: .65mm 0; white-space: nowrap; width: 37mm; }
         .facts td { padding: .65mm 0; border-bottom: .2mm dotted rgba(184,137,45,.7); }
@@ -72,9 +74,9 @@
         .qr .box svg { width: 100%; height: 100%; display: block; }
         .qr .box svg .light, .qr .box svg rect[fill="#fff"] { fill: #fff; }
         .qr .cap { font: 700 2.8mm 'Oswald', sans-serif; color: var(--m); letter-spacing: .3mm; margin-top: 1mm; text-transform: uppercase; }
-        .qr .sub { font-size: 2.1mm; color: #5c4a3f; line-height: 1.3; }
+        .qr .sub { font-size: 1.9mm; color: #5c4a3f; line-height: 1.3; overflow-wrap: anywhere; }
 
-        .signs { margin-top: auto; display: flex; justify-content: space-around; align-items: flex-end; position: relative; padding-top: 2mm; }
+        .signs { display: flex; justify-content: space-around; align-items: flex-end; position: relative; padding-top: 2mm; }
         .sign { text-align: center; width: 52mm; position: relative; }
         .sign .img { height: 14mm; display: flex; align-items: flex-end; justify-content: center; }
         .sign .img img { max-height: 14mm; max-width: 44mm; }
@@ -136,11 +138,13 @@
                 <path d="M44 28 h12 v9 h9 v12 h-9 v9 h-12 v-9 h-9 v-12 h9 z" fill="#e3c46f"/>
                 <text x="50" y="75" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="15" fill="#fff" letter-spacing=".5">{{ $short }}</text>
                 @php $bw = preg_split('/\s+/', trim($s['badge_text']), 2); @endphp
-                <text x="50" y="84" text-anchor="middle" font-family="Lora, serif" font-size="5.4" fill="#f1d98d">{{ $bw[0] ?? '' }}</text>
-                <text x="50" y="90.5" text-anchor="middle" font-family="Lora, serif" font-size="5.4" fill="#f1d98d">{{ $bw[1] ?? '' }}</text>
+                <text x="50" y="83.5" text-anchor="middle" font-family="Lora, serif" font-size="4.6" fill="#f1d98d">{{ $bw[0] ?? '' }}</text>
+                <text x="50" y="89" text-anchor="middle" font-family="Lora, serif" font-size="4.6" fill="#f1d98d">{{ $bw[1] ?? '' }}</text>
             </svg>
         </div>
 
+        <div class="main">
+        <div>
         <div class="name">{{ $fellow->name }}</div>
         <div class="name-rule" aria-hidden="true"></div>
 
@@ -152,6 +156,7 @@
             in recognition of {{ $F::pronoun($fellow) }} outstanding contribution, dedication and excellence in the field of
             <span class="field">{{ $fellow->field }}</span>
             <span class="honour">and is hereby entitled to use the designation <strong style="font-style:normal">F{{ $short }}</strong> and to enjoy all the rights, privileges and honours pertaining to this Fellowship.</span>
+        </div>
         </div>
 
         <div class="facts">
@@ -180,6 +185,7 @@
                 <div class="cap">Scan to Verify</div>
                 <div class="sub">or visit {{ preg_replace('#^https?://#', '', route('fellowship-verify')) }}</div>
             </div>
+        </div>
         </div>
 
         <div class="signs">

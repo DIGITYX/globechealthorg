@@ -58,9 +58,10 @@ class FellowshipController extends Controller
             [$seq, $fellowNo, $certNo, $memberNo] = Fellowship::nextNumbers($year);
             $actor = $this->actor();
 
+            $data['membership_no'] = $data['membership_no'] !== '' ? $data['membership_no'] : $memberNo;
+
             return DB::table('fellows')->insertGetId($data + [
                 'seq' => $seq, 'fellow_no' => $fellowNo, 'certificate_no' => $certNo,
-                'membership_no' => ($data['membership_no'] ?? '') !== '' ? $data['membership_no'] : $memberNo,
                 'verify_token' => Fellowship::newToken(),
                 'photo' => $request->file('photo')->store('fellows', 'public'),
                 'status' => 'active', 'created_by_type' => $actor[0], 'created_by' => $actor[1],

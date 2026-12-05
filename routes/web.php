@@ -37,6 +37,22 @@ Route::middleware("auth:admin,center")->group(function () {
         Route::get('/academics/course-details', 'GetCourseDetails')->name('academics-course-details');
     });
 });
+// Fellowship: certificate and ID card only (no marksheet). Opens inside the admin dashboard.
+Route::middleware("auth:admin")->controller(\App\Http\Controllers\FellowshipController::class)->prefix('admin/fellowship')->group(function () {
+    Route::get("/", "index")->name("fellowship-index");
+    Route::get("create", "create")->name("fellowship-create");
+    Route::post("/", "store")->name("fellowship-store");
+    Route::get("settings", "settings")->name("fellowship-settings");
+    Route::post("settings", "saveSettings")->name("fellowship-settings-save");
+    Route::get("{id}", "show")->whereNumber('id')->name("fellowship-show");
+    Route::get("{id}/edit", "edit")->whereNumber('id')->name("fellowship-edit");
+    Route::post("{id}", "update")->whereNumber('id')->name("fellowship-update");
+    Route::post("{id}/status", "status")->whereNumber('id')->name("fellowship-status");
+    Route::get("{id}/certificate", "certificate")->whereNumber('id')->name("fellowship-certificate");
+    Route::get("{id}/id-card", "idCard")->whereNumber('id')->name("fellowship-id-card");
+});
+Route::get("fellowship/verify", [\App\Http\Controllers\FellowshipController::class, 'verify'])->middleware('throttle:30,1')->name("fellowship-verify");
+Route::get("fellowship/verify/{token}", [\App\Http\Controllers\FellowshipController::class, 'verifyShow'])->where('token', '[a-z0-9]{24}')->middleware('throttle:60,1')->name("fellowship-verify-show");
 // Other institutes on the platform: their own plan, renewal and payment proof.
 Route::middleware("auth:admin")->controller(\App\Http\Controllers\TenantBillingController::class)->group(function () {
     Route::get("admin/plan", "show")->name("admin-plan");

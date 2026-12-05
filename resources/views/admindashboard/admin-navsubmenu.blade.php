@@ -308,6 +308,10 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-add-sign"><i class="bi bi-pen me-2"></i>add sign</li>
+            <li class="list-group-item bg-transparent border-0 pt-3 pb-1 small fw-bold text-uppercase" style="color:#7a0202;letter-spacing:.04em" aria-hidden="true">Fellowship</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('fellowship-index') }}"><i class="bi bi-award me-2"></i>fellows (certificate &amp; ID card)</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('fellowship-create') }}"><i class="bi bi-person-plus me-2"></i>add fellow</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('fellowship-settings') }}"><i class="bi bi-gear me-2"></i>fellowship settings</li>
         </ul>
     </div>
 

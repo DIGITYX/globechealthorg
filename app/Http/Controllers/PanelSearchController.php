@@ -23,6 +23,9 @@ class PanelSearchController extends Controller
     /** Admin pages offered by the search: [label, route name, extra words]. */
     private const ADMIN_PAGES = [
         ['Admin dashboard (with analytics)', 'admindashboard', 'home analytics charts reports kpi statistics'],
+        ['Fellowship — fellows, certificate & ID card', 'fellowship-index', 'fellowship fellow fgahsc certificate id card honorary'],
+        ['Fellowship — add fellow', 'fellowship-create', 'fellowship new fellow add'],
+        ['Fellowship — certificate & card settings', 'fellowship-settings', 'fellowship signature signatory tagline settings'],
         ['Online exams', 'exam-exams', 'exam schedule'],
         ['Question bank', 'exam-questions', 'questions mcq'],
         ['Evaluate written answers', 'exam-eval', 'marking evaluation'],

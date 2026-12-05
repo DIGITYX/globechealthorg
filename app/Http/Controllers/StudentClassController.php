@@ -92,12 +92,7 @@ class StudentClassController extends Controller
                 'student_name' => $student['name'], 'first_joined_at' => $now, 'join_count' => 1, 'created_at' => now(), 'updated_at' => now()]);
         }
 
-        $url = $class->meet_url;
-        if (str_contains($url, 'meet.jit.si')) {
-            $url .= '#userInfo.displayName=' . rawurlencode('"' . trim($student['name'] . ' (' . $student['enrollment_no'] . ')') . '"');
-        }
-
-        return redirect()->away($url);
+        return redirect()->away(OnlineClassController::studentUrl($class, trim($student['name'] . ' (' . $student['enrollment_no'] . ')')));
     }
 
     public function material(int $id, int $materialId)

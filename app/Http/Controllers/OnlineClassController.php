@@ -22,18 +22,52 @@ use Illuminate\Support\Str;
 class OnlineClassController extends Controller
 {
     public const TZ = 'Asia/Kolkata';
-    public const MEET_PATTERN = '#^https://(meet\.google\.com/[a-z]{3,4}-[a-z]{4}-[a-z]{3,4}([/?].*)?|meet\.jit\.si/[A-Za-z0-9_-]{8,80})$#i';
+    public const MEET_PATTERN = '#^https://(meet\.google\.com/[a-z]{3,4}-[a-z]{4}-[a-z]{3,4}([/?].*)?|meet\.jit\.si/[A-Za-z0-9_-]{8,80}|meet\.globechealth\.ac\.in/[A-Za-z0-9_-]{8,80})$#i';
     public const LINK_HELP = 'Use a Google Meet link (https://meet.google.com/abc-defg-hij) or a Jitsi link (https://meet.jit.si/…), or leave it empty for a free Jitsi room.';
 
     /** A free, private Jitsi Meet room (no account or API key needed; no time limit). */
     public static function jitsiLink(): string
     {
-        return ('https://meet.jit.si/' . org_short('GAHSC') . '-') . Str::random(24);
+        // Our own Jitsi server when it is set up (only people with a pass from this site can enter), else the public one.
+        return \App\Support\OwnJitsi::enabled() ? \App\Support\OwnJitsi::newRoomUrl() : ('https://meet.jit.si/' . org_short('GAHSC') . '-') . Str::random(24);
     }
 
     public static function linkKind(?string $url): ?string
     {
-        return !$url ? null : (str_contains($url, 'meet.jit.si') ? 'jitsi' : 'meet');
+        return !$url ? null : (str_contains($url, 'meet.jit.si') || \App\Support\OwnJitsi::isOwn($url) ? 'jitsi' : 'meet');
+    }
+
+    /** Where a student goes to join: own Jitsi gets a member pass, public Jitsi gets the name filled in. */
+    public static function studentUrl(object $class, string $name): string
+    {
+        $url = $class->meet_url;
+        if (\App\Support\OwnJitsi::isOwn($url)) {
+            $until = \Illuminate\Support\Carbon::parse($class->starts_at, 'UTC')->addMinutes($class->duration_min + 30);
+
+            return \App\Support\OwnJitsi::joinUrl($url, $name, false, $until);
+        }
+        if (str_contains($url, 'meet.jit.si')) {
+            $url .= '#userInfo.displayName=' . rawurlencode('"' . $name . '"');
+        }
+
+        return $url;
+    }
+
+    /** Teacher / manager starts the class: own Jitsi gets a moderator pass. */
+    public function start(int $id)
+    {
+        $actor = self::actor();
+        $class = $this->allowed($actor, $id);
+        abort_unless($class->meet_url, 404);
+        if (!\App\Support\OwnJitsi::isOwn($class->meet_url)) {
+            return redirect()->away($class->meet_url);
+        }
+        $until = \Illuminate\Support\Carbon::parse($class->starts_at, 'UTC')->addMinutes($class->duration_min + 60);
+        if ($until->lt(now('UTC')->addHour())) {
+            $until = now('UTC')->addHours(2);
+        }
+
+        return redirect()->away(\App\Support\OwnJitsi::joinUrl($class->meet_url, $actor['name'] . ' (Teacher)', true, $until, $actor['type'] . ':' . $actor['id']));
     }
 
     public function __construct(private ExamModeService $students)
@@ -172,7 +206,7 @@ class OnlineClassController extends Controller
             DB::table('online_classes')->where('id', $id)->update(['meet_url' => self::jitsiLink(), 'link_source' => 'jitsi', 'updated_at' => now()]);
             ExamActor::audit('class.link_updated', 'class:' . $id, ['kind' => 'jitsi']);
 
-            return back()->with('success', 'A new free Jitsi room was made for this class.');
+            return back()->with('success', \App\Support\OwnJitsi::enabled() ? 'A new room on our own video server was made for this class.' : 'A new free Jitsi room was made for this class.');
         }
         $data = $request->validate(['meet_url' => ['required', 'url', 'max:255', 'regex:' . self::MEET_PATTERN]], ['meet_url.regex' => self::LINK_HELP]);
         DB::table('online_classes')->where('id', $id)->update(['meet_url' => $data['meet_url'], 'link_source' => self::linkKind($data['meet_url']) === 'jitsi' ? 'jitsi' : 'manual', 'updated_at' => now()]);

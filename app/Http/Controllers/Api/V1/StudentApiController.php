@@ -208,12 +208,7 @@ class StudentApiController extends Controller
             DB::table('online_class_attendance')->insert(['class_id' => $id, 'student_source' => $s['source'], 'enrollment_no' => $s['enrollment_no'],
                 'student_name' => $s['name'], 'first_joined_at' => $now, 'join_count' => 1, 'created_at' => now(), 'updated_at' => now()]);
         }
-        $url = $class->meet_url;
-        if (str_contains($url, 'meet.jit.si')) {
-            $url .= '#userInfo.displayName=' . rawurlencode('"' . trim($s['name'] . ' (' . $s['enrollment_no'] . ')') . '"');
-        }
-
-        return response()->json(['url' => $url]);
+        return response()->json(['url' => \App\Http\Controllers\OnlineClassController::studentUrl($class, trim($s['name'] . ' (' . $s['enrollment_no'] . ')'))]);
     }
 
     // ---- Fees -------------------------------------------------------------

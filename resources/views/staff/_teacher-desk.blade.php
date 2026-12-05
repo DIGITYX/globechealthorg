@@ -29,7 +29,7 @@
                 <div class="td-row">
                     <div class="td-time">{{ $start->format('h:i A') }}</div>
                     <div class="flex-grow-1" style="min-width:0"><a href="{{ route('class-show', $c->id) }}" class="fw-semibold text-decoration-none" style="overflow-wrap:anywhere">{{ $c->title }}</a>@if($live) <span class="td-live">LIVE</span>@endif<div class="small text-muted">{{ $c->course_name }}@if($desk['manager'] && $c->teacher_name) · {{ $c->teacher_name }}@endif</div></div>
-                    @if($c->meet_url && $live)<a class="btn btn-sm btn-success" href="{{ $c->meet_url }}" target="_blank" rel="noopener">Start</a>@endif
+                    @if($c->meet_url && $live)<a class="btn btn-sm btn-success" href="{{ route('class-start', $c->id) }}" target="_blank" rel="noopener">Start</a>@endif
                 </div>
             @empty
                 <p class="small text-muted mb-2">No online class today.</p>

@@ -1017,6 +1017,7 @@ Route::middleware(\App\Http\Middleware\EnsureClassStaff::class)->prefix('class-m
     Route::post("{id}", "update")->whereNumber('id')->name("class-update");
     Route::post("{id}/cancel", "cancel")->whereNumber('id')->name("class-cancel");
     Route::post("{id}/link", "updateLink")->whereNumber('id')->name("class-link");
+    Route::get("{id}/start", "start")->whereNumber('id')->name("class-start");
     Route::post("{id}/attendance", "markAttendance")->whereNumber('id')->name("class-attendance");
     Route::post("{id}/materials", "addMaterial")->whereNumber('id')->name("class-material-add");
     Route::post("{id}/materials/{materialId}/remove", "deleteMaterial")->whereNumber(['id', 'materialId'])->name("class-material-delete");

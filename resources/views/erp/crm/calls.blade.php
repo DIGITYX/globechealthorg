@@ -31,7 +31,7 @@
                     </div>
                     <div class="d-flex flex-wrap gap-2 my-3">
                         <a class="btn btn-lg btn-success" href="tel:+91{{ $key }}"><i class="bi bi-telephone-fill me-2"></i>Call {{ $lead->phone }}</a>
-                        <a class="btn btn-lg btn-outline-success" href="https://wa.me/91{{ $key }}?text={{ rawurlencode('Namaskar ' . $lead->name . ', this is ' . $actor['name'] . ' from ' . config('organization.name.en') . '. I tried to call you about your admission enquiry' . ($lead->course_interest ? ' (' . $lead->course_interest . ')' : '') . '. When can I call you?') }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+                        @include('whatsapp._send', ['kind' => 'lead', 'lead' => $lead->id, 'templates' => \App\Support\WhatsApp::templates('lead')])
                     </div>
                     <p class="small text-muted">On a phone, the Call button opens your dialler. On a computer, dial the number from your phone. Then save what happened below.</p>
                     @include('erp.crm._call-form', ['from' => 'queue'])

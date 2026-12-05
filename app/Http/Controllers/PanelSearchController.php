@@ -41,6 +41,8 @@ class PanelSearchController extends Controller
         ['My 2-step login (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
         ['Attendance register', 'attendance', 'attendance'],
         ['Help desk (student & centre requests)', 'support-desk', 'support ticket complaint grievance help request'],
+        ['WhatsApp to a class (ready messages)', 'wa-bulk', 'whatsapp message send students class reminder'],
+        ['WhatsApp messages (edit)', 'wa-templates', 'whatsapp template message text'],
         ['Telecalling — call queue', 'erp-calls', 'call telecalling phone enquiry follow-up dial counsellor'],
         ['Telecalling — call report', 'erp-call-report', 'call report counsellor performance calls'],
         ['Visitor register (gate pass)', 'erp-visitors', 'visitor gate pass guest entry reception'],
@@ -51,6 +53,7 @@ class PanelSearchController extends Controller
         ['Centre dashboard (with analytics)', 'center-dashboard', 'home analytics charts reports'],
         ['Security (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
         ['Help & support (ask the office)', 'center-support', 'support ticket complaint grievance help request'],
+        ['WhatsApp students (ready messages)', 'wa-bulk', 'whatsapp message send students class reminder'],
     ];
 
     /** Panel pages open inside the dashboard (dashboard#open=/path), never as a separate page. */

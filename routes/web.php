@@ -1104,6 +1104,15 @@ Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm')->con
     Route::post("{id}", "update")->whereNumber('id')->name("erp-lead-update");
     Route::post("{id}/activity", "activity")->whereNumber('id')->name("erp-lead-activity");
 });
+// Free WhatsApp: ready messages opened on the sender's own WhatsApp (wa.me); access checked in the controller.
+Route::controller(\App\Http\Controllers\WhatsAppController::class)->prefix('wa')->group(function () {
+    Route::post("send", "send")->middleware('throttle:120,1')->name("wa-send");
+    Route::get("send-list", "bulk")->name("wa-bulk");
+    Route::get("messages", "templates")->name("wa-templates");
+    Route::post("messages", "templateSave")->name("wa-template-store");
+    Route::post("messages/{id}", "templateSave")->whereNumber('id')->name("wa-template-update");
+    Route::post("messages/{id}/delete", "templateDelete")->whereNumber('id')->name("wa-template-delete");
+});
 // Telecalling inside the CRM (call from own phone, record outcome here).
 Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm/calls')->controller(\App\Http\Controllers\ErpCallController::class)->group(function () {
     Route::get("/", "calls")->name("erp-calls");

@@ -28,6 +28,7 @@
                 @if(!empty($p['until']))<div class="small text-muted mt-1">until {{ \Illuminate\Support\Carbon::parse($p['until'])->format('d M Y') }}</div>@endif
             @endif
             @if($app)<div class="mt-1"><span class="s3-pill bg-info-subtle text-info"><i class="bi bi-phone"></i> Signed in on the app</span></div>@endif
+            <div class="mt-2">@include('whatsapp._send', ['kind' => 'student', 'source' => $source, 'enrollment' => $enrollment, 'templates' => \App\Support\WhatsApp::templates('student')])</div>
         </div>
     </div>
 </div>

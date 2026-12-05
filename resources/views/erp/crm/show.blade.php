@@ -3,7 +3,6 @@
         $stages = \App\Support\LeadService::STAGES;
         $sources = \App\Support\LeadService::SOURCES;
         $key = \App\Support\LeadService::phoneKey($l->phone);
-        $wa = 'https://wa.me/91' . $key . '?text=' . rawurlencode('Namaskar ' . $l->name . ', this is ' . config('organization.name.en') . '. Thank you for your enquiry' . ($l->course_interest ? ' about ' . $l->course_interest : '') . '. ');
         $icons = ['note' => 'bi-sticky', 'call' => 'bi-telephone', 'whatsapp' => 'bi-whatsapp', 'email' => 'bi-envelope', 'visit' => 'bi-geo-alt', 'stage' => 'bi-flag', 'system' => 'bi-info-circle'];
         $fu = $l->next_followup_at ? \Illuminate\Support\Carbon::parse($l->next_followup_at, 'UTC')->tz($tz) : null;
     @endphp
@@ -14,7 +13,7 @@
                 <div class="small text-muted">{{ $l->phone }}@if($l->email) · {{ $l->email }}@endif · {{ $sources[$l->source] ?? $l->source }}@if($l->source_ref) ({{ $l->source_ref }})@endif · since {{ \Illuminate\Support\Carbon::parse($l->created_at)->format('d M Y') }}</div>
             </div>
             <a class="btn btn-sm btn-outline-secondary" href="tel:+91{{ $key }}"><i class="bi bi-telephone me-1"></i>Call</a>
-            <a class="btn btn-sm btn-success" href="{{ $wa }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+            @include('whatsapp._send', ['kind' => 'lead', 'lead' => $l->id, 'templates' => \App\Support\WhatsApp::templates('lead')])
             @if($l->email)<a class="btn btn-sm btn-outline-secondary" href="mailto:{{ $l->email }}"><i class="bi bi-envelope me-1"></i>Email</a>@endif
         </div>
     </div>

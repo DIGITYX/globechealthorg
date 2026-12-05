@@ -225,6 +225,7 @@
                     <a href="{{ route('institute-portal-status') }}" data-embed class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-person-lock me-1"></i>student portal status</a>
                     <a href="{{ route('panel-security') }}" data-embed class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-shield-lock me-1"></i>security (2-step login)</a>
                     <a href="{{ route('center-support') }}" data-embed class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-life-preserver me-1"></i>help &amp; support</a>
+                    <a href="{{ route('wa-bulk') }}" data-embed class="nav-link font-500 text-capitalize main-font fze"><i class="bi bi-whatsapp me-1"></i>whatsapp students</a>
                     <button class="nav-link d-none" id="v-pills-embed-tab" data-bs-toggle="pill" data-bs-target="#v-pills-embed-view" type="button" role="tab" aria-controls="v-pills-embed-view"></button>
                     <button class="nav-link d-none" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile-view" type="button" role="tab" aria-controls="v-pills-profile-view"></button>
 

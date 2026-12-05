@@ -613,45 +613,43 @@
                                 <div class="card-body">
                                     <h5 class="main-font fw-bold fze mb-3" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-journal-text me-1"></i> Syllabus — {{ $profile->course }}</h5>
                                     @if($subjects->isNotEmpty())
+                                        <p class="text-muted small mb-3">Open a subject to read its full syllabus: learning outcomes, unit-wise topics, practicals and reading.</p>
                                         @foreach($subjects as $term => $termSubjects)
-                                        @php
-                                            $hasTheory = $termSubjects->contains(fn($s) => filled($s->theory_hours));
-                                            $hasPractical = $termSubjects->contains(fn($s) => filled($s->practical_hours));
-                                            $hasTotal = $termSubjects->contains(fn($s) => filled($s->total_hours));
-                                            $showHours = $hasTheory || $hasPractical || $hasTotal;
-                                        @endphp
                                         <div class="mb-4">
-                                            <h6 class="main-font font-500 fze mb-2">{{ $term }}</h6>
-                                            <div class="table-responsive">
-                                                <table class="table table-bordered fze mb-0">
-                                                    <thead>
-                                                        <tr style="background:{{ brand('primary', '#7a0202') }}; color:#fff;">
-                                                            <th>#</th>
-                                                            <th>Subject Name</th>
-                                                            @if($showHours)
-                                                                @if($hasTheory)<th class="text-center">Theory Hours</th>@endif
-                                                                @if($hasPractical)<th class="text-center">Practical Hours</th>@endif
-                                                                @if($hasTotal)<th class="text-center">Total Hours</th>@endif
+                                            <h6 class="main-font fw-bold fze mb-2 sy-term">{{ $term }} <span class="text-muted fw-normal small">· {{ $termSubjects->count() }} {{ $termSubjects->count() === 1 ? 'subject' : 'subjects' }}</span></h6>
+                                            <div class="accordion sy-acc" id="sy-{{ $loop->index }}">
+                                                @foreach($termSubjects as $i => $subj)
+                                                @php $syId = 'sy-' . $loop->parent->index . '-' . $i; $hasTopic = trim(strip_tags($subj->topic)) !== ''; @endphp
+                                                <div class="accordion-item">
+                                                    <h3 class="accordion-header">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ $syId }}" aria-expanded="false" aria-controls="{{ $syId }}" @unless($hasTopic) disabled @endunless>
+                                                            <span class="me-auto"><span class="sy-num">{{ $i + 1 }}</span>{{ $subj->subject }} @if($subj->code)<span class="text-muted small ms-1">({{ $subj->code }})</span>@endif</span>
+                                                            @if($subj->theory_hours || $subj->practical_hours)
+                                                            <span class="sy-hours small text-muted me-2">@if($subj->theory_hours)Theory {{ $subj->theory_hours }}h @endif @if($subj->practical_hours)· Practical {{ $subj->practical_hours }}h @endif</span>
                                                             @endif
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @foreach($termSubjects as $i => $subj)
-                                                        <tr>
-                                                            <td>{{ $i + 1 }}</td>
-                                                            <td>{{ $subj->subject }}</td>
-                                                            @if($showHours)
-                                                                @if($hasTheory)<td class="text-center">{{ $subj->theory_hours ?? '—' }}</td>@endif
-                                                                @if($hasPractical)<td class="text-center">{{ $subj->practical_hours ?? '—' }}</td>@endif
-                                                                @if($hasTotal)<td class="text-center">{{ $subj->total_hours ?? '—' }}</td>@endif
-                                                            @endif
-                                                        </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
+                                                        </button>
+                                                    </h3>
+                                                    @if($hasTopic)
+                                                    <div id="{{ $syId }}" class="accordion-collapse collapse">
+                                                        <div class="accordion-body sy-topic">{!! \App\Http\Controllers\StudentPortalController::syllabusHtml($subj->topic) !!}</div>
+                                                    </div>
+                                                    @endif
+                                                </div>
+                                                @endforeach
                                             </div>
                                         </div>
                                         @endforeach
+                                        <style>
+                                            .sy-acc .accordion-button { font-weight: 600; color: {{ brand('primary', '#7a0202') }}; font-size: 15px; gap: 8px; }
+                                            .sy-acc .accordion-button:not(.collapsed) { background: #fff4f3; box-shadow: none; }
+                                            .sy-acc .accordion-button:disabled { opacity: .75; }
+                                            .sy-acc .sy-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f6e3e2; font-size: 12px; margin-right: 8px; }
+                                            .sy-topic { font-size: 14px; line-height: 1.6; }
+                                            .sy-topic h2, .sy-topic h3 { font-size: 15px; font-weight: 700; color: {{ brand('primary', '#7a0202') }}; margin: 14px 0 6px; }
+                                            .sy-topic h2:first-child, .sy-topic h3:first-child { margin-top: 0; }
+                                            .sy-topic ul, .sy-topic ol { padding-left: 1.25rem; margin-bottom: .5rem; }
+                                            @media (max-width: 575.98px) { .sy-acc .sy-hours { display: none; } }
+                                        </style>
                                     @else
                                         <p class="text-center text-muted mb-0">No syllabus available for this course.</p>
                                     @endif

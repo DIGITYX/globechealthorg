@@ -117,7 +117,8 @@ class PerformanceService
             return [];
         }
         $lessonIds = DB::table('lms_lessons as l')->join('lms_modules as m', 'm.id', '=', 'l.lms_module_id')->join('lms_courses as c', 'c.id', '=', 'm.lms_course_id')
-            ->where('c.status', 'published')->whereNull('c.institute_id')->where('c.course_name', $course)->where('l.is_published', true)->get(['l.id', 'l.type']);
+            ->where('c.status', 'published')->whereNull('c.institute_id')
+            ->whereRaw("LOWER(TRIM(REGEXP_REPLACE(c.course_name, '[[:space:]]+', ' '))) = ?", [mb_strtolower(preg_replace('/\s+/u', ' ', trim($course)))])->where('l.is_published', true)->get(['l.id', 'l.type']);
         // Same rule as My Learning: a quiz counts only once it has questions.
         $withQuestions = DB::table('lms_quiz_questions')->whereIn('lms_lesson_id', $lessonIds->where('type', 'quiz')->pluck('id'))->distinct()->pluck('lms_lesson_id')->flip();
         $lessonIds = $lessonIds->filter(fn ($l) => $l->type !== 'quiz' || isset($withQuestions[$l->id]))->pluck('id')->values();

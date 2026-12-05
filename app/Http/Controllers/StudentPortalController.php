@@ -39,6 +39,10 @@ class StudentPortalController extends Controller
     {
         $profile = $this->authenticate();
         if ($profile instanceof \Illuminate\Http\RedirectResponse) return $profile;
+        if (request()->attributes->get('portal_locked')) {
+            // Portal not active: the dashboard opens with only the activation page inside it.
+            return view('studentportal.locked', compact('profile'));
+        }
 
         $semesters = $this->getSemesters($profile);
         $semestersWithMarks = $this->getSemestersWithMarks($profile);
@@ -300,19 +304,50 @@ class StudentPortalController extends Controller
             ->toArray();
     }
 
+    /**
+     * The full syllabus of the student's course, grouped by year / semester.
+     * Each subject: subject, code, theory_hours, practical_hours, total_hours, topic (HTML: outcomes, unit-wise topics, practicals, reading).
+     * New batches read the `syllabus` table; 22-26 the `clg_subject` table; Old the `clg_subject_old` table.
+     * A course missing from its own table falls back to the other one.
+     */
     private function getSubjects($profile)
     {
-        $subjectModel = match ($profile->student_type) {
-            'old_institute', 'old_admin' => ClgSubjectOld::class,
-            default => ClgSubject::class,
+        $course = (string) $profile->course;
+        $fromSyllabus = fn () => \App\Models\Syllabus::where('course', $course)->orderBy('id')->get()->map(fn ($r) => (object) [
+            'term' => $r->semester ?: ($r->year ?: 'Subjects'), 'subject' => $r->subject_name, 'code' => $r->subject_code,
+            'theory_hours' => $r->theory_max_hours ?: null, 'practical_hours' => $r->practical_max_hours ?: null,
+            'total_hours' => ((int) $r->theory_max_hours + (int) $r->practical_max_hours) ?: null, 'topic' => (string) $r->topic,
+        ]);
+        $fromClg = function (string $model) use ($course) {
+            return $model::where('courseName', $course)->where('deleted', 0)
+                ->orderByRaw('FIELD(term, "First Year", "Second Year", "Third Year", "1st Year", "2nd Year", "3rd Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
+                ->orderBy('id')->get()->map(fn ($r) => (object) [
+                    'term' => $r->term ?: 'Subjects', 'subject' => $r->subject, 'code' => $r->subject_code,
+                    'theory_hours' => $r->theory_maximum_hours ?: null, 'practical_hours' => $r->practical_maximum_hours ?: null,
+                    'total_hours' => ((int) $r->theory_maximum_hours + (int) $r->practical_maximum_hours) ?: null, 'topic' => (string) $r->topic,
+                ]);
         };
+        $rows = match ($profile->student_type) {
+            'old_institute', 'old_admin' => $fromClg(ClgSubjectOld::class),
+            '226_institute', '226_admin' => $fromClg(ClgSubject::class),
+            default => $fromSyllabus(),
+        };
+        if ($rows->isEmpty()) {
+            $rows = $fromSyllabus();
+        }
+        if ($rows->isEmpty()) {
+            $rows = $fromClg(ClgSubject::class);
+        }
 
-        return $subjectModel::where('courseName', $profile->course)
-            ->where('deleted', 0)
-            ->orderByRaw('FIELD(term, "First Year", "Second Year", "Third Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
-            ->orderBy('id')
-            ->get()
-            ->groupBy('term');
+        return $rows->groupBy('term');
+    }
+
+    /** Syllabus HTML as stored by the office, limited to plain formatting tags. */
+    public static function syllabusHtml(?string $html): string
+    {
+        $clean = strip_tags((string) $html, '<h2><h3><h4><h5><h6><p><ul><ol><li><strong><b><em><i><br><table><thead><tbody><tr><th><td>');
+
+        return preg_replace('/<(\w+)\s[^>]*>/', '<$1>', $clean);   // drop every attribute (no inline handlers or styles)
     }
 
     private function getCourseDuration($profile)

@@ -435,8 +435,9 @@
             var ctrl = window.AbortController ? new AbortController() : null, seq = (el._oeSeq || 0) + 1;
             el._oeSeq = seq; el._oeAbort = ctrl;
             var stale = function () { return el._oeSeq !== seq; };
-            $main.attr('aria-busy', 'true').css('opacity', .55);
             options = options || {};
+            var quiet = !!options.quiet, cacheKey = options.cacheKey || null; delete options.quiet; delete options.cacheKey;
+            if (!quiet) $main.attr('aria-busy', 'true').css('opacity', .55);
             options.headers = Object.assign({ 'X-Embed': '1' }, options.headers || {});
             options.credentials = 'same-origin';
             if (ctrl) options.signal = ctrl.signal;
@@ -458,15 +459,41 @@
                     $main.prepend('<div class="alert alert-warning fze">That page cannot be shown here. Please reopen it from the Online Exam menu.</div>');
                     return;
                 }
+                if (cacheKey) oeRecent[cacheKey] = res.text;
+                if (quiet && (el._oeTouched || $main.data('oe-shown') === res.text)) return;   // never wipe what the admin has started typing
+                $main.data('oe-shown', res.text);
                 $main.html(res.text);   // jQuery runs the page's inline scripts
+                if (quiet) return;
                 var top = $main.offset().top - 90;
                 if ($(window).scrollTop() > top) window.scrollTo({ top: top, behavior: 'smooth' });
             }).catch(function () {
-                if (stale()) return;
+                if (stale() || quiet) return;
                 $main.prepend('<div class="alert alert-danger fze">Could not reach the server. Check the connection and try again.</div>');
             }).finally(function () { if (!stale()) $main.attr('aria-busy', 'false').css('opacity', 1); });
         };
-        $(document).on('click', '.nav-online-exam', function () { window.oeLoad($(this).data('oe-url')); });
+        // Menu pages: kept in memory for this visit and fetched on hover, so a click shows the page at once
+        // (then it is refreshed quietly). A slow or lossy connection then costs nothing at click time.
+        var oeRecent = {}, oePending = {};
+        function oePrefetch(url) {
+            if (!url || oeRecent[url] || oePending[url] || !window.fetch) return;
+            oePending[url] = true;
+            fetch(url, { headers: { 'X-Embed': '1' }, credentials: 'same-origin' }).then(function (r) {
+                return r.ok && !r.redirected && /html/i.test(r.headers.get('Content-Type') || '') ? r.text() : null;
+            }).then(function (t) { if (t && !/<html[\s>]/i.test(t) && !oeRecent[url]) oeRecent[url] = t; })
+              .catch(function () {}).finally(function () { delete oePending[url]; });
+        }
+        $(document).on('mouseenter focus touchstart', '.nav-online-exam', function () { oePrefetch($(this).data('oe-url')); });
+        $(document).on('input focusin', '#online-exam-main', function () { this._oeTouched = true; });
+        $(document).on('click', '.nav-online-exam', function () {
+            var url = $(this).data('oe-url'), main = document.getElementById('online-exam-main');
+            if (main) main._oeTouched = false;
+            if (main && oeRecent[url]) {
+                $(main).data('oe-shown', oeRecent[url]).html(oeRecent[url]);
+                window.oeLoad(url, { quiet: true, cacheKey: url });
+            } else {
+                window.oeLoad(url, { cacheKey: url });
+            }
+        });
         // dashboard#open=/path (Ctrl+K search): open that panel page here, inside the dashboard.
         function oeOpenFromHash() {
             var m = /^#open=(.+)$/.exec(window.location.hash || '');

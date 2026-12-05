@@ -17,8 +17,9 @@
         el._oeSeq = seq; el._oeAbort = ctrl;
         var cacheKey = el._oeCacheKey || null; el._oeCacheKey = null;   // set only by a menu click
         var stale = function () { return el._oeSeq !== seq; };
-        $h.attr('aria-busy', 'true').css('opacity', .55);
         options = options || {};
+        var quiet = !!options.quiet; delete options.quiet;   // refreshing a page already shown from memory
+        if (!quiet) $h.attr('aria-busy', 'true').css('opacity', .55);
         options.headers = Object.assign({ 'X-Embed': '1', 'Accept': 'text/html' }, options.headers || {});
         options.credentials = 'same-origin';
         if (ctrl) options.signal = ctrl.signal;
@@ -44,21 +45,49 @@
                 return;
             }
             if (cacheKey) recent[cacheKey] = res.text;
+            if (quiet && (el._oeTouched || $h.data('oe-shown') === res.text)) return;   // never wipe what the user has started typing
+            $h.data('oe-shown', res.text);
             $h.html(res.text);   // jQuery runs the page's scripts
         }).catch(function () {
-            if (stale()) return;
+            if (stale() || quiet) return;
             $h.prepend('<div class="alert alert-danger fze">Could not reach the server. Check the connection and try again.</div>');
         }).finally(function () { if (!stale()) $h.attr('aria-busy', 'false').css('opacity', 1); });
     }
     window.panelEmbed = load;
 
     // Menu pages seen in this visit: shown at once on the next click, then refreshed from the server.
-    var recent = {};
+    var recent = {}, pending = {};
+
+    // Fetch a menu page ahead of the click (pages that only read). A slow or lossy connection then
+    // costs nothing at click time: the page is already here and is refreshed in the background.
+    function prefetch(url) {
+        if (!url || recent[url] || pending[url] || !window.fetch) return Promise.resolve();
+        pending[url] = true;
+        return fetch(url, { headers: { 'X-Embed': '1', 'Accept': 'text/html' }, credentials: 'same-origin' }).then(function (r) {
+            return r.ok && !r.redirected && /html/i.test(r.headers.get('Content-Type') || '') ? r.text() : null;
+        }).then(function (t) {
+            if (t && !/<html[\s>]/i.test(t) && !recent[url]) recent[url] = t;
+        }).catch(function () {}).finally(function () { delete pending[url]; });
+    }
+    $(document).on('mouseenter focus touchstart', 'a[data-embed]', function () { prefetch(this.href); });
+    $(window).on('load', function () {
+        var urls = [];
+        $('a[data-embed]').each(function () { if (urls.indexOf(this.href) < 0) urls.push(this.href); });
+        urls = urls.slice(0, 12);
+        var next = function () { if (urls.length) prefetch(urls.shift()).then(function () { setTimeout(next, 150); }); };
+        setTimeout(next, 1200);   // after the dashboard itself has settled, one page at a time
+    });
     function openMenuPage(url, main) {
         main._oeCacheKey = url;
-        if (recent[url]) $(main).html(recent[url]);
-        load(url, null, main);
+        main._oeTouched = false;
+        if (recent[url]) {
+            $(main).data('oe-shown', recent[url]).html(recent[url]);
+            load(url, { quiet: true }, main);
+        } else {
+            load(url, null, main);
+        }
     }
+    $(document).on('input focusin', '#inst-embed-main', function () { this._oeTouched = true; });
 
     // Menu links → the embed tab.
     $(document).on('click', 'a[data-embed]', function (e) {

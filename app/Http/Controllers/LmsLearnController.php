@@ -227,7 +227,11 @@ class LmsLearnController extends Controller
     /** Published learning courses for the student's course (head-office content for now). */
     public static function courses(array $s)
     {
-        return DB::table('lms_courses')->where('status', 'published')->whereNull('institute_id')->where('course_name', $s['course'])
+        // Course names are typed by hand in each batch's table: ignore case and extra spaces.
+        $name = mb_strtolower(preg_replace('/\s+/u', ' ', trim((string) ($s['course'] ?? ''))));
+
+        return DB::table('lms_courses')->where('status', 'published')->whereNull('institute_id')
+            ->whereRaw("LOWER(TRIM(REGEXP_REPLACE(course_name, '[[:space:]]+', ' '))) = ?", [$name])
             ->orderBy('title')->get()->map(fn ($c) => (array) $c);
     }
 

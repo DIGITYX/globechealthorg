@@ -23,6 +23,12 @@ class EnsurePortalActive
         if (PortalAccess::status($source, $enrollment)['active']) {
             return $next($request);
         }
+        // The dashboard itself opens (locked): it shows the activation page inside it.
+        if ($request->routeIs('student-portal') && $request->isMethod('GET')) {
+            $request->attributes->set('portal_locked', true);
+
+            return $next($request);
+        }
         if ($request->expectsJson()) {
             return response()->json(['message' => 'Your student portal is not active. Please pay the portal activation fee.'], 403);
         }

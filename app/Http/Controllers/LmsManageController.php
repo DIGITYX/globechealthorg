@@ -59,7 +59,7 @@ class LmsManageController extends Controller
         $actor = $this->manager();
         $made = $rebuilt = 0;
         $existing = DB::table('lms_courses')->whereNull('institute_id')->pluck('id', 'course_name');
-        foreach (DB::table('create_courses')->orderBy('academic_course_name')->pluck('academic_course_name') as $name) {
+        foreach (self::allCourseNames() as $name) {
             if ($this->subjectsFor($name)->isEmpty()) {
                 continue;
             }
@@ -82,6 +82,27 @@ class LmsManageController extends Controller
         ExamActor::audit('lms.courses_built_from_syllabus', 'lms:all', ['created' => $made, 'rebuilt' => $rebuilt]);
 
         return back()->with('success', "Draft learning courses created: {$made}" . ($rebuilt ? ", rebuilt from the syllabus: {$rebuilt}" : '') . '. Each subject is a module with a "Syllabus guide" lesson; add videos, notes and quizzes, then publish.');
+    }
+
+    /**
+     * Course names to build learning courses for: the course master plus every course name
+     * students of the 22-26 and Old batches actually have (those tables use their own names).
+     * Names that differ only in case or spacing from one already listed are skipped.
+     */
+    public static function allCourseNames()
+    {
+        $norm = fn ($n) => mb_strtolower(preg_replace('/\s+/u', ' ', trim((string) $n)));
+        $names = DB::table('create_courses')->orderBy('academic_course_name')->pluck('academic_course_name');
+        foreach (\App\Services\ExamModeService::SOURCES as $src => $def) {
+            $col = \App\Services\ExamModeService::COURSE_COLS[$src][0] ?? null;
+            if ($col && \Illuminate\Support\Facades\Schema::hasTable($def[0])) {
+                $names = $names->merge(DB::table($def[0])->whereNotNull($col)->where($col, '!=', '')->distinct()->pluck($col));
+            }
+        }
+        $existing = DB::table('lms_courses')->whereNull('institute_id')->pluck('course_name')->map($norm)->flip();
+
+        return $names->map(fn ($n) => trim((string) $n))->unique(fn ($n) => $norm($n))
+            ->reject(fn ($n) => isset($existing[$norm($n)]) && !DB::table('lms_courses')->whereNull('institute_id')->where('course_name', $n)->exists())->values();
     }
 
     /** Creates one draft learning course with its modules; returns its id. */
@@ -130,12 +151,15 @@ class LmsManageController extends Controller
             return $cache[$name] = $rows->map(fn ($r) => ['title' => self::niceTitle($r->subject_name), 'code' => $r->subject_code,
                 'term' => $r->semester ?: $r->year, 'guide' => self::htmlToText((string) $r->topic)])->values();
         }
-        $subjects = DB::table('clg_subject')->where('deleted', 0)->where('courseName', $name)->orderBy('id')->get(['subject', 'subject_code', 'term']);
+        $subjects = DB::table('clg_subject')->where('deleted', 0)->where('courseName', $name)->orderBy('id')->get(['subject', 'subject_code', 'term', 'topic']);
+        if ($subjects->isEmpty()) {
+            $subjects = DB::table('clg_subject_old')->where('deleted', 0)->where('courseName', $name)->orderBy('id')->get(['subject', 'subject_code', 'term', 'topic']);
+        }
         $termOrder = ['first year', 'second year', 'third year', '1st semester', 'first semester', '2nd semester', 'second semester', '3rd semester', 'third semester', '4th semester', 'fourth semester', '5th semester', 'fifth semester', '6th semester', 'sixth semester'];
         $rank = fn ($t) => ($p = array_search(strtolower(trim((string) $t)), $termOrder, true)) === false ? 99 : $p;
 
         return $cache[$name] = $subjects->sortBy(fn ($s) => [$rank($s->term), $s->subject_code])->values()
-            ->map(fn ($s) => ['title' => self::niceTitle($s->subject), 'code' => $s->subject_code, 'term' => $s->term, 'guide' => ''])->values();
+            ->map(fn ($s) => ['title' => self::niceTitle($s->subject), 'code' => $s->subject_code, 'term' => $s->term, 'guide' => self::htmlToText((string) $s->topic)])->values();
     }
 
     /** "HUMAN ANATOMY & PHYSIOLOGY" → "Human Anatomy & Physiology" (known abbreviations stay upper case). */

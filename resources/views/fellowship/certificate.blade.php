@@ -76,7 +76,7 @@
         .qr .cap { font: 700 2.8mm 'Oswald', sans-serif; color: var(--m); letter-spacing: .3mm; margin-top: 1mm; text-transform: uppercase; }
         .qr .sub { font-size: 1.9mm; color: #5c4a3f; line-height: 1.3; overflow-wrap: anywhere; }
 
-        .signs { display: flex; justify-content: space-around; align-items: flex-end; position: relative; padding-top: 2mm; }
+        .signs { display: flex; padding-left: 8mm; padding-right: 8mm; justify-content: space-around; align-items: flex-end; position: relative; padding-top: 2mm; }
         .sign { text-align: center; width: 52mm; position: relative; }
         .sign .img { height: 14mm; display: flex; align-items: flex-end; justify-content: center; }
         .sign .img img { max-height: 14mm; max-width: 44mm; }

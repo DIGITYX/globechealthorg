@@ -1,4 +1,15 @@
 @props(['subheading' => '', 'panel' => false])
+@if(request()->header('X-Embed') === '1' && !preg_match('/dashboard|login|^student-portal$/i', (string) request()->route()?->getName()))
+{{-- Loaded inside a dashboard (student portal menu): only the page body, its CSS and scripts.
+     Dashboards and login pages always come whole, so the loader opens them as a normal page. --}}
+<div class="oe-embed sp-embed" data-oe-url="{{ url()->full() }}">
+    @yield('extracsscdns')
+    @yield('extracss')
+    {{ $slot }}
+    @yield('extrajscdns')
+    @yield('extrajs')
+</div>
+@else
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 
@@ -425,3 +436,4 @@
 </body>
 
 </html>
+@endif

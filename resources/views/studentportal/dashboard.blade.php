@@ -41,14 +41,16 @@
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-syllabus-tab" data-bs-toggle="pill" data-bs-target="#v-pills-syllabus-view" type="button" role="tab" aria-controls="v-pills-syllabus-view" aria-selected="false"><i class="bi bi-journal-text me-1"></i>syllabus</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-results-tab" data-bs-toggle="pill" data-bs-target="#v-pills-results-view" type="button" role="tab" aria-controls="v-pills-results-view" aria-selected="false"><i class="bi bi-clipboard-data me-1"></i>results</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-idcard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-idcard-view" type="button" role="tab" aria-controls="v-pills-idcard-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
-                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('learn') }}"><i class="bi bi-collection-play me-1"></i>my learning</a>
-                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-fees') }}"><i class="bi bi-wallet2 me-1"></i>my fees</a>
-                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('online-exam') }}"><i class="bi bi-laptop me-1"></i>online exam</a>
-                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('online-class') }}"><i class="bi bi-camera-video me-1"></i>online class</a>
-                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-attendance') }}"><i class="bi bi-calendar-check me-1"></i>my attendance</a>
-                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-progress') }}"><i class="bi bi-graph-up-arrow me-1"></i>my progress</a>
-                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('doubts') }}"><i class="bi bi-question-circle me-1"></i>ask a doubt</a>
-                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('refer') }}"><i class="bi bi-gift me-1"></i>refer a friend</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('learn') }}" data-embed><i class="bi bi-collection-play me-1"></i>my learning</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-fees') }}" data-embed><i class="bi bi-wallet2 me-1"></i>my fees</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('online-exam') }}" data-embed><i class="bi bi-laptop me-1"></i>online exam</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('online-class') }}" data-embed><i class="bi bi-camera-video me-1"></i>online class</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-attendance') }}" data-embed><i class="bi bi-calendar-check me-1"></i>my attendance</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-progress') }}" data-embed><i class="bi bi-graph-up-arrow me-1"></i>my progress</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('doubts') }}" data-embed><i class="bi bi-question-circle me-1"></i>ask a doubt</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('refer') }}" data-embed><i class="bi bi-gift me-1"></i>refer a friend</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('support') }}" data-embed><i class="bi bi-life-preserver me-1"></i>help &amp; support</a>
+                    <button class="nav-link d-none" id="v-pills-embed-tab" data-bs-toggle="pill" data-bs-target="#v-pills-embed-view" type="button" role="tab" aria-controls="v-pills-embed-view" aria-selected="false"></button>
                     @if($profile->student_type === 'online' || $offlinePayment)
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-fee-tab" data-bs-toggle="pill" data-bs-target="#v-pills-fee-view" type="button" role="tab" aria-controls="v-pills-fee-view" aria-selected="false"><i class="bi bi-wallet2 me-1"></i>fee / due</button>
                     @endif
@@ -103,6 +105,10 @@
                     <div class="tab-pane fade show active" id="v-pills-dashboard" role="tabpanel" aria-labelledby="v-pills-dashboard-tab" tabindex="0">
                         <div class="container-fluid py-3">
                             <h4 class="main-font fze-4 fw-bold mb-3">Welcome, {{ $profile->full_name }}</h4>
+
+                            <div class="oe-host mb-4" data-oe-src="{{ route('student-portal-overview') }}" aria-live="polite">
+                                <div class="spo-loading text-muted small"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Loading your summary…</div>
+                            </div>
 
                             <div class="row mb-4">
                                 <div class="col-md-4">
@@ -828,6 +834,11 @@
                     });
                     </script>
 
+                    {{-- ═══════ PAGES OPENED FROM THE MENU (My Learning, Fees, Exams…) ═══════ --}}
+                    <div class="tab-pane fade" id="v-pills-embed-view" role="tabpanel" tabindex="0">
+                        <div id="inst-embed-main" class="oe-host" aria-live="polite"></div>
+                    </div>
+
                     {{-- ═══════ ID CARD TAB ═══════ --}}
                     <div class="tab-pane fade" id="v-pills-idcard-view" role="tabpanel" aria-labelledby="v-pills-idcard-tab" tabindex="0">
                         <div class="container-fluid py-3">
@@ -991,5 +1002,40 @@
             </div>
         </div>
     </main>
+
+    @section('extracss')
+    <style>
+        /* Menu: the chosen item (a tab or a page opened inside) */
+        .sp-side .nav-pills .nav-link { color: {{ brand('primary', '#7a0202') }}; border-radius: 8px; text-align: left; }
+        .sp-side .nav-pills .nav-link:hover { background: #FFF5F5; }
+        .sp-side .nav-pills .nav-link.active, .sp-side .nav-pills .nav-link.embed-active { background: #ffcbc8 !important; color: {{ brand('primary', '#7a0202') }} !important; font-weight: 600; }
+        /* Pages opened inside: no second page header, less padding */
+        .sp-embed img[src*="admission-form-header"] { display: none; }
+        .sp-embed > main > section, .sp-embed > main > .container, .sp-embed section[class$="-wrap"] { padding: 0 !important; }
+        .sp-embed > main { background: transparent !important; }
+        #inst-embed-main[aria-busy="true"] { min-height: 40vh; }
+        /* At a glance */
+        .spo-alert { background: #fff4e5; border: 1px solid #f5c58a; border-radius: 10px; padding: 10px 14px; font-size: 14px; color: #8a3b00; }
+        .spo-chip { display: inline-block; background: #fff; border: 1px solid #f5c58a; border-radius: 20px; padding: 1px 10px; margin: 2px 4px; font-size: 13px; }
+        .spo-card { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 6px 20px rgba(122,2,2,.08); text-decoration: none; color: inherit; height: 100%; transition: transform .15s, box-shadow .15s; }
+        .spo-card:hover, .spo-panel-link:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(122,2,2,.14); color: inherit; }
+        .spo-ring { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; }
+        .spo-ring span { width: 50px; height: 50px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #2b1a1a; }
+        .spo-icon { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #f6eded; color: {{ brand('primary', '#7a0202') }}; font-size: 26px; }
+        .spo-icon.spo-hot { background: #c0392b; color: #fff; }
+        .spo-label { font-weight: 700; color: {{ brand('primary', '#7a0202') }}; }
+        .spo-sub { font-size: 13px; color: #6b5b5b; }
+        .spo-panel { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 6px 20px rgba(122,2,2,.08); text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+        .spo-panel-head { font-weight: 700; color: {{ brand('primary', '#7a0202') }}; margin-bottom: 8px; }
+        .spo-big { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+        .spo-btn { background: {{ brand('primary', '#7a0202') }}; color: {{ brand('accent', '#FBD13A') }}; font-weight: 600; }
+        .spo-btn:hover { background: {{ brand('primary_dark', '#5c0101') }}; color: {{ brand('accent', '#FBD13A') }}; }
+        @media (prefers-reduced-motion: reduce) { .spo-card, .spo-panel { transition: none; } .spo-card:hover, .spo-panel-link:hover { transform: none; } }
+    </style>
+    @endsection
+
+    @section('extrajs')
+    <x-panel-embed-js />
+    @endsection
 
 </x-DefaultLayout>

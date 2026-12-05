@@ -1409,6 +1409,7 @@ Route::controller(StudentSupportController::class)->group(function () {
     Route::get("studentmarksheet", "StudentMarkSheet");
     Route::get("studentcertificate", "StudentCertificate");
     Route::get("student-portal", [\App\Http\Controllers\StudentPortalController::class, 'index'])->name("student-portal")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
+    Route::get("student-portal/overview", [\App\Http\Controllers\StudentPortalController::class, 'overview'])->name('student-portal-overview')->middleware(\App\Http\Middleware\EnsurePortalActive::class);
     Route::post("student-portal/profile/update", [\App\Http\Controllers\StudentPortalController::class, 'updateProfile'])->name('student-portal.profile.update')->middleware(\App\Http\Middleware\EnsurePortalActive::class);
     Route::get("student-portal/id-card", [\App\Http\Controllers\StudentPortalController::class, 'idCard'])->name('student-portal.id-card')->middleware(\App\Http\Middleware\EnsurePortalActive::class);
     Route::post("student-logout", "StudentLogout")->name("student-logout");

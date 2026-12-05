@@ -9,18 +9,31 @@
 (function ($) {
     if (!$) return;
     function load(url, options, host) {
-        var $h = $(host);
+        var $h = $(host), el = $h.get(0);
+        if (!el) return Promise.resolve();
+        // Only the newest request may fill this host: a slow earlier page must not replace the one clicked later.
+        if (el._oeAbort) el._oeAbort.abort();
+        var ctrl = window.AbortController ? new AbortController() : null, seq = (el._oeSeq || 0) + 1;
+        el._oeSeq = seq; el._oeAbort = ctrl;
+        var cacheKey = el._oeCacheKey || null; el._oeCacheKey = null;   // set only by a menu click
+        var stale = function () { return el._oeSeq !== seq; };
         $h.attr('aria-busy', 'true').css('opacity', .55);
         options = options || {};
         options.headers = Object.assign({ 'X-Embed': '1', 'Accept': 'text/html' }, options.headers || {});
         options.credentials = 'same-origin';
+        if (ctrl) options.signal = ctrl.signal;
         var current = $h.find('.oe-embed').first().data('oe-url');
         if (current) options.referrer = current;   // Laravel's back() returns to the page on screen
         return fetch(url, options).then(function (r) {
+            var type = r.headers.get('Content-Type') || '';
+            if (r.ok && type && !/html|json|text\/plain/i.test(type)) return { r: r, file: true, text: '' };   // a PDF or download
             return r.text().then(function (t) { return { r: r, text: t }; });
         }).then(function (res) {
-            if (/<html[\s>]/i.test(res.text)) {          // a whole page (e.g. the login page): open it normally
+            if (stale()) return;
+            if (res.file) { window.location.href = res.r.url; return; }
+            if (/<html[\s>]/i.test(res.text)) {          // a whole page (e.g. the login page, an exam): open it normally
                 if (res.r.redirected) { window.location.href = res.r.url; return; }
+                if (el.id === 'inst-embed-main' && (options.method || 'GET').toUpperCase() === 'GET') { window.location.href = url; return; }
                 $h.html('<div class="alert alert-warning fze">This page opens on its own. <a href="' + $('<div>').text(url).html() + '">Open it</a>.</div>');
                 return;
             }
@@ -30,12 +43,22 @@
                 $h.prepend('<div class="alert alert-danger alert-dismissible fade show fze">' + $('<div>').text(msg).html() + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
                 return;
             }
+            if (cacheKey) recent[cacheKey] = res.text;
             $h.html(res.text);   // jQuery runs the page's scripts
         }).catch(function () {
+            if (stale()) return;
             $h.prepend('<div class="alert alert-danger fze">Could not reach the server. Check the connection and try again.</div>');
-        }).finally(function () { $h.attr('aria-busy', 'false').css('opacity', 1); });
+        }).finally(function () { if (!stale()) $h.attr('aria-busy', 'false').css('opacity', 1); });
     }
     window.panelEmbed = load;
+
+    // Menu pages seen in this visit: shown at once on the next click, then refreshed from the server.
+    var recent = {};
+    function openMenuPage(url, main) {
+        main._oeCacheKey = url;
+        if (recent[url]) $(main).html(recent[url]);
+        load(url, null, main);
+    }
 
     // Menu links → the embed tab.
     $(document).on('click', 'a[data-embed]', function (e) {
@@ -46,8 +69,10 @@
         // tab opens, and these links have no pane of their own, so the embed pane would stay open.
         $('a[data-embed]').removeClass('embed-active').removeAttr('aria-current');
         bootstrap.Tab.getOrCreateInstance(tabBtn).show();
-        $(this).addClass('embed-active').attr('aria-current', 'page');
-        load(this.href, null, main);
+        var href = this.href;   // a dashboard card opens the same page as its menu item: light that item up
+        $('a[data-embed]').filter(function () { return this.href === href; }).addClass('embed-active').attr('aria-current', 'page');
+        openMenuPage(href, main);
+        if (window.innerWidth < 768) document.getElementById('v-pills-embed-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $(document).on('show.bs.tab', '[data-bs-toggle="pill"]', function () {
         if (this.id !== 'v-pills-embed-tab') $('a[data-embed]').removeClass('embed-active').removeAttr('aria-current');
@@ -56,13 +81,13 @@
     // Inside a loaded page.
     $(document).on('click', '.oe-host a[href]', function (e) {
         var href = this.getAttribute('href');
-        if (!href || href.charAt(0) === '#' || this.target === '_blank' || this.hasAttribute('download') || this.hasAttribute('data-bs-toggle')
+        if (!href || href.charAt(0) === '#' || this.target === '_blank' || this.hasAttribute('download') || this.hasAttribute('data-bs-toggle') || this.hasAttribute('data-no-embed') || this.hasAttribute('data-embed')
             || this.origin !== window.location.origin || /\/export|\.csv|\.pdf|[?&]export=/i.test(href)) return;
         e.preventDefault();
         load(this.href, null, $(this).closest('.oe-host'));
     });
     $(document).on('submit', '.oe-host form', function (e) {
-        if (e.isDefaultPrevented() || this.target === '_blank') return;   // e.g. confirm() answered "Cancel"
+        if (e.isDefaultPrevented() || this.target === '_blank' || this.hasAttribute('data-no-embed')) return;   // e.g. confirm() answered "Cancel"; data-no-embed: a normal full-page submit (exam start)
         e.preventDefault();
         var form = this, submitter = e.originalEvent && e.originalEvent.submitter;
         var data = submitter ? new FormData(form, submitter) : new FormData(form);

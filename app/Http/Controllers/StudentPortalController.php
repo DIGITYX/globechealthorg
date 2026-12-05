@@ -67,6 +67,66 @@ class StudentPortalController extends Controller
     }
 
     /**
+     * "At a glance" block on the portal Dashboard (loaded after the page opens):
+     * attendance, learning, result, online exams, next class, fees and doubts.
+     * Each part is read on its own; one that fails is left out, never the whole block.
+     */
+    public function overview(\App\Services\OnlineExamService $exams, \App\Services\ExamModeService $students, \App\Services\FeeService $fees)
+    {
+        $source = (string) session('student_type');
+        $enr = (string) session('student_enrollment');
+        if (!session('student_login') || $source === '' || $enr === '') {
+            return response('', 401);
+        }
+        $safe = function (callable $f) {
+            try {
+                return $f();
+            } catch (\Throwable $e) {
+                report($e);
+
+                return null;
+            }
+        };
+        $tz = 'Asia/Kolkata';
+
+        $report = $safe(fn () => \App\Support\PerformanceService::forStudent($source, $enr));
+
+        $exam = $safe(function () use ($exams) {
+            $student = $exams->student();
+            if (!$student) {
+                return null;
+            }
+            $list = collect($exams->examsFor($student));
+            $todo = $list->filter(fn ($e) => $e->window !== 'closed' && (!$e->attempt || $e->attempt->status === 'in_progress'));
+
+            return ['open' => $todo->where('window', 'open')->count(), 'soon' => $todo->where('window', 'not_yet')->sortBy('start_at')->first(), 'total' => $list->count()];
+        });
+
+        $class = $safe(function () use ($students, $source, $enr, $tz) {
+            $p = $students->profile($source, $enr);
+            if (!$p) {
+                return null;
+            }
+            $now = now('UTC');
+
+            return StudentClassController::mine(['source' => $source, 'enrollment_no' => $enr] + $p)->get()
+                ->filter(fn ($c) => $c->status !== 'cancelled' && \Illuminate\Support\Carbon::parse($c->starts_at, 'UTC')->addMinutes($c->duration_min)->gt($now))
+                ->sortBy('starts_at')->first();
+        });
+
+        $fee = $safe(function () use ($fees, $source, $enr) {
+            $a = \Illuminate\Support\Facades\DB::table('erp_fee_accounts')->where('student_source', $source)->where('enrollment_no', $enr)->first();
+
+            return $a ? $fees->summary($a) : null;
+        });
+
+        $doubts = $safe(fn () => \Illuminate\Support\Facades\DB::table('doubts')->where('student_source', $source)->where('enrollment_no', $enr)
+            ->selectRaw("SUM(status = 'open') AS waiting, SUM(status = 'answered') AS answered, COUNT(*) AS total")->first());
+
+        return view('studentportal._overview', compact('report', 'exam', 'class', 'fee', 'doubts', 'tz'));
+    }
+
+    /**
      * Update profile.
      */
     public function updateProfile(Request $request)

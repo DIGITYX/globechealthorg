@@ -36,9 +36,9 @@
                             <span class="badge text-bg-success fs-6">Submitted</span>
                             <div class="small mt-1"><a href="{{ route('online-exam-results') }}">See in Results</a></div>
                         @elseif($a && $a->status === 'in_progress')
-                            <form method="POST" action="{{ route('online-exam-start', $exam->id) }}">@csrf<button class="btn btn-oep" type="submit"><i class="bi bi-play-circle me-1"></i>Resume exam</button></form>
+                            <form method="POST" action="{{ route('online-exam-start', $exam->id) }}" data-no-embed>@csrf<button class="btn btn-oep" type="submit"><i class="bi bi-play-circle me-1"></i>Resume exam</button></form>
                         @elseif($exam->window === 'open')
-                            <form method="POST" action="{{ route('online-exam-start', $exam->id) }}" onsubmit="return confirm('Start the exam now? The timer starts immediately and cannot be paused.');">@csrf<button class="btn btn-oep btn-lg" type="submit"><i class="bi bi-play-circle me-1"></i>Start exam</button></form>
+                            <form method="POST" action="{{ route('online-exam-start', $exam->id) }}" data-no-embed onsubmit="return confirm('Start the exam now? The timer starts immediately and cannot be paused.');">@csrf<button class="btn btn-oep btn-lg" type="submit"><i class="bi bi-play-circle me-1"></i>Start exam</button></form>
                         @elseif($exam->window === 'not_yet')
                             <span class="badge text-bg-warning fs-6">Opens {{ $start->tz($tz)->format('d M, h:i A') }}</span>
                             <div class="small text-muted mt-1">The Start button appears here when the exam opens.</div>

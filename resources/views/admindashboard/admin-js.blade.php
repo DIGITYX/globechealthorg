@@ -428,11 +428,18 @@
         // redirects and validation messages then work as on a normal page.
         // host: where to show it (default the Online Exam pane; any .oe-host works, e.g. the Analytics block on the Dashboard).
         window.oeLoad = function (url, options, host) {
-            var $main = host ? $(host) : $('#online-exam-main');
+            var $main = host ? $(host) : $('#online-exam-main'), el = $main.get(0);
+            if (!el) return;
+            // Only the newest request may fill this pane: a slow earlier page must not replace the one clicked later.
+            if (el._oeAbort) el._oeAbort.abort();
+            var ctrl = window.AbortController ? new AbortController() : null, seq = (el._oeSeq || 0) + 1;
+            el._oeSeq = seq; el._oeAbort = ctrl;
+            var stale = function () { return el._oeSeq !== seq; };
             $main.attr('aria-busy', 'true').css('opacity', .55);
             options = options || {};
             options.headers = Object.assign({ 'X-Embed': '1' }, options.headers || {});
             options.credentials = 'same-origin';
+            if (ctrl) options.signal = ctrl.signal;
             // Laravel's back() follows the Referer: point it at the Online Exam page on screen, not the dashboard.
             var current = $main.find('.oe-embed').first().data('oe-url');
             if (current) options.referrer = current;
@@ -440,7 +447,7 @@
                 if (r.redirected && /admin-login|employee-login|login/.test(r.url)) { window.location.href = r.url; return null; }
                 return r.text().then(function (t) { return { ok: r.ok, status: r.status, text: t }; });
             }).then(function (res) {
-                if (!res) return;
+                if (!res || stale()) return;
                 if (!res.ok) {
                     var msg = 'Something went wrong (' + res.status + ').';
                     try { var j = JSON.parse(res.text); if (j.message) msg = j.message; } catch (e) {}
@@ -455,8 +462,9 @@
                 var top = $main.offset().top - 90;
                 if ($(window).scrollTop() > top) window.scrollTo({ top: top, behavior: 'smooth' });
             }).catch(function () {
+                if (stale()) return;
                 $main.prepend('<div class="alert alert-danger fze">Could not reach the server. Check the connection and try again.</div>');
-            }).finally(function () { $main.attr('aria-busy', 'false').css('opacity', 1); });
+            }).finally(function () { if (!stale()) $main.attr('aria-busy', 'false').css('opacity', 1); });
         };
         $(document).on('click', '.nav-online-exam', function () { window.oeLoad($(this).data('oe-url')); });
         // dashboard#open=/path (Ctrl+K search): open that panel page here, inside the dashboard.

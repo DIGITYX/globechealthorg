@@ -1,5 +1,5 @@
 {{-- Signed-in student strip for the student pages outside the portal (Online Exam, Online Class): who is signed in, quick links and Logout. --}}
-@if(session('student_login'))
+@if(session('student_login') && request()->header('X-Embed') !== '1')
 <div class="stu-bar d-flex flex-wrap align-items-center gap-2 mb-3" role="region" aria-label="Signed-in student">
     <div class="stu-bar-who me-auto">
         <i class="bi bi-person-circle me-1" aria-hidden="true"></i>

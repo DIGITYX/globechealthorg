@@ -42,13 +42,15 @@
         var tabBtn = document.getElementById('v-pills-embed-tab'), main = document.getElementById('inst-embed-main');
         if (!tabBtn || !main || !window.bootstrap) return;
         e.preventDefault();
-        $('a[data-embed]').removeClass('active');
+        // Not Bootstrap's "active": Bootstrap closes the first .active link in the menu when another
+        // tab opens, and these links have no pane of their own, so the embed pane would stay open.
+        $('a[data-embed]').removeClass('embed-active').removeAttr('aria-current');
         bootstrap.Tab.getOrCreateInstance(tabBtn).show();
-        $(this).addClass('active');
+        $(this).addClass('embed-active').attr('aria-current', 'page');
         load(this.href, null, main);
     });
     $(document).on('show.bs.tab', '[data-bs-toggle="pill"]', function () {
-        if (this.id !== 'v-pills-embed-tab') $('a[data-embed]').removeClass('active');
+        if (this.id !== 'v-pills-embed-tab') $('a[data-embed]').removeClass('embed-active').removeAttr('aria-current');
     });
 
     // Inside a loaded page.

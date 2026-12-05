@@ -7651,7 +7651,8 @@
             background-color: #FFF9F9 !important;
             color: {{ brand('primary', '#7a0202') }} !important;
         }
-        #v-pills-tab.nav-pills .nav-link.active {
+        #v-pills-tab.nav-pills .nav-link.active,
+        #v-pills-tab.nav-pills .nav-link.embed-active {
             background-color: #ffcbc8 !important;
             color: {{ brand('primary', '#7a0202') }} !important;
         }

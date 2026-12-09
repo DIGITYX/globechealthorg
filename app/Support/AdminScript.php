@@ -23,6 +23,8 @@ class AdminScript
         return Cache::remember($key, 600, function () {
             $html = view('admindashboard.admin-js')->render();
             $js = trim((string) preg_replace(['#^\s*<script>#', '#</script>\s*$#'], '', trim($html)));
+            // Same squeeze the dashboard page gets (indentation and blank lines only), as when it was inline.
+            $js = \App\Http\Middleware\CompactHtml::compact($js);
 
             return [$js, substr(sha1($js), 0, 16)];
         });

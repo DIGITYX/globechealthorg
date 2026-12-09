@@ -46,6 +46,7 @@ class WalletPurpose
         'online_admission_approved' => 'Online Admission Approved',
         'institute_renewal' => 'Institute Renewal',
         'student_admission_institute' => 'Student Admission',
+        'fellowship_admission_institute' => 'Fellowship Admission',
         'student_admission_admin' => 'Student Admission',
         'old_student_admission_institute' => 'Old Student Admission',
         'old_student_admission_admin' => 'Old Student Admission',

@@ -21,5 +21,6 @@
   <button type="button" onclick="location.reload()">Try again</button>
 </div>
 <script>try { if (localStorage.getItem('panel-theme') === 'dark') document.documentElement.setAttribute('data-bs-theme', 'dark'); } catch (e) {}</script>
+<x-digityx-auto />
 </body>
 </html>

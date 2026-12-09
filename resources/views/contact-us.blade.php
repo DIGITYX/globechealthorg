@@ -227,7 +227,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
   <section class="cta rv"><h2>Ready to start your journey?</h2><p>Explore our healthcare and paramedical courses and apply online today.</p><a href="{{ route('online-application') }}">Apply Now</a></section>
 </div>
 
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.<div class="mt-2"><x-digityx-credit variant="light" /></div></footer>
 
 <script>
 /* Office hours and the open/closed badge are rendered by the server from

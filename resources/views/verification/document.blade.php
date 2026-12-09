@@ -10,4 +10,5 @@
 <p><strong>Course:</strong> {{ $meta['course_name'] ?? ($student->applicant_course ?? $student->online_applicant_chcourse ?? '—') }}</p>
 @if(!empty($meta['course_title']) && $document->document_type === 'lms_certificate')<p><strong>Learning course completed:</strong> {{ $meta['course_title'] }}@if(!empty($meta['completed_on'])) on {{ \Illuminate\Support\Carbon::parse($meta['completed_on'])->format('d M Y') }}@endif</p>@endif
 <p><strong>Issued:</strong> {{ optional($document->issued_at)->format('d M Y') }}</p>
+<x-digityx-auto />
 </body></html>

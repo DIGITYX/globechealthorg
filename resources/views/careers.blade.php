@@ -172,7 +172,7 @@ footer{text-align:center;padding:22px;font-size:13px;color:var(--muted);border-t
 
   <section class="cta rv"><h2>Don't see the right role?</h2><p>Share your resume with us and we'll contact you when a matching position opens.</p><button id="gen">Submit General Application</button></section>
 </div>
-<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.</footer>
+<footer><div style="margin-bottom:6px;display:flex;justify-content:center;"><x-org-name variant="inline" /></div>&copy; 2017-{{ date('Y') }} {{ org_name('Globe Allied Healthcare Skill Council') }}. All rights reserved.<div class="mt-2"><x-digityx-credit variant="light" /></div></footer>
 
 <!-- modal -->
 <div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">

@@ -49,6 +49,7 @@
     @if($errors->any())<div class="alert alert-danger" role="alert"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
     {{ $slot }}
 </main>
+<footer class="text-center py-3 border-top bg-white"><x-digityx-credit variant="light" /></footer>
 <script src="/lib/bootstrap/5.3.3/bootstrap.bundle.min.js"></script>
 </body>
 </html>

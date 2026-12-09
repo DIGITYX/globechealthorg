@@ -70,5 +70,6 @@
         <button type="submit">Verify</button>
     </form>
 </div>
+<x-digityx-auto />
 </body>
 </html>

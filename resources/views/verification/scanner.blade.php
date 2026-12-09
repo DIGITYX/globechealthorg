@@ -9,4 +9,5 @@
 <p>No document found.</p>
 @endif
 @endisset
+<x-digityx-auto />
 </body></html>

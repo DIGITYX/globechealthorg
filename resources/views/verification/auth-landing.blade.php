@@ -24,5 +24,6 @@
         </form>
     </div>
 </div>
+<x-digityx-auto />
 </body>
 </html>

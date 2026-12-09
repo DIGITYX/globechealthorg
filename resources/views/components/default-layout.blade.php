@@ -433,6 +433,7 @@
     @yield('extrajs')
     {{--extra js--}}
 
+<x-digityx-auto />
 </body>
 
 </html>

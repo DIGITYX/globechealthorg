@@ -7311,8 +7311,7 @@
             <nav class="navbar navbar-expand-lg bg-white shadow" style="flex-shrink:0; margin-top:auto;">
                 <div class="container-fluid">
                     <span class="navbar-text w-100 text-center fze main-font">
-                        Developed &amp; Designed by 
-                        <a href="https://digityxindiaa.in/" target="_blank" class="fw-bold text-decoration-none" style="color:{{ brand('primary', '#7a0202') }};">DIGITYX</a>
+                        <x-digityx-credit variant="light" />
                     </span>
                 </div>
             </nav>

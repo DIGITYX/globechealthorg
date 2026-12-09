@@ -23,5 +23,6 @@
   <a class="alt" href="{{ route('Centerlogin') }}">Study centre / institute</a>
   <a class="alt" href="{{ route('Employeelogin') }}">Staff / teacher</a>
 </div>
+<x-digityx-auto />
 </body>
 </html>

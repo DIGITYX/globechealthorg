@@ -61,6 +61,7 @@
                         @csrf
                         <button type="submit" class="btn btn-outline-danger w-100 fze text-capitalize shadow-none"><i class="bi bi-box-arrow-right me-2"></i>logout</button>
                     </form>
+                    <div class="text-center mt-3 small"><x-digityx-credit variant="light" /></div>
                 </div>
             </div>
 

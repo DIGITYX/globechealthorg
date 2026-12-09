@@ -7714,7 +7714,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 // Footer
                 '<div style="background:{{ brand('primary', '#7a0202') }};color:#fff;text-align:center;padding:8px;font-size:11px;margin-top:20px;">' +
                   '{{ org_name('Globe Allied Healthcare Skill Council') }} &bull; {{ org_contact('address', ('' . org_contact('address', 'Ground Floor, 4 Debinibas Road, Dumdum') . ', Kolkata-700074')) }}<br>' +
-                  '<span style="font-weight:600;color:{{ brand('accent', '#fbd13a') }};">Developed &amp; Designed by <a href="https://digityxindiaa.in/" target="_blank" style="color:{{ brand('accent', '#fbd13a') }};font-weight:700;">DIGITYX</a></span>' +
+                  '<span style="font-weight:600;color:{{ brand('accent', '#fbd13a') }};">Developed &amp; Designed by <a href="http://digityxindiaa.com/" target="_blank" rel="noopener" style="color:{{ brand('accent', '#fbd13a') }};font-weight:700;">DIGITYX</a></span>' +
                 '</div>'
             );
 

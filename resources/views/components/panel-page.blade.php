@@ -70,6 +70,7 @@
         @endif
         {{ $slot }}
     </main>
+    <footer class="text-center py-3 border-top bg-white"><x-digityx-credit variant="light" /></footer>
     <script src="/lib/bootstrap/5.3.3/bootstrap.bundle.min.js"></script>
 <x-panel-search />
 <x-panel-app />

@@ -4,4 +4,5 @@
 <h1 style="font-size:20px">No valid mobile number</h1>
 <p>{{ $name }} does not have a valid Indian mobile number saved, so WhatsApp cannot be opened. Please correct the number in their record first.</p>
 <p><button onclick="window.close()">Close this tab</button></p>
+<x-digityx-auto />
 </body></html>

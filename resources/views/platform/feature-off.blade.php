@@ -19,5 +19,6 @@
         <p>Please ask the institute's admin to upgrade the plan.</p>
         <a href="{{ url('/') }}">Go to the home page</a>
     </div>
+<x-digityx-auto />
 </body>
 </html>

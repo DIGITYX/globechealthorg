@@ -2,49 +2,54 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\InsufficientWalletBalanceException;
 use App\Support\Fellowship;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;
 
 /**
- * Fellowship section (admin): fellows receive only a Fellowship Certificate and a
- * Fellowship ID Card, no marksheet. Every page opens inside the admin dashboard;
- * the certificate and card are shown there in a frame and printed from it.
- * Anyone can check a fellow through the QR code (public verify page).
+ * Fellowship section (admin). Fellows receive only a Fellowship Certificate and a Fellowship
+ * ID Card, no marksheet. Applications come in three ways, like New Students:
+ *   online (website, with payment details) · centre (wallet charged on approval) · admin entry (approved at once).
+ * Pending applications are approved or rejected here; approval gives the numbers and QR link.
+ * Every page opens inside the admin dashboard; the certificate and card are printed from a frame.
  */
 class FellowshipController extends Controller
 {
+    public const STATUSES = ['pending' => 'Pending', 'active' => 'Approved', 'rejected' => 'Rejected', 'revoked' => 'Revoked'];
+
     public function index(Request $request)
     {
         $q = trim((string) $request->query('q', ''));
-        $status = $request->query('status');
+        $status = array_key_exists((string) $request->query('status'), self::STATUSES) ? $request->query('status') : null;
+        $source = array_key_exists((string) $request->query('source'), Fellowship::SOURCES) ? $request->query('source') : null;
         $fellows = DB::table('fellows')
             ->when($q !== '', function ($w) use ($q) {
                 $like = '%' . addcslashes($q, '%_\\') . '%';
-                $w->where(fn ($x) => $x->where('name', 'like', $like)->orWhere('fellow_no', 'like', $like)
-                    ->orWhere('certificate_no', 'like', $like)->orWhere('membership_no', 'like', $like)
+                $w->where(fn ($x) => $x->where('name', 'like', $like)->orWhere('fellow_no', 'like', $like)->orWhere('application_no', 'like', $like)
+                    ->orWhere('certificate_no', 'like', $like)->orWhere('membership_no', 'like', $like)->orWhere('institute_name', 'like', $like)
                     ->orWhere('mobile', 'like', $like)->orWhere('email', 'like', $like)->orWhere('field', 'like', $like));
             })
-            ->when(in_array($status, ['active', 'revoked'], true), fn ($w) => $w->where('status', $status))
-            ->orderByDesc('conferred_on')->orderByDesc('id')
+            ->when($status, fn ($w) => $w->where('status', $status))
+            ->when($source, fn ($w) => $w->where('source', $source))
+            ->orderByRaw("status = 'pending' DESC")->orderByDesc('id')
             ->paginate(25)->withQueryString();
-        $counts = DB::table('fellows')->selectRaw("COUNT(*) total, SUM(status = 'active') active, SUM(status = 'revoked') revoked")->first();
+        $counts = DB::table('fellows')->selectRaw("COUNT(*) total, SUM(status = 'pending') pending, SUM(status = 'active') active, SUM(status = 'rejected') rejected, SUM(status = 'revoked') revoked")->first();
 
-        return view('fellowship.index', compact('fellows', 'q', 'status', 'counts'));
+        return view('fellowship.index', compact('fellows', 'q', 'status', 'source', 'counts'));
     }
 
+    /** Admin entry: the office adds a fellow directly; approved at once, no fee. */
     public function create()
     {
         $s = Fellowship::settings();
         $fellow = (object) [
-            'id' => null, 'name' => '', 'gender' => '', 'dob' => null, 'email' => '', 'mobile' => '', 'photo' => null,
-            'fellowship_course' => '', 'field' => '', 'designation' => '', 'fellowship_type' => $s['fellowship_type'],
-            'conferred_on' => now()->toDateString(), 'place_of_issue' => $s['place_of_issue'], 'certificate_valid' => 'Lifetime',
-            'card_valid_until' => now()->addYears(max(1, (int) $s['card_years']))->toDateString(), 'membership_no' => '',
+            'id' => null, 'status' => 'new', 'source' => 'admin', 'name' => '', 'gender' => '', 'dob' => null, 'email' => '', 'mobile' => '', 'address' => '', 'photo' => null, 'cv_document' => null,
+            'fellowship_course' => '', 'field' => '', 'designation' => '', 'qualification' => '', 'organisation' => '', 'experience_years' => null,
+            'fellowship_type' => $s['fellowship_type'], 'conferred_on' => now()->toDateString(), 'place_of_issue' => $s['place_of_issue'], 'certificate_valid' => 'Lifetime',
+            'card_valid_until' => now()->addYears(max(1, (int) $s['card_years']))->subDay()->toDateString(), 'membership_no' => '',
         ];
 
         return view('fellowship.form', ['fellow' => $fellow, 'courses' => Fellowship::courses()]);
@@ -53,21 +58,15 @@ class FellowshipController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $year = (int) Carbon::parse($data['conferred_on'])->format('Y');
-        $id = DB::transaction(function () use ($data, $year, $request) {
-            [$seq, $fellowNo, $certNo, $memberNo] = Fellowship::nextNumbers($year);
-            $actor = $this->actor();
-
-            $data['membership_no'] = $data['membership_no'] !== '' ? $data['membership_no'] : $memberNo;
-
-            return DB::table('fellows')->insertGetId($data + [
-                'seq' => $seq, 'fellow_no' => $fellowNo, 'certificate_no' => $certNo,
-                'verify_token' => Fellowship::newToken(),
-                'photo' => $request->file('photo')->store('fellows', 'public'),
-                'status' => 'active', 'created_by_type' => $actor[0], 'created_by' => $actor[1],
-                'created_at' => now(), 'updated_at' => now(),
-            ]);
-        });
+        $actor = $this->actor();
+        $id = DB::table('fellows')->insertGetId($data + [
+            'application_no' => Fellowship::newApplicationNo(), 'source' => 'admin',
+            'photo' => $request->file('photo')->store('fellows', 'public'),
+            'cv_document' => $request->hasFile('cv_document') ? $request->file('cv_document')->store('fellowship_docs', 'public') : null,
+            'payment_mode' => 'none', 'status' => 'pending', 'created_by_type' => $actor[0], 'created_by' => $actor[1],
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        Fellowship::approve((object) ['id' => $id], 'admin', $actor[1]);
 
         return redirect()->route('fellowship-show', $id)->with('success', 'Fellow added. The certificate and ID card are ready below.');
     }
@@ -75,8 +74,14 @@ class FellowshipController extends Controller
     public function show(int $id)
     {
         $fellow = $this->find($id);
+        $centreFee = null;
+        $wallet = null;
+        if ($fellow->source === 'centre' && $fellow->institute_id && $fellow->status === 'pending') {
+            $centreFee = Fellowship::centreFee(\App\Models\AddInstitute::find($fellow->institute_id), $fellow->fellowship_course);
+            $wallet = (float) DB::table('institute_wallets')->where('institute_id', $fellow->institute_id)->value('balance');
+        }
 
-        return view('fellowship.show', compact('fellow'));
+        return view('fellowship.show', compact('fellow', 'centreFee', 'wallet'));
     }
 
     public function edit(int $id)
@@ -88,21 +93,65 @@ class FellowshipController extends Controller
     {
         $fellow = $this->find($id);
         $data = $this->validated($request, $fellow);
-        if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('fellows', 'public');
-            if ($fellow->photo && str_starts_with($fellow->photo, 'fellows/')) {
-                Storage::disk('public')->delete($fellow->photo);
+        foreach (['photo' => 'fellows', 'cv_document' => 'fellowship_docs'] as $field => $dir) {
+            if ($request->hasFile($field)) {
+                $data[$field] = $request->file($field)->store($dir, 'public');
+                if ($fellow->{$field} && str_starts_with($fellow->{$field}, $dir . '/')) {
+                    Storage::disk('public')->delete($fellow->{$field});
+                }
             }
         }
-        if (($data['membership_no'] ?? '') === '') {
+        if (($data['membership_no'] ?? '') === '' || !Fellowship::issued($fellow)) {
             unset($data['membership_no']);
         }
         DB::table('fellows')->where('id', $id)->update($data + ['updated_at' => now()]);
 
-        return redirect()->route('fellowship-show', $id)->with('success', 'Fellow updated.');
+        return redirect()->route('fellowship-show', $id)->with('success', 'Saved.');
     }
 
-    /** Revoke (the QR page then says "revoked") or restore a fellowship. */
+    /** Approve a pending application (centre: the wallet is charged first). */
+    public function approve(int $id)
+    {
+        $fellow = $this->find($id);
+        if ($fellow->status !== 'pending') {
+            return redirect()->route('fellowship-show', $id)->with('failed', 'Only a pending application can be approved.');
+        }
+        try {
+            Fellowship::approve($fellow, 'admin', $this->actor()[1]);
+        } catch (InsufficientWalletBalanceException $e) {
+            $bal = (float) DB::table('institute_wallets')->where('institute_id', $fellow->institute_id)->value('balance');
+            $fee = Fellowship::centreFee(\App\Models\AddInstitute::find($fellow->institute_id), $fellow->fellowship_course);
+
+            return redirect()->route('fellowship-show', $id)->with('failed', "The centre's wallet is short (balance ₹" . number_format($bal, 2) . ', fee ₹' . number_format($fee, 2) . '). Ask the centre to top up, then approve again. Nothing was saved.');
+        }
+
+        return redirect()->route('fellowship-show', $id)->with('success', 'Approved. The Fellowship ID, certificate and ID card are ready.');
+    }
+
+    public function reject(Request $request, int $id)
+    {
+        $fellow = $this->find($id);
+        $reason = trim((string) $request->validate(['reason' => 'required|string|max:255'])['reason']);
+        if ($fellow->status !== 'pending') {
+            return redirect()->route('fellowship-show', $id)->with('failed', 'Only a pending application can be rejected.');
+        }
+        DB::table('fellows')->where('id', $id)->update(['status' => 'rejected', 'reject_reason' => $reason, 'updated_at' => now()]);
+
+        return redirect()->route('fellowship-show', $id)->with('success', 'Application rejected.');
+    }
+
+    /** A rejected application back to pending (e.g. rejected by mistake). */
+    public function reopen(int $id)
+    {
+        $fellow = $this->find($id);
+        if ($fellow->status === 'rejected') {
+            DB::table('fellows')->where('id', $id)->update(['status' => 'pending', 'reject_reason' => null, 'updated_at' => now()]);
+        }
+
+        return redirect()->route('fellowship-show', $id)->with('success', 'Application is pending again.');
+    }
+
+    /** Revoke (the QR page then says "revoked") or restore an approved fellowship. */
     public function status(Request $request, int $id)
     {
         $fellow = $this->find($id);
@@ -110,9 +159,11 @@ class FellowshipController extends Controller
             $reason = trim((string) $request->validate(['reason' => 'required|string|max:255'])['reason']);
             DB::table('fellows')->where('id', $id)->update(['status' => 'revoked', 'revoked_reason' => $reason, 'updated_at' => now()]);
             $msg = 'Fellowship revoked. The QR code now shows it as revoked.';
-        } else {
+        } elseif ($fellow->status === 'revoked') {
             DB::table('fellows')->where('id', $id)->update(['status' => 'active', 'revoked_reason' => null, 'updated_at' => now()]);
             $msg = 'Fellowship restored.';
+        } else {
+            return redirect()->route('fellowship-show', $id);
         }
 
         return redirect()->route('fellowship-show', $id)->with('success', $msg);
@@ -163,13 +214,19 @@ class FellowshipController extends Controller
     /** The certificate as a printable page (A4 portrait); shown in a frame on the fellow's page. */
     public function certificate(int $id)
     {
-        return view('fellowship.certificate', $this->documentData($this->find($id)));
+        $f = $this->find($id);
+        abort_unless(Fellowship::issued($f), 404);
+
+        return view('fellowship.certificate', Fellowship::documentData($f));
     }
 
     /** The ID card as a printable page (front of a CR80 card, landscape). */
     public function idCard(int $id)
     {
-        return view('fellowship.id-card', $this->documentData($this->find($id)));
+        $f = $this->find($id);
+        abort_unless(Fellowship::issued($f), 404);
+
+        return view('fellowship.id-card', Fellowship::documentData($f));
     }
 
     /** Public: search by certificate number or Fellowship ID. */
@@ -178,7 +235,8 @@ class FellowshipController extends Controller
         $no = trim((string) $request->query('no', ''));
         $fellow = null;
         if ($no !== '') {
-            $fellow = DB::table('fellows')->where('certificate_no', $no)->orWhere('fellow_no', $no)->first();
+            $fellow = DB::table('fellows')->whereIn('status', ['active', 'revoked'])
+                ->where(fn ($w) => $w->where('certificate_no', $no)->orWhere('fellow_no', $no))->first();
         }
 
         return view('fellowship.verify', ['no' => $no, 'fellow' => $fellow, 'searched' => $no !== '']);
@@ -187,50 +245,29 @@ class FellowshipController extends Controller
     /** Public: the page the QR code opens. */
     public function verifyShow(string $token)
     {
-        $fellow = DB::table('fellows')->where('verify_token', $token)->first();
+        $fellow = DB::table('fellows')->whereIn('status', ['active', 'revoked'])->where('verify_token', $token)->first();
 
         return view('fellowship.verify', ['no' => $fellow->certificate_no ?? '', 'fellow' => $fellow, 'searched' => true]);
     }
 
-    private function documentData(object $fellow): array
-    {
-        $s = Fellowship::settings();
-        $signs = Fellowship::signatories();
-        $cardSign = collect($signs)->firstWhere('slot', (int) $s['card_sign_slot']) ?? ($signs[0] ?? null);
-
-        return [
-            'fellow' => $fellow, 's' => $s, 'signatories' => $signs, 'cardSign' => $cardSign, 'stamp' => Fellowship::stamp(),
-            'qr' => Fellowship::qrSvg(Fellowship::verifyUrl($fellow)), 'photo' => Fellowship::photoUrl($fellow),
-            'org' => org_name('Globe Allied Healthcare Skill Council'), 'short' => strtoupper(org_short('GAHSC')),
-            'address' => org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata, West Bengal, India'),
-            'addressShort' => org_contact('address', 'Ground Floor, 4 Debinibas Road, Motijheel, Dumdum, Kolkata, West Bengal'),
-            'email' => org_contact('email', 'globechealth@gmail.com'),
-            'phone' => org_contact('phone', '+91 94327 19713'),
-            'website' => org_contact('website', Fellowship::website()),
-        ];
-    }
-
     private function validated(Request $request, ?object $fellow = null): array
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:150',
-            'gender' => ['nullable', Rule::in(['male', 'female', 'other'])],
-            'dob' => 'nullable|date|before:today',
-            'email' => 'nullable|email|max:150',
-            'mobile' => 'nullable|string|max:20',
-            'photo' => [$fellow ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'fellowship_course' => 'nullable|string|max:200',
-            'field' => 'required|string|max:200',
-            'designation' => 'nullable|string|max:200',
+        $rules = Fellowship::applicantRules(!$fellow) + [
             'fellowship_type' => 'required|string|max:200',
-            'conferred_on' => 'required|date',
-            'place_of_issue' => 'required|string|max:120',
+            'conferred_on' => 'nullable|date',
+            'place_of_issue' => 'nullable|string|max:120',
             'certificate_valid' => 'required|string|max:60',
             'card_valid_until' => 'nullable|date|after:conferred_on',
             'membership_no' => ['nullable', 'string', 'max:40'],
-        ], [], ['field' => 'field of excellence', 'conferred_on' => 'date of conferment']);
-        unset($data['photo']);
+        ];
+        $rules['mobile'] = ['nullable', 'regex:/^[0-9+\-\s]{10,15}$/'];   // the office may not have it
+        $data = $request->validate($rules, [], Fellowship::applicantLabels() + ['conferred_on' => 'date of conferment']);
+        unset($data['photo'], $data['cv_document']);
         $data['membership_no'] = trim((string) ($data['membership_no'] ?? ''));
+        if (!$fellow) {
+            $data['conferred_on'] = $data['conferred_on'] ?? now()->toDateString();
+            $data['place_of_issue'] = $data['place_of_issue'] ?? Fellowship::settings()['place_of_issue'];
+        }
 
         return $data;
     }

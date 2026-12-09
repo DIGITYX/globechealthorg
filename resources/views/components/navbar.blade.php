@@ -59,6 +59,7 @@
             <div class="col-md-6">
                 <div class="d-flex justify-content-start align-items-center">
                     <a href="{{ route('online-application') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-address-book me-2 fa-bounce"></i>online admission</a>
+                    <a href="{{ route('fellowship-apply') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-award me-2"></i>fellowship</a>
                     <a href="{{ route('online-class') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-chalkboard-user me-2"></i>online class</a>
                     <a href="{{ route('online-exam') }}" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 no-radius"><i class="fa-solid fa-laptop-medical fa-beat me-2"></i>online exam</a>
                 </div>

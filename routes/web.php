@@ -48,8 +48,27 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\FellowshipCont
     Route::get("{id}/edit", "edit")->whereNumber('id')->name("fellowship-edit");
     Route::post("{id}", "update")->whereNumber('id')->name("fellowship-update");
     Route::post("{id}/status", "status")->whereNumber('id')->name("fellowship-status");
+    Route::post("{id}/approve", "approve")->whereNumber('id')->name("fellowship-approve");
+    Route::post("{id}/reject", "reject")->whereNumber('id')->name("fellowship-reject");
+    Route::post("{id}/reopen", "reopen")->whereNumber('id')->name("fellowship-reopen");
     Route::get("{id}/certificate", "certificate")->whereNumber('id')->name("fellowship-certificate");
     Route::get("{id}/id-card", "idCard")->whereNumber('id')->name("fellowship-id-card");
+});
+// Fellowship admission by a study centre (centre dashboard).
+Route::middleware("auth:center")->controller(\App\Http\Controllers\FellowshipCentreController::class)->prefix('institute/fellowship')->group(function () {
+    Route::get("/", "index")->name("centre-fellowship-index");
+    Route::get("apply", "create")->name("centre-fellowship-create");
+    Route::post("apply", "store")->middleware('throttle:20,1')->name("centre-fellowship-store");
+    Route::get("{id}", "show")->whereNumber('id')->name("centre-fellowship-show");
+    Route::get("{id}/certificate", "certificate")->whereNumber('id')->name("centre-fellowship-certificate");
+    Route::get("{id}/id-card", "idCard")->whereNumber('id')->name("centre-fellowship-id-card");
+});
+// Online Fellowship application (website).
+Route::controller(\App\Http\Controllers\FellowshipApplyController::class)->group(function () {
+    Route::get("fellowship/apply", "form")->name("fellowship-apply");
+    Route::post("fellowship/apply", "submit")->middleware('throttle:5,1')->name("fellowship-apply-submit");
+    Route::get("fellowship/apply/done", "done")->name("fellowship-apply-done");
+    Route::get("fellowship/status", "status")->middleware('throttle:20,1')->name("fellowship-status-check");
 });
 Route::get("fellowship/verify", [\App\Http\Controllers\FellowshipController::class, 'verify'])->middleware('throttle:30,1')->name("fellowship-verify");
 Route::get("fellowship/verify/{token}", [\App\Http\Controllers\FellowshipController::class, 'verifyShow'])->where('token', '[a-z0-9]{24}')->middleware('throttle:60,1')->name("fellowship-verify-show");

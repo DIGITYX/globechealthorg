@@ -24,7 +24,7 @@ class PanelSearchController extends Controller
     private const ADMIN_PAGES = [
         ['Admin dashboard (with analytics)', 'admindashboard', 'home analytics charts reports kpi statistics'],
         ['Fellowship — fellows, certificate & ID card', 'fellowship-index', 'fellowship fellow fgahsc certificate id card honorary'],
-        ['Fellowship — add fellow', 'fellowship-create', 'fellowship new fellow add'],
+        ['Fellowship — admin entry (add fellow)', 'fellowship-create', 'fellowship new fellow add admin entry'],
         ['Fellowship — certificate & card settings', 'fellowship-settings', 'fellowship signature signatory tagline settings'],
         ['Online exams', 'exam-exams', 'exam schedule'],
         ['Question bank', 'exam-questions', 'questions mcq'],
@@ -55,6 +55,7 @@ class PanelSearchController extends Controller
 
     private const CENTRE_PAGES = [
         ['Centre dashboard (with analytics)', 'center-dashboard', 'home analytics charts reports'],
+        ['Fellowship admission (apply, status, certificate & ID card)', 'centre-fellowship-index', 'fellowship fellow fgahsc admission certificate id card'],
         ['Security (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
         ['Help & support (ask the office)', 'center-support', 'support ticket complaint grievance help request'],
         ['WhatsApp students (ready messages)', 'wa-bulk', 'whatsapp message send students class reminder'],

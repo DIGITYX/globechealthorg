@@ -21,7 +21,7 @@ use Throwable;
  */
 class ProtectedStorageController extends Controller
 {
-    public const FOLDERS = ['studentdetails', 'old_student', 'old_student_new', 'institute_head_docs', 'wallet_screenshots', 'pledges'];
+    public const FOLDERS = ['studentdetails', 'old_student', 'old_student_new', 'institute_head_docs', 'wallet_screenshots', 'pledges', 'fellowship_docs'];
 
     public function show(Request $request, string $path)
     {

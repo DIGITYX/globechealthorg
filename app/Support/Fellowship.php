@@ -164,4 +164,145 @@ class Fellowship
     {
         return (string) parse_url((string) config('app.url'), PHP_URL_HOST);
     }
+
+    /** Everything the certificate and ID card pages print. */
+    public static function documentData(object $fellow): array
+    {
+        $s = self::settings();
+        $signs = self::signatories();
+        $cardSign = collect($signs)->firstWhere('slot', (int) $s['card_sign_slot']) ?? ($signs[0] ?? null);
+
+        return [
+            'fellow' => $fellow, 's' => $s, 'signatories' => $signs, 'cardSign' => $cardSign, 'stamp' => self::stamp(),
+            'qr' => self::qrSvg(self::verifyUrl($fellow)), 'photo' => self::photoUrl($fellow),
+            'org' => org_name('Globe Allied Healthcare Skill Council'), 'short' => strtoupper(org_short('GAHSC')),
+            'address' => org_contact('address', 'Ground Floor, Right Side Block, 4 No. Debinibas Road, Motijheel, Telipukur, Dumdum, Kolkata, West Bengal, India'),
+            'addressShort' => org_contact('address', 'Ground Floor, 4 Debinibas Road, Motijheel, Dumdum, Kolkata, West Bengal'),
+            'email' => org_contact('email', 'globechealth@gmail.com'),
+            'phone' => org_contact('phone', '+91 94327 19713'),
+            'website' => org_contact('website', self::website()),
+        ];
+    }
+
+    /* ---------------- Admissions (online / centre / admin), like New Students ---------------- */
+
+    public const SOURCES = ['online' => 'Online', 'centre' => 'Centre', 'admin' => 'Admin entry'];
+
+    /** Has the certificate numbers (approved, possibly revoked later)? */
+    public static function issued(object $f): bool
+    {
+        return in_array($f->status, ['active', 'revoked'], true) && $f->certificate_no;
+    }
+
+    /** Application number given when an application is made, e.g. FA26004217. */
+    public static function newApplicationNo(): string
+    {
+        do {
+            $no = 'FA' . now()->format('y') . str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        } while (DB::table('fellows')->where('application_no', $no)->exists());
+
+        return $no;
+    }
+
+    /** The course fee an online applicant pays (the course's total fee). */
+    public static function courseFee(?string $course): float
+    {
+        if (!$course) {
+            return 0.0;
+        }
+
+        return (float) (DB::table('create_courses')->where('academic_course_name', $course)->value('academic_total_fees') ?? 0);
+    }
+
+    /**
+     * The fee charged to a centre's wallet when its fellowship admission is approved:
+     * the centre's fee tier for the course (Center fee), else the course's total fee.
+     */
+    public static function centreFee(?object $institute, ?string $course): float
+    {
+        if (!$institute || !$course) {
+            return 0.0;
+        }
+        $row = \App\Models\CenterFee::feeRowFor($course);
+        if ($row) {
+            $tier = match ($institute->center_fee_type ?? null) {
+                'center1' => $row->center_fee1,
+                'center2' => $row->center_fee2,
+                'center3' => $row->center_fee3,
+                default => null,
+            };
+            if ($tier !== null) {
+                return (float) $tier;
+            }
+        }
+
+        return self::courseFee($course);
+    }
+
+    /** Fields every application has (online, centre and admin forms). */
+    public static function applicantRules(bool $photoRequired): array
+    {
+        $courses = self::courses()->all();
+
+        return [
+            'name' => 'required|string|max:150',
+            'gender' => 'nullable|in:male,female,other',
+            'dob' => 'nullable|date|before:-18 years',
+            'email' => 'nullable|email|max:150',
+            'mobile' => ['required', 'regex:/^[0-9+\-\s]{10,15}$/'],
+            'address' => 'nullable|string|max:500',
+            'photo' => [$photoRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'cv_document' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:4096',
+            'fellowship_course' => $courses ? ['required', \Illuminate\Validation\Rule::in($courses)] : 'nullable|string|max:200',
+            'field' => 'required|string|max:200',
+            'designation' => 'nullable|string|max:200',
+            'qualification' => 'nullable|string|max:200',
+            'organisation' => 'nullable|string|max:200',
+            'experience_years' => 'nullable|integer|min:0|max:70',
+        ];
+    }
+
+    public static function applicantLabels(): array
+    {
+        return ['field' => 'field of excellence', 'fellowship_course' => 'fellowship course', 'dob' => 'date of birth', 'cv_document' => 'CV / supporting document'];
+    }
+
+    /**
+     * Approve an application: charge the centre's wallet (centre applications), then give the
+     * Fellowship ID, certificate number, membership number and QR link. Throws
+     * InsufficientWalletBalanceException (nothing is saved) when the wallet is short.
+     */
+    public static function approve(object $f, string $byType, ?int $byId): void
+    {
+        DB::transaction(function () use ($f, $byType, $byId) {
+            $row = DB::table('fellows')->where('id', $f->id)->lockForUpdate()->first();
+            if (!$row || $row->status !== 'pending') {
+                return;
+            }
+            $s = self::settings();
+            $update = [];
+            if ($row->source === 'centre' && $row->institute_id) {
+                $fee = self::centreFee(\App\Models\AddInstitute::find($row->institute_id), $row->fellowship_course);
+                $update['fee_amount'] = $fee;
+                if ($fee > 0) {
+                    $txn = (new \App\Services\WalletService())->debit((int) $row->institute_id, $fee, 'fellowship_admission_institute', (string) $row->application_no, $byType, $byId, 'Fellowship: ' . $row->name);
+                    $update['wallet_txn_id'] = $txn->id;
+                    $update['payment_mode'] = 'wallet';
+                }
+            }
+            $conferred = $row->conferred_on ?: now()->toDateString();
+            [$seq, $fellowNo, $certNo, $memberNo] = self::nextNumbers((int) Carbon::parse($conferred)->format('Y'));
+            DB::table('fellows')->where('id', $row->id)->update($update + [
+                'seq' => $seq, 'fellow_no' => $fellowNo, 'certificate_no' => $certNo,
+                'membership_no' => $row->membership_no ?: $memberNo,
+                'verify_token' => $row->verify_token ?: self::newToken(),
+                'conferred_on' => $conferred,
+                'place_of_issue' => $row->place_of_issue ?: $s['place_of_issue'],
+                'fellowship_type' => $row->fellowship_type ?: $s['fellowship_type'],
+                'card_valid_until' => $row->card_valid_until ?: Carbon::parse($conferred)->addYears(max(1, (int) $s['card_years']))->subDay()->toDateString(),
+                'status' => 'active', 'reject_reason' => null,
+                'approved_at' => now(), 'approved_by' => $byId, 'updated_at' => now(),
+            ]);
+        });
+    }
 }

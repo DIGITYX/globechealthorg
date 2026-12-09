@@ -5939,7 +5939,14 @@
         // Apply visibility state on initial load too (e.g. after a validation error)
         toggleAdminInstituteField();
     </script>
-    @include('admindashboard.admin-js')
+    @include('admindashboard.admin-css')
+    <script>
+        window.gahscCsrf = function () { var m = document.querySelector('meta[name="csrf-token"],meta[name="Csrf-token"]'); return m ? m.getAttribute('content') : ''; };
+        window.gahscCsrfInput = function () { return '<input type="hidden" name="_token" value="' + gahscCsrf() + '" autocomplete="off">'; };
+        window.gahscAdminData = {!! json_encode(['eligibility' => \App\Models\Eligibility::pluck('qualification_level', 'name'), 'noSyllabus' => $noSyllabusDepartments ?? [], 'membershipTitles' => \App\Models\MembershipSubmission::TYPES], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!};
+    </script>
+    {{-- The big admin script is a separate file the browser keeps until it changes (App\Support\AdminScript). --}}
+    <script src="{{ \App\Support\AdminScript::url() }}"></script>
     @endsection
     @section('extrajscdns')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js" integrity="sha512-MSOo1aY+3pXCOCdGAYoBZ6YGI0aragoQsg1mKKBHXCYPIWxamwOE7Drh+N5CPgGI5SA9IEKJiPjdfqWFWmZtRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

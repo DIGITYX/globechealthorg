@@ -37,6 +37,8 @@ Route::middleware("auth:admin,center")->group(function () {
         Route::get('/academics/course-details', 'GetCourseDetails')->name('academics-course-details');
     });
 });
+// The admin dashboard script as a cached file (App\Support\AdminScript).
+Route::get("admin/app-script", [\App\Http\Controllers\AdminScriptController::class, 'show'])->middleware("auth:admin")->name("admin-app-js");
 // Fellowship: certificate and ID card only (no marksheet). Opens inside the admin dashboard.
 Route::middleware("auth:admin")->controller(\App\Http\Controllers\FellowshipController::class)->prefix('admin/fellowship')->group(function () {
     Route::get("/", "index")->name("fellowship-index");

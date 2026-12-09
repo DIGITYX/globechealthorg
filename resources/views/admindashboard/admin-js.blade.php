@@ -1,20 +1,6 @@
-<style>
-    /* Consistent search box across all old-student / institute DataTables */
-    .dataTables_filter { margin-bottom: .5rem; }
-    .dataTables_filter label { font-size: .8125rem; color: #6c757d; }
-    .dataTables_filter input {
-        display: inline-block; width: 220px; margin-left: .35rem;
-        padding: .375rem .75rem; font-size: .8125rem; font-weight: 400; line-height: 1.5;
-        color: #212529; background-color: #fff; border: 1px solid #ced4da; border-radius: .375rem;
-    }
-    .dataTables_filter input:focus { border-color: {{ brand('primary', '#7a0202') }}; box-shadow: 0 0 0 .2rem rgba({{ brand_rgb('primary', '122, 2, 2') }}, .12); outline: 0; }
-
-    /* Activity image thumbnails + delete badge in the admin content form */
-    .activity-image-item { position: relative; display: inline-block; }
-    .activity-img-thumb { display: block; width: 120px; height: 100px; object-fit: cover; border-radius: 6px; cursor: pointer; }
-    .activity-delete-image { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; background: #dc3545; border: 2px solid #fff; }
-    .activity-delete-image i { font-size: 11px; color: #fff; }
-</style>
+{{-- Admin dashboard script. Served as a cached file (/admin/app-script, see App\Support\AdminScript), not inline:
+     nothing here may depend on the user or the session. The CSRF token comes from the page (gahscCsrf()),
+     and values from the database come from window.gahscAdminData (admindashboard/dashboard). --}}
 <script>
     // Compact page list for long paginations: 1 … 4 5 [6] 7 8 … 112 (null = gap).
     window.gahscPageList = function (current, last) {
@@ -602,12 +588,12 @@
         });
 
         // ── Dynamic eligibility levels (populated from DB) ────────────
-        var eligibilityLevels = @json(\App\Models\Eligibility::pluck('qualification_level', 'name'));
+        var eligibilityLevels = (window.gahscAdminData || {}).eligibility || {};
 
         // VIEW eligibility table
         function loadEligibilityTable() {
             $.ajax({
-                url: "{{ route('fetch-eligibility') }}", method: 'POST', data: { _token: '{{ csrf_token() }}' },
+                url: "{{ route('fetch-eligibility') }}", method: 'POST', data: { _token: gahscCsrf() },
                 success: function(r) {
                     $('#view-eligibility-table').empty();
                     if (r.status == 200 && r.data.length) {
@@ -668,7 +654,7 @@
             var id = $(this).data('id');
             $.ajax({
                 url: "{{ route('delete-eligibility') }}", method: 'DELETE',
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(r) {
                     if (r.status == 200) loadEligibilityTable();
                 }
@@ -1801,7 +1787,7 @@
                 // through the router.
                 url: "{{ route('activity-delete-image') }}",
                 type: 'DELETE',
-                data: { _token: '{{ csrf_token() }}', image_path: imagePath },
+                data: { _token: gahscCsrf(), image_path: imagePath },
                 success: function (r) {
                     if (r.status === 200) {
                         // Remove the thumbnail from the preview area
@@ -1971,7 +1957,7 @@
             if (!confirm('Reset this section to the original website content?')) return;
             var btn = $(this);
             $.post('{{ route("reset-about-section") }}', {
-                _token: '{{ csrf_token() }}',
+                _token: gahscCsrf(),
                 page: btn.data('page'),
                 section: btn.data('section')
             }, function (res) {
@@ -2261,7 +2247,7 @@
                 loadAdmitCards();
                 return;
             }
-            $.post('{{ route("course-fetch") }}', { _token: '{{ csrf_token() }}', department: dept }, function(res) {
+            $.post('{{ route("course-fetch") }}', { _token: gahscCsrf(), department: dept }, function(res) {
                 let html = '<option value="">-- All Courses --</option>';
                 if (res.course && res.course.length > 0) {
                     res.course.forEach(function(c) {
@@ -2486,7 +2472,7 @@
             $.ajax({
                 url: '{{ route("admin-admit-cards-approve-all") }}',
                 type: 'POST',
-                data: { _token: '{{ csrf_token() }}', session, batch, department, course, year, semester },
+                data: { _token: gahscCsrf(), session, batch, department, course, year, semester },
                 success: function(res) {
                     alert(res.message || 'All pending admit cards approved successfully.');
                     loadAdmitCards();
@@ -2510,7 +2496,7 @@
             $.ajax({
                 url: '{{ url("admin/admit-cards/toggle-hold") }}/' + id,
                 type: 'POST',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function() { loadAdmitCards(); },
                 error: function() { alert('Failed to toggle hold.'); btn.prop('disabled', false).html('<i class="bi bi-lock me-1"></i>Hold'); }
             });
@@ -2524,7 +2510,7 @@
             $.ajax({
                 url: '{{ url("admin/admit-cards/toggle-hold") }}/' + id,
                 type: 'POST',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function() { loadAdmitCards(); },
                 error: function() { alert('Failed to remove hold.'); btn.prop('disabled', false).html('<i class="bi bi-unlock me-1"></i>Unhold'); }
             });
@@ -3291,7 +3277,7 @@
                                     <div class="d-flex justify-content-center align-items-center gap-1">
                                         <button class="btn web-btn-2 fze update-testimonial-tr" data-id="${item.id}" data-name="${item.testimonial_name}" data-designation="${item.testimonial_designation}" data-review="${item.testimonial_review}" data-rating="${item.testimonial_rating}" type="button" data-bs-toggle="modal" data-bs-target="#update-testimonial-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="testimonial-delete mb-0">
-                                            @csrf
+                                            ${gahscCsrfInput()}
                                             @method('DELETE')
                                             <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
                                         </form>
@@ -3325,7 +3311,7 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-campus-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="campus-img-delete me-2">
-                                            @csrf
+                                            ${gahscCsrfInput()}
                                             @method('DELETE')
                                             <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
                                         </form>
@@ -3366,7 +3352,7 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-notice-tr" data-id="${item.id}" data-new-until="${item.new_until || ''}" type="button" data-bs-toggle="modal" data-bs-target="#update-notice-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="notice-delete me-2">
-                                            @csrf
+                                            ${gahscCsrfInput()}
                                             @method('DELETE')
                                             <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
                                         </form>
@@ -3413,7 +3399,7 @@
                                         <div class="d-flex justify-content-center align-items-center gap-1">
                                             <button class="btn web-btn-2 fze update-course-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-course-modal"><i class="bi bi-pencil-square"></i></button>
                                             <form action="${deleteUrl}" method="POST" class="course-delete mb-0">
-                                                @csrf
+                                                ${gahscCsrfInput()}
                                                 @method('DELETE')
                                                 <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
                                             </form>
@@ -3450,7 +3436,7 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-youtube-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-youtube-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="youtube-video-delete me-2">
-                                            @csrf
+                                            ${gahscCsrfInput()}
                                             @method('DELETE')
                                             <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
                                         </form>
@@ -3482,7 +3468,7 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-placement-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-placement-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="placement-delete me-2">
-                                            @csrf
+                                            ${gahscCsrfInput()}
                                             @method('DELETE')
                                             <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
                                         </form>
@@ -3514,7 +3500,7 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-member-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-member-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="member-delete me-2">
-                                            @csrf
+                                            ${gahscCsrfInput()}
                                             @method('DELETE')
                                             <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
                                         </form>
@@ -3592,7 +3578,7 @@
                             <td class="text-center fze">${statusHtml}</td>
                             <td class="text-center fze">                                 <button class="btn btn-info shadow-none border-0 fze me-1 update-latest-news-btn" data-id="${item.id}" data-content="${item.news_content.replace(/"/g, '&quot;')}" data-new-until="${item.new_until ? item.new_until.split('T')[0] : ''}" data-active="${item.is_active}"><i class="fa-solid fa-pen-to-square"></i></button>
                                 <form action="${deleteUrl}" method="POST" class="latest-news-delete d-inline">
-                                    @csrf
+                                    ${gahscCsrfInput()}
                                     @method('DELETE')
                                     <button class="btn btn-danger shadow-none border-0 fze" type="submit"><i class="fa-solid fa-trash"></i></button>
                                 </form>
@@ -3679,7 +3665,7 @@
                 url: '{{ url("update-latest-news") }}/' + id,
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     'update-news-content': content,
                     'update-news-new-until': dateVal,
                     'update-news-is-active': isActive
@@ -3721,7 +3707,7 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <button class="btn web-btn-2 fze me-2 update-blogs-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-blog-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="blogs-delete me-2">
-                                            @csrf
+                                            ${gahscCsrfInput()}
                                             @method('DELETE')
                                             <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
                                         </form>
@@ -3840,7 +3826,7 @@
                 url: '{{ route("update-landing-statistics") }}',
                 type: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     stat_key: key,
                     stat_value: statValue,
                     use_dynamic: useDynamic
@@ -5227,7 +5213,7 @@
                 url: "{{ route('approved-online-admission') }}",
                 data: {
                     id: id,
-                    _token: '{{ csrf_token() }}'
+                    _token: gahscCsrf()
                 },
                 success: function(response) {
                     if (response.status == 200) {
@@ -5258,7 +5244,7 @@
                 url: "{{ route('delete-online-admission') }}",
                 data: {
                     id: id,
-                    _token: '{{ csrf_token() }}'
+                    _token: gahscCsrf()
                 },
                 success: function(response) {
                     if (response.status == 200) {
@@ -5555,7 +5541,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let id = $(this).data('id');
             $.post({
                 url: '{{ route("admin-old-student-admission-approve") }}',
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status == 200) {
                         $('.result-old-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -5583,7 +5569,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: '{{ route("admin-old-student-admission-reject") }}',
                 method: 'POST',
-                data: { id: id, val: reason, _token: '{{ csrf_token() }}' },
+                data: { id: id, val: reason, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status === 200) {
                         $('.result-old-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -5607,7 +5593,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: "{{ route('academics-22-26-fetch-courses-by-dept') }}",
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: val },
+                data: { _token: gahscCsrf(), department: val },
                 success: function(response) {
                     var courses = (response && response.courses) ? response.courses : [];
                     if (courses.length) {
@@ -5944,7 +5930,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var id = $(this).data('id');
             $.post({
                 url: '{{ route("admin-student-226-admission-approve") }}',
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status == 200) {
                         $('.result-s226-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -5972,7 +5958,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: '{{ route("admin-student-226-admission-reject") }}',
                 method: 'POST',
-                data: { id: id, val: reason, _token: '{{ csrf_token() }}' },
+                data: { id: id, val: reason, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status === 200) {
                         $('.result-s226-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -6207,7 +6193,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var $course = $('#s226-subject-course-filter');
             $course.html('<option value="">-- Select Department First --</option>').prop('disabled', true);
             if (!dept) return;
-            $.post('{{ route("academics-22-26-fetch-courses-by-dept") }}', { _token: '{{ csrf_token() }}', department: dept }, function(res) {
+            $.post('{{ route("academics-22-26-fetch-courses-by-dept") }}', { _token: gahscCsrf(), department: dept }, function(res) {
                 var courses = (res && res.courses) ? res.courses : [];
                 if (!courses.length) return;
                 var html = '<option value="">-- All Courses --</option>';
@@ -6256,7 +6242,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var $course = $('#s226-syllabus-course');
             $course.html('<option value="">-- Select Course --</option>').prop('disabled', true);
             if (!dept) return;
-            $.post('{{ route("academics-22-26-fetch-courses-by-dept") }}', { _token: '{{ csrf_token() }}', department: dept }, function(res) {
+            $.post('{{ route("academics-22-26-fetch-courses-by-dept") }}', { _token: gahscCsrf(), department: dept }, function(res) {
                 var courses = (res && res.courses) ? res.courses : [];
                 if (!courses.length) return;
                 var html = '<option value="">-- Select Course --</option>';
@@ -6816,7 +6802,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 data: {
                     id: id,
                     val: val,
-                    _token: '{{ csrf_token() }}'
+                    _token: gahscCsrf()
                 },
                 success: function(response) {
                     if (response.status === 200) {
@@ -7069,7 +7055,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 url: "{{ route('delete-department') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     id: id
                 },
                 success: function(response) {
@@ -7170,7 +7156,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var url = forEdit ? "{{ route('course-fetch') }}" : "{{ route('courses-for-syllabus') }}";
             $.ajax({
                 url: url, method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                data: { _token: gahscCsrf(), department: dept },
                 success: function(r) {
                     if (!forEdit && r.all_added) {
                         $sel.html('<option value="">All courses added</option>');
@@ -7186,7 +7172,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         function fetchSyllabusCourseDetails(name, cb) {
             $.ajax({
                 url: "{{ route('duration-fetch') }}", method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: name },
+                data: { _token: gahscCsrf(), department: name },
                 success: function(r){ if(r.status==200 && r.course && r.course.length) cb(r.course[0]); }
             });
         }
@@ -7632,7 +7618,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const id=$(this).data('id'), $row=$(this).closest('tr');
             $.ajax({
                 url: "{{ route('delete-syllabus') }}", method: 'DELETE',
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(r) {
                     if(r.status==200) {
                         $row.fadeOut(300, function(){ $(this).remove(); });
@@ -8185,7 +8171,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             if (!confirm('Are you sure you want to ' + action + ' this institute?')) return;
 
             $.post("{{ route('toggle-institute-status') }}", {
-                _token: "{{ csrf_token() }}",
+                _token: gahscCsrf(),
                 'institute-id': id
             }, function(response) {
                 let newStatus = response.institute_status;
@@ -8221,7 +8207,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     department: department,
                     page: page,
                     search: search,
-                    _token: "{{ csrf_token() }}"
+                    _token: gahscCsrf()
                 },
                 success: function(response) {
                     if (response.status == 200) {
@@ -8444,7 +8430,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 $.ajax({
                     url: "{{ route('fetch-syllabus-by-department') }}",
                     method: 'POST',
-                    data: { department: dept, _token: '{{ csrf_token() }}' },
+                    data: { department: dept, _token: gahscCsrf() },
                     success: function(r) {
                         let courses = [];
                         if (r.status == 200) {
@@ -8538,7 +8524,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $.ajax({
                         url: "{{ route('fetch-syllabus-by-department') }}",
                         method: 'POST',
-                        data: { department: dept, course: course, _token: '{{ csrf_token() }}' },
+                        data: { department: dept, course: course, _token: gahscCsrf() },
                         success: function(r) {
                             if (r.status == 200) {
                                 renderTable(r.data);
@@ -8572,7 +8558,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: "{{ route('syllabus-check-hours') }}",
                 method: 'POST',
-                data: { course: course, _token: '{{ csrf_token() }}' },
+                data: { course: course, _token: gahscCsrf() },
                 success: function(r) {
                     if (!r || r.status !== 200) { $result.empty(); return; }
                     syllabusCourseHours = r.course_hours;
@@ -8607,7 +8593,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: "{{ route('fetch-syllabus-by-department') }}",
                 method: 'POST',
-                data: { department: dept, course: course, _token: '{{ csrf_token() }}' },
+                data: { department: dept, course: course, _token: gahscCsrf() },
                 success: function(r) {
                     if (r.status != 200 || !r.data || r.data.length === 0) return;
                     const rows = r.data;
@@ -8676,7 +8662,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: "{{ route('syllabus-save-hours') }}",
                 method: 'POST',
-                data: { course: course, hours: hours, _token: '{{ csrf_token() }}' },
+                data: { course: course, hours: hours, _token: gahscCsrf() },
                 success: function(r) {
                     if (r.status == 200) {
                         $('#syllabus-hours-editor').addClass('d-none').empty();
@@ -8747,7 +8733,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 method: 'DELETE',
                 data: {
                     id: id,
-                    _token: "{{ csrf_token() }}"
+                    _token: gahscCsrf()
                 },
                 success: function(response) {
                     if (response.status === 200) {
@@ -9177,7 +9163,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 $.ajax({
                     url: '{{ route("admin-passout-direct") }}',
                     method: 'POST',
-                    data: { _token: '{{ csrf_token() }}', enrollment_no: enroll },
+                    data: { _token: gahscCsrf(), enrollment_no: enroll },
                     success: function(data) {
                         if (data.status === 200) {
                             $('.passout-direct-result').html('<div class="alert alert-success fze">' + data.message + '</div>');
@@ -9205,7 +9191,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 $.ajax({
                     url: '{{ url("passout/approve") }}/' + id,
                     method: 'POST',
-                    headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+                    headers: { 'X-CSRF-TOKEN': gahscCsrf() },
                     success: function(data) {
                         alert(data.message);
                         btn.prop('disabled', false).text('Approve');
@@ -9234,7 +9220,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 $.ajax({
                     url: '{{ url("passout/reject") }}/' + id,
                     method: 'POST',
-                    data: { _token: '{{ csrf_token() }}', rejection_reason: reason },
+                    data: { _token: gahscCsrf(), rejection_reason: reason },
                     success: function(data) {
                         $('.reject-passout-result').html('<div class="alert alert-success fze">' + data.message + '</div>');
                         setTimeout(function() { $('#rejectPassoutModal').modal('hide'); }, 1000);
@@ -9256,7 +9242,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         //  - No-syllabus department → only the set current session (no old
         //    sessions), validated against the session start/end dates and
         //    today's world time.
-        var noSyllabusDeptList = @json($noSyllabusDepartments ?? []);
+        var noSyllabusDeptList = (window.gahscAdminData || {}).noSyllabus || [];
         function filterAdmissionSessions(dept) {
             var $sel = $('#applicant-session');
             if (!$sel.length) return;
@@ -9287,7 +9273,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 url: "{{ route('course-fetch') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     department: val
                 },
                 success: function(response) {
@@ -9416,7 +9402,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 url: "{{ route('academics-old-fetch-courses-by-dept') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     department: val
                 },
                 success: function(response) {
@@ -9739,7 +9725,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
             $.post({
                 url: "{{ route('approved-center-admission') }}",
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(response) {
                     btn.prop('disabled', false).html('<i class="bi bi-check-circle"></i> Approve');
                     if (response.status == 200) {
@@ -9782,7 +9768,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: "{{ route('reject-institute-admission') }}",
                 method: "POST",
-                data: { id: id, val: val, _token: '{{ csrf_token() }}' },
+                data: { id: id, val: val, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status === 200) {
                         $('.show-result-institute-application').html(`
@@ -9821,7 +9807,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let id = $(this).data('id');
             $.post({
                 url: "{{ route('delete-institute-admission') }}",
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status == 200) {
                         const toastEl = document.getElementById('liveToast');
@@ -9843,7 +9829,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 $.ajax({
                     url: "{{ route('course-fetch') }}",
                     method: 'POST',
-                    data: { _token: '{{ csrf_token() }}', department: val },
+                    data: { _token: gahscCsrf(), department: val },
                     success: function(response) {
                         $(courseSelector).html('<option value="">Choose Course</option>');
                         if (response.status == 200) {
@@ -9863,7 +9849,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: "{{ route('course-fetch') }}",
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: val },
+                data: { _token: gahscCsrf(), department: val },
                 success: function(response) {
                     $('#batch-course').html('<option value="">Choose Course</option>');
                     if (response.status == 200) {
@@ -9976,7 +9962,7 @@ $(document).on('click', '.edit-session-btn', function() {
                 url: "{{ route('academics-update-session', ['id' => '__ID__']) }}".replace('__ID__', id),
                 method: 'PATCH',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     'session-name': name,
                     'session-start-date': startDate,
                     'session-end-date': endDate,
@@ -10050,7 +10036,7 @@ $(document).on('click', '.edit-session-btn', function() {
             $.ajax({
                 url: "{{ route('academics-toggle-session-status', ':id') }}".replace(':id', id),
                 method: 'PATCH',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status === 'success') {
                         fetchSessionIndex();
@@ -10081,7 +10067,7 @@ $(document).on('click', '.edit-session-btn', function() {
             $.ajax({
                 url: "{{ route('academics-set-current-session', ':id') }}".replace(':id', id),
                 method: 'PATCH',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status === 'success') {
                         // Refresh table so all rows update correctly
@@ -10116,7 +10102,7 @@ $(document).on('change', '#occupied-department', function() {
     $.ajax({
         url: "{{ route('fetchcourse-by-department') }}",
         method: 'POST',
-        data: { _token: '{{ csrf_token() }}', department: dept, all: 1 },
+        data: { _token: gahscCsrf(), department: dept, all: 1 },
         success: function(r) {
             if (r.status == 200) {
                 $.each(r.data, function(_, v) {
@@ -10356,7 +10342,7 @@ const rows = r.data.map((item, i) => {
             $.ajax({
                 url: '/academics/occupied/' + id,
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', _method: 'PATCH', total_seat: val },
+                data: { _token: gahscCsrf(), _method: 'PATCH', total_seat: val },
                 success: function(r) {
                     if (r.status === 'success') loadOccupiedTable();
                 },
@@ -10371,7 +10357,7 @@ const rows = r.data.map((item, i) => {
             $.ajax({
                 url: '/academics/occupied/' + id,
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', _method: 'DELETE' },
+                data: { _token: gahscCsrf(), _method: 'DELETE' },
                 success: function(r) {
                     if (r.status === 'success') loadOccupiedTable();
                 },
@@ -10455,7 +10441,7 @@ function dsFormatDisplay(dateStr) {
             if (!dept) return;
             $.ajax({
                 url: "{{ route('course-fetch') }}", method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                data: { _token: gahscCsrf(), department: dept },
                 success: function(r) {
                     if (r.status === 200 && r.course && r.course.length) {
                         $('#ds-course').prop('disabled', false);
@@ -10477,7 +10463,7 @@ function dsFormatDisplay(dateStr) {
             if (!dept || !course) return;
             $.ajax({
                 url: "{{ route('datesheet-year-sems') }}", method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, course: course },
+                data: { _token: gahscCsrf(), department: dept, course: course },
                 success: function(r) {
                     if (r.status === 200 && r.options && r.options.length) {
                         $('#ds-year-sem').prop('disabled', false);
@@ -10548,7 +10534,7 @@ function dsFormatDisplay(dateStr) {
         function dsLoadSubjects(dept, course, year, semester, session, batch, calYear, examHeld) {
             $('#ds-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading subjects...</div>');
             $('#ds-entry-section, #ds-view-section').hide();
-            const sp = { _token: '{{ csrf_token() }}', department: dept, course: course };
+            const sp = { _token: gahscCsrf(), department: dept, course: course };
             if (year)     sp.year     = year;
             if (semester) sp.semester = semester;
             $.ajax({
@@ -10677,7 +10663,7 @@ function dsFormatDisplay(dateStr) {
             $('#ds-save-msg').html('');
             $.ajax({
                 url: "{{ route('datesheet-save') }}", method: 'POST', contentType: 'application/json',
-                data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
+                data: JSON.stringify({ _token: gahscCsrf(), department: dept, course: course,
                     year: year, semester: semester, session: session, batch: batch,
                     cal_year: calYear, exam_held: dsFormatToMMYYYY(examHeld), subjects: subjects }),
                 success: function(r) {
@@ -10795,7 +10781,7 @@ function dsFormatDisplay(dateStr) {
 
             $.ajax({
                 url: "{{ route('datesheet-save') }}", method: 'POST', contentType: 'application/json',
-                data: JSON.stringify({ _token: '{{ csrf_token() }}', id: id,
+                data: JSON.stringify({ _token: gahscCsrf(), id: id,
                     department: dept, course: course, session: session, batch: batch,
                     exam_held: examHeld, subjects: [{
                         subject_name: $('#ds-edit-subject').val(),
@@ -10828,7 +10814,7 @@ function dsFormatDisplay(dateStr) {
             btn.prop('disabled', true);
             $.ajax({
                 url: "{{ route('datesheet-delete-row') }}", method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}', id: id },
+                data: { _token: gahscCsrf(), id: id },
                 success: function(r) {
                     if (r.status === 200) {
                         dsLoadAllRecords();
@@ -10845,7 +10831,7 @@ function dsFormatDisplay(dateStr) {
             btn.prop('disabled', true);
             $.ajax({
                 url: "{{ route('datesheet-delete-group') }}", method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}', key: key },
+                data: { _token: gahscCsrf(), key: key },
                 success: function(r) {
                     if (r.status === 200) {
                         dsLoadAllRecords();
@@ -10892,7 +10878,7 @@ function dsFormatDisplay(dateStr) {
             if (!dept) return;
             $.ajax({
                 url: "{{ route('course-fetch') }}", method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                data: { _token: gahscCsrf(), department: dept },
                 success: function(r) {
                     if (r.status === 200 && r.course && r.course.length) {
                         $.each(r.course, function(_, c) {
@@ -10912,7 +10898,7 @@ function dsFormatDisplay(dateStr) {
             if (!dept || !course) return;
             $.ajax({
                 url: "{{ route('exam-held-year-sems') }}", method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, course: course },
+                data: { _token: gahscCsrf(), department: dept, course: course },
                 success: function(r) {
                     if (r.status === 200 && r.options && r.options.length) {
                         $('#eh-year-sem').prop('disabled', false);
@@ -11074,7 +11060,7 @@ function dsFormatDisplay(dateStr) {
             $('#eh-save-msg').html('');
             $.ajax({
                 url: "{{ route('exam-held-save') }}", method: 'POST', contentType: 'application/json',
-                data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
+                data: JSON.stringify({ _token: gahscCsrf(), department: dept, course: course,
                     year: year, semester: semester, session: session, calendar_year: calendarYear, batch: batch,
                     exam_held: ehFormatToMMYYYY(examHeld), 
                     date_of_publication: $('#eh-date-publication').val(),
@@ -11127,7 +11113,7 @@ function dsFormatDisplay(dateStr) {
             
             $.ajax({
                 url: "{{ route('exam-held-save') }}", method: 'POST', contentType: 'application/json',
-                data: JSON.stringify({ _token: '{{ csrf_token() }}', id: id,
+                data: JSON.stringify({ _token: gahscCsrf(), id: id,
                     session: session, batch: batch,
                     exam_held: examHeld,
                     date_of_publication: $('#eh-edit-date-publication').val(),
@@ -11190,7 +11176,7 @@ function dsFormatDisplay(dateStr) {
             btn.prop('disabled', true);
             $.ajax({
                 url: "{{ route('exam-held-delete-row') }}", method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}', id: id },
+                data: { _token: gahscCsrf(), id: id },
                 success: function(r) { 
                     if (r.status === 200) { 
                         btn.closest('tr').fadeOut(300, function() { $(this).remove(); });
@@ -11205,7 +11191,7 @@ function dsFormatDisplay(dateStr) {
             let enroll = $(this).data('enrollmentno');
             $.post({
                 url: "{{ route('approve-centre-old-student') }}",
-                data: { enroll: enroll, _token: '{{ csrf_token() }}' },
+                data: { enroll: enroll, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status == 200) {
                         $(document).find('.view-result-old-students-from-centre').html(`
@@ -11230,7 +11216,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: "{{ route('reject-institute-admission') }}",
                 method: "POST",
-                data: { id: id, val: val, _token: '{{ csrf_token() }}' },
+                data: { id: id, val: val, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status === 200) {
                         $('.show-result-institute-old-application').html(`
@@ -11774,7 +11760,7 @@ function dsFormatDisplay(dateStr) {
                                     url: '/academics/batches/delete-by-course-session',
                                     type: 'DELETE',
                                     data: {
-                                        _token: '{{ csrf_token() }}',
+                                        _token: gahscCsrf(),
                                         course: course,
                                         session: session
                                     },
@@ -11794,7 +11780,7 @@ function dsFormatDisplay(dateStr) {
                                 url: '/academics/batches/toggle-status',
                                 type: 'PATCH',
                                 data: {
-                                    _token: '{{ csrf_token() }}',
+                                    _token: gahscCsrf(),
                                     course: course,
                                     session: session
                                 },
@@ -11862,7 +11848,7 @@ function dsFormatDisplay(dateStr) {
                 'batch-course': $('#batch-course').val(),
                 'batch-session': $('#batch-session').val(),
                 'batch-months-for-form': $('#batch-months-for-form').val(),
-                '_token': '{{ csrf_token() }}'
+                '_token': gahscCsrf()
             };
 
             if (!formData['batch-course'] || !formData['batch-session']) {
@@ -11979,7 +11965,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: "{{ route('fetchcourse-by-department') }}",
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, page: page, search: search },
+                data: { _token: gahscCsrf(), department: dept, page: page, search: search },
                 success: function (res) {
                     if (res.status != 200 || !res.data || res.data.length === 0) {
                         if (search !== '') {
@@ -12109,7 +12095,7 @@ function dsFormatDisplay(dateStr) {
                 url: "{{ route('admin-center-fees-save') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     department: dept,
                     course: course,
                     duration: duration,
@@ -12277,7 +12263,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: "{{ route('fetchcourse-by-department') }}",
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, page: page, search: search },
+                data: { _token: gahscCsrf(), department: dept, page: page, search: search },
                 success: function (res) {
                     // Ignore stale responses if the admin switched departments meanwhile
                     if (dept !== lastCfViewDept || currentCfViewPage !== page) return;
@@ -12438,7 +12424,7 @@ function dsFormatDisplay(dateStr) {
                 url: "{{ route('admin-center-fees-save') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     department: dept,
                     course: course,
                     duration: duration,
@@ -12479,7 +12465,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: `/admin/center-fees/${id}`,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function () {
                     showLiveToast('success', 'Deleted', `Center fee for "${course}" removed.`);
                     delete cfViewFeesCache[dept];
@@ -12602,7 +12588,7 @@ function dsFormatDisplay(dateStr) {
                 $.ajax({
                     url: "{{ route('academics-old-fetch-courses-by-dept') }}",
                     method: 'POST',
-                    data: { _token: '{{ csrf_token() }}', department: deptName },
+                    data: { _token: gahscCsrf(), department: deptName },
                     success: function (res) {
                         if (token !== ocfAddLoadToken) return; // stale response
                         ocfAddCourses = res.courses || [];
@@ -12770,7 +12756,7 @@ function dsFormatDisplay(dateStr) {
                 url: "{{ route('academics-old-center-fees-save') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     department: dept,
                     course: course,
                     duration: duration,
@@ -12907,7 +12893,7 @@ function dsFormatDisplay(dateStr) {
                 $.ajax({
                     url: "{{ route('academics-old-fetch-courses-by-dept') }}",
                     method: 'POST',
-                    data: { _token: '{{ csrf_token() }}', department: deptName },
+                    data: { _token: gahscCsrf(), department: deptName },
                     success: function (res) {
                         if (deptName !== lastOcfViewDept) return; // stale response
                         ocfViewCourses = res.courses || [];
@@ -13082,7 +13068,7 @@ function dsFormatDisplay(dateStr) {
                 url: "{{ route('academics-old-center-fees-save') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     department: dept,
                     course: course,
                     duration: duration,
@@ -13119,7 +13105,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: `/academics-old/center-fees/${id}`,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function () {
                     showLiveToast('success', 'Deleted', `Old center fee for "${course}" removed.`);
                     delete ocfViewFeesCache[dept];
@@ -13215,7 +13201,7 @@ function dsFormatDisplay(dateStr) {
                 url: "{{ route('admin-institute-affiliations-save') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     field_type: $('#affiliation-field').val(),
                     value: $('#affiliation-value').val()
                 },
@@ -13244,7 +13230,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: `/admin/institute-affiliations/${id}`,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function (res) {
                     showLiveToast('success', 'Deleted', res.message || 'Affiliation option deleted.');
                     loadInstituteAffiliations();
@@ -13341,7 +13327,7 @@ function dsFormatDisplay(dateStr) {
                 url: '{{ route("academics-add-batch") }}',
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     'batch-department': department,
                     'batch-course': course,
                     'batch-session': session,
@@ -13566,7 +13552,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: url,
             type: 'POST',
-            data: { _token: '{{ csrf_token() }}', semester_id: semesterId, exam_held_id: examHeldId },
+            data: { _token: gahscCsrf(), semester_id: semesterId, exam_held_id: examHeldId },
             success: function(response) {
                 btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Confirm Approval');
                 if (response.status === 200) {
@@ -13614,7 +13600,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: url,
             type: 'POST',
-            data: { _token: '{{ csrf_token() }}', semester_id: semesterId, reason: reason },
+            data: { _token: gahscCsrf(), semester_id: semesterId, reason: reason },
             success: function(response) {
                 btn.prop('disabled', false).html('<i class="bi bi-x-circle me-1"></i>Confirm Rejection');
                 if (response.status === 200) {
@@ -14050,7 +14036,7 @@ function dsFormatDisplay(dateStr) {
         var id = btn.data('id');
         $.post({
             url: '{{ route("approved-online-admission") }}',
-            data: { id: id, _token: '{{ csrf_token() }}' },
+            data: { id: id, _token: gahscCsrf() },
             success: function(response) {
                 if (response.status == 200) {
                     $('.result-online-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -14086,7 +14072,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("reject-online-admission") }}',
             method: 'POST',
-            data: { id: id, val: val, _token: '{{ csrf_token() }}' },
+            data: { id: id, val: val, _token: gahscCsrf() },
             success: function(response) {
                 if (response.status === 200) {
                     $('.result-online-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -14113,7 +14099,7 @@ function dsFormatDisplay(dateStr) {
         if (!confirm('Are you sure you want to delete this application?')) return;
         $.post({
             url: '{{ route("delete-online-admission") }}',
-            data: { id: id, _token: '{{ csrf_token() }}' },
+            data: { id: id, _token: gahscCsrf() },
             success: function(response) {
                 if (response.status == 200) {
                     showLiveToast('success', 'Deleted', response.message);
@@ -14136,7 +14122,7 @@ function dsFormatDisplay(dateStr) {
         }
         $.post({
             url: '{{ route("save-online-enrollment") }}',
-            data: { application_no: appNo, enrollment_no: enrollmentNo, _token: '{{ csrf_token() }}' },
+            data: { application_no: appNo, enrollment_no: enrollmentNo, _token: gahscCsrf() },
             success: function(response) {
                 if (response.status == 200) {
                     showLiveToast('success', 'Saved', response.message);
@@ -14192,7 +14178,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("toggle-career-path-visibility") }}',
                 type: 'POST',
-                data: { _token: '{{ csrf_token() }}', id: id, is_visible: isChecked ? 1 : 0 },
+                data: { _token: gahscCsrf(), id: id, is_visible: isChecked ? 1 : 0 },
                 success: function(response) {
                     if (response.status == 'success') {
                         $('.show-career-path-content-view-data').html('<div class="alert alert-success fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
@@ -14211,7 +14197,7 @@ function dsFormatDisplay(dateStr) {
                 const content = response.length ? response.map((item, index) => {
                     const deleteUrl = '{{ route("delete-career-path-content", ":id") }}'.replace(':id', item.id);
                     const checked = item.is_visible ? 'checked' : '';
-                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input career-path-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-career-path-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-career-path-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="career-path-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
+                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input career-path-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-career-path-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-career-path-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="career-path-delete me-2">' + gahscCsrfInput() + '@method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
                 }).join('') : '<p>No content found.</p>';
                 $('#career-path-content-view-data-table tbody').html(content);
             }).fail(function() { alert('An error occurred while fetching career path data.'); });
@@ -14360,7 +14346,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("toggle-aha-edge-visibility") }}',
                 type: 'POST',
-                data: { _token: '{{ csrf_token() }}', id: id, is_visible: isChecked ? 1 : 0 },
+                data: { _token: gahscCsrf(), id: id, is_visible: isChecked ? 1 : 0 },
                 success: function(response) {
                     if (response.status == 'success') {
                         $('.show-aha-edge-content-view-data').html('<div class="alert alert-success fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
@@ -14379,7 +14365,7 @@ function dsFormatDisplay(dateStr) {
                 const content = response.length ? response.map((item, index) => {
                     const deleteUrl = '{{ route("delete-aha-edge-content", ":id") }}'.replace(':id', item.id);
                     const checked = item.is_visible ? 'checked' : '';
-                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input aha-edge-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-aha-edge-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-aha-edge-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="aha-edge-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
+                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: {{ brand('primary', '#7a0202') }} !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input aha-edge-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: {{ brand('primary', '#7a0202') }} !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-aha-edge-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-aha-edge-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="aha-edge-delete me-2">' + gahscCsrfInput() + '@method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
                 }).join('') : '<p>No content found.</p>';
                 $('#aha-edge-content-view-data-table tbody').html(content);
             }).fail(function() { alert('An error occurred while fetching AHA Edge data.'); });
@@ -14556,7 +14542,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("toggle-admin-info") }}',
                 type: 'POST',
-                data: { _token: '{{ csrf_token() }}', is_active: isChecked ? 1 : 0 },
+                data: { _token: gahscCsrf(), is_active: isChecked ? 1 : 0 },
                 success: function(response) {
                     if (response.status == 'success') {
                         $('#admin-info-form').find('.admin-info-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
@@ -14620,7 +14606,7 @@ function dsFormatDisplay(dateStr) {
 
         $(document).on('click', '.contact-message-toggle', function() {
             const id = $(this).data('id');
-            $.post('{{ route("toggle-contact-message-read") }}', { id: id, _token: '{{ csrf_token() }}' })
+            $.post('{{ route("toggle-contact-message-read") }}', { id: id, _token: gahscCsrf() })
                 .done(function() { loadContactMessages(); })
                 .fail(function() { alert('Could not update this message.'); });
         });
@@ -14628,7 +14614,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.contact-message-delete', function() {
             if (!confirm('Delete this message permanently?')) return;
             const id = $(this).data('id');
-            $.post('{{ route("delete-contact-message") }}', { id: id, _token: '{{ csrf_token() }}' })
+            $.post('{{ route("delete-contact-message") }}', { id: id, _token: gahscCsrf() })
                 .done(function() { loadContactMessages(); })
                 .fail(function() { alert('Could not delete this message.'); });
         });
@@ -14816,7 +14802,7 @@ function dsFormatDisplay(dateStr) {
                 responsibilities: careerJobField('responsibilities').val(),
                 posted_at: careerJobField('posted').val(),
                 is_active: careerJobField('active').is(':checked') ? 1 : 0,
-                _token: '{{ csrf_token() }}'
+                _token: gahscCsrf()
             };
             $result.html('<div class="alert alert-info fze">Saving...</div>');
             $.post('{{ route("save-career-job") }}', payload)
@@ -14834,7 +14820,7 @@ function dsFormatDisplay(dateStr) {
         });
 
         $(document).on('click', '.career-job-toggle', function() {
-            $.post('{{ route("toggle-career-job-status") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+            $.post('{{ route("toggle-career-job-status") }}', { id: $(this).data('id'), _token: gahscCsrf() })
                 .done(function(res) {
                     $('.career-job-form-result').html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
                     loadCareerJobs();
@@ -14844,7 +14830,7 @@ function dsFormatDisplay(dateStr) {
 
         $(document).on('click', '.career-job-delete', function() {
             if (!confirm('Delete this job posting? Applications already received are kept.')) return;
-            $.post('{{ route("delete-career-job") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+            $.post('{{ route("delete-career-job") }}', { id: $(this).data('id'), _token: gahscCsrf() })
                 .done(function(res) {
                     resetCareerJobForm();
                     $('.career-job-form-result').html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
@@ -14990,14 +14976,14 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '#career-applications-refresh', loadCareerApplications);
 
         $(document).on('click', '.career-application-toggle', function() {
-            $.post('{{ route("toggle-career-application-read") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+            $.post('{{ route("toggle-career-application-read") }}', { id: $(this).data('id'), _token: gahscCsrf() })
                 .done(function() { loadCareerApplications(); })
                 .fail(function() { alert('Could not update this application.'); });
         });
 
         $(document).on('click', '.career-application-delete', function() {
             if (!confirm('Delete this application and its resume permanently?')) return;
-            $.post('{{ route("delete-career-application") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+            $.post('{{ route("delete-career-application") }}', { id: $(this).data('id'), _token: gahscCsrf() })
                 .done(function() { loadCareerApplications(); })
                 .fail(function() { alert('Could not delete this application.'); });
         });
@@ -15264,7 +15250,7 @@ function dsFormatDisplay(dateStr) {
 
             // Opening a registration marks it as read (the badge clears).
             if (!reg.is_read) {
-                $.post('{{ route("toggle-employer-registration-read") }}', { id: reg.id, _token: '{{ csrf_token() }}' })
+                $.post('{{ route("toggle-employer-registration-read") }}', { id: reg.id, _token: gahscCsrf() })
                     .done(function() { loadEmployerRegistrations(true); });
             }
         }
@@ -15272,14 +15258,14 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.employer-registration-view', function() { openEmployerRegistration($(this).data('id')); });
 
         $(document).on('click', '.employer-registration-toggle', function() {
-            $.post('{{ route("toggle-employer-registration-read") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+            $.post('{{ route("toggle-employer-registration-read") }}', { id: $(this).data('id'), _token: gahscCsrf() })
                 .done(function() { loadEmployerRegistrations(true); })
                 .fail(function() { alert('Could not update this registration.'); });
         });
 
         $(document).on('click', '.employer-registration-delete', function() {
             if (!confirm('Delete this registration and its uploaded document permanently?')) return;
-            $.post('{{ route("delete-employer-registration") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+            $.post('{{ route("delete-employer-registration") }}', { id: $(this).data('id'), _token: gahscCsrf() })
                 .done(function() { loadEmployerRegistrations(true); })
                 .fail(function() { alert('Could not delete this registration.'); });
         });
@@ -15297,7 +15283,7 @@ function dsFormatDisplay(dateStr) {
                 id: currentEmployerRegistration.id,
                 status: status,
                 admin_note: note,
-                _token: '{{ csrf_token() }}'
+                _token: gahscCsrf()
             }).done(function(res) {
                 currentEmployerRegistration.status = status;
                 currentEmployerRegistration.status_label = res.status_label;
@@ -15601,7 +15587,7 @@ function dsFormatDisplay(dateStr) {
             bootstrap.Modal.getOrCreateInstance(document.getElementById('membershipSubmissionModal')).show();
 
             if (!sub.is_read) {
-                $.post('{{ route("toggle-membership-submission-read") }}', { id: sub.id, _token: '{{ csrf_token() }}' })
+                $.post('{{ route("toggle-membership-submission-read") }}', { id: sub.id, _token: gahscCsrf() })
                     .done(function() { loadMembershipSubmissions(true); });
             }
         }
@@ -15609,7 +15595,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.membership-submission-view', function() { openMembershipSubmission($(this).data('id')); });
 
         $(document).on('click', '.membership-submission-toggle', function() {
-            $.post('{{ route("toggle-membership-submission-read") }}', { id: $(this).data('id'), _token: '{{ csrf_token() }}' })
+            $.post('{{ route("toggle-membership-submission-read") }}', { id: $(this).data('id'), _token: gahscCsrf() })
                 .done(function() { loadMembershipSubmissions(true); })
                 .fail(function() { alert('Could not update this submission.'); });
         });
@@ -15625,7 +15611,7 @@ function dsFormatDisplay(dateStr) {
                 id: currentMembershipSubmission.id,
                 status: status,
                 admin_note: note,
-                _token: '{{ csrf_token() }}'
+                _token: gahscCsrf()
             }).done(function(res) {
                 currentMembershipSubmission.status = status;
                 currentMembershipSubmission.status_label = res.status_label;
@@ -15672,7 +15658,7 @@ function dsFormatDisplay(dateStr) {
             'become-a-volunteer': 'Become a Volunteer',
             'donate': 'Donate'
         };
-        const MEMBERSHIP_FORM_TITLES = @json(\App\Models\MembershipSubmission::TYPES);
+        const MEMBERSHIP_FORM_TITLES = (window.gahscAdminData || {}).membershipTitles || {};
         function loadMembershipContent(page) {
             const target = page || 'membership';
             $('#membership-content-title').text((MEMBERSHIP_PAGE_LABELS[target] || 'Membership') + ' — Page Content');
@@ -15911,7 +15897,7 @@ function dsFormatDisplay(dateStr) {
             if (!confirm(question)) return;
 
             $.post('{{ route("update-affiliation-application-status") }}', {
-                _token: '{{ csrf_token() }}',
+                _token: gahscCsrf(),
                 id: id,
                 status: status,
                 note: note
@@ -16108,7 +16094,7 @@ function dsFormatDisplay(dateStr) {
             if (!confirm(status === 'approved' ? 'Approve this examination form?' : 'Reject this examination form?')) return;
 
             $.post('{{ route("update-exam-form-application-status") }}', {
-                _token: '{{ csrf_token() }}',
+                _token: gahscCsrf(),
                 id: id,
                 status: status,
                 note: note
@@ -16548,7 +16534,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-old-delete-department") }}',
                 method: 'POST',
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(r) {
                     if (r.status === 'success') {
                         loadOldDepartments(1);
@@ -16743,7 +16729,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             $course.prop('disabled', true).html('<option value="">Loading courses...</option>');
-            $.post('{{ route("academics-old-fetch-courses-by-dept") }}', { _token: '{{ csrf_token() }}', department: dept }, function(res) {
+            $.post('{{ route("academics-old-fetch-courses-by-dept") }}', { _token: gahscCsrf(), department: dept }, function(res) {
                 var html = '<option value="">-- All Courses --</option>';
                 if (res.courses && res.courses.length > 0) {
                     $.each(res.courses, function(i, c) {
@@ -17108,7 +17094,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-old-toggle-session-status", ["id" => "__ID__"]) }}'.replace('__ID__', id),
                 method: 'PATCH',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function(r) {
                     loadAcademicsOldSessions();
                 },
@@ -17189,7 +17175,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-old-fetch-courses-by-dept") }}',
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                data: { _token: gahscCsrf(), department: dept },
                 success: function(res) {
                     var html = '<option value="">-- Select Course --</option>';
                     if (res.courses && res.courses.length > 0) {
@@ -17343,7 +17329,7 @@ function dsFormatDisplay(dateStr) {
                 'course': $('#academics-old-batch-course').val(),
                 'session': $('#academics-old-batch-session').val(),
                 'batch-months-for-form': $('#academics-old-batch-months-for-form').val(),
-                '_token': '{{ csrf_token() }}'
+                '_token': gahscCsrf()
             };
             if (!formData['course'] || !formData['session']) {
                 $form.find('.academics-old-add-batch-result').html('<div class="alert alert-danger fze">Please select department, course, and session</div>');
@@ -17382,7 +17368,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-old-toggle-batch-status") }}',
                 method: 'PATCH',
-                data: { _token: '{{ csrf_token() }}', course: course, session: session },
+                data: { _token: gahscCsrf(), course: course, session: session },
                 success: function(res) {
                     if (res.status === 'success') {
                         loadAcademicsOldBatchSchedules();
@@ -17416,7 +17402,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-old-fetch-courses-by-dept") }}',
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                data: { _token: gahscCsrf(), department: dept },
                 success: function(res) {
                     if (res.courses && res.courses.length > 0) {
                         $.each(res.courses, function(i, c) {
@@ -17437,7 +17423,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-old-exam-held-year-sems") }}',
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, course: course },
+                data: { _token: gahscCsrf(), department: dept, course: course },
                 success: function(res) {
                     if (res.status === 200 && res.options && res.options.length > 0) {
                         $('#academics-old-eh-year-sem').prop('disabled', false);
@@ -17615,7 +17601,7 @@ function dsFormatDisplay(dateStr) {
                 url: '{{ route("academics-old-add-exam-held") }}',
                 method: 'POST',
                 contentType: 'application/json',
-                data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
+                data: JSON.stringify({ _token: gahscCsrf(), department: dept, course: course,
                     year: year, semester: semester, session: session, calendar_year: calendarYear, batch: batch,
                     exam_held: examHeld,
                     date_of_publication: pubDate,
@@ -17664,7 +17650,7 @@ function dsFormatDisplay(dateStr) {
                 method: 'PATCH',
                 contentType: 'application/json',
                 data: JSON.stringify({
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     exam_held: $('#academics-old-eh-edit-exam-held').val(),
                     date_of_publication: $('#academics-old-eh-edit-date-publication').val(),
                     date_of_issue: $('#academics-old-eh-edit-date-issue').val()
@@ -17694,7 +17680,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ url("academics-old/exam-held") }}/' + id,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function(r) {
                     if (r.status === 'success') {
                         btn.closest('tr').fadeOut(300, function() { $(this).remove(); });
@@ -17727,7 +17713,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ url("academics-old/session") }}/' + id,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function() { loadAcademicsOldSessions(); },
                 error: function() { alert('Failed to delete session.'); }
             });
@@ -17779,7 +17765,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-old-delete-batch") }}',
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}', course: course, session: session },
+                data: { _token: gahscCsrf(), course: course, session: session },
                 success: function() {
                     btn.prop('disabled', false);
                     loadAcademicsOldBatchSchedules(); // silently refresh via view API, no page reload
@@ -17803,7 +17789,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-old-fetch-courses-by-dept") }}',
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                data: { _token: gahscCsrf(), department: dept },
                 success: function(res) {
                     $('#academics-old-occ-course').html('<option value="">Choose Course</option>');
                     if (res.courses && res.courses.length > 0) {
@@ -18078,7 +18064,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ url("academics-old/occupied") }}/' + id,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function() { loadAcademicsOldOccupied(); },
                 error: function() { alert('Failed to delete.'); }
             });
@@ -18169,7 +18155,7 @@ function dsFormatDisplay(dateStr) {
                 $.ajax({
                     url: "{{ route('academics-22-26-fetch-courses-by-dept') }}",
                     method: 'POST',
-                    data: { _token: '{{ csrf_token() }}', department: deptName },
+                    data: { _token: gahscCsrf(), department: deptName },
                     success: function (res) {
                         if (token !== ocf226AddLoadToken) return; // stale response
                         ocf226AddCourses = res.courses || [];
@@ -18340,7 +18326,7 @@ function dsFormatDisplay(dateStr) {
                 url: "{{ route('academics-22-26-center-fees-save') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     department: dept,
                     course: course,
                     duration: duration,
@@ -18480,7 +18466,7 @@ function dsFormatDisplay(dateStr) {
                 $.ajax({
                     url: "{{ route('academics-22-26-fetch-courses-by-dept') }}",
                     method: 'POST',
-                    data: { _token: '{{ csrf_token() }}', department: deptName },
+                    data: { _token: gahscCsrf(), department: deptName },
                     success: function (res) {
                         if (deptName !== lastOcf226ViewDept) return; // stale response
                         ocf226ViewCourses = res.courses || [];
@@ -18659,7 +18645,7 @@ function dsFormatDisplay(dateStr) {
                 url: "{{ route('academics-22-26-center-fees-save') }}",
                 method: 'POST',
                 data: {
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     department: dept,
                     course: course,
                     duration: duration,
@@ -18697,7 +18683,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: `/academics-22-26/center-fees/${id}`,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function () {
                     showLiveToast('success', 'Deleted', `Old center fee for "${course}" removed.`);
                     delete ocf226ViewFeesCache[dept];
@@ -18836,7 +18822,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-delete-department") }}',
                 method: 'POST',
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(r) {
                     if (r.status === 'success') {
                         loadDepartments226(1);
@@ -19184,7 +19170,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-toggle-session-status", ["id" => "__ID__"]) }}'.replace('__ID__', id),
                 method: 'PATCH',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function(r) {
                     loadAcademics226Sessions();
                 },
@@ -19266,7 +19252,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-set-current-session", ["id" => "__ID__"]) }}'.replace('__ID__', id),
                 method: 'PATCH',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function(r) {
                     loadAcademics226Sessions();
                     if (r.status === 'success' && typeof showLiveToast === 'function') {
@@ -19296,7 +19282,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-clear-current-session") }}',
                 method: 'PATCH',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function(r) {
                     loadAcademics226Sessions();
                     if (typeof showLiveToast === 'function') {
@@ -19335,7 +19321,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-fetch-courses-by-dept") }}',
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                data: { _token: gahscCsrf(), department: dept },
                 success: function(res) {
                     var html = '<option value="">-- Select Course --</option>';
                     if (res.courses && res.courses.length > 0) {
@@ -19488,7 +19474,7 @@ function dsFormatDisplay(dateStr) {
                 'course': $('#academics-22-26-batch-course').val(),
                 'session': $('#academics-22-26-batch-session').val(),
                 'batch-months-for-form': $('#academics-22-26-batch-months-for-form').val(),
-                '_token': '{{ csrf_token() }}'
+                '_token': gahscCsrf()
             };
             if (!formData['course'] || !formData['session']) {
                 $form.find('.academics-22-26-add-batch-result').html('<div class="alert alert-danger fze">Please select department, course, and session</div>');
@@ -19527,7 +19513,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-toggle-batch-status") }}',
                 method: 'PATCH',
-                data: { _token: '{{ csrf_token() }}', course: course, session: session },
+                data: { _token: gahscCsrf(), course: course, session: session },
                 success: function(res) {
                     if (res.status === 'success') {
                         loadAcademics226BatchSchedules();
@@ -19560,7 +19546,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-fetch-courses-by-dept") }}',
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                data: { _token: gahscCsrf(), department: dept },
                 success: function(res) {
                     if (res.courses && res.courses.length > 0) {
                         $.each(res.courses, function(i, c) {
@@ -19581,7 +19567,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-exam-held-year-sems") }}',
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, course: course },
+                data: { _token: gahscCsrf(), department: dept, course: course },
                 success: function(res) {
                     if (res.status === 200 && res.options && res.options.length > 0) {
                         $('#academics-22-26-eh-year-sem').prop('disabled', false);
@@ -19758,7 +19744,7 @@ function dsFormatDisplay(dateStr) {
                 url: '{{ route("academics-22-26-add-exam-held") }}',
                 method: 'POST',
                 contentType: 'application/json',
-                data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
+                data: JSON.stringify({ _token: gahscCsrf(), department: dept, course: course,
                     year: year, semester: semester, session: session, calendar_year: calendarYear, batch: batch,
                     exam_held: examHeld,
                     date_of_publication: pubDate,
@@ -19807,7 +19793,7 @@ function dsFormatDisplay(dateStr) {
                 method: 'PATCH',
                 contentType: 'application/json',
                 data: JSON.stringify({
-                    _token: '{{ csrf_token() }}',
+                    _token: gahscCsrf(),
                     exam_held: $('#academics-22-26-eh-edit-exam-held').val(),
                     date_of_publication: $('#academics-22-26-eh-edit-date-publication').val(),
                     date_of_issue: $('#academics-22-26-eh-edit-date-issue').val()
@@ -19837,7 +19823,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ url("academics-22-26/exam-held") }}/' + id,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function(r) {
                     if (r.status === 'success') {
                         btn.closest('tr').fadeOut(300, function() { $(this).remove(); });
@@ -19870,7 +19856,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ url("academics-22-26/session") }}/' + id,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function() { loadAcademics226Sessions(); },
                 error: function() { alert('Failed to delete session.'); }
             });
@@ -19922,7 +19908,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-delete-batch") }}',
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}', course: course, session: session },
+                data: { _token: gahscCsrf(), course: course, session: session },
                 success: function() {
                     btn.prop('disabled', false);
                     loadAcademics226BatchSchedules(); // silently refresh via view API, no page reload
@@ -19946,7 +19932,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("academics-22-26-fetch-courses-by-dept") }}',
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                data: { _token: gahscCsrf(), department: dept },
                 success: function(res) {
                     $('#academics-22-26-occ-course').html('<option value="">Choose Course</option>');
                     if (res.courses && res.courses.length > 0) {
@@ -20228,7 +20214,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ url("academics-22-26/occupied") }}/' + id,
                 method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
+                data: { _token: gahscCsrf() },
                 success: function() { loadAcademics226Occupied(); },
                 error: function() { alert('Failed to delete.'); }
             });
@@ -20795,7 +20781,7 @@ function dsFormatDisplay(dateStr) {
 
         $(document).on('click', '.docfee226-save', function () {
             var btn = $(this);
-            var payload = { _token: '{{ csrf_token() }}' };
+            var payload = { _token: gahscCsrf() };
             docfee226Rows.forEach(function (d) {
                 if (d.noNew) {
                     payload[d.key + '_duplicate_fee'] = $('.docfee226-' + d.key + '-dup').val() || 0;
@@ -20827,7 +20813,7 @@ function dsFormatDisplay(dateStr) {
             var row = $(this).closest('tr');
             var btn = $(this);
             var payload = {
-                _token: '{{ csrf_token() }}',
+                _token: gahscCsrf(),
                 transcript_new_fee: row.find('.docfee-tn').val(),
                 transcript_new_fee_express: row.find('.docfee-tn-express').val(),
                 transcript_duplicate_fee: row.find('.docfee-td').val(),
@@ -20995,7 +20981,7 @@ function dsFormatDisplay(dateStr) {
             var btn = $(this);
             if (!confirm('Approve this transcript request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The document fee will be debited from the institute wallet.')) return;
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-            $.post('{{ route("admin-old-transcript-approve-request") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+            $.post('{{ route("admin-old-transcript-approve-request") }}', { _token: gahscCsrf(), id: id }, function (res) {
                 showLiveToast('success', 'Old Student Transcript', res.message || 'Approved.');
                 loadAdminOldTranscripts('request');
             }).fail(function (xhr) {
@@ -21022,7 +21008,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
-            $.post('{{ route("admin-old-transcript-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason }, function (res) {
+            $.post('{{ route("admin-old-transcript-reject") }}', { _token: gahscCsrf(), id: id, reason: reason }, function (res) {
                 btn.prop('disabled', false).html('Confirm');
                 bootstrap.Modal.getInstance(document.getElementById('oldTRejectModal')).hide();
                 showLiveToast('success', 'Old Student Transcript', res.message || 'Done.');
@@ -21109,7 +21095,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
-            $.post('{{ route("admin-old-transcript-final-approve") }}', { _token: '{{ csrf_token() }}', id: id, issue_date: dateStr }, function (res) {
+            $.post('{{ route("admin-old-transcript-final-approve") }}', { _token: gahscCsrf(), id: id, issue_date: dateStr }, function (res) {
                 btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve');
                 bootstrap.Modal.getInstance(document.getElementById('oldTFinalModal')).hide();
                 showLiveToast('success', 'Old Student Transcript', res.message || 'Approved.');
@@ -21233,7 +21219,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
-            $.post('{{ route("admin-old-duplicate-approve") }}', { _token: '{{ csrf_token() }}', id: appId, dates: dates }, function (res) {
+            $.post('{{ route("admin-old-duplicate-approve") }}', { _token: gahscCsrf(), id: appId, dates: dates }, function (res) {
                 bootstrap.Modal.getInstance(document.getElementById('oldDupApproveModal')).hide();
                 showLiveToast('success', 'Old Student Duplicate', res.message || 'Approved.');
                 loadAdminOldDuplicates('pending');
@@ -21256,7 +21242,7 @@ function dsFormatDisplay(dateStr) {
                 showLiveToast('warning', 'Old Student Duplicate', 'Please enter a reason.');
                 return;
             }
-            $.post('{{ route("admin-old-duplicate-reject") }}', { _token: '{{ csrf_token() }}', id: appId, reason: reason }, function (res) {
+            $.post('{{ route("admin-old-duplicate-reject") }}', { _token: gahscCsrf(), id: appId, reason: reason }, function (res) {
                 showLiveToast('success', 'Old Student Duplicate', res.message || 'Rejected.');
                 loadAdminOldDuplicates(oldDupActiveTab);
             }).fail(function (xhr) {
@@ -21381,7 +21367,7 @@ function dsFormatDisplay(dateStr) {
             var btn = $(this);
             if (!confirm('Approve this 22-26 transcript request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The document fee will be debited from the institute wallet.')) return;
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-            $.post('{{ route("admin-226-transcript-approve-request") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+            $.post('{{ route("admin-226-transcript-approve-request") }}', { _token: gahscCsrf(), id: id }, function (res) {
                 showLiveToast('success', 'Student 22-26 Transcript', res.message || 'Request approved.');
                 loadAdmin226Transcripts('request');
                 loadAdmin226Transcripts('pending');
@@ -21397,7 +21383,7 @@ function dsFormatDisplay(dateStr) {
             var id = $(this).data('id');
             var reason = prompt('Reason for rejection / send-back:');
             if (!reason || !reason.trim()) return;
-            $.post('{{ route("admin-226-transcript-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+            $.post('{{ route("admin-226-transcript-reject") }}', { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                 showLiveToast('success', 'Student 22-26 Transcript', res.message || 'Done.');
                 loadAdmin226Transcripts('request');
                 loadAdmin226Transcripts('pending');
@@ -21477,7 +21463,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
-            $.post('{{ route("admin-226-transcript-final-approve") }}', { _token: '{{ csrf_token() }}', id: id, issue_date: dateStr }, function (res) {
+            $.post('{{ route("admin-226-transcript-final-approve") }}', { _token: gahscCsrf(), id: id, issue_date: dateStr }, function (res) {
                 btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve');
                 bootstrap.Modal.getInstance(document.getElementById('t226FinalModal')).hide();
                 showLiveToast('success', 'Student 22-26 Transcript', res.message || 'Approved.');
@@ -21524,7 +21510,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             var payload = $.extend({}, docApprovePending.payload, {
-                _token: '{{ csrf_token() }}',
+                _token: gahscCsrf(),
                 issue_date: dateStr
             });
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
@@ -21650,7 +21636,7 @@ function dsFormatDisplay(dateStr) {
             var id = $(this).data('id');
             var reason = prompt('Reason for rejection:');
             if (!reason || !reason.trim()) return;
-            $.post('{{ route("admin-226-lor-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+            $.post('{{ route("admin-226-lor-reject") }}', { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                 showLiveToast('success', 'Student 22-26 LOR', res.message || 'Rejected.');
                 loadAdmin226Lors('request');
             }).fail(function (xhr) {
@@ -21768,7 +21754,7 @@ function dsFormatDisplay(dateStr) {
             var id = $(this).data('id');
             var reason = prompt('Reason for rejection:');
             if (!reason || !reason.trim()) return;
-            $.post('{{ route("admin-226-moi-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+            $.post('{{ route("admin-226-moi-reject") }}', { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                 showLiveToast('success', 'Student 22-26 MOI', res.message || 'Rejected.');
                 loadAdmin226Moi('request');
             }).fail(function (xhr) {
@@ -21886,7 +21872,7 @@ function dsFormatDisplay(dateStr) {
             var id = $(this).data('id');
             var reason = prompt('Reason for rejection:');
             if (!reason || !reason.trim()) return;
-            $.post('{{ route("admin-226-migration-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+            $.post('{{ route("admin-226-migration-reject") }}', { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                 showLiveToast('success', 'Student 22-26 Migration Card', res.message || 'Rejected.');
                 loadAdmin226Migration('request');
             }).fail(function (xhr) {
@@ -22004,7 +21990,7 @@ function dsFormatDisplay(dateStr) {
             var id = $(this).data('id');
             var reason = prompt('Reason for rejection:');
             if (!reason || !reason.trim()) return;
-            $.post('{{ route("admin-226-consolidated-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+            $.post('{{ route("admin-226-consolidated-reject") }}', { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                 showLiveToast('success', 'Student 22-26 Consolidated Marksheet', res.message || 'Rejected.');
                 loadAdmin226Consolidated('request');
             }).fail(function (xhr) {
@@ -22137,7 +22123,7 @@ function dsFormatDisplay(dateStr) {
                 var id = $(this).data('id');
                 var reason = prompt('Reason for rejection:');
                 if (!reason || !reason.trim()) return;
-                $.post('{{ url("admin/226-") }}' + cd.key + '/reject', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                $.post('{{ url("admin/226-") }}' + cd.key + '/reject', { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                     showLiveToast('success', 'Student 22-26 Certificate', res.message || 'Rejected.');
                     loadAdmin226Cert('request');
                 }).fail(function (xhr) {
@@ -22254,7 +22240,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
-            $.post('{{ route("admin-226-duplicate-approve") }}', { _token: '{{ csrf_token() }}', id: appId, dates: dates }, function (res) {
+            $.post('{{ route("admin-226-duplicate-approve") }}', { _token: gahscCsrf(), id: appId, dates: dates }, function (res) {
                 bootstrap.Modal.getInstance(document.getElementById('t226DupApproveModal')).hide();
                 showLiveToast('success', 'Student 22-26 Duplicate', res.message || 'Approved.');
                 loadAdmin226Duplicates('pending');
@@ -22277,7 +22263,7 @@ function dsFormatDisplay(dateStr) {
                 showLiveToast('warning', 'Student 22-26 Duplicate', 'Please enter a reason.');
                 return;
             }
-            $.post('{{ route("admin-226-duplicate-reject") }}', { _token: '{{ csrf_token() }}', id: appId, reason: reason }, function (res) {
+            $.post('{{ route("admin-226-duplicate-reject") }}', { _token: gahscCsrf(), id: appId, reason: reason }, function (res) {
                 showLiveToast('success', 'Student 22-26 Duplicate', res.message || 'Rejected.');
                 loadAdmin226Duplicates(t226DupActiveTab);
             }).fail(function (xhr) {
@@ -22404,7 +22390,7 @@ function dsFormatDisplay(dateStr) {
             var btn = $(this);
             if (!confirm('Approve this new-student transcript request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The document fee will be debited from the institute wallet.')) return;
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-            $.post('{{ route("admin-new-transcript-approve-request") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+            $.post('{{ route("admin-new-transcript-approve-request") }}', { _token: gahscCsrf(), id: id }, function (res) {
                 showLiveToast('success', 'New Student Transcript', res.message || 'Request approved.');
                 loadAdminNewTranscripts('request');
                 loadAdminNewTranscripts('pending');
@@ -22420,7 +22406,7 @@ function dsFormatDisplay(dateStr) {
             var id = $(this).data('id');
             var reason = prompt('Reason for rejection / send-back:');
             if (!reason || !reason.trim()) return;
-            $.post('{{ route("admin-new-transcript-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+            $.post('{{ route("admin-new-transcript-reject") }}', { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                 showLiveToast('success', 'New Student Transcript', res.message || 'Done.');
                 loadAdminNewTranscripts('request');
                 loadAdminNewTranscripts('pending');
@@ -22498,7 +22484,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
-            $.post('{{ route("admin-new-transcript-final-approve") }}', { _token: '{{ csrf_token() }}', id: id, issue_date: dateStr }, function (res) {
+            $.post('{{ route("admin-new-transcript-final-approve") }}', { _token: gahscCsrf(), id: id, issue_date: dateStr }, function (res) {
                 btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve');
                 bootstrap.Modal.getInstance(document.getElementById('tnewFinalModal')).hide();
                 showLiveToast('success', 'New Student Transcript', res.message || 'Approved.');
@@ -22656,7 +22642,7 @@ function dsFormatDisplay(dateStr) {
             var cfg = tnewDocConfig[type];
             var reason = prompt('Reason for rejection:');
             if (!reason || !reason.trim()) return;
-            $.post(cfg.rejectUrl, { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+            $.post(cfg.rejectUrl, { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                 showLiveToast('success', cfg.heading, res.message || 'Rejected.');
                 loadAdminNewDocs(type, 'request');
             }).fail(function (xhr) {
@@ -22790,7 +22776,7 @@ function dsFormatDisplay(dateStr) {
                 var id = $(this).data('id');
                 var reason = prompt('Reason for rejection:');
                 if (!reason || !reason.trim()) return;
-                $.post('{{ url("admin/new-") }}' + cd.key + '/reject', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                $.post('{{ url("admin/new-") }}' + cd.key + '/reject', { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                     showLiveToast('success', 'New Student Certificate', res.message || 'Rejected.');
                     loadAdminNewCert('request');
                 }).fail(function (xhr) {
@@ -22907,7 +22893,7 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
-            $.post('{{ route("admin-new-duplicate-approve") }}', { _token: '{{ csrf_token() }}', id: appId, dates: dates }, function (res) {
+            $.post('{{ route("admin-new-duplicate-approve") }}', { _token: gahscCsrf(), id: appId, dates: dates }, function (res) {
                 bootstrap.Modal.getInstance(document.getElementById('tnewDupApproveModal')).hide();
                 showLiveToast('success', 'New Student Duplicate', res.message || 'Approved.');
                 loadAdminNewDuplicates('pending');
@@ -22930,7 +22916,7 @@ function dsFormatDisplay(dateStr) {
                 showLiveToast('warning', 'New Student Duplicate', 'Please enter a reason.');
                 return;
             }
-            $.post('{{ route("admin-new-duplicate-reject") }}', { _token: '{{ csrf_token() }}', id: appId, reason: reason }, function (res) {
+            $.post('{{ route("admin-new-duplicate-reject") }}', { _token: gahscCsrf(), id: appId, reason: reason }, function (res) {
                 showLiveToast('success', 'New Student Duplicate', res.message || 'Rejected.');
                 loadAdminNewDuplicates(tnewDupActiveTab);
             }).fail(function (xhr) {
@@ -22999,7 +22985,7 @@ function dsFormatDisplay(dateStr) {
 
         $(document).on('click', '.docfeenew-save', function () {
             var btn = $(this);
-            var payload = { _token: '{{ csrf_token() }}' };
+            var payload = { _token: gahscCsrf() };
             docfeenewRows.forEach(function (d) {
                 if (d.noNew) {
                     payload[d.key + '_duplicate_fee'] = $('.docfeenew-' + d.key + '-dup').val() || 0;
@@ -23150,7 +23136,7 @@ function dsFormatDisplay(dateStr) {
         if (!confirm('Approve this pledge? The pledger will be able to download their certificate.')) return;
         $.post({
             url: '{{ route("approve-pledge") }}',
-            data: { id: id, _token: '{{ csrf_token() }}' },
+            data: { id: id, _token: gahscCsrf() },
             success: function(response) {
                 if (response.status == 200) {
                     $('.result-pledge-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -23198,7 +23184,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("reject-pledge") }}',
             method: 'POST',
-            data: { id: id, val: reason, _token: '{{ csrf_token() }}' },
+            data: { id: id, val: reason, _token: gahscCsrf() },
             success: function(response) {
                 if (response.status === 200) {
                     $('.show-result-pledge-reject').html('<div class="alert alert-success fze">' + response.message + '</div>');
@@ -23239,7 +23225,7 @@ function dsFormatDisplay(dateStr) {
         $btn.prop('disabled', true);
         $.post({
             url: '{{ route("save-pledge-setting") }}',
-            data: { pledge_amount: amount, _token: '{{ csrf_token() }}' },
+            data: { pledge_amount: amount, _token: gahscCsrf() },
             success: function(response) {
                 if (response.status === 200) {
                     $('.show-result-pledge-amount').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -23262,7 +23248,7 @@ function dsFormatDisplay(dateStr) {
         if (!confirm('Are you sure you want to delete this pledge?')) return;
         $.post({
             url: '{{ route("delete-pledge") }}',
-            data: { id: id, _token: '{{ csrf_token() }}' },
+            data: { id: id, _token: gahscCsrf() },
             success: function(response) {
                 if (response.status == 200) {
                     showLiveToast('success', 'Deleted', response.message);
@@ -23427,7 +23413,7 @@ function dsFormatDisplay(dateStr) {
             if (!confirm('Approve this enrollment verification request?')) return;
             $.post({
                 url: '{{ route("approve-enrollment-verification") }}',
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status == 200) {
                         $('.result-verification-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -23475,7 +23461,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("reject-enrollment-verification") }}',
                 method: 'POST',
-                data: { id: id, val: reason, _token: '{{ csrf_token() }}' },
+                data: { id: id, val: reason, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status === 200) {
                         $('.show-result-verification-reject').html('<div class="alert alert-success fze">' + response.message + '</div>');
@@ -23501,7 +23487,7 @@ function dsFormatDisplay(dateStr) {
             if (!confirm('Are you sure you want to delete this enrollment verification request?')) return;
             $.post({
                 url: '{{ route("delete-enrollment-verification") }}',
-                data: { id: id, _token: '{{ csrf_token() }}' },
+                data: { id: id, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status == 200) {
                         showLiveToast('success', 'Deleted', response.message);
@@ -23534,7 +23520,7 @@ function dsFormatDisplay(dateStr) {
             $btn.prop('disabled', true);
             $.post({
                 url: '{{ route("save-enrollment-verification-fee") }}',
-                data: { fee_amount: fee, _token: '{{ csrf_token() }}' },
+                data: { fee_amount: fee, _token: gahscCsrf() },
                 success: function(response) {
                     if (response.status === 200) {
                         $('.show-result-verification-fee').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -23659,7 +23645,7 @@ function dsFormatDisplay(dateStr) {
             var btn = $(this);
             if (!confirm('Approve this attendance record request?\n\nEligibility and the institute wallet will be checked. The document fee will be debited from the institute wallet, and the institute can then enter the subject hours.')) { return; }
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
-            $.post('{{ route("admin-attendance-record-approve-request") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+            $.post('{{ route("admin-attendance-record-approve-request") }}', { _token: gahscCsrf(), id: id }, function (res) {
                 showLiveToast('success', 'Attendance Record', res.message || 'Request approved.');
                 window.loadAdminAttendanceRecords('request');
                 window.loadAdminAttendanceRecords('pending');
@@ -23675,7 +23661,7 @@ function dsFormatDisplay(dateStr) {
             var id = $(this).data('id');
             var reason = prompt('Reason for rejection / send-back:');
             if (!reason || !reason.trim()) { return; }
-            $.post('{{ route("admin-attendance-record-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+            $.post('{{ route("admin-attendance-record-reject") }}', { _token: gahscCsrf(), id: id, reason: reason.trim() }, function (res) {
                 showLiveToast('success', 'Attendance Record', res.message || 'Done.');
                 window.loadAdminAttendanceRecords('request');
                 window.loadAdminAttendanceRecords('pending');
@@ -23753,7 +23739,7 @@ function dsFormatDisplay(dateStr) {
             }
             var btn = $(this).prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
             var $btn = $(this);
-            $.post('{{ route("admin-attendance-record-final-approve") }}', { _token: '{{ csrf_token() }}', id: id, issue_date: dateStr }, function (res) {
+            $.post('{{ route("admin-attendance-record-final-approve") }}', { _token: gahscCsrf(), id: id, issue_date: dateStr }, function (res) {
                 showLiveToast('success', 'Attendance Record', res.message || 'Approved.');
                 bootstrap.Modal.getInstance(document.getElementById('attRecApproveModal')).hide();
                 window.loadAdminAttendanceRecords('pending');
@@ -23823,7 +23809,7 @@ function dsFormatDisplay(dateStr) {
             }
 
             var formData = new FormData();
-            formData.append('_token', '{{ csrf_token() }}');
+            formData.append('_token', gahscCsrf());
             formData.append('page', page);
             formData.append('section', section);
             for (var j = 0; j < files.length; j++) {

@@ -37,6 +37,11 @@ return [
 
     // Google reviews on the home page (Places API, New). The key is restricted to the Places API
     // in Google Cloud. GOOGLE_PLACE_ID is optional: it is looked up once from the name if empty.
+    // Website developer's credit pop-up: WhatsApp number (with country code) for "WhatsApp us".
+    'digityx' => [
+        'whatsapp' => env('DIGITYX_WHATSAPP'),
+    ],
+
     'google_places' => [
         'key' => env('GOOGLE_PLACES_KEY'),
         'place_id' => env('GOOGLE_PLACE_ID'),

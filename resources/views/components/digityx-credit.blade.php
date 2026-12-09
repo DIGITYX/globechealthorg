@@ -7,7 +7,7 @@
 @endphp
 <div class="dgx-credit dgx-{{ $variant }}" data-dgx>
     <span class="dgx-pre">Designed &amp; Developed by</span>
-    <a class="dgx-brand" href="{{ $dgxUrl }}" target="_blank" rel="noopener" title="DIGITYX — websites, apps &amp; software" aria-label="DIGITYX (opens in a new tab)"><span class="dgx-word">DIGITYX</span></a>
+    <a class="dgx-brand" href="{{ $dgxUrl }}" target="_blank" rel="noopener" aria-label="DIGITYX (opens in a new tab)" aria-haspopup="dialog" aria-expanded="false"><span class="dgx-word">DIGITYX</span></a>
     <span class="dgx-tag" aria-hidden="true"><span class="dgx-tag-text">Websites</span></span>
 </div>
 @unless(request()->attributes->get('dgx_assets'))

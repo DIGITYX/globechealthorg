@@ -17,7 +17,7 @@
         <dt class="col-sm-4">In the field of</dt><dd class="col-sm-8">{{ $fellow->field }}</dd>
         <dt class="col-sm-4">Designation</dt><dd class="col-sm-8">{{ $fellow->designation ?: '—' }}</dd>
         <dt class="col-sm-4">Qualification</dt><dd class="col-sm-8">{{ $fellow->qualification ?: '—' }}</dd>
-        <dt class="col-sm-4">Organisation</dt><dd class="col-sm-8">{{ $fellow->organisation ?: '—' }}@if($fellow->experience_years !== null) · {{ $fellow->experience_years }} years' experience@endif</dd>
+        <dt class="col-sm-4">Organisation</dt><dd class="col-sm-8">{{ $fellow->organisation ?: '—' }}@if($fellow->experience_years !== null) · {{ $fellow->experience_years }} years' experience @endif</dd>
         @if(!empty($showPayment))
             <dt class="col-sm-4">Fee</dt><dd class="col-sm-8">{{ $fellow->fee_amount !== null ? '₹' . number_format((float) $fellow->fee_amount, 2) : '—' }}@if($fellow->payment_mode) · {{ $modes[$fellow->payment_mode] ?? $fellow->payment_mode }}@endif</dd>
             @if($fellow->payment_ref || $fellow->payment_date)<dt class="col-sm-4">Payment</dt><dd class="col-sm-8">@if($fellow->payment_ref)UTR / Txn: <strong>{{ $fellow->payment_ref }}</strong> · @endif{{ $dd($fellow->payment_date) }}@if($fellow->payment_bank) · {{ $fellow->payment_bank }}@endif</dd>@endif

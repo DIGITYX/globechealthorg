@@ -3,7 +3,7 @@
      The animated wordmark and rotating line run in JavaScript; with "reduce motion" they stay still. --}}
 @props(['variant' => 'light'])
 @php
-    $dgxUrl = 'http://digityxindiaa.com/?utm_source=' . urlencode((string) (parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'globechealth.ac.in')) . '&utm_medium=footer_credit&utm_campaign=client_websites';
+    $dgxUrl = 'https://digityxindiaa.com/?utm_source=' . urlencode((string) (parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'globechealth.ac.in')) . '&utm_medium=footer_credit&utm_campaign=client_websites';
 @endphp
 <div class="dgx-credit dgx-{{ $variant }}" data-dgx>
     <span class="dgx-pre">Designed &amp; Developed by</span>

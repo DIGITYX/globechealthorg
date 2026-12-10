@@ -5,7 +5,7 @@
     $dgxHost = (string) (parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'globechealth.ac.in');
     $dgxWa = preg_replace('/\D+/', '', (string) config('services.digityx.whatsapp'));
     $dgxCfg = [
-        'url' => 'http://digityxindiaa.com/?utm_source=' . urlencode($dgxHost) . '&utm_medium=credit_popup&utm_campaign=client_websites',
+        'url' => 'https://digityxindiaa.com/?utm_source=' . urlencode($dgxHost) . '&utm_medium=credit_popup&utm_campaign=client_websites',
         'wa' => $dgxWa !== '' ? 'https://wa.me/' . $dgxWa . '?text=' . rawurlencode('Hi DIGITYX, I saw your work on ' . $dgxHost . ' and I would like a website / app.') : null,
     ];
 @endphp

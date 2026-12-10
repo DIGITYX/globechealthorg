@@ -50,7 +50,7 @@ class FellowshipApplyController extends Controller
         unset($data['photo'], $data['cv_document'], $data['payment_proof'], $data['declaration'], $data['cf-turnstile-response']);
 
         $appNo = Fellowship::newApplicationNo();
-        DB::table('fellows')->insert($data + [
+        $id = DB::table('fellows')->insertGetId($data + [
             'application_no' => $appNo, 'source' => 'online',
             'photo' => $request->file('photo')->store('fellows', 'public'),
             'cv_document' => $request->hasFile('cv_document') ? $request->file('cv_document')->store('fellowship_docs', 'public') : null,
@@ -60,6 +60,13 @@ class FellowshipApplyController extends Controller
             'status' => 'pending', 'created_by_type' => 'online',
             'created_at' => now(), 'updated_at' => now(),
         ]);
+
+        Fellowship::notifyNewApplication($id, $data['name'], $data['fellowship_course'] ?? null, 'Online');
+        \App\Support\FormNotifier::submitted('Fellowship application', [
+            'Application no.' => $appNo, 'Name' => $data['name'], 'Mobile' => $data['mobile'] ?? null, 'Email' => $data['email'] ?? null,
+            'Fellowship' => $data['fellowship_course'] ?? null, 'Field' => $data['field'] ?? null, 'Paid by' => $data['payment_mode'] === 'qr' ? 'QR / UPI' : 'Bank transfer',
+            'Transaction ID / UTR' => $data['payment_ref'] ?? null,
+        ], $data['email'] ?? null, $data['name'], $appNo);
 
         return redirect()->route('fellowship-apply-done')->with('fellowship_app', ['no' => $appNo, 'name' => $data['name']]);
     }

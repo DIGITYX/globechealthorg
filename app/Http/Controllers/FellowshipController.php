@@ -124,6 +124,7 @@ class FellowshipController extends Controller
 
             return redirect()->route('fellowship-show', $id)->with('failed', "The centre's wallet is short (balance ₹" . number_format($bal, 2) . ', fee ₹' . number_format($fee, 2) . '). Ask the centre to top up, then approve again. Nothing was saved.');
         }
+        Fellowship::mailDecision($fellow, true);
 
         return redirect()->route('fellowship-show', $id)->with('success', 'Approved. The Fellowship ID, certificate and ID card are ready.');
     }
@@ -136,6 +137,7 @@ class FellowshipController extends Controller
             return redirect()->route('fellowship-show', $id)->with('failed', 'Only a pending application can be rejected.');
         }
         DB::table('fellows')->where('id', $id)->update(['status' => 'rejected', 'reject_reason' => $reason, 'updated_at' => now()]);
+        Fellowship::mailDecision($fellow, false);
 
         return redirect()->route('fellowship-show', $id)->with('success', 'Application rejected.');
     }

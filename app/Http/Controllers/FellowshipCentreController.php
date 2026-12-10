@@ -58,6 +58,7 @@ class FellowshipCentreController extends Controller
             'status' => 'pending', 'created_by_type' => 'center', 'created_by' => $inst->id,
             'created_at' => now(), 'updated_at' => now(),
         ]);
+        Fellowship::notifyNewApplication($id, $data['name'], $data['fellowship_course'] ?? null, 'Centre: ' . $inst->institute_name);
         $msg = 'Application sent to the Council for approval.';
         if ($fee > 0 && !(new \App\Services\WalletService())->hasSufficientBalance($inst->id, $fee)) {
             $msg .= ' Your wallet balance is less than the fee (₹' . number_format($fee, 2) . '): approval will wait until you top up.';

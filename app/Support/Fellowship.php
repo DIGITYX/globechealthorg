@@ -186,6 +186,25 @@ class Fellowship
 
     /* ---------------- Admissions (online / centre / admin), like New Students ---------------- */
 
+    /** Admin bell: a new application is waiting (opens the review page inside the dashboard). */
+    public static function notifyNewApplication(int $id, string $name, ?string $course, string $from): void
+    {
+        $path = (string) parse_url(route('fellowship-show', $id), PHP_URL_PATH);
+        \App\Support\Notify::admin('Fellowship application: ' . $name, trim(($course ?: 'Fellowship') . ' · ' . $from), route('admindashboard') . '#open=' . rawurlencode($path), 'award');
+    }
+
+    /** Email the applicant when the application is approved or rejected (only when there is an email). */
+    public static function mailDecision(object $f, bool $approved): void
+    {
+        $f = DB::table('fellows')->where('id', $f->id)->first() ?? $f;
+        $next = $approved
+            ? ($f->source === 'centre' ? 'Your study centre will give you the Fellowship Certificate and ID Card.' : 'The Council will issue your Fellowship Certificate and Fellowship ID Card.')
+            : null;
+        \App\Support\FormNotifier::statusChanged('Fellowship application', $approved, $f->email, $f->name, $f->application_no,
+            $approved ? ['Fellowship ID' => $f->fellow_no, 'Fellowship' => $f->fellowship_course, 'Verify online' => $f->verify_token ? self::verifyUrl($f) : null] : ['Fellowship' => $f->fellowship_course],
+            $approved ? null : $f->reject_reason, $next);
+    }
+
     public const SOURCES = ['online' => 'Online', 'centre' => 'Centre', 'admin' => 'Admin entry'];
 
     /** Has the certificate numbers (approved, possibly revoked later)? */

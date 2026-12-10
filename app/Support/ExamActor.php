@@ -83,6 +83,9 @@ class ExamActor
         if ($type === 'staff') {
             return (string) (DB::table('staff_members')->where('id', $id)->value('name') ?? 'Staff #' . $id);
         }
+        if ($type === 'online') {
+            return 'Online payment (Razorpay)';
+        }
 
         return '—';
     }

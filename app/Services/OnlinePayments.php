@@ -21,7 +21,7 @@ class OnlinePayments
     public const MIN_TOPUP = 100;
     public const MAX_TOPUP = 200000;
     public const EXAM_MODE = 'Paid Online (Razorpay)';
-    public const PURPOSES = ['wallet_topup' => 'Wallet top-up', 'portal_activation' => 'Portal activation', 'exam_form' => 'Exam form fee', 'admission' => 'Admission fee'];
+    public const PURPOSES = ['wallet_topup' => 'Wallet top-up', 'portal_activation' => 'Portal activation', 'exam_form' => 'Exam form fee', 'admission' => 'Admission fee', 'student_fee' => 'Student fee'];
 
     /** Opens a Razorpay order and records it. Returns the row. */
     public function start(string $purpose, string $payerType, string $payerRef, ?string $payerName, float $rupees, array $meta = []): object
@@ -151,6 +151,26 @@ class OnlinePayments
             });
 
             return 'admission:' . $app->id;
+        }
+        if ($r->purpose === 'student_fee') {
+            // payer_ref is "source|enrollment"; the fee account must still belong to that student.
+            [$source, $enrollment] = array_pad(explode('|', (string) $r->payer_ref, 2), 2, '');
+            $accountId = (int) (json_decode((string) $r->meta, true)['account_id'] ?? 0);
+            $account = DB::table('erp_fee_accounts')->where('id', $accountId)->where('student_source', $source)->where('enrollment_no', $enrollment)->lockForUpdate()->first();
+            if (!$account) {
+                throw new RuntimeException('Fee account not found.');
+            }
+            // The money is taken, so it is always recorded in full, even if the office
+            // recorded another payment meanwhile (the balance then shows an advance).
+            $today = \Illuminate\Support\Carbon::today('Asia/Kolkata');
+            $rid = DB::table('erp_receipts')->insertGetId([
+                'receipt_no' => app(FeeService::class)->nextReceiptNo($today), 'erp_fee_account_id' => $account->id, 'amount' => $rupees,
+                'paid_on' => $today->toDateString(), 'mode' => 'online', 'reference' => 'Razorpay ' . $paymentId, 'note' => 'Paid online by the student',
+                'received_by_type' => 'online', 'received_by' => 0, 'created_at' => now(), 'updated_at' => now(),
+            ]);
+            DB::table('erp_fee_accounts')->where('id', $account->id)->update(['updated_at' => now()]);
+
+            return 'fee_receipt:' . $rid;
         }
         throw new RuntimeException('Unknown payment purpose.');
     }

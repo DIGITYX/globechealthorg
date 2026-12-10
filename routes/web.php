@@ -908,6 +908,7 @@ Route::controller(\App\Http\Controllers\RazorpayController::class)->group(functi
     Route::post("pay/portal/order", "portalOrder")->middleware("throttle:10,1")->name("rzp-portal-order");
     Route::post("pay/exam/order", "examOrder")->middleware("throttle:10,1")->name("rzp-exam-order");
     Route::post("pay/admission/order", "admissionOrder")->middleware("throttle:10,1")->name("rzp-admission-order");
+    Route::post("pay/fees/order", "feeOrder")->middleware("throttle:10,1")->name("rzp-fee-order");
     Route::post("pay/verify", "verify")->middleware("throttle:30,1")->name("rzp-verify");
     Route::post("pay/failed", "failed")->middleware("throttle:30,1")->name("rzp-failed");
     Route::post("razorpay/webhook", "webhook")->middleware("throttle:120,1")->name("rzp-webhook");

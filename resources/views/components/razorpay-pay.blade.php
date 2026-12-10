@@ -1,14 +1,16 @@
 {{-- "Pay online" with Razorpay Checkout.
-     purpose: wallet (amount box), portal (fixed fee) or admission (fixed amount). Renders nothing until the admin saves Razorpay keys. --}}
-@props(['purpose' => 'wallet', 'fee' => null])
+     purpose: wallet (amount box), portal (fixed fee), admission (fixed amount) or fee (student fees:
+     amount box up to `max` = the balance, filled with `suggest`). Renders nothing until the admin saves Razorpay keys. --}}
+@props(['purpose' => 'wallet', 'fee' => null, 'max' => null, 'suggest' => null])
 @if(\App\Support\Razorpay::enabled())
 @php
     $uid = 'rzp-' . $purpose;
-    $orderUrl = ['wallet' => route('rzp-wallet-order'), 'portal' => route('rzp-portal-order'), 'admission' => route('rzp-admission-order')][$purpose];
+    $orderUrl = ['wallet' => route('rzp-wallet-order'), 'portal' => route('rzp-portal-order'), 'admission' => route('rzp-admission-order'), 'fee' => route('rzp-fee-order')][$purpose];
     $note = [
         'wallet' => 'The money is added to your wallet as soon as the payment succeeds — no screenshot, no waiting.',
         'portal' => 'Your portal opens as soon as the payment succeeds — no screenshot, no waiting.',
         'admission' => 'No screenshot or transaction ID needed: the payment is confirmed automatically and your application goes to the office.',
+        'fee' => 'Pay the full balance or a part of it. Your receipt is made as soon as the payment succeeds.',
     ][$purpose];
 @endphp
 <x-razorpay-core />
@@ -24,6 +26,13 @@
         <div class="input-group" style="max-width:240px">
             <span class="input-group-text">₹</span>
             <input type="number" name="amount" class="form-control" min="{{ \App\Services\OnlinePayments::MIN_TOPUP }}" max="{{ \App\Services\OnlinePayments::MAX_TOPUP }}" step="1" placeholder="Amount" required inputmode="numeric">
+        </div>
+        @endif
+        @if($purpose === 'fee')
+        <label class="visually-hidden" for="{{ $uid }}-amount">Amount to pay</label>
+        <div class="input-group" style="max-width:240px">
+            <span class="input-group-text">₹</span>
+            <input type="number" id="{{ $uid }}-amount" name="amount" class="form-control" min="1" max="{{ $max }}" step="any" value="{{ $suggest }}" placeholder="Amount" required inputmode="decimal">
         </div>
         @endif
         <button type="submit" class="btn rzp-btn"><i class="bi bi-shield-lock me-1"></i>Pay {{ $fee ? \App\Services\FeeService::inr($fee) : '' }} online</button>

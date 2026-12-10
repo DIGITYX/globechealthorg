@@ -97,6 +97,30 @@ class RazorpayController extends Controller
         ]);
     }
 
+    /** Student: pay towards their own fee account (any amount from ₹1 up to the balance). */
+    public function feeOrder(Request $request, \App\Services\FeeService $fees)
+    {
+        $me = session('student_login') && session('student_enrollment') && session('student_type')
+            ? ['source' => (string) session('student_type'), 'enrollment' => (string) session('student_enrollment'), 'name' => (string) session('student_name')] : null;
+        abort_unless($me && Razorpay::enabled(), 403);
+        $account = DB::table('erp_fee_accounts')->where('student_source', $me['source'])->where('enrollment_no', $me['enrollment'])->first();
+        if (!$account) {
+            return response()->json(['message' => 'No fee account has been opened for you yet.'], 404);
+        }
+        $balance = $fees->summary($account)['balance'];
+        if ($balance < 1) {
+            return response()->json(['message' => 'Nothing is due on your fee account.'], 422);
+        }
+        $data = $request->validate(['amount' => 'required|numeric|min:1|max:' . $balance],
+            ['amount.min' => 'The smallest payment is ₹1.', 'amount.max' => 'The amount is more than your balance (' . \App\Services\FeeService::inr($balance) . ').']);
+        $contact = app(ExamModeService::class)->contact($me['source'], $me['enrollment']) ?? [];
+
+        return $this->order('student_fee', 'student', $me['source'] . '|' . $me['enrollment'], trim((string) ($me['name'] ?: ($account->student_name ?? ''))), round((float) $data['amount'], 2), [
+            'description' => 'Fees · ' . ($account->course_name ?: $me['enrollment']), 'email' => $contact['email'] ?? null, 'contact' => null,
+            'done' => route('my-fees'), 'meta' => ['account_id' => (int) $account->id],
+        ]);
+    }
+
     /** Checkout finished in the browser: check the signature and the payment, then fulfil. */
     public function verify(Request $request)
     {
@@ -126,6 +150,7 @@ class RazorpayController extends Controller
             'portal_activation' => 'Payment successful. Your student portal is now open.',
             'exam_form' => "Payment of $amount received. Payment ID: {$row->rzp_payment_id}. The Council will now check your form.",
             'admission' => "Payment of $amount received. Payment ID: {$row->rzp_payment_id}. Your application is now with the office for approval.",
+            'student_fee' => "Payment of $amount received. Your receipt is ready on this page.",
             default => 'Payment successful.',
         }]);
     }
@@ -186,7 +211,7 @@ class RazorpayController extends Controller
     private function order(string $purpose, string $payerType, string $payerRef, string $name, float $amount, array $o)
     {
         try {
-            $row = $this->payments->start($purpose, $payerType, $payerRef, $name, $amount);
+            $row = $this->payments->start($purpose, $payerType, $payerRef, $name, $amount, $o['meta'] ?? []);
             session()->push('rzp_orders', $row->rzp_order_id);
         } catch (Throwable $e) {
             report($e);

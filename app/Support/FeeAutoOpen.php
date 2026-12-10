@@ -107,10 +107,39 @@ class FeeAutoOpen
             ->get(['t.' . $enrollCol . ' as enrollment_no', 't.' . $courseCol . ' as course', 't.created_at']);
     }
 
+    /** Course name key that ignores case, spacing, "&" vs "and" and "Advance" vs "Advanced". */
+    public static function courseKey(?string $name): string
+    {
+        $n = mb_strtolower(trim((string) $name));
+        $n = str_replace('&', ' and ', $n);
+        $n = preg_replace('/\badvance\b/u', 'advanced', $n);
+
+        return preg_replace('/[^a-z0-9]+/u', '', $n);
+    }
+
+    /** Active head-office plan for a course (exact name first, then the loose match). */
+    public static function planFor(?string $course): ?int
+    {
+        static $cache = [];   // per database: the scheduler runs this for every institute in one process
+        $q = DB::table('erp_fee_plans')->whereNull('institute_id')->where('is_active', true);
+        $id = (clone $q)->where('course_name', (string) $course)->orderByDesc('id')->value('id');
+        if ($id) {
+            return (int) $id;
+        }
+        $db = DB::connection()->getDatabaseName();
+        if (!isset($cache[$db])) {
+            $cache[$db] = [];
+            foreach ($q->orderBy('id')->get(['id', 'course_name']) as $p) {
+                $cache[$db][self::courseKey($p->course_name)] = (int) $p->id;   // newest plan wins
+            }
+        }
+
+        return $cache[$db][self::courseKey($course)] ?? null;
+    }
+
     private static function openOne(string $src, object $row, array &$done): void
     {
-        $plan = DB::table('erp_fee_plans')->whereNull('institute_id')->where('is_active', true)
-            ->where('course_name', (string) $row->course)->orderByDesc('id')->value('id');
+        $plan = self::planFor($row->course);
         if (!$plan) {
             $k = (string) $row->course ?: '(no course)';
             $done['no_plan'][$k] = ($done['no_plan'][$k] ?? 0) + 1;

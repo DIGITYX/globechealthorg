@@ -14,5 +14,12 @@ Disallow: /erp
 Disallow: /my-fees
 Disallow: /portal-activation
 Disallow: /online-exam/
+Disallow: /panel/
+Disallow: /support-desk
+Disallow: /ai
+Disallow: /wa/
+Disallow: /notifications
+Disallow: /attendance-scan
+Disallow: /pay/
 
 Sitemap: https://globechealth.ac.in/sitemap.xml

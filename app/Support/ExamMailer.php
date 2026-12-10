@@ -183,6 +183,10 @@ class ExamMailer
                     DB::table('exam_mail_outbox')->where('id', $row->id)->update(['status' => 'skipped', 'last_error' => 'Class cancelled, moved or over', 'updated_at' => now()]);
                     continue;
                 }
+                if (str_starts_with($row->kind, 'fee_') && !FeeReminders::stillDue($row)) {
+                    DB::table('exam_mail_outbox')->where('id', $row->id)->update(['status' => 'skipped', 'last_error' => 'Instalment already paid', 'updated_at' => now()]);
+                    continue;
+                }
                 $to = self::deliverTo($row->to_email);
                 try {
                     $data = json_decode($row->payload, true) ?: [];

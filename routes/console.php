@@ -33,6 +33,8 @@ Schedule::call($forEach(fn () => \App\Support\Telecalling::morningReminder()))->
 
 // Student fees: fee accounts for new admissions (Fees dashboard switch).
 Schedule::call($forEach(fn () => \App\Support\FeeAutoOpen::run()))->everyTenMinutes()->name('fee-auto-open')->withoutOverlapping();
+// Student fees: email reminders 3 days before an instalment and 1, 8 and 15 days after it is overdue.
+Schedule::call($forEach(fn () => \App\Support\FeeReminders::run()))->dailyAt('09:30')->timezone('Asia/Kolkata')->name('fee-reminders')->withoutOverlapping();
 
 // Popular Stories: pick up new uploads from the YouTube channel's RSS feed.
 // Student portal: renewal reminders 30 and 7 days before the portal closes.

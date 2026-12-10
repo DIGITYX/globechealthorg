@@ -31,6 +31,9 @@ class WhatsAppController extends Controller
             $key = (string) $lead->id;
         } else {
             $actor = PanelSearchController::actor();
+            if (!$actor && ($fee = ErpFeeController::actor())) {
+                $actor = $fee + ['centre' => null];   // Accounts staff, from the fee dues report
+            }
             abort_unless($actor, 403);
             $vars = WhatsApp::studentVars($data['source'], $data['enrollment']);
             abort_unless($vars, 404);

@@ -60,7 +60,20 @@ class ErpFeeController extends Controller
         $auto = \App\Support\FeeAutoOpen::settings();
         $auto['opened'] = DB::table('erp_fee_accounts')->where('created_by_type', 'system')->count();
 
-        return view('erp.fees.dashboard', ['actor' => self::actor(), 'stats' => $stats + compact('outstanding', 'overdue', 'dueCount'), 'recent' => $recent, 'modes' => FeeService::MODES, 'fyLabel' => $fyStart->year . '-' . substr((string) ($fyStart->year + 1), 2), 'auto' => $auto]);
+        return view('erp.fees.dashboard', ['actor' => self::actor(), 'stats' => $stats + compact('outstanding', 'overdue', 'dueCount'), 'recent' => $recent, 'modes' => FeeService::MODES, 'fyLabel' => $fyStart->year . '-' . substr((string) ($fyStart->year + 1), 2), 'auto' => $auto,
+            'remind' => ['on' => \App\Support\FeeReminders::enabled()] + \App\Support\FeeReminders::stats()]);
+    }
+
+    /** Email fee reminders on/off. */
+    public function saveRemind(Request $request)
+    {
+        $actor = self::actor();
+        $on = (bool) ($request->validate(['on' => 'nullable|boolean'])['on'] ?? false);
+        \App\Support\FeeReminders::setEnabled($on, $actor['id']);
+        $this->audit('erp.fee_reminders', 'fees:remind', ['on' => $on]);
+        $n = $on ? \App\Support\FeeReminders::run() : 0;
+
+        return back()->with('success', $on ? 'Email fee reminders are on.' . ($n ? " Sent now: $n." : '') : 'Email fee reminders are off.');
     }
 
     /** Fee accounts for new admissions: on/off, from when, centre students too. */

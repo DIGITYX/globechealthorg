@@ -57,6 +57,23 @@
             @endif
         </p>
     </div>
+    <div class="pp-card mb-3">
+        <h2>Fee reminders</h2>
+        <p class="small text-muted">Email to the student 3 days before an instalment is due, then 1, 8 and 15 days after it becomes overdue, at 9:30 am. Each reminder goes once, and nothing is sent for an instalment that has been paid. Free: it uses the site's own mailbox. For WhatsApp, use the <strong>Remind</strong> button on the <a href="{{ route('erp-dues') }}">dues report</a>.</p>
+        <form method="POST" action="{{ route('erp-fees-remind') }}" class="d-flex flex-wrap align-items-center gap-3">
+            @csrf
+            <div class="form-check form-switch m-0">
+                <input type="hidden" name="on" value="0">
+                <input class="form-check-input" type="checkbox" role="switch" id="fr-on" name="on" value="1" @checked($remind['on'])>
+                <label class="form-check-label fw-semibold" for="fr-on">Email reminders on</label>
+            </div>
+            <button class="btn btn-sm btn-brand">Save</button>
+        </form>
+        <p class="small mb-0 mt-2">
+            <span class="badge {{ $remind['on'] ? 'text-bg-success' : 'text-bg-secondary' }}">{{ $remind['on'] ? 'On' : 'Off' }}</span>
+            Last 30 days: {{ $remind['sent'] }} sent{{ $remind['queued'] ? ', ' . $remind['queued'] . ' waiting' : '' }}{{ $remind['no_email'] ? ', ' . $remind['no_email'] . ' student(s) without an email address' : '' }}.
+        </p>
+    </div>
     <div class="pp-card">
         <h2>Latest receipts</h2>
         @if($recent->isEmpty())

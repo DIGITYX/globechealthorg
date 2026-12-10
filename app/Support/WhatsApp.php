@@ -14,7 +14,7 @@ class WhatsApp
 {
     public const AUDIENCES = ['student' => 'Students', 'lead' => 'Enquiries (CRM)'];
     public const PLACEHOLDERS = [
-        'student' => ['{name}', '{enrollment}', '{course}', '{session}', '{centre}', '{portal}', '{org}', '{me}'],
+        'student' => ['{name}', '{enrollment}', '{course}', '{session}', '{centre}', '{portal}', '{fee_due}', '{fees}', '{org}', '{me}'],
         'lead' => ['{name}', '{course}', '{course_in}', '{apply}', '{org}', '{me}'],
     ];
     /** Mobile column per student source (online forms also have a WhatsApp number, used first). */
@@ -86,8 +86,23 @@ class WhatsApp
         }
 
         return ['name' => trim((string) $r->name), 'enrollment' => $enrollment, 'course' => (string) $r->course, 'session' => (string) $r->session, 'centre' => trim((string) $r->centre),
-            'portal' => route('Studentlogin'), 'org' => config('organization.name.en'), 'me' => self::senderName(),
+            'portal' => route('Studentlogin'), 'fee_due' => self::feeDue($source, $enrollment), 'fees' => route('my-fees'), 'org' => config('organization.name.en'), 'me' => self::senderName(),
             '_number' => self::number($r->wa) ?? self::number($r->mobile), '_centre' => trim((string) $r->centre)];
+    }
+
+    /** " (balance ₹12,000.00, overdue ₹1,000.00)" from the student's fee account, or "" when there is none. */
+    public static function feeDue(string $source, string $enrollment): string
+    {
+        $a = Schema::hasTable('erp_fee_accounts') ? DB::table('erp_fee_accounts')->where('student_source', $source)->where('enrollment_no', $enrollment)->first() : null;
+        if (!$a) {
+            return '';
+        }
+        $s = app(\App\Services\FeeService::class)->summary($a);
+        if ($s['balance'] < 1) {
+            return '';
+        }
+
+        return ' (balance ' . \App\Services\FeeService::inr($s['balance']) . ($s['overdue'] > 0 ? ', overdue ' . \App\Services\FeeService::inr($s['overdue']) : '') . ')';
     }
 
     public static function leadVars(object $lead): array

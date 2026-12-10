@@ -46,11 +46,9 @@
                     </div>
                     @endif
                     @if($s['balance'] >= 1)
-                        @php
-                            // Suggest what is overdue, else the next instalment, never more than the balance.
-                            $next = $s['dues']->first(fn ($d) => $d->left > 0);
-                            $suggest = round(min($s['balance'], $s['overdue'] > 0 ? $s['overdue'] : ($next->left ?? $s['balance'])), 2);
-                        @endphp
+                        {{-- Suggest what is overdue, else the next instalment, never more than the balance. --}}
+                        @php($next = $s['dues']->first(fn ($d) => $d->left > 0))
+                        @php($suggest = round(min($s['balance'], $s['overdue'] > 0 ? $s['overdue'] : ($next->left ?? $s['balance'])), 2))
                         <x-razorpay-pay purpose="fee" :max="$s['balance']" :suggest="$suggest" />
                     @endif
                     <p class="small text-muted mb-0"><i class="bi bi-info-circle me-1"></i>You can also pay at your centre or the head office (cash, UPI, bank or cheque) and ask for a receipt.</p>

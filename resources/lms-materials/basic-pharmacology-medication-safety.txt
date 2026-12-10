@@ -340,7 +340,7 @@ Inhaler technique matters more than the medicine – a **spacer** helps most peo
 | Group | Examples | Care points |
 |---|---|---|
 | **Corticosteroids** | Prednisolone, dexamethasone, hydrocortisone, methylprednisolone | Reduce inflammation and immune response; raise blood sugar; stomach irritation (take with food); infection risk; long-term – weight gain, bone thinning, mood changes; **do not stop suddenly** after long use |
-| Thyroid | Levothyroxine (for hypothyroidism) – on an empty stomach in the morning, 30–60 minutes before food; carbimazole (for hyperthyroidism) – report sore throat or fever |
+| Thyroid | Levothyroxine (for hypothyroidism); carbimazole (for hyperthyroidism) | Levothyroxine – on an empty stomach in the morning, 30–60 minutes before food; carbimazole – report sore throat or fever |
 | Antihistamines | Cetirizine, chlorpheniramine, fexofenadine | Allergies, itching; some cause drowsiness |
 | Vitamins and minerals | Iron, folic acid, calcium, vitamin D, vitamin B12 | Iron – black stools, constipation; best absorbed with vitamin C, not with tea, milk or calcium; keep **out of reach of children** – iron overdose is dangerous |
 | Contraceptives | Oral pills, injectables | Taken at the same time daily; some antibiotics and anti-TB drugs reduce effectiveness |

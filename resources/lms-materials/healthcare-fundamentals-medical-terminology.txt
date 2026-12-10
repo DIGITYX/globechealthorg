@@ -1,0 +1,1000 @@
+SUBJECT: Healthcare Fundamentals & Medical Terminology
+ALSO: Introduction to Healthcare
+
+=== Unit 1 – Health, Disease and the Health-care System: Study Notes
+## What you will learn in this unit
+- The meaning of health, illness and disease
+- What decides a person's health (determinants of health)
+- The levels of prevention
+- How health care in India is organised: primary, secondary and tertiary care
+- Public and private health services and the main national health schemes
+- The departments and services of a hospital
+
+> Why this matters to you: you are joining one of the largest workforces in the country. Knowing how the health system is organised helps you understand where your job fits, where to refer patients and how your work connects with that of doctors, nurses and other health workers.
+
+## 1. Health and disease
+### 1.1 Definition of health
+The **World Health Organization (WHO)** defined health in 1948 as:
+> "Health is a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity."
+
+This tells us that health has several sides:
+- **Physical** – the body works well; normal weight, sleep, appetite, vital signs.
+- **Mental** – the person can think clearly, cope with normal stress, work and relate to others.
+- **Social** – the person has good relationships and a place in family and community.
+- Many experts also add **spiritual** health (a sense of meaning and values) and **emotional** health.
+
+Health is not "all or nothing". It is a **continuum** from excellent health through illness to death, and a person's position on it changes over time.
+
+### 1.2 Disease, illness and sickness
+- **Disease** – an abnormal change in the structure or function of the body, usually with a known cause and signs (for example tuberculosis, diabetes).
+- **Illness** – the person's own experience of feeling unwell. A person can feel ill without a disease being found, or have a disease (for example early high blood pressure) without feeling ill.
+- **Sickness** – the social role of being unwell (for example taking leave from work).
+
+### 1.3 Signs and symptoms
+- A **symptom** is what the patient feels and tells you (pain, nausea, dizziness, tiredness). It is **subjective**.
+- A **sign** is what can be seen, felt, heard or measured by another person (fever on a thermometer, rash, swelling, high BP). It is **objective**.
+- A **syndrome** is a group of signs and symptoms that occur together.
+
+### 1.4 Types of disease
+| Type | Meaning | Examples |
+|---|---|---|
+| Acute | Sudden onset, short course | Common cold, appendicitis, diarrhoea |
+| Chronic | Develops slowly and lasts a long time (months to life) | Diabetes, hypertension, arthritis, COPD |
+| Communicable (infectious) | Caused by germs and can spread from person to person | TB, malaria, dengue, COVID-19, HIV |
+| Non-communicable (NCD) | Does not spread from person to person | Heart disease, stroke, cancer, diabetes |
+| Congenital | Present at birth | Cleft lip, congenital heart disease |
+| Hereditary (genetic) | Passed on through genes | Thalassaemia, haemophilia, sickle-cell disease |
+| Deficiency | Lack of a nutrient | Anaemia, rickets, goitre |
+| Degenerative | Wearing out of tissues with age | Osteoarthritis, cataract |
+| Occupational | Caused by work | Silicosis, noise-induced deafness, back injury |
+| Mental | Affects thinking, mood or behaviour | Depression, anxiety, schizophrenia |
+
+India now faces a "double burden": infectious diseases such as TB, malaria and diarrhoea are still common, while NCDs – heart disease, stroke, diabetes, cancer and chronic lung disease – cause most deaths.
+
+## 2. Determinants of health
+Many things outside the hospital decide how healthy a person is:
+| Determinant | Examples |
+|---|---|
+| Biological | Age, sex, genes, inherited conditions |
+| Behaviour and lifestyle | Diet, physical activity, tobacco, alcohol, sleep, hygiene, sexual behaviour |
+| Environment | Safe drinking water, sanitation, housing, air pollution, indoor smoke from cooking fuel, mosquitoes |
+| Socio-economic | Income, education (especially of women), occupation, caste and gender discrimination |
+| Health services | Availability, cost and quality of care, immunisation, health workers |
+| Others | Culture and beliefs, family support, political will, disasters |
+
+> A health worker who understands determinants treats the person, not only the disease – for example, explaining safe water storage to a family whose child has repeated diarrhoea.
+
+## 3. Levels of prevention
+| Level | Aim | Examples |
+|---|---|---|
+| Primordial | Stop risk factors appearing in the first place | Healthy school meals, tobacco-free laws, active lifestyle in children |
+| Primary | Prevent disease before it starts | Immunisation, hand washing, safe water, nutrition, condoms, helmets |
+| Secondary | Detect disease early and treat it quickly | Screening for BP, diabetes, breast, cervical and oral cancer; early TB testing |
+| Tertiary | Reduce disability from existing disease | Physiotherapy after stroke, diabetic foot care, rehabilitation, prosthetic limbs |
+
+Allied health and care workers contribute at every level – teaching hygiene (primary), measuring BP and glucose (secondary) and supporting rehabilitation and daily living (tertiary).
+
+## 4. Levels of health care
+| Level | Where | What it provides |
+|---|---|---|
+| **Primary care** | Health sub-centres / Ayushman Arogya Mandir (formerly Health and Wellness Centres), Primary Health Centres (PHC), urban PHCs, family doctors, clinics | First contact with the health system: common illnesses, maternal and child care, immunisation, family planning, screening for NCDs, health education |
+| **Secondary care** | Community Health Centres (CHC), sub-district and district hospitals | Specialists (medicine, surgery, obstetrics and gynaecology, paediatrics), operations, admissions, emergency care, laboratory and X-ray |
+| **Tertiary care** | Medical college hospitals, AIIMS, super-speciality hospitals | Advanced specialist care: heart surgery, cancer treatment, neurosurgery, transplants, ICUs; also teaching and research |
+
+A good system works by **referral**: patients are treated at the lowest level that can manage them safely and are referred upward when needed, then referred back for follow-up.
+
+## 5. The public health system in India
+Health is mainly a **state subject** in India: states run most hospitals, while the central **Ministry of Health and Family Welfare (MoHFW)** sets national policy, funds national programmes and runs some institutions.
+
+### 5.1 Rural health structure (approximate population norms)
+| Facility | Population covered (plain areas) | Population covered (hilly / tribal) | Staff and services |
+|---|---|---|---|
+| Sub-centre / Ayushman Arogya Mandir – SC | 5,000 | 3,000 | ANM (auxiliary nurse midwife), multipurpose health worker, Community Health Officer; first contact, immunisation, antenatal care |
+| Primary Health Centre (PHC) | 30,000 | 20,000 | Medical officer, nurses, pharmacist, lab technician; 4–6 beds |
+| Community Health Centre (CHC) | 1,20,000 | 80,000 | 4 specialists (physician, surgeon, obstetrician–gynaecologist, paediatrician); about 30 beds; referral unit |
+| Sub-district and district hospital | Sub-district / district | | Wide range of specialities, emergency, blood bank, operation theatre |
+
+At village level, the **ASHA** (Accredited Social Health Activist) – usually one per about 1,000 people – links families with health services. The **Anganwadi worker** (under the Integrated Child Development Services) provides nutrition and pre-school education. Village Health, Sanitation and Nutrition Committees plan local action.
+
+### 5.2 Major national health missions and schemes
+| Scheme | Key points |
+|---|---|
+| National Health Mission (NHM) | Combines the National Rural Health Mission (2005) and National Urban Health Mission (2013); strengthens public health services, maternal and child health and disease control programmes |
+| Ayushman Bharat (2018) | Two pillars: (1) **Ayushman Arogya Mandir** – upgraded sub-centres and PHCs giving comprehensive primary care including NCD screening; (2) **PM-JAY** – health insurance of up to ₹5 lakh per family per year for hospital care for eligible families |
+| Ayushman Bharat Digital Mission (ABDM) | Digital health records; each person can create an **ABHA** (Ayushman Bharat Health Account) number to keep and share health records |
+| Janani Suraksha Yojana (JSY) and Janani Shishu Suraksha Karyakram (JSSK) | Cash incentive for institutional delivery; free delivery, medicines, diagnostics, diet and transport for mothers and sick infants |
+| Universal Immunisation Programme (UIP) / Mission Indradhanush | Free vaccines against childhood diseases and for pregnant women |
+| National TB Elimination Programme (NTEP) | Free diagnosis and treatment of TB; Ni-kshay portal; nutrition support for TB patients |
+| National Programme for Prevention and Control of NCDs | Screening for hypertension, diabetes and common cancers |
+| Pradhan Mantri Bhartiya Janaushadhi Pariyojana | Low-cost quality generic medicines through Jan Aushadhi Kendras |
+| National Mental Health Programme, Tele-MANAS | Mental health services and a free helpline |
+| eSanjeevani | Free national telemedicine service |
+
+National health emergency numbers to remember: **108** (emergency ambulance in most states), **102** (ambulance for pregnant women and infants in many states), **112** (single national emergency number), **1075** (national health helpline), **14416** (Tele-MANAS mental health helpline).
+
+### 5.3 AYUSH and the private sector
+- **AYUSH** – Ayurveda, Yoga and Naturopathy, Unani, Siddha, Sowa-Rigpa and Homoeopathy – has its own ministry and is part of the official health system.
+- The **private sector** – from single-doctor clinics and nursing homes to large corporate hospitals and laboratories – provides a large share of outpatient and hospital care in India.
+- **Charitable and NGO** hospitals, mission hospitals and the **ESI** (Employees' State Insurance), **CGHS**, railway and armed forces health services also provide care to special groups.
+
+### 5.4 Regulation and quality
+- **NABH** (National Accreditation Board for Hospitals and Healthcare Providers) accredits hospitals that meet quality and patient-safety standards; **NABL** accredits laboratories.
+- **National Quality Assurance Standards (NQAS)** apply to public health facilities.
+- The **Clinical Establishments Act, 2010** provides for registration and minimum standards of clinics and hospitals in the states that have adopted it.
+- The **National Commission for Allied and Healthcare Professions (NCAHP) Act, 2021** regulates the education and practice of allied and healthcare professionals in India.
+
+## 6. The hospital
+A **hospital** is an institution that provides diagnosis, treatment, nursing care and rehabilitation to sick and injured people, and often also education and research.
+
+### 6.1 Types of hospital
+- By ownership: government, private, trust/charitable, corporate.
+- By services: **general** (many specialities) or **speciality** (eye, cancer, maternity, mental health, orthopaedic).
+- By size and level: PHC, CHC, district hospital, teaching hospital.
+
+### 6.2 Main departments and services
+| Area | Examples |
+|---|---|
+| Patient-care (clinical) departments | Outpatient department (OPD), emergency / casualty, inpatient wards, intensive care unit (ICU, ICCU, NICU, PICU), operation theatre (OT), labour room, dialysis unit, physiotherapy |
+| Diagnostic departments | Laboratory (pathology, biochemistry, microbiology), radiology and imaging (X-ray, ultrasound, CT, MRI), ECG, endoscopy |
+| Support services | Pharmacy, Central Sterile Supply Department (CSSD), blood bank, dietary (kitchen), laundry and linen, housekeeping, biomedical waste management, biomedical engineering, ambulance and transport, mortuary |
+| Administrative services | Front office and registration, medical records department (MRD), billing and insurance desk (TPA/PM-JAY), human resources, stores and purchase, IT, security |
+
+> Patients see the whole hospital through the person in front of them. Whether you work in the ward, the laboratory or at the front desk, your courtesy and care shape the patient's experience.
+
+## Summary
+- WHO: health is complete physical, mental and social well-being, not just the absence of disease.
+- Symptoms are subjective, signs are objective.
+- Health depends on biology, lifestyle, environment, income, education and health services.
+- Prevention works at primordial, primary, secondary and tertiary levels.
+- Care is organised as primary, secondary and tertiary, linked by referral.
+- India's public system runs from ASHA and sub-centres through PHC, CHC and district hospitals to medical colleges; key schemes include NHM and Ayushman Bharat.
+- Hospitals have clinical, diagnostic, support and administrative departments.
+
+## Check your understanding
+1. Write the WHO definition of health.
+2. What is the difference between a sign and a symptom? Give two examples of each.
+3. Name the four levels of prevention with one example each.
+4. What services are provided at a CHC, and how many people does it serve in plain areas?
+5. What are the two pillars of Ayushman Bharat?
+6. Name four support services in a hospital.
+
+## Answers
+1. "Health is a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity."
+2. A symptom is felt and reported by the patient (pain, nausea); a sign is observed or measured by someone else (fever on a thermometer, swelling, rash, high BP).
+3. Primordial – tobacco-free laws; primary – immunisation; secondary – BP or cancer screening; tertiary – physiotherapy after stroke.
+4. Specialist care in medicine, surgery, obstetrics–gynaecology and paediatrics, about 30 beds, emergency, laboratory and X-ray, acting as a referral unit; it serves about 1,20,000 people in plain areas.
+5. Ayushman Arogya Mandir (comprehensive primary care centres) and Pradhan Mantri Jan Arogya Yojana (PM-JAY) health insurance up to ₹5 lakh per family per year.
+6. Any four: pharmacy, CSSD, blood bank, kitchen/dietary, laundry, housekeeping, biomedical waste management, biomedical engineering, ambulance, mortuary.
+
+=== Unit 2 – The Health-care Team and the Allied Health Worker: Study Notes
+## What you will learn in this unit
+- The members of the health-care team and their roles
+- Who allied and healthcare professionals are
+- The role, scope and limits of an allied health or care worker
+- Qualities of a good health worker
+- Teamwork, chain of command and reporting
+- Hospital etiquette, grooming and personal health of the worker
+
+> Why this matters to you: a patient's care is never given by one person alone. Knowing who does what – and what you may and may not do – keeps patients safe and protects you legally.
+
+## 1. The health-care team
+| Team member | Main role |
+|---|---|
+| Doctor (physician, surgeon, specialist) | Diagnoses illness, prescribes treatment and medicines, performs operations |
+| Nurse (staff nurse, ward sister, nursing superintendent) | Plans and gives nursing care, gives medicines, supervises care workers |
+| ANM / multipurpose health worker | Maternal and child care, immunisation, community health |
+| Community Health Officer | Leads the team at an Ayushman Arogya Mandir |
+| ASHA | Links the community to health services |
+| Pharmacist | Dispenses medicines and advises on their safe use |
+| Laboratory technician / technologist | Collects and tests samples (blood, urine, sputum) |
+| Radiographer / imaging technologist | Takes X-rays and other images |
+| Operation theatre technician | Prepares the theatre and equipment, assists the surgical team |
+| Emergency medical technician (EMT) | Gives pre-hospital emergency care and transport |
+| Dialysis technician | Runs dialysis sessions under supervision |
+| Physiotherapist | Restores movement and function through exercise and therapy |
+| Occupational therapist | Helps patients regain independence in daily activities |
+| Dietitian / nutritionist | Plans therapeutic diets and gives nutrition advice |
+| Medical social worker / counsellor | Supports patients and families with social, emotional and financial problems |
+| General duty assistant (GDA) / patient care assistant | Helps patients with daily living activities under the supervision of a nurse |
+| Home health aide / caregiver | Gives personal care to patients and older people at home |
+| Medical records / health information staff | Keep and manage patient records |
+| Housekeeping, ward attendants, porters | Keep the environment clean and transport patients and samples |
+| Administration and front office | Registration, billing, insurance, appointments |
+
+The **patient and family** are the most important members of the team: good care is planned with them, not just for them.
+
+## 2. Allied and healthcare professionals
+"Allied health" means health professions other than medicine and nursing that support diagnosis, treatment, rehabilitation and care. In India the **NCAHP Act, 2021** lists many professional groups, including medical laboratory and life sciences, trauma burn care and surgical/anaesthesia technology, physiotherapy, nutrition science, ophthalmic sciences, occupational therapy, community care and behavioural health, medical radiology imaging and therapeutic technology, medical technologists and physician associates, and health information management.
+
+Allied health workers are trained through certificate, diploma and degree courses and through skill-development programmes.
+
+## 3. Role and scope of the allied health / care worker
+Your **scope of practice** is the set of tasks you have been trained and are allowed to do in your role and workplace. Working outside it is unsafe and may be illegal.
+
+### 3.1 Usual duties of a care worker (for example a GDA)
+- Helping patients with **activities of daily living (ADLs)**: bathing, mouth care, hair care, dressing, toileting, feeding, moving.
+- Making beds (occupied and unoccupied), keeping the patient's surroundings clean and tidy.
+- Measuring and recording vital signs, height, weight, intake and output – as delegated.
+- Positioning, turning and transferring patients safely; helping with walking.
+- Collecting and transporting non-invasive specimens (urine, stool, sputum) as directed.
+- Observing the patient and reporting changes promptly.
+- Following infection-control and biomedical waste rules.
+- Supporting patients emotionally, maintaining privacy and dignity.
+- Helping in admission, transfer and discharge.
+- Care of the body after death under supervision.
+
+### 3.2 What a care worker must not do (unless specifically trained, certified and authorised by the institution)
+- Give medicines or injections, start or adjust IV infusions.
+- Insert or remove catheters, nasogastric tubes or other tubes.
+- Change sterile dressings or do sterile procedures.
+- Take verbal orders from doctors or give medical advice or diagnosis.
+- Tell patients test results or their diagnosis.
+- Perform any task you have not been trained for.
+
+> If you are asked to do something outside your training or role, politely say so and inform your supervisor. "I am not trained for this – let me call the nurse" is the safe and professional answer.
+
+### 3.3 Delegation
+A nurse or supervisor may **delegate** a task to you. Accept only if it is within your scope and you are competent. Make sure you understand the instructions, do the task correctly, and **report back** what you did and what you observed.
+
+## 4. Qualities of a good health worker
+- **Compassion and empathy** – understanding how the patient feels and caring about it.
+- **Respect** for every patient regardless of age, gender, religion, caste, income, disease or disability.
+- **Honesty and integrity** – telling the truth, admitting mistakes, never taking gifts or money for care.
+- **Responsibility and reliability** – punctual, completes work, does not leave the post without handover.
+- **Confidentiality** – patient information is shared only with those who need it for care.
+- **Patience and tolerance** – especially with frightened, confused, older or angry patients.
+- **Observation skills** – noticing small changes in patients.
+- **Communication skills** – listening, speaking clearly and politely, using simple words.
+- **Teamwork and co-operation**.
+- **Willingness to learn** – keeping skills up to date.
+- **Physical and mental fitness**.
+
+## 5. Teamwork and reporting
+### 5.1 Chain of command
+Every workplace has a **chain of command** – the line of authority. A care worker usually reports to the staff nurse or ward in-charge, who reports to the nursing superintendent and the medical officer. Problems and concerns are taken first to your immediate supervisor.
+
+### 5.2 Reporting
+Report to the nurse **at once**:
+- Any change in the patient's condition (breathing, colour, consciousness, pain, bleeding).
+- Abnormal vital signs.
+- A fall or injury, even if the patient seems fine.
+- A complaint by the patient or family.
+- An error you made or noticed.
+- Broken or unsafe equipment.
+
+Use a clear structure such as **SBAR**:
+- **S – Situation**: "Mr Rao in bed 12 is breathless."
+- **B – Background**: "He came in yesterday with pneumonia."
+- **A – Assessment**: "His breathing is 30 a minute and his SpO₂ is 89 %."
+- **R – Request/Recommendation**: "Please come and see him now."
+
+### 5.3 Handover
+At the change of shift, information about each patient is passed to the next team – their condition, care given, pending tasks and concerns. A good handover is accurate, brief and done at the bedside or in a quiet place without being overheard.
+
+## 6. Personal grooming and hospital etiquette
+- Clean, ironed **uniform** and closed, non-slip footwear; identity badge visible.
+- Hair tied back and off the collar; no long or artificial nails, nail polish, rings with stones or wrist watches during patient care ("bare below the elbows" for hand hygiene).
+- Minimal jewellery and no strong perfume.
+- Daily bath, oral hygiene, clean socks and handkerchief.
+- Mobile phone used only for work or during breaks, never to photograph patients.
+- Greet patients, introduce yourself by name and role, and address them respectfully (for example "Mr Sharma", "Aunty-ji", as they prefer).
+- Knock before entering, draw curtains, and speak softly in wards.
+- Do not eat, chew gum or tobacco, or gossip in patient areas.
+
+## 7. Health and safety of the health worker
+- Get vaccinated: **hepatitis B** (three doses with antibody check), tetanus, influenza, COVID-19 and others as advised.
+- Follow standard precautions and report every needle-stick or splash injury at once (post-exposure care is time-sensitive).
+- Use correct body mechanics and lifting aids to protect your back.
+- Get enough sleep, healthy food and rest between shifts.
+- Recognise stress and **burnout** (exhaustion, irritability, loss of interest) and seek support.
+- Report violence or threats at work.
+
+## Summary
+- Care is given by a team in which the patient and family are central.
+- Allied health professionals are regulated in India under the NCAHP Act, 2021.
+- Work only within your scope of practice; accept delegated tasks only if trained, and report back.
+- Good health workers are compassionate, honest, reliable, observant and respectful.
+- Report promptly using SBAR; give a clear handover.
+- Look after your own health and safety.
+
+## Check your understanding
+1. List six members of the health-care team and the role of each.
+2. What is meant by scope of practice?
+3. Name five tasks a GDA usually does and three tasks a GDA must not do.
+4. What does SBAR stand for?
+5. List six qualities of a good health worker.
+6. Which vaccine is essential for every health worker who may be exposed to blood?
+
+## Answers
+1. Any six, for example: doctor – diagnoses and treats; nurse – plans and gives nursing care; pharmacist – dispenses medicines; lab technician – tests samples; physiotherapist – restores movement; GDA – helps with daily living activities.
+2. The tasks a worker has been trained, certified and authorised to perform in their role and workplace.
+3. Does: bathing, feeding, bed making, positioning and transfers, measuring vital signs, collecting urine samples. Must not: give medicines or injections, insert catheters or tubes, do sterile dressings, give diagnoses or results.
+4. Situation, Background, Assessment, Request/Recommendation.
+5. Any six: compassion, respect, honesty, responsibility, confidentiality, patience, observation, communication, teamwork, willingness to learn.
+6. Hepatitis B vaccine.
+
+=== Unit 3 – Building Medical Words: Study Notes
+## What you will learn in this unit
+- Why medical terminology is used
+- The parts of a medical word: root, combining form, prefix and suffix
+- How to break down, understand and build medical terms
+- Common prefixes and suffixes and their meanings
+- Rules for spelling, plurals and pronunciation
+
+> Why this matters to you: doctors' orders, case sheets, lab reports and handovers use medical words. Once you know the building blocks, you can understand thousands of terms instead of memorising each one – and avoid dangerous misunderstandings.
+
+## 1. Why medical terminology?
+Medical terminology is the special vocabulary used in health care. Most terms come from **Greek** and **Latin**. Using standard terms means a word has the same meaning everywhere in the world – "tachycardia" means a fast heart rate in Delhi, London and Nairobi. It is precise and brief: "cholecystectomy" says "surgical removal of the gall bladder" in one word.
+
+## 2. The parts of a medical word
+| Part | What it is | Example |
+|---|---|---|
+| **Word root** | The core meaning, usually a body part | cardi (heart), gastr (stomach) |
+| **Combining vowel** | Usually "o", added to join parts and ease pronunciation | cardi**o**, gastr**o** |
+| **Combining form** | Root + combining vowel | cardio-, gastro- |
+| **Prefix** | Added at the beginning; changes the meaning (number, position, time, colour, size) | **brady**cardia (slow), **hyper**tension (above) |
+| **Suffix** | Added at the end; tells the condition, procedure or meaning | appendic**itis** (inflammation), tonsill**ectomy** (removal) |
+
+### 2.1 Reading a medical word
+Start with the **suffix**, then the **prefix**, then the **root**:
+- **Gastr/itis** → inflammation (-itis) of the stomach (gastr).
+- **Peri/card/itis** → inflammation (-itis) around (peri-) the heart (card).
+- **Hyper/glyc/aemia** → condition of the blood (-aemia) with above-normal (hyper-) sugar (glyc).
+- **Electro/cardio/gram** → a record (-gram) of the electrical (electro) activity of the heart (cardio).
+
+### 2.2 Combining rules
+- Keep the combining vowel before a suffix that starts with a **consonant**: cardi**o**logy, arthr**o**scope.
+- Drop the combining vowel before a suffix that starts with a **vowel**: gastr + itis = gastritis (not gastroitis).
+- Keep the combining vowel between two roots even if the second starts with a vowel: gastr**o**enteritis.
+
+## 3. Common prefixes
+### 3.1 Number and quantity
+| Prefix | Meaning | Example |
+|---|---|---|
+| mono-, uni- | One | Monoplegia (paralysis of one limb), unilateral |
+| bi-, di- | Two | Bilateral, bicuspid, diplopia (double vision) |
+| tri- | Three | Tricuspid valve |
+| quadri-, tetra- | Four | Quadriplegia / tetraplegia |
+| hemi-, semi- | Half | Hemiplegia (paralysis of one side), semi-conscious |
+| poly-, multi- | Many | Polyuria, multipara (woman who has had several births) |
+| primi- | First | Primigravida (first pregnancy) |
+| nulli- | None | Nullipara (has not given birth) |
+| pan- | All | Pandemic |
+
+### 3.2 Position and direction
+| Prefix | Meaning | Example |
+|---|---|---|
+| ab- | Away from | Abduction |
+| ad- | Towards | Adduction |
+| ante-, pre-, pro- | Before / in front | Antenatal, pre-operative |
+| post- | After / behind | Post-operative, postnatal |
+| endo-, intra- | Within / inside | Endoscopy, intravenous |
+| epi- | Upon / above | Epidermis, epigastric |
+| exo-, ecto-, extra- | Outside | Extracellular, ectopic |
+| hypo-, sub- | Below / under / less | Hypothermia, subcutaneous |
+| hyper-, supra- | Above / more than normal | Hypertension, suprapubic |
+| inter- | Between | Intercostal |
+| peri- | Around | Pericardium, perianal |
+| retro- | Behind / backward | Retrosternal |
+| trans- | Across / through | Transfusion |
+| para- | Beside / near / abnormal | Paramedic, paraplegia |
+| contra- | Against / opposite | Contraindication, contralateral |
+
+### 3.3 Time, speed, size, colour and quality
+| Prefix | Meaning | Example |
+|---|---|---|
+| brady- | Slow | Bradycardia |
+| tachy- | Fast | Tachypnoea |
+| neo- | New | Neonate, neoplasm |
+| macro- / micro- | Large / small | Macrocephaly, microscope |
+| megal-, mega- | Large | Hepatomegaly (large liver) |
+| erythr- | Red | Erythrocyte |
+| leuc-, leuk- | White | Leucocyte, leukaemia |
+| cyan- | Blue | Cyanosis |
+| melan- | Black | Melanin, melaena |
+| xanth- | Yellow | Xanthoma |
+| a-, an- | Without / absence | Apnoea, anuria, anaemia |
+| dys- | Difficult / painful / abnormal | Dysphagia, dysuria, dyspnoea |
+| eu- | Good / normal | Eupnoea |
+| mal- | Bad | Malnutrition |
+| hetero- / homo- | Different / same | Heterogeneous, homogeneous |
+| auto- | Self | Autoimmune |
+| anti- | Against | Antibiotic, antiseptic |
+
+## 4. Common suffixes
+### 4.1 Conditions and diseases
+| Suffix | Meaning | Example |
+|---|---|---|
+| -itis | Inflammation | Tonsillitis, arthritis, hepatitis |
+| -osis | Abnormal condition | Cyanosis, nephrosis, osteoporosis |
+| -algia, -dynia | Pain | Neuralgia, myalgia |
+| -aemia (-emia) | Blood condition | Anaemia, septicaemia |
+| -oma | Tumour / swelling | Carcinoma, lipoma, haematoma |
+| -pathy | Disease | Neuropathy, cardiomyopathy |
+| -megaly | Enlargement | Cardiomegaly, splenomegaly |
+| -plegia | Paralysis | Paraplegia, hemiplegia |
+| -paresis | Weakness | Hemiparesis |
+| -rrhage, -rrhagia | Bursting forth / excessive flow | Haemorrhage, menorrhagia |
+| -rrhoea | Flow / discharge | Diarrhoea, rhinorrhoea, amenorrhoea |
+| -ptosis | Drooping / falling | Ptosis (drooping eyelid) |
+| -lith | Stone | Cholelithiasis (gall stones) |
+| -malacia | Softening | Osteomalacia |
+| -sclerosis | Hardening | Atherosclerosis |
+| -stenosis | Narrowing | Aortic stenosis |
+| -spasm | Sudden involuntary contraction | Bronchospasm |
+| -penia | Deficiency | Thrombocytopenia (low platelets) |
+| -phobia | Fear | Hydrophobia (rabies), claustrophobia |
+| -uria | Urine condition | Haematuria, glycosuria |
+| -pnoea | Breathing | Apnoea, dyspnoea |
+| -phagia | Eating / swallowing | Dysphagia |
+| -emesis | Vomiting | Haematemesis (vomiting blood) |
+| -trophy | Growth / nourishment | Atrophy, hypertrophy |
+| -genic | Producing / caused by | Carcinogenic, iatrogenic (caused by treatment) |
+
+### 4.2 Procedures and tests
+| Suffix | Meaning | Example |
+|---|---|---|
+| -ectomy | Surgical removal | Appendicectomy, hysterectomy, mastectomy |
+| -otomy | Cutting into | Tracheotomy, laparotomy |
+| -ostomy | Making a new opening | Colostomy, tracheostomy, gastrostomy |
+| -plasty | Surgical repair / reshaping | Rhinoplasty, angioplasty |
+| -pexy | Fixing in place | Orchidopexy |
+| -rrhaphy | Suturing | Herniorrhaphy |
+| -centesis | Puncture to remove fluid | Amniocentesis, paracentesis |
+| -scopy | Looking inside with an instrument | Endoscopy, bronchoscopy |
+| -scope | Instrument for viewing | Stethoscope, laryngoscope |
+| -gram | The record / picture | Electrocardiogram, mammogram |
+| -graph / -graphy | Instrument / process of recording | Electrocardiograph / radiography |
+| -metry, -meter | Measurement / measuring instrument | Oximetry / thermometer |
+| -lysis | Breaking down / destruction | Haemolysis, dialysis |
+| -tripsy | Crushing | Lithotripsy (crushing stones) |
+
+### 4.3 Adjective and other suffixes
+| Suffix | Meaning | Example |
+|---|---|---|
+| -al, -ac, -ic, -ous, -ary | Pertaining to | Cardiac, gastric, venous, pulmonary |
+| -logy / -logist | Study of / specialist | Cardiology / cardiologist |
+| -iatrics, -iatry | Medical treatment | Paediatrics, psychiatry, geriatrics |
+| -cyte | Cell | Leucocyte |
+| -poiesis | Formation | Haemopoiesis |
+| -stasis | Stopping / standing still | Haemostasis |
+| -therapy | Treatment | Physiotherapy, chemotherapy |
+| -phil / -philia | Attraction | Haemophilia |
+| -ule, -ole, -ola | Small | Venule, arteriole |
+
+## 5. Plurals
+| Singular ending | Plural ending | Example |
+|---|---|---|
+| -a | -ae | Vertebra → vertebrae |
+| -is | -es | Diagnosis → diagnoses; prognosis → prognoses |
+| -um | -a | Bacterium → bacteria; ovum → ova |
+| -us | -i | Bronchus → bronchi; fungus → fungi |
+| -ex, -ix | -ices | Appendix → appendices; cortex → cortices |
+| -on | -a | Ganglion → ganglia |
+| -oma | -omata (or -omas) | Carcinoma → carcinomata |
+
+## 6. Spelling and pronunciation
+- One wrong letter changes the meaning: **ileum** (small intestine) and **ilium** (hip bone); **hypo**glycaemia and **hyper**glycaemia; **perineal** (between the legs) and **peroneal** (of the leg); **ureter** and **urethra**; **abduction** and **adduction**.
+- British spellings (used in Indian textbooks) and American spellings differ: haemorrhage / hemorrhage, oedema / edema, anaemia / anemia, diarrhoea / diarrhea, paediatrics / pediatrics, oesophagus / esophagus. Both are correct; be consistent in your workplace.
+- Some letters are silent: "pn" in pneumonia sounds like "n"; "ps" in psychiatry sounds like "s"; "pt" in ptosis sounds like "t".
+- When unsure, **ask** and check – never guess at a word in a doctor's order or a report.
+
+> Practice tip: make flash cards with the root on one side and its meaning on the other, and break every new word you meet in the ward into its parts.
+
+## Summary
+- Medical words are built from roots, combining vowels, prefixes and suffixes, mostly from Greek and Latin.
+- Read a word suffix first, then prefix, then root.
+- Learn the common prefixes (number, position, time, colour) and suffixes (conditions, procedures).
+- Know the plural rules and the words that are easily confused.
+
+## Check your understanding
+1. Break these words into their parts and give their meanings: gastroenteritis, bradycardia, hepatomegaly, nephrectomy.
+2. What is the difference between -otomy, -ostomy and -ectomy?
+3. Give the meaning of these prefixes: hypo-, hyper-, peri-, inter-, dys-, poly-.
+4. Write the plural of vertebra, diagnosis, bacterium and bronchus.
+5. What is the difference between the ileum and the ilium?
+6. Build a word for: inflammation of the liver; study of the skin; record of the electrical activity of the heart.
+
+## Answers
+1. Gastr/o/enter/itis – inflammation of the stomach and intestines; brady/card/ia – slow heart rate; hepat/o/megaly – enlarged liver; nephr/ectomy – surgical removal of a kidney.
+2. -otomy = cutting into; -ostomy = making a new (permanent or temporary) opening; -ectomy = cutting out (removal).
+3. Hypo- below/less; hyper- above/more; peri- around; inter- between; dys- difficult/painful/abnormal; poly- many.
+4. Vertebrae, diagnoses, bacteria, bronchi.
+5. The ileum is the last part of the small intestine; the ilium is part of the hip bone.
+6. Hepatitis; dermatology; electrocardiogram (ECG).
+
+=== Unit 4 – Medical Terms by Body System, Abbreviations and Measurements: Study Notes
+## What you will learn in this unit
+- Word roots for each body system
+- Common terms for diseases, symptoms and procedures by system
+- Words for medical specialities and specialists
+- Common hospital and prescription abbreviations, and dangerous ones to avoid
+- Units of measurement, the 24-hour clock and conversions
+
+> Why this matters to you: you will hear and read these words and abbreviations every day – on case sheets, charts, requisition forms, discharge summaries and in handovers.
+
+## 1. Word roots by body system
+### 1.1 Cardiovascular and blood
+| Root / combining form | Meaning | Example terms |
+|---|---|---|
+| cardi/o | Heart | Cardiology, cardiac arrest, tachycardia |
+| angi/o, vas/o | Vessel | Angiography, vasoconstriction |
+| arteri/o | Artery | Arteriosclerosis |
+| phleb/o, ven/o | Vein | Phlebitis, phlebotomy (drawing blood), intravenous |
+| haem/o, haemat/o | Blood | Haematology, haemorrhage, haematoma |
+| thromb/o | Clot | Thrombosis, thrombolysis |
+| ather/o | Fatty plaque | Atherosclerosis |
+
+### 1.2 Respiratory
+| Root | Meaning | Example terms |
+|---|---|---|
+| rhin/o, nas/o | Nose | Rhinitis, nasogastric |
+| laryng/o | Larynx | Laryngitis, laryngoscope |
+| trache/o | Trachea | Tracheostomy |
+| bronch/o | Bronchus | Bronchitis, bronchoscopy |
+| pneum/o, pneumon/o, pulmon/o | Lung / air | Pneumonia, pneumothorax, pulmonary |
+| pleur/o | Pleura | Pleurisy, pleural effusion |
+| -pnoea, spir/o | Breathing | Dyspnoea, spirometry |
+| ox/i | Oxygen | Hypoxia, oximeter |
+
+### 1.3 Digestive
+| Root | Meaning | Example terms |
+|---|---|---|
+| stomat/o, or/o | Mouth | Stomatitis, oral |
+| gloss/o, lingu/o | Tongue | Glossitis, sublingual |
+| dent/o, odont/o | Tooth | Dental, orthodontist |
+| oesophag/o | Oesophagus | Oesophagitis |
+| gastr/o | Stomach | Gastritis, gastroscopy |
+| enter/o | Intestine (usually small) | Enteritis |
+| duoden/o, jejun/o, ile/o | Parts of the small intestine | Duodenal ulcer, ileostomy |
+| col/o, colon/o | Colon | Colitis, colonoscopy, colostomy |
+| proct/o, rect/o | Rectum / anus | Proctoscopy |
+| hepat/o | Liver | Hepatitis, hepatomegaly |
+| chol/e, cholecyst/o | Bile / gall bladder | Cholecystitis, cholecystectomy |
+| pancreat/o | Pancreas | Pancreatitis |
+| lapar/o | Abdomen | Laparoscopy, laparotomy |
+
+### 1.4 Urinary and reproductive
+| Root | Meaning | Example terms |
+|---|---|---|
+| nephr/o, ren/o | Kidney | Nephritis, renal failure |
+| ur/o, urin/o | Urine | Urology, urinalysis |
+| cyst/o, vesic/o | Bladder | Cystitis, cystoscopy |
+| urethr/o | Urethra | Urethritis |
+| hyster/o, metr/o, uter/o | Uterus | Hysterectomy |
+| oophor/o, ovari/o | Ovary | Oophorectomy |
+| salping/o | Fallopian tube | Salpingitis |
+| colp/o, vagin/o | Vagina | Colposcopy |
+| mast/o, mamm/o | Breast | Mastectomy, mammogram |
+| gynaec/o | Woman | Gynaecology |
+| obstetr/o | Midwifery / childbirth | Obstetrics |
+| orchi/o, orchid/o | Testis | Orchitis |
+| prostat/o | Prostate | Prostatectomy |
+
+### 1.5 Musculoskeletal
+| Root | Meaning | Example terms |
+|---|---|---|
+| oste/o | Bone | Osteoporosis, osteomyelitis |
+| arthr/o | Joint | Arthritis, arthroscopy |
+| chondr/o | Cartilage | Chondroma |
+| my/o, muscul/o | Muscle | Myalgia, muscular dystrophy |
+| ten/o, tendin/o | Tendon | Tendinitis |
+| spondyl/o, vertebr/o | Vertebra | Spondylosis |
+| crani/o | Skull | Craniotomy |
+| orth/o | Straight | Orthopaedics |
+
+### 1.6 Nervous system, eye and ear
+| Root | Meaning | Example terms |
+|---|---|---|
+| neur/o | Nerve | Neurology, neuropathy |
+| encephal/o | Brain | Encephalitis |
+| cerebr/o | Cerebrum | Cerebrovascular accident (stroke) |
+| mening/o | Meninges | Meningitis |
+| myel/o | Spinal cord (also bone marrow) | Myelitis |
+| psych/o | Mind | Psychiatry, psychology |
+| ophthalm/o, ocul/o | Eye | Ophthalmologist, ocular |
+| opt/o | Vision | Optometrist |
+| ot/o, aur/i | Ear | Otitis media, aural |
+| audi/o | Hearing | Audiometry |
+
+### 1.7 Skin, endocrine and general
+| Root | Meaning | Example terms |
+|---|---|---|
+| derm/o, dermat/o, cutane/o | Skin | Dermatitis, subcutaneous |
+| onych/o | Nail | Onychomycosis (fungal nail infection) |
+| trich/o | Hair | Trichology |
+| thyr/o | Thyroid | Thyroidectomy |
+| aden/o | Gland | Adenoma |
+| glyc/o, gluc/o | Sugar | Hyperglycaemia, glucometer |
+| lip/o | Fat | Lipoma, lipid |
+| carcin/o, onc/o | Cancer / tumour | Carcinoma, oncology |
+| path/o | Disease | Pathology |
+| py/o | Pus | Pyuria |
+| pyr/o | Fever / heat | Pyrexia, antipyretic |
+| cyt/o | Cell | Cytology |
+| ped/o, paed/o | Child | Paediatrics |
+| ger/o, geront/o | Old age | Geriatrics, gerontology |
+
+## 2. Specialities and specialists
+| Speciality | Deals with | Specialist |
+|---|---|---|
+| Anaesthesiology | Anaesthesia and pain relief, critical care | Anaesthetist |
+| Cardiology | Heart | Cardiologist |
+| Dermatology | Skin | Dermatologist |
+| Endocrinology | Hormones, diabetes | Endocrinologist |
+| ENT (otorhinolaryngology) | Ear, nose and throat | ENT surgeon |
+| Gastroenterology | Digestive system | Gastroenterologist |
+| Geriatrics | Older people | Geriatrician |
+| Gynaecology and obstetrics | Female reproductive system, pregnancy and birth | Gynaecologist / obstetrician |
+| Haematology | Blood | Haematologist |
+| Nephrology | Kidneys | Nephrologist |
+| Neurology | Nervous system | Neurologist |
+| Oncology | Cancer | Oncologist |
+| Ophthalmology | Eye | Ophthalmologist |
+| Orthopaedics | Bones and joints | Orthopaedic surgeon |
+| Paediatrics | Children | Paediatrician |
+| Psychiatry | Mental illness | Psychiatrist |
+| Pulmonology | Lungs | Pulmonologist / chest physician |
+| Radiology | Imaging | Radiologist |
+| Urology | Urinary tract and male reproductive organs | Urologist |
+
+## 3. General clinical terms
+| Term | Meaning |
+|---|---|
+| Diagnosis | Identifying the disease |
+| Prognosis | Expected outcome of the disease |
+| Aetiology | Cause of a disease |
+| Acute / chronic | Sudden and short / long-lasting |
+| Benign / malignant | Not cancerous / cancerous and can spread |
+| Metastasis | Spread of cancer to another part of the body |
+| Remission / relapse | Signs reduce or disappear / disease returns |
+| Exacerbation | Worsening of a disease |
+| Afebrile / febrile | Without fever / with fever |
+| Ambulatory | Able to walk |
+| Asymptomatic | Without symptoms |
+| Contraindication | A reason not to give a treatment |
+| Iatrogenic | Caused by medical treatment |
+| Idiopathic | Of unknown cause |
+| Nosocomial (hospital-acquired) | Infection caught in hospital |
+| Palliative | Relieves symptoms but does not cure |
+| Prophylaxis | Prevention |
+| Sepsis | Life-threatening body response to infection |
+| Oedema | Swelling from fluid in the tissues |
+| Inflammation | Redness, heat, swelling, pain and loss of function |
+| Lesion | Any abnormal area of tissue (wound, ulcer, tumour) |
+| NPO / NBM / nil by mouth | Nothing to eat or drink |
+| Stat | Immediately |
+| PRN | When required |
+
+## 4. Abbreviations
+### 4.1 Common hospital abbreviations
+| Abbreviation | Meaning |
+|---|---|
+| BP | Blood pressure |
+| TPR | Temperature, pulse, respiration |
+| HR / PR / RR | Heart rate / pulse rate / respiratory rate |
+| SpO₂ | Oxygen saturation by pulse oximetry |
+| GCS | Glasgow Coma Scale |
+| I/O, I&O | Intake and output |
+| Hb | Haemoglobin |
+| CBC / CBP | Complete blood count / picture |
+| RBS / FBS / PPBS | Random / fasting / post-prandial blood sugar |
+| HbA1c | Glycated haemoglobin (average blood sugar over about 3 months) |
+| LFT / KFT (RFT) | Liver function tests / kidney (renal) function tests |
+| ECG | Electrocardiogram |
+| ECHO | Echocardiogram |
+| USG | Ultrasonography |
+| CT / MRI | Computed tomography / magnetic resonance imaging |
+| CXR | Chest X-ray |
+| IV / IM / SC (SubQ) / ID | Intravenous / intramuscular / subcutaneous / intradermal |
+| PO | By mouth (per oral) |
+| PR / PV | Per rectum / per vagina |
+| NG tube / Ryle's tube | Nasogastric tube |
+| Foley's | Indwelling urinary catheter |
+| OPD / IPD | Outpatient / inpatient department |
+| ICU / CCU / NICU / PICU | Intensive care / coronary care / neonatal ICU / paediatric ICU |
+| OT | Operation theatre |
+| ER / A&E / casualty | Emergency department |
+| CPR / BLS / ACLS | Cardiopulmonary resuscitation / basic life support / advanced cardiac life support |
+| DNR / DNAR | Do not (attempt) resuscitate (only by a documented senior doctor's decision) |
+| LAMA / DAMA | Left / discharged against medical advice |
+| MLC | Medico-legal case |
+| H/o / C/o / K/c/o | History of / complaining of / known case of |
+| HTN / DM / CAD / CKD / COPD | Hypertension / diabetes mellitus / coronary artery disease / chronic kidney disease / chronic obstructive pulmonary disease |
+| MI / CVA / TIA | Myocardial infarction / cerebrovascular accident (stroke) / transient ischaemic attack |
+| UTI / URTI / LRTI | Urinary tract / upper respiratory / lower respiratory tract infection |
+| TB / PTB | Tuberculosis / pulmonary TB |
+| RTA | Road traffic accident |
+| LMP / EDD | Last menstrual period / expected date of delivery |
+| G / P (G2P1) | Gravida (number of pregnancies) / para (number of births) |
+| NAD / WNL | No abnormality detected / within normal limits |
+| Dx / Rx / Tx / Hx / Sx | Diagnosis / prescription or treatment / treatment / history / symptoms |
+| Pre-op / post-op | Before / after operation |
+
+### 4.2 Prescription abbreviations
+| Abbreviation | Meaning |
+|---|---|
+| OD | Once a day |
+| BD (BID) | Twice a day |
+| TDS (TID) | Three times a day |
+| QID (QDS) | Four times a day |
+| HS | At bedtime |
+| AC / PC | Before meals / after meals |
+| SOS | If necessary (one dose) |
+| Stat | Immediately |
+| Tab / Cap / Syp / Inj | Tablet / capsule / syrup / injection |
+| mg / mcg / g / ml | Milligram / microgram / gram / millilitre |
+
+### 4.3 Error-prone abbreviations – do not use
+Some abbreviations have caused serious medication errors and are on "do-not-use" lists in accredited hospitals:
+| Avoid | Problem | Write instead |
+|---|---|---|
+| U or IU | Mistaken for 0 or 4 (10 U read as 100) | "units" |
+| QD / OD for daily | Confused with each other and with "right eye" (OD) | "daily" |
+| Trailing zero (5.0 mg) | Read as 50 mg | 5 mg |
+| No leading zero (.5 mg) | Read as 5 mg | 0.5 mg |
+| µg | Read as mg | mcg |
+| MS, MSO₄, MgSO₄ | Morphine sulphate or magnesium sulphate? | Full drug names |
+| cc | Read as "00" | ml |
+
+> If an abbreviation or handwriting is unclear, never guess – ask the person who wrote it.
+
+## 5. Measurements
+### 5.1 Metric units
+| Quantity | Units |
+|---|---|
+| Length | 1 metre (m) = 100 centimetres (cm) = 1,000 millimetres (mm); 1 inch = 2.54 cm |
+| Weight (mass) | 1 kilogram (kg) = 1,000 grams (g); 1 g = 1,000 milligrams (mg); 1 mg = 1,000 micrograms (mcg); 1 kg = 2.2 pounds (lb) |
+| Volume | 1 litre (L) = 1,000 millilitres (ml); 1 ml = 1 cc; 1 teaspoon ≈ 5 ml; 1 tablespoon ≈ 15 ml; 1 standard cup ≈ 200–250 ml |
+| Temperature | °C = (°F – 32) × 5/9; °F = (°C × 9/5) + 32. 37 °C = 98.6 °F; 38 °C = 100.4 °F |
+| Pressure | Blood pressure in millimetres of mercury (mmHg) |
+| Blood glucose | mg/dL (India); mmol/L in some countries (mg/dL ÷ 18 = mmol/L) |
+
+**Body mass index (BMI)** = weight in kg ÷ (height in metres)². For Indian adults, the recommended cut-offs are: below 18.5 underweight; 18.5–22.9 normal; 23–24.9 overweight; 25 and above obese.
+
+### 5.2 The 24-hour clock
+Hospitals record time in the 24-hour clock to avoid confusion between morning and evening.
+| 12-hour | 24-hour |
+|---|---|
+| 12:00 midnight | 00:00 (or 24:00) |
+| 1:30 a.m. | 01:30 |
+| 9:00 a.m. | 09:00 |
+| 12:00 noon | 12:00 |
+| 2:15 p.m. | 14:15 |
+| 6:00 p.m. | 18:00 |
+| 11:45 p.m. | 23:45 |
+
+For times after noon, add 12 to the hour (4 p.m. = 16:00).
+
+## Summary
+- Learn word roots by body system; most disease and procedure names are built from them.
+- Specialities usually end in -logy or -iatrics, specialists in -logist or -ician.
+- Use standard abbreviations, and avoid the error-prone ones; ask when unsure.
+- Use metric units and the 24-hour clock; know basic conversions and BMI.
+
+## Check your understanding
+1. Give the meaning of: nephr/o, hepat/o, oste/o, derm/o, neur/o, cyst/o.
+2. What do these mean: cholecystectomy, colostomy, arthroscopy, haematemesis?
+3. What is the specialist for the kidney, the skin and children?
+4. Expand: TPR, NPO, BD, TDS, HS, SOS, LAMA, MLC.
+5. Why should "U" not be written for "units"?
+6. Convert 39 °C to °F, 7:30 p.m. to the 24-hour clock, and 2.5 kg to grams.
+7. Calculate the BMI of a person who weighs 72 kg and is 1.60 m tall, and classify it for an Indian adult.
+
+## Answers
+1. Kidney, liver, bone, skin, nerve, bladder.
+2. Surgical removal of the gall bladder; an opening from the colon on to the abdominal wall; looking inside a joint with a scope; vomiting blood.
+3. Nephrologist, dermatologist, paediatrician.
+4. Temperature, pulse, respiration; nothing by mouth; twice a day; three times a day; at bedtime; if necessary (one dose); left against medical advice; medico-legal case.
+5. It can be mistaken for a 0 or 4, so 10 U can be read as 100 – a ten-fold overdose (for example of insulin).
+6. 39 × 9/5 + 32 = 102.2 °F; 19:30; 2,500 g.
+7. 72 ÷ (1.6 × 1.6) = 72 ÷ 2.56 = 28.1 – obese by the Indian cut-off (25 and above).
+
+=== Unit 5 – Patient Rights, Ethics, Records and the Care Environment: Study Notes
+## What you will learn in this unit
+- The rights and responsibilities of patients
+- Basic principles of health-care ethics
+- Consent, confidentiality and privacy
+- Medico-legal basics for health workers
+- Medical records and good documentation
+- The patient unit and a safe care environment
+- Admission, transfer and discharge
+
+> Why this matters to you: patients trust health workers with their bodies, their information and sometimes their lives. Respecting their rights, keeping accurate records and providing a safe environment is part of every task you do.
+
+## 1. Patient rights
+The **Charter of Patients' Rights** prepared by the National Human Rights Commission and shared by the Ministry of Health and Family Welfare lists the rights that every patient in India should have. They include:
+1. Right to **information** about the illness, treatment and expected costs.
+2. Right to **records and reports** – copies of case papers and test reports.
+3. Right to **emergency medical care** without first demanding payment.
+4. Right to **informed consent** before potentially risky tests and treatments.
+5. Right to **confidentiality, human dignity and privacy**; a female patient to be examined by a male doctor in the presence of a female attendant.
+6. Right to a **second opinion**.
+7. Right to **transparency in rates** and care according to prescribed standards.
+8. Right to **non-discrimination** on the basis of illness (including HIV), religion, caste, gender, age, sexual orientation, language or place of origin.
+9. Right to **safety and quality care**.
+10. Right to **choose the source** of medicines or tests (the patient may buy them where they wish).
+11. Right to **proper referral and transfer**.
+12. Right to **protection** for patients involved in clinical trials.
+13. Right to protection of participants in **biomedical research**.
+14. Right to take **discharge** and receive the body of a deceased patient – it may not be held back for unpaid bills.
+15. Right to **patient education** about their condition and how to stay healthy.
+16. Right to be **heard and seek redressal** (complaints).
+
+Patients also have **responsibilities**: to give correct information about their health, follow the agreed treatment, respect staff and other patients, follow hospital rules, and pay the agreed charges.
+
+## 2. Ethics in health care
+**Ethics** are moral principles about what is right and wrong. Four main principles guide health care:
+| Principle | Meaning | In practice |
+|---|---|---|
+| **Autonomy** | Respect the patient's right to make their own decisions | Explain, ask permission, accept refusal |
+| **Beneficence** | Do good; act in the patient's best interest | Give care with skill and kindness |
+| **Non-maleficence** | Do no harm | Follow safe practice, report hazards, work within your scope |
+| **Justice** | Be fair and treat everyone equally | Same standard of care for rich and poor, all religions and castes |
+
+Other values: **veracity** (truthfulness), **fidelity** (keeping promises), **confidentiality** and **accountability** (taking responsibility for your actions).
+
+### 2.1 Common ethical problems for care workers
+- A patient refuses a bath or food – respect the refusal, try to understand why, encourage gently and report.
+- Relatives ask you about the diagnosis – politely refer them to the doctor or nurse.
+- A patient offers you money or a gift – politely refuse and follow workplace policy.
+- You see a colleague mistreating a patient – you must report it.
+
+## 3. Consent
+**Consent** is the patient's permission for care. It must be:
+- **Informed** – the patient understands what will be done, why, the risks, the benefits and the alternatives.
+- **Voluntary** – given freely, without pressure.
+- **By a competent person** – an adult (18 years or older) of sound mind. For children and people who cannot decide, a parent or legal guardian gives consent.
+
+Types of consent:
+- **Implied** – shown by action (the patient holds out an arm for a BP check).
+- **Verbal** – said aloud (for routine care such as bathing).
+- **Written** – signed on a form, needed for operations, anaesthesia, blood transfusion, HIV testing and other procedures with risk. The doctor responsible explains and takes written consent; you may be asked to witness a signature only if your workplace allows.
+
+> Before every care task: introduce yourself, explain what you are going to do and ask "Is that all right?" Never force care on a patient who refuses; report the refusal.
+
+## 4. Confidentiality and privacy
+**Confidentiality** means keeping the patient's personal and health information private. Share it only with members of the care team who need it, and only in private.
+- Do not discuss patients in lifts, canteens, buses or on social media.
+- Never photograph or film patients or their records on your phone.
+- Do not leave case files open or computers logged in where others can see them.
+- Do not give information on the phone unless you are sure who is calling and are authorised.
+- Some information is especially sensitive – HIV status, mental illness, pregnancy, sexual health, abortion, sexual assault.
+
+**Privacy** means protecting the patient's body and space: close doors and curtains, cover the patient during care, expose only the part being treated, knock before entering, and have a same-gender attendant present when appropriate.
+
+Personal information in hospital records is also protected under India's **Digital Personal Data Protection Act, 2023**, which requires organisations to collect, use and share personal data only for lawful purposes and to keep it secure.
+
+## 5. Medico-legal basics
+- **Negligence** – failure to give the standard of care expected of a reasonably trained person, causing harm (for example not putting up bed rails for a confused patient as ordered, who then falls). Health workers can be held responsible.
+- **Assault and battery** – threatening or touching a patient without consent.
+- **False imprisonment** – unlawfully restraining a patient or stopping them from leaving.
+- **Defamation** – saying or writing false things that damage a person's reputation.
+- **Medico-legal cases (MLC)** – injuries from accidents, assault, burns, poisoning, suspected suicide attempts, sexual assault and other cases that involve the police. Keep all clothing, belongings and samples safely as directed; do not wash away evidence; record accurately.
+- **Mandatory reporting** – suspected child sexual abuse must be reported under the POCSO Act, 2012; report your concerns to your supervisor at once.
+- **Restraints** – physical restraints are used only on a doctor's order, as a last resort, with frequent checks and documentation.
+
+Protect yourself by working within your scope, following procedures, recording accurately and reporting promptly.
+
+## 6. Medical records and documentation
+The **medical record** (case sheet / patient file) is a legal document that records the patient's care. It is used for communication between team members, continuity of care, legal evidence, insurance claims, research and quality review.
+
+Typical parts: admission record, history and examination, doctor's orders, progress notes, nurses' notes, TPR/vital signs chart, intake–output chart, medication chart, investigation reports, consent forms, operation notes and the discharge summary.
+
+### 6.1 Rules for good documentation
+- Write **promptly**, after the care is given – never before.
+- Be **accurate, factual and objective**: write what you saw, heard and did ("Patient vomited about 200 ml of yellow fluid at 14:30"), not opinions ("patient was being difficult").
+- Write **clearly and legibly** in ink (blue or black as per policy), or enter carefully in the electronic record.
+- Include the **date and time** (24-hour clock), your **name, designation and signature**.
+- Use only **approved abbreviations**.
+- **Never** use correction fluid, erase, overwrite or tear out pages. To correct a mistake, draw a single line through it so it can still be read, write "error", initial and date it, and write the correct entry.
+- Do not leave blank lines; do not write for someone else or sign for care you did not give.
+- Keep records secure and confidential.
+
+> "If it was not written down, it was not done." Good records protect the patient and protect you.
+
+## 7. The patient's environment
+### 7.1 The patient unit
+The patient unit is the space and equipment for one patient: bed with mattress and linen, bedside locker, over-bed table, chair, call bell, light, curtains, and often a wall oxygen and suction point.
+
+### 7.2 A safe, comfortable environment
+| Factor | Good practice |
+|---|---|
+| Temperature | Comfortable room temperature (about 20–25 °C); extra blankets for older patients |
+| Ventilation | Fresh air; no draughts on the patient |
+| Lighting | Good light for care; dim at night; night light to prevent falls |
+| Noise | Low voices, silent phones, quiet trolleys, especially at night |
+| Cleanliness | Daily damp cleaning; spills cleaned at once; clutter-free floors |
+| Safety | Bed at its lowest height with wheels locked; call bell and personal items within reach; side rails as per the care plan; non-slip floors; grab bars in toilets |
+| Privacy | Curtains and screens; covered during care |
+| Fire safety | Know the fire exits and extinguishers; never block exits; **RACE**: Rescue, Alarm, Contain, Extinguish/Evacuate; **PASS** for using an extinguisher: Pull, Aim, Squeeze, Sweep |
+
+Hospital **colour codes** may be used for emergencies (for example **Code Blue** – cardiac arrest; **Code Red** – fire; **Code Pink** – infant or child abduction). Learn the codes and emergency numbers of your own hospital.
+
+### 7.3 Preventing falls
+Falls are a major cause of injury in hospitals. Risk factors: older age, confusion, weakness, dizziness (low BP), some medicines (sedatives, BP medicines), poor vision, urgent toilet needs, wet floors, poor footwear. Prevention: assess risk, keep the bed low and the call bell in reach, regular toileting rounds, non-slip footwear, walking aids, good lighting, help with walking, and never leave a high-risk patient alone on a commode.
+
+## 8. Admission, transfer and discharge
+### 8.1 Admission
+- Prepare the bed and unit before the patient arrives.
+- Greet the patient and family warmly; introduce yourself and the ward.
+- Check the identity band (name, age/date of birth, hospital number).
+- Help the patient change and settle; list valuables and belongings and hand them over as per policy, with signatures.
+- Measure and record height, weight and vital signs as directed.
+- Explain the call bell, toilets, meal and visiting times; reduce anxiety.
+
+### 8.2 Transfer
+Moving a patient within or between hospitals: prepare the patient, collect the records, belongings and medicines, use a suitable wheelchair or trolley, accompany the patient, hand over to the receiving staff, and record the time.
+
+### 8.3 Discharge
+- The doctor writes the discharge order and summary.
+- The nurse explains medicines, diet, activity, wound care, follow-up dates and warning signs.
+- Help the patient dress and collect belongings; return valuables with signature.
+- Escort the patient to the exit or vehicle.
+- Strip and clean the unit (terminal cleaning) and prepare it for the next patient.
+
+## Summary
+- Patients have rights to information, consent, dignity, privacy, confidentiality, emergency care, non-discrimination, records and redressal; they also have responsibilities.
+- The four ethical principles are autonomy, beneficence, non-maleficence and justice.
+- Consent must be informed, voluntary and given by a competent person.
+- Keep information confidential and protect privacy.
+- Records are legal documents: be prompt, accurate, objective, legible, signed and never erase.
+- Keep the environment safe, prevent falls and fires, and handle admission, transfer and discharge carefully.
+
+## Check your understanding
+1. List eight rights of patients.
+2. Explain the four principles of ethics with one example each.
+3. What makes consent valid?
+4. Give five ways to protect patient confidentiality.
+5. How should you correct a mistake in a patient's record?
+6. What do RACE and PASS stand for?
+7. List six measures to prevent falls in hospital.
+
+## Answers
+1. Any eight: information, records and reports, emergency care, informed consent, confidentiality, dignity and privacy, second opinion, transparency in rates, non-discrimination, safety and quality, choice of source for medicines and tests, proper referral, protection in research, discharge, education, redressal.
+2. Autonomy – accepting a patient's refusal of a bath; beneficence – giving careful mouth care to a sick patient; non-maleficence – refusing to do a task you are not trained for; justice – giving the same care to every patient regardless of background.
+3. It must be informed (the patient understands), voluntary (no pressure) and given by a competent adult or legal guardian.
+4. Any five: do not discuss patients in public; no photos; keep files closed and computers locked; share only with the care team; check callers' identity before giving information; take extra care with sensitive information; no social media posts.
+5. Draw a single line through the wrong entry so it can still be read, write "error", add your initials, date and time, and then write the correct entry. Never erase or use correction fluid.
+6. RACE – Rescue, Alarm, Contain, Extinguish/Evacuate. PASS – Pull (the pin), Aim (at the base of the fire), Squeeze (the handle), Sweep (side to side).
+7. Any six: bed at the lowest height with brakes on, call bell within reach, regular toileting, non-slip footwear, walking aids, good lighting, dry floors, supervision of high-risk patients, side rails as per plan, review of medicines.
+
+=== Practical Guide – Skills Checklist for Healthcare Fundamentals
+## How to use this guide
+Practise each activity in the skills lab or during supervised clinical posting. Ask your trainer to observe you and sign when you can do it correctly without help.
+
+## 1. Knowing your health system
+- Visit (or study) a nearby sub-centre / Ayushman Arogya Mandir, PHC or CHC and list the services and staff available.
+- Draw the referral pathway from an ASHA to a district hospital for a pregnant woman with danger signs.
+- Prepare a chart of national emergency and helpline numbers for your area.
+
+## 2. Hospital orientation
+- Draw a simple map of your training hospital showing the OPD, emergency, wards, ICU, OT, laboratory, radiology, pharmacy, CSSD, blood bank, waste storage area, fire exits and extinguishers.
+- List the emergency codes used in your hospital and what you must do for each.
+
+## 3. Professional conduct
+- Wear the complete uniform correctly with ID badge, hair tied, nails short and no jewellery on hands and wrists.
+- Role-play introducing yourself to a patient, explaining a task and asking for consent.
+- Role-play a patient refusing care: respond respectfully and report to the nurse.
+- Give an SBAR report to your trainer about a simulated patient whose condition has changed.
+- Take part in a bedside handover.
+
+## 4. Medical terminology
+- Break down and explain 20 medical terms from a real (anonymised) case sheet or discharge summary.
+- Write the meanings of 30 common abbreviations from memory.
+- Convert 10 times between the 12-hour and 24-hour clock.
+- Convert temperatures between °C and °F and weights between kg and g.
+- Calculate BMI for three people and classify them.
+
+## 5. Records and environment
+- Make a correct entry in a practice nurses' note or observation chart, including date, time, signature, and a correctly corrected error.
+- Prepare a patient unit for admission and check it for safety (bed height, brakes, call bell, lighting, floor).
+- Carry out a simulated admission and discharge, including the belongings list.
+- Demonstrate the use of a fire extinguisher using PASS (with a dummy or trainer extinguisher).
+
+## Self-check: am I ready?
+- I can explain how the health system is organised and where to refer.
+- I know my role and its limits, and I can say "no" safely to tasks outside it.
+- I can understand and use common medical terms and approved abbreviations.
+- I respect patient rights, keep information confidential and document accurately.
+- I can keep the patient's environment safe and act in a fire or emergency.

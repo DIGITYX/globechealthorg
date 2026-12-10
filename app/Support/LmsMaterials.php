@@ -10,6 +10,7 @@ use RuntimeException;
  *
  * Source files: resources/lms-materials/*.txt
  *   SUBJECT: <module title exactly as in the syllabus>
+ *   ALSO: <other module title>; <another>   (optional: courses that name the same subject differently)
  *   === <unit title>
  *   <body in the simple format below>
  *   === <next unit title> …
@@ -53,19 +54,22 @@ class LmsMaterials
             throw new RuntimeException('The file has no "=== unit" sections.');
         }
 
-        return ['subject' => trim($m[1]), 'units' => $units];
+        $also = preg_match('/^ALSO:\s*(.+)$/m', $text, $a) ? array_values(array_filter(array_map('trim', explode(';', $a[1])))) : [];
+
+        return ['subject' => trim($m[1]), 'also' => $also, 'units' => $units];
     }
 
     /** Saves a parsed subject (replaces its units) and copies it into every matching module. Returns stats. */
     public static function import(array $parsed): array
     {
         $key = self::key($parsed['subject']);
+        $also = array_map([self::class, 'key'], $parsed['also'] ?? []);
         $modules = DB::table('lms_modules')->get(['id', 'title'])->filter(fn ($m) => self::key($m->title) === $key);
         if ($modules->isEmpty()) {
             throw new RuntimeException('No course module is called "' . $parsed['subject'] . '".');
         }
 
-        return DB::transaction(function () use ($parsed, $key) {
+        return DB::transaction(function () use ($parsed, $key, $also) {
             $keep = [];
             foreach ($parsed['units'] as $i => [$title, $body]) {
                 $pos = $i + 1;
@@ -82,15 +86,16 @@ class LmsMaterials
             // Units dropped from the file are taken out of the courses (kept as unpublished).
             DB::table('lms_materials')->where('subject_key', $key)->whereNotIn('id', $keep)->update(['is_published' => false, 'updated_at' => now()]);
 
-            return ['units' => count($keep), 'words' => (int) DB::table('lms_materials')->whereIn('id', $keep)->sum('words')] + self::sync($key);
+            return ['units' => count($keep), 'words' => (int) DB::table('lms_materials')->whereIn('id', $keep)->sum('words')] + self::sync($key, $also);
         });
     }
 
-    /** Puts the subject's material into every module with that subject: one lesson per unit, after the syllabus guide. */
-    public static function sync(string $key): array
+    /** Puts the subject's material into every module with that subject (or an ALSO name): one lesson per unit, after the syllabus guide. */
+    public static function sync(string $key, array $alsoKeys = []): array
     {
         $materials = DB::table('lms_materials')->where('subject_key', $key)->orderBy('position')->get();
-        $modules = DB::table('lms_modules')->get(['id', 'title'])->filter(fn ($m) => self::key($m->title) === $key);
+        $keys = array_merge([$key], $alsoKeys);
+        $modules = DB::table('lms_modules')->get(['id', 'title'])->filter(fn ($m) => in_array(self::key($m->title), $keys, true));
         $added = $updated = 0;
         foreach ($modules as $mod) {
             $base = (int) DB::table('lms_lessons')->where('lms_module_id', $mod->id)->whereNull('material_id')->min('position');

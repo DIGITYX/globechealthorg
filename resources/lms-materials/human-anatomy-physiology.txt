@@ -1,0 +1,1469 @@
+SUBJECT: Human Anatomy & Physiology
+ALSO: Advanced Human Anatomy and Physiology; Anatomy & Physiology
+
+=== Unit 1 – Organisation of the Human Body: Study Notes
+## What you will learn in this unit
+- What anatomy and physiology mean, and why a healthcare worker must know them
+- The levels of organisation: from chemicals and cells to the whole body
+- The structure of a cell and what each part does
+- The four basic types of tissue
+- The eleven organ systems and their main jobs
+- Anatomical position, directional terms, body planes, body cavities and abdominal regions
+- Homeostasis – how the body keeps its inside conditions steady
+
+> Why this matters to you: when a nurse says "pain in the right lower quadrant", "swelling distal to the wound" or "the patient is lying prone", you must understand at once. Knowing how the healthy body is built and how it works is the base for understanding illness, observations and every care procedure you will do.
+
+## 1. Anatomy and physiology
+**Anatomy** is the study of the **structure** of the body – its parts, their shape, size and position, and how they are joined together. The word comes from the Greek for "cutting up", because early anatomists learned by dissection.
+
+**Physiology** is the study of the **function** of the body – how each part works and how the parts work together to keep us alive.
+
+Structure and function always go together. For example:
+- The small intestine is long and its lining is folded into millions of tiny finger-like **villi**. This huge surface (structure) lets it absorb food quickly (function).
+- The left ventricle of the heart has a much thicker muscle wall than the right ventricle, because it must pump blood to the whole body, not just to the lungs.
+- Red blood cells have no nucleus and are shaped like a disc dented on both sides. This gives more surface for carrying oxygen and lets them bend to pass through the narrowest capillaries.
+
+**Pathology** is the study of disease – what goes wrong in structure and function. You can only recognise what is abnormal when you know what is normal.
+
+## 2. Levels of organisation
+The body is built in levels, from the smallest to the largest:
+| Level | What it is | Example |
+|---|---|---|
+| Chemical | Atoms and molecules | Oxygen, water, glucose, proteins, DNA |
+| Cellular | The cell – the smallest living unit | Muscle cell, nerve cell, red blood cell |
+| Tissue | A group of similar cells doing the same job | Muscle tissue, epithelial tissue |
+| Organ | Two or more tissues working together | Heart, stomach, kidney, skin |
+| Organ system | Organs that work together for one major function | Digestive system, respiratory system |
+| Organism | The whole living person | The patient |
+
+About 60 % of an adult's body weight is water. The most important chemicals in the body are water, proteins, carbohydrates (sugars and starches), fats (lipids), nucleic acids (DNA and RNA) and minerals such as sodium, potassium, calcium and iron.
+
+## 3. The cell
+The human body is made of trillions of cells. There are more than 200 kinds, but most share the same basic parts.
+
+| Part | Structure | Function |
+|---|---|---|
+| Cell (plasma) membrane | Thin double layer of fat with proteins in it | Holds the cell together; controls what enters and leaves (selectively permeable) |
+| Cytoplasm | Jelly-like fluid inside the cell | Holds the organelles; many chemical reactions happen here |
+| Nucleus | Large round body, usually in the centre | "Control centre": contains DNA (chromosomes) which carries the genetic code and directs the cell's work |
+| Mitochondria | Small rod-shaped bodies | "Power houses": use oxygen and glucose to make energy (ATP) |
+| Ribosomes | Tiny granules | Make proteins |
+| Endoplasmic reticulum | Network of channels | Transports and makes proteins (rough ER) and fats (smooth ER) |
+| Golgi apparatus | Stack of flat sacs | Packs and sends out proteins (for example hormones, enzymes) |
+| Lysosomes | Small sacs with digestive enzymes | Break down worn-out parts and germs that the cell has swallowed |
+
+Each human body cell (except eggs and sperm) has **46 chromosomes** in 23 pairs. One of each pair comes from the mother and one from the father.
+
+### 3.1 How substances cross the cell membrane
+- **Diffusion** – movement of a substance from where it is more concentrated to where it is less concentrated, until it is even. Oxygen moves from the air sacs of the lung into the blood by diffusion.
+- **Osmosis** – movement of **water** across a membrane from a weaker solution to a stronger one. This is why a person given too much plain water through a drip can develop swollen cells, and why intravenous fluids are made with the right salt strength (for example normal saline, 0.9 % sodium chloride).
+- **Active transport** – the cell uses energy to pump a substance against its concentration difference (for example the sodium–potassium pump).
+- **Filtration** – pressure pushes fluid through a membrane (for example in the kidney's glomerulus).
+
+### 3.2 Cell division
+- **Mitosis** – one cell divides into two identical cells. This is how the body grows and repairs wounds.
+- **Meiosis** – special division in the ovaries and testes that makes eggs and sperm with only 23 chromosomes each.
+- **Cancer** is uncontrolled cell division: cells keep dividing when they should stop, and may spread to other parts of the body.
+
+## 4. Tissues
+A tissue is a group of similar cells that work together. There are four basic types.
+
+### 4.1 Epithelial tissue
+Covers body surfaces and lines hollow organs, cavities and ducts. It also forms glands.
+- **Squamous** (flat) – lines blood vessels and air sacs, where substances must pass through easily.
+- **Cuboidal** (cube-shaped) – lines kidney tubules and glands.
+- **Columnar** (tall) – lines the stomach and intestines; some have tiny hairs (**cilia**) that sweep mucus, as in the airways.
+- **Stratified** (many layers) – the skin and the lining of the mouth and oesophagus, which must resist wear.
+
+### 4.2 Connective tissue
+Supports, binds and protects other tissues. It is the most widespread tissue.
+- Bone and cartilage – support and protection.
+- Tendons (muscle to bone) and ligaments (bone to bone) – strong fibrous tissue.
+- Adipose tissue (fat) – stores energy, insulates and cushions organs.
+- Blood – a liquid connective tissue that transports substances.
+- Areolar (loose) tissue – fills the spaces between organs and holds them in place.
+
+### 4.3 Muscle tissue
+Contracts (shortens) to produce movement.
+| Type | Where | Control | Appearance |
+|---|---|---|---|
+| Skeletal | Attached to bones | Voluntary (we choose to move it) | Striped (striated) |
+| Cardiac | Heart wall only | Involuntary | Striated, branched |
+| Smooth | Walls of stomach, intestines, blood vessels, bladder, uterus | Involuntary | Not striped |
+
+### 4.4 Nervous tissue
+Made of **neurones** (nerve cells), which carry electrical messages, and supporting cells (**neuroglia**). Found in the brain, spinal cord and nerves.
+
+### 4.5 Membranes
+Sheets of tissue that cover or line parts of the body:
+- **Mucous membranes** line passages open to the outside (mouth, nose, airways, gut, urinary and reproductive tracts) and make mucus.
+- **Serous membranes** line closed cavities and cover organs – the **pleura** (lungs), **pericardium** (heart) and **peritoneum** (abdomen). They make a small amount of fluid so the organs slide without friction.
+- **Synovial membranes** line movable joints.
+- The **skin** (cutaneous membrane).
+
+## 5. The organ systems
+| System | Main organs | Main functions |
+|---|---|---|
+| Integumentary | Skin, hair, nails, sweat and oil glands | Protection, temperature control, sensation, vitamin D |
+| Skeletal | Bones, cartilage, joints, ligaments | Support, protection, movement, blood cell production, mineral store |
+| Muscular | Skeletal muscles, tendons | Movement, posture, heat production |
+| Nervous | Brain, spinal cord, nerves, sense organs | Fast control and communication; thinking, memory |
+| Endocrine | Pituitary, thyroid, adrenal glands, pancreas, ovaries, testes | Slow control through hormones; growth, metabolism |
+| Cardiovascular | Heart, blood vessels, blood | Transport of oxygen, nutrients, hormones, wastes |
+| Lymphatic and immune | Lymph vessels, lymph nodes, spleen, thymus, tonsils | Return fluid to the blood; defence against infection |
+| Respiratory | Nose, pharynx, larynx, trachea, bronchi, lungs | Take in oxygen, remove carbon dioxide |
+| Digestive | Mouth, oesophagus, stomach, intestines, liver, pancreas | Break down and absorb food, remove solid waste |
+| Urinary | Kidneys, ureters, bladder, urethra | Remove waste, control water, salts and acid–base balance |
+| Reproductive | Male: testes, penis; Female: ovaries, uterus, vagina, breasts | Produce children; sex hormones |
+
+No system works alone. For example, when you climb stairs the muscles need more oxygen; the nervous system speeds up breathing (respiratory) and the heart rate (cardiovascular) to deliver it.
+
+## 6. The language of position and direction
+### 6.1 Anatomical position
+All descriptions in medicine assume the body is in the **anatomical position**: standing upright, facing forward, feet together, arms by the sides, **palms facing forward**. "Right" and "left" always mean the **patient's** right and left, not yours.
+
+### 6.2 Directional terms
+| Term | Meaning | Example |
+|---|---|---|
+| Superior (cranial) | Towards the head / above | The head is superior to the neck |
+| Inferior (caudal) | Towards the feet / below | The stomach is inferior to the heart |
+| Anterior (ventral) | Front | The breastbone is anterior to the heart |
+| Posterior (dorsal) | Back | The spine is posterior to the oesophagus |
+| Medial | Towards the midline | The nose is medial to the eyes |
+| Lateral | Away from the midline | The ears are lateral to the eyes |
+| Proximal | Closer to where a limb joins the body | The elbow is proximal to the wrist |
+| Distal | Further from where a limb joins the body | The fingers are distal to the wrist |
+| Superficial | Near the surface | The skin is superficial to the muscles |
+| Deep | Away from the surface | The bones are deep to the muscles |
+| Ipsilateral / contralateral | Same side / opposite side | A stroke in the left brain weakens the contralateral (right) side |
+
+### 6.3 Body positions used in care
+- **Supine** – lying on the back, face up.
+- **Prone** – lying on the front, face down.
+- **Lateral** – lying on the side (left lateral or right lateral).
+- **Fowler's** – sitting up in bed at 45–60°; **semi-Fowler's** at about 30–45°; **high Fowler's** at about 90°.
+- **Recovery position** – on the side with the head tilted to keep the airway open (see First Aid).
+- **Trendelenburg** – lying flat with the feet higher than the head (used only on medical advice).
+- **Lithotomy** – on the back with hips and knees bent and legs supported apart (examinations, childbirth).
+- **Sims'** – a half-prone left side position used for enemas and rectal examination.
+
+### 6.4 Body planes
+- **Sagittal plane** – divides the body into right and left parts (midsagittal = into equal halves).
+- **Frontal (coronal) plane** – divides the body into front and back parts.
+- **Transverse (horizontal) plane** – divides the body into upper and lower parts. CT scans show "slices" in this plane.
+
+### 6.5 Body cavities
+| Cavity | Contents |
+|---|---|
+| Cranial cavity (in the skull) | Brain |
+| Vertebral (spinal) canal | Spinal cord |
+| Thoracic cavity (chest) | Lungs, heart, oesophagus, trachea, large blood vessels |
+| Abdominal cavity | Stomach, liver, gall bladder, pancreas, spleen, small and most of the large intestine, kidneys (behind the peritoneum) |
+| Pelvic cavity | Urinary bladder, rectum, reproductive organs (uterus and ovaries in females) |
+
+The thoracic cavity is separated from the abdominal cavity by the **diaphragm**, the dome-shaped main breathing muscle.
+
+### 6.6 Abdominal quadrants and regions
+For describing pain and findings, the abdomen is divided into **four quadrants** by a vertical and a horizontal line through the navel (umbilicus):
+| Quadrant | Main organs | Example of pain |
+|---|---|---|
+| Right upper (RUQ) | Liver, gall bladder, part of the colon | Gall stones, hepatitis |
+| Left upper (LUQ) | Stomach, spleen, pancreas (tail) | Gastritis, spleen injury |
+| Right lower (RLQ) | Appendix, caecum, right ovary | Appendicitis |
+| Left lower (LLQ) | Sigmoid colon, left ovary | Constipation, diverticulitis |
+
+Doctors also use **nine regions**: right and left hypochondriac, epigastric, right and left lumbar, umbilical, right and left iliac (inguinal), and hypogastric (suprapubic). Epigastric pain is "pit of the stomach" pain; suprapubic pain is just above the pubic bone, often from the bladder.
+
+## 7. Homeostasis
+**Homeostasis** means keeping the internal conditions of the body steady, even when the outside world changes. Things the body keeps within a narrow normal range include body temperature (about 36.5–37.5 °C), blood glucose, blood pressure, water and salt levels, oxygen and carbon dioxide levels, and the acidity (pH) of the blood (7.35–7.45).
+
+A control system has three parts:
+1. A **receptor** (sensor) detects a change.
+2. A **control centre** (often the brain) compares it with the normal value.
+3. An **effector** (muscle or gland) makes a response.
+
+### 7.1 Negative feedback
+Most control is by **negative feedback**: the response reverses the change.
+- When body temperature rises, the brain causes sweating and widening of skin blood vessels, so heat is lost and temperature falls.
+- When blood glucose rises after a meal, the pancreas releases **insulin**, which brings glucose down.
+
+### 7.2 Positive feedback
+In **positive feedback**, the response makes the change bigger until an event is finished. Examples: contractions during childbirth (oxytocin makes contractions stronger until the baby is born) and blood clotting.
+
+> Illness is often a failure of homeostasis. Fever, dehydration, high blood sugar and low blood pressure are all signs that a control system is not coping. This is why you measure and record vital signs and intake–output so carefully.
+
+## Summary
+- Anatomy is structure; physiology is function; the two always go together.
+- Levels: chemical → cell → tissue → organ → system → organism.
+- The nucleus controls the cell; mitochondria make energy; the membrane controls entry and exit.
+- Four tissues: epithelial, connective, muscle, nervous.
+- Eleven organ systems work together.
+- Use anatomical position and the patient's right and left; learn the directional terms, positions, planes, cavities and quadrants.
+- Homeostasis keeps the internal environment steady, mostly by negative feedback.
+
+## Check your understanding
+1. Define anatomy and physiology and give one example of how structure suits function.
+2. Name the four basic tissue types and give one location for each.
+3. What is the difference between diffusion and osmosis?
+4. A patient has a wound "2 cm proximal to the right wrist on the anterior surface". Where is it?
+5. Which organs lie in the right upper quadrant?
+6. What is the difference between the supine and prone positions?
+7. Explain negative feedback using body temperature as an example.
+
+## Answers
+1. Anatomy is the study of body structure; physiology is the study of how the body works. Example: villi give the small intestine a large surface for absorption (or the thick left ventricle pumps blood to the whole body).
+2. Epithelial – skin, lining of the gut; connective – bone, blood, tendons; muscle – heart, biceps, stomach wall; nervous – brain, spinal cord, nerves.
+3. Diffusion is the movement of any substance from high to low concentration; osmosis is the movement of water across a membrane from a weaker to a stronger solution.
+4. On the front (palm side) of the right forearm, 2 cm above the wrist, towards the elbow.
+5. Liver, gall bladder and part of the colon (also the head of the pancreas and the right kidney lie deep in this area).
+6. Supine is lying on the back facing up; prone is lying on the front facing down.
+7. If body temperature rises, the brain (control centre) causes sweating and widening of skin vessels (effectors), so heat is lost and temperature returns to normal – the response reverses the change.
+
+=== Unit 2 – Skeletal and Muscular Systems: Study Notes
+## What you will learn in this unit
+- Functions of the skeleton and the structure of bone
+- The main bones of the body by region
+- Types of joints and the movements they allow
+- The structure and function of skeletal muscle
+- The main muscles used in posture, movement and injections
+- Common bone, joint and muscle problems and how they affect care
+
+> Why this matters to you: every time you help a patient to move, turn, walk or transfer, you are working with their bones, joints and muscles – and your own. Knowing how the musculoskeletal system works helps you move patients safely, prevent falls, fractures and bed sores, and protect your own back.
+
+## 1. Functions of the skeleton
+1. **Support** – gives the body its shape and holds up the soft tissues.
+2. **Protection** – the skull protects the brain; the ribs protect the heart and lungs; the vertebrae protect the spinal cord; the pelvis protects the bladder and reproductive organs.
+3. **Movement** – bones act as levers, and muscles pull on them across joints.
+4. **Blood cell production** – red bone marrow makes red cells, white cells and platelets (**haemopoiesis**).
+5. **Mineral storage** – bones store calcium and phosphate and release them when the blood needs them.
+6. **Fat storage** – yellow marrow in long bones stores fat.
+
+## 2. Bone structure
+Bone is living tissue with its own blood vessels and nerves. It is constantly broken down by cells called **osteoclasts** and rebuilt by **osteoblasts**. This is why bones heal after a fracture and why exercise makes them stronger.
+- **Compact bone** – dense, hard outer layer.
+- **Spongy (cancellous) bone** – a honeycomb inside, containing red marrow.
+- **Periosteum** – a tough membrane covering the bone; it has many nerves, which is why fractures hurt so much.
+- **Articular cartilage** – smooth cartilage covering the ends of bones at joints.
+
+Parts of a **long bone** (for example the femur): the **diaphysis** (shaft), the two **epiphyses** (ends), and the **medullary cavity** in the shaft containing yellow marrow. In children, a **growth plate** (epiphyseal plate) near each end allows the bone to grow in length.
+
+Bones are grouped by shape: **long** (femur, humerus), **short** (wrist and ankle bones), **flat** (skull, ribs, sternum, scapula), **irregular** (vertebrae, facial bones) and **sesamoid** (patella – the kneecap, which sits in a tendon).
+
+Vitamin D, calcium, protein, hormones (oestrogen, testosterone, growth hormone) and weight-bearing exercise are needed for healthy bones.
+
+## 3. The skeleton
+An adult skeleton has **206 bones**. It has two divisions.
+
+### 3.1 Axial skeleton (80 bones) – the central axis
+- **Skull** – the cranium (frontal, two parietal, two temporal, occipital, sphenoid and ethmoid bones) protecting the brain, and 14 facial bones including the **mandible** (lower jaw – the only movable skull bone) and maxilla (upper jaw). In a newborn the skull bones are not yet joined, leaving soft spots called **fontanelles**; the anterior fontanelle closes by about 12–18 months.
+- **Hyoid bone** in the neck, supporting the tongue.
+- **Vertebral column** (spine) – 33 vertebrae at birth:
+| Region | Number | Notes |
+|---|---|---|
+| Cervical (neck) | 7 | C1 (atlas) holds the skull and allows nodding; C2 (axis) allows turning the head |
+| Thoracic (chest) | 12 | Each joins a pair of ribs |
+| Lumbar (lower back) | 5 | Largest; carry most body weight – common site of back strain |
+| Sacral | 5 fused into the sacrum | Joins the pelvis |
+| Coccygeal | 4 fused into the coccyx (tail bone) | Pressure-sore risk area over the sacrum and coccyx |
+
+Between the vertebrae are **intervertebral discs** of cartilage that absorb shock. A "slipped" (prolapsed) disc can press on a nerve and cause pain down the leg (sciatica). The normal spine has gentle curves; poor lifting technique bends and twists these curves and injures the back.
+- **Thoracic cage** – the **sternum** (breastbone) and **12 pairs of ribs**. Ribs 1–7 are "true" ribs joined directly to the sternum; 8–10 are "false" ribs; 11–12 are "floating" ribs. During CPR, chest compressions are given on the lower half of the sternum.
+
+### 3.2 Appendicular skeleton (126 bones) – the limbs and girdles
+| Region | Bones |
+|---|---|
+| Shoulder (pectoral) girdle | Clavicle (collar bone), scapula (shoulder blade) |
+| Arm | Humerus (upper arm); radius (thumb side) and ulna (little-finger side) in the forearm |
+| Hand | 8 carpals (wrist), 5 metacarpals (palm), 14 phalanges (fingers) |
+| Pelvic girdle | Two hip bones (each made of ilium, ischium and pubis) joined to the sacrum |
+| Leg | Femur (thigh – the longest and strongest bone), patella (kneecap), tibia (shin – weight-bearing) and fibula (outer lower leg) |
+| Foot | 7 tarsals (including the calcaneus – heel bone), 5 metatarsals, 14 phalanges (toes) |
+
+The **neck of the femur** is a common site of fracture in elderly people after a fall, especially women with osteoporosis. A hip fracture in an older person is a serious event; preventing falls is one of the most important jobs of a care worker.
+
+## 4. Joints
+A joint (articulation) is where two or more bones meet.
+| Type | Movement | Examples |
+|---|---|---|
+| Fibrous | None | Sutures of the skull |
+| Cartilaginous | Slight | Between vertebrae; pubic symphysis |
+| Synovial | Free | Shoulder, elbow, hip, knee, wrist, ankle |
+
+### 4.1 Synovial joints
+These have a **joint capsule** lined by **synovial membrane**, which makes **synovial fluid** to lubricate the joint, and **articular cartilage** on the bone ends. Ligaments hold the bones together.
+| Kind | Movement | Example |
+|---|---|---|
+| Ball and socket | Movement in all directions | Shoulder, hip |
+| Hinge | Bending and straightening in one plane | Elbow, knee, finger joints |
+| Pivot | Rotation | Atlas–axis (turning the head); radius–ulna |
+| Gliding (plane) | Sliding | Between carpal bones |
+| Condyloid | Two directions | Wrist |
+| Saddle | Two directions | Base of the thumb |
+
+### 4.2 Movements at joints
+| Movement | Meaning |
+|---|---|
+| Flexion | Bending – reduces the angle (bending the elbow) |
+| Extension | Straightening – increases the angle |
+| Abduction | Moving away from the midline (lifting the arm sideways) |
+| Adduction | Moving towards the midline |
+| Rotation | Turning around a central axis |
+| Circumduction | Moving in a circle (swinging the arm in a circle) |
+| Pronation / supination | Turning the palm down / palm up |
+| Dorsiflexion / plantar flexion | Pulling the foot up / pointing the toes down |
+| Inversion / eversion | Turning the sole inward / outward |
+
+These words are used in **range-of-motion (ROM) exercises**. Bedridden patients need passive ROM exercises (moving their joints for them, gently, without forcing past pain) to prevent stiff joints and **contractures** (permanent shortening of muscles and tendons).
+
+## 5. The muscular system
+There are more than 600 skeletal muscles, making up about 40 % of body weight.
+
+### 5.1 Functions
+- Movement of the body and its parts.
+- Posture – holding the body upright.
+- **Heat production** – muscle activity makes most of the body's heat; shivering is rapid muscle contraction to make heat.
+- Protection of organs (abdominal wall).
+- Helping venous return – contraction of leg muscles squeezes blood in the veins back to the heart (the "muscle pump"). This is why immobile patients are at risk of **deep vein thrombosis (DVT)**.
+
+### 5.2 How skeletal muscle works
+A muscle is made of bundles of long muscle cells (fibres). Each fibre contains filaments of the proteins **actin** and **myosin**, which slide over each other when the muscle receives a nerve signal, so the muscle shortens. This needs energy (ATP) and calcium.
+- A muscle is joined to bone by a **tendon**. The **origin** is the fixed end; the **insertion** is the end that moves.
+- Muscles work in pairs: when the **biceps** (prime mover, flexes the elbow) contracts, the **triceps** (antagonist) relaxes, and vice versa.
+- **Muscle tone** is the slight constant tension in healthy muscles. Unused muscles waste away (**atrophy**) – an immobile patient can lose muscle strength quickly, so early mobilisation is important.
+- Muscle **fatigue** occurs when the muscle runs short of oxygen and energy; lactic acid builds up and causes the ache after hard exercise.
+
+### 5.3 Important muscles
+| Muscle | Location | Action / importance |
+|---|---|---|
+| Diaphragm | Between chest and abdomen | Main muscle of breathing |
+| Intercostals | Between the ribs | Help breathing |
+| Sternocleidomastoid | Side of the neck | Turns and bends the head |
+| Trapezius | Upper back and neck | Moves the shoulder blade, extends the neck |
+| Deltoid | Shoulder | Lifts the arm sideways; site for intramuscular (IM) injections such as vaccines |
+| Biceps brachii / triceps brachii | Front / back of the upper arm | Flex / extend the elbow |
+| Pectoralis major | Chest | Moves the arm across the chest |
+| Rectus abdominis and obliques | Abdominal wall | Bend the trunk; support organs; help in coughing and childbirth |
+| Erector spinae | Along the spine | Keep the back straight – strained by poor lifting |
+| Gluteus maximus / medius | Buttock | Extend and abduct the hip; gluteal IM site (upper outer quadrant only, to avoid the sciatic nerve) |
+| Quadriceps | Front of thigh | Extend the knee; vastus lateralis is an IM site in infants |
+| Hamstrings | Back of thigh | Flex the knee |
+| Gastrocnemius | Calf | Plantar flexes the foot (standing on toes); calf pain/swelling can be a sign of DVT |
+
+## 6. Common disorders and what they mean for care
+| Disorder | What it is | Care points |
+|---|---|---|
+| Fracture | Break in a bone (closed/simple or open/compound where the bone breaks the skin) | Immobilise; check circulation, sensation and movement distal to a cast or splint; report pain, swelling, blue or cold fingers or toes |
+| Osteoporosis | Thin, brittle bones, common in older women after menopause | Prevent falls; gentle handling; calcium, vitamin D, exercise |
+| Osteoarthritis | Wear of the joint cartilage with age; pain and stiffness | Encourage movement within comfort, walking aids, weight control |
+| Rheumatoid arthritis | Autoimmune inflammation of many joints, with swelling and deformity | Rest during flare-ups, gentle exercise, help with daily activities |
+| Gout | Uric acid crystals in a joint, often the big toe | Fluids, prescribed diet and medicines |
+| Sprain / strain | Sprain = ligament injury; strain = muscle or tendon injury | RICE: Rest, Ice, Compression, Elevation |
+| Dislocation | Bone ends pushed out of a joint | Do not try to push back; support and get medical help |
+| Muscular dystrophy | Inherited progressive muscle weakness | Support, mobility aids, prevent contractures |
+| Contracture | Permanent shortening of muscles and joints from immobility | Prevent with positioning and ROM exercises |
+| Foot drop | Foot hangs down because of weak muscles or pressure on a nerve | Foot support, correct positioning |
+
+> Your own back: the lumbar spine carries most of your weight. When moving patients, keep a wide base of support, bend your knees not your back, keep the load close, avoid twisting, use slide sheets and hoists, and get help. Never lift a whole adult patient manually.
+
+## Summary
+- The skeleton supports, protects, moves, makes blood cells and stores minerals.
+- An adult has 206 bones in the axial and appendicular skeleton.
+- Synovial joints allow free movement; learn flexion, extension, abduction, adduction and rotation.
+- Skeletal muscles work in opposing pairs, produce heat and help venous return.
+- Immobility causes muscle wasting, contractures, DVT and bone loss – early movement and ROM exercises prevent these.
+
+## Check your understanding
+1. List five functions of the skeleton.
+2. How many vertebrae are there in each region of the spine?
+3. Name the two bones of the forearm and the bones of the lower leg.
+4. What is the difference between abduction and adduction?
+5. Which muscle is the main muscle of breathing?
+6. Why must the upper outer quadrant of the buttock be used for a gluteal injection?
+7. What checks are made on a limb in a plaster cast?
+
+## Answers
+1. Support, protection, movement, blood cell production, mineral (and fat) storage.
+2. Cervical 7, thoracic 12, lumbar 5, sacral 5 (fused), coccygeal 4 (fused).
+3. Forearm: radius and ulna. Lower leg: tibia and fibula.
+4. Abduction moves a part away from the midline; adduction moves it towards the midline.
+5. The diaphragm.
+6. To avoid injuring the sciatic nerve and large blood vessels that run through the lower and inner parts of the buttock.
+7. Colour, warmth, capillary refill, pulse, feeling (sensation), movement of the fingers or toes, swelling and pain – report any change at once.
+
+=== Unit 3 – Blood, Heart and Circulation: Study Notes
+## What you will learn in this unit
+- The composition and functions of blood
+- Blood groups and why matching matters
+- How blood clots
+- The structure of the heart and the path of blood through it
+- The heartbeat, cardiac cycle and conduction system
+- Blood vessels, pulse and blood pressure
+- The lymphatic system and immunity
+- Common disorders of the blood and circulation
+
+> Why this matters to you: pulse, blood pressure, skin colour and capillary refill are among the most important observations you make. They tell you how well the heart and circulation are working. Understanding the heart helps you recognise shock, heart attack and heart failure early.
+
+## 1. Blood
+An adult has about **5 litres** of blood (about 7–8 % of body weight). Blood is a liquid connective tissue made of **plasma** (about 55 %) and **cells** (about 45 %).
+
+### 1.1 Functions of blood
+- **Transport** – oxygen, carbon dioxide, nutrients, hormones, waste products (urea) and heat.
+- **Protection** – white cells and antibodies fight infection; platelets and clotting factors stop bleeding.
+- **Regulation** – helps control body temperature, water balance and pH.
+
+### 1.2 Plasma
+A straw-coloured fluid that is about 91 % water. It carries dissolved proteins (**albumin** – keeps water inside the vessels; **globulins** – include antibodies; **fibrinogen** – for clotting), glucose, salts (electrolytes such as sodium and potassium), hormones and wastes.
+
+### 1.3 Blood cells
+| Cell | Normal count (adult) | Function | Notes |
+|---|---|---|---|
+| Red blood cells (erythrocytes) | About 4.5–5.5 million per mm³ (men), 4–5 million (women) | Carry oxygen (and some CO₂) using **haemoglobin** | No nucleus; live about 120 days; made in red marrow; need iron, vitamin B12 and folic acid |
+| White blood cells (leucocytes) | 4,000–11,000 per mm³ | Defence against infection | Rise in infection (leucocytosis) |
+| Platelets (thrombocytes) | 1.5–4 lakh per mm³ | Blood clotting | Fragments of large marrow cells; live about 7–10 days |
+
+**Haemoglobin (Hb)** normal values: about 13–17 g/dL in men and 12–15 g/dL in women. Low haemoglobin is **anaemia**, which causes tiredness, breathlessness, pale skin and fast pulse. Iron-deficiency anaemia is very common in India, especially in women, adolescent girls and children.
+
+Types of white blood cells:
+- **Neutrophils** (the most numerous) – swallow bacteria (phagocytosis); they form pus.
+- **Lymphocytes** – B cells make antibodies; T cells attack infected cells. HIV destroys a type of T cell (CD4).
+- **Monocytes** – become macrophages that swallow germs and debris.
+- **Eosinophils** – rise in allergy and worm infections.
+- **Basophils** – release histamine in allergy and inflammation.
+
+### 1.4 Blood groups
+Red cells carry markers (antigens) on their surface.
+| Group | Antigen on red cells | Antibodies in plasma | Can receive from |
+|---|---|---|---|
+| A | A | Anti-B | A, O |
+| B | B | Anti-A | B, O |
+| AB | A and B | None | A, B, AB, O ("universal recipient") |
+| O | None | Anti-A and anti-B | O only ("universal donor" of red cells) |
+
+The **Rh factor** (D antigen) makes a person Rh positive; without it they are Rh negative. An Rh-negative mother carrying an Rh-positive baby can form antibodies that harm a later baby; an injection (anti-D) after delivery prevents this.
+
+If the wrong blood is transfused, the patient's antibodies destroy the donor cells – a **transfusion reaction**, which can kill. Signs: fever, chills, back pain, breathlessness, low BP, dark urine. **Stop the transfusion and call the nurse/doctor at once.** Blood must be checked at the bedside by two qualified staff against the patient's identity band.
+
+### 1.5 Blood clotting (haemostasis)
+When a vessel is cut:
+1. **Vascular spasm** – the vessel narrows to reduce blood loss.
+2. **Platelet plug** – platelets stick to the damaged wall and to each other.
+3. **Coagulation** – a chain of clotting factors (needing calcium and vitamin K) turns fibrinogen into threads of **fibrin**, which trap cells to form a **clot**.
+
+Normal bleeding stops within a few minutes. A clot forming inside a vessel when it should not is a **thrombosis**; a piece that breaks off and travels is an **embolus** (for example a DVT that travels to the lungs – pulmonary embolism). Patients on "blood thinners" (anticoagulants such as heparin or warfarin) bleed easily – watch for bleeding gums, blood in urine or stool, and bruises; use a soft toothbrush and electric razor.
+
+## 2. The heart
+### 2.1 Position and structure
+The heart is a hollow muscular organ about the size of the person's closed fist, lying in the chest between the lungs (**mediastinum**), behind the sternum, with about two-thirds to the left of the midline. Its pointed lower end (**apex**) lies in the 5th intercostal space on the left, in line with the middle of the collar bone – the place where the **apical pulse** is counted with a stethoscope.
+
+Layers of the heart wall:
+- **Pericardium** – the outer double-layered sac with fluid between the layers.
+- **Myocardium** – the thick muscle layer that pumps.
+- **Endocardium** – the smooth inner lining, continuous with the lining of the blood vessels.
+
+### 2.2 Chambers and valves
+The heart has **four chambers**: two upper **atria** that receive blood and two lower **ventricles** that pump it out. A wall (**septum**) separates the right and left sides, so oxygen-poor and oxygen-rich blood do not mix.
+| Valve | Position | Stops blood flowing back into |
+|---|---|---|
+| Tricuspid | Between right atrium and right ventricle | Right atrium |
+| Pulmonary | Between right ventricle and pulmonary artery | Right ventricle |
+| Mitral (bicuspid) | Between left atrium and left ventricle | Left atrium |
+| Aortic | Between left ventricle and aorta | Left ventricle |
+
+The closing of the valves makes the heart sounds heard with a stethoscope: "**lub**" (first sound – tricuspid and mitral valves closing) and "**dub**" (second sound – aortic and pulmonary valves closing). An extra sound of blood leaking or rushing through a narrowed or damaged valve is a **murmur**. Rheumatic fever, which follows untreated streptococcal sore throat in children, is still an important cause of damaged heart valves in India.
+
+### 2.3 The path of blood through the heart
+1. Oxygen-poor blood from the body returns through the **superior and inferior vena cava** into the **right atrium**.
+2. Through the tricuspid valve into the **right ventricle**.
+3. Pumped through the pulmonary valve into the **pulmonary artery** to the **lungs**, where it picks up oxygen and gives off carbon dioxide.
+4. Oxygen-rich blood returns through the **pulmonary veins** to the **left atrium**.
+5. Through the mitral valve into the **left ventricle**.
+6. Pumped through the aortic valve into the **aorta** and out to the whole body.
+
+The right side pumps to the lungs (**pulmonary circulation**); the left side pumps to the body (**systemic circulation**). The pulmonary artery is the only artery carrying oxygen-poor blood, and the pulmonary veins are the only veins carrying oxygen-rich blood.
+
+### 2.4 Blood supply of the heart
+The heart muscle gets its own blood from the **coronary arteries**, which branch from the aorta just above the aortic valve. If a coronary artery becomes narrowed by fatty plaque (**atherosclerosis**), the person has chest pain on effort (**angina**). If it becomes completely blocked by a clot, part of the heart muscle dies – a **heart attack (myocardial infarction, MI)**.
+
+### 2.5 The conduction system and heartbeat
+The heart beats on its own. The beat starts in the **sinoatrial (SA) node** in the wall of the right atrium – the natural **pacemaker**. The impulse spreads across both atria (they contract), reaches the **atrioventricular (AV) node**, passes down the **bundle of His** and its right and left branches, and spreads through the **Purkinje fibres** so both ventricles contract together. An **ECG** records this electrical activity.
+
+The **cardiac cycle** is one complete heartbeat: **systole** (contraction) and **diastole** (relaxation and filling). At a heart rate of 75 per minute, one cycle takes about 0.8 seconds.
+
+- **Stroke volume** – blood pumped by the left ventricle per beat (about 70 ml).
+- **Cardiac output** = stroke volume × heart rate – about 5 litres per minute at rest.
+- The **autonomic nervous system** adjusts the rate: sympathetic nerves (and adrenaline) speed it up; the vagus nerve (parasympathetic) slows it.
+
+Normal adult heart rate is **60–100 beats per minute**. Below 60 is **bradycardia**; above 100 is **tachycardia**. An irregular rhythm is an **arrhythmia**.
+
+## 3. Blood vessels
+| Vessel | Carries | Wall | Notes |
+|---|---|---|---|
+| Arteries | Blood away from the heart (under high pressure) | Thick, muscular, elastic | Pulse can be felt; bleeding is bright red and spurting |
+| Arterioles | Small arteries | Muscular | Widen or narrow to control blood pressure and flow |
+| Capillaries | Link arterioles and venules | One cell thick | Exchange of oxygen, nutrients and wastes with the tissues |
+| Venules and veins | Blood towards the heart (low pressure) | Thinner, less muscle | Have **valves** to stop back-flow; bleeding is dark red and steady |
+
+Main arteries: aorta, carotid (neck – to the head and brain), subclavian, brachial (inner elbow – used for BP measurement), radial (thumb side of the wrist – the usual pulse site), femoral (groin), popliteal (behind the knee), dorsalis pedis (top of the foot).
+
+Main veins: superior and inferior vena cava, jugular (neck), subclavian, cephalic, basilic and median cubital (inner elbow – common site for blood samples), femoral, great saphenous (longest vein, in the leg). The **hepatic portal vein** carries blood from the gut to the liver before it returns to the heart, so the liver can process absorbed food and toxins.
+
+### 3.1 Pulse
+The pulse is the wave of expansion felt in an artery each time the left ventricle contracts. It is felt where an artery crosses a bone near the surface.
+| Pulse site | Location | Use |
+|---|---|---|
+| Radial | Thumb side of the inner wrist | Routine pulse in adults |
+| Carotid | Side of the neck beside the windpipe | Emergencies, CPR (check one side only) |
+| Brachial | Inner side of the elbow / inner upper arm | BP measurement; infant CPR |
+| Apical | Over the apex of the heart with a stethoscope | Infants, irregular pulse, before some heart medicines |
+| Femoral | Groin | Emergencies, circulation to the leg |
+| Popliteal | Behind the knee | Circulation to the lower leg |
+| Dorsalis pedis / posterior tibial | Top of foot / behind the inner ankle | Circulation to the foot (diabetic patients, after leg surgery) |
+| Temporal | In front of the ear | Children |
+
+### 3.2 Blood pressure
+**Blood pressure (BP)** is the force of blood against the artery walls.
+- **Systolic pressure** – the highest pressure, when the ventricles contract.
+- **Diastolic pressure** – the lowest pressure, when the heart relaxes.
+- Written as systolic/diastolic in mmHg, for example 120/80 mmHg.
+
+BP depends on cardiac output, the resistance of the arterioles, the blood volume and the elasticity of the arteries. It rises with age, exercise, stress, pain, smoking, salt and obesity, and falls in sleep, shock, bleeding and dehydration. (Normal values and measurement are covered in the Vital Signs subject.)
+
+**Hypertension** (high blood pressure, 140/90 mmHg or higher on repeated readings) often has no symptoms ("silent killer") but damages the heart, brain, kidneys and eyes, and is a major cause of stroke and heart attack. **Hypotension** (low BP, below about 90/60 mmHg) can cause dizziness and fainting; **postural (orthostatic) hypotension** is a drop when standing up – help older patients sit on the bed edge for a minute before standing.
+
+## 4. The lymphatic system and immunity
+### 4.1 Lymphatic system
+Some fluid leaks from the capillaries into the tissues. The **lymphatic vessels** collect this fluid (now called **lymph**) and return it to the blood near the heart. Along the vessels are **lymph nodes** (in the neck, armpits, groin and abdomen), which filter the lymph and contain lymphocytes that fight infection. Swollen tender nodes are a sign of nearby infection. Other lymphoid organs: the **spleen** (removes old red cells, fights infection), **thymus** (T-cell development in childhood) and **tonsils**. The lacteals in the small intestine absorb fat into the lymph.
+
+When lymph cannot drain (for example after removal of armpit nodes in breast cancer surgery, or in filariasis), the limb swells – **lymphoedema**.
+
+### 4.2 Defence of the body
+1. **First line – barriers**: intact skin, mucous membranes and mucus, cilia, tears, stomach acid, normal flora.
+2. **Second line – non-specific defence**: phagocytes, **inflammation** (redness, heat, swelling, pain and loss of function) and **fever**.
+3. **Third line – specific immunity** by lymphocytes: B cells make **antibodies**, T cells kill infected cells, and **memory cells** remember the germ so the next response is faster.
+
+Types of immunity:
+| Type | How it is gained | Example |
+|---|---|---|
+| Natural active | Having the infection | Immunity after chickenpox |
+| Artificial active | Vaccination | Hepatitis B, measles, polio vaccines |
+| Natural passive | Antibodies from mother to baby | Through the placenta and breast milk (colostrum) |
+| Artificial passive | Ready-made antibodies by injection | Anti-rabies immunoglobulin, anti-tetanus immunoglobulin |
+
+**Allergy** is an over-reaction of the immune system to a harmless substance. **Anaphylaxis** is a severe, life-threatening allergic reaction (swelling of the face and throat, breathing difficulty, low BP) – an emergency needing adrenaline.
+
+## 5. Common disorders
+| Disorder | Key facts | Signs to report |
+|---|---|---|
+| Anaemia | Low Hb; iron deficiency is most common | Tiredness, pallor, breathlessness, fast pulse |
+| Coronary artery disease / angina | Narrowed coronary arteries | Chest pain on effort relieved by rest |
+| Myocardial infarction (heart attack) | Blocked coronary artery | Crushing central chest pain spreading to arm, jaw or back, sweating, breathlessness, nausea – emergency |
+| Heart failure | The heart cannot pump enough | Breathlessness, especially lying flat; swollen ankles; weight gain; tiredness |
+| Hypertension | BP persistently 140/90 or higher | Often none; headache, dizziness |
+| Stroke | Blocked or burst blood vessel in the brain | FAST: Face drooping, Arm weakness, Speech difficulty – Time to call for help |
+| Varicose veins | Swollen veins in the legs from weak valves | Aching legs, swelling |
+| Deep vein thrombosis (DVT) | Clot in a deep leg vein, risk from immobility | Calf pain, swelling, warmth, redness – report; do not massage the leg |
+| Shock | Not enough blood flow to the organs | Fast weak pulse, low BP, cold clammy pale skin, confusion, low urine |
+| Leukaemia | Cancer of white blood cells | Infections, bleeding, tiredness |
+| Thalassaemia, sickle cell disease | Inherited haemoglobin disorders, common in parts of India | Anaemia; need regular transfusions in severe forms |
+| Haemophilia | Inherited lack of a clotting factor | Prolonged bleeding, joint bleeds |
+
+## Summary
+- Blood = plasma + red cells (oxygen), white cells (defence) and platelets (clotting).
+- Blood groups A, B, AB, O and Rh must be matched; a wrong transfusion can kill.
+- The heart has four chambers and four valves; the right side pumps to the lungs, the left side to the body.
+- The SA node is the natural pacemaker; normal adult heart rate is 60–100 per minute.
+- Arteries carry blood away from the heart, veins towards it, capillaries exchange materials.
+- The lymphatic system returns fluid and fights infection; immunity can be active or passive.
+
+## Check your understanding
+1. Name the three types of blood cell and give the function of each.
+2. Why is group O called the universal donor?
+3. Trace the path of a drop of blood from the vena cava to the aorta.
+4. What is the natural pacemaker of the heart?
+5. Give three differences between arteries and veins.
+6. What do systolic and diastolic pressure mean?
+7. List the warning signs of a heart attack.
+8. What is the difference between active and passive immunity?
+
+## Answers
+1. Red cells – carry oxygen; white cells – fight infection; platelets – help blood clot.
+2. Group O red cells have no A or B antigens, so they are not attacked by anti-A or anti-B antibodies in the recipient.
+3. Vena cava → right atrium → tricuspid valve → right ventricle → pulmonary valve → pulmonary artery → lungs → pulmonary veins → left atrium → mitral valve → left ventricle → aortic valve → aorta.
+4. The sinoatrial (SA) node in the right atrium.
+5. Arteries carry blood away from the heart, veins towards it; arteries have thick muscular walls, veins thinner walls; veins have valves, arteries (except at the heart) do not; arterial blood is under higher pressure and (except the pulmonary artery) is oxygen-rich.
+6. Systolic is the highest pressure when the ventricles contract; diastolic is the lowest pressure when the heart relaxes.
+7. Crushing or heavy central chest pain that may spread to the left arm, jaw, neck or back; sweating; breathlessness; nausea or vomiting; pale, clammy skin; anxiety. (Older people, women and diabetics may have less typical signs.)
+8. Active immunity is made by the person's own body after infection or vaccination and lasts long; passive immunity is ready-made antibodies received from the mother or an injection and lasts only weeks to months.
+
+=== Unit 4 – Respiratory System: Study Notes
+## What you will learn in this unit
+- The organs of the respiratory system and the path of air
+- How breathing works (mechanics of ventilation)
+- Gas exchange in the lungs and tissues
+- Lung volumes and the control of breathing
+- Normal and abnormal breathing patterns
+- Common respiratory disorders and related care
+
+> Why this matters to you: the brain can survive only about 4–6 minutes without oxygen. Counting respirations, noticing breathlessness, cyanosis or noisy breathing, positioning a breathless patient upright and keeping the airway clear are basic, life-saving skills.
+
+## 1. Functions of the respiratory system
+- Bring **oxygen** into the body and remove **carbon dioxide** (gas exchange).
+- Help control the **acid–base balance (pH)** of the blood by removing CO₂.
+- Produce **sound** (speech) in the larynx.
+- Sense of **smell** (in the nose).
+- **Protect** the body from inhaled dust and germs.
+
+## 2. The respiratory tract
+### 2.1 Upper respiratory tract
+- **Nose and nasal cavity** – hairs filter large particles; the mucous membrane, rich in blood vessels, **warms, moistens and filters** air. The **sinuses** (air spaces in the skull bones) open into the nose and lighten the skull.
+- **Pharynx** (throat) – shared passage for air and food, with three parts: nasopharynx, oropharynx, laryngopharynx. The tonsils and adenoids lie here.
+- **Larynx** (voice box) – contains the **vocal cords**. Its front part is the "Adam's apple" (thyroid cartilage). The **epiglottis**, a leaf-shaped flap, closes over the larynx during swallowing so food goes into the oesophagus, not the airway. In unconscious patients this protection is lost and they can choke on vomit – hence the recovery position.
+
+### 2.2 Lower respiratory tract
+- **Trachea** (windpipe) – about 10–12 cm long, kept open by C-shaped rings of cartilage. Its lining has mucus-producing cells and **cilia** that sweep dust and germs upward to be coughed or swallowed (the "mucociliary escalator"). Smoking paralyses the cilia.
+- **Bronchi** – the trachea divides into the right and left main bronchi. The **right main bronchus is wider, shorter and more vertical**, so inhaled foreign bodies (and a tube pushed too far) usually go to the right lung.
+- **Bronchioles** – smaller and smaller branches without cartilage but with smooth muscle. In **asthma** this muscle tightens and the lining swells, narrowing the airway and causing wheeze.
+- **Alveoli** – about 300 million tiny air sacs at the end of the bronchioles, each surrounded by capillaries. Their walls are one cell thick. The total surface is about the size of a tennis court. A fluid called **surfactant** stops them collapsing; premature babies lack it.
+
+### 2.3 Lungs and pleura
+The two **lungs** fill most of the chest. The **right lung has three lobes**, the **left lung has two** (leaving room for the heart). Each lung is covered by the **pleura**, a double serous membrane with a thin film of fluid between the layers, so the lungs glide smoothly. Air in the pleural space is a **pneumothorax** (collapsed lung); fluid there is a **pleural effusion**.
+
+## 3. Breathing (ventilation)
+Breathing has two phases.
+| Phase | What happens | Active or passive |
+|---|---|---|
+| **Inspiration** (breathing in) | Diaphragm contracts and flattens; external intercostal muscles lift the ribs up and out; chest volume increases; pressure inside falls below the air pressure outside; air flows in | Active |
+| **Expiration** (breathing out) | Diaphragm and intercostals relax; elastic lungs recoil; chest volume decreases; pressure rises; air flows out | Normally passive; active in exercise, coughing |
+
+In breathless patients you may see the **accessory muscles** working – the neck (sternocleidomastoid) and shoulder muscles lifting the chest. Sitting the patient upright and leaning slightly forward, with arms supported on a table, lets the diaphragm move more freely and makes breathing easier.
+
+### 3.1 Lung volumes
+| Volume | Approximate adult value |
+|---|---|
+| Tidal volume – air breathed in or out in a normal breath | 500 ml |
+| Vital capacity – the most air breathed out after the deepest breath in | 4,500–5,000 ml |
+| Residual volume – air left in the lungs after the hardest breath out | 1,200 ml |
+| Total lung capacity | About 6,000 ml |
+
+About 150 ml of each breath stays in the airways and takes no part in gas exchange (**dead space**).
+
+## 4. Gas exchange
+**External respiration** happens in the lungs: oxygen **diffuses** from the alveoli (high oxygen) into the blood (low oxygen); carbon dioxide diffuses from the blood (high CO₂) into the alveoli to be breathed out.
+
+**Internal respiration** happens in the tissues: oxygen diffuses from the blood into the cells, and carbon dioxide from the cells into the blood. **Cellular respiration** is the use of oxygen inside the mitochondria to release energy from glucose, producing CO₂ and water.
+
+Air contains about **21 % oxygen** and 0.04 % CO₂. Breathed-out air still contains about 16 % oxygen – which is why rescue breaths work in CPR.
+
+Oxygen is carried in the blood mostly joined to **haemoglobin** (oxyhaemoglobin, bright red). **Oxygen saturation (SpO₂)**, measured with a pulse oximeter, is the percentage of haemoglobin carrying oxygen – normally **95–100 %** in healthy adults (a lower target, about 88–92 %, may be set by the doctor for some patients with chronic lung disease). **Carbon monoxide** (from smoke, charcoal stoves and car exhaust in closed rooms) binds to haemoglobin much more strongly than oxygen and prevents oxygen transport – a pulse oximeter may give a falsely normal reading.
+
+**Cyanosis** is a bluish colour of the lips, tongue and nail beds caused by low oxygen in the blood – a late and serious sign.
+
+## 5. Control of breathing
+Breathing is controlled automatically by the **respiratory centre** in the **medulla oblongata** and pons of the brainstem. It sends impulses to the diaphragm (through the **phrenic nerves**) and intercostal muscles.
+- The main stimulus to breathe is a **rise in carbon dioxide** in the blood (detected by chemoreceptors in the brainstem). A fall in oxygen is also detected (by receptors in the carotid and aortic bodies).
+- We can control breathing voluntarily for a short time (holding the breath, speaking, singing).
+- Breathing rate increases with exercise, fever, anxiety, pain, and acidosis; it decreases with sleep and with drugs such as opioids (morphine) and sedatives – patients on these drugs must be watched for slow, shallow breathing.
+
+Normal adult respiratory rate: **12–20 breaths per minute** at rest; newborns 30–60; children faster than adults.
+
+## 6. Breathing patterns and sounds
+| Term | Meaning |
+|---|---|
+| Eupnoea | Normal, quiet, regular breathing |
+| Tachypnoea | Fast breathing (adult above 20/min) |
+| Bradypnoea | Slow breathing (adult below 12/min) |
+| Apnoea | No breathing |
+| Dyspnoea | Difficult, laboured breathing / breathlessness |
+| Orthopnoea | Breathlessness when lying flat, relieved by sitting up (heart failure) |
+| Cheyne–Stokes | Breaths becoming deeper then shallower with periods of apnoea – seen in the dying and in severe brain or heart disease |
+| Kussmaul | Deep, rapid sighing breathing in diabetic ketoacidosis |
+| Wheeze | Whistling sound from narrowed airways (asthma, COPD) |
+| Stridor | Harsh high-pitched noise on breathing in from blocked upper airway – emergency |
+| Stertor / snoring | Noisy breathing from partial airway blockage by the tongue (unconscious patient) |
+| Crackles | Bubbling sounds of fluid in the alveoli (pneumonia, heart failure) |
+| Haemoptysis | Coughing up blood |
+| Sputum | Mucus coughed up from the lungs – note colour, amount, smell, blood |
+
+## 7. Common respiratory disorders
+| Disorder | Key facts | Care points |
+|---|---|---|
+| Common cold, sinusitis, pharyngitis | Upper respiratory infections, mostly viral | Rest, fluids, respiratory hygiene |
+| Pneumonia | Infection of the alveoli; fever, cough, breathlessness, chest pain | Upright position, fluids, oxygen as prescribed, deep breathing |
+| Tuberculosis (TB) | Bacterial, spread by airborne droplets; cough over 2 weeks, fever, night sweats, weight loss, blood in sputum | Airborne precautions; full course of free treatment under the national TB programme (Ni-kshay); encourage adherence |
+| Asthma | Reversible narrowing of airways; triggered by dust, smoke, cold, exercise, allergens | Sit upright, give prescribed inhaler, keep calm; avoid triggers |
+| COPD (chronic bronchitis, emphysema) | Long-term airway damage, mostly from smoking and indoor smoke from biomass fuel (chulha) | Controlled oxygen as prescribed; breathing exercises; stop smoking |
+| Lung cancer | Mostly caused by smoking | Comfort and support |
+| Pulmonary embolism | Clot (often from a leg DVT) blocks a lung artery; sudden breathlessness and chest pain | Emergency |
+| COVID-19 and influenza | Viral, spread by droplets and aerosols | Masks, isolation, vaccination |
+
+> Oxygen is a medicine: it must be given only as prescribed, at the prescribed flow rate. No smoking, open flames or oil-based products near oxygen – it makes fire burn fiercely.
+
+## Summary
+- Air passes nose → pharynx → larynx → trachea → bronchi → bronchioles → alveoli.
+- The right lung has three lobes, the left two; both are covered by pleura.
+- The diaphragm is the main breathing muscle; inspiration is active, quiet expiration is passive.
+- Gas exchange happens by diffusion across the thin alveolar and capillary walls.
+- A rise in CO₂ is the main drive to breathe; the respiratory centre is in the medulla.
+- Normal adult rate is 12–20/min and normal SpO₂ is 95–100 %; know the abnormal patterns and sounds.
+
+## Check your understanding
+1. List, in order, the structures air passes through from the nose to the alveoli.
+2. What prevents food from entering the airway when we swallow?
+3. Why do inhaled objects usually go into the right lung?
+4. Describe what happens during inspiration.
+5. What is the main chemical stimulus for breathing?
+6. Define dyspnoea, orthopnoea and apnoea.
+7. What is cyanosis and what does it mean?
+
+## Answers
+1. Nose/nasal cavity, pharynx, larynx, trachea, main bronchi, smaller bronchi, bronchioles, alveoli.
+2. The epiglottis closes over the opening of the larynx (and the larynx rises).
+3. The right main bronchus is wider, shorter and more vertical than the left.
+4. The diaphragm contracts and flattens and the external intercostal muscles lift the ribs up and out; the chest gets bigger, the pressure inside falls, and air flows into the lungs.
+5. A rise in the level of carbon dioxide in the blood.
+6. Dyspnoea – difficult breathing; orthopnoea – breathlessness on lying flat, relieved by sitting up; apnoea – absence of breathing.
+7. A bluish colour of the lips, tongue and nail beds caused by low oxygen in the blood; it is a serious sign that must be reported at once.
+
+=== Unit 5 – Digestive System and Nutrition: Study Notes
+## What you will learn in this unit
+- The organs of the digestive tract and the accessory organs
+- What happens to food in the mouth, stomach and intestines
+- Digestive enzymes and absorption of nutrients
+- The functions of the liver, gall bladder and pancreas
+- How faeces are formed and passed
+- Metabolism and the main nutrients
+- Common digestive disorders
+
+> Why this matters to you: helping patients eat and drink, giving mouth care, measuring intake and output, recording bowel movements, recognising vomiting, diarrhoea, constipation and jaundice, and feeding through a tube all need an understanding of how digestion works.
+
+## 1. Functions of the digestive system
+1. **Ingestion** – taking food into the mouth.
+2. **Propulsion** – moving food along by swallowing and **peristalsis** (waves of muscular contraction).
+3. **Mechanical digestion** – chewing, churning in the stomach, mixing.
+4. **Chemical digestion** – enzymes break large food molecules into small ones.
+5. **Absorption** – nutrients pass through the gut wall into blood or lymph.
+6. **Elimination (defaecation)** – removing undigested waste as faeces.
+
+## 2. The alimentary canal
+The **alimentary canal** (gastrointestinal or GI tract) is a muscular tube about 8–9 metres long from the mouth to the anus. **Accessory organs** – teeth, tongue, salivary glands, liver, gall bladder and pancreas – help digestion but food does not pass through them.
+
+### 2.1 Mouth
+- **Teeth** cut and grind food. Children have 20 milk (deciduous) teeth; adults have **32 permanent teeth** (incisors, canines, premolars and molars). Poor oral hygiene leads to decay, gum disease and, in sick patients, chest infection – mouth care matters.
+- The **tongue** mixes food, helps swallowing and speech, and carries the **taste buds**.
+- Three pairs of **salivary glands** (parotid, submandibular, sublingual) make about 1–1.5 litres of **saliva** a day. Saliva moistens food, cleans the mouth and contains **salivary amylase**, which begins the digestion of starch. A dry mouth is a sign of dehydration and is uncomfortable – offer sips and mouth care.
+- Chewed food mixed with saliva forms a soft ball called a **bolus**.
+
+### 2.2 Pharynx and oesophagus
+Swallowing begins voluntarily and then becomes automatic. The **oesophagus** (food pipe), about 25 cm long, carries the bolus from the pharynx through the chest and the diaphragm to the stomach by peristalsis. A ring of muscle at its lower end (the lower oesophageal sphincter) stops stomach acid coming back up; when it is weak, acid reflux causes **heartburn**. Difficulty swallowing is **dysphagia** – common after stroke; such patients choke easily and need their food texture and position checked.
+
+### 2.3 Stomach
+A J-shaped muscular bag in the left upper abdomen below the diaphragm. It can hold about 1–1.5 litres.
+- Its strong muscular wall churns food into a thick liquid called **chyme**.
+- **Gastric glands** make about 2 litres of **gastric juice** a day:
+  - **Hydrochloric acid** – kills most swallowed germs, and activates pepsin.
+  - **Pepsin** – begins the digestion of protein.
+  - **Mucus** – protects the stomach lining from its own acid.
+  - **Intrinsic factor** – needed to absorb vitamin B12 later in the small intestine.
+- The **pyloric sphincter** lets chyme into the duodenum a little at a time. Food stays in the stomach about 2–4 hours (fatty food longer).
+- Little is absorbed in the stomach except water, alcohol and some drugs such as aspirin.
+
+### 2.4 Small intestine
+About 5–6 metres long; the main site of digestion and absorption. Three parts:
+| Part | Length | Notes |
+|---|---|---|
+| Duodenum | About 25 cm | Receives bile from the liver and gall bladder and pancreatic juice through a common opening |
+| Jejunum | About 2.5 m | Most absorption |
+| Ileum | About 3.5 m | Absorbs vitamin B12 and bile salts; joins the large intestine at the ileocaecal valve |
+
+The lining is folded and covered with millions of **villi**, each with even smaller **microvilli**, giving a huge absorbing surface. Each villus contains capillaries (which absorb sugars, amino acids, water, minerals and water-soluble vitamins) and a **lacteal** (lymph vessel, which absorbs fats).
+
+### 2.5 Large intestine
+About 1.5 metres long and wider than the small intestine. Parts: **caecum** (with the **appendix** attached), **ascending colon**, **transverse colon**, **descending colon**, **sigmoid colon**, **rectum** and **anal canal**.
+- Absorbs **water** and salts, turning liquid waste into semi-solid **faeces**.
+- Its **bacteria** ferment fibre, make **vitamin K** and some B vitamins, and protect against harmful germs. Antibiotics can upset this balance and cause diarrhoea.
+- Faeces are stored in the sigmoid colon and pass into the rectum, causing the urge to open the bowels. The **anal sphincters** (internal involuntary, external voluntary) control defaecation.
+
+Food residue takes about 12–48 hours to pass through the large intestine. If it moves too fast, little water is absorbed → **diarrhoea**; if too slowly, too much water is absorbed → hard stool and **constipation**. Fibre, fluids and activity keep the bowel regular.
+
+Normal stool is brown (from bile pigments), soft and formed. Abnormal findings to report:
+| Finding | Possible meaning |
+|---|---|
+| Black, tarry (melaena) | Bleeding high in the gut (stomach, duodenum); iron tablets also make stool dark (but not tarry) |
+| Fresh red blood | Bleeding from the rectum or anus (piles, fissure) or lower bowel |
+| Pale, clay-coloured | Bile not reaching the gut (blocked bile duct) |
+| Watery, frequent | Diarrhoea – risk of dehydration |
+| Rice-water stools | Cholera |
+| Mucus, blood and pus | Dysentery, inflammatory bowel disease |
+| Very hard, small pellets | Constipation |
+
+## 3. Accessory organs
+### 3.1 Liver
+The largest gland (about 1.5 kg), in the right upper quadrant under the diaphragm, protected by the lower ribs. It receives blood from the gut through the **hepatic portal vein**. Its many functions:
+- Makes **bile** (about 500–1,000 ml a day), which helps digest fats.
+- Controls **blood glucose** – stores glucose as **glycogen** and releases it when needed.
+- Makes **plasma proteins** (albumin, clotting factors).
+- Breaks down old red cells; changes the yellow pigment **bilirubin** into bile.
+- **Detoxifies** alcohol, drugs and toxins; changes ammonia into **urea** (excreted by the kidneys).
+- Stores vitamins A, D, B12 and iron.
+- Produces heat.
+
+**Jaundice** is yellow colour of the skin and the whites of the eyes caused by too much bilirubin. Causes include hepatitis, gall stones blocking the bile duct, and rapid breakdown of red cells. Newborn babies often have mild jaundice in the first week.
+
+### 3.2 Gall bladder
+A small pear-shaped sac under the liver that stores and concentrates bile. After a fatty meal it contracts and squeezes bile into the duodenum through the **common bile duct**. **Bile salts** emulsify fats – break big fat drops into tiny ones so enzymes can work on them. **Gall stones** can cause severe right upper abdominal pain after fatty meals, and jaundice.
+
+### 3.3 Pancreas
+A long gland lying behind the stomach. It has two jobs:
+- **Exocrine** – makes about 1.5 litres a day of **pancreatic juice**, rich in bicarbonate (neutralises acid chyme) and enzymes for all foods: **amylase** (starch), **trypsin** (protein) and **lipase** (fat).
+- **Endocrine** – the **islets of Langerhans** make **insulin** and **glucagon** (see Unit 8).
+
+## 4. Summary of digestion
+| Food | Broken down by | End product absorbed |
+|---|---|---|
+| Carbohydrates (starch, sugars) | Salivary amylase, pancreatic amylase, intestinal enzymes | Glucose and other simple sugars |
+| Proteins | Pepsin (stomach), trypsin (pancreas), intestinal enzymes | Amino acids |
+| Fats | Bile (emulsifies), pancreatic lipase | Fatty acids and glycerol |
+
+## 5. Nutrients and metabolism
+**Metabolism** is all the chemical reactions in the body: **catabolism** breaks large molecules down and releases energy; **anabolism** builds large molecules (for growth and repair) and uses energy. The **basal metabolic rate (BMR)** is the energy used at complete rest; it is raised by fever and an overactive thyroid.
+
+| Nutrient | Main functions | Good sources | Deficiency |
+|---|---|---|---|
+| Carbohydrates | Main energy source (4 kcal/g) | Rice, wheat, millets, potatoes, sugar | Weight loss, weakness |
+| Proteins | Growth, repair, enzymes, antibodies (4 kcal/g) | Pulses (dal), milk, eggs, fish, meat, soya | Wasting, oedema, poor wound healing (kwashiorkor, marasmus in children) |
+| Fats | Concentrated energy (9 kcal/g), fat-soluble vitamins, insulation | Oils, ghee, nuts | Dry skin, poor absorption of vitamins A, D, E, K |
+| Vitamin A | Vision in dim light, healthy skin | Green leafy vegetables, carrots, mango, milk, liver | Night blindness, xerophthalmia |
+| Vitamin B group | Energy release, nerves, blood formation | Whole grains, pulses, milk, meat | Beriberi (B1), mouth sores (B2), pellagra (B3), anaemia and nerve damage (B12, folate) |
+| Vitamin C | Healthy gums, skin, wound healing, iron absorption | Amla, citrus fruit, guava, tomatoes | Scurvy – bleeding gums, poor healing |
+| Vitamin D | Calcium absorption, strong bones | Sunlight on skin, fish, eggs, fortified milk | Rickets (children), osteomalacia (adults) |
+| Vitamin K | Blood clotting | Green leafy vegetables, gut bacteria | Bleeding (given to newborns at birth) |
+| Iron | Haemoglobin | Green leafy vegetables, jaggery, pulses, meat | Anaemia |
+| Calcium | Bones, teeth, muscle and nerve function, clotting | Milk, curd, ragi, sesame | Weak bones, cramps |
+| Iodine | Thyroid hormones | Iodised salt, seafood | Goitre, cretinism |
+| Fibre | Healthy bowel movement | Whole grains, fruit, vegetables, salads | Constipation |
+| Water | Medium for all body reactions; temperature control; transport | Drinks, food | Dehydration |
+
+An adult normally needs about **2–2.5 litres of fluid** a day (more in hot weather, fever, diarrhoea or vomiting), unless the doctor restricts fluids (for example in heart or kidney failure).
+
+## 6. Common digestive disorders
+| Disorder | Key features | Care points |
+|---|---|---|
+| Gastritis / peptic ulcer | Inflammation or ulcer of the stomach or duodenum lining; burning upper abdominal pain; linked to H. pylori bacteria and painkillers (NSAIDs) | Regular meals, avoid smoking and alcohol; report black stools or vomiting blood |
+| Gastro-enteritis / diarrhoea | Infection from contaminated food or water | **ORS** and zinc (children); hand hygiene; watch for dehydration |
+| Vomiting (emesis) | Many causes | Position on the side to prevent choking; note amount, colour (blood, "coffee grounds", bile); mouth care |
+| Constipation | Infrequent, hard, difficult stools | Fluids, fibre, activity, privacy and regular toileting |
+| Appendicitis | Inflamed appendix; pain around the navel moving to the right lower abdomen, fever, vomiting | Nothing by mouth; urgent surgical review |
+| Hepatitis | Liver inflammation; A and E spread by contaminated food and water; B, C and D by blood and body fluids | Hygiene; hepatitis B vaccine; standard precautions |
+| Cirrhosis | Permanent scarring of the liver (alcohol, hepatitis B/C, fatty liver) | Fluid in the abdomen (ascites), bleeding, confusion |
+| Haemorrhoids (piles) | Swollen veins at the anus; bleeding, pain | Avoid straining; fibre and fluids |
+| Hernia | Part of the intestine bulges through a weak area of the abdominal wall (groin, navel) | Avoid heavy lifting; report pain, redness or a bulge that will not go back |
+| Intestinal worms | Roundworm, hookworm; anaemia and poor growth in children | Deworming (albendazole) as per national programme; hand washing; wearing footwear |
+
+## Summary
+- The GI tract runs from mouth to anus; accessory organs are teeth, tongue, salivary glands, liver, gall bladder and pancreas.
+- Digestion begins in the mouth (starch), continues in the stomach (protein) and is completed in the small intestine, where almost all absorption happens.
+- The large intestine absorbs water and forms faeces.
+- The liver makes bile, controls glucose, detoxifies, makes proteins and stores vitamins.
+- The pancreas makes digestive enzymes and the hormones insulin and glucagon.
+- Know the nutrients, their sources and the signs of deficiency; know the stool and vomit findings to report.
+
+## Check your understanding
+1. List the parts of the alimentary canal in order.
+2. What are the functions of hydrochloric acid in the stomach?
+3. Why is the small intestine well suited to absorption?
+4. List five functions of the liver.
+5. What does black, tarry stool suggest?
+6. Name the end products of carbohydrate, protein and fat digestion.
+7. Name one deficiency disease each for vitamin A, vitamin C and iodine.
+
+## Answers
+1. Mouth, pharynx, oesophagus, stomach, small intestine (duodenum, jejunum, ileum), large intestine (caecum, ascending, transverse, descending and sigmoid colon, rectum), anal canal and anus.
+2. Kills most swallowed germs, activates pepsin for protein digestion, and provides the acid conditions pepsin needs.
+3. It is very long and its lining has folds, villi and microvilli that give a huge surface; each villus has a rich capillary network and a lacteal; the lining is very thin.
+4. Any five: makes bile; stores glycogen and controls blood glucose; makes plasma proteins and clotting factors; detoxifies drugs and alcohol; forms urea; stores vitamins and iron; breaks down old red cells; produces heat.
+5. Bleeding in the upper GI tract (stomach or duodenum) – report at once.
+6. Carbohydrates → glucose (simple sugars); proteins → amino acids; fats → fatty acids and glycerol.
+7. Vitamin A – night blindness; vitamin C – scurvy; iodine – goitre.
+
+=== Unit 6 – Urinary System and Fluid Balance: Study Notes
+## What you will learn in this unit
+- The organs of the urinary system
+- The structure of the kidney and the nephron
+- How urine is formed
+- Normal urine and abnormal findings
+- How the body controls water, salts and acid–base balance
+- Fluid intake and output, dehydration and oedema
+- Common urinary disorders
+
+> Why this matters to you: measuring and recording urine output, collecting urine samples, caring for catheters, helping patients use the toilet, bedpan or urinal, and recognising dehydration and urinary infection are daily tasks in patient care.
+
+## 1. Organs of the urinary system
+| Organ | Description | Function |
+|---|---|---|
+| Kidneys (2) | Bean-shaped, about 11 cm long, on the back wall of the abdomen on either side of the spine at the level of the lower ribs; the right is slightly lower than the left because of the liver | Filter blood and make urine |
+| Ureters (2) | Muscular tubes about 25–30 cm long | Carry urine from kidneys to bladder by peristalsis |
+| Urinary bladder | Muscular bag in the pelvis | Stores urine; normal adult capacity about 400–600 ml |
+| Urethra | Tube from bladder to outside | Female about 4 cm (so urinary infections are more common in women); male about 18–20 cm (also carries semen) |
+
+The **internal urethral sphincter** (involuntary) and **external sphincter** (voluntary) control the passing of urine (**micturition**). When the bladder holds about 200–300 ml, stretch receptors send a signal and we feel the urge to pass urine. Babies empty the bladder by reflex; bladder control develops in early childhood.
+
+## 2. The kidney
+A cut kidney shows an outer **cortex**, an inner **medulla** made of cone-shaped **pyramids**, and a funnel-shaped **renal pelvis** that collects urine and drains into the ureter. Blood enters through the **renal artery** and leaves through the **renal vein**. The kidneys receive about **20–25 % of cardiac output** – about 1.2 litres of blood every minute.
+
+### 2.1 The nephron
+Each kidney contains about **one million nephrons**, the working units. Each nephron has:
+1. **Glomerulus** – a knot of capillaries inside a cup called **Bowman's capsule**.
+2. **Proximal convoluted tubule**.
+3. **Loop of Henle**.
+4. **Distal convoluted tubule**.
+5. **Collecting duct** (shared by several nephrons) – opens into the renal pelvis.
+
+### 2.2 How urine is formed
+| Step | Where | What happens |
+|---|---|---|
+| 1. Filtration | Glomerulus → Bowman's capsule | Blood pressure pushes water and small substances (glucose, salts, urea) out of the blood. Blood cells and large proteins stay in the blood. About **180 litres** of filtrate is made per day |
+| 2. Selective reabsorption | Tubules, mostly the proximal tubule | Useful substances – almost all water, all glucose (normally), amino acids, most salts – are taken back into the blood. Only about 1–1.5 litres leaves as urine |
+| 3. Secretion | Tubules | Extra waste, drugs, hydrogen and potassium ions are added to the urine |
+
+Because glucose is normally completely reabsorbed, **glucose in the urine** usually means the blood glucose is very high (diabetes). **Protein in the urine** suggests damage to the glomerulus (kidney disease, pre-eclampsia in pregnancy).
+
+### 2.3 Other functions of the kidneys
+- Remove wastes: **urea**, **creatinine**, uric acid, drugs.
+- Control **water balance** and blood volume.
+- Control **electrolytes** (sodium, potassium, calcium).
+- Control **acid–base balance** by removing hydrogen ions.
+- Control **blood pressure** (the renin–angiotensin system).
+- Make **erythropoietin**, which tells the bone marrow to make red cells – this is why kidney failure causes anaemia.
+- Activate **vitamin D**.
+
+## 3. Hormones controlling urine output
+- **Antidiuretic hormone (ADH)** from the posterior pituitary: when the body is short of water, ADH makes the collecting ducts reabsorb more water, so urine is small in amount and concentrated (dark). With plenty of water, less ADH is released and urine is pale and plentiful. Alcohol reduces ADH, which is why it increases urine output.
+- **Aldosterone** from the adrenal cortex: makes the kidneys keep sodium (and therefore water) and lose potassium.
+- **Atrial natriuretic peptide** from the heart: makes the kidneys lose sodium and water when blood volume is high.
+
+## 4. Urine
+### 4.1 Normal urine
+| Feature | Normal |
+|---|---|
+| Amount | About 1–1.5 litres (1,000–1,500 ml) per day in adults; at least 0.5 ml per kg body weight per hour (about 30 ml/hour for an average adult) |
+| Colour | Pale straw to amber; darker when concentrated |
+| Clarity | Clear |
+| Smell | Faint; ammonia smell when left standing |
+| Reaction (pH) | Slightly acid (about 6), range 4.5–8 |
+| Specific gravity | 1.005–1.030 |
+| Contents | Water (about 96 %), urea, salts, creatinine, uric acid. No glucose, protein, blood, pus or ketones |
+
+### 4.2 Abnormal findings
+| Term | Meaning | Possible causes |
+|---|---|---|
+| Oliguria | Too little urine (below about 400 ml/day or 0.5 ml/kg/hour) | Dehydration, shock, kidney failure – report |
+| Anuria | Almost no urine (below 100 ml/day) | Kidney failure, blocked catheter or urinary tract – report at once |
+| Polyuria | Too much urine | Diabetes, too much fluid, diuretics |
+| Nocturia | Getting up at night to pass urine | Enlarged prostate, heart failure, diabetes |
+| Dysuria | Pain or burning when passing urine | Urinary tract infection |
+| Frequency / urgency | Passing urine often / sudden strong need | Infection, enlarged prostate, pregnancy |
+| Haematuria | Blood in urine (red or smoky) | Infection, stones, injury, cancer |
+| Pyuria | Pus in urine (cloudy) | Infection |
+| Glycosuria | Glucose in urine | Diabetes mellitus |
+| Proteinuria (albuminuria) | Protein in urine | Kidney disease, pre-eclampsia |
+| Ketonuria | Ketones in urine | Uncontrolled diabetes, starvation |
+| Retention | Urine stays in the bladder; cannot pass it | Enlarged prostate, after surgery or anaesthesia, drugs – a painful full bladder above the pubic bone |
+| Incontinence | Cannot control urine | Weak pelvic muscles, nerve damage, dementia, infection |
+
+Some foods and drugs change urine colour (for example beetroot – red; vitamin B tablets – bright yellow; rifampicin, an anti-TB drug – orange-red). Always note and report unusual colour.
+
+## 5. Fluid and electrolyte balance
+### 5.1 Body water
+About 60 % of an adult's weight is water (more in babies – about 75 %, less in older people and in women because of more body fat). About two-thirds is **intracellular fluid** (inside cells) and one-third **extracellular fluid** (plasma, and fluid between cells – interstitial fluid).
+
+### 5.2 Daily water balance in an adult (approximate)
+| Intake | ml | Output | ml |
+|---|---|---|---|
+| Drinks | 1,500 | Urine | 1,500 |
+| Water in food | 750 | Skin (sweat and insensible loss) | 500 |
+| Water made by metabolism | 250 | Lungs (breath) | 400 |
+| | | Faeces | 100 |
+| **Total** | **2,500** | **Total** | **2,500** |
+
+Thirst (controlled by the hypothalamus) and ADH keep intake and output in balance. Fever, hot weather, sweating, vomiting, diarrhoea, bleeding, burns and fast breathing all increase losses.
+
+### 5.3 Electrolytes
+| Electrolyte | Normal blood level (approximate) | Main role |
+|---|---|---|
+| Sodium (Na⁺) | 135–145 mmol/L | Main salt outside cells; controls water balance; nerves and muscles |
+| Potassium (K⁺) | 3.5–5.0 mmol/L | Main salt inside cells; heart rhythm and muscle function – both high and low levels can stop the heart |
+| Calcium (Ca²⁺) | 2.2–2.6 mmol/L | Bones, clotting, nerves and muscle |
+| Chloride (Cl⁻) | 98–106 mmol/L | Goes with sodium |
+| Bicarbonate (HCO₃⁻) | 22–28 mmol/L | Buffer that controls pH |
+
+### 5.4 Acid–base balance
+Normal blood pH is **7.35–7.45**. Below 7.35 is **acidosis**; above 7.45 is **alkalosis**. The body controls pH by **buffers** in the blood (immediately), the **lungs** (breathing out CO₂, within minutes) and the **kidneys** (removing acid, over hours to days). For example, in diabetic ketoacidosis the patient breathes deeply and fast (Kussmaul breathing) to blow off CO₂.
+
+### 5.5 Dehydration and overload
+| | Dehydration (fluid deficit) | Fluid overload (excess) |
+|---|---|---|
+| Causes | Poor intake, vomiting, diarrhoea, fever, sweating, burns, bleeding, diuretics | Too much IV fluid, heart failure, kidney failure, liver failure |
+| Signs | Thirst, dry mouth and tongue, sunken eyes, reduced skin turgor, small amount of dark urine, fast weak pulse, low BP, dizziness, confusion; in infants a sunken fontanelle and no tears | Swelling (oedema) of ankles, legs and the sacrum in bed-bound patients, puffy face, rapid weight gain, breathlessness, crackles in the lungs, raised BP |
+| At risk | Infants, older people, unconscious or confused patients, patients who cannot reach a drink | Older people, heart and kidney patients |
+
+**Oedema** is extra fluid in the tissues; pressing on it with a finger may leave a dent (**pitting oedema**). Daily weighing (same time, same scale, same clothing) is the best measure of fluid change: 1 kg change ≈ 1 litre of fluid.
+
+> Intake and output (I/O) charting: record every drink, IV fluid, tube feed and every output – urine, vomit, drainage, liquid stool – in ml, at the time it happens, and total it at the end of each shift and each 24 hours. A rule of thumb: an adult whose urine falls below about 30 ml per hour for two hours in a row needs to be reported.
+
+## 6. Common urinary disorders
+| Disorder | Key features | Care points |
+|---|---|---|
+| Urinary tract infection (UTI) | Burning, frequency, urgency, cloudy smelly urine, fever; in older people often confusion | Fluids; good perineal hygiene – wipe front to back; catheter care (catheter-associated UTI is a common hospital infection) |
+| Kidney stones (renal calculi) | Severe colicky pain from the loin to the groin, blood in urine | Plenty of fluids; strain urine if asked |
+| Acute kidney injury | Sudden fall in kidney function (shock, dehydration, drugs) | Strict I/O, daily weight, report low urine output |
+| Chronic kidney disease | Slow permanent loss of function (commonly from diabetes and hypertension) | Fluid and diet restrictions; **dialysis** or transplant in end stage |
+| Enlarged prostate (BPH) | Older men; poor stream, frequency, nocturia, retention | Report inability to pass urine |
+| Urinary incontinence | Stress (leak on coughing), urge, overflow, functional types | Regular toileting, pelvic floor exercises, skin care, dignity |
+
+## Summary
+- The urinary system: two kidneys, two ureters, bladder and urethra.
+- The nephron forms urine by filtration, selective reabsorption and secretion.
+- The kidneys remove waste and control water, electrolytes, pH and BP; they also make erythropoietin and activate vitamin D.
+- Normal urine output is about 1–1.5 litres a day (at least 30 ml/hour in an average adult); learn the terms for abnormal urine.
+- Water intake and output are normally balanced at about 2.5 litres a day; recognise dehydration and overload.
+
+## Check your understanding
+1. Name the organs of the urinary system and give the function of each.
+2. What are the three processes in urine formation?
+3. Why is glucose not normally found in urine?
+4. What does ADH do and when is more of it released?
+5. Define oliguria, anuria, dysuria, haematuria and nocturia.
+6. List six signs of dehydration.
+7. Why are women more likely than men to get urinary infections?
+
+## Answers
+1. Kidneys – filter blood and form urine; ureters – carry urine to the bladder; bladder – stores urine; urethra – carries urine out of the body.
+2. Glomerular filtration, selective (tubular) reabsorption and tubular secretion.
+3. All filtered glucose is normally reabsorbed in the proximal tubule; it appears in urine only when blood glucose is so high that the tubules cannot take it all back.
+4. ADH makes the collecting ducts reabsorb more water so less, more concentrated urine is passed; more is released when the body is short of water (dehydration, sweating, blood loss).
+5. Oliguria – too little urine; anuria – almost no urine; dysuria – painful urination; haematuria – blood in urine; nocturia – getting up at night to pass urine.
+6. Any six: thirst, dry mouth and tongue, sunken eyes, poor skin turgor, small amount of dark urine, fast weak pulse, low BP, dizziness, confusion, sunken fontanelle and no tears in infants.
+7. The female urethra is short (about 4 cm) and close to the anus, so germs from the bowel reach the bladder more easily.
+
+=== Unit 7 – Nervous System and Special Senses: Study Notes
+## What you will learn in this unit
+- The divisions of the nervous system
+- The neurone and how nerve impulses travel
+- The parts of the brain and their functions
+- The spinal cord, reflexes and nerves
+- The autonomic nervous system
+- The eye, ear and other senses
+- Consciousness, pain and common neurological disorders
+
+> Why this matters to you: you will care for patients after stroke and head injury, with dementia, epilepsy, paralysis or reduced consciousness. Checking level of consciousness, pupils and limb movement, preventing injuries in seizures, communicating with patients who cannot see or hear well, and recognising stroke quickly all depend on this unit.
+
+## 1. Organisation of the nervous system
+| Division | Parts | Function |
+|---|---|---|
+| Central nervous system (CNS) | Brain and spinal cord | Receives and processes information, makes decisions, sends orders |
+| Peripheral nervous system (PNS) | 12 pairs of cranial nerves, 31 pairs of spinal nerves and their branches | Carries information between the CNS and the body |
+
+The PNS has:
+- **Sensory (afferent)** nerves – carry messages from receptors (skin, eyes, ears, organs) **to** the CNS.
+- **Motor (efferent)** nerves – carry orders **from** the CNS to muscles and glands. These are divided into the **somatic** system (voluntary control of skeletal muscle) and the **autonomic** system (automatic control of heart, smooth muscle and glands).
+
+## 2. The neurone and the nerve impulse
+A **neurone** has:
+- A **cell body** with the nucleus.
+- **Dendrites** – short branches that receive messages.
+- An **axon** – a long fibre that carries the impulse away from the cell body. Many axons are covered with a fatty **myelin sheath**, which speeds up the impulse. In **multiple sclerosis** the myelin is damaged.
+
+A **nerve impulse** is a tiny electrical wave that travels along the neurone as sodium and potassium ions move across its membrane. Neurones do not touch: the gap between them is a **synapse**. The impulse crosses it by releasing a chemical **neurotransmitter** (for example acetylcholine, dopamine, serotonin, noradrenaline). Many drugs act at synapses. In **Parkinson's disease** there is a lack of dopamine.
+
+Neurones in the brain and spinal cord do not regrow well after damage, which is why brain and spinal cord injuries cause lasting disability. Peripheral nerves can sometimes regrow slowly.
+
+## 3. Protection of the CNS
+- **Bone** – the skull and vertebral column.
+- **Meninges** – three membranes: tough outer **dura mater**, middle **arachnoid mater**, delicate inner **pia mater**. Infection of the meninges is **meningitis** (fever, severe headache, stiff neck, dislike of light) – an emergency.
+- **Cerebrospinal fluid (CSF)** – a clear fluid around the brain and cord (about 150 ml) that cushions them and carries nutrients. A sample is taken by **lumbar puncture** below the end of the spinal cord.
+- **Blood–brain barrier** – special capillaries that keep many harmful substances (and many drugs) out of the brain.
+
+## 4. The brain
+The adult brain weighs about 1.3–1.4 kg and uses about 20 % of the body's oxygen. It cannot store glucose or oxygen, so it is damaged within minutes when blood flow stops.
+
+| Part | Location | Functions |
+|---|---|---|
+| **Cerebrum** | The largest part; two hemispheres joined by the corpus callosum | Thinking, memory, learning, speech, voluntary movement, sensation, personality |
+| **Diencephalon – thalamus** | Deep in the centre | Relay station for sensations going to the cerebrum |
+| **Diencephalon – hypothalamus** | Below the thalamus | Controls body temperature, hunger, thirst, sleep, emotions; controls the pituitary gland; links the nervous and endocrine systems |
+| **Cerebellum** | At the back, below the cerebrum | Balance, coordination and smooth movement, posture. Damage causes unsteady walking and clumsy movement |
+| **Brainstem – midbrain, pons, medulla oblongata** | Connects the brain to the spinal cord | Vital centres for **breathing, heart rate and blood pressure**; reflexes of swallowing, coughing, vomiting; consciousness (reticular formation) |
+
+### 4.1 Lobes of the cerebrum
+| Lobe | Main functions |
+|---|---|
+| Frontal | Voluntary movement (motor cortex), planning, judgement, personality, speech production (Broca's area – usually on the left) |
+| Parietal | Touch, pain, temperature, position sense (sensory cortex), spatial awareness |
+| Temporal | Hearing, memory, understanding speech (Wernicke's area) |
+| Occipital | Vision |
+
+Each side of the brain controls the **opposite side of the body**, because the nerve pathways cross over in the brainstem. A stroke in the **left** hemisphere causes weakness of the **right** side of the body (and often speech problems in right-handed people). Weakness of one side of the body is **hemiplegia** (paralysis) or **hemiparesis** (weakness).
+
+## 5. Spinal cord and reflexes
+The spinal cord runs from the medulla down through the vertebral canal to about the level of the 1st–2nd lumbar vertebra. It carries messages between the brain and body and controls **spinal reflexes**. Thirty-one pairs of **spinal nerves** leave it (8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal).
+
+Injury to the spinal cord causes loss of movement and feeling below the level of injury:
+- **Paraplegia** – paralysis of both legs (injury of thoracic or lumbar cord).
+- **Quadriplegia (tetraplegia)** – paralysis of all four limbs (injury of the cervical cord); injury high in the neck can also stop breathing.
+
+> Suspected spinal injury (fall from height, road accident, diving): keep the head and neck in line, do not twist or bend the spine, and move the patient only with enough trained helpers using the log-roll technique.
+
+A **reflex** is a fast, automatic, protective response that does not need thought, for example pulling the hand away from a hot object, blinking, coughing, and the knee-jerk. The **reflex arc**: receptor → sensory neurone → spinal cord (connector neurone) → motor neurone → effector muscle.
+
+## 6. Cranial nerves
+Twelve pairs of nerves leave the brain directly. Important ones for care:
+| Nerve | Function |
+|---|---|
+| I Olfactory | Smell |
+| II Optic | Vision |
+| III Oculomotor | Eye movement, **pupil constriction**, eyelid lifting |
+| V Trigeminal | Sensation of the face; chewing |
+| VII Facial | Facial expression; taste; tears and saliva (Bell's palsy causes one-sided facial drooping) |
+| VIII Vestibulocochlear | Hearing and balance |
+| IX Glossopharyngeal and X Vagus | Swallowing, gag reflex; the vagus also slows the heart and controls digestion |
+| XII Hypoglossal | Tongue movement |
+
+## 7. Autonomic nervous system (ANS)
+Controls automatic functions: heart rate, blood pressure, breathing rate, digestion, sweating, pupil size, bladder.
+| Effect on | Sympathetic ("fight or flight") | Parasympathetic ("rest and digest") |
+|---|---|---|
+| Heart rate | Increases | Decreases |
+| Blood pressure | Increases | Decreases |
+| Airways | Widen (bronchodilation) | Narrow |
+| Pupils | Dilate | Constrict |
+| Digestion, saliva | Slowed | Increased |
+| Bladder | Relaxes (holds urine) | Contracts (passes urine) |
+| Skin | Sweating, pale | — |
+| Blood glucose | Raised (liver releases glucose) | — |
+
+The sympathetic system works with the hormone **adrenaline** (epinephrine). This explains why a frightened or shocked patient has a fast pulse, pale sweaty skin and dilated pupils.
+
+## 8. Consciousness and pain
+### 8.1 Level of consciousness
+Consciousness depends on the brainstem and cerebrum. Two simple scales are used:
+- **AVPU** – **A**lert; responds to **V**oice; responds to **P**ain; **U**nresponsive. Anything below "A" is abnormal and must be reported.
+- **Glasgow Coma Scale (GCS)** – scores eye opening (1–4), verbal response (1–5) and motor response (1–6); total 3 (deep coma) to 15 (fully alert). A fall of 2 points or more is serious.
+
+Pupils are checked with a pen torch: normally **equal, round and reacting to light (PERRL)**, about 2–5 mm. A pupil that becomes larger and does not react may mean rising pressure in the skull – an emergency.
+
+### 8.2 Pain
+Pain is a protective warning of tissue damage. It is detected by free nerve endings (nociceptors) and felt in the parietal cortex. Pain is **what the patient says it is** – it is subjective. **Referred pain** is felt away from the organ involved (for example heart pain felt in the left arm and jaw). Pain is assessed with a 0–10 numerical scale or a faces scale and is often called the "fifth vital sign".
+
+## 9. Special senses
+### 9.1 The eye
+| Part | Function |
+|---|---|
+| Conjunctiva | Thin membrane covering the white of the eye and lining the lids (infection = conjunctivitis, "red eye") |
+| Cornea | Clear front window; bends light |
+| Sclera | Tough white outer coat |
+| Iris and pupil | The coloured iris controls the size of the pupil (the hole) to let in more or less light |
+| Lens | Clear and elastic; focuses light on the retina; clouding of the lens is a **cataract** |
+| Ciliary muscle | Changes the shape of the lens for near and far vision |
+| Retina | Inner layer with light-sensitive cells: **rods** (dim light, black and white) and **cones** (colour, detail) |
+| Optic nerve | Carries signals to the occipital lobe |
+| Aqueous and vitreous humour | Fluids that keep the eye's shape; raised pressure of aqueous humour is **glaucoma**, which damages the optic nerve |
+
+Eye problems: **myopia** (short sight – cannot see far), **hypermetropia** (long sight), **presbyopia** (difficulty with near vision after about 40), cataract, glaucoma, diabetic retinopathy. Tears from the lacrimal glands keep the eye moist and contain an enzyme (lysozyme) that kills germs – unconscious patients need eye care because they do not blink.
+
+### 9.2 The ear
+| Part | Structures | Function |
+|---|---|---|
+| Outer ear | Pinna, ear canal (with wax glands) | Collects sound |
+| Middle ear | Eardrum (tympanic membrane) and three tiny bones – malleus, incus, stapes; the **Eustachian tube** connects it to the throat | Passes sound vibrations to the inner ear; Eustachian tube equalises pressure |
+| Inner ear | **Cochlea** (hearing) and **semicircular canals and vestibule** (balance) | Changes vibrations into nerve signals; detects head position and movement |
+
+Hearing loss can be **conductive** (wax, infection, eardrum damage) or **sensorineural** (cochlea or nerve damage, ageing, loud noise). Speak clearly, face the person, reduce background noise and check that hearing aids are clean, switched on and working. Middle-ear infection (otitis media) is common in children. Problems in the inner ear cause **vertigo** (a spinning feeling).
+
+### 9.3 Other senses
+- **Smell** – olfactory receptors high in the nose.
+- **Taste** – taste buds on the tongue detect sweet, sour, salt, bitter and umami. Smell and taste decline with age, which can reduce appetite.
+- **Touch, pressure, temperature, pain, position** – receptors in the skin, muscles and joints. Patients with reduced sensation (diabetes, stroke, spinal injury) cannot feel heat or pressure, so they are at risk of burns and pressure ulcers – check bath water with a thermometer or your elbow and check their skin often.
+
+## 10. Common neurological disorders
+| Disorder | Key features | Care points |
+|---|---|---|
+| Stroke (CVA) | Blocked (ischaemic) or burst (haemorrhagic) brain artery; sudden one-sided weakness, facial droop, speech difficulty | **BE-FAST**: Balance, Eyes, Face, Arms, Speech, Time – get emergency help at once; later: positioning, swallowing safety, rehabilitation |
+| Head injury | Concussion to severe brain injury | Observe consciousness, pupils, vomiting, headache, fits |
+| Epilepsy / seizures | Sudden abnormal electrical activity in the brain | During a fit: protect the head, move dangerous objects, do **not** restrain or put anything in the mouth, time the fit; afterwards recovery position; call for help if it lasts over 5 minutes |
+| Parkinson's disease | Lack of dopamine; tremor, stiffness, slow movement, shuffling walk | Fall prevention; give medicines on time |
+| Dementia (e.g. Alzheimer's disease) | Gradual loss of memory, thinking and daily functioning | Patience, routine, simple communication, safety, dignity |
+| Meningitis | Infection of the meninges; fever, headache, stiff neck, rash | Emergency; droplet precautions for some types |
+| Neuropathy | Damage to peripheral nerves, often from diabetes; numbness and tingling in the feet | Daily foot checks, proper footwear |
+| Spinal cord injury | Paralysis and loss of feeling below the injury | Pressure care, bladder and bowel care, turning |
+
+## Summary
+- CNS = brain and spinal cord; PNS = cranial and spinal nerves (sensory and motor, somatic and autonomic).
+- Neurones carry electrical impulses; synapses use chemical neurotransmitters.
+- Cerebrum – thinking, movement, sensation; cerebellum – balance; brainstem – vital centres.
+- Each side of the brain controls the opposite side of the body.
+- Sympathetic = fight or flight; parasympathetic = rest and digest.
+- Check consciousness (AVPU/GCS) and pupils; recognise stroke with BE-FAST.
+- Know the parts of the eye and ear and how to help patients with sight and hearing loss.
+
+## Check your understanding
+1. Name the two main divisions of the nervous system and their parts.
+2. What are the functions of the cerebellum and the medulla oblongata?
+3. A patient has a stroke on the right side of the brain. Which side of the body is weak? Why?
+4. Give four effects of the sympathetic nervous system.
+5. What does AVPU stand for?
+6. List the parts of the eye that light passes through to reach the retina.
+7. What should you do and not do when a patient has a seizure?
+
+## Answers
+1. Central nervous system – brain and spinal cord; peripheral nervous system – cranial and spinal nerves (sensory and motor, with somatic and autonomic parts).
+2. Cerebellum – balance, coordination and posture; medulla – vital centres controlling breathing, heart rate and blood pressure, and reflexes such as swallowing, coughing and vomiting.
+3. The left side, because the nerve pathways cross over to the opposite side in the brainstem.
+4. Any four: faster heart rate, raised BP, widened airways, dilated pupils, sweating, slowed digestion, raised blood glucose, pale skin.
+5. Alert, Voice, Pain, Unresponsive.
+6. Cornea, aqueous humour, pupil, lens, vitreous humour, then the retina.
+7. Do: stay with the patient, call for help, protect the head, move away dangerous objects, loosen tight clothing, time the seizure, put in the recovery position when the jerking stops, observe and report. Do not: restrain the patient, put anything in the mouth, or give food or drink until fully awake.
+
+=== Unit 8 – Endocrine System, Reproductive System and Skin: Study Notes
+## What you will learn in this unit
+- What hormones are and how they are controlled
+- The main endocrine glands, their hormones and disorders
+- Blood glucose control and diabetes
+- The male and female reproductive systems
+- The menstrual cycle, pregnancy and menopause
+- The structure and functions of the skin
+- Common skin problems and pressure ulcers
+
+> Why this matters to you: diabetes is extremely common in India, and you will help check blood glucose, recognise hypo- and hyperglycaemia, care for diabetic feet and support mothers and newborns. Skin care and the prevention of pressure ulcers are among the most important jobs of any care worker.
+
+## 1. The endocrine system
+**Endocrine glands** are ductless glands that release chemical messengers called **hormones** straight into the blood. Hormones travel to **target organs** and change how they work. Hormone control is slower than nervous control but lasts longer.
+
+Most hormones are controlled by **negative feedback**. For example, when the level of thyroid hormone falls, the pituitary releases more thyroid-stimulating hormone (TSH), which makes the thyroid produce more; when the level is high again, TSH falls.
+
+| Gland | Location | Main hormones | Main effects |
+|---|---|---|---|
+| **Hypothalamus** | Base of the brain | Releasing hormones; ADH and oxytocin (stored in the posterior pituitary) | Controls the pituitary |
+| **Pituitary** ("master gland") – anterior lobe | Under the brain, in a pocket of the sphenoid bone | Growth hormone (GH), TSH, ACTH, FSH, LH, prolactin | Growth; controls the thyroid, adrenal cortex and sex glands; milk production |
+| **Pituitary** – posterior lobe | | ADH, oxytocin | Water reabsorption by kidneys; uterine contraction in labour and milk let-down |
+| **Thyroid** | Front of the neck, below the larynx | Thyroxine (T4), triiodothyronine (T3); calcitonin | Control the metabolic rate, growth and development; lower blood calcium |
+| **Parathyroids** (4) | Behind the thyroid | Parathyroid hormone (PTH) | Raises blood calcium |
+| **Adrenal cortex** | Outer part of the glands on top of each kidney | Cortisol (glucocorticoid), aldosterone (mineralocorticoid), small amounts of sex hormones | Stress response, raises blood glucose, reduces inflammation; keeps sodium and water |
+| **Adrenal medulla** | Inner part | Adrenaline, noradrenaline | Fight-or-flight response |
+| **Pancreas** (islets of Langerhans) | Behind the stomach | **Insulin** (beta cells), **glucagon** (alpha cells) | Insulin lowers blood glucose; glucagon raises it |
+| **Ovaries** | Pelvis (female) | Oestrogen, progesterone | Female sex characteristics, menstrual cycle, pregnancy |
+| **Testes** | Scrotum (male) | Testosterone | Male sex characteristics, sperm production |
+| **Pineal** | In the brain | Melatonin | Sleep–wake cycle |
+| **Thymus** | Upper chest | Thymosin | T-cell development (childhood) |
+
+Other organs also make hormones: the kidneys (erythropoietin, renin), the heart (natriuretic peptide), the stomach and intestine (gastrin and others), and the placenta (hCG – detected in pregnancy tests).
+
+### 1.1 Endocrine disorders
+| Disorder | Cause | Main features |
+|---|---|---|
+| Hypothyroidism | Too little thyroid hormone | Tiredness, weight gain, feeling cold, dry skin, slow pulse, constipation; in babies cretinism (hence newborn screening and iodised salt) |
+| Hyperthyroidism | Too much thyroid hormone | Weight loss, fast pulse, sweating, heat intolerance, tremor, bulging eyes |
+| Goitre | Enlarged thyroid, often from iodine deficiency | Swelling in the neck |
+| Cushing's syndrome | Too much cortisol (often from long-term steroid medicines) | Round face, weight gain on the trunk, thin skin, high glucose and BP |
+| Addison's disease | Too little cortisol and aldosterone | Weakness, low BP, dark skin |
+| Diabetes insipidus | Too little ADH | Huge volumes of dilute urine, great thirst (different from diabetes mellitus) |
+| Gigantism / acromegaly; dwarfism | Too much / too little growth hormone | Abnormal growth |
+
+## 2. Blood glucose and diabetes mellitus
+Normal fasting blood glucose is about **70–100 mg/dL**, and below 140 mg/dL two hours after a meal.
+- After a meal, glucose rises → the pancreas releases **insulin** → glucose enters cells and the liver stores it as glycogen → blood glucose falls.
+- Between meals, glucose falls → the pancreas releases **glucagon** → the liver releases glucose → blood glucose rises.
+
+**Diabetes mellitus** is a long-term condition in which the blood glucose is too high because of a lack of insulin or because the body does not respond to insulin properly.
+| Type | Features |
+|---|---|
+| Type 1 | Body makes no insulin (autoimmune); usually starts in children and young people; needs insulin injections for life |
+| Type 2 | Body resists insulin and makes too little; most common type (about 90 %); linked to overweight, inactivity, family history; managed with diet, exercise, tablets and sometimes insulin |
+| Gestational | Develops in pregnancy; increases later risk of type 2 |
+
+Diagnosis is usually fasting glucose 126 mg/dL or more, random glucose 200 mg/dL or more with symptoms, or HbA1c 6.5 % or more. India has one of the largest numbers of people with diabetes in the world.
+
+Classic symptoms: **polyuria** (passing a lot of urine), **polydipsia** (great thirst), **polyphagia** (hunger), weight loss, tiredness, blurred vision, slow-healing wounds and repeated infections.
+
+| | Hypoglycaemia (low sugar, below 70 mg/dL) | Hyperglycaemia (high sugar) |
+|---|---|---|
+| Onset | Sudden (minutes) | Gradual (hours to days) |
+| Causes | Too much insulin or tablets, missed or late meal, extra exercise, alcohol | Missed medicine, illness, infection, stress, overeating |
+| Signs | Shaking, sweating, cold clammy skin, hunger, fast pulse, confusion, irritability, odd behaviour, fits, unconsciousness | Thirst, frequent urine, dry skin, tiredness; in ketoacidosis – deep fast breathing, fruity (acetone) breath, vomiting, drowsiness |
+| Immediate action | If conscious and able to swallow: give **15–20 g of fast sugar** (glucose tablets, 3 teaspoons sugar in water, fruit juice), recheck in 15 minutes, then a snack; if unconscious – nothing by mouth, recovery position, emergency help | Check glucose, report to nurse/doctor, encourage fluids if allowed |
+
+> When in doubt, treat as hypoglycaemia: low sugar can damage the brain within minutes, while a little extra sugar will do little harm in the short term.
+
+Long-term complications of diabetes: heart attack, stroke, kidney failure, blindness (retinopathy), nerve damage (neuropathy) and poor circulation in the feet leading to **foot ulcers** and amputation. Daily foot care – washing, drying between the toes, checking for cuts and blisters, never walking barefoot, well-fitting footwear – prevents many amputations.
+
+## 3. The reproductive system
+### 3.1 Male reproductive system
+| Organ | Function |
+|---|---|
+| Testes (2), in the scrotum | Make **sperm** and **testosterone**; the scrotum keeps them about 2–3 °C cooler than the body, which is needed for sperm production |
+| Epididymis | Stores and matures sperm |
+| Vas deferens | Carries sperm to the urethra (cut in vasectomy) |
+| Seminal vesicles, prostate gland | Add fluid to make **semen** |
+| Urethra and penis | Carry urine and semen out of the body |
+
+The **prostate** surrounds the urethra below the bladder; it commonly enlarges in older men and blocks the flow of urine.
+
+### 3.2 Female reproductive system
+| Organ | Function |
+|---|---|
+| Ovaries (2) | Produce **ova (eggs)** and the hormones **oestrogen** and **progesterone** |
+| Fallopian (uterine) tubes | Carry the ovum to the uterus; usual site of **fertilisation**; an embryo implanting here is an ectopic pregnancy (emergency) |
+| Uterus (womb) | Pear-shaped muscular organ where the baby develops; lining = endometrium; muscle = myometrium |
+| Cervix | Neck of the uterus opening into the vagina; screening for cervical cancer (VIA, Pap smear) is important |
+| Vagina | Birth canal; receives semen |
+| External genitalia (vulva) | Labia, clitoris, vaginal and urethral openings |
+| Breasts (mammary glands) | Produce milk after childbirth (lactation) under prolactin; oxytocin causes milk let-down |
+
+### 3.3 The menstrual cycle
+An average cycle lasts about **28 days** (normal range about 21–35):
+1. **Menstruation (days 1–5)** – the lining of the uterus is shed with bleeding.
+2. **Proliferative phase (days 6–14)** – under oestrogen (and FSH from the pituitary) an egg ripens and the lining thickens.
+3. **Ovulation (about day 14)** – an LH surge releases the egg from the ovary.
+4. **Secretory phase (days 15–28)** – progesterone prepares the lining for a pregnancy. If no pregnancy occurs, hormone levels fall and menstruation starts again.
+
+**Menarche** is the first period (usually 10–15 years); **menopause** is the permanent end of periods (usually 45–55 years), after which falling oestrogen increases the risk of osteoporosis and heart disease. Menstrual hygiene and privacy are part of personal care for female patients.
+
+### 3.4 Pregnancy in brief
+After fertilisation the embryo implants in the uterine lining. The **placenta** develops to supply oxygen and food from the mother and remove wastes, and is joined to the baby by the **umbilical cord**. The baby floats in **amniotic fluid**. A normal pregnancy lasts about **40 weeks** (280 days) from the first day of the last menstrual period. Important danger signs in pregnancy – bleeding, severe headache with blurred vision, swelling of face and hands, fits, high fever, reduced baby movements, leaking fluid – need urgent medical care.
+
+## 4. The skin (integumentary system)
+The skin is the **largest organ** of the body (about 1.5–2 m² in an adult).
+
+### 4.1 Structure
+| Layer | Contents |
+|---|---|
+| **Epidermis** (outer) | Stratified squamous epithelium with no blood vessels; outer dead cells constantly flake off and are replaced from below; contains **melanin** (pigment that protects against ultraviolet light) |
+| **Dermis** (middle) | Connective tissue with blood vessels, nerves and sensory receptors, hair follicles, **sweat glands** and **sebaceous (oil) glands**; collagen and elastic fibres give strength and stretch |
+| **Subcutaneous layer (hypodermis)** | Fat and loose connective tissue; insulates, stores energy, cushions; site for subcutaneous injections (such as insulin) |
+
+**Appendages**: hair, nails, sweat glands and sebaceous glands (sebum keeps skin and hair soft and waterproof).
+
+### 4.2 Functions of the skin
+1. **Protection** – barrier against germs, chemicals, injury, UV light and water loss.
+2. **Temperature control** – sweating and widening of blood vessels lose heat; narrowing of vessels and goose-flesh save heat.
+3. **Sensation** – touch, pressure, pain, heat and cold.
+4. **Vitamin D** production in sunlight.
+5. **Excretion** – small amounts of water, salt and urea in sweat.
+6. **Absorption** – some drugs (patches, creams).
+7. **Communication** – appearance and expression.
+
+### 4.3 Body temperature
+Normal core temperature is about **37 °C** (range 36.5–37.5 °C). Heat is produced by metabolism and muscle activity, and lost through the skin (radiation, conduction, convection and evaporation of sweat) and in breath and urine. The **hypothalamus** is the body's thermostat. Fever (pyrexia) happens when the thermostat is reset higher, usually by infection. **Hypothermia** (below 35 °C) is a danger for older people and newborns; **heat stroke** is a danger in hot Indian summers – both are emergencies.
+
+### 4.4 Skin observation
+| Finding | Possible meaning |
+|---|---|
+| Pallor (paleness) | Anaemia, shock, cold |
+| Cyanosis (blue) | Low oxygen |
+| Jaundice (yellow) | Liver disease, high bilirubin |
+| Flushing (red) | Fever, heat, embarrassment, some drugs |
+| Cold, clammy | Shock, hypoglycaemia |
+| Poor turgor (skin stays tented when pinched) | Dehydration (less reliable in older people) |
+| Rash | Infection, allergy, drug reaction |
+| Bruises | Injury, bleeding disorders, anticoagulants, possible abuse – report |
+| Redness over a bony area that does not fade when pressed | First sign of a pressure ulcer |
+
+### 4.5 Pressure ulcers (bed sores)
+A **pressure ulcer** is damage to the skin and underlying tissue caused by unrelieved **pressure**, often with **shear** (skin dragged over the sheet) and **friction**, which cuts off the blood supply. Risk factors: immobility, poor nutrition and fluid intake, incontinence (moist skin), reduced sensation, older age, low BP and diabetes.
+
+Common sites are over bony points: **sacrum and coccyx**, heels, hips (greater trochanter), elbows, shoulder blades, back of the head (occiput), ears, ankles, and under devices such as oxygen tubing and splints.
+
+| Stage | Appearance |
+|---|---|
+| 1 | Intact skin with redness that does not fade when pressed (non-blanching) |
+| 2 | Partial-thickness loss – shallow open sore or blister |
+| 3 | Full-thickness skin loss; fat may be seen |
+| 4 | Full-thickness tissue loss with bone, tendon or muscle exposed |
+
+Prevention: change position at least every **2 hours** (or as per the care plan), use pressure-relieving mattresses and cushions, lift rather than drag (slide sheets), keep skin clean and dry, manage incontinence promptly, give good nutrition and fluids, avoid massaging reddened areas, and inspect the skin every day and report any change.
+
+### 4.6 Other common skin problems
+- **Burns** – cool with clean running water for 20 minutes; do not apply ice, toothpaste or oil.
+- **Fungal infections** (ringworm, candida in skin folds) – keep folds clean and dry.
+- **Scabies** – intense itching, worse at night; spreads by close contact.
+- **Eczema / dermatitis** – dry itchy inflamed skin.
+- **Cellulitis** – spreading bacterial infection of the skin, red, hot and swollen.
+- **Psoriasis**, **vitiligo** – non-infectious; treat patients without stigma.
+
+## Summary
+- Endocrine glands release hormones into the blood; most are controlled by negative feedback; the pituitary is the "master gland", controlled by the hypothalamus.
+- Insulin lowers and glucagon raises blood glucose; know the signs of hypo- and hyperglycaemia and the immediate action for hypoglycaemia.
+- Testes make sperm and testosterone; ovaries make eggs, oestrogen and progesterone; know the phases of the menstrual cycle.
+- The skin protects, controls temperature, senses and makes vitamin D.
+- Pressure ulcers are prevented by regular repositioning, skin inspection, continence care, nutrition and correct moving techniques.
+
+## Check your understanding
+1. What is a hormone? How does it differ from a nerve signal?
+2. Name the hormones made by the thyroid, adrenal medulla and pancreas.
+3. List the classic symptoms of diabetes mellitus.
+4. A diabetic patient becomes sweaty, shaky and confused before lunch. What is the likely problem and what do you do?
+5. Name the main parts of the female reproductive system.
+6. Describe the three layers of the skin.
+7. List six common sites of pressure ulcers and five ways to prevent them.
+
+## Answers
+1. A chemical messenger released by an endocrine gland into the blood that acts on target organs. Hormones act more slowly and their effects last longer than nerve signals, which are fast electrical messages along nerves.
+2. Thyroid – thyroxine (T4) and T3 (and calcitonin); adrenal medulla – adrenaline and noradrenaline; pancreas – insulin and glucagon.
+3. Polyuria, polydipsia, polyphagia, weight loss, tiredness, blurred vision, slow wound healing and frequent infections.
+4. Hypoglycaemia. If the patient is conscious and can swallow, give 15–20 g of fast-acting sugar (glucose, sugar water or juice), inform the nurse, recheck glucose after 15 minutes and give a snack or meal; if unconscious, give nothing by mouth, place in the recovery position and get emergency help.
+5. Ovaries, fallopian tubes, uterus, cervix, vagina, external genitalia (and breasts as accessory organs).
+6. Epidermis – outer protective layer with no blood vessels and containing melanin; dermis – connective tissue with blood vessels, nerves, glands and hair follicles; subcutaneous layer – fat and loose tissue that insulates and cushions.
+7. Sites: sacrum/coccyx, heels, hips, elbows, shoulder blades, back of the head, ears, ankles. Prevention: reposition at least every 2 hours, pressure-relieving mattress and cushions, keep skin clean and dry, avoid dragging (use slide sheets), good nutrition and fluids, daily skin inspection and reporting.
+
+=== Practical Guide – Applying Anatomy & Physiology at the Bedside
+## How to use this guide
+These short practical exercises link what you have learned to real patient care. Do them in the skills lab or under the supervision of a trained nurse or trainer during clinical practice. Tick each item when your supervisor has seen you do it correctly.
+
+## 1. Body orientation and positioning
+- Stand a classmate in the anatomical position and point to and name: anterior, posterior, medial, lateral, proximal and distal parts of the arm.
+- Mark the four abdominal quadrants on a chart or model and name two organs in each.
+- With a manikin or classmate, demonstrate supine, prone, left lateral, Sims', Fowler's (45°) and semi-Fowler's positions, and the recovery position.
+- Explain to your supervisor which position helps a breathless patient and why (the diaphragm can move more freely when the patient sits upright).
+
+## 2. Bones, joints and muscles
+- On a skeleton model, identify the skull, mandible, clavicle, scapula, sternum, ribs, the five regions of the vertebral column, humerus, radius, ulna, pelvis, femur, patella, tibia, fibula and calcaneus.
+- Demonstrate flexion, extension, abduction, adduction and rotation of the shoulder, elbow, hip and knee.
+- Carry out passive range-of-motion exercises on a manikin or volunteer: support the limb above and below the joint, move each joint slowly 3–5 times, never past the point of pain or resistance, and watch the face for discomfort.
+- Point to the bony areas where pressure ulcers commonly develop.
+
+## 3. Pulse and circulation
+- Locate and count the radial pulse for a full minute; note rate, rhythm and strength.
+- Locate the carotid, brachial, femoral (on a manikin), popliteal and dorsalis pedis pulses.
+- Listen to the heart sounds ("lub-dub") at the apex with a stethoscope.
+- Check capillary refill: press a fingernail for 5 seconds and release; colour should return within 2 seconds.
+- Check a limb in a splint or bandage: colour, warmth, sensation, movement, pulse and swelling.
+
+## 4. Breathing
+- Count a classmate's respirations for a full minute without them knowing you are counting (watch the chest rise after counting the pulse).
+- Observe and describe the depth and rhythm; note use of accessory muscles.
+- Measure SpO₂ with a pulse oximeter: warm the finger, remove nail polish, wait for a steady reading and a good wave form.
+- Demonstrate deep breathing and coughing exercises as taught for patients after surgery.
+
+## 5. Digestion, nutrition and elimination
+- Plan a balanced day's meal using local foods and name the main nutrient in each item.
+- Practise measuring and recording fluid intake and output on an I/O chart for a simulated 8-hour shift, and total it.
+- Describe normal urine and stool and list the abnormal findings that must be reported.
+- Collect a mid-stream urine sample (on a model or by explaining the steps): clean the area front to back, pass the first part into the toilet, collect the middle part in a sterile container, label correctly and send promptly.
+
+## 6. Nervous system and senses
+- Check the level of consciousness using AVPU on a simulated patient.
+- Check pupils with a pen torch: size, shape, equality and reaction to light.
+- Test grip strength of both hands and compare the two sides.
+- Practise BE-FAST on a role-play "stroke" patient and say what you would do.
+- Clean a pair of spectacles and check that a hearing aid is switched on, the battery is working and it is fitted correctly.
+
+## 7. Glucose, skin and temperature
+- Observe (and, where you are authorised, perform) a capillary blood glucose test following the glucometer instructions and infection-control rules.
+- Role-play the immediate care of a conscious patient with hypoglycaemia.
+- Carry out a full skin inspection on a manikin, describing colour, temperature, moisture, turgor and any red or broken areas, especially over bony points.
+- Turn a manikin with a colleague using a slide sheet, every movement planned and explained to the "patient".
+
+## Self-check: am I ready?
+- I can use correct anatomical terms to describe where something is on a patient's body.
+- I can explain why each vital sign is normal or abnormal using what I know about the heart, lungs and brain.
+- I can relate common care tasks (positioning, mouth care, catheter care, skin care, feeding) to the body system involved.
+- I know which findings must be reported at once: chest pain, breathlessness, cyanosis, sudden weakness or confusion, low urine output, black stools, very high or low glucose, a fit, and any new pressure damage.

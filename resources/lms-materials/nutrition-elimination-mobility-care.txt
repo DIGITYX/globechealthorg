@@ -1,0 +1,719 @@
+SUBJECT: Nutrition, Elimination & Mobility Care
+
+=== Unit 1 – Nutrition and Helping Patients to Eat and Drink: Study Notes
+## What you will learn in this unit
+- Why nutrition matters in illness and recovery
+- A balanced diet using Indian foods
+- Malnutrition – how to recognise and screen for it
+- Hospital and therapeutic diets
+- How to help patients eat and drink safely
+- Swallowing difficulty (dysphagia) and texture-modified diets
+- Recording food and fluid intake
+
+> Why this matters to you: many patients in hospitals and homes eat and drink too little. Poor nutrition delays wound healing, weakens immunity and muscles, causes pressure ulcers and falls, and lengthens hospital stays. Making sure each patient actually eats and drinks is a core part of your job.
+
+## 1. Why nutrition matters
+- Gives **energy** for breathing, heartbeat, movement and keeping warm.
+- Provides **protein** to repair tissues, heal wounds and make antibodies.
+- Provides **vitamins and minerals** for healing, blood formation, bones and immunity.
+- Illness, fever, infection, surgery, burns and wounds **increase** the body's needs, while appetite often falls.
+- Water is needed for every body process; dehydration causes confusion, constipation, urinary infection, kidney injury and falls.
+
+## 2. A balanced diet
+A balanced diet contains the right amounts of all nutrients from a variety of foods. The **National Institute of Nutrition (ICMR-NIN)** dietary guidelines for Indians recommend getting food from several groups every day:
+| Food group | Examples | Main nutrients |
+|---|---|---|
+| Cereals and millets | Rice, wheat (atta, chapati), jowar, bajra, ragi, oats | Energy (carbohydrates), some protein, B vitamins, fibre (whole grains) |
+| Pulses, legumes, eggs, fish, meat | Dal, rajma, chana, soya, eggs, fish, chicken | Protein, iron, B vitamins |
+| Milk and milk products | Milk, curd, paneer, buttermilk | Protein, calcium, vitamins |
+| Vegetables (including green leafy) | Spinach, methi, cabbage, beans, carrots, pumpkin | Vitamins A and C, folate, iron, minerals, fibre |
+| Fruits | Banana, guava, papaya, orange, amla, mango | Vitamins, minerals, fibre |
+| Nuts, seeds and fats/oils | Groundnuts, sesame, flax seeds, cooking oils, ghee (in moderation) | Energy, essential fats, vitamin E |
+| Water | Plain water, buttermilk, soups, coconut water | Hydration |
+
+Healthy-eating messages: half the plate vegetables and fruits; whole grains and millets; a pulse or protein food at each main meal; limit **salt** (less than 5 g a day), **sugar** and fried or highly processed foods; drink enough water (about 8–10 glasses a day for most adults, unless restricted); use iodised salt.
+
+## 3. Malnutrition
+**Malnutrition** means poor nutrition – either **undernutrition** (too little energy, protein or nutrients) or **overnutrition** (overweight and obesity). Both are common in India.
+
+### 3.1 Signs of undernutrition
+Weight loss, loose clothes or dentures, thin arms and legs, low BMI, weakness, tiredness, poor wound healing, pressure ulcers, frequent infections, pale skin and nails (anaemia), swelling (in severe protein deficiency), dry hair and skin, low mood.
+
+### 3.2 Who is at risk
+Older people, people living alone, people with dementia, depression, stroke, cancer, chronic diseases, swallowing problems, poor teeth or dentures, nausea, pain, breathlessness, alcohol dependence, poverty, and those kept **nil by mouth** for long periods.
+
+### 3.3 Screening
+Screening tools find people at risk. A common one is **MUST** (Malnutrition Universal Screening Tool), which scores:
+1. **BMI** (BMI above 20 = 0; 18.5–20 = 1; below 18.5 = 2).
+2. **Unplanned weight loss** in the last 3–6 months (less than 5 % = 0; 5–10 % = 1; more than 10 % = 2).
+3. **Acute illness effect** (acutely ill and no or likely no food intake for more than 5 days = 2).
+Total 0 = low risk, 1 = medium risk (observe and record intake), 2 or more = high risk (refer to the dietitian/doctor). In children, growth charts and mid-upper arm circumference (MUAC) are used.
+As a care worker you help by **weighing accurately**, **recording food and fluid intake**, and **reporting** poor intake and weight loss.
+
+## 4. Hospital and therapeutic diets
+Diets are ordered by the doctor and planned by the dietitian. Make sure each patient gets the **right diet** – check the diet list and the patient's identity.
+| Diet | Description | Used for |
+|---|---|---|
+| Normal / full diet | Regular balanced meals | Patients without special needs |
+| Clear liquid | Clear fluids only: water, clear soup, strained juice, tea without milk, ORS, coconut water | After surgery, before some tests, after vomiting |
+| Full liquid | All liquids including milk, buttermilk, strained dal, kanji | Transition from clear liquid; chewing problems |
+| Soft diet | Easy to chew and digest: khichdi, dalia, idli, curd rice, mashed vegetables, eggs | Weak or recovering patients, chewing problems |
+| Diabetic diet | Controlled carbohydrates spread through the day, high fibre, no added sugar | Diabetes |
+| Low-salt diet | No added salt; avoid pickles, papad, namkeen, processed foods | High BP, heart failure, kidney and liver disease, swelling |
+| Renal diet | Controlled protein, salt, potassium, phosphorus and fluid | Kidney failure, dialysis |
+| High-protein, high-calorie | Extra protein and energy foods and supplements | Malnutrition, burns, wounds, TB, cancer, recovery |
+| Low-fat diet | Limited oil, ghee, fried and fatty foods | Gall bladder, pancreas and liver disease; heart disease |
+| Low-residue / high-fibre | Little fibre / extra fibre | Bowel conditions / constipation |
+| Texture-modified | Minced, pureed or liquidised, thickened fluids | Swallowing difficulty |
+| Nil by mouth (NPO) | Nothing to eat or drink | Before surgery or procedures, severe vomiting, unsafe swallow |
+
+Respect **religious and personal food practices** (vegetarian, Jain, halal, fasting) and **food allergies** – check the allergy band and care plan before serving.
+
+## 5. Helping patients to eat and drink
+### 5.1 Before meals
+- Make sure the patient is ready: offer the toilet; hand hygiene for the patient (wash hands or wipe); mouth care; dentures in; glasses and hearing aid on.
+- Clear the over-bed table of urinals, bedpans, medicines and clutter; protect from unpleasant sights and smells.
+- **Position** the patient sitting **upright** (90° in a chair is best; at least 45–60° in bed), head slightly forward; well supported.
+- Protected mealtimes: avoid non-urgent procedures during meals.
+- Check the **diet** matches the patient, and food is at a safe temperature.
+
+### 5.2 Feeding a dependent patient
+1. Hand hygiene; check identity and diet; protect clothing with a napkin (not a "bib" – preserve dignity).
+2. **Sit down** at the patient's eye level, beside them – never stand over them.
+3. Tell them what food is there and ask what they would like to eat first; for visually impaired patients use the clock face to describe the plate.
+4. Encourage the patient to do as much as possible – adapted cutlery (thick handles), plate guards, non-slip mats, two-handled cups.
+5. Give **small amounts** on a spoon (about a half to two-thirds full); place food on the stronger side of the mouth for patients with one-sided weakness.
+6. Allow time to **chew and swallow** completely before the next spoonful; check the mouth is empty; do not rush.
+7. Offer **sips of fluid** between mouthfuls.
+8. Talk pleasantly but do not ask questions while the patient has food in the mouth.
+9. Watch for signs of **choking or aspiration**: coughing, a wet or gurgly voice, watery eyes, breathlessness, food left in the mouth (pocketing), drooling. If these occur, stop and report.
+10. After the meal: wipe the mouth and hands, mouth care, keep the patient **upright for at least 30 minutes**.
+11. Record how much was eaten (for example "half of the meal", or a 0–4 scale: none, ¼, ½, ¾, all) and the fluids taken.
+
+### 5.3 Encouraging fluids
+- Offer drinks **regularly** (for example every 1–2 hours while awake), not only at meal times; keep a full cup within reach – and make sure the patient can reach and hold it.
+- Offer the patient's preferred drinks; include soups, buttermilk, juices, fruit and jelly.
+- Older people may not feel thirsty – remind them gently.
+- Follow any fluid **restriction** strictly (heart or kidney failure) and fluid **targets** in the care plan.
+- Watch for **dehydration**: dry mouth, dark and small amounts of urine, confusion, dizziness, constipation.
+
+## 6. Swallowing difficulty (dysphagia)
+**Dysphagia** is difficulty swallowing food, drinks or saliva. It is common after stroke and in dementia, Parkinson's disease, head and neck cancer, and frailty. Food or fluid going into the airway (**aspiration**) can cause choking and **aspiration pneumonia**.
+
+Signs: coughing or choking during or after eating, wet voice, food sticking, drooling, pocketing food in the cheeks, slow eating, repeated chest infections, weight loss, refusing food.
+
+Care:
+- Follow the swallowing assessment and the **texture-modified diet** set by the speech-language therapist or doctor.
+- The **IDDSI** (International Dysphagia Diet Standardisation Initiative) framework is widely used:
+| Level | Drinks | Foods |
+|---|---|---|
+| 0 | Thin (water) | — |
+| 1 | Slightly thick | — |
+| 2 | Mildly thick | — |
+| 3 | Moderately thick | Liquidised |
+| 4 | Extremely thick | Pureed (smooth, no lumps) |
+| 5 | — | Minced and moist |
+| 6 | — | Soft and bite-sized |
+| 7 | — | Regular / easy to chew |
+- Use the exact thickener and amount instructed; never give "just a sip of water" to someone on thickened fluids.
+- Upright position, small mouthfuls, slow pace, chin slightly down when swallowing if advised; check the mouth is clear; upright for 30 minutes after; mouth care.
+- Medicines may need to be given in a different form – the nurse decides; never crush tablets yourself.
+- Report any new sign of swallowing difficulty at once.
+
+## 7. Food and fluid charts
+Record on the **food chart**: date, time, what was offered, how much was eaten, any supplements, and reasons for not eating (asleep, nauseated, did not like it, away for a test). On the **fluid balance chart**: every drink and its volume in ml. Report: eating less than half of meals for 2–3 days, a sudden drop in intake, weight loss, nausea or vomiting, or refusal to eat.
+
+## Summary
+- Good nutrition and hydration speed recovery, healing and immunity.
+- A balanced Indian diet includes cereals and millets, pulses, milk, vegetables, fruits, nuts and enough water, with limited salt, sugar and fried foods.
+- Screen for malnutrition (MUST), weigh accurately, record intake and report.
+- Give the right therapeutic diet and respect religious and allergy requirements.
+- Prepare the patient, sit upright, sit at eye level, small mouthfuls, no rushing, watch for choking, upright 30 minutes after.
+- Follow texture-modified diets and thickened fluids exactly for dysphagia.
+
+## Check your understanding
+1. List five reasons why nutrition is important in illness.
+2. Name the food groups in a balanced diet with an Indian example of each.
+3. List six signs of undernutrition.
+4. What are the three steps of MUST?
+5. Which diet would you expect for a patient with heart failure and swelling, and for a patient with diabetes?
+6. Describe how you would feed a patient with right-sided weakness after a stroke.
+7. List five signs that a patient may be aspirating during a meal.
+
+## Answers
+1. Any five: provides energy; protein for repair and wound healing; vitamins and minerals for immunity and healing; meets increased needs in fever, surgery and burns; prevents pressure ulcers, muscle loss and falls; water prevents dehydration and confusion.
+2. Cereals and millets – rice, chapati, ragi; pulses and protein foods – dal, eggs, fish; milk products – curd, paneer; vegetables – spinach, beans; fruits – banana, guava; nuts, seeds and oils – groundnuts, oil; water.
+3. Any six: weight loss, loose clothes or dentures, thin limbs, low BMI, weakness and tiredness, poor wound healing, pressure ulcers, frequent infections, pallor, swelling, dry skin and hair.
+4. BMI score, unplanned weight loss score, acute illness effect score – added together to give overall risk.
+5. Low-salt diet (with fluid restriction if ordered); diabetic diet.
+6. Prepare the patient (toilet, hands, mouth care, dentures), sit upright at 90°, sit at eye level on the left (stronger) side, encourage use of adapted cutlery, give small spoonfuls into the left (stronger) side of the mouth, allow time to chew and swallow, check the mouth is empty, offer sips, watch for choking, keep upright for 30 minutes after, give mouth care and record intake.
+7. Any five: coughing or choking, wet or gurgly voice, watery eyes, breathlessness, food pocketed in the mouth, drooling, change in colour.
+
+=== Unit 2 – Supporting Nutrition by Tube and Managing Fluids: Study Notes
+## What you will learn in this unit
+- Types of feeding tubes and why they are used
+- The care worker's role in tube feeding
+- Preventing complications of tube feeding
+- Intravenous fluids – what a care worker observes
+- Oral rehydration solution (ORS)
+
+> Why this matters to you: patients who cannot eat safely may be fed through a tube. Feeding is prepared and given by trained nurses, but care workers help with positioning, mouth care, observation and recording – and are often the first to notice a problem.
+
+## 1. Enteral (tube) feeding
+**Enteral feeding** means giving liquid food into the stomach or intestine through a tube. It is used when the gut works but the patient cannot eat or drink enough safely – for example after stroke with unsafe swallowing, unconsciousness, head and neck cancer, severe weakness or critical illness.
+| Tube | Route | Usual use |
+|---|---|---|
+| **Nasogastric (NG / Ryle's) tube** | Through the nose into the stomach | Short-term feeding (weeks) |
+| Nasojejunal tube | Through the nose into the small intestine | When feeds into the stomach are not tolerated |
+| **PEG** (percutaneous endoscopic gastrostomy) | Directly through the abdominal wall into the stomach | Long-term feeding (months to years) |
+| Jejunostomy | Through the abdominal wall into the small intestine | Long-term, special cases |
+
+Feeds may be **commercial formula** or **hospital-prepared blended feeds** made by the dietitian's instructions. They are given as **bolus** feeds (a set amount several times a day, by syringe or gravity), **intermittent** or **continuous** (by a feeding pump).
+
+## 2. The care worker's role in tube feeding
+**Checking tube position, giving feeds and medicines, and flushing the tube are done by trained and authorised nurses**, because a feed given into a tube that has moved into the lungs can kill. Depending on training and policy, you may help by:
+- Washing hands and keeping all equipment clean (prepared feeds are stored covered, in the fridge if required, and used within the stated time).
+- **Positioning** the patient with the head of the bed raised at least **30–45°** during feeding and for at least **30–60 minutes** afterwards (or all the time with continuous feeds) – this is the most important step to prevent aspiration.
+- Giving frequent **mouth care** (patients who do not eat still need it, at least twice daily), and keeping the lips moist.
+- **Nose care** – cleaning around the nostril and checking for pressure sores; making sure the tape is secure.
+- Checking the **tube marking** at the nose (or the PEG site) has not changed and the tube is not pulled, kinked or coiled in the mouth – report any change before a feed is given.
+- **PEG site care** as per the care plan – clean and dry, watch for redness, leakage or pain.
+- Recording feeds given, fluid balance and weight.
+- **Observing and reporting** problems (below).
+
+## 3. Complications to watch for
+| Problem | Signs | Action |
+|---|---|---|
+| **Aspiration** (feed entering lungs) | Coughing, breathlessness, choking, fast breathing, low SpO₂, wet chest sounds, fever | **Stop the feed** (or call the nurse to stop the pump) immediately; sit the patient upright; report urgently |
+| Tube displaced | Tube marking moved, tube coiled in mouth, patient pulled it | Do not use; report |
+| Diarrhoea | Loose stools | Report – feed rate, contamination or medicines may be the cause |
+| Nausea, vomiting, abdominal swelling | | Stop the feed; report |
+| Constipation | | Report; fluids and fibre as per plan |
+| Blocked tube | Feed will not flow | Report – never use force or a guide wire |
+| Nose or PEG site sores, infection | Redness, discharge, pain | Report |
+| Dehydration / fluid overload | | Accurate intake and output |
+| Refeeding syndrome | In severely malnourished patients when feeding restarts – weakness, confusion, breathlessness | Feeds are started slowly by the team; report any new symptoms |
+
+## 4. Intravenous (IV) fluids – what a care worker observes
+IV fluids (for example normal saline, Ringer's lactate, dextrose) are prescribed by a doctor and started and managed by nurses. You support by:
+- Keeping the bag above the patient, tubing free of kinks and not pulled during movement and care.
+- Checking the **cannula site** at regular intervals: swelling, redness, pain, coldness, leaking, or the cannula coming out.
+- Watching the **drip chamber** – is it dripping? Is the bag nearly empty? Is the pump alarming?
+- Recording IV intake on the fluid chart if instructed.
+- Reporting signs of fluid overload: breathlessness, cough, swelling, puffy face, rising BP.
+**Never** adjust, start, stop, disconnect or flush an IV line unless you are trained and authorised.
+
+## 5. Oral rehydration solution (ORS)
+ORS replaces water and salts lost in diarrhoea and vomiting and has saved millions of children's lives. The WHO / UNICEF **low-osmolarity ORS** is supplied free through government health facilities and ASHAs.
+- Dissolve **one packet in exactly 1 litre of clean drinking water** (boiled and cooled if water safety is uncertain); do not add sugar or salt; do not boil the solution.
+- Use within **24 hours**; make a fresh batch after that.
+- Give small frequent sips with a cup and spoon; if the child vomits, wait 10 minutes and continue more slowly.
+- Children with diarrhoea also need **zinc** tablets for 14 days (as advised by the health worker) and should **continue feeding** and breastfeeding.
+- Danger signs needing urgent care: unable to drink, repeated vomiting, blood in stool, very sleepy or unconscious, sunken eyes and very slow skin pinch, high fever, fits.
+
+## Summary
+- Tube feeding gives nutrition when a patient cannot eat safely; NG tubes for the short term, PEG for the long term.
+- Nurses check tube position and give feeds; care workers position the patient upright (30–45° or more), give mouth and nose care, check the tube marking and observe and report.
+- Stop the feed and report at once if the patient coughs, chokes or becomes breathless.
+- Observe IV sites and drips but never adjust them unless authorised.
+- ORS: one packet in 1 litre of clean water, use within 24 hours, with zinc and continued feeding for children.
+
+## Check your understanding
+1. When is enteral feeding used?
+2. What is the difference between an NG tube and a PEG tube?
+3. Why must the patient be kept upright during and after tube feeds?
+4. What will you do if a patient coughs and becomes breathless during a feed?
+5. List four things to check at an IV cannula site.
+6. How is ORS prepared and how long can it be used?
+
+## Answers
+1. When the gut works but the patient cannot eat or drink enough safely – for example unsafe swallow after stroke, unconsciousness, head and neck cancer, severe illness.
+2. An NG tube passes through the nose into the stomach and is used short term; a PEG tube is placed through the abdominal wall directly into the stomach for long-term feeding.
+3. To prevent feed coming back up and being breathed into the lungs (aspiration pneumonia).
+4. Stop the feed (or call the nurse to stop the pump) immediately, sit the patient upright, stay with them and report urgently.
+5. Any four: swelling, redness, pain, coldness, leaking, blood, the cannula coming out, the dressing loose or dirty.
+6. Dissolve one packet in exactly 1 litre of clean drinking water without adding sugar or salt and without boiling the solution; use within 24 hours.
+
+=== Unit 3 – Urinary Elimination: Toileting, Catheters and Continence Care: Study Notes
+## What you will learn in this unit
+- Normal urination and common problems
+- Helping patients use the toilet, commode, bedpan and urinal
+- Care of patients with indwelling urinary catheters
+- Emptying, measuring and changing drainage bags
+- Preventing catheter-associated urinary tract infection
+- Urinary incontinence and continence care
+- Bladder training
+
+> Why this matters to you: helping people with toileting is one of the most personal tasks you do. Done with sensitivity it protects dignity; done with good technique it prevents infection, skin damage and falls.
+
+## 1. Normal urination
+An adult usually passes urine **4–8 times a day** and up to once at night, a total of about **1–1.5 litres** (at least about 0.5 ml per kg per hour). Normal urine is clear and pale yellow with a mild smell. (See the Anatomy & Physiology subject for abnormal findings such as oliguria, dysuria and haematuria.)
+
+Things that help normal urination: privacy, a normal position (women sitting, men standing if able), enough fluids, regular habits, the sound of running water, warm water poured over the perineum (if allowed), and prompt help when the patient asks.
+
+## 2. Helping with toileting
+Always respond **quickly** to a request to use the toilet – waiting causes discomfort, accidents, loss of dignity and falls (patients try to go alone). Provide privacy, toilet paper, hand washing afterwards, and never leave a patient at risk of falling alone on a commode or toilet (stay within call; use the call bell).
+
+### 2.1 Toilet and commode
+- Walk with the patient, using walking aids and non-slip footwear; grab bars and raised toilet seats help.
+- A **bedside commode** (chair with a pan) is used for patients who can get out of bed but cannot walk to the toilet: lock the wheels, remove the lid, help the patient transfer, cover their knees for privacy, give toilet paper and the call bell. Afterwards help with cleaning (front to back), hand hygiene, transfer back, then empty, clean and disinfect the pan.
+
+### 2.2 Bedpan
+For patients who must stay in bed.
+| Type | Use |
+|---|---|
+| Standard bedpan | Patients who can lift their hips |
+| **Fracture pan** (flat, slipper-shaped) | Patients who cannot lift their hips – fractures, spinal or hip surgery, very weak patients; the flat end goes under the buttocks |
+
+Procedure:
+1. Hand hygiene; gloves; privacy; explain. Warm a metal bedpan with warm water and dry it; a light dusting of powder may help a plastic pan slide (if allowed).
+2. Lower the head of the bed; place a protective pad under the buttocks.
+3. **Patient able to help**: ask them to bend the knees and lift the hips (they can use the monkey bar); slide the bedpan under, with the wide rounded end under the buttocks.
+4. **Patient unable to help**: turn them onto the side away from you, place the bedpan firmly against the buttocks, then roll them back onto it while holding it in place.
+5. Raise the head of the bed (to about 30–45° or as allowed) so the patient is in a more natural sitting position; check the pan is correctly placed; cover the patient.
+6. Give toilet paper and the call bell; leave them in privacy if safe; stay nearby.
+7. To remove: lower the head of the bed; ask the patient to lift the hips (or hold the pan steady and roll them off to the side); clean the perineum from front to back (help if needed) with toilet paper and then warm water; dry.
+8. Help the patient wash their hands.
+9. Observe the contents (amount, colour, consistency, blood) before emptying; measure urine if on an intake–output chart; collect a specimen if ordered.
+10. Empty and clean the pan in the sluice (or use a bedpan washer-disinfector or disposable pulp pans); remove gloves; hand hygiene; record and report.
+
+### 2.3 Urinal
+A bottle-shaped container for men (female urinals also exist). Give it to the patient or help position it between the legs with the penis inside; hold it if needed; remove promptly, measure and empty. Do not leave urinals hanging on the bed rail or on the over-bed table.
+
+## 3. Indwelling urinary catheters
+A **urinary catheter** is a tube inserted through the urethra (or, for a suprapubic catheter, through the abdominal wall) into the bladder to drain urine. An **indwelling (Foley's) catheter** has a small balloon filled with sterile water that holds it in the bladder. Catheters are inserted and removed by trained nurses or doctors using sterile technique.
+
+Reasons: urinary retention, accurate hourly urine measurement in very ill patients, during and after some surgery, some types of severe incontinence with skin wounds, end-of-life comfort.
+
+Catheters are a major cause of hospital-acquired infection (**catheter-associated urinary tract infection – CAUTI**): the risk rises each day the catheter is in. They should be removed as soon as they are no longer needed – remind the nurse if the patient still has a catheter without a clear reason.
+
+### 3.1 Principles of catheter care
+- **Hand hygiene** and **gloves** before touching the catheter or bag.
+- Keep a **closed drainage system** – do not disconnect the catheter from the bag tubing.
+- Keep the drainage bag **below the level of the bladder** at all times (including when moving the patient, walking or in a wheelchair) – but **not on the floor**; hang it on the bed frame (not the side rail, which moves).
+- Keep the tubing **free of kinks and loops**; the patient should not lie on it.
+- **Secure** the catheter to the thigh (or abdomen for men, as per policy) with a fixation device to prevent pulling and injury.
+- **Daily meatal care**: clean the area where the catheter enters the body (and the first few centimetres of the tube) with soap and water or as per policy, moving **away from the body**, as part of perineal care, and after bowel movements.
+- Encourage **fluids** (unless restricted) to keep urine flowing.
+- **Empty the bag** when it is about two-thirds full, or as per policy (and before transfers).
+
+### 3.2 Emptying a drainage bag
+1. Hand hygiene; clean gloves; explain.
+2. Place a clean measuring jug (labelled for that patient or disposable) under the outlet tap.
+3. Open the outlet and let urine drain – **the outlet must not touch the jug or floor**.
+4. Close the outlet; wipe it with an alcohol swab if per policy; replace it in its holder.
+5. Measure the urine at eye level; note colour, clarity, smell, sediment or blood.
+6. Empty the jug in the sluice; clean and store it; remove gloves; hand hygiene.
+7. Record the amount on the intake–output chart.
+
+### 3.3 Leg bags and night bags
+Mobile patients may use a **leg bag** strapped to the thigh or calf during the day, with a larger **night bag** connected to the leg bag outlet at night (so the closed system is not broken). Bags are changed as per the manufacturer's instructions and policy, using clean technique.
+
+### 3.4 Problems to report
+| Problem | Possible cause |
+|---|---|
+| No urine draining or very little | Kinked or blocked tubing, bag above bladder, low fluid intake, kidney problem – check tubing first, then report |
+| Urine leaking around the catheter (bypassing) | Blockage, constipation, bladder spasm |
+| Cloudy, smelly or bloody urine; fever; lower abdominal or back pain; new confusion | Infection |
+| Pain, swelling or discharge at the urethra | Infection, irritation |
+| Catheter pulled out (especially with the balloon inflated) | Urethral injury – check for bleeding and report immediately |
+
+## 4. Urinary incontinence
+**Urinary incontinence** is the involuntary leakage of urine. It is common but **not a normal part of ageing** and often improves with assessment and treatment. It affects dignity, causes skin damage and falls (rushing to the toilet), and many people feel ashamed to mention it.
+| Type | Description | Common causes |
+|---|---|---|
+| Stress | Leakage on coughing, sneezing, laughing, lifting | Weak pelvic floor muscles after childbirth, menopause |
+| Urge | Sudden strong need to pass urine, with leakage before reaching the toilet | Overactive bladder, infection, stroke |
+| Overflow | Constant dribbling from a full bladder that does not empty | Enlarged prostate, nerve damage (diabetes), some medicines |
+| Functional | Bladder works but the person cannot reach the toilet in time | Poor mobility, dementia, unfamiliar surroundings, no help available |
+| Mixed / total | Combination / continuous leakage | Several causes |
+
+### 4.1 Continence care
+- Respond quickly to requests; offer the toilet **regularly** (for example every 2–3 hours, on waking, before and after meals, at bedtime – "prompted voiding").
+- Easy-to-remove clothing; urinal or commode within reach; clear path and night light.
+- Encourage enough fluids (dehydration concentrates urine and irritates the bladder – reducing drinks is not the answer); reduce tea, coffee and fizzy drinks; avoid large drinks just before bed.
+- Prevent constipation (a full bowel presses on the bladder).
+- **Pelvic floor exercises** as taught by the physiotherapist or nurse.
+- **Skin care**: change pads promptly, clean with warm water or pH-balanced cleanser, pat dry, apply barrier cream – incontinence-associated dermatitis develops quickly.
+- Use the right **continence products** (pads, pull-ups, external catheters for men) as assessed – never use them simply for staff convenience in a patient who can use the toilet with help.
+- Record a **bladder diary** if asked (time, volume, leakage, drinks).
+- Be **discreet and respectful** – never scold or embarrass a patient after an accident.
+
+### 4.2 Bladder training
+Used for urge incontinence and after catheter removal: the patient follows a schedule, passing urine at set times and gradually increasing the interval (for example from every hour to every 2–3 hours), using relaxation and pelvic floor squeezes to control urgency. Support and record progress as per the care plan.
+
+## Summary
+- Respond quickly to toileting requests; provide privacy and safety; observe and measure as needed.
+- Use a fracture pan for patients who cannot lift their hips; clean front to back.
+- Catheters: closed system, bag below the bladder and off the floor, no kinks, secured, daily meatal care, empty at two-thirds full without the outlet touching anything, measure and record, report problems.
+- Catheters should be removed as soon as possible to prevent CAUTI.
+- Incontinence: identify the type; regular toileting, fluids, constipation prevention, pelvic floor exercises, skin care and dignity.
+
+## Check your understanding
+1. Why must toileting requests be answered quickly?
+2. When is a fracture pan used?
+3. Describe how to place a bedpan for a patient who cannot lift the hips.
+4. List six principles of catheter care.
+5. How do you empty a catheter drainage bag?
+6. A catheterised patient has had no urine in the bag for two hours. What will you check and do?
+7. Name four types of urinary incontinence.
+8. List five measures to help a patient with incontinence.
+
+## Answers
+1. To prevent discomfort, accidents, skin damage, loss of dignity and falls (patients may try to go alone).
+2. For patients who cannot lift their hips – fractures, spinal or hip surgery, very weak patients.
+3. Turn the patient onto the side away from you, place the bedpan firmly against the buttocks, then roll the patient back onto it while holding the pan in place; raise the head of the bed if allowed.
+4. Any six: hand hygiene and gloves; closed system; bag below the bladder and off the floor; no kinks; catheter secured; daily meatal care; fluids; empty at two-thirds full; remove as soon as not needed; report problems.
+5. Hand hygiene, gloves; jug under the outlet; drain without the outlet touching the jug; close and clean the outlet; measure at eye level and observe; empty and clean the jug; hand hygiene; record.
+6. Check the tubing for kinks or the patient lying on it, the bag position below the bladder, the clamp open, and whether the abdomen is swollen or painful; check fluid intake; report to the nurse at once.
+7. Stress, urge, overflow, functional (also mixed or total).
+8. Any five: prompt and regular toileting, urinal or commode in reach, adequate fluids with less caffeine, preventing constipation, pelvic floor exercises, prompt pad changes and skin care, suitable continence products, bladder diary, respect and dignity.
+
+=== Unit 4 – Bowel Elimination: Constipation, Diarrhoea, Enemas and Stoma Care: Study Notes
+## What you will learn in this unit
+- Normal bowel habits and stool
+- Constipation – causes, prevention and care
+- Diarrhoea and faecal incontinence
+- Enemas and suppositories – assisting safely
+- Care of a patient with a stoma (colostomy or ileostomy)
+- Recording bowel movements
+
+> Why this matters to you: bowel problems cause great discomfort and embarrassment and can lead to confusion, urinary retention, skin breakdown and dehydration. Simple measures – fluids, fibre, movement, privacy and regular toileting – prevent most problems.
+
+## 1. Normal bowel habits
+"Normal" varies from **three times a day to three times a week**. What matters is a change from the person's usual pattern. Normal stool is brown, soft, formed and passed without straining or pain. The **Bristol Stool Chart** describes stool type from 1 (separate hard lumps – constipation) to 7 (entirely liquid – diarrhoea); types 3–4 are ideal. Use it to record bowel movements objectively.
+
+Things that help normal bowel movement: a regular time (often after breakfast, using the natural gastro-colic reflex), enough fibre and fluids, physical activity, privacy, a sitting position with the knees higher than the hips (a footstool helps; the squatting position of Indian-style toilets is natural for this), and not ignoring the urge.
+
+## 2. Constipation
+**Constipation** is infrequent, hard, dry stool that is difficult or painful to pass, often with straining, a feeling of incomplete emptying, abdominal discomfort and bloating.
+Causes: low fibre and fluids, immobility and bed rest, ignoring the urge, lack of privacy, using a bedpan, medicines (opioid painkillers, iron, some antacids, antidepressants), older age, pregnancy, dehydration, depression, some diseases (hypothyroidism, Parkinson's, spinal injury), and bowel obstruction.
+Complications: **faecal impaction** (a hard mass of stool stuck in the rectum – sometimes with liquid stool leaking around it, mistaken for diarrhoea), confusion in older people, urinary retention, piles, fissures.
+
+Prevention and care:
+- Fluids (unless restricted) and **fibre**: whole grains, dal, vegetables, salads, fruits (papaya, guava, banana), isabgol (psyllium) if prescribed.
+- **Mobility** – walking, exercises in bed.
+- Regular toileting time; respond quickly; privacy; use the toilet or commode rather than a bedpan where possible.
+- Laxatives, suppositories or enemas as **prescribed**.
+- Record bowel movements daily; **report no bowel movement for 3 days** (or as per policy), abdominal pain or swelling, vomiting, or blood.
+
+## 3. Diarrhoea
+**Diarrhoea** is the passage of three or more loose or liquid stools in 24 hours (or more often than normal for the person). Causes: infection (contaminated food or water – very common), antibiotics, tube feeds, some medicines, food intolerance, bowel disease, anxiety.
+Care:
+- **Infection control**: treat new diarrhoea as potentially infectious – gloves and apron, hand washing with **soap and water** (alcohol rub does not kill some germs such as C. difficile and norovirus), dedicated commode or toilet, prompt cleaning; report so the nurse can decide on isolation and send a stool sample.
+- **Fluids** – ORS and extra fluids; record intake and output; watch for dehydration (especially in children and older people).
+- Respond quickly to toileting requests; keep the commode or bedpan close.
+- **Skin care** – gentle cleaning, pat dry, barrier cream; check for soreness.
+- Diet as advised – continue eating light, easily digested foods.
+- Record the number, type and amount of stools; **report** blood or mucus, severe abdominal pain, high fever, signs of dehydration, or diarrhoea lasting more than 1–2 days.
+
+## 4. Faecal incontinence
+Involuntary passing of stool – causes include diarrhoea, impaction with overflow, weak anal sphincter (after childbirth or surgery), dementia, stroke, spinal injury and immobility. Care: find and treat the cause (report), regular toileting after meals, prompt cleaning and skin protection, suitable pads, odour control, and respect for dignity.
+
+## 5. Enemas and suppositories (assisting)
+An **enema** is the introduction of fluid into the rectum and colon – to clean the bowel (cleansing enema, before some surgery or tests), to soften hard stool, or to give medicine. A **suppository** is a solid, bullet-shaped medicine inserted into the rectum that melts at body temperature (for example glycerine or bisacodyl for constipation).
+These are **ordered by a doctor**. Depending on training and policy, care workers may assist the nurse or, where authorised, give a simple ready-made (disposable) enema or a suppository under supervision.
+
+General points:
+1. Check the order and the patient; explain; privacy; ask the patient to pass urine first.
+2. Position the patient in the **left lateral (Sims') position** with the right knee drawn up – the colon runs down the left side, so fluid flows in by gravity. Protective pad under the buttocks. Bedpan, commode or toilet ready nearby.
+3. Gloves and apron; lubricate the tip of the enema nozzle or suppository.
+4. Ask the patient to breathe slowly through the mouth to relax the anal sphincter.
+5. **Ready-made enema**: insert the lubricated nozzle gently about 7.5–10 cm in an adult, pointing towards the navel; squeeze the container slowly; withdraw while still squeezing. **Suppository**: insert, tapered end first (or as per product instructions), beyond the internal sphincter, against the bowel wall (not into stool), about one finger length in an adult.
+6. Never force the tip; stop if there is resistance, pain or bleeding and report.
+7. Ask the patient to hold the enema for the time advised (usually 5–15 minutes) or the suppository for about 15–20 minutes.
+8. Help to the toilet or onto the commode or bedpan; keep the call bell in reach; stay nearby (patients may feel faint).
+9. Observe the result (amount, colour, consistency); clean the patient; hand hygiene; record and report.
+Watch for faintness, sweating, abdominal pain or bleeding during or after the procedure.
+
+## 6. Stoma care
+A **stoma** is a surgical opening on the abdomen through which faeces or urine leave the body into a pouch (bag).
+| Type | From | Output |
+|---|---|---|
+| **Colostomy** | Large intestine (colon) – usually on the left side | Formed or semi-formed stool |
+| **Ileostomy** | Small intestine (ileum) – usually on the right side | Liquid to porridge-like output, frequent, rich in enzymes that irritate skin; high risk of dehydration |
+| **Urostomy** (ileal conduit) | Urine diverted through a piece of intestine | Urine (continuous) |
+
+Stomas may be temporary or permanent, and are made for cancer, bowel disease, injury or obstruction.
+
+### 6.1 Observing the stoma
+A healthy stoma is **moist, pink to red** (like the inside of the mouth), and slightly raised above the skin. It has no nerve endings, so it does not feel pain – but it can bleed slightly when cleaned, which is normal. **Report**: a dark red, purple, black or very pale stoma; swelling; a stoma that sinks or protrudes much more; bleeding that does not stop; red, sore or broken skin around it; no output for an unusually long time, especially with abdominal pain and vomiting; very high output from an ileostomy.
+
+### 6.2 Emptying and changing a pouch (where trained and authorised)
+- **Drainable pouches** are emptied when **one-third to half full** (heavy pouches pull on the skin and may leak). Hold the end over the toilet or a bedpan, open the clip or Velcro outlet, drain, clean the end with toilet paper, close.
+- **Changing** (one-piece or two-piece systems with a base plate/flange):
+  1. Prepare equipment: new pouch (and flange), measuring guide, scissors, warm water, soft dry wipes (no cotton wool), adhesive remover if used, disposal bag; gloves; privacy.
+  2. Remove the old pouch gently, **from top to bottom**, supporting the skin (push the skin away from the adhesive, not the adhesive away from the skin).
+  3. Clean the stoma and surrounding skin with **warm water only** (no soap, alcohol or oily products that stop adhesion); pat completely dry.
+  4. Observe the stoma and skin.
+  5. Measure the stoma and cut the opening in the flange so that it is about **2–3 mm larger** than the stoma (too large – output irritates the skin; too small – it cuts into the stoma).
+  6. Apply the flange or pouch from the bottom up, smoothing out creases; hold your warm hand over it for about 30 seconds to help it stick.
+  7. Dispose of the used pouch wrapped in a bag as per policy; hand hygiene; record and report.
+- Encourage the patient to look at and learn to care for their stoma; be sensitive to their feelings about body image – avoid showing disgust at smell or output. Stoma nurses and support groups help with adjustment.
+
+## 7. Recording bowel movements
+Record on the bowel chart: date and time, Bristol stool type, amount (small, medium, large), colour, any blood, mucus or unusual smell, continence (in toilet or incontinent), and any laxatives given. Report changes in pattern, no movement for 3 days, diarrhoea, black or red stools, or pale stools.
+
+## Summary
+- Normal bowel habit varies; record using the Bristol Stool Chart.
+- Prevent constipation with fluids, fibre, mobility, privacy and regular toileting; watch for impaction.
+- Diarrhoea: infection control with soap and water hand washing, ORS and fluids, skin care, record and report.
+- Enemas and suppositories are given only as ordered, in the left lateral position, gently, by trained and authorised staff.
+- A healthy stoma is moist and pink-red; empty pouches at one-third to half full; clean with warm water; cut the flange 2–3 mm larger than the stoma; support the patient's dignity and confidence.
+
+## Check your understanding
+1. What is the normal range of bowel frequency?
+2. List six causes of constipation.
+3. Why must you use soap and water for hand hygiene when caring for a patient with diarrhoea?
+4. Why is the left lateral position used for an enema?
+5. What is the difference between a colostomy and an ileostomy?
+6. Describe a healthy stoma and list four signs to report.
+7. How large should the hole in the stoma flange be cut?
+
+## Answers
+1. From about three times a day to three times a week – what matters is a change from the person's normal pattern.
+2. Any six: low fibre, low fluids, immobility, ignoring the urge, lack of privacy, bedpan use, medicines (opioids, iron), older age, pregnancy, hypothyroidism, depression, bowel obstruction.
+3. Some germs that cause diarrhoea (such as C. difficile spores and norovirus) are not killed by alcohol hand rub; washing removes them physically.
+4. The rectum and descending colon lie on the left side, so the fluid flows in by gravity and is retained more easily.
+5. A colostomy is made from the colon and passes more formed stool; an ileostomy is made from the ileum and passes liquid, irritating output with a higher risk of dehydration.
+6. Moist, pink-red, slightly raised. Report: dark red, purple, black or very pale colour; marked swelling; sinking or prolapse; bleeding that does not stop; sore or broken skin around it; no output with pain and vomiting; very high output.
+7. About 2–3 mm larger than the stoma.
+
+=== Unit 5 – Mobility, Moving and Handling, Transfers and Walking Aids: Study Notes
+## What you will learn in this unit
+- Why mobility matters and the effects of immobility
+- Body mechanics and safe moving and handling principles
+- Moving patients in bed
+- Transfers: bed to chair or wheelchair, bed to stretcher
+- Using wheelchairs and hoists
+- Helping patients walk and use walking aids
+- Range-of-motion exercises
+- Preventing and managing falls
+
+> Why this matters to you: moving patients is one of the commonest causes of back injury in health workers, and unsafe moving injures patients too. Good technique and the right equipment protect both of you – and helping patients move keeps them strong and independent.
+
+## 1. Mobility and the effects of immobility
+Mobility keeps muscles strong, joints flexible, bones dense, lungs clear, circulation flowing, bowels regular and the mind active. Even a few days in bed can cause serious problems, especially in older people.
+| System | Effects of immobility |
+|---|---|
+| Skin | Pressure ulcers |
+| Muscles and bones | Muscle wasting and weakness, joint stiffness, **contractures**, foot drop, bone loss (osteoporosis) |
+| Circulation | **Deep vein thrombosis** (DVT), pulmonary embolism, dizziness on standing (postural hypotension), swollen legs |
+| Lungs | Shallow breathing, retained secretions, **chest infection (pneumonia)** |
+| Bowel and bladder | Constipation, urinary retention, infection, kidney stones |
+| Mind | Boredom, low mood, confusion, loss of confidence |
+| Function | Loss of independence, falls when mobilising again |
+
+Encourage patients to move as much as their condition and care plan allow – sitting out of bed, walking, exercises – and report any new loss of mobility.
+
+## 2. Safe moving and handling
+### 2.1 Principles
+- **Assess before every move**: the patient's weight, ability, understanding, pain, attachments (IV, catheter, drains, oxygen), the environment and equipment, and the number of people needed. Follow the moving and handling plan.
+- **Avoid manual lifting** of all or most of a patient's weight – use equipment (slide sheets, transfer boards, hoists, stand aids) and enough trained staff. "No lifting" policies have greatly reduced injuries.
+- **Explain** and involve the patient – encourage them to help as much as possible.
+- **Prepare the environment**: clear space, brakes on, bed at the right height, equipment checked.
+- Use **one leader** who gives clear commands ("Ready, steady, move").
+
+### 2.2 Body mechanics
+- **Wide, stable base**: feet about shoulder-width apart, one foot slightly forward in the direction of movement.
+- **Bend at the knees and hips**, not the waist; keep the **back straight** in its natural curves.
+- Keep the **load close** to your body.
+- **Do not twist** – turn by moving your feet (pivot).
+- Use the strong leg muscles; tighten the abdominal muscles to support the back.
+- Adjust the **bed height** to around your hip level so you do not stoop.
+- **Push or slide** rather than lift; pull towards you rather than reach.
+- Work smoothly, without jerking.
+- Know your limits; ask for help; report back pain early.
+
+## 3. Moving patients in bed
+### 3.1 Moving up the bed
+Patients who can help: bed flat (if allowed), pillow against the headboard, patient bends knees, places feet flat, holds the monkey bar or pushes with hands, and pushes up on the count of three while you assist using a slide sheet.
+Dependent patients: **two or more staff** and a **slide sheet** under the patient; stand on each side facing the head of the bed with feet apart; grasp the top layer of the slide sheet; slide the patient up on a count, using a weight shift from back foot to front foot. **Never pull a patient up by the arms or under the armpits** (the "drag lift" injures shoulders and is banned).
+Remove the slide sheet afterwards (it is slippery – leaving it in place can cause sliding and falls).
+
+### 3.2 Turning onto the side
+1. Explain; flat bed; remove pillows except under the head; stand on the side the patient will turn towards (side rail up on the opposite side, or a second person there).
+2. Move the patient slightly towards the far edge first (using a slide sheet) so they end up in the middle of the bed.
+3. Cross the patient's far arm over the chest, bend the far knee or cross the far leg over the near one.
+4. Place your hands on the patient's far shoulder and far hip, and roll them towards you in one smooth movement.
+5. Position with pillows behind the back and between the knees and ankles (30° tilt for pressure relief); check the underneath arm and ear are comfortable; check lines and catheter.
+
+### 3.3 Log-rolling
+For suspected or actual spinal injury or after some spinal surgery: at least **three to four** trained people – one at the head holding it in line with the body and giving the commands, others at the shoulders, hips and legs – turn the patient as one unit, keeping the head, neck, spine and legs in a straight line; place a pillow between the legs.
+
+### 3.4 Sitting on the edge of the bed (dangling)
+Raise the head of the bed; help the patient turn to the side, lower the legs over the edge while pushing up from the elbow to sitting (or assist with your arm supporting the shoulders and the other moving the legs). Let them sit for a minute or two with feet flat on the floor before standing – check for dizziness, pallor and breathlessness (postural hypotension).
+
+## 4. Transfers
+### 4.1 Bed to chair or wheelchair (patient who can bear weight)
+1. Explain; put on non-slip footwear; lower the bed so the patient's feet are flat on the floor; dangle first.
+2. Place the chair or wheelchair at a **45° angle** to the bed on the patient's **stronger side**; **lock the wheelchair brakes**; lift or swing away the footrests; remove the near armrest if possible.
+3. Put on a **transfer (gait) belt** if used.
+4. Ask the patient to move forward to the edge of the bed, feet slightly apart, stronger foot slightly back, hands on the bed (not around your neck).
+5. Stand in front, slightly to the side, feet apart, knees bent, blocking the patient's weak knee with your knee if needed; hold the transfer belt (or around the waist), not the arms.
+6. On the count of three, the patient leans forward ("nose over toes") and pushes up from the bed while you assist.
+7. Once standing and steady, the patient **pivots** (takes small steps) to turn their back to the chair; ask them to reach back for the armrests.
+8. Lower slowly into the chair with your knees bending; sit them back fully; replace the footrests and feet on them; check posture, comfort, lines and catheter (bag below bladder); call bell in reach.
+Reverse the process to return to bed (move towards the stronger side).
+
+### 4.2 Transfer board (sliding board)
+For patients who cannot stand but have good sitting balance (for example some spinal injuries): the board bridges the bed and chair at the same height; the patient slides across in small movements with assistance.
+
+### 4.3 Hoists (mechanical lifts)
+Used for patients who cannot bear weight or help. Only staff trained on the specific hoist should use it, usually **two people**.
+- Check the hoist (battery, brakes, service date, safe working load) and the **correct sling type and size** for the patient; check the sling for wear.
+- Position the sling under the patient by rolling; attach the loops evenly as per the instructions (often colour-coded).
+- Raise slowly just clear of the bed; check the patient is secure and comfortable; move with the hoist brakes off (brakes are usually left off while lifting so the hoist can find its centre of gravity, as per manufacturer's instructions); lower gently into the chair or bed.
+- Never leave a patient alone in a hoist.
+
+### 4.4 Bed to stretcher (trolley)
+1. Explain; flatten the bed; raise or lower it to the same height as the stretcher; lock the wheels of both.
+2. Use a **lateral transfer board / slide sheet** – at least **three to four** staff: one at the head (controls the head and gives commands), others on both sides.
+3. Roll the patient slightly to place the slide board; on the count, slide the patient across smoothly.
+4. Secure with safety straps; raise the side rails; cover the patient; take the records and any equipment (oxygen, drip stand, catheter bag hung below the patient).
+
+### 4.5 Using a wheelchair
+- Check: brakes work, tyres inflated, footrests and armrests secure, seat clean.
+- Apply brakes for all transfers.
+- Patient sitting well back, feet on the footrests, hands and elbows inside.
+- Push forward on level ground; go **down slopes and ramps backwards** (you walk backwards, looking behind you) so the patient does not slide forward; enter lifts backwards; go over kerbs using the tipping lever.
+- Never leave a patient in a wheelchair on a slope without the brakes on.
+
+## 5. Helping patients to walk (ambulation)
+- Check the care plan, footwear, clothing (not too long), and that the path is clear and dry.
+- Dangle first; check for dizziness; check vital signs if required.
+- Use a **transfer belt** if needed; walk on the patient's **weaker side**, slightly behind, holding the belt.
+- Encourage the patient to look ahead, stand upright, take normal steps.
+- Know where the nearest chair is; walk short distances first and increase gradually.
+- Watch for tiredness, pain, breathlessness, sweating, dizziness.
+
+### 5.1 If the patient starts to fall while walking
+Do **not** try to stop the fall by catching or holding them up – you will both be injured. Keep your back straight, stand behind them with a wide base, hold the transfer belt or wrap your arms around the waist, pull them close against your body, and **slide them gently down your leg to the floor**, protecting the head. Stay with them; call for help; do not lift them until they have been checked by the nurse; then use a hoist or an inflatable lifting cushion to get them up. Report and record the incident.
+
+## 6. Walking aids
+The physiotherapist chooses and adjusts the aid. Check rubber tips (ferrules) are intact and not worn, and the aid is the right height: with the patient standing straight in shoes, arms relaxed at the sides, the **handle should be level with the wrist crease**, giving about 15–30° bend at the elbow when holding it.
+| Aid | Use and technique |
+|---|---|
+| **Walking stick (cane)** | Mild weakness or balance problems on one side. Held in the hand **opposite the weak leg**. Move the stick and the **weak leg together**, then the strong leg |
+| Quadripod (4-point) stick | More stable base, for example after stroke; same technique |
+| **Walking frame (walker / Zimmer frame)** | More support. Lift (or roll, if wheeled) the frame forward one step's length, step into it with the **weak leg first**, then the strong leg; do not walk too close to the front bar; do not use it to pull up from a chair (push up from the armrests) |
+| **Crutches** | Fractures, leg injuries. Top of the crutch 2–3 finger-widths below the armpit – weight is taken through the **hands**, not the armpits (pressure on the armpit can damage nerves). Common non-weight-bearing gait: crutches forward, swing the good leg through. Partial weight-bearing (three-point): crutches and injured leg together, then the good leg |
+
+**Stairs with a stick or crutches**: "**Up with the good, down with the bad**" – going up, step up with the strong leg first, then the weak leg and the aid; going down, put the aid and weak leg down first, then the strong leg. Use the hand rail where possible; the helper stands **below** the patient (behind when going up, in front when going down).
+
+## 7. Range-of-motion (ROM) exercises
+ROM exercises move each joint through its full normal range, preventing stiffness and contractures and improving circulation.
+- **Active** – the patient does them alone.
+- **Active-assisted** – the patient does them with help.
+- **Passive** – the care worker moves the joints for a patient who cannot (as per the care plan and physiotherapist's instructions).
+Rules: explain; support the limb above and below the joint; move slowly and gently, **never beyond the point of pain or resistance**; repeat each movement 3–5 times, usually twice a day; do not exercise a joint that is red, hot, swollen or recently injured, or the neck in patients with neck problems, unless instructed; watch the face for discomfort; record and report pain or reduced movement.
+Movements: flexion and extension, abduction and adduction, rotation of the shoulder and hip, flexion and extension of the elbow and knee, wrist and finger movements, ankle dorsiflexion and plantar flexion, inversion and eversion, toe movements.
+**Breathing exercises** (deep breaths, holding for 2–3 seconds, then breathing out; supported coughing) and **leg exercises** (ankle pumps and circles, tightening the thigh and buttock muscles) help prevent chest infection and DVT in patients on bed rest.
+
+## 8. Preventing falls
+Falls are the most common safety incident in hospitals and care homes, and can cause fractures (especially hip fractures), head injuries, fear of falling and loss of independence.
+Risk factors: previous falls, older age, muscle weakness, poor balance and walking, dizziness and low BP, confusion, poor eyesight, urgent or frequent toileting, incontinence, some medicines (sleeping tablets, sedatives, BP medicines, diuretics), unsuitable footwear, wet floors, poor lighting, clutter, unfamiliar surroundings, and use of bed rails by confused patients who climb over them.
+Prevention:
+- Falls risk assessment on admission and regularly; follow the care plan.
+- Bed at the **lowest height**, wheels locked; call bell, glasses, walking aid and water **within reach**.
+- **Regular toileting rounds**; commode or urinal near the bed at night.
+- **Non-slip, well-fitting footwear**; clothes not too long.
+- Good lighting, night lights; floors dry and clear; spills cleaned immediately; "wet floor" signs.
+- Grab bars in toilets and showers; raised toilet seats; shower chairs.
+- Supervise high-risk patients; place them where they can be seen; bed and chair alarms; low beds and floor mats for confused patients.
+- Help with getting up slowly (dangling); check for dizziness.
+- Exercise and strength and balance programmes, vision checks, and review of medicines by the doctor.
+- Educate patients and families.
+
+### 8.1 After a fall
+1. Do not move or lift the patient immediately. Stay with them and **call for help**.
+2. Check for danger, response, breathing and obvious injury (head, hip, wrist); ask about pain; look for bleeding, deformity and inability to move a limb; a shortened, outwardly rotated leg suggests a hip fracture.
+3. If injury is suspected (especially head or neck, or the patient is on blood thinners), keep them still and comfortable and wait for the nurse/doctor.
+4. When it is safe, help them up using correct equipment (hoist, lifting cushion) – never lift manually from the floor.
+5. Observations (including neurological observations after a head injury) as instructed.
+6. Record and report the fall on an **incident form**; the team reviews the cause to prevent a repeat.
+
+## Summary
+- Immobility harms every body system; encourage movement and report loss of mobility.
+- Assess, plan, use equipment, explain and use correct body mechanics: wide base, bend knees, straight back, load close, no twisting, push or slide.
+- Use slide sheets and enough staff; never drag-lift; log-roll for spinal injuries.
+- Transfers: brakes on, chair at 45° on the stronger side, transfer belt, "nose over toes", pivot; hoists only by trained staff with the correct sling.
+- Wheelchairs go down ramps backwards; walk on the patient's weaker side; let a falling patient slide down your leg to the floor.
+- Stick in the hand opposite the weak leg; walker forward then weak leg then strong leg; crutches take weight through the hands; "up with the good, down with the bad".
+- Passive ROM: support, slow, gentle, never beyond pain.
+- Prevent falls with risk assessment, low beds, call bells, toileting rounds, footwear, lighting and supervision; after a fall, do not lift immediately – check, call for help and report.
+
+## Check your understanding
+1. List six effects of immobility on the body.
+2. Describe five rules of good body mechanics.
+3. Why must a patient never be pulled up the bed by the arms or armpits?
+4. Describe how to transfer a patient with right-sided weakness from bed to wheelchair.
+5. How should a wheelchair be taken down a ramp?
+6. In which hand is a walking stick held, and how is it used?
+7. What does "up with the good, down with the bad" mean?
+8. What should you do if a patient starts to fall while you are helping them walk?
+9. List eight measures to prevent falls in hospital.
+
+## Answers
+1. Any six: pressure ulcers, muscle wasting, stiff joints and contractures, bone loss, DVT, postural hypotension, chest infection, constipation, urinary retention and infection, low mood and confusion.
+2. Any five: wide base of support; bend knees and hips, not the waist; keep the back straight; keep the load close; avoid twisting – move the feet; adjust bed height; push or slide rather than lift; use leg muscles; get help.
+3. It can dislocate or injure the patient's shoulders and cause back injury to the staff; slide sheets and enough staff should be used instead.
+4. Non-slip footwear; lower the bed; dangle; place the wheelchair at 45° on the patient's left (stronger) side with brakes on and footrests away; transfer belt; patient to the edge of the bed, pushes up with the hands on "three" while leaning forward; you block the weak right knee and hold the belt; the patient pivots on the stronger side, reaches back for the armrests and sits down slowly; replace footrests; check comfort and lines.
+5. Backwards – the helper walks backwards down the ramp, looking behind, so the patient does not slide forward.
+6. In the hand opposite the weak leg; the stick and the weak leg move forward together, then the strong leg.
+7. When climbing stairs, step up with the strong (good) leg first; when going down, step down with the weak (bad) leg and the walking aid first.
+8. Do not try to hold them up; keep a wide base and straight back, hold the transfer belt or waist, pull them close and slide them gently down your leg to the floor, protecting the head; stay with them, call for help, and do not lift until they have been checked; record and report.
+9. Any eight: risk assessment; bed at lowest height with wheels locked; call bell and aids in reach; toileting rounds; non-slip footwear; good lighting and night lights; dry, clear floors; grab bars; supervision and alarms for high-risk patients; helping patients rise slowly; medicine review; education.
+
+=== Practical Guide – Nutrition, Elimination and Mobility Skills Checklists
+## How to use this guide
+Practise each skill in the skills lab, then under supervision in the ward. Your trainer will sign each skill when you perform it safely and correctly. Critical steps are marked ★.
+
+## 1. Nutrition and feeding
+- Plans a balanced day's menu from Indian foods and a low-salt and a diabetic variation.
+- Weighs a patient accurately and calculates BMI and a MUST score.
+- ★ Checks the correct diet and allergies before serving.
+- ★ Positions the patient upright and sits at eye level to feed; small mouthfuls; checks the mouth is clear; watches for signs of aspiration.
+- Prepares thickened fluid to the level stated in a care plan using the product instructions.
+- Completes a food chart and fluid balance chart for a shift and totals it.
+- Prepares ORS correctly and explains its use to a "mother".
+
+## 2. Tube feeding support (observation role)
+- ★ Positions a patient at 30–45° or more for a feed and states how long to keep them upright afterwards.
+- Gives mouth and nose care to a patient with an NG tube; checks the tube marking.
+- ★ States what to do if the patient coughs or becomes breathless during a feed.
+- Checks an IV site and drip and lists the problems to report.
+
+## 3. Urinary elimination
+- Helps a patient onto and off a standard bedpan and a fracture pan, with privacy and front-to-back cleaning.
+- Helps a patient use a commode safely.
+- ★ Gives catheter (meatal) care.
+- ★ Empties and measures a catheter bag without the outlet touching the jug; records the volume.
+- ★ Positions the drainage bag correctly during bed care and wheelchair transfer.
+- Describes a prompted toileting programme and skin care for incontinence.
+
+## 4. Bowel elimination
+- Records bowel movements using the Bristol Stool Chart.
+- Positions a patient in the left lateral position for an enema and explains the steps (or performs on a manikin where authorised).
+- Empties a drainable stoma pouch and changes a stoma appliance on a manikin, cutting the flange to the correct size.
+- ★ Uses soap-and-water hand washing after caring for a patient with diarrhoea.
+
+## 5. Mobility
+- ★ Demonstrates correct body mechanics (base, knees, back, load close, no twisting).
+- ★ Moves a patient up the bed and turns them with a colleague using a slide sheet – no drag lifting.
+- Performs a log-roll with a team of four.
+- Helps a patient to dangle, then stand, and checks for dizziness.
+- ★ Transfers a patient from bed to wheelchair with brakes on and a transfer belt, towards the stronger side.
+- Uses a hoist with a trained colleague (where available).
+- Takes a wheelchair down a ramp backwards.
+- Adjusts and teaches the use of a walking stick, walking frame and crutches, including stairs.
+- Performs passive ROM exercises on all major joints of a manikin or volunteer.
+- ★ Demonstrates controlled lowering of a falling patient to the floor and the actions after a fall.
+- Completes a falls risk check of a bed area and corrects the hazards.
+
+## Self-check: am I ready?
+- I make sure every patient gets the right food and enough to drink, and I feed people safely and with dignity.
+- I help with toileting quickly, privately and safely, and care for catheters and stomas correctly.
+- I never lift a patient manually; I use equipment and good body mechanics.
+- I help patients stay mobile and prevent falls.
+- I record intake, output, bowel movements and mobility accurately, and report changes.

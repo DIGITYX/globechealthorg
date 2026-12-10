@@ -1,0 +1,988 @@
+SUBJECT: First Aid, Basic Life Support & Emergency Care
+ALSO: Basic and Advanced Emergency Care
+
+=== Unit 1 – Principles of First Aid and Emergency Response: Study Notes
+## What you will learn in this unit
+- What first aid is and what it aims to do
+- The qualities and legal protection of a first aider
+- How to make the scene safe and call for help
+- The primary survey (DRSABCD) and secondary survey
+- Triage when there are many casualties
+- The contents of a first aid kit
+- Infection control and self-care for the first aider
+
+> Why this matters to you: emergencies happen everywhere – on roads, at home, at work and in hospital wards. In the first few minutes, before an ambulance or doctor arrives, what you do can decide whether a person lives, dies or is left disabled.
+
+## 1. What is first aid?
+**First aid** is the immediate help given to a person who is injured or suddenly ill, using simple skills and whatever is available, until professional medical help takes over.
+
+### 1.1 Aims of first aid – the "3 Ps"
+1. **Preserve life** – keep the airway open, keep the person breathing and the heart pumping, stop severe bleeding.
+2. **Prevent the condition from becoming worse** – for example by keeping a fracture still, treating shock, placing an unconscious person in the recovery position.
+3. **Promote recovery** – relieve pain and fear, protect from further harm, get medical help quickly.
+
+### 1.2 The golden hour and the chain of help
+For serious injuries, the first hour (the **golden hour**) is critical: rapid first aid and quick transport to a hospital that can treat the patient save lives. The first minutes after a cardiac arrest (sometimes called the "platinum minutes") are even more important.
+
+### 1.3 Qualities of a first aider
+- Calm and confident; takes charge and reassures.
+- Observant – notices the cause and signs of injury or illness.
+- Tactful and sympathetic.
+- Resourceful – uses what is available (a dupatta as a sling, a newspaper as a splint).
+- Knows their limits – does not attempt what they are not trained to do; gets expert help early.
+- Keeps their own safety first.
+
+## 2. Legal and ethical points in India
+- The **Supreme Court** (Parmanand Katara case, 1989) held that every doctor and hospital must give immediate medical aid to an injured person to preserve life, without waiting for police formalities.
+- The **Good Samaritan** guidelines (Ministry of Road Transport and Highways, 2015, endorsed by the Supreme Court in 2016) and **Section 134A of the Motor Vehicles Act** (added in 2019) protect a person who in good faith helps an accident victim: they cannot be held liable for injury or death caused by their help given in good faith, are free to leave after taking the victim to hospital, need not give their name, and cannot be forced to be a witness.
+- Hospitals must not demand payment before giving emergency care to accident victims.
+- Always ask for **consent** if the person is conscious ("I am trained in first aid – may I help you?"). If the person is unconscious, consent is implied.
+- Respect privacy and dignity; keep information confidential.
+
+## 3. Managing an emergency – step by step
+### 3.1 Assess the situation and make it safe
+Before you approach, look around for **danger** to yourself, bystanders and the casualty:
+- Road traffic – park safely, switch on hazard lights, warn other vehicles, switch off the engines of crashed vehicles.
+- Fire, smoke, gas leak – do not enter; call the fire service (101) / 112.
+- Electricity – switch off the power at the mains before touching the person.
+- Water – do not jump in unless trained; throw a rope, pole or floating object.
+- Violence – wait for the police.
+- Infection – use gloves or a barrier (plastic bag) if available.
+
+> Never become a second casualty. A dead or injured first aider cannot help anyone.
+
+### 3.2 Call for help
+- Shout for help from people nearby.
+- Call **112** (national emergency number) or **108** (emergency ambulance in most states); in hospital, call the emergency team or "Code Blue" as per hospital policy.
+- Give clear information: **exact location** with landmarks, what happened, number of casualties, their condition (conscious? breathing? bleeding?), any hazards, and your phone number. Stay on the line and follow the dispatcher's instructions – put the phone on speaker.
+- Send someone to meet and guide the ambulance and to fetch an **AED** if available.
+
+### 3.3 The primary survey – DRSABCD
+The primary survey quickly finds and treats life-threatening problems, in order:
+| Letter | Step | What to do |
+|---|---|---|
+| **D** | Danger | Check for danger to yourself, bystanders and the casualty |
+| **R** | Response | Gently tap the shoulders and shout "Are you all right? Open your eyes!" – use AVPU |
+| **S** | Send / Shout for help | Call 112/108 and ask for an AED |
+| **A** | Airway | Open the airway: head tilt and chin lift (jaw thrust if spinal injury is suspected and you are trained); look in the mouth and remove only visible obstructions |
+| **B** | Breathing | Look, listen and feel for normal breathing for no more than 10 seconds. Occasional gasps (agonal breathing) are **not** normal breathing |
+| **C** | Circulation / CPR | If not breathing normally – start CPR. If breathing – check for and control severe bleeding, look for signs of shock |
+| **D** | Defibrillation | Use an AED as soon as it arrives |
+
+For injured people, many trauma courses use **<C>ABCDE**: first stop catastrophic bleeding, then Airway (with spinal care), Breathing, Circulation, Disability (consciousness, pupils, blood glucose), Exposure (look for other injuries; keep warm).
+
+### 3.4 The secondary survey
+Once life-threatening problems are controlled, gather more information:
+- **History** – use **SAMPLE**: **S**igns and symptoms, **A**llergies, **M**edications, **P**ast medical history, **L**ast meal or drink, **E**vents leading up to the incident.
+- **Head-to-toe check** – look and gently feel from the head down for bleeding, swelling, deformity, wounds, tenderness, medical alert bracelets or cards.
+- **Vital signs** – consciousness, breathing, pulse, skin colour and temperature, BP and SpO₂ if equipment is available. Repeat every 5–10 minutes and **write them down with the time** to hand over.
+
+### 3.5 Handover
+When the ambulance or medical team arrives, give a brief handover: age and sex, what happened, what you found, what you did and how the person has responded, with times. A simple format is **ATMIST**: **A**ge, **T**ime of incident, **M**echanism, **I**njuries, **S**igns (vital signs), **T**reatment given.
+
+## 4. Triage – many casualties
+When there are more casualties than helpers (for example a bus accident or building collapse), **triage** sorts them so the greatest number survive. A common system is **START** (Simple Triage and Rapid Treatment):
+| Colour | Priority | Who |
+|---|---|---|
+| **Green** | Minor – can wait | Can walk ("walking wounded") |
+| **Red** | Immediate | Breathing rate over 30, or absent radial pulse / capillary refill over 2 seconds, or cannot follow simple commands |
+| **Yellow** | Delayed – urgent but can wait a short time | Cannot walk but breathing, circulation and mental state are adequate |
+| **Black** | Dead or expected to die | Not breathing even after opening the airway |
+Re-assess casualties often – their category can change.
+
+## 5. The first aid kit
+| Item | Use |
+|---|---|
+| Disposable gloves (several pairs), face mask / CPR face shield | Infection control, rescue breaths |
+| Sterile gauze pads and dressings of different sizes, adhesive dressings (plasters) | Wounds |
+| Roller bandages (5 cm, 7.5 cm, 10 cm), crepe bandage | Holding dressings, support, compression |
+| Triangular bandages (2–3) | Slings, holding dressings, padding |
+| Adhesive tape, safety pins | Securing |
+| Scissors, tweezers (forceps) | Cutting, removing splinters |
+| Antiseptic solution or wipes (for example povidone-iodine) | Cleaning skin around minor wounds |
+| Cotton wool | Padding (not directly on open wounds) |
+| Instant cold pack | Sprains, bruises |
+| ORS packets | Diarrhoea, dehydration |
+| Burn dressing / clean cling film | Burns |
+| Eye pad, eye wash (sterile saline) | Eye injuries |
+| Thermometer, torch | Observation |
+| Emergency blanket (foil) | Warmth, shock |
+| Notebook and pen, emergency numbers card | Recording and calling help |
+Check the kit regularly, replace used items and expired items, and keep it where everyone can find it. Medicines should be given only as per training and workplace policy.
+
+## 6. Infection control and self-care
+- Wear gloves whenever you may touch blood or body fluids; wash hands before and after giving first aid.
+- Use a face shield or pocket mask for rescue breaths if available.
+- Dispose of contaminated material safely (in a plastic bag, then into biomedical waste).
+- If you are exposed to blood (needle-stick, splash to eyes or mouth, blood on broken skin): wash immediately and seek medical advice the same day.
+- Dealing with emergencies can be upsetting. Talk to a supervisor, colleague or counsellor afterwards if you feel distressed.
+
+## Summary
+- First aid aims to preserve life, prevent worsening and promote recovery.
+- Good Samaritans who help accident victims in good faith are protected by law in India.
+- Always check for danger first; call 112/108; give the exact location.
+- Primary survey: DRSABCD (or <C>ABCDE for trauma); secondary survey: SAMPLE history, head-to-toe check, vital signs.
+- Triage sorts many casualties into red, yellow, green and black.
+- Keep a complete first aid kit and protect yourself from infection.
+
+## Check your understanding
+1. What are the three aims of first aid?
+2. What protection does the law give to a Good Samaritan in India?
+3. List the steps of DRSABCD.
+4. What does SAMPLE stand for?
+5. What information should you give when calling an ambulance?
+6. In START triage, what colour is a casualty who is breathing 34 times a minute?
+
+## Answers
+1. Preserve life, prevent the condition from becoming worse, promote recovery.
+2. A person who helps an accident victim in good faith cannot be held liable for injury or death resulting from their help, can leave after taking the victim to hospital, need not give their personal details, and cannot be forced to be a witness (MoRTH guidelines and Section 134A of the Motor Vehicles Act).
+3. Danger, Response, Send for help, Airway, Breathing, Circulation/CPR, Defibrillation.
+4. Signs and symptoms, Allergies, Medications, Past medical history, Last meal or drink, Events leading up to the incident.
+5. Exact location with landmarks, what happened, number of casualties and their condition, hazards, and your phone number; then stay on the line.
+6. Red (immediate).
+
+=== Unit 2 – Basic Life Support (CPR, AED and Choking): Study Notes
+## What you will learn in this unit
+- What cardiac arrest is and the chain of survival
+- How to recognise cardiac arrest
+- High-quality CPR for adults, children and infants
+- How to use an automated external defibrillator (AED)
+- The recovery position
+- How to help a choking adult, child and infant
+
+> Why this matters to you: when the heart stops, the brain starts to die within 4–6 minutes. For every minute without CPR and defibrillation, the chance of survival falls by about 7–10 %. Immediate, good-quality CPR can double or triple the chance of survival. Every health worker must be able to do it well.
+
+## 1. Cardiac arrest
+**Cardiac arrest** is the sudden stopping of effective pumping by the heart. Blood stops flowing to the brain and other organs; the person collapses, becomes unresponsive and stops breathing normally within seconds.
+- In adults it is most often caused by a heart attack or an abnormal heart rhythm (**ventricular fibrillation**, VF – the heart muscle quivers instead of pumping). VF can be corrected by an electric shock from a **defibrillator**.
+- In children and in drowning, choking and overdose, cardiac arrest usually follows a **breathing problem** (lack of oxygen), so **rescue breaths** are especially important.
+
+A **heart attack** (blocked coronary artery) is different: the person is usually awake, with chest pain. A heart attack can lead to cardiac arrest.
+
+## 2. The chain of survival
+Survival depends on a series of linked actions:
+1. **Early recognition and call for help** – to get the emergency team and an AED.
+2. **Early CPR** – to buy time by keeping some blood flowing to the brain and heart.
+3. **Early defibrillation** – to restart a normal rhythm (within 3–5 minutes of collapse gives the best chance).
+4. **Advanced life support** – by trained teams (medicines, airway management).
+5. **Post-resuscitation care** – in hospital.
+6. **Recovery** – physical, emotional and social support for survivors and families.
+
+## 3. Recognising cardiac arrest
+A person is in cardiac arrest if they are:
+- **Unresponsive**, and
+- **Not breathing normally** (not breathing, or only gasping).
+
+Healthcare workers trained to do so may check for a **carotid pulse** at the same time as checking breathing, but for **no longer than 10 seconds**. If you are unsure whether there is a pulse, **start CPR**. CPR on someone whose heart is beating rarely causes serious harm; delaying CPR in cardiac arrest is often fatal.
+
+> Agonal gasps – slow, irregular, noisy gasps – are common in the first minutes of cardiac arrest. They are NOT normal breathing. Start CPR.
+
+A short seizure-like jerking may also happen at the moment of collapse. After it stops, check breathing; if not normal, start CPR.
+
+## 4. Adult CPR (one rescuer)
+### 4.1 Sequence
+1. **Danger** – make sure the area is safe.
+2. **Response** – tap the shoulders and shout.
+3. **Shout for help**; call **112/108** (or the hospital emergency number) and put the phone on speaker; ask someone to **bring an AED**.
+4. **Airway** – lay the person on their back on a firm surface; tilt the head back and lift the chin.
+5. **Breathing** – look, listen and feel for no more than 10 seconds.
+6. If not breathing normally, start **chest compressions** immediately.
+
+### 4.2 High-quality chest compressions
+| Point | Standard (adult) |
+|---|---|
+| Position | Kneel beside the chest. Place the heel of one hand in the **centre of the chest (lower half of the breastbone)**, the other hand on top, fingers interlocked and off the ribs |
+| Arms | Straight, shoulders directly over the hands; use body weight, not arm strength |
+| Depth | **5–6 cm** (about 2 inches, not more than 2.4 inches) |
+| Rate | **100–120 compressions per minute** (the beat of songs such as "Stayin' Alive") |
+| Recoil | Let the chest **come back up fully** after each compression; do not lean on the chest |
+| Interruptions | **Minimise** – pauses for breaths, AED analysis or changing rescuers should be under 10 seconds |
+| Rotation | Change the person doing compressions **every 2 minutes** (or sooner if tired) – quality falls quickly with fatigue |
+| Surface | Firm – floor or, in hospital, a bed with a CPR board / CPR mode on the mattress |
+
+### 4.3 Rescue breaths
+If you are trained and willing, give **2 rescue breaths after every 30 compressions** (ratio **30 : 2**):
+1. Open the airway (head tilt – chin lift).
+2. Pinch the nose closed; take a normal breath; seal your lips around the person's mouth (or use a face shield / pocket mask).
+3. Blow steadily for about **1 second**, watching the chest rise.
+4. Let the chest fall, then give the second breath.
+5. Return to compressions quickly – both breaths should take less than 10 seconds.
+
+In hospital, use a **bag-valve-mask** with oxygen (two people: one holds the mask with both hands, one squeezes the bag gently over about 1 second, just enough to make the chest rise).
+
+If you are untrained or unwilling to give breaths, do **hands-only CPR** – continuous compressions at 100–120/min. This is much better than no CPR.
+
+### 4.4 When to stop CPR
+Continue until:
+- The person shows signs of life – starts to wake up, move, open eyes and **breathe normally**; or
+- Trained help takes over; or
+- An AED tells you to pause for analysis; or
+- You are too exhausted to continue; or
+- The scene becomes unsafe.
+If the person starts breathing normally but stays unresponsive, put them in the **recovery position** and keep checking breathing.
+
+## 5. The automated external defibrillator (AED)
+An **AED** is a portable device that analyses the heart rhythm and, if needed, gives an electric shock to correct VF. It speaks clear instructions and is designed to be used by anyone. AEDs are found in many hospitals, airports, metro stations, malls and offices.
+
+### 5.1 Using an AED
+1. Continue CPR while the AED is brought and set up.
+2. **Switch it on** (some switch on when the lid is opened) and follow the voice prompts.
+3. **Expose the chest**; wipe it dry if wet; shave or quickly remove very thick chest hair if needed (many kits include a razor); remove medication patches; avoid placing pads over a pacemaker bulge (place them at least about 8 cm away).
+4. **Attach the pads** as shown on them:
+   - One pad **below the right collarbone**, beside the breastbone.
+   - One pad on the **left side of the chest**, below the armpit (over the lower ribs).
+5. Plug in the connector if needed. The AED will **analyse** the rhythm – make sure **nobody touches the person**.
+6. If a **shock is advised**: say loudly "**Stand clear!**", look to check nobody is touching the person, then press the **shock button** (fully automatic AEDs shock on their own).
+7. **Immediately restart CPR** for 2 minutes, starting with compressions – do not wait to check for a pulse.
+8. If **no shock is advised**, immediately continue CPR.
+9. Continue to follow the prompts; the AED re-analyses every 2 minutes. Do not remove the pads.
+
+Children: for children under about 8 years, use **paediatric pads** or a paediatric setting if available; if not, use adult pads. If the pads would touch each other on a small chest, place one on the **front** of the chest and one on the **back**.
+
+Safety: do not use in standing water (move the person to a dry place); remove oxygen sources about 1 metre away from the chest during shocks; do not touch the person during analysis or shock.
+
+## 6. CPR for children and infants
+Definitions used in BLS: **infant** – under 1 year (not including newborns at birth); **child** – 1 year to puberty.
+| Point | Child (1 year to puberty) | Infant (under 1 year) |
+|---|---|---|
+| Check response | Tap and shout | Tap the foot and speak loudly; do not shake |
+| Pulse check (healthcare workers) | Carotid or femoral | **Brachial** (inner upper arm) |
+| Hand position | Heel of one or two hands on the lower half of the breastbone | Just below the nipple line, on the lower half of the breastbone |
+| Technique | One or two hands | **Two thumbs** with both hands encircling the chest; if you cannot encircle the chest, use the heel of one hand (follow your current BLS course) |
+| Depth | At least **one-third** of the chest depth – about **5 cm** | At least **one-third** of the chest depth – about **4 cm** |
+| Rate | 100–120 per minute | 100–120 per minute |
+| Ratio – one rescuer | 30 : 2 | 30 : 2 |
+| Ratio – two healthcare rescuers | **15 : 2** | **15 : 2** |
+| Breaths | Mouth-to-mouth (pinch the nose) | Cover the infant's **mouth and nose** with your mouth; gentle puffs just enough to make the chest rise; head in **neutral** position (not tilted far back) |
+| If alone with no phone | Give about 2 minutes of CPR before leaving to call for help | Give about 2 minutes of CPR, then carry the infant with you to call |
+| Heart rate below 60 with poor perfusion | Start CPR even if a pulse is present (healthcare workers) | Start CPR even if a pulse is present |
+
+Some resuscitation councils (for example the European Resuscitation Council) teach giving **5 initial rescue breaths** to children and infants before compressions, because arrests in children are usually due to lack of oxygen. Follow the guideline used in your training course and workplace.
+
+## 7. The recovery position
+Used for an unconscious person who **is breathing normally** and who does not need CPR, to keep the airway open and let fluids (vomit, blood) drain from the mouth.
+1. Kneel beside the person, who is lying on their back. Remove glasses and bulky objects from pockets.
+2. Place the arm nearest to you at a right angle to the body, elbow bent, palm up.
+3. Bring the far arm across the chest and hold the back of that hand against the person's cheek nearest to you.
+4. With your other hand, lift the far knee so the foot is flat on the ground.
+5. Keeping the hand pressed against the cheek, pull on the bent knee to roll the person towards you onto their side.
+6. Adjust the upper leg so the hip and knee are at right angles.
+7. Tilt the head back slightly to keep the airway open; the hand under the cheek helps keep the head tilted.
+8. **Check breathing continuously**. If breathing stops or becomes abnormal, roll onto the back and start CPR.
+9. If they stay in this position for more than 30 minutes, turn them to the other side to relieve pressure.
+
+Pregnant women in late pregnancy should be placed on their **left side**. Infants can be held in your arms, face down, with the head lower than the body, supporting the head.
+
+If a spinal injury is suspected and the person is breathing, keep them on their back with the head and neck held still, unless the airway is at risk from vomit or blood (then use a modified recovery position with help, keeping the head, neck and body in line – log-roll).
+
+## 8. Choking (foreign-body airway obstruction)
+### 8.1 Recognising choking
+Often happens while eating. The person may clutch the throat (universal choking sign).
+| Mild obstruction | Severe obstruction |
+|---|---|
+| Can speak, cough forcefully, breathe | Cannot speak, cough is weak or silent, cannot breathe or breathing is noisy (wheeze, stridor), may turn blue, may become unconscious |
+| **Action**: encourage them to keep coughing; stay with them; watch closely | **Action**: give back blows and abdominal thrusts immediately (below) |
+
+### 8.2 Adult or child (over 1 year) – conscious with severe obstruction
+1. Ask "Are you choking?" If they nod and cannot speak, tell them you are going to help.
+2. Stand to the side and slightly behind; support the chest with one hand and lean the person well forward.
+3. Give up to **5 sharp back blows** between the shoulder blades with the heel of your other hand. Check after each blow whether the obstruction has cleared.
+4. If not cleared, give up to **5 abdominal thrusts** (Heimlich manoeuvre):
+   - Stand behind the person, put your arms around the upper abdomen.
+   - Make a fist and place it between the navel and the bottom of the breastbone; grasp it with your other hand.
+   - Pull sharply **inwards and upwards**.
+5. Continue **alternating 5 back blows and 5 abdominal thrusts** until the object comes out or the person becomes unconscious.
+6. For a person in late **pregnancy** or who is very **obese**, use **chest thrusts** (hands on the lower half of the breastbone, pull straight back) instead of abdominal thrusts.
+7. Anyone who has had abdominal thrusts must be **checked by a doctor**, as they can cause internal injury.
+
+### 8.3 Infant (under 1 year) – conscious with severe obstruction
+1. Sit or kneel; lay the infant **face down along your forearm**, with the head lower than the chest, supporting the head and jaw with your hand (do not cover the mouth or press on the throat). Rest your arm on your thigh.
+2. Give up to **5 back blows** between the shoulder blades with the heel of your hand.
+3. If not cleared, turn the infant **face up** along your other forearm, head low, and give up to **5 chest thrusts**: two fingers (or a thumb) on the lower half of the breastbone, push down sharply about one-third of the chest depth, slower than CPR compressions.
+4. Repeat 5 back blows and 5 chest thrusts.
+5. **Never use abdominal thrusts on an infant.** Never do a blind finger sweep in the mouth – you may push the object further in. Remove an object only if you can see it and it is easy to reach.
+
+### 8.4 If the choking person becomes unconscious
+1. Lower them carefully to the ground.
+2. Call 112/108 (if not already done).
+3. **Start CPR** (compressions first). Compressions may force the object out.
+4. Each time you open the airway to give breaths, **look in the mouth** and remove any object you can see.
+
+## Summary
+- Cardiac arrest = unresponsive and not breathing normally (gasping is not normal breathing).
+- Chain of survival: call, CPR, AED, advanced care, post-arrest care, recovery.
+- Adult CPR: centre of the chest, 5–6 cm deep, 100–120/min, full recoil, minimal pauses, 30:2 (hands-only if not trained in breaths), change rescuers every 2 minutes.
+- Use an AED as soon as possible: switch on, pads on, stand clear, shock if advised, restart CPR at once.
+- Children and infants: one-third of chest depth (about 5 cm / 4 cm); 15:2 with two healthcare rescuers; infant breaths cover mouth and nose.
+- Recovery position for unconscious people who are breathing normally.
+- Choking: back blows and abdominal thrusts (chest thrusts in infants, pregnancy and obesity); CPR if the person becomes unconscious.
+
+## Check your understanding
+1. What are the two signs that tell you a person is in cardiac arrest?
+2. Give the correct hand position, depth, rate and ratio for adult CPR.
+3. Why must you allow the chest to recoil fully?
+4. Where are AED pads placed on an adult?
+5. What must you do immediately after the AED delivers a shock?
+6. What is the compression depth and two-rescuer ratio for an infant?
+7. When is the recovery position used?
+8. Describe the first aid for a choking infant.
+
+## Answers
+1. Unresponsiveness and absent or abnormal breathing (only gasping).
+2. Heel of the hand in the centre of the chest on the lower half of the breastbone, other hand on top; 5–6 cm deep; 100–120 per minute; 30 compressions to 2 breaths.
+3. Recoil lets the heart refill with blood between compressions; leaning on the chest reduces blood flow produced by the next compression.
+4. One below the right collarbone beside the breastbone; one on the left side of the chest below the armpit.
+5. Restart CPR immediately, beginning with compressions, for 2 minutes until the AED re-analyses.
+6. At least one-third of the chest depth – about 4 cm; 15:2 with two healthcare rescuers.
+7. For an unconscious person who is breathing normally and does not need CPR, to keep the airway open and allow fluids to drain.
+8. Lay the infant face down along your forearm, head lower than the chest, and give up to 5 back blows; then turn face up, head low, and give up to 5 chest thrusts on the lower breastbone; repeat. Never give abdominal thrusts or blind finger sweeps. If the infant becomes unresponsive, start CPR and call for help.
+
+=== Unit 3 – Bleeding, Shock, Wounds, Burns and Injuries: Study Notes
+## What you will learn in this unit
+- Types of bleeding and how to control severe bleeding
+- Recognising and managing shock
+- Types of wounds and first aid for each
+- Burns and scalds
+- Fractures, dislocations, sprains and strains
+- Head, neck and spinal injuries
+- Bandages, slings and splints
+
+> Why this matters to you: road traffic accidents are a leading cause of death in young people in India. Most injury deaths happen from bleeding, airway problems and head injury in the first hour. Simple actions – pressure on a wound, keeping a neck still, cooling a burn – save lives and prevent disability.
+
+## 1. Bleeding (haemorrhage)
+### 1.1 Types of bleeding
+| Type | Appearance | Danger |
+|---|---|---|
+| Arterial | Bright red, **spurts** with each heartbeat | Rapid, life-threatening blood loss |
+| Venous | Dark red, **flows steadily** | Can be heavy (for example from varicose veins) |
+| Capillary | Oozes slowly from grazes and small cuts | Usually minor |
+
+Bleeding may be **external** (visible) or **internal** (inside the body – for example after a blow to the abdomen or a fractured thigh). Internal bleeding is suspected from the injury, pain, swelling, bruising, blood from body openings (vomiting blood, coughing blood, blood in urine or stool) and signs of **shock**.
+
+### 1.2 First aid for severe external bleeding
+1. Protect yourself: gloves if available (or a plastic bag).
+2. Expose the wound.
+3. Apply **firm direct pressure** on the wound with a sterile dressing or clean cloth (or your gloved hand if nothing else is available). Press hard and **keep pressing** – do not keep lifting the dressing to look.
+4. Help the casualty lie down (to reduce shock) and, if possible, ask them to press on the wound themselves while you prepare a bandage.
+5. Apply a **pressure bandage** firmly over the dressing. If blood soaks through, put another pad on top and bandage again – do not remove the first pad.
+6. If there is life-threatening bleeding from an arm or leg that direct pressure does not stop, a **tourniquet** may be used if you are trained and one is available:
+   - Place it **5–7 cm above the wound** (not over a joint), on bare skin or over thin clothing.
+   - Tighten until the bleeding stops; note the **time** it was applied (write it on the casualty's forehead or tourniquet).
+   - **Do not loosen or remove it** – this will be done in hospital. Tell the ambulance team.
+7. Check circulation beyond the bandage (colour, warmth, capillary refill); loosen a bandage (not a tourniquet) if it is too tight.
+8. Treat for shock, call 112/108, and monitor.
+
+Raising (elevating) the injured limb is no longer considered important – focus on direct pressure.
+
+### 1.3 Embedded objects
+Do **not** remove an object stuck in a wound (knife, glass, rod) – it may be plugging the bleeding. Press firmly on either side of it, place padding around it, and bandage around the padding without pressing on the object. Support it and get urgent help.
+
+### 1.4 Special bleeding situations
+| Situation | First aid |
+|---|---|
+| **Nosebleed** | Sit the person down, **lean forward** (not back – blood would go down the throat and cause vomiting); pinch the soft part of the nose just below the bony bridge firmly for **10–15 minutes**; breathe through the mouth; spit out blood. Get medical help if bleeding lasts more than 20–30 minutes, follows a head injury, or the person is on blood thinners |
+| **Bleeding from the mouth / tooth socket** | Lean forward; bite on a rolled gauze pad over the socket for 10–15 minutes |
+| **Knocked-out adult tooth** | Hold it by the crown (not the root); if dirty rinse briefly in milk or saline; ideally re-insert it in the socket, or keep it in milk or the person's saliva; reach a dentist within 30–60 minutes |
+| **Bleeding from the ear after a head injury** | Do not plug the ear; cover lightly; treat as a serious head injury |
+| **Varicose vein bleeding** | Lie down, raise the leg, firm direct pressure |
+| **Amputated part** | Control bleeding at the stump; wrap the part in damp clean gauze, place in a plastic bag, and put the bag on ice or in cold water (never directly on ice); send it with the casualty |
+
+## 2. Shock
+**Shock** is a life-threatening condition in which the circulation fails to deliver enough oxygen to the organs. It is not the same as emotional "shock" (fright).
+
+### 2.1 Causes
+- **Hypovolaemic** – loss of blood or fluid (bleeding, burns, severe diarrhoea and vomiting) – the most common type in injuries.
+- **Cardiogenic** – the heart fails to pump (heart attack).
+- **Septic** – severe infection.
+- **Anaphylactic** – severe allergy.
+- **Neurogenic** – spinal cord injury.
+
+### 2.2 Signs and symptoms
+- Pale, cold, **clammy** (sweaty) skin; grey or blue lips in later stages.
+- **Fast, weak pulse**; fast, shallow breathing.
+- Thirst, nausea, dizziness, weakness.
+- Anxiety, restlessness, then confusion, drowsiness and unconsciousness.
+- Capillary refill longer than 2 seconds; falling BP (a late sign); little urine.
+
+### 2.3 First aid
+1. Treat the cause (for example stop the bleeding).
+2. Call **112/108**.
+3. Help the person **lie down** flat (if breathing allows). If there is no injury to the legs, hips or spine, the legs may be raised slightly as taught in your first aid course.
+4. Loosen tight clothing; **keep them warm** with a blanket (above and below), but do not overheat.
+5. Reassure; keep calm and still.
+6. **Nothing to eat or drink** (they may need surgery; moisten the lips if very thirsty).
+7. Monitor breathing, pulse and consciousness every 5–10 minutes; be ready to start CPR.
+8. If they become unconscious but are breathing, place them in the recovery position.
+
+## 3. Wounds
+| Type | Description | First aid points |
+|---|---|---|
+| Abrasion (graze) | Top layers of skin scraped off; dirt often embedded | Clean with clean running water; cover with a non-stick dressing |
+| Incised wound (cut) | Clean cut by a sharp edge (knife, glass) | May bleed heavily; direct pressure; may need stitches |
+| Laceration | Torn, irregular wound (machinery, blunt force) | Bleeds less but more damage and contamination |
+| Puncture wound | Small entry, deep (nail, needle, thorn) | High risk of infection including tetanus |
+| Stab wound | Deep wound from a knife | Possible internal injury; do not remove the knife |
+| Gunshot wound | Entry and possibly exit wound | Treat for severe bleeding and shock |
+| Contusion (bruise) | Bleeding under unbroken skin | Cold pack wrapped in cloth for 10–20 minutes |
+| Avulsion | Flap of skin torn loose | Put the flap back in place if possible and cover |
+| Bites | Animal or human | High risk of infection; wash well (see Unit 4) |
+
+### 3.1 First aid for minor wounds
+1. Hand hygiene; gloves.
+2. Stop the bleeding with direct pressure.
+3. Clean the wound under **clean running water** for several minutes; clean around it from the wound outwards. Remove loose dirt.
+4. Pat dry; cover with a sterile non-stick dressing or plaster.
+5. Advise on **tetanus** protection: anyone with a wound who has not had a tetanus-diphtheria (Td) booster in the last 5–10 years (or is unsure) should see a health worker – it is given free at government facilities.
+6. Watch for signs of infection: increasing pain, redness, swelling, warmth, pus, red streaks, fever.
+
+Seek medical help for wounds that are deep, gaping, on the face or joints, heavily contaminated, caused by bites or rusty objects, or that keep bleeding.
+
+## 4. Burns and scalds
+### 4.1 Causes and depth
+Causes: dry heat (fire, hot objects), scalds (hot liquids and steam – very common in children in the kitchen), electricity, chemicals (acid, alkali), radiation (sun), friction.
+| Depth | Appearance | Pain |
+|---|---|---|
+| Superficial (first degree) | Red, dry, no blisters (like sunburn) | Painful |
+| Partial-thickness (second degree) | Red, raw, **blisters**, moist | Very painful |
+| Full-thickness (third degree) | White, waxy, brown or charred; leathery | Often painless (nerves destroyed) |
+
+Size is estimated by the **rule of nines** in adults (head 9 %, each arm 9 %, front of trunk 18 %, back of trunk 18 %, each leg 18 %, genitals 1 %) or by the **palm method** – the person's own palm with fingers is about 1 % of their body surface.
+
+### 4.2 First aid for thermal burns
+1. **Stop the burning** – move away from the source; "**stop, drop and roll**" if clothes are on fire, or smother flames with a blanket; switch off electricity.
+2. **Cool the burn** with **cool running tap water for 20 minutes** as soon as possible (cooling is useful up to 3 hours after the burn). Do not use ice, iced water, butter, ghee, oil, toothpaste, flour or other home remedies.
+3. While cooling, **remove** jewellery, watches, belts and clothing near the burn (before swelling starts) – **unless stuck** to the skin.
+4. Keep the rest of the person **warm** (risk of hypothermia, especially children).
+5. **Cover** the burn loosely with **clean cling film** (laid on in strips, not wrapped round a limb) or a clean non-fluffy cloth or sterile non-stick dressing. Do not use cotton wool.
+6. Do **not burst blisters**.
+7. Give paracetamol for pain only if within your role and policy.
+8. Seek medical care for: burns larger than the person's palm, full-thickness burns, burns of the face, hands, feet, genitals, joints, or all around a limb; burns in children, older people and pregnant women; electrical and chemical burns; and **any burn with smoke inhalation** (soot around the nose or mouth, hoarse voice, coughing, breathing difficulty – the airway can swell quickly: call 112/108).
+
+### 4.3 Chemical burns
+Protect yourself (gloves); brush off dry powder; **flush with plenty of running water for at least 20 minutes**; remove contaminated clothing; do not try to neutralise acid with alkali or vice versa. For the **eye**, hold the eyelids open and pour water gently from the inner corner outward for at least 20 minutes, protecting the other eye; get urgent eye care.
+
+### 4.4 Electrical burns
+Switch off the power first. Electricity may cause small entry and exit burns but serious internal damage and heart rhythm problems – always get medical care and be ready to start CPR.
+
+## 5. Bone, joint and muscle injuries
+### 5.1 Fractures
+A **fracture** is a break or crack in a bone.
+- **Closed** – skin is not broken.
+- **Open (compound)** – a wound leads to the fracture or bone ends stick out; high risk of infection and bleeding.
+- Signs: pain, swelling, bruising, **deformity**, shortening or twisting of a limb, loss of function, tenderness, a grating feeling (crepitus – do not test for it), and sometimes shock.
+
+First aid:
+1. Tell the casualty to keep still; **support the injured part** in the position found (do not try to straighten it).
+2. Control bleeding from open fractures by pressing around (not on) the bone end; cover with a sterile dressing.
+3. **Immobilise** – use a splint or the body: the joint **above and below** the fracture should be kept still. Arm injuries: support with a **sling**. Leg injuries: pad between the legs and tie the injured leg to the good leg (broad bandages above and below the fracture, knees and ankles), knots on the uninjured side.
+4. Check **circulation, sensation and movement (CSM)** beyond the injury before and after splinting – loosen ties if the fingers or toes become pale, blue, cold, numb or tingling.
+5. Apply a cold pack (wrapped) to reduce swelling.
+6. Treat for shock; call for help; nothing by mouth (surgery may be needed).
+A fractured thigh (femur) or pelvis can cause severe internal bleeding and shock – handle very gently and get urgent help.
+
+### 5.2 Dislocations
+A bone end pushed out of its joint (shoulder, finger, kneecap, jaw). Signs: severe pain, deformity, cannot move the joint. Support in the most comfortable position, immobilise, check CSM and get medical help. **Never try to push it back.**
+
+### 5.3 Sprains and strains
+A **sprain** is a stretched or torn ligament (for example a twisted ankle); a **strain** is a stretched or torn muscle or tendon. First aid **RICE**:
+- **R**est the injured part.
+- **I**ce – cold pack or ice wrapped in a cloth for 10–20 minutes every 2–3 hours in the first 1–2 days (never directly on skin).
+- **C**ompression – a firm (not tight) crepe bandage.
+- **E**levation – raise the limb on pillows.
+If unsure whether it is a sprain or fracture, treat as a fracture.
+
+## 6. Head, neck and spinal injuries
+### 6.1 Head injuries
+Any head injury can be serious. **Concussion** is a brief disturbance of brain function (dazed, brief loss of consciousness, headache, confusion, memory loss). **Compression** (bleeding inside the skull) may develop hours later.
+
+Danger signs – call 112/108:
+- Unconsciousness, even briefly; increasing drowsiness; confusion.
+- Severe or worsening headache; repeated vomiting.
+- Unequal pupils; weakness or numbness of one side; slurred speech.
+- Fits.
+- Blood or clear fluid from the nose or ears; bruising around the eyes ("panda eyes") or behind the ears.
+- Injury from a high-speed accident or fall from height, or in a person on blood thinners, an older person or someone who has been drinking.
+
+First aid: assume a **neck injury** too if unconscious or injured by force; keep the head and neck still; control scalp bleeding with pressure (scalp wounds bleed heavily); monitor consciousness (AVPU), breathing and pupils every 10 minutes; recovery position (with spinal care) if unconscious and breathing. Anyone who has had a head injury should be watched by a responsible adult for 24–48 hours.
+
+### 6.2 Spinal injuries
+Suspect a spinal injury after falls from height, diving into shallow water, road accidents, heavy blows to the head or back, or if the person has neck or back pain, tingling, numbness or weakness of the limbs.
+1. Tell the person not to move.
+2. **Manual in-line stabilisation**: kneel behind the head, hold the head with both hands over the ears so the head, neck and body stay in a straight line.
+3. Do not move the person unless the scene is dangerous or the airway is at risk.
+4. If they must be turned (vomiting, recovery position), **log-roll** with at least 3–4 trained people, one controlling the head, all moving together on command.
+5. Ambulance teams use cervical collars, scoop stretchers and vacuum mattresses.
+
+### 6.3 Chest and abdominal injuries
+- **Chest**: breathlessness, pain, coughing blood, a wound that "sucks" air – sit the person up leaning towards the injured side, cover an open chest wound with a dressing (in current first aid guidance it is left open or with a vented dressing, not sealed airtight), call 112/108.
+- **Abdomen**: internal bleeding and shock are common. If organs protrude, do not push them back; cover with a clean damp dressing or cling film; lay the person with knees bent; nothing by mouth.
+
+## 7. Bandages, slings and splints
+### 7.1 Purpose of bandages
+Hold dressings in place, apply pressure to control bleeding, support injured limbs, limit swelling and movement, and secure splints.
+
+### 7.2 Rules for bandaging
+- Reassure the person; work from the injured side and in front of them.
+- Support the injured part in the position it will stay in.
+- Bandage **firmly but not tightly**; start below the injury and work upward (distal to proximal), covering two-thirds of the previous turn.
+- Leave fingers and toes uncovered to check circulation; **check CSM** after bandaging and every 10 minutes.
+- Tie reef knots away from the wound and on the uninjured side; tuck in loose ends.
+
+Common bandage turns: circular, spiral, reverse spiral, figure-of-eight (for joints such as the elbow, knee and ankle).
+
+### 7.3 Slings
+- **Arm sling** (triangular bandage) – supports the forearm and hand horizontally or slightly raised: for forearm, wrist and some upper arm injuries.
+- **Elevation sling** – holds the hand high against the opposite shoulder: for hand injuries and to control bleeding and swelling, and for collar bone injuries as taught.
+Improvise with a dupatta, scarf, shirt tail or jacket.
+
+### 7.4 Splints
+A **splint** keeps a fractured limb still. Commercial splints (padded aluminium, vacuum, inflatable) or improvised ones (rolled newspaper or magazine, wooden board, umbrella, the other leg). Pad the splint, extend it beyond the joints above and below, tie above and below the fracture (never over it), and check CSM.
+
+## Summary
+- Severe bleeding: firm direct pressure, pressure bandage, tourniquet for uncontrollable limb bleeding (note the time), treat shock.
+- Shock: pale, cold, clammy, fast weak pulse – lie down, keep warm, nothing by mouth, call for help.
+- Clean minor wounds with running water; check tetanus protection; never remove embedded objects.
+- Burns: stop the burning, cool with running water for 20 minutes, cover with cling film, no home remedies, get help for serious burns.
+- Fractures: support, immobilise joints above and below, check CSM; RICE for sprains and strains.
+- Suspect spinal injury after high-energy accidents: keep the head and neck in line.
+
+## Check your understanding
+1. How do arterial, venous and capillary bleeding differ?
+2. Describe the steps to control severe bleeding from the forearm.
+3. List six signs of shock and the first aid for it.
+4. What is the correct first aid for a nosebleed?
+5. Why should ice, toothpaste or oil not be applied to a burn? What should be done instead?
+6. What do RICE and CSM stand for?
+7. List five danger signs after a head injury.
+8. What should you do with an object stuck in a wound?
+
+## Answers
+1. Arterial – bright red, spurting; venous – dark red, steady flow; capillary – slow oozing.
+2. Gloves; expose the wound; firm direct pressure with a dressing; lay the person down; pressure bandage (add pads on top if blood soaks through); tourniquet 5–7 cm above the wound if bleeding cannot be controlled (note the time); check circulation; treat shock; call 112/108.
+3. Pale, cold, clammy skin; fast weak pulse; fast shallow breathing; thirst; dizziness; anxiety or confusion. First aid: treat the cause, call for help, lay the person down, keep warm, loosen clothing, reassure, nothing by mouth, monitor and be ready for CPR.
+4. Sit down and lean forward, pinch the soft part of the nose for 10–15 minutes, breathe through the mouth and spit out blood; seek help if it does not stop in 20–30 minutes.
+5. They do not cool the burn, can trap heat, damage tissue and cause infection. Cool with running tap water for 20 minutes, remove jewellery, cover with cling film, keep the person warm and seek care.
+6. RICE – Rest, Ice, Compression, Elevation. CSM – Circulation, Sensation, Movement.
+7. Any five: loss of consciousness, increasing drowsiness, confusion, severe headache, repeated vomiting, unequal pupils, one-sided weakness, fits, fluid from nose or ears, bruising around the eyes.
+8. Leave it in place; press on either side; pad around it and bandage without pressing on it; get urgent medical help.
+
+=== Unit 4 – Medical Emergencies and Environmental Injuries: Study Notes
+## What you will learn in this unit
+- First aid for chest pain and heart attack
+- Stroke recognition (BE-FAST)
+- Fainting, seizures and diabetic emergencies
+- Asthma attacks and severe allergic reactions
+- Poisoning, including pesticides
+- Snake bites, dog bites, scorpion and insect stings
+- Heat and cold injuries, drowning and electric shock
+- Eye injuries
+
+> Why this matters to you: medical emergencies are common in wards, homes and public places. Quick recognition and the correct first steps – and avoiding harmful traditional practices – make a real difference to the outcome.
+
+## 1. Chest pain and heart attack
+**Heart attack (myocardial infarction)** happens when a coronary artery is blocked and part of the heart muscle starts to die. Early treatment in hospital to open the artery saves heart muscle – "**time is muscle**".
+
+Signs:
+- Central chest pain or pressure – heavy, squeezing, crushing, tight – lasting more than a few minutes; it may spread to the arms (especially left), neck, jaw, back or upper abdomen.
+- Breathlessness, sweating, nausea or vomiting, dizziness, pale grey skin, anxiety, a feeling of doom.
+- Women, older people and diabetics may have mild or unusual symptoms (breathlessness, tiredness, indigestion-like pain).
+
+First aid:
+1. **Call 112/108 immediately** – say you suspect a heart attack.
+2. Help the person **rest** in the most comfortable position, usually half-sitting with knees bent and supported; loosen tight clothing. Do not let them walk.
+3. If they have their own prescribed medicine for angina (for example a nitrate spray or tablet under the tongue), help them take it as prescribed.
+4. If they are **not allergic** to aspirin, are not already on blood thinners and have no bleeding problems, emergency services or a doctor may advise them to **chew one aspirin tablet** (150–300 mg). Follow your workplace policy.
+5. Reassure; monitor breathing, pulse and consciousness.
+6. If they become unresponsive and stop breathing normally, **start CPR** and use an AED.
+
+## 2. Stroke
+A **stroke** happens when the blood supply to part of the brain is blocked (ischaemic stroke) or a blood vessel bursts (haemorrhagic stroke). Brain cells die quickly – "**time is brain**". Clot-dissolving treatment must be given within a few hours, so every minute counts.
+
+Recognise using **BE-FAST**:
+- **B – Balance**: sudden loss of balance or co-ordination, dizziness.
+- **E – Eyes**: sudden loss of vision or double vision.
+- **F – Face**: drooping of one side of the face (ask them to smile).
+- **A – Arms**: weakness or numbness of one arm (ask them to raise both arms – one drifts down).
+- **S – Speech**: slurred speech, difficulty speaking or understanding.
+- **T – Time**: note the time symptoms started and call **112/108** immediately.
+
+First aid: call immediately and say "stroke"; note the time of onset (or when the person was last seen well); keep them comfortable, lying with the head and shoulders slightly raised, or in the recovery position if drowsy; **nothing by mouth** (swallowing may be affected); reassure – they may understand even if they cannot speak; monitor and be ready for CPR. A **transient ischaemic attack (TIA)** – stroke symptoms that go away within minutes – is a warning sign and still needs urgent medical review.
+
+## 3. Fainting (syncope)
+A brief loss of consciousness from a temporary fall in blood flow to the brain – from standing still for a long time, heat, pain, fright, hunger, dehydration, standing up quickly, or the sight of blood.
+- Warning signs: feeling light-headed, pale, sweaty, nausea, blurred vision, yawning.
+- First aid: help them lie down; raise the legs; loosen tight clothing; fresh air; reassure as they recover (usually within a minute); help them sit up slowly. If they do not recover quickly, check breathing and treat as unresponsive (DRSABCD). Fainting during exercise, with chest pain or palpitations, or in someone with heart disease needs medical assessment.
+
+## 4. Seizures (fits, convulsions)
+A seizure is caused by abnormal electrical activity in the brain – in epilepsy, head injury, stroke, low blood sugar, high fever in young children, alcohol withdrawal, poisoning, eclampsia in pregnancy and brain infections.
+
+Signs of a tonic–clonic seizure: sudden cry, loss of consciousness, stiffening, then rhythmic jerking; noisy breathing, frothing at the mouth, blue lips, sometimes tongue biting and loss of bladder control; then a period of drowsiness and confusion.
+
+First aid:
+1. Stay calm; note the **time** the seizure starts.
+2. **Protect from injury** – move away hard or sharp objects; cushion the head with something soft; loosen tight clothing around the neck; remove glasses.
+3. **Do not** restrain the person, **do not** put anything in the mouth (not a spoon, finger, cloth or key – they will not swallow their tongue), **do not** give water or medicine by mouth, and do not try to wake them with smells (onion, shoes) or water.
+4. When the jerking stops, check breathing and place in the **recovery position**; wipe away saliva; stay with them; reassure as they wake; protect their privacy.
+5. **Call 112/108** if: it is the first seizure; it lasts **more than 5 minutes**; another seizure follows without recovery; the person is injured, pregnant, diabetic, or in water; breathing does not return to normal; or they do not wake up.
+
+**Febrile convulsions** in children aged 6 months to 5 years: protect from injury as above, remove excess clothing to cool, recovery position afterwards, and get medical assessment – look for the cause of the fever.
+
+## 5. Diabetic emergencies
+### 5.1 Hypoglycaemia (low blood sugar) – more common and quicker
+Causes: too much insulin or tablets, missed meals, extra exercise, alcohol.
+Signs: sudden weakness, hunger, shaking, sweating, cold clammy skin, fast pulse, headache, confusion, irritability or aggressive behaviour (may be mistaken for drunkenness), slurred speech, then fits and unconsciousness.
+First aid:
+1. If conscious and able to swallow: give **15–20 g of fast-acting sugar** – glucose tablets, 3–4 teaspoons of sugar or glucose powder in water, 150–200 ml of fruit juice or a non-diet soft drink.
+2. If they improve within 10–15 minutes, give a snack containing starch (biscuits, bread, chapati) or their next meal. Recheck sugar if a glucometer is available.
+3. If not improved, repeat the sugar once and call for help.
+4. If **unconscious**: nothing by mouth; recovery position; call 112/108; check breathing.
+
+### 5.2 Hyperglycaemia (high blood sugar)
+Develops over hours or days: thirst, frequent urination, dry skin, tiredness, deep fast breathing, fruity (acetone) breath, vomiting, drowsiness. Needs urgent medical care – call for help. If unsure whether sugar is low or high and the person is conscious, **give sugar** – it may save the brain from hypoglycaemia and will not significantly harm someone with high sugar in the short term.
+
+## 6. Breathing emergencies
+### 6.1 Asthma attack
+Signs: breathlessness, wheeze, cough, chest tightness, difficulty speaking; in severe attacks, cannot complete sentences, blue lips, exhaustion, silent chest.
+First aid:
+1. Sit the person **upright, leaning slightly forward**; reassure; do not lie them down.
+2. Help them use their **reliever inhaler** (usually blue, for example salbutamol) as prescribed – a **spacer** makes it work better.
+3. If there is no improvement, or the attack is severe, call **112/108**, and continue the reliever as per their asthma plan or dispatcher advice.
+4. If they become unconscious and stop breathing normally, start CPR.
+
+### 6.2 Hyperventilation (panic attack)
+Fast breathing caused by anxiety, with tingling of the fingers and around the mouth, dizziness, chest tightness. Calm reassurance in a quiet place; encourage slow breathing. (Do not use a paper bag.) Always consider other causes – asthma, heart attack, diabetic emergency – before deciding it is a panic attack.
+
+## 7. Severe allergic reaction (anaphylaxis)
+A rapid, life-threatening allergic reaction, triggered by foods (peanuts, shellfish), insect stings, medicines (antibiotics such as penicillin, painkillers, contrast dyes) or latex. It can start within minutes.
+Signs: itchy rash (hives), flushing, swelling of the lips, tongue, face and throat; hoarse voice, difficulty swallowing; wheeze, breathlessness; dizziness, collapse (low BP); vomiting, abdominal pain.
+First aid:
+1. **Call 112/108** – say "anaphylaxis".
+2. If the person has an **adrenaline auto-injector**, help them use it (or give it if trained): into the **outer mid-thigh**, through clothing if necessary, hold as per the device instructions. Note the time. A second dose may be given after 5 minutes if there is no improvement and a second injector is available.
+3. Position: if breathing is difficult, let them **sit up**; if they feel faint or BP is low, lay them **flat with legs raised**; do not make them stand or walk suddenly.
+4. Remove the trigger if possible (for example stop an infusion – in hospital, call the nurse/doctor immediately; scrape out a bee sting).
+5. Monitor; start CPR if needed.
+In hospital, adrenaline is given by intramuscular injection by doctors and nurses as the first-line treatment.
+
+## 8. Poisoning
+Poisons may be **swallowed** (medicines, pesticides, kerosene, household cleaners, alcohol, plants), **inhaled** (carbon monoxide, smoke, gases), **absorbed through the skin** (pesticides), or **injected** (drugs, bites and stings).
+General first aid:
+1. **Safety** – protect yourself (gloves; ventilate rooms with gas; do not enter enclosed spaces with fumes).
+2. Check DRSABCD; call **112/108**.
+3. Find out **what, how much and when**; keep the container, tablet strip, plant or vomit to send with the person.
+4. **Do not induce vomiting** (it can damage the throat and lungs, especially with kerosene, petrol and corrosives).
+5. Corrosive (acid/alkali) swallowed: if conscious, let them rinse the mouth with water; do not give large amounts of liquid.
+6. Inhaled poison: move to fresh air (only if safe for you); loosen clothing.
+7. Skin contamination: remove contaminated clothing (with gloves) and wash the skin with plenty of soap and water for at least 15–20 minutes.
+8. If unconscious and breathing, recovery position; if not breathing, CPR – use a face shield or give compression-only CPR if the poison is on the person's lips (for example pesticides).
+
+> Organophosphate pesticide poisoning is common in rural India. Signs: small pupils, excess saliva and sweating, vomiting, diarrhoea, muscle twitching, breathing difficulty, slow pulse. Remove contaminated clothes, wash the skin, keep the container, and get to hospital urgently – specific antidotes (atropine, pralidoxime) are given there.
+
+**Carbon monoxide** from charcoal stoves (angithi) or generators in closed rooms in winter causes headache, dizziness, vomiting, confusion and unconsciousness; often several people in a room are affected. Get everyone into fresh air and call for help.
+
+## 9. Bites and stings
+### 9.1 Snake bite
+India has the highest number of snakebite deaths in the world. Most are caused by the "**big four**": **spectacled cobra, common krait, Russell's viper and saw-scaled viper**. Kraits often bite people sleeping on the floor at night; the bite may be almost painless, and the person may wake with abdominal pain and weakness.
+
+Signs of envenomation: pain and swelling at the bite (vipers), bleeding from gums or wounds, blood in urine (vipers), drooping eyelids, double vision, difficulty swallowing and breathing, weakness and paralysis (cobra, krait).
+
+First aid – follow the national protocol "**Do it R.I.G.H.T.**":
+- **R – Reassure**: most bites are not from venomous snakes, and effective treatment exists; panic speeds up the spread of venom.
+- **I – Immobilise**: keep the person and the bitten limb **still**, as for a fracture (splint and sling). Do not let them walk. Remove rings, bangles, anklets and tight clothing from the bitten limb before it swells.
+- **G.H. – Go to Hospital** immediately – by ambulance (108) or any available vehicle. **Anti-snake venom (ASV)** is given free in government hospitals.
+- **T – Tell the doctor** about the symptoms that develop on the way.
+
+**Do NOT**: apply a tight tourniquet, cut the wound, suck out venom, apply ice, chemicals, herbs or "black stone", give alcohol, or go to a traditional healer – these waste precious time and cause harm. Do not try to catch or kill the snake (a photograph from a safe distance may help).
+
+### 9.2 Dog and animal bites – rabies
+Rabies is almost 100 % fatal once symptoms appear, but **completely preventable** by prompt wound care and vaccination. Dog bites cause most human rabies in India; cats, monkeys and other mammals can also transmit it.
+1. **Immediately wash the wound** thoroughly with **soap and running water for at least 15 minutes** – this greatly reduces the risk.
+2. Apply an antiseptic (for example povidone-iodine or alcohol).
+3. Do not apply chilli, turmeric, oil, lime or other home remedies; do not bandage tightly; stitches are usually avoided or delayed.
+4. Go to a health facility **the same day** for **anti-rabies vaccine** (free in government facilities) and, for severe (category III) bites – deep bites, scratches that bleed, licks on broken skin or mucous membranes – **rabies immunoglobulin** into the wound. Complete the full vaccine schedule.
+5. Tetanus protection as needed.
+
+### 9.3 Scorpion sting
+Common in parts of rural India; can cause severe pain, sweating, vomiting, very high or low BP and heart failure, especially in children. Keep calm and still, wash the area, apply a cold pack, and get to hospital quickly (effective treatment such as prazosin is given by doctors).
+
+### 9.4 Bee, wasp and other insect stings
+Scrape out a bee sting with a fingernail or card edge (do not squeeze), wash, apply a cold pack. Watch for signs of anaphylaxis – call 112/108 if they appear. Many stings (swarm attacks) or stings in the mouth or throat are emergencies.
+
+## 10. Heat and cold
+- **Heat exhaustion and heat stroke** – see the Vital Signs subject: heat stroke (40 °C or more with confusion) is an emergency – call 112/108 and **cool rapidly** with cool water, wet cloths, fanning and ice packs to the neck, armpits and groin.
+- **Hypothermia** – move to a warm place, remove wet clothes, wrap in dry blankets (covering the head), give warm sweet drinks if fully conscious, handle gently, get help.
+- **Frostbite** (high altitude, extreme cold) – do not rub; rewarm in warm (not hot) water only if there is no risk of refreezing; get medical help.
+
+## 11. Drowning
+1. Do not put yourself in danger – **reach** (pole, rope), **throw** (float, tube, empty can), do not go into the water unless trained.
+2. Once out of the water, check breathing. If not breathing normally, call for help and start CPR – **give rescue breaths** early because drowning is a lack of oxygen (many courses teach 5 initial rescue breaths for drowning).
+3. Do not try to drain water from the lungs by pressing on the abdomen or holding the person upside down.
+4. Keep warm; anyone rescued from drowning must be checked in hospital, even if they seem well.
+
+## 12. Electric shock
+1. **Do not touch** the person while they are in contact with the current.
+2. **Switch off** the power at the mains or unplug. If impossible, stand on dry insulating material (wooden board, rubber mat, thick newspaper) and push the person away from the source with a dry wooden stick or chair. For **high-voltage** lines, stay at least 18 metres away and call the electricity company and 112.
+3. Once safe, check DRSABCD; start CPR if needed.
+4. Cool and cover burns; treat for shock; always get medical care (heart rhythm problems may appear later).
+
+## 13. Eye injuries
+- **Dust or small particle**: do not rub; blink; wash with clean water or saline; lift the upper lid over the lower lid; if it does not come out, cover and seek help.
+- **Embedded object or penetrating injury**: do not remove; cover both eyes loosely (to stop eye movement) without pressing; get urgent eye care.
+- **Chemical splash**: irrigate with plenty of clean running water for at least 20 minutes, holding the eye open; urgent eye care.
+- **Blow to the eye**: cold pack (no pressure on the eye); seek care if vision changes.
+
+## Summary
+- Heart attack: call 112/108, rest, own medicines, aspirin only if advised and not contraindicated, be ready for CPR.
+- Stroke: BE-FAST, note the time, call immediately, nothing by mouth.
+- Seizure: protect, time it, nothing in the mouth, recovery position, call if over 5 minutes or first fit.
+- Hypoglycaemia: 15–20 g fast sugar if able to swallow; nothing by mouth if unconscious.
+- Asthma: sit upright, reliever inhaler with spacer; anaphylaxis: call, adrenaline auto-injector in the outer thigh.
+- Poisoning: do not induce vomiting; keep the container; remove contaminated clothes and wash skin.
+- Snake bite: R.I.G.H.T. – reassure, immobilise, go to hospital, tell the doctor; no tourniquet, cutting or sucking.
+- Dog bite: wash 15 minutes with soap and water; vaccine and immunoglobulin as needed – rabies is preventable.
+
+## Check your understanding
+1. List five signs of a heart attack.
+2. What does BE-FAST stand for?
+3. List four things you must not do during a seizure.
+4. A diabetic patient is shaking, sweating and confused but can swallow. What will you give and how much?
+5. Where is an adrenaline auto-injector given?
+6. Why should you not induce vomiting in a person who has swallowed kerosene?
+7. What does R.I.G.H.T. stand for in snake-bite first aid, and what must you avoid?
+8. What is the first aid for a dog bite?
+
+## Answers
+1. Any five: central chest pain or pressure, pain spreading to the arm, neck, jaw or back, breathlessness, sweating, nausea or vomiting, dizziness, pale grey skin, anxiety.
+2. Balance, Eyes, Face, Arms, Speech, Time.
+3. Do not restrain, do not put anything in the mouth, do not give food, water or medicine by mouth, do not use smells or water to wake them (and do not leave them alone).
+4. 15–20 g of fast-acting sugar – for example glucose tablets, 3–4 teaspoons of sugar in water or 150–200 ml of fruit juice; then a starchy snack when they improve.
+5. Into the outer middle part of the thigh (through clothing if necessary).
+6. Vomiting can cause the kerosene to be breathed into the lungs, causing severe pneumonia, and can further damage the throat.
+7. Reassure, Immobilise, Go to Hospital, Tell the doctor. Avoid tight tourniquets, cutting, sucking, ice, herbs, black stone and traditional healers.
+8. Wash the wound immediately with soap and running water for at least 15 minutes, apply an antiseptic, avoid home remedies and tight bandages, and go to a health facility the same day for anti-rabies vaccine (and immunoglobulin for severe bites) and tetanus protection.
+
+=== Unit 5 – Emergencies in Hospital and Assisting in Advanced Life Support: Study Notes
+## What you will learn in this unit
+- How emergencies are called and managed in hospital
+- The emergency (crash) trolley and its contents
+- The roles of the resuscitation team and how a care worker helps
+- An overview of advanced cardiovascular life support (ACLS)
+- Oxygen delivery devices and suction
+- The care worker's role in emergency medicines
+- Care after resuscitation and after death
+
+> Why this matters to you: in hospital you may be the first person to find a patient who has collapsed. Knowing how to raise the alarm, start CPR, bring the crash trolley and help the team in an organised way can make the difference between life and death.
+
+## 1. Recognising the deteriorating patient
+Most in-hospital cardiac arrests are **not sudden**: vital signs often worsen for hours before. Watch for and report at once:
+- Breathing rate above 25 or below 8, or new breathlessness.
+- SpO₂ falling, or more oxygen needed.
+- Pulse above 130 or below 40; systolic BP below 90.
+- New confusion, agitation or drowsiness.
+- Low urine output; chest pain; new bleeding.
+- A high early warning score (for example NEWS2 of 7 or more – emergency response).
+Many hospitals have a **rapid response team (RRT)** or **medical emergency team** that can be called before an arrest happens. Know how to call it.
+
+## 2. Calling an emergency in hospital
+- Hospitals use **emergency codes** announced on the public address system or pager. **Code Blue** usually means a cardiac or respiratory arrest (adult), and there may be separate codes for children. Learn your hospital's codes and the number to dial.
+- When you find a collapsed patient: **shout for help**, press the **emergency bell**, check response and breathing, ask a colleague to **call the code** with the exact location (ward, bed number) and to **bring the crash trolley and defibrillator**, and **start CPR**.
+- Note the **time** of the arrest.
+
+## 3. The crash trolley (emergency cart)
+A wheeled trolley kept in every clinical area, checked every day (and after every use) using a checklist; it is often sealed with a numbered tag. Typical contents:
+| Drawer / area | Contents |
+|---|---|
+| Top | **Defibrillator / AED** with pads, ECG electrodes, monitor; CPR board; sharps container; gloves |
+| Airway | Oral (oropharyngeal) airways of different sizes, nasopharyngeal airways, **bag-valve-mask** (adult and paediatric) with oxygen tubing and masks, laryngoscope with blades and spare batteries/bulbs, endotracheal tubes of various sizes, stylet, syringe for cuff, tube ties, supraglottic airways, Magill forceps, end-tidal CO₂ device |
+| Breathing | Oxygen masks (simple, non-rebreather), nasal cannulae, nebuliser kit; portable oxygen cylinder with key and flowmeter |
+| Suction | Portable suction unit; **Yankauer** suction tip, suction catheters, tubing |
+| Circulation | IV cannulae of various sizes, tourniquet, alcohol swabs, IV fixation dressings, IV giving sets, syringes and needles, blood sample tubes, IV fluids (normal saline, Ringer's lactate), pressure bag |
+| Emergency medicines | For example adrenaline (epinephrine), amiodarone, atropine, adenosine, dextrose (25 % or 50 %), calcium, sodium bicarbonate, magnesium sulphate, naloxone, hydrocortisone, salbutamol nebules, antihistamine, diazepam or midazolam – as per hospital list |
+| Others | Gloves, aprons, face shields, scissors, adhesive tape, torch, documentation sheets (resuscitation record) |
+
+As a care worker you may be asked to help **check the trolley** against the checklist (items present, in date, defibrillator charged and tested, oxygen cylinder full, suction working) and to sign as per policy. Report anything missing or expired immediately.
+
+## 4. The resuscitation team
+A resuscitation is organised with clear **roles**:
+| Role | Tasks |
+|---|---|
+| **Team leader** (usually a senior doctor) | Directs the team, decides on shocks, medicines and when to stop |
+| **Compressors** (2–3 people taking turns) | High-quality chest compressions, changing every 2 minutes |
+| **Airway manager** (doctor/anaesthetist or trained nurse) | Opens and secures the airway, ventilates with bag-valve-mask, may intubate |
+| **Monitor / defibrillator** | Attaches pads and monitor, charges and delivers shocks on the leader's instruction |
+| **Medication / IV** (nurse) | Inserts IV access, prepares and gives medicines on the leader's instruction |
+| **Recorder / timekeeper** | Writes down times of arrest, CPR start, each shock, each drug and dose, rhythm checks; reminds the leader when 2 minutes have passed and when the next adrenaline dose is due |
+| **Runner / helper** | Fetches equipment, blood samples, extra staff; controls the crowd; supports the family |
+
+### 4.1 How a care worker helps (within training and policy)
+- Raise the alarm and **start CPR** (if BLS trained); take turns doing compressions.
+- **Bring the crash trolley** and defibrillator; place the CPR board under the patient or switch the mattress to CPR mode; lower the bed head; remove the pillow and move furniture to make space.
+- Act as **recorder** if asked – write clearly with times.
+- Fetch equipment, oxygen cylinders, suction; take samples to the laboratory as directed.
+- Keep other patients and visitors away; draw curtains for privacy; reassure other patients.
+- Look after the **family**: take them to a quiet place and arrange for a senior member of staff to speak to them.
+- After the event: help clean and restock the area as directed.
+
+Good team communication: speak clearly; **closed-loop communication** – the leader gives an instruction to a named person, the person repeats it back ("Adrenaline 1 mg IV – giving now"), then confirms when done ("Adrenaline 1 mg given"). Say if you are unable to do a task. Respect everyone.
+
+## 5. Overview of advanced cardiovascular life support (ACLS)
+Advanced life support is given by trained doctors and nurses. You should understand the main steps so you can help.
+
+### 5.1 Heart rhythms in cardiac arrest
+| Type | Rhythms | Treatment |
+|---|---|---|
+| **Shockable** | Ventricular fibrillation (VF), pulseless ventricular tachycardia (pVT) | **Defibrillation** (shock) as soon as possible, then CPR; medicines after shocks |
+| **Non-shockable** | Asystole ("flat line"), pulseless electrical activity (PEA – an electrical rhythm on the monitor but no pulse) | CPR and **adrenaline** as soon as possible; find and treat the cause |
+
+### 5.2 The cycle
+1. Start CPR, give oxygen, attach the monitor/defibrillator.
+2. **Rhythm check** – pause CPR for no more than a few seconds.
+3. If shockable: charge (CPR continues while charging), "stand clear – oxygen away", shock, and **resume CPR immediately for 2 minutes**.
+4. IV or intra-osseous (IO – into the bone marrow) access.
+5. Medicines as ordered by the team leader – typically **adrenaline 1 mg IV every 3–5 minutes**; in shockable rhythms **amiodarone** after the third shock (300 mg, then 150 mg).
+6. Airway: bag-valve-mask; advanced airway (endotracheal tube or supraglottic airway) when appropriate; with an advanced airway, compressions continue without pauses and one breath is given about every 6 seconds.
+7. Repeat the rhythm check every **2 minutes**; change compressors.
+8. Look for and treat **reversible causes** – the "**Hs and Ts**":
+| Hs | Ts |
+|---|---|
+| Hypoxia (low oxygen) | Tension pneumothorax |
+| Hypovolaemia (blood or fluid loss) | Tamponade (cardiac) |
+| Hydrogen ions (acidosis) | Toxins (poisoning, overdose) |
+| Hypo- / hyperkalaemia (potassium) and other metabolic problems | Thrombosis – pulmonary (embolism) |
+| Hypothermia | Thrombosis – coronary (heart attack) |
+
+### 5.3 Return of spontaneous circulation (ROSC)
+Signs: a pulse returns, BP can be measured, the person starts breathing, moving or coughing, and there is a sudden rise in end-tidal CO₂. The patient is then moved to the ICU for post-resuscitation care (oxygen and BP targets, temperature control, treating the cause).
+
+## 6. Oxygen delivery
+Oxygen is a **prescribed medicine**. Care workers may help set up, observe and report, but must not start or change oxygen without the instruction of a nurse or doctor.
+| Device | Usual flow | Approximate oxygen delivered | Notes |
+|---|---|---|---|
+| Nasal cannula (prongs) | 1–4 L/min | 24–40 % | Comfortable; patient can talk and eat; humidify at higher flows |
+| Simple face mask | 5–10 L/min | 35–60 % | At least 5 L/min to flush out breathed-out CO₂ |
+| Venturi mask | As marked on the colour-coded valve | Fixed 24–60 % | Precise; used for patients with COPD at risk of CO₂ retention |
+| Non-rebreather mask with reservoir bag | 10–15 L/min | 60–90 % | For emergencies; fill the bag before putting it on; the bag should not collapse when the patient breathes in |
+| Bag-valve-mask | 15 L/min | Up to nearly 100 % | For assisted breathing during resuscitation |
+
+Safety: **no smoking, flames, candles, diyas or oil-based creams** near oxygen; secure cylinders upright on a stand or trolley; check the cylinder level and that the flowmeter is set correctly; watch for pressure sores from tubing behind the ears and on the nose; give mouth care (oxygen dries the mouth).
+
+## 7. Suction
+**Oral suction** with a Yankauer tip clears vomit, blood and secretions from the mouth of a patient who cannot clear them, during resuscitation or in unconscious patients. It is done by trained staff: check the suction works, wear PPE, suction only what you can see, never push the tip deep into the throat, and apply suction for no more than 10–15 seconds at a time, giving oxygen between attempts.
+
+## 8. Emergency medicines – the care worker's role
+**Giving medicines (by any route) is the job of authorised nurses, doctors and paramedics.** Care workers and assistants do not prepare or give medicines unless their training, certification and workplace specifically allow a task. In an emergency you may be asked to:
+- Bring the crash trolley, medicine box or a named medicine from the emergency drawer.
+- Read out the name and expiry date on a package so that the nurse can double-check it.
+- Record the time a medicine was given, as dictated.
+- Dispose of empty ampoules and sharps safely.
+
+Basic medication safety ideas everyone should know – the "**rights**" of medication: right **patient**, right **medicine**, right **dose**, right **route**, right **time**, and right **documentation**. Never guess a medicine name; ask if unsure. Some medicines look or sound alike (for example adrenaline 1 mg/ml and 1 mg/10 ml presentations) – this is why checks are done by two people.
+
+## 9. After the emergency
+### 9.1 If resuscitation is successful
+Help prepare for transfer to the ICU; continue observations as directed; clean and restock the crash trolley; the team may hold a short **debrief** to learn from the event.
+
+### 9.2 If resuscitation is stopped
+The decision to stop is made by the team leader. Support the family with dignity and compassion; do not give information yourself – arrange for the doctor to speak to them. Care of the body after death is given according to hospital policy and religious and cultural wishes. It is normal to feel upset after a resuscitation – talk to your supervisor or colleagues.
+
+### 9.3 Do-not-attempt-resuscitation (DNAR) decisions
+For some patients with terminal illness, a senior doctor may make and document a decision, after discussion with the patient or family, that CPR will not be attempted. Only a valid written DNAR order counts – you must not decide yourself. All other care and comfort continue.
+
+## Summary
+- Watch for and report signs of deterioration; call the rapid response team early.
+- In an arrest: shout, press the emergency bell, call the code with exact location, bring the crash trolley, start CPR and note the time.
+- The crash trolley holds a defibrillator, airway, oxygen, suction, IV equipment and emergency medicines – checked daily.
+- Resuscitation teams have clear roles; care workers help with CPR, equipment, recording, crowd control and family support; use closed-loop communication.
+- ACLS: shockable (VF/pVT) – shock then CPR; non-shockable (asystole/PEA) – CPR and adrenaline; rhythm check every 2 minutes; treat the Hs and Ts.
+- Oxygen is a prescribed medicine; know the devices and fire safety.
+- Only authorised staff give emergency medicines; know the rights of medication.
+
+## Check your understanding
+1. List five signs that a hospital patient is deteriorating.
+2. What should you do when you find a patient collapsed in the ward?
+3. Name six items found on a crash trolley.
+4. What is the role of the recorder in a resuscitation?
+5. Which rhythms are shockable and which are not?
+6. List the Hs and Ts.
+7. What flow rate is used for a non-rebreather mask?
+8. What is closed-loop communication?
+
+## Answers
+1. Any five: breathing rate above 25 or below 8, falling SpO₂, pulse above 130 or below 40, systolic BP below 90, new confusion or drowsiness, low urine output, chest pain, high early warning score.
+2. Shout for help and press the emergency bell; check response and breathing; have a colleague call the code with the exact location and bring the crash trolley and defibrillator; start CPR; note the time.
+3. Any six: defibrillator, bag-valve-mask, oral airways, laryngoscope and endotracheal tubes, suction unit and Yankauer tip, oxygen masks and cylinder, IV cannulae and fluids, syringes, emergency medicines such as adrenaline and amiodarone, CPR board, gloves.
+4. To record the times of the arrest, CPR, each shock, each medicine and dose, and each rhythm check, and to remind the team leader when 2 minutes have passed and when the next dose is due.
+5. Shockable: ventricular fibrillation and pulseless ventricular tachycardia. Non-shockable: asystole and pulseless electrical activity.
+6. Hs: hypoxia, hypovolaemia, hydrogen ions (acidosis), hypo-/hyperkalaemia, hypothermia. Ts: tension pneumothorax, tamponade, toxins, thrombosis (pulmonary and coronary).
+7. 10–15 litres per minute (enough to keep the reservoir bag inflated).
+8. The person giving an instruction names who should do it; the receiver repeats it back and then confirms when it has been done.
+
+=== Practical Guide – First Aid and BLS Skills Checklists
+## How to use this guide
+First aid and CPR can only be learned by doing. Practise each skill on manikins and with classmates until you can perform it smoothly. Your trainer will assess you and sign each item. Critical steps are marked ★. Refresh your BLS skills at least every one to two years.
+
+## 1. Scene assessment and primary survey
+- ★ Checks for danger before approaching.
+- Checks response loudly and gently (AVPU).
+- ★ Shouts for help and calls 112/108 with exact location; asks for an AED.
+- ★ Opens the airway with head tilt – chin lift; checks breathing for no more than 10 seconds.
+- Performs a secondary survey with SAMPLE history and head-to-toe check; records vital signs with times.
+- Gives a handover using ATMIST.
+
+## 2. Adult CPR and AED
+- ★ Recognises cardiac arrest (unresponsive, not breathing normally) within 10 seconds.
+- ★ Correct hand position on the lower half of the breastbone.
+- ★ Compression depth 5–6 cm, rate 100–120/min (checked with a feedback manikin or metronome).
+- ★ Full chest recoil; pauses under 10 seconds.
+- Gives 2 effective rescue breaths with visible chest rise using a face shield or bag-valve-mask (two-person).
+- ★ Switches on the AED, places pads correctly, ensures nobody is touching during analysis and shock, and resumes CPR immediately after the shock.
+- Swaps compressors every 2 minutes smoothly.
+
+## 3. Child and infant CPR
+- Checks infant response by tapping the foot; checks the brachial pulse (healthcare workers).
+- ★ Infant compressions with two-thumb encircling technique (or heel of one hand), one-third of chest depth (about 4 cm).
+- Infant breaths covering mouth and nose, head neutral.
+- ★ Uses 15:2 for two-rescuer child and infant CPR.
+- Selects paediatric pads or places adult pads front and back on a small child.
+
+## 4. Recovery position and choking
+- ★ Places an unconscious breathing casualty in the recovery position and continues to check breathing.
+- Demonstrates log-roll with a team for suspected spinal injury.
+- ★ Adult choking: alternates 5 back blows and 5 abdominal thrusts with correct hand position.
+- Uses chest thrusts for a pregnant or obese casualty.
+- ★ Infant choking: 5 back blows head down along the forearm, 5 chest thrusts; no abdominal thrusts; no blind finger sweeps.
+- Starts CPR when a choking casualty becomes unresponsive.
+
+## 5. Bleeding, shock and wounds
+- ★ Controls severe bleeding with direct pressure and a pressure bandage.
+- Applies a tourniquet correctly on a manikin and records the time (if part of the course).
+- Pads around an embedded object.
+- ★ Recognises and treats shock (lie down, warm, nothing by mouth, monitor).
+- Cleans and dresses a minor wound; advises on tetanus.
+- Manages a nosebleed correctly.
+
+## 6. Burns, fractures and bandaging
+- ★ Cools a simulated burn under running water for 20 minutes (explains timing) and covers with cling film.
+- Applies an arm sling and an elevation sling.
+- Applies a splint to a forearm and to a leg, checking CSM before and after.
+- Applies spiral and figure-of-eight bandages.
+- Demonstrates manual in-line stabilisation of the head and neck.
+
+## 7. Medical emergencies
+- Role-plays recognition and first aid for heart attack, stroke (BE-FAST), seizure, hypoglycaemia, asthma (with inhaler and spacer), anaphylaxis (trainer auto-injector), fainting and poisoning.
+- ★ States what must NOT be done in seizures, snake bite and poisoning.
+- Demonstrates snake bite immobilisation (R.I.G.H.T.) and dog bite wound washing.
+
+## 8. Hospital emergency (mock code)
+- ★ Raises the alarm, calls the code with exact location, starts CPR.
+- Brings and positions the crash trolley; places the CPR board.
+- Checks the crash trolley using the checklist.
+- Acts as recorder during a mock code, recording times accurately.
+- Uses closed-loop communication.
+- Sets up nasal cannula and non-rebreather mask on a manikin as instructed, and states oxygen safety rules.
+
+## Self-check: am I ready?
+- I can recognise cardiac arrest and start high-quality CPR within seconds.
+- I can use an AED safely.
+- I can manage choking, severe bleeding, shock, burns and fractures.
+- I can recognise heart attack, stroke, seizures, diabetic emergencies and anaphylaxis and give the right first aid.
+- I know what NOT to do, and I know when and how to call for help.

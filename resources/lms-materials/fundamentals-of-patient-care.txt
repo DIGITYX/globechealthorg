@@ -1,0 +1,797 @@
+SUBJECT: Fundamentals of Patient Care
+ALSO: Patient Care and Hygiene
+
+=== Unit 1 – Person-centred Care, Communication and Comfort: Study Notes
+## What you will learn in this unit
+- What person-centred care means
+- Activities of daily living (ADLs) and levels of dependence
+- Communicating with patients and families, including those with special needs
+- Privacy, dignity and cultural respect during care
+- The general steps common to every care procedure
+- Comfort, rest and sleep
+- Safety in daily care, including restraints
+
+> Why this matters to you: patients remember how they were treated long after they forget the details of their illness. Kindness, respect and good communication are as important as technical skill – and they make every procedure safer.
+
+## 1. Person-centred care
+**Person-centred care** means planning and giving care around the needs, wishes, values and abilities of each individual – not around the routine of the ward or the convenience of staff.
+- Treat the patient as a **person**, not as "bed 12" or "the diabetic".
+- Ask about their preferences – how they like to be addressed, when they like to bathe, what food they like, who they want to be involved.
+- Encourage **independence**: let patients do as much as they safely can for themselves, even if it is slower. Doing everything for them makes them weaker and more dependent.
+- Involve the **family** as the patient wishes.
+- Respect **choices**, including the right to refuse.
+- Consider the whole person: physical, emotional, social, cultural and spiritual needs.
+
+## 2. Activities of daily living (ADLs)
+| Basic ADLs | Instrumental ADLs (for living independently) |
+|---|---|
+| Bathing and personal hygiene | Cooking and preparing meals |
+| Dressing | Shopping |
+| Eating | Managing money |
+| Toileting and continence | Using the phone |
+| Moving – getting in and out of bed or chair (transferring), walking | Housework and laundry |
+| Grooming (hair, shaving, nails, teeth) | Taking medicines correctly, using transport |
+
+The care plan describes how much help a patient needs with each activity:
+| Level | Meaning |
+|---|---|
+| Independent | Does the activity alone |
+| Supervision / prompting | Can do it but needs someone to watch, remind or encourage |
+| Partial assistance | Needs help with part of the activity (for example washing the back and feet) |
+| Full assistance (dependent) | Cannot take part; care is done for them |
+
+Tools such as the **Barthel Index** score ADL ability; use the level written in the care plan and report any change in what the patient can do.
+
+## 3. Communication with patients
+### 3.1 Basic principles
+- **Introduce yourself** by name and role every time: "Hello, I am Ritu, the patient care assistant. I have come to help you wash."
+- Call the patient by their preferred name and with respect.
+- Sit or bend to their eye level; face them; make appropriate eye contact; use a calm, warm tone.
+- Speak clearly and slowly, in simple words and in the patient's language; avoid medical jargon.
+- **Listen actively** – give full attention, nod, do not interrupt, summarise what you heard ("So the pain is worse at night?").
+- Use **open questions** ("How are you feeling today?") to encourage talking and **closed questions** ("Did you sleep well?") to check facts.
+- Check understanding – ask the patient to repeat back important information.
+- **Non-verbal communication** – facial expression, posture, touch and tone often say more than words. A gentle touch on the hand can comfort, but ask or watch for signs that touch is unwelcome.
+- Explain **before** you do anything and keep explaining as you go.
+
+### 3.2 Barriers to communication
+Pain, fear, anxiety, language differences, hearing or sight loss, confusion or dementia, speech problems after a stroke, noise, lack of privacy, rushing, jargon, cultural differences, and the health worker's own attitude.
+
+### 3.3 Communicating with people with special needs
+| Situation | Helpful approach |
+|---|---|
+| Hearing loss | Face the person in good light, get their attention first, speak clearly without shouting, reduce background noise, check hearing aids are in and working, write things down, use gestures |
+| Visual loss | Introduce yourself and say when you are leaving; describe what you are doing; keep belongings in the same place; offer your arm when walking; tell them where food is on the plate using a clock face ("rice at 6 o'clock") |
+| Speech difficulty (after stroke) | Allow time; ask yes/no questions; use picture boards, pen and paper; do not finish sentences for them unless asked; do not pretend to understand |
+| Confusion / dementia | Calm, simple sentences, one instruction at a time; use their name; do not argue; reassure; keep a routine; use familiar objects and photos |
+| Children | Use simple words and play; involve parents; be honest about things that may hurt |
+| Language difference | Use a trained interpreter where possible (family members may not translate accurately, and children should not be used for sensitive topics) |
+| Angry or upset patient or relative | Stay calm, listen, acknowledge the feeling ("I can see you are upset"), do not argue or take it personally, keep yourself safe, inform your supervisor |
+
+## 4. Privacy, dignity and respect
+- Knock and wait before entering; close doors and draw curtains during personal care.
+- **Expose only the part of the body being cared for**; keep the rest covered with a sheet or towel.
+- Do not leave patients waiting on a bedpan or commode longer than necessary.
+- Ensure clothing is clean, decent and properly fastened.
+- Respect **modesty** – offer a care worker of the same gender for intimate care where possible.
+- Respect **cultural and religious practices** – for example the wish to wash with running water, to use the left hand only for certain purposes, keeping prayer time, wearing religious items (sacred thread, bangles, turban, hijab, kara) – remove them only with consent and when necessary, and keep them safe.
+- Respect dietary customs (vegetarian, halal, fasting).
+- Do not discuss the patient in front of others; maintain confidentiality.
+- Never use disrespectful nicknames, raise your voice or show disgust.
+
+## 5. General steps for every care procedure
+Before:
+1. Check the care plan or instructions.
+2. **Hand hygiene**.
+3. **Identify** the patient (two identifiers).
+4. **Introduce** yourself, **explain** the procedure and get **consent**.
+5. Gather the equipment so you do not have to leave the patient.
+6. Provide **privacy**.
+7. Raise the bed to a comfortable working height (protect your back); lock the wheels; lower the side rail on your side only.
+8. Wear gloves and other PPE as needed.
+
+During:
+9. Use safe, correct technique; encourage the patient to help; keep them covered and warm; observe their skin and condition; talk to them.
+
+After:
+10. Make the patient comfortable and safe: bed **lowered**, wheels locked, **side rails** as per the care plan, **call bell** and personal items **within reach**.
+11. Remove PPE; clean and store equipment; dispose of waste and linen correctly.
+12. **Hand hygiene**.
+13. **Record** what was done and what you observed; **report** anything unusual.
+
+## 6. Comfort, rest and sleep
+### 6.1 Comfort
+Comfort is helped by a clean body and bed, correct positioning with pillows, a comfortable room temperature, fresh air, quiet, pain relief, emptying the bladder and bowels, food and drink, and kind company. Ask "Is there anything that would make you more comfortable?"
+
+### 6.2 Rest and sleep
+Sleep helps healing, mood, memory and immunity. Adults need about 7–9 hours; older people often sleep less deeply and wake more at night; children and infants need more.
+Factors that disturb sleep in hospital: noise, lights, pain, worry, unfamiliar bed, frequent observations, needing to pass urine, breathlessness, hunger, caffeine, daytime naps, some medicines.
+Ways to promote sleep:
+- Keep a regular bedtime routine (wash, toilet, change of clothes, prayers or reading if the patient wishes).
+- Reduce noise and light at night; group care tasks to avoid waking patients unnecessarily.
+- Comfortable position, clean dry bed, right temperature, extra blanket if needed.
+- Relieve pain (inform the nurse), empty the bladder before sleep.
+- Warm milk or a light snack if allowed; avoid tea, coffee and heavy meals in the evening.
+- Back massage if allowed and wanted.
+- Listen to worries; reassure.
+Report sleeplessness, confusion at night, snoring with pauses in breathing, or excessive daytime sleepiness.
+
+## 7. Safety in daily care
+- Keep the **bed at its lowest** position when you are not working, with wheels locked.
+- **Call bell**, water, glasses, hearing aid and phone within reach.
+- Keep floors dry and clear; good lighting, night lights.
+- Non-slip footwear; walking aids within reach.
+- Check water temperature before bathing (about 40–43 °C for a bath – test with a bath thermometer or your elbow); people with diabetes or reduced sensation can be burned easily.
+- Identify patients correctly before every care task.
+- Report broken equipment; do not use it.
+
+### 7.1 Restraints
+A **restraint** is anything that restricts a person's movement – straps, mittens, bed rails used to stop someone getting out, tightly tucked sheets, chairs they cannot get up from, and sedating medicines given only to control behaviour. Restraints can cause injury, pressure ulcers, strangulation, falls from climbing over rails, distress and loss of dignity.
+- Use **alternatives first**: find the cause of agitation (pain, full bladder, hunger, fear, infection), more supervision, low bed with floor mats, bed and chair alarms, familiar items, involve the family.
+- A physical restraint may be used only on the **written order of a doctor**, for the shortest time, as a last resort to prevent harm, using approved devices applied correctly (two fingers' space, quick-release ties fixed to the bed frame, not the side rails).
+- Check the patient at least every **15–30 minutes**; release and reposition, offer toilet, fluids and food at least every 2 hours; check circulation and skin; document.
+
+## Summary
+- Person-centred care respects each patient's needs, wishes and independence.
+- ADLs include bathing, dressing, eating, toileting, moving and grooming; the care plan states the level of help.
+- Introduce yourself, explain, listen and adapt communication to the person's needs.
+- Protect privacy, dignity and cultural and religious practices.
+- Follow the common before–during–after steps for every procedure.
+- Promote comfort and sleep; keep the patient safe; restraints only as a last resort on a doctor's order.
+
+## Check your understanding
+1. What is person-centred care? Give three examples.
+2. List six basic activities of daily living.
+3. How would you communicate with a patient who has a hearing loss?
+4. Name six ways to protect a patient's privacy and dignity.
+5. What are the safety checks you must do before leaving a patient's bedside?
+6. List six ways to help a patient sleep in hospital.
+7. What must be done when a patient is in a physical restraint?
+
+## Answers
+1. Care planned around the individual's needs, wishes and values. Examples: asking how they wish to be addressed; letting them choose bath time; encouraging them to wash their own face and hands; involving family as they wish.
+2. Bathing, dressing, eating, toileting/continence, transferring and walking, grooming.
+3. Get attention first, face them in good light, speak clearly without shouting, reduce noise, check the hearing aid, use writing and gestures, check understanding.
+4. Any six: knock before entering; close curtains; expose only the area being cared for; same-gender carer for intimate care where possible; do not leave on bedpans; keep clothing decent; respect religious items and customs; confidentiality; respectful language.
+5. Bed at its lowest height and wheels locked, side rails as per care plan, call bell and personal items within reach, patient comfortable, area tidy and floor dry.
+6. Any six: regular bedtime routine, less noise and light, grouping care, comfortable position and bed, pain relief, emptying the bladder, avoiding caffeine, warm drink if allowed, back massage, listening to worries.
+7. A written doctor's order; correct application with two fingers' space and quick-release ties on the bed frame; checks every 15–30 minutes; release, reposition, toilet, fluids and food at least every 2 hours; check skin and circulation; documentation.
+
+=== Unit 2 – Personal Hygiene: Bathing, Oral, Hair, Nail, Eye and Perineal Care: Study Notes
+## What you will learn in this unit
+- Why personal hygiene matters to health and well-being
+- Types of bath and how to give a complete bed bath
+- Oral care, including dentures and care of unconscious patients
+- Hair care, shampoo in bed and management of head lice
+- Nail and foot care, shaving, eye, ear and nose care
+- Perineal care
+- Dressing and undressing patients, including those with IV lines and weak limbs
+
+> Why this matters to you: personal hygiene is one of the main tasks of a care worker. Done well, it prevents infection and pressure ulcers, improves comfort and self-respect, and gives you a valuable chance to observe the patient's skin and condition.
+
+## 1. Why hygiene matters
+- Removes sweat, oil, dead skin, dirt and germs – prevents skin and wound infections and bad odour.
+- Stimulates circulation and gives gentle exercise.
+- Gives a chance to **observe** the skin (redness over bony areas, rashes, bruises, swelling, wounds), joints, mood and mobility.
+- Refreshes and relaxes; improves self-esteem and dignity.
+- Builds trust and allows conversation.
+
+Hygiene needs depend on the patient's condition, culture, preferences and ability. Some patients prefer bathing at particular times or with running water; respect this where possible.
+
+## 2. Types of bath
+| Type | Who it is for |
+|---|---|
+| Shower or tub bath | Patients who can walk to the bathroom (with help and a shower chair if needed) |
+| **Complete bed bath** | Patients on bed rest who cannot wash themselves |
+| **Partial bed bath** | Washing the face, hands, axillae (armpits), back and perineal area only – for patients who can do part themselves or do not need a full bath daily |
+| Assisted bath | The patient washes what they can; you help with the rest |
+| Therapeutic bath | Medicated baths (for example for skin conditions), sitz bath (warm water bath for the perineum after childbirth or rectal surgery) – as ordered |
+
+## 3. Complete bed bath
+### 3.1 Equipment
+Basin of warm water (test with a bath thermometer – about 43–46 °C for a bed bath as it cools quickly, or with your elbow), mild soap or liquid cleanser (as per patient preference/policy), two washcloths or disposable wipes, two bath towels, a bath blanket or sheet, clean clothes or gown, clean linen, lotion or moisturiser, comb, nail clippers, gloves, laundry bag and waste bag, screen.
+
+### 3.2 Procedure
+1. Check the care plan; hand hygiene; identify; explain and get consent; offer the bedpan or urinal first.
+2. Close windows and doors (no draughts); provide privacy; room comfortably warm.
+3. Raise the bed to working height, lock wheels, lower the side rail on your side.
+4. Remove the top linen, keeping the patient covered with a bath blanket or sheet. Remove the gown (if there is an IV line, see section 9).
+5. Wear gloves (always for perineal care and when there may be contact with body fluids).
+6. **Eyes**: with water only (no soap), wipe each eye from the **inner corner to the outer corner**, using a different part of the cloth for each eye.
+7. **Face, ears and neck**: wash with or without soap as the patient prefers; rinse and pat dry.
+8. **Arms and hands**: place a towel under the far arm; wash from the **wrist to the armpit** with long firm strokes (helps venous return), rinse and dry well, including the armpit. Soak the hands in the basin if possible; clean the nails. Repeat for the near arm.
+9. **Chest**: cover with a towel; wash, rinse and dry; for women lift the breasts and dry carefully underneath (skin folds stay moist and can get fungal infections).
+10. **Abdomen**: wash, rinse and dry, paying attention to the navel and skin folds.
+11. **Change the water** whenever it becomes cool, soapy or dirty, and always after washing the perineum.
+12. **Legs and feet**: towel under the far leg; wash from the **ankle to the knee and up to the thigh**; wash the feet (soak if possible), **dry carefully between the toes**. Repeat for the near leg. Look at the heels and between the toes for redness, cracks or sores.
+13. **Back and buttocks**: turn the patient onto the side facing away from you (with help, using safe moving technique); wash, rinse and dry the back of the neck, back and buttocks with long firm strokes. Check the **sacrum, shoulder blades, hips, elbows and heels** for pressure damage. Apply moisturiser to dry skin (do not massage reddened bony areas).
+14. **Perineal care** (section 8) – fresh water, new cloth, gloves.
+15. Put on clean clothes; comb hair; trim nails if allowed; make the bed with clean linen.
+16. Return the patient to a comfortable position; lower the bed; call bell in reach.
+17. Clean the equipment; dispose of linen and waste; remove gloves; hand hygiene.
+18. Record (bath given, skin condition, any redness, sores, rash or other observations) and report abnormalities.
+
+> Work from **clean to dirty** areas and from **top to bottom**: eyes → face → arms → chest → abdomen → legs → back → perineum last.
+
+## 4. Oral care
+Good oral hygiene prevents tooth decay, gum disease, mouth ulcers, bad breath and fungal infections (thrush), and helps prevent **pneumonia** in sick and older patients (germs from the mouth can be breathed into the lungs). Patients who are unconscious, on oxygen, nil by mouth, dehydrated, on chemotherapy or with a fever need more frequent mouth care (every 2–4 hours as per the care plan).
+
+### 4.1 Patients who can help themselves
+Provide a soft toothbrush, toothpaste, water, a bowl and towel; sit them upright; help as needed. Brush at least twice a day, all surfaces of the teeth, gums and tongue, for about 2 minutes.
+
+### 4.2 Brushing for a dependent patient
+1. Prepare, explain, privacy, gloves; sit the patient upright or on the side with a towel under the chin.
+2. Use a soft brush with a small amount of fluoride toothpaste; brush the teeth at an angle of 45° to the gum line using small circular strokes; clean the inner, outer and biting surfaces; gently brush the tongue.
+3. Let the patient rinse and spit into a bowl (or wipe the mouth with a moist swab if they cannot rinse).
+4. Dry the lips; apply a lip moisturiser.
+5. Look for bleeding gums, ulcers, white patches (thrush), loose teeth or pain, and report.
+
+### 4.3 Denture care
+1. Ask the patient to remove the dentures, or remove them gently wearing gloves: upper denture first (break the seal by gently rocking it down), then the lower.
+2. Hold them over a basin lined with a towel or water (to avoid breaking if dropped).
+3. Brush all surfaces with a denture brush and denture cleaner or mild soap under **cool** running water (hot water can warp them).
+4. Clean the patient's gums and tongue with a soft brush or swab; let them rinse.
+5. Re-insert or, if removed at night, store in a **labelled denture cup** with water or soaking solution.
+6. Never wrap dentures in tissue (they may be thrown away). Lost dentures are a common and distressing problem – handle with care and document.
+
+### 4.4 Oral care for an unconscious patient
+These patients cannot swallow and may breathe secretions into the lungs.
+1. Position on the **side** with the head turned towards you and a towel and kidney tray under the mouth (or head of the bed raised with the head turned).
+2. Explain what you are doing – hearing may be present.
+3. Use a soft toothbrush or foam swab **moistened (not dripping)** with water or the solution in the care plan; never pour fluid into the mouth.
+4. Do not put your fingers in the mouth; use a padded mouth prop if needed.
+5. Clean teeth, gums, tongue, inner cheeks and the roof of the mouth gently; use **suction** if available and trained.
+6. Apply lip moisturiser. Record and report the condition of the mouth.
+
+## 5. Hair care
+- Comb or brush hair daily, according to the patient's style and culture; start at the ends and work towards the scalp to remove tangles gently; long hair can be braided (with consent) to prevent tangling.
+- Observe the scalp for dandruff, sores, lice or hair loss.
+- Respect religious practices (for example Sikh patients may not wish their hair to be cut; keep the comb (kangha) and turban safe).
+
+### 5.1 Shampoo in bed
+1. Check that it is allowed (not for patients with head or neck injury or some spinal conditions without an order).
+2. Position the patient flat with the head at the edge of the bed, protecting the bed with a waterproof sheet; use a shampoo tray or trough draining into a bucket.
+3. Protect the eyes with a folded washcloth; put cotton in the ears if needed.
+4. Wet the hair with warm water from a jug, apply shampoo, massage the scalp with the fingertips (not nails), rinse well.
+5. Dry with a towel and a hair dryer on a cool setting if available; comb; make the patient comfortable.
+
+### 5.2 Head lice (pediculosis)
+Signs: itching, lice and their eggs (nits – tiny white specks firmly attached to hair shafts near the scalp). Treatment with medicated lotion is given as prescribed, then combing with a fine-toothed comb; wear gloves; wash linen and clothes in hot water; tell the nurse (family members may need treatment); handle with sensitivity and without embarrassing the patient.
+
+## 6. Nail and foot care
+- Soak the hands or feet in warm water for a few minutes to soften the nails.
+- Clean under the nails with an orange stick.
+- Cut **fingernails** following the curve of the finger; cut **toenails straight across** (prevents ingrown nails); file rough edges.
+- **Do not cut the nails** of patients with diabetes, poor circulation, thick or ingrown nails, or those on blood thinners unless allowed by the care plan – a small cut can lead to a serious infection; refer to the nurse or a podiatrist.
+- Dry well between the toes; apply moisturiser to dry skin but **not between the toes**.
+- Inspect the feet daily (especially in diabetics) for cuts, blisters, cracks, colour changes and swelling; report.
+
+## 7. Shaving, eye, ear and nose care
+### 7.1 Shaving
+Ask the patient's preference (beard, moustache and shaving may have religious or cultural meaning). Use the patient's own razor or a disposable one; an **electric razor** is safer for patients on anticoagulants or with low platelets. Soften the skin with warm water and lather; hold the skin taut; shave in the direction of hair growth with short strokes; rinse and dry; apply after-shave lotion only if desired. Dispose of disposable razors in the sharps container. Never share razors.
+
+### 7.2 Eye care
+Clean from the inner to the outer corner with sterile water or saline and a separate swab for each eye. Unconscious patients whose eyes do not close completely need special eye care (lubricating drops or gel and protection as prescribed) to prevent drying and corneal damage. Clean and store spectacles safely in a labelled case.
+
+### 7.3 Ear care
+Clean the outer ear and behind the ear with a washcloth; **never insert cotton buds or other objects into the ear canal**. Clean hearing aids as per instructions, switch off and store safely at night, check batteries.
+
+### 7.4 Nose care
+Clean the outside of the nostrils with a moist swab; for patients with nasal oxygen or a nasogastric tube, check for pressure sores and dryness and report.
+
+## 8. Perineal care
+Perineal care is cleaning the genital and anal area. It prevents infection (including urinary infection) and skin breakdown, and controls odour. It is especially important for patients who are incontinent, have a catheter, have had childbirth or surgery in this area, or are menstruating.
+
+General rules: privacy and dignity; same-gender carer where possible; **gloves**; warm water and mild soap or perineal cleanser; a separate cloth or wipe for each stroke or a fresh part of the cloth; **clean from front to back** (urethra towards the anus) – from the cleanest area to the dirtiest.
+
+### 8.1 Female perineal care
+1. Position on the back with knees bent and apart (dorsal recumbent), covered with a sheet folded like a diamond; protective pad under the buttocks.
+2. Separate the labia; wash with single downward strokes from front (pubic area) to back – first one side, then the other, then the centre – using a clean part of the cloth for each stroke.
+3. Rinse the same way and pat dry.
+4. Turn the patient to the side and clean the anal area from front to back.
+5. If the patient has a catheter, clean around the catheter as in the catheter care procedure.
+
+### 8.2 Male perineal care
+1. Position on the back; cover; pad under the buttocks.
+2. Hold the penis gently; if the patient is uncircumcised, gently **pull back the foreskin**, wash the tip of the penis in a circular motion from the urethral opening outward, rinse and dry, and **always return the foreskin** to its normal position (leaving it pulled back causes painful swelling – paraphimosis).
+3. Wash the shaft with downward strokes, then the scrotum, lifting it to clean underneath.
+4. Turn the patient and clean the anal area from front to back.
+
+After perineal care, check the skin for redness, rashes, sores, discharge or swelling and report. Apply a barrier cream as per the care plan for patients with incontinence.
+
+## 9. Dressing and undressing
+- Encourage the patient to choose their clothes and to dress themselves as far as possible.
+- Clothes should be clean, comfortable, loose and easy to put on; front-opening garments are easier.
+- **Weak or injured side**: **undress the strong side first** and **dress the weak (affected) side first** ("first on, last off" for the weak arm).
+- **IV line**: to remove a gown, take the sleeve off the arm without the IV first; then slide the sleeve down the IV arm, over the cannula and tubing, and pass the **IV bag (with the tubing) through the sleeve**, keeping the bag above the IV site; to put on, pass the bag and tubing through the sleeve of the clean gown first, then the IV arm, then the other arm. Never disconnect the IV tubing yourself; check the drip is running afterwards and tell the nurse if it is not. (Do not do this with an infusion pump – ask the nurse.)
+- Put on non-slip footwear when the patient will walk.
+
+## Summary
+- Hygiene prevents infection and skin damage, improves comfort and dignity, and allows observation.
+- Bed bath: warm water, privacy, top to bottom and clean to dirty, change water often, check pressure areas, perineum last.
+- Mouth care at least twice daily – more often for unconscious, nil-by-mouth and oxygen patients; care for dentures with cool water; unconscious patients on their side, moist (not wet) swabs.
+- Hair, nail, foot, eye, ear and nose care: be gentle; toenails straight across; do not cut nails of diabetic patients unless allowed; no cotton buds in ears.
+- Perineal care: gloves, front to back, a clean part of the cloth for each stroke; return the foreskin.
+- Dress the weak side first and undress it last; handle IV lines carefully.
+
+## Check your understanding
+1. Give five benefits of a bed bath.
+2. In what order should the body be washed during a complete bed bath?
+3. How should the eyes be cleaned?
+4. Describe oral care for an unconscious patient.
+5. How should dentures be cleaned and stored?
+6. Why should toenails be cut straight across, and when should you not cut a patient's nails?
+7. Why must perineal care be done from front to back?
+8. Which arm is dressed first in a patient with a weak left arm?
+
+## Answers
+1. Any five: removes dirt and germs, prevents infection and odour, stimulates circulation, allows skin and pressure-area observation, refreshes and relaxes, improves self-esteem, gives exercise and a chance to talk.
+2. Eyes, face, ears and neck, arms and hands, chest, abdomen, legs and feet, back and buttocks, perineum last.
+3. With water or saline only, from the inner corner to the outer corner, using a separate swab or part of the cloth for each eye.
+4. Position on the side with the head turned and a towel and tray under the mouth; explain; use a soft brush or swab moistened but not dripping; no fingers in the mouth; clean teeth, gums, tongue and cheeks gently; suction if trained; lip moisturiser; record and report.
+5. Remove the upper first, hold over a towel or water-filled basin, brush all surfaces with a denture brush under cool water, clean the gums, re-insert or store in a labelled denture cup with water or soaking solution; never wrap in tissue.
+6. To prevent ingrown toenails. Do not cut the nails of patients with diabetes, poor circulation, thick or ingrown nails, or on blood thinners unless the care plan allows – refer to the nurse or podiatrist.
+7. To avoid carrying germs from the anal area to the urethra and vagina, which causes urinary and genital infections.
+8. The weak (left) arm is dressed first and undressed last.
+
+=== Unit 3 – Bed Making and the Patient's Unit: Study Notes
+## What you will learn in this unit
+- Principles of bed making and linen handling
+- Types of beds and their purposes
+- How to make an unoccupied (closed and open) bed
+- How to make an occupied bed
+- How to prepare a post-operative (surgical) bed
+- Comfort devices and positioning aids
+- Terminal cleaning of the patient unit
+
+> Why this matters to you: patients spend most of their time in bed. A clean, dry, smooth and safe bed prevents pressure ulcers and infection, and makes the patient comfortable. Correct linen handling protects everyone from infection.
+
+## 1. Principles of bed making
+- **Hand hygiene** before and after; wear gloves and an apron if linen is soiled.
+- Collect all linen before starting; take only what is needed into the patient's room (extra linen taken into an isolation room cannot be returned).
+- Never **shake** linen – it spreads dust and germs.
+- Hold dirty linen **away from your uniform**; never put it on the floor, the bedside locker or another bed; place it straight into the **linen bag** or hamper at the bedside.
+- Soiled linen (blood, body fluids) goes into the designated colour-coded bag as per hospital policy; infected linen is handled with extra precautions.
+- The bottom sheet must be **tight, smooth and wrinkle-free** – wrinkles and crumbs cause pressure ulcers.
+- Use **mitred (hospital) corners** to keep sheets in place.
+- Raise the bed to working height; lock wheels; work on one side completely before moving to the other to save time and steps (good body mechanics).
+- Open ends of pillowcases face **away** from the door; seams of sheets face **away from the patient** (downward).
+- Change linen whenever it is wet, soiled or damp – and at least as per policy (often daily in hospitals).
+
+## 2. Types of beds
+| Bed | Purpose |
+|---|---|
+| **Closed bed** | Unoccupied bed made with the top sheet and blanket pulled up to the head; keeps the bed clean for a new admission |
+| **Open bed** | Unoccupied bed with the top linen fan-folded to the foot, ready for a patient who is up or arriving |
+| **Occupied bed** | Made with the patient in it, when the patient cannot get out of bed |
+| **Post-operative (surgical / anaesthetic) bed** | Prepared to receive a patient returning from the OT; top linen fan-folded to the side so the patient can be easily moved in |
+| **Cardiac bed** | Patient in a sitting (high Fowler's) position with back support – for breathless patients |
+| **Fracture bed** | Firm base (board under the mattress), with traction frame or cradle as needed |
+| **Amputation bed** | Bed cradle to keep linen off the stump |
+| **Divided bed** | Top linen in two parts, so the legs or the upper body can be uncovered separately |
+
+Special mattresses: **pressure-relieving** (high-specification foam, alternating-pressure air mattresses) for patients at risk of pressure ulcers; ensure air mattresses are switched on and correctly inflated.
+
+## 3. Linen required (typical)
+Mattress cover (waterproof), bottom sheet, draw sheet (and waterproof draw sheet / incontinence pad if needed), top sheet, blanket or bedspread, pillow and pillowcase(s), plus laundry bag.
+
+## 4. Making an unoccupied (closed) bed
+1. Hand hygiene; collect linen in the order of use (the first item you will use on top of the pile).
+2. Raise the bed, lock wheels, flatten it; move the locker and chair aside; place the chair at the foot to hold the clean linen.
+3. Remove used linen one piece at a time, rolling it away from you and folding it inwards; put it straight into the linen bag.
+4. Clean the mattress and bed frame as per policy; check the mattress for damage.
+5. **Bottom sheet**: place it with the centre fold in the centre of the bed; open it; tuck it in firmly at the head; make a **mitred corner** at the head; tuck in along the side.
+6. **Draw sheet** (and waterproof sheet if used) across the middle of the bed (from about the patient's shoulders to the knees); tuck in.
+7. **Top sheet**: place it wrong side up, top edge level with the head of the mattress; then **blanket** about 15–20 cm below the top of the sheet; then the bedspread.
+8. Fold the top of the sheet back over the blanket to make a cuff; tuck in the foot of the top linen together and make mitred corners at the foot. Leave a small **toe pleat** (a fold across the foot of the bed) so the linen does not press on the patient's toes.
+9. Go to the other side and repeat, pulling the bottom sheet very tight.
+10. Put on the pillowcase without shaking the pillow and place it at the head with the open end away from the door.
+11. For an **open bed**, fan-fold the top linen down to the foot of the bed.
+12. Lower the bed; lock the wheels; replace the locker, chair and call bell; dispose of the linen bag; hand hygiene.
+
+### 4.1 Mitred corner
+1. Tuck the sheet under the mattress at the head (or foot).
+2. Lift the hanging side edge of the sheet up onto the mattress at about 45°, forming a triangle.
+3. Tuck the part of the sheet hanging below the triangle under the mattress.
+4. Bring the triangle down and tuck it under the mattress along the side.
+
+## 5. Making an occupied bed
+Used when the patient cannot get out of bed. Two people make it safer and easier.
+1. Check the care plan for positioning restrictions (spinal injury, fractures, drains, traction). Hand hygiene; identify; explain; privacy; gloves if needed.
+2. Raise the bed to working height; flatten if allowed; lock wheels; remove the top linen except a sheet or bath blanket to cover the patient.
+3. With a helper on the opposite side (or the side rail up on that side), **turn the patient onto the side** facing away from you, using safe moving technique; ensure they are secure and comfortable, with the pillow under their head.
+4. **Roll the used bottom linen** (draw sheet and bottom sheet) towards the patient and tuck it close against their back.
+5. Clean the exposed half of the mattress if needed.
+6. Place the **clean bottom sheet** with the centre fold in the middle of the bed; tuck in at the head with a mitred corner and along the side; **fan-fold or roll the other half** close to the patient, tucking it under the used linen roll. Add a clean draw sheet the same way.
+7. Explain that they will roll over a "bump"; **turn the patient** onto the clean side towards you (raise your side rail or have your helper guard).
+8. Move to the other side; **remove the used linen**, rolling it inward, into the linen bag.
+9. Pull the clean bottom sheet and draw sheet through; tuck in tightly with a mitred corner – no wrinkles.
+10. Turn the patient onto the back; position comfortably.
+11. Place the clean top sheet over the cover sheet; ask the patient to hold it (if able) while you pull out the used cover sheet from underneath; add the blanket; tuck in at the foot with a **toe pleat**; mitre the corners.
+12. Change the pillowcase (support the patient's head while removing the pillow).
+13. Make the patient comfortable; bed lowered; side rails as per plan; call bell within reach.
+14. Dispose of linen, remove gloves, hand hygiene, record and report any observations (skin condition, pain, breathing).
+
+> Throughout, keep the patient covered, talk to them, watch their face for pain or breathlessness, and check tubes, drains and catheters are not pulled.
+
+## 6. Post-operative (surgical) bed
+Prepared while the patient is in the operation theatre:
+1. Make the bottom of the bed as for a closed bed with a waterproof draw sheet and pad (for drainage, vomiting or bleeding).
+2. **Fan-fold the top linen lengthwise to the far side** (or to the foot) so the patient can be moved easily from the trolley.
+3. Remove the pillow or place it upright against the head of the bed (head position as per instructions).
+4. Keep ready at the bedside: **vital signs equipment** (BP apparatus, thermometer, pulse oximeter), **oxygen** and **suction** (checked and working), a kidney tray and tissues, IV stand, extra blankets, a chart for observations, and drainage bag hangers if needed.
+5. Raise the bed to trolley height; lock the wheels; move furniture to make space for the trolley.
+After the patient is transferred: cover, make comfortable, check the airway and breathing, and start observations as ordered.
+
+## 7. Comfort devices and positioning aids
+| Device | Use |
+|---|---|
+| Pillows | Support head, limbs and back; keep bony points apart (between knees) |
+| Backrest / adjustable bed head | Sitting up for breathing, eating |
+| **Bed cradle** | Keeps the weight of bed linen off the legs and feet (burns, fractures, wounds, amputations, gout) |
+| **Footboard / foot support** | Keeps the feet at right angles to prevent foot drop |
+| Heel protectors / pillows under calves | Float the heels off the bed to prevent heel pressure ulcers |
+| Trochanter roll | A rolled towel along the outside of the thigh to prevent the leg rolling outward |
+| Hand rolls | Keep the fingers slightly bent to prevent contractures |
+| Sandbags | Keep a part in position (for example after some surgeries) |
+| Over-bed table | For meals and activities |
+| **Side rails** | Prevent falls when used as per the care plan – risk of entrapment in confused patients |
+| Monkey bar (trapeze) | Lets patients help move themselves in bed |
+| Air-ring (donut) cushions | **Not recommended** – they reduce blood flow to the area inside the ring |
+
+## 8. Terminal cleaning of the unit
+After discharge, transfer or death:
+1. Wear gloves and an apron (more PPE for isolation rooms).
+2. Strip all linen into the linen bag; discard disposable items correctly.
+3. Clean the mattress, bed frame, side rails, locker, over-bed table, chair, call bell, light and equipment with detergent and disinfectant as per policy, from clean to dirty and top to bottom.
+4. Clean or send reusable equipment for reprocessing.
+5. Leave the area to dry; make a **closed bed**; restock supplies.
+6. For infectious patients, follow the special cleaning procedure (and allow the recommended time before the next admission for airborne infections).
+
+## Summary
+- Never shake linen; keep dirty linen away from your uniform and off the floor; bag it at the bedside.
+- Keep the bottom sheet tight and wrinkle-free; use mitred corners and a toe pleat.
+- Know the closed, open, occupied and post-operative beds and when each is used.
+- Occupied bed: turn the patient, roll the old linen in, place clean linen, roll the patient over, pull through, tuck in tightly.
+- Post-operative bed: top linen fan-folded to the side, waterproof protection, vital signs, oxygen and suction ready.
+- Use comfort devices correctly; avoid donut rings.
+
+## Check your understanding
+1. List six rules for handling linen.
+2. What is the difference between a closed bed and an open bed?
+3. Why is a toe pleat made?
+4. Describe how to make a mitred corner.
+5. List the main steps of making an occupied bed.
+6. What equipment must be ready at the bedside for a post-operative patient?
+7. What is the purpose of a bed cradle and a footboard?
+
+## Answers
+1. Any six: hand hygiene; never shake linen; hold dirty linen away from your uniform; never put it on the floor or furniture; bag it at the bedside; use colour-coded bags for soiled or infected linen; take only needed linen into isolation rooms; gloves for soiled linen.
+2. A closed bed has the top linen pulled up to the head and is used for a new admission; an open bed has the top linen fan-folded to the foot, ready for the patient to get in.
+3. To allow room for the feet so the tight top linen does not press on the toes (preventing pressure and foot drop).
+4. Tuck the sheet in at the end; lift the side edge onto the mattress at 45° to form a triangle; tuck the hanging part below it under the mattress; bring the triangle down and tuck it in along the side.
+5. Prepare and explain; turn the patient to one side; roll used linen to the patient's back; place clean linen on the free half with the rest rolled against the patient; roll the patient over; remove used linen; pull clean linen through and tuck tightly; change the top linen and pillowcase; make comfortable and safe.
+6. BP apparatus, thermometer, pulse oximeter, oxygen and suction (working), kidney tray and tissues, IV stand, extra blankets, observation chart.
+7. A bed cradle keeps the weight of the bedclothes off the legs and feet; a footboard keeps the feet at a right angle to prevent foot drop.
+
+=== Unit 4 – Skin Integrity, Specimens and Care of Patients with Special Needs: Study Notes
+## What you will learn in this unit
+- Preventing pressure ulcers and caring for at-risk skin
+- Positioning patients in bed
+- Collecting and handling urine, stool and sputum specimens
+- Care of patients with an IV line, catheter, drains or oxygen (care worker role)
+- Care of older people, people with dementia and bed-ridden patients
+- Pre-operative and post-operative care basics
+
+> Why this matters to you: these "advanced" care tasks are where alert, skilled care workers make the biggest difference – spotting the first sign of skin damage, collecting a sample correctly first time, noticing a blocked catheter or a confused older patient.
+
+## 1. Pressure ulcer prevention
+A **pressure ulcer** (pressure injury, bed sore) is damage to skin and underlying tissue, usually over a bony part, caused by pressure, or pressure with shear and friction. It can develop in a few hours in a very ill patient. Most pressure ulcers can be prevented.
+
+### 1.1 Causes and risk factors
+- **Pressure** – squeezes blood vessels between bone and a surface (mattress, chair, device).
+- **Shear** – the skin stays still while the body slides (for example when a patient slides down the bed when sitting up, or is dragged).
+- **Friction** – rubbing of skin against sheets.
+- **Moisture** – sweat, urine and faeces soften the skin.
+- Risk factors: immobility, paralysis, unconsciousness, poor nutrition and dehydration, incontinence, reduced sensation (diabetes, spinal injury), older age, very thin or very heavy patients, poor circulation, low BP, sedation, and medical devices (oxygen tubing, catheters, splints, cervical collars).
+
+Risk is assessed with tools such as the **Braden scale** (sensory perception, moisture, activity, mobility, nutrition, friction and shear – a lower score means higher risk) on admission and regularly.
+
+### 1.2 Pressure points
+| Position | Pressure points |
+|---|---|
+| Lying on the back (supine) | Back of the head, shoulder blades, elbows, **sacrum and coccyx**, **heels** |
+| Lying on the side | Ear, shoulder, ribs, **hip (greater trochanter)**, side of the knee, ankle bone |
+| Lying face down (prone) | Forehead, cheek, ear, chest, knees, toes, genitals |
+| Sitting | Shoulder blades, sacrum, **ischial tuberosities (sitting bones)**, back of the thighs, heels |
+
+### 1.3 Prevention – the "SSKIN" approach
+- **S – Surface**: pressure-relieving mattresses and cushions; smooth, dry, wrinkle-free sheets.
+- **S – Skin inspection**: check all pressure points at least daily and at every position change – look for **redness that does not fade when pressed** (non-blanching erythema – stage 1), warmth, swelling, blisters, broken skin, and under devices. In darker skin, look for colour changes (darker, purplish or bluish areas) and feel for warmth, hardness or bogginess.
+- **K – Keep moving**: change position at least every **2 hours** in bed (or as per the care plan) and every 15–60 minutes shift weight when sitting; encourage mobility; use the **30° tilted side-lying position** (not 90°, which puts weight on the hip bone); keep the head of the bed at **30° or lower** when possible to reduce sliding and shear; **float the heels** with a pillow under the calves.
+- **I – Incontinence and moisture**: clean promptly with a pH-balanced cleanser, pat dry, apply barrier cream, use breathable pads; manage sweat.
+- **N – Nutrition and hydration**: encourage adequate protein, calories and fluids; record intake; report poor eating.
+Also: **lift, do not drag** – use slide sheets and enough helpers; do not massage reddened bony areas; keep skin moisturised; check and pad under devices; record position changes on a turning chart.
+
+### 1.4 Stages (classification)
+| Stage | Description |
+|---|---|
+| Stage 1 | Intact skin with non-blanching redness |
+| Stage 2 | Partial-thickness skin loss – shallow open ulcer with a pink base or intact/broken blister |
+| Stage 3 | Full-thickness skin loss; fat may be visible; no bone, tendon or muscle exposed |
+| Stage 4 | Full-thickness tissue loss with exposed bone, tendon or muscle |
+| Unstageable | Base covered by slough or dead tissue (eschar), so depth cannot be seen |
+| Deep tissue injury | Purple or maroon area of intact skin or blood blister – damage underneath |
+
+Report any skin change immediately. Wound care for ulcers is done by nurses as per the care plan.
+
+## 2. Positioning in bed
+Change position regularly, support with pillows, keep body parts in good alignment and avoid pressure on bony points.
+| Position | How | Used for |
+|---|---|---|
+| Supine | On the back, head on a pillow, arms by the sides, small pillow under calves to float heels, feet supported | Rest, some examinations, spinal injury |
+| Fowler's / semi-Fowler's | Head of bed raised 45–60° / 30–45°, knees slightly bent (prevents sliding) | Breathing problems, eating, after some surgery, reducing aspiration risk |
+| 30° lateral tilt | Turned partly onto the side, back supported with a pillow, pillow between the knees and ankles, upper leg slightly forward | Pressure relief |
+| Lateral / recovery | On the side | Unconscious patients, drainage |
+| Prone | Face down, head to one side, pillows under the lower legs | Some treatments (for example severe breathing failure in ICU, back wounds) – only as ordered |
+| Sims' | Semi-prone on the left side, upper knee drawn up | Enemas, rectal examination |
+
+## 3. Collecting specimens
+### 3.1 General rules
+- Check the **order/requisition** – which test, which specimen, any special timing.
+- Identify the patient with two identifiers; explain the procedure.
+- Hand hygiene and gloves.
+- Use the **correct sterile or clean container** as required; do not touch the inside of the container or lid.
+- **Label** the container (not the lid) **at the bedside**, in front of the patient: name, age, hospital number, ward, date and time of collection, type of specimen, test.
+- Put the container in a leak-proof biohazard bag with the requisition form in the separate pocket.
+- Send to the laboratory **promptly** (refrigerate if delayed, only as per lab instructions).
+- Record the collection and report anything unusual (colour, smell, blood).
+
+### 3.2 Urine specimens
+| Type | Method |
+|---|---|
+| Routine (random) | Clean container; first morning urine is preferred for many tests |
+| **Mid-stream (clean-catch) urine (MSU)** for culture | Sterile container. Wash hands; clean the genital area front to back (women hold the labia apart; men retract the foreskin) with water or as per policy; pass the first part of the stream into the toilet; collect the middle part in the container without touching the inside; finish passing urine in the toilet; close the lid tightly |
+| From a **catheter** | Never from the drainage bag and never by disconnecting the catheter. Clamp the tubing below the sampling port for a short time if instructed; clean the **sampling port** with an alcohol wipe; withdraw urine with a sterile syringe (needle-free port) by a trained person; unclamp |
+| **24-hour urine** | Ask the patient to pass urine at the start time (e.g. 08:00) and **discard** it; collect **all** urine for the next 24 hours in the provided container (may contain preservative – warn the patient); at the end time (08:00 next day) ask the patient to pass urine and **add** it; label with start and end times; if any urine is lost, the collection must be restarted |
+| Infants | Sterile urine collection bag over the genitals, or clean catch |
+
+### 3.3 Stool (faeces) specimen
+Ask the patient to pass stool into a clean bedpan or commode (not mixed with urine or toilet paper). With gloves, use the scoop in the lid of the container to take a small amount (about walnut size, or 5–10 ml of liquid stool), including any blood, mucus or pus. Close, label and send promptly – some tests (for example for amoeba) need fresh, warm stool.
+
+### 3.4 Sputum specimen
+Sputum is mucus coughed up from the lungs – not saliva. Best collected **early in the morning** before eating.
+1. Ask the patient to rinse the mouth with plain water (not mouthwash or toothpaste).
+2. Sit upright; take several deep breaths; cough deeply from the chest; spit the sputum directly into a sterile container without touching the inside.
+3. Close tightly, label, send. For **TB** testing, follow the programme instructions (two samples, one of them early morning). Collect sputum in a well-ventilated area or outdoors, away from others; staff wear an N95 respirator if TB is suspected.
+
+## 4. Caring for patients with tubes and devices (care worker role)
+| Device | What the care worker does | Report at once |
+|---|---|---|
+| **IV line (cannula and drip)** | Keep tubing free of kinks and pulls; keep the bag above the patient; help with movement and dressing carefully; do not touch or adjust | Drip stopped or running too fast, swelling, redness, pain or leaking at the site, blood in the tubing, empty bag, alarm on a pump |
+| **Urinary catheter** | Catheter care (clean around the catheter from the meatus outward daily and as needed); keep the bag **below bladder level** and off the floor; tubing free of kinks; secure the catheter to the thigh; empty the bag into a clean measuring jug using the outlet (without touching it to the jug) and record | No urine draining, blood, cloudy or smelly urine, leakage, pain, fever |
+| **Oxygen** | Check the tubing is connected and the mask or prongs are in place; check skin behind the ears and on the nose; no flames or smoking nearby | Breathlessness, blue lips, falling SpO₂, mask removed by a confused patient |
+| **Nasogastric (Ryle's) tube** | Keep the tube secured; mouth and nose care; keep the head of the bed raised at least 30–45° during and after feeds | Tube moved or pulled out, coughing or breathlessness during feeding, vomiting |
+| **Wound drains** | Keep the bag below the wound, tubing free of kinks; do not pull | Sudden increase in drainage, fresh bleeding, tube disconnected |
+
+## 5. Care of special groups
+### 5.1 Older people
+Older people may have thin fragile skin, stiff joints, poor balance, reduced vision and hearing, memory problems, poor appetite and thirst, incontinence, and many medicines. They are at high risk of falls, pressure ulcers, dehydration, confusion (delirium), constipation and infections. Care: allow time; encourage independence; ensure aids (glasses, hearing aids, dentures, walking aids) are used; offer drinks regularly; regular toileting; gentle skin care; prevent falls; watch for sudden confusion (report – it may be infection or dehydration); treat with respect – never talk down to an older person.
+
+### 5.2 People with dementia
+Use the communication tips in Unit 1. Keep a calm routine; give simple choices; break tasks into small steps; use prompts and demonstration; watch for non-verbal signs of pain, hunger or the need for the toilet; avoid confrontation; ensure safety (wandering, exits); involve the family's knowledge of the person's history and habits.
+
+### 5.3 Bed-ridden patients
+Risks of immobility: pressure ulcers, chest infections, deep vein thrombosis, constipation, urinary infection, muscle wasting, stiff joints and contractures, low mood. Care: 2-hourly turning, deep breathing and coughing exercises, active or passive range-of-motion exercises, fluids and fibre, regular toileting, skin care, social interaction, and mobilisation as soon as allowed.
+
+### 5.4 Patients with infectious diseases
+Follow standard and transmission-based precautions (see the Infection Prevention subject); explain isolation kindly so the patient does not feel rejected.
+
+## 6. Pre-operative and post-operative care – basics
+### 6.1 Before surgery (as directed by the nurse)
+- **Nil by mouth** as ordered (for adults, commonly no solid food for 6 hours and clear fluids up to 2 hours before anaesthesia – follow the anaesthetist's instructions); put a "nil by mouth" sign.
+- Bath and clean hospital gown; skin preparation as ordered.
+- Remove jewellery, make-up, nail polish, hair pins, contact lenses, dentures and hearing aids as instructed; list and store valuables safely (religious items may be taped or secured as per policy).
+- Ask the patient to pass urine just before transfer.
+- Check the identity band and any allergy band; ensure the consent form and case file go with the patient.
+- Record vital signs; reassure the patient and family.
+
+### 6.2 After surgery
+- Prepare the post-operative bed (Unit 3).
+- Help transfer the patient safely; position as instructed (often on the side or with the head raised once awake).
+- Observe and report: breathing and SpO₂, colour, level of consciousness, pulse and BP (as per the frequency ordered – often every 15 minutes at first), pain, bleeding on dressings, drainage, nausea and vomiting, urine output (report if no urine within about 6–8 hours or as instructed).
+- Encourage deep breathing, coughing (support the wound with a pillow) and leg exercises; early mobilisation as allowed to prevent DVT and chest infection.
+- Mouth care; sips of water only when allowed.
+
+## Summary
+- Pressure ulcers are prevented by SSKIN: Surface, Skin inspection, Keep moving, Incontinence care, Nutrition.
+- Know the pressure points for each position; use the 30° tilt and float the heels.
+- Specimens: correct container, label at the bedside, send promptly; MSU, catheter, 24-hour urine, stool and sputum each have specific steps.
+- Care for IV lines, catheters, oxygen, NG tubes and drains within your role, and report problems at once.
+- Older, confused and bed-ridden patients need extra attention to safety, hydration, skin and mobility.
+- Know basic pre- and post-operative care and what to report.
+
+## Check your understanding
+1. What do the letters of SSKIN stand for?
+2. List the pressure points when a patient lies on the back.
+3. Why is a 30° tilt better than lying fully on the side?
+4. Describe how to collect a mid-stream urine specimen.
+5. How is a 24-hour urine collection started and finished?
+6. How should a catheter drainage bag be positioned and emptied?
+7. List four problems with an IV line that must be reported.
+8. Give five things to observe in a patient just after surgery.
+
+## Answers
+1. Surface, Skin inspection, Keep moving, Incontinence/moisture, Nutrition/hydration.
+2. Back of the head, shoulder blades, elbows, sacrum and coccyx, heels.
+3. It keeps weight off the bony hip (greater trochanter) and sacrum, spreading pressure over the soft buttock.
+4. Wash hands, clean the genital area front to back, start passing urine into the toilet, collect the middle part in a sterile container without touching the inside, finish in the toilet, close the lid, label and send promptly.
+5. Start: the patient passes urine at the start time and it is discarded; all urine for the next 24 hours is collected. Finish: at the end time the patient passes urine and it is added; label with start and end times.
+6. Below bladder level and off the floor, tubing without kinks; empty through the outlet into a clean measuring jug without the outlet touching the jug; clean and close the outlet; measure and record.
+7. Any four: drip stopped or running too fast, swelling, redness, pain or leakage at the site, blood in the tubing, empty bag, pump alarm.
+8. Any five: airway and breathing, SpO₂, colour, consciousness, pulse and BP, pain, bleeding on the dressing, drainage, nausea and vomiting, urine output.
+
+=== Unit 5 – Care at the End of Life and After Death: Study Notes
+## What you will learn in this unit
+- What palliative and end-of-life care mean
+- The needs of dying patients and their families
+- Signs that death is approaching
+- Comfort care in the last days of life
+- Recognising death and caring for the body after death
+- Respecting religious and cultural practices
+- Coping with grief – for families and for yourself
+
+> Why this matters to you: helping a person die peacefully, without pain and with dignity, and supporting their family, is one of the most important and meaningful things a care worker can do.
+
+## 1. Palliative and end-of-life care
+**Palliative care** is care that improves the quality of life of patients and families facing a life-threatening illness, by preventing and relieving pain and other physical, psychological, social and spiritual suffering. It can be given alongside treatment, from the time of diagnosis – not only in the last days. **End-of-life care** is the care given in the last weeks, days and hours of life. **Hospice** care is palliative care given in a special centre or at home.
+
+Principles: the patient is the centre; relieve suffering; neither hasten nor delay death; support the family; respect the patient's wishes about where and how they want to be cared for.
+
+## 2. Needs of the dying person
+| Need | How to help |
+|---|---|
+| Physical comfort | Pain relief (report pain), positioning, mouth care, skin care, keeping clean and dry, managing breathlessness, nausea and constipation |
+| Emotional | Listen; allow the person to express fear, anger or sadness; be present; honest gentle communication; do not give false hope or take away hope |
+| Social | Family and friends present as the patient wishes; flexible visiting |
+| Spiritual and religious | Prayer, scriptures, religious leaders, rituals – as the patient and family wish |
+| Dignity and control | Involve them in decisions; respect their wishes; privacy |
+
+The stages of grief described by Elisabeth Kübler-Ross – **denial, anger, bargaining, depression and acceptance** – help us understand feelings that dying people and families may have, though not everyone goes through them in order.
+
+## 3. Signs that death is approaching
+- Increasing weakness and sleepiness; spending most of the time in bed; less interest in surroundings.
+- Little or no interest in food and drink; difficulty swallowing.
+- Confusion, restlessness or agitation; seeing or talking to people who are not there.
+- Changes in breathing – irregular, with pauses (**Cheyne–Stokes**), noisy rattling breathing from secretions in the throat (the "death rattle").
+- Cool, mottled, bluish hands, feet and knees; pale or grey skin.
+- Weak, fast or irregular pulse; low BP.
+- Less urine, darker urine; incontinence.
+- Eyes may stay partly open; jaw may drop.
+Hearing is thought to be one of the last senses to be lost – keep talking gently to the patient and encourage the family to do so.
+
+## 4. Comfort care in the last days
+- **Mouth care** often (every 1–2 hours): moisten the mouth and lips with a moist swab and lip balm – this relieves the discomfort of a dry mouth far more than drips or tube feeds at this stage.
+- Offer sips or ice chips only if the person can swallow safely and wants them.
+- **Reposition** gently for comfort (not necessarily every 2 hours if it causes distress – follow the care plan); support with pillows; raised head or side-lying helps noisy breathing.
+- Keep skin clean and dry; change pads gently.
+- Eye care with moist swabs if the eyes are dry.
+- Keep the room quiet, calm, softly lit and well ventilated; a fan or open window can ease breathlessness.
+- Report pain, agitation, breathlessness or noisy secretions – the nurse may give medicines prescribed for comfort.
+- Support the family: explain what is happening in simple words (with the nurse), offer chairs, water, tea and privacy, and let them help with care if they wish.
+
+## 5. Recognising death
+A doctor (or authorised person, as per law and policy) **confirms and certifies death**. Signs of death include no breathing, no pulse or heartbeat, no response, fixed dilated pupils. Note the time and inform the nurse immediately. Do not begin care of the body until death has been confirmed and the family has had time with the person, unless the family requests otherwise.
+
+## 6. Care of the body after death (last offices)
+Follow hospital policy, any medico-legal requirements and the family's religious and cultural wishes. In **medico-legal cases** (accidents, suspected crimes, poisoning, unexplained deaths), **do not remove** tubes, lines, dressings or clothing and do not wash the body – the police and post-mortem procedures apply; follow the doctor's instructions.
+1. Wear gloves and an apron; provide privacy; treat the body with **respect and dignity** at all times – speak to and about the person respectfully.
+2. Lay the body flat on the back with one pillow under the head (to prevent blood pooling in the face); straighten the limbs; arms by the sides.
+3. Close the eyes by gently holding the lids down for a few seconds (a moist pad can help); close the mouth (support the jaw with a rolled towel under the chin); insert clean dentures if possible soon after death if this is the family's wish.
+4. Remove tubes, drains and cannulae **only if instructed** by the nurse and allowed (not in medico-legal cases or when a post-mortem is planned); cover wounds with clean dressings.
+5. Wash the body if appropriate and permitted – some families wish to do this themselves according to their faith; ask first.
+6. Place a pad under the buttocks for leakage; dress in a clean gown or clothes as per the family's wishes.
+7. Remove jewellery in the presence of a witness, list it and hand it over to the family with signatures – or leave items as requested by the family and record this (for example wedding rings, sacred threads).
+8. Attach **identification** labels (usually wrist and ankle, and on the outer wrapping/shroud) as per policy with name, hospital number, date and time of death.
+9. Wrap in a clean sheet or body bag as per policy (with extra precautions for infectious diseases).
+10. List and hand over all belongings to the family with signatures.
+11. Arrange transfer to the mortuary or release to the family as per procedure; clean the unit (terminal cleaning).
+12. Document all actions.
+
+## 7. Religious and cultural practices
+Practices differ between families even within the same faith – **always ask the family** what they wish. Examples that are commonly observed in India:
+| Faith | Some common wishes (ask the family) |
+|---|---|
+| Hindu | Family may wish to place holy (Ganga) water or a tulsi leaf in the mouth, chant prayers, place the body on the floor; sacred threads and jewellery often left on; family may wish to wash the body; body is usually cremated soon after death |
+| Muslim | Body turned to face the Qibla (towards Mecca) if possible; prayers recited; family members of the same gender wash the body according to ritual; burial as soon as possible, usually within 24 hours; non-Muslims may be asked to wear gloves and not touch the body more than necessary |
+| Sikh | The five Ks (uncut hair, kangha – comb, kara – steel bangle, kachera – undergarment, kirpan – small sword) must not be removed; hair should not be cut; family usually washes and dresses the body |
+| Christian | Prayers, presence of a priest or pastor; anointing or last rites for some denominations |
+| Buddhist | Quiet atmosphere for meditation; the body may be left undisturbed for a time; a monk may be called |
+| Jain | Prayers and chanting (for example the Namokar mantra); quiet, peaceful surroundings |
+| Parsi (Zoroastrian) | Specific prayers; family-led rituals; the body may be handled only by certain people |
+
+## 8. Grief and bereavement
+**Grief** is the natural emotional response to loss – sadness, crying, shock, numbness, anger, guilt, loneliness, sleeplessness and loss of appetite. **Bereavement** is the period of grief after a death. Every person grieves in their own way and time.
+Support for families: be present; listen; use the person's name; say "I am sorry for your loss"; allow them to cry; avoid phrases like "I know how you feel" or "It was for the best"; give practical information about the next steps (death certificate, release of the body) through the nurse or administration; inform them of counselling or support services.
+
+### 8.1 Looking after yourself
+Caring for dying patients can be emotionally hard. It is normal to feel sad. Talk with colleagues or your supervisor, take part in debriefing, rest, and seek counselling support if sadness continues or affects your work or sleep.
+
+## Summary
+- Palliative care relieves suffering and improves quality of life for patients and families; end-of-life care is the care in the last days.
+- Meet physical, emotional, social and spiritual needs; listen and be present.
+- Recognise signs of approaching death; give frequent mouth care and gentle comfort care; keep talking to the patient.
+- Death is confirmed by a doctor; care of the body is given with dignity, following policy, medico-legal rules and the family's religious wishes.
+- Support grieving families and look after your own emotional health.
+
+## Check your understanding
+1. What is palliative care?
+2. List six signs that death is approaching.
+3. Why is mouth care so important for a dying patient?
+4. List the main steps in care of the body after death.
+5. In which situations must tubes and lines not be removed after death?
+6. Give three examples of religious practices to respect after death.
+7. What can you say and do to support a grieving family?
+
+## Answers
+1. Care that improves the quality of life of patients and families facing life-threatening illness by preventing and relieving pain and other physical, psychological, social and spiritual suffering.
+2. Any six: increasing weakness and sleepiness, reduced eating and drinking, confusion or restlessness, irregular or noisy breathing, cool mottled hands and feet, weak pulse and low BP, less urine.
+3. Dying patients often breathe through the mouth and drink little, so the mouth becomes very dry and uncomfortable; frequent moistening relieves this.
+4. Gloves and privacy; lay flat with one pillow; close eyes and mouth; remove tubes only if allowed; cover wounds; wash if appropriate and wished; pad and clean gown; remove and record jewellery with a witness (or leave as requested); identification labels; wrap; hand over belongings; transfer; clean the unit; document.
+5. In medico-legal cases, when a post-mortem is planned, or when instructed not to by the doctor.
+6. Any three: leaving sacred threads on and placing tulsi or Ganga water (Hindu); facing the body towards Mecca and same-gender ritual washing (Muslim); not removing the five Ks or cutting hair (Sikh); calling a priest for prayers (Christian).
+7. Be present and listen; use the person's name; say "I am sorry for your loss"; allow tears; avoid clichés; offer privacy, a chair and water; explain next steps through the nurse; tell them about support services.
+
+=== Practical Guide – Patient Care Skills Checklists
+## How to use this guide
+Practise each skill in the skills lab on a manikin or classmate, then under supervision in the ward. Your trainer will sign each skill when you perform it correctly and independently. Critical steps are marked ★.
+
+## 1. Every procedure
+- ★ Hand hygiene; identifies the patient; introduces self, explains and gets consent.
+- ★ Provides privacy and keeps the patient covered.
+- Bed at working height for care, then lowered; wheels locked.
+- ★ Leaves the patient safe: call bell and belongings in reach, side rails as per plan.
+- ★ Records and reports observations.
+
+## 2. Personal hygiene
+- Gives a complete bed bath in the correct order, changing water as needed, checking all pressure areas.
+- ★ Water temperature checked before use.
+- Gives oral care to a conscious dependent patient and to an unconscious manikin (side-lying, moist swab, no fingers in the mouth).
+- Cleans and stores dentures correctly.
+- Shampoos hair in bed.
+- Gives nail and foot care; knows when not to cut nails.
+- ★ Gives female and male perineal care from front to back with clean areas of the cloth; returns the foreskin.
+- Changes the gown of a patient with an IV line without disconnecting it.
+
+## 3. Bed making
+- Makes a closed and an open bed with mitred corners and a toe pleat.
+- ★ Handles linen correctly (no shaking, away from uniform, bagged at bedside).
+- ★ Makes an occupied bed with a partner, keeping the patient safe and covered.
+- Prepares a post-operative bed with equipment ready.
+- Uses a bed cradle, footboard and heel protection correctly.
+
+## 4. Skin, positioning and specimens
+- Inspects pressure areas and recognises non-blanching redness.
+- Positions a patient in supine, Fowler's, 30° tilt and Sims' positions with correct pillow support.
+- Completes a turning chart.
+- ★ Collects and labels a mid-stream urine specimen (or explains each step).
+- Explains a 24-hour urine collection to a patient.
+- Collects stool and sputum specimens correctly.
+- ★ Labels specimens at the bedside and sends them with the requisition.
+
+## 5. Devices
+- Gives catheter care and empties and measures a urine bag correctly.
+- Checks an IV site and drip and lists what to report.
+- Checks oxygen tubing, mask or prongs and skin.
+
+## 6. End-of-life care
+- Gives mouth care and comfort positioning to a manikin representing a dying patient.
+- Explains to the trainer how to support a grieving family.
+- ★ Performs (on a manikin) care of the body after death following policy, with identification labels and belongings list, and states when tubes must not be removed.
+
+## Self-check: am I ready?
+- I give personal care that is safe, gentle, clean and respectful of privacy, culture and choice.
+- I make beds correctly and handle linen safely.
+- I prevent pressure ulcers and spot skin changes early.
+- I collect specimens correctly and label them at the bedside.
+- I can care for dying patients and their families with compassion.

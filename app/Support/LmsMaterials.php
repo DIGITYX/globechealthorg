@@ -184,9 +184,10 @@ class LmsMaterials
                 $out[] = '<div class="lm-key"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>' . $inline($m[1]) . '</div>';
                 continue;
             }
-            if (preg_match('/^(?:[-•*])\s+(.+)$/u', $t, $m) || preg_match('/^\d+[.)]\s+(.+)$/u', $t, $n)) {
+            if (preg_match('/^(?:[-•*])\s+(.+)$/u', $t, $m) || preg_match('/^(\d+)[.)]\s+(.+)$/u', $t, $n)) {
                 $kind = isset($n) && $n ? 'ol' : 'ul';
-                $text = $kind === 'ol' ? $n[1] : $m[1];
+                $text = $kind === 'ol' ? $n[2] : $m[1];
+                $start = $kind === 'ol' ? (int) $n[1] : 1;
                 if ($para) {
                     $out[] = '<p>' . implode('<br>', array_map($inline, $para)) . '</p>';
                     $para = [];
@@ -195,7 +196,7 @@ class LmsMaterials
                     if ($list) {
                         $out[] = '</' . $list . '>';
                     }
-                    $out[] = '<' . $kind . '>';
+                    $out[] = '<' . $kind . ($start > 1 ? ' start="' . $start . '"' : '') . '>';
                     $list = $kind;
                 }
                 $out[] = '<li>' . $inline($text) . '</li>';

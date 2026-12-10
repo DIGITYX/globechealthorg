@@ -1,0 +1,923 @@
+SUBJECT: Vital Signs, Observation & Recording
+
+=== Unit 1 – Observation and Vital Signs: The Basics: Study Notes
+## What you will learn in this unit
+- What vital signs are and why they matter
+- When vital signs must be measured
+- General rules before, during and after measuring
+- How to observe a patient from head to toe
+- Early warning scores and when to call for help
+- Equipment care and infection control
+
+> Why this matters to you: vital signs are often the first warning that a patient is getting worse. Studies of hospital deaths and cardiac arrests show that in many cases the vital signs had been abnormal for hours before – but nobody acted. Measuring accurately, recording at once and reporting abnormal values can save lives.
+
+## 1. What are vital signs?
+**Vital signs** ("signs of life") are measurements that show how well the body's most important functions are working. The main vital signs are:
+| Vital sign | What it tells you | Normal adult range (at rest) |
+|---|---|---|
+| Temperature (T) | Balance between heat produced and heat lost | About 36.5–37.5 °C (97.7–99.5 °F) |
+| Pulse (P) | Heart rate and rhythm, strength of the heartbeat | 60–100 beats per minute |
+| Respiration (R) | Rate and quality of breathing | 12–20 breaths per minute |
+| Blood pressure (BP) | Force of blood against artery walls | Below 130/85 mmHg (ideal about 120/80) |
+| Oxygen saturation (SpO₂) | Percentage of haemoglobin carrying oxygen | 95–100 % (target may be lower in some lung diseases, as set by the doctor) |
+| Pain | The patient's own report of pain | 0 (no pain) on a 0–10 scale |
+
+Temperature, pulse and respiration together are often called **TPR**. Pain is sometimes called the **fifth vital sign** and SpO₂ the **sixth**. Other routine observations include level of consciousness, blood glucose, height, weight, intake and output, and skin condition.
+
+"Normal" varies between people. A reading must be compared with:
+- The **normal range** for the patient's age.
+- The patient's own **baseline** (usual values) – for example a BP of 110/70 is normal for many people but may be very low for a patient whose usual BP is 170/100.
+- The **trend** – a pulse rising from 76 to 88 to 104 over a few hours is a warning sign even though only the last value is "abnormal".
+
+## 2. When to measure vital signs
+- On **admission** (to get a baseline).
+- At the frequency ordered by the doctor or nurse, or set by hospital policy (for example every 4 hours, twice daily).
+- **Before and after** surgery, invasive procedures, blood transfusion and some medicines.
+- Before, during and after a patient **gets out of bed** for the first time after illness or surgery.
+- Whenever the patient **says they feel unwell** or "different", or you notice a change (pale, sweaty, confused, breathless, in pain).
+- Before **transfer** or **discharge**.
+- After a **fall** or any incident.
+- In the community: during home visits and health camps.
+
+## 3. General rules
+### 3.1 Before
+- Check the order and the patient's chart: which observations, how often, any special instructions (for example "BP in right arm only" – no BP, blood tests or IV in the arm on the side of a breast surgery, a fistula for dialysis, or an IV infusion).
+- Gather clean, working, **calibrated** equipment.
+- **Hand hygiene**.
+- **Identify the patient** using two identifiers (for example name and hospital number / date of birth) and check the identity band.
+- Introduce yourself, explain what you will do, and get consent.
+- Provide privacy.
+- Make sure the patient has been **at rest for at least 5 minutes**, and has not eaten, drunk hot or cold drinks, smoked or exercised in the last 15–30 minutes (these change temperature, pulse and BP).
+
+### 3.2 During
+- Make the patient comfortable – usually sitting or lying, with the limb supported.
+- Measure carefully and **count for the full time** required.
+- Watch the patient as you measure – colour, breathing, behaviour, expression.
+
+### 3.3 After
+- Make the patient comfortable; call bell within reach.
+- Clean the equipment (for example wipe stethoscope diaphragm, thermometer and cuff with an alcohol wipe or as per policy) and dispose of single-use items correctly.
+- **Hand hygiene**.
+- **Record immediately** on the correct chart – never rely on memory or write on scraps of paper.
+- **Report** abnormal or changed values to the nurse at once.
+
+> Never "guess" or copy a previous reading. If you could not measure, write why (for example "patient in X-ray department") and report it. A false entry is dangerous and is professional misconduct.
+
+## 4. Observing the patient
+Measurements are only part of observation. Use all your senses, every time you are with the patient.
+| Look at | Normal | Report if |
+|---|---|---|
+| General appearance | Comfortable, relaxed | Restless, distressed, sweating, in pain, unusually sleepy |
+| Level of consciousness and behaviour | Alert, oriented to time, place and person | New confusion, agitation, drowsiness, hard to wake |
+| Skin colour | Normal for the person | Pale, blue (lips, nails), yellow, flushed, mottled |
+| Skin temperature and moisture | Warm and dry | Hot, cold, clammy, very dry |
+| Breathing | Quiet, regular, effortless | Fast, slow, noisy, laboured, using neck and shoulder muscles, cannot complete a sentence |
+| Speech | Clear | Slurred, confused, new difficulty finding words |
+| Movement | Normal for the person | New weakness of one side, facial drooping, unable to stand |
+| Eating and drinking | Normal appetite | Refusing food and drink, nausea, vomiting, coughing when swallowing |
+| Output | Regular urine and bowels | Little or no urine, dark urine, diarrhoea, blood |
+| Pain | Comfortable | New or worsening pain, especially chest, abdominal or headache |
+| Wounds, drips, drains and tubes | Clean, dry, intact | Bleeding, leakage, swelling, redness, blocked or disconnected |
+
+> Listen to the patient and family. "He is not himself today" from a relative is an important observation – record it and report it.
+
+## 5. Early warning scores
+Many hospitals use an **early warning score** to decide how sick a patient is and who must be called. A widely used one is the **National Early Warning Score 2 (NEWS2)**, developed by the Royal College of Physicians (UK) and used in many countries. Each observation gets 0–3 points depending on how far it is from normal; the points are added up.
+
+| Parameter | 3 | 2 | 1 | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|---|---|---|
+| Respiration rate (per min) | ≤8 | | 9–11 | 12–20 | | 21–24 | ≥25 |
+| SpO₂ (%) – usual scale | ≤91 | 92–93 | 94–95 | ≥96 | | | |
+| Air or oxygen | | Oxygen | | Air | | | |
+| Systolic BP (mmHg) | ≤90 | 91–100 | 101–110 | 111–219 | | | ≥220 |
+| Pulse (per min) | ≤40 | | 41–50 | 51–90 | 91–110 | 111–130 | ≥131 |
+| Consciousness | | | | Alert | | | New confusion, or responds only to Voice or Pain, or Unresponsive |
+| Temperature (°C) | ≤35.0 | | 35.1–36.0 | 36.1–38.0 | 38.1–39.0 | ≥39.1 | |
+
+(A separate SpO₂ scale is used for patients with chronic lung disease whose target saturation has been set at 88–92 % by a doctor.)
+
+| Total score | Clinical risk | Usual response |
+|---|---|---|
+| 0–4 | Low | Continue routine observations; tell the nurse if 1–4 |
+| 3 in any single parameter | Low–medium | Urgent review by the nurse and doctor |
+| 5–6 | Medium | Urgent response – nurse informs doctor at once; observations at least hourly |
+| 7 or more | High | Emergency response – senior doctor / rapid response or critical care team; continuous monitoring |
+
+Your hospital may use NEWS2, a modified version, or its own chart (including special charts for children – PEWS – and for pregnant women – obstetric early warning charts). Learn the one used where you work. As a care worker your job is to **measure accurately, record, calculate the score if trained, and report immediately**.
+
+## 6. Recording and charts
+Common charts:
+- **TPR chart / graphic chart** – temperature plotted as dots joined by lines, pulse and respirations, usually 4-hourly.
+- **Vital signs / observation chart** with an early-warning score.
+- **BP chart**.
+- **Intake and output chart**.
+- **Blood glucose chart**.
+- **Neurological observation chart** (GCS, pupils, limb power).
+- **Pain assessment chart**.
+- **Weight chart**.
+
+Recording rules: write the **date and time** (24-hour clock), the **value with units**, the **site or method** where relevant (for example "T 37.8 °C axillary"; "BP 150/92 right arm, sitting"), any **oxygen** the patient was on, and your **signature**. Plot graphs neatly with dots and straight joining lines. Highlight or circle abnormal values as per policy, and write in the notes whom you reported to and when.
+
+## 7. Equipment care
+| Equipment | Care |
+|---|---|
+| Digital thermometer | Use a new probe cover for each patient; clean with alcohol wipe; check battery |
+| Tympanic / infrared thermometer | New probe cover each time; keep lens clean |
+| Mercury thermometer | Being phased out because mercury is toxic; if one breaks, do not touch or vacuum the mercury – follow the hospital mercury spill procedure |
+| Stethoscope | Clean diaphragm and ear pieces with alcohol between patients; do not share ear pieces without cleaning |
+| BP apparatus | Check the cuff and tubing for leaks, the gauge reading zero when deflated; clean the cuff; send for calibration as scheduled |
+| Pulse oximeter | Clean the probe between patients; check battery |
+| Glucometer | Check strips are in date and match the meter; run control tests as per policy; clean after use |
+| Weighing scale | Check it reads zero before use; place on a flat surface; calibrate regularly |
+
+## Summary
+- Vital signs: temperature, pulse, respiration, blood pressure, SpO₂ and pain.
+- Compare each reading with the normal range, the patient's baseline and the trend.
+- Measure on admission, as ordered, and whenever the patient changes or feels unwell.
+- Prepare, identify, explain, rest the patient, measure for the full time, clean equipment, record immediately and report.
+- Early warning scores such as NEWS2 add points for abnormal observations to decide how urgently to call for help.
+
+## Check your understanding
+1. List the six vital signs and the normal adult range of each.
+2. Give six occasions when vital signs must be measured.
+3. Why should the patient rest for 5 minutes before measurements?
+4. A patient's pulse was 78, then 92, then 108 over six hours. Why is this important?
+5. Using NEWS2, how many points does a respiratory rate of 26 score? What does a total of 7 mean?
+6. What should be recorded with each reading?
+
+## Answers
+1. Temperature 36.5–37.5 °C; pulse 60–100/min; respiration 12–20/min; BP below 130/85 mmHg (ideal about 120/80); SpO₂ 95–100 %; pain 0/10.
+2. Any six: on admission; as ordered; before and after surgery or procedures; before, during and after blood transfusion; when the patient feels unwell or looks different; before getting up for the first time; before transfer or discharge; after a fall.
+3. Activity, eating, drinking, smoking and anxiety temporarily change pulse, BP, respiration and temperature, giving false readings.
+4. The trend shows the patient is getting worse (rising heart rate may mean infection, bleeding, pain, dehydration or shock) even before values become very abnormal; it must be reported.
+5. 3 points; a total of 7 or more means high risk – an emergency response by a senior doctor or critical care team is needed.
+6. Date and time, the value with units, the site or method, the patient's position or oxygen if relevant, your signature, and whom you reported abnormal values to.
+
+=== Unit 2 – Body Temperature: Study Notes
+## What you will learn in this unit
+- How body temperature is controlled
+- Normal values, factors that affect temperature and differences between sites
+- Fever: causes, stages, types and care
+- Hypothermia and heat-related illness
+- Types of thermometers
+- How to measure temperature at each site
+
+> Why this matters to you: fever is often the first sign of infection, and a low temperature can be just as dangerous, especially in newborns and older people. Accurate temperature measurement guides treatment and infection control.
+
+## 1. Temperature control
+Body temperature is the balance between **heat produced** (by metabolism, muscle activity, shivering, digestion) and **heat lost** (through the skin by radiation, conduction, convection and evaporation of sweat; and in breath, urine and faeces). The **hypothalamus** in the brain acts as the body's thermostat.
+- When the body is too warm: skin blood vessels widen (flushed skin), sweating increases, the person feels hot, removes clothes and seeks shade.
+- When the body is too cold: skin vessels narrow (pale, cool skin), shivering produces heat, "goose-flesh" appears, the person feels cold and seeks warmth.
+
+**Core temperature** (inside the body) is kept steady at about 37 °C. **Surface (shell) temperature** varies much more.
+
+## 2. Normal values and influencing factors
+### 2.1 Normal ranges by site (approximate, adults)
+| Site | Normal range | Compared with oral |
+|---|---|---|
+| Oral (under the tongue) | 36.5–37.5 °C (97.7–99.5 °F) | — |
+| Axillary (armpit) | 36.0–37.0 °C | About 0.5 °C lower |
+| Tympanic (ear) | 36.8–37.8 °C | Close to core; similar to or slightly higher than oral |
+| Rectal | 37.0–38.0 °C | About 0.5 °C higher |
+| Temporal artery (forehead scanner) | Close to oral | Depends on device and sweating |
+
+Always record the **site** with the reading. Use the same site and the same device for repeated readings on a patient, so the trend can be compared.
+
+Conversions: °F = (°C × 9/5) + 32; °C = (°F – 32) × 5/9. 37 °C = 98.6 °F; 38 °C = 100.4 °F; 39 °C = 102.2 °F; 40 °C = 104 °F.
+
+### 2.2 Factors affecting temperature
+| Factor | Effect |
+|---|---|
+| Age | Newborns cannot control temperature well and lose heat fast; older people have lower temperatures and may not develop fever even with serious infection |
+| Time of day (circadian rhythm) | Lowest in the early morning (about 2–6 a.m.), highest in the late afternoon/evening; difference up to about 0.5–1 °C |
+| Exercise | Raises temperature |
+| Hormones | In women, temperature rises slightly after ovulation and in pregnancy |
+| Stress and emotion | Can raise temperature slightly |
+| Environment | Hot weather, heavy blankets raise it; cold rooms lower it |
+| Food, drink, smoking | Hot or cold drinks and smoking change oral readings for 15–30 minutes |
+| Medicines | Paracetamol and other antipyretics lower fever; some drugs cause fever |
+| Illness | Infection raises it; shock, hypothyroidism, exposure lower it |
+
+## 3. Fever (pyrexia)
+**Fever** is a body temperature above the normal range (usually 37.5–38 °C or more by oral measurement), caused by the hypothalamus "resetting" the thermostat higher. This is usually due to substances released during infection or inflammation (pyrogens).
+| Term | Temperature (oral, approximate) |
+|---|---|
+| Low-grade fever | 37.6–38.0 °C |
+| Moderate fever | 38.1–39.0 °C |
+| High fever | 39.1–41.0 °C |
+| Hyperpyrexia | Above 41 °C – an emergency; risk of brain damage and fits |
+
+### 3.1 Common causes
+Infections (viral fevers, malaria, dengue, typhoid, TB, pneumonia, urinary infection, wound infection), inflammation (arthritis), blood transfusion reactions, drug reactions, cancer, heat stroke, brain injury affecting the hypothalamus, and dehydration.
+
+### 3.2 Stages of fever
+1. **Onset (chill phase)** – the thermostat is set higher; the body feels cold, shivers ("rigors"), skin is pale and cool, the person wants blankets. Temperature rises.
+2. **Course (plateau)** – temperature stays high; skin hot, flushed and dry; thirst, headache, fast pulse and breathing, loss of appetite, weakness; confusion or fits in some (especially small children – febrile convulsions).
+3. **Termination (defervescence)** – the thermostat resets to normal; the body loses heat by heavy sweating and flushing; risk of dehydration. If the fall is sudden it is called a **crisis**; if gradual, **lysis**.
+
+### 3.3 Patterns of fever
+| Pattern | Description | Example |
+|---|---|---|
+| Continuous | Stays high with little variation (less than 1 °C) over 24 hours | Typhoid, pneumonia |
+| Remittent | Stays above normal but varies by more than 1 °C | Many infections |
+| Intermittent | Rises and falls to normal within 24 hours | Septicaemia, abscess |
+| Relapsing / periodic | Fever days alternate with normal days | Malaria (for example every 48 or 72 hours) |
+
+This is why temperature is charted at regular times and plotted on a graph.
+
+### 3.4 Care of a patient with fever (as delegated)
+- Measure and record temperature regularly (for example 4-hourly, or as ordered); also pulse and respiration, which rise with fever (pulse rises about 10 beats per minute for each 1 °C).
+- **Report** a temperature of 38 °C or more (or as per policy), rigors, confusion, fits, rash, very low BP or low urine output (possible sepsis).
+- Give **fluids** frequently (unless restricted) – water, ORS, juices, soups; record intake and output.
+- Light, loose cotton clothing and a light sheet; **remove extra blankets** in the plateau phase; during chills a light blanket is comfortable.
+- Keep the room well ventilated; use a fan if available (not directed straight at the patient).
+- **Tepid sponging** (with lukewarm water, not cold water or alcohol) may be used for comfort if ordered. Stop if the patient shivers – shivering produces more heat.
+- **Mouth care** – the mouth becomes dry and coated; lip care for cracked lips.
+- Change damp linen and clothing after sweating; keep skin clean and dry.
+- Rest; easily digestible nutritious food.
+- Antipyretic medicines (for example paracetamol) are given by the nurse as prescribed; record the temperature 30–60 minutes later to check the effect.
+- Infection-control precautions as needed.
+
+## 4. Low body temperature (hypothermia)
+**Hypothermia** is a core temperature below **35 °C**.
+- Mild 32–35 °C: shivering, cold pale skin, clumsiness, confusion.
+- Moderate 28–32 °C: shivering stops, drowsiness, slow pulse and breathing.
+- Severe below 28 °C: unconsciousness, very slow or absent pulse, risk of cardiac arrest.
+
+At risk: newborns (especially low-birth-weight babies), older people (especially living alone in winter), people who are unconscious, drunk or malnourished, after near-drowning, and patients during long operations.
+
+Care: move to a warm place, remove wet clothing, cover with dry warm blankets (including the head – but not the face), give warm (not hot) sweet drinks if fully conscious and able to swallow, warm the room. Handle gently. Do not rub the limbs or use very hot water bottles directly on the skin (risk of burns). Newborns: dry immediately after birth, skin-to-skin contact with the mother ("kangaroo mother care"), cover the head, delay the first bath. Severe hypothermia is an emergency.
+
+## 5. Heat-related illness
+In hot Indian summers and heat waves, heat illness is common, especially in older people, children, outdoor workers, people with chronic illness and those on some medicines.
+| Condition | Signs | Action |
+|---|---|---|
+| Heat cramps | Painful muscle cramps after sweating | Rest in shade, ORS or salted lemon water, gentle stretching |
+| Heat exhaustion | Heavy sweating, weakness, dizziness, headache, nausea, fast weak pulse; temperature normal or slightly high | Move to a cool place, lie down with legs raised, loosen clothing, cool with wet cloths and a fan, give ORS or water if conscious; get help if not better in 30 minutes |
+| Heat stroke | Temperature 40 °C or more, **confusion, fits or unconsciousness**, hot skin (may be dry or sweaty), fast pulse | **Emergency – call 108/112.** Cool rapidly by any means: move to shade, remove clothes, spray or pour cool water, fan, ice packs to the neck, armpits and groin; nothing by mouth if confused |
+
+## 6. Thermometers
+| Type | Use | Notes |
+|---|---|---|
+| Digital (electronic) | Oral, axillary, rectal | Safe, accurate, quick (beeps when done); use a disposable probe cover |
+| Tympanic (infrared ear) | Ear | Very quick (1–3 seconds); technique matters; wax and ear infection affect the reading; not for very young infants (as per policy) |
+| Temporal artery / non-contact infrared | Forehead | Quick, hygienic, good for screening; affected by sweating, sunlight and room temperature |
+| Chemical dot / strip | Oral or skin | Single use; less accurate |
+| Mercury-in-glass | Oral, axillary, rectal | Being phased out because of the risk of mercury poisoning; slow (3–5 minutes) |
+
+## 7. Measuring temperature
+### 7.1 Oral (digital thermometer)
+Suitable for alert, co-operative adults and older children who can keep the mouth closed.
+Not for: infants and young children, unconscious, confused or seizure-prone patients, mouth breathers, patients receiving oxygen by mask, after mouth surgery or with mouth injury, patients with severe cough.
+1. Prepare, identify, explain, hand hygiene. Wait 15–30 minutes after eating, drinking or smoking.
+2. Put a new probe cover on the thermometer and switch it on.
+3. Place the tip under the tongue in the **sublingual pocket** at the side (to the right or left of the frenulum, towards the back) – this area has a good blood supply.
+4. Ask the patient to close the lips (not bite) and breathe through the nose.
+5. Leave it until it beeps.
+6. Remove, read, discard the cover in the correct bin, clean the thermometer.
+7. Record (for example "37.2 °C oral") and report if abnormal.
+
+### 7.2 Axillary
+Safe and convenient, commonly used in wards and for children, but less accurate.
+1. Make sure the armpit is **dry** (pat dry; do not rub, which creates heat).
+2. Place the tip in the **centre of the armpit**, with the arm held down across the chest so the tip touches skin on all sides.
+3. Hold it in place for children and confused patients; leave until it beeps (mercury: 5–10 minutes, if still used).
+4. Read and record "axillary".
+
+### 7.3 Tympanic
+1. Fit a new probe cover.
+2. Adults: gently pull the ear **up and back** to straighten the ear canal; children under 3 years (if policy allows): pull **down and back**.
+3. Insert the probe snugly into the ear canal, pointing towards the eardrum, and press the button.
+4. Read when it beeps; record "tympanic". Use the same ear for repeated readings.
+
+### 7.4 Rectal
+The most accurate peripheral method, but invasive and uncomfortable. Use only when ordered and when you are trained. Not for patients after rectal surgery, with diarrhoea, low platelets or heart problems (vagal stimulation can slow the heart).
+1. Privacy; position the adult in the **left lateral (Sims') position**; put on gloves.
+2. Lubricate the covered tip; insert gently about 2.5–3.5 cm in adults (about 1.5–2.5 cm in children, as per policy) towards the navel; never force.
+3. Hold in place until it beeps; remove, wipe the anus, remove gloves, hand hygiene, record "rectal".
+
+### 7.5 Temporal / non-contact
+Follow the manufacturer's instructions: usually hold the scanner a few centimetres from the centre of the forehead (or slide it across the forehead to behind the ear for temporal artery devices); the skin should be dry and not exposed to sun or a fan just before measuring.
+
+## Summary
+- The hypothalamus balances heat production and loss; normal oral temperature is about 36.5–37.5 °C.
+- Axillary is about 0.5 °C lower and rectal about 0.5 °C higher than oral; always record the site.
+- Fever has onset (chills), plateau and termination (sweating) stages; give fluids, light clothing, mouth and skin care, and report.
+- Hypothermia is below 35 °C; heat stroke is 40 °C or more with confusion – both are emergencies.
+- Choose the right thermometer and site for each patient and use the correct technique.
+
+## Check your understanding
+1. Name four ways the body loses heat.
+2. Give the normal temperature ranges for oral, axillary and rectal measurement.
+3. Convert 101.3 °F to °C.
+4. List the stages of fever and one sign of each.
+5. Give five care measures for a patient with fever.
+6. When should oral temperature not be taken?
+7. How do you straighten the ear canal of an adult for a tympanic reading?
+8. How do you tell heat exhaustion from heat stroke?
+
+## Answers
+1. Radiation, conduction, convection and evaporation (also through breath, urine and faeces).
+2. Oral 36.5–37.5 °C; axillary 36.0–37.0 °C; rectal 37.0–38.0 °C.
+3. (101.3 – 32) × 5/9 = 69.3 × 5/9 = 38.5 °C.
+4. Onset – chills and shivering; plateau – hot, flushed, dry skin and thirst; termination – sweating and flushing.
+5. Any five: regular monitoring and reporting, extra fluids, light clothing and bedding, ventilation, tepid sponging if ordered, mouth care, changing damp linen, rest and light diet, recording effect of antipyretics.
+6. In infants and young children, unconscious, confused or seizure-prone patients, mouth breathers, patients on oxygen masks, after mouth surgery or injury, and within 15–30 minutes of eating, drinking or smoking.
+7. Pull the outer ear gently up and back.
+8. In heat stroke the temperature is 40 °C or more and the patient has altered consciousness (confusion, fits, unconsciousness); in heat exhaustion the patient is weak and sweaty but alert, with a normal or mildly raised temperature.
+
+=== Unit 3 – Pulse and Respiration: Study Notes
+## What you will learn in this unit
+- What the pulse is and what it tells us
+- Normal pulse rates at different ages and factors that change them
+- Pulse sites and how to assess rate, rhythm, volume and the vessel wall
+- Apical pulse and pulse deficit
+- Normal and abnormal respiration
+- How to count respirations accurately
+
+> Why this matters to you: a rising pulse or respiratory rate is one of the earliest signs of shock, sepsis, bleeding and breathing problems. Respiratory rate is the vital sign most often guessed or skipped – and it is one of the best predictors of a patient getting worse.
+
+## 1. The pulse
+The **pulse** is the wave of expansion of an artery felt each time the left ventricle pumps blood into the aorta. Normally the pulse rate equals the heart rate.
+
+### 1.1 Normal pulse rates (at rest)
+| Age | Beats per minute (approximate) |
+|---|---|
+| Newborn (0–1 month) | 100–160 |
+| Infant (1–12 months) | 100–150 |
+| Toddler (1–3 years) | 90–140 |
+| Pre-school (3–5 years) | 80–130 |
+| School age (6–12 years) | 70–120 |
+| Adolescent and adult | 60–100 |
+| Trained athlete | May be 40–60 |
+
+### 1.2 Factors affecting pulse rate
+| Increase | Decrease |
+|---|---|
+| Exercise, fever (about +10/min per 1 °C), pain, anxiety, fear, anger | Rest, sleep |
+| Bleeding, dehydration, shock | Hypothermia |
+| Low oxygen, anaemia | Some heart medicines (beta-blockers, digoxin) |
+| Hyperthyroidism | Hypothyroidism |
+| Some medicines (salbutamol, adrenaline), caffeine, smoking | Raised pressure in the skull (late sign), some heart blocks |
+| Infants and young children (normally faster) | Older age (slightly), athletic fitness |
+| Standing up (compared with lying) | |
+
+### 1.3 What to assess
+| Feature | Normal | Abnormal |
+|---|---|---|
+| **Rate** | 60–100/min (adult) | **Tachycardia** – above 100/min; **bradycardia** – below 60/min |
+| **Rhythm** | Regular – equal time between beats | **Irregular** – some beats come early or late, or the pattern is completely irregular (for example **atrial fibrillation**, a common irregular rhythm in older people); count for a full minute |
+| **Volume (strength)** | Easily felt, equal each beat | **Weak / thready** (shock, bleeding); **bounding** (fever, anxiety, fluid overload) |
+| **Equality** | Same on both sides | Different on the two sides (blocked artery) |
+| **Vessel wall** | Soft and elastic | Hard, cord-like (arteriosclerosis) |
+
+A **pulse scale** sometimes used: 0 = absent; 1+ = weak, thready; 2+ = normal; 3+ = full, bounding.
+
+### 1.4 Pulse sites
+| Site | Where to feel | Common use |
+|---|---|---|
+| Radial | Thumb side of the inner wrist | Routine pulse in adults |
+| Brachial | Inner side of the elbow (medial to the biceps tendon) or inner upper arm | BP; infant pulse check in CPR |
+| Carotid | Side of the neck, in the groove beside the windpipe | Emergencies and CPR (never press both sides at once) |
+| Apical | Chest, over the apex of the heart (left 5th intercostal space, mid-clavicular line), with a stethoscope | Infants and young children; irregular pulse; before giving digoxin |
+| Temporal | In front of the ear, above the cheekbone | Children |
+| Femoral | Groin, midway between the pubic bone and the hip bone | Emergencies, leg circulation |
+| Popliteal | Behind the knee (knee slightly bent) | Leg circulation, thigh BP |
+| Posterior tibial | Behind the inner ankle bone | Foot circulation |
+| Dorsalis pedis | Top of the foot, between the first and second toe bones | Foot circulation (diabetics, after leg surgery or casts) |
+
+### 1.5 Measuring the radial pulse
+1. Prepare, identify, explain, hand hygiene; patient at rest for 5 minutes, sitting or lying, with the arm supported and the wrist relaxed.
+2. Place the pads of your **index and middle fingers** (and ring finger) gently on the radial artery. **Do not use your thumb** – it has its own pulse, which you may count by mistake.
+3. Press just enough to feel the pulse clearly – too hard will block it.
+4. Using a watch with a second hand (or a digital timer), count the beats. If the pulse is **regular**, count for 30 seconds and multiply by 2 (many hospitals require a full 60 seconds – follow policy). If it is **irregular** or abnormal, or the patient is very young or very ill, count for a **full 60 seconds**.
+5. Note rhythm, volume and vessel wall.
+6. Record (for example "P 88/min, regular, good volume") and report abnormalities.
+
+### 1.6 Apical pulse and pulse deficit
+- **Apical pulse**: with the patient sitting or lying, place the warmed diaphragm of the stethoscope over the apex (left 5th intercostal space, mid-clavicular line). Each "lub-dub" counts as **one** beat. Count for a full minute.
+- **Pulse deficit**: in some irregular rhythms (for example atrial fibrillation) not every heartbeat is strong enough to reach the wrist. Two trained staff count at the **same time** for one full minute – one the apical rate and one the radial rate.
+  - **Pulse deficit = apical rate – radial rate.** For example: apical 110, radial 92 → pulse deficit 18. Normally it is zero.
+
+### 1.7 Electronic monitoring
+Pulse oximeters and cardiac monitors show a heart rate. They are useful but can be wrong (movement, poor probe position, cold fingers, irregular rhythm). If the display does not match how the patient looks, **check the pulse manually**.
+
+## 2. Respiration
+**Respiration** (breathing) is the exchange of oxygen and carbon dioxide. One respiration = one inspiration + one expiration.
+
+### 2.1 Normal respiratory rates (at rest)
+| Age | Breaths per minute (approximate) |
+|---|---|
+| Newborn | 30–60 |
+| Infant (1–12 months) | 30–50 |
+| Toddler (1–3 years) | 24–40 |
+| Pre-school (3–5 years) | 22–34 |
+| School age (6–12 years) | 18–30 |
+| Adolescent and adult | 12–20 |
+
+The usual ratio of pulse to respirations in adults is about **4 : 1** (for example pulse 80, respiration 20).
+
+Fast breathing in a child is an important sign of **pneumonia**. Under the national guidelines for childhood illness (IMNCI), fast breathing is: 60 or more per minute under 2 months; 50 or more per minute from 2 to 12 months; 40 or more per minute from 1 to 5 years.
+
+### 2.2 Factors affecting respiration
+- **Increase**: exercise, fever, pain, anxiety, low oxygen, high altitude, anaemia, acidosis (for example diabetic ketoacidosis), lung and heart disease, sepsis.
+- **Decrease**: sleep, hypothermia, opioid pain medicines (morphine, tramadol), sedatives, alcohol, head injury with raised pressure in the skull.
+
+> Breathing that is slowing down in a patient on opioid painkillers or sedatives, or who is becoming drowsy, is an emergency – report at once.
+
+### 2.3 What to assess
+| Feature | Normal | Abnormal terms |
+|---|---|---|
+| Rate | 12–20/min (adult) | **Tachypnoea** (fast), **bradypnoea** (slow), **apnoea** (no breathing) |
+| Depth | Moderate, chest rises evenly | **Shallow** (hypoventilation), **deep** (hyperventilation, Kussmaul breathing) |
+| Rhythm | Regular | Irregular; **Cheyne–Stokes** (waxing and waning with pauses – seen in the dying and severe heart or brain disease) |
+| Effort | Quiet and effortless | **Dyspnoea** (difficult breathing), use of **accessory muscles** (neck and shoulders), **nasal flaring**, **chest indrawing** (in children, the lower chest wall sucks in with each breath – a sign of severe pneumonia), cannot complete sentences, sits up and leans forward |
+| Sound | Silent | **Wheeze** (whistle on breathing out – asthma), **stridor** (harsh noise on breathing in – blocked upper airway, emergency), **snoring / gurgling** (partly blocked airway in a drowsy patient), **grunting** (in sick infants) |
+| Symmetry | Both sides rise equally | One side moves less (collapsed lung, injury) |
+| Colour | Normal | **Cyanosis** (blue lips, tongue, nails) |
+| Position | Lies comfortably | **Orthopnoea** – can breathe only when sitting up |
+| Cough and sputum | None | Note type of cough and colour, amount and smell of sputum; blood (**haemoptysis**) |
+
+### 2.4 Counting respirations
+People change their breathing when they know it is being watched. So:
+1. Count respirations **straight after the pulse**, keeping your fingers on the wrist as if still counting the pulse.
+2. Watch the rise and fall of the chest or abdomen (or place the patient's arm across the chest and feel it rise). In infants, watch the abdomen.
+3. Count for a **full 60 seconds** (recommended – rates are often low numbers, and errors when multiplying 30-second counts are large; always a full minute in infants, children, irregular breathing and ill patients).
+4. Observe depth, rhythm, effort, sounds, colour and position at the same time.
+5. Record (for example "R 18/min, regular, quiet, unlaboured") and report abnormalities.
+
+## Summary
+- The pulse reflects the heart rate; assess rate, rhythm, volume, equality and vessel wall.
+- Adult pulse 60–100/min; tachycardia above 100, bradycardia below 60; children are faster.
+- Use fingers (not the thumb) on the radial artery; count a full minute if irregular; apical pulse with a stethoscope; pulse deficit = apical – radial.
+- Adult respiration 12–20/min; count for a full minute without the patient knowing, and assess depth, rhythm, effort, sounds and colour.
+- Slow breathing in a drowsy patient and fast breathing with chest indrawing in a child are danger signs.
+
+## Check your understanding
+1. Give the normal pulse rate for a newborn, a 7-year-old child and an adult.
+2. List five factors that increase pulse rate.
+3. Why should the thumb not be used to feel a pulse?
+4. When must you count the pulse for a full minute?
+5. An apical rate is 120 and the radial rate is 96. What is the pulse deficit?
+6. Why do we count respirations while appearing to count the pulse?
+7. Define tachypnoea, orthopnoea and stridor.
+8. What is the cut-off for fast breathing in a 3-year-old child with cough?
+
+## Answers
+1. Newborn 100–160/min; 7-year-old about 70–120/min; adult 60–100/min.
+2. Any five: exercise, fever, pain, anxiety, bleeding, dehydration, shock, low oxygen, anaemia, hyperthyroidism, stimulant medicines, caffeine.
+3. The thumb has its own strong pulse, which may be counted instead of the patient's.
+4. When the pulse is irregular or abnormal, in infants and children, in very ill patients, when taking the apical pulse, and whenever policy requires.
+5. 120 – 96 = 24.
+6. Because people change their breathing when they know it is being counted, giving a false rate.
+7. Tachypnoea – abnormally fast breathing; orthopnoea – breathlessness when lying flat, relieved by sitting up; stridor – a harsh, high-pitched sound on breathing in caused by a blocked upper airway (an emergency).
+8. 40 breaths per minute or more.
+
+=== Unit 4 – Blood Pressure: Study Notes
+## What you will learn in this unit
+- What blood pressure is and what controls it
+- Normal values and classification of high blood pressure
+- Factors that affect BP
+- Types of BP equipment and correct cuff size
+- The correct step-by-step method of measuring BP
+- Common errors and how to avoid them
+- Low BP, postural drop and hypertension care
+
+> Why this matters to you: about one in four adults in India has high blood pressure, and most do not know it. Accurate BP measurement – in the ward, clinic, health camp or home – is one of the most useful skills you will have. Wrong technique easily gives readings 10–20 mmHg too high or too low, leading to wrong treatment.
+
+## 1. Blood pressure
+**Blood pressure (BP)** is the pressure of the blood against the walls of the arteries.
+- **Systolic pressure** – the highest pressure, when the left ventricle contracts.
+- **Diastolic pressure** – the lowest pressure, when the heart relaxes between beats.
+- It is written as systolic over diastolic in **millimetres of mercury (mmHg)**, for example 118/76 mmHg.
+- **Pulse pressure** = systolic – diastolic (normally about 30–50 mmHg).
+- **Mean arterial pressure (MAP)** ≈ diastolic + ⅓ pulse pressure; shown by many electronic monitors; a MAP of at least about 65 mmHg is needed to supply the organs.
+
+BP depends on: **cardiac output** (heart rate × stroke volume), **peripheral resistance** (how narrow the small arteries are), **blood volume**, **blood viscosity** and the **elasticity** of the arteries.
+
+## 2. Normal and abnormal values
+### 2.1 Adults
+The International Society of Hypertension (2020) classification, widely used in India, for BP measured in the clinic:
+| Category | Systolic (mmHg) | | Diastolic (mmHg) |
+|---|---|---|---|
+| Normal | Below 130 | and | below 85 |
+| High-normal | 130–139 | and/or | 85–89 |
+| Grade 1 hypertension | 140–159 | and/or | 90–99 |
+| Grade 2 hypertension | 160 or more | and/or | 100 or more |
+
+A diagnosis of hypertension is made by a doctor on **repeated** readings, not on a single reading. Very high BP – **180/110 mmHg or more** – especially with headache, chest pain, breathlessness, confusion, weakness or blurred vision, must be reported **immediately**.
+
+**Hypotension** (low BP): systolic below about **90 mmHg** (or a large fall from the patient's usual value). It may cause dizziness, fainting, confusion, cold clammy skin and low urine output – report at once.
+
+### 2.2 Children
+BP in children is lower and rises with age and height; normal values are read from charts by age, sex and height. Approximate systolic values: newborn 60–90, infant 80–100, school child 90–110 mmHg. A child-size cuff must always be used.
+
+### 2.3 Pregnancy
+BP of **140/90 mmHg or more** in pregnancy is high and must be reported – it may be a sign of **pre-eclampsia** (with protein in the urine, swelling, headache, blurred vision), which can lead to fits (eclampsia).
+
+## 3. Factors affecting BP
+| Factor | Effect |
+|---|---|
+| Age | Rises with age as arteries stiffen |
+| Time of day | Lower in the morning hours of sleep, higher in late morning and afternoon |
+| Exercise, eating, smoking, caffeine | Raise BP for a while – wait 30 minutes |
+| Stress, anxiety, pain, a full bladder | Raise BP |
+| **White-coat effect** | BP rises in a clinical setting because of nervousness |
+| Position | Changes between lying, sitting and standing – always record the position |
+| Obesity, high salt diet, alcohol, inactivity, family history, diabetes, kidney disease | Long-term raise BP |
+| Bleeding, dehydration, shock, sepsis, some medicines (antihypertensives, diuretics, sedatives, opioids) | Lower BP |
+| Talking during measurement | Raises the reading |
+
+## 4. Equipment
+### 4.1 Types of BP apparatus (sphygmomanometers)
+| Type | Notes |
+|---|---|
+| **Mercury** | Was the reference standard; being phased out because mercury is toxic |
+| **Aneroid** (dial gauge) | Portable; must be checked against a reference regularly as it can lose accuracy if dropped; needle must rest at zero |
+| **Automated / digital (oscillometric)** | Easy to use, removes observer error; use only **clinically validated** devices; may be inaccurate with irregular pulse (atrial fibrillation), very low BP, shivering or movement – if a reading is unexpected, recheck manually |
+
+You also need a **stethoscope** for manual BP. Use the **bell** or diaphragm over the brachial artery.
+
+### 4.2 Choosing the right cuff
+The cuff contains an inflatable **bladder**. Correct size:
+- Bladder **length** about **80 %** of the arm circumference (it should nearly encircle the arm).
+- Bladder **width** about **40 %** of the arm circumference.
+
+| Arm circumference (cm) | Cuff size (approximate) |
+|---|---|
+| 22–26 | Small adult |
+| 27–34 | Adult (standard) |
+| 35–44 | Large adult |
+| 45–52 | Adult thigh |
+
+- A cuff that is **too small** gives a **falsely high** reading – a very common error in people with large arms.
+- A cuff that is **too large** gives a **falsely low** reading.
+Measure the arm circumference at the midpoint of the upper arm if unsure. Many cuffs have range marks printed on them.
+
+## 5. Measuring BP – manual method (brachial artery)
+### 5.1 Preparation
+1. Check the order and any arm restrictions (no BP on the side of a dialysis fistula or graft, mastectomy or lymph-node removal, IV infusion, injury, cast or paralysis if avoidable).
+2. Hand hygiene; identify the patient; explain the procedure.
+3. Ask whether the patient has smoked, had caffeine or exercised in the last 30 minutes, and whether they need to empty the bladder.
+4. Patient **seated quietly for 5 minutes**, back supported, **feet flat on the floor, legs uncrossed**. Neither you nor the patient should talk during the measurement.
+5. Remove tight clothing from the arm (do not roll a tight sleeve up – it acts like a tourniquet).
+6. **Support the arm at heart level** (the cuff level with the middle of the chest), palm up, slightly bent at the elbow. An arm hanging down gives a high reading; an arm held too high gives a low reading.
+
+### 5.2 Applying the cuff
+7. Choose the correct cuff size.
+8. Feel the **brachial artery** on the inner side of the elbow crease.
+9. Wrap the deflated cuff **snugly** around the bare upper arm, with the centre of the bladder (often marked with an arrow) over the brachial artery and the lower edge about **2–3 cm above** the elbow crease. You should be able to slip only one or two fingers under it.
+
+### 5.3 Estimating the systolic pressure (palpation)
+10. Feel the **radial** pulse. Close the valve and inflate the cuff until the pulse disappears; note this reading. This is the **estimated systolic pressure**.
+11. Deflate the cuff fully and wait 30–60 seconds.
+This step prevents missing the **auscultatory gap** (a silent period between sounds in some patients) and avoids over-inflating the cuff, which is painful.
+
+### 5.4 Auscultation
+12. Place the stethoscope ear pieces in your ears (tips pointing forward). Place the bell or diaphragm **lightly** over the brachial artery, **not tucked under** the cuff.
+13. Inflate the cuff quickly to **20–30 mmHg above** the estimated systolic pressure.
+14. Open the valve slowly so the pressure falls at **2–3 mmHg per second** (per heartbeat).
+15. The first clear, repeated tapping sound (**Korotkoff phase I**) = **systolic pressure**.
+16. Continue deflating. The point where the sounds **disappear completely** (**Korotkoff phase V**) = **diastolic pressure**. (In some children, pregnant women and people with high cardiac output, sounds may continue to near zero; then the point where the sounds become muffled – phase IV – is recorded as well, as per policy.)
+17. Listen for 10–20 mmHg below the last sound to confirm it has gone, then deflate rapidly and completely.
+18. Read the gauge at **eye level** to the nearest **2 mmHg**; do not round to 0 or 5 ("digit preference").
+
+### 5.5 Repeating and recording
+19. If repeating, wait at least **1–2 minutes** with the cuff fully deflated. Clinical guidelines often recommend taking two or three readings and recording the average.
+20. On the **first visit**, measure in **both arms**; use the arm with the higher reading for future measurements. A difference of more than about 10–15 mmHg should be reported.
+21. Remove the cuff, make the patient comfortable, clean equipment, hand hygiene.
+22. Record: value, arm, position, cuff size if non-standard, time (for example "BP 136/84 mmHg, L arm, sitting, 10:30"). Report abnormal readings.
+
+## 6. Automated BP
+Choose the correct cuff, position the patient and arm exactly as for the manual method, place the cuff with the artery marker over the brachial artery, press start, keep the patient still and silent. Do not use automated readings alone in patients with irregular pulse, very low BP or shock, or when the reading does not fit the clinical picture – recheck manually.
+
+## 7. Common errors
+| Error | Effect on reading |
+|---|---|
+| Cuff too small | Falsely **high** |
+| Cuff too large | Falsely **low** |
+| Arm below heart level / unsupported | Falsely high |
+| Arm above heart level | Falsely low |
+| Cuff too loose | Falsely high |
+| Deflating too fast | Systolic too low, diastolic too high (misses sounds) |
+| Deflating too slowly | Venous congestion – diastolic falsely high; painful |
+| Patient talking, legs crossed, back unsupported, full bladder | Falsely high |
+| Not resting first, recent smoking/caffeine/exercise | Falsely high |
+| Measuring over clothing | Inaccurate |
+| Stethoscope pressed hard or under the cuff | Diastolic falsely low; noise |
+| Missing the auscultatory gap (no palpation step) | Systolic falsely low |
+| Gauge not at zero, uncalibrated device | Inaccurate |
+| Repeating too quickly | Inaccurate (venous congestion) |
+| Rounding to 0 or 5 | Inaccurate |
+
+## 8. Postural (orthostatic) BP
+Some patients (older people, those on BP medicines, after long bed rest, dehydration, Parkinson's disease, diabetes) have a large drop in BP when they stand up, causing dizziness and falls.
+1. Patient lies flat for 5 minutes; measure BP and pulse.
+2. Patient stands (with help – stand close by; stop if dizzy); measure BP and pulse at **1 minute** and **3 minutes**.
+3. A fall of **20 mmHg or more systolic** or **10 mmHg or more diastolic** within 3 minutes of standing is **postural hypotension** – report.
+Teach patients at risk to sit on the edge of the bed for a minute before standing, and stand up slowly.
+
+## 9. Lower limb and other sites
+If both arms cannot be used, BP may be measured on the **thigh** (popliteal artery, patient prone, large thigh cuff) or the **forearm** (radial artery, as per policy). Thigh systolic is usually 10–40 mmHg higher than arm systolic. Record the site.
+
+## 10. Hypertension – the care worker's role
+- Accurate measurement and recording; report high readings.
+- Health education: reduce salt (less than 5 g/day – about one teaspoon, including salt in pickles, papad, namkeen and processed foods), eat more fruit and vegetables, be active (at least 150 minutes of moderate activity a week), keep a healthy weight, stop tobacco, limit alcohol, manage stress, sleep well.
+- Encourage patients to take medicines regularly even when they feel well, and to attend follow-up; under the national NCD programme BP screening and medicines are provided free at government Ayushman Arogya Mandirs and hospitals.
+- Teach correct home BP measurement with a validated digital device.
+
+## Summary
+- BP = systolic/diastolic in mmHg; normal adult clinic BP is below 130/85; 140/90 or more on repeated readings is hypertension.
+- Correct cuff size (bladder 80 % length, 40 % width of arm), arm supported at heart level, patient seated, rested, silent, feet flat and legs uncrossed.
+- Palpate first to estimate systolic, inflate 20–30 mmHg above it, deflate at 2–3 mmHg per second; first sound = systolic, disappearance = diastolic.
+- Avoid common errors; use validated automated devices but recheck manually when in doubt.
+- Report very high BP (180/110 or more), low BP (systolic below 90) and postural drops.
+
+## Check your understanding
+1. Define systolic pressure, diastolic pressure and pulse pressure.
+2. Classify these adult readings: 124/80, 136/88, 152/94, 168/104.
+3. How do you choose the correct cuff size? What happens if the cuff is too small?
+4. List six things you must do to prepare the patient for an accurate BP reading.
+5. Why do we palpate the radial pulse before using the stethoscope?
+6. At what rate should the cuff be deflated?
+7. In which arm should BP not be taken?
+8. How is postural hypotension measured and defined?
+
+## Answers
+1. Systolic – the highest pressure, during ventricular contraction; diastolic – the lowest pressure, when the heart relaxes; pulse pressure – the difference between them.
+2. 124/80 normal; 136/88 high-normal; 152/94 grade 1 hypertension; 168/104 grade 2 hypertension (the higher category of systolic or diastolic is used).
+3. Bladder length about 80 % and width about 40 % of the arm circumference (use the range marks on the cuff); a cuff that is too small gives a falsely high reading.
+4. Any six: rest 5 minutes; no caffeine, smoking or exercise for 30 minutes; empty bladder; seated with back supported; feet flat and legs uncrossed; arm bare, supported at heart level; no talking.
+5. To estimate the systolic pressure so the cuff is inflated enough (20–30 mmHg above it) without over-inflating, and so the auscultatory gap is not mistaken for the systolic or diastolic pressure.
+6. 2–3 mmHg per second.
+7. An arm with a dialysis fistula or graft, on the side of a mastectomy or lymph-node removal, with an IV infusion, injury, cast or burns (and a paralysed arm if another can be used).
+8. Measure BP lying after 5 minutes' rest, then standing at 1 and 3 minutes; a fall of 20 mmHg or more systolic or 10 mmHg or more diastolic is postural hypotension.
+
+=== Unit 5 – Oxygen Saturation, Pain, Consciousness and Other Measurements: Study Notes
+## What you will learn in this unit
+- How to measure oxygen saturation with a pulse oximeter and avoid errors
+- How to assess and record pain
+- How to assess level of consciousness, pupils and limb power
+- Capillary blood glucose testing
+- Height, weight, BMI and other body measurements
+- Intake and output charting
+- How to report observations using SBAR
+
+> Why this matters to you: these observations complete the picture of how a patient is doing. A low SpO₂, uncontrolled pain, new drowsiness, a low blood sugar or a falling urine output can all be found early by a careful care worker.
+
+## 1. Oxygen saturation (SpO₂)
+A **pulse oximeter** shines red and infrared light through a finger, toe or ear lobe and calculates the percentage of haemoglobin carrying oxygen. It also shows the pulse rate and a waveform.
+| SpO₂ | Meaning (adult breathing room air, no chronic lung disease) |
+|---|---|
+| 96–100 % | Normal |
+| 94–95 % | Slightly low – monitor, tell the nurse |
+| 92–93 % | Low – report |
+| 91 % or below | Very low – report immediately |
+
+In some patients with chronic lung disease (for example COPD), the doctor may set a lower target, such as 88–92 %. Never change oxygen flow yourself.
+
+### 1.1 Method
+1. Explain; hand hygiene; choose a warm finger with good circulation; remove nail polish or artificial nails (or use the ear lobe or place the probe sideways).
+2. Attach the probe with the light source over the nail.
+3. Keep the hand still and resting at heart level.
+4. Wait at least 30–60 seconds for a **steady reading and a good regular waveform** that matches the patient's pulse.
+5. Record the value and whether the patient is on **room air or oxygen** (and how much: for example "SpO₂ 95 % on 2 L/min nasal prongs").
+6. For continuous monitoring, move the probe to a different finger every 2–4 hours to prevent pressure damage.
+
+### 1.2 Causes of false readings
+| Problem | Effect |
+|---|---|
+| Cold hands, poor circulation, shock, low BP | Poor signal, falsely low or no reading |
+| Movement, shivering | Fluctuating, unreliable |
+| Nail polish (especially dark), artificial nails, dirt | Falsely low |
+| Bright light on the probe | Inaccurate |
+| Carbon monoxide poisoning (smoke, charcoal or coal stove in a closed room) | **Falsely normal or high** |
+| Severe anaemia | May show a normal value even though oxygen delivery is poor |
+| Darker skin pigmentation | Some oximeters may over-estimate saturation – watch the patient's breathing and colour too |
+| Wrong probe size (adult probe on a child) | Inaccurate |
+
+> Treat the patient, not the number. A breathless, blue or drowsy patient needs urgent help even if the oximeter shows a "normal" value.
+
+## 2. Pain assessment
+**Pain is whatever the patient says it is, existing whenever they say it does.** It is subjective, so we must ask and believe the patient. Uncontrolled pain slows recovery, prevents sleep, eating and movement, and raises pulse, BP and breathing rate.
+
+### 2.1 Pain scales
+| Scale | For whom | How |
+|---|---|---|
+| Numerical rating scale (NRS) | Adults and children over about 8 who understand numbers | "On a scale of 0 to 10, where 0 is no pain and 10 is the worst pain you can imagine, how bad is your pain now?" 1–3 mild, 4–6 moderate, 7–10 severe |
+| Verbal rating scale | Adults | None / mild / moderate / severe |
+| Wong–Baker FACES scale | Children (about 3 years and older), people who cannot use numbers | The patient points to the face that matches their pain (smiling to crying) |
+| FLACC (Face, Legs, Activity, Cry, Consolability) | Infants, young children and non-verbal patients | Observe each item and score 0–2; total 0–10 |
+| Behavioural scales (for example PAINAD) | People with dementia or who cannot speak | Observe breathing, vocalisation, facial expression, body language, consolability |
+
+### 2.2 Describing pain – PQRST
+- **P**rovokes / Palliates – what makes it worse or better?
+- **Q**uality – what is it like? (sharp, dull, burning, crushing, throbbing, stabbing)
+- **R**egion / Radiation – where is it? Does it spread?
+- **S**everity – score 0–10.
+- **T**iming – when did it start? Constant or coming and going? How long does it last?
+
+Also observe non-verbal signs: grimacing, groaning, crying, guarding a part of the body, restlessness, sweating, not moving, raised pulse and BP. Some people (older people, some cultures, people afraid of injections or "being a bother") under-report pain – ask gently and specifically.
+
+Record the score, site and type of pain, and recheck after pain relief (usually 30–60 minutes after a medicine). Report new, sudden, severe or changed pain at once – especially chest pain, severe headache and abdominal pain. Comfort measures within your role: positioning, support with pillows, warmth, a calm environment, distraction, reassurance and help with toileting.
+
+## 3. Level of consciousness and neurological observations
+### 3.1 AVPU
+- **A** – Alert: eyes open, talking, aware of surroundings.
+- **V** – responds to Voice.
+- **P** – responds only to Pain.
+- **U** – Unresponsive.
+Any new change from A is abnormal. **New confusion** is treated as seriously as a drop to V (in NEWS2 it scores 3).
+
+### 3.2 Orientation
+Ask simple questions: "What is your name?" (person), "Where are you now?" (place), "What day/month/year is it?" or "What part of the day is it?" (time). Record as "oriented to time, place and person" or note which is wrong.
+
+### 3.3 Glasgow Coma Scale (GCS)
+Used by trained staff to score consciousness, especially after head injury or stroke.
+| Response | Score |
+|---|---|
+| **Eye opening (E)** | 4 spontaneously; 3 to sound (voice); 2 to pressure (pain); 1 none |
+| **Verbal response (V)** | 5 oriented; 4 confused; 3 inappropriate words; 2 incomprehensible sounds; 1 none |
+| **Motor response (M)** | 6 obeys commands; 5 localises to pain; 4 normal flexion (withdraws); 3 abnormal flexion; 2 extension; 1 none |
+Total = E + V + M, from 3 to 15 (for example E4 V5 M6 = 15). A total of **8 or less** means the patient cannot protect the airway. A **fall of 2 points or more** must be reported immediately.
+
+### 3.4 Pupils
+In a dim light, hold the eyelid open gently, bring a pen torch from the side to each eye in turn. Note:
+- **Size** in mm (normal about 2–5 mm, using the chart on the observation sheet).
+- **Shape** – normally round.
+- **Equality** – both the same size.
+- **Reaction** – brisk constriction to light (+), sluggish (S) or no reaction (–).
+Normal: **PERRL** – Pupils Equal, Round, Reactive to Light. A pupil that becomes large and unreactive, or unequal pupils in a drowsy patient, is an emergency.
+
+### 3.5 Limb power
+Ask the patient to squeeze both your hands, push and pull with the arms and lift and push with the legs; compare the two sides. New weakness of one side – think of **stroke** (BE-FAST) and report immediately.
+
+## 4. Capillary blood glucose (CBG)
+Performed only by trained and authorised staff, following the glucometer instructions and infection-control rules.
+1. Check the order, the patient's identity, and the meter: strips in date, matching code (if required), control test done as per policy.
+2. Hand hygiene; gloves.
+3. Ask the patient to wash hands with soap and warm water and dry them (or clean with an alcohol swab and **let it dry completely** – wet alcohol gives a false reading). Fruit or sugar on the fingers gives a falsely high reading.
+4. Use the **side of the fingertip** (less painful, fewer nerve endings), usually the middle or ring finger; rotate sites.
+5. Use a **single-use safety lancet**; never re-use or share lancets.
+6. Let a drop form – do not squeeze hard (tissue fluid dilutes the blood). Wipe away the first drop if the device instructions or policy say so.
+7. Touch the drop to the strip as instructed; wait for the result.
+8. Press on the site with dry cotton; dispose of the lancet in the **sharps container** and the strip and cotton as per biomedical waste rules.
+9. Record the value (mg/dL), time and relation to meals (fasting, before meal, 2 hours after meal, bedtime).
+10. Report values outside the range set for the patient – in general below **70 mg/dL** (hypoglycaemia – treat as per protocol) or very high values (for example above 250–300 mg/dL, or as set by the doctor), or "LO" / "HI" displays.
+
+## 5. Height, weight and body measurements
+### 5.1 Weight
+- Use the same scale, at the same time of day (ideally morning, after emptying the bladder, before breakfast), in similar light clothing, without shoes.
+- Check the scale reads zero before use.
+- Bed or chair scales are used for patients who cannot stand.
+- Infants are weighed naked (or with a dry nappy as per policy) on an infant scale, to the nearest 10 g.
+- Daily weight is used to monitor fluid balance in heart and kidney failure – a gain of more than about 1 kg in a day or 2 kg in a week must be reported.
+
+### 5.2 Height
+- Use a fixed stadiometer: no shoes, heels together, back of heels, buttocks and shoulders against the board, looking straight ahead; lower the head piece to the top of the head.
+- Infants and children under 2 years: length is measured lying down on an infantometer.
+- For bed-bound adults, length may be measured lying flat or estimated from forearm (ulna) length or knee height using standard tables.
+
+### 5.3 BMI and other measurements
+- **BMI = weight (kg) ÷ height (m)²**. Indian adult cut-offs: below 18.5 underweight; 18.5–22.9 normal; 23–24.9 overweight; 25 or above obese.
+- **Waist circumference** (midway between the lowest rib and the top of the hip bone, at the end of a normal breath): for Indian adults, a waist of 90 cm or more in men and 80 cm or more in women indicates increased risk of diabetes and heart disease.
+- **Mid-upper arm circumference (MUAC)**: used to screen children aged 6–59 months for malnutrition – below 11.5 cm indicates severe acute malnutrition.
+- **Head circumference** in infants (around the widest part of the head above the eyebrows and ears).
+- Growth of children is plotted on **WHO growth charts**.
+
+## 6. Intake and output (I/O) charting
+Used for patients with IV fluids, catheters, tube feeds, heart or kidney disease, dehydration, after surgery, and when ordered.
+| Intake – record | Output – record |
+|---|---|
+| All oral fluids (water, tea, milk, juice, soup, ORS) | Urine (measure every void; catheter bag emptied and measured) |
+| Foods that are liquid at room temperature (ice cream, jelly, ice) | Vomit |
+| IV fluids, blood and blood products | Liquid stool, stoma output |
+| Tube feeds and water flushes | Drainage from wounds and drains |
+| IV medicines given in large volumes (as per policy) | Gastric aspirate from NG tubes |
+| | Heavy sweating, fast breathing and fever (note as "insensible loss") |
+
+Rules:
+- Know the volume of the hospital's cups, glasses and bowls (for example 1 glass = 200 ml).
+- Measure output in a **graduated measuring jug** at eye level; wear gloves; never guess.
+- Record **at the time** with the time and amount; total each shift and each 24 hours; compare intake with output.
+- Ask the patient and family to help (for example to use a urine pot and not to empty it before it is measured).
+- Report: urine output below about **0.5 ml/kg/hour** (about **30 ml/hour** in an average adult) for two consecutive hours, a big imbalance between intake and output, or no urine in a catheterised patient (first check the tubing is not kinked).
+
+## 7. Reporting observations – SBAR
+When you report a change, be clear and complete:
+- **S – Situation**: "Mrs Begum in bed 6 is breathless and her SpO₂ is 90 % on room air."
+- **B – Background**: "She is 68 and was admitted yesterday with a chest infection."
+- **A – Assessment**: "Respiratory rate 28, pulse 112, BP 100/60, temperature 38.6 °C. She looks tired and sweaty. Her NEWS2 score is 10."
+- **R – Request**: "Please come and see her now."
+Then record what you reported, to whom, and at what time.
+
+## Summary
+- SpO₂ normal is 96–100 % (95–100 % in many charts); check the waveform, avoid false readings, and record room air or oxygen.
+- Pain is what the patient says it is: use the right scale, describe it with PQRST and re-assess after treatment.
+- Assess consciousness with AVPU or GCS, check pupils (PERRL) and limb power; report any fall or new confusion.
+- Capillary glucose needs clean, dry fingers, single-use lancets and correct disposal; report values below 70 mg/dL.
+- Weigh and measure accurately; calculate BMI; chart intake and output at the time and report low urine output.
+- Report changes using SBAR.
+
+## Check your understanding
+1. List five causes of a false pulse oximeter reading.
+2. Why might a patient with carbon monoxide poisoning show a normal SpO₂?
+3. What do the letters PQRST stand for in pain assessment?
+4. Which pain scale would you use for a 4-year-old child and for an infant?
+5. What do AVPU and PERRL mean?
+6. Why must the alcohol on a finger be allowed to dry before a glucose test?
+7. A 70 kg adult has passed 40 ml of urine in the last two hours. What should you do?
+8. Give an SBAR report for a patient whose BP has dropped to 84/50 mmHg.
+
+## Answers
+1. Any five: cold hands or poor circulation, movement or shivering, nail polish or artificial nails, bright light, carbon monoxide poisoning, severe anaemia, wrong probe size, darker skin pigmentation with some devices.
+2. Carbon monoxide binds to haemoglobin and the oximeter cannot tell it apart from oxygen, so the reading looks normal while oxygen delivery is very poor.
+3. Provokes/Palliates, Quality, Region/Radiation, Severity, Timing.
+4. A 4-year-old: Wong–Baker FACES scale. An infant: FLACC.
+5. AVPU – Alert, Voice, Pain, Unresponsive. PERRL – Pupils Equal, Round, Reactive to Light.
+6. Wet alcohol mixes with the blood and gives a false reading (and stings).
+7. Expected output is at least about 35 ml/hour (0.5 ml/kg/hour), so 40 ml in 2 hours is low. Check the catheter or ask about voiding, check for a full bladder, and report to the nurse immediately; record accurately.
+8. Example: "Situation: Mr Singh in bed 4 has a BP of 84/50 and feels dizzy. Background: he had a bowel operation yesterday. Assessment: his usual BP is 130/80; pulse is 118, he is pale and clammy, and his urine output is 20 ml in the last hour. Request: please come and see him now."
+
+=== Practical Guide – Vital Signs Skills Checklists
+## How to use this guide
+Practise each procedure on classmates and manikins in the skills lab until you are confident, then under supervision in clinical areas. Your trainer will observe and sign each checklist. A procedure is passed only when every critical step (marked ★) is correct.
+
+## 1. Temperature (digital thermometer – oral or axillary)
+- ★ Hand hygiene; identifies patient with two identifiers; explains and gets consent.
+- Checks the patient has not eaten, drunk or smoked in the last 15–30 minutes (oral).
+- Selects the right site for the patient.
+- ★ Uses a new probe cover.
+- Places correctly: sublingual pocket with lips closed (oral) / centre of a dry armpit with the arm across the chest (axillary).
+- Waits for the beep; reads correctly.
+- Disposes of the cover correctly; cleans the thermometer.
+- ★ Records value, site, date, time and signature; reports abnormal values.
+
+## 2. Radial pulse
+- ★ Hand hygiene; identifies; explains; patient rested and arm supported.
+- ★ Uses two or three finger pads, not the thumb.
+- Counts for 30 seconds × 2 if regular, or ★ a full 60 seconds if irregular or as per policy.
+- Assesses rhythm and volume.
+- ★ Records and reports correctly.
+
+## 3. Apical pulse and pulse deficit
+- Cleans and warms the stethoscope; locates the apex (left 5th intercostal space, mid-clavicular line).
+- Counts each lub-dub as one beat for a full minute.
+- With a partner, counts apical and radial rates at the same time using one watch; calculates the deficit.
+
+## 4. Respirations
+- ★ Counts without the patient's awareness, straight after the pulse.
+- ★ Counts for a full 60 seconds.
+- Observes depth, rhythm, effort, sounds, symmetry and colour.
+- Records and reports.
+
+## 5. Blood pressure (manual)
+- ★ Checks for arm restrictions.
+- ★ Patient rested 5 minutes, seated, back supported, feet flat, legs uncrossed, no talking.
+- ★ Measures or estimates arm size and selects the correct cuff.
+- Bare arm supported at heart level.
+- Cuff snug, bladder centre over the brachial artery, 2–3 cm above the elbow crease.
+- ★ Palpates the radial pulse to estimate systolic pressure; deflates and waits.
+- Places the stethoscope lightly over the brachial artery, not under the cuff.
+- Inflates 20–30 mmHg above the estimate.
+- ★ Deflates at 2–3 mmHg per second.
+- ★ Identifies systolic (first sound) and diastolic (disappearance) correctly – within 4 mmHg of the trainer's reading on a double-headed stethoscope.
+- Deflates fully; waits 1–2 minutes before repeating.
+- Cleans equipment.
+- ★ Records value, arm, position and time; reports abnormal values.
+
+## 6. Automated BP and pulse oximetry
+- Uses the correct cuff and positions the patient as for manual BP.
+- Rechecks manually when the reading does not fit the clinical picture.
+- Selects a warm finger without nail polish; waits for a steady reading with a good waveform.
+- ★ Records SpO₂ with room air or oxygen flow.
+
+## 7. Pain, consciousness and pupils
+- Uses an age-appropriate pain scale and PQRST; records and reassesses.
+- Assesses AVPU and orientation to time, place and person.
+- Calculates GCS on three simulated patients correctly.
+- Checks pupils for size, shape, equality and reaction with a pen torch.
+
+## 8. Capillary blood glucose (where authorised)
+- Checks meter, strips and control test.
+- ★ Patient's hands washed and dried (or alcohol fully dried).
+- ★ Single-use lancet to the side of the fingertip; immediate disposal in the sharps container.
+- Does not squeeze hard; applies the drop correctly.
+- ★ Records value, time and relation to meals; reports values below 70 mg/dL or above the set limit.
+
+## 9. Height, weight and I/O
+- Checks the scale reads zero; weighs without shoes, same time and clothing.
+- Measures height correctly with a stadiometer.
+- Calculates BMI and classifies it using Indian cut-offs.
+- ★ Measures output in a graduated jug at eye level; records intake and output at the time; totals the chart for the shift.
+
+## 10. Early warning score and reporting
+- Completes an observation chart for a simulated patient and calculates the NEWS2 (or hospital) score correctly.
+- States the response needed for the score.
+- ★ Gives a clear SBAR report and documents to whom and when it was given.
+
+## Self-check: am I ready?
+- I measure every vital sign accurately with the correct technique and equipment.
+- I never guess, round off or copy a reading.
+- I know the normal ranges for adults and children and recognise dangerous values.
+- I record at once and report changes using SBAR.

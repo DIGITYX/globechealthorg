@@ -1,0 +1,557 @@
+SUBJECT: Home Care Practice
+
+=== Unit 1 – Introduction to Home Health Care: Study Notes
+## What you will learn in this unit
+- What home health care is and why it is growing
+- Types of home care services and who receives them
+- The home care team and how it is organised
+- The role, responsibilities and limits of a home care worker
+- Working with families and respecting the home
+- Documentation and communication in home care
+
+> Why this matters to you: more and more patients in India are cared for at home – after hospital discharge, with chronic illness, disability, old age, or at the end of life. Home care workers are trusted to work alone inside people's homes, so skill, honesty and judgement are essential.
+
+## 1. What is home health care?
+**Home health care** is the provision of health and personal care services to people in their own homes. It aims to help people recover, stay as independent as possible, manage long-term conditions, avoid unnecessary hospital admissions, and live and die with dignity in familiar surroundings.
+
+### 1.1 Why home care is growing in India
+- A growing number of older people, many living alone or with an elderly spouse as children work in other cities or abroad.
+- More people living with chronic diseases (diabetes, heart disease, stroke, cancer, kidney disease, COPD).
+- Shorter hospital stays and the high cost of hospital care.
+- Patients' wish to recover and be cared for at home.
+- Growth of private home-care agencies and government home-based care programmes (for example home visits by ASHAs and ANMs, home-based newborn care, palliative care and geriatric home-care services under national programmes).
+
+### 1.2 Advantages and challenges
+| Advantages | Challenges |
+|---|---|
+| Familiar, comfortable surroundings; less risk of hospital infections | The worker works alone without immediate help |
+| One-to-one, personalised care | Limited equipment and space; varying hygiene and water supply |
+| Family involvement; patient keeps routines | Family conflicts and expectations |
+| Often less costly than hospital stay | Travel, safety and time pressures |
+| Supports independence and dignity | Boundaries can blur in a home setting |
+
+## 2. Types of home care services
+| Service | Examples |
+|---|---|
+| Personal care / attendant care | Bathing, toileting, dressing, feeding, moving, companionship |
+| Nursing care (by nurses) | Wound dressing, injections, IV therapy, catheter care, tube feeding, medicine management |
+| Elder care | Daily living support, safety, dementia care |
+| Post-hospital / post-surgical care | Recovery support, mobility, observations, wound watch |
+| Mother and newborn care | Postnatal support, breastfeeding help, newborn care |
+| Physiotherapy and rehabilitation | Exercises after stroke, fractures, surgery |
+| Palliative and end-of-life care | Comfort, symptom control, family support |
+| Chronic disease support | BP and glucose monitoring, diet, activity |
+| Home diagnostic services | Blood sample collection, ECG at home |
+| Equipment services | Hospital beds, oxygen concentrators, wheelchairs on rent |
+| Tele-health | Video consultations, remote monitoring |
+
+## 3. The home care team
+Home care is usually organised by a **home care agency**, hospital or programme. The team may include a doctor, a nurse supervisor or case manager, nurses, physiotherapists, home care workers or attendants (GDAs, home health aides, caregivers), a dietitian, a social worker and a coordinator who schedules visits. The **patient and family** are central members.
+
+The **care plan**, prepared by the nurse or case manager after assessing the patient, tells the home care worker exactly what care to give, how often, what to observe and when to report.
+
+## 4. Role and responsibilities of the home care worker
+### 4.1 Typical duties
+- Personal hygiene and grooming; bed making; keeping the patient's area clean.
+- Helping with eating, drinking and preparing simple meals as per diet.
+- Toileting, continence care, catheter bag emptying (as trained).
+- Positioning, turning, transfers, walking and exercises as per the care plan.
+- Measuring and recording vital signs, weight, blood glucose (where trained and authorised), intake and output.
+- Reminding the patient about medicines (not giving them unless trained and authorised – see Unit 3).
+- Observing and reporting changes in condition.
+- Companionship, emotional support and encouragement.
+- Light household tasks related to the patient's care (patient's laundry, washing utensils used for the patient) – as agreed in the care plan.
+- Teaching and supporting family caregivers.
+- Accurate documentation.
+
+### 4.2 Limits – what a home care worker must not do
+- Tasks not in the care plan or beyond your training – for example injections, IV lines, inserting catheters or tubes, sterile dressings, changing medicine doses.
+- Give medical advice or diagnoses, or recommend medicines.
+- Make decisions that belong to the patient, family or doctor.
+- Take on general housework for the whole family (cooking for the family, looking after other children) unless agreed by the agency.
+- Bring friends or family to the patient's home, or use the home for personal purposes.
+
+When asked to do something outside your role, politely explain, and contact your supervisor: "I'm sorry, I'm not allowed to do that, but I will inform my supervisor right away."
+
+## 5. Respecting the home and working with families
+- You are a **guest** in the patient's home. Follow the household's customs (removing shoes, where to wash hands, kitchen rules, religious practices, prayer room), as long as they do not compromise safety.
+- Respect the patient's **belongings** – ask before using or moving anything; never open drawers, cupboards or mail without permission.
+- Respect **privacy** – of the patient and of family matters you may see or hear.
+- Be **punctual**; inform the family and agency if you will be late.
+- Build a good relationship with the family: introduce yourself, explain what you will do, involve them, listen to their concerns, appreciate their efforts.
+- Stay **neutral** in family disagreements; do not take sides or gossip. Report serious conflicts that affect the patient to your supervisor.
+- Teach family members safe care skills where appropriate (moving, feeding, skin care) so care continues between visits.
+- Families may be stressed, grieving or exhausted – be patient and kind.
+
+## 6. Documentation and communication
+In home care, records are especially important because different workers and the supervisor are not present.
+- Complete the **visit record** (home care diary or electronic app) at each visit: date, time in and time out, care given, observations (vital signs, intake, skin, mood, bowel and bladder), anything unusual, and instructions for the next visit.
+- Record facts objectively; sign.
+- Keep the patient's file in a safe agreed place in the home (for other team members and the family), and protect confidentiality.
+- **Report** to the supervisor promptly by phone or app: changes in condition, abnormal readings, falls or incidents, refusal of care, equipment problems, concerns about safety or abuse, or if you could not complete the visit.
+- Know whom to call for help, day and night, and keep the numbers saved.
+
+## Summary
+- Home health care provides health and personal care in the patient's home; it is growing rapidly in India.
+- Services include personal care, nursing, elder care, post-hospital care, mother and newborn care, rehabilitation, palliative care and tele-health.
+- The care plan guides what the home care worker does; work within your training and role.
+- Respect the home, belongings, customs and privacy; work positively and neutrally with families.
+- Document every visit accurately and report changes promptly.
+
+## Check your understanding
+1. Give five reasons why home care is growing in India.
+2. List four advantages and four challenges of home care.
+3. Name eight typical duties of a home care worker.
+4. List five tasks a home care worker must not do.
+5. How should you behave as a "guest" in a patient's home?
+6. What should be written in the visit record?
+
+## Answers
+1. Any five: growing older population, more chronic diseases, many older people living alone, shorter and costly hospital stays, patients' preference, growth of agencies and government home-based programmes.
+2. Advantages: familiar surroundings, less hospital infection, personalised care, family involvement, lower cost, independence. Challenges: working alone, limited equipment, varying hygiene and water, family conflicts, travel and safety, blurred boundaries.
+3. Any eight: personal hygiene, bed making, feeding and simple meal preparation, toileting and continence care, positioning and mobility, vital signs and recording, medicine reminders, observing and reporting, companionship, patient-related household tasks, teaching family, documentation.
+4. Any five: injections, IV care, inserting catheters or tubes, sterile dressings, changing medicine doses, giving medical advice or diagnoses, tasks outside the care plan, housework for the whole family, bringing others into the home.
+5. Follow household customs, ask before using or moving things, respect privacy, be punctual, introduce yourself and explain, involve the family, stay neutral in disagreements, and keep confidentiality.
+6. Date, time in and out, care given, observations (vital signs, intake, skin, mood, elimination), anything unusual, instructions for the next visit, and your signature.
+
+=== Unit 2 – The Home Visit and Infection Control at Home: Study Notes
+## What you will learn in this unit
+- Planning and preparing for a home visit
+- Personal safety when travelling and working in homes
+- Steps of a home visit from arrival to departure
+- Assessing the home environment
+- Infection control at home: hand hygiene, the home care bag, cleaning, laundry
+- Safe disposal of biomedical waste and sharps at home
+
+> Why this matters to you: homes are not designed for health care. You must bring good practice with you – protecting the patient, the family and yourself from infection and injury.
+
+## 1. Planning the visit
+- Check the **schedule**: address, landmarks, contact number, time and expected length of the visit.
+- Read the **care plan** and the last visit notes – what has changed?
+- Prepare your **home care bag** with the items you need (see section 4).
+- Plan your **route** and travel time; inform the family of your arrival time.
+- Charge your phone; carry your ID card and emergency numbers.
+
+## 2. Personal safety
+Home care workers travel alone and enter unfamiliar homes. Your safety comes first.
+- Make sure your agency or supervisor knows your **schedule** and where you are; check in and out as per policy (app or phone call).
+- Travel in daylight where possible; use safe, known routes and reliable transport; avoid isolated short cuts.
+- Carry a charged phone with emergency numbers (**112**, agency, supervisor) on speed dial; carry minimal cash and no valuables.
+- Wear your uniform and ID; dress modestly and practically.
+- Before entering, observe: is the home safe? Are there aggressive animals (ask for dogs to be tied up), intoxicated or threatening people, or signs of violence?
+- Inside: note the exits; keep your bag and phone with you; stay alert.
+- If you feel **unsafe** at any time – threats, harassment, weapons, drunk or aggressive behaviour, sexual advances – **leave immediately**, go to a safe place, and inform your supervisor (and police on 112 if needed). Your safety is more important than completing the visit.
+- Report every incident of harassment or violence; you have the right to work free of sexual harassment (POSH Act, 2013).
+
+## 3. Steps of a home visit
+### 3.1 Arrival
+1. Greet the patient and family; introduce yourself (name, role, agency); show your ID.
+2. Follow household customs (shoes, hand washing place).
+3. **Hand hygiene** on arrival.
+4. Ask how the patient has been since the last visit; listen to the patient and family.
+
+### 3.2 Assessment and care
+5. Observe the patient: general appearance, mood, breathing, skin, mobility, any new problems; measure vital signs as per the care plan.
+6. Check the environment for safety (see section 3.4).
+7. Give the planned care, explaining each step, encouraging independence, protecting privacy and dignity.
+8. Teach and involve family members as appropriate.
+
+### 3.3 Ending the visit
+9. Leave the patient comfortable, safe and clean; call bell, phone, water and essentials within reach; bed low and wheels locked if a hospital bed.
+10. Clean and pack your equipment; dispose of waste correctly.
+11. **Hand hygiene**.
+12. Complete the visit record; inform the family of anything they need to do before the next visit; confirm the next visit time.
+13. Report to your supervisor as required; record time out.
+
+### 3.4 Assessing the home environment
+| Area | What to look for |
+|---|---|
+| General safety | Clutter, loose rugs, wires, poor lighting, steep stairs, unsafe electrical wiring, gas cylinders and stoves |
+| Bedroom | Bed height, access to both sides for care, space for a commode or wheelchair, lighting, ventilation |
+| Bathroom and toilet | Slippery floors, grab bars, Indian or western toilet, need for a commode or raised seat, hot water safety |
+| Hygiene | Water supply, hand washing facilities, cleanliness, pests (mosquitoes, flies, rats) |
+| Equipment | Hospital bed, air mattress, oxygen concentrator or cylinder, wheelchair – working and used safely |
+| Supplies | Linen, adult diapers, gloves, medicines, food |
+| Support | Who is at home, family caregivers' ability and stress |
+| Emergency | Phone available, emergency numbers displayed, access for ambulance and stretcher |
+Report hazards and suggest simple changes to the family.
+
+## 4. The home care bag
+The bag carries clean equipment from home to home, so it must not spread germs.
+| Typical contents | |
+|---|---|
+| Hand hygiene | Alcohol-based hand rub, liquid soap, paper towels |
+| PPE | Disposable gloves, masks (surgical and N95 if needed), aprons, eye protection |
+| Measurement | Thermometer with probe covers, BP apparatus (cuff), stethoscope, pulse oximeter, glucometer with strips and lancets (if authorised), measuring tape, watch |
+| Cleaning | Disinfectant wipes or alcohol swabs |
+| Other | Small sharps container, plastic waste bags, pen, visit forms, torch, phone charger |
+
+**Bag technique** (to prevent cross-infection):
+- Keep the **inside of the bag clean**; the outside is considered dirty.
+- Place the bag on a **clean, dry, hard surface** (a table or on a clean paper or newspaper barrier) – never on the floor, the patient's bed or a dirty surface.
+- **Clean your hands before** opening the bag and taking out items.
+- Take out only what you need; do not return used items to the bag until they are cleaned and disinfected.
+- Clean reusable equipment (stethoscope, BP cuff, thermometer, oximeter) with disinfectant wipes after each patient, before returning it to the bag.
+- If the patient has an infection needing special precautions, take into the home only the items needed and leave the bag outside the room or in a clean area.
+- Clean and restock the bag regularly.
+
+## 5. Infection control at home
+### 5.1 Hand hygiene
+- Wash hands with soap and water (at least 40–60 seconds) or use alcohol-based hand rub (20–30 seconds) – on arrival, before and after touching the patient, before clean procedures, after contact with body fluids, after removing gloves, and before leaving.
+- Where running water is limited, ask the family to pour water for you from a clean jug, or use your own soap and paper towels; avoid shared cloth towels.
+- Teach family members and the patient good hand hygiene.
+
+### 5.2 PPE
+Use gloves for contact with body fluids, mucous membranes or broken skin; aprons when clothing may be soiled; masks and eye protection for splashes or respiratory infections. Remove PPE carefully and perform hand hygiene.
+
+### 5.3 Cleaning the patient's area
+- Clean surfaces the patient touches often (bed rails, bedside table, commode, door handles, switches) daily with household detergent and water; disinfect with a diluted bleach solution where needed (for example after spills of blood or body fluids – see the Infection Prevention subject for preparing hypochlorite solutions safely).
+- Clean commodes and bedpans after each use.
+- Ventilate rooms by opening windows.
+- Keep food preparation areas clean; separate the patient's utensils if they have an infection that requires it, washing them with hot water and detergent.
+
+### 5.4 Laundry
+- Handle soiled linen with gloves; do not shake it; carry it away from your body.
+- Rinse off faeces into the toilet; wash the patient's soiled linen and clothes separately with detergent in hot water if possible, and dry completely – in the sun if available.
+- Keep clean and dirty linen separate.
+
+### 5.5 Respiratory infections at home
+For patients with TB, flu or COVID-19: good ventilation, cough etiquette (cover mouth and nose, use tissues or elbow), masks for the patient and the care worker as advised (N95 for TB), separate room if possible, limit visitors, and ensure the patient takes their full course of treatment.
+
+## 6. Biomedical waste and sharps at home
+Waste from home care (dressings, diapers, gloves, used syringes and lancets, expired medicines) must be handled safely to protect the family, waste collectors and the community.
+- **Sharps** (needles, lancets, glucometer pricks, insulin pen needles): **never recap, bend or break**; place immediately in a **puncture-proof container** with a lid – a proper sharps box or, if not available, a thick hard-plastic bottle with a screw cap, clearly labelled "SHARPS". When three-quarters full, close firmly and return it to the agency, health facility or pharmacy collection point as per local arrangement. Never throw loose sharps into household garbage.
+- **Soiled dressings, diapers, gloves and swabs**: place in a separate bag, tie securely, and dispose of as advised by the agency and local municipal rules (many cities require such domestic hazardous or sanitary waste to be wrapped and handed over separately to waste collectors).
+- **Expired or unused medicines**: do not throw into drains or garbage loosely; return to the pharmacy or collection programme as per local practice.
+- **Body fluids**: flush urine and faeces down the toilet; clean containers afterwards.
+- Store waste away from children and animals.
+
+## Summary
+- Plan the visit, read the care plan and prepare the bag.
+- Keep yourself safe: share your schedule, stay alert, leave if unsafe, report incidents.
+- Follow the steps of a visit: greet, hand hygiene, assess, care, leave safe, clean, record, report.
+- Assess the home for safety and hygiene; report hazards.
+- Use bag technique: clean inside, clean surface, clean hands, clean equipment before returning.
+- Practise hand hygiene, PPE, cleaning and safe laundry at home.
+- Dispose of sharps in puncture-proof containers and other waste safely.
+
+## Check your understanding
+1. List six steps to stay safe when visiting homes.
+2. What should you do if a family member becomes threatening during a visit?
+3. Describe the steps of a home visit.
+4. List eight things to check when assessing the home environment.
+5. Explain five rules of bag technique.
+6. How should used lancets and insulin needles be disposed of at home?
+
+## Answers
+1. Any six: share schedule and check in/out; travel in daylight and safe routes; charged phone with emergency numbers; minimal valuables; uniform and ID; observe before entering; know the exits; keep bag and phone with you; leave if unsafe; report incidents.
+2. Stay calm, do not argue, leave immediately to a safe place, inform the supervisor and call 112 if needed, and report the incident in writing.
+3. Greet and show ID, follow customs, hand hygiene, ask about changes, assess the patient and environment, give planned care, teach family, leave the patient safe and comfortable, clean equipment and dispose of waste, hand hygiene, complete records, confirm next visit, report.
+4. Any eight: clutter and rugs, wires, lighting, stairs, gas and electrical safety, bed height and access, bathroom safety, water supply and hand washing facilities, cleanliness and pests, equipment safety, supplies, family support, phone and emergency access.
+5. Any five: keep the inside clean; place the bag on a clean hard surface, never the floor or bed; clean hands before opening; take out only what is needed; clean equipment before returning it; leave the bag outside isolation rooms; restock and clean regularly.
+6. Never recap; put them immediately into a puncture-proof container (sharps box or labelled hard plastic bottle with a screw cap); close when three-quarters full and return it to the agency, health facility or pharmacy collection point.
+
+=== Unit 3 – Giving Care in the Home: Study Notes
+## What you will learn in this unit
+- Adapting personal care to the home setting and improvising equipment
+- Caring for bed-bound patients at home
+- Home monitoring – BP, glucose, weight and observation diaries
+- Supporting safe medicine use at home
+- Home oxygen and other equipment safety
+- Nutrition and meal preparation for patients
+- Mother and newborn care at home
+- Supporting people with chronic conditions at home
+
+> Why this matters to you: at home you do not have a hospital's supplies and help. Good home care workers adapt procedures safely and creatively, teach families, and notice early when a patient needs medical attention.
+
+## 1. Personal care at home
+The principles are the same as in hospital (see the Patient Care subject), but adapt to the home:
+- **Bed bath** with buckets or basins: use two containers (one soapy, one rinse) and change water often; protect the bed with a plastic sheet under a towel.
+- **Hair wash in bed**: improvise a trough with a plastic sheet rolled at the edges, draining into a bucket.
+- **Bathing in the bathroom**: a plastic chair with non-slip feet as a shower chair; non-slip mat; a mug and bucket for pouring warm water; check water temperature.
+- **Indian-style toilet**: squatting may be impossible for weak or older patients – a commode chair or a portable raised toilet seat over the pan helps.
+- **Oral care, nail care, perineal care, dressing** as usual, using the family's items.
+- Respect the family's routines and preferences (for example bath before prayer, oil massage).
+
+### 1.1 Improvising equipment safely
+| Need | Improvisation |
+|---|---|
+| Back rest | Pillows against an upturned stool or chair; a cardboard carton covered with cloth |
+| Bed cradle | A cardboard box or a stool with the sides cut, placed over the legs under the sheet |
+| Raised bed height for care | Wooden blocks under the legs of a sturdy cot (securely, as per family agreement) |
+| Waterproof sheet | Clean plastic sheet under a cotton sheet |
+| Urinal or bedpan | Purchase if possible; improvised containers only for short-term use and kept very clean |
+| Sharps container | Labelled hard plastic bottle with a screw cap |
+| Hand-washing station | Water container with a tap (or a tilted pot), soap, bucket |
+| Feeding aids | Thick foam wrapped around spoon handles for easier grip |
+| Grab support | Firm furniture placed for support (never unstable furniture) |
+Improvisations must be **safe, clean and stable**. Recommend proper equipment (hospital bed, air mattress, commode, walker) when the patient needs it – many can be rented.
+
+## 2. Bed-bound patients at home
+People who are bed-bound at home (after stroke, with paralysis, advanced illness or frailty) need:
+- **Pressure ulcer prevention** – turn at least every 2 hours (teach the family to share turns at night), an air mattress if possible, check the skin daily, keep it clean and dry, good nutrition and fluids.
+- **Chest care** – sit up regularly, deep breathing, change position, mouth care.
+- **Bladder and bowel care** – regular toileting, adult diapers changed promptly, catheter care if present, fibre and fluids.
+- **Joint care** – passive and active exercises, correct positioning, foot support.
+- **Nutrition and swallowing safety** – upright for meals; texture as advised.
+- **Mental stimulation and company** – conversation, radio, TV, visits, being part of family life (bed placed where they can see family activity if possible).
+- **Family training** – safe turning and moving with a draw sheet, skin checks, feeding, recognising warning signs.
+
+## 3. Home monitoring
+Many patients and families monitor health at home. Help them do it correctly and record results in a **health diary** to share with the doctor.
+| Measurement | Key points |
+|---|---|
+| Blood pressure | Use a **validated** automatic upper-arm monitor; correct cuff size; seated quietly for 5 minutes, back supported, feet flat, arm at heart level; same time each day (for example morning before medicines and evening); take two readings 1 minute apart and record both; report readings outside the targets given by the doctor and very high readings (180/110 or more) or low readings with dizziness |
+| Blood glucose | Clean, dry hands; correct strips; lancet disposal in a sharps container; record time and relation to meals; know the hypoglycaemia treatment; report values outside targets |
+| Weight | Same time (morning after toilet), same scale, similar clothing; daily weights for heart failure – report a gain of more than 1 kg in a day or 2 kg in a week (or as instructed) |
+| Temperature | Digital thermometer; record and report fever |
+| SpO₂ | Pulse oximeter on a warm finger without nail polish; record room air or oxygen; report values below the target set by the doctor |
+| Symptoms | Pain, breathlessness, swelling, appetite, sleep, bowel and bladder, mood |
+
+## 4. Supporting safe medicine use at home
+Medicine errors are common at home – missed doses, double doses, confusion between similar tablets, expired medicines, stopping medicines when feeling better.
+The home care worker's role depends on training and the agency's policy. Generally:
+- **Prompting/reminding**: reminding the patient to take medicines at the right time – most home care workers may do this.
+- **Assisting**: for example opening a blister pack or bottle and handing it to the patient who takes it themselves – only if allowed by policy.
+- **Administering** (giving medicines, including injections, eye drops or inhalers to a patient who cannot manage) – only by nurses or by workers specifically trained, assessed and authorised.
+
+Good practice:
+- Keep an up-to-date **medicine list** from the doctor (name, dose, time, purpose) and follow it exactly.
+- Use **pill organisers** (filled by the nurse, pharmacist or a responsible family member) or blister packs.
+- Store medicines in a cool, dry place, away from sunlight and **out of reach of children**; insulin unopened in the fridge (not the freezer); in-use insulin as per the product leaflet.
+- Check **expiry dates**; return expired medicines.
+- Never share medicines or use another person's medicines.
+- Do not change doses, stop medicines or add new ones (including over-the-counter, herbal or Ayurvedic products) without the doctor's advice.
+- **Record** what was taken (or refused) and **report** missed doses, refusals, side effects (dizziness, falls, drowsiness, confusion, rash, bleeding, low sugar), and running out of medicines.
+
+## 5. Home oxygen and equipment safety
+### 5.1 Oxygen concentrators and cylinders
+- Oxygen is a **prescribed medicine**: use only at the flow rate and hours prescribed.
+- **No smoking, flames, diyas, agarbattis, gas stoves or heaters** within at least 2 metres (about 6 feet) of the oxygen equipment; put up a "No smoking" sign. Oxygen makes fires burn fiercely.
+- Do not use oil-based creams or petroleum jelly on the face or nose (use water-based products).
+- **Concentrator**: place in a well-ventilated area at least 30 cm (1 foot) away from walls and curtains; do not cover; plug directly into a wall socket (no extension boards); clean the external filter as per the manufacturer's instructions (often weekly); use clean, preferably distilled water in the humidifier bottle and change it daily; keep a back-up cylinder for power cuts.
+- **Cylinders**: keep upright and secured (on a trolley or chained), away from heat and sunlight; open valves slowly; check the gauge and arrange refills in time.
+- Change nasal cannulae and masks as advised; check the skin behind the ears and on the nose.
+- Report increasing breathlessness, drowsiness, morning headaches or confusion.
+
+### 5.2 Other equipment
+Hospital beds (brakes, side rails, height), air mattresses (switched on, correct pressure, no sharp objects), wheelchairs (brakes, tyres), hoists (only with training), suction machines and nebulisers (cleaned after use) – follow instructions, report faults, and teach the family.
+
+## 6. Nutrition and meal preparation
+- Follow the **diet** advised (diabetic, low-salt, soft, high-protein, renal, texture-modified).
+- Prepare simple, hygienic meals if this is part of your role: wash hands; clean surfaces; wash vegetables and fruits; cook thoroughly; serve fresh; keep leftovers covered and refrigerated, reheat thoroughly; use safe drinking water.
+- Encourage protein (dal, milk, curd, eggs, paneer), vegetables, fruits and fluids; small frequent meals for poor appetite.
+- Help with feeding safely (upright, small mouthfuls, watch for choking).
+- Record intake and report weight loss, poor appetite, vomiting or swallowing problems.
+
+## 7. Mother and newborn care at home
+Under the national **Home-Based Newborn Care (HBNC)** programme, ASHAs visit newborns at home several times in the first 6 weeks (for example on days 3, 7, 14, 21, 28 and 42 after an institutional birth). Private home care workers may also support new mothers. Within your role and training:
+### 7.1 Supporting the mother
+- Rest, nutritious food (extra meals, iron and calcium tablets as prescribed), plenty of fluids.
+- Hygiene: perineal care, changing pads frequently, hand washing.
+- Breastfeeding support (below).
+- Emotional support – watch for **postnatal depression** (persistent sadness, crying, not coping, not caring for the baby, thoughts of self-harm) and report.
+- **Danger signs in the mother** – report immediately / call 108: heavy bleeding (soaking a pad within an hour), fever, foul-smelling discharge, severe headache or blurred vision, fits, breathlessness or chest pain, severe abdominal pain, painful swollen leg, painful red breast with fever.
+
+### 7.2 Newborn care
+- **Breastfeeding**: start within the first hour of birth; **exclusive breastfeeding for 6 months** (no water, honey, ghutti or other feeds); feed on demand, 8–12 times in 24 hours; good attachment (baby's mouth wide open, chin touching the breast, more of the dark area visible above the mouth than below, lower lip turned out); burp after feeds.
+- **Warmth**: keep the baby warmly wrapped with the head covered; skin-to-skin contact (**kangaroo mother care**) especially for small babies; delay bathing (not in the first 24 hours; sponge rather than tub bath for small babies); keep the room warm.
+- **Cord care**: keep the cord stump clean and dry; nothing applied (no oil, ash, cow dung, turmeric) unless a health worker advises a specific antiseptic; fold the nappy below the stump; it falls off in about 1–2 weeks.
+- **Hygiene**: hand washing before handling the baby; clean clothes; wipe the eyes with clean water from inside out.
+- **Sleep**: on the back, in a safe flat place, without pillows or loose heavy blankets near the face.
+- **Immunisation**: make sure birth doses (BCG, OPV-0, Hepatitis B) are given and the schedule is followed.
+- **Danger signs in the newborn** – report immediately / take to hospital: not feeding well or unable to suck; fits; fast breathing (60 or more per minute) or chest indrawing; temperature too high (37.5 °C or more) or too low (below 35.5 °C), or the baby feels cold; very sleepy, moves only when stimulated or not at all; yellow palms and soles (severe jaundice) or jaundice in the first 24 hours; pus or redness around the cord; many skin pustules; vomiting everything or a swollen abdomen; bleeding.
+
+## 8. Chronic conditions at home – key support points
+| Condition | Home support |
+|---|---|
+| Diabetes | Regular meals, medicines, glucose monitoring, hypoglycaemia plan, daily foot care, activity |
+| Hypertension | Daily medicines, low salt, home BP diary, activity, no tobacco |
+| Heart failure | Daily weights, fluid and salt limits, recognise breathlessness and swelling |
+| COPD / asthma | Inhaler technique, avoid smoke (including chulha and mosquito coils), breathing exercises, oxygen safety, vaccines |
+| Stroke | Positioning, exercises, swallowing safety, communication aids, preventing falls and pressure ulcers, medicines |
+| Chronic kidney disease | Diet and fluid limits, dialysis schedule, fistula arm protection (no BP or injections on that arm) |
+| Cancer | Pain and symptom control, nutrition, infection prevention during chemotherapy, emotional support |
+| Dementia | Routine, safety, communication, carer support |
+
+## Summary
+- Adapt personal care to the home; improvise safely; recommend proper equipment when needed.
+- Bed-bound patients need turning, skin care, chest care, bowel and bladder care, exercises and company; train families.
+- Help families monitor BP, glucose, weight and symptoms correctly and keep a health diary.
+- Support medicines within your role: remind, store safely, check expiry, record and report.
+- Home oxygen: prescribed flow only, no flames or smoking within 2 metres, safe concentrator and cylinder use.
+- Support mothers and newborns: breastfeeding, warmth, cord care, safe sleep, immunisation and danger signs.
+
+## Check your understanding
+1. How would you improvise a back rest and a bed cradle?
+2. List six care needs of a bed-bound patient at home.
+3. Describe how to measure BP correctly with a home monitor.
+4. What is the difference between prompting, assisting and administering medicines?
+5. List six safety rules for home oxygen.
+6. Describe three signs of good breastfeeding attachment.
+7. List six danger signs in a newborn.
+8. List five danger signs in a mother after delivery.
+
+## Answers
+1. Back rest – pillows propped against an upturned stool or chair, or a covered carton; bed cradle – a cardboard box or stool with sides cut, placed over the legs under the sheet.
+2. Any six: regular turning and pressure care, chest care and deep breathing, mouth care, bladder and bowel care, joint exercises and positioning, nutrition and swallowing safety, company and stimulation, family training.
+3. Validated upper-arm monitor, correct cuff; sit quietly 5 minutes with back supported, feet flat and arm at heart level; no talking; take two readings 1 minute apart; record both with time; same times each day; report readings outside targets.
+4. Prompting is reminding the patient to take their own medicines; assisting is helping (for example opening a pack) while the patient takes them; administering is giving the medicine to the patient – only by authorised, trained staff.
+5. Any six: prescribed flow only; no smoking or flames within 2 metres; no oil-based creams; concentrator 30 cm from walls and uncovered; no extension boards; clean filters; daily clean water in humidifier; cylinders upright and secured; back-up for power cuts; check skin; report breathlessness or drowsiness.
+6. Any three: mouth wide open, chin touching the breast, more areola visible above than below the mouth, lower lip turned out.
+7. Any six: not feeding well, fits, fast breathing or chest indrawing, high or low temperature, very sleepy or not moving, severe or early jaundice, redness or pus at the cord, many skin pustules, vomiting everything, bleeding.
+8. Any five: heavy bleeding, fever, foul-smelling discharge, severe headache or blurred vision, fits, breathlessness or chest pain, severe abdominal pain, painful swollen leg, painful red breast with fever.
+
+=== Unit 4 – Ethics, Boundaries, Emergencies and Palliative Care at Home: Study Notes
+## What you will learn in this unit
+- Professional boundaries in home care
+- Confidentiality and respect in the home
+- Recognising and reporting abuse and neglect at home
+- Handling emergencies at home
+- Palliative and end-of-life care at home
+- Supporting and teaching family caregivers
+- Looking after yourself as a home care worker
+
+> Why this matters to you: in a home you may become very close to patients and families. Clear boundaries protect everyone; calm action in emergencies saves lives; and compassionate end-of-life care at home is a precious service.
+
+## 1. Professional boundaries
+Boundaries are the limits that keep the relationship between a care worker and a patient **professional, safe and focused on the patient's needs**. In the home, these limits can easily become blurred.
+| Do | Do not |
+|---|---|
+| Be warm, friendly and caring | Become a "family member" or best friend; share personal problems |
+| Follow the care plan | Do favours outside your role without the agency's agreement |
+| Accept small tokens only as per agency policy (for example sweets at a festival) and report them | Accept money, valuable gifts, loans, jewellery, or be named in wills |
+| Keep money handling to agreed tasks with receipts and records | Borrow or lend money, use the patient's phone, vehicle or belongings for yourself |
+| Keep to your scheduled time; inform the agency of extra requests | Visit outside work hours or give your personal number if not allowed |
+| Speak respectfully about all religions, politics and family matters | Discuss your religious or political views, or try to influence the patient's |
+| Report romantic or sexual comments | Enter into any romantic or sexual relationship with a patient or family member |
+| Keep house keys only as agreed and documented | Hold keys or passwords informally |
+| Report family requests that conflict with the patient's wishes | Take sides in family disputes or inheritance matters |
+
+Warning signs of a boundary problem: keeping secrets with the patient, feeling you are the only one who can care for them, spending unpaid time with them, receiving gifts, sharing personal problems, the patient becoming dependent on you alone. Discuss these with your supervisor early.
+
+## 2. Confidentiality and respect in the home
+- Patient information is confidential – do not discuss the patient with neighbours, other families you care for, or on social media.
+- In a home you will see and hear private family matters – keep them private.
+- Do not take photographs of the patient, the home or documents.
+- Share information only with the care team and the family members the patient has agreed to (or as per legal guardianship).
+- Respect the patient's choices about their care, even when the family disagrees – report conflicts to your supervisor.
+
+## 3. Abuse and neglect at home
+Older and dependent people can be abused or neglected at home by family members, other carers or visitors. Watch for: unexplained injuries, fear or withdrawal in the presence of a particular person, poor hygiene, untreated pressure ulcers, dehydration and malnutrition, being locked in or isolated, missing money or belongings, being shouted at or insulted, medicines withheld or over-used.
+Action: do not confront the suspected abuser or investigate; ensure immediate safety (call 112 if the person is in danger); **report to your supervisor at once**; record facts objectively. Helplines: **Elder Line 14567**, **Women's helpline 181**, **Childline 1098**, **112**. Under POCSO, suspected child sexual abuse must be reported.
+
+## 4. Emergencies at home
+### 4.1 Preparation
+- Know the patient's conditions, allergies, medicines and "**emergency plan**" (for example hypoglycaemia plan, seizure plan, DNAR documents if any).
+- Keep a list of emergency numbers by the phone: **112 / 108**, the family, the doctor, the agency and the nearest hospital.
+- Know the address and landmarks to give the ambulance; know whether a stretcher can get in and out.
+- Keep a small first aid kit.
+
+### 4.2 Responding
+- Use the first aid and BLS principles (see the First Aid subject): check danger, response, call for help, airway, breathing, CPR if needed.
+- Common home emergencies: falls, choking, chest pain, stroke, seizures, hypoglycaemia, breathing difficulty, severe bleeding, burns and scalds, fainting, poisoning (especially children and confused older people taking the wrong medicines), electric shock.
+- Call **108/112** early; send someone to wait for and guide the ambulance; collect the patient's medicine list, reports and ID card to send with them.
+- Inform the family (if not present) and your supervisor.
+- Record what happened and what you did, with times.
+
+### 4.3 Fire safety at home
+Gas cylinder safety (switch off the regulator when not in use; if you smell gas – do not switch lights on or off, open doors and windows, turn off the regulator, leave and call the gas agency emergency number or 112); safe use of diyas and agarbattis away from curtains and oxygen; electrical safety (no overloaded sockets); know how to get out quickly.
+
+## 5. Palliative and end-of-life care at home
+Many people prefer to spend their last days at home, among family. Palliative home-care teams (from hospitals, hospices, NGOs and government programmes – including the community palliative care networks of states such as Kerala, which are widely recognised) provide symptom control and support.
+The home care worker's role:
+- **Comfort**: frequent mouth care, gentle positioning, skin care, keeping clean and dry, a calm and quiet room.
+- **Symptoms**: observe and report pain, breathlessness, nausea, constipation, restlessness and noisy breathing; help the family follow the doctor's plan for comfort medicines (oral morphine is an important, safe and legal pain medicine when prescribed – report any concerns).
+- **Nutrition**: offer small amounts of preferred food and fluids as the patient wishes; explain to the family that reduced appetite near the end of life is natural.
+- **Emotional and spiritual support**: listen; allow the person to talk about fears and wishes; support prayers and rituals; encourage family presence.
+- **Family support**: explain changes in simple words (with the nurse), involve them in care, encourage rest, and be with them.
+- **Advance wishes**: respect the person's documented wishes about place of care and treatments; India recognises **advance medical directives (living wills)** following Supreme Court judgments (2018, simplified in 2023).
+- **After death at home**: inform the doctor or agency to confirm death and arrange the death certificate; follow the family's religious and cultural practices; support the family; inform your supervisor; complete records.
+
+## 6. Teaching and supporting family caregivers
+Families provide most of the care when you are not there. Teach them, in simple steps with demonstration and teach-back:
+- Hand hygiene and basic infection control.
+- Safe turning, moving and transfers (and never lifting the patient manually from the floor).
+- Skin checks and pressure care.
+- Feeding safely; recognising choking.
+- Toileting, diaper changing, catheter bag emptying.
+- Recognising danger signs and when to call for help.
+- Home monitoring (BP, glucose) and record keeping.
+Recognise **caregiver strain** (exhaustion, irritability, poor sleep, health problems, isolation) and suggest support: sharing care among family, respite services, support groups, counselling, and attending to their own health. Report serious caregiver stress to your supervisor.
+
+## 7. Looking after yourself
+Home care work can be lonely and physically and emotionally demanding.
+- Use safe moving techniques and equipment; ask for help or equipment when needed.
+- Take breaks, eat and drink properly, and rest between visits.
+- Keep in touch with your supervisor and team; ask for advice; attend team meetings and training.
+- Talk about difficult experiences (death of a patient, aggression, family conflicts) – debriefing and counselling help.
+- Keep your vaccinations up to date; report injuries and exposures.
+
+## Summary
+- Keep professional boundaries: warm but professional; no money, valuable gifts, relationships or favours outside the plan; report boundary problems early.
+- Protect confidentiality of the patient and family.
+- Recognise and report abuse and neglect; know the helplines.
+- Prepare for emergencies with plans and numbers; respond with first aid and call 108/112 early.
+- Provide compassionate palliative and end-of-life care at home; respect advance wishes and religious practices.
+- Teach and support family caregivers; look after yourself.
+
+## Check your understanding
+1. What are professional boundaries? Give five examples of boundary violations.
+2. A patient's son offers you ₹2,000 as a "thank you". What should you do?
+3. What should you keep ready for emergencies in a home?
+4. What should you do if you smell gas in a patient's home?
+5. List six ways a home care worker supports a dying patient and family.
+6. What skills should family caregivers be taught?
+7. List four signs of caregiver strain.
+
+## Answers
+1. Limits that keep the care relationship professional and safe. Violations: accepting money or valuable gifts, borrowing or lending money, a romantic relationship, sharing personal problems, visiting outside work hours, taking sides in family disputes, using the patient's belongings.
+2. Politely refuse, thank them, explain that agency rules do not allow it, and inform your supervisor.
+3. The patient's emergency plan, conditions, allergies and medicine list; emergency numbers (112/108, family, doctor, agency, hospital); address and landmarks; a first aid kit; documents to send with the patient.
+4. Do not switch lights or appliances on or off or light any flame; open doors and windows; turn off the gas regulator; get everyone out; call the gas agency emergency number or 112 from outside.
+5. Any six: frequent mouth care, gentle positioning and skin care, calm environment, observing and reporting symptoms, offering preferred small amounts of food and drink, listening and emotional support, supporting prayers and rituals, involving and comforting the family, respecting advance wishes.
+6. Hand hygiene, safe moving and turning, skin and pressure care, safe feeding and choking recognition, toileting and catheter care, danger signs and when to call for help, home monitoring and records.
+7. Any four: exhaustion, irritability, poor sleep, health problems, isolation, feeling overwhelmed, neglecting their own needs.
+
+=== Practical Guide – Home Care Skills Checklists
+## How to use this guide
+Practise these skills in the skills lab using a simulated home, then during supervised home-care placements. Your trainer signs each item. Critical items are marked ★.
+
+## 1. Planning and safety
+- Plans a day's visit schedule with routes and timings for four patients.
+- ★ States and demonstrates personal safety steps, including what to do if threatened.
+- Packs a home care bag with the correct items.
+
+## 2. The visit
+- ★ Greets, introduces self, shows ID and performs hand hygiene on arrival.
+- ★ Uses correct bag technique throughout the visit.
+- Completes a home environment safety and hygiene assessment and suggests improvements.
+- Completes a visit record accurately and gives a telephone report to the supervisor using SBAR.
+
+## 3. Care in the home
+- Gives a bed bath using basins and buckets in a simulated home.
+- Improvises a back rest and a bed cradle safely.
+- Teaches a family member to turn a patient using a draw sheet (teach-back).
+- ★ Teaches correct home BP measurement and records in a health diary.
+- Supports medicines: reads a medicine list, uses a pill organiser (filled by the trainer), checks expiry dates and storage; ★ states what home care workers may and may not do with medicines.
+- ★ Demonstrates home oxygen safety rules and concentrator care.
+- Prepares a simple hygienic meal according to a prescribed diet.
+- Demonstrates newborn care on a manikin: warmth, cord care, breastfeeding positioning support, safe sleep; ★ lists newborn and maternal danger signs.
+
+## 4. Waste and infection control
+- ★ Disposes of a lancet in an improvised sharps container correctly.
+- Bags soiled dressings and diapers correctly.
+- Prepares a cleaning solution and cleans a commode.
+
+## 5. Ethics, emergencies and palliative care
+- Role-plays refusing a gift politely and reporting it.
+- Role-plays an emergency at home (for example a fall or hypoglycaemia), including calling 108/112 with the address and landmarks.
+- Gives comfort care to a manikin representing a dying patient and explains to the "family" what is happening, with the trainer as the nurse.
+
+## Self-check: am I ready?
+- I can work safely and independently in a patient's home.
+- I respect the home, family, customs and boundaries.
+- I control infection and dispose of waste correctly at home.
+- I adapt care safely and teach families.
+- I recognise emergencies and danger signs and act quickly.

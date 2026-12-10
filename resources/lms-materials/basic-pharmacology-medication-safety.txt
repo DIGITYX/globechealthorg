@@ -1,0 +1,695 @@
+SUBJECT: Basic Pharmacology & Medication Safety
+
+=== Unit 1 – Introduction to Medicines and Drug Laws: Study Notes
+## What you will learn in this unit
+- Basic terms used in pharmacology
+- Sources and names of medicines (chemical, generic, brand)
+- Dosage forms
+- Prescriptions and their parts
+- Laws and schedules that control medicines in India
+- Essential medicines, generic medicines and Jan Aushadhi
+
+> Why this matters to you: medicines are one of the most common treatments in health care – and one of the most common causes of preventable harm. Whatever your role, you will handle, store, observe or explain medicines, so you need a sound basic understanding of them.
+
+## 1. Basic terms
+| Term | Meaning |
+|---|---|
+| **Drug** | Any chemical substance that affects the body's functions; used to diagnose, prevent, treat or relieve disease (also used for substances of abuse) |
+| **Medicine** | A drug prepared in a suitable form and dose for use in health care |
+| **Pharmacology** | The science of drugs – their sources, properties, actions, uses and effects |
+| **Pharmacokinetics** | What the **body does to the drug** – absorption, distribution, metabolism and excretion |
+| **Pharmacodynamics** | What the **drug does to the body** – how it acts and its effects |
+| **Pharmacy** | The science and practice of preparing, dispensing and reviewing medicines; also the place where medicines are dispensed |
+| **Pharmacist** | Qualified and registered professional who dispenses medicines and advises on their safe use |
+| **Therapeutics** | Use of drugs to treat disease |
+| **Toxicology** | Study of poisons and harmful effects of chemicals |
+| **Dose** | The amount of a medicine given at one time |
+| **Indication** | The reason a medicine is given |
+| **Contraindication** | A reason a medicine must not be given (for example an allergy, pregnancy, a certain disease) |
+| **Side effect** | An expected, usually mild, unwanted effect at normal doses (for example drowsiness with some antihistamines) |
+| **Adverse drug reaction (ADR)** | A harmful, unintended response to a medicine at normal doses |
+| **Prophylaxis** | Use of a medicine to prevent disease (for example vaccines, antimalarials) |
+
+## 2. Sources of medicines
+| Source | Examples |
+|---|---|
+| Plants | Morphine (opium poppy), digoxin (foxglove), quinine (cinchona bark), atropine |
+| Animals | Heparin, some older insulins, vaccines grown in eggs |
+| Minerals | Iron, calcium, magnesium sulphate, potassium chloride |
+| Micro-organisms | Penicillin and other antibiotics from fungi and bacteria |
+| Synthetic (made in laboratories) | Paracetamol, most modern medicines |
+| Biotechnology | Human insulin, vaccines, monoclonal antibodies |
+
+## 3. Names of medicines
+Every medicine has three names:
+| Type | Description | Example |
+|---|---|---|
+| Chemical name | Describes the chemical structure; long and complex | N-(4-hydroxyphenyl) acetamide |
+| **Generic name** | Official, non-proprietary name used worldwide; written in small letters | **paracetamol** (called acetaminophen in the USA) |
+| Brand (trade) name | Given by the company that sells it; capital first letter, often with ® or ™ | Many brands of paracetamol are sold in India |
+
+The **same generic medicine is sold under many brand names**, at very different prices. Using generic names avoids confusion and duplication (for example a patient taking two brands of paracetamol at the same time without realising, which can cause liver damage). The National Medical Commission's regulations encourage doctors to prescribe by generic name.
+
+## 4. Dosage forms
+| Form | Examples | Notes |
+|---|---|---|
+| **Tablets** | Plain, scored (can be split along the line), film-coated, **enteric-coated** (dissolves in the intestine, not the stomach), **sustained / extended-release** (SR, ER, XL, CR), dispersible, chewable, sublingual (under the tongue), buccal | Do **not crush or chew** enteric-coated or sustained-release tablets – this can damage the stomach or release the whole dose at once |
+| Capsules | Hard or soft gelatin shells | Usually swallowed whole |
+| Liquids | Syrups, suspensions (shake well), solutions, elixirs, drops | Measure with the provided measuring cup, syringe or dropper – not household spoons |
+| Powders and granules | Sachets (for example ORS) | Mix with the stated amount of water |
+| Injections | Ampoules, vials, prefilled syringes, pens | Given only by authorised staff |
+| Inhalers and nebulisers | Metered-dose inhalers (MDI), dry powder inhalers (DPI), nebuliser solutions | Correct technique is essential |
+| Topical | Creams, ointments, gels, lotions, powders | Applied to skin |
+| Transdermal patches | Pain relief, nicotine, some heart medicines | Medicine absorbed through the skin over time |
+| Eye, ear and nose preparations | Drops, ointments, sprays | Separate for each patient |
+| Rectal and vaginal | Suppositories, pessaries, enemas, creams | |
+
+## 5. The prescription
+A **prescription** is a written (or electronic) order by an authorised prescriber (a registered medical practitioner, or others as permitted by law) for a medicine for a particular patient.
+Parts of a prescription:
+1. Prescriber's name, qualification, registration number, address and contact.
+2. Date.
+3. Patient's name, age, sex, (weight for children), address.
+4. **Rx** (superscription – "take").
+5. **Inscription** – name of the medicine (preferably generic), strength and dosage form.
+6. **Subscription** – quantity to be dispensed.
+7. **Signa (Sig.)** – directions for the patient: dose, route, frequency, duration, relation to meals.
+8. Prescriber's signature (and stamp).
+Common abbreviations (OD, BD, TDS, QID, HS, AC, PC, SOS, STAT) are explained in the Healthcare Fundamentals subject; error-prone abbreviations must be avoided.
+
+## 6. Medicine laws and schedules in India
+| Law / body | Key points |
+|---|---|
+| **Drugs and Cosmetics Act, 1940** and **Rules, 1945** | Main law controlling the import, manufacture, sale and distribution of drugs and cosmetics; defines drug schedules |
+| **Central Drugs Standard Control Organisation (CDSCO)**, headed by the **Drugs Controller General of India (DCGI)** | National regulator – approves new drugs and clinical trials, sets standards; state drug controllers license manufacturing and sale |
+| **Pharmacy Act, 1948** | Regulates the profession of pharmacy; only registered pharmacists may dispense |
+| **Narcotic Drugs and Psychotropic Substances (NDPS) Act, 1985** | Controls narcotic and psychotropic drugs (for example morphine, some sedatives); strict storage, records and penalties for misuse |
+| **Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954** | Prohibits advertisements claiming magical cures for listed diseases |
+| **New Drugs and Clinical Trials Rules, 2019** | Regulate approval of new drugs and conduct of clinical trials |
+
+### 6.1 Important schedules
+| Schedule | Meaning |
+|---|---|
+| **Schedule H** | Prescription-only medicines; label carries "Rx" and the warning "Schedule H drug – To be sold by retail on the prescription of a Registered Medical Practitioner only" |
+| **Schedule H1** | Certain antibiotics (including third- and fourth-generation), anti-TB medicines and some habit-forming drugs; the label has a **red Rx** and a boxed warning; pharmacies must keep a separate register of sales |
+| **Schedule X** | Certain psychotropic drugs with high abuse potential; need a special prescription in duplicate; strict records and storage |
+| **Schedule G** | Medicines to be taken only under medical supervision (label warning) |
+| **Schedule M** | Good Manufacturing Practices for drug manufacturers |
+| **Over-the-counter (OTC)** | Medicines that may be sold without prescription (for example some antacids, ORS, simple pain relievers in limited packs) – but they can still cause harm |
+
+> The "**Red Line**" campaign: many antibiotic packs carry a **vertical red line** to show that they must be used only on a doctor's prescription – part of India's fight against antimicrobial resistance.
+
+## 7. Essential and generic medicines
+- **Essential medicines** are those that meet the priority health-care needs of the population. India publishes the **National List of Essential Medicines (NLEM)**, based on the WHO Model List. Prices of many NLEM medicines are controlled by the **National Pharmaceutical Pricing Authority (NPPA)**.
+- Government hospitals and health centres provide many essential medicines **free** (Free Drugs Service Initiative under the National Health Mission).
+- **Generic medicines** contain the same active ingredient, strength and dosage form as branded products and must meet the same quality standards. **Pradhan Mantri Bhartiya Janaushadhi Kendras** sell quality generic medicines at much lower prices.
+
+## Summary
+- Pharmacokinetics is what the body does to a drug; pharmacodynamics is what the drug does to the body.
+- Medicines have chemical, generic and brand names – use generic names to avoid confusion.
+- Know the dosage forms; never crush enteric-coated or sustained-release tablets.
+- A prescription has defined parts and must be legible and complete.
+- The Drugs and Cosmetics Act, NDPS Act and Pharmacy Act control medicines; know Schedules H, H1 and X and the Red Line on antibiotics.
+- Essential medicines (NLEM) are free in government facilities; Jan Aushadhi Kendras sell low-cost generics.
+
+## Check your understanding
+1. Define pharmacokinetics and pharmacodynamics.
+2. What is the difference between a generic name and a brand name? Why is the generic name safer?
+3. Why must enteric-coated and sustained-release tablets not be crushed?
+4. List the main parts of a prescription.
+5. What is a Schedule H1 drug, and what does the red vertical line on an antibiotic pack mean?
+6. What is the NLEM?
+
+## Answers
+1. Pharmacokinetics – what the body does to a drug (absorption, distribution, metabolism, excretion); pharmacodynamics – what the drug does to the body (its actions and effects).
+2. The generic name is the official name of the active ingredient; the brand name is the company's name for its product. Using the generic name prevents confusion and accidental double dosing with two brands of the same medicine.
+3. Enteric coating protects the stomach (or protects the drug from stomach acid), and sustained-release tablets release the drug slowly – crushing may cause stomach damage or release the whole dose at once, causing toxicity.
+4. Prescriber's details and registration number, date, patient's details, Rx, medicine name with strength and form, quantity, directions (dose, route, frequency, duration), prescriber's signature.
+5. A Schedule H1 drug is a prescription-only medicine (certain antibiotics, anti-TB and habit-forming drugs) with a red Rx and boxed warning, for which pharmacies keep a sales register. The red line means the antibiotic must only be used on a doctor's prescription.
+6. The National List of Essential Medicines – the list of medicines that meet India's priority health needs, many of which are price-controlled and given free in government facilities.
+
+=== Unit 2 – How Medicines Work and How the Body Handles Them: Study Notes
+## What you will learn in this unit
+- Routes of administration and their advantages and disadvantages
+- Absorption, distribution, metabolism and excretion
+- Half-life, onset and duration of action
+- Factors that change how a person responds to a medicine
+- Desired effects, side effects, adverse reactions, allergy and toxicity
+- Tolerance, dependence and drug interactions
+- Pharmacovigilance – reporting adverse drug reactions
+
+> Why this matters to you: knowing why a medicine is given by a certain route, why timing matters, and how side effects and reactions show themselves helps you observe patients properly and report problems early.
+
+## 1. Routes of administration
+| Route | Examples | Advantages | Disadvantages |
+|---|---|---|---|
+| **Oral (PO)** | Tablets, capsules, syrups | Simple, safe, cheap, painless, self-administered | Slow onset; affected by food and vomiting; not for unconscious patients or those with swallowing problems; some drugs destroyed in the gut or liver |
+| Sublingual / buccal | Nitroglycerin under the tongue | Fast absorption directly into the blood; avoids the liver's first-pass effect | Only for some drugs; must not be swallowed |
+| **Intravenous (IV)** | Injections, infusions | Fastest action; 100 % reaches the blood; can give large volumes; precise | Needs trained staff and sterile technique; risk of infection, phlebitis, overdose and severe reactions; cannot be recalled once given |
+| **Intramuscular (IM)** | Vaccines, some antibiotics | Faster than oral; suitable for some depot (long-acting) drugs | Painful; risk of nerve injury and abscess if wrong site |
+| **Subcutaneous (SC)** | Insulin, heparin, some vaccines | Slow, steady absorption; can be self-injected | Small volumes only; bruising |
+| Intradermal (ID) | BCG vaccine, tuberculin and allergy tests | Used for tests and some vaccines | Very small volumes; technique-sensitive |
+| **Inhalation** | Asthma and COPD inhalers, nebulisers, oxygen | Acts directly in the lungs; fast; fewer whole-body side effects | Needs correct technique |
+| **Topical** | Creams, ointments, eye and ear drops | Local action; fewer whole-body effects | Can be messy; some absorption still occurs |
+| Transdermal | Patches | Steady effect over hours or days | Skin irritation; heat increases absorption |
+| Rectal (PR) | Suppositories, enemas | Useful when vomiting or unconscious | Variable absorption; patient acceptance |
+| Vaginal (PV) | Pessaries, creams | Local action | |
+| Nasal | Sprays | Local or systemic | Irritation |
+| Enteral tube | Medicines through NG or PEG tubes | When the patient cannot swallow | Tube blockage; some medicines must not be crushed |
+
+## 2. What happens to a medicine in the body (ADME)
+### 2.1 Absorption
+Movement of the drug from where it is given into the bloodstream. Affected by the route, dosage form, blood flow to the area, stomach contents (food can speed up, slow down or reduce absorption), stomach acidity, and gut movement (diarrhoea reduces absorption). Some oral medicines are partly destroyed by the liver before reaching the general circulation (**first-pass effect**) – this is why some drugs are given sublingually or by injection.
+
+### 2.2 Distribution
+The drug travels in the blood to the tissues. Many drugs bind to plasma proteins (such as albumin) – only the **free** drug is active. Low albumin (malnutrition, liver disease) can increase the effect. Some drugs cross the **blood–brain barrier** or the **placenta** (affecting the unborn baby) or enter **breast milk**.
+
+### 2.3 Metabolism (biotransformation)
+Mainly in the **liver**: the drug is changed into forms that are easier to remove, usually inactive. Liver disease, newborns' immature livers and older age slow metabolism, so drugs can build up. Some drugs speed up or slow down the liver enzymes that break down other drugs (a cause of interactions).
+
+### 2.4 Excretion
+Removal from the body, mainly by the **kidneys** in urine; also in bile and faeces, through the lungs (anaesthetic gases, alcohol), sweat, saliva and breast milk. **Kidney disease** and older age reduce excretion – doses may need to be lowered.
+
+### 2.5 Half-life and timing
+- **Half-life (t½)** – the time for the amount of drug in the blood to fall by half. It decides how often a drug is given: short half-life – several doses a day; long half-life – once a day or less.
+- It takes about **4–5 half-lives** for a drug to reach a steady level with regular dosing, and about the same to be almost completely removed after stopping.
+- **Onset** – time to start working; **peak** – time of maximum effect; **duration** – how long it works.
+- This is why medicines must be taken **at the right times** – too close together can cause toxicity; too far apart can make them ineffective (for example antibiotics, anti-epileptics, Parkinson's medicines).
+
+## 3. Factors affecting response to medicines
+| Factor | Effect |
+|---|---|
+| **Age** | Infants and older people are more sensitive (immature or declining liver and kidney function); children's doses are usually calculated by **weight** |
+| Body weight and composition | Larger or smaller people may need different doses; fat-soluble drugs stay longer in people with more body fat |
+| Sex | Hormones and body composition can change responses |
+| **Pregnancy and breastfeeding** | Some drugs harm the developing baby (for example some anti-epileptics, isotretinoin, warfarin, some ACE inhibitors) or pass into breast milk – always check before use |
+| **Liver and kidney disease** | Drugs build up – lower doses or avoidance |
+| Genetics | Some people break down drugs faster or slower; some have inherited reactions (for example G6PD deficiency – common in parts of India – haemolysis with some antimalarials and other drugs) |
+| Other diseases | Heart failure, thyroid disease, malnutrition alter effects |
+| Other medicines, food, alcohol, tobacco | Interactions |
+| Time of administration | With or without food; morning or night |
+| Psychological factors | Expectations (placebo effect), anxiety |
+| Tolerance | Reduced effect with repeated use |
+
+## 4. Effects of medicines
+### 4.1 Therapeutic effect
+The intended beneficial effect – for example lowering fever, controlling BP, killing bacteria.
+
+### 4.2 Side effects
+Predictable, usually mild, unwanted effects at normal doses. Examples: drowsiness (antihistamines), dry mouth, constipation (opioids, iron), stomach upset (NSAIDs, antibiotics), dizziness (BP medicines), black stools (iron – harmless), orange urine (rifampicin – harmless but alarming if not explained).
+
+### 4.3 Adverse drug reactions (ADRs)
+Harmful, unintended effects. They may be:
+- **Allergic (hypersensitivity) reactions** – rash, itching, hives, swelling, fever; the most severe is **anaphylaxis** (swelling of the face and throat, breathing difficulty, low BP, collapse) – an emergency (see First Aid). Severe skin reactions such as **Stevens–Johnson syndrome** (blistering rash, mouth ulcers, fever) can follow some antibiotics, anti-epileptics and other drugs – report any new rash immediately.
+- **Idiosyncratic** – unusual reactions in particular people.
+- **Organ damage** – for example liver damage (paracetamol overdose, anti-TB drugs), kidney damage (some antibiotics, NSAIDs), hearing loss (some injectable antibiotics), bleeding (anticoagulants, NSAIDs).
+- **Teratogenic** – harm to the unborn baby.
+
+### 4.4 Toxicity and overdose
+Harm from too much drug – from an overdose, a drug building up (liver or kidney disease), or an interaction. Signs depend on the drug, for example confusion and drowsiness (sedatives), slow breathing (opioids), low sugar (diabetes medicines), bleeding (anticoagulants), nausea and abnormal heart rhythm (digoxin).
+
+### 4.5 Tolerance, dependence and addiction
+- **Tolerance** – a higher dose is needed for the same effect (for example opioids, sleeping tablets).
+- **Physical dependence** – the body adapts to the drug and withdrawal symptoms occur if it is stopped suddenly (opioids, benzodiazepines, alcohol, steroids).
+- **Addiction (substance use disorder)** – compulsive use despite harm.
+Some medicines must not be stopped suddenly (steroids, anti-epileptics, beta-blockers, benzodiazepines, antidepressants) – stopping is planned by the doctor.
+
+### 4.6 Drug interactions
+| Type | Example |
+|---|---|
+| Drug–drug | Two blood thinners together (for example warfarin with aspirin or some NSAIDs) increase bleeding; some antibiotics and anti-TB drugs change the levels of other medicines; two sedatives together cause excessive drowsiness |
+| Drug–food | Iron and some antibiotics are absorbed less when taken with milk, tea or antacids; grapefruit affects some medicines; foods rich in vitamin K affect warfarin |
+| Drug–alcohol | Alcohol with sedatives, opioids or some antihistamines causes dangerous drowsiness; with metronidazole causes severe vomiting; with paracetamol increases liver risk |
+| Drug–herbal | Some herbal and traditional products affect bleeding, blood sugar and drug levels – always tell the doctor what the patient takes |
+| Duplication | Two brands of the same drug (for example two paracetamol products, or a cold remedy containing paracetamol plus paracetamol tablets) |
+
+## 5. Pharmacovigilance – reporting ADRs
+**Pharmacovigilance** is the science and activities of detecting, assessing, understanding and preventing adverse effects of medicines. India runs the **Pharmacovigilance Programme of India (PvPI)**, coordinated by the Indian Pharmacopoeia Commission. Health-care professionals and also patients can report suspected ADRs using the ADR reporting form, the ADR PvPI mobile app or the toll-free helpline (**1800-180-3024**).
+Your role: observe for and **report** any new or unexpected symptom after a medicine is started (rash, itching, swelling, breathing difficulty, dizziness, confusion, vomiting, diarrhoea, bleeding, yellow eyes, unusual tiredness) to the nurse or doctor immediately, and record it. Never assume "it is nothing". Make sure **allergies** are recorded and visible (allergy band, front of the file).
+
+## Summary
+- Each route has advantages and risks; IV is fastest and most dangerous; oral is simplest.
+- ADME: absorption, distribution, metabolism (liver), excretion (kidneys); half-life decides dosing frequency.
+- Age, weight, pregnancy, liver and kidney disease, genetics, other drugs, food and alcohol change responses.
+- Know the difference between side effects, ADRs, allergy, anaphylaxis and toxicity.
+- Some medicines cause tolerance and dependence and must not be stopped suddenly.
+- Watch for interactions, including duplicate brands and herbal products.
+- Report suspected ADRs promptly; PvPI collects reports nationally.
+
+## Check your understanding
+1. Give two advantages and two disadvantages each of the oral and intravenous routes.
+2. What does ADME stand for? Which organs are mainly responsible for metabolism and excretion?
+3. What is half-life and why does it matter?
+4. Why are older people more likely to have adverse effects?
+5. What is the difference between a side effect and an allergic reaction? Give an example of each.
+6. Name three medicines that should not be stopped suddenly.
+7. Give three examples of drug interactions.
+8. What should you do if a patient develops a rash after starting a new medicine?
+
+## Answers
+1. Oral: simple, safe, cheap, painless (advantages); slow, affected by food and vomiting, unsuitable for unconscious patients (disadvantages). IV: fastest action, complete delivery, precise (advantages); needs trained staff and sterile technique, risk of infection and severe reactions, cannot be recalled (disadvantages).
+2. Absorption, Distribution, Metabolism, Excretion. Metabolism – mainly the liver; excretion – mainly the kidneys.
+3. The time for the drug level in the blood to fall by half; it determines how often a drug is given and how long it takes to reach steady levels and to clear.
+4. Their liver and kidneys clear drugs more slowly, body composition changes, they often take many medicines (interactions), and they are more sensitive to effects such as dizziness and confusion.
+5. A side effect is an expected, usually mild unwanted effect (for example drowsiness with an antihistamine); an allergic reaction is an immune reaction that may be serious (for example a rash or anaphylaxis after penicillin).
+6. Any three: steroids, anti-epileptics, beta-blockers, benzodiazepines, antidepressants, opioids.
+7. Any three: warfarin with aspirin (bleeding), iron with tea or milk (less absorption), alcohol with sedatives (excess drowsiness), metronidazole with alcohol (vomiting), two paracetamol brands (overdose).
+8. Report immediately to the nurse or doctor (do not give the next dose until reviewed), watch for swelling or breathing difficulty (anaphylaxis – emergency), and record it; it may be reported to PvPI.
+
+=== Unit 3 – Common Groups of Medicines: Study Notes
+## What you will learn in this unit
+- The main groups of medicines used in hospitals and the community
+- Common examples, uses and important side effects
+- Key observations and care points for each group
+- Antimicrobial resistance and the responsible use of antibiotics
+
+> Why this matters to you: you will see these medicines every day on charts and in patients' homes. Knowing what they are for and what problems to watch for helps you observe patients wisely and explain simple points to them – while leaving prescribing and administering to authorised staff.
+
+## 1. Pain and fever medicines
+| Group | Examples | Uses | Important side effects and care points |
+|---|---|---|---|
+| **Paracetamol** | Paracetamol | Pain, fever | Safe at correct doses; **overdose damages the liver** – the usual maximum for adults is 4 g a day (lower in liver disease, alcohol use, low body weight); check for paracetamol in combination products |
+| **NSAIDs** (non-steroidal anti-inflammatory drugs) | Ibuprofen, diclofenac, aspirin, naproxen | Pain, inflammation, fever; low-dose aspirin to prevent heart attack and stroke | Stomach irritation, ulcers and **bleeding** (take after food), kidney damage, raised BP, worsened asthma in some; avoid in late pregnancy; aspirin is not given to children for fever (Reye's syndrome) |
+| **Opioids** | Morphine, tramadol, codeine, fentanyl | Moderate to severe pain, palliative care | **Slow breathing**, drowsiness, constipation (give laxatives), nausea, confusion, dependence; controlled drugs (NDPS Act) – strict storage and records; naloxone reverses overdose |
+
+## 2. Anti-infective medicines
+| Group | Examples | Care points |
+|---|---|---|
+| **Antibiotics** (antibacterials) | Penicillins (amoxicillin), cephalosporins (cefixime, ceftriaxone), macrolides (azithromycin), fluoroquinolones (ciprofloxacin), aminoglycosides (gentamicin), tetracyclines (doxycycline), metronidazole, cotrimoxazole | Work only on bacteria – **not on viruses** (colds, most sore throats, flu, most diarrhoea); **complete the course** as prescribed; check allergies (especially penicillin); watch for rash, diarrhoea; give at regular intervals |
+| Antivirals | Oseltamivir (flu), acyclovir (herpes, chickenpox), antiretrovirals (HIV), hepatitis B and C medicines | HIV medicines must be taken **every day for life** without missing doses – free through the National AIDS Control Programme |
+| Antifungals | Fluconazole, clotrimazole cream | Fungal infections of skin, mouth, vagina |
+| Antimalarials | Chloroquine, artemisinin-based combinations (ACT), primaquine | Follow the national malaria treatment guidelines; primaquine can cause haemolysis in G6PD deficiency |
+| **Anti-TB medicines** | Isoniazid, rifampicin, pyrazinamide, ethambutol (fixed-dose combinations) | Free under the National TB Elimination Programme; taken **daily for at least 6 months**; rifampicin turns urine, tears and sweat **orange-red** (harmless); report yellow eyes, vomiting, abdominal pain (liver), tingling (isoniazid – pyridoxine is given), vision changes (ethambutol); missing doses causes drug-resistant TB |
+| Anthelmintics | Albendazole | Deworming (national programme for children) |
+
+### 2.1 Antimicrobial resistance (AMR)
+**AMR** happens when bacteria, viruses, fungi and parasites change so that medicines no longer work against them. Resistant infections are harder and costlier to treat and kill many people. India has a high burden of AMR. Causes include unnecessary antibiotic use (for viral infections), incomplete courses, self-medication with leftover antibiotics, buying antibiotics without prescription, poor infection control, and antibiotic use in animals.
+Everyone can help:
+- Use antibiotics only when prescribed; never self-medicate or share.
+- Complete the prescribed course; do not keep leftovers.
+- Follow hand hygiene and infection-control practices.
+- Support vaccination (prevents infections).
+- Remember the **Red Line**: antibiotics are prescription-only.
+
+## 3. Heart and blood vessel medicines
+| Group | Examples | Uses | Care points |
+|---|---|---|---|
+| Antihypertensives | Amlodipine (calcium channel blocker), telmisartan, losartan (ARBs), enalapril, ramipril (ACE inhibitors), metoprolol, atenolol (beta-blockers) | High BP, heart failure, after heart attack | Dizziness on standing – rise slowly; ACE inhibitors may cause dry cough; beta-blockers slow the pulse (some are held if the pulse is very low – nurse decides); take every day even when well |
+| **Diuretics** ("water tablets") | Furosemide, hydrochlorothiazide, spironolactone, torsemide | Heart failure, swelling, high BP | Increased urination – give in the morning; watch for dehydration, dizziness, low or high potassium; daily weight and intake–output |
+| Anti-anginals | Nitroglycerin (sublingual or spray), isosorbide mononitrate | Chest pain (angina) | Headache, dizziness – sit down when taking; store sublingual tablets correctly |
+| **Anticoagulants and antiplatelets** ("blood thinners") | Warfarin, heparin, enoxaparin, apixaban, rivaroxaban, dabigatran; aspirin, clopidogrel | Prevent and treat clots (atrial fibrillation, DVT, after stents, stroke prevention) | **Bleeding** – watch for bleeding gums, nosebleeds, blood in urine or stool (black stools), easy bruising; soft toothbrush, electric razor; fall prevention; warfarin needs regular INR blood tests and steady diet; high-alert medicines |
+| Lipid-lowering | Atorvastatin, rosuvastatin | High cholesterol, heart and stroke prevention | Report unexplained muscle pain |
+| Digoxin | Digoxin | Heart failure, atrial fibrillation | Narrow safety range – watch for nausea, vomiting, loss of appetite, slow or irregular pulse, visual disturbances; apical pulse may be checked before giving |
+
+## 4. Diabetes medicines
+| Group | Examples | Care points |
+|---|---|---|
+| Oral medicines | Metformin, sulfonylureas (glimepiride, gliclazide), DPP-4 inhibitors (sitagliptin, teneligliptin), SGLT2 inhibitors (dapagliflozin, empagliflozin), pioglitazone | Metformin – take with food; stomach upset common. Sulfonylureas – can cause **hypoglycaemia**, especially if meals are missed. SGLT2 inhibitors – more urination, genital infections; keep hydrated |
+| **Insulin** | Rapid-acting (lispro, aspart), short-acting (regular), intermediate (NPH), long-acting (glargine, degludec), premixed (30/70) | **High-alert medicine**. Given by subcutaneous injection (pen or syringe – use the correct **insulin syringe** marked in units). Never write "U" for units. Rotate sites (abdomen, thighs, upper arms). Timing with meals is critical. Store unopened insulin in the fridge (2–8 °C, never frozen); in-use insulin at room temperature for the period stated by the manufacturer (often about 4 weeks). Watch for **hypoglycaemia** |
+
+## 5. Respiratory medicines
+| Group | Examples | Care points |
+|---|---|---|
+| **Relievers** (short-acting bronchodilators) | Salbutamol (levosalbutamol) inhaler or nebuliser | Quick relief of wheeze; may cause tremor and fast pulse |
+| **Preventers** (inhaled corticosteroids) | Budesonide, fluticasone, beclomethasone, often combined with formoterol or salmeterol | Taken every day even when well; **rinse the mouth** after use to prevent oral thrush |
+| Long-acting bronchodilators | Tiotropium, formoterol | COPD and asthma maintenance |
+| Others | Montelukast, theophylline/doxofylline, cough syrups | Cough syrups with codeine are controlled; many combination syrups are of doubtful value |
+Inhaler technique matters more than the medicine – a **spacer** helps most people with metered-dose inhalers.
+
+## 6. Gastrointestinal medicines
+| Group | Examples | Care points |
+|---|---|---|
+| Antacids | Aluminium and magnesium hydroxide | Separate from other medicines by about 2 hours (reduce absorption) |
+| Acid reducers | Pantoprazole, omeprazole (PPIs); famotidine | Usually before breakfast; long-term use should be reviewed |
+| Antiemetics | Ondansetron, domperidone, metoclopramide | Nausea and vomiting |
+| **Laxatives** | Lactulose, isabgol (psyllium), bisacodyl, senna, polyethylene glycol | Fluids with bulk laxatives; regular use with opioids |
+| Antidiarrhoeals | **ORS and zinc** (first-line); loperamide in adults | Loperamide not for children or bloody diarrhoea |
+| Antispasmodics | Dicyclomine, hyoscine | Abdominal cramps |
+
+## 7. Nervous system and mental health medicines
+| Group | Examples | Care points |
+|---|---|---|
+| Anti-epileptics | Phenytoin, sodium valproate, levetiracetam, carbamazepine | Take **at the same times every day**; never stop suddenly; drowsiness; some cause rashes or birth defects – women of child-bearing age need advice |
+| Antidepressants | Sertraline, fluoxetine, escitalopram, amitriptyline | Take 2–6 weeks to work; do not stop suddenly; report worsening mood or suicidal thoughts |
+| Antipsychotics | Haloperidol, risperidone, olanzapine | Drowsiness, weight gain, stiffness or tremor, restlessness |
+| Sedatives and hypnotics | Diazepam, lorazepam, alprazolam, zolpidem | Drowsiness, **falls**, confusion in older people, dependence; controlled; never with alcohol |
+| Anti-Parkinson | Levodopa–carbidopa | Give **exactly on time**; delays cause stiffness and immobility |
+| Anti-dementia | Donepezil, memantine | Modest benefit; nausea, slow pulse |
+
+## 8. Hormones, steroids and others
+| Group | Examples | Care points |
+|---|---|---|
+| **Corticosteroids** | Prednisolone, dexamethasone, hydrocortisone, methylprednisolone | Reduce inflammation and immune response; raise blood sugar; stomach irritation (take with food); infection risk; long-term – weight gain, bone thinning, mood changes; **do not stop suddenly** after long use |
+| Thyroid | Levothyroxine (for hypothyroidism) – on an empty stomach in the morning, 30–60 minutes before food; carbimazole (for hyperthyroidism) – report sore throat or fever |
+| Antihistamines | Cetirizine, chlorpheniramine, fexofenadine | Allergies, itching; some cause drowsiness |
+| Vitamins and minerals | Iron, folic acid, calcium, vitamin D, vitamin B12 | Iron – black stools, constipation; best absorbed with vitamin C, not with tea, milk or calcium; keep **out of reach of children** – iron overdose is dangerous |
+| Contraceptives | Oral pills, injectables | Taken at the same time daily; some antibiotics and anti-TB drugs reduce effectiveness |
+| Uterotonics | Oxytocin, misoprostol | Prevent and treat bleeding after childbirth (by trained staff) |
+
+## 9. Vaccines and immunological products
+Vaccines prevent infection by preparing the immune system. India's **Universal Immunisation Programme** provides free vaccines (for example BCG, hepatitis B, OPV and IPV, pentavalent, rotavirus, PCV, measles–rubella, JE in some areas, DPT boosters, Td) to children and pregnant women. Vaccines must be kept in the **cold chain** at **+2 to +8 °C** (some are damaged by freezing); records of vaccination are kept (for example on the U-WIN digital platform). Common mild reactions: pain and swelling at the site, mild fever; report severe reactions (AEFI – adverse event following immunisation).
+Immunoglobulins (anti-rabies, anti-tetanus, anti-D) and **anti-snake venom** are other important products.
+
+## 10. Emergency and high-alert medicines (awareness)
+Medicines such as **adrenaline**, **atropine**, **amiodarone**, **naloxone**, **dextrose 25–50 %**, **concentrated potassium chloride**, **magnesium sulphate**, **insulin**, **heparin**, **opioids** and **chemotherapy** can cause serious harm if given wrongly. They are prepared and given only by authorised staff with double-checking. Concentrated potassium chloride must never be given undiluted – it can stop the heart.
+
+## Summary
+- Paracetamol – liver risk in overdose; NSAIDs – stomach bleeding and kidneys; opioids – slow breathing and constipation.
+- Antibiotics work only on bacteria – complete the course; prevent AMR; anti-TB drugs turn urine orange and must be taken daily.
+- BP medicines cause dizziness; diuretics increase urine; blood thinners cause bleeding.
+- Insulin and sulfonylureas can cause hypoglycaemia; insulin is high-alert and stored at 2–8 °C.
+- Inhaler technique matters; rinse after steroid inhalers.
+- Anti-epileptics, antidepressants, steroids and Parkinson's medicines must be taken on time and not stopped suddenly.
+- Vaccines need the cold chain (+2 to +8 °C).
+- High-alert medicines are given only by authorised staff with double checks.
+
+## Check your understanding
+1. What is the maximum daily dose of paracetamol for a healthy adult, and what organ is harmed by overdose?
+2. Why should NSAIDs be taken after food?
+3. List three side effects of opioids and the antidote for opioid overdose.
+4. Why do antibiotics not cure a common cold? What is AMR?
+5. What harmless colour change does rifampicin cause?
+6. What signs of bleeding should you watch for in a patient on anticoagulants?
+7. How should unopened insulin be stored?
+8. Why must a patient rinse the mouth after using a steroid inhaler?
+9. Why must levodopa be given exactly on time?
+
+## Answers
+1. 4 g a day (lower in liver disease, alcohol use or low weight); the liver.
+2. To reduce stomach irritation, ulcers and bleeding.
+3. Any three: slow or shallow breathing, drowsiness, constipation, nausea, confusion, dependence. Antidote: naloxone.
+4. Colds are caused by viruses, and antibiotics act only on bacteria. AMR is when micro-organisms change so that medicines no longer work against them.
+5. Orange-red urine, tears and sweat.
+6. Bleeding gums, nosebleeds, blood in urine, black or bloody stools, easy or large bruises, vomiting blood, prolonged bleeding from cuts, and signs of internal bleeding such as headache or dizziness.
+7. In a refrigerator at 2–8 °C, never frozen.
+8. To prevent oral thrush (fungal infection) and hoarseness.
+9. Delays cause the symptoms of Parkinson's disease – stiffness, slowness, inability to move and swallow – to return quickly.
+
+=== Unit 4 – Medication Safety, Storage and Calculations: Study Notes
+## What you will learn in this unit
+- The "rights" of safe medication administration
+- Types and causes of medication errors and how to prevent them
+- High-alert and look-alike, sound-alike (LASA) medicines
+- Storage, cold chain, expiry and disposal of medicines
+- Basic dose and drip-rate calculations
+- The role and limits of allied and care workers in medication management
+
+> Why this matters to you: medication errors are among the most common errors in health care worldwide. The WHO's global patient safety challenge "**Medication Without Harm**" aims to reduce severe avoidable medication-related harm. Every member of the team – including those who do not give medicines – has a part to play.
+
+## 1. The rights of medication administration
+Before any medicine is given, the person giving it (an authorised nurse, doctor, pharmacist or trained and authorised worker) checks:
+| Right | Check |
+|---|---|
+| 1. Right **patient** | Two identifiers (name and hospital number or date of birth) against the prescription and identity band; ask the patient to state their name |
+| 2. Right **medicine** | Generic name on the label matches the prescription; check three times (when taking from storage, when preparing, before giving) |
+| 3. Right **dose** | Strength and amount; calculations double-checked for high-alert medicines and children |
+| 4. Right **route** | Oral, IV, IM, SC, inhaled, topical as prescribed |
+| 5. Right **time** and frequency | At the prescribed time, in relation to meals |
+| 6. Right **documentation** | Record immediately after giving – never before |
+| 7. Right **reason** | Understand why the medicine is given |
+| 8. Right **response** | Monitor the effect and side effects |
+| 9. Right to **refuse** | A competent patient may refuse – record and report |
+| 10. Right **education** and **form** | Patient informed; correct dosage form (for example not crushing SR tablets) |
+Also: check **allergies**, **expiry date** and the medicine's **appearance**.
+
+## 2. Medication errors
+A **medication error** is any preventable event that may cause or lead to inappropriate medication use or patient harm while the medicine is under the control of the health-care worker, patient or consumer.
+| Type | Example |
+|---|---|
+| Prescribing | Wrong drug, dose or route written; illegible handwriting; missing allergy check |
+| Transcribing | Copying the order wrongly onto a chart |
+| Dispensing | Wrong medicine or strength supplied by the pharmacy |
+| Administration | Wrong patient, drug, dose, route or time; omitted or double dose; wrong rate of infusion |
+| Monitoring | Not checking blood tests (for example INR with warfarin) or effects |
+| Patient / home | Wrong use at home, confusion between brands, stopping early |
+
+### 2.1 Common causes
+Similar names or packaging, poor handwriting, abbreviations, interruptions and distractions, workload and fatigue, miscalculations, lack of knowledge, poor communication, no patient identification, verbal orders, and system problems.
+
+### 2.2 Prevention
+- Follow the rights and policies every time; **never take short cuts**.
+- Read labels carefully; use generic names; avoid error-prone abbreviations.
+- **Do not disturb** staff during medication rounds (some hospitals use "do not disturb" tabards).
+- Double-check high-alert medicines and calculations with a second qualified person.
+- Clarify unclear or unusual orders before acting.
+- Involve patients – encourage them to ask "What is this medicine for?"
+- Report all errors and near misses honestly so that systems can be improved (a "just culture" focuses on learning, not blame).
+If an error happens: check the patient, inform the nurse/doctor immediately, follow instructions, observe closely, and complete an incident report.
+
+## 3. High-alert and LASA medicines
+**High-alert medicines** carry a higher risk of serious harm when used in error: insulin, anticoagulants (heparin, warfarin), opioids, concentrated electrolytes (potassium chloride, hypertonic saline, magnesium sulphate), chemotherapy, sedatives for procedures, oral hypoglycaemics, neuromuscular blockers, and IV adrenaline. They are stored separately, clearly labelled, and checked by two people.
+
+**Look-alike, sound-alike (LASA)** medicines have similar names or packaging – for example hydroxyzine and hydralazine, losartan and lorazepam, metformin and metronidazole (by sound in some languages), different strengths of the same drug. Hospitals use "**tall-man lettering**" (for example hydrALAZINE and hydrOXYzine), separate storage, and warning labels.
+
+## 4. Storage of medicines
+| Rule | Detail |
+|---|---|
+| Secure storage | Locked cupboards or trolleys; keys held by authorised staff; controlled drugs (NDPS) in a double-locked cupboard with a register, counted at each shift |
+| Temperature | Most medicines below 25–30 °C, away from heat, sunlight and moisture (not in bathrooms or near stoves) |
+| **Cold chain** | Refrigerated items (insulin, many vaccines, some eye drops, oxytocin, some antibiotics after mixing) at **+2 to +8 °C**; check and record fridge temperature at least twice daily; never freeze unless instructed; do not keep food in medicine fridges |
+| Original containers | Keep medicines in labelled original packs; do not mix tablets from different strips or bottles |
+| Separation | Internal (oral) and external (topical) medicines kept apart; LASA and high-alert medicines separated |
+| Stock rotation | "First expiry, first out" (FEFO) – use medicines that expire first |
+| Expiry | Check expiry before every use; remove expired medicines; note opened dates on eye drops (usually discard 28 days after opening unless stated) and multi-dose vials |
+| Patient's own medicines | Store safely as per policy, labelled with the patient's name |
+| Home | Out of reach and sight of children; away from heat and humidity; insulin in the fridge door (not the freezer) |
+
+## 5. Disposal of medicines
+- Expired, damaged or unused medicines in hospitals are disposed of according to the **Bio-Medical Waste Management Rules, 2016** – cytotoxic drugs and discarded medicines go into the **yellow** category waste for incineration; vials and ampoules (glass) as per the rules into the **blue** container (after disinfection where required); sharps into puncture-proof white containers.
+- Controlled drugs are destroyed only in the presence of authorised witnesses with records.
+- At home: do not throw medicines into drains, toilets or open garbage; return them to the pharmacy or a take-back programme where available, or follow local guidance.
+
+## 6. Basic calculations
+Calculations are done and checked by authorised staff; understanding them helps you notice obvious errors.
+### 6.1 Units
+1 g = 1,000 mg; 1 mg = 1,000 mcg; 1 L = 1,000 ml. Always convert to the **same unit** before calculating.
+
+### 6.2 Tablets and liquids
+**Amount to give = (Dose ordered ÷ Strength available) × Volume (or quantity) per that strength**
+- Example 1: Ordered 500 mg paracetamol; tablets are 250 mg each → 500 ÷ 250 = **2 tablets**.
+- Example 2: Ordered amoxicillin 250 mg; syrup is 125 mg in 5 ml → (250 ÷ 125) × 5 = **10 ml**.
+- Example 3: Ordered 0.5 g; tablets are 250 mg → convert 0.5 g = 500 mg → 500 ÷ 250 = **2 tablets**.
+If a calculation gives an unusual result (for example 8 tablets or 0.1 of a tablet), stop and check – it is often an error.
+
+### 6.3 Children's doses
+Often prescribed in **mg per kg** of body weight. Example: 15 mg/kg of paracetamol for a 12 kg child = 15 × 12 = **180 mg**. Accurate weight is essential.
+
+### 6.4 IV drip rate (gravity infusion)
+**Drops per minute = (Volume in ml × Drop factor) ÷ Time in minutes**
+- Drop factor is printed on the giving-set packet – commonly **20 drops/ml** for a standard (macro) set (some are 15) and **60 drops/ml** for a micro-drip (paediatric) set.
+- Example: 1,000 ml normal saline over 8 hours with a 20 drops/ml set → (1,000 × 20) ÷ (8 × 60) = 20,000 ÷ 480 ≈ **42 drops per minute**.
+**ml per hour** (for infusion pumps) = Volume ÷ hours → 1,000 ml ÷ 8 h = **125 ml/h**.
+
+### 6.5 Measuring liquids
+Use the measuring cup, oral syringe or dropper provided – household teaspoons vary widely in size. Read a measuring cup at **eye level** at the bottom of the curved surface (meniscus). Use oral syringes (not injection syringes) for oral liquids to avoid wrong-route errors.
+
+## 7. Role and limits
+| Role | Typical responsibilities |
+|---|---|
+| Doctor (and other authorised prescribers) | Diagnose, prescribe, review |
+| Pharmacist | Check prescriptions, dispense, counsel patients, advise the team, manage stock |
+| Nurse | Administer medicines, monitor effects, educate, document |
+| Allied and care workers (GDA, home care aides, technicians) | **Only as trained, authorised and permitted by law and policy**: remind patients, assist patients to take their own medicines, report refusals, side effects and errors, help with storage and stock checks, ensure patients have water and are positioned upright for oral medicines, and observe and report |
+Care workers must **not**: prescribe, change doses, give injections or IV medicines, prepare medicines for others to give, give medicines from unlabelled containers, give a medicine prepared by someone else, or sign for medicines they did not see being taken – unless specifically trained and authorised.
+
+## Summary
+- Check the rights: patient, medicine, dose, route, time, documentation, reason, response, refusal and form; check allergies and expiry.
+- Errors happen at prescribing, transcribing, dispensing, administration and monitoring; prevent them with checks, clear communication and no interruptions; report all errors.
+- High-alert and LASA medicines need extra care, separate storage and double checks.
+- Store medicines securely, at the right temperature (cold chain +2 to +8 °C), in original containers, using FEFO; dispose of them safely.
+- Know the basic formulas: dose ÷ strength × volume; mg/kg; drops/min = volume × drop factor ÷ minutes.
+- Work strictly within your role; report concerns.
+
+## Check your understanding
+1. List the first six rights of medication administration.
+2. Give five causes of medication errors and five ways to prevent them.
+3. What are high-alert medicines? Give four examples.
+4. What is meant by the cold chain? What temperature is used?
+5. A doctor orders 375 mg of a medicine; tablets are 125 mg. How many tablets?
+6. Ordered 200 mg; suspension is 100 mg in 5 ml. How many ml?
+7. Calculate the drops per minute for 500 ml over 4 hours using a 20 drops/ml set.
+8. What should you do if you discover that a patient received the wrong medicine?
+
+## Answers
+1. Right patient, right medicine, right dose, right route, right time, right documentation.
+2. Causes (any five): similar names or packaging, poor handwriting, abbreviations, interruptions, fatigue, miscalculation, verbal orders, no patient identification. Prevention (any five): follow the rights every time, read labels carefully, generic names, no error-prone abbreviations, no interruptions during rounds, double checks, clarify unclear orders, involve patients, report errors.
+3. Medicines with a higher risk of serious harm if used in error – for example insulin, heparin or warfarin, opioids, concentrated potassium chloride, chemotherapy, magnesium sulphate.
+4. The system of keeping temperature-sensitive medicines and vaccines at the correct temperature from manufacture to use – +2 to +8 °C.
+5. 375 ÷ 125 = 3 tablets.
+6. (200 ÷ 100) × 5 = 10 ml.
+7. (500 × 20) ÷ (4 × 60) = 10,000 ÷ 240 ≈ 42 drops per minute.
+8. Check the patient's condition immediately, inform the nurse or doctor at once, follow their instructions, observe closely, record the facts and complete an incident report honestly.
+
+=== Unit 5 – Assisting Patients with Medicines and Patient Education: Study Notes
+## What you will learn in this unit
+- How to assist patients with oral medicines safely (within role)
+- Correct technique for inhalers, eye drops, ear drops, nasal sprays, creams and patches
+- Medicines for special groups: children, older people, pregnancy and breastfeeding
+- Adherence – helping patients take medicines as prescribed
+- Teaching patients and families about medicines
+- Self-medication, traditional remedies and online pharmacies
+
+> Why this matters to you: many patients struggle to take medicines correctly. With the right knowledge, you can help them use inhalers properly, remember doses, and understand why medicines matter – always working under the guidance of the nurse, pharmacist and doctor.
+
+## 1. Assisting with oral medicines (where authorised)
+1. Check the care plan and medicine chart or list; identify the patient; check allergies.
+2. Hand hygiene.
+3. Make sure the medicine is the one prepared or labelled for this patient by the pharmacist or nurse (for example in a blister pack or organiser).
+4. Sit the patient **upright** (at least 45°, ideally 90°).
+5. Give a full glass of water (unless fluids are restricted) – tablets taken with too little water can stick in the oesophagus and cause ulcers.
+6. Let the patient take the medicine themselves if able; watch that it is swallowed.
+7. Follow food instructions: some medicines **before food** (for example levothyroxine, many PPIs), some **with or after food** (NSAIDs, metformin, steroids).
+8. Do **not** crush, split or open capsules unless the pharmacist or nurse confirms it is safe (never for enteric-coated or sustained-release forms).
+9. If the patient refuses, vomits, coughs it out, or cannot swallow, **do not force** – report to the nurse.
+10. Record as per policy and report any concern.
+
+## 2. Inhalers
+### 2.1 Metered-dose inhaler (MDI) – with a spacer (recommended)
+1. Remove the cap; check the mouthpiece is clean; **shake** the inhaler well.
+2. Fit it into the spacer.
+3. Breathe out gently, away from the spacer.
+4. Seal the lips around the spacer mouthpiece.
+5. Press the inhaler **once** to release one puff into the spacer.
+6. Breathe in slowly and deeply (or take 4–5 normal breaths in and out through the spacer).
+7. Hold the breath for up to 10 seconds if possible; breathe out slowly.
+8. Wait about 30–60 seconds before a second puff; shake again.
+9. Replace the cap; **rinse the mouth** after steroid inhalers.
+Without a spacer: breathe out, put the mouthpiece between the lips, start breathing in slowly and press once at the same time, continue breathing in, hold the breath for 10 seconds.
+Children under about 4–5 years use a spacer with a face mask.
+
+### 2.2 Dry powder inhaler (DPI)
+Load the dose as per the device; breathe out away from the device (never into it – moisture spoils the powder); seal the lips; breathe in **quickly and deeply**; hold the breath; do not shake or wash with water; rinse the mouth after steroid powders.
+
+### 2.3 Nebuliser
+Used for patients who cannot use inhalers well or in severe attacks: medicine solution in the chamber, mask or mouthpiece, sit upright, breathe normally until the mist stops (about 5–10 minutes); clean and dry the parts after each use.
+
+## 3. Eye, ear and nose medicines
+| Medicine | Technique |
+|---|---|
+| **Eye drops** | Hand hygiene; check the eye (right, left or both); tilt the head back; pull the lower lid down to make a pocket; look up; hold the bottle above the eye without touching it; put one drop into the pocket; close the eye gently and press the inner corner (near the nose) for 1–2 minutes; wipe excess; wait 5 minutes between different drops; each patient has their own bottle; discard as instructed after opening |
+| **Eye ointment** | Squeeze a thin line along the inside of the lower lid from the inner to the outer corner without touching the eye; blink; vision blurs briefly |
+| **Ear drops** | Warm the bottle in the hands (cold drops cause dizziness); patient lies on the side, affected ear up; adults – pull the ear **up and back**; children under 3 – **down and back**; instil drops; stay lying for a few minutes |
+| **Nasal spray** | Blow the nose gently; shake; head slightly forward; insert the nozzle into one nostril pointing slightly outward (towards the ear on the same side); close the other nostril; spray while breathing in gently |
+
+## 4. Skin medicines and patches
+- **Creams and ointments**: gloves (to protect yourself and avoid absorbing the medicine); clean the skin; apply a thin layer as directed (steroid creams are measured in "fingertip units"); do not apply over broken skin unless prescribed; wash hands afterwards.
+- **Transdermal patches**: remove the old patch first (fold sticky sides together and dispose of safely – used opioid patches still contain medicine); apply the new one to clean, dry, hairless, intact skin at a **different site**; press firmly; write the date and time on it if policy requires; avoid heat (heating pads, hot baths) over the patch; check it is still in place.
+
+## 5. Special groups
+### 5.1 Children
+- Doses depend on **weight** – accurate weighing is essential.
+- Use liquid forms and an oral syringe; give slowly into the side of the cheek; never force or pretend medicine is a sweet.
+- Keep medicines out of reach – accidental poisoning (especially iron tablets, paracetamol, kerosene and other household products) is common.
+- No aspirin for children with fever.
+- Do not give adult medicines or cough and cold combinations to young children unless prescribed.
+
+### 5.2 Older people
+- Many medicines (polypharmacy) – more side effects and interactions; regular **medicine reviews** by the doctor or pharmacist.
+- Watch for dizziness, falls, confusion, constipation and low blood sugar.
+- Problems with swallowing, eyesight (reading labels), memory and opening packs – use large-print labels, easy-open containers, pill organisers and reminders.
+
+### 5.3 Pregnancy and breastfeeding
+- Many medicines cross the placenta or enter breast milk. No medicine (including herbal products) should be taken in pregnancy without medical advice.
+- Iron and folic acid (IFA) and calcium are routinely given in pregnancy under the national programme; vaccination with Td is given.
+- Report any medicine use by pregnant or breastfeeding women to the nurse or doctor.
+
+## 6. Adherence
+**Adherence** means taking medicines as agreed with the prescriber – the right dose, at the right time, for the right duration. Poor adherence is very common, especially in long-term conditions (BP, diabetes, TB, HIV, epilepsy, mental illness).
+Reasons: forgetting; feeling better and stopping; side effects; cost; complex schedules; not understanding why; fear of dependence; beliefs; difficulty swallowing or opening packs; depression or memory problems.
+Ways to help:
+- Simple explanation of **why** each medicine is needed and what happens if it is missed.
+- Link doses to daily routines (after brushing teeth, with meals).
+- Pill organisers, blister packs, phone alarms, medicine calendars, family reminders.
+- Report side effects and cost problems so the doctor can adjust treatment (free medicines are available at government facilities and low-cost generics at Jan Aushadhi Kendras).
+- Never shame the patient – ask in an open, non-judgemental way: "Many people find it hard to take tablets every day – how is it going for you?"
+- For TB, support **daily observed or digitally monitored treatment** and nutrition support schemes such as Ni-kshay Poshan Yojana.
+
+## 7. Patient education about medicines
+Patients and carers should know (taught by the nurse, pharmacist or doctor; reinforced by you):
+- The name of each medicine (generic name) and why it is taken.
+- How much, when and how to take it (with or without food).
+- How long to continue.
+- Common side effects and what to do; which serious effects need urgent help.
+- What to do if a dose is missed (usually take it when remembered unless it is almost time for the next dose – never double up; follow specific advice).
+- What to avoid (alcohol, certain foods or other medicines).
+- How to store it.
+- When to get a refill and follow-up tests.
+Use simple language, pictures and the teach-back method; give a written schedule in the patient's language.
+
+## 8. Self-medication, traditional remedies and online pharmacies
+- **Self-medication** with antibiotics, steroids, painkillers and "injections for quick relief" is common in India and causes harm, including antimicrobial resistance, stomach bleeding and kidney damage. Encourage patients to use medicines only on medical advice.
+- Many people also use **Ayurvedic, Unani, Siddha, homoeopathic and home remedies**. Ask about them respectfully and inform the doctor, because some interact with other medicines or contain harmful substances (for example some unregulated products have been found to contain steroids or heavy metals).
+- **Online pharmacies**: advise patients to buy only from licensed pharmacies, with a valid prescription for prescription medicines, and to check the packaging and expiry date.
+- Beware of **spurious and counterfeit medicines**: unusual packaging, spelling mistakes, very low prices, missing batch number or expiry date – report suspicions. Many medicine packs now carry a **QR code** (mandatory for top-selling brands) that can be scanned to check authenticity.
+
+## Summary
+- Assist with oral medicines only as authorised: upright, full glass of water, correct food timing, no crushing without approval, report refusals.
+- Teach correct inhaler technique (spacer, slow deep breath, hold, rinse after steroids); DPIs need a fast, deep breath.
+- Use correct techniques for eye, ear and nose drops, creams and patches.
+- Children's doses depend on weight; older people need medicine reviews; pregnant women should take medicines only on advice.
+- Support adherence with explanation, routines, organisers and non-judgemental conversation.
+- Educate patients using simple language and teach-back; discourage unsafe self-medication; ask about traditional remedies; watch for fake medicines.
+
+## Check your understanding
+1. Why should a patient sit upright and drink a full glass of water with tablets?
+2. Describe how to use a metered-dose inhaler with a spacer.
+3. How is a dry powder inhaler used differently from an MDI?
+4. Describe the steps for instilling eye drops.
+5. How should the ear be pulled for ear drops in an adult and a young child?
+6. List five reasons for poor adherence and five ways to improve it.
+7. What should a patient do if they miss a dose?
+8. Give four warning signs of a counterfeit medicine.
+
+## Answers
+1. To help the tablet travel quickly to the stomach and prevent it sticking in the oesophagus (causing ulcers) or being inhaled.
+2. Shake the inhaler, fit it to the spacer, breathe out, seal the lips around the mouthpiece, press once, breathe in slowly and deeply (or take 4–5 breaths), hold the breath up to 10 seconds, wait 30–60 seconds before the next puff, rinse the mouth after steroids.
+3. A DPI is not shaken; the patient breathes out away from the device and then breathes in quickly and deeply; it must be kept dry.
+4. Hand hygiene; check which eye; tilt head back; pull down the lower lid; patient looks up; drop into the pocket without touching the eye; close gently and press the inner corner for 1–2 minutes; wipe excess; wait 5 minutes between different drops.
+5. Adult – up and back; child under 3 – down and back.
+6. Reasons (any five): forgetting, feeling better, side effects, cost, complex schedule, not understanding, fear, beliefs, swallowing or opening problems, depression or memory problems. Ways (any five): explain why, link to routines, pill organisers, alarms, family reminders, report side effects and costs, free and generic medicines, non-judgemental discussion, simplified regimens by the doctor.
+7. Take it when remembered unless it is nearly time for the next dose, never take a double dose, and follow any specific instructions for that medicine.
+8. Any four: unusual or poor-quality packaging, spelling mistakes, unusually low price, missing batch number or expiry date, QR code that does not verify, unusual colour or appearance of tablets.
+
+=== Practical Guide – Medication Safety Skills Checklists
+## How to use this guide
+Practise these skills in the skills lab with dummy medicines and devices, and observe medication rounds under supervision. Never handle real medicines outside your authorised role. Your trainer signs each item. Critical items are marked ★.
+
+## 1. Knowledge
+- Reads a prescription and identifies all its parts.
+- Identifies the generic name, brand name, strength, dosage form, batch number, manufacturing and expiry dates, schedule warnings and storage instructions on five medicine labels.
+- Explains Schedule H, H1 and X and the Red Line campaign.
+- States the main uses and key side effects for 20 commonly used medicines.
+
+## 2. Safety
+- ★ States and applies the rights of medication administration in a role-play (observer role).
+- ★ Identifies errors in five simulated medication scenarios and states the correct action.
+- Identifies high-alert and LASA medicines in a mock medicine cupboard.
+- Checks a medicine refrigerator and records the temperature; ★ states the action if it is outside +2 to +8 °C.
+- Checks expiry dates and applies FEFO to a mock stock.
+- States the correct biomedical waste category for expired tablets, glass vials and used needles.
+
+## 3. Calculations
+- Correctly completes 10 tablet and liquid dose calculations.
+- Calculates two children's doses from mg/kg.
+- ★ Calculates drip rates for three IV orders with 20 and 60 drops/ml sets.
+- Measures 7.5 ml of liquid accurately with an oral syringe and with a measuring cup at eye level.
+
+## 4. Assisting and teaching (within role)
+- Assists a "patient" to take oral medicines from a labelled organiser: upright, water, swallow observed, refusal reported.
+- ★ Demonstrates and teaches MDI with spacer technique using teach-back.
+- Demonstrates DPI and nebuliser use.
+- Demonstrates eye drops, ear drops (adult and child) and nasal spray on a manikin.
+- Applies and removes a transdermal patch on a manikin correctly.
+- Teaches a "patient" a simple medicine schedule using pictures and teach-back.
+- Role-plays a non-judgemental adherence conversation.
+
+## 5. Reporting
+- ★ Recognises and reports a simulated adverse drug reaction; completes a PvPI ADR form (practice copy).
+- Completes an incident report for a simulated medication error.
+
+## Self-check: am I ready?
+- I understand what common medicines do and what problems to watch for.
+- I follow the rights and safety rules every time and never take short cuts.
+- I know my role and its limits with medicines.
+- I store, check and dispose of medicines safely.
+- I help patients use medicines correctly and report reactions and errors honestly.

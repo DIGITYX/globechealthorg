@@ -1,0 +1,720 @@
+SUBJECT: Communication, Ethics & Professional Practice
+ALSO: Communication Skills
+
+=== Unit 1 – The Communication Process and Core Skills: Study Notes
+## What you will learn in this unit
+- What communication is and how the communication process works
+- Verbal, non-verbal, written and electronic communication
+- Active listening and questioning skills
+- Empathy, rapport and therapeutic communication
+- Barriers to communication and how to overcome them
+- Assertive communication
+
+> Why this matters to you: poor communication is one of the most common causes of mistakes, complaints and harm in health care. Good communication builds trust, reduces fear, improves cooperation and helps patients recover. It is a skill – it can be learned and practised like any other.
+
+## 1. What is communication?
+**Communication** is the exchange of information, ideas, feelings and meaning between two or more people. It is successful only when the receiver **understands the message the way the sender intended**.
+
+### 1.1 The communication process
+| Element | Meaning | Example |
+|---|---|---|
+| Sender | The person who starts the message | Care worker |
+| Message | The information, idea or feeling | "Your daughter will visit at 5 p.m." |
+| Encoding | Putting the message into words, gestures or writing | Choosing simple Hindi words and a smile |
+| Channel | The way the message travels | Face-to-face speech, phone, written note, chart |
+| Receiver | The person the message is for | Patient |
+| Decoding | The receiver interpreting the message | Patient understands the time |
+| Feedback | The receiver's response that shows understanding | "Thank you – at five o'clock?" |
+| Noise / barriers | Anything that disturbs the message | Pain, noise in the ward, hearing loss |
+| Context | The setting and situation | A frightening hospital admission |
+
+Feedback completes the loop. Always **check understanding** – do not assume the message was received correctly.
+
+## 2. Types of communication
+### 2.1 Verbal communication
+Spoken words – face to face, on the phone, in handovers and meetings. Good verbal communication is:
+- **Clear and simple** – short sentences, everyday words, the patient's language.
+- **Specific** – "Drink one glass of water every hour" rather than "Drink plenty".
+- **Polite and respectful** – "please", "thank you", proper forms of address.
+- **At the right pace, volume and tone** – calm and warm; not rushed or shouted.
+- **Honest** – never promise what you cannot deliver.
+
+**Paralanguage** – tone, pitch, speed, volume and pauses – changes meaning. "Are you comfortable?" said warmly and slowly is very different from the same words said quickly while walking away.
+
+### 2.2 Non-verbal communication (body language)
+Research suggests a large part of the emotional meaning of a message is carried non-verbally. Patients notice it even when they do not understand words.
+| Element | Positive use | Negative signals |
+|---|---|---|
+| Facial expression | Friendly, interested, calm | Frowning, eye-rolling, disgust, boredom |
+| Eye contact | Appropriate, culturally sensitive | Staring, or never looking at the patient |
+| Posture | Open, leaning slightly forward, at eye level | Arms crossed, standing over a lying patient, turning away |
+| Gestures | Nodding, open hands | Pointing, impatient hand movements, looking at the watch or phone |
+| Touch | Gentle, appropriate, with permission | Rough handling, unwanted touch |
+| Space (proxemics) | Respecting personal space; asking before close care | Invading space without warning |
+| Appearance | Clean uniform, ID badge, tidy | Untidy, strong smell of tobacco |
+| Silence | Allowing the patient time to think or feel | Uncomfortable silence used as punishment |
+
+When words and body language do not match, people believe the body language. Make sure yours says "I care and I have time for you".
+
+### 2.3 Written communication
+Case notes, charts, forms, labels, messages, emails and patient information leaflets. It must be **legible, accurate, complete, objective, dated, timed and signed** (see Unit 2 and the Healthcare Fundamentals subject).
+
+### 2.4 Electronic communication
+Hospital information systems, electronic health records, official messaging. Follow workplace rules: use official systems only, never share passwords, log out, do not send patient information or photographs through personal phones or social media.
+
+## 3. Listening
+Listening is the most important communication skill. **Hearing** is receiving sounds; **listening** is paying attention to understand.
+
+### 3.1 Active listening
+- Give **full attention** – stop other tasks, face the person, put away your phone.
+- Use **encouraging signals** – nodding, "mm-hmm", "go on".
+- **Do not interrupt** or finish sentences.
+- **Reflect** feelings: "You sound worried about the operation."
+- **Paraphrase** content: "So the pain started after lunch and has been getting worse?"
+- **Clarify**: "When you say 'dizzy', do you mean the room is spinning or you feel faint?"
+- **Summarise** at the end to check you have understood correctly.
+- Notice what is **not said** – hesitation, tears, changing the subject.
+
+Remember **SOLER** for attentive body language: **S**it squarely facing the person, **O**pen posture, **L**ean slightly forward, **E**ye contact (as culturally appropriate), **R**elaxed manner.
+
+### 3.2 Barriers to listening
+Being busy or distracted, planning your reply instead of listening, assuming you know what the person will say, judging the speaker, noise, tiredness, and strong emotions.
+
+## 4. Asking questions
+| Type | Use | Example |
+|---|---|---|
+| Open | Encourages the person to talk and explain | "How have you been feeling since yesterday?" |
+| Closed | Gets a specific fact; yes/no or short answer | "Did you pass urine this morning?" |
+| Probing | Gets more detail | "Can you tell me more about the pain?" |
+| Leading (avoid) | Suggests the answer | "You're not in pain, are you?" |
+| Multiple (avoid) | Confuses | "Did you eat, drink and take your tablets?" |
+
+Start with open questions, then use closed questions to check facts. Ask one question at a time and wait for the answer.
+
+## 5. Empathy, rapport and therapeutic communication
+- **Empathy** is understanding and sharing another person's feelings from their point of view – "putting yourself in their shoes" – and showing that you understand. Example: "It must be hard being away from your children."
+- **Sympathy** is feeling sorry for someone ("Poor you"). Empathy is more helpful because it keeps the focus on the patient.
+- **Rapport** is a relationship of trust and understanding. It is built by introducing yourself, using the person's name, keeping promises, being consistent, showing interest and respecting their views.
+- **Therapeutic communication** is purposeful communication that helps the patient: listening, accepting feelings, giving information, reassuring honestly, encouraging self-care and hope.
+
+Non-therapeutic responses to avoid:
+| Avoid | Why | Instead |
+|---|---|---|
+| False reassurance – "Don't worry, everything will be fine" | May not be true; dismisses feelings | "I can see you're worried. Would you like me to ask the nurse to talk to you about it?" |
+| Giving personal opinions or advice – "If I were you…" | Takes away the patient's decision | Help them think through options; refer to the right person |
+| Judging – "You should have come earlier" | Causes guilt and shame | Accept and focus on now |
+| Changing the subject | Patient feels unheard | Stay with their concern |
+| Arguing or defending | Escalates conflict | Listen and acknowledge |
+| Medical jargon | Not understood | Plain language |
+| Talking about yourself | Shifts the focus | Keep the focus on the patient |
+
+## 6. Barriers to effective communication
+| Barrier | Examples | How to overcome |
+|---|---|---|
+| Physical / environmental | Noise, poor lighting, lack of privacy, distance, interruptions | Quiet private place, curtains, sit close, switch off TV |
+| Physiological | Pain, hearing or vision loss, speech problems, tiredness, medicines | Relieve pain first, aids, adapt method, short conversations |
+| Psychological / emotional | Fear, anxiety, anger, depression, embarrassment | Calm reassurance, empathy, allow time |
+| Language | Different language or dialect, low literacy, jargon | Interpreter, simple words, pictures, demonstration, teach-back |
+| Cultural | Different beliefs about illness, gender roles, touch, eye contact | Learn about cultures, ask, respect |
+| Cognitive | Confusion, dementia, learning disability | Simple steps, repetition, familiar routine |
+| Attitudinal (staff) | Prejudice, stereotypes, impatience, being rushed | Self-awareness, respect, plan time |
+| Organisational | Staff shortage, unclear roles, poor handover systems | Structured tools (SBAR), teamwork |
+
+## 7. Communication styles
+| Style | Description | Effect |
+|---|---|---|
+| Passive | Avoids expressing own needs; agrees to everything | Resentment, unsafe silence when something is wrong |
+| Aggressive | Expresses needs by attacking, blaming, shouting | Fear, conflict, poor teamwork |
+| Passive-aggressive | Indirect hostility – sarcasm, sulking | Mistrust |
+| **Assertive** | States own needs and views clearly and honestly, while respecting others | Trust, respect, safety |
+
+Assertiveness is essential for patient safety – for example telling a senior that a patient looks unwell, or refusing a task you are not trained for. A simple model: "**I** noticed… **I** am concerned because… **I** would like…". Example: "I noticed Mr Khan's breathing is faster than an hour ago. I am concerned he is getting worse. I would like you to see him now."
+
+## Summary
+- Communication is successful only when the message is understood; feedback completes the loop.
+- Use clear, simple, respectful words and positive body language; match words and actions.
+- Listen actively (SOLER, reflect, paraphrase, clarify, summarise).
+- Use open questions to explore and closed questions to check facts; avoid leading and multiple questions.
+- Show empathy, build rapport and avoid non-therapeutic responses such as false reassurance.
+- Recognise and reduce barriers; be assertive, not passive or aggressive.
+
+## Check your understanding
+1. List the elements of the communication process.
+2. Give five examples of positive non-verbal communication.
+3. What does SOLER stand for?
+4. Give an example of an open question and a closed question.
+5. What is the difference between empathy and sympathy?
+6. Why is "Don't worry, everything will be fine" not a good response?
+7. Name five barriers to communication and how to overcome each.
+8. Rewrite this passive statement assertively: "Sorry to disturb you, it's probably nothing, but bed 4 seems a bit strange."
+
+## Answers
+1. Sender, message, encoding, channel, receiver, decoding, feedback, noise/barriers and context.
+2. Any five: friendly facial expression, appropriate eye contact, open posture, sitting at eye level, nodding, gentle appropriate touch, respecting personal space, clean appearance.
+3. Sit squarely, Open posture, Lean slightly forward, Eye contact, Relaxed.
+4. Open: "How are you feeling today?" Closed: "Did you sleep well last night?"
+5. Empathy is understanding the other person's feelings from their point of view and showing it; sympathy is feeling sorry for them.
+6. It may be false, it dismisses the patient's feelings, and it closes the conversation.
+7. Examples: noise – move to a quiet place; pain – relieve pain first; hearing loss – face the person and use aids; language – interpreter and simple words; fear – reassure with empathy; confusion – simple steps and repetition.
+8. "Mrs Devi in bed 4 is confused and her breathing is faster than at the last check. I am worried she is getting worse. Please could you come and see her now?"
+
+=== Unit 2 – Communicating in Health Care: Patients, Families and the Team: Study Notes
+## What you will learn in this unit
+- Communicating with patients at different ages and in different situations
+- Supporting anxious, angry or grieving people
+- Patient education and the teach-back method
+- Communicating with the health-care team: handover, SBAR, telephone and written messages
+- Receiving complaints
+- Communicating bad news – the care worker's role
+- Using interpreters and communication aids
+
+> Why this matters to you: you spend more time with patients than most other team members. Patients often tell you things they do not tell the doctor – and the team relies on you to pass on accurate information.
+
+## 1. Communicating across the life span
+| Group | Tips |
+|---|---|
+| Infants | Calm voice, gentle touch, smiling; communicate through parents |
+| Young children | Get down to their level; simple words; use play, toys and pictures; be honest if something will hurt ("This will feel like a pinch"); praise; keep parents close |
+| Adolescents | Respect privacy and independence; talk to them, not only to parents; be non-judgemental; maintain confidentiality within the law |
+| Adults | Involve in decisions; respect their knowledge, roles and responsibilities |
+| Older adults | Respectful address (not "dear" or "granny" unless invited); allow more time; check hearing and vision aids; avoid "elderspeak" (talking as if to a child) |
+| People with disabilities | Speak directly to the person, not their companion; ask how they prefer to communicate; do not assume intellectual disability from physical disability |
+
+## 2. Supporting people with strong emotions
+### 2.1 Anxiety and fear
+Common in hospital – about illness, pain, procedures, money, family. Help by: introducing yourself, explaining each step, giving simple information, listening, allowing questions, involving family, and keeping promises ("I will be back in 10 minutes" – and come back).
+
+### 2.2 Anger and aggression
+Anger often comes from fear, pain, long waiting, feeling ignored, or bad news.
+- Stay **calm**; lower your voice; keep a relaxed open posture.
+- **Listen** without interrupting; **acknowledge** the feeling ("I can see you are very upset about the waiting time").
+- Do not argue, take it personally or make excuses; apologise for their experience ("I'm sorry this has happened").
+- Offer what you can do; involve your supervisor.
+- **Keep yourself safe**: keep a safe distance, stay near an exit, do not turn your back, remove items that could be thrown, call for help or security early. Report all incidents of violence – violence against health workers is a crime.
+
+### 2.3 Grief and distress
+Allow crying; offer tissues and privacy; sit quietly with the person; listen; avoid clichés; offer practical help; inform the nurse.
+
+## 3. Patient education
+Patients and families need to understand their condition, medicines, diet, exercises, warning signs and follow-up. As a care worker you reinforce teaching given by nurses and doctors, within your role.
+Principles:
+- Find out **what they already know** and what they want to know.
+- Teach **a few key points** at a time; use simple words and the patient's language.
+- **Show** and let them **practise** (for example using an inhaler, walking with a frame).
+- Use pictures, models and printed leaflets in the local language.
+- Involve the family carer.
+- **Teach-back**: ask the patient to explain or show in their own words – "To make sure I explained clearly, can you tell me how you will take this ORS at home?" This checks your teaching, not the patient's intelligence.
+- Repeat and reinforce; record what was taught and the patient's understanding.
+
+## 4. Communicating within the team
+### 4.1 Reporting and handover
+- Report changes promptly using **SBAR** (Situation, Background, Assessment, Recommendation/Request).
+- **Handover** at every change of shift and when transferring a patient: identity, condition, care given, pending tasks, risks (falls, pressure ulcers, allergies), and concerns. Handover tools such as **I-PASS** (Illness severity, Patient summary, Action list, Situation awareness, Synthesis by receiver) or SBAR may be used.
+- **Read-back**: when you receive important verbal information, repeat it back to confirm.
+- Speak up if something seems unsafe – using phrases such as "I am concerned… I am uncomfortable… This is a safety issue" (the "CUS" words used in team-training programmes).
+
+### 4.2 Telephone communication
+- Answer promptly: greet, give the department and your name ("Good morning, Ward 3, Sunil speaking. How may I help you?").
+- Speak clearly; listen carefully; **write down** messages with the caller's name, number, date, time and message; read back to confirm.
+- **Confidentiality**: do not give patient information over the phone unless you are authorised and sure of the caller's identity – refer to the nurse.
+- Care workers should **not accept telephone orders** for medicines or treatment – pass the call to the nurse or doctor.
+
+### 4.3 Written messages and documentation
+Be accurate, factual, objective, legible, timely, and use approved abbreviations. Write what you **saw, heard, did and reported** – not opinions or guesses.
+| Poor note | Better note |
+|---|---|
+| "Patient was difficult" | "Patient refused bath at 09:00, said he felt too tired. Offered again at 11:00 – accepted partial wash. Nurse Anita informed." |
+| "Ate well" | "Ate full breakfast (2 idli, sambar) and drank 200 ml tea." |
+| "BP normal" | "BP 126/80 mmHg, L arm, sitting, 10:00." |
+
+## 5. Complaints
+Complaints are a chance to improve care. When a patient or relative complains to you:
+1. Listen fully and calmly; thank them for telling you.
+2. Acknowledge their feelings and apologise for their experience (this is not admitting fault).
+3. Do not blame colleagues or make excuses.
+4. Solve the problem at once if you can and are allowed (for example a cold meal, a missing blanket).
+5. Otherwise, explain that you will inform the person in charge, and do so promptly.
+6. Tell them how to make a formal complaint if they wish (hospital grievance cell, patient feedback system).
+7. Record as per policy.
+
+## 6. Bad news – the care worker's role
+"Bad news" is any information that changes a person's view of their future for the worse – a serious diagnosis, a death, a failed treatment. It is given by the **doctor** (often with the nurse), usually following a structured approach such as **SPIKES** (Setting, Perception, Invitation, Knowledge, Emotions/Empathy, Strategy and Summary).
+The care worker's role:
+- Never give diagnoses or results yourself; refer questions gently to the doctor or nurse.
+- Help prepare a private, quiet setting with seating and tissues.
+- Be present and supportive afterwards if appropriate; listen; offer practical help (water, a phone call to family).
+- Report the patient's or family's reactions and questions to the nurse.
+- Maintain confidentiality.
+
+## 7. Interpreters and communication aids
+- Use **trained interpreters** (in person, phone or video) for important information – consent, diagnosis, discharge instructions. Avoid using children, and be careful with family members, who may change or filter the message.
+- When working with an interpreter: speak to the **patient**, not the interpreter; use short sentences; pause for interpretation; check understanding.
+- **Communication aids**: picture boards, alphabet boards, writing materials, hearing aids, amplifiers, sign language interpreters (Indian Sign Language), large-print and Braille materials, and apps.
+
+## Summary
+- Adapt communication to age, ability, culture and emotional state.
+- Calm, listen and acknowledge feelings with anxious or angry people; keep yourself safe.
+- Teach in small steps, demonstrate, and use teach-back.
+- Use SBAR, handover tools and read-back; speak up about safety.
+- Handle phone calls politely and confidentially; do not take telephone orders.
+- Receive complaints calmly, apologise for the experience, and pass them on.
+- Bad news is given by doctors; you support, listen and report.
+
+## Check your understanding
+1. How would you communicate with a 6-year-old child before taking their temperature?
+2. List five steps in calming an angry relative.
+3. What is the teach-back method?
+4. Give the meaning of SBAR and of read-back.
+5. How should you answer the ward telephone?
+6. Rewrite this note objectively: "Patient was rude and didn't eat anything."
+7. What is the care worker's role when a doctor gives bad news?
+
+## Answers
+1. Get down to their level, smile, use simple words, show the thermometer and let them touch it, explain it will not hurt, keep the parent close, and praise them afterwards.
+2. Stay calm and lower your voice; listen without interrupting; acknowledge the feeling; apologise for their experience; offer what you can do and involve your supervisor (keep a safe distance and get help if needed).
+3. Asking the patient to explain or show in their own words what they have been taught, to check that your teaching was clear.
+4. SBAR – Situation, Background, Assessment, Recommendation/Request. Read-back – repeating important verbal information back to the speaker to confirm it is correct.
+5. Answer promptly, greet, give the ward and your name, offer help, listen, write the message with details, read it back, and keep patient information confidential.
+6. Example: "Patient shouted 'Leave me alone' when lunch was offered at 13:00 and did not eat. Said he felt nauseated. Nurse informed at 13:10."
+7. Not to give the news or results yourself; help prepare a private setting; be present and supportive if appropriate; listen and offer practical help; report reactions and questions to the nurse; keep confidentiality.
+
+=== Unit 3 – Ethics and Law in Health Care: Study Notes
+## What you will learn in this unit
+- Ethical principles and values in health care
+- Codes of conduct for health workers
+- Consent, capacity and refusal
+- Confidentiality and data protection
+- Important Indian laws that affect health workers
+- Negligence, documentation and protecting yourself legally
+
+> Why this matters to you: ethical and legal mistakes can harm patients and end careers. Knowing your duties and the rights of patients helps you do the right thing even under pressure.
+
+## 1. Ethics and values
+**Ethics** are principles of right and wrong conduct. **Professional ethics** are the standards expected of members of a profession. **Values** are beliefs about what is important (for example honesty, compassion, respect).
+
+### 1.1 The four main principles
+| Principle | Meaning | Example |
+|---|---|---|
+| **Autonomy** | Respect the person's right to make informed decisions about their own body and care | Accepting a competent patient's refusal of a procedure after explanation |
+| **Beneficence** | Act in the person's best interest; do good | Turning a patient regularly to prevent pressure ulcers |
+| **Non-maleficence** | Do no harm; avoid causing harm or risk | Not doing a task you are not trained for |
+| **Justice** | Fairness and equality; fair use of resources | Giving the same care to a poor patient as to a VIP |
+
+Other important values: **veracity** (truthfulness), **fidelity** (keeping promises and loyalty to patients), **confidentiality**, **dignity**, **accountability** (answering for your actions), **integrity** (consistently doing what is right).
+
+### 1.2 Ethical dilemmas
+A **dilemma** is a situation where two ethical principles conflict – for example a patient with diabetes who refuses to stop eating sweets (autonomy versus beneficence), or relatives asking staff to hide a diagnosis from the patient (family wishes versus the patient's right to information). Care workers are not expected to solve dilemmas alone: **report** the situation to the nurse or supervisor, and the team (sometimes the hospital ethics committee) will decide.
+
+Steps for ethical decision-making:
+1. Identify the problem and the facts.
+2. Identify the people involved and their wishes.
+3. Identify the principles, laws and policies that apply.
+4. Consider the options and their consequences.
+5. Discuss with the team; decide; act; review.
+
+## 2. Code of conduct for health workers
+Most employers and professional bodies have a written code of conduct. Common expectations:
+- Put the **patient's interest first**; treat everyone with respect and without discrimination.
+- **Work within your scope** of training and authorisation; maintain competence.
+- Be **honest and trustworthy**; never falsify records or sign for work you did not do.
+- Keep information **confidential**.
+- Obtain **consent** before care.
+- Maintain **professional boundaries** – no romantic or sexual relationships with patients; no borrowing or lending money; no accepting gifts or tips beyond policy; no favouritism; no sharing of personal social media with patients.
+- **Report** errors, unsafe practices, abuse and concerns about colleagues ("whistle-blowing" through proper channels).
+- Do not work under the influence of alcohol or drugs.
+- Maintain a professional appearance and behaviour.
+- Cooperate with the team and follow lawful instructions and policies.
+- Continue learning.
+
+## 3. Consent
+**Consent** is permission for care. Without it, touching a patient may be **assault** (threat) or **battery** (unlawful touching).
+For consent to be **valid**, it must be:
+1. **Informed** – the person understands the nature, purpose, benefits, risks and alternatives, in a language they understand.
+2. **Voluntary** – no pressure, threats or tricks.
+3. Given by a person with **capacity** – able to understand, remember, weigh up the information and communicate a decision. In India, adults are generally those aged **18 years** and above; for children and people who lack capacity, consent is given by a parent or legal guardian or according to law.
+4. **Specific** – for the particular procedure.
+
+Forms of consent: **implied** (holding out an arm), **verbal** (for routine care), **written** (for operations, anaesthesia, transfusion, HIV testing, research and risky procedures – obtained by the responsible doctor).
+Consent can be **withdrawn at any time**. In a life-threatening **emergency** where the patient cannot consent and no guardian is available, treatment needed to save life may be given in their best interest.
+
+### 3.1 Refusal of care
+A competent adult may refuse care even if staff disagree. Respond by: respecting the decision, asking gently about the reason (fear, pain, embarrassment, misunderstanding, cultural concerns), explaining the benefits simply, offering alternatives (later time, different carer), and **reporting and recording** the refusal. Never force or trick a patient.
+
+## 4. Confidentiality and privacy
+Health workers have a legal and ethical duty to keep patient information confidential.
+- Share information only with those **directly involved** in the patient's care who need it.
+- Confidentiality may be broken **only** when the patient consents, when the law requires it (for example notifiable diseases, court orders, medico-legal cases, reporting child sexual abuse), or to prevent serious harm – these decisions are made by senior staff.
+- Particular laws protect especially sensitive information: the **HIV and AIDS (Prevention and Control) Act, 2017** requires confidentiality of HIV status and prohibits discrimination; the **Mental Healthcare Act, 2017** protects the confidentiality of people with mental illness.
+- The **Digital Personal Data Protection Act, 2023** requires organisations to process personal data lawfully, for a clear purpose, securely, and with consent where required.
+- Never post about patients, their photos or workplace incidents on social media, even without names.
+
+## 5. Important Indian laws for health workers
+| Law | Key points for health workers |
+|---|---|
+| **National Commission for Allied and Healthcare Professions Act, 2021** | Regulates education, registration and practice of allied and healthcare professionals; sets professional standards |
+| **Clinical Establishments (Registration and Regulation) Act, 2010** | Registration and minimum standards of hospitals and clinics in states that adopt it |
+| **Consumer Protection Act, 2019** | Paid health services are covered; patients can file complaints of deficiency in service (negligence) with consumer commissions |
+| **Bharatiya Nyaya Sanhita, 2023** (which replaced the Indian Penal Code) | Criminal law – includes offences such as causing death or hurt by negligence, assault, and offences against women and children |
+| **Protection of Children from Sexual Offences (POCSO) Act, 2012** | Anyone who knows of or suspects sexual abuse of a child must report it; failure to report is an offence |
+| **Pre-Conception and Pre-Natal Diagnostic Techniques (PCPNDT) Act, 1994** | **Sex determination of a foetus is banned**; never tell or hint the sex of an unborn baby |
+| **Medical Termination of Pregnancy (MTP) Act, 1971 (amended 2021)** | Abortion is legal under specified conditions, by registered medical practitioners in approved places; strict confidentiality of the woman |
+| **Transplantation of Human Organs and Tissues Act, 1994** | Regulates organ donation and transplantation; commercial dealing in organs is a crime |
+| **Mental Healthcare Act, 2017** | Rights of persons with mental illness – dignity, confidentiality, community living, consent, advance directives; attempted suicide is presumed to be due to severe stress and is not to be punished |
+| **Rights of Persons with Disabilities Act, 2016** | Recognises 21 disabilities; equality, non-discrimination, accessibility |
+| **HIV and AIDS (Prevention and Control) Act, 2017** | Prohibits discrimination in health care, employment and education; informed consent and confidentiality for testing and treatment |
+| **Transgender Persons (Protection of Rights) Act, 2019** | Prohibits discrimination, including in health care |
+| **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** | Protection and maintenance of older people; provisions against abandonment |
+| **Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (POSH)** | Every workplace with 10 or more workers must have an Internal Committee to receive complaints of sexual harassment |
+| **Bio-Medical Waste Management Rules, 2016** | Segregation, handling and disposal of biomedical waste (see the Infection Prevention subject) |
+| **Motor Vehicles Act, Section 134A** | Protection of Good Samaritans who help road accident victims |
+| **Epidemic Diseases Act, 1897 (amended 2020)** | Powers during epidemics; violence against health workers during epidemics is a punishable offence |
+| Many states' **Medicare Service Persons and Medicare Institutions (Prevention of Violence and Damage to Property) Acts** | Violence against health workers and damage to hospitals are punishable |
+
+## 6. Negligence and liability
+**Negligence** is a failure to take the care that a reasonably skilled person in the same role would take, which causes harm. Four elements must be shown:
+1. A **duty of care** existed (you were responsible for the patient).
+2. The duty was **breached** (care fell below the expected standard).
+3. **Harm** occurred.
+4. The breach **caused** the harm.
+Examples for care workers: leaving a confused patient unattended on a commode and the patient falls; bathing a patient in water that is too hot; not reporting a clearly abnormal observation; giving food to a patient who is nil by mouth.
+
+Protect patients and yourself:
+- Know and follow policies and procedures; work within your scope.
+- Check identity before every care task.
+- **Document** accurately and promptly – records are legal evidence.
+- **Report** errors, incidents, near misses and concerns immediately – honestly. Patient safety culture focuses on learning, not blaming.
+- Keep your skills up to date.
+
+## Summary
+- Four ethical principles: autonomy, beneficence, non-maleficence, justice; plus truthfulness, confidentiality, dignity and accountability.
+- Follow your code of conduct and keep professional boundaries.
+- Valid consent is informed, voluntary, given by a person with capacity and specific; refusal must be respected and reported.
+- Confidentiality is a legal and ethical duty, with limited exceptions decided by senior staff.
+- Know the key Indian laws: NCAHP, Consumer Protection, POCSO, PCPNDT, MTP, Mental Healthcare, RPwD, HIV/AIDS, POSH and others.
+- Negligence requires duty, breach, harm and causation; follow procedures, document and report to stay safe.
+
+## Check your understanding
+1. Explain the four ethical principles with an example of each.
+2. List six expectations in a health worker's code of conduct.
+3. What makes consent valid?
+4. A patient refuses to be weighed. What should you do?
+5. When can confidentiality be broken, and who decides?
+6. Which law bans sex determination of an unborn child?
+7. What must you do if you suspect a child has been sexually abused?
+8. What four elements must be proved for negligence?
+
+## Answers
+1. Autonomy – accepting a competent patient's refusal; beneficence – regular repositioning to prevent sores; non-maleficence – not doing untrained tasks; justice – equal care for all patients.
+2. Any six: patient first; respect and non-discrimination; work within scope; honesty in records; confidentiality; consent; professional boundaries (no gifts, relationships or money); report errors and abuse; no alcohol or drugs at work; professional appearance; teamwork; continued learning.
+3. It must be informed, voluntary, given by a person with capacity, and specific to the procedure.
+4. Respect the refusal; ask gently why; explain why weighing is needed; offer another time; report to the nurse and record the refusal.
+5. With the patient's consent, when the law requires it (notifiable diseases, court orders, medico-legal cases, child abuse reporting) or to prevent serious harm – decided by senior staff according to law and policy.
+6. The Pre-Conception and Pre-Natal Diagnostic Techniques (PCPNDT) Act, 1994.
+7. Report it immediately to your supervisor so that it is reported to the police or child protection authorities as required under the POCSO Act; do not investigate yourself; keep the child safe; record facts accurately.
+8. A duty of care, a breach of that duty, harm, and that the breach caused the harm.
+
+=== Unit 4 – Professionalism and Workplace Skills: Study Notes
+## What you will learn in this unit
+- What professionalism means for a health worker
+- Teamwork and working in multidisciplinary teams
+- Time management and prioritising
+- Managing conflict at work
+- Stress, burnout and self-care
+- Customer service in health care
+- Workplace rights, harassment and safety
+- Career development, continuing learning and job readiness
+
+> Why this matters to you: technical skills get you a job; professional behaviour keeps it and helps you grow. Employers consistently rate reliability, attitude, teamwork and communication as the most important qualities in new health workers.
+
+## 1. Professionalism
+**Professionalism** is the set of behaviours, attitudes and values expected of a member of a profession. For a health worker it includes:
+| Area | Examples |
+|---|---|
+| Reliability | Punctual, attends every shift, informs in advance if unable to come, completes tasks, follows through on promises |
+| Competence | Keeps skills up to date; works within scope; asks when unsure |
+| Integrity | Honest in records and reporting; admits mistakes; no theft, including of supplies or time |
+| Respect | Courteous to patients, families and colleagues of all backgrounds; no gossip |
+| Accountability | Takes responsibility for own actions and their results |
+| Appearance | Clean uniform, ID badge, grooming as per policy |
+| Confidentiality | Protects information |
+| Boundaries | Keeps professional relationships with patients |
+| Attitude | Positive, willing to help, open to feedback, calm under pressure |
+
+## 2. Teamwork
+Health care is delivered by **multidisciplinary teams** – doctors, nurses, allied health professionals, care workers, support staff and administrators – each with a different role.
+Features of an effective team:
+- A **shared goal** – the patient's safety and well-being.
+- **Clear roles** – everyone knows who does what.
+- **Good communication** – handovers, briefings, SBAR, speaking up.
+- **Mutual respect and trust** – every role is valued.
+- **Cooperation** – helping each other when workloads are uneven.
+- **Leadership** – someone coordinates and makes decisions.
+- **Learning together** – debriefing after incidents.
+
+As a team member: know your role, do your share, offer help, accept help, share information, respect others' expertise, follow the chain of command, and raise concerns constructively.
+
+## 3. Time management and prioritising
+Shifts are busy. Good time management:
+- **Plan** at the start of the shift – list your patients and tasks, timed tasks (observations, meals, turning) and appointments.
+- **Prioritise**:
+  - **Urgent and important** first – anything that threatens life or safety (a patient choking, falling, bleeding, very abnormal vital signs, a call bell from a high-risk patient).
+  - Then **timed essential care** – meals, medications support, scheduled turning, observations.
+  - Then routine tasks – tidying, restocking.
+- Group tasks for each patient to save walking and reduce disturbance.
+- Avoid distractions (personal phone, long conversations).
+- Ask for help early if you cannot finish – and **hand over** unfinished tasks clearly; never leave them silently.
+- Review at the end of the shift: what went well, what to improve.
+
+## 4. Managing conflict
+Conflict happens in every workplace – disagreements about workload, schedules, methods or personalities. Handled well, it can lead to better solutions.
+| Style | Description | When useful |
+|---|---|---|
+| Avoiding | Ignoring the problem | Minor issues; to cool down first |
+| Accommodating | Giving in to the other person | When the issue matters more to them |
+| Competing | Insisting on your way | Emergencies and safety issues |
+| Compromising | Each side gives something | When a quick, fair solution is needed |
+| **Collaborating** | Working together to find a solution that meets both needs | Most workplace conflicts – best long-term results |
+
+Steps to resolve a conflict with a colleague:
+1. Choose the right time and a private place; stay calm.
+2. Use "I" statements: "I felt upset when the bed was left for me to change after you finished the shift" (not "You always…").
+3. Listen to their side; try to understand.
+4. Focus on the problem, not the person.
+5. Agree on a solution and follow up.
+6. If it cannot be solved, involve your supervisor.
+Never argue in front of patients.
+
+## 5. Stress, burnout and self-care
+Health work can be physically and emotionally demanding: heavy workload, shift work, suffering and death, aggression, and personal pressures.
+- **Stress** is the body's response to pressure – useful in small amounts, harmful when constant.
+- Signs of excessive stress: headaches, poor sleep, tiredness, irritability, anxiety, poor concentration, mistakes, more illness, withdrawal, increased use of tobacco or alcohol.
+- **Burnout** is long-term work stress causing emotional exhaustion, cynicism or detachment from patients, and a feeling of not achieving anything.
+- **Compassion fatigue** – reduced ability to feel empathy after long exposure to others' suffering.
+
+Self-care strategies:
+- Sleep, healthy food, water during shifts, regular exercise, breaks.
+- Leave work at work; hobbies, family and friends; prayer, yoga or meditation if helpful.
+- Talk to colleagues, supervisors or counsellors; peer support; debriefing after difficult events.
+- Learn to say no politely when overloaded; ask for help.
+- Avoid tobacco, alcohol and drugs as coping methods.
+- Free, confidential mental health support is available through **Tele-MANAS (14416 or 1-800-891-4416)**.
+
+## 6. Customer service in health care
+Patients and families are also "customers" who judge the hospital by their experience. Good service:
+- Greet warmly; smile; make eye contact; introduce yourself; offer help ("May I help you find the department?" – walk them there if possible).
+- Respond quickly to call bells and requests ("call bell answered within a few minutes").
+- Keep people informed about waiting times and delays.
+- Follow up on promises.
+- Keep the environment clean, tidy and quiet.
+- Handle complaints professionally (Unit 2).
+- Treat every patient as you would want your own family to be treated.
+
+## 7. Workplace rights, responsibilities and safety
+### 7.1 Your rights
+- A safe working environment, with PPE, training and equipment.
+- Fair wages and benefits as per law and contract (minimum wages, provident fund, ESI where applicable), working hours and leave as per rules.
+- Freedom from **discrimination** and **harassment**.
+- Protection from **violence** at work – report every incident; many states have special laws punishing violence against health workers.
+
+### 7.2 Sexual harassment at the workplace
+Under the **POSH Act, 2013**, sexual harassment includes unwelcome physical contact, demands or requests for sexual favours, sexually coloured remarks, showing pornography, and any other unwelcome physical, verbal or non-verbal conduct of a sexual nature. Every workplace with 10 or more employees must have an **Internal Committee**; complaints should be made in writing, generally within 3 months of the incident. If you experience or see harassment: say no clearly if safe, keep a record, tell a trusted person, and complain to the Internal Committee or your supervisor.
+
+### 7.3 Your responsibilities
+Follow policies and lawful instructions, attend training, use PPE, report hazards, incidents and injuries, protect patients and colleagues, and respect organisational property.
+
+### 7.4 Occupational health
+Hepatitis B vaccination; needle-stick and exposure reporting; safe moving and handling; fire safety training; ergonomics; health check-ups; managing shift work (regular sleep, healthy food).
+
+## 8. Career development and continuing learning
+- **Lifelong learning**: health care changes constantly. Attend in-service training, workshops and online courses; read; ask experienced colleagues; reflect on your practice.
+- **Reflective practice**: after an event, think – What happened? What did I feel? What went well and what did not? What will I do differently next time? (For example, Gibbs' reflective cycle.)
+- **Certification and registration**: keep certificates, training records and BLS cards up to date; register with the appropriate authority when required under the NCAHP framework.
+- **Career pathways**: experience and further courses can lead to senior roles, specialised technician roles, supervisory posts, or further education in nursing and allied health.
+
+### 8.1 Getting a job
+- Prepare a clear one- or two-page **CV (résumé)**: name and contact, objective, qualifications and training, skills (for example BLS, vital signs, patient handling), clinical placements and work experience, languages, references.
+- **Interview** tips: arrive early, dress neatly, carry copies of certificates, greet politely, listen carefully, answer honestly with examples ("During my clinical posting I helped…"), show willingness to learn, ask a question about the job at the end, and thank the interviewers.
+- Common interview questions: "Tell me about yourself", "Why do you want to work in health care?", "What would you do if a patient refused care?", "How do you handle stress?", "What are your strengths and weaknesses?".
+- Workplace etiquette in the first weeks: learn the layout, policies and names; ask questions; be punctual; accept feedback positively.
+
+## Summary
+- Professionalism: reliability, competence, integrity, respect, accountability, appearance, confidentiality and boundaries.
+- Effective teams share goals, clear roles, communication and respect.
+- Plan and prioritise – safety first; hand over unfinished tasks.
+- Resolve conflict privately and calmly with "I" statements, aiming to collaborate.
+- Recognise stress and burnout; practise self-care and seek support.
+- Good customer service and complaint handling improve patient experience.
+- Know your workplace rights (including POSH) and responsibilities.
+- Keep learning, reflect on practice, and prepare well for jobs and interviews.
+
+## Check your understanding
+1. List eight behaviours that show professionalism.
+2. What are five features of an effective team?
+3. A patient is choking, another wants a newspaper and a third is due for 2-hourly turning. In what order do you act?
+4. Describe how to resolve a conflict with a colleague.
+5. List five signs of stress and five self-care strategies.
+6. What is the role of the Internal Committee under the POSH Act?
+7. What questions are asked in reflective practice?
+8. List six items to include in a CV.
+
+## Answers
+1. Any eight: punctuality, reliability, competence, honesty, respect, accountability, neat appearance, confidentiality, boundaries, positive attitude, teamwork, willingness to learn.
+2. Any five: shared goal, clear roles, good communication, mutual respect and trust, cooperation, leadership, learning together.
+3. The choking patient first (life-threatening), then the 2-hourly turning (timed essential care), then the newspaper (routine) – asking for help if needed.
+4. Choose a private time, stay calm, use "I" statements, listen to their side, focus on the problem, agree a solution and follow up, involve the supervisor if unresolved; never argue in front of patients.
+5. Signs: headaches, poor sleep, tiredness, irritability, anxiety, poor concentration, mistakes, frequent illness. Self-care: sleep, healthy food, exercise, breaks, hobbies and family time, talking to someone, yoga or meditation, saying no when overloaded, seeking counselling.
+6. To receive, inquire into and recommend action on complaints of sexual harassment at the workplace.
+7. What happened? How did I feel? What went well and what did not? What did I learn? What will I do differently next time?
+8. Any six: name and contact details, objective, qualifications, training and certificates, skills, clinical placements and experience, languages, references.
+
+=== Unit 5 – Diversity, Inclusion and Protecting Vulnerable People: Study Notes
+## What you will learn in this unit
+- Diversity, equality and inclusion in health care
+- Culturally sensitive care
+- Gender sensitivity and respectful care for women, transgender and gender-diverse people
+- Disability etiquette and accessibility
+- Recognising and responding to abuse and neglect
+- Stigma and discrimination in health care
+
+> Why this matters to you: India is one of the most diverse countries in the world – in language, religion, caste, culture, income and ability. Every patient deserves equal respect and care. Health workers also have a duty to protect people who cannot protect themselves.
+
+## 1. Diversity, equality and inclusion
+- **Diversity** – the differences between people: age, gender, gender identity, sexual orientation, religion, caste, language, region, culture, income, education, disability, health status.
+- **Equality** – everyone has equal rights and is treated fairly.
+- **Equity** – giving people what they need to achieve fair outcomes (for example, extra support for a patient who cannot read).
+- **Inclusion** – making everyone feel valued, welcome and able to take part.
+- **Discrimination** – treating someone unfairly because of who they are. It is unethical and, in many cases, illegal (for example on grounds of disability, HIV status, gender identity).
+- **Prejudice** – a pre-judged opinion; **stereotype** – a fixed general idea about a group ("old people can't understand", "people from X area don't keep clean"). Be aware of your own and do not let them affect care.
+
+## 2. Culturally sensitive care
+Culture shapes how people understand illness, express pain, make decisions, eat, dress, pray, and treat birth and death.
+- **Ask** rather than assume: "Is there anything about your beliefs or customs that we should know for your care?"
+- Respect **religious practices**: prayer times, fasting (discuss with the nurse if it affects treatment), religious symbols and objects, dietary laws, preferences about same-gender carers, washing customs, and practices around birth and death.
+- Respect **family roles** in decision-making while protecting the patient's own rights.
+- Use the patient's **preferred language** and interpreters.
+- Respect traditional beliefs while ensuring safe care – for example, do not mock home remedies, but explain clearly if one could be harmful.
+- Avoid caste-based or religious discrimination in any form – in touching, serving food, seating or language. Untouchability is abolished under the Constitution (Article 17) and is a punishable offence.
+
+## 3. Gender-sensitive care
+- Ensure **privacy and dignity** for all; offer a female attendant when a male examines a female patient (and vice versa where possible).
+- Recognise the effects of gender inequality on health – women may delay care, eat last and least, have less control over money and decisions.
+- Be alert to **gender-based violence** (domestic violence, sexual violence) – signs include unexplained injuries, fear of the partner, delay in seeking care. Under national guidelines, survivors of sexual violence must be given **free medical care and examination** in all hospitals; inform the nurse/doctor, ensure privacy and dignity, preserve evidence, and offer support. The **One Stop Centres (Sakhi)** and the women's helpline **181** provide help.
+- **Transgender and gender-diverse people** have the right to care without discrimination under the Transgender Persons (Protection of Rights) Act, 2019. Use the name and pronouns the person prefers; ask respectfully which ward or facility they prefer where possible; maintain confidentiality; never laugh, stare or make comments.
+- **Sexual orientation**: treat all patients and their partners with respect; consensual same-sex relationships between adults are not a crime in India (Supreme Court, 2018).
+
+## 4. Disability etiquette and accessibility
+The **Rights of Persons with Disabilities Act, 2016** recognises 21 conditions (including locomotor disability, blindness and low vision, deafness and hard of hearing, intellectual disability, autism, cerebral palsy, mental illness, multiple sclerosis, thalassaemia, haemophilia, acid attack survivors and others) and requires equality, accessibility and non-discrimination.
+- Use **person-first** respectful language: "a person who uses a wheelchair", not "wheelchair-bound" or "handicapped".
+- Speak **directly** to the person, not to their companion or interpreter.
+- **Ask before helping** and ask how to help.
+- Do not touch or move mobility aids (wheelchairs, sticks) without permission – they are part of the person's personal space; keep them within reach.
+- For a person with visual impairment: identify yourself, offer your arm to guide, describe surroundings, never pet or distract a guide dog.
+- For a person who is deaf: get attention with a gentle tap or wave, face them, speak clearly, use writing or Indian Sign Language interpreters.
+- For a person with intellectual disability or autism: simple language, extra time, a calm environment, predictable routine, involve carers who know them well.
+- **Accessibility**: ramps, lifts, accessible toilets, signage, low counters, written materials in accessible formats, reserved parking.
+
+## 5. Abuse and neglect
+**Abuse** is any action (or failure to act) that causes harm or distress to a person in a relationship of trust. Vulnerable people – children, older people, people with disabilities or mental illness, and dependent patients – are at greater risk, including in hospitals and care homes.
+| Type | Examples | Possible signs |
+|---|---|---|
+| Physical | Hitting, pushing, rough handling, misuse of restraints, wrong use of medicines | Unexplained bruises, burns, fractures, injuries in different stages of healing, fear of a particular person |
+| Emotional / psychological | Shouting, threats, humiliation, isolation, ignoring | Withdrawal, fear, anxiety, low self-esteem, sudden change in behaviour |
+| Sexual | Any sexual activity without consent; any sexual activity with a child | Injuries or infections in the genital area, fear, inappropriate sexual knowledge in children, pregnancy |
+| Financial | Theft, misuse of money or property, pressure to change wills | Missing money or belongings, unpaid bills, sudden changes in finances |
+| **Neglect** | Failure to provide food, water, hygiene, medicines, medical care, supervision | Malnutrition, dehydration, poor hygiene, untreated pressure ulcers, dirty clothes |
+| Discriminatory / institutional | Poor care due to prejudice or rigid routines that ignore individual needs | Patients treated as objects; lack of choice and dignity |
+
+### 5.1 What to do
+1. If someone **tells** you about abuse: stay calm, listen, believe them, do not ask leading questions or investigate, do **not promise to keep it secret** – explain that you must tell someone who can help.
+2. Make sure the person is **safe** now.
+3. **Report immediately** to your supervisor or the designated safeguarding person, following workplace policy. For children, reporting is required under the **POCSO Act**; the **Childline** number is **1098**. For older people the national **Elder Line** is **14567**. For women, **181**; in emergencies, **112**.
+4. **Record** what you saw and heard, in the person's own words, with date and time – facts only.
+5. **Preserve evidence** – do not wash or change clothing in cases of assault unless medically necessary, as instructed.
+6. Maintain confidentiality – share only with those who need to know.
+
+> Abuse by staff is never acceptable. If you see a colleague mistreat a patient, you must report it. Staying silent makes you part of the problem.
+
+## 6. Stigma and discrimination in health care
+**Stigma** is a mark of disgrace attached to a condition or group – for example HIV, TB, leprosy, mental illness, sexually transmitted infections, disability, sex work, drug use, or being transgender. Stigma stops people seeking care.
+- Use respectful, non-labelling language: "a person living with HIV", "a person with TB", "a person who uses drugs" – not "AIDS patient" or "addict".
+- Use **standard precautions for every patient** – extra gloves or separate utensils only for some patients (for example people with HIV) are unnecessary and hurtful; transmission-based precautions are used only where the infection requires them.
+- Keep diagnoses confidential.
+- Challenge discriminatory remarks politely and report discrimination.
+- Remember that leprosy and TB are curable with free treatment, and HIV is a manageable chronic condition with treatment – people on effective treatment with an undetectable viral load do not transmit HIV sexually.
+
+## Summary
+- Respect diversity; provide equal and equitable care; avoid stereotypes and discrimination.
+- Ask about and respect cultural and religious needs.
+- Provide gender-sensitive care, recognise gender-based violence and respect transgender people's identity.
+- Follow disability etiquette: person-first language, speak directly, ask before helping.
+- Recognise types of abuse and neglect; listen, keep safe, report immediately, record facts; helplines: 1098 (children), 14567 (older people), 181 (women), 112 (emergency).
+- Fight stigma with respectful language, standard precautions for all and confidentiality.
+
+## Check your understanding
+1. What is the difference between equality and equity?
+2. Give five ways to provide culturally sensitive care.
+3. How should you respond to a transgender patient's name and pronouns?
+4. List six points of disability etiquette.
+5. Name five types of abuse with one sign of each.
+6. A patient tells you a relative hits her. What should you do?
+7. Why should extra gloves not be used only for patients with HIV?
+
+## Answers
+1. Equality means treating everyone the same; equity means giving each person what they need to achieve a fair outcome.
+2. Any five: ask about beliefs and customs; respect prayer, fasting and religious items; respect dietary needs; offer same-gender carers; use the preferred language and interpreters; respect family roles; avoid caste or religious discrimination.
+3. Use the name and pronouns the person prefers, without comment, and keep their information confidential.
+4. Any six: person-first language; speak directly to the person; ask before helping; do not move mobility aids without permission; identify yourself to people with visual impairment and offer your arm; face deaf people and use writing or sign language; give extra time; ensure accessibility.
+5. Physical – unexplained bruises; emotional – fear and withdrawal; sexual – genital injuries or infections; financial – missing money; neglect – malnutrition and untreated pressure ulcers.
+6. Stay calm, listen and believe her, do not promise secrecy, make sure she is safe, report immediately to your supervisor, record what she said in her own words with date and time, and inform her of help such as the 181 helpline.
+7. Standard precautions are used for all patients because any patient may have an undiagnosed infection; extra measures only for people with HIV are unnecessary, stigmatising and discriminatory.
+
+=== Practical Guide – Communication and Professional Practice Skills Checklists
+## How to use this guide
+Communication and professional skills are learned through role-play, observation and feedback. Practise each scenario with classmates (one plays the patient, one the care worker, one observes and gives feedback). Your trainer signs each item when you show the skill confidently. Critical items are marked ★.
+
+## 1. Core communication
+- ★ Introduces self by name and role and uses the patient's preferred name.
+- Uses SOLER body language and active listening in a 5-minute conversation.
+- Uses open and closed questions appropriately; avoids leading and multiple questions.
+- Reflects feelings and paraphrases correctly.
+- ★ Responds with empathy rather than false reassurance to a worried patient.
+
+## 2. Special situations
+- Communicates with a "patient" with hearing loss, with visual impairment, and with speech difficulty using appropriate aids.
+- Communicates with a "child" and parent, and with an "older adult" without elderspeak.
+- ★ Calms an angry relative using listen–acknowledge–apologise–act, while keeping safe.
+- Works with an interpreter correctly (speaks to the patient, short sentences).
+- Teaches a simple skill (hand washing, ORS preparation) and checks with ★ teach-back.
+
+## 3. Team communication
+- ★ Gives an SBAR report about a deteriorating patient.
+- Gives and receives a shift handover with read-back.
+- Answers a ward telephone call correctly and declines to give confidential information to an unknown caller.
+- ★ Writes three objective, dated, timed and signed notes.
+- Uses assertive "I" statements to raise a safety concern with a senior.
+
+## 4. Ethics and law
+- Discusses two ethical dilemmas in a group and identifies the principles involved.
+- ★ Obtains verbal consent before care and responds correctly to a refusal (respect, explore, explain, report, record).
+- ★ States the laws on sex determination (PCPNDT), child protection (POCSO) and HIV confidentiality.
+- Identifies examples of negligence in case scenarios and states how they could have been prevented.
+
+## 5. Professional practice
+- Plans and prioritises a shift's tasks for four simulated patients.
+- Role-plays resolving a conflict with a colleague using "I" statements.
+- Completes a written reflection on a clinical experience using a reflective cycle.
+- Prepares a CV and takes part in a mock interview.
+
+## 6. Diversity and safeguarding
+- Takes a cultural and religious preferences history respectfully.
+- Demonstrates disability etiquette, including guiding a person with visual impairment.
+- ★ Responds correctly to a role-played disclosure of abuse: listen, no secrecy promise, safety, report, record.
+- States the helpline numbers 112, 1098, 14567 and 181.
+
+## Self-check: am I ready?
+- I communicate clearly, kindly and respectfully with every patient, family member and colleague.
+- I listen more than I talk, and I check understanding.
+- I report accurately and speak up about safety.
+- I know my ethical and legal duties and the rights of patients.
+- I behave professionally, manage my time and stress, and keep learning.
+- I treat everyone equally and protect vulnerable people.

@@ -1,0 +1,973 @@
+SUBJECT: Infection Prevention, Biomedical Waste & Patient Safety
+
+=== Unit 1 – Microbiology Basics: Study Notes
+## What you will learn in this unit
+- The four main kinds of germs: bacteria, viruses, fungi and parasites
+- The difference between normal flora and harmful germs (pathogens)
+- The six links of the chain of infection, and how to break each link
+- How germs travel from one person to another (modes of transmission)
+- The four most common infections that patients catch in hospital (HAI) and how they are prevented
+
+> Why this matters to you: every time you touch a patient, a bed rail, a bedpan or a dressing, germs can move. A trained healthcare worker knows where germs live and how they travel, so the worker never becomes the "vehicle" that carries an infection to the next patient.
+
+## 1. Micro-organisms – the germs we cannot see
+A **micro-organism** (microbe) is a living thing so small that it can be seen only with a microscope. Most microbes are harmless, and many are useful (for example, the bacteria in our gut help digest food and make vitamin K). A small number cause disease. A microbe that causes disease is called a **pathogen**.
+
+### 1.1 Bacteria
+Bacteria are single living cells. They have their own cell wall, they feed, grow and multiply by dividing into two (binary fission). Under good conditions – warmth, moisture and food – one bacterium can become millions in a few hours. This is why a wet, warm wound or a urine bag left on the floor becomes infected so quickly.
+
+Bacteria are named by their shape:
+| Shape | Name | Examples of disease |
+|---|---|---|
+| Round | Cocci (single: coccus) | Staphylococcus – boils, wound infection; Streptococcus – sore throat, pneumonia |
+| Rod | Bacilli (single: bacillus) | Tuberculosis (TB), typhoid, E. coli urinary infection |
+| Spiral / curved | Spirilla, vibrios | Cholera (vibrio), syphilis (spirochaete) |
+
+Laboratories also sort bacteria by the **Gram stain**: Gram-positive bacteria stain purple and Gram-negative stain pink. The doctor uses this result to choose the right antibiotic.
+
+Some bacteria form **spores** – a hard protective coat that lets them survive heat, drying and many disinfectants for months. Clostridioides difficile (which causes severe hospital diarrhoea) and tetanus are spore-formers. Alcohol hand rub does not kill spores; **soap and running water** must be used after caring for a patient with C. difficile diarrhoea, because washing removes spores physically.
+
+**Antibiotics** kill bacteria or stop them growing. When antibiotics are used wrongly (wrong drug, wrong dose, course not completed), bacteria can become **resistant**. Resistant germs such as MRSA (methicillin-resistant Staphylococcus aureus) spread easily in hospitals and are hard to treat. Good infection control slows this problem.
+
+### 1.2 Viruses
+Viruses are far smaller than bacteria. A virus is not a complete cell: it is genetic material (DNA or RNA) inside a protein coat. It cannot multiply on its own – it must enter a living cell and use that cell to make copies of itself.
+- Examples: common cold, influenza (flu), COVID-19, measles, chickenpox, hepatitis B and C, HIV, rabies.
+- **Antibiotics do not work on viruses.** Some viral infections have antiviral medicines (for example for HIV, hepatitis B, influenza), and many are prevented by **vaccines** (hepatitis B, measles, polio, influenza, COVID-19).
+- Blood-borne viruses – **hepatitis B (HBV), hepatitis C (HCV) and HIV** – are the main danger to healthcare workers from needle-stick injuries (see Unit 4). Every healthcare worker should be fully vaccinated against hepatitis B.
+
+### 1.3 Fungi
+Fungi include **yeasts** (single cells) and **moulds** (thread-like growth).
+- Candida (a yeast) causes oral thrush (white patches in the mouth), nappy rash and vaginal infection. It grows easily in patients who are on antibiotics, who are diabetic, or who have weak immunity.
+- Ringworm (tinea) is a fungal skin infection that spreads by touch and shared towels.
+- Moulds such as Aspergillus can infect very weak patients (for example after chemotherapy). Damp walls and construction dust in a hospital increase this risk.
+
+### 1.4 Parasites
+A parasite lives on or inside another living being (the host) and harms it.
+| Group | Examples | How it spreads |
+|---|---|---|
+| Protozoa (single cell) | Malaria (Plasmodium), amoebic dysentery (Entamoeba), giardia | Mosquito bite; dirty water and food |
+| Worms (helminths) | Roundworm, hookworm, tapeworm | Dirty hands, soil, undercooked meat, walking barefoot |
+| Ectoparasites (on the skin) | Head lice, scabies mite, bed bugs | Close body contact, shared bedding and clothes |
+
+Scabies spreads quickly in wards and old-age homes. Staff caring for a patient with scabies wear gloves and a gown, and the patient's linen is handled as infected linen.
+
+## 2. Normal flora and pathogens
+Our skin, mouth, nose, gut and vagina are home to millions of microbes that normally do no harm. These are called **normal flora** (or resident flora). They even protect us by taking up space and food so that harmful germs cannot settle.
+
+Normal flora becomes dangerous when it reaches a place where it does not belong:
+- E. coli is normal in the bowel, but it causes **urinary tract infection** when it enters the bladder – for example if a catheter is cleaned from back (anus) to front.
+- Staphylococcus aureus lives on the skin and in the nose of many healthy people, but it causes a **wound infection** when it enters a surgical cut.
+
+A germ that harms only a weak person is called an **opportunistic pathogen**. Patients in hospital are often weak – elderly, very young, diabetic, on cancer treatment, after surgery, or with tubes and lines – so germs that would not harm a healthy staff member can seriously harm them.
+
+**Transient flora** are germs picked up on the hands during work (from patients, surfaces, equipment). They sit loosely on the surface of the skin and are the germs most often carried from one patient to another. Hand hygiene removes them easily – that is why hand hygiene is the single most important action in infection prevention.
+
+## 3. The chain of infection
+For an infection to happen, six things must come together in order, like the links of a chain. If **any one link is broken, the infection cannot happen.** Every infection-control action you will learn breaks at least one link.
+
+| Link | Meaning | Example | How we break this link |
+|---|---|---|---|
+| 1. Infectious agent | The germ | MRSA, TB bacteria, hepatitis B virus | Correct antibiotics; cleaning, disinfection and sterilisation |
+| 2. Reservoir | Where the germ lives and multiplies | A patient, a carrier, dirty equipment, stagnant water, soiled linen | Clean environment; dry surfaces; staff health checks; treat carriers |
+| 3. Portal of exit | How the germ leaves the reservoir | Cough and sneeze, blood, wound pus, urine, stool | Cover coughs; dressings over wounds; safe handling of body fluids |
+| 4. Mode of transmission | How the germ travels | Hands, droplets, air, needles, food, insects | **Hand hygiene**, PPE, isolation, safe sharps, food safety |
+| 5. Portal of entry | How the germ enters the new person | Broken skin, mouth, nose, eyes, urinary catheter, IV cannula | Aseptic technique; catheter and line care; skin care; masks and goggles |
+| 6. Susceptible host | A person who can be infected | Elderly, newborn, diabetic, after surgery, poor nutrition | Vaccination, good nutrition, mobility, skin care, managing diabetes |
+
+> Remember: you cannot always see the germ (link 1) or know who is a carrier (link 2), but you can **always** break link 4 by cleaning your hands at the right moments.
+
+## 4. Modes of transmission
+### 4.1 Contact transmission (the most common in hospitals)
+- **Direct contact:** germs pass by touching – for example from a patient's skin or wound to a worker's hands, then to the next patient.
+- **Indirect contact:** germs pass through an object such as a stethoscope, BP cuff, thermometer, bed rail, door handle, bedpan or mobile phone. An object that carries germs is called a **fomite**.
+- Examples: MRSA, C. difficile, scabies, conjunctivitis, many wound infections.
+
+### 4.2 Droplet transmission
+Coughing, sneezing and talking release large wet droplets (bigger than 5 micrometres). They fall to the ground within about 1–2 metres, so they infect people who are close.
+- Examples: influenza, whooping cough (pertussis), mumps, diphtheria, meningococcal meningitis, COVID-19 (mostly droplet, also airborne in closed spaces).
+
+### 4.3 Airborne transmission
+Very small particles (droplet nuclei, smaller than 5 micrometres) stay floating in the air for a long time and travel along air currents, even to other rooms. People breathe them deep into the lungs.
+- Examples: **tuberculosis (TB), measles, chickenpox (varicella).**
+- Needs special protection: an **N95 (or FFP2) respirator** for staff, and ideally a negative-pressure isolation room.
+
+### 4.4 Vehicle and vector transmission
+- **Common vehicle:** many people are infected from one shared source – contaminated water, food, blood, IV fluid or medicine. Example: typhoid and cholera from water; hepatitis B from unsafe blood transfusion.
+- **Vector:** an insect carries the germ – mosquitoes (malaria, dengue, chikungunya), flies (diarrhoea), fleas, lice.
+
+### 4.5 Blood-borne transmission
+HBV, HCV and HIV pass when infected blood or body fluid enters the body through a needle-stick, a cut, or a splash into the eyes or mouth. This is why every needle is treated as if it is infected (Standard Precautions – Unit 2).
+
+## 5. Healthcare-associated infections (HAI)
+A **healthcare-associated infection** is an infection that a patient catches **because of care** in a hospital or other care setting. The patient did not have it (and was not incubating it) on admission. As a working rule, an infection that appears 48 hours or more after admission is counted as an HAI. Infections in staff caught at work are also HAIs.
+
+HAIs cause extra pain, longer stays, higher bills, antibiotic resistance and deaths. WHO estimates that in low- and middle-income countries roughly 1 in 10 hospital patients gets at least one HAI. **Most HAIs can be prevented** by simple, correct, everyday practice.
+
+Most HAIs are linked to a **device** (catheter, line, ventilator) or to **surgery**. The four main ones are below.
+
+### 5.1 CAUTI – catheter-associated urinary tract infection
+Germs travel up the urinary catheter into the bladder, either along the outside of the tube or inside it from the bag.
+Signs: fever, cloudy or foul-smelling urine, blood in the urine, pain above the pubic bone, confusion in an elderly patient.
+**Prevention (care bundle):**
+- Insert a catheter only when really needed, and remove it as soon as possible (ask the nurse every day: is it still needed?).
+- Insertion by trained staff using aseptic technique.
+- Keep the system **closed** – do not disconnect the catheter from the bag.
+- Keep the bag **below the level of the bladder** but **never on the floor**; hang it on a stand.
+- Keep the tube without kinks so urine flows freely.
+- Empty the bag regularly into a clean container for each patient; do not let the drainage tap touch the container.
+- Daily perineal and meatal care with soap and water, wiping from front to back.
+- Hand hygiene and clean gloves before and after touching the catheter or bag.
+
+### 5.2 CLABSI – central line-associated bloodstream infection
+A central venous line goes into a large vein near the heart. Germs on the skin or on the connectors can enter the blood, causing a dangerous bloodstream infection (sepsis).
+Signs: fever, chills, redness or pus at the line site, low blood pressure.
+**Prevention:** hand hygiene; full barrier precautions and chlorhexidine skin preparation at insertion (done by doctors/nurses); keep the dressing clean, dry and intact; "scrub the hub" with an alcohol wipe before every access; remove the line as soon as it is not needed. As a care assistant, **report at once** if the dressing is wet, loose or soiled, or if the patient has fever or chills.
+
+The same principles apply to a simple **peripheral IV cannula**: look at the site, keep the dressing clean, and report redness, swelling or pain (phlebitis).
+
+### 5.3 VAP – ventilator-associated pneumonia
+A pneumonia that develops in a patient on a breathing machine (ventilator) for more than 48 hours. Germs from the mouth and stomach slip past the breathing tube into the lungs.
+**Prevention bundle:**
+- Raise the head of the bed to **30–45 degrees** unless the doctor says otherwise.
+- Regular **oral care** (as per unit policy, often with chlorhexidine mouthwash or gel and tooth brushing).
+- Daily assessment by the doctor of whether the patient can breathe without the ventilator.
+- Suctioning with clean technique; hand hygiene; keep the ventilator tubing condensate draining away from the patient.
+
+### 5.4 SSI – surgical site infection
+An infection of the surgical wound (skin, deeper tissues or the organ operated on) within 30 days of surgery (up to 90 days if an implant was used).
+Signs: redness, warmth, swelling, pain, pus, wound opening, fever.
+**Prevention:** the patient bathes before surgery; hair is removed only if necessary and only with **clippers** (never a razor, which makes tiny cuts); correct timing of antibiotics before surgery; control of blood sugar; sterile instruments; aseptic dressing technique; hand hygiene before touching the dressing; keep the dressing clean and dry; good nutrition.
+
+> Your role: you may not insert catheters or lines, but you **position, clean, feed, move and observe** these patients every day. Correct bag position, oral care, head-of-bed angle, clean hands and quick reporting of fever or a wet dressing prevent many HAIs.
+
+## Summary
+- Microbes are bacteria, viruses, fungi and parasites; only some cause disease (pathogens).
+- Normal flora protects us, but causes infection when it reaches the wrong place.
+- Infection needs all six links of the chain; break any one and the infection stops – hand hygiene breaks the link of transmission.
+- Germs travel by contact (most common), droplets, air, shared vehicles, vectors and blood.
+- HAIs – CAUTI, CLABSI, VAP and SSI – are linked to devices and surgery and are largely preventable with care bundles.
+
+## Check your understanding
+1. Name the four main groups of micro-organisms and give one disease caused by each.
+2. Why must soap and water (not alcohol rub) be used after caring for a patient with C. difficile diarrhoea?
+3. List the six links of the chain of infection in order.
+4. Give two examples each of droplet and airborne infections.
+5. Write four actions that help prevent CAUTI.
+6. At what angle should the head of the bed be kept for a patient on a ventilator, and why?
+
+## Answers
+1. Bacteria (TB), viruses (hepatitis B), fungi (oral thrush/Candida), parasites (malaria or scabies).
+2. C. difficile forms spores that alcohol does not kill; washing with soap and water removes the spores physically.
+3. Infectious agent → reservoir → portal of exit → mode of transmission → portal of entry → susceptible host.
+4. Droplet: influenza, pertussis (also mumps, meningococcal meningitis). Airborne: TB, measles (also chickenpox).
+5. Any four: catheter only when needed and removed early; closed system; bag below bladder and off the floor; no kinks; empty with a clean container per patient; daily perineal care front to back; hand hygiene and gloves.
+6. 30–45 degrees, to reduce the movement of secretions from the mouth and stomach into the lungs (prevents VAP).
+
+=== Unit 2 – Standard & Transmission-based Precautions: Study Notes
+## What you will learn in this unit
+- What Standard Precautions are and why they are used for every patient
+- The WHO "My 5 Moments for Hand Hygiene"
+- The correct hand-wash and hand-rub technique, step by step
+- How to choose personal protective equipment (PPE)
+- The CDC sequence for putting on (donning) and taking off (doffing) PPE
+- Respiratory hygiene and cough etiquette
+- Contact, droplet and airborne precautions, isolation and barrier nursing
+
+## 1. Standard Precautions – for every patient, every time
+We cannot tell by looking who carries hepatitis B, HIV, MRSA or TB. Therefore a set of basic practices is used for **all patients, at all times, in all settings**, whatever the diagnosis. These are called **Standard Precautions**. The idea is simple: treat **all blood, body fluids (except sweat), secretions, excretions, non-intact skin and mucous membranes as potentially infectious.**
+
+The main parts of Standard Precautions (WHO / CDC):
+1. Hand hygiene
+2. Personal protective equipment (PPE) based on the expected exposure
+3. Respiratory hygiene and cough etiquette
+4. Safe injection practices and safe handling of sharps
+5. Cleaning and disinfection of the environment and of patient-care equipment
+6. Safe handling of linen and laundry
+7. Safe waste management
+8. Patient placement (single room when the patient may spread infection)
+9. Aseptic technique for clean procedures
+
+**Transmission-based precautions** (contact, droplet, airborne) are **added on top of** Standard Precautions when a patient is known or suspected to have a particular infection.
+
+## 2. Hand hygiene
+Hands are the main way germs move between patients. Clean hands save lives. Hand hygiene means either **washing with soap and water** or **rubbing with an alcohol-based hand rub (ABHR)**.
+
+### 2.1 Before you start
+- Keep nails **short and clean**; no nail polish and no artificial nails (germs hide under them).
+- **Bare below the elbows** in clinical areas: no wrist watch, no bracelets, no rings (a plain band may be allowed by local policy), sleeves rolled up.
+- Cover any cut or wound on your hands with a waterproof dressing.
+
+### 2.2 WHO "My 5 Moments for Hand Hygiene"
+WHO describes five moments when hand hygiene must be done at the point of care:
+| Moment | When | Why |
+|---|---|---|
+| 1. Before touching a patient | Before shaking hands, helping to move, bathing, taking pulse or BP | To protect the patient from germs on your hands |
+| 2. Before a clean/aseptic procedure | Before mouth care, eye care, catheter care, dressing, giving eye drops, preparing food or medicines | To protect the patient from germs entering the body, including the patient's own germs |
+| 3. After body fluid exposure risk | After touching urine, stool, vomit, blood, saliva, wound drainage – even if you wore gloves – and after removing gloves | To protect yourself and the healthcare environment |
+| 4. After touching a patient | After any contact with the patient's skin or clothes | To protect yourself and the environment |
+| 5. After touching patient surroundings | After touching the bed, bedside locker, monitor, linen – even if you did not touch the patient | To protect yourself and the environment |
+
+> Gloves do **not** replace hand hygiene. Clean your hands before putting gloves on and immediately after taking them off, because gloves have tiny holes and hands get contaminated while removing them.
+
+### 2.3 Which method to use
+- **Alcohol-based hand rub** is the preferred routine method when hands are **not visibly dirty**. It is faster (20–30 seconds), kills more germs and is kinder to the skin.
+- **Soap and running water** (40–60 seconds) must be used when hands are **visibly dirty** or soiled with blood or body fluids, after using the toilet, before eating, and when caring for patients with **spore-forming** germs (C. difficile) or norovirus outbreaks.
+- Do not use both together one after the other routinely – it damages the skin.
+
+### 2.4 Hand-rub technique (WHO) – 20 to 30 seconds
+1. Put a palmful of hand rub in a cupped hand, enough to cover all surfaces.
+2. Rub hands palm to palm.
+3. Right palm over the back of the left hand with fingers interlaced, and vice versa.
+4. Palm to palm with fingers interlaced.
+5. Backs of fingers to the opposing palm, with fingers interlocked.
+6. Rotational rubbing of the left thumb clasped in the right palm, and vice versa.
+7. Rotational rubbing, backwards and forwards, with clasped fingers of the right hand in the left palm, and vice versa.
+8. Once dry, your hands are safe. Do not wave or blow on them, and do not wipe off the rub.
+
+### 2.5 Hand-wash technique (WHO) – 40 to 60 seconds
+1. Wet hands with clean running water.
+2. Apply enough soap to cover all hand surfaces.
+3. Do the same rubbing steps 2 to 7 as for hand rub (palm to palm, backs of hands, between fingers, backs of fingers, thumbs, fingertips and nails).
+4. Rinse hands well under running water, holding the fingertips upwards so that water runs off the wrists.
+5. Dry thoroughly with a **single-use** paper towel (never a shared cloth towel).
+6. Use the towel to turn off the tap (if it is not elbow- or sensor-operated), then drop the towel in the bin without touching the lid.
+
+Commonly missed areas are the **thumbs, fingertips, between the fingers and the backs of the hands**. Moisturise your hands regularly with hospital-approved cream: cracked skin holds more germs.
+
+## 3. Personal protective equipment (PPE)
+PPE is clothing and equipment that puts a barrier between the germ and the worker (and protects the patient too). PPE works only if it is **chosen correctly, worn correctly, removed correctly and disposed of correctly**.
+
+### 3.1 Selecting PPE – think about the task, not the diagnosis
+Ask: "What could I touch, and what could splash or be breathed in?"
+| Item | Use it when | Notes |
+|---|---|---|
+| Clean examination gloves | Touching blood, body fluids, mucous membranes, non-intact skin, contaminated items | One pair per patient per task; change between dirty and clean tasks on the same patient; never wash or reuse |
+| Sterile gloves | Aseptic procedures (catheter insertion, surgical dressings) | Opened and worn with sterile technique |
+| Plastic apron | Close contact where clothes may get wet or soiled (bed bath, emptying bedpans) | Single use; protects the front of the uniform |
+| Long-sleeved gown | Large splashes expected, or contact precautions | Fluid-resistant gown when heavy splashes are likely |
+| Surgical (medical) mask | Splash to nose/mouth possible; droplet precautions; when you have a cough | Change when wet; never hang it on the neck |
+| N95 / FFP2 respirator | Airborne infections (TB, measles, chickenpox), aerosol-generating procedures (suctioning, nebulisation) in infectious patients | Must fit the face tightly; do a **seal check** each time you put it on |
+| Goggles / face shield | Splash or spray to the eyes possible (suctioning, emptying drains, handling spills) | Spectacles are not enough |
+| Cap, shoe covers | Operation theatre, special units, some isolation rooms | As per unit policy |
+
+### 3.2 Donning (putting on) PPE – CDC sequence
+Do hand hygiene first. Then:
+1. **Gown** – cover the body from neck to knees and arms to the end of the wrists; tie at the back of the neck and waist.
+2. **Mask or respirator** – fix ties or bands at the middle of the head and neck; fit the flexible band to the nose bridge; make it snug to the face and below the chin. For an N95, do a **seal check**: breathe out hard – no air should leak around the edges.
+3. **Goggles or face shield** – place over the face and eyes and adjust to fit.
+4. **Gloves** – extend them to cover the wrist (cuff) of the gown.
+
+While wearing PPE: keep your hands away from your face, limit the surfaces you touch, and change gloves when torn or heavily soiled.
+
+### 3.3 Doffing (removing) PPE – CDC sequence
+The outside of PPE is "dirty". Remove it in a way that never lets the dirty outside touch your skin or clothes. Remove all PPE (except the respirator) at the door or in the anteroom, and the respirator after leaving the room and closing the door.
+1. **Gloves** – with one gloved hand grasp the palm of the other glove and peel it off; hold the removed glove in the gloved hand; slide the fingers of the bare hand under the remaining glove at the wrist and peel it off over the first glove; discard.
+2. **Goggles or face shield** – remove from the back by lifting the headband or earpieces; do not touch the front.
+3. **Gown** – unfasten the ties (without touching the front), pull it away from the neck and shoulders touching only the inside, turn it inside out, fold or roll into a bundle and discard.
+4. **Mask or respirator** – grasp the bottom ties or elastics, then the top ones, and remove without touching the front.
+5. **Hand hygiene immediately** – and also any time your hands become contaminated during removal.
+
+(CDC also allows removing the gown and gloves together in one movement, peeling the gloves off with the gown. Follow the method taught in your hospital and practise it.)
+
+> Golden rules of doffing: "dirty to dirty, clean to clean" – gloved hands touch only the outside; bare hands touch only the inside or the ties. Clean hands at the end, every time.
+
+## 4. Respiratory hygiene and cough etiquette
+This is a Standard Precaution for patients, visitors and staff with any sign of a respiratory infection (cough, sneeze, runny nose):
+- Cover the mouth and nose with a tissue when coughing or sneezing; throw the tissue in the bin at once.
+- If no tissue is available, cough or sneeze into the **upper sleeve or elbow**, not into the hands.
+- Perform hand hygiene after contact with respiratory secretions.
+- Offer a **surgical mask** to a coughing patient (if they can tolerate it).
+- Keep coughing patients at least **1 metre** away from others in waiting areas; seat them separately where possible.
+- Staff with a cough or fever should wear a mask and inform the supervisor; staff with fever should not care for high-risk patients.
+- Display posters and keep tissues, masks and hand rub at entry points.
+
+## 5. Transmission-based precautions
+Used **in addition to Standard Precautions** when a patient has (or may have) an infection that spreads in a particular way. Start them as soon as the infection is **suspected** – do not wait for the laboratory report.
+
+| | Contact precautions | Droplet precautions | Airborne precautions |
+|---|---|---|---|
+| Spread by | Touch – patient or surroundings | Large droplets within about 1–2 m | Tiny particles floating in air |
+| Examples | MRSA and other resistant bacteria, C. difficile, scabies, infected wounds, acute diarrhoea, herpes zoster (localised) | Influenza, pertussis, mumps, rubella, meningococcal infection, diphtheria (pharyngeal) | TB (lungs/throat), measles, chickenpox, disseminated zoster |
+| Room | Single room, or cohort with patients with the same germ | Single room, or cohort; at least 1 m between beds; curtain drawn | **Airborne infection isolation room** (negative pressure, at least 6–12 air changes per hour), door closed; if not available, single room with good ventilation and door closed |
+| PPE for staff | **Gloves and gown** on entering the room | **Surgical mask** within 1–2 m of the patient (plus Standard Precautions) | **N95 respirator** before entering; susceptible (non-immune) staff should not care for measles/chickenpox patients |
+| Equipment | Dedicated equipment (BP cuff, stethoscope, thermometer) for that patient; clean and disinfect if shared | Standard cleaning | Standard cleaning |
+| Moving the patient | Only if necessary; cover wounds; clean the trolley afterwards | Patient wears a surgical mask | Patient wears a surgical mask; inform the receiving area |
+| Visitors | Hand hygiene; gloves and gown as per policy | Mask; limit visitors | Limit visitors; N95 as per policy |
+
+Place a **sign on the door** showing the type of precautions (without writing the diagnosis, to respect privacy). Keep PPE and hand rub just outside the room.
+
+## 6. Isolation and barrier nursing
+**Isolation** means separating a patient (or a group of patients) to stop germs spreading. There are two directions of protection:
+- **Source isolation** protects others **from** the patient who has an infection (for example TB, MRSA).
+- **Protective (reverse) isolation** protects a very weak patient **from** germs outside – for example after a bone-marrow transplant, during chemotherapy with very low white cells, or after severe burns. Staff and visitors with any infection do not enter; strict hand hygiene; no fresh flowers or uncooked food as per unit policy.
+
+**Barrier nursing** is the practice of caring for the isolated patient behind a "barrier": PPE, dedicated equipment, separate waste and linen handling, and careful hand hygiene, so that nothing leaves the room contaminated.
+
+Practical points for the care assistant:
+- Collect everything you need **before** entering, to avoid going in and out.
+- Keep the door closed (essential for airborne isolation).
+- Put used linen into the correct linen bag inside the room; treat it as infected linen.
+- Waste goes into the correct colour-coded bags inside the room (Unit 4).
+- Clean and disinfect all equipment before it leaves the room.
+- **Emotional care**: isolated patients often feel lonely, anxious or "dirty". Explain why isolation is needed, talk to them, make sure the call bell is in reach and that they are checked often. Isolation must never mean neglect.
+- When the patient is discharged, the room receives a **terminal clean** before the next patient.
+
+## Summary
+- Standard Precautions are for every patient, every time; transmission-based precautions are added for specific infections.
+- Clean hands at the WHO 5 Moments; use hand rub when hands are not visibly dirty, soap and water when they are, and after C. difficile care.
+- Choose PPE by the task; don in the order gown–mask–goggles–gloves and doff in the order gloves–goggles–gown–mask, with hand hygiene at the end.
+- Contact = gloves and gown; droplet = surgical mask; airborne = N95 and a negative-pressure room.
+- Isolation protects others (source) or protects the patient (protective); barrier nursing includes kindness and regular contact.
+
+## Check your understanding
+1. What is meant by Standard Precautions?
+2. List the WHO 5 Moments for Hand Hygiene.
+3. When must you wash with soap and water instead of using alcohol hand rub?
+4. Write the CDC donning and doffing order of PPE.
+5. Which precautions and which mask are used for a patient with suspected pulmonary TB?
+6. What is the difference between source isolation and protective isolation?
+
+## Answers
+1. A set of basic infection-prevention practices used for all patients at all times, treating all blood and body fluids as potentially infectious (hand hygiene, PPE, respiratory hygiene, safe sharps, cleaning, linen, waste, patient placement).
+2. Before touching a patient; before a clean/aseptic procedure; after body fluid exposure risk; after touching a patient; after touching patient surroundings.
+3. When hands are visibly dirty or soiled with body fluids, after using the toilet, before eating, and after caring for patients with C. difficile (spores) or norovirus.
+4. Donning: gown, mask/respirator, goggles/face shield, gloves. Doffing: gloves, goggles/face shield, gown, mask/respirator – then hand hygiene.
+5. Airborne precautions with an N95 respirator for staff; airborne isolation room with the door closed; surgical mask on the patient when moved.
+6. Source isolation protects other people from an infected patient; protective isolation protects a very weak patient from infection.
+
+=== Unit 3 – Cleaning, Disinfection & Sterilisation: Study Notes
+## What you will learn in this unit
+- The difference between cleaning, disinfection and sterilisation
+- The Spaulding classification – how to decide how much processing an item needs
+- Common cleaning agents and disinfectants and their safe use
+- How to prepare sodium hypochlorite (bleach) solutions of the right strength
+- How to manage a blood or body-fluid spill
+- Autoclaving and other sterilisation methods, and how sterility is checked
+- How a Central Sterile Supply Department (CSSD) works
+
+## 1. Three levels of decontamination
+**Decontamination** is the general word for making an item or surface safe to handle, use or throw away. It has three levels:
+| Level | What it does | Examples |
+|---|---|---|
+| Cleaning | Physically removes dirt, blood, organic matter and many germs, using water, detergent and friction | Washing a bedpan; damp-dusting a locker; washing instruments before sterilising |
+| Disinfection | Kills most germs on objects and surfaces, but **not all bacterial spores** | Wiping a bed rail with disinfectant; high-level disinfection of an endoscope |
+| Sterilisation | Kills **all** forms of microbial life, **including spores** | Autoclaving surgical instruments, dressing sets and catheter sets |
+
+> **Cleaning always comes first.** Disinfectants and sterilisation cannot work through a layer of blood, pus or dirt – the organic matter protects the germs and also uses up the disinfectant. An item that has not been cleaned properly cannot be disinfected or sterilised properly.
+
+**Asepsis** means the absence of germs that cause disease. **Clean technique** reduces germs; **sterile (aseptic) technique** keeps sterile items and areas free of all germs.
+
+## 2. The Spaulding classification
+In 1957 Dr Earle Spaulding gave a simple rule that is still used worldwide: **the level of processing depends on the body part the item touches.**
+| Category | Item touches | Risk | Processing needed | Examples |
+|---|---|---|---|---|
+| Critical | Sterile tissue or the bloodstream (enters the body) | High | **Sterilisation** | Surgical instruments, needles, urinary catheters, IV cannulas, implants, dressing forceps |
+| Semi-critical | Mucous membranes or non-intact skin | Medium | Sterilisation preferred, or at least **high-level disinfection** | Endoscopes, laryngoscope blades, anaesthesia breathing circuits, vaginal specula, oral and rectal thermometers |
+| Non-critical | Intact skin only (or does not touch the patient) | Low | **Cleaning** and/or **low-level disinfection** | BP cuffs, stethoscopes, bedpans, urinals, crutches, beds, bedside lockers, floors |
+
+Single-use items (marked with the symbol of a crossed-out "2") must **never be reprocessed or reused**.
+
+## 3. Cleaning agents and disinfectants
+### 3.1 Cleaning agents
+- **Water and neutral detergent** – the basic cleaning agent for most surfaces and floors.
+- **Enzymatic detergent** – breaks down blood and protein on instruments before sterilisation.
+- Use clean cloths and mops, change the water often, and clean from **clean to dirty** and from **high to low** areas so that dirt is not spread.
+- Use **colour-coded** cloths and mops (as per hospital policy – for example separate colours for toilets, patient areas, kitchen and isolation rooms) so that germs from toilets are not carried to bedsides.
+
+### 3.2 Common disinfectants
+| Disinfectant | Common use | Cautions |
+|---|---|---|
+| Alcohol (60–80 %, isopropyl or ethyl) | Hand rub; wiping small surfaces, stethoscopes, thermometers, vial tops | Flammable; evaporates quickly; does not kill spores; not for large surfaces |
+| Sodium hypochlorite (bleach, chlorine) | Blood spills, environmental disinfection, isolation rooms, bathrooms | Corrodes metal; irritates skin, eyes and lungs; never mix with acids or ammonia (toxic gas); prepare fresh daily |
+| Chlorhexidine | Skin antiseptic, hand wash in some units, oral care | Not for use near eyes/ears; skin only |
+| Povidone-iodine | Skin antiseptic before procedures, wound care as ordered | Allergy; stains |
+| Hydrogen peroxide | Surface disinfection; some low-temperature sterilisers | Irritant |
+| Glutaraldehyde (2 %) | High-level disinfection of heat-sensitive equipment (now often replaced by safer agents such as ortho-phthalaldehyde, OPA) | Toxic fumes – use only with ventilation, gloves and training |
+| Quaternary ammonium compounds | Low-level disinfection of floors, walls and furniture | Weak against some germs |
+
+General safety rules: read the label and the **material safety data sheet (MSDS)**; wear gloves (and goggles when splashing is possible); use the **correct dilution** – a weaker solution does not work and a stronger one damages surfaces and people; label every container with the name, strength, date and time of preparation; never put chemicals in food or drink bottles; store them locked away from patients.
+
+## 4. Sodium hypochlorite dilutions
+Sodium hypochlorite is cheap, widely available and kills bacteria, viruses (including HBV, HIV) and, at higher strengths, many spores. Its strength is written as a percentage of **available chlorine** (1 % = 10,000 ppm, parts per million).
+
+Commonly used strengths (always follow your hospital's infection-control policy, which may differ slightly):
+| Strength | Use |
+|---|---|
+| 1 % (10,000 ppm) | Blood and body-fluid spills (after the visible material is absorbed or with absorbent granules); soaking of heavily contaminated items as per policy |
+| 0.5 % (5,000 ppm) | Disinfection of contaminated surfaces in isolation areas; some policies for spills |
+| 0.1 % (1,000 ppm) | Routine disinfection of frequently touched environmental surfaces |
+
+### 4.1 How to calculate the dilution
+Formula: **Parts of water to add = (% of the stock solution ÷ % wanted) – 1**
+
+Example 1: you have household bleach of **5 %** and you need **1 %**:
+(5 ÷ 1) – 1 = 4 → mix **1 part bleach + 4 parts water** (for example 200 ml bleach + 800 ml water = 1 litre of 1 % solution).
+
+Example 2: from 5 % bleach you need **0.5 %**:
+(5 ÷ 0.5) – 1 = 9 → **1 part bleach + 9 parts water** (100 ml + 900 ml).
+
+Example 3: from 5 % bleach you need **0.1 %**:
+(5 ÷ 0.1) – 1 = 49 → **1 part bleach + 49 parts water** (20 ml + 980 ml).
+
+Example 4 (bleaching powder): good-quality bleaching powder has about **30 %** available chlorine. To make 1 litre of 1 % solution: (1 ÷ 30) × 1000 = about **33 g** of powder in 1 litre of water. Mix to a paste with a little water first, then add the rest, stir, allow to settle and use the clear liquid.
+
+Preparation rules:
+- Wear gloves, a plastic apron and goggles; prepare in a well-ventilated place.
+- Use **cold** water (hot water breaks down chlorine) and a plastic (not metal) container with a lid.
+- **Add bleach to water**, not water to bleach, to reduce splashing.
+- Label the container with strength, date and time; **make it fresh every day** (every 24 hours) because chlorine weakens over time and in sunlight.
+- Allow the recommended **contact time** (usually at least 10 minutes for spills), then wipe; rinse metal surfaces afterwards to prevent rusting.
+
+## 5. Spill management – blood and body fluids
+Spills of blood, vomit, urine, stool or other body fluids must be cleaned **at once** to protect patients, staff and visitors from blood-borne viruses and other germs. Most wards keep a ready **spill kit**.
+
+A spill kit usually contains: gloves (heavy-duty), plastic apron, mask, goggles, absorbent paper or granules, a scoop and scraper, 1 % hypochlorite solution or tablets, a yellow (or as per policy) waste bag, a "wet floor" sign and instructions.
+
+### 5.1 Steps for a blood or body-fluid spill
+1. **Make the area safe**: keep people away; put up a warning sign.
+2. Perform hand hygiene and put on PPE: gloves, apron, and goggles/mask if splashing is possible.
+3. If there are **sharps or broken glass**, pick them up with forceps or a scoop (never with hands) and put them in a puncture-proof sharps container.
+4. **Small spill** (a few drops or less than about 10 cm across): wipe up with absorbent paper soaked in 1 % hypochlorite, then clean with detergent and water.
+5. **Large spill**: cover the spill with absorbent paper or chlorine-releasing granules; pour 1 % hypochlorite gently over the paper (or let granules act); leave for the recommended contact time (about 10 minutes); scoop the material into the waste bag; then clean the area with detergent and water and dry it.
+6. For a **urine or vomit** spill, follow the hospital policy (chlorine may give off fumes with urine; many policies first absorb the spill, then clean with detergent, then disinfect).
+7. Dispose of all waste and disposable PPE into the correct colour-coded bags (Unit 4).
+8. Remove PPE correctly and **clean your hands**.
+9. Report the spill if it involved exposure of anyone's skin, eyes or mouth (see needle-stick and exposure, Unit 4).
+
+## 6. Sterilisation methods
+### 6.1 Steam sterilisation – the autoclave
+The **autoclave** is the most reliable, cheapest and most widely used method for heat- and moisture-tolerant items (metal instruments, linen packs, glassware). Steam under pressure reaches a temperature higher than boiling water and kills all microbes including spores.
+
+Common cycles:
+| Temperature | Pressure (approx.) | Holding time |
+|---|---|---|
+| 121 °C | 15 psi (about 1.1 kg/cm²) above atmospheric | 15–20 minutes (longer for wrapped packs as per machine instructions) |
+| 134 °C | 30 psi (about 2.1 kg/cm²) above atmospheric | 3–4 minutes (pre-vacuum cycles) |
+
+For steam to work it must **touch every surface**: instruments must be clean and dry, hinged instruments opened, packs not too tight and not over-packed, and the chamber not overloaded. After the cycle, packs must be **dry** – a wet pack is treated as non-sterile because germs can pass through wet wrapping.
+
+### 6.2 Other sterilisation methods
+| Method | How it works | Used for |
+|---|---|---|
+| Dry heat (hot-air oven) | 160 °C for 2 hours or 170 °C for 1 hour | Glassware, powders, oils, some metal items that steam would rust |
+| Ethylene oxide (ETO) gas | Toxic gas at low temperature; needs long aeration | Heat-sensitive plastics, electronic and optical items |
+| Hydrogen peroxide gas plasma | Low temperature, short cycle, no toxic residue | Heat-sensitive instruments, cameras, some endoscope parts |
+| Radiation (gamma rays) | Used by manufacturers | Disposable syringes, gloves, sutures – already sterile in the pack |
+| Chemical sterilants (long immersion) | Liquids such as peracetic acid or glutaraldehyde for long contact times | Some heat-sensitive items; requires rinsing with sterile water |
+| Boiling (100 °C) | Is **not** sterilisation – it is disinfection only (does not kill all spores) | Only where nothing else is available, for non-critical uses |
+
+## 7. Sterility indicators – how we know an item is sterile
+Because we cannot see germs, sterilisation is checked in three ways:
+1. **Physical (mechanical) indicators** – the gauges, display and printout of the steriliser show the time, temperature and pressure of every cycle. The operator checks and signs the printout or log.
+2. **Chemical indicators** – inks that change colour on exposure to the sterilising conditions:
+- **Autoclave tape** (process indicator, Class 1) on the outside of every pack only shows that the pack **has been through** a cycle – it does not prove sterility.
+- **Internal indicators / integrators** (Classes 4–6) placed inside packs show that steam reached the inside for long enough.
+- The **Bowie-Dick test** is run every morning in pre-vacuum autoclaves to check that air is removed properly.
+3. **Biological indicators** – the most reliable: a vial containing millions of harmless, very heat-resistant spores (Geobacillus stearothermophilus for steam) is put through a cycle and then incubated. If no growth occurs, the cycle killed the spores. Usually done at least **weekly**, and with every load containing implants.
+
+On a sterile pack, before use always check: **indicator changed colour, pack dry and intact (no tears, holes or water stains), seal intact, and within the expiry date** or within the date of the event-related shelf-life policy. If in doubt – it is not sterile; send it back for reprocessing.
+
+## 8. CSSD – Central Sterile Supply Department
+The **CSSD** cleans, inspects, packs, sterilises, stores and distributes reusable medical devices for the whole hospital. Centralising this work gives better quality, trained staff and proper records.
+
+### 8.1 One-way workflow
+Items must always move in **one direction – from dirty to clean to sterile** – never backwards, so that dirty items never contaminate clean or sterile ones. Areas are physically separated.
+1. **Receiving (dirty area)** – used items arrive from wards and theatres in closed, leak-proof containers; they are checked against a list.
+2. **Sorting and cleaning (decontamination area)** – staff in PPE dismantle and clean items manually, with ultrasonic cleaners or with washer-disinfectors.
+3. **Inspection and assembly (clean area)** – items are dried, checked under a magnifying lamp for cleanliness and damage, lubricated if needed and assembled into sets.
+4. **Packing** – sets are wrapped in sterilisation wrap or pouches or put into rigid containers, with an internal indicator, a label (contents, date, cycle/batch number, packer's name) and tape.
+5. **Sterilisation** – by the right method for the item; cycle records are kept.
+6. **Sterile storage** – a clean, dry, dust-free, temperature-controlled room; packs stored off the floor on shelves; **first-expiry, first-out** (FEFO) rotation; limited entry.
+7. **Distribution** – issued to wards and theatres in clean covered trolleys; records of which set went where (traceability, useful if a recall is needed).
+
+### 8.2 Your role as a ward or theatre assistant
+- Remove gross dirt (for example rinse off blood under cold water) **only if your hospital policy says so**, and send used instruments promptly – dried blood is hard to remove.
+- Send items in closed containers; **remove all sharps** (needles, blades) first and put them in the sharps container.
+- Never mix single-use items with reusable instruments.
+- Store sterile packs carefully; do not crush, wet or drop them; check expiry before use.
+
+## Summary
+- Cleaning removes dirt and must come first; disinfection kills most germs; sterilisation kills all, including spores.
+- Spaulding: critical items need sterilisation, semi-critical need at least high-level disinfection, non-critical need cleaning/low-level disinfection.
+- Sodium hypochlorite: 1 % for spills, 0.1 % for routine surfaces; formula parts of water = (stock % ÷ wanted %) – 1; make fresh daily.
+- Spills: protect the area, PPE, absorb, disinfect, clean, dispose, remove PPE, hand hygiene, report exposures.
+- The autoclave (121 °C 15–20 min or 134 °C 3–4 min) is the main sterilisation method; check physical, chemical and biological indicators.
+- CSSD works in one direction: dirty → clean → sterile.
+
+## Check your understanding
+1. Why must an item be cleaned before it is disinfected or sterilised?
+2. Classify these items using Spaulding: urinary catheter, BP cuff, laryngoscope blade.
+3. How will you make 1 litre of 0.5 % hypochlorite from 5 % bleach?
+4. List the steps for managing a large blood spill.
+5. What does autoclave tape on the outside of a pack tell you, and what does it not tell you?
+6. Write the stages of the CSSD workflow in order.
+
+## Answers
+1. Dirt and organic matter protect germs from the disinfectant or steam and inactivate disinfectants, so the process fails.
+2. Urinary catheter – critical (sterile); BP cuff – non-critical (clean/low-level disinfection); laryngoscope blade – semi-critical (high-level disinfection or sterilisation).
+3. Parts of water = (5 ÷ 0.5) – 1 = 9: mix 100 ml bleach with 900 ml cold water; label and use within 24 hours.
+4. Secure the area and put a sign; hand hygiene and PPE; remove sharps with forceps; cover with absorbent paper/granules; apply 1 % hypochlorite and leave about 10 minutes; scoop into the waste bag; clean with detergent and water and dry; dispose of waste and PPE; remove PPE; hand hygiene; report any exposure.
+5. It shows the pack has been through a sterilisation cycle; it does not prove the inside of the pack is sterile.
+6. Receiving → sorting and cleaning → inspection and assembly → packing → sterilisation → sterile storage → distribution.
+
+=== Unit 4 – Biomedical Waste Management: Study Notes
+## What you will learn in this unit
+- What biomedical waste is and why it must be handled carefully
+- The main points of India's Bio-Medical Waste Management Rules, 2016 (as amended)
+- The colour-coding system – yellow, red, white and blue
+- Safe handling of sharps
+- Segregation, storage, transport, treatment and disposal
+- Records and the annual report
+- First aid and post-exposure prophylaxis after a needle-stick injury
+
+## 1. What is biomedical waste?
+**Biomedical waste (BMW)** is any waste generated during the diagnosis, treatment or immunisation of humans or animals, or in research and biological testing. It includes used dressings, swabs, gloves, syringes, needles, IV sets, catheters, body parts, blood bags, culture plates, expired medicines and chemical waste.
+
+About **75–90 %** of the waste from a hospital is general waste – similar to household waste (paper, food leftovers, packaging) – and is not hazardous. Only about **10–25 %** is hazardous biomedical waste. Correct **segregation at the point of generation** keeps the two apart. If infected waste is mixed with general waste, all of it becomes infected and dangerous.
+
+Dangers of poorly managed waste:
+- Needle-stick injuries and infection (HBV, HCV, HIV) to healthcare workers, cleaners, waste handlers and rag-pickers
+- Spread of infection in the community; reuse of syringes and needles by illegal recyclers
+- Pollution of soil, water and air (burning plastics releases toxic dioxins)
+- Legal penalties for the hospital under the Environment (Protection) Act, 1986
+
+## 2. Bio-Medical Waste Management Rules, 2016 (India)
+These rules were notified by the Ministry of Environment, Forest and Climate Change and amended in 2018 and 2019. The **Central Pollution Control Board (CPCB)** and the **State Pollution Control Boards/Committees** enforce them. Key points:
+- They apply to **every** place that generates biomedical waste: hospitals, nursing homes, clinics, dispensaries, laboratories, blood banks, AYUSH hospitals, veterinary hospitals, health camps and vaccination camps.
+- The occupier (head of the institution) is responsible for safe handling and must obtain **authorisation** from the State Pollution Control Board.
+- Waste must be **segregated at source** into colour-coded bags and containers.
+- **Pre-treatment** of laboratory and microbiology waste and blood bags on site (autoclave or microwave, or disinfection as per WHO/NACO guidelines) before sending to the common treatment facility.
+- Untreated biomedical waste **must not be stored beyond 48 hours**.
+- **Chlorinated plastic bags, gloves and blood bags** were to be phased out (bags must be non-chlorinated).
+- **Bar-coding** and GPS tracking of bags and containers going to the Common Bio-medical Waste Treatment Facility (CBWTF).
+- Staff must be **trained** at induction and at least **once a year**, and **immunised** against hepatitis B and tetanus.
+- Records of generation, treatment and disposal must be kept for **5 years**, and an **annual report** submitted.
+- Major accidents (for example a spill or a fire involving BMW) must be reported.
+- Liquid waste must be segregated and treated before release into drains.
+
+## 3. Colour coding and categories
+Under the 2016 rules, biomedical waste is segregated into **four colour categories** (yellow, red, white and blue). General (non-hazardous) waste goes into separate **black** (or green, for wet/compostable) bins as per local municipal rules – never into the BMW bags.
+
+| Category | Container | Types of waste | Treatment / disposal |
+|---|---|---|---|
+| **Yellow** | Yellow non-chlorinated plastic bags (and yellow containers for liquid chemical waste) | (a) Human anatomical waste – body parts, organs, tissues, placenta; (b) Animal anatomical waste; (c) **Soiled waste** – items contaminated with blood or body fluids: dressings, cotton swabs, plaster casts, bags with residual blood; (d) **Expired or discarded medicines** (except cytotoxic drugs, which go in yellow labelled cytotoxic containers); (e) Chemical waste; (f) Chemical liquid waste (separate collection); (g) Discarded linen, mattresses, beddings contaminated with blood or body fluids; (h) Microbiology, biotechnology and lab waste – culture plates, specimens, blood bags (pre-treated on site) | Incineration, plasma pyrolysis or deep burial (deep burial only in rural/remote areas with permission) |
+| **Red** | Red non-chlorinated plastic bags or containers | **Contaminated recyclable plastic waste**: tubing, IV sets, bottles, catheters, urine bags, syringes **without needles**, vacutainers with needles cut, **gloves** | Autoclaving or microwaving/hydroclaving, then shredding and sending to authorised recyclers (never landfilled or burnt) |
+| **White** (translucent) | **Puncture-proof, leak-proof, tamper-proof** container | **Waste sharps including metals**: needles, syringes with fixed needles, needles from needle-cutters, scalpels, blades, lancets, any sharp object that can cut or puncture | Autoclaving or dry-heat sterilisation, then shredding/encapsulation; sent to authorised facility |
+| **Blue** | **Puncture-proof cardboard boxes with blue colour marking** (or blue containers) | **Glassware**: broken or discarded contaminated glass including medicine vials and ampoules (except those contaminated with cytotoxic drugs); **metallic body implants** | Disinfection (or autoclaving), washing, then sent for recycling |
+
+> Easy memory aid: **Yellow – "body and blood-soaked" (burn it); Red – "recyclable plastic"; White – "sharps"; Blue – "glass".**
+
+Important practical rules:
+- Bags and containers must carry the **biohazard symbol** (and the cytotoxic symbol where needed), and later a **bar-code label**.
+- Fill bags and sharps containers only up to **three-quarters (3/4)** full, then tie or seal them. Never press waste down with your hands.
+- Never transfer waste from one bag to another; never open a sealed bag.
+- Keep bins with **foot-operated (pedal) lids** near the point of care.
+- Put a **colour-coding chart** above every set of bins.
+
+## 4. Sharps handling
+Sharps cause most of the serious injuries from biomedical waste. Rules:
+- **Never recap** a used needle. (If recapping cannot be avoided for a specific procedure, use the one-handed "scoop" technique as trained.)
+- Never bend, break or remove needles by hand.
+- Use a **needle destroyer/hub cutter** at the point of use where provided, as per hospital policy; the cut needle goes into the white puncture-proof container and the plastic syringe into the red bag.
+- Dispose of sharps **immediately**, at the point of use, by the person who used them. Take the sharps container to the bedside.
+- Never leave sharps on beds, trays, lockers or in linen. Check linen and trays before sending them.
+- Never put hands into a sharps container or a waste bag.
+- Close and replace the sharps container when **three-quarters full**; never overfill.
+- Hold the container by its handle; keep it upright and out of reach of children and confused patients.
+- Prefer safety-engineered devices (auto-disable syringes, retractable needles, safety cannulas) where available.
+
+## 5. Segregation, storage, transport and disposal
+### 5.1 Segregation (at the point of generation)
+The person who creates the waste puts it into the correct coloured container **at the moment it is created**, at the bedside or in the procedure room. Segregation is the most important step – the rest of the system depends on it. Wrong segregation is a common audit finding; if you are unsure, ask your supervisor.
+
+### 5.2 Collection and internal transport
+- Sealed and labelled bags are collected at fixed times (at least once a day, more in busy areas) by trained housekeeping staff wearing PPE (gloves, mask, apron/gown, boots).
+- Bags are carried in **closed, covered, wheeled trolleys** used only for waste, along fixed routes and at times that avoid patients, visitors and food. Bags are never dragged or thrown.
+
+### 5.3 Central storage
+- Waste is kept in a **separate, locked, well-ventilated, covered storage area** with impervious, washable floors, away from patient and food areas, with the colour categories kept separately and a biohazard sign displayed.
+- Untreated waste must leave for treatment within **48 hours**.
+
+### 5.4 Treatment and final disposal
+- Most hospitals hand over waste to the **Common Bio-medical Waste Treatment Facility (CBWTF)** authorised by the State Pollution Control Board, which collects it in dedicated vehicles.
+- Treatment depends on the category (see the table above): incineration or plasma pyrolysis for yellow; autoclaving/microwaving and shredding for red and white; disinfection and recycling for blue.
+- Liquid waste (for example from laboratories and washing) is treated before discharge into the drain system.
+
+## 6. Records and annual report
+The institution must keep:
+- **Daily records** of the quantity (kg) of each category of waste generated and handed over to the CBWTF, with bar-code details.
+- **Training records** of staff (induction and annual), and **immunisation records** (hepatitis B, tetanus).
+- Records of **needle-stick injuries** and other accidents, and the action taken.
+- Equipment records (for example autoclave validation), if on-site treatment is done.
+
+All records are kept for **5 years**. The **annual report** (in the prescribed form, Form IV) is submitted to the State Pollution Control Board by **30 June** every year for the previous calendar year. Many hospitals also have a hospital waste management committee that reviews the data regularly.
+
+## 7. Needle-stick and sharps injury – first aid and post-exposure prophylaxis
+A needle-stick injury (NSI) or a splash of blood into the eyes, nose or mouth is an **occupational exposure** and is an emergency.
+
+### 7.1 Immediate first aid
+1. **Do not panic.** Stop the procedure safely (ask a colleague to take over).
+2. **Skin wound or prick**: wash immediately with **soap and running water**. Let it bleed freely for a moment; **do not squeeze, scrub or suck** the wound and **do not apply bleach** or strong antiseptics.
+3. **Splash on intact skin**: wash with soap and water.
+4. **Splash into the eyes**: rinse gently with plenty of clean water or saline for several minutes; remove contact lenses after washing; do not rub.
+5. **Splash into the mouth**: spit out, rinse the mouth several times with water; do not swallow.
+6. **Report at once** to your supervisor / the casualty or the designated PEP doctor – PEP for HIV works best when started **as soon as possible, ideally within 2 hours, and not later than 72 hours**.
+
+### 7.2 Assessment and post-exposure prophylaxis (PEP)
+The doctor will:
+- Record the details: date and time, how it happened, the device, depth of injury, amount of blood, and the source patient.
+- Assess the **risk**: deep injury, visible blood on the device, a needle that was in a vein or artery, and a source with high viral load mean higher risk.
+- With consent and counselling, test the **source patient** (HIV, HBsAg, anti-HCV) and the **exposed worker** (baseline tests).
+- **HIV PEP**: if indicated, antiretroviral medicines are given for **28 days**, following the national (NACO) guidelines – the doctor decides the drugs. Follow-up HIV tests are done (for example at 6 weeks and 3 months, as per current guidelines).
+- **Hepatitis B**: depends on the worker's vaccination status and antibody level – a vaccinated worker with protective antibodies needs nothing more; others may need a booster or the full vaccine course and **hepatitis B immunoglobulin (HBIG)**, ideally within 24 hours (up to 7 days).
+- **Hepatitis C**: there is no PEP; follow-up testing allows early treatment if infection occurs.
+- During follow-up the worker should practise safe sex, not donate blood, and get counselling and support. The information is **confidential**.
+- An **incident report** is filled in so that the cause can be found and future injuries prevented (for example by providing safety devices or more sharps containers).
+
+## Summary
+- Biomedical waste is hazardous; general waste is not – segregate at the source.
+- BMW Rules 2016: authorisation, segregation, pre-treatment of lab waste, 48-hour storage limit, bar-coding, training, records for 5 years, annual report by 30 June.
+- Yellow – anatomical and soiled waste, expired medicines, chemical waste; Red – contaminated recyclable plastics and gloves; White – sharps in puncture-proof containers; Blue – glassware and metal implants.
+- Never recap needles; dispose of sharps at the point of use; fill containers only to three-quarters.
+- After a needle-stick: wash with soap and water, do not squeeze, report at once; PEP for HIV ideally within 2 hours (max 72 hours) for 28 days; HBV protection by vaccine/HBIG.
+
+## Check your understanding
+1. Which colour bag or container would you use for: (a) a blood-soaked dressing, (b) a used IV set, (c) a used needle, (d) a broken glass ampoule, (e) used gloves?
+2. What is the maximum time untreated biomedical waste may be stored?
+3. Why should bags and sharps containers be filled only up to three-quarters?
+4. List the first-aid steps after a needle-stick injury.
+5. Within how many hours should HIV post-exposure prophylaxis ideally be started, and what is the latest?
+6. To whom and by what date is the annual biomedical waste report submitted?
+
+## Answers
+1. (a) Yellow; (b) Red; (c) White puncture-proof container; (d) Blue cardboard box/container; (e) Red.
+2. 48 hours.
+3. To allow safe closing and tying without pressing the waste, and to prevent sharps sticking out, spills and injuries.
+4. Stay calm, stop safely; wash the wound with soap and running water and let it bleed; do not squeeze, scrub, suck or apply bleach; rinse eyes or mouth with plenty of water if splashed; report immediately to the supervisor/PEP doctor; fill an incident report.
+5. Ideally within 2 hours; not later than 72 hours.
+6. To the State Pollution Control Board (or Committee), by 30 June each year, for the previous calendar year.
+
+=== Unit 5 – Patient & Workplace Safety: Study Notes
+## What you will learn in this unit
+- What patient safety means and the International Patient Safety Goals
+- Correct patient identification
+- How to prevent falls
+- Medication safety – what every care worker must know
+- Reporting incidents and near misses
+- Fire safety – RACE and PASS
+- Electrical and chemical safety
+- Hospital emergency codes
+- Ergonomics and safe manual handling
+
+## 1. Patient safety
+**Patient safety** means preventing errors and avoidable harm to patients during healthcare. WHO's first principle is **"First, do no harm."** WHO estimates that around 1 in 10 patients is harmed while receiving hospital care, and that **about half of this harm is preventable**.
+
+Most errors do not happen because one person is careless. They happen when **systems** have weak points: unclear communication, tired staff, similar-looking medicines, missing checks. Safe hospitals build **safety barriers** (checklists, identification bands, double checks) and encourage everyone to speak up.
+
+### 1.1 International Patient Safety Goals (IPSG)
+The International Patient Safety Goals, published by Joint Commission International and used together with WHO patient-safety guidance (and reflected in India's NABH standards), set six priorities:
+| Goal | What it means in daily work |
+|---|---|
+| 1. Identify patients correctly | Use at least two identifiers before every care activity |
+| 2. Improve effective communication | Clear handover; read back verbal and telephone orders and critical test results |
+| 3. Improve the safety of high-alert medications | Extra care with medicines that can cause serious harm if wrong (for example insulin, potassium chloride concentrate, heparin, opioids) |
+| 4. Ensure safe surgery | Correct site, correct procedure, correct patient – site marking and the WHO Surgical Safety Checklist |
+| 5. Reduce the risk of healthcare-associated infections | Hand hygiene programme (Units 1–3) |
+| 6. Reduce the risk of patient harm resulting from falls | Fall-risk assessment and prevention |
+
+## 2. Correct patient identification
+Wrong-patient errors can be deadly: a wrong blood transfusion, a medicine given to the wrong person, a wrong specimen label, or the wrong diet.
+- Use **at least two identifiers** – usually the **patient's full name** and **date of birth** or the **hospital registration (UHID/IP) number**. The **bed number or room number is never an identifier** – patients are moved.
+- Check the **identification wristband** against the request, chart, specimen label, meal tray or medicine.
+- Ask an alert patient **open questions**: "Please tell me your full name and date of birth." Do not ask "Are you Mr Sharma?" – an anxious, deaf or confused patient may just say yes.
+- For patients who cannot speak (unconscious, children, confused, language barrier), check the wristband and confirm with a family member or a second staff member.
+- **Two patients with the same or similar names** on the ward: put a "name alert" on the charts and boards and take extra care.
+- Label specimen containers **at the bedside, in front of the patient**, never in advance.
+- If the wristband is missing, wrong or unreadable, **stop** and inform the nurse in charge before giving any care.
+
+## 3. Falls prevention
+Falls are one of the most common incidents in hospitals and care homes. They can cause fractures (especially hip fractures in the elderly), head injuries, fear, loss of independence and even death.
+
+### 3.1 Who is at risk?
+- Age above 65; history of a previous fall
+- Weakness, unsteady walking, use of walking aids
+- Confusion, dementia, delirium
+- Medicines: sleeping tablets, sedatives, blood-pressure medicines, diuretics, opioids
+- Need to go to the toilet urgently or often; incontinence
+- Poor eyesight; low blood pressure on standing (dizziness)
+- Unfamiliar surroundings, poor lighting, wet floors, clutter
+
+Nurses use a **fall-risk assessment tool** (for example the Morse Fall Scale) on admission, after a change in condition and after a fall.
+
+### 3.2 Prevention measures
+- Keep the bed at the **lowest height**, wheels **locked**; side rails as per policy and assessment (rails can sometimes cause injury if a confused patient climbs over).
+- Keep the **call bell**, water, spectacles, walking aid and personal items **within reach**; answer call bells promptly.
+- Make sure the patient wears **well-fitting, non-slip footwear** (no loose slippers or socks alone).
+- Good lighting, especially a night light; clear pathways; dry floors; wet-floor signs.
+- Regular **toileting rounds**, especially at night and for patients on diuretics.
+- Help the patient to **get up slowly** – sit on the side of the bed first for a minute, then stand (prevents dizziness).
+- Supervise high-risk patients; use a "high fall risk" sign or band as per hospital policy; place them near the nursing station.
+- Educate the patient and family.
+
+### 3.3 If a patient falls
+1. **Do not lift the patient immediately.** Call for help and stay with the patient.
+2. Check for responsiveness, breathing, pain, bleeding, injury (especially head, hip, wrist), and new confusion. Do not move the patient if a spinal or hip injury is suspected.
+3. The nurse/doctor examines the patient; use proper lifting equipment and enough staff to help the patient up.
+4. Observe the patient closely afterwards (vital signs and consciousness, especially after a head injury or if on blood thinners).
+5. Inform the family as per policy; record and **report the incident**.
+
+## 4. Medication safety awareness
+Medication errors are among the most common preventable errors. A care assistant generally **does not prescribe, prepare or administer medicines** unless trained and authorised by the institution. But you help patients every day and you can prevent harm.
+
+The **"Rights" of medication administration** (used by nurses and anyone authorised to give medicines):
+1. Right **patient**
+2. Right **drug**
+3. Right **dose**
+4. Right **route** (by mouth, injection, inhaler, eye drops, etc.)
+5. Right **time**
+6. Right **documentation** (record after giving, never before)
+Many hospitals add right reason, right response and the patient's right to refuse.
+
+How you contribute:
+- Never give any medicine you are not trained and authorised to give.
+- Do not leave medicines at the bedside unless the nurse says the patient keeps them.
+- **Report immediately** if a patient refuses, vomits, has difficulty swallowing, or if you notice a new rash, swelling, breathing difficulty, drowsiness or confusion after a medicine (possible side effect or allergy).
+- Tell the nurse about any **allergy** the patient mentions; allergy should be on the wristband/chart.
+- Be aware of **look-alike, sound-alike (LASA)** medicines and **high-alert medicines** – these are stored separately and checked twice.
+- Offer water and help the patient sit up to swallow tablets safely, as asked by the nurse.
+- Store medicines as instructed (some in a refrigerator); report expired medicines.
+
+## 5. Incident and near-miss reporting
+- **Incident**: an event that caused or could have caused harm to a patient, visitor or staff member (for example a fall, a medication error, a needle-stick injury, a pressure sore developing, equipment failure).
+- **Near miss**: an error that was caught **before** it reached the patient (for example a medicine about to be given to the wrong patient but stopped by a wristband check). Near misses are very valuable because they show weak points without harm.
+- **Adverse event**: harm caused by care rather than by the illness.
+- **Sentinel event**: a very serious unexpected event causing death or serious harm (for example wrong-site surgery, wrong-blood transfusion, suicide in hospital, infant abduction) – it needs immediate reporting and a detailed investigation (root cause analysis).
+
+### 5.1 How to report
+1. First make the patient safe and get help; give first aid if needed.
+2. Inform the nurse in charge / supervisor at once.
+3. Fill in the hospital's **incident reporting form** (paper or electronic) the **same day** (usually within 24 hours).
+4. Write **facts only**: date, time, place, who was involved, what happened, what you saw, what was done, who was informed. Do not write opinions or blame, and do not write in the patient's case notes that "an incident form was filled".
+5. Cooperate with the investigation.
+
+A **just (no-blame) culture** means people are encouraged to report errors honestly so the system can be improved; individuals are not punished for honest mistakes (but deliberate unsafe acts are not accepted). Hiding an error is the real danger.
+
+## 6. Fire safety
+Hospitals have many fire risks: oxygen (which makes fires burn much more fiercely), electrical equipment, alcohol hand rub and other flammable liquids, kitchens, and patients who cannot move quickly.
+
+### 6.1 The fire triangle
+A fire needs three things: **heat (ignition), fuel and oxygen**. Removing any one puts the fire out – cooling removes heat, a fire blanket or CO2 removes oxygen, switching off gas removes fuel.
+
+### 6.2 RACE – what to do when you discover a fire
+| Letter | Action |
+|---|---|
+| **R – Rescue** | Remove patients in immediate danger from the fire area (if safe to do so) |
+| **A – Alarm** | Raise the alarm: shout "Fire!", break the glass of the nearest fire alarm call point, phone the hospital emergency number and announce "Code Red" with the exact location |
+| **C – Contain / Confine** | Close all doors and windows to slow the spread of smoke and fire; turn off oxygen to the area **only on instruction** of the nurse in charge or engineer |
+| **E – Extinguish / Evacuate** | Use a fire extinguisher **only if the fire is small** and you are trained and have a safe exit behind you; otherwise **evacuate** as per plan – horizontal evacuation (to the next safe zone on the same floor) first; never use lifts |
+
+### 6.3 PASS – how to use a fire extinguisher
+| Letter | Action |
+|---|---|
+| **P – Pull** | Pull the safety pin (break the seal) |
+| **A – Aim** | Aim the nozzle at the **base** of the fire, not at the flames |
+| **S – Squeeze** | Squeeze the handle (lever) to discharge |
+| **S – Sweep** | Sweep from side to side across the base until the fire is out; stand about 2–3 metres away; watch for re-ignition |
+
+### 6.4 Types of fire and extinguishers
+| Class of fire | Burning material | Suitable extinguisher |
+|---|---|---|
+| A | Ordinary combustibles – paper, wood, cloth, plastics | Water, foam, ABC dry powder |
+| B | Flammable liquids – petrol, oil, alcohol, spirit | Foam, CO2, dry powder |
+| C | Flammable gases – LPG, cooking gas | Dry powder (and shut off the gas supply) |
+| D | Burning metals | Special dry powder |
+| Electrical | Live electrical equipment | **CO2** or dry powder – **never water or foam** |
+| K / F | Cooking oil and fat (kitchen) | Wet chemical; fire blanket |
+
+Know where the extinguishers, fire alarm points, fire exits and evacuation plans are in your area. Never block fire exits or corridors with trolleys or equipment.
+
+## 7. Electrical and chemical safety
+### 7.1 Electrical safety
+- Check plugs, cables and equipment before use; **report and label** damaged items ("Do not use") and remove them from service.
+- Never touch electrical equipment with wet hands; keep fluids away from equipment.
+- Do not overload sockets with multi-plug adaptors; do not run cables across walkways.
+- Pull the **plug** (not the cable) to disconnect.
+- Use only hospital-approved and tested equipment; patients' personal electrical items should be checked as per policy.
+- In case of electric shock: **switch off the power first** (or move the person away using a dry non-conducting object such as wood); never touch the person while they are still in contact with the current; call for help and start CPR if needed.
+
+### 7.2 Chemical safety
+- Know the hazard symbols (corrosive, toxic, flammable, irritant, environmental hazard).
+- Read the label and the **MSDS** (material safety data sheet) before use.
+- Wear the correct PPE (gloves, goggles, apron, mask) when diluting or using chemicals.
+- Store chemicals in labelled, closed original containers, in a locked cupboard, away from food and medicines; flammables away from heat.
+- **Never mix** chemicals (bleach + acid or ammonia → toxic chlorine/chloramine gas).
+- Chemical splash in the eye: rinse with plenty of running water for at least 15 minutes (use the eye-wash station) and report. Splash on skin: remove contaminated clothing and wash with plenty of water.
+- Mercury spills (from old thermometers or BP apparatus) need a special mercury spill kit – never vacuum or sweep with a broom.
+
+## 8. Hospital emergency codes
+Hospitals use **colour codes** announced on the public-address system so that trained teams respond quickly without causing panic among patients and visitors. Codes differ from hospital to hospital, so **learn the list used in your hospital**. Commonly used codes in Indian hospitals (as per NABH-accredited hospital practice):
+| Code | Meaning |
+|---|---|
+| Code Blue | Medical emergency – cardiac or respiratory arrest (adult) |
+| Code Red | Fire |
+| Code Pink | Infant or child abduction |
+| Code Black | Bomb threat |
+| Code Grey (or White in some hospitals) | Violent or aggressive person / security threat |
+| Code Orange | Hazardous material spill or external disaster (varies) |
+| Code Yellow | Mass casualty / disaster (internal or external) – varies |
+| Code Purple | Hostage situation (some hospitals) |
+
+When you hear a code: stay calm, follow your role in the plan, keep corridors clear, and reassure patients without giving alarming details.
+
+## 9. Ergonomics and safe manual handling
+**Ergonomics** is fitting the work to the worker so that tasks can be done safely and comfortably. Back injuries are very common in healthcare workers because of lifting, bending, twisting and moving patients.
+
+### 9.1 Principles of safe manual handling
+- **Assess first** (TILE): the **T**ask, the **I**ndividual (your own capability), the **L**oad (patient's weight, ability to help, pain, lines and tubes), and the **E**nvironment (space, floor, obstacles, bed height).
+- **Avoid lifting the full weight of a patient manually** whenever possible – use equipment: slide sheets, transfer boards, hoists, height-adjustable beds and trolleys.
+- Encourage the patient to **help as much as they can**.
+- Raise the bed to **your waist height** for bedside care; lower it again after care.
+- Keep a **wide, stable base** – feet apart, one foot slightly forward.
+- **Bend your knees and hips, not your back**; keep your back straight and natural.
+- Hold the load **close to your body**.
+- **Do not twist** – turn by moving your feet.
+- Use smooth movements; no jerking.
+- Work as a **team** for heavy tasks; agree on the commands ("Ready, steady, slide").
+- Never lift a patient by the armpits ("drag lift") – it injures the patient's shoulders and your back.
+
+### 9.2 Other ergonomic points
+- Take short breaks from repetitive tasks; stretch.
+- Adjust chair and computer height for documentation work.
+- Wear comfortable, closed, non-slip shoes.
+- Report any back pain early.
+
+(Detailed patient-moving techniques are taught in the subject "Patient Lifting, Moving & Transport" / "Fundamentals of Patient Care".)
+
+## Summary
+- Patient safety means preventing avoidable harm; the six International Patient Safety Goals guide daily practice.
+- Always use two identifiers (name and date of birth/UHID); never the bed number.
+- Prevent falls: low bed, brakes on, call bell in reach, non-slip footwear, toileting rounds, get up slowly; after a fall do not lift at once.
+- Know the medication "Rights" and report side effects; do not give medicines unless authorised.
+- Report incidents and near misses with facts, the same day, in a no-blame culture.
+- Fire: RACE and PASS; CO2 for electrical fires, never water.
+- Learn your hospital's emergency codes; Code Blue = cardiac arrest, Code Red = fire.
+- Safe manual handling: assess (TILE), use equipment, bend knees, keep the load close, do not twist.
+
+## Check your understanding
+1. Name the six International Patient Safety Goals.
+2. Why is the bed number not used as a patient identifier?
+3. List five measures to prevent patient falls.
+4. What is a near miss, and why should it be reported?
+5. Expand RACE and PASS.
+6. Which extinguisher would you use for a fire in an electrical panel?
+7. What do Code Blue and Code Pink usually mean?
+8. Write four principles of safe manual handling.
+
+## Answers
+1. Identify patients correctly; improve effective communication; improve safety of high-alert medications; ensure safe surgery; reduce the risk of HAI; reduce the risk of harm from falls.
+2. Patients change beds and rooms, so a bed number can belong to a different patient; it does not identify the person.
+3. Any five: lowest bed height with brakes on; call bell and items within reach; non-slip footwear; good lighting and dry, clear floors; regular toileting; get up slowly; supervise high-risk patients; educate patient and family.
+4. An error caught before it reached the patient; reporting it shows weak points in the system so they can be fixed before someone is harmed.
+5. RACE – Rescue, Alarm, Contain/Confine, Extinguish/Evacuate. PASS – Pull, Aim, Squeeze, Sweep.
+6. A CO2 extinguisher (or dry powder) – never water.
+7. Code Blue – cardiac/respiratory arrest (medical emergency); Code Pink – infant or child abduction.
+8. Any four: assess the task (TILE); use equipment such as slide sheets/hoists; bed at waist height; wide base; bend knees not back; keep the load close; do not twist; work as a team with clear commands.
+
+=== Practical Guide – Skills Checklists for This Subject
+## How to use this guide
+Each practical below is written as a step-by-step checklist. Read it before your practical class, watch your trainer demonstrate it, and then practise until you can do every step correctly without the paper. Your trainer will assess you using similar checklists.
+
+## Practical 1 – Hand hygiene (WHO technique)
+### A. Alcohol hand rub (20–30 seconds)
+1. Remove watch and jewellery; nails short.
+2. Apply a palmful of rub into a cupped hand.
+3. Palm to palm.
+4. Right palm over left back of hand, fingers interlaced, and vice versa.
+5. Palm to palm, fingers interlaced.
+6. Backs of fingers to opposing palm, fingers interlocked.
+7. Rotational rubbing of each thumb in the opposite palm.
+8. Rotational rubbing of fingertips in the opposite palm, both hands.
+9. Allow to air-dry completely.
+
+### B. Hand wash with soap and water (40–60 seconds)
+1. Wet hands with running water.
+2. Apply enough soap.
+3. Perform all the rubbing steps (as above).
+4. Rinse with fingertips pointing up.
+5. Dry with a single-use towel.
+6. Turn off the tap with the towel; discard the towel.
+
+**Check yourself:** use a fluorescent lotion and UV light box (if available) – any area that still glows was missed.
+
+## Practical 2 – Donning and doffing PPE
+### Donning
+1. Hand hygiene.
+2. Gown: neck to knees, sleeves to wrists, tie at neck and waist.
+3. Mask/respirator: ties/elastics secure, nose band moulded, below chin; N95 seal check.
+4. Goggles/face shield: adjust to fit.
+5. Gloves: cover the gown cuffs.
+
+### Doffing
+1. Gloves: glove-to-glove, then skin-to-skin (fingers under the wrist of the second glove); discard.
+2. Hand hygiene (if hands contaminated) – recommended between steps as per policy.
+3. Goggles/face shield: remove by the headband/sides; place in the reprocessing bin or discard.
+4. Gown: untie, pull from the shoulders touching the inside only, turn inside out, roll and discard.
+5. Mask/respirator: remove by bottom then top ties/elastics without touching the front (respirator outside the room).
+6. Hand hygiene.
+
+**Common mistakes:** touching the face while gloved; removing the mask first; touching the front of the gown; forgetting hand hygiene at the end.
+
+## Practical 3 – Waste segregation exercise with colour-coded bins
+Your trainer will give you a tray of (clean, simulated) items. Place each in the correct bin and say why.
+| Item | Correct bin |
+|---|---|
+| Cotton swab with blood | Yellow |
+| Used gloves | Red |
+| Empty IV bottle and IV set (needle removed) | Red |
+| Used needle / lancet / blade | White puncture-proof container |
+| Broken glass ampoule, empty vial | Blue box |
+| Placenta / tissue | Yellow |
+| Expired tablets | Yellow |
+| Urine bag, catheter | Red |
+| Paper wrapper, food waste | General waste (black / green bin) |
+| Plaster cast soiled with blood | Yellow |
+
+Also practise: tying a bag at three-quarters full, labelling it, closing a sharps container, and reading the colour-coding chart.
+
+## Practical 4 – Blood-spill management
+1. Secure the area; display a sign.
+2. Hand hygiene; wear gloves, apron, goggles/mask.
+3. Pick up any sharps with forceps into the sharps container.
+4. Cover the spill with absorbent paper.
+5. Pour 1 % hypochlorite over the paper gently (or apply granules); leave about 10 minutes.
+6. Scoop/wipe from the outside towards the centre; discard into the yellow bag.
+7. Clean the area with detergent and water; dry.
+8. Discard PPE correctly; hand hygiene; record/report.
+
+## Practical 5 – Preparing hypochlorite solution
+1. Wear gloves, apron and goggles; work in a ventilated area.
+2. Check the strength on the bleach label (for example 5 %).
+3. Calculate: parts of water = (stock % ÷ required %) – 1.
+4. Measure the water first into a plastic container, then add the bleach.
+5. Mix gently; close the lid.
+6. Label: name, strength, date and time, your initials.
+7. Discard after 24 hours.
+
+**Exercise:** prepare 1 litre of 1 % solution and 1 litre of 0.1 % solution from 5 % bleach; show your calculation to the trainer.
+
+## Practical 6 – Fire-extinguisher drill
+1. On hearing/seeing fire: RACE – rescue, alarm ("Code Red" with location), contain, extinguish/evacuate.
+2. Choose the correct extinguisher for the class of fire.
+3. PASS: pull the pin, aim at the base, squeeze, sweep.
+4. Keep an exit behind you; stand 2–3 metres away.
+5. Practise horizontal evacuation of a patient (wheelchair, bed, carry sheet) in a drill.
+
+## Practical 7 – Incident report writing
+Read this scenario: *At 10:30 pm, Mrs A (72 years, Bed 12) was found sitting on the floor beside her bed. She said she slipped while trying to walk to the toilet. The call bell was on the locker out of reach. She complained of pain in the right wrist.*
+
+Write an incident report with: date, time and place; patient identification; what happened (facts only, in simple words); injuries seen; immediate actions (called nurse, did not lift until assessed, vital signs, doctor informed, X-ray ordered); who was informed (nurse in charge, doctor, family); possible contributing factors (call bell out of reach, night-time toileting need); your name, designation and signature.
+
+**Remember:** facts not opinions; no blame; report the same day.
+
+## Practical record
+Write each practical in your practical record book with the date, the steps you performed, what you learned, and your trainer's signature.

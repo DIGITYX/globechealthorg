@@ -1176,6 +1176,12 @@ Route::middleware(\App\Http\Middleware\EnsureCrm::class)->prefix('erp/crm/calls'
 // Students: own fees and receipts.
 Route::get("my-fees", [\App\Http\Controllers\StudentFeeController::class, "index"])->name("my-fees")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
 Route::get("my-fees/receipt/{receiptId}", [\App\Http\Controllers\StudentFeeController::class, "receipt"])->whereNumber('receiptId')->name("my-fees-receipt")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
+// Study material, read-only: admin (all courses) and study centres (their students' courses).
+Route::controller(\App\Http\Controllers\StudyMaterialController::class)->group(function () {
+    Route::get("study-material", "index")->name("study-material");
+    Route::get("study-material/{id}", "course")->whereNumber('id')->name("study-material-course");
+    Route::get("study-material/{id}/lesson/{lessonId}", "course")->whereNumber(['id', 'lessonId'])->name("study-material-lesson");
+});
 // LMS — students ("My Learning").
 Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\App\Http\Controllers\LmsLearnController::class)->group(function () {
     Route::get("learn", "index")->name("learn");

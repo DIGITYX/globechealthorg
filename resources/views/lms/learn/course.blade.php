@@ -93,6 +93,9 @@
                                     <button class="btn btn-lp mt-2" type="submit"><i class="bi bi-send-check me-1"></i>{{ $res ? 'Try again' : 'Submit answers' }}</button>
                                 </form>
                             </div>
+                        @elseif($current->material_id)
+                            <x-lms-material-style />
+                            <div class="lp-text lp-material">{!! \App\Support\LmsMaterials::html($current->body) !!}</div>
                         @else
                             <div class="lp-text">@foreach(preg_split("/\R{2,}/", trim((string) $current->body)) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div>
                         @endif

@@ -40,6 +40,22 @@ Schedule::call($forEach(fn () => \App\Support\FeeReminders::run()))->dailyAt('09
 // Student portal: renewal reminders 30 and 7 days before the portal closes.
 Schedule::call($forEach(fn () => \App\Support\PortalNotifier::reminders()))->dailyAt('09:00')->name('portal-reminders')->withoutOverlapping();
 
+// LMS self-study material: import resources/lms-materials/*.txt (or one file) into every course that has the subject.
+Artisan::command('lms:materials {file?}', function () {
+    $dir = resource_path('lms-materials');
+    $files = $this->argument('file') ? [$this->argument('file')] : glob($dir . '/*.txt');
+    foreach ($files as $f) {
+        $path = is_file($f) ? $f : $dir . '/' . $f;
+        try {
+            $p = \App\Support\LmsMaterials::parse((string) file_get_contents($path));
+            $r = \App\Support\LmsMaterials::import($p);
+            $this->info(basename($path) . ": {$p['subject']} — {$r['units']} units, {$r['words']} words, {$r['modules']} course modules, lessons added {$r['lessons_added']}, updated {$r['lessons_updated']}");
+        } catch (\Throwable $e) {
+            $this->error(basename($path) . ': ' . $e->getMessage());
+        }
+    }
+})->purpose('Import LMS self-study material into the courses');
+
 // GAHSC's own YouTube channel: primary site only.
 Schedule::call(fn () => \App\Support\YoutubeChannel::sync())->dailyAt('04:30')->name('youtube-sync')->withoutOverlapping();
 

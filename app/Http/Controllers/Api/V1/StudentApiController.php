@@ -117,7 +117,7 @@ class StudentApiController extends Controller
 
         $out = ['id' => $l->id, 'title' => $l->title, 'type' => $l->type, 'duration_min' => $l->duration_min, 'completed' => isset($done[$l->id])];
         $out += match ($l->type) {
-            'text' => ['body_html' => $l->body],
+            'text' => ['body_html' => $l->material_id ? \App\Support\LmsMaterials::html($l->body) : $l->body],
             'video' => ['youtube_id' => $l->youtube_id, 'body_html' => $l->body],
             'link' => ['url' => $l->url, 'body_html' => $l->body],
             'pdf' => ['pdf_url' => url('api/v1/learn/' . $id . '/lessons/' . $l->id . '/pdf'), 'body_html' => $l->body],

@@ -34,6 +34,7 @@ class PanelSearchController extends Controller
         ['Exam mode (online / offline)', 'admin-exam-mode', 'centre exam mode'],
         ['Staff & roles', 'admin-staff', 'teacher employee users'],
         ['Learning courses (LMS)', 'lms-manage', 'lms lessons modules'],
+        ['Study material (read all courses)', 'study-material', 'study material syllabus notes lms course lessons read'],
         ['Online classes', 'class-manage', 'meet class schedule'],
         ['ERP fees', 'erp-fees', 'fee accounts dues receipts'],
         ['Fee plans', 'erp-plans', 'fee structure'],
@@ -56,6 +57,7 @@ class PanelSearchController extends Controller
     private const CENTRE_PAGES = [
         ['Centre dashboard (with analytics)', 'center-dashboard', 'home analytics charts reports'],
         ['Fellowship admission (apply, status, certificate & ID card)', 'centre-fellowship-index', 'fellowship fellow fgahsc admission certificate id card'],
+        ['Study material (courses of your students)', 'study-material', 'study material syllabus notes lms course lessons read'],
         ['Security (authenticator app, devices)', 'panel-security', '2fa two factor totp password devices sign out'],
         ['Help & support (ask the office)', 'center-support', 'support ticket complaint grievance help request'],
         ['WhatsApp students (ready messages)', 'wa-bulk', 'whatsapp message send students class reminder'],

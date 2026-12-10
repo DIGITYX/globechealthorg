@@ -91,6 +91,34 @@ class FeeService
         return $prefix . str_pad((string) $n, 6, '0', STR_PAD_LEFT);
     }
 
+    /**
+     * Opens a fee account: copies the plan's instalments as dues from $start.
+     * The (source, enrollment) pair is unique, so a second call for the same
+     * student fails at the database instead of charging twice.
+     */
+    public function openAccount(string $src, string $enr, ?int $planId, Carbon $start, float $discount, ?string $note, string $byType, int $byId): int
+    {
+        $p = $this->students->profile($src, $enr) ?? [];
+        $c = $this->students->contact($src, $enr) ?? [];
+
+        return DB::transaction(function () use ($src, $enr, $planId, $start, $discount, $note, $byType, $byId, $p, $c) {
+            $id = DB::table('erp_fee_accounts')->insertGetId([
+                'student_source' => $src, 'enrollment_no' => $enr, 'student_name' => trim((string) ($c['name'] ?? '')) ?: null,
+                'course_name' => $p['course'] ?? null, 'session' => $p['session'] ?? null, 'centre_name' => $p['institute'] ?? null,
+                'erp_fee_plan_id' => $planId, 'discount' => $discount, 'discount_note' => $note, 'start_date' => $start->toDateString(),
+                'created_by_type' => $byType, 'created_by' => $byId, 'created_at' => now(), 'updated_at' => now(),
+            ]);
+            if ($planId) {
+                foreach (DB::table('erp_fee_plan_items')->where('erp_fee_plan_id', $planId)->orderBy('due_after_months')->orderBy('position')->get() as $i => $it) {
+                    DB::table('erp_fee_dues')->insert(['erp_fee_account_id' => $id, 'label' => $it->label, 'amount' => $it->amount,
+                        'due_date' => $start->copy()->addMonths($it->due_after_months)->toDateString(), 'position' => $i + 1, 'created_at' => now(), 'updated_at' => now()]);
+                }
+            }
+
+            return $id;
+        });
+    }
+
     /** Students matching an enrollment no. (exact) or a name (part), across every student table. */
     public function searchStudents(string $q, int $limit = 25): Collection
     {

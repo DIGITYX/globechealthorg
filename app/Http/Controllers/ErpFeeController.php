@@ -57,7 +57,26 @@ class ErpFeeController extends Controller
         $recent = DB::table('erp_receipts as r')->join('erp_fee_accounts as a', 'a.id', '=', 'r.erp_fee_account_id')
             ->orderByDesc('r.id')->limit(12)->get(['r.*', 'a.student_name', 'a.enrollment_no']);
 
-        return view('erp.fees.dashboard', ['actor' => self::actor(), 'stats' => $stats + compact('outstanding', 'overdue', 'dueCount'), 'recent' => $recent, 'modes' => FeeService::MODES, 'fyLabel' => $fyStart->year . '-' . substr((string) ($fyStart->year + 1), 2)]);
+        $auto = \App\Support\FeeAutoOpen::settings();
+        $auto['opened'] = DB::table('erp_fee_accounts')->where('created_by_type', 'system')->count();
+
+        return view('erp.fees.dashboard', ['actor' => self::actor(), 'stats' => $stats + compact('outstanding', 'overdue', 'dueCount'), 'recent' => $recent, 'modes' => FeeService::MODES, 'fyLabel' => $fyStart->year . '-' . substr((string) ($fyStart->year + 1), 2), 'auto' => $auto]);
+    }
+
+    /** Fee accounts for new admissions: on/off, from when, centre students too. */
+    public function saveAuto(Request $request)
+    {
+        $actor = self::actor();
+        $data = $request->validate(['on' => 'nullable|boolean', 'from' => 'nullable|required_if:on,1|date', 'centre' => 'nullable|boolean'],
+            ['from.required_if' => 'Choose the date from which new admissions get a fee account.']);
+        $on = (bool) ($data['on'] ?? false);
+        // The date is an Indian date: accounts start for students added from 00:00 IST that day.
+        $from = $on ? Carbon::parse($data['from'], self::TZ)->startOfDay()->utc() : null;
+        \App\Support\FeeAutoOpen::save($on, $from, (bool) ($data['centre'] ?? false), $actor['id']);
+        $this->audit('erp.auto_open_settings', 'fees:auto', ['on' => $on, 'from' => $from?->toDateTimeString(), 'centre' => (bool) ($data['centre'] ?? false)]);
+        $r = $on ? \App\Support\FeeAutoOpen::run() : ['opened' => 0, 'no_plan' => []];
+
+        return back()->with('success', $on ? 'Saved. New admissions now get a fee account automatically.' . ($r['opened'] ? " Opened just now: {$r['opened']}." : '') : 'Saved. New admissions no longer get a fee account automatically.');
     }
 
     // ------------------------------------------------------------ plans
@@ -331,26 +350,10 @@ class ErpFeeController extends Controller
     private function createAccount(string $src, string $enr, ?int $planId, Carbon $start, float $discount, ?string $note): int
     {
         $actor = self::actor();
-        $p = $this->students->profile($src, $enr) ?? [];
-        $c = $this->students->contact($src, $enr) ?? [];
+        $id = $this->fees->openAccount($src, $enr, $planId, $start, $discount, $note, $actor['type'], (int) $actor['id']);
+        $this->audit('erp.account_opened', 'account:' . $id, ['plan' => $planId]);
 
-        return DB::transaction(function () use ($src, $enr, $planId, $start, $discount, $note, $actor, $p, $c) {
-            $id = DB::table('erp_fee_accounts')->insertGetId([
-                'student_source' => $src, 'enrollment_no' => $enr, 'student_name' => trim((string) ($c['name'] ?? '')) ?: null,
-                'course_name' => $p['course'] ?? null, 'session' => $p['session'] ?? null, 'centre_name' => $p['institute'] ?? null,
-                'erp_fee_plan_id' => $planId, 'discount' => $discount, 'discount_note' => $note, 'start_date' => $start->toDateString(),
-                'created_by_type' => $actor['type'], 'created_by' => $actor['id'], 'created_at' => now(), 'updated_at' => now(),
-            ]);
-            if ($planId) {
-                foreach (DB::table('erp_fee_plan_items')->where('erp_fee_plan_id', $planId)->orderBy('due_after_months')->orderBy('position')->get() as $i => $it) {
-                    DB::table('erp_fee_dues')->insert(['erp_fee_account_id' => $id, 'label' => $it->label, 'amount' => $it->amount,
-                        'due_date' => $start->copy()->addMonths($it->due_after_months)->toDateString(), 'position' => $i + 1, 'created_at' => now(), 'updated_at' => now()]);
-                }
-            }
-            $this->audit('erp.account_opened', 'account:' . $id, ['plan' => $planId]);
-
-            return $id;
-        });
+        return $id;
     }
 
     private function findPlan(int $id): object

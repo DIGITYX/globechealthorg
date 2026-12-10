@@ -24,6 +24,39 @@
         <div class="erp-kpi warn"><div class="k">Overdue · {{ $stats['dueCount'] }} student(s)</div><div class="v">{{ $inr($stats['overdue']) }}</div></div>
         <div class="erp-kpi"><div class="k">Fee accounts</div><div class="v">{{ $stats['accounts'] }}</div></div>
     </div>
+    <div class="pp-card mb-3">
+        <h2>Fee accounts for new admissions</h2>
+        <p class="small text-muted">When this is on, every student approved with an enrollment no. who was added on or after the date below gets a fee account from their course's <a href="{{ route('erp-plans') }}">fee plan</a>, within 10 minutes. Students added before that date are never charged. Courses without an active plan are skipped.</p>
+        <form method="POST" action="{{ route('erp-fees-auto') }}" class="row g-2 align-items-end">
+            @csrf
+            <div class="col-auto">
+                <div class="form-check form-switch mb-2">
+                    <input type="hidden" name="on" value="0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="fa-on" name="on" value="1" @checked($auto['on'])>
+                    <label class="form-check-label fw-semibold" for="fa-on">On</label>
+                </div>
+            </div>
+            <div class="col-auto">
+                <label class="form-label small mb-1" for="fa-from">New admissions from</label>
+                <input type="date" class="form-control form-control-sm" id="fa-from" name="from" value="{{ $auto['from'] ? $auto['from']->copy()->setTimezone('Asia/Kolkata')->toDateString() : now('Asia/Kolkata')->toDateString() }}">
+            </div>
+            <div class="col-auto">
+                <div class="form-check mb-2">
+                    <input type="hidden" name="centre" value="0">
+                    <input class="form-check-input" type="checkbox" id="fa-centre" name="centre" value="1" @checked($auto['centre'])>
+                    <label class="form-check-label" for="fa-centre">Include students entered by study centres</label>
+                </div>
+            </div>
+            <div class="col-auto"><button class="btn btn-sm btn-brand">Save</button></div>
+        </form>
+        <p class="small mb-0 mt-2">
+            @if($auto['on'])
+                <span class="badge text-bg-success">On</span> since {{ $auto['from']->copy()->setTimezone('Asia/Kolkata')->format('d M Y') }}{{ $auto['centre'] ? ', centre students included' : ', head-office and online admissions only' }} · opened automatically so far: {{ $auto['opened'] }}
+            @else
+                <span class="badge text-bg-secondary">Off</span> No fee account is opened automatically.
+            @endif
+        </p>
+    </div>
     <div class="pp-card">
         <h2>Latest receipts</h2>
         @if($recent->isEmpty())

@@ -31,6 +31,9 @@ Schedule::call($forEach(fn () => \App\Http\Controllers\ErpOfficeController::prun
 // Morning list of enquiry calls due today, to each counsellor and the admin.
 Schedule::call($forEach(fn () => \App\Support\Telecalling::morningReminder()))->dailyAt('09:15')->timezone('Asia/Kolkata')->name('crm-call-reminder')->withoutOverlapping();
 
+// Student fees: fee accounts for new admissions (Fees dashboard switch).
+Schedule::call($forEach(fn () => \App\Support\FeeAutoOpen::run()))->everyTenMinutes()->name('fee-auto-open')->withoutOverlapping();
+
 // Popular Stories: pick up new uploads from the YouTube channel's RSS feed.
 // Student portal: renewal reminders 30 and 7 days before the portal closes.
 Schedule::call($forEach(fn () => \App\Support\PortalNotifier::reminders()))->dailyAt('09:00')->name('portal-reminders')->withoutOverlapping();

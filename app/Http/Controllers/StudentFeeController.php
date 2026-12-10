@@ -15,6 +15,7 @@ class StudentFeeController extends Controller
             session(['student_return' => route('my-fees')]);
             return redirect()->route('Studentlogin')->with('failed', 'Please sign in to see your fees.');
         }
+        \App\Support\FeeAutoOpen::forStudent($me['source'], $me['enrollment_no']);   // a new admission may not have been picked up yet
         $account = DB::table('erp_fee_accounts')->where('student_source', $me['source'])->where('enrollment_no', $me['enrollment_no'])->first();
 
         return view('erp.fees.student', ['me' => $me, 'a' => $account, 's' => $account ? $fees->summary($account) : null, 'modes' => FeeService::MODES]);

@@ -1082,6 +1082,7 @@ Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/fees'
     Route::post("accounts/{id}/receipts/{receiptId}/cancel", "cancelReceipt")->whereNumber(['id', 'receiptId'])->name("erp-receipt-cancel");
     Route::get("receipts/{receiptId}", "receipt")->whereNumber('receiptId')->name("erp-receipt");
     Route::get("dues", "dues")->name("erp-dues");
+    Route::post("auto-open", "saveAuto")->name("erp-fees-auto");
 });
 // ERP — expenses, other income, income & expense report (admin or Accounts staff).
 Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/finance')->controller(\App\Http\Controllers\ErpFinanceController::class)->group(function () {

@@ -1,0 +1,900 @@
+SUBJECT: Health Education & Behaviour Change Communication
+
+=== Unit 1 – Principles of Health Education: Study Notes
+## What you will learn in this unit
+- What health education and health promotion are
+- Aims and objectives of health education
+- Principles of learning applied to health education
+- Determinants of health behaviour
+- The Health Belief Model
+- The Stages of Change (Transtheoretical) Model and other behaviour theories
+
+> Why this matters to you: many of the world's leading causes of death and disability are linked to behaviours such as tobacco use, unhealthy diet, physical inactivity, harmful alcohol use, unsafe sex and poor hygiene. Health workers who can teach and inspire change prevent disease more effectively than medicines alone.
+
+## 1. What is health education?
+- **Health education** is any combination of **learning experiences** designed to help individuals and communities improve their health by **increasing knowledge** or **influencing attitudes and behaviour** (WHO).
+- The **classic definition** (Grout) describes health education as "translating what is known about health into desirable individual and community behaviour patterns by means of an educational process".
+- **Health promotion** (WHO **Ottawa Charter**, 1986): "the process of enabling people to increase control over, and to improve, their health". It is broader than health education, and includes policies, environments and community action.
+- **The five action areas of the Ottawa Charter**:
+  1. **Build healthy public policy** (for example tobacco taxes, food labelling, road safety laws).
+  2. **Create supportive environments** (safe water, smoke-free places, parks).
+  3. **Strengthen community action** (community participation and empowerment).
+  4. **Develop personal skills** (health education, life skills).
+  5. **Reorient health services** towards prevention and promotion.
+- **Three strategies**: **advocate**, **enable** and **mediate**.
+- **Later milestones**:
+  - The **Jakarta Declaration** (1997).
+  - The **Shanghai Declaration** on health promotion (2016): good governance, healthy cities and **health literacy**.
+  - The **Geneva Charter for Well-being** (2021).
+- **Health literacy** (WHO): the personal knowledge and competencies that enable people to **access, understand, appraise and use** information and services to make decisions about health. Low health literacy is linked to poorer health outcomes.
+- **Approaches to health education**:
+| Approach | Description | Example |
+|---|---|---|
+| **Regulatory** | Laws and regulations | Helmet laws, ban on smoking in public places |
+| **Service** | Providing services to people | Immunisation camps |
+| **Health education** | Informing and motivating people to adopt healthy behaviour voluntarily | Talks on hand washing |
+| **Primary health care / participatory** | Community involvement in identifying needs and solutions | Village health committees planning sanitation |
+
+## 2. Aims and objectives of health education
+- **Aims**:
+  1. **Inform**: increase knowledge about health, disease prevention and services.
+  2. **Motivate**: encourage people to want to change their behaviour.
+  3. **Guide into action**: help people adopt and maintain healthy practices.
+  4. **Empower**: help individuals and communities take responsibility for their health and participate in decisions.
+  5. **Promote proper use of health services**.
+- **Objectives** can be classified using **Bloom's taxonomy**:
+  - **Cognitive (knowledge)**: knowing, understanding, applying. Example: "Mothers will be able to list three danger signs of dehydration."
+  - **Affective (attitudes, values)**. Example: "Participants will express willingness to use ORS."
+  - **Psychomotor (skills)**. Example: "Mothers will prepare ORS correctly."
+- Objectives should be **SMART**: Specific, Measurable, Achievable, Relevant, Time-bound.
+
+## 3. Principles of health education
+| Principle | Meaning | Application |
+|---|---|---|
+| **Credibility** | Message must be accurate, consistent with scientific knowledge and come from a trusted source | Use up-to-date, evidence-based information; train local trusted people |
+| **Interest** | People learn what interests them and meets their felt needs | Start with community priorities; use stories and examples |
+| **Participation** | Active involvement increases learning and commitment | Discussions, demonstrations, role-plays, community planning |
+| **Motivation** | People need a desire to learn and change | Link messages to their goals (children's health, income, appearance) |
+| **Comprehension** | Use language and concepts people understand | Local language, simple words, pictures; avoid jargon |
+| **Reinforcement** | Repetition at intervals improves retention | Repeat key messages through different channels over time |
+| **Learning by doing** | Practical experience is remembered best | Demonstrations with practice ("I hear and I forget, I see and I remember, I do and I understand") |
+| **Known to unknown** | Start from what people already know | Build on existing beliefs and practices |
+| **Setting an example** | Health workers should model healthy behaviour | Not smoking, hand washing |
+| **Good human relations** | Trust, respect and empathy | Friendly, non-judgemental approach |
+| **Feedback** | Two-way communication to check understanding | Questions, teach-back |
+| **Leaders** | Influential people help spread messages | Involve community and religious leaders, teachers |
+| **Soil, seed and sower** | People (soil), message (seed), educator (sower) must all be right | Understand the audience, design good messages, train educators |
+
+## 4. Principles of learning (adult learning)
+- **Adults learn best** when (Malcolm Knowles' andragogy):
+  - They see the **relevance** to their lives.
+  - Learning is **problem-centred**.
+  - It builds on their **experience**.
+  - They are **involved** in planning.
+  - It respects their autonomy.
+- **Learning styles**:
+  - People learn through **seeing** (visual), **hearing** (auditory) and **doing** (kinaesthetic). Use a mix.
+  - The **cone of experience** (Edgar Dale) suggests that active methods (doing, simulating, discussing) lead to deeper learning than reading or listening alone. The specific percentages often quoted are not evidence-based.
+- **Conditions for learning**:
+  - Comfortable environment.
+  - Short sessions.
+  - Clear objectives.
+  - Small amounts of information.
+  - Repetition.
+  - Practice.
+  - Positive feedback.
+  - Addressing barriers (hunger, fatigue, worry, hearing and vision problems).
+- **Kolb's experiential learning cycle**:
+  1. Concrete experience.
+  2. Reflective observation.
+  3. Abstract conceptualisation.
+  4. Active experimentation.
+
+## 5. Determinants of health behaviour
+- **Behaviour** is influenced by many factors at different levels. The **socio-ecological model** (Bronfenbrenner; McLeroy) describes five levels:
+| Level | Examples |
+|---|---|
+| **Individual (intrapersonal)** | Knowledge, attitudes, beliefs, skills, self-efficacy, age, gender, personality |
+| **Interpersonal** | Family, friends, peers, social networks, social norms |
+| **Organisational / institutional** | Schools, workplaces, health facilities, religious institutions – rules, policies |
+| **Community** | Community norms, leaders, culture, availability of services, built environment |
+| **Policy / societal** | Laws, regulations, taxes, economic conditions, media |
+- **Social determinants of health** (WHO Commission on Social Determinants of Health, 2008): the conditions in which people are born, grow, live, work and age – income, education, employment, housing, gender, social inclusion, access to health care.
+- **The PRECEDE–PROCEED model** (Green and Kreuter) groups behavioural determinants as:
+  - **Predisposing factors**: knowledge, attitudes, beliefs, values, perceptions that motivate behaviour.
+  - **Enabling factors**: skills, resources, accessibility, availability of services that make behaviour possible.
+  - **Reinforcing factors**: rewards, feedback and support from family, peers and health workers that sustain behaviour.
+- **Culture and beliefs**:
+  - Food taboos during pregnancy.
+  - Beliefs about the causes of illness.
+  - Traditional healers.
+  - Gender roles (who decides on health care).
+  - Religious beliefs.
+  - **Work with, not against, culture**: identify harmful, neutral and beneficial practices.
+- **Why knowledge alone is not enough**: people may know that smoking is harmful but still smoke because of addiction, stress, social norms, advertising, low self-efficacy or lack of support. This is the **knowledge–behaviour gap**.
+
+## 6. The Health Belief Model (HBM)
+- Developed in the **1950s** by social psychologists in the **US Public Health Service** (Hochbaum, Rosenstock, Kegels) to explain why people did not use free TB screening.
+- **Constructs**:
+| Construct | Meaning | Example (cervical cancer screening) | How to influence |
+|---|---|---|---|
+| **Perceived susceptibility** | Belief about the chance of getting the condition | "Women like me can get cervical cancer" | Share local data, personalise risk |
+| **Perceived severity** | Belief about how serious the condition is | "Cervical cancer can kill and affect my family" | Explain consequences (without excessive fear) |
+| **Perceived benefits** | Belief that action will reduce risk | "Screening can detect problems early, when treatable" | Explain effectiveness of the action |
+| **Perceived barriers** | Belief about costs and obstacles of the action | "It's embarrassing; it's far; it costs money" | Reduce barriers: female staff, nearby camps, free services, reassurance |
+| **Cues to action** | Triggers prompting action | Reminder SMS, a friend's diagnosis, health worker visit, campaign | Provide reminders, campaigns |
+| **Self-efficacy** (added later) | Confidence in one's ability to take action | "I know where to go and can arrange it" | Give clear instructions, demonstrations, support |
+| **Modifying factors** | Age, gender, education, culture, knowledge | — | Tailor messages |
+- **Key idea**: people act when they believe they are **at risk**, the condition is **serious**, the action is **beneficial**, the **barriers are manageable**, they have **cues to act**, and they feel **able** to act.
+- **Limitations**:
+  - It assumes rational decision-making.
+  - It does not fully account for emotions, habits, social norms or environmental factors.
+
+## 7. The Stages of Change (Transtheoretical Model)
+- Developed by **James Prochaska and Carlo DiClemente** (late 1970s–1980s) from studies of smokers who quit.
+- **Behaviour change is a process through stages**, not a single event.
+| Stage | Description | Health education approach |
+|---|---|---|
+| **1. Precontemplation** | Not intending to change in the next 6 months; may be unaware or resistant ("I don't have a problem") | Raise awareness; personalise information; avoid lecturing; build rapport |
+| **2. Contemplation** | Intending to change within 6 months; aware of pros and cons; ambivalent ("I know I should, but…") | Explore ambivalence; decisional balance (pros and cons); motivational interviewing; increase self-efficacy |
+| **3. Preparation** | Intending to act soon (within a month); may have taken small steps | Help make a concrete plan; set a quit date; identify support; remove barriers |
+| **4. Action** | Has changed behaviour within the last 6 months | Support, praise, problem-solve difficulties, reinforce, avoid triggers |
+| **5. Maintenance** | Sustained change for more than 6 months | Relapse prevention, reinforce benefits, ongoing support |
+| **(6. Termination)** | No temptation; complete confidence (rare for many behaviours) | — |
+| **Relapse** | Returning to old behaviour – common, part of the cycle | Normalise, learn from it, re-engage without blame |
+- **Processes of change**: consciousness raising, dramatic relief, self-re-evaluation, environmental re-evaluation, self-liberation (commitment), helping relationships, counter-conditioning, stimulus control, reinforcement management, social liberation.
+- **Decisional balance**: weighing pros vs cons of change – pros increase as people move forward.
+- **Application**: **tailor messages to the stage**. A one-size-fits-all message ("Quit now!") suits only those in the preparation stage.
+
+## 8. Other behaviour change theories
+| Theory | Key ideas | Application |
+|---|---|---|
+| **Social Cognitive Theory** (Bandura) | Behaviour results from interaction of personal factors, behaviour and environment (reciprocal determinism); learning by observing models; **self-efficacy**; outcome expectations | Peer educators, demonstrations, role models, building skills and confidence |
+| **Theory of Planned Behaviour** (Ajzen) | **Intention** is the main predictor of behaviour; intention is shaped by **attitudes**, **subjective norms** (what important others think) and **perceived behavioural control** | Change attitudes, show that respected others approve, increase sense of control |
+| **Diffusion of Innovations** (Rogers) | New ideas spread through populations over time: innovators (2.5 %), early adopters (13.5 %), early majority (34 %), late majority (34 %), laggards (16 %) | Work with opinion leaders and early adopters; make innovations simple, compatible, observable, trialable and advantageous |
+| **COM-B model / Behaviour Change Wheel** (Michie, 2011) | Behaviour (B) needs **Capability** (physical and psychological), **Opportunity** (physical and social) and **Motivation** (reflective and automatic) | Diagnose which component is missing and select interventions (education, training, persuasion, incentives, environmental restructuring, enablement) |
+| **Social norms theory** | People's behaviour is influenced by perceptions of what others do and approve of | Correct misperceptions ("Most mothers in this village now give ORS") |
+| **Nudge theory** (Thaler and Sunstein) | Small changes in the "choice architecture" influence behaviour without restricting choice | Placing healthy food at eye level, default options, reminders |
+
+## Summary
+- Health education provides learning experiences to improve knowledge, attitudes and behaviour; health promotion (Ottawa Charter) also includes healthy public policy, supportive environments, community action, personal skills and reoriented health services; health literacy is essential.
+- Aims: inform, motivate, guide into action, empower, promote use of services; objectives are cognitive, affective and psychomotor and SMART.
+- Principles: credibility, interest, participation, motivation, comprehension, reinforcement, learning by doing, known to unknown, example, good relations, feedback, leaders.
+- Adults learn best with relevant, problem-centred, participatory methods using multiple senses and practice.
+- Behaviour is shaped at individual, interpersonal, organisational, community and policy levels; predisposing, enabling and reinforcing factors; knowledge alone is insufficient.
+- Health Belief Model: perceived susceptibility, severity, benefits, barriers, cues to action, self-efficacy.
+- Stages of Change: precontemplation, contemplation, preparation, action, maintenance (relapse) – tailor messages to stage.
+- Other theories: Social Cognitive Theory, Theory of Planned Behaviour, Diffusion of Innovations, COM-B, social norms, nudges.
+
+## Check your understanding
+1. Distinguish health education from health promotion.
+2. List the five action areas of the Ottawa Charter.
+3. Write a SMART cognitive and a psychomotor objective for a session on hand washing.
+4. List six principles of health education.
+5. What are predisposing, enabling and reinforcing factors? Give an example of each.
+6. Name the constructs of the Health Belief Model and apply them to measles vaccination.
+7. Name the stages of change and suggest an approach for a smoker in the contemplation stage.
+8. What are the three components of the COM-B model?
+
+## Answers
+1. Health education provides learning experiences to change knowledge, attitudes and behaviour; health promotion is broader – enabling people to increase control over their health through education plus policies, environments, community action and health services.
+2. Build healthy public policy, create supportive environments, strengthen community action, develop personal skills, reorient health services.
+3. Cognitive: "By the end of the session, participants will be able to state the five critical times for hand washing with soap." Psychomotor: "By the end of the session, participants will demonstrate the steps of hand washing with soap and water correctly."
+4. Any six: credibility, interest, participation, motivation, comprehension, reinforcement, learning by doing, known to unknown, setting an example, good human relations, feedback, involving leaders.
+5. Predisposing: knowledge and beliefs (knowing vaccines prevent measles); enabling: access and skills (nearby vaccination session); reinforcing: support and rewards (praise from health worker, family approval).
+6. Susceptibility (my child could get measles), severity (measles can cause pneumonia, blindness, death), benefits (vaccine prevents measles), barriers (distance, fear of side effects, lost wages), cues to action (reminder by ASHA, campaign), self-efficacy (knowing the date and place and being able to go).
+7. Precontemplation, contemplation, preparation, action, maintenance (relapse). For contemplation: explore ambivalence, discuss pros and cons, use motivational interviewing, increase confidence and offer support.
+8. Capability, Opportunity, Motivation.
+
+=== Unit 2 – Methods and Media of Health Education: Study Notes
+## What you will learn in this unit
+- Individual, group and mass methods of health education
+- The health talk
+- Demonstration
+- Role-play and street play (street theatre)
+- Posters, flip charts, leaflets and videos
+- Social media and mHealth
+- Choosing the right method and media
+
+> Why this matters to you: the same message can succeed or fail depending on how it is delivered. A demonstration convinces mothers far more than a lecture; a street play reaches people who would never attend a meeting; a WhatsApp video can reach thousands. Choosing and using methods well multiplies your impact.
+
+## 1. Classification of methods
+| Method | Description | Advantages | Limitations | Examples |
+|---|---|---|---|---|
+| **Individual (personal) approach** | One-to-one communication between health worker and person | Personal, two-way, tailored, private, addresses individual concerns; most effective for behaviour change | Time-consuming; reaches few people | Counselling, home visits, consultation, bedside teaching, telephone counselling |
+| **Group approach** | Health worker with a small group (often about 10–20 people) | Participation, peer influence, sharing experiences, efficient | Needs skill to manage; some may not speak | Health talk, group discussion, demonstration, role-play, workshop, panel discussion, symposium, focus group |
+| **Mass approach** | Communication to large numbers through media | Wide reach, quick, raises awareness, sets agenda | One-way, limited feedback, less personal, less effective for complex behaviour change alone | Television, radio, newspapers, posters, hoardings, internet, social media, exhibitions, campaigns, street plays |
+- **Combination** of methods (individual + group + mass) is most effective.
+
+## 2. Group methods in detail
+| Method | Description | Use |
+|---|---|---|
+| **Health talk (lecture)** | A short talk to a group | Giving information |
+| **Group discussion** | Small group (about 6–12) exchange ideas under a facilitator | Sharing experiences, changing attitudes |
+| **Panel discussion** | A few experts discuss a topic before an audience, followed by questions | Different viewpoints |
+| **Symposium** | Series of short speeches by experts on aspects of a topic | Professional audiences |
+| **Workshop** | Small groups working on problems over several sessions | Skill-building, planning |
+| **Seminar** | Participants present and discuss topics | Students, professionals |
+| **Conference** | Large meeting of people to discuss common problems | Professionals |
+| **Brainstorming** | Group generates many ideas without criticism | Problem solving |
+| **Role-play** | Participants act out situations | Practising skills, exploring attitudes |
+| **Demonstration** | Showing how to do something step by step | Teaching skills |
+| **Focus group discussion (FGD)** | Guided discussion (6–10 people) to explore beliefs and opinions | Research, needs assessment, message testing |
+| **Case study** | Analysing a real-life example | Problem solving |
+
+## 3. The health talk
+- **Purpose**: to inform a group about a health topic in a short, interesting, interactive session.
+### 3.1 Planning
+- **Know the audience**: who they are, their number, language, literacy, beliefs and interests.
+- **Choose the topic** based on felt needs and priorities; set clear SMART objectives.
+- **Decide content**: limit to **3–5 key messages**; simple, practical, accurate.
+- **Plan duration**: usually **15–20 minutes** (attention span), plus time for questions.
+- **Prepare aids**: flip chart, posters, models, real objects (for example ORS packet, mosquito net).
+- **Arrange venue and time** convenient for the audience (for example after work, not during harvest).
+### 3.2 Delivering
+1. **Introduction (about 2–3 minutes)**: greet, introduce yourself, state the topic and why it matters to them; capture attention with a question, story or picture.
+2. **Body (about 10–15 minutes)**:
+   - Start from what people know ("What do you do when a child has diarrhoea?").
+   - Present key messages in logical order, one at a time.
+   - Use local language, simple words, examples and stories.
+   - Use visual aids at the right moments.
+   - Involve the audience: questions, discussion, volunteers.
+   - Address myths respectfully.
+3. **Conclusion (about 2–3 minutes)**: summarise key messages; state the action you want them to take ("Give ORS and continue feeding; come to the health centre if…").
+4. **Questions and discussion**: answer honestly; if you don't know, say so and find out.
+5. **Evaluation**: ask questions to check understanding (teach-back); note observations; follow up.
+### 3.3 Tips for an effective speaker
+- Speak clearly and loudly enough; vary voice; make eye contact with all; stand where all can see; move naturally; show enthusiasm; avoid reading from notes; avoid jargon; respect time; be culturally sensitive; dress appropriately; never ridicule beliefs.
+
+## 4. Demonstration
+- **Demonstration** is a carefully prepared presentation showing **how to perform a skill or procedure** step by step – "learning by seeing and doing".
+- **Uses**: preparing ORS, hand washing, breastfeeding positions, preparing complementary food, using a mosquito net, brushing teeth, using a condom (with models), measuring blood pressure or blood sugar, first aid, making a low-cost water filter.
+- **Types**:
+  - **Method demonstration**: how to do something.
+  - **Result demonstration**: showing the outcome of a practice (for example a healthy child after good feeding, a kitchen garden).
+### Steps
+1. **Prepare**: practise beforehand; gather all materials (use items available locally); arrange so everyone can see.
+2. **Introduce**: explain the purpose and importance.
+3. **Demonstrate slowly**, step by step, explaining each step and why it matters; check that all can see.
+4. **Repeat** the demonstration if needed.
+5. **Return demonstration**: ask participants to perform it themselves; observe, give positive feedback and correct errors kindly.
+6. **Summarise** key steps; give a handout or pictorial card if available.
+7. **Follow up** at home visits to see if the practice is adopted.
+- **Example – preparing ORS (WHO low-osmolarity ORS)**:
+  1. Wash hands with soap and water.
+  2. Use a clean container and **1 litre** of safe drinking water (boiled and cooled if necessary).
+  3. Empty one full **ORS packet** into the water and stir until dissolved.
+  4. Give small frequent sips (or by spoon for infants); continue feeding and breastfeeding.
+  5. Use within **24 hours**; prepare fresh solution daily.
+  6. Give **zinc** tablets as advised (for children, usually for 10–14 days).
+  7. Seek care if danger signs: unable to drink, repeated vomiting, blood in stool, very sleepy or unconscious, sunken eyes, fever, no improvement.
+
+## 5. Role-play and street play
+### 5.1 Role-play
+- Participants **act out a real-life situation** (for example a mother convincing her mother-in-law to allow exclusive breastfeeding; a health worker counselling a smoker).
+- **Benefits**: practise communication skills, explore attitudes and feelings, experience other viewpoints, rehearse difficult conversations.
+- **Steps**: set the scene and roles; brief participants; act (5–10 minutes); stop; **debrief** (How did you feel? What worked? What could be different?); relate to real life.
+### 5.2 Street play (street theatre / nukkad natak)
+- A **short, lively drama performed in public spaces** (markets, bus stands, village squares) using simple props, songs, music, humour and local language to convey health messages.
+- **Advantages**: attracts large crowds including people who would not attend meetings, entertaining, culturally appropriate, reaches low-literacy audiences, emotional impact, low cost, participatory.
+- **Steps for creating a street play**:
+  1. **Choose the theme and key messages** (for example dengue prevention, girls' education, tobacco, anaemia).
+  2. **Research** local beliefs, problems and language.
+  3. **Write a simple script** (10–20 minutes) with a story and relatable characters, conflict and resolution, a **clear call to action**; include songs, slogans and humour.
+  4. **Cast and rehearse**; use loud voices, exaggerated actions, minimal props, bright costumes; form a circle with the audience.
+  5. **Obtain permission** from local authorities if needed.
+  6. **Perform**: gather the crowd with drums or songs; perform; end with key messages.
+  7. **Interact** with the audience afterwards: questions, quiz, distribute leaflets, link to services.
+  8. **Evaluate**: audience size, reactions, questions, follow-up uptake.
+- **Other folk media**: puppetry, folk songs, storytelling, magic shows, *kathputli*, *burra katha*, *jatra* – adapt to local culture.
+
+## 6. Print and visual media
+### 6.1 Posters
+- **Purpose**: attract attention and convey **one simple message** quickly.
+- **Design principles**:
+  - **One idea** per poster.
+  - **Few words** (a short headline/slogan – often under about 10 words).
+  - **Large, clear picture** relevant to the audience (local people, clothing, settings).
+  - **Large, readable letters**; high contrast colours.
+  - **Clear call to action** ("Sleep under a mosquito net every night").
+  - Include where to get help (helpline, health centre).
+  - **Pre-test** with the target audience.
+  - Place at eye level where people wait or pass (health centres, schools, markets); replace when faded.
+### 6.2 Flip charts
+- A series of large pictures bound together, shown one by one during a talk; the presenter's side has notes for each picture.
+- **Advantages**: portable, inexpensive, sequential storytelling, focuses attention, useful for small groups and home visits, no electricity needed.
+- **Using a flip chart**: stand beside it, face the audience; show one picture at a time; ask "What do you see?" before explaining; involve the audience; don't read the notes word-for-word.
+- **Designing**: about 6–10 pages; one message per page; simple pictures; logical sequence (problem → causes → prevention → action).
+### 6.3 Leaflets, pamphlets and booklets
+- Take-home reminders; simple language, short sentences, bullet points, pictures, local language; suitable for literate audiences or for family members to read.
+### 6.4 Other visual aids
+| Aid | Notes |
+|---|---|
+| **Real objects and models** | Very effective (ORS packet, food items, condom and models, dental models, pelvis model) |
+| **Charts and graphs** | Show data (for example vaccination coverage) |
+| **Flannel graphs / magnetic boards** | Pictures stuck on and moved to tell a story |
+| **Photographs** | Realistic; obtain consent for images of people |
+| **Exhibitions** | Displays for events and health melas |
+| **Wall paintings and hoardings** | Long-lasting mass messages |
+### 6.5 Audio-visual media
+- **Videos and films**: powerful, emotional, can show real situations and demonstrations; need equipment and electricity; follow with discussion.
+- **Slide presentations (PowerPoint)**: for literate audiences; follow good design principles.
+- **Radio**: wide reach including rural areas; community radio stations; jingles, dramas, phone-in programmes.
+- **Television**: wide reach; spots, serials (for example entertainment-education programmes).
+- **Audio messages**: loudspeakers, recorded messages played in health centres.
+
+## 7. Social media and mHealth
+- **Social media** (WhatsApp, Facebook, Instagram, YouTube, X/Twitter) and **mobile health (mHealth)** tools reach very large audiences quickly and allow two-way interaction.
+- **Uses**:
+  - Health information campaigns (short videos, infographics, reels).
+  - **SMS and voice reminders** (vaccination dates, medicine adherence, antenatal visits).
+  - **WhatsApp groups** for health workers, mothers' groups, patient support groups.
+  - **Chatbots** answering common questions.
+  - Apps for self-management (diabetes, pregnancy, mental health, quitting tobacco).
+  - Live sessions and webinars.
+  - Countering misinformation; rapid communication in outbreaks.
+- **Advantages**: wide, fast, low cost, interactive, can target specific groups, visual and engaging, measurable (views, shares).
+- **Risks and challenges**:
+  - **Misinformation and "infodemics"** (WHO term for too much information, including false information, during an outbreak).
+  - Digital divide (older people, rural, poor, low literacy, women with less phone access).
+  - Privacy and confidentiality – never share patient information or images without consent.
+  - Message fatigue; difficulty verifying sources.
+- **Good practice**:
+  - Use **trusted sources** (WHO, ministries of health, professional bodies); cite them.
+  - Keep messages **short, visual, positive and actionable**; local language.
+  - **Fact-check before sharing**; correct myths without repeating them prominently ("truth sandwich": fact → myth → fact).
+  - Respond to questions respectfully; moderate groups.
+  - Follow organisational social-media policies; maintain professionalism.
+
+> In India: **mHealth** examples include **Kilkari** (free weekly audio messages to pregnant women and mothers of infants), **Mobile Academy** (training for ASHAs), **mCessation** (text messages to quit tobacco), the **TB Aarogya Sathi** app, the **U-WIN** platform for vaccination records and reminders, and MyGov health campaigns.
+
+## 8. Choosing methods and media
+- **Consider**:
+  - **Objectives**: knowledge (talk, leaflet, media), attitude (discussion, role-play, testimonials, drama), skill (demonstration, practice).
+  - **Audience**: size, age, literacy, language, culture, gender, access to media.
+  - **Message complexity**: complex/sensitive topics → individual or small group.
+  - **Resources**: time, money, materials, electricity, staff skills.
+  - **Setting**: clinic, home, school, community, workplace.
+- **Combine methods** and **repeat** messages through multiple channels for reinforcement.
+- **Pre-test** materials with a sample of the target audience: Is it understood? Attractive? Acceptable? Believable? Does it motivate action? Revise accordingly.
+
+## Summary
+- Methods are individual (most personal and effective for change), group (participation and peer influence) and mass (wide reach for awareness); combine them.
+- Health talk: know the audience, 3–5 key messages, 15–20 minutes, introduction–body–conclusion, involve the audience, use aids, end with a call to action and check understanding.
+- Demonstration teaches skills step by step with return demonstration; for example ORS preparation.
+- Role-play builds skills and empathy; street plays use drama, songs and humour in public places to reach wide audiences.
+- Posters: one idea, few words, clear picture, call to action, pre-tested; flip charts tell a sequential story; leaflets reinforce; real objects and models are powerful; videos, radio and TV extend reach.
+- Social media and mHealth reach many quickly but risk misinformation and exclusion – use trusted sources, fact-check, protect privacy.
+- Choose methods by objective, audience, message, resources and setting; pre-test materials.
+
+## Check your understanding
+1. Compare individual, group and mass methods of health education.
+2. List the steps in planning a health talk.
+3. How long should a health talk usually last, and how many key messages should it contain?
+4. Describe the steps of a demonstration, including the return demonstration.
+5. List the steps for preparing ORS.
+6. What are the advantages of street plays?
+7. List six principles of good poster design.
+8. Give three uses and three risks of social media in health education.
+9. What is pre-testing and why is it important?
+
+## Answers
+1. Individual: one-to-one, personal, tailored, most effective but reaches few. Group: small groups, participatory, peer influence, efficient. Mass: large audiences through media, wide reach, mainly awareness, one-way.
+2. Know the audience, choose topic and objectives, decide 3–5 key messages, plan duration, prepare aids, arrange venue and time.
+3. About 15–20 minutes plus questions; 3–5 key messages.
+4. Prepare materials and practise; introduce purpose; demonstrate slowly step by step with explanation; repeat; participants perform a return demonstration with feedback; summarise; follow up.
+5. Wash hands; take a clean container with 1 litre of safe water; empty one ORS packet and stir; give small frequent sips; continue feeding; use within 24 hours; give zinc as advised; seek care for danger signs.
+6. Attracts large crowds, entertaining, culturally appropriate, reaches low-literacy audiences, emotional impact, low cost, participatory.
+7. Any six: one idea, few words, large relevant picture, readable letters, high contrast, call to action, help information, pre-tested, placed at eye level.
+8. Uses: campaigns with videos/infographics, SMS reminders, support groups, chatbots, countering misinformation. Risks: misinformation, digital divide, privacy breaches, message fatigue.
+9. Testing materials with a sample of the target audience before use to check understanding, attractiveness, acceptability, credibility and motivation, so they can be improved.
+
+=== Unit 3 – Planning Health Education Sessions: Study Notes
+## What you will learn in this unit
+- Assessing learning needs
+- Setting learning objectives
+- Preparing a lesson plan
+- Choosing language and materials
+- Delivering inclusive sessions
+- Evaluating sessions
+
+> Why this matters to you: a well-planned 20-minute session can change behaviour; an unplanned one is often forgotten by evening. Planning makes sure you teach what people need, in a way they understand, and that you can prove whether it worked.
+
+## 1. The planning cycle
+1. **Assess needs**.
+2. **Set objectives**.
+3. **Plan content, methods, materials and logistics** (lesson plan).
+4. **Deliver** the session.
+5. **Evaluate**.
+6. **Follow up and revise**.
+- Planning models for larger programmes include **PRECEDE–PROCEED** (Green and Kreuter) and the **P-Process** (Johns Hopkins Center for Communication Programs: Inquire, Design strategy, Create and test, Mobilise and monitor, Evaluate and evolve – with cross-cutting capacity strengthening and community participation).
+
+## 2. Assessing needs
+- **Types of needs** (Bradshaw):
+  - **Felt needs**: what people say they want.
+  - **Expressed needs**: felt needs turned into action (demand for services).
+  - **Normative needs**: defined by experts against standards (for example immunisation coverage below target).
+  - **Comparative needs**: differences between similar groups or areas.
+- **Sources of information**:
+  - **Health records and data**: disease patterns, service coverage (HMIS, surveys such as NFHS in India).
+  - **Community surveys** and **KAP (knowledge, attitude, practice) surveys**.
+  - **Focus group discussions** and **key informant interviews** (community leaders, ASHAs, teachers).
+  - **Observation** (hygiene practices, water sources).
+  - **Community mapping** and **transect walks** (Participatory Rural Appraisal methods).
+  - Discussions with health workers.
+- **Questions to answer**:
+  - What are the main health problems and their causes?
+  - What do people know, believe and do?
+  - What are the barriers and enablers?
+  - Who is the target audience (primary – those whose behaviour should change; secondary – those who influence them, for example husbands, mothers-in-law; tertiary – leaders, policy makers)?
+  - What are the preferred communication channels and trusted sources?
+  - What resources are available?
+- **Prioritise** problems by magnitude, severity, feasibility of change and community concern.
+
+## 3. Setting objectives
+- **Goal**: broad long-term aim (for example "Reduce childhood diarrhoea deaths in the village").
+- **Objectives**: specific, measurable statements of what learners will be able to do (SMART):
+  - **Cognitive**: "List three danger signs of dehydration."
+  - **Affective**: "Express confidence in giving ORS at home."
+  - **Psychomotor**: "Prepare one litre of ORS correctly."
+  - **Behavioural (outcome)**: "Within three months, 80 % of mothers of under-five children will report using ORS and zinc for diarrhoea."
+- **Use action verbs**: list, describe, explain, identify, demonstrate, prepare, practise, choose – avoid vague verbs such as "know" or "understand".
+
+## 4. Preparing a lesson plan
+- A **lesson plan** is a written guide for a session that ensures logical, complete and timely delivery.
+- **Components**:
+| Component | Content |
+|---|---|
+| **Title / topic** | For example "Preventing anaemia in adolescent girls" |
+| **Target group** | Who, how many, age, literacy, language |
+| **Date, time, duration, venue** | |
+| **Facilitator(s)** | |
+| **General objective** | Overall aim |
+| **Specific objectives** | SMART cognitive, affective and psychomotor objectives |
+| **Content outline** | Key messages in logical order |
+| **Methods** | Talk, discussion, demonstration, role-play, game |
+| **Teaching aids / materials** | Flip chart, poster, food samples, IFA tablets, handouts |
+| **Time allocation** | Minutes per section |
+| **Learner activities** | What participants will do |
+| **Evaluation** | Questions, return demonstration, observation, pre/post test |
+| **Follow-up** | Home visits, next session, referral |
+| **References** | Sources of information |
+- **Example lesson plan (summary)**:
+| Time | Content | Method / activity | Aids |
+|---|---|---|---|
+| 0–3 min | Greeting, introduction, purpose | Ask: "Do you feel tired often?" | — |
+| 3–8 min | What is anaemia; signs (tiredness, pale eyes/nails, breathlessness) | Talk, show pictures; girls check each other's lower eyelid colour | Flip chart |
+| 8–14 min | Causes and effects on studies, work, pregnancy | Discussion | Flip chart |
+| 14–22 min | Prevention: iron-rich foods (green leafy vegetables, pulses, jaggery, millets, eggs, meat), vitamin C with meals, avoid tea with meals, weekly IFA tablet, deworming, hygiene | Food display; game sorting iron-rich foods | Real foods, IFA tablet |
+| 22–27 min | Myths ("IFA tablets cause weight gain") and side effects (dark stools, mild nausea – take after food) | Questions, discussion | — |
+| 27–30 min | Summary and call to action: take weekly IFA every Monday; eat one iron-rich food daily | Teach-back | Leaflet |
+
+## 5. Choosing language and materials
+- **Language**:
+  - Use the audience's **own language/dialect** and familiar terms.
+  - **Plain language**: short sentences, common words, active voice, concrete examples; avoid jargon and abbreviations (say "high blood pressure", not "hypertension"; "sugar disease" may be the local term for diabetes).
+  - Explain essential medical terms simply.
+  - Be **positive and action-oriented** ("Wash hands with soap before eating" rather than only "Dirty hands cause disease").
+  - Avoid blaming, frightening or stigmatising language.
+  - Respect cultural norms and sensitivities (for example on sexual health – use agreed terms, separate groups by gender if appropriate).
+- **Health literacy-friendly materials**:
+  - Target a low reading level (for example the level of a primary school student for general audiences).
+  - Large font, plenty of white space, headings, bullets.
+  - Culturally appropriate pictures that show the desired behaviour.
+  - Limit to the most important "need to know" messages.
+- **Materials**: choose based on objectives, audience, setting and resources; prefer **low-cost, locally available** items; ensure they are accurate, up to date and culturally appropriate; pre-test.
+- **Inclusive sessions**:
+  - Accessible venue (ramps, seating), timing convenient for working people and women.
+  - For people with **hearing impairment**: face them, use visuals, sign language interpreters if possible, captions on videos.
+  - For people with **visual impairment**: describe pictures, use tactile objects, large print, audio.
+  - For **low literacy**: pictures, demonstrations, stories.
+  - For **children**: games, songs, short activities, stories.
+  - For **older people**: slower pace, louder clear voice (not shouting), good lighting, practical examples.
+  - Encourage participation of women and marginalised groups; consider separate groups where social norms limit speaking.
+
+## 6. Delivering the session (facilitation skills)
+- Arrive early; arrange seating (circle or semi-circle for participation); check materials.
+- Build rapport; set ground rules (respect, one person speaks at a time, phones on silent, confidentiality).
+- Use open questions; encourage quiet members; manage dominant speakers politely; praise contributions.
+- Use **teach-back** to check understanding.
+- Handle difficult questions or disagreements calmly; acknowledge beliefs; give evidence; refer complex individual issues for private discussion.
+- Keep to time; be flexible to address emerging needs.
+
+## 7. Evaluating sessions
+- **Why evaluate?** To know whether objectives were achieved, improve future sessions, demonstrate accountability and justify resources.
+- **Types of evaluation**:
+| Type | Question | Methods |
+|---|---|---|
+| **Formative** | Are the materials and plan suitable? (before and during) | Pre-testing, pilot sessions |
+| **Process** | Was the session delivered as planned? Who attended? How did participants respond? | Attendance records, observation, participant feedback, facilitator self-reflection |
+| **Impact (short-term outcome)** | Did knowledge, attitudes, skills or intentions change? | Pre- and post-test questionnaires, oral questions, return demonstrations |
+| **Outcome (long-term)** | Did behaviour and health status change? | Follow-up surveys, home visits, service records (for example ORS use, immunisation coverage, IFA uptake) |
+- **Simple session evaluation form** – participants rate (for example on a smiley-face or 1–5 scale):
+  - Was the topic useful to you?
+  - Was the language easy to understand?
+  - Were the pictures/demonstrations helpful?
+  - What is one thing you learnt today?
+  - What will you do differently?
+  - What could be improved?
+- **Facilitator self-evaluation**: Were objectives met? Was time managed? Was participation good? What would I change?
+- **Kirkpatrick model** (reaction, learning, behaviour, results) can be applied.
+- **Document** sessions: date, place, topic, number of participants (by sex/age), methods, materials, key questions raised, evaluation results, follow-up actions.
+
+## Summary
+- Planning cycle: assess needs → objectives → lesson plan → deliver → evaluate → follow up.
+- Needs: felt, expressed, normative and comparative; assess with data, KAP surveys, FGDs, interviews, observation and participatory methods; identify primary, secondary and tertiary audiences.
+- Objectives are SMART with action verbs across cognitive, affective, psychomotor and behavioural domains.
+- A lesson plan includes topic, target group, objectives, content, methods, aids, timing, activities, evaluation and follow-up.
+- Use plain local language, positive actionable messages, health literacy-friendly and culturally appropriate materials, and inclusive practices for people with disabilities, low literacy, children and older people.
+- Facilitate with rapport, ground rules, open questions, teach-back and time management.
+- Evaluate formatively, process, impact and outcome using forms, tests, return demonstrations and follow-up; document sessions.
+
+## Check your understanding
+1. Name Bradshaw's four types of need.
+2. List five methods of assessing health education needs in a community.
+3. Distinguish primary, secondary and tertiary audiences with an example.
+4. Rewrite this objective in SMART form: "Mothers will understand breastfeeding."
+5. List ten components of a lesson plan.
+6. Give five rules for using plain language.
+7. How would you adapt a session for people with hearing impairment?
+8. Distinguish process, impact and outcome evaluation with an example of each.
+9. Write four questions for a simple session evaluation form.
+
+## Answers
+1. Felt, expressed, normative, comparative.
+2. Any five: review health records and data, KAP surveys, focus group discussions, key informant interviews, observation, community mapping/transect walks, discussions with health workers.
+3. Primary: those whose behaviour should change (pregnant women); secondary: influencers (husbands, mothers-in-law); tertiary: leaders and decision-makers (village heads, officials).
+4. For example: "By the end of the session, mothers will be able to demonstrate correct positioning and attachment for breastfeeding."
+5. Title, target group, date/time/duration/venue, facilitator, general objective, specific objectives, content, methods, aids, time allocation, learner activities, evaluation, follow-up, references.
+6. Any five: use local language, short sentences, common words, active voice, concrete examples, avoid jargon and abbreviations, positive action-oriented messages.
+7. Face participants with good lighting, use visuals and written key points, demonstrations, sign language interpreter if available, captions on videos, check understanding.
+8. Process: was it delivered as planned (attendance, participation); impact: change in knowledge/skills (pre/post test, return demonstration); outcome: change in behaviour or health (ORS use, immunisation coverage at follow-up).
+9. For example: Was the topic useful? Was the language easy? What is one thing you learnt? What will you do differently? What could be improved?
+
+=== Unit 4 – Behaviour Change Communication: Study Notes
+## What you will learn in this unit
+- IEC, BCC and SBCC – definitions and differences
+- Interpersonal communication (IPC)
+- Social and behaviour change communication (SBCC) – levels and strategies
+- Designing messages
+- Counselling skills in BCC
+- Addressing myths and misinformation
+
+> Why this matters to you: information alone rarely changes behaviour. Behaviour change communication goes further – it understands why people behave as they do, works with families and communities, and uses respectful conversation to support lasting change. Many national programmes rely on health workers' communication skills to succeed.
+
+## 1. IEC, BCC and SBCC
+| Term | Meaning | Focus |
+|---|---|---|
+| **IEC (Information, Education and Communication)** | Providing information and education through various channels to raise awareness and knowledge | Messages and materials; mainly one-way; awareness |
+| **BCC (Behaviour Change Communication)** | An interactive process with communities to develop tailored messages and approaches using various channels, to **promote and sustain positive behaviours** and create a supportive environment | Specific behaviours of individuals; two-way; based on research and theory |
+| **SBCC (Social and Behaviour Change Communication)** | The strategic use of communication to promote positive outcomes by addressing **individual behaviours and the social, cultural and structural factors** (norms, policies, services) that influence them | Multiple levels – individual, family, community, services, policy; social norms |
+- **Evolution**: IEC (awareness) → BCC (behaviour) → SBCC (social and structural change).
+- **Why move beyond IEC?** Knowing is not doing; behaviour is influenced by norms, gender roles, access to services and policies.
+- **Characteristics of effective SBCC** (adapted from UNICEF, USAID, C-Change and others):
+  - **Evidence-based and research-driven** (formative research on audiences and barriers).
+  - **Strategic and planned** (clear objectives, theory, monitoring and evaluation).
+  - **Audience-centred** (segmentation; understanding motivations).
+  - **Participatory** (communities involved in design and implementation).
+  - **Multi-level and multi-channel** (interpersonal, community, mass media, digital).
+  - **Addresses barriers and enablers**, including service availability and quality.
+  - **Gender-transformative and equity-focused**.
+  - **Sustained over time**, with repeated, consistent messages.
+
+## 2. Levels of SBCC – the socio-ecological approach
+| Level | SBCC approach | Example (exclusive breastfeeding) |
+|---|---|---|
+| **Individual** | Counselling, information, skills | Counselling mothers on positioning and attachment |
+| **Interpersonal / family** | Engage influencers | Involve fathers and grandmothers in discussions |
+| **Community** | Community dialogue, mobilisation, changing social norms | Mothers' support groups, community meetings, celebrating "breastfeeding champions" |
+| **Organisational / services** | Improve provider communication and service quality | Baby-Friendly Hospital Initiative, trained counsellors in hospitals |
+| **Policy / societal** | Advocacy for supportive policies; mass media | Maternity leave, regulation of breast-milk substitute marketing (International Code, 1981), crèches at workplaces |
+- **Three key strategies of SBCC** (C-Change model):
+  1. **Advocacy**: to gain political and resource commitment, policies and leadership.
+  2. **Social mobilisation**: to engage communities, organisations and partners.
+  3. **Behaviour change communication**: to change knowledge, attitudes and practices of specific audiences.
+
+## 3. Interpersonal communication (IPC)
+- **IPC** is face-to-face (or voice-to-voice) communication between two or a few people – health worker and client, peer educator and peer, counsellor and family.
+- **Why IPC is powerful**: personal, two-way, trusted, can address individual concerns and barriers, can correct misunderstandings immediately, can negotiate small doable actions.
+- **The communication process**: **sender → message → channel → receiver → feedback** (in a context, with possible "noise" or barriers).
+- **Barriers to communication**:
+  - **Physical**: noise, distance, poor lighting, lack of privacy.
+  - **Language and literacy**: jargon, different language.
+  - **Cultural**: beliefs, norms, gender roles, taboos.
+  - **Psychological**: fear, anxiety, mistrust, prejudice, stigma, emotional state.
+  - **Social**: hierarchy, power differences (health worker vs client), presence of others.
+  - **Physiological**: hearing, vision, pain, fatigue.
+- **IPC skills**:
+  - **Verbal**: clear, simple, respectful language; open questions; positive tone.
+  - **Non-verbal**: eye contact (culturally appropriate), facial expression, posture, gestures, nodding, appropriate touch, attention.
+  - **Active listening**: attending, paraphrasing, reflecting feelings, summarising.
+  - **Empathy**, respect, non-judgemental attitude.
+  - **Praise and encouragement** for positive behaviours and efforts.
+  - **Checking understanding** with teach-back.
+- **Negotiating behaviour change – small doable actions**:
+  - Identify the ideal practice and the person's current practice.
+  - Explore barriers together.
+  - Agree on a **small, feasible step** towards the ideal ("Could you try giving one egg to your child three times this week?").
+  - Follow up and build on success. (This approach is used in **trials of improved practices – TIPs** – formative research.)
+
+## 4. Designing effective messages
+- **Characteristics of good messages – the "7 Cs of communication"** (commonly used in SBCC):
+  1. **Command attention** (stand out, relevant).
+  2. **Clarify the message** (simple, focused).
+  3. **Communicate a benefit** (what the audience gains – "a healthy, strong child").
+  4. **Consistency** (same message across channels and over time).
+  5. **Cater to the heart and head** (emotional and rational appeal).
+  6. **Create trust** (credible source).
+  7. **Call to action** (what exactly to do).
+- **Message components**: the **desired behaviour** (specific, observable), the **benefit**, the **support** or reason to believe, and the **call to action**.
+- **Types of appeals**:
+  - **Rational/informational**: facts and evidence.
+  - **Emotional**: love, pride, hope, humour, **fear** – fear appeals work only when combined with a clear, achievable action and high self-efficacy (otherwise people may deny or avoid).
+  - **Positive framing** ("Breastfed babies grow strong") often works better than negative framing.
+  - **Testimonials** from people like the audience.
+  - **Social norms**: "Most families in our village now use toilets."
+- **Audience segmentation**: divide audiences into groups with similar characteristics (for example first-time mothers vs mothers of several children; urban vs rural; adolescent girls vs boys) and tailor messages.
+- **Creative brief**: a planning document stating audience, communication objectives, key promise (benefit), support points, call to action, tone, channels and creative considerations.
+- **Pre-test** messages with the audience: comprehension, attractiveness, acceptability, self-involvement ("Is this for people like me?"), persuasion.
+
+## 5. Counselling skills in BCC
+- **Counselling** is a two-way interaction to help a person make informed decisions and act on them (see also Psychology & Counselling).
+- **Key skills**:
+  - **Listening and learning skills** (WHO/UNICEF breastfeeding counselling): use helpful non-verbal communication; ask open questions; use responses and gestures that show interest; reflect back what the person says; empathise; avoid words that sound judging.
+  - **Building confidence and giving support**: accept what the person thinks and feels; recognise and praise what they are doing right; give practical help; give a little, relevant information; use simple language; make one or two suggestions, not commands.
+- **GATHER** approach for family planning counselling: **G**reet, **A**sk, **T**ell, **H**elp choose, **E**xplain, **R**eturn/Refer.
+- **The 5 As** for brief interventions (tobacco and other risk behaviours): **A**sk, **A**dvise, **A**ssess, **A**ssist, **A**rrange follow-up.
+- **Motivational interviewing** principles (express empathy, develop discrepancy, roll with resistance, support self-efficacy; OARS skills) help where people are ambivalent.
+- **Respect informed choice**: provide full, accurate information about options, benefits, risks and alternatives; the person decides; avoid coercion or targets that pressure clients.
+
+## 6. Addressing myths and misinformation
+- **Myths and misconceptions** are common – for example "Colostrum is dirty and should be discarded", "Vaccines cause infertility", "Diarrhoea should be treated by stopping food and fluids", "Iron tablets make babies big and delivery difficult", "Mental illness is caused by evil spirits", "TB is hereditary and incurable".
+- **Why myths persist**: tradition, respected sources (elders, religious leaders), fear, past bad experiences, misinformation on social media, lack of access to accurate information, mistrust of authorities.
+- **Strategies**:
+  1. **Listen first** – find out what people believe and why; don't ridicule or dismiss.
+  2. **Acknowledge concerns** and the good intentions behind beliefs ("You want to protect your baby").
+  3. **Give accurate information** simply, focusing on facts; explain the evidence and the benefits of the correct practice.
+  4. **Use the "truth sandwich"**: start with the fact, briefly mention the myth and why it is wrong, end with the fact again – avoid repeating the myth prominently (repetition can strengthen it).
+  5. **Pre-bunking ("inoculation")**: warn people in advance about common misinformation tactics.
+  6. **Use trusted messengers**: respected community members, religious leaders, doctors, people who have adopted the practice (testimonials, positive deviants).
+  7. **Show, don't just tell**: demonstrations, examples of healthy children, data from the local area.
+  8. **Respect harmless traditional practices** while discouraging harmful ones; build on beneficial ones.
+  9. **Be consistent** across all health workers and channels.
+  10. **Monitor rumours** (social listening) and respond quickly during outbreaks.
+- **Positive deviance approach**: find individuals or families in the community who, despite similar challenges, achieve better outcomes (for example well-nourished children in poor families), discover their practices, and share them through community-led learning.
+
+## Summary
+- IEC provides information; BCC promotes specific behaviours interactively; SBCC addresses individual behaviours plus social norms, services and policies.
+- SBCC works at individual, interpersonal, community, organisational and policy levels using advocacy, social mobilisation and BCC.
+- IPC is personal and powerful; overcome physical, language, cultural, psychological, social and physiological barriers; use verbal, non-verbal, listening and empathy skills; negotiate small doable actions.
+- Effective messages follow the 7 Cs, include behaviour, benefit, support and call to action, use appropriate appeals (fear only with clear action), are tailored to segmented audiences and pre-tested.
+- Counselling skills (listening and learning, building confidence, GATHER, 5 As, MI) support informed choice.
+- Address myths by listening, acknowledging, giving facts (truth sandwich), using trusted messengers and demonstrations, pre-bunking, consistency and positive deviance.
+
+## Check your understanding
+1. Distinguish IEC, BCC and SBCC.
+2. List five characteristics of effective SBCC.
+3. Name the three key strategies of SBCC.
+4. List five barriers to interpersonal communication with examples.
+5. What are "small doable actions"? Give an example.
+6. List the 7 Cs of communication.
+7. When are fear appeals effective?
+8. What does GATHER stand for?
+9. Describe the "truth sandwich" approach to correcting a myth.
+10. What is the positive deviance approach?
+
+## Answers
+1. IEC provides information and education to raise awareness; BCC is an interactive process promoting specific behaviours; SBCC addresses individual behaviours and the social, cultural and structural factors influencing them.
+2. Any five: evidence-based, strategic and planned, audience-centred, participatory, multi-level and multi-channel, addresses barriers and services, gender-transformative, sustained.
+3. Advocacy, social mobilisation, behaviour change communication.
+4. Physical (noise), language (jargon), cultural (taboos), psychological (fear, stigma), social (hierarchy), physiological (hearing loss).
+5. Feasible steps towards the ideal behaviour agreed with the person – for example adding a spoon of oil or an egg to a child's food a few times a week.
+6. Command attention, clarify the message, communicate a benefit, consistency, cater to the heart and head, create trust, call to action.
+7. When combined with a clear, achievable action and the audience's high self-efficacy.
+8. Greet, Ask, Tell, Help choose, Explain, Return/Refer.
+9. State the fact first, briefly explain the myth and why it is wrong, then repeat the fact – avoiding repeating the myth prominently.
+10. Identifying people in the community who achieve better outcomes despite similar challenges, learning their practices and spreading them through community-led learning.
+
+=== Unit 5 – Community Mobilisation: Study Notes
+## What you will learn in this unit
+- What community mobilisation and participation are
+- Organising community meetings
+- Self-help groups and community-based groups
+- Health campaigns and health days
+- Working with schools, leaders and other partners
+- Documentation and reporting
+
+> Why this matters to you: lasting health improvements – clean villages, high immunisation coverage, an end to open defecation – happen when communities own the change. Health workers who can mobilise communities multiply their reach far beyond what they could achieve alone.
+
+## 1. Community mobilisation and participation
+- **Community mobilisation** is a capacity-building process through which community individuals, groups or organisations **plan, carry out and evaluate activities** on a participatory and sustained basis to improve their health and other needs, either on their own initiative or stimulated by others.
+- **Community participation** was a core principle of the **Alma-Ata Declaration on Primary Health Care (1978)** and the **Astana Declaration (2018)**.
+- **Levels of participation** (adapted from Arnstein's ladder and others): from **manipulation and information-giving** (low) → consultation → collaboration → **empowerment and community control** (high). Aim for higher levels.
+- **Benefits**: solutions fit local needs; local resources and knowledge are used; ownership and sustainability; reaches marginalised groups; builds social capital and empowerment.
+- **The community action cycle** (Save the Children / Health Communication Partnership):
+  1. **Prepare to mobilise** (understand the community, form a team).
+  2. **Organise the community for action** (build relationships, form a core group).
+  3. **Explore the health issue and set priorities** (with the community).
+  4. **Plan together**.
+  5. **Act together**.
+  6. **Evaluate together**.
+  7. **Prepare to scale up**.
+- **Participatory methods**: community mapping, transect walks, seasonal calendars, problem trees, ranking exercises, community scorecards (rating service quality), photovoice.
+- **Participatory Learning and Action (PLA)** with women's groups has been shown (in trials including in India, Nepal and Bangladesh) to reduce neonatal mortality in high-mortality settings, and WHO recommends it in such settings.
+
+## 2. Community meetings
+### 2.1 Planning
+- **Purpose**: define clearly (for example to discuss rising dengue cases and plan action).
+- **Participants**: community members, leaders, women, youth, marginalised groups; relevant health and other officials.
+- **Time and venue**: convenient (evenings, holidays, avoid market days or harvest), accessible, comfortable; separate meetings for women if needed.
+- **Inform** in advance through leaders, ASHAs, announcements, WhatsApp, posters.
+- **Agenda**: short and focused; share in advance.
+- **Materials**: data, charts, pictures, attendance register.
+### 2.2 Conducting
+1. **Welcome** and introductions; explain purpose and agenda.
+2. **Share information** briefly and simply (for example number of dengue cases, how dengue spreads).
+3. **Discuss**: invite community views, experiences and ideas; encourage quiet members; respect all opinions.
+4. **Identify solutions** together and **agree actions** – who will do what, by when (for example weekly "dry day" to empty water containers, clean-up drive, larval surveys by volunteers).
+5. **Summarise** decisions.
+6. **Thank** participants; announce the next meeting.
+### 2.3 After the meeting
+- Write and share **minutes** (date, place, attendees, decisions, responsibilities, deadlines).
+- Follow up on actions; report progress at the next meeting.
+
+## 3. Community-based groups
+### 3.1 Self-help groups (SHGs)
+- **SHGs** are small groups (typically **10–20 members**, mostly women) of similar socio-economic background who save regularly, give small loans to members and support one another.
+- **Health potential**: SHGs are a powerful platform for health education and action – nutrition, maternal and child health, sanitation, menstrual hygiene, anaemia, NCD screening, health financing (savings for emergencies), entitlements, addressing violence.
+
+> In India: the **Deendayal Antyodaya Yojana – National Rural Livelihoods Mission (DAY-NRLM)** has mobilised many millions of rural women into SHGs; initiatives such as **JEEViKA** in Bihar integrate health, nutrition and sanitation into SHG activities.
+
+### 3.2 Other community structures
+| Group | Role |
+|---|---|
+| **Village Health, Sanitation and Nutrition Committees (VHSNCs)** (India) | Village-level planning and monitoring of health, sanitation and nutrition; untied funds |
+| **Mahila Arogya Samitis (MAS)** (India, urban) | Women's groups in urban slums for health action |
+| **Village Health and Nutrition Days (VHNDs)** (India) | Monthly service delivery and education at Anganwadi centres |
+| **Patient support groups** | People with the same condition sharing experiences (diabetes, cancer, TB, mental health) |
+| **Mothers' groups / breastfeeding support groups** | Peer support for infant feeding |
+| **Youth clubs** | Peer education on adolescent health, substance use, road safety |
+| **Farmers' groups, cooperatives, trade unions** | Occupational health, pesticide safety |
+| **Religious and faith-based groups** | Trusted messengers, venues |
+| **Rogi Kalyan Samitis / Jan Arogya Samitis** (India) | Hospital/health centre management committees with community members |
+- **Community health workers** (for example **ASHAs** in India, community health workers worldwide) are key links between communities and health systems.
+
+## 4. Health campaigns and health days
+### 4.1 Health campaigns
+- A **campaign** is an organised, time-bound effort using multiple communication channels and activities to achieve specific objectives with a defined population (for example a polio immunisation drive, anti-tobacco campaign, *Swachh Bharat* sanitation drive).
+- **Steps**:
+  1. **Situation analysis** and formative research.
+  2. **Set objectives** (SMART).
+  3. **Identify target audiences** and **key messages**.
+  4. **Choose channels and activities** (mass media, IPC, community events, social media, school activities).
+  5. **Partnerships** (government departments, NGOs, schools, media, private sector, religious leaders).
+  6. **Develop and pre-test materials**.
+  7. **Plan logistics**: timeline, budget, roles, permissions, supplies.
+  8. **Launch** (often with a public event and leaders).
+  9. **Implement and monitor**.
+  10. **Evaluate** and report.
+### 4.2 Health days
+- **Global and national health days** provide opportunities for awareness activities: rallies, quizzes, screening camps, exhibitions, talks, competitions (poster, essay, drawing), media events.
+| Date | Day |
+|---|---|
+| **4 February** | World Cancer Day |
+| **24 March** | World TB Day |
+| **7 April** | World Health Day (WHO founding day) |
+| **25 April** | World Malaria Day |
+| **5 May** | World Hand Hygiene Day |
+| **31 May** | World No Tobacco Day |
+| **5 June** | World Environment Day |
+| **14 June** | World Blood Donor Day |
+| **21 June** | International Day of Yoga |
+| **26 June** | International Day against Drug Abuse and Illicit Trafficking |
+| **28 July** | World Hepatitis Day |
+| **1–7 August** | World Breastfeeding Week |
+| **10 September** | World Suicide Prevention Day |
+| **29 September** | World Heart Day |
+| **1 October** | International Day of Older Persons |
+| **10 October** | World Mental Health Day |
+| **15 October** | Global Handwashing Day |
+| **14 November** | World Diabetes Day |
+| **19 November** | World Toilet Day |
+| **1 December** | World AIDS Day |
+| **12 December** | Universal Health Coverage Day |
+- **In India also**: **16 March** National Vaccination Day; **10 August** National Deworming Day (and a second round in February); **September** Poshan Maah (National Nutrition Month); **30 January** Anti-Leprosy Day; **11 April** National Safe Motherhood Day.
+- **Plan health day activities** in advance with themes announced by WHO or national authorities; involve partners; document participation.
+
+## 5. Working with schools, leaders and partners
+### 5.1 Schools
+- Schools reach children and, through them, families ("child-to-child" approach).
+- **WHO Health Promoting Schools** framework and the **Global Standards for Health Promoting Schools (2021)**: school policies, healthy environment (safe water, toilets, hand-washing stations, safe food), health education in the curriculum, school health services, community links.
+- **Activities**: health talks, hand-washing demonstrations, school health clubs, health and hygiene committees, quizzes and competitions, drama, kitchen gardens, menstrual hygiene education, anti-tobacco pledges, eye and dental screening, deworming and IFA distribution, life-skills education, anti-bullying and mental health promotion.
+- **Working with schools**: obtain permission from the head teacher and education authorities; plan with teachers; align with the curriculum; age-appropriate content; involve parents (parent–teacher meetings); follow child-protection policies.
+
+> In India: the **School Health and Wellness Programme** under **Ayushman Bharat** trains two teachers per school as "Health and Wellness Ambassadors" to deliver modules on growing up healthy, emotional well-being, nutrition, hygiene, substance misuse prevention, safety and others; **Rashtriya Bal Swasthya Karyakram (RBSK)** provides child health screening.
+
+### 5.2 Community and religious leaders
+- Leaders (elected representatives such as Panchayat members, traditional leaders, religious leaders, teachers, elders, youth leaders, celebrities) influence norms and decisions.
+- **Engaging leaders**: meet them early; explain the issue with local data; listen to their views; invite them to champion the cause (inaugurate events, speak at meetings, model behaviours such as getting vaccinated); involve them in planning; acknowledge their contribution publicly.
+- **Religious leaders** can integrate health messages into sermons and gatherings; they were important in polio eradication and Ebola and COVID-19 responses.
+### 5.3 Other partners
+- Other government departments (education, women and child development, water and sanitation, Panchayati Raj, agriculture), NGOs and civil society, private sector (CSR), media, professional associations, youth organisations (NSS, NCC, scouts), local businesses (shops, pharmacies), traditional healers (training and referral links).
+- **Intersectoral coordination** is essential for health (for example dengue control needs municipal, water, education and health departments).
+
+## 6. Documentation and reporting
+- **Why document?** Accountability, monitoring progress, learning, evidence for funding and policy, continuity when staff change, recognising community contributions.
+- **What to document**:
+  - **Activity reports**: date, venue, topic/objective, target group, number of participants (disaggregated by sex, age and other relevant categories), methods and materials used, facilitators, key discussions and questions, decisions and action points, challenges, evaluation results, follow-up plans, photographs (with consent).
+  - **Meeting minutes**.
+  - **Registers**: attendance registers, IEC material distribution registers, referral registers, home visit records.
+  - **Case stories** and **testimonials** (with consent) showing change.
+  - **Monitoring indicators**: process indicators (number of sessions, people reached, materials distributed) and outcome indicators (for example proportion of households with toilets, immunisation coverage, ORS use, IFA uptake).
+- **Good documentation practice**: accurate, timely, complete, legible/digital, objective; protect confidentiality; obtain consent for photographs and stories; store securely; share findings with the community and supervisors.
+- **Reporting**: submit monthly/quarterly reports to supervisors (in India often through HMIS and programme portals); use simple charts to show progress; highlight successes, challenges and support needed.
+
+## Summary
+- Community mobilisation engages communities to plan, act and evaluate together – aim for high levels of participation; use the community action cycle and participatory methods (mapping, scorecards, PLA with women's groups).
+- Community meetings need clear purpose, inclusive participants, convenient timing, short agenda, discussion, agreed actions with responsibilities, minutes and follow-up.
+- SHGs, VHSNCs, MAS, support groups, youth and faith groups and community health workers are platforms for health action.
+- Campaigns follow steps from situation analysis to evaluation; health days offer opportunities for awareness activities.
+- Work with schools (Health Promoting Schools), leaders (champions) and partners (intersectoral coordination).
+- Document activities, meetings, registers, stories and indicators accurately and ethically; report regularly and share results.
+
+## Check your understanding
+1. Define community mobilisation and give three benefits of community participation.
+2. List the steps of the community action cycle.
+3. Describe how to conduct a community meeting to plan dengue prevention.
+4. What are self-help groups and how can they support health?
+5. List the steps in planning a health campaign.
+6. Give the dates of World Health Day, World No Tobacco Day, World AIDS Day and World Mental Health Day.
+7. Name the components of a Health Promoting School.
+8. How can religious leaders support health programmes?
+9. List ten items to include in an activity report.
+
+## Answers
+1. A capacity-building process in which communities plan, carry out and evaluate activities in a participatory, sustained way to improve health. Benefits: local fit, use of local resources, ownership and sustainability, reach to marginalised groups, empowerment.
+2. Prepare to mobilise, organise the community, explore the issue and set priorities, plan together, act together, evaluate together, prepare to scale up.
+3. Plan purpose, participants, time and venue; welcome and explain; share local dengue data and how it spreads; invite discussion; agree actions (weekly dry day, clean-up drives, larval checks) with responsibilities and deadlines; summarise; record minutes; follow up.
+4. Small groups (10–20, mostly women) that save and lend money and support each other; they provide platforms for health education, collective action on nutrition, sanitation, maternal health, entitlements and savings for health emergencies.
+5. Situation analysis, objectives, target audiences and messages, channels and activities, partnerships, develop and pre-test materials, plan logistics, launch, implement and monitor, evaluate and report.
+6. World Health Day 7 April; World No Tobacco Day 31 May; World AIDS Day 1 December; World Mental Health Day 10 October.
+7. Supportive school policies, healthy physical and social environment, health education in curriculum, school health services, community links (and governance and partnerships per WHO standards).
+8. Integrating messages into sermons and gatherings, modelling behaviours, countering myths, encouraging service use, hosting events, building trust.
+9. Date, venue, topic/objective, target group, number of participants by sex and age, methods and materials, facilitators, key discussions/questions, decisions and action points, challenges, evaluation results, follow-up plans, photographs with consent.
+
+=== Practical Guide – Health Education & Behaviour Change Communication
+## How to use this guide
+Plan and deliver each activity in class and in the community under supervision. Obtain permission from community leaders and institutions, and consent for any photographs. Your trainer signs each item when completed satisfactorily. Critical items are marked ★.
+
+## 1. Preparing and delivering a health talk
+- ★ Conducts a simple needs assessment (for example a short KAP interview or discussion with health workers) and chooses a priority topic.
+- ★ Writes a complete lesson plan with SMART objectives, 3–5 key messages, methods, aids, timing, evaluation and follow-up.
+- ★ Delivers a 15–20 minute health talk to a real or simulated audience: clear introduction, local language, audience participation, appropriate aids, myths addressed respectfully, clear call to action, teach-back.
+- Conducts a demonstration with return demonstration (for example ORS preparation, hand washing, breastfeeding positioning on a doll).
+
+## 2. Designing a poster and flip chart
+- ★ Designs a poster with one message, few words, a culturally appropriate picture and a call to action.
+- Designs a 6–8 page flip chart with presenter's notes on a priority topic.
+- ★ Pre-tests the poster or flip chart with at least five members of the target audience and revises it based on feedback.
+
+## 3. Street-play script
+- Works in a team to write a 10–15 minute street-play script with characters, a story, songs or slogans, key messages and a clear call to action.
+- Rehearses and performs the street play (in class or community, with permission) and interacts with the audience afterwards.
+
+## 4. BCC and counselling practice
+- Role-plays an interpersonal counselling session using listening and learning skills, praising positive practices and negotiating a small doable action.
+- ★ Responds to a common myth in a role-play using listening, acknowledgement and the truth-sandwich approach.
+
+## 5. Community mobilisation
+- Helps organise or observes a community meeting, health day event or campaign activity and records minutes or a report.
+- Maps local community groups and partners (SHGs, schools, leaders, NGOs) and describes how each could support a health issue.
+
+## 6. Session evaluation form
+- ★ Designs a simple session evaluation form (with pictures or smiley scales for low-literacy audiences), uses it after a session, analyses the results and writes an activity report with suggestions for improvement.
+
+## Self-check: am I ready?
+- I can explain health education, health promotion and key behaviour change theories.
+- I can choose and use appropriate methods and media for different audiences.
+- I can plan, deliver and evaluate a health education session with a lesson plan.
+- I can communicate interpersonally to support behaviour change and address myths respectfully.
+- I can help mobilise communities, work with partners and document activities accurately.

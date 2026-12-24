@@ -1,0 +1,1267 @@
+SUBJECT: Healthcare Management & Leadership
+
+=== Unit 1 – Management Principles: Study Notes
+## What you will learn in this unit
+- What management is and why healthcare needs it
+- The functions of management: planning, organising, staffing, directing and controlling
+- Decision making
+- Organisational structure
+- The evolution of management thought
+- Management by objectives (MBO)
+
+> Why this matters to you: every ward, laboratory, pharmacy and clinic needs someone to plan the work, organise staff and supplies, and check results. Supervisors and managers in healthcare are usually promoted from clinical and technical staff. Learning management early prepares you for that step.
+
+## 1. What is management?
+- **Management** is getting things done **through and with people**, using resources (people, money, materials, equipment, time, information) **efficiently and effectively** to achieve goals.
+  - **Efficiency**: doing things right, with the least waste of resources.
+  - **Effectiveness**: doing the right things, achieving the intended goals.
+- **Healthcare management** is special because:
+  - The "product" is care for vulnerable people, and mistakes can cause harm or death.
+  - Services run 24 hours a day, 7 days a week.
+  - Many professional groups must coordinate (doctors, nurses, allied health, support staff).
+  - Demand is unpredictable (emergencies, epidemics).
+  - It is heavily regulated and ethically sensitive.
+- **Levels of management**:
+| Level | Examples | Main focus |
+|---|---|---|
+| **Top** | CEO, Medical Director, Medical Superintendent | Vision, strategy, policy |
+| **Middle** | Heads of departments, Nursing Superintendent, Administrator | Turning strategy into departmental plans |
+| **Front-line (first-line)** | Ward in-charge, lab supervisor, shift leader | Daily operations, supervising staff |
+- **Managerial skills** (Robert Katz): **technical** skills (most needed at the front line), **human** skills (needed at every level), **conceptual** skills (most needed at the top).
+- **Managerial roles** (Henry Mintzberg): **interpersonal** (figurehead, leader, liaison), **informational** (monitor, disseminator, spokesperson) and **decisional** (entrepreneur, disturbance handler, resource allocator, negotiator).
+
+## 2. Functions of management
+- A common framework is **POSDCORB** (Luther Gulick): **P**lanning, **O**rganising, **S**taffing, **D**irecting, **CO**ordinating, **R**eporting, **B**udgeting.
+- Simplified into five functions: **planning, organising, staffing, directing (leading) and controlling**.
+
+### 2.1 Planning
+- **Planning** means deciding **in advance** what to do, how, when and by whom.
+- **Types**:
+  - **Strategic** (long-term, 3–5+ years, whole organisation): for example opening a cardiac centre.
+  - **Tactical** (medium-term, departmental): for example the radiology department's annual plan.
+  - **Operational** (short-term, day-to-day): for example duty rosters and OT lists.
+  - **Contingency** plans: for example disaster and downtime plans.
+- **Steps in planning**:
+  1. Assess the current situation (for example a **SWOT analysis**: Strengths, Weaknesses, Opportunities, Threats).
+  2. Set objectives.
+  3. Identify alternatives.
+  4. Evaluate and choose the best option.
+  5. Prepare the detailed plan (activities, resources, timeline, responsibilities).
+  6. Implement.
+  7. Monitor and revise.
+- **Planning tools**:
+  - **Gantt charts** (activities shown against time).
+  - **PERT/CPM** (the network of activities and the critical path).
+  - Budgets.
+  - **Vision**, **mission** and **values** statements.
+- **SMART objectives**: Specific, Measurable, Achievable, Relevant, Time-bound. For example: "Reduce the average OPD waiting time from 90 to 45 minutes by 31 March."
+
+### 2.2 Decision making
+- **Steps**:
+  1. Define the problem.
+  2. Gather information.
+  3. Develop alternatives.
+  4. Evaluate them (benefits, costs, risks, ethics).
+  5. Choose.
+  6. Implement.
+  7. Review the outcome.
+- **Types**:
+  - **Programmed** decisions: routine, handled by policies and SOPs.
+  - **Non-programmed** decisions: new or unusual, needing judgement.
+- **Styles**: autocratic, consultative, group (consensus).
+- **Tools**:
+  - Decision trees.
+  - Cost–benefit analysis.
+  - The **Pareto principle** (about 80 % of problems come from about 20 % of causes).
+  - **Brainstorming**.
+  - **Fishbone (Ishikawa) diagrams** for root causes.
+  - The **Eisenhower matrix** (urgent vs important).
+- **Pitfalls**:
+  - Bias, such as **confirmation bias** (seeking evidence that supports your view) and **anchoring** (relying too much on the first information).
+  - **Groupthink**.
+  - Incomplete information.
+  - Delaying decisions.
+
+### 2.3 Organising
+- **Organising** means arranging tasks, people and resources into a structure so the plan can be carried out.
+- **Principles of organisation**:
+  - **Division of work / specialisation**.
+  - **Unity of command**: each person reports to one supervisor.
+  - **Span of control**: the number of people one supervisor can manage effectively. It is narrower for complex work and wider for routine work.
+  - **Scalar chain**: a clear line of authority from top to bottom.
+  - **Authority matched with responsibility**.
+  - **Delegation**.
+  - **Coordination**.
+- **Organisational structures**:
+| Structure | Description | Healthcare example |
+|---|---|---|
+| **Line** | Direct chain of command | Small nursing home |
+| **Line and staff** | Line managers plus advisory specialists | Most hospitals (legal, quality and infection control as staff roles) |
+| **Functional** | Grouped by specialist function | Separate nursing, finance, HR and laboratory departments |
+| **Divisional / service-line** | Grouped by service, product or location | Cardiac sciences division, women and children division |
+| **Matrix** | Dual reporting: functional and project/service | A nurse reporting to nursing administration and to a cardiac programme head |
+| **Flat vs tall** | Few vs many levels of hierarchy | Modern trends favour flatter structures for faster communication |
+- **Tools**: organisation charts, **job descriptions** (title, reporting line, duties, qualifications), job specifications, committees.
+- **Centralisation vs decentralisation**: decisions made at the top vs delegated to departments.
+
+### 2.4 Staffing
+- **Staffing** means getting the right people into the right jobs: workforce planning, recruitment, selection, induction, training, appraisal, compensation and retention (see Unit 3).
+
+### 2.5 Directing (leading)
+- **Directing** means guiding, motivating and supervising people so they carry out the plan. It includes **leadership**, **motivation**, **communication** and **supervision** (see Unit 2).
+
+### 2.6 Controlling
+- **Controlling** means measuring performance against standards and correcting deviations.
+- **Steps**:
+  1. Set standards (for example a laboratory report turnaround time of 2 hours for routine tests).
+  2. Measure actual performance.
+  3. Compare with the standard.
+  4. Take corrective action.
+- **Types**:
+  - **Feedforward (preventive)**: for example equipment preventive maintenance.
+  - **Concurrent**: for example supervising during a procedure.
+  - **Feedback**: for example monthly infection rates.
+- **Control tools**:
+  - Budgets and variance analysis.
+  - Key performance indicators (KPIs).
+  - Audits.
+  - Checklists.
+  - Reports and dashboards.
+  - Inventory control.
+  - Incident reporting.
+- Good control is timely, accurate, focused on critical points, understandable and acceptable to staff.
+
+### 2.7 Coordinating and reporting
+- **Coordination** synchronises the efforts of different departments, for example OT scheduling with CSSD, anaesthesia, the blood centre and wards.
+- **Reporting** keeps superiors and staff informed: daily census, monthly reports, statutory returns.
+
+## 3. Evolution of management thought
+| School | Key contributors | Main ideas | Healthcare relevance |
+|---|---|---|---|
+| **Scientific management** (early 1900s) | **F. W. Taylor** | Time-and-motion studies, standard methods, the "one best way", training, incentive pay | Standardised procedures, workflow studies, SOPs |
+| **Administrative (classical) theory** | **Henri Fayol** | 14 principles of management (division of work, authority, discipline, unity of command, unity of direction, scalar chain, equity, stability of tenure, initiative, esprit de corps…); five functions | Hospital hierarchies, clear reporting lines |
+| **Bureaucratic theory** | **Max Weber** | Rules, hierarchy, impersonal and merit-based appointment, written records | Policies, documentation, government hospitals |
+| **Human relations** (1920s–30s) | **Elton Mayo** (Hawthorne studies) | Social and psychological factors affect productivity; attention and recognition motivate | Teamwork, staff engagement, recognition |
+| **Behavioural science** | **Maslow, Herzberg, McGregor** | Needs, motivation, Theory X and Theory Y | Motivation and leadership styles (Unit 2) |
+| **Quantitative / operations research** | Post-World War II | Mathematical models, queuing theory, linear programming | Bed planning, queue management, inventory models |
+| **Systems approach** | Ludwig von Bertalanffy and others | The organisation is an open system of interrelated parts | The hospital as a system (inputs, processes, outputs) |
+| **Contingency approach** | Fiedler and others | No single best way – it depends on the situation | Adapting leadership to emergencies vs routine work |
+| **Modern approaches** | Deming, Drucker, Toyota | Total quality management, MBO, Lean, Six Sigma, learning organisations | Quality improvement and accreditation (Unit 5) |
+
+## 4. Management by objectives (MBO)
+- Introduced by **Peter Drucker** (*The Practice of Management*, 1954).
+- **Concept**: managers and staff **jointly set clear objectives**, agree how to measure them, review progress regularly and evaluate performance against them.
+- **Steps**:
+  1. Set organisational goals.
+  2. Cascade them into departmental and individual objectives (SMART).
+  3. Agree action plans and resources.
+  4. Run periodic reviews and give feedback.
+  5. Appraise performance and give rewards.
+- **Advantages**:
+  - Clarity and motivation through participation.
+  - Better planning.
+  - Objective appraisal.
+  - Alignment of individual and organisational goals.
+- **Limitations**:
+  - Time-consuming.
+  - Overemphasis on measurable targets (quality of care may be harder to measure).
+  - Risk of rigid or unrealistic targets.
+- **Healthcare example**: a ward sets an objective to reduce patient falls by 30 % in 6 months. Staff agree actions (fall-risk assessment, bed alarms, rounding), the ward reviews falls monthly, and staff appraisal includes their contribution.
+- **OKRs** (objectives and key results) are a modern variant used by many organisations.
+
+## Summary
+- Management achieves goals efficiently and effectively through people and resources. Healthcare management is complex, 24/7, multiprofessional and regulated.
+- There are top, middle and front-line managers. They need technical, human and conceptual skills and perform interpersonal, informational and decisional roles.
+- The functions are planning (strategic, tactical, operational, contingency; SWOT; SMART), decision making, organising (principles and structures), staffing, directing and controlling (standards, measurement, correction), plus coordinating, reporting and budgeting (POSDCORB).
+- Management thought evolved from Taylor, Fayol and Weber through human relations and behavioural science to the systems, contingency and quality approaches.
+- MBO sets joint SMART objectives with regular review and appraisal.
+
+## Check your understanding
+1. Distinguish efficiency from effectiveness.
+2. List the three levels of management and the main skill needed at each.
+3. What does POSDCORB stand for?
+4. Write a SMART objective for a laboratory.
+5. What is span of control and what affects it?
+6. Describe the four steps of the control process.
+7. What did the Hawthorne studies show?
+8. List the steps of MBO and two of its limitations.
+
+## Answers
+1. Efficiency is doing things right with minimal waste. Effectiveness is doing the right things to achieve goals.
+2. Top level: conceptual skills. Middle level: human and conceptual skills. Front-line: technical and human skills (human skills matter at every level).
+3. Planning, Organising, Staffing, Directing, Coordinating, Reporting, Budgeting.
+4. For example: "Reduce the turnaround time for routine CBC reports from 4 hours to 2 hours for 90 % of samples by 30 June."
+5. The number of subordinates one supervisor can manage effectively. It depends on the complexity of the work, staff skill, supervisor ability, the support systems available and how spread out the staff are.
+6. Set standards, measure performance, compare with standards, take corrective action.
+7. Social and psychological factors (attention, recognition, group norms) affect productivity, not just physical conditions or pay.
+8. Steps: set organisational goals, cascade SMART objectives, agree action plans, review periodically, appraise and reward. Limitations: time-consuming, overemphasis on measurable targets, risk of rigid or unrealistic goals.
+
+=== Unit 2 – Leadership and Teams: Study Notes
+## What you will learn in this unit
+- Leadership versus management
+- Leadership styles and theories
+- Motivation theories
+- Team building and teamwork
+- Delegation and supervision
+- Conflict management and negotiation
+- Change management
+
+> Why this matters to you: patients are safer and staff are happier where leaders listen, explain, support and act fairly. You do not need a title to lead. Every shift leader, senior technician and charge nurse is a leader, and good leadership skills can be learnt.
+
+## 1. Leadership and management
+| Management | Leadership |
+|---|---|
+| Plans and budgets | Sets direction and vision |
+| Organises and staffs | Aligns and inspires people |
+| Controls and solves problems | Motivates and empowers |
+| Produces order and consistency | Produces change and innovation |
+| "Doing things right" | "Doing the right things" |
+- (Adapted from John Kotter and Warren Bennis.) Healthcare organisations need **both**.
+- **Leadership** is the ability to **influence** people towards achieving shared goals.
+- **Sources of power** (French and Raven):
+  - **Legitimate** (position).
+  - **Reward**.
+  - **Coercive** (punishment).
+  - **Expert** (knowledge).
+  - **Referent** (personal respect and admiration).
+  - **Informational** (later added).
+- Expert and referent power produce the most lasting commitment.
+
+## 2. Leadership styles and theories
+### 2.1 Classic styles (Kurt Lewin)
+| Style | Features | When useful | Risks |
+|---|---|---|---|
+| **Autocratic (authoritarian)** | Leader decides alone and gives instructions | Emergencies (cardiac arrest, fire, mass casualties), inexperienced teams | Low morale and creativity if used routinely |
+| **Democratic (participative)** | Leader involves the team and decides with input | Planning, quality improvement, experienced teams | Slower decisions |
+| **Laissez-faire (free-rein)** | Leader gives little direction | Highly skilled, self-motivated experts (research teams) | Confusion and lack of accountability with less experienced staff |
+
+### 2.2 Other theories
+- **Trait theory**: leaders have certain traits (integrity, confidence, intelligence, sociability). Traits alone do not guarantee success.
+- **Behavioural theories**: leadership behaviours can be learnt. Examples are **task-oriented** vs **people-oriented** behaviour, and the **Blake–Mouton managerial grid** (concern for production vs concern for people; "team management", high on both, is ideal).
+- **Situational leadership** (Hersey and Blanchard): adapt style to the follower's **competence and commitment**:
+  - **Telling/directing**: new staff.
+  - **Selling/coaching**: developing staff.
+  - **Participating/supporting**: capable but unsure staff.
+  - **Delegating**: competent, committed staff.
+- **Contingency theory** (Fiedler): effectiveness depends on matching the leader's style to the situation.
+- **Transactional leadership**: exchanges rewards for performance, with clear expectations and monitoring.
+- **Transformational leadership** (Burns, Bass): inspires followers through vision, role-modelling, intellectual stimulation and individual consideration. It is associated with higher staff satisfaction and better outcomes in healthcare.
+- **Servant leadership** (Greenleaf): the leader serves the team's needs first.
+- **Authentic leadership**: self-awareness, honesty and consistent values.
+- **Compassionate leadership**: attending, understanding, empathising and helping. It is promoted in the UK NHS.
+- **Clinical leadership**: clinicians leading service improvement and safety.
+- **Emotional intelligence** (Daniel Goleman): self-awareness, self-regulation, motivation, empathy and social skills. It is strongly linked to leadership effectiveness.
+
+### 2.3 Qualities of a good healthcare leader
+- Integrity and fairness.
+- Patient focus.
+- Clear communication.
+- Listening.
+- Leading by example.
+- Calm under pressure.
+- Decisiveness.
+- Developing others.
+- Recognising good work.
+- Accountability.
+- Openness to feedback.
+- Promoting a "just culture" (learning from errors without blame, while holding people accountable for reckless behaviour).
+
+## 3. Motivation theories
+| Theory | Key ideas | Application |
+|---|---|---|
+| **Maslow's hierarchy of needs** | Physiological → safety → love/belonging → esteem → self-actualisation; lower needs come first | Fair pay and safe conditions first; then belonging (team), recognition and growth |
+| **Herzberg's two-factor theory** | **Hygiene factors** (pay, policies, working conditions, supervision, job security) prevent dissatisfaction; **motivators** (achievement, recognition, responsibility, the work itself, advancement, growth) create satisfaction | Fix hygiene problems, and also enrich jobs with responsibility and recognition |
+| **McGregor's Theory X and Theory Y** | Theory X: people dislike work and need control. Theory Y: people seek responsibility and are self-motivated | Theory Y assumptions encourage trust and participation |
+| **McClelland's needs theory** | Need for **achievement**, **affiliation** and **power** | Match roles to needs (challenging projects, team roles, leadership roles) |
+| **Vroom's expectancy theory** | Motivation = expectancy (effort → performance) × instrumentality (performance → reward) × valence (value of the reward) | Ensure staff can succeed, rewards are linked to performance, and rewards are valued |
+| **Adams' equity theory** | People compare their input/output ratio with others; perceived unfairness reduces motivation | Fair, transparent pay, rosters and promotions |
+| **Self-determination theory** (Deci and Ryan) | Intrinsic motivation needs **autonomy**, **competence** and **relatedness** | Involve staff in decisions, train them, build team belonging |
+- **Practical motivators in healthcare**:
+  - Recognition (thank-you notes, "employee of the month", public praise).
+  - Training and career paths.
+  - Fair rosters.
+  - Involvement in decisions.
+  - A safe workplace (including freedom from violence).
+  - Adequate staffing and equipment.
+  - Supportive supervision.
+
+## 4. Team building
+- A **team** is a group of people with complementary skills, committed to a common purpose and shared goals, who hold themselves mutually accountable.
+- **Stages of team development** (Bruce Tuckman):
+  1. **Forming**: polite, uncertain; the leader gives direction.
+  2. **Storming**: conflict over roles and methods; the leader manages conflict.
+  3. **Norming**: agreed norms and cooperation; the leader supports.
+  4. **Performing**: high performance; the leader delegates.
+  5. **Adjourning**: the team disbands; recognise achievements.
+- **Characteristics of effective teams**:
+  - A clear common goal.
+  - Defined roles.
+  - Open communication.
+  - Trust and respect.
+  - **Psychological safety** (people can speak up about mistakes or concerns without fear; Amy Edmondson).
+  - Shared decision making.
+  - Constructive conflict handling.
+  - Regular review.
+- **Team roles** (Belbin): coordinator, shaper, plant (ideas), resource investigator, monitor-evaluator, teamworker, implementer, completer-finisher, specialist.
+- **Team-building activities**:
+  - Shared goal setting.
+  - Daily huddles.
+  - Joint training and simulation.
+  - Celebrating successes.
+  - Social activities.
+  - Debriefs after critical events.
+- **Healthcare teamwork tools**:
+  - **TeamSTEPPS** (Team Strategies and Tools to Enhance Performance and Patient Safety): leadership, situation monitoring, mutual support, communication.
+  - SBAR.
+  - Briefings and debriefs.
+  - **Crew resource management** (borrowed from aviation).
+
+## 5. Delegation and supervision
+### 5.1 Delegation
+- **Delegation** means assigning authority to another person to perform a task, while the delegator **keeps accountability** for the outcome.
+- **The five rights of delegation** (widely used in nursing):
+  1. **Right task**.
+  2. **Right circumstances**.
+  3. **Right person**.
+  4. **Right direction/communication**.
+  5. **Right supervision and evaluation**.
+- **Steps**:
+  1. Choose the task.
+  2. Assess the person's competence.
+  3. Explain the task, the expected outcome, time limits and reporting.
+  4. Give the necessary authority and resources.
+  5. Monitor.
+  6. Give feedback.
+- **Barriers**:
+  - "I can do it faster myself."
+  - Lack of trust.
+  - Fear of losing control.
+  - Unclear instructions.
+  - Untrained staff.
+- **Never delegate** tasks beyond a person's competence, legal scope of practice or job description.
+
+### 5.2 Supervision
+- **Supervision** means overseeing, guiding and supporting staff to ensure quality work and professional growth.
+- **Types**:
+  - **Direct** (physically present).
+  - **Indirect** (available for consultation).
+  - **Clinical supervision** (reflective support for professional practice).
+- **Supportive supervision** (promoted by WHO for health programmes): a collaborative approach focusing on problem solving, mentoring, on-the-job training and two-way communication, rather than inspection and fault-finding. It uses checklists, observation, feedback, joint planning and follow-up.
+
+## 6. Conflict and negotiation
+### 6.1 Conflict
+- **Conflict** is disagreement arising from differences in goals, values, interests, resources or perceptions.
+- **Sources in healthcare**:
+  - Workload and staffing.
+  - Rosters and leave.
+  - Role ambiguity.
+  - Interprofessional hierarchy.
+  - Scarce resources (beds, equipment).
+  - Communication failures.
+  - Patient and family expectations.
+  - Personal differences.
+- **Conflict can be constructive** (it brings out better ideas) **or destructive** (it damages relationships and patient care).
+- **Thomas–Kilmann conflict modes**:
+| Mode | Assertiveness / cooperativeness | When appropriate |
+|---|---|---|
+| **Competing** | High / low | Emergencies, safety issues, unpopular but necessary decisions |
+| **Collaborating** | High / high | Important issues where both sides' concerns matter – "win-win" |
+| **Compromising** | Medium / medium | Equal power, temporary solutions, time pressure |
+| **Avoiding** | Low / low | Trivial issues, cooling-off periods |
+| **Accommodating** | Low / high | When you are wrong, to preserve relationships, low-importance issues |
+- **Steps for resolving conflict**:
+  1. Address it early and privately.
+  2. Listen to each side without interrupting.
+  3. Focus on the problem and behaviours, not personalities.
+  4. Identify interests and common goals (patient care).
+  5. Generate options together.
+  6. Agree a solution and responsibilities.
+  7. Follow up.
+  8. Escalate or use formal procedures (grievance, mediation) if needed.
+- **Workplace incivility, bullying and harassment** must be reported and addressed under organisational policies (in India, sexual harassment complaints go to the Internal Committee under the POSH Act, 2013).
+
+### 6.2 Negotiation
+- **Negotiation** is discussion aimed at reaching an agreement.
+- **Principled negotiation** (Fisher and Ury, *Getting to Yes*):
+  1. Separate the **people** from the problem.
+  2. Focus on **interests**, not positions.
+  3. Invent **options** for mutual gain.
+  4. Insist on **objective criteria**.
+  5. Know your **BATNA** (best alternative to a negotiated agreement).
+- **Examples**: negotiating with suppliers on price, with staff over rosters, or with another department over shared equipment.
+
+## 7. Change management
+- Healthcare changes constantly: new technology, HIS implementation, new guidelines, accreditation, restructuring.
+- **Reasons for resistance**:
+  - Fear of the unknown or of job loss.
+  - Loss of status or control.
+  - Extra workload.
+  - Poor communication.
+  - Past failed changes.
+  - Habit.
+- **Lewin's three-step model**:
+  1. **Unfreeze**: create awareness of the need for change.
+  2. **Change (move)**: implement it with support and training.
+  3. **Refreeze**: stabilise the new practice through policies, rewards and monitoring.
+  - **Force-field analysis** compares driving forces with restraining forces.
+- **Kotter's eight steps**:
+  1. Create a sense of urgency.
+  2. Build a guiding coalition.
+  3. Form a strategic vision.
+  4. Enlist a volunteer army (communicate the vision).
+  5. Remove barriers.
+  6. Generate short-term wins.
+  7. Sustain acceleration.
+  8. Institute the change (anchor it in the culture).
+- **ADKAR model** (Prosci): **A**wareness, **D**esire, **K**nowledge, **A**bility, **R**einforcement.
+- **Tips**:
+  - Involve staff early.
+  - Explain the "why".
+  - Pilot first.
+  - Train.
+  - Use champions.
+  - Communicate often.
+  - Listen to concerns.
+  - Celebrate early wins.
+  - Monitor and adjust.
+
+## Summary
+- Management brings order. Leadership brings direction and change. Healthcare needs both.
+- Power sources: legitimate, reward, coercive, expert, referent and informational. Expert and referent power last longest.
+- Styles: autocratic (emergencies), democratic and laissez-faire. Situational leadership adapts to the follower. Transformational, servant, authentic and compassionate leadership and emotional intelligence improve outcomes.
+- Motivation theories (Maslow, Herzberg, McGregor, McClelland, Vroom, Adams, self-determination) guide recognition, fairness, growth and involvement.
+- Teams develop through forming, storming, norming, performing and adjourning. Effective teams need clear goals, roles, trust and psychological safety.
+- Delegation follows the five rights, and the delegator keeps accountability. Supportive supervision mentors rather than inspects.
+- Conflict modes: competing, collaborating, compromising, avoiding, accommodating. Principled negotiation focuses on interests and BATNA.
+- Change models: Lewin (unfreeze, change, refreeze), Kotter's eight steps and ADKAR. Involve staff and communicate the "why".
+
+## Check your understanding
+1. Give three differences between leadership and management.
+2. When is an autocratic leadership style appropriate in healthcare?
+3. Describe situational leadership.
+4. Distinguish Herzberg's hygiene factors from motivators, with examples.
+5. Name and describe the five stages of team development.
+6. List the five rights of delegation.
+7. Which conflict mode aims for "win-win", and when is "competing" appropriate?
+8. Describe Lewin's three-step change model.
+
+## Answers
+1. Any three: management plans, organises and controls, while leadership sets vision, aligns and inspires; management produces order, leadership produces change; management is "doing things right", leadership is "doing the right things".
+2. In emergencies needing quick, clear decisions (for example cardiac arrest, fire, mass casualties) and with inexperienced teams.
+3. The leader adapts their style – telling, selling (coaching), participating (supporting) or delegating – to the follower's competence and commitment.
+4. Hygiene factors (pay, working conditions, policies, supervision, job security) prevent dissatisfaction. Motivators (achievement, recognition, responsibility, growth, the work itself) create satisfaction.
+5. Forming (orientation), storming (conflict), norming (agreed norms), performing (high performance), adjourning (closure).
+6. Right task, right circumstances, right person, right direction/communication, right supervision and evaluation.
+7. Collaborating. Competing is appropriate in emergencies, on safety issues, or for necessary unpopular decisions.
+8. Unfreeze (create awareness of the need for change), change (implement it with support), refreeze (stabilise the new practice).
+
+=== Unit 3 – Human Resource Management: Study Notes
+## What you will learn in this unit
+- Workforce planning and staffing norms
+- Recruitment, selection and induction
+- Duty rosters
+- Performance appraisal
+- Training and development
+- Labour laws – basics
+
+> Why this matters to you: people are the most important – and most expensive – resource in healthcare. Staff costs are often the largest part of a hospital's running costs. Fair, well-planned staffing protects patients from unsafe care and protects staff from burnout.
+
+## 1. Workforce planning
+- **Workforce (manpower) planning** means forecasting how many staff, with which skills, are needed, and planning how to meet that need.
+- **Steps**:
+  1. Analyse services, workload and future plans.
+  2. Estimate staff requirements.
+  3. Assess existing staff (numbers, skills, vacancies, turnover, retirements).
+  4. Identify gaps.
+  5. Plan recruitment, training, redeployment or outsourcing.
+  6. Monitor.
+- **Methods of estimating staff**:
+  - **Ratio method**: using norms such as nurse-to-bed or nurse-to-patient ratios.
+  - **Workload method**: workload ÷ time available per staff member.
+  - **Patient classification / acuity systems**: staffing based on patient dependency.
+  - **WHO WISN** (Workload Indicators of Staffing Need): calculates staff requirements from actual workload and compares them with current staff.
+- **Workload calculation example**: a laboratory performs 600 tests a day; each takes on average 6 minutes of technician time, so the workload is 3,600 minutes = 60 hours a day. If one technician works 7 productive hours per shift, about 9 technician-shifts are needed each day. **Leave reserve** (weekly offs, annual leave, sick leave, training – often 20–30 % extra) must be added.
+- **Staffing norms**:
+  - Vary by country, facility level and regulation.
+  - Intensive care usually needs 1 nurse for 1–2 patients.
+  - General wards typically need 1 nurse for several patients per shift; exact norms depend on national standards and acuity.
+  - Research links lower nurse staffing with higher patient mortality and complications.
+
+> In India: staffing norms are set by the **Indian Public Health Standards (IPHS 2022)** for public facilities, by the **Indian Nursing Council** (for example nurse-patient ratios in teaching hospitals), by **NABH** (which requires adequate staffing based on workload), and by regulators such as the **National Medical Commission** for teaching hospitals.
+
+- **Key HR indicators**:
+  - Vacancy rate.
+  - **Staff turnover rate** = (number of leavers in the year ÷ average number of staff) × 100.
+  - **Absenteeism rate**.
+  - Overtime hours.
+  - Training hours per employee.
+
+## 2. Recruitment, selection and induction
+### 2.1 Recruitment
+- **Recruitment** means attracting suitable applicants.
+- **Internal sources**:
+  - Promotion.
+  - Transfer.
+  - Employee referrals.
+- **External sources**:
+  - Advertisements.
+  - Job portals.
+  - Campus recruitment (colleges and training institutes).
+  - Employment exchanges.
+  - Recruitment agencies.
+  - Professional networks and social media.
+  - Walk-in interviews.
+- Begin with a **job analysis** to produce:
+  - A **job description**: title, department, reporting line, purpose, duties, working conditions.
+  - A **person specification**: qualifications, registration, experience, skills, attributes.
+
+### 2.2 Selection
+- **Steps**:
+  1. Screen applications against the essential criteria.
+  2. Run written or skill tests (for example a practical test for technicians).
+  3. Interview (preferably **structured**, with the same questions and scoring for all candidates, using a panel).
+  4. **Verify qualifications, professional registration and experience**.
+  5. Check references.
+  6. Carry out a **police/background check** where required (especially for work with children or vulnerable adults).
+  7. Carry out a pre-employment **medical examination** and immunisation (for example hepatitis B).
+  8. Make the offer and issue the appointment letter.
+- **Fair selection**: avoid discrimination (gender, religion, caste, disability, age, marital status), declare conflicts of interest, and document the decisions.
+- **Interview techniques**:
+  - **Behavioural** questions ("Tell me about a time when you…").
+  - **Situational** questions ("What would you do if…").
+  - **Competency-based** scoring.
+
+### 2.3 Credentialing and privileging
+- **Credentialing** means verifying a clinician's qualifications, registration, training and experience.
+- **Privileging** means authorising the specific procedures a clinician may perform.
+- Both are reviewed periodically. They are required by accreditation standards such as NABH and JCI.
+
+### 2.4 Induction and orientation
+- **General induction** covers:
+  - Organisational mission and values.
+  - Structure.
+  - Policies (HR, conduct, confidentiality, social media).
+  - Patient rights.
+  - Safety (fire, infection control, biomedical waste, codes).
+  - The HIS and login.
+  - Pay and benefits.
+  - Grievance procedures.
+- **Departmental orientation** covers:
+  - Layout.
+  - Equipment.
+  - SOPs.
+  - Workflow.
+  - Introductions to the team.
+  - A **buddy/mentor**.
+  - A **competency checklist** to be signed off.
+- **Probation period** with reviews.
+
+## 3. Duty rosters
+- A **duty roster** schedules who works when, ensuring safe 24/7 cover with fair distribution.
+- **Shift patterns**:
+  - Three 8-hour shifts (for example morning 8 am–2 pm, evening 2 pm–8 pm and night 8 pm–8 am, or 7–3, 3–11, 11–7 depending on the organisation).
+  - Two 12-hour shifts.
+  - General (day) shifts for non-24-hour departments.
+  - On-call systems.
+- **Principles of good rostering**:
+  - Match staff numbers and **skill mix** to the expected workload (more staff at peak times; a senior on every shift).
+  - Comply with legal limits on working hours, rest periods and weekly offs.
+  - **Fairness and transparency**: rotate nights, weekends and holidays fairly.
+  - Publish rosters in advance (for example 2–4 weeks), and consider staff requests and leave.
+  - Avoid "quick returns" (for example a night shift followed immediately by a morning shift) and long runs of night shifts – fatigue increases errors.
+  - Plan leave reserve and cover for absence.
+  - Ensure handover overlap between shifts.
+  - Keep a record of changes; get approval for swaps.
+- **Tools**:
+  - Spreadsheet rosters.
+  - HR and e-rostering software.
+  - Biometric attendance.
+- **Fatigue management**: breaks, safe travel after night shifts, limits on overtime.
+
+## 4. Performance appraisal
+- **Performance appraisal** is the systematic evaluation of an employee's performance against agreed standards and objectives.
+- **Purposes**:
+  - Feedback.
+  - Identifying training needs.
+  - Recognition and reward.
+  - Decisions on promotion, increments and confirmation.
+  - Improving performance.
+  - Career planning.
+- **Methods**:
+| Method | Description |
+|---|---|
+| **Rating scales** | Rating on criteria (knowledge, skills, attitude, punctuality) from, for example, 1–5 |
+| **Management by objectives** | Performance measured against agreed objectives |
+| **360-degree feedback** | Input from supervisors, peers, subordinates and sometimes patients |
+| **Critical incident method** | Recording specific examples of good and poor performance |
+| **Behaviourally anchored rating scales (BARS)** | Ratings tied to specific behaviour descriptions |
+| **Self-appraisal** | The employee reflects on their own performance |
+| **Competency assessments** | Direct observation of skills against checklists |
+- **Appraisal errors**:
+  - **Halo effect** (one good trait colours the whole rating).
+  - **Horns effect** (one bad trait does the same).
+  - **Recency bias**.
+  - **Central tendency** (rating everyone average).
+  - **Leniency** or **strictness**.
+  - Personal bias.
+- **Good appraisal practice**:
+  - Clear expectations set in advance.
+  - Evidence-based ratings.
+  - Regular informal feedback (no surprises).
+  - Private, two-way discussion.
+  - Focus on behaviour, not personality.
+  - An agreed **development plan**.
+  - Documentation.
+- **Managing poor performance**:
+  1. Identify the cause (skills, motivation, resources, personal problems).
+  2. Give feedback and support (training, mentoring).
+  3. Set a performance improvement plan with time limits.
+  4. Follow disciplinary procedures fairly if there is no improvement.
+
+## 5. Training and development
+- **Training needs analysis (TNA)** at three levels:
+  - **Organisational** (new services, accreditation).
+  - **Task** (job requirements).
+  - **Individual** (appraisal gaps).
+- **Training methods**:
+  - **On-the-job**: demonstration, coaching, mentoring, job rotation, supervised practice.
+  - **Off-the-job**: lectures, workshops, simulation, e-learning, conferences.
+  - **Continuing professional development (CPD)** and **continuing medical/nursing education (CME/CNE)**.
+- **Mandatory training** in most hospitals:
+  - Fire safety.
+  - Basic life support.
+  - Infection control and hand hygiene.
+  - Biomedical waste.
+  - Patient safety.
+  - Data protection.
+  - POSH awareness.
+- **Evaluating training** (Kirkpatrick model):
+  1. **Reaction**: did participants like it?
+  2. **Learning**: did knowledge or skills improve?
+  3. **Behaviour**: did practice change at work?
+  4. **Results**: did outcomes improve?
+- **Career development**: career ladders, higher education support, succession planning (preparing future leaders).
+
+## 6. Staff welfare and occupational health
+- Pre-employment and periodic health checks.
+- Vaccination (hepatitis B, influenza).
+- Needlestick and sharps injury management (post-exposure prophylaxis).
+- Ergonomics and safe patient handling.
+- Protection from **workplace violence**.
+- Mental health support and **burnout** prevention (employee assistance programmes, reasonable workloads).
+- Crèche facilities and maternity benefits.
+- Canteen and rest rooms.
+- Grievance redressal.
+
+## 7. Labour laws – basics
+- Labour laws protect workers' rights concerning wages, working hours, safety, social security and industrial relations. Managers must ensure compliance.
+
+> In India: many older labour laws have been consolidated into **four Labour Codes**, brought into force in **November 2025** (detailed rules are being notified by the central and state governments):
+> - **Code on Wages, 2019**: minimum wages, timely payment of wages, bonus, equal remuneration without gender discrimination.
+> - **Industrial Relations Code, 2020**: trade unions, standing orders, dispute resolution, layoffs and retrenchment.
+> - **Code on Social Security, 2020**: provident fund (EPF), employees' state insurance (ESI), gratuity, maternity benefit, employee compensation for work injuries, and coverage for gig and platform workers.
+> - **Occupational Safety, Health and Working Conditions Code, 2020**: health, safety and working conditions, working hours, leave and welfare facilities.
+> - Other important laws include the **Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (POSH)**, which requires an Internal Committee in workplaces with 10 or more employees; the **Rights of Persons with Disabilities Act, 2016**; the **Transgender Persons (Protection of Rights) Act, 2019**; state **Shops and Establishments Acts**; and laws on violence against healthcare workers in many states.
+> - The **Maternity Benefit** provisions (now within the Social Security Code) provide **26 weeks** of paid maternity leave for eligible women (for the first two children), and require crèche facilities in establishments with 50 or more employees.
+
+- **International frameworks**: the **International Labour Organization (ILO)** sets core labour standards (freedom of association, elimination of forced and child labour, non-discrimination, and – since 2022 – a safe and healthy working environment). WHO and the ILO jointly promote occupational health for health workers. Countries have their own employment laws (for example working-time regulations in the UK and EU).
+
+## Summary
+- Workforce planning estimates staff needs (ratios, workload, acuity, WHO WISN), adds a leave reserve and tracks indicators (vacancy, turnover, absenteeism).
+- Recruitment uses job descriptions and person specifications. Selection uses structured interviews, verification of qualifications and registration, background and medical checks, and fair practices. Clinicians are credentialed and privileged.
+- Induction covers organisation-wide and departmental orientation with mentors and competency sign-off.
+- Rosters ensure safe skill mix, fairness, legal compliance and fatigue control.
+- Appraisal uses rating scales, MBO, 360-degree feedback and competency checks. Avoid halo, recency and other errors, and agree development plans.
+- Training follows needs analysis, uses varied methods and mandatory topics, and is evaluated with the Kirkpatrick model.
+- Staff welfare includes occupational health, violence prevention and burnout prevention.
+- Labour laws (in India, the four Labour Codes, the POSH Act and others; internationally, ILO standards) protect workers' rights.
+
+## Check your understanding
+1. List the steps of workforce planning.
+2. A department has a workload of 42 staff-hours per day; each staff member works 7 productive hours per shift. How many staff-shifts are needed per day before adding the leave reserve?
+3. What is the difference between a job description and a person specification?
+4. Why must professional registration be verified before appointment?
+5. List six principles of good rostering.
+6. Name four performance appraisal methods and three appraisal errors.
+7. Describe the four levels of the Kirkpatrick model.
+8. Name India's four Labour Codes.
+
+## Answers
+1. Analyse services and workload, estimate requirements, assess existing staff, identify gaps, plan recruitment/training/redeployment, monitor.
+2. 42 ÷ 7 = 6 staff-shifts per day.
+3. A job description describes the job (duties, reporting, conditions). A person specification describes the person needed (qualifications, skills, experience, attributes).
+4. To make sure the person is legally qualified and permitted to practise, protecting patients and the organisation.
+5. Any six: match staff and skill mix to workload, senior cover on each shift, legal limits on hours and rest, fair rotation of nights and weekends, publish in advance, avoid quick returns and long night runs, plan leave reserve, allow handover overlap, record changes.
+6. Methods: rating scales, MBO, 360-degree feedback, critical incident, BARS, self-appraisal, competency assessment. Errors: halo, horns, recency, central tendency, leniency/strictness, personal bias.
+7. Reaction (satisfaction), learning (knowledge/skills), behaviour (change in practice), results (outcomes).
+8. Code on Wages 2019, Industrial Relations Code 2020, Code on Social Security 2020, Occupational Safety, Health and Working Conditions Code 2020.
+
+=== Unit 4 – Materials and Financial Management: Study Notes
+## What you will learn in this unit
+- Materials management and inventory control (ABC, VED, FSN, FEFO, reorder levels, EOQ)
+- Procurement
+- Equipment management
+- Budgeting
+- Costing
+- Revenue and billing basics
+
+> Why this matters to you: after staff, medicines, consumables and equipment are a hospital's biggest costs. A stock-out of a vital drug can cost a life, and expired stock is wasted money. Managers who control materials and money well keep services running and affordable.
+
+## 1. Materials management
+- **Materials management** is the planning, procurement, storage, distribution and control of materials, to provide the right item, in the right quantity and quality, at the right time, place and price, at the lowest total cost.
+- In hospitals, materials (medicines, surgical consumables, reagents, implants, linen, stationery, spares) can account for a large share – often a quarter to a third or more – of operating costs.
+- **Objectives**:
+  - Uninterrupted supply.
+  - Minimum inventory cost.
+  - Quality.
+  - Prevention of loss, pilferage and expiry.
+  - Good supplier relations.
+  - Accurate records.
+
+## 2. Inventory control techniques
+### 2.1 ABC analysis (by annual consumption value)
+- **Steps**:
+  1. List all items with their annual consumption quantity and unit cost.
+  2. Calculate annual consumption value = quantity × unit cost.
+  3. Rank the items in descending order of value.
+  4. Calculate the cumulative percentage of value.
+  5. Classify the items.
+- **Typical classification**:
+| Class | % of items | % of annual consumption value | Control |
+|---|---|---|---|
+| **A** | About 10–20 % | About 70–80 % | Tight control, frequent ordering in small quantities, close monitoring, senior management approval |
+| **B** | About 20–30 % | About 15–20 % | Moderate control |
+| **C** | About 50–70 % | About 5–10 % | Simple control, bulk ordering, less frequent review |
+- **Worked example** (simplified):
+| Item | Annual qty | Unit cost (₹) | Annual value (₹) | Class |
+|---|---|---|---|---|
+| Cardiac stents | 200 | 30,000 | 60,00,000 | A |
+| Dialysis consumable kits | 3,000 | 1,500 | 45,00,000 | A |
+| IV cannulas | 40,000 | 25 | 10,00,000 | B |
+| Surgical gloves (pairs) | 1,00,000 | 8 | 8,00,000 | B |
+| Cotton rolls | 5,000 | 60 | 3,00,000 | C |
+| Paper forms | 50,000 | 2 | 1,00,000 | C |
+
+### 2.2 VED analysis (by criticality)
+- **V – Vital**: the absence of the item stops essential services or endangers life (for example adrenaline, oxygen, blood bags, emergency drugs). Never allow a stock-out; keep a safety stock.
+- **E – Essential**: the absence causes significant disruption, but alternatives or a short delay may be tolerable.
+- **D – Desirable**: the absence causes minor inconvenience.
+- **ABC–VED matrix**:
+  - **Category I** (AV, AE, AD, BV, CV): tight control.
+  - **Category II** (BE, CE, BD): moderate control.
+  - **Category III** (CD): low control.
+  - An expensive vital item (AV) needs the closest attention. A cheap vital item (CV) should be stocked generously.
+
+### 2.3 Other analyses
+| Technique | Basis | Use |
+|---|---|---|
+| **FSN** | Movement: **F**ast-, **S**low-, **N**on-moving | Identify dead stock to dispose of or redistribute |
+| **SDE** | Availability: **S**carce, **D**ifficult, **E**asy to obtain | Plan for items with long lead times |
+| **HML** | Unit price: **H**igh, **M**edium, **L**ow | Control of high-cost items |
+| **XYZ** | Value of the stock held at a given time | Reduce excess stock |
+| **GOLF** | Source: **G**overnment, **O**rdinary, **L**ocal, **F**oreign | Procurement planning |
+
+### 2.4 Stock levels and ordering
+- **Lead time**: the time between placing an order and receiving the goods.
+- **Safety (buffer) stock**: extra stock to cover unexpected demand or delays.
+- **Reorder level (ROL)** = (average daily consumption × lead time in days) + safety stock.
+- **Maximum stock level**: the upper limit, to avoid overstocking.
+- **Minimum stock level**: below this, urgent action is needed.
+- **Economic order quantity (EOQ)**: the order size that minimises total ordering plus holding costs.
+  - **EOQ = √(2 × D × S ÷ H)**, where D = annual demand, S = ordering cost per order, and H = holding cost per unit per year.
+  - **Example**: D = 10,000 units, S = ₹500 per order, H = ₹10 per unit per year → EOQ = √(2 × 10,000 × 500 ÷ 10) = √1,000,000 = **1,000 units** per order (about 10 orders a year).
+- **Stock rotation**:
+  - **FEFO** (first expiry, first out) is essential for medicines and reagents.
+  - **FIFO** (first in, first out) is used for other items.
+- **Just-in-time (JIT)** and **consignment stock** (for example implants supplied by the vendor and paid for when used) reduce inventory costs.
+- **Stock verification**:
+  - Periodic physical counts (annual, quarterly or cycle counting).
+  - Reconciliation with records.
+  - Investigation of discrepancies.
+- **Inventory KPIs**:
+  - Stock-out frequency.
+  - Inventory turnover ratio.
+  - Value of expired items.
+  - Days of stock on hand.
+
+## 3. Procurement
+- **Procurement** is the process of acquiring goods and services.
+- **Process**:
+  1. Identify the need (indent/requisition) and write the specifications.
+  2. Estimate the cost and check the budget.
+  3. Choose the purchase method:
+     - **Open tender** (high-value items, public sector).
+     - **Limited tender**.
+     - **Single-source / proprietary** purchase (with justification).
+     - **Rate contracts** (pre-agreed prices for a period).
+     - Direct purchase for small values.
+     - **Group purchasing** or pooled procurement.
+  4. Invite and receive bids or quotations.
+  5. Evaluate them – technical evaluation first, then financial (often the lowest compliant bid, "L1"). Purchase committee approval.
+  6. Issue the **purchase order** (item, specification, quantity, price, delivery time, warranty, payment terms).
+  7. **Receive and inspect** goods: check quantity, quality, batch, expiry and documents (invoice, delivery challan). Record them in the goods received note (GRN).
+  8. Payment.
+  9. Evaluate the vendor (quality, timeliness, service).
+- **Principles**:
+  - Transparency.
+  - Competition.
+  - Fairness.
+  - Value for money.
+  - Avoiding conflicts of interest.
+  - Documentation.
+
+> In India: public procurement follows the **General Financial Rules (GFR) 2017** and uses the **Government e-Marketplace (GeM)** portal and the **Central Public Procurement Portal (CPPP)**. Many states run centralised drug procurement corporations (for example the Tamil Nadu Medical Services Corporation model), and essential medicines are guided by the **National List of Essential Medicines (NLEM)**.
+
+- WHO's **Model List of Essential Medicines** guides essential medicine selection internationally.
+
+## 4. Equipment management
+- **The equipment life cycle**:
+  1. **Needs assessment and planning**: clinical need, workload, space, utilities, staff, total cost of ownership.
+  2. **Specification and procurement**.
+  3. **Installation and commissioning**: site preparation, installation, acceptance testing, regulatory licences (for example AERB for X-ray equipment).
+  4. **User training**.
+  5. **Operation**: SOPs, logbooks.
+  6. **Maintenance**:
+     - **Preventive maintenance (PM)**: scheduled servicing to prevent failure.
+     - **Corrective (breakdown) maintenance**.
+     - **Calibration**: checking accuracy against standards.
+     - **AMC/CMC**: annual maintenance contract (labour only) and comprehensive maintenance contract (labour and spares).
+  7. **Decommissioning/condemnation**: when obsolete, unsafe or uneconomical to repair; disposed of safely.
+- **Equipment inventory/register** records: asset number, name, model, serial number, supplier, installation date, warranty, AMC/CMC, location, PM schedule and service history.
+- **Key indicators**:
+  - **Uptime** (percentage of time the equipment is functional).
+  - Downtime.
+  - Utilisation rate.
+  - Response time for repairs.
+  - Cost of maintenance.
+- **Total cost of ownership** = purchase price + installation + training + consumables + maintenance + utilities + disposal, over the equipment's life. A cheap machine with expensive consumables may cost more overall.
+
+> In India: medical devices are regulated under the **Medical Devices Rules, 2017** (through CDSCO), and the **Biomedical Equipment Management and Maintenance Program (BMMP)** under the National Health Mission supports maintenance in public facilities.
+
+## 5. Budgeting
+- A **budget** is a financial plan expressed in money for a defined period (usually one financial year). It is used for planning, coordination, control and accountability.
+- **Types of budgets**:
+| Type | Description |
+|---|---|
+| **Operating (revenue) budget** | Day-to-day income and expenses: salaries, medicines, consumables, utilities, maintenance |
+| **Capital budget** | Long-term investments: buildings, major equipment, IT systems |
+| **Cash budget** | Expected cash inflows and outflows, to ensure liquidity |
+| **Incremental budget** | Based on last year's budget plus or minus changes – simple but may continue inefficiencies |
+| **Zero-based budget** | Every expense must be justified from zero each year – thorough but time-consuming |
+| **Flexible budget** | Adjusts to the activity level (for example the number of patient days) |
+| **Performance / programme budget** | Linked to activities and outcomes |
+- **Budget process**:
+  1. Set goals and assumptions (expected patient volumes, prices, inflation, salary increases).
+  2. Departments prepare draft budgets.
+  3. Review and consolidation.
+  4. Approval by management or the board.
+  5. Implementation.
+  6. **Monitoring with variance analysis**.
+  7. Corrective action.
+- **Variance** = actual − budgeted.
+  - **Favourable**: higher income or lower expense than budgeted.
+  - **Unfavourable (adverse)**: the opposite.
+  - Investigate significant variances: was it a volume change, a price change or an efficiency issue?
+
+## 6. Costing
+- **Costing** determines the cost of providing services. It is used for pricing, budgeting, efficiency improvement and decisions (for example whether to outsource).
+- **Cost classifications**:
+| Classification | Types | Examples |
+|---|---|---|
+| **By behaviour** | **Fixed** (do not change with volume in the short term), **variable** (change with volume), **semi-variable** | Fixed: rent, permanent salaries, depreciation. Variable: medicines, reagents, consumables. Semi-variable: electricity, maintenance |
+| **By traceability** | **Direct** (traceable to a service), **indirect/overhead** (shared) | Direct: a dialysis kit. Indirect: administration, housekeeping, security |
+| **Capital vs recurring** | One-time investment vs ongoing | Equipment purchase vs annual consumables |
+- **Unit cost** = total cost ÷ units of service (for example the cost per test, per patient-day, per dialysis session or per surgery).
+- **Methods**:
+  - **Traditional / step-down costing**: overhead costs of support departments are allocated to patient-care departments using bases such as floor area, number of staff or number of meals.
+  - **Activity-based costing (ABC costing)**: costs are assigned based on the activities that use resources. It is more accurate for complex services.
+  - **Time-driven activity-based costing (TDABC)**: uses the time spent by resources on each step of the patient's care.
+- **Break-even analysis**:
+  - **Break-even volume** = fixed costs ÷ (price per unit − variable cost per unit).
+  - **Example**: a dialysis unit has fixed costs of ₹3,00,000 per month and charges ₹2,500 per session with a variable cost of ₹1,000 per session → break-even = 3,00,000 ÷ 1,500 = **200 sessions per month**.
+- **Cost containment strategies**:
+  - Reduce waste (expired items, repeated tests).
+  - Standardise consumables.
+  - Use the formulary and generics.
+  - Negotiate prices.
+  - Maintain equipment to avoid breakdowns.
+  - Optimise length of stay.
+  - Reduce energy use.
+  - Prevent complications and infections (which are costly).
+
+## 7. Revenue and billing basics
+- **Sources of revenue**:
+  - Patient fees (out-of-pocket).
+  - Insurance (private, corporate).
+  - Government schemes (in India, for example AB PM-JAY, CGHS, ECHS, ESIC, state schemes).
+  - Grants and donations (not-for-profit hospitals).
+  - Other income (pharmacy, canteen, parking, training fees).
+- **Pricing methods**:
+  - **Fee-for-service** (itemised charges).
+  - **Package rates** (fixed price for a procedure, including bed, procedure, drugs and investigations for a defined stay).
+  - **Per diem** (per day).
+  - **Diagnosis-related groups (DRGs)**: payment per case based on diagnosis and procedures, used in many countries.
+  - **Capitation** (a fixed amount per enrolled person per period).
+- **The revenue cycle**:
+  1. Patient registration and eligibility/insurance verification.
+  2. Pre-authorisation.
+  3. Charge capture (recording every chargeable service accurately, ideally in the HIS).
+  4. Coding (ICD and procedure codes).
+  5. Billing.
+  6. Claim submission.
+  7. Payment collection and posting.
+  8. Handling denials and queries.
+  9. Reporting.
+- **Common revenue leakages**:
+  - Missed charges.
+  - Incorrect package selection.
+  - Incomplete documentation causing claim denial.
+  - Delayed claims.
+  - Unpaid bills.
+- **Key financial indicators**:
+  - **Average revenue per occupied bed (ARPOB)**.
+  - Collection efficiency.
+  - **Days in accounts receivable**.
+  - Claim denial rate.
+  - Operating margin.
+  - Cost per patient-day.
+- **Ethics**:
+  - Transparent tariffs.
+  - Cost estimates before treatment.
+  - Itemised bills.
+  - No unnecessary tests or procedures for profit.
+  - No detention of patients or bodies for unpaid bills.
+
+## Summary
+- Materials management aims for the "right" item, quantity, quality, time, place and price.
+- ABC (value), VED (criticality), the ABC–VED matrix, FSN, SDE and HML guide control. Reorder level = (daily use × lead time) + safety stock. EOQ = √(2DS/H). Use FEFO, JIT, consignment stock and stock verification.
+- Procurement follows a transparent process: indent, specifications, purchase method, bids, evaluation, purchase order, inspection/GRN, payment, vendor evaluation (India: GFR 2017, GeM, NLEM).
+- Equipment management covers the whole life cycle, from planning to condemnation, with preventive maintenance, calibration, AMC/CMC, uptime and total cost of ownership.
+- Budgets (operating, capital, cash; incremental, zero-based, flexible) are prepared, approved and monitored with variance analysis.
+- Costing classifies fixed/variable and direct/indirect costs, calculates unit costs and uses step-down or activity-based methods. Break-even = fixed costs ÷ contribution per unit.
+- Revenue comes from fees, insurance and schemes. Pricing may be fee-for-service, packages, per diem, DRGs or capitation. Manage the revenue cycle, prevent leakage and bill ethically.
+
+## Check your understanding
+1. What are the "rights" of materials management?
+2. Explain ABC analysis and how it differs from VED analysis.
+3. Why should a cheap vital item (CV) be stocked generously?
+4. Calculate the reorder level: daily use 50 units, lead time 10 days, safety stock 150 units.
+5. Calculate the EOQ for an annual demand of 4,000 units, ordering cost ₹200 per order and holding cost ₹4 per unit per year.
+6. Distinguish preventive maintenance from calibration.
+7. Distinguish an incremental budget from a zero-based budget.
+8. A lab test has fixed costs of ₹1,20,000 per month, a price of ₹300 and a variable cost of ₹100. What is the break-even volume?
+9. List four common causes of revenue leakage.
+
+## Answers
+1. Right item, right quantity, right quality, right time, right place, right price (at the lowest total cost).
+2. ABC classifies items by annual consumption value (A high, C low). VED classifies them by clinical criticality (vital, essential, desirable).
+3. A stock-out would endanger patients, while holding extra stock costs very little.
+4. (50 × 10) + 150 = 650 units.
+5. EOQ = √(2 × 4,000 × 200 ÷ 4) = √400,000 ≈ 632 units.
+6. Preventive maintenance is scheduled servicing to prevent breakdowns. Calibration checks and adjusts measurement accuracy against a standard.
+7. An incremental budget adjusts last year's budget. A zero-based budget justifies every expense from zero.
+8. 1,20,000 ÷ (300 − 100) = 600 tests per month.
+9. Any four: missed charges, wrong package selection, incomplete documentation causing denials, delayed claims, unpaid bills, coding errors.
+
+=== Unit 5 – Quality and Accreditation: Study Notes
+## What you will learn in this unit
+- Quality concepts and dimensions
+- Quality improvement methods: PDCA, Lean, Six Sigma (basics)
+- Quality indicators
+- Clinical audit
+- NABH standards
+- International accreditation – JCI awareness
+- Patient satisfaction and experience
+
+> Why this matters to you: quality is not just the quality department's job. Every test reported on time, every correctly labelled sample and every well-explained discharge is quality in action. Accreditation surveyors talk to front-line staff, so you need to know the standards and how your work contributes.
+
+## 1. Quality concepts
+- **Quality of care** (WHO): the degree to which health services for individuals and populations increase the likelihood of desired health outcomes. It is based on evidence-based professional knowledge and is critical for achieving universal health coverage.
+- **Dimensions of quality**:
+  - The Institute of Medicine (2001) lists six aims: **Safe, Effective, Patient-centred, Timely, Efficient, Equitable** (remember **STEEEP**).
+  - WHO adds **integrated** care.
+- **The Donabedian model**: **structure** (resources, facilities, staff) → **process** (what is done, and how) → **outcome** (results for patients).
+- **Quality gurus**:
+  - **W. Edwards Deming**: the PDCA cycle and 14 points. Quality is built into processes; reduce variation.
+  - **Joseph Juran**: the quality trilogy (quality planning, quality control, quality improvement) and the Pareto principle.
+  - **Philip Crosby**: "zero defects", "quality is free" (the cost of poor quality exceeds the cost of prevention).
+  - **Kaoru Ishikawa**: the fishbone diagram and quality circles.
+- **Related concepts**:
+  - **Quality assurance (QA)**: activities to ensure standards are met, such as inspection and audits.
+  - **Quality improvement (QI) / continuous quality improvement (CQI)**: ongoing, systematic efforts to improve processes.
+  - **Total quality management (TQM)**: an organisation-wide culture of quality involving everyone, focused on the customer (patient), with continuous improvement and data-based decisions.
+- **Cost of poor quality**: repeat tests, complications, infections, longer stays, litigation, loss of reputation.
+
+## 2. Quality improvement methods
+### 2.1 PDCA / PDSA cycle (Deming / Shewhart)
+1. **Plan**: identify the problem, study the current process, set an aim (SMART), find root causes, and plan a change and how to measure it.
+2. **Do**: implement the change on a small scale (a pilot) and collect data.
+3. **Check / Study**: analyse the results against the aim.
+4. **Act**: if the change worked, standardise and spread it; if not, modify it and repeat the cycle.
+- The **Model for Improvement** (Institute for Healthcare Improvement, IHI) asks three questions before PDSA cycles:
+  - What are we trying to accomplish?
+  - How will we know that a change is an improvement?
+  - What change can we make that will result in improvement?
+- **Example**:
+  - **Aim**: increase hand hygiene compliance in the ICU from 55 % to 85 % in 3 months.
+  - **Plan**: causes found were unavailable hand rub, a lack of reminders and workload. The change is bedside hand rub and reminder posters.
+  - **Do**: implement for 2 weeks.
+  - **Check**: compliance rose to 70 %.
+  - **Act**: add peer audits with feedback, then repeat the cycle.
+
+### 2.2 Lean
+- Originated in the **Toyota Production System**. It focuses on **maximising value for the patient by eliminating waste**.
+- **Eight wastes** (remember **DOWNTIME**):
+| Waste | Healthcare example |
+|---|---|
+| **D**efects | Medication errors, repeat samples, wrong reports |
+| **O**verproduction | Unnecessary tests, printing reports nobody reads |
+| **W**aiting | Patients waiting for beds, reports or doctors |
+| **N**on-utilised talent | Not using staff ideas and skills |
+| **T**ransportation | Moving samples or patients unnecessarily long distances |
+| **I**nventory | Excess or expired stock |
+| **M**otion | Staff walking to fetch supplies located far away |
+| **E**xtra processing | Duplicate documentation, repeated registration |
+- **Lean tools**:
+  - **Value stream mapping** (mapping every step and its time, separating value-adding from non-value-adding steps).
+  - **5S** workplace organisation: **Sort, Set in order, Shine, Standardise, Sustain**. It is widely used in hospitals; in India, the **Kayakalp** programme for public facilities includes it.
+  - **Standard work**.
+  - **Kanban** (visual signals for restocking).
+  - **Kaizen** (small continuous improvements by everyone).
+  - **Gemba walks** (managers go to where the work happens).
+  - **Poka-yoke** (mistake-proofing, for example connectors that fit only the correct port).
+
+### 2.3 Six Sigma (basics)
+- Developed at Motorola, popularised by General Electric. It focuses on **reducing variation and defects** using data and statistics.
+- "Six Sigma" quality means about **3.4 defects per million opportunities**.
+- **DMAIC** steps:
+  1. **Define** the problem and goals.
+  2. **Measure** the current performance.
+  3. **Analyse** the root causes.
+  4. **Improve**: implement solutions.
+  5. **Control**: sustain the gains.
+- **Lean Six Sigma** combines waste reduction and variation reduction.
+- Practitioners are trained to different levels (Yellow, Green and Black Belts).
+
+### 2.4 Basic quality tools
+| Tool | Use |
+|---|---|
+| **Flowchart / process map** | Show the steps in a process |
+| **Check sheet** | Collect data systematically |
+| **Pareto chart** | Bar chart of causes in descending order – focus on the "vital few" |
+| **Fishbone (Ishikawa / cause-and-effect) diagram** | Brainstorm root causes in categories (people, methods, equipment, materials, environment, measurement) |
+| **Histogram** | Distribution of data |
+| **Scatter diagram** | Relationship between two variables |
+| **Run chart / control chart** | Performance over time; control charts distinguish common-cause from special-cause variation |
+| **5 Whys** | Ask "why?" repeatedly to reach the root cause |
+| **Root cause analysis (RCA)** | Structured investigation of serious incidents |
+| **FMEA (failure mode and effects analysis)** | Proactively identify how a process could fail and prioritise prevention |
+
+## 3. Quality indicators
+- An **indicator** is a measurable variable used to monitor quality.
+- **Types**: structure indicators, process indicators and outcome indicators. Good indicators are valid, reliable, specific, sensitive, relevant and feasible.
+- **Each indicator needs**:
+  - A definition.
+  - A numerator and denominator.
+  - A data source.
+  - The frequency of measurement.
+  - A target or benchmark.
+  - A responsible person.
+- **Common hospital indicators**:
+| Area | Indicators |
+|---|---|
+| **Patient safety** | Medication errors per 1,000 patient-days, patient falls per 1,000 patient-days, pressure injury incidence, wrong-site surgery, transfusion reactions, needlestick injuries |
+| **Infection control** | Hospital-acquired infection rates: CLABSI (central line), CAUTI (urinary catheter), VAP (ventilator), surgical site infection rate; hand hygiene compliance |
+| **Clinical outcomes** | Mortality rates (for example ICU mortality), readmission within 30 days, return to OT, unplanned ICU admissions |
+| **Timeliness** | OPD waiting time, emergency door-to-doctor time, lab and radiology turnaround time, time to discharge, door-to-needle time in stroke |
+| **Efficiency** | Bed occupancy rate, average length of stay (ALOS), bed turnover rate, OT utilisation, equipment downtime |
+| **Patient experience** | Satisfaction scores, complaints rate, LAMA/DAMA rate |
+| **Documentation** | Completeness of medical records, consent compliance |
+| **Staff** | Attrition rate, training compliance, staff satisfaction |
+- **Examples of formulas**:
+  - **Bed occupancy rate** = (inpatient days ÷ (available beds × days in period)) × 100.
+  - **ALOS** = total inpatient days ÷ number of discharges (including deaths).
+  - **Hospital-acquired infection rate** (for example CAUTI) = (number of CAUTIs ÷ number of urinary catheter-days) × 1,000.
+  - **Patient fall rate** = (number of falls ÷ total patient-days) × 1,000.
+- **Benchmarking**: comparing your performance with best practice or similar organisations.
+
+## 4. Clinical audit
+- **Clinical audit** is a quality improvement process that seeks to improve patient care and outcomes through **systematic review of care against explicit criteria**, followed by implementation of change.
+- **The audit cycle**:
+  1. **Select a topic**: high-risk, high-volume, high-cost or problem areas (for example surgical antibiotic prophylaxis timing).
+  2. **Set criteria and standards**: based on evidence or guidelines (for example "100 % of patients receive prophylactic antibiotics within 60 minutes before incision").
+  3. **Collect data**: on current practice, using a structured audit tool (retrospective or prospective) with an adequate sample.
+  4. **Compare** practice with the standards and analyse the reasons for any gaps.
+  5. **Implement changes**: education, reminders, checklists, system changes.
+  6. **Re-audit** to confirm improvement ("closing the loop").
+- **Clinical audit is not research**:
+  - Research creates new knowledge.
+  - Audit checks whether practice meets existing standards.
+- **Other review processes**:
+  - **Morbidity and mortality (M&M) meetings**.
+  - **Peer review**.
+  - **Medical record audits**.
+  - **Prescription audits**.
+  - **Hand hygiene audits**.
+  - **Facility rounds**.
+- **Audit checklist**: a structured list of items (yes/no/not applicable) used to assess compliance, for example a ward safety audit or a crash-cart audit.
+
+## 5. NABH standards
+
+> In India: the **National Accreditation Board for Hospitals & Healthcare Providers (NABH)** is a constituent board of the **Quality Council of India (QCI)**, set up in 2006. Its standards are accredited by **ISQua** (International Society for Quality in Health Care).
+> - The **hospital accreditation standards (5th edition, 2020)** are grouped into **10 chapters**:
+>   1. Access, Assessment and Continuity of Care (**AAC**)
+>   2. Care of Patients (**COP**)
+>   3. Management of Medication (**MOM**)
+>   4. Patient Rights and Education (**PRE**)
+>   5. Hospital Infection Control (**HIC**)
+>   6. Patient Safety and Quality Improvement (**PSQ**)
+>   7. Responsibilities of Management (**ROM**)
+>   8. Facility Management and Safety (**FMS**)
+>   9. Human Resource Management (**HRM**)
+>   10. Information Management System (**IMS**)
+> - Each chapter has standards and **objective elements**, graded as core, commitment, achievement and excellence levels. Check the current edition, as NABH periodically revises its standards.
+> - NABH also runs **entry-level certification** for small hospitals, and programmes for laboratories (with NABL), blood centres, dental, AYUSH, eye care, nursing excellence, medical imaging and other services.
+> - **Accreditation process**:
+>   1. Self-assessment.
+>   2. Application.
+>   3. Pre-assessment.
+>   4. Final assessment by assessors.
+>   5. Accreditation decision.
+>   6. Surveillance assessments.
+>   7. Renewal.
+> - Benefits include patient safety and quality, trust, staff development, empanelment with insurers and government schemes (often with higher reimbursement rates), and international recognition.
+> - Public facilities are assessed under the **National Quality Assurance Standards (NQAS)**, together with programmes such as **Kayakalp** (cleanliness), **LaQshya** (labour rooms) and **MusQan** (child-friendly services).
+
+## 6. International accreditation – JCI awareness
+- **Joint Commission International (JCI)** is the international arm of The Joint Commission (USA). It has accredited hospitals and healthcare organisations in many countries since 1999. Many Indian hospitals serving medical tourists are JCI-accredited.
+- The **JCI hospital standards** (the 8th edition took effect in 2024) are grouped into **patient-centred** and **healthcare organisation management** chapters. These include:
+  - **International Patient Safety Goals (IPSG)**.
+  - Access to Care and Continuity of Care.
+  - Patient-Centred Care.
+  - Assessment of Patients.
+  - Care of Patients.
+  - Anaesthesia and Surgical Care.
+  - Medication Management and Use.
+  - Quality Improvement and Patient Safety.
+  - Prevention and Control of Infections.
+  - Governance, Leadership and Direction.
+  - Facility Management and Safety.
+  - Staff Qualifications and Education.
+  - Management of Information.
+- **International Patient Safety Goals (IPSG)**:
+  1. **Identify patients correctly** (at least two identifiers).
+  2. **Improve effective communication** (including read-back and critical results).
+  3. **Improve the safety of high-alert medications**.
+  4. **Ensure safe surgery** (site marking, time-out).
+  5. **Reduce the risk of healthcare-associated infections** (hand hygiene).
+  6. **Reduce the risk of patient harm resulting from falls**.
+- **Survey methods**:
+  - The **tracer methodology**: surveyors follow individual patients' journeys through the organisation and interview staff along the way.
+  - Document review.
+  - Leadership interviews.
+  - Facility tours.
+- **Other international bodies**:
+  - **Accreditation Canada**.
+  - **Australian Council on Healthcare Standards (ACHS)**.
+  - **ISO 9001** (quality management systems).
+  - **ISO 15189** (medical laboratories).
+  - **ISO 7101** (healthcare quality management, published in 2023).
+
+## 7. Patient satisfaction and experience
+- **Patient satisfaction** is the patient's evaluation of whether care met their expectations.
+- **Patient experience** is what actually happened during care. Examples: was the patient treated with dignity, were things explained, was pain controlled?
+- **Measurement**:
+  - Feedback forms and surveys (paper, tablet, SMS, QR code).
+  - Standardised surveys (for example **HCAHPS** in the USA, the **NHS Friends and Family Test** in England).
+  - **Net Promoter Score (NPS)**: "How likely are you to recommend us?" on a 0–10 scale.
+    - Promoters are those who answer 9–10; detractors answer 0–6.
+    - NPS = % promoters − % detractors.
+  - Complaints and compliments analysis.
+  - Interviews and focus groups.
+  - Patient advisory councils.
+- **Common drivers of satisfaction**:
+  - Communication and courtesy of staff.
+  - Explanation of the illness and treatment.
+  - Waiting times.
+  - Cleanliness.
+  - Pain management.
+  - Food.
+  - Privacy.
+  - Billing transparency.
+  - Discharge information.
+- **Using feedback**:
+  1. Analyse trends.
+  2. Share them with departments.
+  3. Act on the issues (for example run "you said, we did" displays).
+  4. Respond to complaints promptly.
+  5. Recognise staff praised by patients.
+
+## Summary
+- Quality means STEEEP care (safe, timely, effective, efficient, equitable, patient-centred), measured through structure, process and outcome. QA, CQI and TQM are complementary approaches.
+- PDCA/PDSA tests changes in small cycles. Lean removes waste (DOWNTIME) with tools such as value stream mapping, 5S, kaizen and poka-yoke. Six Sigma reduces variation (DMAIC).
+- The basic quality tools include flowcharts, Pareto charts, fishbone diagrams, control charts, 5 Whys, RCA and FMEA.
+- Indicators need clear definitions, numerators, denominators and targets. They cover safety, infection, outcomes, timeliness, efficiency and experience.
+- Clinical audit compares practice with standards, implements change and re-audits to close the loop.
+- NABH (India) hospital standards have 10 chapters and are ISQua-accredited. Public facilities use NQAS. JCI accredits internationally, with the six International Patient Safety Goals and tracer surveys.
+- Measure patient satisfaction and experience, analyse feedback and act on it.
+
+## Check your understanding
+1. What do the letters STEEEP stand for?
+2. Describe the four steps of the PDCA cycle.
+3. List the eight Lean wastes and give a healthcare example of three of them.
+4. What are the steps of DMAIC?
+5. Calculate the bed occupancy rate for a 100-bed hospital with 2,550 inpatient days in a 30-day month.
+6. Calculate the patient fall rate: 6 falls in 4,000 patient-days.
+7. Describe the clinical audit cycle and how audit differs from research.
+8. Name the 10 chapters of the NABH hospital standards (abbreviations are acceptable).
+9. List the six JCI International Patient Safety Goals.
+
+## Answers
+1. Safe, Timely, Effective, Efficient, Equitable, Patient-centred.
+2. Plan (identify the problem and causes, plan the change and measures), Do (pilot the change), Check/Study (analyse the results), Act (standardise or modify and repeat).
+3. Defects, overproduction, waiting, non-utilised talent, transportation, inventory, motion, extra processing. Examples: waiting for beds, unnecessary tests (overproduction), expired stock (inventory).
+4. Define, Measure, Analyse, Improve, Control.
+5. 2,550 ÷ (100 × 30) × 100 = 85 %.
+6. (6 ÷ 4,000) × 1,000 = 1.5 falls per 1,000 patient-days.
+7. Select a topic, set criteria and standards, collect data, compare with the standards, implement change, re-audit. Audit checks practice against existing standards; research creates new knowledge.
+8. AAC, COP, MOM, PRE, HIC, PSQ, ROM, FMS, HRM, IMS.
+9. Identify patients correctly; improve effective communication; improve the safety of high-alert medications; ensure safe surgery; reduce the risk of healthcare-associated infections; reduce the risk of harm from falls.
+
+=== Practical Guide – Healthcare Management & Leadership
+## How to use this guide
+Complete these exercises in class and during hospital postings. Use dummy or de-identified data only. Your trainer signs each item when you complete it satisfactorily. Critical items are marked ★.
+
+## 1. Preparing a duty roster
+- ★ Prepares a 4-week duty roster for a ward or department with a given number of staff, ensuring 24/7 cover, a senior on every shift, fair rotation of nights and weekends, weekly offs and leave, and no unsafe "quick returns".
+- Calculates the staff required from the workload data, including a leave reserve.
+- Explains how the roster handles absence and shift swaps.
+
+## 2. Stock register and ABC analysis
+- ★ Maintains a stock register (receipts, issues, balance, batch, expiry) in a spreadsheet for at least 20 items.
+- ★ Performs an ABC analysis from given consumption data, and a VED classification; builds the ABC–VED matrix and states the control policy for each category.
+- Calculates the reorder level and EOQ for selected items.
+- Identifies items near expiry and applies FEFO.
+
+## 3. Quality audit with a checklist
+- ★ Uses an audit checklist (for example hand hygiene, crash cart, biomedical waste segregation or medical record completeness) to collect data in a real or simulated setting.
+- Calculates the compliance percentage, presents the results with a chart and recommends actions.
+- Calculates at least two hospital indicators (for example bed occupancy, ALOS, fall rate) from given data.
+
+## 4. Case study on conflict resolution
+- Analyses a given workplace conflict case: identifies the causes and the conflict modes used, and proposes a resolution plan.
+- ★ Role-plays a conflict resolution or negotiation meeting using active listening, a focus on interests and an agreed action plan.
+
+## 5. PDCA project
+- ★ Completes a small PDCA project on a real or simulated problem: problem statement, SMART aim, process map, fishbone diagram, change idea, data before and after, and the decision to adopt, adapt or abandon the change.
+- Presents the project to the class.
+
+## 6. Leadership reflection
+- Writes a short reflection on their own preferred leadership style and conflict mode, with a personal development plan.
+
+## Self-check: am I ready?
+- I can plan, organise and control the work of a small unit.
+- I can lead, motivate and support a team, delegate safely and handle conflict.
+- I can prepare fair rosters and support recruitment, induction and appraisal.
+- I can manage stock using ABC, VED, reorder levels and FEFO, and understand budgets and costs.
+- I can measure quality, run audits and PDCA cycles, and explain the NABH and JCI requirements.

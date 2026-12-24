@@ -1,0 +1,1124 @@
+SUBJECT: Medical Emergencies
+
+=== Unit 1 – Respiratory Emergencies: Study Notes
+## What you will learn in this unit
+- A systematic approach to medical emergencies (ABCDE)
+- Acute asthma
+- COPD exacerbation
+- Pneumonia
+- Anaphylaxis and the adrenaline auto-injector
+- Pulmonary embolism (awareness)
+- Hyperventilation
+
+> Why this matters to you: breathing problems kill quickly. A patient with severe asthma or anaphylaxis can deteriorate within minutes, and correct early action – positioning, oxygen, bronchodilators, adrenaline – saves lives. Recognising danger signs and acting within your scope, while calling for help early, is the core of emergency care.
+
+## 1. The systematic approach – ABCDE
+- International emergency courses (for example **WHO Basic Emergency Care (BEC)**, **NAEMT AMLS**, Resuscitation Council guidelines) use a structured **primary survey**:
+| Step | Assess | Immediate actions (within scope) |
+|---|---|---|
+| **Safety (Danger)** | Scene safety, PPE, hazards | Make the scene safe; call for help |
+| **Response** | AVPU (Alert, responds to Voice, responds to Pain, Unresponsive) | Shout for help; if unresponsive and not breathing normally → start CPR and call emergency number |
+| **A – Airway** | Can the patient speak? Noisy breathing (stridor, gurgling, snoring)? Obstruction? | Head-tilt chin-lift (jaw thrust if trauma suspected), suction, recovery position, airway adjuncts if trained |
+| **B – Breathing** | Respiratory rate, effort, use of accessory muscles, chest movement, SpO₂, breath sounds, cyanosis | Sit up if conscious and breathless; oxygen to target saturation; assist ventilation with bag-valve-mask if needed |
+| **C – Circulation** | Pulse rate and quality, BP, capillary refill time (normal ≤2 seconds), skin colour and temperature, bleeding | Control bleeding; lie flat with legs raised if shocked (unless breathless); IV access and fluids by trained staff |
+| **D – Disability** | AVPU or GCS, pupils, **blood glucose**, seizures, limb weakness | Check glucose ("Don't Ever Forget Glucose"); recovery position if reduced consciousness with own airway |
+| **E – Exposure** | Rashes, injuries, bleeding, temperature, medical alert bracelets | Expose while preserving dignity; prevent hypothermia |
+- **Reassess frequently**; treat problems as you find them; **call for help early**; hand over with **SBAR** or **ATMIST**/**MIST** (Mechanism or Medical complaint, Injuries/Inspection findings, Signs/vital signs, Treatment given).
+- **SAMPLE history** (once stable): **S**igns and symptoms, **A**llergies, **M**edications, **P**ast medical history, **L**ast oral intake (and last menstrual period), **E**vents leading up.
+- **OPQRST** for pain or symptoms: **O**nset, **P**rovocation/palliation, **Q**uality, **R**adiation/region, **S**everity, **T**ime.
+- **Early warning scores** (for example **NEWS2** in the UK, used in many hospitals) combine respiratory rate, SpO₂, oxygen use, systolic BP, pulse, consciousness/new confusion and temperature to detect deterioration – escalate according to score.
+### Normal adult vital signs (approximate)
+| Parameter | Normal range |
+|---|---|
+| Respiratory rate | 12–20 breaths/min |
+| SpO₂ | 94–98 % (88–92 % target in some COPD patients at risk of CO₂ retention) |
+| Pulse | 60–100 beats/min |
+| Systolic BP | About 100–139 mmHg (target varies) |
+| Temperature | About 36.1–37.9 °C (varies by source) |
+| Blood glucose | About 70–140 mg/dL (3.9–7.8 mmol/L), depending on fasting/fed state |
+- **Oxygen**: give to **hypoxaemic** patients to reach a target SpO₂ (for most acutely ill adults **94–98 %**; for patients at risk of hypercapnic respiratory failure such as many COPD patients **88–92 %**), as per protocol; **critical illness** (cardiac arrest, shock, major trauma, anaphylaxis, sepsis) – high-flow oxygen initially. Oxygen is a medicine – document and monitor.
+
+## 2. Acute asthma
+- **Asthma**: chronic inflammatory airway disease with reversible airflow obstruction; acute exacerbations are triggered by infections, allergens (dust mites, pollen, animal dander), cold air, exercise, smoke, pollution, stress, non-adherence to preventer inhalers, medicines (aspirin, NSAIDs, beta-blockers).
+- **Symptoms**: breathlessness, wheeze, chest tightness, cough (often worse at night or early morning).
+- **Assessing severity** (adapted from GINA and BTS/SIGN guidance):
+| Severity | Features (adults) |
+|---|---|
+| **Mild–moderate** | Talks in phrases, prefers sitting, not agitated, RR increased, pulse 100–120, SpO₂ 90–95 %, peak flow >50 % of best/predicted |
+| **Severe** | Talks in words, sits hunched forward, agitated, **RR >30**, using accessory muscles, **pulse >120**, SpO₂ <90 %, **peak flow ≤50 %** of best/predicted |
+| **Life-threatening** | **Drowsy, confused**, **silent chest**, cyanosis, poor respiratory effort, exhaustion, **bradycardia/arrhythmia/hypotension**, SpO₂ <92 % despite treatment, peak flow <33 % |
+- **A silent chest is an ominous sign** – very little air is moving.
+- **Emergency management** (within scope and protocols):
+  1. Stay calm, reassure; **sit the patient upright** (leaning forward slightly).
+  2. Help them use their **reliever inhaler** (short-acting beta-agonist, e.g. **salbutamol**) – ideally via a **spacer**: for example in first aid, 1 puff at a time with breaths, repeated (many first-aid guidelines suggest up to about 4–10 puffs, repeated every few minutes) as per local protocol.
+  3. **Oxygen** to target SpO₂ 93–95 %/94–98 % as per protocol.
+  4. **Call emergency help** if severe/life-threatening, no improvement, or patient exhausted.
+  5. In hospital (by trained staff): nebulised or MDI salbutamol (repeated or continuous), **ipratropium**, **systemic corticosteroids** (oral prednisolone or IV hydrocortisone), IV magnesium sulfate for severe cases, monitoring, escalation to ICU if life-threatening.
+- **Preventing attacks**: preventer inhalers (inhaled corticosteroids), written **asthma action plan**, inhaler technique checks, trigger avoidance, vaccination, follow-up after any attack.
+
+## 3. COPD exacerbation
+- **COPD** (chronic obstructive pulmonary disease – chronic bronchitis and emphysema) causes persistent, progressive airflow limitation, mainly due to **tobacco smoking** and, especially in low- and middle-income countries, **household air pollution** from biomass fuels and occupational dusts.
+- **Exacerbation**: acute worsening of breathlessness, cough and/or sputum (increased volume or purulence) beyond normal day-to-day variation, often triggered by **respiratory infections** or pollution.
+- **Danger signs**: severe breathlessness at rest, accessory muscle use, confusion or drowsiness (possible CO₂ retention), cyanosis, SpO₂ low despite oxygen, new oedema, inability to complete sentences.
+- **Emergency management**:
+  1. Sit the patient up; reassure.
+  2. **Controlled oxygen** – target **SpO₂ 88–92 %** in patients at risk of hypercapnia (use Venturi masks as per protocol); too much oxygen can worsen CO₂ retention. Monitor closely.
+  3. **Bronchodilators**: salbutamol ± ipratropium (nebulised or via spacer).
+  4. **Systemic corticosteroids** (for example prednisolone for about 5 days) and **antibiotics** if signs of bacterial infection (prescribed by doctor).
+  5. Hospital care: blood gases, chest X-ray, **non-invasive ventilation (NIV)** for hypercapnic respiratory failure, ICU if needed.
+- **Prevention**: smoking cessation, vaccination (influenza, pneumococcal and others per guidelines), pulmonary rehabilitation, correct inhaler use, clean cooking fuels, action plans.
+
+## 4. Pneumonia
+- **Pneumonia**: infection of the lung tissue (alveoli). Common causes in adults: *Streptococcus pneumoniae*, *Haemophilus influenzae*, atypical organisms (*Mycoplasma*), viruses (influenza, SARS-CoV-2, RSV); aspiration pneumonia in people with swallowing problems; **TB** must be considered in endemic settings.
+- **Symptoms**: fever, cough (with sputum), breathlessness, pleuritic chest pain (worse on breathing), fatigue; **older people may present with confusion, falls or loss of appetite without fever**.
+- **Signs**: raised respiratory rate, low SpO₂, crackles, bronchial breathing, dullness on percussion.
+- **Severity assessment – CURB-65** (adults, used with clinical judgement): one point each for
+  - **C**onfusion (new)
+  - **U**rea >7 mmol/L (blood urea nitrogen >19 mg/dL)
+  - **R**espiratory rate **≥30**/min
+  - **B**lood pressure: systolic **<90** or diastolic **≤60** mmHg
+  - Age **≥65** years
+  - Score 0–1: low risk (consider home treatment); 2: moderate (consider hospital); 3–5: high risk (urgent hospital care, consider ICU). **CRB-65** (without urea) is used in the community.
+- **Children** (WHO IMCI): **fast breathing** (≥50/min in infants 2–12 months; ≥40/min in children 1–5 years) and/or **chest indrawing** indicate pneumonia; **danger signs** (unable to drink/breastfeed, vomits everything, convulsions, lethargy/unconsciousness, stridor in a calm child, SpO₂ <90 %) need urgent referral.
+- **Emergency management**: ABCDE, oxygen to target, fluids, **sepsis screening**, **early antibiotics** as prescribed (within 1 hour if septic), antipyretics, monitoring, chest X-ray, investigations; isolation precautions for suspected infectious causes (TB, influenza, COVID-19).
+- **Prevention**: vaccination (pneumococcal, Hib, measles, pertussis, influenza, COVID-19), breastfeeding, nutrition, clean air, hand hygiene, smoking cessation.
+
+## 5. Anaphylaxis
+- **Anaphylaxis**: a **severe, life-threatening systemic hypersensitivity reaction**, typically rapid in onset, with **airway, breathing and/or circulation problems**, usually with skin and mucosal changes.
+- **Common triggers**: **foods** (peanuts, tree nuts, shellfish, fish, milk, eggs, sesame), **insect stings** (bees, wasps, hornets), **medicines** (antibiotics such as penicillins, NSAIDs, contrast media, anaesthetic agents, vaccines – very rare), **latex**.
+- **Recognition** (adapted from World Allergy Organization and Resuscitation Council UK 2021):
+  - **Sudden onset** and rapid progression (minutes).
+  - **Airway**: swelling of throat or tongue, hoarse voice, **stridor**, difficulty swallowing.
+  - **Breathing**: breathlessness, **wheeze**, persistent cough, cyanosis, SpO₂ <94 %.
+  - **Circulation**: pale, clammy, **low BP**, dizziness, collapse, tachycardia, reduced consciousness.
+  - **Skin/mucosa** (in about 80 %): urticaria (hives), itching, flushing, angioedema – but skin changes may be absent.
+  - Gastrointestinal: abdominal pain, vomiting, diarrhoea (especially with food or insect triggers).
+- **Emergency management**:
+  1. **Remove the trigger** if possible (stop infusion, remove stinger by scraping).
+  2. **Call for help / emergency number**.
+  3. **Give intramuscular adrenaline (epinephrine) immediately** – this is the **first-line, life-saving treatment**; give into the **anterolateral thigh**.
+     - **Adrenaline 1 mg/mL (1:1000)** IM dose (Resuscitation Council UK 2021): **adult and child >12 years: 500 micrograms (0.5 mL)**; **child 6–12 years: 300 micrograms (0.3 mL)**; **child 6 months–6 years: 150 micrograms (0.15 mL)**; **child <6 months: 100–150 micrograms**. (Weight-based 0.01 mg/kg, maximum 0.5 mg, is also used.)
+     - **Repeat after 5 minutes** if no improvement.
+  4. **Position**: lie flat with legs raised if hypotensive; **sit up** if breathing difficulty; recovery position if unconscious and breathing; pregnant women lie on their left side. **Do not stand or walk the patient** suddenly – this can cause cardiovascular collapse.
+  5. **High-flow oxygen**; **IV fluids** for shock; monitor; prepare for CPR.
+  6. If **refractory** (no improvement after two IM doses) – specialist help for adrenaline infusion.
+  7. **Antihistamines and corticosteroids are NOT first-line** and must never delay adrenaline (they may be used for skin symptoms after stabilisation).
+  8. **Observe** in hospital (biphasic reactions can occur), take blood for **mast cell tryptase** as per protocol, refer to an allergy service, provide **two adrenaline auto-injectors** and an emergency action plan.
+### Using an adrenaline auto-injector (general steps – follow the device instructions)
+1. Remove the safety cap (for example "blue to the sky, orange to the thigh" for one common device).
+2. Hold the injector in a fist, tip pointing down.
+3. Place the tip against the **outer middle thigh** (can be through clothing).
+4. Press firmly until it clicks and **hold for the recommended time** (often about 3–10 seconds, depending on device).
+5. Remove and massage the area (per device instructions); note the time.
+6. **Call emergency services**; stay with the person; **give a second dose after 5 minutes** if no improvement.
+- **Auto-injector doses**: commonly 0.3 mg (adults and larger children) and 0.15 mg (smaller children); some devices offer 0.5 mg.
+
+## 6. Pulmonary embolism (awareness)
+- **Pulmonary embolism (PE)**: a blood clot (usually from **deep vein thrombosis** in the legs or pelvis) blocks pulmonary arteries.
+- **Risk factors**: **recent surgery** (especially orthopaedic), **immobility** (bed rest, long travel), **cancer**, **pregnancy and postpartum**, oestrogen-containing contraceptives or hormone therapy, previous DVT/PE, obesity, smoking, thrombophilia, trauma, heart failure.
+- **Symptoms**: **sudden breathlessness**, **pleuritic chest pain**, cough, **haemoptysis**, fainting (syncope), tachycardia, low SpO₂, signs of DVT (painful, swollen, warm calf); massive PE causes **shock and cardiac arrest**.
+- **Assessment** (doctors): clinical probability scores (for example **Wells score**, PERC rule), **D-dimer**, **CT pulmonary angiography**, echocardiography.
+- **Emergency actions**: ABCDE, oxygen, urgent medical review; **anticoagulation**; thrombolysis for massive PE (specialist).
+- **Prevention**: **VTE risk assessment** on admission, early mobilisation, hydration, mechanical prophylaxis (compression stockings, intermittent pneumatic compression) and pharmacological prophylaxis (low-molecular-weight heparin) as prescribed.
+
+## 7. Hyperventilation
+- **Hyperventilation**: breathing faster/deeper than the body needs, lowering CO₂ (respiratory alkalosis).
+- **Causes**: **anxiety and panic attacks** (most common), pain, fever, but also serious conditions – **asthma, PE, pneumonia, diabetic ketoacidosis (Kussmaul breathing), sepsis, salicylate poisoning, heart attack**. **Never assume anxiety until serious causes are excluded**.
+- **Symptoms of hyperventilation syndrome**: rapid breathing, breathlessness, **tingling around the mouth and in fingers**, light-headedness, palpitations, chest tightness, muscle cramps or **carpopedal spasm** (hands and feet cramping), feeling of panic.
+- **Management** (once serious causes excluded):
+  1. Calm, reassuring approach; quiet environment.
+  2. Explain what is happening.
+  3. **Coach slow breathing** – for example breathe in gently through the nose for about 4 seconds and out slowly through pursed lips for about 6 seconds; breathe with the patient.
+  4. **Do NOT use paper bag rebreathing** – it can cause dangerous hypoxia, especially if the cause is actually cardiac or respiratory.
+  5. Monitor SpO₂ and vital signs; refer for evaluation and, if anxiety-related, follow-up support.
+
+## Summary
+- Use ABCDE with safety, response, SAMPLE and OPQRST; reassess, call for help early, check glucose, hand over with SBAR/MIST; use early warning scores.
+- Oxygen to target SpO₂ (94–98 % most adults; 88–92 % in at-risk COPD); high-flow initially in critical illness.
+- Acute asthma: assess severity (silent chest, drowsiness = life-threatening); sit up, salbutamol via spacer, oxygen, steroids, escalate.
+- COPD exacerbation: controlled oxygen 88–92 %, bronchodilators, steroids, antibiotics if indicated, NIV for hypercapnia.
+- Pneumonia: fever, cough, breathlessness; atypical in elderly; CURB-65; children – fast breathing, chest indrawing, danger signs; early antibiotics.
+- Anaphylaxis: rapid airway/breathing/circulation problems ± skin signs; IM adrenaline into the thigh immediately (adult 0.5 mg of 1 mg/mL), repeat after 5 minutes; position; oxygen; fluids; antihistamines are not first-line; observe and refer.
+- PE: sudden breathlessness, pleuritic pain, haemoptysis, syncope with risk factors – urgent assessment; prevent with VTE risk assessment.
+- Hyperventilation: exclude serious causes; coach slow breathing; never use paper bags.
+
+## Check your understanding
+1. List the ABCDE steps and one action for each.
+2. What does SAMPLE stand for?
+3. What target SpO₂ is used for most acutely ill adults and for COPD patients at risk of hypercapnia?
+4. List four features of life-threatening asthma.
+5. What are the components of CURB-65?
+6. What are the IMCI signs of pneumonia in a 2-year-old?
+7. What is the first-line treatment for anaphylaxis, the adult dose and the site?
+8. Why should an anaphylaxis patient not be made to stand up?
+9. List five risk factors for pulmonary embolism.
+10. Why is paper bag rebreathing not recommended?
+
+## Answers
+1. Airway (head-tilt chin-lift), Breathing (sit up, oxygen), Circulation (control bleeding, legs raised for shock), Disability (check glucose, recovery position), Exposure (examine, prevent hypothermia).
+2. Signs and symptoms, Allergies, Medications, Past medical history, Last oral intake, Events.
+3. 94–98 % for most adults; 88–92 % for those at risk of hypercapnia.
+4. Any four: drowsiness/confusion, silent chest, cyanosis, poor respiratory effort/exhaustion, bradycardia or hypotension, SpO₂ <92 %, peak flow <33 %.
+5. Confusion, Urea >7 mmol/L, Respiratory rate ≥30, low Blood pressure (systolic <90 or diastolic ≤60), age ≥65.
+6. Fast breathing (≥40/min for 1–5 years) and/or chest indrawing.
+7. Intramuscular adrenaline 1 mg/mL – 500 micrograms (0.5 mL) for adults, into the anterolateral thigh; repeat after 5 minutes if needed.
+8. Sudden standing can cause severe drop in blood pressure and cardiovascular collapse.
+9. Any five: recent surgery, immobility, cancer, pregnancy/postpartum, oestrogen therapy, previous DVT/PE, obesity, smoking, trauma.
+10. It can cause dangerous hypoxia, especially if the real cause is cardiac or respiratory.
+
+=== Unit 2 – Neurological Emergencies: Study Notes
+## What you will learn in this unit
+- Stroke recognition: FAST and BE-FAST
+- The stroke treatment time window and stroke pathways
+- Seizures and status epilepticus
+- Altered level of consciousness – causes (AEIOU-TIPS) and assessment (AVPU, GCS)
+- Syncope (fainting)
+- Headache red flags
+
+> Why this matters to you: in stroke, "time is brain" – about 1.9 million neurons are lost every minute an ischaemic stroke goes untreated. In a prolonged seizure, every minute increases the risk of brain injury. Quick recognition, accurate timing and fast transfer to the right facility change outcomes dramatically.
+
+## 1. Stroke
+- **Stroke**: sudden neurological deficit due to disruption of blood supply to the brain.
+  - **Ischaemic stroke** (about 80–85 %): blocked artery (thrombosis or embolism, for example from atrial fibrillation).
+  - **Haemorrhagic stroke** (about 15–20 %): bleeding – intracerebral or subarachnoid haemorrhage.
+  - **Transient ischaemic attack (TIA)**: symptoms resolve, usually within minutes to an hour, without permanent infarction – a **warning sign** of future stroke; needs urgent assessment.
+- **Stroke is a leading cause of death and disability worldwide**. Risk factors: **hypertension** (most important), diabetes, smoking, atrial fibrillation, high cholesterol, obesity, physical inactivity, alcohol, previous stroke/TIA, age, family history.
+### 1.1 Recognition – FAST and BE-FAST
+| Letter | Check | Sign |
+|---|---|---|
+| **B – Balance** | Sudden loss of balance or coordination, dizziness | — |
+| **E – Eyes** | Sudden loss of vision or double vision in one or both eyes | — |
+| **F – Face** | Ask to smile | Face drooping on one side |
+| **A – Arms** | Ask to raise both arms | One arm drifts down or is weak (also leg weakness) |
+| **S – Speech** | Ask to repeat a simple sentence | Slurred, strange words, unable to speak or understand |
+| **T – Time** | Note **time of onset / last known well** and **call emergency services immediately** | — |
+- **FAST** is the core public message; **BE-FAST** improves detection of posterior circulation strokes.
+- **Other sudden symptoms**: numbness, confusion, severe headache (especially in haemorrhage), difficulty walking.
+- **Stroke mimics**: **hypoglycaemia** (always check glucose), seizure with post-ictal weakness (Todd's paresis), migraine, sepsis, brain tumour, functional disorders.
+### 1.2 Pre-hospital and emergency care
+1. ABCDE; airway protection if reduced consciousness; oxygen only if SpO₂ <94 %.
+2. **Check blood glucose**.
+3. **Record the exact time of onset** or **last known well** (for symptoms present on waking, it is when the person was last seen normal).
+4. **Rapid transfer to a stroke-ready hospital** with CT and thrombolysis capability (pre-alert the hospital).
+5. **Nothing by mouth** until swallowing is assessed (risk of aspiration).
+6. Do **not** give aspirin before a scan (it may be a haemorrhage).
+7. Position: head of bed may be kept flat or slightly raised per protocol; protect weak limbs.
+### 1.3 The thrombolysis window and reperfusion
+- **CT (or MRI) scan** distinguishes ischaemic from haemorrhagic stroke.
+- **Intravenous thrombolysis** (alteplase or tenecteplase) for eligible **ischaemic stroke** patients: generally within **4.5 hours** of symptom onset (earlier treatment gives better outcomes – target **door-to-needle time ≤60 minutes**, ideally less).
+- **Mechanical thrombectomy** (clot retrieval) for large-vessel occlusion: typically up to **6 hours**, and in selected patients up to **24 hours** based on advanced imaging.
+- **Haemorrhagic stroke**: BP control, reversal of anticoagulants, neurosurgical assessment.
+- **Stroke unit care** (organised multidisciplinary care) reduces death and disability: swallowing screening, positioning, early mobilisation, DVT prevention, rehabilitation (physiotherapy, occupational therapy, speech therapy), secondary prevention (antiplatelets, statins, BP control, anticoagulation for AF).
+
+> In India: the **National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD)** includes stroke; many states have developed "hub and spoke" stroke models and telestroke networks; dial **108/112** for emergency ambulance services.
+
+## 2. Seizures and status epilepticus
+- **Seizure**: a transient occurrence of signs and/or symptoms due to abnormal excessive or synchronous neuronal activity in the brain.
+- **Epilepsy**: an enduring predisposition to recurrent unprovoked seizures. About **50 million people** worldwide have epilepsy (WHO); up to 70 % could live seizure-free with appropriate treatment.
+- **Provoked seizures**: hypoglycaemia, electrolyte imbalance (low sodium, low calcium), alcohol or drug withdrawal, head injury, stroke, infections (meningitis, encephalitis, neurocysticercosis – common in India), eclampsia, poisoning, high fever in children (febrile seizures).
+- **Types** (ILAE): **focal** (with or without impaired awareness; may spread to bilateral tonic-clonic), **generalised** (tonic-clonic, absence, myoclonic, atonic), unknown onset.
+- **Generalised tonic-clonic seizure**: sudden loss of consciousness, stiffening (tonic phase), rhythmic jerking (clonic phase), possible tongue biting, incontinence, followed by **post-ictal** drowsiness and confusion.
+### 2.1 First aid for a seizure
+**Do:**
+1. **Stay calm**; note the **time** the seizure started.
+2. **Protect from injury**: move dangerous objects away; cushion the head.
+3. Loosen tight clothing around the neck; remove glasses.
+4. Once jerking stops, place in the **recovery position**; check breathing.
+5. Stay with the person until fully recovered; reassure.
+6. Check blood glucose (if trained/equipped).
+**Do not:**
+- Restrain the person.
+- Put anything in the mouth (no spoon, finger or water) – they cannot swallow their tongue.
+- Give food or drink until fully alert.
+**Call emergency help if**:
+- Seizure lasts **5 minutes or more**, or repeated seizures without recovery in between.
+- First-ever seizure.
+- Injury, breathing difficulty, or does not regain consciousness.
+- Seizure in water, pregnancy, or person with diabetes.
+### 2.2 Status epilepticus
+- **Status epilepticus** (operational definition, ILAE): a tonic-clonic seizure lasting **≥5 minutes**, or recurrent seizures without return to baseline in between – **a medical emergency** (risk of brain injury increases with duration, especially after about 30 minutes).
+- **Management** (by trained staff, per protocol):
+  1. ABCDE, oxygen, **check glucose** (treat hypoglycaemia), IV access, monitor.
+  2. **First-line benzodiazepine** (at about 5 minutes): for example **IV lorazepam** or **diazepam**, or **IM midazolam**; if no IV access, **buccal/intranasal midazolam** or **rectal diazepam** (also used by trained carers in the community).
+  3. Repeat benzodiazepine once if seizures continue.
+  4. **Second-line** (about 20–40 minutes): IV levetiracetam, valproate, phenytoin/fosphenytoin (phenobarbital where others not available).
+  5. **Refractory**: ICU, anaesthesia (for example midazolam, propofol, thiopental infusion).
+  6. Treat the cause; consider **thiamine** in alcohol-related cases; **magnesium sulfate** for **eclampsia**.
+
+## 3. Altered level of consciousness
+### 3.1 Assessment
+- **AVPU**: **A**lert, responds to **V**oice, responds to **P**ain, **U**nresponsive. "P" or "U" roughly corresponds to GCS ≤8 – airway at risk.
+- **Glasgow Coma Scale (GCS)** (3–15):
+| Component | Response | Score |
+|---|---|---|
+| **Eye opening (E)** | Spontaneous | 4 |
+| | To sound (voice) | 3 |
+| | To pressure (pain) | 2 |
+| | None | 1 |
+| **Verbal (V)** | Orientated | 5 |
+| | Confused | 4 |
+| | Words (inappropriate) | 3 |
+| | Sounds (incomprehensible) | 2 |
+| | None | 1 |
+| **Motor (M)** | Obeys commands | 6 |
+| | Localises to pressure | 5 |
+| | Normal flexion (withdrawal) | 4 |
+| | Abnormal flexion | 3 |
+| | Extension | 2 |
+| | None | 1 |
+- Record as components (for example **E3 V4 M6 = 13**). **GCS ≤8**: severe impairment – "8, intubate" is a common teaching guide for airway protection. A **fall of 2 or more points** is significant deterioration.
+- **Pupils**: size, equality, reaction to light (unequal or fixed dilated pupils – possible raised intracranial pressure or brain injury; pinpoint pupils – opioids, organophosphates, pontine stroke).
+- **Delirium**: acute fluctuating confusion with inattention (screen with **4AT** or **CAM**).
+### 3.2 Causes – AEIOU-TIPS
+| Letter | Causes |
+|---|---|
+| **A** | **Alcohol** (intoxication, withdrawal), Acidosis |
+| **E** | **Epilepsy** (post-ictal), **Electrolytes** (sodium, calcium), Encephalopathy (hepatic, hypertensive), **Endocrine** (thyroid, adrenal) |
+| **I** | **Insulin** – hypoglycaemia, hyperglycaemia (DKA, HHS) |
+| **O** | **Opioids/Overdose**, **Oxygen** (hypoxia, carbon monoxide) |
+| **U** | **Uraemia** (kidney failure) |
+| **T** | **Trauma** (head injury), **Temperature** (hypothermia, heat stroke) |
+| **I** | **Infection** (meningitis, encephalitis, sepsis, cerebral malaria) |
+| **P** | **Poisoning**, Psychiatric causes (diagnosis of exclusion) |
+| **S** | **Stroke**, **Shock**, **Space-occupying lesion** (tumour, abscess, haematoma), Subarachnoid haemorrhage |
+### 3.3 Management of the unconscious patient
+1. **Safety**; call for help.
+2. **ABCDE**; open and maintain the airway; if breathing and no spinal injury suspected → **recovery position**; if not breathing normally → **CPR**.
+3. Oxygen; monitor SpO₂, BP, pulse, temperature.
+4. **Check blood glucose** – treat hypoglycaemia immediately.
+5. Look for clues: medical alert bracelet, medicines, empty bottles, needle marks, injuries, smell of alcohol or ketones, rash (purpuric rash in meningococcal sepsis), witnesses.
+6. Consider **naloxone** for suspected opioid overdose (pinpoint pupils, slow breathing) if trained and available.
+7. Urgent transfer; hand over GCS trend, glucose and findings.
+
+## 4. Syncope (fainting)
+- **Syncope**: transient loss of consciousness due to **reduced blood flow to the brain**, with rapid onset, short duration and **spontaneous complete recovery**.
+- **Types**:
+| Type | Features |
+|---|---|
+| **Reflex (vasovagal)** – most common | Triggers: prolonged standing, heat, pain, sight of blood, fear, needles; **prodrome** – light-headedness, nausea, sweating, pallor, tunnel vision; brief loss of consciousness; quick recovery when lying flat |
+| **Situational** | During coughing, micturition, defecation, swallowing |
+| **Orthostatic hypotension** | On standing; causes: dehydration, blood loss, medicines (antihypertensives, diuretics), autonomic dysfunction (diabetes, Parkinson's), ageing |
+| **Cardiac syncope** – most dangerous | Arrhythmias (heart block, ventricular tachycardia), structural heart disease (aortic stenosis, hypertrophic cardiomyopathy), PE |
+- **Red flags suggesting cardiac or serious cause**: syncope **during exertion** or **lying down**; **no warning** (prodrome); **palpitations** before; **chest pain** or breathlessness; **injury** from sudden collapse; history of **heart disease** or heart failure; **family history of sudden death** at young age; abnormal ECG; older age; persistent abnormal vital signs.
+- **First aid**:
+  1. Lay the person **flat** and **raise the legs** (if no injury).
+  2. Loosen tight clothing; ensure fresh air.
+  3. Check ABCDE; if not breathing normally → CPR.
+  4. Once recovered, sit up slowly; give water once fully alert.
+  5. Check glucose, BP (lying and standing), pulse, **ECG** (in health settings).
+  6. Seek medical assessment, especially with red flags.
+- **Prevention of vasovagal syncope**: recognise prodrome, lie down or sit with head down, **counter-pressure manoeuvres** (crossing legs, tensing muscles, clenching hands), hydration, avoid triggers.
+
+## 5. Headache red flags
+- Most headaches are **primary** (tension-type, migraine, cluster) and benign, but some are **secondary** to serious conditions.
+- **Red flags** – remember **SNOOP4** (or similar mnemonics):
+| Letter | Red flag | Possible cause |
+|---|---|---|
+| **S – Systemic** | Fever, weight loss, cancer, HIV/immunosuppression, pregnancy | Meningitis, metastases, opportunistic infection, pre-eclampsia, cerebral venous thrombosis |
+| **N – Neurological** | Focal deficits, confusion, reduced consciousness, papilloedema, seizures | Stroke, tumour, abscess, encephalitis |
+| **O – Onset sudden** | **"Thunderclap" headache** – maximal intensity within about 1 minute; "worst headache of my life" | **Subarachnoid haemorrhage**, reversible cerebral vasoconstriction |
+| **O – Older age** | New headache after about 50 years | **Giant cell (temporal) arteritis** (jaw claudication, scalp tenderness, visual disturbance – risk of blindness), tumour |
+| **P – Pattern change / Progressive** | Change in pattern; progressive worsening | Tumour, chronic subdural haematoma |
+| **P – Positional** | Worse lying down or on standing | Raised or low intracranial pressure |
+| **P – Precipitated by Valsalva** | Worse with coughing, sneezing, straining | Raised intracranial pressure, Chiari malformation |
+| **P – Papilloedema** | Swollen optic discs | Raised intracranial pressure |
+- **Other red flags**: **neck stiffness with fever** and **rash** (meningitis – urgent antibiotics), **headache after head injury** (especially on anticoagulants), headache with **visual loss** or painful red eye (acute angle-closure glaucoma), headache in **pregnancy or postpartum** with high BP (pre-eclampsia), headache with **carbon monoxide** exposure (several people at home affected).
+- **Action**: any red flag → urgent medical evaluation; for thunderclap headache or meningitis signs → **emergency transfer**.
+
+## Summary
+- Stroke: FAST/BE-FAST; record onset/last known well; check glucose; nil by mouth; urgent transfer to a stroke-ready hospital; thrombolysis generally within 4.5 hours, thrombectomy up to 6–24 hours in selected patients; stroke unit care.
+- Seizures: protect, time, recovery position, nothing in mouth; call help if ≥5 minutes, first seizure, injury or water; status epilepticus – benzodiazepine at 5 minutes then second-line drugs; treat causes (glucose, eclampsia, alcohol).
+- Altered consciousness: AVPU and GCS (E4 V5 M6); pupils; causes AEIOU-TIPS; ABCDE, glucose, recovery position, clues, naloxone if opioid.
+- Syncope: usually vasovagal, but red flags (exertional, lying, no prodrome, palpitations, chest pain, heart disease, family history of sudden death) suggest cardiac causes; lay flat, legs up, ECG.
+- Headache red flags (SNOOP4, thunderclap, meningism, giant cell arteritis, pregnancy, head injury, CO) need urgent evaluation.
+
+## Check your understanding
+1. What does BE-FAST stand for?
+2. Why is it important to record the time of symptom onset in stroke?
+3. Why should blood glucose be checked in every suspected stroke?
+4. What is the usual time window for IV thrombolysis in ischaemic stroke?
+5. List four "do nots" in seizure first aid.
+6. Define status epilepticus and name the first-line drug class.
+7. Calculate the GCS: eyes open to voice, confused speech, localises to pain.
+8. List the AEIOU-TIPS causes of altered consciousness.
+9. List five red flags in syncope.
+10. What is a thunderclap headache and what serious cause must be excluded?
+
+## Answers
+1. Balance, Eyes, Face, Arms, Speech, Time.
+2. Treatment eligibility (thrombolysis, thrombectomy) depends on time from onset/last known well.
+3. Hypoglycaemia can mimic stroke and is quickly treatable.
+4. Generally within 4.5 hours of onset.
+5. Do not restrain, do not put anything in the mouth, do not give food or drink until alert, do not leave the person alone.
+6. A seizure lasting ≥5 minutes or recurrent seizures without recovery between them; benzodiazepines.
+7. E3 V4 M5 = 12.
+8. Alcohol/Acidosis; Epilepsy/Electrolytes/Encephalopathy/Endocrine; Insulin (glucose); Opioids/Oxygen; Uraemia; Trauma/Temperature; Infection; Poisoning/Psychiatric; Stroke/Shock/Space-occupying lesion.
+9. Any five: syncope on exertion or lying down, no prodrome, palpitations, chest pain or breathlessness, injury from collapse, known heart disease, family history of sudden death, abnormal ECG, older age.
+10. A sudden severe headache reaching maximal intensity within about a minute; subarachnoid haemorrhage.
+
+=== Unit 3 – Metabolic and Endocrine Emergencies: Study Notes
+## What you will learn in this unit
+- Hypoglycaemia
+- Diabetic ketoacidosis (DKA) and hyperosmolar hyperglycaemic state (HHS)
+- Adrenal crisis (awareness)
+- Electrolyte emergencies (awareness): potassium, sodium, calcium
+- Acute kidney problems: acute kidney injury and urinary retention
+
+> Why this matters to you: diabetes affects more than 800 million adults worldwide and over 100 million in India, so low and high blood sugar emergencies are everyday events in clinics, wards and homes. Hypoglycaemia can kill or cause brain injury within an hour – yet is easily treated with sugar. Recognising metabolic emergencies early is a vital skill.
+
+## 1. Hypoglycaemia
+- **Definition**:
+  - **Level 1 (alert value)**: blood glucose **<70 mg/dL (3.9 mmol/L)**.
+  - **Level 2 (clinically significant)**: **<54 mg/dL (3.0 mmol/L)**.
+  - **Level 3 (severe)**: **altered mental or physical state requiring assistance from another person** for recovery, regardless of glucose value (ADA/IHSG classification).
+  - (Some protocols use "4 is the floor" – treat if <4 mmol/L / 72 mg/dL.)
+- **Causes**: **insulin** or **sulfonylureas** (glibenclamide, gliclazide, glimepiride) – excess dose, missed or delayed meal, extra exercise, **alcohol**, kidney or liver impairment, weight loss, errors in insulin type/dose; also sepsis, adrenal insufficiency, malnutrition, some poisonings.
+- **Symptoms**:
+| Autonomic (early warning) | Neuroglycopenic (brain) |
+|---|---|
+| Sweating, trembling, palpitations, hunger, anxiety, pallor, tingling lips | Confusion, poor concentration, slurred speech, unusual behaviour (may look drunk), irritability, weakness, blurred vision, drowsiness, **seizures, coma** |
+- **Hypoglycaemia unawareness**: some people (long-standing diabetes, frequent hypos, beta-blockers, older people) lose warning symptoms.
+### Treatment
+**Conscious and able to swallow – "Rule of 15"**:
+1. Give **15–20 g of fast-acting carbohydrate**, for example:
+   - **Glucose tablets/gel** (15–20 g), or
+   - About **150–200 mL fruit juice or regular (non-diet) soft drink**, or
+   - **3–4 teaspoons of sugar** dissolved in water (about 15 g), or
+   - **Jelly sweets** (number per brand).
+   - (Avoid chocolate initially – fat slows absorption.)
+2. **Recheck glucose after 15 minutes**; repeat treatment if still <70 mg/dL (up to 3 times; if still low, seek medical help / IV glucose).
+3. Once recovered, give a **longer-acting carbohydrate** (for example bread, biscuits, chapati, milk, or the next meal) to prevent recurrence.
+4. **Sulfonylurea** hypoglycaemia can be prolonged or recur – observe and seek medical review.
+**Unconscious, seizing, or unable to swallow safely**:
+1. **Do not give anything by mouth** (risk of choking/aspiration).
+2. Recovery position; ABCDE; **call emergency help**.
+3. **Glucagon** 1 mg IM/SC (or nasal glucagon 3 mg) if available and trained (less effective in alcohol excess, liver disease, starvation, sulfonylurea overdose).
+4. **IV glucose** by trained staff: for example **10 % glucose** (about 150–200 mL over about 15 minutes, per UK JBDS guidance) or **20 % glucose**; **50 % glucose is irritant** to veins and is now less preferred (still used in some settings – follow local protocol); children commonly 2 mL/kg of 10 % glucose (per protocol).
+5. Once awake, oral carbohydrate; find and address the cause; educate.
+- **Prevention**: regular meals, carry glucose, adjust insulin for exercise, glucose monitoring, education of family, avoid alcohol on an empty stomach, review medicines (especially in elderly and kidney disease).
+
+## 2. Hyperglycaemic emergencies
+### 2.1 Diabetic ketoacidosis (DKA)
+- **DKA**: absolute or relative **insulin deficiency** → body breaks down fat → **ketones** → **metabolic acidosis**, plus high glucose → osmotic diuresis → **dehydration and electrolyte loss** (especially **potassium**).
+- **Mainly in type 1 diabetes** (may be the first presentation), but can occur in type 2 (and with SGLT2 inhibitors – "euglycaemic DKA" with near-normal glucose).
+- **Triggers**: **infection** (most common), **missed insulin**, new diagnosis, myocardial infarction, stroke, pancreatitis, alcohol, pregnancy, medicines (steroids, SGLT2 inhibitors), pump failure.
+- **Diagnostic criteria** (commonly used, adapted from JBDS/ADA):
+  - **Ketonaemia ≥3.0 mmol/L** (or significant ketonuria ≥2+),
+  - **Blood glucose >200–250 mg/dL (>11 mmol/L)** or known diabetes,
+  - **Acidosis**: venous pH **<7.3** and/or bicarbonate **<15–18 mmol/L**.
+- **Symptoms and signs**: **polyuria, polydipsia** (thirst), **vomiting, abdominal pain** (may mimic acute abdomen), weakness, weight loss, **dehydration** (dry mouth, tachycardia, hypotension), **Kussmaul breathing** (deep, rapid breathing), **fruity/acetone smell** on breath, drowsiness, confusion, coma.
+- **Emergency management** (in hospital, by trained staff, per protocol):
+  1. ABCDE; IV access; urgent glucose, ketones, blood gas, electrolytes (especially **potassium**), kidney function, infection screen.
+  2. **IV fluids** – usually 0.9 % sodium chloride, a large volume over the first hours (for example 1 litre over the first hour in adults if not in shock; faster if shocked), then reduced rate.
+  3. **Fixed-rate IV insulin infusion** (for example 0.1 units/kg/hour) – continue long-acting basal insulin.
+  4. **Potassium replacement** as guided by levels (insulin drives potassium into cells → **dangerous hypokalaemia**).
+  5. Add **glucose (dextrose)** infusion when glucose falls (for example <250 mg/dL / 14 mmol/L) to continue insulin until ketones clear.
+  6. Monitor glucose and ketones hourly, potassium frequently, fluid balance, mental status; treat the cause; watch for complications (cerebral oedema – especially children, hypoglycaemia, hypokalaemia).
+  7. Diabetes team review and education before discharge (sick-day rules).
+- **Sick-day rules (patient education)**: never stop basal insulin; check glucose and ketones more often; drink fluids; seek help early if vomiting, ketones high or unwell.
+### 2.2 Hyperosmolar hyperglycaemic state (HHS)
+- **HHS**: mostly in **older people with type 2 diabetes**; **very high glucose** (often **>600 mg/dL / >30 mmol/L**), **severe dehydration** and **high serum osmolality** (>320 mOsm/kg), **without significant ketoacidosis**.
+- **Develops over days**; often triggered by infection, stroke, MI, dehydration, medicines (steroids, diuretics).
+- **Presentation**: profound dehydration, confusion, drowsiness, seizures, focal neurological signs, coma; high risk of **thrombosis** (DVT, stroke) and death (mortality higher than DKA).
+- **Management**: careful IV fluid replacement (more gradual to avoid rapid osmolality changes), insulin only once glucose stops falling with fluids alone (per protocol) or if ketones are present, potassium, thromboprophylaxis, treat cause, foot protection.
+### 2.3 Simple hyperglycaemia
+- Hyperglycaemia without DKA/HHS: check ketones, hydration, review medicines and adherence, treat infection; seek medical advice; educate.
+
+## 3. Adrenal crisis (awareness)
+- **Adrenal crisis**: life-threatening deficiency of **cortisol** (with or without aldosterone).
+- **Who is at risk**: people with **Addison's disease** (primary adrenal insufficiency), pituitary disease, and especially people on **long-term steroid therapy** (for example for asthma, arthritis, autoimmune disease) who **suddenly stop** steroids or face **stress** (infection, surgery, trauma, vomiting/diarrhoea preventing tablet absorption).
+- **Features**: severe weakness, **vomiting, abdominal pain**, dizziness, **hypotension** and **shock** not responding to fluids, confusion, fever; low sodium, high potassium, **low glucose**.
+- **Emergency treatment**: **do not delay** – **hydrocortisone 100 mg IV or IM** immediately (children: dose by age – for example 50 mg for school-age children, 25 mg for young children, per national guidance), followed by IV fluids (0.9 % saline, glucose if hypoglycaemic) and continued hydrocortisone; treat the trigger.
+- **Prevention**: patients carry a **steroid emergency card** and wear medical ID; **sick-day rules** (double oral steroid dose during febrile illness, per their doctor's instructions); emergency **hydrocortisone injection kit** at home; **never stop long-term steroids suddenly**.
+
+## 4. Electrolyte emergencies (awareness)
+| Disorder | Common causes | Key features | Emergency points |
+|---|---|---|---|
+| **Hyperkalaemia** (high potassium, for example >6.0–6.5 mmol/L severe) | **Kidney failure**, **medicines** (ACE inhibitors, ARBs, spironolactone, potassium supplements, NSAIDs, trimethoprim), DKA, tissue breakdown (rhabdomyolysis, burns), haemolysed sample (false result) | Muscle weakness, palpitations; **ECG changes** – tall peaked T waves, flattened P waves, broad QRS, sine-wave pattern → **cardiac arrest** | ECG monitoring; **IV calcium** (gluconate or chloride) to protect the heart, **insulin with glucose** and nebulised salbutamol to shift potassium into cells, remove potassium (dialysis if needed) – by trained staff |
+| **Hypokalaemia** (low potassium) | Vomiting, diarrhoea, diuretics, DKA treatment, poor intake | Weakness, cramps, constipation, arrhythmias | Replace potassium cautiously (IV only by protocol – never as a rapid bolus); monitor ECG |
+| **Hyponatraemia** (low sodium, severe <125 mmol/L) | Diuretics (thiazides), heart/liver/kidney failure, SIADH (lung disease, brain disorders, medicines such as SSRIs, carbamazepine), excess water intake, vomiting/diarrhoea, adrenal insufficiency | Nausea, headache, confusion, falls, **seizures, coma** (especially if rapid fall) | Severe symptoms: hypertonic saline by specialists; **correct slowly** (for example not more than about 8–10 mmol/L in 24 hours) to avoid **osmotic demyelination syndrome** |
+| **Hypernatraemia** (high sodium) | Dehydration (elderly, infants, inability to drink), diabetes insipidus | Thirst, confusion, seizures | Careful, gradual fluid replacement |
+| **Hypocalcaemia** | After thyroid/parathyroid surgery, vitamin D deficiency, kidney disease, pancreatitis, hyperventilation (functional) | Tingling, muscle cramps, **tetany**, **carpopedal spasm**, Chvostek's and Trousseau's signs, seizures, prolonged QT | IV calcium gluconate for severe symptoms (trained staff) |
+| **Hypercalcaemia** | Cancer, primary hyperparathyroidism | "Bones, stones, groans and psychiatric overtones" – pain, kidney stones, abdominal pain, constipation, confusion, polyuria, dehydration | IV fluids, treat cause (bisphosphonates by doctors) |
+- Electrolytes are measured in the laboratory; your role is to recognise **at-risk patients**, ensure **samples are taken correctly** (avoid haemolysis and drawing from the drip arm), report **critical values immediately**, and monitor for deterioration.
+
+## 5. Acute kidney problems
+### 5.1 Acute kidney injury (AKI)
+- **AKI**: a rapid decline in kidney function over hours to days, detected by **rising serum creatinine** and/or **reduced urine output** (KDIGO criteria, for example creatinine rise ≥0.3 mg/dL within 48 hours, or ≥1.5 times baseline within 7 days, or urine output <0.5 mL/kg/hour for 6 hours).
+- **Causes**:
+  - **Pre-renal** (reduced kidney blood flow – most common): **dehydration** (diarrhoea, vomiting, heat), **bleeding**, **sepsis**, heart failure, medicines (NSAIDs, ACE inhibitors, diuretics).
+  - **Renal (intrinsic)**: acute tubular necrosis (prolonged hypoperfusion, nephrotoxins – aminoglycosides, contrast, snake venom, rhabdomyolysis), glomerulonephritis, interstitial nephritis.
+  - **Post-renal (obstructive)**: **urinary retention** (enlarged prostate), stones, tumours, blocked catheter.
+- **Risk factors**: older age, chronic kidney disease, diabetes, heart failure, sepsis, nephrotoxic drugs, contrast, major surgery.
+- **Features**: reduced urine output, swelling, breathlessness (fluid overload), nausea, confusion; complications – **hyperkalaemia**, **acidosis**, **fluid overload (pulmonary oedema)**, uraemia (pericarditis, encephalopathy).
+- **Management**: identify and treat the cause; **fluid status assessment** (fluids if dehydrated, avoid overload), **stop nephrotoxic medicines** ("sick-day rules" for metformin, ACE inhibitors, ARBs, diuretics, NSAIDs), relieve obstruction (catheter), monitor urine output (fluid balance chart), creatinine and potassium; **dialysis** for refractory hyperkalaemia, acidosis, fluid overload, uraemic complications or certain poisonings.
+### 5.2 Acute urinary retention
+- **Inability to pass urine**, with a **painful, palpable, distended bladder** (painless in chronic retention).
+- **Causes**: **benign prostatic enlargement** (most common in older men), urethral stricture, constipation, medicines (anticholinergics, opioids, antihistamines), post-operative, spinal cord compression (red flag – with back pain, leg weakness, saddle numbness: **cauda equina syndrome** – neurosurgical emergency), infection, clot retention.
+- **Management**: pain relief; **urinary catheterisation** by trained staff with aseptic technique; measure the residual volume; monitor for **post-obstructive diuresis**; treat cause; urology referral.
+
+## Summary
+- Hypoglycaemia (<70 mg/dL alert, <54 significant, severe = needs help): sweating, tremor, confusion, coma; conscious – 15–20 g fast carbohydrate, recheck in 15 minutes, then longer-acting food; unconscious – nothing by mouth, glucagon or IV glucose; sulfonylurea hypos can recur.
+- DKA: ketones ≥3, glucose high or known diabetes, acidosis; vomiting, abdominal pain, Kussmaul breathing, dehydration; IV fluids, fixed-rate insulin, potassium, add glucose, monitor; sick-day rules.
+- HHS: older type 2 patients; very high glucose, severe dehydration, high osmolality; careful fluids; thrombosis risk.
+- Adrenal crisis: shock, vomiting, low sodium and glucose in steroid-dependent patients – hydrocortisone 100 mg IV/IM immediately; steroid emergency cards.
+- Electrolyte emergencies: hyperkalaemia (ECG changes – calcium, insulin-glucose), hyponatraemia (correct slowly), hypocalcaemia (tetany); report critical values immediately.
+- AKI: pre-renal, renal, post-renal causes; treat cause, fluids, stop nephrotoxins, monitor, dialysis if needed. Acute urinary retention: catheterise; watch for cauda equina red flags.
+
+## Check your understanding
+1. Define the three levels of hypoglycaemia.
+2. Describe the "rule of 15" treatment for a conscious hypoglycaemic patient.
+3. What should you do for an unconscious patient with suspected hypoglycaemia?
+4. Why may sulfonylurea-induced hypoglycaemia need longer observation?
+5. List the diagnostic criteria and four symptoms of DKA.
+6. Why must potassium be monitored closely during DKA treatment?
+7. How does HHS differ from DKA?
+8. Who is at risk of adrenal crisis and what is the immediate treatment?
+9. List three ECG changes of hyperkalaemia.
+10. Name the three categories of causes of acute kidney injury with an example of each.
+
+## Answers
+1. Level 1: <70 mg/dL (3.9 mmol/L); Level 2: <54 mg/dL (3.0 mmol/L); Level 3: severe – altered mental/physical state needing assistance.
+2. Give 15–20 g fast-acting carbohydrate, recheck glucose after 15 minutes, repeat if still low, then give a longer-acting carbohydrate snack or meal.
+3. Nothing by mouth; recovery position; ABCDE; call help; glucagon IM/SC or nasal if available; IV glucose by trained staff.
+4. Sulfonylureas act for a long time, so hypoglycaemia can recur after initial treatment.
+5. Ketones ≥3 mmol/L, glucose >200–250 mg/dL or known diabetes, pH <7.3 or bicarbonate low. Symptoms (any four): polyuria, thirst, vomiting, abdominal pain, Kussmaul breathing, fruity breath, drowsiness.
+6. Insulin drives potassium into cells, causing dangerous hypokalaemia and arrhythmias.
+7. HHS occurs mostly in older type 2 patients, develops over days, with very high glucose, severe dehydration and high osmolality but no significant ketoacidosis.
+8. People with Addison's disease, pituitary disease or on long-term steroids who stop suddenly or become ill; hydrocortisone 100 mg IV or IM immediately.
+9. Tall peaked T waves, flattened P waves, broad QRS (sine-wave pattern).
+10. Pre-renal (dehydration, sepsis), renal (acute tubular necrosis from nephrotoxins), post-renal (urinary retention from enlarged prostate).
+
+=== Unit 4 – Toxicological Emergencies: Study Notes
+## What you will learn in this unit
+- General approach to poisoning: assessment and decontamination
+- Organophosphate poisoning
+- Drug overdose (paracetamol, opioids, benzodiazepines, others)
+- Alcohol intoxication and withdrawal
+- Snake bite – national and WHO protocols
+- Scorpion sting and dog bites – rabies post-exposure prophylaxis
+
+> Why this matters to you: poisoning – accidental and intentional – is common everywhere, and in rural South Asia pesticides and snake bites kill tens of thousands of people every year. India accounts for a very large share of the world's snake-bite deaths. Correct first aid and rapid referral, and avoiding harmful traditional practices, save lives.
+
+## 1. General approach to poisoning
+### 1.1 Safety and assessment
+1. **Scene safety and PPE** (chemicals, gases, pesticides on clothes and skin – protect yourself).
+2. **ABCDE** – airway and breathing problems are the main causes of death; check **glucose**; check **pupils**; temperature; ECG in health settings.
+3. **History** (from patient, family, witnesses): **what** substance (bring the container/packet/strip/plant/snake photo if safe), **how much**, **when**, **route** (swallowed, inhaled, skin, eye, injected), intentional or accidental, other substances (alcohol), symptoms so far, past medical/psychiatric history.
+4. Look for **toxidromes** (patterns of signs):
+| Toxidrome | Features | Examples |
+|---|---|---|
+| **Cholinergic** | **SLUDGE/DUMBELS** – salivation, lacrimation, urination, defecation, GI upset, emesis; bradycardia, bronchorrhoea, bronchospasm, miosis (small pupils), sweating, fasciculations, weakness | **Organophosphates**, carbamates, some nerve agents |
+| **Anticholinergic** | "Hot as a hare, dry as a bone, red as a beet, blind as a bat, mad as a hatter" – fever, dry skin, flushing, dilated pupils, delirium, urinary retention, tachycardia | Antihistamines, tricyclic antidepressants, datura, atropine |
+| **Opioid** | **Pinpoint pupils**, **slow/shallow breathing**, reduced consciousness | Heroin, morphine, tramadol, codeine |
+| **Sedative-hypnotic** | Drowsiness, slurred speech, ataxia, respiratory depression (especially with alcohol), normal/small pupils | Benzodiazepines, barbiturates, alcohol |
+| **Sympathomimetic** | Agitation, tachycardia, hypertension, fever, sweating, dilated pupils, seizures | Amphetamines, cocaine, excessive caffeine |
+| **Serotonin syndrome** | Agitation, tremor, clonus, hyperreflexia, fever, sweating | Combinations of SSRIs, tramadol, MDMA |
+- **Call for help**; contact a **Poisons Information Centre** for advice (in India, for example the **National Poisons Information Centre at AIIMS New Delhi – 1800-116-117**, and regional centres).
+### 1.2 Decontamination
+- **Skin**: remove contaminated clothing (bag it), wash skin with plenty of soap and water (wearing gloves).
+- **Eyes**: irrigate with clean water or saline for at least **15–20 minutes** (longer for alkalis), holding eyelids open; remove contact lenses; refer to ophthalmology.
+- **Inhalation**: move to fresh air (if safe for rescuers); oxygen.
+- **Ingestion (gut decontamination)** – by trained staff only, per protocol:
+  - **Do NOT induce vomiting** (for example with salt water or fingers) – risk of aspiration and injury; contraindicated especially with corrosives and hydrocarbons (kerosene).
+  - **Activated charcoal** (for example 50 g in adults, 1 g/kg in children) may be considered within about **1 hour** of ingestion of a substance it binds, if the **airway is protected** (not for corrosives, hydrocarbons, alcohols, iron, lithium, or in drowsy patients without airway protection).
+  - **Gastric lavage** is rarely indicated now (only in specific life-threatening cases within about 1 hour, by experienced staff with airway protection).
+- **Specific antidotes** (given by trained staff):
+| Poison | Antidote |
+|---|---|
+| Organophosphates | **Atropine** (+ oximes in some protocols) |
+| Opioids | **Naloxone** |
+| Paracetamol | **N-acetylcysteine (NAC)** |
+| Benzodiazepines | Flumazenil (rarely used – risk of seizures) |
+| Insulin/sulfonylureas | Glucose (octreotide for sulfonylureas) |
+| Methanol, ethylene glycol | Fomepizole or ethanol; dialysis |
+| Iron | Desferrioxamine |
+| Warfarin | Vitamin K, prothrombin complex |
+| Carbon monoxide | **High-flow oxygen** (hyperbaric in selected cases) |
+| Cyanide | Hydroxocobalamin |
+| Snake venom | **Anti-snake venom (ASV)** |
+| Beta-blockers | Glucagon, high-dose insulin |
+- **Supportive care** is the mainstay for most poisonings; **monitor**, treat seizures, correct glucose and electrolytes.
+- **Intentional self-poisoning**: ensure safety, **do not leave alone**, **psychiatric/psychosocial assessment** after medical stabilisation; treat with compassion; in India suicide attempts are presumed to be due to severe stress and are not punished (Mental Healthcare Act, 2017). Poisoning is a **medico-legal case** – inform police per local rules and document carefully.
+
+## 2. Organophosphate (OP) poisoning
+- **Organophosphates** (for example chlorpyrifos, dimethoate, monocrotophos, quinalphos, malathion) and **carbamates** are pesticides that **inhibit acetylcholinesterase**, causing excess acetylcholine at nerve endings.
+- **Common in agricultural regions**; a major cause of **suicide deaths** in South Asia. Bans on highly hazardous pesticides have reduced suicide deaths in countries such as Sri Lanka.
+- **Clinical features**:
+  - **Muscarinic** (cholinergic): **SLUDGE** – Salivation, Lacrimation, Urination, Defecation, GI cramps, Emesis; **bronchorrhoea** (excess secretions) and **bronchospasm**; **bradycardia**; **miosis** (pinpoint pupils); sweating.
+  - **Nicotinic**: **muscle fasciculations**, weakness, paralysis (including respiratory muscles), tachycardia, hypertension.
+  - **CNS**: confusion, agitation, seizures, coma.
+  - **Killer Bs**: **Bronchorrhoea, Bronchospasm, Bradycardia** – cause death by respiratory failure.
+  - Smell of pesticide or solvent (often kerosene-like).
+  - **Intermediate syndrome** (24–96 hours): weakness of neck, proximal limbs and respiratory muscles – may need ventilation.
+- **Management** (by trained staff):
+  1. **PPE**; remove contaminated clothes; wash skin.
+  2. **ABCDE**; suction secretions; oxygen; **airway support** and ventilation if needed.
+  3. **Atropine** – rapid IV doses (for example 1–3 mg, **doubling every 5 minutes** until "atropinisation"), then infusion.
+     - **Targets of atropinisation**: **clear chest on auscultation (no bronchorrhoea)**, **heart rate >80/min**, **systolic BP >80 mmHg**, dry axillae, pupils no longer pinpoint.
+     - **Avoid atropine toxicity**: confusion, fever, absent bowel sounds, urinary retention (reduce dose).
+  4. **Oximes** (pralidoxime) – use varies by protocol; evidence of benefit is uncertain.
+  5. Benzodiazepines for seizures or agitation.
+  6. Monitor for intermediate syndrome; ICU care as needed.
+  7. **Do not induce vomiting**.
+  8. Psychosocial assessment after recovery; community measures – **safe storage of pesticides**, restricting access to highly hazardous pesticides.
+
+## 3. Drug overdose
+### 3.1 Paracetamol (acetaminophen)
+- **Common in intentional overdose**; can cause **severe liver failure**.
+- **Early symptoms are mild or absent** (nausea, vomiting) – patients may look well initially; liver damage appears at **24–72 hours** (right upper abdominal pain, jaundice, confusion, bleeding, low glucose).
+- **Risk**: toxicity depends on dose per kg and time; many guidelines treat ingestion of about **≥150 mg/kg** (some use lower thresholds, for example in high-risk patients) as potentially toxic.
+- **Management**: history of time and amount; **serum paracetamol level at 4 hours or more** after ingestion, plotted on a **treatment nomogram** (per local protocol); liver function, INR, kidney function, glucose; **N-acetylcysteine (NAC)** – most effective within **8–10 hours** but useful later; treat without waiting for levels if presentation is late, staggered overdose, or high dose; liver specialist referral for liver failure.
+### 3.2 Opioids
+- **Features**: **pinpoint pupils**, **respiratory depression** (slow, shallow breathing), reduced consciousness, cyanosis; possible needle marks, patches, pills.
+- **Management**:
+  1. ABCDE; open the airway; **ventilate with bag-valve-mask and oxygen** if breathing is inadequate.
+  2. **Naloxone** (IV, IM, intranasal) – titrate to restore adequate breathing (not necessarily full consciousness, to avoid acute withdrawal and agitation): for example IM/IV doses per protocol (0.4 mg IM or smaller IV increments; intranasal 2–4 mg devices); **repeat as needed** – naloxone's effect (30–90 minutes) is shorter than many opioids, so **observe for recurrence**; infusion for long-acting opioids (methadone).
+  3. **If in cardiac arrest – standard CPR** (naloxone not a priority over CPR).
+- **Community naloxone** programmes and training of family members and peers save lives.
+### 3.3 Benzodiazepines and sedatives
+- Drowsiness, slurred speech, ataxia; respiratory depression mainly when combined with **alcohol or opioids**.
+- **Supportive care** (airway, breathing, monitoring); **flumazenil is generally avoided** (can provoke seizures, especially in long-term users or mixed overdoses).
+### 3.4 Other important overdoses
+| Drug | Features | Key management (by trained staff) |
+|---|---|---|
+| **Tricyclic antidepressants** (amitriptyline) | Anticholinergic signs, seizures, **broad QRS**, arrhythmias, hypotension | ECG, sodium bicarbonate for broad QRS/arrhythmias, supportive |
+| **Iron** (common in children – tablets look like sweets) | Vomiting, diarrhoea, GI bleeding, then shock, acidosis, liver failure | Abdominal X-ray, serum iron, desferrioxamine |
+| **Salicylates (aspirin)** | Tinnitus, vomiting, hyperventilation, acidosis, confusion | Bicarbonate (urine alkalinisation), dialysis in severe cases |
+| **Kerosene/hydrocarbons** (common in children) | Coughing, choking, breathlessness (aspiration pneumonitis) | **No vomiting**, oxygen, observation, chest X-ray |
+| **Corrosives** (acids, alkalis – toilet cleaners) | Burns of mouth, throat, oesophagus; drooling, pain, stridor | **No vomiting, no neutralisation, no charcoal**; airway; nil by mouth; endoscopy by specialists |
+| **Aluminium phosphide ("celphos", rice tablets)** | Severe shock, arrhythmias, garlic/fish odour, high mortality | No specific antidote; aggressive supportive care in ICU |
+| **Paraquat** (herbicide) | Mouth ulcers, kidney and lung failure, very high mortality | No antidote; supportive care; avoid excessive oxygen |
+| **Datura** (plant) | Anticholinergic toxidrome | Supportive, benzodiazepines for agitation |
+| **Yellow oleander** | Digoxin-like cardiac effects: vomiting, bradycardia, heart block, arrhythmias | ECG monitoring, atropine, activated charcoal (per protocol), digoxin-specific antibody fragments where available |
+| **Carbon monoxide** (charcoal stoves in closed rooms, generators, fires) | Headache, nausea, confusion, collapse; several people affected; SpO₂ may falsely read normal | Remove from source, **100 % oxygen**, hyperbaric in severe cases |
+
+## 4. Alcohol
+### 4.1 Acute intoxication
+- **Features**: smell of alcohol, slurred speech, ataxia, nausea and vomiting, disinhibition, aggression, drowsiness → coma, respiratory depression, **hypoglycaemia** (especially in children and malnourished people), **hypothermia**, aspiration of vomit, injuries.
+- **Do not assume "just drunk"** – always check for **head injury, hypoglycaemia, other drugs, infection, hepatic encephalopathy, methanol poisoning**.
+- **Management**: ABCDE; **recovery position**; check glucose and treat; keep warm; monitor; never leave alone; look for injuries; treat agitation safely.
+- **Methanol poisoning** (illicit/"hooch" liquor tragedies): symptoms after a delay of 12–24 hours – headache, vomiting, abdominal pain, **visual disturbance** ("snowstorm" vision, blindness), breathlessness (acidosis), coma; urgent treatment with **fomepizole or ethanol**, bicarbonate, **haemodialysis**; often mass outbreaks – alert authorities.
+### 4.2 Alcohol withdrawal
+- Begins **6–24 hours** after the last drink in dependent drinkers.
+- **Features**: tremor ("the shakes"), sweating, anxiety, nausea, insomnia, tachycardia, hypertension; **withdrawal seizures** (usually 12–48 hours); hallucinations.
+- **Delirium tremens** (usually 48–72 hours): confusion, disorientation, agitation, hallucinations (often visual), fever, severe autonomic instability – **medical emergency**, mortality without treatment.
+- **Management**: assess severity with tools such as **CIWA-Ar**; **benzodiazepines** (chlordiazepoxide, diazepam, lorazepam) per protocol; fluids, electrolytes (magnesium, potassium), nutrition; **thiamine** (vitamin B1) – give **parenteral thiamine** in high-risk patients to prevent/treat **Wernicke's encephalopathy** (confusion, ataxia, ophthalmoplegia/nystagmus); in hypoglycaemia, **do not delay glucose**, give thiamine as soon as possible.
+- **After recovery**: brief intervention, referral for de-addiction treatment.
+
+## 5. Snake bite
+### 5.1 The problem
+- WHO estimates about **5.4 million snake bites** each year, causing about **81,000–138,000 deaths** and around three times as many amputations and permanent disabilities. Snakebite envenoming is a WHO **neglected tropical disease**; WHO's strategy aims to **halve deaths and disabilities by 2030**.
+- **India** has the highest burden – studies (for example the Million Death Study) estimate tens of thousands of deaths a year (about 58,000 per year on average in 2000–2019), mostly rural farmers, labourers and children, often at night and in the monsoon season.
+
+> In India: the medically most important venomous snakes are the **"Big Four"**: **spectacled cobra** (*Naja naja*), **common krait** (*Bungarus caeruleus*), **Russell's viper** (*Daboia russelii*) and **saw-scaled viper** (*Echis carinatus*). India's national guidance (**Standard Treatment Guidelines – Management of Snake Bite, Ministry of Health and Family Welfare**) and the **National Action Plan for Prevention and Control of Snakebite Envenoming (NAPSE, 2024)** guide care; polyvalent **anti-snake venom (ASV)** produced in India covers the Big Four. In 2024 the Union Health Ministry asked states to make snakebite cases and deaths **notifiable**, and many states have done so.
+
+### 5.2 Types of envenoming
+| Type | Snakes (India examples) | Features |
+|---|---|---|
+| **Neurotoxic** | Cobra, krait | Ptosis (drooping eyelids), double vision, difficulty swallowing and speaking, limb weakness, **respiratory paralysis**. **Krait bites** often occur at night while sleeping on the floor, may be **painless with minimal local signs**, and may present with abdominal pain and progressive paralysis in the early morning |
+| **Haemotoxic (vasculotoxic)** | Russell's viper, saw-scaled viper | Local pain and swelling, blistering; **bleeding** from gums, bite site, venepuncture sites, urine (haematuria), vomiting blood; **non-clotting blood**; **acute kidney injury** (especially Russell's viper), shock |
+| **Local tissue damage (cytotoxic)** | Cobra, vipers | Pain, swelling, blistering, necrosis; compartment syndrome (rare – needs careful assessment before any surgery) |
+- **Dry bites** (no venom) occur in a proportion of bites – but **all bites should be observed in hospital** for at least 24 hours (krait envenoming can be delayed).
+### 5.3 First aid – do it RIGHT
+- India's guidance uses **"Do it R.I.G.H.T."**:
+  - **R – Reassure** the patient (most bites are not fatal with treatment; anxiety increases heart rate).
+  - **I – Immobilise** the bitten limb like a fracture using a splint or sling, without tight bandaging; keep the patient still (carry or transport, do not let them walk or run).
+  - **G – Get** to hospital **immediately** (call ambulance – **108/112** in India) – **ASV is the only specific treatment** and is available free in government hospitals.
+  - **T – Tell** the doctor about any systemic symptoms (for example ptosis, bleeding) that develop on the way.
+  - (**H** – Hospital: hurry to the hospital without delay.)
+- **Remove** rings, bangles, watches, tight clothing from the bitten limb (swelling may occur).
+- Keep the limb at about **heart level** (not raised high).
+- Note the time of the bite; if possible and safe, **photograph the snake** (do not try to catch or kill it).
+- **Do NOT**:
+  - Apply **tight tourniquets** or ligatures (can cause gangrene and do not prevent envenoming).
+  - **Cut** or incise the wound, or **suck** the venom.
+  - Apply ice, herbs, chemicals, electric shocks or traditional remedies.
+  - Waste time with traditional healers or spiritual healers.
+  - Give alcohol, painkillers like aspirin or NSAIDs (bleeding risk).
+- **Pressure immobilisation bandaging** is recommended in some countries (for example Australia) for neurotoxic elapid bites; follow national guidance.
+### 5.4 Hospital management (by trained staff)
+1. ABCDE; IV access in an unbitten limb; monitor.
+2. **20-minute whole blood clotting test (20WBCT)**: put 2 mL of venous blood in a new, clean, dry glass tube; leave undisturbed for 20 minutes; tip – if blood does not clot (still liquid), indicates **coagulopathy** (viper envenoming) → **ASV indicated**. Repeat every 6 hours after ASV to guide further doses.
+3. **Anti-snake venom (ASV)** if signs of systemic envenoming (neurotoxicity, bleeding/coagulopathy, shock, AKI) or severe local swelling – given by IV infusion; **doses per national protocol** (the same dose for children as adults – venom quantity is the same).
+4. Watch for **ASV reactions** (anaphylaxis) – keep **adrenaline** ready; treat reactions promptly.
+5. **Neurotoxic envenoming**: airway support, **ventilation** if respiratory paralysis; **neostigmine with atropine** trial can help in cobra bites (per protocol).
+6. **Haemotoxic**: monitor bleeding, kidney function and urine output; **dialysis** for AKI; blood products only if indicated.
+7. Wound care; tetanus prophylaxis; antibiotics only if infected; avoid unnecessary fasciotomy.
+### 5.5 Prevention
+- Wear footwear and use a torch at night; **sleep under a mosquito net** and on a raised cot (protects from krait bites); keep surroundings clear of rubbish, rodents and tall grass; store grain safely (attracts rodents); be careful when lifting stones, wood or putting hands into holes; community education.
+
+## 6. Scorpion stings
+- **Indian red scorpion** (*Hottentotta tamulus*, previously *Mesobuthus tamulus*) causes severe envenoming, especially in children, in western and southern India.
+- **Features**: severe local pain; **autonomic storm** – initially cholinergic (sweating, salivation, vomiting, priapism) then **adrenergic** (hypertension, tachycardia, cold extremities); **myocarditis**, **pulmonary oedema**, shock.
+- **Management**: reassure; local pain relief (ice packs, local anaesthetic, paracetamol); observe; **prazosin** (an alpha-1 blocker) is effective for autonomic storm/hypertension in Indian red scorpion envenoming (per protocol, by doctors); scorpion antivenom where available; ICU for pulmonary oedema and shock.
+- **Do not** apply tourniquets or cuts.
+
+## 7. Dog bites and rabies post-exposure prophylaxis
+### 7.1 Rabies
+- **Rabies** is a viral encephalitis that is **almost 100 % fatal once symptoms appear**, but **100 % preventable** with prompt **post-exposure prophylaxis (PEP)**.
+- **Dogs cause up to 99 % of human rabies cases**; about **59,000 deaths** occur globally each year (WHO), a large share in India; children are often victims. The global goal is **"Zero by 30"** – zero human deaths from dog-mediated rabies by 2030.
+- **Other sources**: cats, monkeys, mongooses, jackals, foxes, bats, livestock (rodents and rabbits rarely).
+- **Symptoms** (after an incubation usually 1–3 months, but variable): fever, pain/tingling at the wound, then **hydrophobia** (fear of water, spasms when trying to drink), aerophobia, agitation, paralysis, coma, death.
+### 7.2 WHO categories of exposure
+| Category | Type of contact | PEP |
+|---|---|---|
+| **I** | Touching or feeding animals, licks on **intact skin** | No PEP (wash exposed skin) |
+| **II** | **Nibbling of uncovered skin**, **minor scratches or abrasions without bleeding** | **Wound washing + rabies vaccine** |
+| **III** | **Single or multiple transdermal bites or scratches** (with bleeding), licks on **broken skin**, contamination of **mucous membranes** with saliva (licks), **exposure to bats** | **Wound washing + rabies vaccine + rabies immunoglobulin (RIG)** |
+### 7.3 Post-exposure prophylaxis steps
+1. **Wound washing – immediately**: wash and flush the wound thoroughly with **soap (or detergent) and plenty of running water for about 15 minutes**; then apply an antiseptic such as povidone-iodine or alcohol. This single step greatly reduces risk.
+2. **Do not**: apply chilli, turmeric, oil, lime, mud or other substances; **do not suture** the wound immediately (if suturing is essential, infiltrate RIG first and delay/loosely suture per protocol).
+3. **Rabies vaccine** (cell-culture vaccine) – intramuscular or intradermal schedules recommended by WHO and national guidelines, for example:
+   - **Intramuscular (Essen) regimen**: one dose on **days 0, 3, 7, 14 (and 28)** – WHO 2018 recommends a 4-dose IM schedule (days 0, 3, 7, between 14–28); India's national guidelines use **days 0, 3, 7, 14 and 28**.
+   - **Intradermal regimen**: for example **2-site ID** on **days 0, 3, 7 (and 28)** per WHO/national guidelines – dose-sparing.
+   - **Vaccine in the deltoid** (anterolateral thigh in young children) – **never in the gluteal (buttock) region**.
+   - Follow the current national schedule.
+4. **Rabies immunoglobulin (RIG)** for **category III** exposures (and category II in immunocompromised people per guidance): infiltrate **as much as possible into and around the wound(s)** on day 0 (or up to day 7 if not given initially); **equine RIG (eRIG)** or **human RIG (hRIG)**, or **rabies monoclonal antibodies** (approved in India).
+5. **Previously vaccinated** people (complete pre- or post-exposure prophylaxis): booster doses (for example days 0 and 3) without RIG.
+6. **Tetanus** prophylaxis as needed; **antibiotics** for high-risk or infected wounds.
+7. **Observe the animal** (dogs and cats) for 10 days if possible – but **do not delay PEP**; PEP can be stopped per guidance if the animal remains healthy (WHO allows this in certain circumstances).
+8. **Complete the full course**; record doses; reassure.
+
+> In India: the **National Rabies Control Programme (NRCP)** and the **National Action Plan for Dog Mediated Rabies Elimination by 2030 (NAPRE)** provide free anti-rabies vaccine and RIG at government facilities; the **National Guidelines for Rabies Prophylaxis (2019)** describe schedules; **human rabies is notifiable** in India.
+
+- **Prevention**: dog vaccination (the most effective way to eliminate human rabies), animal birth control, community education (avoid stray animals, teach children to report bites), **pre-exposure prophylaxis** for high-risk groups (veterinarians, animal handlers, laboratory workers).
+
+## Summary
+- Poisoning: scene safety and PPE, ABCDE, glucose, pupils, history (what, how much, when), toxidromes; poisons information centres; decontaminate skin and eyes; do not induce vomiting; charcoal only by protocol within about 1 hour; antidotes; supportive care; psychosocial assessment for intentional cases; medico-legal documentation.
+- Organophosphates: SLUDGE, killer Bs (bronchorrhoea, bronchospasm, bradycardia), pinpoint pupils, fasciculations; PPE, airway, atropine doubling to atropinisation (clear chest, HR >80, SBP >80), intermediate syndrome.
+- Paracetamol: delayed liver failure – levels at ≥4 hours, NAC early. Opioids: pinpoint pupils, respiratory depression – ventilate, naloxone titrated, observe for recurrence. Avoid flumazenil. Know corrosives, kerosene, celphos, paraquat, oleander, CO.
+- Alcohol: intoxication (check glucose, head injury, methanol); withdrawal and delirium tremens – benzodiazepines, thiamine.
+- Snake bite (India's Big Four): neurotoxic vs haemotoxic; Do it RIGHT – reassure, immobilise, get to hospital, tell doctor; no tourniquet, cuts, sucking or herbs; 20WBCT; ASV per protocol; ventilation for paralysis; prevention with nets, footwear, torches.
+- Scorpion: autonomic storm – prazosin per protocol.
+- Dog bites: WHO categories I–III; wash wound with soap and water for 15 minutes; vaccine (IM or ID, deltoid) for categories II and III; RIG infiltrated for category III; complete course; rabies is preventable, not treatable.
+
+## Check your understanding
+1. List the key questions to ask in a poisoning history.
+2. Why should vomiting not be induced in poisoning?
+3. What are the features of organophosphate poisoning (SLUDGE and the "killer Bs")?
+4. What are the targets of atropinisation?
+5. Why may a patient who took a paracetamol overdose look well initially?
+6. How should naloxone be used in opioid overdose, and why must the patient be observed?
+7. What is delirium tremens and when does it usually occur?
+8. Name India's "Big Four" venomous snakes and their main type of envenoming.
+9. What does "Do it R.I.G.H.T." mean, and list four things NOT to do after a snake bite.
+10. Describe the 20-minute whole blood clotting test.
+11. Classify these exposures by WHO category: a lick on intact skin; a scratch without bleeding; a bite with bleeding.
+12. What is the first and most important step of rabies PEP?
+
+## Answers
+1. What substance, how much, when, route, intentional or accidental, other substances, symptoms, past history.
+2. Risk of aspiration and further injury (especially with corrosives and hydrocarbons); no proven benefit.
+3. Salivation, lacrimation, urination, defecation, GI cramps, emesis; bronchorrhoea, bronchospasm, bradycardia; plus pinpoint pupils, sweating, fasciculations and weakness.
+4. Clear chest (no bronchorrhoea), heart rate >80/min, systolic BP >80 mmHg, dry axillae, pupils no longer pinpoint.
+5. Early symptoms are mild; liver damage appears after 24–72 hours.
+6. Give in titrated doses to restore adequate breathing (after ventilating if needed); observe because naloxone wears off before many opioids, so respiratory depression can return.
+7. Severe alcohol withdrawal with confusion, hallucinations, agitation, fever and autonomic instability, usually 48–72 hours after the last drink.
+8. Spectacled cobra and common krait (neurotoxic); Russell's viper and saw-scaled viper (haemotoxic).
+9. Reassure, Immobilise, Get to hospital (hurry), Tell the doctor about symptoms. Do not: apply tight tourniquets, cut, suck, apply herbs/ice/chemicals, visit traditional healers, give aspirin/NSAIDs, let the patient walk.
+10. 2 mL venous blood in a new, clean, dry glass tube, left undisturbed for 20 minutes, then tipped; blood that does not clot indicates venom-induced coagulopathy and need for ASV.
+11. Category I; category II; category III.
+12. Immediate thorough washing of the wound with soap and running water for about 15 minutes.
+
+=== Unit 5 – Environmental Emergencies: Study Notes
+## What you will learn in this unit
+- Heat-related illness: heat exhaustion and heat stroke
+- Hypothermia and frostbite
+- Drowning
+- Electric shock and lightning injuries
+- High-altitude illness (awareness)
+
+> Why this matters to you: heatwaves are becoming more frequent and intense with climate change, and heat stroke kills quickly unless the person is cooled immediately. Drowning is a leading cause of death in children in many countries, including India. Environmental emergencies often happen far from hospitals – correct first aid at the scene is life-saving.
+
+## 1. Heat-related illness
+- **Heat illness** results when the body's heat gain exceeds heat loss. **Risk factors**:
+  - **Environment**: high temperature and **humidity** (reduces sweating effectiveness), heatwaves, direct sun, poor ventilation, urban heat islands.
+  - **Person**: **older people**, **infants and young children**, pregnant women, outdoor workers (construction, agriculture, traffic police), athletes, military, people with chronic diseases (heart, kidney, diabetes, mental illness), obesity, dehydration, alcohol, lack of acclimatisation.
+  - **Medicines**: diuretics, anticholinergics, antipsychotics, beta-blockers, antihistamines.
+| Condition | Features | Management |
+|---|---|---|
+| **Heat rash (prickly heat)** | Small itchy red spots in sweaty areas | Cool, dry skin; loose clothing |
+| **Heat cramps** | Painful muscle cramps during or after exertion | Rest in cool place, oral fluids with electrolytes (ORS), gentle stretching |
+| **Heat syncope** | Fainting from vasodilation and pooling, often on standing | Lie flat with legs raised in a cool place, fluids |
+| **Heat exhaustion** | Heavy sweating, **weakness, dizziness, headache, nausea/vomiting**, thirst, fast pulse, cool clammy skin; body temperature may be raised (usually **<40 °C**); **mental state normal** | Move to cool shaded place, lie down, remove excess clothing, **cool** (fan, wet cloths), **oral fluids/ORS**; seek care if not improving within 30 minutes or worsening; can progress to heat stroke |
+| **Heat stroke** – **medical emergency** | **Core temperature typically >40 °C** with **central nervous system dysfunction** – **confusion, irritability, abnormal behaviour, slurred speech, seizures, collapse, coma**; skin may be **hot and dry** (classic) or sweaty (**exertional** heat stroke); tachycardia, low BP, rapid breathing | **"Cool first, transport second"** – immediate aggressive cooling |
+### Heat stroke – emergency management
+1. **Call emergency services** (108/112 in India).
+2. **Move to a cool, shaded place**; remove clothing.
+3. **Cool immediately and rapidly**:
+   - **Cold-water immersion** (immersing the body up to the neck in cold/ice water) is the **most effective** method, especially for exertional heat stroke, where available and safe.
+   - Otherwise: **continuously wet the skin with cool water and fan** vigorously (evaporative cooling); **ice packs** to neck, armpits and groin; cold wet towels/sheets rotated frequently.
+   - Aim to lower core temperature to about **39 °C** quickly (within about 30 minutes) – then stop active cooling to avoid overcooling.
+4. **ABCDE**; recovery position if unconscious; oxygen; check glucose; treat seizures.
+5. **Do not give fluids by mouth** if confused or drowsy; IV fluids by trained staff.
+6. **Antipyretics (paracetamol, aspirin) do not work** for heat stroke and should not be relied on.
+7. Monitor for complications: rhabdomyolysis, AKI, liver injury, coagulopathy (DIC), arrhythmias.
+### Prevention
+- Drink water regularly even if not thirsty (unless fluid-restricted); avoid strenuous activity during the hottest hours (about 12–3 pm); light, loose, light-coloured clothing; hats and umbrellas; shade and cool rooms; never leave children or pets in parked vehicles; check on elderly neighbours; acclimatise gradually; workplace rest-shade-water breaks.
+
+> In India: **Heat Action Plans** (pioneered by Ahmedabad in 2013) and the **National Programme on Climate Change and Human Health (NPCCHH)** guide heat preparedness – early warnings from the India Meteorological Department, public awareness, cool rooms in hospitals, ORS availability, and surveillance of heat-related illness and deaths.
+
+## 2. Cold-related illness
+### 2.1 Hypothermia
+- **Hypothermia**: **core body temperature <35 °C**.
+- **Risk**: cold exposure (mountains, winter, cold water), wet clothing, wind, older people (especially living alone in cold homes), infants, homeless people, alcohol or drug intoxication, malnutrition, hypothyroidism, sepsis, trauma patients, prolonged surgery; **can occur even in mild climates** (wet clothing, immersion, immobility).
+| Stage (approx.) | Core temperature | Features |
+|---|---|---|
+| **Mild** | 32–35 °C | Shivering, cold pale skin, tachycardia, fast breathing, clumsiness, confusion, slurred speech |
+| **Moderate** | 28–32 °C | **Shivering decreases or stops**, drowsiness, confusion, slow pulse and breathing, arrhythmias (atrial fibrillation) |
+| **Severe** | <28 °C | Unconscious, very slow or undetectable pulse and breathing, fixed dilated pupils (may appear dead), risk of **ventricular fibrillation and cardiac arrest** |
+- **Measure** core temperature with a **low-reading thermometer** (standard thermometers may not read low values).
+### Management
+1. **Move to a warm, sheltered place**; **handle gently** (rough handling can trigger ventricular fibrillation in severe hypothermia); keep horizontal.
+2. **Remove wet clothing**; **dry** and **insulate** – blankets, sleeping bags, foil blankets; cover the head; insulate from the ground.
+3. **Mild**: warm sweet drinks if fully alert and able to swallow (no alcohol, no caffeine); warm environment; body-to-body contact if nothing else.
+4. **Moderate/severe**: ABCDE; call emergency services; **active external rewarming** (forced warm-air blankets, heat packs to trunk – not directly on skin) and **active internal rewarming** in hospital (warm IV fluids, warm humidified oxygen, extracorporeal rewarming for severe cases with arrest).
+5. **Cardiac arrest in hypothermia**: check for breathing and pulse for **up to 1 minute** (may be very slow); start **CPR**; follow modified algorithms (limited defibrillation and drugs until rewarmed per guidelines); **"No one is dead until they are warm and dead"** – prolonged resuscitation may be successful.
+- **Do not**: rub or massage limbs, give alcohol, put in a hot bath (rapid rewarming of limbs can cause collapse), use direct heat on skin (burns).
+### 2.2 Frostbite
+- **Frostbite**: **freezing of tissues**, usually fingers, toes, nose, ears, cheeks, in temperatures below 0 °C (high altitudes, cold regions, soldiers, mountaineers, homeless people).
+- **Frostnip**: superficial cold injury without tissue freezing – numbness and pallor that resolves with warming.
+- **Features of frostbite**: numbness, **white, grey or waxy** skin, hard and cold; after rewarming – pain, swelling, **blisters** (clear = superficial; blood-filled = deeper), later black necrotic tissue.
+- **Management**:
+  1. Move to a warm place; treat **hypothermia first** if present.
+  2. **Do not rewarm if there is a risk of refreezing** (refreezing causes more damage) – keep protected until safe definitive rewarming is possible.
+  3. **Rapid rewarming** by immersing the part in **warm water at about 37–39 °C** (comfortable to an uninjured hand – not hot) for about **15–30 minutes** until skin is soft and red/purple; give pain relief (rewarming is painful).
+  4. **Do not rub** the area (especially with snow), do not use direct dry heat (fires, heaters – burns), do not walk on frostbitten feet if avoidable.
+  5. After rewarming: gently dry, apply loose sterile dressings between fingers/toes, elevate, protect blisters (do not routinely burst haemorrhagic blisters), tetanus prophylaxis, ibuprofen per protocol, specialist care (some centres use thrombolysis or iloprost for severe cases); **amputation decisions are delayed** (weeks) until demarcation is clear.
+
+## 3. Drowning
+- **Drowning** (WHO definition): "the process of experiencing respiratory impairment from submersion or immersion in liquid". Outcomes are classified as death, morbidity or no morbidity (terms like "near-drowning" and "dry/wet drowning" are no longer recommended).
+- **Scale**: WHO estimates about **300,000 drowning deaths** each year (around 236,000–300,000 in recent estimates), over 90 % in low- and middle-income countries; **children aged 1–4 years** are at highest risk in many places; in India, drowning is a major cause of injury death, especially for children (wells, ponds, rivers, buckets at home) and during floods.
+- **Risk factors**: lack of barriers around water, unsupervised children, inability to swim, alcohol, floods and disasters, unsafe boats and ferries, seizures, travelling on water, rip currents.
+### 3.1 Rescue – safety first
+- **Do not become a second victim**: "**Reach, throw, don't go**" – reach with a stick, rope, branch, clothing; throw a floating object (ring, plastic bottle, log); only trained rescuers should enter the water.
+- Call for help (108/112).
+- Remove the person from water horizontally if possible; **spinal injury** is uncommon in drowning – consider only if diving, water slides or trauma signs.
+### 3.2 Resuscitation
+- The main problem in drowning is **hypoxia** – so **oxygenation and ventilation are the priority**.
+1. Check responsiveness and breathing.
+2. If **not breathing normally**: open the airway and **give 5 initial rescue breaths** (European Resuscitation Council and many drowning guidelines), then start **CPR (30 compressions : 2 breaths)** if no signs of life; attach an AED when available (dry the chest).
+3. **Do not attempt to drain water** from the lungs (abdominal thrusts or holding upside down waste time and cause vomiting/aspiration).
+4. Vomiting is common – turn the person on their side, clear the mouth, continue.
+5. If breathing: **recovery position**; keep warm (remove wet clothes, dry, cover); oxygen; monitor.
+6. **All drowning victims who needed any resuscitation, or who have symptoms (cough, breathlessness, confusion, low SpO₂), should go to hospital** – lung complications (pneumonitis, ARDS) can develop over hours.
+7. Consider **hypothermia** and associated injuries or medical causes (seizure, MI, intoxication).
+### 3.3 Prevention (WHO-recommended interventions)
+- **Install barriers** controlling access to water (cover wells, cisterns, buckets; fence ponds and pools).
+- Provide **safe places (for example crèches/day care) away from water** for pre-school children with capable supervision.
+- **Teach school-age children basic swimming, water safety and safe rescue skills**.
+- **Train bystanders in safe rescue and resuscitation**.
+- Set and enforce **safe boating, shipping and ferry regulations** (life jackets).
+- Improve **flood risk management** and early warnings.
+- Never leave young children alone near water, even for a moment; empty buckets and tubs after use.
+
+## 4. Electric shock and lightning injuries
+### 4.1 Electrical injuries
+- **Sources**: domestic supply (in India 230 V AC), faulty wiring and appliances, high-voltage lines (>1,000 V), industrial accidents, farm pumps, stolen wires.
+- **Effects**:
+  - **Cardiac**: **ventricular fibrillation** (especially with AC current passing through the chest), asystole, arrhythmias.
+  - **Respiratory arrest** (current through the brainstem, chest muscle tetany).
+  - **Burns**: entry and exit wounds may look small, but **deep tissue damage** (muscles, nerves, vessels) can be extensive – "tip of the iceberg".
+  - **Muscle damage → rhabdomyolysis → acute kidney injury** (dark urine).
+  - **Tetanic muscle contraction** – may "lock" the person onto the source; violent contractions can throw the person, causing **fractures, dislocations and spinal injuries**.
+  - Neurological: loss of consciousness, seizures, peripheral nerve damage; cataracts later.
+### 4.2 First aid
+1. **SAFETY FIRST – do not touch the casualty until the power is off**:
+   - **Low voltage (household)**: switch off at the mains/plug or remove the fuse; if impossible, stand on dry insulating material (wooden board, rubber mat, telephone directory) and push the person away from the source with a **dry, non-conducting** object (wooden broom handle, chair, rolled newspaper).
+   - **High voltage** (power lines, substations): **do not approach** – stay at least about **18 metres (20 yards)** away; keep bystanders away; call the electricity company and emergency services; wait until power is confirmed off (electricity can arc through the ground).
+2. **ABCDE**; if not breathing normally → **CPR** and **AED** (cardiac arrest after electrocution often responds well to early defibrillation).
+3. **Spinal precautions** if a fall or violent muscle contraction occurred.
+4. **Cool burns** with cool running water for **20 minutes** (within 3 hours); cover with cling film or a clean non-fluffy dressing; do not apply creams, toothpaste, ice or butter.
+5. **All patients with electric shocks should be medically assessed**: ECG, cardiac monitoring for high-voltage injury, chest pain, abnormal ECG, loss of consciousness, or extensive burns; urine and blood tests for muscle damage; **IV fluids** for rhabdomyolysis; assess for compartment syndrome.
+### 4.3 Lightning injuries
+- Lightning delivers an enormous **direct current** for a very short time; it can cause **cardiac arrest (asystole) and respiratory arrest**, burns (often superficial, with characteristic **fern-like Lichtenberg figures**), tympanic membrane rupture, eye injuries, neurological effects (temporary paralysis – keraunoparalysis), confusion, blunt injuries (being thrown).
+- **Lightning victims do not carry an electrical charge** – it is safe to touch them immediately (though the area may still be dangerous during the storm).
+- **Reverse triage**: in multiple-casualty lightning strikes, **prioritise those who appear dead** (in cardiorespiratory arrest) – they may recover with prompt CPR because spontaneous circulation often returns before breathing; people who are moving or breathing are likely to survive.
+- **Prolonged ventilation** may be needed for respiratory arrest.
+- **Prevention**: "**When thunder roars, go indoors**"; avoid open fields, hilltops, tall isolated trees, water and metal objects during storms; crouch low with feet together if caught outside (avoid lying flat); follow early warnings.
+
+> In India: lightning is a major cause of disaster deaths, particularly in eastern and central states; the **Damini** lightning app (from the Indian Institute of Tropical Meteorology) gives local lightning alerts, and state disaster management authorities run awareness campaigns.
+
+## 5. High-altitude illness (awareness)
+- Occurs with rapid ascent, usually above about **2,500 metres** (for example Ladakh, Himalayan treks, pilgrimage routes such as Amarnath and Kedarnath, Sikkim, mountain postings).
+- Lower atmospheric pressure → lower oxygen → hypoxia.
+| Condition | Features | Management |
+|---|---|---|
+| **Acute mountain sickness (AMS)** | Headache plus one or more of: fatigue, nausea/vomiting, dizziness, poor sleep – usually 6–12 hours after ascent | Rest, **do not ascend further** until symptoms resolve, fluids, paracetamol/ibuprofen for headache; descend if worsening; acetazolamide per doctor |
+| **High-altitude cerebral oedema (HACE)** | Severe AMS progressing to **confusion, ataxia (unsteady walking – check heel-to-toe walking)**, drowsiness, coma | **Immediate descent** (at least about 500–1,000 m), **oxygen**, **dexamethasone** (per doctor), portable hyperbaric chamber if descent is impossible |
+| **High-altitude pulmonary oedema (HAPE)** | **Breathlessness at rest**, reduced exercise tolerance, cough (later pink frothy sputum), chest tightness, cyanosis, crackles, low SpO₂ – may occur without AMS | **Immediate descent**, **oxygen**, keep warm, minimise exertion, **nifedipine** (per doctor), hyperbaric chamber |
+- **Prevention**: **gradual ascent** – above about 3,000 m, increase sleeping altitude by no more than about **300–500 m per day**, with a rest day every 3–4 days; "climb high, sleep low"; hydration; avoid alcohol and sedatives; recognise symptoms early; **never ascend with symptoms**; descend if getting worse; **acetazolamide** prophylaxis in selected people (per doctor).
+- **The golden rules**: (1) altitude sickness is the likely cause of illness at altitude until proven otherwise; (2) never ascend with symptoms of AMS; (3) descend if symptoms are getting worse or HACE/HAPE is suspected; (4) never leave a person with altitude sickness alone.
+
+## Summary
+- Heat illness ranges from cramps and exhaustion (normal mental state – cool, rest, ORS) to **heat stroke** (>40 °C with CNS dysfunction) – **cool first, transport second**; cold-water immersion is best; antipyretics don't work; prevent with Heat Action Plans and hydration.
+- Hypothermia (<35 °C): mild (shivering) to severe (unconscious, arrhythmias); handle gently, remove wet clothes, insulate, rewarm; CPR with modified algorithms – "not dead until warm and dead".
+- Frostbite: treat hypothermia first, don't rewarm if refreezing likely, rewarm in 37–39 °C water, don't rub, protect, delay amputation decisions.
+- Drowning: reach-throw-don't go; hypoxia is the key problem – 5 rescue breaths then CPR; don't drain water; all symptomatic victims to hospital; WHO prevention measures (barriers, supervision, swimming skills).
+- Electrical injury: make safe first (power off; high voltage – stay away); CPR and AED; cool burns 20 minutes; deep tissue damage, rhabdomyolysis; all need assessment. Lightning: victims are safe to touch; reverse triage; prevention.
+- High altitude: AMS, HACE (ataxia, confusion), HAPE (breathlessness at rest) – descend, oxygen, medicines per doctor; ascend gradually.
+
+## Check your understanding
+1. Distinguish heat exhaustion from heat stroke.
+2. What is the principle "cool first, transport second" and which cooling method is most effective?
+3. Why should antipyretics not be relied on in heat stroke?
+4. What are the stages of hypothermia and their core temperatures?
+5. Why should a severely hypothermic patient be handled gently?
+6. List four "do nots" in the first aid of frostbite.
+7. What does "reach, throw, don't go" mean?
+8. Why are 5 rescue breaths given first in drowning resuscitation?
+9. How would you make the scene safe at a household electric shock and at a high-voltage injury?
+10. What is reverse triage in lightning strikes?
+11. Distinguish HACE from HAPE and state the most important treatment for both.
+
+## Answers
+1. Heat exhaustion: sweating, weakness, dizziness, nausea, temperature usually <40 °C, normal mental state. Heat stroke: core temperature >40 °C with CNS dysfunction (confusion, seizures, coma) – an emergency.
+2. Start aggressive cooling immediately at the scene before or during transport; cold-water immersion.
+3. Heat stroke is not caused by a change in the hypothalamic set point, so antipyretics are ineffective.
+4. Mild 32–35 °C, moderate 28–32 °C, severe <28 °C.
+5. Rough handling can trigger ventricular fibrillation.
+6. Any four: do not rewarm if refreezing likely, do not rub (especially with snow), do not use direct dry heat, do not walk on frostbitten feet, do not routinely burst haemorrhagic blisters.
+7. Rescue a drowning person by reaching with an object or throwing a floating object rather than entering the water yourself unless trained.
+8. Because hypoxia is the main cause of cardiac arrest in drowning – oxygenation is the priority.
+9. Household: switch off the mains or remove the plug, or push the person away with a dry non-conducting object while standing on insulating material. High voltage: do not approach (stay about 18 m away), keep others away, call the electricity company and emergency services.
+10. Prioritising casualties who appear dead (in cardiorespiratory arrest) because they may be revived with prompt CPR.
+11. HACE: brain swelling – confusion, ataxia, drowsiness; HAPE: lung fluid – breathlessness at rest, cough, low SpO₂. Most important treatment for both: immediate descent (with oxygen).
+
+=== Unit 6 – Other Medical Emergencies: Study Notes
+## What you will learn in this unit
+- Sepsis recognition (qSOFA, NEWS2) and early management
+- Acute abdomen
+- Gastrointestinal bleeding
+- Behavioural and psychiatric emergencies – de-escalation
+- Patients with special health needs
+- Escalation and handover
+
+> Why this matters to you: sepsis kills about 11 million people a year worldwide, and every hour of delay in treatment increases the risk of death. Abdominal emergencies and GI bleeding can deteriorate quickly; agitated patients can harm themselves or staff. Early recognition, structured escalation and calm communication are the keys to good outcomes.
+
+## 1. Sepsis
+### 1.1 Definitions
+- **Sepsis** (Sepsis-3, 2016): **life-threatening organ dysfunction caused by a dysregulated host response to infection**.
+- **Septic shock**: sepsis with circulatory and metabolic abnormalities severe enough to increase mortality – **persistent hypotension requiring vasopressors to keep mean arterial pressure ≥65 mmHg** and **lactate >2 mmol/L** despite adequate fluid resuscitation.
+- **Scale**: WHO estimates about **49 million cases and 11 million deaths** a year (2017 Global Burden of Disease estimates) – about 1 in 5 deaths worldwide; highest burden in low- and middle-income countries, newborns and young children.
+- **Common sources**: lungs (pneumonia), urinary tract, abdomen, skin and soft tissue, bloodstream (lines), meningitis, maternal (puerperal sepsis), neonatal.
+- **At-risk groups**: very young and older people, pregnant and recently pregnant women, people with diabetes, cancer, kidney or liver disease, immunosuppression (chemotherapy, steroids, HIV), recent surgery, invasive devices (catheters, lines), malnutrition.
+### 1.2 Recognition
+- **Think "Could this be sepsis?"** in anyone with infection who looks unwell or has abnormal vital signs.
+- **qSOFA (quick SOFA)** – bedside prompt outside the ICU; **≥2 of 3** suggests higher risk of poor outcome:
+  1. **Respiratory rate ≥22/min**.
+  2. **Altered mentation** (GCS <15, new confusion).
+  3. **Systolic BP ≤100 mmHg**.
+- **Important**: the **Surviving Sepsis Campaign (2021)** recommends **against using qSOFA alone as a screening tool** (it is specific but not sensitive) – use it alongside other tools such as **NEWS2**, SIRS criteria or clinical judgement.
+- **NEWS2 ≥5** (or 3 in a single parameter) – urgent clinical review; consider sepsis.
+- **Red flags for sepsis** (adapted from UK Sepsis Trust/NICE): new confusion or altered mental state; **systolic BP ≤90** or drop >40 from normal; **heart rate >130**; **respiratory rate ≥25**; needs oxygen to keep SpO₂ ≥92 %; **non-blanching rash**, mottled/ashen skin, cyanosis; **no urine for 18 hours** or <0.5 mL/kg/hour if catheterised; lactate ≥2 mmol/L; recent chemotherapy.
+- **Public messages** (for example the UK "SEPSIS" mnemonic): **S**lurred speech or confusion, **E**xtreme shivering or muscle pain, **P**assing no urine (in a day), **S**evere breathlessness, "**I** feel like I might die", **S**kin mottled or discoloured.
+### 1.3 Early management – "Sepsis Six" / Surviving Sepsis hour-1 bundle
+Within **1 hour** of recognition (by the clinical team, per protocol):
+| Sepsis Six (UK Sepsis Trust) | Hour-1 bundle (Surviving Sepsis Campaign) |
+|---|---|
+| 1. **Oxygen** to target saturations | Measure **lactate** (remeasure if >2 mmol/L) |
+| 2. **Blood cultures** (before antibiotics, without delaying them) | Obtain **blood cultures** before antibiotics |
+| 3. **IV antibiotics** (broad-spectrum, as per local guidelines) | Administer **broad-spectrum antibiotics** |
+| 4. **IV fluids** (for hypotension or high lactate) | Rapidly give **30 mL/kg crystalloid** for hypotension or lactate ≥4 mmol/L |
+| 5. **Measure lactate** (and full blood count) | Apply **vasopressors** if hypotensive during or after fluids to keep MAP ≥65 mmHg |
+| 6. **Measure urine output** (fluid balance, catheter if needed) | — |
+- **Source control**: drain abscesses, remove infected lines, surgery for perforation, etc.
+- **Escalate early** to senior clinicians and critical care; frequent reassessment.
+- **Your role** (allied/nursing staff): recognise deterioration, record vital signs accurately, calculate early warning scores, **escalate immediately** using SBAR, assist with cultures, antibiotics, fluids and monitoring, maintain fluid balance charts, infection prevention.
+- **Maternal and neonatal sepsis** need specific tools (for example modified obstetric early warning scores; neonatal danger signs: poor feeding, lethargy, fever or low temperature, fast breathing, chest indrawing, convulsions).
+
+## 2. Acute abdomen
+- **Acute abdomen**: sudden, severe abdominal pain that may need urgent surgical or medical intervention.
+### 2.1 Causes
+| Category | Examples |
+|---|---|
+| **Inflammation/infection** | **Appendicitis**, cholecystitis, pancreatitis, diverticulitis, pelvic inflammatory disease, pyelonephritis |
+| **Perforation** | Perforated peptic ulcer, perforated bowel (typhoid perforation in endemic areas) |
+| **Obstruction** | Bowel obstruction (adhesions, hernias, tumours, volvulus), biliary colic, **renal colic (stones)**, urinary retention |
+| **Vascular** | **Ruptured abdominal aortic aneurysm** (older men, back pain, shock), **mesenteric ischaemia** (pain out of proportion to examination – atrial fibrillation, elderly) |
+| **Gynaecological/obstetric** | **Ectopic pregnancy** (any woman of reproductive age – **always check pregnancy test**), ovarian torsion, ruptured ovarian cyst, placental abruption |
+| **Testicular torsion** | Sudden scrotal pain (may present as lower abdominal pain) in boys/young men – surgical emergency within hours |
+| **Medical causes (mimics)** | **Myocardial infarction** (upper abdominal pain), **DKA**, pneumonia (lower lobe), sickle cell crisis, porphyria, Addisonian crisis, poisoning, gastroenteritis |
+### 2.2 Assessment
+- **Pain history (SOCRATES)**: **S**ite, **O**nset, **C**haracter (colicky = obstruction of a hollow tube; constant = inflammation), **R**adiation (to back – pancreatitis/aneurysm; to shoulder tip – diaphragmatic irritation; loin to groin – renal colic), **A**ssociated symptoms (vomiting, fever, bowel and urinary changes, vaginal bleeding), **T**iming, **E**xacerbating/relieving factors, **S**everity.
+- **Danger signs**: **shock** (tachycardia, hypotension, pallor, sweating), **rigid abdomen/guarding** (peritonitis), patient lying very still (peritonitis) or unable to stay still (colic), **vomiting with distension and no flatus** (obstruction), **bleeding**, **severe pain in an older person**, **pregnancy with pain/bleeding**, fever with rigors and jaundice (cholangitis).
+- **Investigations** (by team): vital signs, glucose, urine dipstick, **pregnancy test**, ECG (upper abdominal pain in at-risk patients), bloods (FBC, CRP, amylase/lipase, LFTs, kidney function, lactate), imaging (ultrasound, X-ray, CT).
+### 2.3 Initial management
+1. ABCDE; oxygen if needed; IV access; **fluid resuscitation** for shock.
+2. **Analgesia** – giving appropriate pain relief does **not** mask diagnosis and should not be withheld.
+3. **Nil by mouth** if surgery likely.
+4. Antiemetics; nasogastric tube for obstruction (per order); urinary catheter and fluid balance in sick patients.
+5. Antibiotics for sepsis/peritonitis per protocol.
+6. **Urgent surgical/obstetric referral**.
+
+## 3. Gastrointestinal (GI) bleeding
+### 3.1 Types
+| Type | Source | Presentation | Common causes |
+|---|---|---|---|
+| **Upper GI bleed** | Oesophagus, stomach, duodenum (above the ligament of Treitz) | **Haematemesis** (vomiting fresh blood or **"coffee-ground"** material), **melaena** (black, tarry, sticky, foul-smelling stools) | **Peptic ulcer** (H. pylori, **NSAIDs**, aspirin), **oesophageal/gastric varices** (liver cirrhosis – alcohol, hepatitis B/C), Mallory–Weiss tear (after repeated vomiting), oesophagitis, gastritis, cancer |
+| **Lower GI bleed** | Colon, rectum, anus | **Haematochezia** (fresh red blood or maroon stools) – though a brisk upper GI bleed can also cause this | Diverticular disease, haemorrhoids, anal fissure, colitis, angiodysplasia, polyps, colorectal cancer |
+### 3.2 Recognition of severity
+- **Signs of shock**: tachycardia, hypotension (and postural drop), cold clammy skin, pallor, confusion, reduced urine output; syncope.
+- **Risk scores** (by doctors): **Glasgow–Blatchford score** (pre-endoscopy – low scores may allow outpatient management), **Rockall score** (post-endoscopy).
+- **High-risk features**: varices/liver disease, older age, anticoagulants or antiplatelets, comorbidities, ongoing haematemesis, shock.
+### 3.3 Emergency management
+1. **ABCDE**; **protect the airway** (risk of aspiration with haematemesis – recovery position if drowsy); oxygen.
+2. **Two large-bore IV cannulas**; bloods: **FBC, cross-match/group and save**, coagulation, kidney and liver function.
+3. **Fluid resuscitation** cautiously, and **blood transfusion** when indicated (a **restrictive transfusion threshold**, for example Hb <7 g/dL – or higher in cardiovascular disease – is generally recommended in upper GI bleeding); major haemorrhage protocol for massive bleeding.
+4. **Nil by mouth**; monitor vital signs, urine output.
+5. Review and **stop/reverse anticoagulants** (per specialists); stop NSAIDs.
+6. **Suspected variceal bleeding**: **vasoactive drug** (terlipressin or octreotide) and **antibiotics** (for example ceftriaxone) as early as possible, per protocol.
+7. **Urgent endoscopy** (generally within 24 hours, earlier if unstable) for diagnosis and treatment (injection, clips, banding of varices); proton pump inhibitors after endoscopy for ulcers.
+8. Surgery or interventional radiology if endoscopy fails.
+- **Stool colour pitfalls**: iron tablets and bismuth make stools black (but not tarry or sticky); beetroot can colour stools/urine red.
+
+## 4. Behavioural and psychiatric emergencies
+- **Behavioural emergencies** include acute agitation, aggression or violence, severe anxiety/panic, acute psychosis, mania, suicidal behaviour, intoxication or withdrawal, delirium, and acute stress reactions.
+### 4.1 Always consider medical causes
+- **Agitation or confusion may be due to physical illness**: **hypoglycaemia**, **hypoxia**, head injury, **infection/sepsis**, delirium, stroke, epilepsy, intoxication or withdrawal (alcohol, drugs), metabolic disorders (sodium, calcium, thyroid), medications, pain, urinary retention.
+- **Red flags for organic cause**: new onset after age 40, abnormal vital signs, **fluctuating consciousness**, disorientation, visual hallucinations, focal neurological signs, recent head injury, no past psychiatric history.
+- **Check glucose, SpO₂, temperature and vital signs** as soon as safe.
+### 4.2 Safety
+- **Personal safety**: assess the environment; position yourself between the patient and the exit (but do not block the patient's exit); remove potential weapons; keep a safe distance (more than an arm's length); never be alone with a potentially violent patient; call security/police if there is immediate danger; follow organisational policies.
+- **Warning signs of escalating violence**: pacing, clenched fists, raised voice, staring, threats, verbal abuse, throwing objects, invading personal space.
+### 4.3 Verbal de-escalation (first-line)
+- Recommended internationally (for example NICE, Project BETA of the American Association for Emergency Psychiatry):
+  1. **Respect personal space**; non-threatening body posture (hands visible, open, at the side; stand at an angle).
+  2. **One person communicates**; introduce yourself; use the person's name.
+  3. **Be calm, concise and clear**; speak slowly in a low, steady voice; short sentences; repeat key messages.
+  4. **Listen** closely; identify wants and feelings ("You seem really frustrated with the waiting; what do you need right now?").
+  5. **Agree or "agree to disagree"**; acknowledge legitimate concerns; avoid arguing, challenging or threatening.
+  6. **Set clear limits** respectfully ("I want to help you, but I can't let you hurt anyone").
+  7. **Offer choices and optimism** (food, drink, a quiet room, a phone call – where appropriate).
+  8. **Debrief** the patient and staff afterwards.
+- **Reduce stimulation**: quieter area, fewer people, dimmer lights if helpful.
+### 4.4 Rapid tranquillisation and restraint
+- **Medication** (for example oral first, then IM if needed – benzodiazepines such as lorazepam/midazolam, or antipsychotics such as haloperidol/olanzapine, per protocol) is given by trained staff **only after de-escalation fails** or in immediate danger, with monitoring of vital signs, consciousness and airway afterwards.
+- **Physical restraint** is a **last resort**, for the **shortest time**, by **trained staff** using approved techniques, **avoiding prone (face-down) restraint** or pressure on the chest/neck (risk of **positional asphyxia and death**); continuous monitoring; documented and reviewed. Restraint must comply with law (in India, the **Mental Healthcare Act, 2017** restricts restraint and seclusion and prohibits chaining).
+### 4.5 Specific situations
+- **Suicidal patients**: ask directly, do not leave alone, remove means, urgent mental health assessment (see mental health studies); Tele-MANAS 14416 in India.
+- **Panic attacks**: exclude medical causes; calm reassurance; slow breathing; grounding.
+- **Acute stress reactions** after disasters/violence: **psychological first aid** (Look, Listen, Link).
+- **Delirium**: treat cause; orientation; family presence; avoid sedatives where possible.
+- **Intoxication/withdrawal**: as in Unit 4.
+- **Violence against health workers**: report incidents; organisational support; in India many states have laws making violence against medical staff a punishable offence.
+
+## 5. Patients with special health needs
+- Patients with **disabilities, chronic complex conditions or communication difficulties** may present differently in emergencies and need adapted care.
+| Group | Key considerations |
+|---|---|
+| **People with intellectual disability or autism** | May not report pain typically; behaviour change may be the only sign of illness; use simple language, visual aids, reduce noise and lights; involve carers; check **hospital passports** (documents describing needs and communication); avoid diagnostic overshadowing (attributing symptoms to the disability) |
+| **People with hearing or visual impairment** | Face the person, write notes, sign language interpreters; describe actions and surroundings for visually impaired people; guide by offering your arm |
+| **People with physical disabilities / spinal cord injury** | Positioning, pressure areas, **autonomic dysreflexia** in spinal cord injury at or above T6 (sudden severe hypertension, headache, flushing, sweating above the injury, bradycardia – triggered by full bladder, constipation, tight clothing; sit up, remove trigger, loosen clothing, check catheter, treat BP) |
+| **Children with complex needs / technology-dependent patients** | Tracheostomies (blocked or displaced tube – emergency; suction, change tube per training, oxygen to face and stoma), home ventilators, gastrostomy tubes, ventriculoperitoneal shunts (blockage – headache, vomiting, drowsiness), central lines (fever = possible line sepsis); **parents/carers are experts** – listen to them; check emergency care plans |
+| **People with sickle cell disease** | Painful crises (rapid, adequate analgesia within 30 minutes), acute chest syndrome, stroke, infection (functional asplenia), splenic sequestration in children; oxygen if hypoxic, fluids, warmth |
+| **People with haemophilia/bleeding disorders** | Early factor replacement for bleeds (as per their treatment plan); avoid IM injections and NSAIDs |
+| **People on dialysis** | Avoid BP measurements and cannulation in the fistula arm; hyperkalaemia and fluid overload risks |
+| **Patients with cancer** | **Neutropenic sepsis** (fever after chemotherapy – antibiotics within 1 hour), spinal cord compression (back pain, weakness), hypercalcaemia, superior vena cava obstruction, tumour lysis |
+| **Pregnant women** | Two patients; position on the **left side** (or manual uterine displacement) after about 20 weeks to avoid aortocaval compression; obstetric emergencies (eclampsia – magnesium sulfate; haemorrhage); modified CPR |
+| **Older people with frailty or dementia** | Atypical presentations, delirium, falls, polypharmacy; communication adaptations; involve families; respect advance care plans |
+| **Patients with advance directives / palliative care plans** | Respect documented wishes (for example do-not-attempt-CPR decisions) while providing comfort care |
+- **General principles**: ask the patient and carers about their usual baseline, communication needs and care plans; **listen to carers**; make reasonable adjustments; maintain dignity.
+
+## 6. Escalation and handover
+### 6.1 Escalation
+- **Recognise** (vital signs, early warning scores, clinical concern – "**worried**" is a valid reason), **respond** (immediate actions), **report** (escalate).
+- **Escalation pathways**: nurse/allied worker → senior nurse/doctor on duty → **rapid response team / medical emergency team** → critical care; follow local policy and **NEWS2 or similar trigger thresholds** (for example NEWS2 ≥5 urgent review; ≥7 emergency response).
+- **If not satisfied**, escalate further (graded assertiveness): "I'm concerned… I'm uncomfortable… This is a safety issue…" (**CUS** words from TeamSTEPPS); **two-challenge rule**.
+- Document the time, who was informed, and actions agreed.
+### 6.2 Handover
+- **SBAR**:
+  - **S – Situation**: "This is [name], [role], on [ward]. I'm calling about [patient name, age]. I'm concerned because [problem, for example respiratory rate 30, BP 85/50, new confusion]."
+  - **B – Background**: relevant history, admission reason, medications, allergies, recent changes.
+  - **A – Assessment**: ABCDE findings, NEWS2 score, what you think is happening ("I think this may be sepsis").
+  - **R – Recommendation/Request**: "I need you to review the patient within 15 minutes / now… Is there anything I should do in the meantime?" – confirm with **read-back**.
+- **Pre-hospital handover – ATMIST** (or MIST for medical cases):
+  - **A**ge (and name), **T**ime of onset/incident, **M**echanism (or Medical complaint), **I**njuries/Inspection findings, **S**igns (vital signs, GCS, glucose and trends), **T**reatment given and response.
+- Keep handovers **concise, structured and uninterrupted**; hand over documents; ask "Any questions?"; ensure the receiving clinician confirms responsibility.
+
+> In India: dial **108** (emergency ambulance in most states) or **112** (Emergency Response Support System – police, fire, ambulance); **102** for maternal and child transport in many states.
+
+## Summary
+- Sepsis = life-threatening organ dysfunction from infection; screen with NEWS2/red flags and clinical judgement (qSOFA ≥2 of RR ≥22, altered mentation, SBP ≤100 – not alone); Sepsis Six/hour-1 bundle – oxygen, cultures, antibiotics, fluids, lactate, urine output, vasopressors; escalate early.
+- Acute abdomen: wide causes including vascular, ectopic pregnancy, testicular torsion and medical mimics (MI, DKA); SOCRATES; danger signs; analgesia, fluids, nil by mouth, pregnancy test, urgent referral.
+- GI bleeding: upper (haematemesis, coffee-grounds, melaena – ulcers, varices) and lower (fresh blood); assess shock and risk scores; airway, two large-bore cannulas, cross-match, restrictive transfusion, terlipressin and antibiotics for varices, urgent endoscopy.
+- Behavioural emergencies: exclude medical causes (glucose, hypoxia, infection, head injury); safety; verbal de-escalation first; rapid tranquillisation and restraint only as a last resort with monitoring, avoiding prone restraint; legal safeguards.
+- Special health needs: listen to carers, hospital passports, communication adaptations, specific risks (autonomic dysreflexia, tracheostomy, neutropenic sepsis, pregnancy positioning, sickle cell crisis, dialysis fistula).
+- Escalate using early warning scores and graded assertiveness; hand over with SBAR or ATMIST with read-back.
+
+## Check your understanding
+1. Define sepsis and septic shock (Sepsis-3).
+2. List the three qSOFA criteria and explain its limitation.
+3. List the "Sepsis Six".
+4. Name six causes of acute abdomen, including one vascular and one gynaecological.
+5. Why must a pregnancy test be done in women of reproductive age with abdominal pain?
+6. Distinguish upper from lower GI bleeding by presentation and give two causes of each.
+7. What specific treatments are started early in suspected variceal bleeding?
+8. List six medical causes of acute agitation.
+9. List six principles of verbal de-escalation.
+10. Why is prone restraint dangerous?
+11. What is autonomic dysreflexia and what are the first actions?
+12. What does SBAR stand for? Give an example of the "R".
+
+## Answers
+1. Sepsis: life-threatening organ dysfunction caused by a dysregulated host response to infection. Septic shock: sepsis with persistent hypotension needing vasopressors to keep MAP ≥65 mmHg and lactate >2 mmol/L despite adequate fluids.
+2. Respiratory rate ≥22, altered mentation, systolic BP ≤100; it is specific but not sensitive, so it should not be used alone for screening.
+3. Oxygen, blood cultures, IV antibiotics, IV fluids, measure lactate (and FBC), measure urine output.
+4. Any six, for example appendicitis, cholecystitis, pancreatitis, perforated ulcer, bowel obstruction, renal colic, ruptured aortic aneurysm (vascular), mesenteric ischaemia, ectopic pregnancy (gynaecological), ovarian torsion, testicular torsion.
+5. To identify ectopic pregnancy, which can cause life-threatening internal bleeding.
+6. Upper: haematemesis, coffee-ground vomit, melaena – peptic ulcer, varices (also Mallory–Weiss tear). Lower: fresh red or maroon blood per rectum – diverticular disease, haemorrhoids (also colitis, cancer).
+7. Vasoactive drugs (terlipressin or octreotide) and antibiotics, followed by urgent endoscopy.
+8. Any six: hypoglycaemia, hypoxia, head injury, infection/sepsis, delirium, stroke, epilepsy, intoxication or withdrawal, electrolyte disorders, thyroid disease, medications, pain, urinary retention.
+9. Any six: respect personal space, non-threatening posture, one communicator, calm concise language, listen and identify needs, agree or agree to disagree, set clear limits, offer choices, debrief.
+10. It can cause positional asphyxia and death by restricting breathing.
+11. A dangerous rise in blood pressure in people with spinal cord injury at or above T6 triggered by stimuli below the injury (full bladder, constipation); sit the person up, loosen clothing, find and remove the trigger (check catheter, bowel), monitor and treat BP.
+12. Situation, Background, Assessment, Recommendation/Request – for example "I need you to review the patient within 15 minutes."
+
+=== Practical Guide – Medical Emergencies
+## How to use this guide
+Practise these skills in a skills laboratory with manikins, simulated patients and real equipment, then apply them under supervision in clinical and pre-hospital settings. Work only within your scope of practice and local protocols. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Medical emergency simulations
+- ★ Performs a complete ABCDE assessment on a simulated deteriorating patient, treating problems as found, checking glucose, calling for help early and reassessing.
+- ★ Calculates an early warning score (for example NEWS2) from vital signs and escalates using SBAR with read-back.
+- Takes a SAMPLE history and uses OPQRST/SOCRATES for pain.
+- Manages simulated scenarios: acute asthma, anaphylaxis, sepsis, seizure, unconscious patient, GI bleed, agitated patient – each within scope and protocol.
+- ★ Places an unconscious breathing patient in the recovery position and performs CPR with AED when indicated.
+- Gives a structured ATMIST/MIST handover to a receiving team.
+
+## 2. Glucometer use and hypoglycaemia management
+- ★ Performs capillary blood glucose testing correctly: hand hygiene, patient identification, device check (calibration/control, strip expiry), cleaning and drying the finger, side of fingertip, wiping first drop if required by protocol, correct sample application, safe sharps disposal, recording and interpretation.
+- ★ Manages a simulated conscious hypoglycaemic patient using the rule of 15 (15–20 g fast carbohydrate, recheck after 15 minutes, follow with longer-acting carbohydrate).
+- Describes the management of an unconscious hypoglycaemic patient (nothing by mouth, recovery position, glucagon/IV glucose by trained staff, call for help).
+- Recognises the features of DKA and HHS and when to escalate.
+
+## 3. Nebuliser and auto-injector use
+- ★ Prepares and administers a nebulised bronchodilator (as prescribed) – correct drug, dose and diluent, oxygen or air driving gas at correct flow, mask/mouthpiece fitting, upright positioning, monitoring pulse, respiratory rate and SpO₂ before and after, cleaning equipment.
+- Teaches correct use of a metered-dose inhaler with a spacer.
+- ★ Demonstrates the use of an adrenaline auto-injector trainer device: correct site (outer thigh), technique and hold time, calling for help, timing a second dose after 5 minutes, positioning the patient.
+- States the IM adrenaline dose (1 mg/mL) for adults and children per national protocol.
+
+## 4. Stroke assessment
+- ★ Performs FAST/BE-FAST assessment on a simulated patient, records time of onset/last known well, checks glucose and pre-alerts a stroke-ready hospital.
+- Performs and records GCS and pupil assessment correctly.
+- Keeps the patient nil by mouth until swallowing is assessed and explains why.
+
+## 5. Snake-bite first aid and immobilisation
+- ★ Demonstrates "Do it R.I.G.H.T.": reassurance, immobilisation of the bitten limb with a splint/sling (without tight bandaging), removal of rings and tight items, keeping the patient still, urgent transport, and noting symptoms.
+- ★ States clearly what not to do: no tourniquet, cutting, sucking, herbs, ice, alcohol or traditional healer delay.
+- Demonstrates (or describes) the 20-minute whole blood clotting test and its interpretation.
+- Explains WHO categories of animal-bite exposure and demonstrates wound washing for 15 minutes with soap and water.
+
+## 6. Environmental and other emergencies
+- Demonstrates active cooling methods for heat stroke (evaporative cooling, ice packs to neck/armpits/groin; describes cold-water immersion).
+- Demonstrates management of a hypothermic patient (gentle handling, removing wet clothing, insulation).
+- Describes scene safety for drowning ("reach, throw, don't go") and electrical injuries, and the 5 initial rescue breaths in drowning.
+- Role-plays verbal de-escalation of an agitated patient, including checking for medical causes.
+
+## Self-check: am I ready?
+- I can assess any acutely ill patient using ABCDE, recognise deterioration and escalate early.
+- I can recognise and give initial care for respiratory, neurological, metabolic, toxicological and environmental emergencies within my scope.
+- I can recognise sepsis and start the escalation for time-critical treatment.
+- I can manage agitated and vulnerable patients safely and respectfully.
+- I hand over clearly using SBAR or ATMIST and document accurately.

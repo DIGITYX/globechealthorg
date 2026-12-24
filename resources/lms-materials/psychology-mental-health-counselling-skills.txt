@@ -1,0 +1,1690 @@
+SUBJECT: Psychology, Mental Health & Counselling Skills
+
+=== Unit 1 – Basics of Psychology: Study Notes
+## What you will learn in this unit
+- What psychology is and its branches
+- Perception, learning, memory and motivation
+- Emotions
+- Personality
+- Attention and intelligence
+- Thinking and problem solving
+
+> Why this matters to you: every patient brings thoughts, feelings and behaviours into the clinic along with their illness. Understanding how people perceive, learn, remember, feel and decide helps you explain things clearly, reduce fear, encourage healthy behaviour and work better with colleagues.
+
+## 1. What is psychology?
+- **Psychology** is the **scientific study of behaviour and mental processes** – how people think, feel, perceive, learn, remember and act.
+- **Goals**: to **describe**, **explain**, **predict** and **change** behaviour.
+- **Major perspectives**:
+| Perspective | Focus | Key names |
+|---|---|---|
+| **Biological** | Brain, nervous system, hormones, genes | — |
+| **Psychodynamic** | Unconscious processes, early experiences, defence mechanisms | Sigmund Freud |
+| **Behavioural** | Observable behaviour learnt through conditioning | Pavlov, Watson, Skinner |
+| **Cognitive** | Thinking, memory, perception, problem solving | Piaget, Beck |
+| **Humanistic** | Personal growth, free will, self-actualisation | Maslow, Carl Rogers |
+| **Sociocultural** | Influence of culture, society and groups | Vygotsky |
+| **Biopsychosocial** | Health and illness result from biological, psychological and social factors together | George Engel (1977) |
+- **Branches of psychology**:
+| Branch | Concern |
+|---|---|
+| **Clinical psychology** | Assessment and treatment of mental disorders |
+| **Counselling psychology** | Helping people cope with life problems and adjustment |
+| **Health psychology** | Psychological factors in physical health, illness and health behaviour |
+| **Developmental psychology** | Changes across the lifespan |
+| **Social psychology** | How people influence and relate to one another |
+| **Educational psychology** | Learning and teaching |
+| **Industrial/organisational psychology** | Behaviour at work, staff selection and motivation |
+| **Neuropsychology** | Brain–behaviour relationships, cognitive assessment after brain injury |
+| **Forensic psychology** | Psychology in legal settings |
+| **Rehabilitation psychology** | Adjustment to disability and chronic illness |
+- **Relevance to healthcare**:
+  - Communication.
+  - Patient adherence.
+  - Pain and stress management.
+  - Behaviour change.
+  - Coping with illness.
+  - Teamwork.
+  - Prevention of burnout.
+
+## 2. Perception
+- **Sensation** is receiving stimuli through the sense organs. **Perception** is the brain's **organisation and interpretation** of sensations to give them meaning.
+- **Gestalt principles of perceptual organisation**:
+  - **Figure–ground**.
+  - **Proximity**.
+  - **Similarity**.
+  - **Closure** (we fill in gaps).
+  - **Continuity**.
+- **Factors influencing perception**:
+  - Attention.
+  - Past experience.
+  - Expectations.
+  - Culture.
+  - Motivation.
+  - Emotions.
+  - Needs.
+  - Pain and fatigue.
+- **Perceptual errors**:
+  - **Illusions**: misinterpreting real stimuli.
+  - **Hallucinations**: perceptions without a stimulus, seen in some mental and physical illnesses.
+- **In healthcare**:
+  - Patients may perceive the same situation differently. Fear makes procedures seem more painful.
+  - Expectations affect symptoms (the **placebo** and **nocebo** effects).
+  - Check what the patient has understood.
+
+## 3. Learning
+- **Learning** is a **relatively permanent change in behaviour or knowledge resulting from experience**.
+### 3.1 Classical conditioning (Ivan Pavlov)
+- A **neutral stimulus** becomes associated with an **unconditioned stimulus**, so it comes to produce a similar response.
+- **Pavlov's example**: a bell paired with food made dogs salivate to the bell alone.
+- **Healthcare examples**:
+  - **Anticipatory nausea** in chemotherapy patients, triggered by the sight of the hospital.
+  - Children fearing white coats after painful injections.
+- **Extinction** happens when the association is no longer reinforced.
+- **Systematic desensitisation** (gradual exposure with relaxation) treats phobias.
+### 3.2 Operant conditioning (B. F. Skinner)
+- Behaviour is shaped by its **consequences**.
+| Term | Meaning | Example |
+|---|---|---|
+| **Positive reinforcement** | Adding something pleasant to increase behaviour | Praising a patient for doing exercises |
+| **Negative reinforcement** | Removing something unpleasant to increase behaviour | Taking a painkiller removes pain, so pill-taking increases |
+| **Positive punishment** | Adding something unpleasant to decrease behaviour | A fine for smoking in hospital premises |
+| **Negative punishment** | Removing something pleasant to decrease behaviour | Losing a privilege |
+- **Reinforcement is generally more effective than punishment** for lasting behaviour change.
+- **Shaping**: rewarding small steps towards the target behaviour, for example in rehabilitation.
+### 3.3 Observational (social) learning (Albert Bandura)
+- People learn by **watching others (models)** and the consequences of their actions. The steps are attention, retention, reproduction and motivation.
+- **Self-efficacy**: belief in one's ability to succeed. It is a strong predictor of health behaviour change.
+- **Healthcare examples**:
+  - Peer educators.
+  - Demonstrations.
+  - Senior staff as role models for hand hygiene.
+### 3.4 Cognitive learning
+- **Insight learning**: sudden understanding (Köhler).
+- **Latent learning**: learning that shows only when needed (Tolman).
+- **Adult learning principles** (Malcolm Knowles' andragogy): adults learn best when learning is relevant, problem-centred, builds on experience and is self-directed. Use these principles in patient education.
+
+## 4. Memory
+- **Memory** is the process of **encoding, storing and retrieving** information.
+- **The Atkinson–Shiffrin model**:
+  1. **Sensory memory**: very brief, under a second for images and a few seconds for sounds.
+  2. **Short-term memory / working memory**: holds about **7 ± 2 items** (Miller). Newer research suggests about 4 meaningful chunks. It lasts about 15–30 seconds without rehearsal.
+  3. **Long-term memory**: of very large capacity and long duration. It has two main types:
+     - **Explicit (declarative)**: **episodic** memory (personal events) and **semantic** memory (facts).
+     - **Implicit (non-declarative)**: **procedural** memory (skills), priming and conditioning.
+- **Forgetting**:
+  - Decay.
+  - **Interference**: new information blocks old (retroactive), or old blocks new (proactive).
+  - Retrieval failure.
+  - Motivated forgetting (repression).
+  - **Ebbinghaus's forgetting curve**: rapid forgetting soon after learning unless information is reviewed.
+- **Improving memory**:
+  - Rehearsal and **spaced repetition**.
+  - Chunking.
+  - Mnemonics.
+  - Organisation.
+  - Linking new information to existing knowledge.
+  - Adequate sleep.
+  - Self-testing.
+- **Healthcare implications**:
+  - Patients forget much of what they are told, and the more information they are given, the more they forget. Anxiety makes this worse.
+  - **To improve patient recall**:
+    - Give the most important information **first**.
+    - Keep it simple and specific ("Take one tablet after breakfast" rather than "Take regularly").
+    - Use repetition.
+    - Give written or pictorial information.
+    - Use **teach-back** ("Can you tell me how you will take this medicine?").
+
+## 5. Motivation
+- **Motivation** is the process that **initiates, directs and sustains** goal-directed behaviour.
+- **Types**:
+  - **Intrinsic motivation**: internal satisfaction, interest or meaning.
+  - **Extrinsic motivation**: external rewards or the avoidance of punishment.
+- **Theories**:
+  - **Drive-reduction theory** (Hull): biological needs create drives (hunger, thirst) that we act to reduce, to maintain **homeostasis**.
+  - **Arousal theory**: people seek an optimal level of arousal. The **Yerkes–Dodson law** says performance improves with arousal up to a point, then declines. Moderate anxiety helps performance; high anxiety harms it.
+  - **Maslow's hierarchy of needs**: physiological → safety → love and belonging → esteem → self-actualisation.
+  - **Self-determination theory** (Deci and Ryan): motivation needs autonomy, competence and relatedness.
+- **Health behaviour models** use motivation:
+  - The **Health Belief Model**.
+  - The **Transtheoretical (Stages of Change) model**.
+  - **Motivational interviewing** (Unit 5).
+
+## 6. Emotions
+- **Emotions** are complex states involving:
+  - **Physiological arousal**: heart rate, breathing, sweating.
+  - **Subjective experience**: the feeling.
+  - **Expressive behaviour**: facial expressions, voice, posture.
+- **Basic emotions** (Paul Ekman): happiness, sadness, fear, anger, surprise and disgust (sometimes contempt). Their facial expressions are recognised across cultures.
+- **Theories of emotion**:
+| Theory | Idea |
+|---|---|
+| **James–Lange** | We feel emotion because of bodily changes ("we feel afraid because we tremble") |
+| **Cannon–Bard** | Bodily arousal and emotional experience occur simultaneously |
+| **Schachter–Singer (two-factor)** | Emotion = physiological arousal + cognitive label based on the situation |
+| **Lazarus (cognitive appraisal)** | Our appraisal (interpretation) of a situation determines the emotion |
+- **Fight-or-flight response**: the sympathetic nervous system and adrenaline produce a faster heart rate, raised BP, rapid breathing, dilated pupils and diverted blood flow.
+- **Emotional intelligence** (Goleman): self-awareness, self-regulation, motivation, empathy and social skills.
+- **Emotional regulation**: recognising and managing emotions through breathing, reappraisal, problem solving and seeking support.
+- **In healthcare**:
+  - Patients experience **fear, anxiety, anger, sadness, shame and guilt**.
+  - Recognise and name emotions ("You seem worried about the test results").
+  - Respond with empathy.
+  - Manage your own emotions professionally.
+
+## 7. Personality
+- **Personality** is the **unique, relatively consistent pattern of thoughts, feelings and behaviours** that characterises a person.
+- **Theories**:
+| Approach | Key ideas |
+|---|---|
+| **Psychoanalytic (Freud)** | **Id** (instincts, pleasure principle), **ego** (reality principle, mediator), **superego** (conscience, morals); unconscious conflicts; **defence mechanisms**; psychosexual stages |
+| **Neo-Freudian** | Jung (introversion/extroversion, collective unconscious), Adler (inferiority, striving), Erikson (psychosocial stages – Unit 2) |
+| **Trait theories** | Personality as stable traits. **The Big Five (OCEAN)**: **O**penness, **C**onscientiousness, **E**xtraversion, **A**greeableness, **N**euroticism. Eysenck: extraversion–introversion, neuroticism–stability, psychoticism |
+| **Type theories** | Type A (competitive, impatient, hostile – hostility linked to heart disease) vs Type B (relaxed); Type D ("distressed": negative emotions and social inhibition) |
+| **Humanistic** | Rogers: self-concept, unconditional positive regard, congruence; Maslow: self-actualisation |
+| **Social-cognitive** | Bandura: reciprocal determinism (person, behaviour, environment interact); Rotter: **locus of control** (internal vs external) |
+- **Defence mechanisms** (unconscious ways of reducing anxiety), common in illness:
+| Mechanism | Description | Example |
+|---|---|---|
+| **Denial** | Refusing to accept reality | "The biopsy must be wrong; I'm fine" |
+| **Repression** | Pushing painful memories out of awareness | Not remembering a traumatic event |
+| **Projection** | Attributing own feelings to others | "The nurse hates me" (when the patient feels anger) |
+| **Displacement** | Redirecting feelings onto a safer target | Shouting at staff when angry about the illness |
+| **Regression** | Returning to earlier, childlike behaviour | An adult patient becoming very dependent |
+| **Rationalisation** | Giving logical-sounding excuses | "I smoke because it relieves my stress" |
+| **Intellectualisation** | Focusing on facts to avoid feelings | Discussing statistics without emotion |
+| **Sublimation** | Channelling impulses into acceptable activities | Turning grief into charity work |
+| **Reaction formation** | Behaving opposite to true feelings | Being excessively cheerful when frightened |
+- **Personality assessment**:
+  - Questionnaires (for example the NEO-PI for the Big Five, the MMPI).
+  - Projective tests (Rorschach, TAT).
+  - Interviews and observation.
+  - These assessments are done only by trained professionals.
+
+## 8. Attention and intelligence
+### 8.1 Attention
+- **Attention** is **focusing awareness** on selected stimuli while ignoring others.
+- **Types**:
+  - **Selective attention**: focusing on one thing, as in the "cocktail party effect".
+  - **Sustained attention**: vigilance over time.
+  - **Divided attention**: multitasking, which is limited and error-prone.
+  - **Alternating attention**: shifting between tasks.
+- **Factors affecting attention**:
+  - Intensity, novelty, movement, contrast and repetition of the stimulus.
+  - Interest, motivation, fatigue, stress, illness and medicines.
+- **In healthcare**:
+  - **Interruptions and distractions cause errors**. Examples are interruptions during medicine preparation and alarm fatigue.
+  - Strategies:
+    - "No-interruption zones".
+    - Checklists.
+    - Focusing on critical tasks.
+    - Good rest.
+
+### 8.2 Intelligence
+- **Intelligence** is the ability to **learn from experience, solve problems, reason and adapt** to the environment.
+- **Theories**:
+  - **Spearman's "g"** (general intelligence) plus specific abilities.
+  - **Thurstone's** primary mental abilities.
+  - **Cattell's** **fluid intelligence** (reasoning, new problem solving) and **crystallised intelligence** (knowledge and experience).
+  - **Gardner's multiple intelligences**: linguistic, logical-mathematical, spatial, musical, bodily-kinaesthetic, interpersonal, intrapersonal and naturalist.
+  - **Sternberg's triarchic theory**: analytical, creative and practical intelligence.
+- **Intelligence quotient (IQ)**:
+  - The original formula was mental age ÷ chronological age × 100.
+  - Modern tests (for example the Wechsler scales) compare a person's performance with others of the same age. The mean is **100** and the standard deviation is **15**.
+  - About **68 %** of people score between 85 and 115.
+- **Intellectual disability** (ICD-11: disorders of intellectual development) means significant limitations in **both** intellectual functioning (roughly IQ below 70) **and** adaptive behaviour, beginning in the developmental period.
+- **Intelligence is influenced by both genes and environment**: nutrition, education, stimulation and health.
+
+## 9. Thinking and problem solving
+- **Thinking** is the mental manipulation of information. It uses **concepts**, **images**, **language** and **symbols**.
+- **Types of reasoning**:
+  - **Deductive reasoning**: from general rules to specific conclusions.
+  - **Inductive reasoning**: from specific observations to general conclusions.
+  - **Critical thinking**: evaluating evidence and arguments.
+  - **Creative (divergent) thinking**: generating many ideas.
+  - **Convergent thinking**: finding the single best answer.
+- **Problem-solving steps**:
+  1. Identify and define the problem.
+  2. Gather information.
+  3. Generate possible solutions.
+  4. Evaluate them.
+  5. Choose and implement one.
+  6. Evaluate the result.
+- **Strategies**:
+  - **Algorithms**: step-by-step procedures that guarantee a solution, such as clinical protocols.
+  - **Heuristics**: mental shortcuts that are fast but error-prone.
+  - Trial and error.
+  - Insight.
+  - Breaking a problem into parts.
+- **Common cognitive biases**:
+  - **Confirmation bias**.
+  - **Anchoring**.
+  - **Availability heuristic**: judging likelihood by how easily examples come to mind.
+  - **Premature closure**.
+  - **Functional fixedness**.
+  - **Overconfidence**.
+- **In clinical reasoning**, these biases contribute to diagnostic errors. Remedies:
+  - Checklists.
+  - "What else could it be?"
+  - Second opinions.
+  - Reflection.
+- **Barriers to problem solving**:
+  - Mental set (sticking to old approaches).
+  - Stress.
+  - Insufficient information.
+  - Fixed mindset.
+
+## Summary
+- Psychology is the scientific study of behaviour and mental processes. Its perspectives include biological, psychodynamic, behavioural, cognitive, humanistic, sociocultural and biopsychosocial. Its branches include clinical, counselling, health and developmental psychology.
+- Perception interprets sensations and is shaped by attention, expectations, culture and emotion.
+- Learning happens through classical conditioning (association), operant conditioning (reinforcement and punishment) and observational learning (models, self-efficacy). Adults learn best with relevant, problem-centred teaching.
+- Memory passes through sensory, short-term/working and long-term stages. Patients forget much of what they hear, so give key points first, keep messages simple and specific, give written information and use teach-back.
+- Motivation is intrinsic or extrinsic. Theories include drive reduction, arousal (Yerkes–Dodson), Maslow and self-determination.
+- Emotions involve arousal, experience and expression. Theories include James–Lange, Cannon–Bard, two-factor and appraisal. Recognise emotions and respond with empathy.
+- Personality theories include Freud's model with defence mechanisms (denial, projection and others), traits (the Big Five), types and locus of control.
+- Attention is limited, and interruptions cause errors. Intelligence includes fluid and crystallised abilities and multiple intelligences, with an IQ mean of 100 (SD 15).
+- Problem solving follows systematic steps. Watch for cognitive biases.
+
+## Check your understanding
+1. Define psychology and name five of its branches.
+2. Explain the biopsychosocial model with a healthcare example.
+3. Distinguish classical from operant conditioning, with healthcare examples.
+4. What is the difference between positive and negative reinforcement?
+5. List five ways to improve patients' recall of health information.
+6. What does the Yerkes–Dodson law state?
+7. Name and give an example of four defence mechanisms seen in patients.
+8. What are the Big Five personality traits?
+9. Distinguish fluid from crystallised intelligence.
+10. Name three cognitive biases that can affect clinical decisions.
+
+## Answers
+1. The scientific study of behaviour and mental processes. Branches (any five): clinical, counselling, health, developmental, social, educational, organisational, neuropsychology, forensic, rehabilitation.
+2. Health and illness result from biological, psychological and social factors together. For example, back pain is influenced by spinal pathology, fear and mood, and work and family stress.
+3. Classical conditioning is learning by association, for example anticipatory nausea before chemotherapy. Operant conditioning is learning by consequences, for example praise increasing exercise.
+4. Both increase behaviour. Positive reinforcement adds something pleasant; negative reinforcement removes something unpleasant.
+5. Any five: give important information first, keep it simple and specific, repeat key points, provide written or pictorial materials, use teach-back, limit the amount of information, reduce anxiety.
+6. Performance improves with arousal up to an optimal level, then declines as arousal becomes too high.
+7. Any four, for example: denial ("the test is wrong"), projection ("the nurse is angry with me"), displacement (shouting at staff), regression (childlike dependence), rationalisation (excuses for smoking).
+8. Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism.
+9. Fluid intelligence is the ability to reason and solve new problems. Crystallised intelligence is accumulated knowledge and experience.
+10. Any three: confirmation bias, anchoring, availability heuristic, premature closure, overconfidence.
+
+=== Unit 2 – Human Development Across the Lifespan: Study Notes
+## What you will learn in this unit
+- Principles of human development
+- Lifespan development from infancy to old age
+- Erikson's psychosocial stages
+- Attachment
+- Piaget's stages of cognitive development
+- Adolescence and its challenges
+- Ageing and cognition
+
+> Why this matters to you: a frightened toddler, a rebellious teenager, a stressed young parent and a lonely grandparent all need different approaches. Knowing what is typical at each stage helps you communicate at the right level, spot developmental problems and give age-appropriate care.
+
+## 1. Principles of development
+- **Development** is the pattern of change from conception through the lifespan. It covers physical, cognitive, emotional, social and moral change.
+- **Growth** is an increase in size. **Development** is an increase in function and complexity.
+- **Principles**:
+  - Development is **continuous** and occurs in a **predictable sequence**, although its **rate varies** between individuals.
+  - **Cephalocaudal** direction: from head to toe (head control comes before walking).
+  - **Proximodistal** direction: from the centre outwards (arm control comes before finger control).
+  - It moves from **general to specific**, and from simple to complex.
+  - It results from the interaction of **heredity (nature) and environment (nurture)**.
+  - There are **critical and sensitive periods**, for example for language and attachment.
+  - The domains are interrelated: physical, cognitive and social development influence one another.
+- **Factors influencing development**:
+  - Genetics.
+  - Nutrition (including the "first 1,000 days" from conception to age 2).
+  - Health.
+  - Family environment and parenting.
+  - Stimulation and play.
+  - Education.
+  - Culture.
+  - Poverty.
+  - Adverse childhood experiences (ACEs): abuse, neglect, household dysfunction.
+- WHO, UNICEF and the World Bank's **Nurturing Care Framework** (2018) has five components:
+  1. Good health.
+  2. Adequate nutrition.
+  3. Responsive caregiving.
+  4. Opportunities for early learning.
+  5. Security and safety.
+
+## 2. Lifespan development – an overview
+| Stage | Approximate age | Key physical changes | Key psychosocial and cognitive features |
+|---|---|---|---|
+| **Prenatal** | Conception to birth | Organ formation (first trimester most sensitive to teratogens), growth | Maternal health, nutrition, stress and substances affect development |
+| **Infancy** | 0–1 year | Rapid growth (birth weight roughly doubles by about 5 months and triples by 1 year); motor milestones – social smile (about 6 weeks), head control (about 3 months), sitting (about 6–8 months), crawling, standing with support | Attachment forms; sensorimotor learning; stranger anxiety (about 8 months); babbling |
+| **Toddlerhood** | 1–3 years | Walking (about 12–15 months), running, climbing; toilet training begins | Autonomy, language explosion (2-word phrases by about 2 years), tantrums, parallel play |
+| **Early childhood (preschool)** | 3–6 years | Improved coordination, fine motor skills (drawing, scissors) | Imagination, pretend play, questions ("why?"), egocentric thinking, cooperative play begins, gender identity |
+| **Middle childhood (school age)** | 6–12 years | Steady growth, permanent teeth, refined motor skills | Logical thinking about concrete events, school achievement, peer groups, self-esteem, rules and fairness |
+| **Adolescence** | About 10–19 years (WHO) | **Puberty** – growth spurt, secondary sexual characteristics, menarche, brain maturation (prefrontal cortex continues developing into the mid-20s) | Identity formation, abstract thinking, independence, peer influence, risk-taking, romantic relationships |
+| **Early adulthood** | About 20–40 years | Peak physical functioning | Intimacy, career, marriage or partnership, parenthood |
+| **Middle adulthood** | About 40–65 years | Gradual physical decline, menopause, chronic diseases begin | Generativity (career, raising children, community), caring for ageing parents ("sandwich generation"), midlife reassessment |
+| **Late adulthood** | 65+ years (60+ in many contexts) | Physical ageing, sensory changes, chronic illness | Reflection on life, retirement, loss, wisdom, integrity vs despair |
+- **Developmental milestones** are approximate. Use validated screening tools, and refer if there are **red flags**. Examples:
+  - No social smile by about 3 months.
+  - Not sitting by 9 months.
+  - Not walking by about 18 months.
+  - No words by about 16 months.
+  - **Any loss of previously acquired skills at any age**.
+
+## 3. Erikson's psychosocial stages
+- **Erik Erikson** proposed **eight stages**, each with a **psychosocial crisis**. Successfully resolving each stage leads to a **virtue (basic strength)**.
+| Stage | Age (approx.) | Crisis | Virtue | Healthcare relevance |
+|---|---|---|---|---|
+| 1 | Infancy (0–1) | **Trust vs mistrust** | Hope | Consistent, responsive care; keep parents with infants |
+| 2 | Toddler (1–3) | **Autonomy vs shame and doubt** | Will | Allow choices ("Which arm shall we use?"), let them do small tasks |
+| 3 | Preschool (3–6) | **Initiative vs guilt** | Purpose | Play, simple explanations, reassure that illness is not punishment |
+| 4 | School age (6–12) | **Industry vs inferiority** | Competence | Support schooling in hospital, praise achievements, explain procedures |
+| 5 | Adolescence (12–18) | **Identity vs role confusion** | Fidelity | Privacy, confidentiality, involvement in decisions, peer contact, body image concerns |
+| 6 | Young adulthood (18–40) | **Intimacy vs isolation** | Love | Impact of illness on relationships and fertility; involve partners |
+| 7 | Middle adulthood (40–65) | **Generativity vs stagnation** | Care | Concerns about work and family responsibilities |
+| 8 | Late adulthood (65+) | **Ego integrity vs despair** | Wisdom | Life review, reminiscence, dignity, end-of-life care |
+
+## 4. Attachment
+- **Attachment** is the deep, lasting **emotional bond** between an infant and their caregiver(s). It provides a **secure base** for exploration and a safe haven in distress.
+- **John Bowlby**:
+  - Attachment is an evolved, biologically based system that ensures survival.
+  - Disrupting attachment (for example through long separations) can cause distress.
+  - In hospitalised young children, separation distress shows three phases: **protest → despair → detachment**. This research by James and Joyce Robertson led to **parents being allowed to stay with children in hospital**.
+- **Harry Harlow's monkey studies**: infant monkeys preferred a soft cloth "mother" to a wire one that provided food. **Comfort** matters more than feeding.
+- **Mary Ainsworth's "Strange Situation"** identified these **attachment styles**:
+| Style | Behaviour in the Strange Situation | Caregiver pattern often associated |
+|---|---|---|
+| **Secure** (most common) | Distressed when caregiver leaves, comforted on return, explores freely | Sensitive, responsive |
+| **Insecure–avoidant** | Little distress at separation, avoids caregiver on return | Emotionally unavailable or rejecting |
+| **Insecure–ambivalent (resistant)** | Very distressed, difficult to comfort, both seeks and resists contact | Inconsistent |
+| **Disorganised** (Main and Solomon) | Confused, contradictory behaviour | Frightening, abusive or severely troubled caregiving |
+- **Lifelong impact**: early attachment patterns influence later relationships, emotional regulation and stress responses, but they **can change** with later relationships and support.
+- **Supporting attachment in healthcare**:
+  - **Skin-to-skin contact** and early **breastfeeding** after birth.
+  - **Kangaroo mother care** for preterm and low-birth-weight babies.
+  - **Rooming-in** (keeping mothers and babies together).
+  - Family-centred care in neonatal units and paediatric wards.
+  - Allowing parents to stay.
+  - Supporting maternal mental health (postnatal depression affects attachment).
+
+## 5. Piaget's stages of cognitive development
+- **Jean Piaget** proposed that children actively construct understanding through **schemas** (mental frameworks):
+  - **Assimilation**: fitting new information into existing schemas.
+  - **Accommodation**: changing schemas to fit new information.
+  - **Equilibration**: balancing the two.
+| Stage | Age (approx.) | Key features | Implications for care |
+|---|---|---|---|
+| **Sensorimotor** | 0–2 years | Learning through senses and actions; **object permanence** develops (about 8–12 months – understanding that objects exist when out of sight) | Comfort objects; parents present; simple distraction |
+| **Preoperational** | 2–7 years | Language and symbolic thinking, pretend play; **egocentrism** (difficulty seeing others' viewpoints); **animism** (objects have feelings); **magical thinking** (may believe illness is punishment); lack of **conservation** | Use simple words, play, dolls and pictures; demonstrate on a toy; explain just before the procedure; reassure it is not their fault |
+| **Concrete operational** | 7–11 years | Logical thinking about concrete, real objects; **conservation**, classification, seriation, reversibility | Explain using diagrams, models, real equipment; allow questions; give simple choices |
+| **Formal operational** | 11–12 years and up | **Abstract** and hypothetical reasoning, planning, scientific thinking | Detailed explanations, involve in decisions; consider adolescent concerns |
+- **Criticism and later work**:
+  - Children may reach the stages earlier than Piaget thought.
+  - Culture and education matter.
+  - Not all adults use formal operations consistently.
+- **Lev Vygotsky** emphasised **social interaction** and culture. His **zone of proximal development** is what a child can do with help. **Scaffolding** means support from adults or peers that is gradually withdrawn.
+- **Kohlberg's moral development**:
+  - **Pre-conventional**: avoiding punishment, self-interest.
+  - **Conventional**: approval, law and order.
+  - **Post-conventional**: social contract, universal ethical principles.
+
+## 6. Adolescence – challenges
+- **WHO definition**: ages **10–19 years**. "**Young people**" covers 10–24.
+- Adolescents are about **one-sixth of the world's population**. India has the world's largest adolescent population, about 250 million.
+- **Developmental tasks**:
+  - Establishing **identity**.
+  - **Independence** from parents.
+  - Forming peer and romantic relationships.
+  - Developing values.
+  - Planning education and work.
+- **Brain development**:
+  - The **limbic system** (emotion, reward) matures earlier than the **prefrontal cortex** (impulse control, planning), which keeps developing into the mid-20s.
+  - This contributes to **risk-taking**, sensation-seeking and sensitivity to peer influence.
+- **Key challenges and health risks**:
+  - **Mental health**:
+    - Half of all mental health conditions start by about age 14 (WHO).
+    - Depression, anxiety, eating disorders, self-harm.
+    - **Suicide is among the leading causes of death in people aged 15–29**.
+  - **Substance use**: tobacco (including e-cigarettes), alcohol, cannabis and other drugs.
+  - **Sexual and reproductive health**: early pregnancy, sexually transmitted infections, lack of information, child marriage.
+  - **Nutrition**: anaemia (very common in adolescent girls in India), undernutrition, obesity, eating disorders.
+  - **Injuries**: road traffic injuries are a leading cause of death; also violence and drowning.
+  - **Digital risks**: excessive screen time, cyberbullying, online sexual exploitation, gaming disorder, sleep disruption.
+  - **Academic pressure**, bullying, body image concerns, identity and gender issues, family conflict.
+- **Communicating with adolescents**:
+  1. Ensure **privacy and confidentiality**: see them alone for part of the consultation, and explain the **limits of confidentiality** (risk of serious harm).
+  2. Be non-judgemental, respectful and honest; do not lecture.
+  3. Use open questions, and listen more than you talk.
+  4. Use the **HEEADSSS psychosocial assessment**: **H**ome, **E**ducation/Employment, **E**ating, **A**ctivities, **D**rugs, **S**exuality, **S**uicide/depression, **S**afety.
+  5. Involve them in decisions and respect their growing autonomy.
+  6. Give accurate information and resources, including adolescent-friendly services.
+> In India: the **Rashtriya Kishor Swasthya Karyakram (RKSK)** runs **Adolescent Friendly Health Clinics (AFHCs)**, peer educator programmes and services for nutrition, sexual and reproductive health, mental health, injuries and violence, substance misuse and NCDs. The **Weekly Iron and Folic Acid Supplementation (WIFS)** programme addresses anaemia. Under the **POCSO Act, 2012**, sexual offences against children (under 18) must be reported.
+
+## 7. Ageing and cognition
+- Summary of cognitive ageing (covered in more depth in ageing studies):
+  - **Processing speed**, working memory, divided attention and recall of recent information decline gradually.
+  - **Crystallised intelligence** (knowledge, vocabulary), **semantic** and **procedural** memory, and **emotional wisdom** are usually maintained.
+  - Individual variation is large. **Cognitive reserve** (education, mental activity, social engagement) and healthy lifestyles protect cognition.
+  - **Dementia is not normal ageing**. Sudden confusion suggests **delirium**, which is a medical emergency.
+- **Socioemotional selectivity theory** (Laura Carstensen): as time horizons shorten, older people prioritise emotionally meaningful relationships and often report **greater emotional well-being**.
+- **Successful ageing** (Rowe and Kahn) involves:
+  1. A low probability of disease and disability.
+  2. High cognitive and physical function.
+  3. Active engagement with life.
+- **Life review and reminiscence**: reflecting on life helps achieve Erikson's ego integrity. Reminiscence therapy can improve mood.
+
+## Summary
+- Development is continuous and sequential, varies in rate, moves cephalocaudally and proximodistally, and results from nature and nurture. Nurturing care in the early years is critical.
+- Each life stage has typical physical, cognitive and psychosocial features. Monitor milestones and refer red flags, especially any loss of skills.
+- Erikson's eight stages run from trust vs mistrust to integrity vs despair. Apply them in age-appropriate care.
+- Attachment (Bowlby, Ainsworth) is secure, avoidant, ambivalent or disorganised. Support it with skin-to-skin contact, kangaroo care, rooming-in and parental presence.
+- Piaget's stages are sensorimotor, preoperational, concrete operational and formal operational. Adapt explanations to the child's level. Vygotsky described scaffolding.
+- Adolescence (10–19) involves identity, independence and brain maturation, with risks to mental health, substance use, sexual health, nutrition, injuries and digital wellbeing. Communicate with confidentiality and use HEEADSSS.
+- Cognitive ageing involves slower processing but preserved knowledge. Dementia and delirium are not normal ageing. Older people often prioritise meaningful relationships.
+
+## Check your understanding
+1. Explain the cephalocaudal and proximodistal principles.
+2. List the five components of the Nurturing Care Framework.
+3. Name Erikson's eight stages with the crisis at each.
+4. How would you apply Erikson's stage of autonomy vs shame to a toddler in hospital?
+5. Describe the three phases of separation distress in hospitalised young children, and the change in practice it led to.
+6. Name four attachment styles.
+7. What are the features of Piaget's preoperational stage, and how should you explain a procedure to a 5-year-old?
+8. Why do adolescents take more risks?
+9. What does HEEADSSS stand for?
+10. Which cognitive abilities are usually preserved in older age?
+
+## Answers
+1. Cephalocaudal: development proceeds from head to toe (head control before walking). Proximodistal: from the centre of the body outwards (trunk and arm control before fine finger skills).
+2. Good health, adequate nutrition, responsive caregiving, opportunities for early learning, security and safety.
+3. Trust vs mistrust; autonomy vs shame and doubt; initiative vs guilt; industry vs inferiority; identity vs role confusion; intimacy vs isolation; generativity vs stagnation; ego integrity vs despair.
+4. Offer simple choices, let them help with small tasks, avoid shaming them for accidents or regression, and praise cooperation.
+5. Protest, despair, detachment. It led to parents being allowed to stay with children in hospital (family-centred care).
+6. Secure, insecure–avoidant, insecure–ambivalent (resistant), disorganised.
+7. Symbolic thinking, egocentrism, animism, magical thinking, lack of conservation. Use simple words, play and dolls, demonstrate, explain just before the procedure, and reassure them that it is not punishment.
+8. The emotional and reward systems mature before the prefrontal cortex (impulse control), so peer influence and sensation-seeking are strong.
+9. Home, Education/Employment, Eating, Activities, Drugs, Sexuality, Suicide/depression, Safety.
+10. Crystallised intelligence (knowledge, vocabulary), semantic memory, procedural memory (skills) and emotional regulation.
+
+=== Unit 3 – Illness Behaviour, Stress and Coping: Study Notes
+## What you will learn in this unit
+- Illness behaviour and the sick role
+- Reactions to illness and hospitalisation
+- Stress: causes, responses and effects on health
+- Coping strategies
+- The psychology of pain
+- Grief and loss (Kübler-Ross and other models)
+- Supporting families
+
+> Why this matters to you: illness frightens people. It threatens their body, independence, income, relationships and future. How patients and families react – denial, anger, fear, withdrawal – can be understood and supported. Psychologically informed care improves recovery, reduces pain and complaints, and makes your work more rewarding.
+
+## 1. Illness behaviour
+- **Illness behaviour** (David Mechanic) is the way people **perceive, evaluate and respond** to symptoms. It includes noticing symptoms, interpreting them, seeking help, following treatment and adapting.
+- **Disease, illness and sickness**:
+  - **Disease**: the biological abnormality.
+  - **Illness**: the person's subjective experience of being unwell.
+  - **Sickness**: the social role and recognition by others.
+- **Factors influencing help-seeking**:
+  - **Symptom characteristics**: visibility, severity, interference with life, frequency.
+  - **Beliefs**: about the cause (germs, stress, fate, the "evil eye", karma).
+  - **Knowledge**.
+  - **Culture**.
+  - **Previous experience**.
+  - **Access**: cost, distance, time off work.
+  - **Trust** in services.
+  - **Stigma**.
+  - **Gender**: men often delay seeking care.
+  - **Social triggers** (Zola): advice from others, interference with work or relationships.
+- **Leventhal's common-sense model of illness representations**: patients form beliefs about:
+  - The **identity** of the illness (its label and symptoms).
+  - Its **cause**.
+  - Its **timeline**.
+  - Its **consequences**.
+  - Its **control or cure**.
+  - These beliefs guide coping and adherence. Explore them: "What do you think is causing this?"
+- **The sick role** (Talcott Parsons, 1951):
+  - **Rights**:
+    - Exemption from normal social responsibilities (work, household duties).
+    - Not being held responsible for the illness.
+  - **Obligations**:
+    - Wanting to get well.
+    - Seeking competent help and cooperating with treatment.
+  - **Limitations**: the model fits acute illness better than chronic illness, disability and mental illness, where blame and stigma may occur.
+- **Abnormal illness behaviour**:
+  - Excessive health anxiety ("hypochondriasis").
+  - Denial of serious symptoms.
+  - Factitious disorder (deliberately creating symptoms to take the sick role).
+  - Malingering (faking illness for external gain, such as money or avoiding work). Malingering is not a mental disorder.
+- **Adherence**: about **50 % of patients with chronic disease do not take medicines as prescribed** (WHO, 2003).
+  - **Reasons**:
+    - Poor understanding.
+    - Complex regimens.
+    - Side effects.
+    - Cost.
+    - Forgetfulness.
+    - Beliefs (for example "I feel well, so I don't need it").
+    - Poor relationship with the provider.
+    - Depression.
+  - **Improve adherence by**:
+    - Clear communication.
+    - Shared decisions.
+    - Simplifying regimens.
+    - Reminders and pill organisers.
+    - Addressing costs and side effects.
+    - Involving family.
+    - Follow-up.
+
+## 2. Reactions to illness and hospitalisation
+- **Common emotional reactions**:
+  - **Anxiety and fear**: of pain, procedures, diagnosis, death, cost, the unknown.
+  - **Anger and frustration**: at the illness, the delays, the loss of control. It is often displaced onto staff.
+  - **Sadness and depression**: about losses, especially in chronic illness.
+  - **Guilt**: blaming oneself (for example for smoking) or feeling a burden.
+  - **Shame and embarrassment**: about intimate examinations, incontinence, disfigurement, stigmatised conditions.
+  - **Denial**: initially protective, but harmful if it delays treatment.
+  - **Dependence and regression**.
+  - **Loss of identity** and self-esteem.
+- **Stresses of hospitalisation**:
+  - An unfamiliar environment.
+  - **Loss of privacy, control and independence**.
+  - Separation from family.
+  - Noise and sleep disruption.
+  - Uncertainty.
+  - Pain and procedures.
+  - Medical jargon.
+  - Financial worries.
+  - Seeing other patients suffer.
+  - **ICU** stresses: noise, lights, machines, inability to speak, delirium. There is a risk of **post-intensive care syndrome** (physical, cognitive and psychological problems after an ICU stay).
+- **Children**: separation anxiety, fear of procedures, regression (bedwetting, thumb-sucking).
+  - Help them with **play** (including medical play), **parents' presence**, honest age-appropriate explanations, **distraction**, comfort objects and child-life specialists.
+- **Older people**: risk of **delirium**, loss of function, confusion in an unfamiliar environment. Keep orientation cues, glasses and hearing aids, family presence and mobilisation.
+- **Reducing distress – psychological care**:
+  - **Information**: preparation before procedures. Both **procedural** information (what will happen) and **sensory** information (what it will feel like) reduce anxiety and pain.
+  - **Control**: involve patients in decisions, offer choices, explain the routine.
+  - **Communication**: introduce yourself, use names, listen, show empathy, avoid jargon.
+  - **Privacy and dignity**: screens, knocking, draping, respectful language.
+  - **Social support**: visiting, phone calls, family involvement.
+  - **Comfort**: pain relief, sleep, food, a quiet environment.
+  - **Screening** for depression and anxiety in chronic illness, for example with the **PHQ-9** and **GAD-7**, or the PHQ-2 and GAD-2 as quick screens.
+
+## 3. Stress
+### 3.1 Definitions and models
+- **Stress** is the response to demands (**stressors**) that are perceived to exceed a person's resources for coping.
+- **Stressors** include:
+  - **Major life events**: bereavement, divorce, job loss, illness.
+  - **Daily hassles**: traffic, workload, conflicts.
+  - **Chronic stressors**: poverty, caregiving, discrimination, chronic illness.
+  - **Traumatic events**: violence, disasters, accidents.
+- **Holmes and Rahe Social Readjustment Rating Scale (1967)**: assigns "life change units" to events (for example, death of a spouse = 100). Higher totals predicted illness.
+- **Selye's General Adaptation Syndrome (GAS)**:
+  1. **Alarm**: the fight-or-flight response.
+  2. **Resistance**: sustained adaptation, with high cortisol.
+  3. **Exhaustion**: resources are depleted and illness becomes more likely.
+- **Lazarus and Folkman's transactional model**:
+  - Stress depends on **appraisal**:
+    - **Primary appraisal**: "Is this a threat, a harm or loss, or a challenge?"
+    - **Secondary appraisal**: "Do I have the resources to cope?"
+  - The same event may be stressful for one person but not for another.
+- **Eustress** (positive, motivating stress) vs **distress** (harmful stress).
+
+### 3.2 Physiological stress responses
+- **Sympathetic–adrenal–medullary (SAM) axis**: adrenaline and noradrenaline produce a rapid response, raising heart rate, BP, breathing and blood glucose.
+- **Hypothalamic–pituitary–adrenal (HPA) axis**: CRH → ACTH → **cortisol**, giving a sustained response that raises glucose and suppresses inflammation and immunity.
+- **Chronic stress** contributes to:
+  - Hypertension and cardiovascular disease.
+  - Weakened immunity (more infections, slower wound healing).
+  - Digestive problems (irritable bowel syndrome, peptic symptoms).
+  - Headaches.
+  - Sleep problems.
+  - Weight changes.
+  - Diabetes risk.
+  - Depression and anxiety.
+  - Substance use.
+  - Burnout.
+- **Allostatic load** is the cumulative wear and tear of chronic stress on the body.
+
+### 3.3 Signs of stress
+- **Physical**: headache, muscle tension, fatigue, palpitations, sweating, stomach upset, poor sleep.
+- **Emotional**: irritability, anxiety, low mood, feeling overwhelmed.
+- **Cognitive**: poor concentration, forgetfulness, worry, indecision.
+- **Behavioural**: withdrawal, changes in appetite, increased use of alcohol, tobacco or drugs, absenteeism, conflicts.
+
+## 4. Coping
+- **Coping** is the effort to manage stressful demands (Lazarus and Folkman).
+| Type | Description | Examples |
+|---|---|---|
+| **Problem-focused coping** | Changing the stressful situation | Seeking information, planning, problem solving, time management, seeking practical help |
+| **Emotion-focused coping** | Managing emotional responses | Relaxation, acceptance, positive reappraisal, venting to a friend, prayer, humour |
+| **Meaning-focused coping** | Finding meaning and purpose | Reflecting on values, spiritual coping, finding benefit |
+| **Social support seeking** | Instrumental (practical) and emotional support | Family, friends, support groups |
+| **Avoidant coping** | Avoiding the stressor | Denial, distraction, substance use – helpful briefly, harmful if prolonged |
+- **Adaptive coping** solves problems or reduces distress without causing harm.
+- **Maladaptive coping** brings short-term relief but long-term harm: alcohol, drugs, smoking, overeating, self-harm, prolonged avoidance.
+- **Resilience** is the ability to adapt well to adversity. **Protective factors**:
+  - Supportive relationships.
+  - Optimism.
+  - Problem-solving skills.
+  - Sense of purpose.
+  - Self-efficacy.
+  - Spirituality.
+  - Physical health.
+- **Stress management techniques**:
+  - **Relaxation**:
+    - Slow **diaphragmatic breathing** (for example breathe in for 4 seconds, hold briefly, breathe out for 6 seconds).
+    - **Progressive muscle relaxation** (tense and release muscle groups).
+    - Guided imagery.
+  - **Mindfulness and meditation**: present-focused, non-judgemental awareness.
+  - **Yoga** and **pranayama**.
+  - **Physical activity**.
+  - **Sleep hygiene**.
+  - **Time management and prioritisation**.
+  - **Cognitive reframing**: challenging unhelpful thoughts ("I always fail" → "This was difficult, but I've coped before").
+  - **Problem-solving therapy**.
+  - **Social support**.
+  - Hobbies, leisure and **limiting caffeine and alcohol**.
+  - WHO's illustrated guide **"Doing What Matters in Times of Stress"** (2020) teaches simple skills: grounding, unhooking from difficult thoughts, acting on values, being kind and making room for difficult feelings.
+
+## 5. Psychology of pain
+- **Pain** (International Association for the Study of Pain, revised 2020): "An unpleasant sensory and emotional experience associated with, or resembling that associated with, actual or potential tissue damage."
+- **Pain is always a personal experience**, influenced by biological, psychological and social factors. **A person's report of pain should be respected.**
+- **Types of pain**:
+  - **Acute**: short-term, protective.
+  - **Chronic**: lasting more than 3 months.
+  - **Nociceptive**: from tissue damage.
+  - **Neuropathic**: from nerve damage.
+  - **Nociplastic**: from altered pain processing, for example fibromyalgia.
+- **Gate control theory** (Melzack and Wall, 1965):
+  - A "gate" in the spinal cord can **open or close** to pain signals.
+  - **Factors that open the gate** (more pain): anxiety, fear, depression, focusing on the pain, inactivity, anger.
+  - **Factors that close the gate** (less pain): rubbing or touch, distraction, relaxation, positive emotions, analgesia, a sense of control.
+  - The theory explained why psychological factors and touch influence pain. It was later developed into the **neuromatrix** model.
+- **Psychological factors that worsen pain**:
+  - **Pain catastrophising**: rumination, magnification, helplessness.
+  - **Fear-avoidance**: avoiding movement because of fear, which leads to deconditioning, disability and more pain.
+  - Depression and anxiety.
+  - Poor sleep.
+  - Low self-efficacy.
+  - Past trauma.
+- **Social and cultural factors**: cultural norms about expressing pain, family responses (excessive attention may reinforce pain behaviour), work issues.
+- **Pain assessment**:
+  - Ask about site, onset, character, radiation, severity, timing, aggravating and relieving factors, and impact on function, sleep and mood.
+  - Use scales:
+    - **Numeric rating scale (0–10)**.
+    - **Visual analogue scale**.
+    - **Wong–Baker FACES scale** (children).
+    - **FLACC scale** (Face, Legs, Activity, Cry, Consolability; infants and non-verbal patients).
+    - The **PAINAD scale** for people with advanced dementia.
+- **Psychological pain management**:
+  - Explanation and reassurance.
+  - **Preparation for procedures**.
+  - **Distraction**: music, conversation, virtual reality, toys and bubbles for children.
+  - **Relaxation** and breathing.
+  - Guided imagery and **hypnosis**.
+  - **Cognitive behavioural therapy (CBT)** and **acceptance and commitment therapy (ACT)** for chronic pain.
+  - **Graded activity and exposure**: physiotherapy to overcome fear-avoidance.
+  - **Pain education**: understanding that "hurt does not always mean harm".
+  - Mindfulness.
+  - Support groups.
+  - These are combined with medicines and physical therapies in a **biopsychosocial**, multidisciplinary approach.
+- **The placebo effect** shows the power of expectations.
+  - **Positive communication** ("This will help to reduce the pain") can enhance analgesia.
+  - Negative suggestions ("This will hurt a lot") can increase pain (the **nocebo** effect).
+  - Be honest, but choose words carefully.
+
+## 6. Grief and loss
+### 6.1 Loss
+- **Loss** can be the death of a loved one, or loss of:
+  - Health.
+  - A body part or function (amputation, mastectomy, stroke).
+  - A pregnancy or baby.
+  - Fertility.
+  - Independence.
+  - A job.
+  - A relationship.
+  - A home.
+  - A sense of the future.
+- **Grief**: the emotional response to loss. **Bereavement**: the state of having lost someone. **Mourning**: the outward, culturally shaped expression of grief (rituals).
+- **Anticipatory grief**: grief before a death, for example during terminal illness.
+- **Disenfranchised grief**: grief that is not openly acknowledged. Examples include miscarriage, the death of an ex-partner or a pet, or a death by suicide or HIV.
+
+### 6.2 Kübler-Ross's five stages
+- **Elisabeth Kübler-Ross** (*On Death and Dying*, 1969) described these stages from interviews with **dying patients**. They were later applied to grief in general.
+| Stage | Description | Example | How to support |
+|---|---|---|---|
+| **1. Denial** | "This can't be happening" – shock, disbelief | "The report must be someone else's" | Be patient, give information gently, do not force acceptance |
+| **2. Anger** | "Why me?" – anger at self, family, doctors, God | Shouting at staff | Do not take it personally, listen, acknowledge feelings, maintain boundaries |
+| **3. Bargaining** | "If only…" – trying to negotiate | "If I get better, I will…" | Listen; allow hope while being honest |
+| **4. Depression** | Sadness, withdrawal, crying | Silent, not eating | Be present, allow expression of sadness, screen for clinical depression |
+| **5. Acceptance** | Coming to terms, calm | Making plans, saying goodbyes | Support wishes, facilitate family time, advance care planning |
+- **Important**:
+  - The stages are **not linear or universal**. People may skip stages, revisit them or experience several at once.
+  - The model is **descriptive**, not a prescription for how people "should" grieve.
+  - Critics note the lack of strong empirical support. It remains useful for recognising common reactions.
+
+### 6.3 Other models of grief
+- **Worden's four tasks of mourning**:
+  1. Accept the reality of the loss.
+  2. Process the pain of grief.
+  3. Adjust to a world without the deceased.
+  4. Find an enduring connection with the deceased while embarking on a new life.
+- **Stroebe and Schut's dual process model**: healthy grieving **oscillates** between:
+  - **Loss-oriented** coping: crying, remembering.
+  - **Restoration-oriented** coping: new roles, daily tasks, distraction.
+- **Continuing bonds**: maintaining a relationship with the deceased (through memories, rituals, talking to them) is normal and can be healthy.
+- **Prolonged grief disorder** (ICD-11, DSM-5-TR): intense, persistent yearning or preoccupation with significant impairment beyond the expected period (6 months in ICD-11; 12 months in DSM-5-TR). It needs specialist help.
+
+### 6.4 Supporting the bereaved
+- **Be present**: listen more than you talk, and allow silence and tears.
+- **Acknowledge the loss**: "I'm so sorry about your father's death." Use the deceased person's name.
+- **Avoid clichés**: "I know how you feel", "Everything happens for a reason", "At least he's no longer suffering", "Be strong".
+- **Respect cultural and religious practices**: last rites, washing the body, rituals around death.
+- **Provide practical information**: death certificate, formalities, support services.
+- **Watch for risk**: depression, suicidal thoughts, substance use, isolation. Refer when needed.
+- **Follow up**: bereavement services, support groups.
+- **Breaking bad news**: use the **SPIKES** protocol (Baile and Buckman):
+  1. **S**etting.
+  2. **P**erception (what does the patient know?).
+  3. **I**nvitation (how much do they want to know?).
+  4. **K**nowledge (give information clearly, in small pieces, with a warning shot).
+  5. **E**motions (respond with empathy).
+  6. **S**trategy and summary.
+  - Breaking bad news is usually done by the doctor. Other team members support and follow up.
+
+## 7. Supporting families
+- **Illness affects the whole family**. Common family experiences:
+  - Fear.
+  - Uncertainty.
+  - Financial strain.
+  - Role changes.
+  - Disrupted routines.
+  - **Caregiver burden**.
+  - Guilt.
+  - Conflict.
+  - Anticipatory grief.
+- **Caregiver burden**:
+  - **Physical**: fatigue, injuries from lifting.
+  - **Emotional**: stress, depression, anxiety.
+  - **Social**: isolation, giving up work.
+  - **Financial**.
+  - It can be measured with tools such as the **Zarit Burden Interview**.
+- **Family-centred care**:
+  - Respect and dignity.
+  - Information sharing.
+  - Participation in care and decisions (with the patient's consent).
+  - Collaboration.
+- **How to support families**:
+  1. **Inform**: explain the condition, treatment, progress and what to expect, in plain language (with the patient's consent).
+  2. **Involve**: encourage participation in care, and teach skills (feeding, positioning, medicines).
+  3. **Listen**: to their concerns, fears and ideas.
+  4. **Acknowledge** their emotions, and normalise them.
+  5. **Hold family meetings** for complex decisions: prepare, introduce everyone, check understanding, give information, respond to emotions, agree a plan and document it.
+  6. **Signpost** to support: social workers, financial schemes, support groups, respite care, counselling, helplines.
+  7. **Recognise caregiver strain** and encourage self-care and respite.
+  8. **Support children** in the family: age-appropriate honest information, and inclusion.
+- **Difficult conversations with families**:
+  - Stay calm.
+  - Listen to complaints without defensiveness.
+  - Acknowledge feelings.
+  - Explain what can be done.
+  - Involve senior staff when needed.
+  - Maintain confidentiality.
+
+## Summary
+- Illness behaviour is how people perceive and respond to symptoms. It is shaped by symptoms, beliefs, culture, access and stigma. Explore illness beliefs (Leventhal). The sick role has rights and obligations. Non-adherence is common; address its causes.
+- Illness and hospitalisation cause anxiety, anger, sadness, guilt, shame and loss of control. Reduce distress with information, control, empathy, privacy, support and comfort.
+- Stress arises when demands exceed resources (Lazarus). Responses run through the SAM and HPA axes (Selye's alarm, resistance and exhaustion). Chronic stress harms physical and mental health.
+- Coping can be problem-focused, emotion-focused, meaning-focused or social, and may be adaptive or maladaptive. Build resilience, and teach relaxation, mindfulness, activity, reframing and problem solving.
+- Pain is sensory and emotional. Gate control theory explains how psychological factors open or close the gate. Assess pain with scales, and manage it biopsychosocially with information, distraction, relaxation, CBT and graded activity.
+- Grief: Kübler-Ross's stages (denial, anger, bargaining, depression, acceptance) are not linear. Worden's tasks, the dual process model and continuing bonds also help. Support with presence, acknowledgement, cultural respect and referral for prolonged grief. Use SPIKES for breaking bad news.
+- Families need information, involvement, emotional support, family meetings, signposting and attention to caregiver burden.
+
+## Check your understanding
+1. Distinguish disease, illness and sickness.
+2. What are the rights and obligations of Parsons' sick role?
+3. List five common emotional reactions to hospitalisation and three ways to reduce distress.
+4. Describe Selye's General Adaptation Syndrome.
+5. Distinguish problem-focused from emotion-focused coping with examples.
+6. Explain the gate control theory and give three factors that "close the gate".
+7. Name Kübler-Ross's five stages and explain one limitation of the model.
+8. List three things to avoid saying to a bereaved person.
+9. What does SPIKES stand for?
+10. List five ways to support the family of a patient with a long-term illness.
+
+## Answers
+1. Disease is the biological abnormality. Illness is the person's subjective experience. Sickness is the social role and recognition by others.
+2. Rights: exemption from normal responsibilities, and not being blamed for the illness. Obligations: wanting to get well, and seeking competent help and cooperating with treatment.
+3. Reactions (any five): anxiety, fear, anger, sadness, guilt, shame, denial, dependence. Reduce distress (any three): procedural and sensory information, involving patients in decisions, empathic communication, privacy, family support, comfort.
+4. Alarm (fight-or-flight), resistance (sustained adaptation with high cortisol), exhaustion (resources depleted, illness more likely).
+5. Problem-focused coping changes the situation, for example seeking information or making a plan. Emotion-focused coping manages feelings, for example relaxation, acceptance or talking to a friend.
+6. A spinal "gate" modulates pain signals. Psychological and physical factors open it (more pain) or close it (less pain). Factors that close it: touch or rubbing, distraction, relaxation, positive emotions, analgesia, a sense of control.
+7. Denial, anger, bargaining, depression, acceptance. Limitation: the stages are not linear or universal and have limited empirical support.
+8. Any three: "I know how you feel", "Everything happens for a reason", "At least he's not suffering", "Be strong", "You'll get over it".
+9. Setting, Perception, Invitation, Knowledge, Emotions, Strategy and summary.
+10. Any five: give clear information, involve them in care and teach skills, listen, acknowledge emotions, hold family meetings, signpost to support and financial help, recognise caregiver strain and encourage respite, support the children in the family.
+
+=== Unit 4 – Mental Health and Mental Illness: Study Notes
+## What you will learn in this unit
+- Mental health and the mental health continuum
+- Anxiety, depression and psychosis – the basics
+- Dementia
+- Substance use
+- Suicide risk and how to respond
+- Stigma
+- India's Mental Healthcare Act, 2017 – basics
+- Mental health first aid
+
+> Why this matters to you: mental health conditions are common. WHO estimates that about 1 in 8 people worldwide live with one. Most people with these conditions never receive care. Every health worker meets people with anxiety, depression, dementia, substance use or suicidal thoughts. Recognising them, responding kindly and referring correctly can save lives.
+
+## 1. Mental health
+- **WHO definition**: mental health is "a state of mental well-being that enables people to cope with the stresses of life, realise their abilities, learn well and work well, and contribute to their community". It is **more than the absence of mental disorders**.
+- **"There is no health without mental health."**
+- **The mental health continuum**: people move between **thriving**, **coping or struggling**, **unwell**, and a **mental disorder** needing treatment. Everyone has mental health, and it can change over time.
+- **Determinants of mental health**:
+  - **Individual**: genetics, physical health, coping skills, substance use.
+  - **Family and social**: relationships, violence, adverse childhood experiences, social support.
+  - **Structural**: poverty, inequality, discrimination, unemployment, conflict, disasters, climate change, housing.
+- **Scale of the problem**:
+  - About **970 million people** lived with a mental disorder in 2019 (WHO World Mental Health Report, 2022). Anxiety and depression are the most common.
+  - Mental disorders are a leading cause of **years lived with disability**.
+  - The **treatment gap** is very large, especially in low- and middle-income countries.
+  - People with severe mental illness die **10–20 years earlier** than the general population, mostly from preventable physical diseases.
+
+> In India: the **National Mental Health Survey (2015–16)** found that about **10.6 %** of adults had a current mental disorder, with a treatment gap of around 70–90 % for different disorders.
+
+- **Classification systems**:
+  - **ICD-11** (WHO, in effect from 2022): Chapter 6, "Mental, behavioural or neurodevelopmental disorders".
+  - **DSM-5-TR** (American Psychiatric Association, 2022).
+  - **Diagnosis is made by qualified professionals**. Your role is to **recognise, support and refer**.
+- **WHO mhGAP** (Mental Health Gap Action Programme) and the **mhGAP Intervention Guide (version 2.0)** enable non-specialist health workers to assess and manage priority conditions:
+  - Depression.
+  - Psychoses.
+  - Epilepsy.
+  - Child and adolescent mental and behavioural disorders.
+  - Dementia.
+  - Disorders due to substance use.
+  - Self-harm and suicide.
+  - Other significant mental health complaints.
+- The **mhGAP Intervention Guide** also lists **essential care and practice** for all patients:
+  - Communicate effectively.
+  - Promote respect and dignity.
+  - Assess physical health.
+  - Conduct a mental health assessment.
+  - Manage conditions.
+
+## 2. Anxiety
+- **Anxiety** is a normal response to threat. It becomes a **disorder** when it is **excessive, persistent, out of proportion** to the situation, and **interferes with daily life**.
+- **Symptoms**:
+  - **Psychological**: worry, fear, irritability, poor concentration, sense of dread.
+  - **Physical**: palpitations, breathlessness, chest tightness, sweating, trembling, dizziness, nausea, dry mouth, muscle tension, frequent urination, poor sleep.
+  - **Behavioural**: avoidance, restlessness, seeking reassurance.
+- **Types**:
+| Disorder | Key feature |
+|---|---|
+| **Generalised anxiety disorder (GAD)** | Excessive worry about many things, most days, for months |
+| **Panic disorder** | Recurrent unexpected **panic attacks** (sudden intense fear with palpitations, breathlessness, chest pain, fear of dying), worry about further attacks |
+| **Phobias** | Intense fear and avoidance of specific objects or situations (heights, needles, spiders) |
+| **Social anxiety disorder** | Fear of social situations and of being judged |
+| **Agoraphobia** | Fear of situations where escape may be difficult (crowds, public transport) |
+| **Obsessive–compulsive disorder (OCD)** (a separate ICD-11 grouping) | **Obsessions** (intrusive unwanted thoughts) and **compulsions** (repetitive acts such as washing or checking) to reduce distress |
+| **Post-traumatic stress disorder (PTSD)** (stress-associated disorders) | After trauma: re-experiencing (flashbacks, nightmares), avoidance, persistent sense of current threat (hypervigilance, startle) |
+- **Note**: **panic attacks** can mimic heart attacks. **Rule out physical causes** first, for example heart disease, thyroid disease, hypoglycaemia, asthma or drug effects.
+- **Management**:
+  - Psychoeducation.
+  - Relaxation and breathing techniques.
+  - **CBT** (including exposure therapy).
+  - Problem-solving.
+  - Exercise.
+  - Reducing caffeine and alcohol.
+  - Medicines (for example SSRIs) when prescribed by a doctor.
+  - Avoid long-term benzodiazepine use, because of dependence.
+- **Helping someone during a panic attack**:
+  1. Stay calm, and stay with the person.
+  2. Move to a quieter place.
+  3. Reassure them that panic attacks are frightening but pass, usually within minutes. **Exclude a medical emergency.**
+  4. Encourage slow breathing (in through the nose for about 4 seconds, out slowly for about 6 seconds).
+  5. Use **grounding**, for example **5-4-3-2-1**: name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste.
+  6. Do not dismiss their feelings.
+
+## 3. Depression
+- **Depression** is more than sadness. It is a persistent low mood or loss of interest that affects thinking, feeling, behaviour and physical health.
+- **Core symptoms**, present **most of the day, nearly every day, for at least 2 weeks**:
+  1. **Depressed mood**.
+  2. **Loss of interest or pleasure (anhedonia)**.
+- **Other symptoms**:
+  - Fatigue or loss of energy.
+  - Sleep changes (insomnia or oversleeping).
+  - Appetite or weight changes.
+  - Poor concentration and indecisiveness.
+  - Feelings of **worthlessness or excessive guilt**.
+  - Hopelessness.
+  - Psychomotor slowing or agitation.
+  - **Thoughts of death or suicide**.
+- **Presentation**: depression often presents with **physical symptoms** (aches, tiredness, sleep problems), especially in primary care and in some cultures. It is common in people with chronic illness (diabetes, heart disease, cancer, stroke, HIV) and worsens their outcomes. Postnatal depression affects mothers after childbirth.
+- **Screening tools**:
+  - **PHQ-2**: two core questions over the last 2 weeks. A positive result leads to the full **PHQ-9**.
+  - **PHQ-9** scores range from 0 to 27:
+    - 5–9 = mild.
+    - 10–14 = moderate.
+    - 15–19 = moderately severe.
+    - 20–27 = severe.
+    - **Item 9 asks about thoughts of self-harm. Any positive answer needs immediate further assessment.**
+  - **Geriatric Depression Scale (GDS)** for older adults.
+  - **Edinburgh Postnatal Depression Scale (EPDS)**.
+- **Management** (stepped care):
+  - Psychoeducation.
+  - Behavioural activation (gradually increasing rewarding activities).
+  - Problem-solving.
+  - Physical activity.
+  - Sleep hygiene.
+  - Social support.
+  - **Psychological therapies**: CBT, interpersonal therapy, and WHO scalable interventions such as **Problem Management Plus** and **Self-Help Plus**.
+  - **Antidepressants** for moderate to severe depression, as prescribed by doctors.
+  - **Always assess suicide risk.**
+- **Bipolar disorder**: episodes of depression and **mania** or hypomania. Mania involves elevated or irritable mood, increased energy, less need for sleep, rapid speech, grandiosity and risky behaviour. It requires specialist care.
+
+## 4. Psychosis
+- **Psychosis** is a state of losing contact with reality. Its features:
+  - **Hallucinations**: perceptions without a stimulus, most commonly **hearing voices**.
+  - **Delusions**: fixed false beliefs not shared by the person's culture, for example persecution ("people are trying to harm me"), grandiosity, or reference ("the TV is talking about me").
+  - **Disorganised thinking and speech**.
+  - **Disorganised or abnormal behaviour**.
+  - **Negative symptoms**: reduced motivation, emotional expression and speech; social withdrawal.
+- **Causes**:
+  - **Schizophrenia**.
+  - Bipolar disorder (with psychotic features).
+  - Severe depression with psychosis.
+  - **Substance-induced psychosis** (cannabis, amphetamines, alcohol withdrawal).
+  - **Physical illness**, for example delirium, brain infections, tumours, epilepsy, thyroid disease or medicines. **Always consider physical causes, especially with sudden onset, confusion or older age.**
+- **Schizophrenia**:
+  - Affects about **0.3–0.7 %** of people over their lifetime.
+  - Typically begins in late adolescence or early adulthood.
+  - Has a chronic, relapsing course.
+  - **Early treatment improves outcomes.**
+- **Treatment**:
+  - **Antipsychotic medicines**.
+  - Psychoeducation for the person and family.
+  - Psychosocial rehabilitation (skills, work).
+  - Family interventions.
+  - Community support.
+  - Physical health monitoring (antipsychotics can cause weight gain and diabetes).
+- **Communicating with a person experiencing psychosis**:
+  - Stay calm, and speak clearly and simply.
+  - Do not argue with delusions, but do not pretend to agree either. Acknowledge their feelings: "That must be frightening."
+  - Respect their personal space. Avoid sudden movements.
+  - Ensure safety, both yours and theirs. Seek help if there is a risk of violence.
+  - Treat them with respect and dignity.
+  - Involve trusted family members if the person agrees.
+
+## 5. Dementia
+- **Dementia** is a syndrome of **progressive decline in cognitive functions** (memory, thinking, orientation, language, judgement) that is **severe enough to interfere with daily activities**, with normal consciousness.
+- **Scale**: about **57 million people** were living with dementia worldwide in 2021, with about 10 million new cases each year. It is a leading cause of disability and dependency among older people.
+- **Types**:
+| Type | Features |
+|---|---|
+| **Alzheimer's disease** (about 60–70 %) | Gradual onset; early short-term memory loss; then language, orientation and function decline |
+| **Vascular dementia** | Related to strokes and small vessel disease; stepwise decline; risk factors: hypertension, diabetes, smoking |
+| **Lewy body dementia** | Fluctuating cognition, visual hallucinations, Parkinsonism; sensitivity to antipsychotics |
+| **Frontotemporal dementia** | Often younger onset; personality and behaviour changes or language problems |
+| **Mixed dementia** | Combination, often Alzheimer's and vascular |
+- **Reversible causes to exclude**:
+  - Hypothyroidism.
+  - Vitamin B12 deficiency.
+  - Depression ("pseudodementia").
+  - Medicines.
+  - Normal-pressure hydrocephalus.
+  - Infections (for example syphilis, HIV).
+  - Subdural haematoma.
+- **Stages**:
+  - **Early**: forgetfulness, losing track of time, getting lost in familiar places.
+  - **Middle**: forgetting recent events and names, confusion at home, communication difficulties, needing help with personal care, behaviour changes (wandering, repeated questioning).
+  - **Late**: near-total dependence, unaware of time and place, difficulty recognising family, difficulty walking, incontinence, swallowing problems.
+- **Behavioural and psychological symptoms of dementia (BPSD)**:
+  - Agitation.
+  - Aggression.
+  - Wandering.
+  - Sleep disturbance.
+  - Depression.
+  - Anxiety.
+  - Hallucinations.
+  - Delusions.
+  - Disinhibition.
+  - **Look for causes first**: pain, constipation, infection, hunger, noise, boredom, unmet needs.
+- **Care**:
+  - **Person-centred care** (Tom Kitwood): see the person, not just the disease, and know their life history and preferences.
+  - **Communication**:
+    - Use simple sentences, one idea at a time.
+    - Approach from the front, make eye contact and use their name.
+    - Be calm and patient.
+    - Do not argue or test their memory.
+    - Use non-verbal cues.
+    - Validate feelings.
+  - **Routine and environment**:
+    - A familiar, consistent routine.
+    - Good lighting.
+    - Clocks and calendars, signage.
+    - Remove hazards.
+  - **Safety**: falls, wandering (ID bracelets), medicine supervision, kitchen safety, driving.
+  - **Activities**: music, reminiscence, simple tasks, exercise.
+  - **Physical health**: nutrition, hydration, continence, pain management, oral care.
+  - **Caregiver support**: education, respite, support groups, caring for the caregiver's own health.
+  - **Advance care planning** while the person still has capacity.
+  - **Medicines** (for example cholinesterase inhibitors) may help symptoms in some people. Avoid antipsychotics unless clearly needed (they increase the risk of stroke and death in dementia).
+- **WHO's Global Action Plan on the Public Health Response to Dementia (2017–2025)** promotes awareness, dementia-friendly communities, risk reduction, diagnosis, care, caregiver support and research.
+
+## 6. Substance use
+- **Commonly used substances**:
+  - **Tobacco and nicotine**.
+  - **Alcohol**.
+  - **Cannabis**.
+  - **Opioids** (heroin, prescription opioids).
+  - **Sedatives** (benzodiazepines).
+  - **Stimulants** (amphetamines, cocaine).
+  - **Inhalants** (solvents, especially among street children).
+- **Patterns of use**:
+  - **Hazardous use**: increases the risk of harm.
+  - **Harmful use**: has already caused physical or mental harm.
+  - **Dependence**, defined in ICD-11 as a strong internal drive to use the substance, with:
+    - **Impaired control**.
+    - **Increasing priority** given to use over other activities.
+    - Physiological features: **tolerance**, **withdrawal**, repeated use to avoid withdrawal.
+- **Effects**:
+  - **Alcohol**: liver disease, pancreatitis, cancers, heart disease, injuries, violence, depression, suicide, Wernicke–Korsakoff syndrome (thiamine deficiency), fetal alcohol spectrum disorder.
+  - **Tobacco**: cancers, heart disease, stroke, COPD. **Tobacco kills more than 8 million people a year** (WHO).
+  - **Cannabis**: impaired memory and attention, and psychosis, especially with early, heavy use.
+  - **Opioids**: **overdose** with respiratory depression, infections from injecting (HIV, hepatitis C).
+- **Screening tools**:
+  - **AUDIT** (Alcohol Use Disorders Identification Test; the short **AUDIT-C**).
+  - **CAGE** questions (Cut down? Annoyed? Guilty? Eye-opener?).
+  - **ASSIST** (WHO screening for all substances).
+- **Brief intervention**, using the **FRAMES** approach:
+  - **F**eedback on risk.
+  - **R**esponsibility for change lies with the person.
+  - **A**dvice to change.
+  - **M**enu of options.
+  - **E**mpathy.
+  - **S**elf-efficacy.
+  - Motivational interviewing (Unit 5) is also used.
+- **Treatment**:
+  - **Detoxification**. Alcohol withdrawal can be dangerous: seizures and **delirium tremens**. Thiamine must be given.
+  - Medicines (for example for opioid dependence: **opioid agonist treatment** with methadone or buprenorphine).
+  - **Naloxone** for opioid overdose.
+  - Psychosocial therapies.
+  - Self-help groups (for example **Alcoholics Anonymous**, **Narcotics Anonymous**).
+  - Relapse prevention.
+  - Harm reduction (needle-syringe programmes).
+- **Tobacco cessation**: use the **5 As** (Ask, Advise, Assess, Assist, Arrange) and the 5 Rs for those not ready (Relevance, Risks, Rewards, Roadblocks, Repetition), plus nicotine replacement therapy.
+
+> In India: the **National Tobacco Quitline (1800-112-356)** and the **mCessation** programme support quitting; **Nasha Mukt Bharat Abhiyaan** addresses drug use; the **Drug Treatment Clinics** and **Addiction Treatment Facilities** programmes provide treatment; and the **NDPS Act, 1985** governs narcotic drugs.
+
+## 7. Suicide risk and response
+- **Scale**:
+  - More than **720,000 people die by suicide each year** worldwide (WHO).
+  - Suicide is among the leading causes of death in people aged **15–29**.
+  - Many more people attempt suicide.
+  - **A previous suicide attempt is the strongest single risk factor.**
+
+> In India: NCRB data record over 1.7 lakh suicide deaths a year in recent reports, and India accounts for a large share of global suicides; family problems and illness are among the commonly recorded reasons.
+
+- **Risk factors**:
+  - **Previous attempts or self-harm**.
+  - **Mental disorders**: depression, bipolar disorder, schizophrenia, substance use.
+  - **Hopelessness**.
+  - **Chronic pain or illness**.
+  - **Recent loss**: bereavement, relationship breakdown, job loss, financial crisis.
+  - **Social isolation**.
+  - **Access to means**: pesticides, medicines, firearms, heights.
+  - Family history of suicide.
+  - Abuse or violence.
+  - Discrimination, for example against LGBTQ+ people.
+  - Exposure to suicide (including irresponsible media reporting).
+  - Legal or academic problems.
+  - Alcohol intoxication.
+- **Warning signs**:
+  - **Talking about wanting to die**, being a burden, or having no reason to live.
+  - Searching for means.
+  - **Withdrawing**.
+  - **Giving away possessions**, saying goodbye, writing a will or note.
+  - Sudden calm after depression.
+  - Increased substance use.
+  - Reckless behaviour.
+  - Extreme mood swings.
+- **Myths and facts**:
+| Myth | Fact |
+|---|---|
+| Asking about suicide puts the idea into someone's head | **Asking directly does not increase risk** – it often brings relief and opens a path to help |
+| People who talk about suicide won't do it | Most people who die by suicide have communicated their intent in some way |
+| Suicide always happens without warning | Most suicides are preceded by warning signs |
+| Once suicidal, always suicidal | Suicidal crises are often temporary; with help, people recover |
+| Only people with mental illness are suicidal | Many factors contribute; not everyone has a diagnosed disorder |
+- **How to respond**:
+  1. **Ask directly**: "Are you thinking about suicide?" or "Are you thinking of killing yourself?"
+  2. **Listen without judgement**, and take it seriously. Do not argue, lecture or promise secrecy.
+  3. **Assess immediate risk**:
+     - Do they have a **plan**?
+     - The **means** to carry it out?
+     - A **time** in mind?
+     - Previous attempts?
+     - Are they intoxicated?
+     - What protective factors exist (reasons for living, support)?
+  4. **Ensure safety**:
+     - If the risk is **high or imminent**, **do not leave the person alone**.
+     - **Remove access to means**, where it is safe to do so.
+     - Contact emergency services or a doctor immediately.
+  5. **Connect to help**: a mental health professional, a crisis helpline, trusted family or friends (with their agreement, unless the risk is immediate).
+  6. **Develop a safety plan**:
+     - Warning signs.
+     - Coping strategies.
+     - People and places that help.
+     - Contacts for help.
+     - Making the environment safe.
+  7. **Follow up**, and **document**.
+  8. **Look after yourself**: debrief with your supervisor.
+- **Prevention**: WHO's **LIVE LIFE** approach:
+  - **Limit access to means**, for example banning highly hazardous pesticides.
+  - **Interact with the media** for responsible reporting.
+  - **Foster socio-emotional life skills in young people**.
+  - **Early identification, assessment, management and follow-up** of people affected by suicidal behaviour.
+
+> In India: **Tele-MANAS (14416 or 1800-891-4416)** is the free national 24×7 tele-mental health helpline (in multiple languages). India's **National Suicide Prevention Strategy (2022)** aims to reduce suicide mortality by 10 % by 2030.
+
+## 8. Stigma
+- **Stigma** is a mark of disgrace that sets a person apart. It leads to **stereotypes** ("dangerous", "weak", "lazy"), **prejudice** and **discrimination**.
+- **Types**:
+  - **Public stigma**: society's negative attitudes.
+  - **Self-stigma**: internalising them, which causes shame, low self-esteem and the "why try" effect.
+  - **Structural stigma**: policies and laws.
+  - **Stigma by association**: affecting families.
+  - **Stigma among health workers**.
+- **Effects**:
+  - Delay in seeking help.
+  - Poor treatment adherence.
+  - Social exclusion.
+  - Discrimination in employment, housing and education.
+  - Human rights violations (chaining, abandonment).
+  - Worse outcomes.
+- **Reducing stigma**:
+  - **Contact**: hearing from people with lived experience is one of the most effective methods.
+  - **Education**: correcting myths.
+  - **Respectful, person-first language**: "a person with schizophrenia", not "a schizophrenic". Avoid words like "mad", "psycho" or "committed suicide"; say "died by suicide".
+  - **Protest** against discrimination.
+  - **Integrating mental health into general health care**.
+  - **Laws protecting rights**.
+  - **Responsible media reporting**.
+  - WHO's **QualityRights** initiative promotes rights-based mental health services.
+
+## 9. Mental Healthcare Act, 2017 (India) – basics
+
+> In India: the **Mental Healthcare Act, 2017** (in force from May 2018) replaced the Mental Health Act, 1987. It is aligned with the **UN Convention on the Rights of Persons with Disabilities (UNCRPD)** and takes a **rights-based approach**.
+> - **Right to access mental healthcare** (section 18): affordable, good-quality, accessible services funded or run by the government, without discrimination, close to the person's home.
+> - **Rights of persons with mental illness**:
+>   - To live with **dignity**, without cruel or degrading treatment.
+>   - To **equality and non-discrimination**, including in **insurance**: insurers must provide cover for mental illness on the same basis as physical illness.
+>   - To **information** about their diagnosis and treatment.
+>   - To **confidentiality**.
+>   - To **access their medical records**.
+>   - To **legal aid**.
+>   - To **community living**.
+>   - To complain about deficiencies in services.
+> - **Capacity and consent**: every person is presumed to have capacity to make mental healthcare decisions. Capacity means understanding the information, appreciating the consequences and communicating the decision.
+> - **Advance directive**: a person can state in advance how they wish (or do not wish) to be cared for and treated if they lose capacity.
+> - **Nominated representative**: a person can appoint someone to support decisions.
+> - **Admission**:
+>   - Independent (voluntary) admission is the preferred route.
+>   - Supported admission (involuntary) is allowed under strict conditions: risk of harm to self or others, or inability to care for oneself, with review by Mental Health Review Boards.
+> - **Prohibited practices**:
+>   - Electroconvulsive therapy (ECT) **without anaesthesia and muscle relaxants**.
+>   - ECT for **minors** (except with specific safeguards).
+>   - **Chaining**.
+>   - Seclusion and solitary confinement.
+>   - Sterilisation as a treatment for mental illness.
+>   - Restraint may be used only when necessary to prevent harm, and must be recorded.
+> - **Decriminalisation of suicide** (section 115): a person who attempts suicide is presumed, unless proved otherwise, to have been under **severe stress** and shall not be tried and punished. The government has a duty to provide care, treatment and rehabilitation.
+> - **Institutions**: the **Central Mental Health Authority**, the **State Mental Health Authorities** and the **Mental Health Review Boards** (oversight, registration of mental health establishments, protection of rights).
+> - Related programmes: the **National Mental Health Programme (NMHP)** and the **District Mental Health Programme (DMHP)**, **Tele-MANAS**, and mental health services in Ayushman Arogya Mandirs.
+
+- **International frameworks**:
+  - The **UNCRPD** (2006).
+  - WHO's **Comprehensive Mental Health Action Plan 2013–2030**.
+  - WHO **QualityRights**.
+  - National mental health laws (for example the Mental Health Act in England and Wales).
+
+## 10. Mental health first aid
+- **Mental health first aid (MHFA)** is the help given to someone developing a mental health problem, experiencing a worsening of an existing problem, or in a mental health crisis, **until appropriate professional help is received or the crisis resolves**. The programme began in Australia in 2000 (Betty Kitchener and Anthony Jorm) and now runs in many countries.
+- **The ALGEE action plan** (Mental Health First Aid International):
+  1. **A** – **Approach** the person, **assess and assist** with any crisis (for example suicide risk, panic attack, acute psychosis, aggression, traumatic event).
+  2. **L** – **Listen** and communicate non-judgementally.
+  3. **G** – **Give support** and information (reassurance, hope, practical help, information about mental health problems).
+  4. **E** – **Encourage** the person to get appropriate **professional help** (doctor, counsellor, psychologist, psychiatrist, helpline).
+  5. **E** – **Encourage** other supports (family, friends, peer support, self-help strategies).
+- The steps are flexible, not strictly in order. Safety comes first.
+- **WHO Psychological First Aid (PFA)** is for people affected by crises (disasters, accidents, violence). Its principles are **Look, Listen, Link**:
+  - **Look**: check for safety, people with urgent basic needs, and serious distress reactions.
+  - **Listen**: approach people who may need support, ask about their needs and concerns, listen and help them feel calm.
+  - **Link**: help people meet basic needs and access services, cope with problems, give information, and connect with loved ones and social support.
+  - **PFA is not** professional counselling or debriefing, and it does not pressure people to tell their stories.
+- **What NOT to do**:
+  - Do not give false promises.
+  - Do not judge.
+  - Do not force people to talk.
+  - Do not share their stories.
+  - Do not diagnose.
+  - Do not abandon someone at risk.
+- **Know your limits**, and refer.
+- **Look after yourself** after helping.
+
+## Summary
+- Mental health is well-being, not just the absence of disorder. It lies on a continuum and is shaped by individual, social and structural factors. Mental disorders are common, disabling and under-treated. WHO mhGAP supports non-specialist care.
+- Anxiety disorders (GAD, panic, phobias, social anxiety, OCD, PTSD) cause excessive worry and physical symptoms. Exclude physical causes. Manage with psychoeducation, relaxation, CBT and medicines.
+- Depression means low mood or loss of interest for 2 or more weeks, with other symptoms. It often presents physically. Screen with the PHQ-2 and PHQ-9, use stepped care, and always assess suicide risk.
+- Psychosis involves hallucinations, delusions and disorganisation. Consider physical and substance causes, treat early, and communicate calmly without arguing with delusions.
+- Dementia is a progressive cognitive decline affecting daily life (Alzheimer's, vascular, Lewy body, frontotemporal). Exclude reversible causes, give person-centred care, manage BPSD by addressing needs, and support caregivers.
+- Substance use ranges from hazardous use to dependence. Screen with AUDIT, CAGE or ASSIST. Give brief interventions (FRAMES), treat (detox, opioid agonist treatment, naloxone) and use the 5 As for tobacco.
+- Suicide: ask directly, listen, assess the plan and means, ensure safety, connect to help, make a safety plan and follow up. Prevention follows WHO's LIVE LIFE approach. In India, Tele-MANAS is 14416.
+- Stigma delays care. Reduce it through contact, education, respectful language and rights-based services.
+- India's Mental Healthcare Act 2017 is rights-based. It covers access to care, dignity, capacity, advance directives, nominated representatives, safeguards on admission and treatment, and the decriminalisation of suicide attempts.
+- Mental health first aid follows ALGEE. Psychological first aid follows Look, Listen, Link.
+
+## Check your understanding
+1. Give the WHO definition of mental health.
+2. List six physical symptoms of anxiety. What should you rule out in someone having a "panic attack"?
+3. What are the two core symptoms of depression and how long must they last?
+4. What is the significance of item 9 of the PHQ-9?
+5. Define hallucinations and delusions. How should you respond to a person describing a delusion?
+6. Name four types of dementia and four reversible causes of cognitive impairment.
+7. What does FRAMES stand for in brief intervention?
+8. List six warning signs of suicide. Does asking about suicide increase the risk?
+9. Name five rights under the Mental Healthcare Act, 2017.
+10. What does ALGEE stand for?
+
+## Answers
+1. A state of mental well-being that enables people to cope with the stresses of life, realise their abilities, learn well and work well, and contribute to their community.
+2. Any six: palpitations, breathlessness, chest tightness, sweating, trembling, dizziness, nausea, dry mouth, muscle tension, poor sleep. Rule out physical causes such as a heart attack, asthma, hypoglycaemia or thyroid disease.
+3. Depressed mood and loss of interest or pleasure, most of the day, nearly every day, for at least 2 weeks.
+4. It asks about thoughts of self-harm or that the person would be better off dead. Any positive answer needs immediate further suicide risk assessment.
+5. Hallucinations are perceptions without a stimulus. Delusions are fixed false beliefs not shared by the person's culture. Stay calm, do not argue or agree, acknowledge their feelings, and ensure safety.
+6. Types: Alzheimer's, vascular, Lewy body, frontotemporal (or mixed). Reversible causes: hypothyroidism, B12 deficiency, depression, medicines, normal-pressure hydrocephalus, infections, subdural haematoma.
+7. Feedback, Responsibility, Advice, Menu of options, Empathy, Self-efficacy.
+8. Any six: talking about wanting to die or being a burden, searching for means, withdrawing, giving away possessions or saying goodbye, sudden calm after depression, increased substance use, reckless behaviour. No – asking directly does not increase risk.
+9. Any five: access to mental healthcare, dignity and protection from cruel treatment, equality and non-discrimination (including insurance), information, confidentiality, access to records, legal aid, community living, making advance directives, appointing a nominated representative, complaints.
+10. Approach and assess for crisis; Listen non-judgementally; Give support and information; Encourage professional help; Encourage other supports.
+
+=== Unit 5 – Counselling Skills: Study Notes
+## What you will learn in this unit
+- What counselling is and the core conditions
+- The counselling process
+- Core micro-skills: rapport, listening, reflecting, questioning, summarising
+- Motivational interviewing basics
+- Referral
+- Self-care and burnout prevention
+
+> Why this matters to you: you do not need to be a counsellor to use counselling skills. Listening carefully, reflecting feelings and helping patients find their own motivation can transform a consultation, improve adherence and build trust. These skills also help with colleagues, families and difficult conversations.
+
+## 1. What is counselling?
+- **Counselling** is a **collaborative, confidential helping relationship**. A trained person helps another to explore problems, understand feelings, make decisions and find ways of coping, **without giving direct advice or solving the problems for them**.
+- **Counselling vs advice-giving**:
+  - **Advice**: "You should…", which comes from the helper's perspective.
+  - **Counselling**: helps people reach **their own** solutions, which they are more likely to follow.
+- **Counselling vs psychotherapy**: counselling usually addresses current problems and adjustment, and is often shorter. Psychotherapy deals with more complex or long-standing problems and needs specialist training. In practice they overlap.
+- **Counselling in healthcare**:
+  - HIV testing (pre- and post-test counselling).
+  - Genetic counselling.
+  - Family planning.
+  - Breastfeeding.
+  - Chronic disease self-management.
+  - Bad news.
+  - Bereavement.
+  - Substance use.
+  - Adherence.
+  - Rehabilitation.
+  - Lifestyle change.
+- **Carl Rogers' person-centred approach**: three **core conditions** for therapeutic change:
+  1. **Empathy**: understanding the client's feelings and perspective "as if" they were your own, and communicating that understanding.
+  2. **Unconditional positive regard**: accepting and valuing the person without judgement, even if you disagree with their behaviour.
+  3. **Congruence (genuineness)**: being authentic and honest, not hiding behind a professional façade.
+- **Empathy vs sympathy**:
+  - **Empathy**: "It sounds like you're feeling overwhelmed by all these changes." This means feeling *with* the person.
+  - **Sympathy**: "Oh, you poor thing." This means feeling *for* them, and may sound like pity.
+- **Ethical principles in counselling**:
+  - **Confidentiality** (with explained limits: risk of serious harm to self or others, child protection, legal requirements).
+  - **Informed consent**.
+  - **Respect for autonomy**.
+  - **Non-judgemental attitude**.
+  - **Professional boundaries**: no personal, financial or sexual relationships; avoid over-involvement.
+  - **Competence**: work within your training, and refer when needed.
+  - **Cultural sensitivity**.
+  - **Do no harm**.
+
+## 2. The counselling process
+- Several models exist. **Gerard Egan's "Skilled Helper" model** has three stages:
+  1. **Exploration** ("What is going on?"): help the client tell their story, identify the key issues and "blind spots".
+  2. **Understanding / new perspectives** ("What do I want instead?"): explore possibilities and set goals.
+  3. **Action** ("How do I get there?"): develop strategies and plans, implement them and review.
+- **A practical sequence for health settings**:
+| Step | Activities |
+|---|---|
+| **1. Preparation** | Private, quiet space; enough time; read records; manage your own state of mind; arrange seating (at an angle, at eye level, no barrier) |
+| **2. Building rapport and contracting** | Greet, introduce yourself, explain purpose, time available and confidentiality (and its limits), obtain consent |
+| **3. Exploring the problem** | Open questions, active listening, reflecting, clarifying; understanding feelings, thoughts, context and the person's own ideas |
+| **4. Understanding and goal setting** | Summarise, help the person identify what matters most and set realistic goals |
+| **5. Exploring options and planning action** | Brainstorm options; weigh pros and cons; the person chooses; plan specific steps (who, what, when); identify barriers and supports |
+| **6. Ending the session** | Summarise; check feelings; agree next steps and follow-up; give information and resources |
+| **7. Follow-up and evaluation** | Review progress, adjust plans, refer if needed |
+| **8. Documentation** | Record key issues, plans, risk assessment and referrals (respecting confidentiality) |
+- **The GATHER model** (used in family planning and reproductive health counselling):
+  - **G**reet.
+  - **A**sk.
+  - **T**ell.
+  - **H**elp choose.
+  - **E**xplain.
+  - **R**eturn or refer.
+
+## 3. Core counselling micro-skills
+### 3.1 Building rapport
+- **Rapport** is a relationship of trust, mutual understanding and comfort. It is the foundation of all helping.
+- **Ways to build rapport**:
+  - A warm greeting.
+  - Using the person's preferred name.
+  - Introducing yourself.
+  - Showing genuine interest.
+  - Respecting culture.
+  - Appropriate small talk.
+  - Matching the person's pace.
+  - Being reliable (keeping appointments and promises).
+- **Non-verbal communication** – use **SOLER** (Egan):
+  - **S**it squarely (facing the person, or at a slight angle).
+  - **O**pen posture (no crossed arms).
+  - **L**ean slightly forward.
+  - **E**ye contact (appropriate to the culture).
+  - **R**elaxed manner.
+- **Other non-verbal cues**:
+  - A calm, warm **tone of voice**.
+  - Facial expressions that match the conversation.
+  - Nodding.
+  - Appropriate distance.
+  - Avoiding distractions (phone, computer screen, looking at the clock).
+  - Silence used purposefully.
+
+### 3.2 Active listening
+- **Active listening** means giving **full attention** to understand the speaker's words, feelings and meaning, and showing that you understand.
+- **Components**:
+  - **Attending**: full attention, SOLER.
+  - **Minimal encouragers**: "Mm-hmm", "Go on", "I see", nodding.
+  - **Paraphrasing**: restating the content in your own words.
+  - **Reflecting feelings**.
+  - **Clarifying**: "When you say 'bad', what do you mean?"
+  - **Summarising**.
+  - **Using silence**: allowing time to think and feel, without rushing to fill pauses.
+- **Barriers to listening**:
+  - Interrupting.
+  - Planning your reply while the person is talking.
+  - Judging.
+  - Giving advice too early.
+  - Distraction.
+  - Assumptions.
+  - Talking about yourself.
+  - Rushing.
+  - **Roadblocks to listening** (Thomas Gordon), such as ordering, warning, moralising, lecturing, criticising, reassuring falsely ("Don't worry, everything will be fine"), and changing the subject.
+
+### 3.3 Questioning
+| Type | Example | Use |
+|---|---|---|
+| **Open questions** | "How have things been since you came home from hospital?" "What worries you most?" | Encourage exploration and detail |
+| **Closed questions** | "Did you take your tablets today?" | Specific facts, checking, risk assessment |
+| **Probing questions** | "Can you tell me more about that?" | Explore further |
+| **Hypothetical questions** | "What would be different if…?" | Explore possibilities |
+| **Scaling questions** | "On a scale of 0 to 10, how confident are you that you can…?" | Measure feelings, motivation, progress |
+| **Leading questions** (avoid) | "You're not drinking any more, are you?" | Suggest the "right" answer – avoid |
+| **"Why" questions** (use carefully) | "Why didn't you take your medicine?" | Can sound accusing; prefer "What made it difficult to…?" |
+- Use **one question at a time**. Mostly use **open questions** early in the conversation and closed questions to clarify.
+
+### 3.4 Reflecting
+- **Reflecting content (paraphrasing)**: "So you have been trying to cut down, but the evenings are the hardest."
+- **Reflecting feelings**: "You sound frustrated that the treatment is taking so long." Name the emotion you hear, tentatively.
+- **Reflecting meaning**: "Being able to work matters a lot to you because it's how you support your family."
+- **Benefits**:
+  - Shows understanding.
+  - Helps the person hear and clarify their own thoughts.
+  - Builds empathy.
+  - Encourages them to continue.
+- **A useful empathic response structure**: "You feel [emotion] because [reason]."
+
+### 3.5 Summarising
+- **Summarising** pulls together the main points of what the person has said, at intervals and at the end of the session.
+- **Purposes**:
+  - Checking understanding.
+  - Showing that you have listened.
+  - Organising thoughts.
+  - Moving to the next phase.
+  - Closing the session.
+- **Example**: "Let me check I've understood. You're worried about managing your diabetes at work, especially with irregular meals. You'd like to try carrying snacks and checking your sugar at lunchtime, and we'll review this next week. Is that right?"
+
+### 3.6 Other skills
+- **Challenging (constructive confrontation)**: gently pointing out discrepancies, done respectfully and in a supportive relationship. Example: "You say your health is important, yet you haven't been able to attend the last three appointments. Can we talk about that?"
+- **Information-giving**:
+  - Give it in small amounts.
+  - Avoid jargon.
+  - Check understanding with **teach-back**.
+  - Use the "**Ask–Tell–Ask**" (or "Elicit–Provide–Elicit") technique: ask what they know, tell them the information, then ask what they make of it.
+- **Problem solving**:
+  1. Define the problem.
+  2. Brainstorm solutions.
+  3. Weigh the pros and cons.
+  4. Choose.
+  5. Plan.
+  6. Act.
+  7. Review.
+- **Goal setting**: SMART goals, chosen by the person.
+
+## 4. Motivational interviewing (MI) basics
+- **Motivational interviewing** (William Miller and Stephen Rollnick) is a **collaborative, person-centred conversation style for strengthening a person's own motivation and commitment to change**.
+- It was developed for alcohol problems and is now used for smoking, diet, exercise, adherence, diabetes and other behaviours.
+- **The "spirit" of MI** (remember **PACE**):
+  - **P**artnership: working together, not as the expert telling the person what to do.
+  - **A**cceptance: respecting the person's worth, autonomy and strengths.
+  - **C**ompassion: promoting the person's welfare.
+  - **E**vocation: drawing out the person's own reasons for change, rather than installing them.
+- **Ambivalence**: people often feel two ways about change ("I want to quit smoking, but it helps me relax"). MI helps resolve ambivalence **in the direction of change**.
+- **The righting reflex**: the helper's urge to fix things and argue for change ("You must stop drinking!"). It usually provokes **resistance (discord)** and makes the person argue for not changing. MI avoids it.
+- **Core skills – OARS**:
+  - **O**pen questions: "What would you like to be different about your health?"
+  - **A**ffirmations: recognising strengths and efforts. "You've already cut down from 20 to 10 cigarettes a day – that took real effort."
+  - **R**eflective listening: "You're worried about your children seeing you smoke."
+  - **S**ummaries: drawing together the person's reasons for change.
+- **Change talk vs sustain talk**:
+  - **Change talk**: the person's own statements in favour of change. Remember **DARN-CAT**:
+    - Preparatory: **D**esire ("I want to…"), **A**bility ("I could…"), **R**easons ("It would help my breathing"), **N**eed ("I have to…").
+    - Mobilising: **C**ommitment ("I will…"), **A**ctivation ("I'm ready to…"), **T**aking steps ("I bought nicotine patches").
+  - **Sustain talk**: statements for staying the same. **Elicit and reinforce change talk; do not argue against sustain talk.**
+- **Useful techniques**:
+  - **Importance and confidence rulers**: "On a scale of 0 to 10, how important is it for you to stop smoking?" Then: "Why a 6 and not a 3?" This elicits change talk. "What would it take to get to an 8?"
+  - **Decisional balance**: exploring the pros and cons of changing and of not changing.
+  - **Exploring goals and values**: "How does smoking fit with being a good role model for your children?"
+  - **Looking forward / looking back**: "How would you like things to be in a year?"
+  - **Asking permission** before giving information: "Would it be all right if I shared some information about…?"
+- **The four processes of MI**:
+  1. **Engaging**: building the relationship.
+  2. **Focusing**: agreeing on what to talk about.
+  3. **Evoking**: drawing out motivation.
+  4. **Planning**: developing commitment and a concrete plan.
+- **The Stages of Change model** (Prochaska and DiClemente) is often used alongside MI:
+| Stage | Description | Approach |
+|---|---|---|
+| **Precontemplation** | Not considering change | Raise awareness, give information gently, build rapport |
+| **Contemplation** | Ambivalent, thinking about change | Explore ambivalence, decisional balance, MI |
+| **Preparation** | Intending to change soon, planning | Help make a specific plan, set a date |
+| **Action** | Actively changing | Support, problem-solve, reinforce |
+| **Maintenance** | Sustaining change (more than 6 months) | Relapse prevention, reinforce benefits |
+| **Relapse** (or recycling) | Returning to old behaviour | Normalise, learn from it, re-engage without blame |
+
+## 5. Referral
+- **Refer when**:
+  - The problem is **beyond your competence** or role.
+  - There is a **risk**: suicidal thoughts, self-harm, risk to others, abuse, child protection concerns.
+  - There are signs of a **mental disorder** needing assessment (severe depression, psychosis, mania, dementia, substance dependence).
+  - Specialist services are needed (legal, financial, social welfare, specialist medical, rehabilitation).
+  - There is **no improvement** despite your support.
+  - There is a **conflict of interest** or a boundary problem.
+- **How to refer**:
+  1. Explain the reason honestly and positively: "I think talking to a specialist could really help with…" Avoid making the person feel rejected.
+  2. Obtain **consent** (except in emergencies or where the law requires otherwise).
+  3. Give clear information: who, where, how and the cost. Help to make the appointment if possible.
+  4. Share relevant information with the receiving service (with consent), in a referral letter.
+  5. **Follow up**: did the person attend? How are they?
+  6. **Document** the referral.
+- **Know your local referral network**:
+  - Doctors and psychiatrists.
+  - Clinical psychologists.
+  - Counsellors.
+  - Social workers.
+  - De-addiction centres.
+  - Helplines.
+  - Legal aid services.
+  - NGOs.
+  - Support groups.
+  - Emergency services.
+
+> In India: **Tele-MANAS (14416)** for mental health support; **District Mental Health Programme** services at district hospitals; **One Stop Centres (Sakhi)** and the **Women Helpline 181** for women facing violence; **Childline 1098** for children; **Elder Line 14567** for senior citizens; the **National Tobacco Quitline 1800-112-356**; and **District Legal Services Authorities** for free legal aid.
+
+## 6. Self-care and burnout prevention
+### 6.1 Why self-care matters
+- Health and care work is emotionally demanding. Workers face:
+  - Exposure to suffering and death.
+  - Heavy workloads.
+  - Long shifts.
+  - Violence.
+  - Moral dilemmas.
+  - Limited resources.
+- Burnout harms the worker, the team and **patient safety**.
+### 6.2 Related conditions
+| Condition | Description |
+|---|---|
+| **Burnout** (ICD-11 occupational phenomenon, not a medical condition) | Results from chronic workplace stress that has not been successfully managed: **exhaustion**, **mental distance or cynicism** about the job (depersonalisation), and **reduced professional efficacy** (Maslach's three dimensions) |
+| **Compassion fatigue** | Emotional and physical exhaustion from caring for suffering people, reducing the capacity to feel empathy |
+| **Secondary (vicarious) traumatic stress** | Trauma-like symptoms from exposure to others' traumatic experiences |
+| **Moral distress / moral injury** | Distress when one knows the right action but is prevented from taking it, or acts against one's values |
+- **Warning signs**:
+  - Constant tiredness.
+  - Dreading work.
+  - Irritability.
+  - Cynicism towards patients.
+  - Feeling ineffective.
+  - Poor concentration.
+  - Sleep problems.
+  - Withdrawal.
+  - Increased alcohol or substance use.
+  - Frequent illness.
+  - Loss of meaning.
+### 6.3 Individual self-care strategies
+- **Physical**: adequate sleep, regular meals, hydration, exercise, breaks during shifts, health check-ups.
+- **Emotional**:
+  - Acknowledge your feelings.
+  - Talk to trusted colleagues, friends or family.
+  - Journaling.
+  - Mindfulness and relaxation.
+  - Humour.
+  - Seek counselling when needed. **Seeking help is a strength.**
+- **Professional**:
+  - Set realistic goals.
+  - Prioritise.
+  - Learn to say no.
+  - Take your leave.
+  - Keep boundaries between work and home.
+  - Continuing learning.
+  - Seek supervision and **reflective practice**.
+  - Celebrate successes.
+- **Social and spiritual**:
+  - Time with loved ones.
+  - Hobbies.
+  - Spiritual or religious practices.
+  - Connection with your values and sense of purpose.
+- **After difficult events**: take a short break, talk it through, and attend a team **debrief** (for example a "hot debrief" after a resuscitation).
+- **Peer support programmes** (for example **Schwartz Rounds**, where staff discuss the emotional and social aspects of care).
+### 6.4 Organisational responsibilities
+- Safe staffing.
+- Reasonable workloads and rosters.
+- Breaks and rest areas.
+- Protection from **violence** and harassment.
+- **Supportive supervision**.
+- **Employee assistance programmes** (confidential counselling).
+- Recognition.
+- Involvement in decisions.
+- Fair policies.
+- A **psychologically safe** culture.
+- Training in resilience and communication.
+- WHO and the ILO publish guidelines on mental health at work (2022) and on protecting health workers' mental health.
+
+## Summary
+- Counselling is a collaborative, confidential helping relationship that enables people to find their own solutions. Rogers' core conditions are empathy, unconditional positive regard and congruence. Follow ethics: confidentiality and its limits, consent, boundaries, competence.
+- The process runs through preparation, rapport and contracting, exploration, understanding and goals, options and action planning, ending, follow-up and documentation (Egan's skilled helper model; GATHER).
+- Micro-skills: rapport (SOLER), active listening (attending, encouragers, paraphrasing, silence), open questions, reflecting content, feelings and meaning, summarising, gentle challenging, Ask–Tell–Ask and problem solving.
+- Motivational interviewing: the spirit is PACE; avoid the righting reflex; use OARS; elicit change talk (DARN-CAT) with rulers and decisional balance; move through engaging, focusing, evoking and planning; match the stage of change.
+- Refer when a problem is beyond your competence, involves risk, suggests a mental disorder or needs specialist services. Refer with explanation, consent, clear information, follow-up and documentation.
+- Prevent burnout (exhaustion, cynicism, reduced efficacy), compassion fatigue and moral distress through self-care, peer support, supervision and organisational support.
+
+## Check your understanding
+1. What are Carl Rogers' three core conditions?
+2. Distinguish empathy from sympathy, with examples.
+3. Describe the three stages of Egan's Skilled Helper model.
+4. What does SOLER stand for?
+5. List five barriers or "roadblocks" to listening.
+6. Convert this closed question into an open one: "Are you worried about the operation?"
+7. Write a reflection of feeling for: "I've been taking my insulin every day and my sugar is still high. I don't know why I bother."
+8. What do OARS and DARN-CAT stand for in motivational interviewing?
+9. A patient says their motivation to exercise is 4 out of 10. What would you ask next?
+10. List five situations requiring referral.
+11. What are the three dimensions of burnout?
+
+## Answers
+1. Empathy, unconditional positive regard, congruence (genuineness).
+2. Empathy is understanding and sharing the person's perspective, for example "It sounds like you're feeling overwhelmed." Sympathy is feeling sorry for them, which can sound like pity, for example "You poor thing."
+3. Exploration (what is going on), new perspectives and goal setting (what do I want instead), action (how do I get there).
+4. Sit squarely, Open posture, Lean forward, Eye contact, Relaxed.
+5. Any five: interrupting, judging, giving advice too early, false reassurance, changing the subject, moralising, distraction, talking about yourself, rushing.
+6. For example: "How are you feeling about the operation?" or "What thoughts do you have about the operation?"
+7. For example: "You feel discouraged because you've been working hard with your insulin and the results aren't showing."
+8. OARS: Open questions, Affirmations, Reflective listening, Summaries. DARN-CAT: Desire, Ability, Reasons, Need, Commitment, Activation, Taking steps.
+9. "Why a 4 and not a 1?" (to elicit change talk) and "What would help you move to a 6?"
+10. Any five: problems beyond your competence, suicidal thoughts or self-harm, risk to others, abuse or child protection concerns, signs of a mental disorder, need for specialist services, no improvement, boundary problems.
+11. Exhaustion, mental distance or cynicism (depersonalisation), reduced professional efficacy.
+
+=== Practical Guide – Psychology, Mental Health & Counselling Skills
+## How to use this guide
+Practise these skills in pairs and small groups using role-plays and case scenarios. Never use real patients' identifiable stories. Your trainer observes and signs each item when you demonstrate it competently. Critical items are marked ★.
+
+## 1. Counselling role-play
+- ★ Prepares the setting, introduces themselves, explains the purpose and confidentiality (including its limits), and obtains consent.
+- ★ Uses SOLER and appropriate non-verbal communication throughout.
+- Uses mainly open questions, with closed questions to clarify.
+- ★ Reflects content and feelings accurately at least three times and summarises at the end.
+- Helps the "client" set a realistic SMART goal and an action plan, and agrees follow-up.
+- Avoids roadblocks (advice-giving too early, false reassurance, judging).
+
+## 2. Active-listening exercise
+- In a timed pairs exercise (for example 5 minutes), listens without interrupting and then summarises the speaker's main points and feelings accurately.
+- Identifies their own listening barriers from feedback.
+
+## 3. Motivational interviewing practice
+- ★ Uses OARS in a lifestyle-change role-play (for example smoking, diet, exercise or medication adherence).
+- Uses importance and confidence rulers and asks follow-up questions to elicit change talk.
+- Recognises change talk and sustain talk and avoids the righting reflex.
+- Identifies the person's stage of change and chooses an appropriate approach.
+
+## 4. Mental health first-aid scenarios
+- ★ Responds to a simulated person with suicidal thoughts: asks directly, listens, assesses the plan and means, ensures safety, connects to help (including Tele-MANAS 14416 or local services) and documents.
+- ★ Supports a simulated person having a panic attack, using calm reassurance, slow breathing and grounding, while excluding a medical emergency.
+- Responds appropriately to a person experiencing psychosis or a person with dementia who is agitated.
+- Demonstrates the ALGEE action plan and the Look–Listen–Link principles of psychological first aid.
+- Uses the PHQ-2 or PHQ-9 correctly in a simulated screening and knows the action for a positive item 9.
+
+## 5. Case discussion
+- Presents a case (de-identified or simulated) applying the biopsychosocial model: illness behaviour, emotional reactions, coping, family impact, stigma and the support or referral needed.
+- Identifies the defence mechanisms and grief reactions shown and suggests supportive responses.
+
+## 6. Stress-management techniques
+- ★ Teaches a peer slow diaphragmatic breathing and progressive muscle relaxation.
+- Demonstrates the 5-4-3-2-1 grounding technique.
+- Prepares a personal self-care and burnout-prevention plan, identifying warning signs and supports.
+
+## Self-check: am I ready?
+- I understand basic psychological processes and human development, and use them to communicate at the right level.
+- I recognise and respond supportively to emotional reactions to illness, stress, pain and grief.
+- I can recognise common mental health problems, respond to suicide risk and refer appropriately.
+- I can use core counselling skills and motivational interviewing in everyday care.
+- I know the key provisions of the Mental Healthcare Act, 2017 and challenge stigma.
+- I look after my own mental health and support my colleagues.

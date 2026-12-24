@@ -1,0 +1,1328 @@
+SUBJECT: Ageing Process & Healthy Ageing
+
+=== Unit 1 – Demography of Ageing: Study Notes
+## What you will learn in this unit
+- Population ageing in the world and in India
+- Life expectancy and healthy life expectancy
+- The feminisation of ageing
+- Living arrangements of older people
+- Economic dependency and old-age support
+- The UN Decade of Healthy Ageing (2021–2030)
+
+> Why this matters to you: the world is getting older. Soon, older people will be the largest group of patients in hospitals, clinics and homes. Knowing who they are, how they live and what they need helps you plan and deliver care that respects them.
+
+## 1. Who is an "older person"?
+- The **United Nations** commonly uses **60 years and above** for "older persons". Many high-income countries use **65 years** for statistics.
+- Older age is often divided into:
+  - **Young-old**: about 60–74 years.
+  - **Old-old**: about 75–84 years.
+  - **Oldest-old**: 85 years and over.
+- The oldest-old is the fastest-growing group.
+- **Chronological age** (years lived) differs from **biological age** (the body's functional state) and **functional age** (what a person can do). Two 75-year-olds can be very different.
+- **Gerontology** is the study of ageing (biological, psychological and social).
+- **Geriatrics** is the medical specialty caring for older people.
+
+## 2. Population ageing in the world
+- **Population ageing** is the increasing proportion of older people in a population. It is caused mainly by:
+  - **Falling fertility**: fewer children.
+  - **Increasing longevity**: falling death rates and longer lives.
+- **Global facts** (WHO and UN estimates):
+  - By **2030**, about **1 in 6 people** in the world will be aged 60 or over.
+  - The number of people aged 60+ is expected to rise from about **1 billion in 2020** to about **1.4 billion by 2030** and about **2.1 billion by 2050**.
+  - The number aged **80+** is expected to triple between 2020 and 2050, to about **426 million**.
+  - Around **two-thirds** of older people will live in **low- and middle-income countries** by 2050. These countries are ageing **much faster** than Europe did. France took about 150 years for its share of people aged 60+ to rise from 10 % to 20 %. Countries such as Brazil, China and India are expected to take only a little over 20 years.
+- **Demographic transition**:
+  1. High birth and death rates.
+  2. Falling death rates.
+  3. Falling birth rates.
+  4. Low birth and death rates, with an ageing population.
+- **Population pyramid**: it changes from a broad base (many young people) to a **rectangular** or even **inverted** shape (many older people).
+- **Dependency ratios**:
+  - **Old-age dependency ratio** = (population aged 65+ ÷ population aged 15–64) × 100. Some reports use 60+ and 15–59.
+  - **Total dependency ratio** includes both children and older people.
+- **Ageing index** = (number of older people ÷ number of children under 15) × 100.
+
+## 3. Population ageing in India
+> In India:
+> - The **Report of the Technical Group on Population Projections (2020)** and the **India Ageing Report 2023** (UNFPA and the International Institute for Population Sciences) estimate that people aged 60+ were about **10 %** of the population (around 149 million) in 2022. This share is projected to rise to about **20 %** (around 347 million) by **2050**.
+> - The share of older people is higher in southern states (for example **Kerala**) and in some northern states such as Himachal Pradesh and Punjab. It is lower in states like Bihar and Uttar Pradesh.
+> - The **Longitudinal Ageing Study in India (LASI)**, Wave 1 (2017–18), surveyed more than 70,000 people aged 45 and above. It is a key source of data on health, economic and social conditions in later life.
+> - Many older people live with **chronic diseases**. LASI found a high prevalence of hypertension, diabetes, joint problems and multimorbidity. A large proportion also reported limitations in daily activities.
+
+## 4. Life expectancy and healthy life expectancy
+- **Life expectancy at birth**: the average number of years a newborn is expected to live if current death rates remain the same.
+  - Global life expectancy has risen to the low 70s.
+  - It is higher in high-income countries (often over 80 years).
+  - India's life expectancy at birth is around **70 years**, according to recent official estimates.
+- **Life expectancy at age 60**: the average number of further years expected at 60. This matters more for planning services for older people.
+- **Healthy life expectancy (HALE)**: the number of years expected to be lived in **good health**.
+  - The gap between life expectancy and HALE is time lived with illness or disability, often about 9–10 years globally.
+  - The aim of healthy ageing is to **add life to years**, not just years to life.
+- **Compression of morbidity** (James Fries): the idea that illness and disability can be squeezed into a shorter period at the end of life, through healthy lifestyles and prevention.
+
+## 5. Feminisation of ageing
+- **Women live longer than men** in almost all countries, by about 4–5 years on average globally.
+- So **older populations contain more women than men**, especially among the oldest-old.
+- **Consequences**:
+  - More older women are **widowed** and live alone.
+  - Many older women have had **less education**, **less paid work**, **fewer pensions** and **fewer assets**. This makes them economically vulnerable.
+  - Women live longer, but often with **more years of disability** (for example from osteoporosis, arthritis and dementia).
+  - Older women may face both **ageism and sexism**. Widows may also face social restrictions in some communities.
+  - Many older women are also **caregivers** for spouses or grandchildren.
+- **Implications**:
+  - Pensions and social security for women.
+  - Programmes for widows.
+  - Osteoporosis screening.
+  - Women-friendly health services.
+  - Protection from abuse.
+
+## 6. Living arrangements
+- **Types of living arrangements**:
+  - With a spouse only.
+  - With children and grandchildren (joint or extended families).
+  - Alone.
+  - With other relatives.
+  - In institutions: old-age homes, assisted living, nursing homes, long-term care facilities.
+- **Trends**:
+  - Urbanisation.
+  - Migration of young people for work.
+  - Smaller families.
+  - More women in the workforce.
+  - Changing values.
+- These trends mean more older people live **alone or only with a spouse**. Many are "**left-behind**" parents in rural areas whose children have migrated.
+- **Risks of living alone**:
+  - Loneliness.
+  - Falls without help.
+  - Poor nutrition.
+  - Missed medicines.
+  - Vulnerability to abuse and fraud.
+- **Support options**:
+  - Home care.
+  - Day-care centres.
+  - Community volunteers.
+  - Telehealth.
+  - Emergency alarms.
+  - Senior citizen associations.
+  - Regular checks by health workers.
+
+> In India: most older people still live with their families. However, the share living alone or only with a spouse is rising, especially in states like Kerala and Tamil Nadu.
+
+## 7. Economic dependency and old-age support
+- Many older people depend on **family, savings, pensions or continued work**.
+- Health costs rise with age. Chronic disease and hospitalisation can push families into poverty, through **catastrophic health expenditure**.
+- **Sources of support**:
+  - **Contributory pensions** (employment-linked).
+  - **Social (non-contributory) pensions**.
+  - Health insurance.
+  - Family support.
+  - Savings.
+  - Continued work: many older people in informal sectors work as long as they can.
+- **International frameworks**:
+  - The **Madrid International Plan of Action on Ageing (MIPAA, 2002)** sets three priority directions:
+    1. Older persons and development.
+    2. Advancing health and well-being into old age.
+    3. Ensuring enabling and supportive environments.
+  - The **UN Principles for Older Persons (1991)**: **independence, participation, care, self-fulfilment and dignity**.
+
+> In India:
+> - The **National Policy on Older Persons (1999)** and the **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** place a legal duty on children and relatives to maintain senior citizens. Maintenance Tribunals hear claims.
+> - The **Indira Gandhi National Old Age Pension Scheme (IGNOAPS)** under the National Social Assistance Programme gives monthly pensions to older people below the poverty line. States add their own top-ups.
+> - The **Atal Pension Yojana** and the **Pradhan Mantri Vaya Vandana Yojana** support retirement income.
+> - **AB PM-JAY** health cover has been extended to **all citizens aged 70 and above**, regardless of income, through the **Ayushman Vay Vandana card** (announced in 2024).
+> - The **Elder Line (14567)** is a national helpline for senior citizens.
+> - Under the **National Programme for Health Care of the Elderly (NPHCE)**, geriatric services are provided from health and wellness centres up to district hospitals and regional geriatric centres. National Centres for Ageing operate at AIIMS New Delhi and Madras Medical College, Chennai.
+
+## 8. The UN Decade of Healthy Ageing (2021–2030)
+- The UN General Assembly declared **2021–2030 the Decade of Healthy Ageing**. WHO leads it, together with other UN agencies, governments, civil society and the private sector. It builds on the WHO *Global Strategy and Action Plan on Ageing and Health* (2016–2020).
+- **Healthy ageing** (WHO) is "the process of developing and maintaining the **functional ability** that enables well-being in older age".
+- **Four action areas**:
+  1. **Change how we think, feel and act towards age and ageing**: combat **ageism**.
+  2. **Ensure that communities foster the abilities of older people**: age-friendly cities and communities.
+  3. **Deliver person-centred integrated care and primary health services** that are responsive to older people (for example WHO **ICOPE**).
+  4. **Provide access to long-term care** for older people who need it.
+- **Enablers**:
+  - Meaningful engagement of older people.
+  - Leadership and capacity building.
+  - Connecting stakeholders.
+  - Data, research and innovation.
+  - Investment.
+- **Age-friendly cities and communities**: the WHO Global Network covers eight domains:
+  - Outdoor spaces and buildings.
+  - Transportation.
+  - Housing.
+  - Social participation.
+  - Respect and social inclusion.
+  - Civic participation and employment.
+  - Communication and information.
+  - Community support and health services.
+
+## Summary
+- Older persons are usually defined as aged 60+ (UN) or 65+. Chronological, biological and functional age differ.
+- Populations age because of falling fertility and rising longevity. By 2030, 1 in 6 people worldwide will be 60+, and low- and middle-income countries are ageing fastest.
+- In India, about 10 % of people were 60+ in 2022, projected to reach about 20 % by 2050. LASI provides key data.
+- Healthy life expectancy is shorter than life expectancy. The goal is to add healthy years.
+- Ageing is feminised: older women live longer but are more likely to be widowed, poorer and living with disability.
+- Living arrangements are shifting towards living alone or with a spouse only, which increases the need for community support.
+- Economic security comes from pensions, family, savings and work. Health costs can be catastrophic. MIPAA, the UN Principles and Indian laws and schemes support older people.
+- The Decade of Healthy Ageing (2021–2030) focuses on combating ageism, age-friendly communities, integrated care (ICOPE) and long-term care.
+
+## Check your understanding
+1. What age is commonly used to define older persons by the UN?
+2. What are the two main causes of population ageing?
+3. What proportion of the world's population will be aged 60+ by 2030?
+4. Define healthy life expectancy and explain why it matters.
+5. What is meant by the "feminisation of ageing"? Give two consequences.
+6. Give three risks for older people living alone.
+7. Name the four action areas of the Decade of Healthy Ageing.
+8. What is the WHO definition of healthy ageing?
+
+## Answers
+1. 60 years and above.
+2. Falling fertility and increasing longevity (falling death rates).
+3. About 1 in 6.
+4. The number of years expected to be lived in good health. It shows quality of life, not just length of life, and helps plan prevention and services.
+5. Older populations contain more women because women live longer. Consequences: more widowhood, living alone, poverty and years with disability.
+6. Any three: loneliness, falls without help, poor nutrition, missed medicines, abuse and fraud.
+7. Changing attitudes to ageing (combating ageism); age-friendly communities; person-centred integrated care and primary health care; access to long-term care.
+8. The process of developing and maintaining the functional ability that enables well-being in older age.
+
+=== Unit 2 – Biological Changes with Ageing: Study Notes
+## What you will learn in this unit
+- Theories of biological ageing
+- Changes in skin, bones, joints and muscles
+- Cardiovascular and respiratory changes
+- Sensory changes: vision and hearing
+- Changes in digestion, bladder, kidneys and sleep
+- Normal ageing versus disease
+
+> Why this matters to you: many changes in older people are part of normal ageing, but many are not. "It's just old age" is one of the most dangerous phrases in healthcare. Knowing what is normal helps you spot illness early, adjust your care and explain changes kindly to older people and their families.
+
+## 1. Theories of ageing
+- No single theory explains ageing. Ageing probably results from many interacting processes.
+| Group | Theory | Key idea |
+|---|---|---|
+| **Programmed theories** | **Genetic / programmed longevity** | Ageing follows a genetic timetable |
+| | **Telomere theory** | Telomeres (protective caps at the ends of chromosomes) shorten with each cell division; when they become too short, cells stop dividing (**senescence**) – the **Hayflick limit** (cells divide about 40–60 times) |
+| | **Endocrine theory** | Hormonal changes (growth hormone, sex hormones, insulin signalling) regulate ageing |
+| | **Immunological theory** | The immune system declines (**immunosenescence**), increasing infections, cancer and autoimmunity; chronic low-grade inflammation ("**inflammaging**") contributes |
+| **Damage (error) theories** | **Free radical / oxidative stress theory** (Harman) | Reactive oxygen species damage DNA, proteins and lipids over time |
+| | **Wear and tear theory** | Cells and tissues wear out with repeated use |
+| | **Cross-linking theory** | Proteins such as collagen become cross-linked and stiff (for example by glycation – advanced glycation end-products) |
+| | **DNA damage / somatic mutation theory** | Accumulated DNA damage and mutations impair cell function |
+| | **Mitochondrial theory** | Damaged mitochondria produce less energy and more free radicals |
+- **The "hallmarks of ageing"** (López-Otín and colleagues, 2013, updated 2023) bring these ideas together:
+  - Genomic instability.
+  - Telomere attrition.
+  - Epigenetic changes.
+  - Loss of protein balance.
+  - Mitochondrial dysfunction.
+  - Cellular senescence.
+  - Stem cell exhaustion.
+  - Altered intercellular communication.
+  - Chronic inflammation, and others.
+- **Lifestyle influences ageing**. Physical activity, good nutrition, not smoking, limited alcohol, social engagement and sleep can slow functional decline.
+
+## 2. Skin, hair and nails
+- **Changes**:
+  - The skin becomes **thinner, drier and less elastic**, with less collagen and elastin. This causes wrinkles.
+  - There is less fat under the skin, so the skin gives less insulation and cushioning.
+  - Blood vessels become fragile, so bruising is easy (senile purpura).
+  - Sweat glands become less active, which reduces heat tolerance.
+  - Wound healing is slower.
+  - Vitamin D production in the skin falls.
+  - Age spots appear.
+  - Hair turns grey and thins.
+  - Nails grow more slowly and become brittle.
+- **Clinical implications**:
+  - Higher risk of **pressure injuries**, **skin tears**, dry skin and itching, and heat stroke and hypothermia.
+  - Delayed healing.
+- **Care**:
+  - Gentle handling. Avoid adhesive tapes on fragile skin.
+  - Moisturise.
+  - Reposition regularly.
+  - Protect from the sun.
+  - Maintain good nutrition and hydration.
+
+## 3. Bones, joints and muscles
+- **Bones**:
+  - Bone mass falls after peak bone mass, which is reached in early adulthood. The loss speeds up in women after menopause (oestrogen loss).
+  - This can lead to **osteopenia** and **osteoporosis**, with fractures of the hip, spine and wrist.
+  - Loss of height from vertebral compression; **kyphosis** (stooped posture).
+- **Joints**:
+  - Cartilage thins.
+  - Joints become stiffer.
+  - **Osteoarthritis** becomes more common (knees, hips, hands).
+- **Muscles**:
+  - **Sarcopenia**: an age-related loss of muscle mass, strength and function. It can begin from about the fourth decade and speeds up after 60–70.
+  - Fast-twitch fibres are lost, which reduces power and reaction speed.
+  - Sarcopenia contributes to weakness, falls, frailty and disability.
+- **Frailty**:
+  - A state of increased vulnerability to stressors due to reduced physiological reserve.
+  - **Fried's frailty phenotype** has five criteria. A person meeting **3 or more** is frail; 1–2 is pre-frail:
+    1. Unintentional weight loss.
+    2. Exhaustion.
+    3. Weakness (grip strength).
+    4. Slow walking speed.
+    5. Low physical activity.
+  - Frailty predicts falls, hospitalisation, disability and death, but it can be **prevented and partly reversed** with exercise (especially resistance training), nutrition (adequate protein) and treating underlying causes.
+- **Care**:
+  - Resistance and balance exercises.
+  - Adequate protein, calcium and vitamin D.
+  - Fall prevention.
+  - Osteoporosis assessment.
+  - Safe mobility aids.
+
+## 4. Cardiovascular system
+- **Changes**:
+  - **Arteries stiffen** (loss of elastin, more collagen, calcification). This raises **systolic blood pressure** and pulse pressure.
+  - The left ventricle wall thickens, and the heart fills more slowly (diastolic dysfunction).
+  - The heart's maximum rate and output fall during exercise (**maximum heart rate** falls with age; a rough estimate is 220 − age).
+  - The heart responds less to adrenaline-type stimulation.
+  - **Baroreceptor sensitivity** falls, so **orthostatic (postural) hypotension** becomes more common. This means dizziness or falls on standing.
+  - Conduction system changes make **atrial fibrillation** and heart block more common.
+  - Valves thicken (aortic sclerosis or stenosis).
+- **Clinical implications**:
+  - Higher risk of hypertension, heart failure, arrhythmias, stroke and falls from postural hypotension.
+  - Heart attacks may present **atypically** (breathlessness, confusion or fatigue instead of chest pain).
+- **Care**:
+  - Measure **lying and standing BP** in people who fall or feel dizzy.
+  - Encourage slow position changes.
+  - Regular exercise.
+  - Manage risk factors.
+
+## 5. Respiratory system
+- **Changes**:
+  - The chest wall becomes stiffer (calcified costal cartilages, kyphosis).
+  - Respiratory muscles weaken.
+  - The lungs lose elasticity, and air spaces enlarge.
+  - **Vital capacity** and **FEV₁** fall. Residual volume rises.
+  - The cough reflex and mucociliary clearance become less effective.
+  - Gas exchange falls slightly, so arterial oxygen falls slightly with age.
+  - The body responds less to low oxygen and high carbon dioxide.
+- **Clinical implications**:
+  - Higher risk of **pneumonia** (including **aspiration pneumonia**).
+  - Less reserve during illness or surgery.
+  - Breathlessness on exertion.
+- **Care**:
+  - Vaccination (influenza, pneumococcal and others; see Unit 4).
+  - Deep breathing and mobilisation.
+  - Upright positioning during meals.
+  - Smoking cessation.
+
+## 6. Sensory changes
+### 6.1 Vision
+- **Presbyopia**: the lens loses flexibility, making it hard to focus on near objects. It starts around the 40s and is corrected with reading glasses.
+- **Other changes**:
+  - Smaller pupils, so less light reaches the retina. Older people need **more light**.
+  - Slower adaptation to darkness and glare.
+  - Reduced colour discrimination (especially blue and green).
+  - Reduced contrast sensitivity.
+  - Dry eyes.
+- **Common eye diseases** (not normal ageing, but more common):
+  - **Cataract**: the commonest cause of blindness worldwide and treatable by surgery.
+  - **Glaucoma**: raised eye pressure damaging the optic nerve. It is silent until late, so screen for it.
+  - **Age-related macular degeneration**: loss of central vision.
+  - **Diabetic retinopathy**.
+- **Care**:
+  - Good, even lighting without glare.
+  - Large print and high contrast.
+  - Make sure glasses are clean and worn.
+  - Regular eye checks.
+  - Clear the clutter, and use contrasting colours on steps and edges.
+
+### 6.2 Hearing
+- **Presbycusis**: an age-related, gradual, **bilateral hearing loss**. It affects **high-frequency sounds** first, so consonants (s, f, th) and voices in noisy places are hard to hear.
+- **Prevalence**: WHO estimates that **over 25 % of people over 60** have disabling hearing loss.
+- Earwax build-up is common and easily treated.
+- **Tinnitus**: ringing in the ears.
+- **Consequences**:
+  - Communication difficulty.
+  - Social isolation.
+  - Depression.
+  - Misdiagnosis as confusion.
+  - Higher risk of **dementia**. Hearing loss is one of the largest modifiable risk factors identified by the *Lancet Commission on dementia*.
+- **Care and communication**:
+  1. Face the person in good light.
+  2. Get their attention first.
+  3. Reduce background noise.
+  4. Speak clearly and slightly slower, at a normal or slightly louder volume (do **not shout**).
+  5. Rephrase rather than repeat.
+  6. Use written notes or pictures.
+  7. Check hearing aids are in, switched on and working.
+  8. Refer for hearing assessment.
+
+### 6.3 Other senses
+- **Taste and smell decline**. This can reduce appetite and cause excess salt or sugar use. It also creates safety risks (failing to smell gas or spoiled food).
+- **Touch and pain perception** may decrease (so burns from hot water bottles are a risk).
+- **Proprioception** (the sense of body position) declines, which contributes to falls.
+
+## 7. Digestive system and nutrition-related changes
+- **Changes**:
+  - Teeth may be lost (tooth loss is not inevitable; it is mostly due to disease).
+  - Gum disease.
+  - Dry mouth (often caused by medicines).
+  - Slower swallowing. **Dysphagia** is more common after stroke and in Parkinson's disease and dementia.
+  - The stomach produces less acid, which reduces absorption of **vitamin B12**, iron and calcium.
+  - The gut moves more slowly, so **constipation** is common (also from low fibre, low fluid intake, immobility and medicines).
+  - The liver is smaller and blood flow through it falls, so some medicines are broken down more slowly.
+  - Appetite falls ("**anorexia of ageing**").
+- **Care**:
+  - Oral health and dentures.
+  - Food texture appropriate to the person.
+  - Fibre and fluids.
+  - Screening for dysphagia and malnutrition.
+  - Review of medicines.
+
+## 8. Kidneys and bladder
+- **Kidneys**:
+  - Kidney mass and the number of filtering units (nephrons) fall.
+  - The **glomerular filtration rate (GFR) declines** with age, on average by about 1 mL/min/1.73 m² per year after middle age (with wide individual variation).
+  - The kidneys are less able to concentrate urine and conserve water and sodium.
+- **Clinical implications of the kidney changes**:
+  - **Medicines cleared by the kidneys** (for example many antibiotics, digoxin, some diabetes drugs) may build up, so **doses need adjustment** based on estimated kidney function.
+  - Higher risk of **dehydration** and electrolyte imbalance.
+  - Serum creatinine may look "normal" despite reduced function, because older people have less muscle mass.
+- **Bladder**:
+  - Bladder capacity falls.
+  - Bladder muscle contractions may be involuntary (overactive bladder).
+  - The bladder empties less completely.
+  - **Men**: the prostate enlarges (benign prostatic hyperplasia), causing urinary hesitancy, frequency, nocturia and retention.
+  - **Women**: pelvic floor weakness and menopause-related changes lead to stress incontinence.
+  - **Nocturia** (waking at night to pass urine) becomes common.
+- **Urinary incontinence** is common but **not a normal part of ageing**, and it is often treatable. Remember the causes of reversible (transient) incontinence as **DIAPPERS**:
+  - **D**elirium.
+  - **I**nfection.
+  - **A**trophic vaginitis/urethritis.
+  - **P**harmaceuticals (medicines).
+  - **P**sychological causes.
+  - **E**xcess urine output.
+  - **R**estricted mobility.
+  - **S**tool impaction.
+- **Thirst sensation is reduced**, so encourage regular fluid intake unless restricted.
+
+## 9. Nervous system, cognition and sleep
+- **Nervous system**:
+  - The brain loses some volume.
+  - Processing speed slows and reaction times increase.
+  - Some decline occurs in short-term memory recall and multitasking.
+  - Knowledge, vocabulary and wisdom (**crystallised intelligence**) are usually maintained (see Unit 3).
+  - Balance and gait change.
+  - Temperature regulation weakens.
+- **Sleep**:
+  - Sleep becomes **lighter and more fragmented**, with less deep (slow-wave) sleep and more night-time waking.
+  - Older people tend to sleep and wake **earlier** (advanced sleep phase).
+  - Daytime napping increases.
+  - Total sleep need does not fall much. Most adults, including older adults, need about 7–8 hours.
+- **Common sleep problems**:
+  - Insomnia.
+  - Sleep apnoea.
+  - Restless legs syndrome.
+  - Nocturia.
+  - Pain.
+  - Depression.
+  - Medicines.
+- **Sleep hygiene**:
+  - Regular sleep and wake times.
+  - Daytime activity and light exposure.
+  - Limit caffeine and alcohol.
+  - A quiet, dark, comfortable room.
+  - Limit long naps.
+  - Avoid heavy meals late in the evening.
+- **Sedative sleeping pills** (for example benzodiazepines) increase the risk of falls, confusion and dependence in older people. Avoid them where possible; the AGS **Beers Criteria** list them as potentially inappropriate.
+
+## 10. Immune and endocrine changes
+- **Immunosenescence**:
+  - Older people respond less well to vaccines.
+  - They are more prone to infections, and infections may present atypically, **without fever**, with confusion or falls.
+- **Endocrine changes**:
+  - **Menopause** in women.
+  - Gradual testosterone decline in men.
+  - Insulin resistance increases (diabetes is more common).
+  - Thyroid disorders become more common and may present atypically.
+  - Vitamin D deficiency is common.
+
+## 11. Normal ageing versus disease
+- **Atypical presentation**:
+  - Older people often present with "**geriatric giants**" or **geriatric syndromes** rather than classic symptoms.
+  - Examples: an infection may show as **confusion, falls, incontinence or loss of function** instead of fever.
+- **Geriatric syndromes**:
+  - **Falls**.
+  - **Delirium** (acute confusion).
+  - **Dementia**.
+  - **Incontinence**.
+  - **Immobility**.
+  - **Frailty**.
+  - **Polypharmacy** (taking many medicines, commonly 5 or more).
+  - **Malnutrition**.
+  - **Pressure injuries**.
+  - **Sensory impairment**.
+- **Golden rule**: **a sudden change in function or behaviour is never "just old age"**. It needs assessment.
+- **Medicines and ageing**:
+  - Changes in body composition (more fat, less water), liver and kidney function mean older people are more sensitive to many drugs.
+  - "**Start low, go slow**".
+  - Review medicines regularly. Tools include the **Beers Criteria** (American Geriatrics Society) and **STOPP/START** (screening tools for potentially inappropriate medicines and omissions).
+
+## Summary
+- Ageing results from programmed processes (genes, telomeres, hormones, immunity) and accumulated damage (oxidative stress, cross-linking, DNA and mitochondrial damage). Lifestyle modifies it.
+- Skin becomes thin and fragile, with a risk of pressure injuries and temperature intolerance. Bones lose density (osteoporosis), joints stiffen, and muscles weaken (sarcopenia). Frailty can be prevented and partly reversed.
+- Arteries stiffen (higher systolic BP), heart reserve falls and postural hypotension is common. Lungs lose elasticity and cough weakens, increasing the risk of pneumonia.
+- Vision changes include presbyopia, a need for more light, glare sensitivity, and cataract, glaucoma and macular degeneration. Presbycusis affects high frequencies and is linked to isolation and dementia. Communicate face to face without shouting.
+- Digestion, kidney function (lower GFR; adjust drug doses), bladder control and sleep all change. Incontinence and confusion are not normal; look for reversible causes (DIAPPERS).
+- Infections and illness often present atypically. Watch for geriatric syndromes and polypharmacy; "start low, go slow".
+
+## Check your understanding
+1. Explain the telomere theory and the free radical theory of ageing.
+2. What is sarcopenia and why does it matter?
+3. List the five criteria of Fried's frailty phenotype.
+4. Why do older people often develop postural hypotension, and how can you check for it?
+5. What is presbycusis? Give five tips for communicating with an older person who has hearing loss.
+6. Why may medicine doses need adjustment in older people?
+7. What does DIAPPERS stand for?
+8. Why is "it's just old age" a dangerous assumption? Give an example.
+
+## Answers
+1. Telomere theory: telomeres shorten with each cell division until cells stop dividing (senescence). Free radical theory: reactive oxygen species damage DNA, proteins and lipids over time.
+2. Age-related loss of muscle mass, strength and function. It causes weakness, falls, frailty and disability.
+3. Unintentional weight loss, exhaustion, weakness (grip strength), slow walking speed, low physical activity.
+4. Baroreceptor sensitivity falls and arteries stiffen. Check by measuring BP lying down and again after standing for 1–3 minutes.
+5. Presbycusis is age-related, bilateral, high-frequency hearing loss. Tips (any five): face the person in good light, get their attention, reduce noise, speak clearly without shouting, rephrase, use written notes, check hearing aids.
+6. Kidney and liver function fall and body composition changes, so drugs may accumulate and side effects increase.
+7. Delirium, Infection, Atrophic vaginitis/urethritis, Pharmaceuticals, Psychological causes, Excess urine output, Restricted mobility, Stool impaction.
+8. Illness often presents atypically, so a treatable cause may be missed. For example, sudden confusion may be due to a urinary or chest infection.
+
+=== Unit 3 – Psychological and Social Changes: Study Notes
+## What you will learn in this unit
+- Memory and cognition in later life
+- Retirement
+- Loss, bereavement and loneliness
+- Role changes in the family
+- Ageism
+- Elder abuse and neglect
+
+> Why this matters to you: older people's health depends as much on their mind, relationships and place in society as on their bodies. Loneliness can be as harmful as smoking, and elder abuse is often hidden. Health workers are often the only outsiders who see an older person regularly – you can notice, listen and help.
+
+## 1. Memory and cognition
+### 1.1 Changes with normal ageing
+- **Changes that are common**:
+  - **Processing speed slows**: thinking and reacting take longer.
+  - **Working memory** (holding and manipulating information) and **multitasking** decline somewhat.
+  - **Recall** of names and recent details is slower. Recognition is better preserved, and cues help.
+  - **Attention** is more easily distracted.
+- **Abilities that are usually preserved or improve**:
+  - **Crystallised intelligence**: knowledge, vocabulary, experience and judgement.
+  - **Semantic memory** (facts) and **procedural memory** (skills such as cycling, cooking or knitting).
+  - Emotional regulation. Many older people report greater life satisfaction.
+- **Fluid intelligence** (solving new problems, reasoning quickly) declines more.
+- **Cognitive reserve**: education, mentally demanding work, bilingualism and social activity build reserve that protects against decline.
+
+### 1.2 Normal ageing vs mild cognitive impairment vs dementia
+| | Normal ageing | Mild cognitive impairment (MCI) | Dementia |
+|---|---|---|---|
+| Memory | Occasionally forgets names, recalls them later | Noticeable memory or other cognitive problems beyond those expected for age | Significant decline in memory and other functions |
+| Daily function | Independent | Largely independent (may need more effort) | **Impaired** – needs help with daily activities |
+| Awareness | Aware of lapses | Usually aware | Often reduced awareness |
+| Progress | Stable | Some progress to dementia, some stay stable or improve | Progressive (most types) |
+- **Warning signs that need assessment**:
+  - Repeatedly asking the same questions.
+  - Getting lost in familiar places.
+  - Difficulty with familiar tasks (cooking, managing money).
+  - Misplacing things in unusual places.
+  - Personality or mood changes.
+  - Poor judgement.
+  - Language difficulties.
+  - Withdrawal from activities.
+- **Delirium** must be distinguished from dementia:
+  - It has a **sudden onset** (hours to days).
+  - Attention and alertness fluctuate.
+  - It is often caused by infection, medicines, dehydration, pain, constipation, urinary retention, low oxygen, low blood sugar or surgery.
+  - It is a **medical emergency**.
+  - It can be detected with tools such as the **4AT** or the **CAM** (Confusion Assessment Method).
+- **Reducing dementia risk**: the *Lancet Commission* (2024) identified **14 modifiable risk factors** that together may account for nearly half of dementia cases:
+  - Less education.
+  - Hearing loss.
+  - High LDL cholesterol.
+  - Depression.
+  - Traumatic brain injury.
+  - Physical inactivity.
+  - Diabetes.
+  - Smoking.
+  - Hypertension.
+  - Obesity.
+  - Excessive alcohol.
+  - Social isolation.
+  - Air pollution.
+  - Untreated vision loss.
+
+## 2. Retirement
+- **Retirement** is a major life transition. It can bring **freedom, rest and new opportunities**, or **loss** of income, status, routine, identity and social contacts.
+- **Phases of retirement** (Robert Atchley):
+  1. **Pre-retirement**.
+  2. **Honeymoon** (enjoying freedom).
+  3. **Disenchantment** (possible boredom, a sense of loss).
+  4. **Reorientation** (developing new routines).
+  5. **Stability**.
+  6. **Termination**: illness or disability changes the role.
+- **Factors for successful adjustment**:
+  - **Planning** (financial, health, activities).
+  - Good health.
+  - Adequate income.
+  - Supportive relationships.
+  - Meaningful activities (volunteering, hobbies, part-time work, learning, caring for grandchildren).
+  - A sense of purpose.
+- **In many low- and middle-income countries**, a large proportion of older people work in the informal sector **without formal retirement or pensions**. They continue working out of economic necessity.
+- **Health workers can**:
+  - Encourage retirement planning.
+  - Screen for depression after retirement.
+  - Promote activity and social participation.
+  - Link people to senior citizen groups and lifelong learning.
+
+## 3. Loss, bereavement and loneliness
+### 3.1 Multiple losses
+- Older people may experience many losses:
+  - The death of a spouse, siblings and friends.
+  - Loss of health and abilities.
+  - Loss of independence (driving, mobility).
+  - Loss of their home (moving to a child's home or an institution).
+  - Loss of income and status.
+  - Loss of pets.
+- **Bereavement**: grief is a normal response.
+  - **Normal grief** includes sadness, crying, yearning, poor sleep and appetite, and thinking about the deceased. It gradually eases over months.
+  - **Prolonged grief disorder** (in ICD-11 and DSM-5-TR) is persistent, intense yearning and preoccupation lasting beyond 6 months (ICD-11) or 12 months (DSM-5-TR), with significant impairment. It needs referral.
+  - Widowhood increases the risk of depression and death in the following months (the "widowhood effect").
+- **Support**:
+  - Listen.
+  - Allow the person to talk about the deceased.
+  - Respect cultural and religious rituals.
+  - Offer practical help.
+  - Watch for depression or suicidal thoughts.
+  - Encourage support groups.
+
+### 3.2 Loneliness and social isolation
+- **Social isolation** is an **objective** lack of social contacts.
+- **Loneliness** is the **subjective**, painful feeling of being alone or disconnected. A person can be lonely in a crowd, or alone without feeling lonely.
+- **Scale**: WHO estimates that roughly **1 in 4 older people** experience social isolation, and many experience loneliness. In 2023, WHO launched a **Commission on Social Connection**.
+- **Health effects**:
+  - Higher risk of heart disease, stroke, dementia, depression, anxiety, suicide and premature death.
+  - Some researchers compare the health impact to that of smoking.
+- **Risk factors**:
+  - Living alone.
+  - Widowhood.
+  - Poor health or mobility.
+  - Hearing or vision loss.
+  - Poverty.
+  - Children who have migrated.
+  - Lack of transport.
+  - Digital exclusion.
+  - Discrimination.
+- **Interventions**:
+  - Befriending and visiting programmes.
+  - Senior citizen clubs and day centres.
+  - Group activities (exercise, music, yoga, gardening).
+  - **Intergenerational programmes**.
+  - Volunteering.
+  - Digital skills training (video calls).
+  - Support for hearing and vision.
+  - Transport.
+  - "**Social prescribing**" (health workers link people to community activities).
+- **Screening**: ask simple questions, such as "How often do you feel lonely?" Short scales exist, such as the **UCLA 3-item Loneliness Scale**.
+
+## 4. Role changes in the family
+- **Role changes** include:
+  - From worker to retiree.
+  - From parent to grandparent.
+  - From caregiver to care receiver.
+  - From spouse to widow or widower.
+  - From head of household to dependent.
+- **Grandparenting** can be rewarding, but some grandparents become **primary carers** ("skipped-generation" households), especially where parents have migrated or died.
+- **Older people as caregivers**: many older people care for an ill spouse or an adult child with a disability. This risks **caregiver burden**.
+- **Changing family structures**:
+  - Smaller and nuclear families.
+  - Migration.
+  - More women working.
+  - Generational value differences.
+  - These can reduce traditional family support and cause **intergenerational conflict**.
+- **Care-receiving**: becoming dependent can cause loss of dignity, guilt about being a "burden", and conflict over decisions (finances, place of living, medical care).
+- **Health workers can**:
+  - Respect older people's **autonomy** and include them in decisions.
+  - Support family caregivers (education, respite, support groups).
+  - Facilitate family discussions.
+  - Promote **advance care planning**.
+
+## 5. Ageism
+- **Ageism**, as WHO defines it, is the **stereotypes** (how we think), **prejudice** (how we feel) and **discrimination** (how we act) directed towards people on the basis of their age.
+- WHO's **Global Report on Ageism (2021)** estimated that **1 in 2 people** worldwide hold ageist attitudes towards older people.
+- **Forms of ageism**:
+  - **Institutional**: rules, policies and practices, such as age limits for treatment, employment or loans.
+  - **Interpersonal**: in interactions, such as patronising "elderspeak" (talking to older adults like children), ignoring them and speaking only to relatives, or jokes.
+  - **Self-directed**: older people internalising negative stereotypes ("I'm too old to exercise").
+- **In healthcare**:
+  - Under-treatment ("too old for that").
+  - Over-treatment.
+  - Exclusion from clinical trials.
+  - Dismissing symptoms as "just ageing".
+  - Communicating with relatives instead of the patient.
+- **Effects**:
+  - Poorer physical and mental health.
+  - Slower recovery from disability.
+  - Social isolation.
+  - Economic costs.
+  - Some studies suggest that people with negative views of ageing live **several years less** than those with positive views.
+- **Three strategies to reduce ageism** (WHO):
+  1. **Policy and law** (anti-discrimination laws).
+  2. **Educational interventions** (in schools, in health worker training).
+  3. **Intergenerational contact** interventions.
+- **Your practice**:
+  - Address the older person directly by name with respect.
+  - Avoid elderspeak.
+  - Do not assume incapacity.
+  - Offer the same options as for younger people, based on individual assessment.
+
+## 6. Elder abuse and neglect
+- **Elder abuse** (WHO): "a single or repeated act, or lack of appropriate action, occurring within any relationship where there is an **expectation of trust**, which causes **harm or distress** to an older person".
+- **Prevalence**: WHO estimates that around **1 in 6 people aged 60+** experienced some form of abuse in community settings in the past year. Rates are higher in institutions, as reported by staff.
+- **Types**:
+| Type | Examples | Possible signs |
+|---|---|---|
+| **Physical** | Hitting, pushing, restraining, overmedicating | Unexplained bruises, fractures, burns; injuries in different stages of healing; fear of the carer |
+| **Psychological / emotional** | Threats, insults, humiliation, isolation | Withdrawal, anxiety, depression, fearfulness |
+| **Financial / material** | Stealing money or property, forced changes to wills, misuse of pensions, fraud | Unexplained withdrawals, unpaid bills despite income, missing belongings, sudden transfers of property |
+| **Sexual** | Any non-consensual sexual contact | Genital injuries, infections, distress |
+| **Neglect** (by others) | Failure to provide food, medicines, hygiene, aids, medical care | Malnutrition, dehydration, poor hygiene, pressure injuries, untreated conditions, missing glasses or hearing aids |
+| **Abandonment** | Deserting an older person | Left alone at a hospital or in a public place |
+| **Self-neglect** | Older person not caring for themselves | Hoarding, squalor, refusing help |
+- **Risk factors**:
+  - **For the victim**: dementia, dependence, disability, social isolation, poor mental health.
+  - **For the perpetrator**: caregiver stress, substance use, mental illness, financial dependence on the older person, a history of family violence.
+  - **Institutional**: poor staffing, poor training and poor oversight.
+- **Responding**:
+  1. **Notice and ask**: talk to the older person privately, in a safe place, with open, gentle questions ("Is anyone hurting you?", "Do you feel safe at home?", "Who manages your money?").
+  2. **Believe and listen**: do not judge or confront the suspected abuser.
+  3. **Ensure immediate safety and medical care**.
+  4. **Document** objectively: injuries (with a body chart and photographs with consent, as per policy), the person's own words, who was present.
+  5. **Report** according to organisational policy and law, to your supervisor, a social worker, the safeguarding lead or the police. Respect the wishes of a person with capacity, but act where there is serious risk or the person lacks capacity.
+  6. **Refer**: social services, helplines, legal aid, shelters.
+- **Prevention**:
+  - Caregiver support and respite.
+  - Training.
+  - Community awareness.
+  - Financial safeguards.
+  - Institutional standards.
+- **World Elder Abuse Awareness Day** is **15 June**. The **International Day of Older Persons** is **1 October**.
+
+> In India: the **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** allows senior citizens to claim maintenance from children and relatives through Maintenance Tribunals. It also makes **abandonment** of a senior citizen by a person responsible for their care a **punishable offence**, and allows property transfers to be declared void if conditions of care are not met. The **Elder Line (14567)** provides information, guidance, emotional support and help in cases of abuse. Police in many cities run senior citizen cells.
+
+## Summary
+- Normal cognitive ageing slows processing speed and recall but preserves knowledge and skills. MCI and dementia involve greater decline. Delirium is sudden and is an emergency. Many dementia risk factors are modifiable (Lancet Commission: 14).
+- Retirement is a major transition. Planning, health, income, relationships and purpose aid adjustment.
+- Older people face multiple losses. Support normal grief and refer prolonged grief or depression.
+- Loneliness and isolation are common and harmful. Use befriending, group activities, intergenerational programmes, hearing and vision support and social prescribing.
+- Roles change (grandparent, caregiver, care receiver). Respect autonomy and support caregivers.
+- Ageism (stereotypes, prejudice, discrimination) is widespread, including in healthcare. Counter it with respectful communication and individual assessment.
+- Elder abuse (physical, psychological, financial, sexual, neglect, abandonment) affects about 1 in 6 older people. Notice, ask, ensure safety, document, report and refer (India: the 2007 Act and Elder Line 14567).
+
+## Check your understanding
+1. Which cognitive abilities usually decline with normal ageing, and which are preserved?
+2. How does dementia differ from normal ageing and from delirium?
+3. Name six modifiable risk factors for dementia.
+4. Distinguish loneliness from social isolation, and give three interventions.
+5. What are the three forms of ageism identified by WHO?
+6. Give four examples of ageism in healthcare.
+7. List six types of elder abuse with one sign of each.
+8. Describe the steps for responding to suspected elder abuse.
+
+## Answers
+1. Decline: processing speed, working memory, multitasking, recall of names and details, fluid intelligence. Preserved: knowledge and vocabulary (crystallised intelligence), facts, skills (procedural memory), emotional regulation.
+2. Dementia is a progressive decline in memory and other functions that impairs daily activities. Normal ageing does not impair function. Delirium is sudden, fluctuating and caused by acute illness or medicines.
+3. Any six: less education, hearing loss, high LDL cholesterol, depression, head injury, physical inactivity, diabetes, smoking, hypertension, obesity, excess alcohol, social isolation, air pollution, untreated vision loss.
+4. Isolation is an objective lack of contacts; loneliness is the subjective feeling of being alone. Interventions: befriending, senior clubs and group activities, intergenerational programmes, digital skills, hearing and vision support, social prescribing.
+5. Institutional, interpersonal and self-directed ageism.
+6. Under-treatment ("too old"), dismissing symptoms as ageing, speaking to relatives instead of the patient, elderspeak, exclusion from trials, over-treatment.
+7. Physical – unexplained bruises; psychological – withdrawal and fear; financial – unexplained bank withdrawals; sexual – genital injuries; neglect – malnutrition and pressure injuries; abandonment – being left at a hospital.
+8. Notice and ask privately; listen and believe; ensure safety and medical care; document objectively; report according to policy and law; refer to support services.
+
+=== Unit 4 – Healthy and Active Ageing: Study Notes
+## What you will learn in this unit
+- Intrinsic capacity and functional ability (the WHO model)
+- Physical activity for older people
+- Nutrition in old age
+- Social participation
+- Preventive care, screening and vaccines for older people
+
+> Why this matters to you: much of the decline we associate with "old age" is preventable or reversible. Exercise, good food, social connection and timely prevention help older people stay independent, active and happy for longer. Health workers are key promoters of healthy ageing.
+
+## 1. Intrinsic capacity and functional ability
+- WHO's *World Report on Ageing and Health* (2015) introduced a new model of healthy ageing, focused on function rather than the absence of disease.
+- **Intrinsic capacity (IC)**: the combination of all the **physical and mental capacities** a person can draw on. It has **five domains**:
+  1. **Locomotion**: mobility.
+  2. **Vitality**: energy, nutrition and metabolism.
+  3. **Cognition**.
+  4. **Psychological** capacity: mood and emotions.
+  5. **Sensory** capacity: vision and hearing.
+- **Environment**: home, community and society, including people and their attitudes, assistive products, the built environment, transport, health and social services, and policies.
+- **Functional ability** = intrinsic capacity + environment + the interaction between them. It enables people to:
+  1. Meet their **basic needs**.
+  2. **Learn, grow and make decisions**.
+  3. Be **mobile**.
+  4. **Build and maintain relationships**.
+  5. **Contribute** to society.
+- **Key insight**: even when intrinsic capacity declines, **functional ability can be maintained** by improving the environment. Examples: a walking frame, a ramp, hearing aids, good lighting, accessible transport, a supportive family.
+- **Trajectories**: populations of older people show three broad phases, each needing different support:
+  1. **High and stable capacity**: prevention and health promotion.
+  2. **Declining capacity**: early detection, reversing or slowing the decline, rehabilitation.
+  3. **Significant loss of capacity**: long-term care, support and palliative care.
+
+## 2. Physical activity
+### 2.1 Benefits
+- Reduces the risk of:
+  - Heart disease.
+  - Stroke.
+  - Hypertension.
+  - Type 2 diabetes.
+  - Some cancers.
+  - Depression.
+  - Dementia.
+  - Death.
+- Maintains muscle strength, bone density, balance and mobility. This **reduces falls and frailty**.
+- Improves sleep, mood, cognition, independence and social contact.
+- **It is never too late**: strength and balance improve with training even in people over 90.
+
+### 2.2 WHO recommendations for adults aged 65 and over (2020 guidelines)
+| Type | Recommendation |
+|---|---|
+| **Aerobic activity** | At least **150–300 minutes of moderate-intensity** (for example brisk walking) or **75–150 minutes of vigorous-intensity** activity per week, or an equivalent combination |
+| **Muscle strengthening** | Moderate or greater intensity, involving all major muscle groups, on **2 or more days a week** |
+| **Balance and strength (multicomponent)** | Varied multicomponent activity emphasising **functional balance and strength training** on **3 or more days a week**, to enhance functional capacity and prevent falls |
+| **Sedentary behaviour** | Limit time spent sitting; replace it with any physical activity |
+- **"Some activity is better than none."** Start small, increase gradually, and do what is possible according to functional ability.
+- **Moderate intensity**: you can talk but not sing. **Vigorous**: you can only say a few words.
+
+### 2.3 Types of exercise suitable for older people
+- **Aerobic**: walking, swimming, cycling (including stationary bikes), dancing, water aerobics.
+- **Strength**: exercises using body weight (sit-to-stand from a chair, wall push-ups, step-ups), resistance bands, light weights.
+- **Balance**:
+  - Standing on one leg with support.
+  - Heel-to-toe walking.
+  - **Tai chi** (good evidence for preventing falls).
+  - **Yoga** (adapted).
+  - The **Otago Exercise Programme** (a home-based strength and balance programme that reduces falls).
+- **Flexibility**: gentle stretching.
+
+### 2.4 Safety
+- Assess any health conditions first (heart disease, uncontrolled BP, joint problems, dizziness). Seek medical advice where needed.
+- Warm up and cool down.
+- Wear proper footwear.
+- Exercise on safe surfaces; use support (chairs, rails).
+- Keep hydrated; avoid extreme heat.
+- **Stop and seek help** for chest pain, severe breathlessness, dizziness or palpitations.
+- Progress gradually.
+- **Group sessions** add social benefits.
+
+## 3. Nutrition in old age
+### 3.1 Nutritional needs
+- **Energy needs fall** (less muscle, less activity), but the need for **most nutrients stays the same or increases**. Older people need **nutrient-dense** foods.
+- **Key nutrients**:
+| Nutrient | Why | Sources |
+|---|---|---|
+| **Protein** | Prevents sarcopenia and frailty; supports healing and immunity. Experts (for example the PROT-AGE group) suggest about **1.0–1.2 g/kg body weight/day** for healthy older adults, more for those with illness (unless kidney disease limits it) | Pulses, dal, milk and curd, paneer, eggs, fish, poultry, soy, nuts |
+| **Calcium** | Bone health | Milk and dairy, ragi (finger millet), green leafy vegetables, sesame, small fish with bones |
+| **Vitamin D** | Bone and muscle health, falls prevention; deficiency common | Sunlight, fortified foods, oily fish, egg yolk; supplements if deficient |
+| **Vitamin B12** | Nerves, blood, cognition; absorption falls with age and with medicines such as metformin and acid-suppressants | Milk, eggs, meat, fish; supplements, especially for vegetarians |
+| **Fibre** | Prevents constipation, helps control blood sugar and cholesterol | Whole grains, millets, pulses, vegetables, fruits |
+| **Fluids** | Thirst decreases; dehydration causes confusion, falls, constipation, kidney injury | About 6–8 glasses a day unless restricted; water, buttermilk, soups, fruits |
+| **Iron, folate, zinc** | Anaemia, immunity, healing | Green leafy vegetables, pulses, meat, jaggery (iron), fortified foods |
+| **Omega-3 fats** | Heart and possibly brain health | Fish, flaxseed, walnuts, mustard oil |
+- **Limit**:
+  - Salt (WHO recommends **less than 5 g a day**).
+  - Added sugar.
+  - Saturated and trans fats.
+  - Ultra-processed foods.
+  - Alcohol.
+
+### 3.2 Malnutrition in older people
+- **Both undernutrition and obesity occur**. **Undernutrition** is often hidden and increases infections, falls, pressure injuries, hospital stays and death.
+- **Causes** (remember the "**9 Ds**"):
+  1. **Dentition** (teeth problems).
+  2. **Dysgeusia** (altered taste).
+  3. **Dysphagia** (swallowing difficulty).
+  4. **Diarrhoea**.
+  5. **Depression**.
+  6. **Disease** (chronic illness).
+  7. **Dementia**.
+  8. **Dysfunction** (inability to shop or cook).
+  9. **Drugs** (medicines that affect appetite or taste).
+- Other causes: poverty, loneliness and eating alone.
+- **Warning signs**:
+  - Unintentional weight loss (for example more than 5 % in 3–6 months).
+  - Loose clothes, dentures or rings.
+  - Reduced appetite.
+  - Weakness.
+  - Poor wound healing.
+- **Screening**: the **MNA** (Mini Nutritional Assessment; see Unit 5) or **MUST**.
+- **Practical strategies**:
+  - Small, frequent, nutrient-dense meals and snacks.
+  - Add protein (an extra egg, dal, milk, curd).
+  - Food fortification (adding milk powder or oil).
+  - Pleasant mealtimes and eating with others.
+  - Assistance with eating.
+  - Texture modification for dysphagia.
+  - Dental care.
+  - Treat the underlying causes.
+  - Oral nutritional supplements when needed.
+  - Meal programmes such as community kitchens.
+
+## 4. Social participation
+- **Social participation** means involvement in activities that provide interaction with others in the community or society.
+- **Benefits**:
+  - Lower loneliness and depression.
+  - Better cognitive function.
+  - Better physical health.
+  - Sense of purpose.
+  - Longer life.
+- **Forms**:
+  - Family and friends.
+  - Religious and cultural activities.
+  - Senior citizen associations and clubs.
+  - **Volunteering**.
+  - Paid work.
+  - Lifelong learning ("Universities of the Third Age"; adult education).
+  - Hobbies and arts.
+  - Group exercise.
+  - Political and civic engagement.
+  - Mentoring young people (intergenerational programmes).
+- **Barriers**:
+  - Poor health and mobility.
+  - Sensory loss.
+  - Lack of transport.
+  - Inaccessible buildings.
+  - Poverty.
+  - Ageism.
+  - Caring responsibilities.
+  - Digital exclusion.
+  - Safety concerns.
+- **Promoting participation**:
+  - Age-friendly communities.
+  - Accessible transport and buildings.
+  - Senior citizen centres and day-care centres.
+  - Self-help groups (including elderly self-help groups).
+  - Digital literacy.
+  - Valuing older people's contributions.
+- **Active ageing** (WHO, 2002): the process of optimising opportunities for **health, participation and security** to enhance quality of life as people age.
+
+## 5. Preventive care for older people
+### 5.1 Health promotion
+- No smoking or tobacco. It is never too late to quit, and benefits begin quickly.
+- Limit alcohol.
+- Physical activity.
+- Healthy diet and healthy weight.
+- Good sleep.
+- Mental stimulation.
+- Social connection.
+- Oral hygiene.
+- Sun safety.
+- Home safety.
+
+### 5.2 Screening and periodic checks (adapt to national guidelines and the individual's health and preferences)
+| Check | Purpose |
+|---|---|
+| **Blood pressure** | At least yearly; hypertension is very common |
+| **Blood sugar** | Diabetes screening (for example under national NCD programmes from age 30) |
+| **Lipids, weight, waist** | Cardiovascular risk |
+| **Vision** | Cataract, glaucoma, refractive errors |
+| **Hearing** | Presbycusis; earwax |
+| **Oral health** | Dental and gum disease, oral cancer (especially tobacco users) |
+| **Cancer screening** | Breast, cervical, oral and colorectal according to national programmes and age limits |
+| **Bone health** | Osteoporosis risk assessment (for example FRAX), especially in postmenopausal women and after fractures |
+| **Falls risk** | Ask about falls; gait and balance assessment |
+| **Cognition and mood** | Screening for memory problems and depression |
+| **Nutrition** | Weight and MNA |
+| **Medication review** | At least yearly and when new symptoms arise; reduce polypharmacy |
+| **Continence** | Ask – people often do not mention it |
+| **Functional assessment** | ADL and IADL (Unit 5) |
+- **WHO ICOPE** provides a simple community screening for declines in intrinsic capacity (see Unit 5).
+
+### 5.3 Vaccines for older people
+- Older people are at **higher risk of severe infection**, and vaccines protect them. Recommendations vary by country, so follow national guidelines.
+| Vaccine | Notes |
+|---|---|
+| **Influenza** | Annual vaccination is recommended for older adults in many countries (WHO priority group) |
+| **Pneumococcal** | Protects against pneumococcal pneumonia, meningitis and bacteraemia; conjugate (PCV) and/or polysaccharide (PPSV23) vaccines per national schedule |
+| **Tetanus–diphtheria (Td)** | Boosters per national schedule, and after tetanus-prone wounds |
+| **Herpes zoster (shingles)** | Recombinant zoster vaccine recommended for older adults in many high-income countries (for example from age 50 in the USA) |
+| **COVID-19** | Older adults are a priority group; boosters per current national advice |
+| **RSV (respiratory syncytial virus)** | Newer vaccines recommended for older adults in some countries |
+| **Hepatitis B** | For those at risk, for example dialysis patients and diabetics, per national guidance |
+| **Travel / other** | As indicated |
+
+> In India: under the **National Programme for Health Care of the Elderly (NPHCE)** and the **Ayushman Arogya Mandirs** (health and wellness centres), older people can get free screening for hypertension, diabetes and common cancers, as well as eye care, physiotherapy and medicines. Adult vaccination is increasingly recommended by professional bodies, though it is not yet universally part of the national immunisation schedule for older adults. Discuss with a doctor and follow current guidance. **Ayushman Vay Vandana cards** give free hospital care under PM-JAY for people aged 70 and above.
+
+### 5.4 Preventing falls
+- **Falls are a leading cause of injury and injury-related death in older people.** WHO estimates that around 28–35 % of people aged 65+ fall each year.
+- **Risk factors**:
+  - Previous falls.
+  - Muscle weakness.
+  - Gait and balance problems.
+  - Poor vision.
+  - Postural hypotension.
+  - Medicines (sedatives, antihypertensives, polypharmacy).
+  - Cognitive impairment.
+  - Incontinence and urgency.
+  - Foot problems.
+  - Unsafe footwear.
+  - Home hazards (loose rugs, poor lighting, slippery bathrooms, no handrails).
+- **Prevention**: the *World Guidelines for Falls Prevention and Management for Older Adults* (2022) recommend **multifactorial** assessment and intervention:
+  - Strength and balance exercise.
+  - Medication review.
+  - Vision correction.
+  - Management of postural hypotension.
+  - Foot care and good footwear.
+  - Home safety modification (grab bars, non-slip mats, good lighting including night lights, removing clutter).
+  - Vitamin D for those who are deficient.
+  - Education.
+  - Assistive devices.
+- **What to do after a fall**: teach people how to get up safely, or how to call for help (an alarm or phone within reach). Assess for injury and the causes.
+
+## Summary
+- WHO's healthy ageing model: functional ability = intrinsic capacity (locomotion, vitality, cognition, psychological, sensory) + environment. Supportive environments maintain function even when capacity declines.
+- Physical activity for people aged 65+ (WHO 2020): 150–300 minutes of moderate aerobic activity a week, strength training on 2+ days, multicomponent balance and strength training on 3+ days, and less sitting. Exercise safely and progress gradually.
+- Nutrition: nutrient-dense food, adequate protein (about 1.0–1.2 g/kg), calcium, vitamin D, B12, fibre and fluids; limit salt to under 5 g a day. Screen for malnutrition and manage the "9 Ds".
+- Social participation (family, volunteering, learning, groups) improves health and purpose. Remove barriers and promote active ageing.
+- Prevention: healthy lifestyle, regular screening (BP, sugar, vision, hearing, cancers, bones, falls, cognition, mood, medicines), vaccines (influenza, pneumococcal, Td, zoster, COVID-19, RSV per national guidance) and multifactorial falls prevention.
+
+## Check your understanding
+1. Name the five domains of intrinsic capacity.
+2. Explain how the environment can maintain functional ability when intrinsic capacity declines.
+3. What are WHO's physical activity recommendations for adults aged 65+?
+4. Name two exercise programmes or activities with good evidence for preventing falls.
+5. What is the suggested protein intake for healthy older adults, and why is protein important?
+6. List the "9 Ds" causes of malnutrition in older people.
+7. List six vaccines that may be recommended for older adults.
+8. List eight risk factors for falls and five prevention measures.
+
+## Answers
+1. Locomotion, vitality, cognition, psychological, sensory.
+2. Assistive devices, accessible buildings and transport, supportive people and services allow a person to do what they value even with reduced capacity. Examples: a walking frame, hearing aids, ramps.
+3. 150–300 minutes of moderate (or 75–150 minutes of vigorous) aerobic activity per week; muscle strengthening on 2+ days; multicomponent balance and strength training on 3+ days; limit sitting.
+4. Tai chi and the Otago Exercise Programme.
+5. About 1.0–1.2 g/kg body weight per day. It prevents sarcopenia and frailty and supports immunity and healing.
+6. Dentition, dysgeusia, dysphagia, diarrhoea, depression, disease, dementia, dysfunction, drugs.
+7. Influenza, pneumococcal, tetanus–diphtheria, herpes zoster, COVID-19, RSV (and hepatitis B for those at risk).
+8. Risk factors (any eight): previous falls, muscle weakness, gait/balance problems, poor vision, postural hypotension, medicines, cognitive impairment, incontinence, foot problems, poor footwear, home hazards. Prevention (any five): strength and balance exercise, medication review, vision correction, home modification, good footwear, managing postural hypotension, vitamin D if deficient, education, assistive devices.
+
+=== Unit 5 – Functional Assessment of Older People: Study Notes
+## What you will learn in this unit
+- Why functional assessment matters (comprehensive geriatric assessment)
+- Activities of daily living – the Katz Index
+- Instrumental activities of daily living – the Lawton scale
+- Mobility and gait assessment (including the Timed Up and Go test)
+- Cognitive screening – the Mini-Cog
+- Nutrition screening – the Mini Nutritional Assessment (MNA)
+- WHO ICOPE screening
+
+> Why this matters to you: for an older person, what matters most is often not the diagnosis but "Can I still look after myself?" Functional assessment measures exactly that. It guides care plans, rehabilitation, discharge planning and support, and you can perform these simple, validated tools yourself.
+
+## 1. Comprehensive geriatric assessment (CGA)
+- **Comprehensive geriatric assessment** is a **multidimensional, interdisciplinary** diagnostic process. It identifies an older person's medical, psychological, functional and social needs, and develops a coordinated plan.
+- It improves the likelihood of being alive and living at home after hospital admission (Cochrane evidence).
+- **Domains**:
+| Domain | Examples of assessment |
+|---|---|
+| **Medical** | Problems list, medicines review (polypharmacy), nutrition, continence, vision, hearing, oral health |
+| **Functional** | ADL, IADL, mobility, gait, balance, falls |
+| **Psychological** | Cognition, mood (depression screening, for example the Geriatric Depression Scale – GDS-15), anxiety |
+| **Social** | Living situation, support network, caregiver, finances, home environment |
+| **Values and goals** | What matters most to the person, advance care planning |
+- **The team**:
+  - Geriatrician or doctor.
+  - Nurse.
+  - Physiotherapist.
+  - Occupational therapist.
+  - Dietitian.
+  - Social worker.
+  - Pharmacist.
+  - Speech therapist.
+  - Others as needed.
+- **General principles for performing assessments**:
+  - Explain the purpose and get **consent**.
+  - Choose a quiet, well-lit room.
+  - Make sure glasses and hearing aids are worn.
+  - Allow time.
+  - Be respectful.
+  - Ask about actual performance ("Do you…?"), not only ability ("Can you…?").
+  - Use information from the person and from carers (with consent).
+  - **Record scores and date**, and repeat assessments to monitor change.
+
+## 2. Activities of daily living (ADL) – Katz Index
+- **Basic ADLs** are fundamental self-care tasks.
+- The **Katz Index of Independence in Activities of Daily Living** (Sidney Katz, 1963) assesses **six functions**:
+  1. **Bathing**.
+  2. **Dressing**.
+  3. **Toileting**.
+  4. **Transferring** (moving in and out of a bed or chair).
+  5. **Continence** (bladder and bowel).
+  6. **Feeding**.
+- **Scoring**: each function is scored **1 (independent)** or **0 (dependent)**, for a total of **0–6**:
+  - **6** = full function.
+  - **4** = moderate impairment.
+  - **2 or less** = severe functional impairment.
+- **Independence** means performing the activity **without supervision, direction or active personal assistance** (the use of aids may be allowed per the version used).
+- **Example criteria (independent)**:
+| Activity | Independent (1 point) |
+|---|---|
+| Bathing | Bathes self completely, or needs help with only one part of the body (back, genital area or a disabled limb) |
+| Dressing | Gets clothes from cupboards and drawers and puts them on, including fasteners (help with tying shoes may be allowed) |
+| Toileting | Goes to the toilet, gets on and off, arranges clothes and cleans self without help |
+| Transferring | Moves in and out of a bed or chair unassisted (mechanical aids acceptable) |
+| Continence | Exercises complete self-control over urination and defecation |
+| Feeding | Gets food from the plate into the mouth without help (food preparation may be done by another person) |
+- **ADL loss typically follows a hierarchy**: bathing is usually lost first, and feeding last.
+- **Another widely used tool** is the **Barthel Index**. It scores 10 activities (feeding, bathing, grooming, dressing, bowels, bladder, toilet use, transfers, mobility, stairs) from **0 to 100**, with higher scores meaning more independence. It is common in rehabilitation and stroke care.
+
+## 3. Instrumental activities of daily living (IADL) – Lawton scale
+- **IADLs** are more complex activities needed to **live independently in the community**. They are often affected **earlier** than basic ADLs, for example in early dementia.
+- The **Lawton Instrumental Activities of Daily Living Scale** (Lawton and Brody, 1969) assesses **eight domains**:
+  1. **Ability to use the telephone**.
+  2. **Shopping**.
+  3. **Food preparation**.
+  4. **Housekeeping**.
+  5. **Laundry**.
+  6. **Mode of transportation**.
+  7. **Responsibility for own medications**.
+  8. **Ability to handle finances**.
+- **Scoring**: each domain is scored 0 (less able) or 1 (able), according to descriptions, for a total of **0–8**. A higher score means more independence.
+  - **Historically**, men were scored on only 5 domains (food preparation, housekeeping and laundry were excluded). Today, all 8 domains are usually assessed for everyone.
+  - Consider **cultural and gender roles** (for example a person who has never cooked). Score the person's current ability compared with their usual ability, and interpret with care.
+- **Examples**:
+| Domain | Able (1) | Less able (0) |
+|---|---|---|
+| Telephone | Uses the phone on own initiative, dials numbers, or answers and dials a few well-known numbers | Answers but does not dial, or does not use the phone at all |
+| Medications | Takes the correct medicine in the correct dose at the correct time independently | Takes medicine only if prepared in advance in separate doses, or cannot dispense own medicines |
+| Finances | Manages finances independently (budgets, writes cheques, pays bills, goes to the bank), or manages daily purchases but needs help with banking | Unable to handle money |
+- **Uses**:
+  - Detecting early functional decline.
+  - Planning support (meals, medicine supervision, help with money management).
+  - Monitoring change.
+
+## 4. Mobility and gait assessment
+### 4.1 Observation
+- Observe how the person:
+  - Rises from a chair (do they use their arms?).
+  - Stands (balance).
+  - Starts walking (hesitation).
+  - Walks (step length and height, symmetry, path deviation, sway, speed).
+  - Turns.
+  - Sits down.
+- Note the use of walking aids, footwear and signs of pain, breathlessness or dizziness.
+- **Common abnormal gaits**:
+  - **Shuffling** (Parkinson's disease).
+  - **Wide-based, unsteady** gait (cerebellar problems, sensory loss).
+  - **Hemiplegic** gait (stroke).
+  - **Antalgic** gait (pain, for example from arthritis).
+  - **Cautious** gait (fear of falling).
+
+### 4.2 Timed Up and Go (TUG) test
+- **Purpose**: assesses mobility, balance and falls risk. It is quick and needs only a chair, a stopwatch and a measured line.
+- **Equipment**:
+  - A standard chair with armrests (seat height about 46 cm).
+  - A line marked **3 metres** (about 10 feet) from the chair.
+  - A stopwatch.
+- **Procedure**:
+  1. The person sits with their back against the chair, wearing their usual footwear and using their usual walking aid.
+  2. On "Go", the person **stands up, walks at a normal, safe pace to the line 3 metres away, turns, walks back and sits down**.
+  3. Time from "Go" until the person is seated again.
+  4. A practice trial may be allowed; stay close for safety.
+- **Interpretation**:
+  - Commonly, **12 seconds or more** suggests an increased risk of falls and the need for further assessment (the cut-off used in the CDC STEADI programme).
+  - Other cut-offs are used in different settings, for example **13.5 seconds or more** in community-dwelling older adults in some studies.
+  - Most healthy older adults complete it in about 10 seconds or less.
+  - Also observe the quality of movement, not just the time.
+
+### 4.3 Other mobility and balance tests
+| Test | Description | Interpretation |
+|---|---|---|
+| **30-second chair stand test** | Number of full stands from a chair, arms crossed, in 30 seconds | Below age- and sex-specific norms indicates leg weakness and higher falls risk |
+| **Five-times sit-to-stand** | Time to stand up five times as quickly as possible | Longer times (for example over 15 seconds) suggest weakness (used in sarcopenia definitions) |
+| **4-stage balance test** | Feet side by side, semi-tandem, tandem, and one leg – each held for 10 seconds | Unable to hold tandem stance for 10 seconds suggests increased falls risk |
+| **Gait speed** | Usual walking speed over 4 metres | **Below 0.8 m/s** suggests poor physical performance and higher risk of adverse outcomes; about **1.0 m/s or below** is used as a cut-off in some guidelines (this is part of the SPPB and sarcopenia criteria) |
+| **Short Physical Performance Battery (SPPB)** | Balance, gait speed and chair stands (0–12) | Lower scores indicate higher risk |
+| **Berg Balance Scale** | 14 balance tasks, scored 0–56 | Lower scores mean higher falls risk |
+| **Grip strength** | Hand dynamometer | Low grip strength indicates sarcopenia and frailty |
+
+## 5. Cognitive screening – Mini-Cog
+- The **Mini-Cog** is a quick cognitive screening tool (about 3 minutes). It combines a **3-word recall** and a **clock-drawing test**. It is less affected by education and language than some longer tools.
+- **Procedure**:
+  1. **Three-word registration**: say three unrelated words (for example "banana, sunrise, chair") and ask the person to repeat them. Use the validated word lists, and give up to three tries to register the words.
+  2. **Clock drawing**:
+     - Ask the person to draw a clock face, put in all the numbers, and set the hands to a specified time ("ten past eleven" or "twenty past eight").
+     - Allow about 3 minutes.
+     - A **normal clock** has all the numbers in the correct sequence and approximately correct positions, with hands pointing to the correct numbers.
+  3. **Three-word recall**: ask the person to recall the three words.
+- **Scoring**:
+  - **Word recall**: 1 point for each word recalled without cues (0–3).
+  - **Clock**: **2 points for a normal clock**, 0 for an abnormal one.
+  - **Total**: 0–5.
+- **Interpretation**: a total score of **0–2** suggests a higher likelihood of cognitive impairment, and a score of **3–5** is less likely to indicate dementia. However, some people scoring 3 may need further evaluation, depending on the clinical context.
+- **A screening test is not a diagnosis**. A positive screen needs a full assessment, for example with the MoCA (Montreal Cognitive Assessment), MMSE (Mini-Mental State Examination), blood tests, review of delirium and depression, and specialist evaluation.
+- Use culturally adapted, validated versions where available. For example, the **Hindi Mental State Examination (HMSE)** is used in India for people with low literacy.
+
+## 6. Nutrition screening – Mini Nutritional Assessment (MNA)
+- The **MNA®** (developed by Nestlé with geriatricians) is validated for people aged 65 and over.
+- The **MNA – Short Form (MNA-SF)** has **six questions** (maximum **14 points**):
+| Item | Scoring |
+|---|---|
+| **A** Has food intake declined over the past 3 months due to loss of appetite, digestive problems, or chewing or swallowing difficulties? | 0 = severe decrease, 1 = moderate decrease, 2 = no decrease |
+| **B** Weight loss during the last 3 months | 0 = more than 3 kg, 1 = does not know, 2 = 1–3 kg, 3 = no weight loss |
+| **C** Mobility | 0 = bed- or chair-bound, 1 = able to get out of bed/chair but does not go out, 2 = goes out |
+| **D** Has suffered psychological stress or acute disease in the past 3 months? | 0 = yes, 2 = no |
+| **E** Neuropsychological problems | 0 = severe dementia or depression, 1 = mild dementia, 2 = no psychological problems |
+| **F1** Body mass index (BMI, kg/m²) | 0 = BMI below 19, 1 = 19 to below 21, 2 = 21 to below 23, 3 = 23 or more |
+| **F2** (if BMI is not available) Calf circumference | 0 = below 31 cm, 3 = 31 cm or more |
+- **Interpretation of the MNA-SF**:
+  - **12–14 points**: normal nutritional status.
+  - **8–11 points**: at risk of malnutrition.
+  - **0–7 points**: malnourished.
+- **Actions**:
+  - **At risk**: monitor weight, give dietary advice, consider the full MNA and dietitian referral.
+  - **Malnourished**: full nutritional assessment, a dietitian care plan, investigation of the causes, and possibly oral nutritional supplements.
+- **Measuring calf circumference**: with the person seated (or lying with the knee bent at 90°), measure the widest part of the calf with a non-stretch tape.
+
+## 7. WHO ICOPE screening
+- **ICOPE (Integrated Care for Older People)** is WHO's approach (2017; handbook 2019, updated 2024). It aims to **maintain intrinsic capacity and functional ability** through person-centred, community-based care.
+- **The ICOPE care pathway**:
+  1. **Screen** for declines in intrinsic capacity in the community (Step 1).
+  2. **Assess** in depth in primary care if the screen is positive (Step 2).
+  3. **Develop a personalised care plan** (Step 3).
+  4. **Ensure a referral pathway** and monitor progress, with links to specialist geriatric care (Step 4).
+  5. **Engage communities and support caregivers** (Step 5).
+- **ICOPE screening tool** (Step 1) – a quick check of the six areas of decline:
+| Domain | Screening question / test | Positive screen (needs further assessment) |
+|---|---|---|
+| **Cognitive decline** | 1. Remember three words (for example flower, door, rice). 2. Orientation in time and space: "What is the full date today?" "Where are you now?" 3. Recall the three words | Wrong answer to either orientation question, or cannot recall all three words |
+| **Limited mobility** | **Chair rise test**: rise from a chair five times without using the arms | Cannot complete five chair rises within **14 seconds** |
+| **Malnutrition** | 1. Weight loss: unintentionally lost more than 3 kg over the last 3 months? 2. Appetite loss: experienced loss of appetite? | "Yes" to either question |
+| **Visual impairment** | Do you have any problems with your eyes – difficulty seeing far, reading, eye diseases, or currently under medical treatment (for example for diabetes or high blood pressure)? | "Yes" |
+| **Hearing loss** | **Whispered voice test**, or hears whispers (or uses an audiometric screening app such as hearWHO) | Fails the whispered voice test or the screen |
+| **Depressive symptoms** | Over the past two weeks, have you been bothered by feeling down, depressed or hopeless? Or by little interest or pleasure in doing things? | "Yes" to either question |
+- **After a positive screen**, assess in depth. For example:
+  - Cognition: full cognitive assessment.
+  - Mobility: the SPPB.
+  - Nutrition: the full MNA.
+  - Vision: the WHO simple eye chart.
+  - Hearing: audiometry.
+  - Mood: a depression assessment (for example mhGAP).
+- Also review the underlying diseases, medicines, the social and physical environment, and caregiver needs.
+- **The WHO ICOPE app ("ICOPE Handbook App")** guides health workers through screening and care plans.
+- **Personalised care plans** combine interventions such as:
+  - Multimodal exercise.
+  - Nutritional advice and supplements.
+  - Cognitive stimulation.
+  - Eye and hearing care (including spectacles and hearing aids).
+  - Psychological interventions.
+  - Medication review.
+  - Environmental modification.
+  - Caregiver support.
+
+## 8. Interviewing an older person about their needs
+- **Preparation**:
+  - A quiet, private, well-lit space.
+  - Sit at eye level.
+  - Glasses and hearing aids in use.
+  - Enough time.
+- **Respect**:
+  - Introduce yourself.
+  - Use the person's preferred name and title.
+  - Speak directly to them, even if a carer is present.
+  - Ask permission before involving family.
+- **Communication**:
+  - Open questions ("Tell me about a typical day").
+  - One question at a time.
+  - Allow time to answer.
+  - Summarise.
+  - Avoid jargon and elderspeak.
+- **Topics**:
+  - Health concerns.
+  - Daily activities.
+  - Mobility and falls.
+  - Memory.
+  - Mood and loneliness.
+  - Sleep.
+  - Nutrition.
+  - Medicines.
+  - Continence.
+  - Pain.
+  - Home and safety.
+  - Finances.
+  - Social contacts.
+  - Caregiver support.
+  - Abuse (asked privately).
+  - Spiritual needs.
+  - **What matters most to you?**
+- **Record**: use the person's own words where helpful, the assessment scores and the agreed goals.
+
+## Summary
+- Comprehensive geriatric assessment covers the medical, functional, psychological, social and goal domains, using an interdisciplinary team.
+- Katz ADL: 6 basic activities (bathing, dressing, toileting, transferring, continence, feeding), scored 0–6. The Barthel Index scores 0–100.
+- Lawton IADL: 8 activities (telephone, shopping, food preparation, housekeeping, laundry, transport, medications, finances), scored 0–8. IADLs decline earlier than ADLs.
+- Mobility: observe gait. TUG (3 m) of 12 seconds or more suggests falls risk. Other tests: chair stand, 4-stage balance, gait speed, SPPB, Berg, grip strength.
+- Mini-Cog: 3-word recall (0–3) plus clock drawing (0 or 2). A score of 0–2 suggests impairment. A screen is not a diagnosis.
+- MNA-SF: 6 items, 14 points. 12–14 is normal, 8–11 at risk, 0–7 malnourished.
+- WHO ICOPE screens six domains (cognition, mobility, nutrition, vision, hearing, depressive symptoms), followed by in-depth assessment, a personalised plan, referral, and community and caregiver support.
+- Interview older people respectfully, directly and holistically, including "What matters most to you?"
+
+## Check your understanding
+1. What is a comprehensive geriatric assessment and which domains does it cover?
+2. List the six activities in the Katz ADL Index and explain its scoring.
+3. List the eight domains of the Lawton IADL scale. Why are IADLs often affected before ADLs?
+4. Describe how to perform the Timed Up and Go test and what a result of 15 seconds suggests.
+5. Describe the Mini-Cog and its scoring. What does a score of 2 suggest?
+6. A person scores 9 on the MNA-SF. What does this mean and what should be done?
+7. List the six domains of WHO ICOPE screening and the screening test for mobility.
+8. Give five principles for interviewing an older person.
+
+## Answers
+1. A multidimensional, interdisciplinary process assessing an older person's needs and making a coordinated plan. It covers the medical, functional, psychological, social, and values and goals domains.
+2. Bathing, dressing, toileting, transferring, continence, feeding. Each is scored 1 (independent) or 0 (dependent). The total is 0–6: 6 is full function, 4 moderate impairment, and 2 or less severe impairment.
+3. Telephone, shopping, food preparation, housekeeping, laundry, transportation, medications, finances. IADLs are more complex, needing higher cognitive and physical abilities, so they decline earlier.
+4. The person rises from a chair, walks 3 metres at a normal pace, turns, walks back and sits, while you time them from "Go" until they are seated. 15 seconds (12 or more) suggests increased falls risk and the need for further assessment.
+5. A 3-word recall (1 point per word) plus clock drawing (2 points if normal), for a total of 0–5. A score of 2 suggests a higher likelihood of cognitive impairment and the need for further evaluation.
+6. They are at risk of malnutrition (8–11). Monitor weight, give dietary advice, consider the full MNA and dietitian referral, and look for causes.
+7. Cognition, mobility, nutrition, vision, hearing, depressive symptoms. Mobility: five chair rises without using the arms; failing to complete them in 14 seconds is a positive screen.
+8. Any five: a quiet, well-lit private space; glasses and hearing aids in place; introduce yourself and use their preferred name; speak directly to the person; open questions, one at a time; allow time; avoid jargon and elderspeak; ask what matters most; ask about abuse privately.
+
+=== Practical Guide – Ageing Process & Healthy Ageing
+## How to use this guide
+Practise each assessment on classmates and then, with supervision and consent, on older people in the community or hospital. Record findings without identifying details in your logbook. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. ADL and IADL assessment
+- ★ Explains the purpose, obtains consent and prepares the setting (privacy, lighting, glasses and hearing aids).
+- ★ Performs the Katz ADL assessment correctly, scores it and interprets the result.
+- Performs the Lawton IADL assessment, considering cultural and gender roles, and scores it.
+- Optionally completes the Barthel Index for a rehabilitation patient.
+- Suggests support based on the findings (for example aids, meal support, medicine supervision).
+
+## 2. WHO ICOPE screening
+- ★ Performs all six ICOPE screening checks (cognition, mobility, nutrition, vision, hearing, depressive symptoms) using the correct questions and tests.
+- Identifies positive screens and describes the next steps (in-depth assessment, referral).
+- Completes the MNA-SF, including measuring weight, height and BMI (or calf circumference).
+- Performs a Mini-Cog with correct scoring, explaining that it is a screen, not a diagnosis.
+
+## 3. Timed Up and Go and other mobility tests
+- ★ Sets up and performs the TUG test safely (a chair with armrests, a 3 m line, usual footwear and aid, staying close), records the time and quality of movement, and interprets the falls risk.
+- Performs the 30-second chair stand or the five-times sit-to-stand test, and the 4-stage balance test.
+- Measures gait speed over 4 metres.
+- Completes a home-safety checklist for falls hazards.
+
+## 4. Planning an active-ageing session
+- ★ Plans and leads (or co-leads) a 30–45 minute group session for older adults, including warm-up, chair-based strength and balance exercises, a short health talk (for example on nutrition, falls or vaccines), a social activity and a cool-down, with safety screening and adaptations.
+- Gives clear, respectful instructions, demonstrates and monitors participants for distress.
+
+## 5. Interviewing an older person about their needs
+- ★ Conducts a respectful interview covering health, function, mood, loneliness, nutrition, medicines, home safety, social support and "what matters most".
+- Recognises signs that may suggest elder abuse, neglect or self-neglect, and describes the reporting steps.
+- Writes a short, non-identifying case summary with suggested goals and referrals.
+
+## Self-check: am I ready?
+- I can explain population ageing and the WHO healthy ageing model.
+- I can distinguish normal ageing changes from disease and recognise atypical presentations.
+- I communicate respectfully with older people and challenge ageism.
+- I can promote physical activity, nutrition, social participation, vaccines and falls prevention.
+- I can perform and interpret Katz, Lawton, TUG, Mini-Cog, MNA-SF and ICOPE screening.

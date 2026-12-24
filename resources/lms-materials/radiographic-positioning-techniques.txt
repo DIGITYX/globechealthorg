@@ -1,0 +1,607 @@
+SUBJECT: Radiographic Positioning & Techniques
+ALSO: Radiographic Techniques
+
+=== Unit 1 – Principles of Positioning: Study Notes
+## What you will learn in this unit
+- Anatomical position and positioning terminology
+- Projections, positions and views
+- Central ray, centring points and surface landmarks
+- Markers and patient identification
+- Patient preparation, consent and communication
+- Image evaluation criteria
+
+> Why this matters to you: correct positioning is the difference between a diagnostic image and a repeat. Every radiographer worldwide uses the same terms, so that a "PA chest" or "lateral ankle" means the same thing in every hospital. Learn the language first.
+
+## 1. Anatomical position and planes
+- **Anatomical position**: standing upright, facing forward, arms by the sides with **palms facing forward**, feet together. All descriptions are made from this position, whatever the patient's actual position.
+| Plane | Divides the body into |
+|---|---|
+| **Median (mid-sagittal) plane** | Equal right and left halves |
+| **Sagittal planes** | Right and left parts (parallel to median) |
+| **Coronal (frontal) planes** | Anterior (front) and posterior (back) parts |
+| **Mid-coronal plane** | Through the mid-axillary lines |
+| **Axial (transverse) planes** | Upper and lower parts |
+| **Occlusal plane** | Biting surfaces of the teeth |
+| **Orbitomeatal baseline (OMBL)** | Outer canthus of the eye to the external auditory meatus (EAM) – used in skull work |
+| **Infraorbitomeatal line (IOML) / Frankfort plane** | Lower orbital margin to the EAM |
+
+## 2. Positioning terms
+| Term | Meaning |
+|---|---|
+| Anterior / posterior | Front / back |
+| Medial / lateral | Towards / away from the midline |
+| Proximal / distal | Nearer to / further from the trunk (limbs) |
+| Superior (cranial) / inferior (caudal) | Towards the head / towards the feet |
+| Supine / prone | Lying on the back / lying face down |
+| Erect | Standing or sitting upright |
+| Decubitus | Lying down with a **horizontal beam** (for example left lateral decubitus – lying on the left side) |
+| Flexion / extension | Bending / straightening a joint |
+| Abduction / adduction | Away from / towards the midline |
+| Internal (medial) / external (lateral) rotation | Turning a limb inward / outward |
+| Pronation / supination | Palm down / palm up |
+| Inversion / eversion | Sole turned inward / outward |
+| Dorsiflexion / plantarflexion | Foot pulled up / pointed down |
+
+## 3. Projections, positions and views
+- **Projection** describes the **path of the central ray** through the body, from entry to exit:
+  - **AP (antero-posterior)**: enters the front, exits the back (detector behind).
+  - **PA (postero-anterior)**: enters the back, exits the front.
+  - **Lateral**: from one side to the other – named by the side **nearest the detector** (for example a left lateral chest has the left side against the detector).
+  - **Oblique**: the body or part rotated between AP/PA and lateral (for example right anterior oblique – RAO – right front side nearest the detector).
+  - **Axial**: the beam is angled along the long axis of a part (for example axial calcaneum).
+  - **Tangential**: the beam skims the edge of a part (for example skyline patella).
+- **Position** describes how the patient is placed (supine, erect, prone, lateral decubitus, Trendelenburg).
+- **View** is a general term commonly used for the image (in North America "view" describes the image as seen from the detector; terms differ between countries – follow your department's convention).
+- **Two views at right angles** are the basic rule for most bones and joints (typically AP/PA and lateral), because one view can hide a fracture or dislocation.
+- For long bones, **include both joints** (or at least the joint nearest the injury) to show associated injuries and alignment.
+
+## 4. Central ray and centring
+- The **central ray (CR)** is the centre of the X-ray beam. It is directed to the **centring point**, usually the centre of the area of interest, and usually **perpendicular** (at 90°) to the detector unless an **angle** (cranial or caudal, medial or lateral) is specified.
+- **Surface landmarks** guide centring, for example:
+| Landmark | Approximate level |
+|---|---|
+| Vertebra prominens (C7) | Base of the neck posteriorly |
+| Jugular (sternal) notch | T2–T3 |
+| Sternal angle | T4–T5 |
+| Inferior angle of scapula | T7 |
+| Xiphoid process | T9–T10 |
+| Lower costal margin | L2–L3 |
+| Iliac crests | L4 (L4–L5) |
+| Anterior superior iliac spine (ASIS) | S1–S2 |
+| Symphysis pubis / greater trochanters | Coccyx level, bottom of pelvis |
+- Body habitus (build) shifts organ positions: in broad, heavy (hypersthenic) people the diaphragm, heart and stomach lie higher; in slender (asthenic) people, lower.
+- **Gentle palpation**: explain before touching, use the flat of the fingers, palpate over clothing where possible, and respect cultural and gender sensitivities (offer a chaperone).
+
+## 5. Markers and identification
+- **Lead anatomical side markers** ("R" and "L") must be placed **within the collimated field at the time of exposure**, on the correct side, not over anatomy. Many departments use personal markers with the radiographer's initials.
+- Additional markers as needed: **erect / supine**, **horizontal beam**, **time** markers (for example in contrast studies), **inspiration/expiration**.
+- **Patient identification**: confirm at least **two identifiers** against the request (full name, date of birth, hospital number) before exposure; check the examination, side (left/right), and clinical details match.
+- **Never** rely on the patient's verbal account of the side alone when the request says otherwise – check with the referrer.
+
+## 6. Patient preparation, consent and communication
+- **Introduce yourself**, confirm identity, explain the examination simply, and gain **verbal consent** (written consent for some contrast procedures).
+- **Pregnancy check** for women of child-bearing age where relevant (Radiation Physics subject).
+- **Remove** radio-opaque items from the area: jewellery, hair clips, clothing with metal, bras with wires, mobile phones, ECG leads if possible (ask the nurse), dentures/hearing aids for head work. Provide a **gown** and a changing cubicle with privacy.
+- **Infection control**: hand hygiene; clean equipment.
+- **Breathing instructions**: practise with the patient ("Take a deep breath in, and hold it… breathe normally").
+- **Immobilisation**: foam pads, sandbags, Velcro straps, radiolucent sponges – explain their purpose.
+- **Dignity and comfort**: cover the patient; explain each touch; minimise time on hard tables; assist with transfers using safe handling aids.
+- **Special needs**: interpreters, patients with disabilities, anxiety, dementia, children (Unit 6).
+
+## 7. Image evaluation criteria
+Each projection has **image criteria** (published in textbooks such as Clark's, Bontrager's and Merrill's and in European guidelines). General criteria:
+- Correct **anatomy included**, with appropriate **collimation**.
+- **Correct projection** – no unintended rotation or tilt (check symmetrical structures).
+- **Correct marker** visible.
+- **Adequate exposure** – EI/DI in range, no excessive noise, bone and soft tissue details visible as required.
+- **No motion** blur, no artefacts.
+If the image fails, decide whether a repeat is **necessary** (will it change diagnosis?) – consult a senior or radiologist if unsure. Record reasons for any repeat.
+
+## Summary
+- All descriptions use the anatomical position; know the planes, baselines and terms.
+- Projections are named by the path of the central ray (AP, PA, lateral – named for the side nearest the detector, oblique, axial, tangential).
+- Two views at right angles; include joints for long bones.
+- Centre the central ray using surface landmarks; adjust for body habitus.
+- Lead side markers at exposure; two identifiers; check side and examination.
+- Prepare, explain, gain consent, remove metal, give breathing instructions, immobilise and respect dignity.
+- Evaluate every image against criteria before the patient leaves.
+
+## Check your understanding
+1. Describe the anatomical position.
+2. What is the difference between an AP and a PA projection?
+3. How is a lateral projection named?
+4. Why are two views at right angles taken?
+5. Give the vertebral level of the jugular notch, inferior angle of scapula, iliac crests and ASIS.
+6. When and where must side markers be placed?
+7. List six items that should be removed before radiography.
+
+## Answers
+1. Upright, facing forward, arms by the sides with palms forward, feet together.
+2. AP: beam enters the front and exits the back (detector behind); PA: beam enters the back and exits the front (detector in front).
+3. By the side of the body nearest the detector.
+4. A single view can hide fractures, dislocations or foreign bodies; two views at right angles show position and alignment in two planes.
+5. Jugular notch T2–T3; inferior angle of scapula T7; iliac crests L4; ASIS S1–S2.
+6. At the time of exposure, within the collimated field, on the correct side, not over anatomy.
+7. Any six: jewellery, hair clips, metal-containing clothing, wired bras, phones, ECG leads (if possible), dentures, hearing aids, belts, coins.
+
+=== Unit 2 – Chest and Abdomen: Study Notes
+## What you will learn in this unit
+- PA, AP and lateral chest projections
+- Erect and supine chest
+- Mobile chest in the ward and ICU
+- Abdomen supine and erect; KUB
+- Decubitus projections
+
+> Why this matters to you: the chest X-ray is the most frequently performed radiographic examination in the world. It is easy to do and easy to do badly. Small errors in rotation or inspiration can mimic disease.
+
+## 1. PA chest (erect) – the standard projection
+- **Position**: patient standing (or sitting) **facing the detector**, chin raised and resting on top of the detector; **shoulders rolled forward** and backs of hands on hips (or arms around the detector) to **move the scapulae away from the lung fields**; median plane centred and perpendicular to the detector; no rotation.
+- **SID**: **180 cm** (72 inches) – reduces magnification of the heart.
+- **Central ray**: horizontal, perpendicular to the detector, centred at the level of **T7** (about the **inferior angles of the scapulae**) in the midline.
+- **Collimation**: include the **lung apices, both costophrenic angles and lateral rib margins**.
+- **Exposure**: high kV (about **110–125 kV**) with a grid (or low kV without grid in some departments); short exposure time; **on full arrested inspiration** (usually second deep breath).
+- **Why PA rather than AP?** Less magnification of the heart (heart closer to the detector), scapulae moved out of the lungs, lower dose to breasts and thyroid.
+
+**Image criteria (PA chest)**:
+- Whole lung fields from apices to costophrenic angles visible.
+- **No rotation**: medial ends of the **clavicles equidistant** from the spinous processes.
+- **Adequate inspiration**: about **10 posterior ribs** (or 6 anterior ribs) above the diaphragm in the mid-clavicular line.
+- Scapulae outside the lung fields.
+- Adequate penetration: vertebrae faintly visible through the heart; lung markings visible to the periphery.
+- Sharp outlines of heart and diaphragm (no motion).
+
+## 2. Lateral chest
+- Usually a **left lateral** (left side against the detector) unless the area of interest is on the right – reduces heart magnification.
+- **Arms raised** above the head (holding a bar); median plane parallel to the detector; mid-coronal plane centred; no rotation (posterior ribs superimposed).
+- Central ray to the **mid-axillary line at the level of T7**; full inspiration.
+- **Criteria**: apices to costophrenic angles and sternum to posterior ribs included; posterior ribs superimposed; arms clear of the lungs.
+
+## 3. AP chest (erect, semi-erect or supine)
+- For patients who cannot stand for a PA (for example frail, trauma, ICU).
+- **Erect/sitting AP**: patient sits with the back against the detector, shoulders rotated forward if possible; central ray angled slightly caudal (to be perpendicular to the sternum) as per local practice; SID as long as practical (at least 100–150 cm).
+- **Supine AP**: heart appears magnified; fluid levels and free air may not be shown (fluid layers posteriorly, air rises anteriorly) – mark the image **"supine"**.
+- Always mark **AP**, **erect/semi-erect/supine** and SID on the image or request so the radiologist can interpret heart size and fluid correctly.
+
+## 4. Mobile chest in the ward and ICU
+- **Preparation**: check the request and identity (wristband); coordinate with the nurse; plan around lines, tubes and drains; check for isolation precautions.
+- **Patient positioning**: sit the patient as **upright** as is safely possible; detector behind the patient in a cover, straight and level (avoid tilting – it causes distortion); patient centred, no rotation; move ECG leads and wires out of the lung fields where possible (with the nurse).
+- **Beam**: perpendicular to the detector; SID as long as possible (typically 100–150 cm); **collimate** tightly; time the exposure at **full inspiration** (for ventilated patients, coordinate with the ventilator cycle).
+- **Radiation protection**: announce the exposure; others at least 2 metres away; apron; exposure cable at full length.
+- **Lines and tubes**: the image is often used to check **endotracheal tube, nasogastric tube, central lines and chest drains** – include the whole relevant length; the NG tube tip must be seen below the diaphragm.
+- **Clean** the detector and machine after use.
+- Mark: **AP, mobile, erect/semi-erect/supine**, and time if serial images are compared.
+
+## 5. Abdomen
+### 5.1 AP abdomen supine
+- **Patient** supine, median plane perpendicular to and centred on the table; legs straight (a pad under knees for comfort).
+- **Central ray**: perpendicular, centred in the midline at the level of the **iliac crests** (L4) – adjust to include the diaphragm (for some indications) and the **symphysis pubis**; in large patients two images (landscape) may be needed.
+- **Exposure**: about 70–80 kV, grid/Bucky, AEC (centre chamber or as protocol); on **arrested expiration** (diaphragm rises, abdomen less thick).
+- **Criteria**: from upper abdomen/diaphragm (as needed) to symphysis pubis; no rotation (iliac wings and obturator foramina symmetrical); psoas outlines and kidney shadows visible.
+- **Note**: international guidance advises restricting plain abdominal radiographs to specific indications (for example obstruction, foreign bodies, renal stones) – many conditions are better imaged with ultrasound or CT.
+
+### 5.2 KUB (kidneys, ureters, bladder)
+- Like an AP abdomen, centred to include the **upper poles of the kidneys (about T11–T12) to the bladder base (symphysis pubis)**; used for urinary stones and after urological procedures.
+
+### 5.3 Erect abdomen / erect chest for free air
+- To show **air–fluid levels** (obstruction) and **free intraperitoneal air** (perforation), the patient should be **erect for about 10 minutes** before exposure (to let air rise).
+- The **erect chest** is preferred for free air under the diaphragm (shows small amounts best).
+- If the patient cannot stand: **left lateral decubitus** abdomen (lying on the left side, horizontal beam) – free air rises to the right flank above the liver.
+
+## 6. Decubitus projections
+- **Horizontal beam** with the patient lying on one side (lateral decubitus), back (dorsal decubitus) or front (ventral decubitus).
+- **Chest lateral decubitus**: to show small **pleural effusions** (affected side down) or a small **pneumothorax** (affected side up).
+- Patient lies on a radiolucent support so the dependent side is included; wait several minutes for fluid/air to move; mark "decubitus" and the side down with an arrow marker.
+
+## Summary
+- PA chest: erect, facing detector, shoulders forward, 180 cm, T7, high kV, full inspiration; check rotation (clavicles), inspiration (10 posterior ribs), scapulae clear.
+- Lateral chest: usually left lateral, arms up, mid-axillary line at T7.
+- AP chests (erect or supine) magnify the heart – always label them; mobile chests need upright positioning, straight detector, line/tube coverage, collimation and protection.
+- AP abdomen: supine, iliac crests, expiration; KUB includes kidneys to bladder base.
+- Free air: erect chest after 10 minutes upright, or left lateral decubitus abdomen.
+- Decubitus views use a horizontal beam for effusions and pneumothorax.
+
+## Check your understanding
+1. Give four reasons why a PA chest is preferred to an AP.
+2. How do you judge rotation and inspiration on a PA chest?
+3. Why is a lateral chest usually taken as a left lateral?
+4. Why must AP chests be labelled with the patient's position?
+5. List six points for a good mobile ICU chest.
+6. Why is the abdomen exposed on expiration?
+7. How should a patient be positioned to show free intraperitoneal air if they cannot stand?
+8. Which side should be down to demonstrate a small pleural effusion on a decubitus chest?
+
+## Answers
+1. Less heart magnification, scapulae moved out of lung fields, lower breast and thyroid dose, standard for comparison.
+2. Rotation: medial ends of the clavicles equidistant from the spinous processes. Inspiration: about 10 posterior ribs above the diaphragm.
+3. The heart is on the left; placing the left side against the detector reduces its magnification.
+4. Supine/AP images magnify the heart and do not show fluid levels or free air – the radiologist must know to interpret correctly.
+5. Any six: identity check; patient as upright as possible; detector straight in a cover; no rotation; leads moved out of lung fields; long SID; perpendicular beam; tight collimation; full inspiration timed with ventilator; include lines and tubes; radiation protection; label AP/mobile/position; clean afterwards.
+6. The diaphragm rises and the abdomen is thinner, and breathing movement stops.
+7. Left lateral decubitus with a horizontal beam, after lying on the left side for several minutes.
+8. The affected side down.
+
+=== Unit 3 – Upper Limb: Study Notes
+## What you will learn in this unit
+- Fingers, thumb and hand
+- Wrist and scaphoid projections
+- Forearm and elbow
+- Humerus
+- Shoulder, clavicle, scapula and acromioclavicular joints
+
+> Why this matters to you: upper limb injuries are among the most common reasons for radiography in emergency departments. Missed scaphoid fractures and shoulder dislocations have serious consequences – precise positioning matters.
+
+## 1. General points for the upper limb
+- Patient usually **seated** at the side of the table (or in a wheelchair/trolley for trauma), with the limb on the detector; ensure the patient is safe and comfortable; remove rings, watches and bangles if possible (if a ring cannot be removed from a swollen finger, inform the referrer – it may need cutting).
+- **Lead apron** is not routinely needed (see current shielding guidance) but keep the trunk out of the primary beam and collimate tightly.
+- Typical exposures: low kV (about 50–60 kV), small focal spot, no grid, detector on the table.
+- Two projections at right angles; include the nearest joint(s).
+
+## 2. Fingers
+- **PA**: hand prone, fingers separated, centred to the **proximal interphalangeal (PIP) joint** of the injured finger.
+- **Lateral**: injured finger extended and separated from the others (use a pad); index and middle fingers lateral with the radial side down; ring and little fingers with the ulnar side down (to keep the part close to the detector).
+
+## 3. Thumb
+- **AP**: hand rotated internally so the back of the thumb rests on the detector (other fingers held back with the opposite hand); centred to the **metacarpophalangeal (MCP) joint**.
+- **Lateral**: hand slightly flexed and rotated so the thumb is in a true lateral position.
+- Include the **first carpometacarpal joint** (base of thumb) – injuries there are common (for example Bennett's fracture).
+
+## 4. Hand
+- **PA (dorso-palmar)**: hand flat, palm down, fingers slightly separated; central ray to the **head of the third metacarpal**.
+- **Oblique (dorso-palmar oblique)**: from PA, hand rotated laterally (externally) about **45°**, fingers supported on a step pad so they are parallel to the detector.
+- **Lateral**: for foreign bodies and displaced fractures (fan lateral for fingers); used in addition, not instead of, the oblique for most fractures.
+
+## 5. Wrist
+- **PA**: forearm and hand prone, fist loosely closed (or hand flat), central ray to the mid-point between the radial and ulnar styloid processes; include distal radius and ulna, carpals and bases of metacarpals.
+- **Lateral**: elbow flexed 90°, forearm and wrist in a true lateral position (ulnar side down), radius and ulna superimposed; central ray to the radial styloid.
+- **Image criteria**: no rotation; joint spaces open; soft-tissue fat pads visible (pronator quadratus fat line).
+- **Common fractures**: distal radius (**Colles'** – dorsal angulation; **Smith's** – volar angulation).
+
+## 6. Scaphoid
+- The **scaphoid** is the most commonly fractured carpal bone (fall on an outstretched hand); fractures can be invisible initially and may lead to **avascular necrosis** if missed.
+- **Typical scaphoid series** (varies by department): **PA with ulnar deviation** (hand turned towards the little finger, elongating the scaphoid), **PA with the beam angled 30° towards the elbow** (or the hand on a 20–30° pad), **oblique** (45°), and **lateral**; some add an **AP oblique**.
+- Clinical suspicion with normal images → immobilise and repeat imaging in 10–14 days, or **MRI/CT** (increasingly recommended).
+
+## 7. Forearm
+- **AP**: forearm supine (palm up), elbow extended; include **both the wrist and elbow joints**.
+- **Lateral**: elbow flexed 90°, ulnar side down, thumb up; include both joints.
+- If the patient cannot supinate, take an AP with the humerus and forearm in the same plane or modify (with a horizontal beam if needed).
+
+## 8. Elbow
+- **AP**: elbow fully extended, hand supinated, epicondyles parallel to the detector; central ray to the elbow joint (about 1–2 cm below the midpoint of the epicondyles).
+- **Lateral**: elbow flexed **90°**, forearm and humerus on the same level (shoulder lowered to the table height), hand in lateral (thumb up); central ray to the lateral epicondyle; **epicondyles superimposed**.
+- **Trauma**: if the elbow cannot be extended, take two AP projections (one with forearm, one with humerus parallel to the detector) or a horizontal beam lateral – **never force movement**.
+- **Fat pad sign**: a raised anterior ("sail sign") or visible posterior fat pad on the lateral suggests an effusion from a hidden fracture (radial head in adults; supracondylar in children).
+
+## 9. Humerus
+- **AP and lateral**, including **shoulder and elbow** joints.
+- Patient erect (often easier and more comfortable) or supine; for injured patients, take a **transthoracic lateral** or modified projections without rotating the arm.
+
+## 10. Shoulder
+- **AP (true AP / Grashey or standard AP)**: patient erect, back against the detector, rotated about **30–45° towards the affected side** for a true AP of the glenohumeral joint (Grashey); or a standard AP with arm in neutral rotation; central ray to the coracoid process.
+- **Second projection** (essential to detect dislocation): **axial** (supero-inferior or infero-superior – arm abducted) if the patient can move the arm, or **"Y" (scapular lateral) projection** (patient rotated so the scapula is lateral to the detector) if they cannot.
+- **Posterior dislocation** is easily missed on a single AP ("light-bulb" sign) – always obtain the second projection.
+
+## 11. Clavicle, scapula and acromioclavicular joints
+- **Clavicle**: PA (or AP) and an AP with **15–30° cranial angulation** to project the clavicle above the ribs.
+- **Scapula**: AP (arm abducted to move the scapula laterally) and lateral (Y view).
+- **Acromioclavicular (AC) joints**: AP of each joint (sometimes with a slight cranial angle); **weight-bearing views** are no longer routinely recommended in many departments – follow local protocol.
+
+## Summary
+- Upper limb: seated patient, limb on detector, low kV, small focus, two projections at right angles including joints.
+- Fingers: PA and true lateral; thumb: AP and lateral including the base; hand: PA and oblique (lateral for foreign bodies).
+- Wrist: PA and true lateral; scaphoid series with ulnar deviation and angled views; follow up suspicious cases.
+- Forearm: AP and lateral including both joints; elbow: AP extended and lateral at 90°; do not force injured joints; look for fat pads.
+- Shoulder: AP plus axial or Y view to exclude dislocation; clavicle with cranial angle.
+
+## Check your understanding
+1. What is the centring point for a PA hand?
+2. Why is an oblique hand projection used, and how is it positioned?
+3. Why is the scaphoid examined with special projections?
+4. Describe the lateral elbow position and its criteria.
+5. What is the significance of a raised anterior fat pad on a lateral elbow?
+6. Why is a second shoulder projection essential?
+7. Why is the clavicle imaged with a cranial angle?
+
+## Answers
+1. The head of the third metacarpal.
+2. To show fractures and alignment not seen on the PA; the hand is rotated externally about 45° from the PA with fingers supported parallel to the detector.
+3. Scaphoid fractures are common, often hidden on standard views, and can cause avascular necrosis if missed.
+4. Elbow flexed 90°, forearm and humerus on the same level, hand lateral (thumb up), central ray to the lateral epicondyle; epicondyles superimposed.
+5. It suggests a joint effusion, often from a hidden fracture (radial head in adults, supracondylar in children).
+6. A dislocation (especially posterior) can be missed on a single AP.
+7. To project the clavicle above the ribs and lung apex so it is seen clearly.
+
+=== Unit 4 – Lower Limb and Pelvis: Study Notes
+## What you will learn in this unit
+- Toes and foot
+- Ankle
+- Tibia and fibula
+- Knee and patella (skyline)
+- Femur
+- Hip
+- Pelvis and sacro-iliac joints
+
+> Why this matters to you: falls, sports injuries and road traffic accidents make lower limb and hip radiography daily work. In older people, a hip fracture is a life-changing injury – the images guide urgent surgery.
+
+## 1. General points
+- Patient supine or seated on the table (or on a trolley in trauma); detector under the part; for knees and ankles often seated with the leg extended.
+- Remove shoes, socks, anklets and toe rings; keep dressings and splints in place if they cannot be safely removed (note on request).
+- Low to moderate kV (55–70 kV) for distal parts; grid/Bucky for femur, hip and pelvis; **weight-bearing** views when requested (for example knees for arthritis, feet for deformity).
+- Do **not** move a limb that may be fractured – adapt the beam (horizontal beam laterals).
+
+## 2. Toes and foot
+- **Toes**: dorsi-plantar (DP) and oblique (lateral for the big toe).
+- **Foot**: **DP** (sole flat on the detector, beam angled about **10–15° towards the heel** to show tarsometatarsal joints) and **DP oblique** (sole turned medially about 30–45°); **lateral** for foreign bodies, calcaneus and weight-bearing studies.
+- **Lisfranc injury** (tarsometatarsal) can be subtle – correct DP and oblique are essential; weight-bearing views if requested.
+- **Calcaneum**: lateral and **axial** (beam angled about 40° cranially to the plantar surface).
+
+## 3. Ankle
+- **AP mortise**: leg internally rotated about **15–20°** so the intermalleolar line is parallel to the detector – shows the whole ankle joint (mortise) space evenly; foot dorsiflexed; centred midway between the malleoli.
+- (Some departments also take a straight AP.)
+- **Lateral**: patient turned onto the affected side, lateral malleolus on the detector, **malleoli superimposed** (the fibula over the posterior half of the tibia); include the base of the fifth metatarsal (avulsion fractures).
+- **Ottawa ankle rules** (international clinical decision rules) help doctors decide when ankle X-rays are needed – reducing unnecessary imaging.
+
+## 4. Tibia and fibula
+- **AP and lateral**, including **both the ankle and knee joints** (fractures often occur at both ends – for example a Maisonneuve fracture of the upper fibula with an ankle injury). On tall patients, use a long detector or two images, or diagonal placement.
+
+## 5. Knee
+- **AP**: leg extended, patella facing forward (slight internal rotation), central ray about 1 cm below the apex of the patella; in many protocols angled 5° cranially for average patients.
+- **Lateral**: patient on the affected side, knee flexed about **20–30°** (more flexion pulls the patella into the joint and may displace fractures); femoral condyles superimposed; central ray to the knee joint (medial femoral epicondyle) – some departments angle 5° cranially.
+- **Horizontal beam lateral** (cross-table) in trauma – shows **lipohaemarthrosis** (fat–blood level), indicating an intra-articular fracture.
+- **Skyline (tangential/axial) patella**: knee flexed (about 30–45°), beam directed along the patellofemoral joint – shows patellar fractures and alignment.
+- **Weight-bearing AP/PA (Rosenberg)** for osteoarthritis assessment, if requested.
+
+## 6. Femur
+- **AP and lateral**, including the **hip and knee joints** (two images if needed); a horizontal beam lateral for suspected fractures of the proximal femur.
+
+## 7. Hip
+- **AP pelvis** (Section 8) is usually taken with the hip examination so both hips can be compared.
+- **AP hip**: leg internally rotated about **15–20°** (if not injured) to show the femoral neck in profile; central ray to the femoral neck (about 2.5–5 cm medial and distal to the ASIS, per technique).
+- **Lateral hip**:
+  - **Horizontal beam (cross-table) lateral** for suspected fractures – the unaffected leg raised and supported; beam directed from the medial side parallel to the femoral neck; detector against the lateral side above the iliac crest. **Do not move the injured leg.**
+  - **"Frog-leg" lateral** (hip flexed and abducted) only when a fracture is excluded (for example children with suspected slipped upper femoral epiphysis or Perthes disease).
+- **Signs of hip fracture**: shortened and **externally rotated** leg, pain – **never internally rotate** such a leg for imaging.
+
+## 8. Pelvis and sacro-iliac joints
+- **AP pelvis**: supine, no rotation (ASIS equidistant from the table), legs internally rotated about 15–20° (if not injured), central ray midway between the ASIS level and the symphysis pubis (about 5 cm above the symphysis), including the iliac crests and proximal femora.
+- **Image criteria**: symmetrical iliac wings and obturator foramina; lesser trochanters just visible (correct internal rotation); femoral necks in profile.
+- **Trauma**: do not rotate legs; additional **inlet and outlet** projections (beam angled caudally and cranially) or CT are used for pelvic ring fractures.
+- **Sacro-iliac joints**: PA or AP with angulation (for example AP with about 15–25° cranial angle), or oblique views – many departments now use MRI for sacroiliitis.
+
+## Summary
+- Do not move suspected fractures; use horizontal beams; include joints at both ends of long bones.
+- Foot: DP with 10–15° tube angle to the heel and DP oblique; calcaneum lateral and axial.
+- Ankle: AP mortise (15–20° internal rotation) and lateral with malleoli superimposed, including base of 5th metatarsal.
+- Knee: AP and lateral (20–30° flexion); horizontal beam lateral in trauma for lipohaemarthrosis; skyline for patella.
+- Hip: AP pelvis + AP hip (internal rotation if safe) + horizontal beam lateral for fractures; frog-leg only if fracture excluded; never rotate a shortened, externally rotated leg.
+- AP pelvis criteria: symmetry, lesser trochanters just visible.
+
+## Check your understanding
+1. Why is the tube angled towards the heel for a DP foot?
+2. Describe the AP mortise projection of the ankle.
+3. Why must the base of the fifth metatarsal be included on an ankle lateral?
+4. Why should both the ankle and knee be included on a tibia/fibula examination?
+5. How much should the knee be flexed for a lateral, and why not more?
+6. What does a fat–fluid level on a horizontal beam lateral knee indicate?
+7. Which lateral hip projection is used for suspected fracture, and why should the frog-leg not be used?
+8. What are the image criteria for correct leg rotation on an AP pelvis?
+
+## Answers
+1. To be perpendicular to the metatarsals and show the tarsometatarsal joints clearly.
+2. Leg internally rotated 15–20° so the intermalleolar line is parallel to the detector; foot dorsiflexed; centred midway between the malleoli; shows the whole joint space.
+3. Inversion injuries often cause avulsion fractures at the base of the fifth metatarsal.
+4. Fractures can occur at both ends (for example a proximal fibular fracture with an ankle injury).
+5. About 20–30°; more flexion pulls the patella into the joint and may displace a fracture.
+6. Lipohaemarthrosis – an intra-articular fracture.
+7. Horizontal beam (cross-table) lateral; the frog-leg requires moving the hip, which can displace a fracture.
+8. Lesser trochanters just visible and femoral necks in profile (with symmetrical pelvis).
+
+=== Unit 5 – Spine and Skull: Study Notes
+## What you will learn in this unit
+- Cervical spine including odontoid and swimmer's projections
+- Thoracic spine
+- Lumbar and lumbosacral spine
+- Sacrum and coccyx
+- Skull: PA/OF, lateral and Towne's
+- Paranasal sinuses (occipitomental / Waters') and facial bones
+- Mandible
+
+> Why this matters to you: spinal injuries can cause permanent paralysis if a patient is moved wrongly. In many countries, CT has replaced plain films for major trauma, but radiographs of the spine are still common – and safety rules for trauma patients are vital.
+
+## 1. Spinal trauma – safety first
+- Patients with suspected spinal injury arrive with **spinal motion restriction** (collar, blocks, scoop/vacuum mattress). **Do not remove** these or move the patient without the doctor's instruction and adequate trained staff (log-roll with manual in-line stabilisation).
+- Use **horizontal beam** laterals and adapt projections – never ask the patient to move the neck.
+- International decision rules (**Canadian C-Spine Rule**, **NEXUS**) guide when imaging is needed; **CT** is the first-line test for adults with significant cervical spine injury risk in many guidelines (for example NICE, ACR).
+
+## 2. Cervical spine
+| Projection | Key points |
+|---|---|
+| **Lateral** | Erect (or horizontal beam supine in trauma); shoulders **depressed** (patient holds weights or gentle traction on the arms by a doctor in trauma) to show **C7–T1**; central ray at C4 (level of the thyroid cartilage); long SID (about 150 cm) reduces magnification; **must show from the skull base to the top of T1** |
+| **AP (C3–C7)** | Beam angled about **15–20° cranially**, centred at C4 |
+| **AP open-mouth (odontoid / peg)** | Mouth wide open, line from lower edge of upper incisors to the mastoid tips perpendicular to the detector; shows C1–C2 and the dens; patient says "ah" (tongue down) during exposure |
+| **Swimmer's (cervicothoracic) lateral** | When C7–T1 is hidden by the shoulders: arm nearest the detector raised above the head, other shoulder depressed; beam through the axilla |
+| **Obliques** | For foramina (degenerative disease) – less common now |
+| **Flexion/extension** | Only on medical request, never in acute trauma before injury is excluded |
+
+## 3. Thoracic spine
+- **AP**: supine, knees flexed (reduces kyphosis), central ray about T6–T7; use the anode heel effect (thicker lower thoracic region towards the cathode); some departments use breathing technique.
+- **Lateral**: patient on the side, arms forward, spine parallel to the table (support the waist); central ray to T7; **breathing technique** (long exposure while the patient breathes gently) blurs ribs and lung markings to show vertebrae.
+
+## 4. Lumbar spine
+- **AP (or PA)**: supine, knees flexed (flattens lumbar lordosis), central ray at the level of the **lower costal margin (L3)** in the midline; expiration.
+- **Lateral**: patient on the side, knees flexed, spine parallel to the table (support waist with pads), central ray about 7–8 cm anterior to the spinous process at L3; collimate tightly (scatter is high).
+- **Lateral lumbosacral junction (L5–S1)** if not clear on the lateral.
+- **Obliques** only on request (pars defects – many departments use CT/MRI).
+- Lumbar spine radiographs have relatively **high dose** – international guidelines advise against routine imaging for non-specific low back pain without "red flags".
+
+## 5. Sacrum and coccyx
+- **AP sacrum**: beam angled about 15° cranially; **AP coccyx**: about 10° caudally; **lateral** for both.
+- Coccyx imaging is rarely justified (it rarely changes management).
+
+## 6. Skull
+- CT has largely replaced skull radiographs for head injury, but skull projections remain for some indications (for example skeletal surveys, certain bone disorders, implants).
+| Projection | Positioning |
+|---|---|
+| **PA / occipito-frontal (OF)** | Forehead and nose on the detector, OMBL perpendicular; beam perpendicular (or with **15–20° caudal** angle as "OF 20°" to project the petrous ridges into the lower orbits) |
+| **Lateral** | Median plane parallel to the detector, interpupillary line perpendicular; central ray about 2–5 cm above the EAM; superimposed orbital roofs and mandibular rami show no rotation |
+| **Towne's (fronto-occipital, AP 30° caudal)** | Supine, OMBL perpendicular; beam angled **30° caudally** (centred at the hairline/through the foramen magnum); shows the occipital bone and posterior skull; the "reverse Towne's" is PA with 30° cranial angle |
+
+## 7. Paranasal sinuses and facial bones
+- **Occipitomental (OM) – Waters' projection**: patient faces the detector with the chin raised so the **orbitomeatal line makes about 37–45° with the detector** (in the classic Waters' method about 37°, with the mentomeatal line perpendicular); the petrous ridges are projected below the maxillary sinuses; mouth may be open (open-mouth Waters' shows the sphenoid sinus); erect position to show **fluid levels**.
+- **OM 30°** (caudal angle) – facial bones, zygomatic arches and orbital floors in trauma.
+- **Lateral facial bones / sinuses** – erect with horizontal beam.
+- CT is now the investigation of choice for chronic sinus disease and complex facial fractures in many countries.
+
+## 8. Mandible
+- **PA mandible**, **lateral obliques** of each side, and **OPG** (panoramic) – OPG often the first choice for mandibular fractures and dental assessment; **temporomandibular joints**: OPG or specialised views, often CT/MRI.
+
+## Summary
+- Spinal trauma: do not move the patient; horizontal beams; CT first-line in many guidelines; follow decision rules.
+- Cervical spine: lateral must show skull base to T1 (depress shoulders, swimmer's if needed), AP with 15–20° cranial, open-mouth odontoid.
+- Thoracic: AP with knees flexed and lateral with breathing technique.
+- Lumbar: AP with knees flexed centred at L3 (lower costal margin), lateral at L3; avoid routine imaging for non-specific back pain.
+- Skull: OF/PA, lateral, Towne's (30° caudal); sinuses OM (Waters') erect for fluid levels; mandible OPG.
+
+## Check your understanding
+1. What precautions must be taken with a patient who may have a spinal injury?
+2. What must a lateral cervical spine radiograph show, and how is C7–T1 demonstrated?
+3. Describe the open-mouth odontoid projection.
+4. What is the breathing technique and when is it used?
+5. Why are the knees flexed for AP lumbar spine?
+6. Describe the Towne's projection.
+7. Why are sinus projections taken erect?
+
+## Answers
+1. Keep spinal motion restriction; do not remove collars or move the patient without medical instruction; log-roll with trained staff; use horizontal beams and adapted projections.
+2. From the skull base to the top of T1; depress the shoulders (weights/traction) or use a swimmer's projection.
+3. Mouth wide open, line from upper incisors to mastoid tips perpendicular to the detector; patient says "ah"; shows C1–C2 and the dens.
+4. A long exposure while the patient breathes gently, blurring ribs and lung markings – used for lateral thoracic spine.
+5. To flatten the lumbar lordosis so the vertebrae and joint spaces are shown better.
+6. Supine (AP), OMBL perpendicular, beam angled 30° caudally; shows the occipital bone.
+7. To show air–fluid levels in the sinuses.
+
+=== Unit 6 – Special Situations: Study Notes
+## What you will learn in this unit
+- Trauma radiography
+- Paediatric radiography: communication, immobilisation and dose
+- Older (geriatric) and bariatric patients
+- Theatre and C-arm radiography
+- Infection control and isolation radiography
+
+> Why this matters to you: standard positions assume a cooperative adult who can move freely. Real patients are injured, very young, very old, very large, under anaesthesia or infectious. Adapting technique safely is a sign of an expert radiographer.
+
+## 1. Trauma radiography
+- **ABC first**: life-saving care takes priority – radiography must not delay resuscitation. In major trauma centres, **whole-body CT** is often used (for example per ATLS/NICE guidance); the radiographer may perform **trauma series** in the resuscitation room (chest AP and pelvis AP).
+- **Principles**:
+  - **Move the equipment, not the patient**; use **horizontal beam** projections.
+  - **Two views at right angles** – adapt angles if the standard position is impossible.
+  - Keep **splints, collars and traction** in place (image through them, adjust exposure).
+  - Work with the trauma team; announce exposures; wear PPE and lead aprons.
+  - Mark **horizontal beam** and positions on images.
+  - Check for **multiple injuries**; ask about other painful areas.
+- **Non-accidental injury (child abuse) and violence**: skeletal surveys follow strict national protocols (for example Royal College of Radiologists/Society of Radiographers guidance); document carefully; follow safeguarding procedures.
+
+## 2. Paediatric radiography
+- **Communication**: child-friendly room, simple words, play and distraction (toys, bubbles, cartoons), involve parents; explain what the child will feel and hear; praise cooperation.
+- **Immobilisation**: use devices (foam pads, sandbags, Velcro, specialised holders such as Pigg-O-Stat for erect chests in infants) and **"Image Gently"** principles; if holding is needed, a parent/carer (not pregnant) with a lead apron holds the child, out of the primary beam.
+- **Dose**: children are 2–3 times more radiosensitive than adults; use **paediatric protocols** – lower kV/mAs, short times, extra filtration, **no grid** for small children (generally under about 10–12 cm thickness), **tight collimation**, careful justification, avoid repeats, use DRLs for children.
+- **Anatomy differs**: growth plates (epiphyses) can mimic fractures; compare views of the other side only when clinically required (not routinely).
+- **Neonatal mobile radiography**: work with the neonatal nurse; incubator care (warmth, infection control); detector in a cover beneath the baby or in the incubator tray; very low exposures; collimate tightly; check lines and tubes.
+- **Safeguarding**: be alert for signs of abuse and follow procedures.
+
+## 3. Older (geriatric) patients
+- Common problems: hearing and visual loss, dementia or delirium, arthritis, osteoporosis (fragile bones and skin), balance problems, multiple medicines.
+- **Adapt**: speak clearly, allow extra time, use simple instructions, ensure glasses/hearing aids are available, keep the patient warm and covered, use the trolley/wheelchair instead of transfers where possible, use radiolucent pads for comfort, check for skin tears when moving, have help for transfers (falls risk).
+- Exposure: osteoporotic bones need slightly lower exposure; kyphosis needs angled beams or modified positions.
+- **Dignity and consent**: involve carers; follow capacity laws when a patient cannot consent.
+
+## 4. Bariatric (very large) patients
+- Check **table, trolley and wheelchair weight limits**; use bariatric equipment and enough staff for safe handling.
+- **Technical challenges**: large body thickness → higher kV and mAs, grids, longer exposure times (risk of motion); larger field sizes or multiple images (for example abdomen as two landscape images); landmarks harder to palpate – use alternative landmarks (for example the jugular notch, symphysis) and higher centring for the diaphragm.
+- **Respect**: use neutral, non-judgmental language; appropriately sized gowns; privacy.
+
+## 5. Theatre and C-arm radiography
+- **Before the case**: check the operating list, equipment needed (C-arm with correct settings, lead aprons for theatre staff), the patient's position on the table (radiolucent table/extensions), and the surgeon's requirements.
+- **Sterility**: follow theatre rules – wear theatre clothing, hat and mask; **drape the C-arm** with sterile covers (scrub nurse assists); never touch sterile fields; keep the C-arm away from sterile trolleys.
+- **Positioning the C-arm**: X-ray **tube under the table, detector above** (reduces scatter to staff); detector as close to the patient as possible; orientation of images agreed with the surgeon (image rotation/flip on screen); use laser aimers.
+- **Dose**: pulsed fluoroscopy, low dose mode, last-image-hold, collimation, minimal screening time; record fluoroscopy time and DAP; all staff in the room wear aprons and stand back.
+- **Common procedures**: hip fracture fixation, intramedullary nailing, spinal surgery, urology (ureteric stents), pain injections, pacemaker insertion.
+- **Communication**: speak clearly with the surgeon ("screening now"); count of images; save required images to PACS with correct patient ID.
+
+## 6. Infection control and isolation radiography
+- **Standard precautions** for all patients; **transmission-based precautions** (contact, droplet, airborne) for known or suspected infections (for example MRSA, *C. difficile*, tuberculosis, COVID-19, measles).
+- **Mobile radiography in isolation rooms**: two-person technique where possible – a **"clean" radiographer** operates the machine outside or untouched, and a **"dirty" radiographer** (in full PPE) positions the patient and detector (in a protective cover); doff PPE correctly; disinfect the detector and machine before leaving the area.
+- **Patients coming to the department**: schedule at the end of a list or in a dedicated room; patient wears a mask (respiratory infections); terminal cleaning after the examination.
+- **Neutropenic / immunocompromised patients** (protective isolation): clean equipment thoroughly **before** entering; minimise contact.
+- **Hand hygiene** remains the single most important measure.
+
+## Summary
+- Trauma: ABC first; move equipment not patient; horizontal beams; keep splints; two views at right angles; safeguarding for suspected abuse.
+- Children: communication, play, immobilisation devices before people, paediatric low-dose protocols, no grid for small children, tight collimation.
+- Older patients: extra time, clear communication, care with fragile skin and bones, safe transfers, dignity and capacity.
+- Bariatric patients: weight limits, enough staff, adjusted exposures and landmarks, respectful care.
+- Theatre: sterility, tube under table, pulsed low-dose fluoroscopy, communication with surgeons, record dose.
+- Isolation: standard and transmission-based precautions; clean/dirty two-person technique; disinfect equipment.
+
+## Check your understanding
+1. Give five principles of trauma radiography.
+2. List six ways to make radiography safe and child-friendly.
+3. Why is a grid usually not used for small children?
+4. List five adaptations for older patients.
+5. What are the main challenges in imaging bariatric patients?
+6. How should the C-arm be positioned to reduce staff dose?
+7. Describe the "clean/dirty" technique for mobile radiography in an isolation room.
+
+## Answers
+1. Any five: ABC first; move equipment not patient; horizontal beam projections; two views at right angles; keep splints/collars; work with the team; announce exposures; mark positions; check for multiple injuries.
+2. Any six: child-friendly room, simple words, play and distraction, involve parents, immobilisation devices, paediatric low-dose protocols, tight collimation, avoid repeats, short exposures, praise.
+3. Their body parts are thin and produce little scatter; a grid would increase dose unnecessarily.
+4. Any five: speak clearly, extra time, glasses and hearing aids, keep warm and covered, avoid unnecessary transfers, radiolucent pads, care for skin and bones, help for transfers, involve carers.
+5. Equipment weight limits, safe handling, large thickness needing higher exposures and grids, motion risk, large field sizes, difficult landmarks, dignity.
+6. Tube under the table and detector above, close to the patient.
+7. One radiographer in full PPE positions the patient and covered detector ("dirty"); the other operates the machine without touching the patient ("clean"); PPE is removed correctly and all equipment disinfected before leaving.
+
+=== Practical Guide – Radiographic Positioning & Techniques
+## How to use this guide
+Practise positioning on phantoms and fellow students (without exposure), then perform examinations on patients under direct supervision of a qualified radiographer. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Fundamentals
+- ★ Confirms patient identity with two identifiers, checks the request, side and pregnancy status.
+- Explains the examination and gains consent; prepares the patient (gown, removal of metal).
+- ★ Places side markers correctly at the time of exposure.
+- Collimates to the anatomy on every projection.
+
+## 2. Chest and abdomen
+- ★ Performs a PA and lateral chest meeting all image criteria.
+- Performs a mobile AP chest on a ward patient under supervision, with radiation protection and correct labelling.
+- Performs a supine AP abdomen and KUB.
+- Explains the positioning for free air (erect chest, left lateral decubitus).
+
+## 3. Upper limb
+- Performs fingers, thumb, hand, wrist, scaphoid series, forearm, elbow, humerus and shoulder (AP + axial or Y) projections on phantoms and patients.
+- ★ Adapts technique for an injured elbow or shoulder without forcing movement.
+
+## 4. Lower limb and pelvis
+- Performs foot, ankle (mortise and lateral), tibia/fibula, knee (AP, lateral, skyline), femur, AP pelvis and hip projections.
+- ★ Performs a horizontal beam lateral hip on a phantom without moving the injured leg.
+- ★ Performs a horizontal beam lateral knee and identifies a fat–fluid level on a sample image.
+
+## 5. Spine and skull
+- ★ Demonstrates safe handling of a patient with suspected spinal injury (log-roll with team, horizontal beam).
+- Performs lateral cervical spine (showing C7–T1), AP and odontoid projections on a phantom.
+- Performs thoracic and lumbar spine projections.
+- Positions for OF/PA, lateral and Towne's skull and OM sinuses on a phantom.
+
+## 6. Special situations
+- Immobilises a paediatric phantom using devices and applies a paediatric protocol.
+- Assists with C-arm imaging in theatre, observing sterility and radiation protection.
+- ★ Performs mobile radiography in an isolation room using the clean/dirty technique and correct PPE.
+
+## 7. Image critique
+- ★ Evaluates images for all body regions against criteria and decides whether a repeat is justified.
+
+## Self-check: am I ready?
+- I use correct terminology and landmarks to position every patient accurately.
+- I get diagnostic images first time, with tight collimation and correct markers.
+- I adapt safely for trauma, children, older and bariatric patients, theatre and isolation.
+- I critique my own images honestly and learn from every repeat.

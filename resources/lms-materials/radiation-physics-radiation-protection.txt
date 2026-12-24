@@ -1,0 +1,645 @@
+SUBJECT: Radiation Physics & Radiation Protection
+ALSO: Radiographic Physics; Radiation Protection & Safety
+
+=== Unit 1 – Basic Physics and X-ray Production: Study Notes
+## What you will learn in this unit
+- The structure of the atom
+- The electromagnetic spectrum; ionising and non-ionising radiation
+- Basic electricity: current, voltage, transformers and rectification
+- The X-ray tube: cathode, anode, focal spot and housing
+- How X-rays are produced: bremsstrahlung and characteristic radiation
+- Heat production and tube rating
+
+> Why this matters to you: every exposure you make starts with electrons hitting a target inside the X-ray tube. Understanding how X-rays are produced explains why kV and mAs change the image, why tubes overheat, and why radiation must be controlled.
+
+## 1. The atom
+- An atom has a central **nucleus** containing **protons** (positive charge) and **neutrons** (no charge), surrounded by **electrons** (negative charge) in shells (K, L, M…). The K shell is closest to the nucleus.
+- **Atomic number (Z)** = number of protons; it decides the element (hydrogen Z = 1, carbon 6, calcium 20, iodine 53, barium 56, tungsten 74, lead 82).
+- **Binding energy**: the energy holding an electron in its shell – highest in the K shell and higher in elements with high Z.
+- **Ionisation**: removing an electron from an atom, leaving a charged ion. Radiation that can do this is called **ionising radiation**, and it can damage DNA.
+
+## 2. The electromagnetic spectrum
+Electromagnetic (EM) radiation is energy travelling as waves (or packets called **photons**) at the speed of light (3 × 10⁸ m/s). The shorter the wavelength, the higher the energy.
+| Type | Ionising? | Medical use |
+|---|---|---|
+| Radio waves | No | MRI |
+| Microwaves | No | Diathermy |
+| Infrared | No | Heat therapy, thermometers |
+| Visible light | No | Light-beam collimator, endoscopy |
+| Ultraviolet | Mostly no (high UV slightly) | Sterilisation, phototherapy |
+| **X-rays** | **Yes** | Radiography, fluoroscopy, CT |
+| **Gamma rays** | **Yes** | Nuclear medicine, radiotherapy |
+- **Ultrasound** is not EM radiation – it is a sound (mechanical) wave and is non-ionising.
+- X-rays and gamma rays are identical in nature; X-rays are made by machines (electrons), gamma rays come from the nucleus of radioactive atoms.
+
+## 3. Basic electricity
+| Term | Meaning | Unit |
+|---|---|---|
+| **Current** | Flow of electrons | Ampere (A); X-ray tube current in milliamperes (mA) |
+| **Voltage (potential difference)** | The "push" that drives electrons | Volt (V); X-ray tube voltage in kilovolts (kV) |
+| **Resistance** | Opposition to current | Ohm (Ω) |
+| **Power** | Rate of energy use | Watt (W) = V × A; X-ray generators in kilowatts (kW) |
+- **Mains supply** is alternating current (AC): in many countries 220–240 V at 50 Hz (110–120 V at 60 Hz in some).
+- **Transformers** change voltage. A **step-up (high-tension) transformer** raises mains voltage to the 40–150 kV needed by the X-ray tube; a **step-down (filament) transformer** lowers voltage to about 10 V to heat the filament. An **autotransformer** lets the operator select kV.
+- **Rectification** converts AC to direct current (DC) so electrons always flow from cathode to anode. Modern **high-frequency generators** give almost constant voltage (very low "ripple"), producing more efficient, consistent X-rays with lower patient dose.
+
+## 4. The X-ray tube
+| Part | Description and purpose |
+|---|---|
+| **Glass or metal envelope** | Vacuum tube, so electrons travel freely |
+| **Cathode (negative)** | **Tungsten filament** in a **focusing cup**. Heated filament releases electrons by **thermionic emission**; more filament current → more electrons → higher mA. Most tubes have a **small and large filament** (fine and broad focus) |
+| **Anode (positive)** | **Tungsten target** (often tungsten–rhenium on a molybdenum/graphite disc). Tungsten has a high atomic number (74) for efficient X-ray production and a very high melting point (about 3,400 °C) |
+| **Rotating anode** | Spins at about 3,000–10,000 rpm, spreading heat over a large track – allows high mA and short exposures |
+| **Focal spot** | Area on the target hit by electrons; **small focal spot** (about 0.3–0.6 mm) gives sharper images but tolerates less heat; **large focal spot** (about 1.0–1.2 mm) for high exposures |
+| **Line-focus principle** | The angled anode (often 7–17°) makes the effective focal spot smaller than the actual area hit; **anode heel effect** – intensity is lower on the anode side, so place thicker body parts towards the cathode |
+| **Tube housing** | Lead-lined metal housing with oil for insulation and cooling; limits **leakage radiation**; has a window (port) where the useful beam leaves |
+
+## 5. How X-rays are produced
+When high-speed electrons from the cathode strike the tungsten target:
+- About **99 %** of their energy becomes **heat**; less than **1 %** becomes X-rays.
+- **Bremsstrahlung ("braking") radiation** – an electron is slowed and deflected by the nucleus and loses energy as an X-ray photon. Energies range from very low up to the maximum set by the kVp (at 80 kVp, maximum photon energy is 80 keV). This makes up most of the diagnostic beam.
+- **Characteristic radiation** – an incoming electron knocks out an inner-shell (K-shell) electron of tungsten; an outer electron fills the gap and emits a photon of a **fixed energy** characteristic of tungsten (K lines around 58–69 keV). It is only produced above about 69.5 kVp for tungsten.
+- The X-ray **spectrum** is therefore a continuous curve (bremsstrahlung) with sharp peaks (characteristic).
+- **kV** controls the **energy (quality, penetration)** of the photons; **mA × time (mAs)** controls the **number (quantity)** of photons.
+
+## 6. Heat and tube rating
+- Heat is the main enemy of the X-ray tube. It can crack or pit the anode, evaporate the filament and damage bearings.
+- **Heat units** (or joules) measure heat produced: roughly kV × mA × time (with a factor for generator type).
+- **Tube rating charts** (supplied by the manufacturer) show the maximum safe exposure for each combination of kV, mA, time and focal spot; **anode cooling charts** show how long the tube needs to cool.
+- Modern consoles block exposures that exceed ratings and display tube load.
+- **Good practice**: follow the **warm-up procedure** at the start of the day (it gently heats a cold anode, preventing cracks); avoid holding the "prep" (rotor) button unnecessarily; use the large focus for heavy exposures; allow cooling between repeated heavy exposures; report unusual noises (bearing wear) or arcing.
+
+## Summary
+- Atoms have a nucleus (protons, neutrons) and electron shells; ionising radiation removes electrons and can damage DNA.
+- X-rays and gamma rays are high-energy, ionising EM radiation; ultrasound and MRI use non-ionising energy.
+- Transformers provide high kV for the tube and low voltage for the filament; high-frequency generators give near-constant voltage.
+- The tube has a heated tungsten filament (cathode) and a rotating tungsten anode; focal spot size trades sharpness against heat capacity; the anode heel effect weakens the beam on the anode side.
+- 99 % of energy becomes heat; X-rays are mainly bremsstrahlung plus characteristic radiation; kV controls energy, mAs controls quantity.
+- Follow warm-up procedures and tube ratings to protect the tube.
+
+## Check your understanding
+1. Define atomic number and binding energy.
+2. Which types of EM radiation are ionising?
+3. What is the purpose of the step-up transformer and the filament transformer?
+4. Describe the cathode and anode of an X-ray tube.
+5. What is the anode heel effect and how is it used in practice?
+6. Explain the difference between bremsstrahlung and characteristic radiation.
+7. Why should a tube warm-up be performed each morning?
+
+## Answers
+1. Atomic number: number of protons in the nucleus. Binding energy: the energy holding an electron in its shell.
+2. X-rays and gamma rays (and the highest-energy UV slightly).
+3. Step-up raises mains voltage to kilovolts for the tube; filament (step-down) lowers voltage to heat the filament.
+4. Cathode: tungsten filament in a focusing cup that emits electrons when heated. Anode: rotating tungsten target that the electrons strike to produce X-rays and heat.
+5. Beam intensity is lower on the anode side; place the thicker part of the body towards the cathode side.
+6. Bremsstrahlung: electron slowed by the nucleus, producing a range of energies. Characteristic: inner-shell electron knocked out and replaced, producing fixed energies typical of the target metal.
+7. To heat the cold anode gradually and prevent cracking or damage from sudden heavy exposures.
+
+=== Unit 2 – Properties and Interactions of X-rays: Study Notes
+## What you will learn in this unit
+- Properties of X-rays
+- Attenuation and how images form
+- Photoelectric absorption and Compton scatter
+- Scatter radiation and its control
+- Filtration, collimation and grids
+
+> Why this matters to you: the image is a map of how different tissues absorb X-rays. Scatter makes images grey and gives dose to staff. Filtration, collimation and grids are your tools for better images and lower doses.
+
+## 1. Properties of X-rays
+- Travel in **straight lines** at the speed of light; spread out from the focal spot (diverge).
+- **Invisible**, no charge, no mass; cannot be focused by lenses or deflected by magnets.
+- **Penetrate** matter, depending on their energy and the material.
+- Cause certain substances to **fluoresce** (glow) – used in intensifying screens and detectors.
+- **Affect photographic film** and digital detectors.
+- **Ionise** matter and can cause **biological damage**.
+- Obey the **inverse square law** (Unit 3).
+- Produce **scatter** and secondary radiation when they hit matter.
+
+## 2. Attenuation
+- **Attenuation** is the reduction of the X-ray beam as it passes through the body – by **absorption** and **scatter**.
+- Attenuation increases with **tissue density, thickness and atomic number**, and decreases with higher photon energy (kV).
+- **Radiographic appearance** (on a standard display):
+| Tissue | Attenuation | Appearance |
+|---|---|---|
+| Air (lungs, bowel gas) | Very low | Black |
+| Fat | Low | Dark grey |
+| Soft tissue and fluid | Medium | Grey |
+| Bone | High | White |
+| Metal, contrast media (iodine, barium) | Very high | Bright white |
+- The differences in attenuation between tissues create **subject contrast** – the basis of the image.
+
+## 3. Interactions with matter (diagnostic energies)
+| Interaction | What happens | Depends on | Effect on image and dose |
+|---|---|---|---|
+| **Photoelectric absorption** | Photon is completely absorbed, ejecting an inner-shell electron | Strongly on atomic number (about Z³) and lower energy (about 1/E³) | **Good contrast** (bone vs. soft tissue, contrast media); **increases patient dose** |
+| **Compton scatter** | Photon hits an outer electron, loses some energy and changes direction | Electron density; little dependence on Z; dominant in soft tissue at diagnostic energies | **Reduces contrast** (fog); main source of **staff dose** |
+| **Coherent (Rayleigh) scatter** | Low-energy photon changes direction without losing energy | Low energies | Small contribution |
+| **Transmission** | Photon passes through without interacting | – | Forms the image on the detector |
+- **Higher kV** → more penetration, more Compton scatter, less photoelectric → **lower contrast, lower patient dose**.
+- **Lower kV** → more photoelectric → **higher contrast, higher dose**.
+- Iodine (Z = 53) and barium (Z = 56) have K-shell energies (33 and 37 keV) close to diagnostic photon energies, so they absorb strongly – which is why they make good contrast media.
+
+## 4. Scatter radiation and its control
+Scatter comes mainly from the **patient**. It degrades the image and exposes staff. It increases with:
+- Larger **field size**
+- Thicker **body parts**
+- Higher **kV**
+Control methods:
+- **Collimation** – restrict the beam to the area of interest (the most effective and simplest method).
+- **Compression** (for example in mammography or abdominal imaging) – reduces thickness.
+- **Grids** – absorb scatter before it reaches the detector.
+- **Air-gap technique** – distance between patient and detector lets scatter miss the detector.
+- **Appropriate kV** for the body part.
+
+## 5. Filtration
+- Low-energy photons cannot reach the detector; they are absorbed by the skin and only add **patient dose**. **Filtration** removes them – "hardening" the beam.
+- **Inherent filtration**: tube window, oil and housing (about 0.5–1 mm aluminium equivalent).
+- **Added filtration**: aluminium (and sometimes copper) sheets placed in the beam.
+- **Total filtration** for general diagnostic tubes operating above 70 kV must usually be **at least 2.5 mm aluminium equivalent** (IEC standards and most national regulations).
+- **Wedge and compensating filters** even out density for body parts of varying thickness (for example foot, thoracic spine).
+- **Copper filtration** in paediatrics and fluoroscopy further reduces dose.
+
+## 6. Collimation and the light-beam diaphragm
+- A **collimator** (light-beam diaphragm, LBD) has adjustable lead shutters and a light and mirror that show the field on the patient.
+- **Always collimate** to the area of interest – visible collimation borders on all four sides are an image-quality criterion.
+- Benefits: lower patient dose, less scatter, better contrast.
+- **Quality check**: the light field must match the X-ray field (within about 2 % of SID) – tested in QA.
+- Note: **electronic cropping (shuttering) after exposure is not a substitute** for collimation – it hides but does not reduce dose.
+
+## 7. Grids
+- A **grid** is a plate of thin lead strips separated by radiolucent material, placed between patient and detector. Primary photons pass through the gaps; scattered photons travelling obliquely are absorbed by the strips.
+- **Grid ratio** = height of the strips ÷ distance between them (for example 8:1, 10:1, 12:1). Higher ratios remove more scatter but need more accurate centring and more exposure.
+- **Types**: parallel, **focused** (strips angled towards the focal spot – must be used at the correct focal distance and the correct side up), crossed; **stationary** or **moving** (Bucky – moves during exposure so grid lines are not visible).
+- **Use a grid** for body parts thicker than about **10–12 cm** or at higher kV (for example abdomen, pelvis, spine, skull, adult chest in some departments); **not** usually for extremities, small children or thin parts.
+- **Bucky factor** (grid factor): exposure must be increased (often 2–5 times) when a grid is used – increasing patient dose, so use grids only when needed.
+- **Grid cut-off** (loss of primary beam, uneven brightness) is caused by off-centring, angling across the strips, wrong focal distance or an upside-down focused grid.
+
+## Summary
+- X-rays travel in straight lines, penetrate, cause fluorescence, ionise and scatter.
+- Attenuation depends on density, thickness, Z and energy; air is black, bone white.
+- Photoelectric absorption gives contrast and patient dose; Compton scatter reduces contrast and is the main source of staff dose.
+- Control scatter with collimation, compression, grids, air gap and suitable kV.
+- Filtration (≥ 2.5 mm Al for > 70 kV) removes useless low-energy photons.
+- Collimate to all four sides; electronic cropping does not reduce dose.
+- Grids remove scatter but increase dose; use for thick parts; avoid grid cut-off.
+
+## Check your understanding
+1. List six properties of X-rays.
+2. Why does bone appear white and lung black?
+3. Compare photoelectric absorption and Compton scatter.
+4. What is the effect of raising kV on contrast and dose?
+5. Why is filtration used, and what is the minimum total filtration above 70 kV?
+6. Why is collimation the most important method of reducing scatter and dose?
+7. What is grid ratio, and what causes grid cut-off?
+
+## Answers
+1. Any six: straight-line travel at light speed, invisible, no charge or mass, penetrate matter, cause fluorescence, affect film/detectors, ionise, obey inverse square law, produce scatter.
+2. Bone attenuates (absorbs) most X-rays (high density and Z) so few reach the detector; lung contains air and attenuates very little.
+3. Photoelectric: photon completely absorbed, depends strongly on Z and low energy, gives contrast and dose. Compton: photon scattered with some energy loss, dominant in soft tissue, reduces contrast and causes staff dose.
+4. Lower contrast and lower patient dose (more penetration).
+5. To remove low-energy photons that only add skin dose; at least 2.5 mm aluminium equivalent.
+6. It reduces the volume of tissue irradiated, which reduces both patient dose and the amount of scatter produced.
+7. The height of the lead strips divided by the distance between them; cut-off is caused by off-centring, angling across strips, wrong focal distance or an upside-down focused grid.
+
+=== Unit 3 – Exposure Factors: Study Notes
+## What you will learn in this unit
+- kV and its effect on contrast and penetration
+- mA, time and mAs and their effect on the image
+- Source-to-image distance and the inverse square law
+- Exposure charts and automatic exposure control (AEC)
+- Digital considerations: exposure index and dose creep
+
+> Why this matters to you: choosing exposure factors is the radiographer's core technical skill. Correct factors give a diagnostic image at the lowest reasonable dose; wrong factors mean repeats and unnecessary radiation.
+
+## 1. kV (kilovoltage)
+- **kV controls photon energy** – the beam's **penetration**.
+- Higher kV → more penetration, **lower contrast** (longer grey scale), more scatter, **lower patient dose** for the same detector exposure.
+- Lower kV → higher contrast, but more dose and risk of under-penetration.
+- **Typical ranges**: extremities 50–60 kV; skull and spine 70–85 kV; abdomen 70–80 kV; chest PA 110–125 kV (high kV to penetrate the mediastinum and show lungs and ribs evenly); mammography 25–32 kV.
+- **The 15 % rule**: increasing kV by **15 %** has roughly the same effect on detector exposure as **doubling the mAs** (and reducing kV by 15 % ≈ halving mAs). It is used to lower dose or shorten exposure time.
+
+## 2. mA, time and mAs
+- **mA** (tube current) controls the **number of photons per second**.
+- **Exposure time** (seconds or milliseconds) controls how long they are produced.
+- **mAs = mA × time** controls the **total quantity** of photons → the **detector exposure** (brightness/density in film; noise in digital).
+- Example: 200 mA × 0.1 s = 20 mAs = 400 mA × 0.05 s – the same quantity, but the second has a shorter time, reducing **motion blur**.
+- In digital imaging, too little mAs gives a **noisy (mottled) image**; too much mAs gives a good-looking image but **unnecessary dose** (the software adjusts the brightness automatically).
+- **Use short exposure times** for chests, children, uncooperative or breathless patients.
+
+## 3. Source-to-image distance (SID)
+- SID (also called focus-to-receptor distance) affects **intensity, magnification and sharpness**.
+- Standard SIDs: **100–115 cm** (40–45 inches) for most table and Bucky work; **180 cm** (72 inches) for erect chest – reduces magnification of the heart.
+- Longer SID → less magnification, better sharpness, but lower intensity (needs more mAs).
+- Keep the **object-to-image distance (OID)** small – body part as close to the detector as possible.
+
+## 4. The inverse square law
+**The intensity of radiation is inversely proportional to the square of the distance from the source.**
+- Double the distance → intensity falls to **one-quarter**. Triple the distance → **one-ninth**.
+- Formula: I₁ ÷ I₂ = (d₂)² ÷ (d₁)²
+- **For staff**: stepping back from 1 m to 2 m from the patient (the source of scatter) reduces your dose to one-quarter – distance is a powerful protection.
+- **For exposure (mAs-distance formula)**: to keep the same detector exposure when changing SID, **new mAs = old mAs × (new SID)² ÷ (old SID)²**.
+- Example: 10 mAs at 100 cm; change to 180 cm → 10 × 180² ÷ 100² = 10 × 32,400 ÷ 10,000 = **32.4 mAs**.
+
+## 5. Other factors affecting exposure
+| Factor | Effect |
+|---|---|
+| **Patient thickness** | Rule of thumb: increase mAs by about 30–50 % (or kV by about 2 kV) for each extra cm in some ranges; use measured thickness and exposure charts |
+| **Pathology** | **Additive** (harder to penetrate – increase exposure): pleural effusion, pneumonia, ascites, oedema, Paget's disease, plaster casts. **Destructive** (easier – decrease exposure): emphysema, pneumothorax, osteoporosis, bowel obstruction with gas |
+| **Grid** | Increase exposure by the Bucky factor |
+| **Plaster or fibreglass cast** | Increase exposure (wet plaster more than dry) |
+| **Children** | Much lower exposures; specific paediatric charts |
+
+## 6. Exposure charts
+- Each room should have **exposure charts** for its equipment: body part, projection, thickness range, kV, mAs (or AEC chamber selection), SID, grid, focal spot.
+- Charts are developed by radiographers and medical physicists and reviewed regularly (dose optimisation).
+- They ensure **consistency** and lower repeat rates, especially for new staff.
+- Compare doses with **diagnostic reference levels (DRLs)** – national or local typical doses for standard examinations; regularly exceeding them triggers review.
+
+## 7. Automatic exposure control (AEC)
+- **Ionisation chambers** (usually three, left–centre–right) behind the patient (in front of the detector) measure radiation reaching the detector and **terminate the exposure** when the correct amount is reached.
+- The operator still selects **kV**, the **chambers**, and the **mA** (or backup time).
+- **Correct use**:
+  - Select chambers under the **anatomy of interest** (for example both lateral chambers for a PA chest – over the lungs; centre chamber for lateral lumbar spine).
+  - **Accurate positioning and centring** – if the chamber is under air, metal or a very dense area, the exposure will be wrong.
+  - Do not use AEC for parts that do not cover the chamber (for example small extremities), or where prostheses lie over the chamber.
+  - Set a **backup time** to protect against over-exposure.
+
+## 8. Digital radiography – exposure index and dose creep
+- Digital systems display an **exposure index (EI)** showing how much radiation reached the detector. IEC 62494-1 defines a standard **EI**, a **target EI (EIT)** for each examination, and a **deviation index (DI)**.
+- **DI = 10 × log₁₀ (EI ÷ EIT)**. DI = 0 means on target; **+1 ≈ 26 % over**, **+3 ≈ double**; **−1 ≈ 20 % under**, **−3 ≈ half**.
+- **Dose creep**: because digital software makes overexposed images look good, staff may gradually increase exposures to avoid noise – raising patient doses without anyone noticing. Monitor EI/DI and audit regularly.
+
+## Summary
+- kV controls penetration and contrast; higher kV lowers dose; 15 % kV ≈ double mAs.
+- mAs controls photon quantity; use short times to prevent motion blur; in digital, low mAs gives noise and high mAs gives hidden over-dose.
+- SID 100–115 cm for most work, 180 cm for erect chest; keep OID small.
+- Inverse square law: double the distance, one-quarter the intensity; new mAs = old mAs × (new SID/old SID)².
+- Adjust for thickness, pathology, grids, casts and children; use exposure charts and DRLs.
+- AEC: correct chambers, positioning and backup time.
+- Watch EI and DI; prevent dose creep.
+
+## Check your understanding
+1. What does kV control, and how does increasing it affect contrast and dose?
+2. State the 15 % rule.
+3. Calculate the new mAs: 8 mAs at 100 cm, new SID 150 cm.
+4. A staff member stands 1 m from the patient and steps back to 3 m. By how much does their dose rate fall?
+5. Give three additive and three destructive pathologies.
+6. Which AEC chambers would you select for a PA chest, and why?
+7. What does a deviation index of +3 mean?
+8. What is dose creep and how is it prevented?
+
+## Answers
+1. Photon energy (penetration); higher kV reduces contrast and reduces patient dose.
+2. A 15 % increase in kV has about the same effect on detector exposure as doubling the mAs.
+3. 8 × 150² ÷ 100² = 8 × 2.25 = 18 mAs.
+4. To one-ninth (1/3²).
+5. Additive: any three of pleural effusion, pneumonia, ascites, oedema, Paget's disease, casts. Destructive: any three of emphysema, pneumothorax, osteoporosis, bowel gas/obstruction.
+6. The two lateral chambers – they lie over the lungs, the anatomy of interest.
+7. About double the target detector exposure – over-exposure.
+8. Gradual unnoticed increase in exposures because digital images hide over-exposure; prevented by monitoring EI/DI, audits, exposure charts and DRLs.
+
+=== Unit 4 – Radiation Units and Biological Effects: Study Notes
+## What you will learn in this unit
+- Radiation quantities and units: exposure, absorbed dose, equivalent dose, effective dose
+- Typical doses from medical examinations and natural background
+- Deterministic and stochastic effects
+- Radiosensitivity of tissues (law of Bergonié and Tribondeau)
+- Risks in pregnancy, children and staff
+- ICRP dose limits
+
+> Why this matters to you: patients often ask "Is this X-ray dangerous?" You need to understand doses and risks to answer honestly, to protect yourself and colleagues, and to take special care with pregnant women and children.
+
+## 1. Quantities and units
+| Quantity | What it measures | SI unit |
+|---|---|---|
+| **Exposure / air kerma** | Radiation in air (ionisation or energy released in air) | Coulomb per kg (C/kg) / gray (Gy) |
+| **Absorbed dose (D)** | Energy absorbed per kilogram of tissue | **Gray (Gy)** = 1 joule/kg; often milligray (mGy) |
+| **Equivalent dose (H)** | Absorbed dose × radiation weighting factor (X-rays, gamma and beta = 1; alpha = 20) | **Sievert (Sv)**; millisievert (mSv) |
+| **Effective dose (E)** | Sum of equivalent doses to organs × tissue weighting factors – reflects the **overall stochastic risk** to the whole body | **Sievert (Sv)**; mSv |
+| **Dose–area product (DAP / KAP)** | Dose × beam area – measured by a chamber on the collimator | Gy·cm² |
+| **CT dose index (CTDIvol) and dose–length product (DLP)** | CT dose descriptors shown on the scanner | mGy and mGy·cm |
+- Old units still seen: rad (1 Gy = 100 rad), rem (1 Sv = 100 rem), roentgen (R).
+- **Effective dose** is used to compare risks between examinations and for staff limits, **not** to calculate an individual patient's precise risk.
+
+## 2. Typical effective doses
+| Source | Approximate effective dose | Equivalent natural background |
+|---|---|---|
+| Natural background radiation (world average, UNSCEAR) | **About 2.4 mSv per year** | – |
+| Chest X-ray (PA) | About 0.02 mSv | About 3 days |
+| Extremity (hand, foot) | Less than 0.001 mSv | Less than 1 day |
+| Skull | About 0.04–0.1 mSv | About 1–2 weeks |
+| Lumbar spine (AP + lateral) | About 1–1.5 mSv | About 6 months |
+| Abdomen | About 0.4–0.7 mSv | About 2–3 months |
+| Mammography (screening) | About 0.4 mSv | About 2 months |
+| CT head | About 2 mSv | About 10 months |
+| CT chest | About 5–7 mSv | About 2–3 years |
+| CT abdomen and pelvis | About 8–10 mSv | About 3–4 years |
+| Barium enema | About 5–8 mSv | About 2–3 years |
+(Values vary with equipment and technique.)
+- Background radiation comes from radon gas, rocks and soil, cosmic rays (higher at altitude and on flights), food and the body itself. Some regions have much higher background (for example parts of Kerala in India, Ramsar in Iran, Guarapari in Brazil).
+
+## 3. How radiation damages cells
+- Radiation ionises atoms. Damage to **DNA** occurs **directly** (hitting DNA) or **indirectly** (ionising water to form **free radicals**, which then damage DNA – the main mechanism for X-rays).
+- Cells may repair the damage, die, or survive with a **mutation**.
+
+## 4. Deterministic and stochastic effects
+| Feature | **Deterministic effects** (tissue reactions) | **Stochastic effects** |
+|---|---|---|
+| Cause | Killing of many cells | Mutation in one or a few cells |
+| Threshold | **Yes** – no effect below a threshold dose | **No threshold assumed** (linear no-threshold model) |
+| Severity | Increases with dose | Independent of dose (a cancer is a cancer) |
+| Probability | Certain above threshold | Increases with dose |
+| Examples | Skin erythema (about 2 Gy), hair loss (about 3 Gy), cataract (lens threshold about **0.5 Gy**, ICRP 2011), temporary sterility, acute radiation syndrome | **Cancer** (for example leukaemia, thyroid, breast), **heritable (genetic) effects** |
+| In diagnostic imaging | Rare – can occur in long **interventional/fluoroscopy** procedures (skin injury) or repeated CT perfusion | The main concern for all diagnostic imaging |
+- The ICRP estimates the overall risk of fatal cancer at roughly **5 % per sievert** (0.005 % per mSv) for a population – so the extra risk from a single chest X-ray is extremely small, but risks add up with many examinations.
+
+## 5. Radiosensitivity – the law of Bergonié and Tribondeau (1906)
+Cells are **more radiosensitive** when they:
+- **Divide rapidly** (high mitotic rate),
+- Have a **long dividing future**, and
+- Are **less specialised (undifferentiated)**.
+| Sensitivity | Tissues |
+|---|---|
+| **High** | Bone marrow (blood-forming cells), lymphocytes, gonads (testes, ovaries), gut lining, embryo/fetus, lens of the eye, breast (young women), thyroid (children) |
+| **Medium** | Skin, blood vessels, growing bone and cartilage |
+| **Low** | Mature bone, muscle, nerve and brain tissue |
+- **Children** are more radiosensitive than adults (rapidly growing tissues and longer life ahead for cancer to develop) – their risk per unit dose is about **2–3 times** that of adults.
+
+## 6. Pregnancy and the fetus
+| Stage after conception | Main risk if dose is high |
+|---|---|
+| 0–2 weeks (pre-implantation) | "All or nothing" – miscarriage or no effect |
+| 2–8 weeks (organogenesis) | Malformations (thresholds about 100–200 mGy) |
+| 8–25 weeks | Reduced IQ and intellectual disability (highest sensitivity 8–15 weeks; threshold about 100–300 mGy) |
+| Throughout | Small increase in childhood cancer risk (stochastic) |
+- Most diagnostic examinations give fetal doses **far below 100 mGy**; examinations away from the abdomen (chest, limbs, head) give negligible fetal dose. ICRP 84 states that **fetal doses below 100 mGy should not be considered a reason for terminating a pregnancy**.
+- Nevertheless, pregnancy status must be checked before examinations that irradiate the abdomen or pelvis (Unit 5).
+
+## 7. Risk to staff
+- Staff receive radiation mainly from **scatter** (from the patient) and **leakage** (from the tube housing).
+- **Fluoroscopy and interventional radiology** staff receive the highest doses – especially to the **eyes** (cataract risk) and hands.
+- With good practice, most radiographers receive annual doses well below 1–2 mSv.
+
+## 8. ICRP dose limits (ICRP Publication 103 and 2011 statement)
+| Category | Effective dose limit | Lens of eye | Skin, hands and feet |
+|---|---|---|---|
+| **Occupational (radiation workers)** | **20 mSv per year**, averaged over 5 years (100 mSv in 5 years), with **no more than 50 mSv in any single year** | **20 mSv per year** averaged over 5 years (no more than 50 mSv in any year) | 500 mSv per year |
+| **Pregnant worker** (after declaring pregnancy) | **1 mSv to the fetus** for the rest of the pregnancy | – | – |
+| **Public** | **1 mSv per year** | 15 mSv per year | 50 mSv per year |
+| **Patients** | **No dose limits** – exposures must be **justified and optimised** (Unit 5); diagnostic reference levels guide optimisation | | |
+- **Comforters and carers** (for example a parent holding a child) are not "public" but their doses should be kept as low as possible with protection (apron); pregnant carers should not hold patients.
+
+> In India: the Atomic Energy Regulatory Board (AERB) adopts ICRP-based limits – for radiation workers 20 mSv per year averaged over five consecutive years, with no more than 30 mSv in any single year; the lens limit is 20 mSv per year averaged over five years; and 1 mSv per year for the public.
+
+## Summary
+- Absorbed dose in gray (Gy); equivalent and effective dose in sievert (Sv); DAP, CTDIvol and DLP describe procedure doses.
+- Natural background is about 2.4 mSv/year; a chest X-ray is about 0.02 mSv; CT doses are much higher (2–10 mSv).
+- Deterministic effects have thresholds (skin 2 Gy, lens 0.5 Gy); stochastic effects (cancer, heritable) have no threshold and probability rises with dose.
+- Rapidly dividing, undifferentiated cells are most radiosensitive; children are 2–3 times more sensitive.
+- Fetal doses below 100 mGy are not a reason for termination, but pregnancy must be checked.
+- ICRP limits: workers 20 mSv/year (averaged), lens 20 mSv/year, public 1 mSv/year, pregnant worker 1 mSv to fetus; patients have no limits but need justification and optimisation.
+
+## Check your understanding
+1. Define absorbed dose, equivalent dose and effective dose and give their units.
+2. Roughly how many days of natural background radiation is a chest X-ray equal to?
+3. Compare deterministic and stochastic effects (four differences).
+4. State the law of Bergonié and Tribondeau and name four highly radiosensitive tissues.
+5. Why are children more at risk from radiation than adults?
+6. What is the ICRP occupational effective dose limit and the lens limit?
+7. What is the dose limit for the fetus of a pregnant radiation worker?
+
+## Answers
+1. Absorbed dose: energy absorbed per kg (gray). Equivalent dose: absorbed dose × radiation weighting factor (sievert). Effective dose: sum of organ equivalent doses × tissue weighting factors, reflecting whole-body stochastic risk (sievert).
+2. About 3 days.
+3. Deterministic: threshold, severity increases with dose, cell killing, examples skin burns/cataract. Stochastic: no threshold, severity independent of dose, probability increases with dose, cell mutation, examples cancer/heritable effects.
+4. Cells are more radiosensitive when they divide rapidly, have a long dividing future and are undifferentiated; any four: bone marrow, lymphocytes, gonads, gut lining, fetus, lens, breast, thyroid in children.
+5. Their tissues grow rapidly and they have a longer life ahead in which cancer can develop.
+6. 20 mSv per year averaged over 5 years (max 50 in any year); lens 20 mSv per year averaged over 5 years.
+7. 1 mSv for the remainder of the pregnancy after declaration.
+
+=== Unit 5 – Radiation Protection in Practice: Study Notes
+## What you will learn in this unit
+- The three principles: justification, optimisation (ALARA) and dose limitation
+- Time, distance and shielding
+- Protective equipment: aprons, thyroid shields, lead glass – and current evidence on gonad and fetal shielding
+- Room shielding, warning lights and signs
+- Personal dosimetry with TLD/OSL badges
+- Pregnancy checks: the 10-day and 28-day rules
+- Protection during mobile, theatre and fluoroscopy work
+
+> Why this matters to you: you control the radiation every time you press the exposure button. Good habits protect your patients, your colleagues, the public and yourself throughout a working life of tens of thousands of exposures.
+
+## 1. The three principles (ICRP)
+| Principle | Meaning | In practice |
+|---|---|---|
+| **Justification** | The benefit of the examination must outweigh the risk | A valid request from a qualified referrer with clinical information; avoid repeat examinations; consider non-ionising alternatives (ultrasound, MRI); use referral guidelines (for example ESR iGuide, ACR Appropriateness Criteria, RCR iRefer) |
+| **Optimisation (ALARA)** | Keep doses **As Low As Reasonably Achievable** while obtaining a diagnostic image | Correct positioning, collimation, exposure factors, AEC, filtration, grids only when needed, short times, avoiding repeats, DRLs, QA, paediatric protocols |
+| **Dose limitation** | Workers and public must not exceed dose limits | Applies to staff and public, **not to patients** |
+- The **"Image Gently"** (children) and **"Image Wisely"** (adults) campaigns, and the IAEA and WHO **Bonn Call for Action** (2012), promote justification and optimisation worldwide.
+
+## 2. Time, distance and shielding
+| Method | How |
+|---|---|
+| **Time** | Minimise time in the radiation field – short fluoroscopy times, last-image-hold, pulsed fluoroscopy, plan before exposing |
+| **Distance** | The inverse square law: stay as far from the patient (scatter source) and tube as possible – **at least 2 metres** during mobile radiography; use long exposure cables; step back during fluoroscopy when not needed near the table |
+| **Shielding** | Lead or lead-equivalent barriers between you and the source – control-room screens with lead glass, mobile lead screens, lead aprons, thyroid collars, lead glasses, ceiling-suspended screens and table skirts in fluoroscopy |
+
+## 3. Protective equipment
+- **Lead aprons**: usually **0.25–0.5 mm lead equivalent** (0.35 mm or 0.5 mm common for fluoroscopy); wrap-around aprons protect when turning; lighter lead-free composites exist.
+- **Thyroid shields (collars)**: for staff in fluoroscopy and interventional procedures.
+- **Lead glasses / eyewear** (at least 0.5 mm Pb equivalent with side shields) – important since the lens limit was lowered to 20 mSv/year.
+- **Lead gloves** – rarely appropriate (never in the primary beam; they can make AEC increase dose).
+- **Care of lead aprons**: hang on proper racks, never fold (folding cracks the lead); **inspect annually** by fluoroscopy or X-ray for cracks and holes; record results; remove damaged aprons.
+
+### 3.1 Patient shielding – current evidence
+- Traditionally, **gonad shields** and **fetal (abdominal) lead shields** were placed on patients. International bodies now advise that **routine patient contact shielding should be discontinued** for most examinations, because modern equipment delivers very low doses outside the beam, and shields often **obscure anatomy**, **interfere with AEC** (increasing dose) or cause **repeats** (American Association of Physicists in Medicine 2019; British Institute of Radiology and partners 2020 guidance; many European bodies).
+- Shielding may still be used in specific situations or where **national regulations require it** (or to reassure patients when it does not affect the image). **Follow your local rules and regulator's current guidance**; the most effective patient protection is **tight collimation and correct technique**.
+
+## 4. Room design and signs
+- **Walls, doors and windows** of X-ray rooms are shielded (lead, concrete, barium plaster) as designed by a qualified expert and approved by the regulator.
+- The **control console** is behind a protective barrier with lead glass; the operator must be able to see the patient during exposure.
+- **Warning lights** ("X-RAY ON" / red light) outside the door, lit during exposure or when the unit is ready.
+- **Radiation warning signs** (trefoil symbol) and notices in local languages, including a notice asking women who may be pregnant to inform staff.
+- **Doors closed** during exposures; only necessary persons in the room, protected.
+- **Controlled and supervised areas** are designated by the radiation protection officer.
+
+## 5. Personal dosimetry
+- Radiation workers wear a **personal dosimeter**: **thermoluminescent dosimeter (TLD)** or **optically stimulated luminescence (OSL)** badge; electronic personal dosimeters are used in some settings.
+- Wear it at **chest level**; when wearing a lead apron, the standard practice in many countries (including under AERB rules) is to wear it **under the apron** at chest level; in interventional work an additional dosimeter **outside the apron at collar level** (and ring dosimeters for hands) may be issued.
+- **Never** leave the badge in the X-ray room, expose it deliberately, wear another person's badge, or take it home on a radiation-exposed garment; store it away from radiation when not in use.
+- Badges are changed and read at fixed intervals (often **quarterly** or monthly); results are kept in a lifetime dose record and reviewed by the RSO; investigate any unusual reading.
+
+## 6. Pregnancy checks
+- Before examinations that irradiate the **abdomen or pelvis** (directly or nearby), ask all women of child-bearing age (commonly **12–55 years**) whether they are or may be pregnant, and **record the answer**.
+- **28-day rule** (widely used, for example under UK IR(ME)R guidance): if the woman's period is **overdue**, she is treated as pregnant unless proven otherwise; if not overdue, low-dose examinations can proceed. For high-dose examinations (for example CT abdomen/pelvis, barium studies), some departments apply the **10-day rule** – examine within 10 days of the start of the last menstrual period.
+- **10-day rule** (older ICRP-based rule): non-urgent abdominal/pelvic examinations scheduled in the first 10 days of the menstrual cycle, when pregnancy is unlikely.
+- If pregnant: the referrer and radiologist review justification; consider ultrasound or MRI; if the examination is still needed, optimise (collimate, minimise views), document and counsel the patient. **Urgent examinations must not be delayed when they are necessary for the mother's care.**
+- **Pregnant staff**: should declare pregnancy to their employer; work is reviewed so the fetal dose stays below 1 mSv; they need not stop radiation work but may be moved from high-dose areas (for example interventional), and should not hold patients.
+
+## 7. Protection in special situations
+### 7.1 Mobile (ward) radiography
+- Use only when the patient **cannot be moved** to the department.
+- Announce "X-ray!" and ask staff and visitors to move **at least 2 metres** away (or behind screens); move other patients if possible.
+- Use full-length exposure cable; wear a lead apron; never stand in the primary beam.
+- Collimate tightly; aim the beam away from other patients; use horizontal beams carefully.
+
+### 7.2 Theatre and C-arm (fluoroscopy)
+- Staff in theatre wear lead aprons (and thyroid shields where needed).
+- Keep the **X-ray tube under the table** and the **image detector close to the patient** – this reduces scatter to the operator's head and hands.
+- Use **pulsed fluoroscopy**, low frame rates, **last-image-hold**, collimation, minimal screening time and magnification.
+- Keep hands out of the primary beam.
+- Record fluoroscopy time and DAP for every procedure.
+
+### 7.3 Holding patients
+- Use immobilisation devices first. If a person must hold a patient (for example a child), it should be a relative or carer (not pregnant, not under 18), wearing a lead apron and gloves if near the beam, kept out of the primary beam – **never the same staff member repeatedly**.
+
+## Summary
+- Justify every exposure; optimise to ALARA; dose limits apply to staff and public, not patients.
+- Time, distance (at least 2 m in mobile work; inverse square law) and shielding protect staff.
+- Use and care for aprons (do not fold; inspect yearly), thyroid shields and lead glasses; routine patient gonad and fetal shielding is no longer recommended by many international bodies – collimate tightly and follow local rules.
+- Rooms have shielding, warning lights and signs; doors closed during exposure.
+- Wear your TLD/OSL badge correctly; never misuse it.
+- Ask about pregnancy before abdominal/pelvic examinations (28-day or 10-day rules); do not delay urgent necessary examinations.
+- Special care in mobile, theatre and fluoroscopy work; use devices before people to hold patients.
+
+## Check your understanding
+1. Name and explain the three principles of radiation protection.
+2. How do time, distance and shielding reduce staff dose?
+3. Why should lead aprons never be folded, and how often are they checked?
+4. Why have many international bodies advised stopping routine gonad and fetal shielding?
+5. Where should a TLD badge be worn when using a lead apron (general radiography), and give three things you must never do with it.
+6. Explain the 28-day rule.
+7. List five precautions during mobile radiography.
+8. Why is the C-arm tube placed under the table?
+
+## Answers
+1. Justification (benefit outweighs risk), optimisation (ALARA – lowest reasonable dose for a diagnostic image), dose limitation (limits for workers and public).
+2. Time: less time in the field means less dose. Distance: dose falls with the square of distance. Shielding: lead or other barriers absorb radiation.
+3. Folding cracks the lead, creating gaps; they are inspected at least annually by X-ray/fluoroscopy.
+4. Modern equipment gives very low dose outside the beam, and shields can obscure anatomy, interfere with AEC (raising dose) and cause repeats.
+5. At chest level under the apron (per local rules such as AERB); any three: never leave it in the X-ray room, never expose it deliberately, never wear another person's badge, never store it near radiation.
+6. If a woman's period is overdue she is treated as pregnant unless proven otherwise; if not overdue, low-dose examinations may proceed (high-dose ones may follow the 10-day rule).
+7. Any five: only when the patient cannot move; announce the exposure; others 2 m away; use full exposure cable; wear an apron; never stand in the beam; collimate; aim away from others.
+8. It reduces scatter reaching the operator's upper body, head and eyes, because most scatter comes from where the beam enters the patient.
+
+=== Unit 6 – Regulation and Quality Assurance: Study Notes
+## What you will learn in this unit
+- International framework for radiation safety (IAEA, ICRP, WHO)
+- National regulation and licensing
+- Roles: licensee, radiation safety officer (RSO), radiographer
+- Quality assurance (QA) and quality control (QC) tests
+- Records, incident reporting and dose audits
+
+> Why this matters to you: X-ray equipment may only be installed and used under licence. Regulators inspect departments, and you are personally responsible for following safety rules, keeping records and reporting incidents.
+
+## 1. The international framework
+- **ICRP** (International Commission on Radiological Protection) – publishes recommendations (for example ICRP 103, 2007) on principles and dose limits.
+- **IAEA** (International Atomic Energy Agency) – publishes the **International Basic Safety Standards (GSR Part 3, 2014)**, adopted into national laws, and supports countries with training and safety guides.
+- **WHO** – promotes safe and appropriate use of medical imaging (for example the Bonn Call for Action, 2012, with IAEA).
+- **UNSCEAR** – scientific reports on radiation levels and effects.
+- **IEC** standards – for equipment safety and performance.
+
+## 2. National regulation – general principles
+Most countries have a regulator that:
+- **Licenses or registers** facilities and approves equipment (type approval).
+- Approves **room layouts and shielding** before installation.
+- Requires a **qualified radiation safety officer (RSO)** and qualified operators.
+- Requires **personnel monitoring** of all radiation workers.
+- Requires periodic **quality assurance testing** and **record-keeping**.
+- **Inspects** facilities and can suspend licences.
+- Requires reporting of **incidents and overexposures**.
+
+> In India: the Atomic Energy Regulatory Board (AERB), under the Atomic Energy Act, 1962 and the **Atomic Energy (Radiation Protection) Rules, 2004**, regulates medical X-ray facilities. Requirements are set out in the AERB Safety Code for Medical Diagnostic X-ray Equipment and Installations (AERB/RF-MED/SC-3, Rev. 2). Equipment must have AERB **type approval (NOC)**; facilities apply for **registration** (general radiography and dental) or **licence** (CT and interventional radiology) through the online **eLORA** (e-Licensing of Radiation Applications) system; layouts must be approved; an AERB-approved **RSO** is mandatory; workers must be monitored with TLD badges from an accredited laboratory; and **QA tests** by an AERB-authorised agency are required (generally at least once every two years and after major repairs). Operating without registration is an offence.
+
+## 3. Roles and responsibilities
+| Role | Key responsibilities |
+|---|---|
+| **Employer / licensee** | Overall responsibility; provides safe equipment, shielding, PPE, dosimetry, training, RSO, QA; maintains licence |
+| **Radiation safety officer (RSO)** | Day-to-day radiation protection: local rules, area designation, monitoring results review, investigation of high doses and incidents, training, liaison with the regulator, apron checks, records |
+| **Radiologist / practitioner** | Justification of examinations, protocols, clinical responsibility |
+| **Radiographer / X-ray technician** | Correct patient identification, pregnancy checks, optimisation of each exposure, correct use of equipment and PPE, wearing dosimeter, reporting faults and incidents, keeping records |
+| **Medical physicist** (qualified expert) | Shielding design, QA testing, dose assessment, DRLs, advice on optimisation |
+| **Biomedical engineer** | Maintenance and repairs |
+
+## 4. Quality assurance (QA) and quality control (QC)
+- **QA** is the whole programme ensuring consistent, high-quality images at the lowest reasonable dose; **QC** refers to the individual tests.
+- **Acceptance testing** when new equipment is installed; **commissioning** sets baselines; **routine tests** check that performance stays within tolerance.
+| Test (examples) | What it checks | Typical frequency |
+|---|---|---|
+| **kVp accuracy and reproducibility** | Actual kV matches the set kV | QA visit (yearly/biennial) and after repair |
+| **Timer accuracy** | Exposure time | QA visit |
+| **mA/mAs linearity** | Output proportional to mAs | QA visit |
+| **Output consistency (reproducibility)** | Same output for repeated exposures | QA visit |
+| **Half-value layer (HVL)** | Adequate filtration | QA visit |
+| **Light/X-ray field congruence and central-ray alignment** | Collimator accuracy | Monthly/quarterly (radiographer) and QA visit |
+| **Focal spot size** | Sharpness | QA visit |
+| **Tube housing leakage** | Leakage radiation within limits | Installation and QA visit |
+| **AEC performance** | Consistent detector exposure | QA visit |
+| **Detector uniformity, dead pixels, calibration** | Digital detector quality | Weekly/monthly (radiographer) per manufacturer |
+| **Display monitor QC** (TG18 patterns) | Reporting and acquisition monitor quality | Daily visual, periodic measured |
+| **Apron integrity** | No cracks | Yearly |
+| **Radiation survey** of room and surroundings | Shielding adequacy | Installation and after changes |
+- Results outside tolerance → equipment checked and repaired before further use; recorded.
+
+## 5. Records, incidents and audits
+- **Records** to keep: licences and approvals, QA reports, dosimetry records (often for many years / lifetime), apron checks, equipment maintenance, patient exposure records (exposure factors, DAP/DLP), pregnancy checks, training records.
+- **Incidents** include: wrong patient or wrong examination, exposure of a pregnant patient without checking, unintended or excessive exposure (for example equipment fault), repeat exposures due to error, staff high dose readings, lost dosimeters. **Report them promptly** through local systems and to the regulator when required; investigate and learn, without blame where honest mistakes occurred.
+- **Audits**: reject/repeat analysis, DRL comparison, justification audits, pregnancy-check compliance – used to improve practice.
+
+## Summary
+- ICRP sets principles and limits; IAEA Basic Safety Standards (GSR Part 3) guide national laws; WHO and UNSCEAR support safe imaging.
+- Regulators license facilities, approve equipment and layouts, require RSOs, dosimetry, QA and records, and inspect.
+- Everyone has a role: employer, RSO, radiologist, radiographer, physicist, engineer.
+- QA/QC tests check kV, time, mAs linearity, output, HVL, collimation, focal spot, leakage, AEC, detectors, monitors and aprons.
+- Keep records, report incidents and audit practice.
+
+## Check your understanding
+1. Name four international bodies involved in radiation safety and their roles.
+2. List five things a national regulator typically requires of an X-ray facility.
+3. What are the duties of the radiation safety officer?
+4. What are the radiographer's radiation-safety responsibilities?
+5. Name eight QA/QC tests for X-ray equipment.
+6. Give five examples of radiation incidents that must be reported.
+
+## Answers
+1. ICRP (recommendations and limits), IAEA (Basic Safety Standards, guidance), WHO (safe and appropriate use of imaging), UNSCEAR (science of radiation levels and effects), IEC (equipment standards).
+2. Any five: licensing/registration, equipment type approval, approved room shielding, qualified RSO and operators, personnel monitoring, periodic QA, records, incident reporting, inspections.
+3. Local rules, area designation, review of monitoring results, investigation of high doses and incidents, training, liaison with regulator, apron checks, records.
+4. Correct identification, pregnancy checks, optimisation of each exposure, correct use of equipment and PPE, wearing dosimeter, reporting faults and incidents, record keeping.
+5. Any eight: kVp accuracy, timer accuracy, mAs linearity, output reproducibility, HVL, light/X-ray field congruence, central-ray alignment, focal spot size, tube leakage, AEC, detector uniformity, monitor QC, apron integrity, room survey.
+6. Any five: wrong patient or examination, pregnant patient exposed without check, excessive exposure from equipment fault, repeats due to error, high staff dose reading, lost dosimeter.
+
+=== Practical Guide – Radiation Physics & Radiation Protection
+## How to use this guide
+Practise each activity in the classroom, X-ray department and with phantoms under supervision of a qualified radiographer or medical physicist. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Equipment and exposure
+- Identifies the parts of an X-ray tube, collimator, generator and console.
+- ★ Performs the tube warm-up procedure correctly.
+- ★ Selects kV, mAs, SID, focal spot and grid from the exposure chart for five common examinations.
+- Calculates new mAs using the inverse square (mAs–distance) formula and the 15 % rule.
+- ★ Uses AEC correctly: chamber selection, centring and backup time.
+- Demonstrates the effect of kV and mAs on image contrast and noise using a phantom.
+
+## 2. Image quality and scatter
+- ★ Collimates to the area of interest with visible borders on all four sides.
+- Demonstrates when a grid is and is not needed, and recognises grid cut-off.
+- Reads the exposure index and deviation index and identifies over- and under-exposure.
+
+## 3. Protection
+- ★ Performs and documents a pregnancy check using the department's rule.
+- ★ Demonstrates safe practice in mobile radiography (announcement, 2 m distance, apron, cable).
+- Demonstrates correct wearing and storage of a TLD/OSL badge.
+- Inspects and hangs lead aprons correctly; records an apron check.
+- Explains the current local policy on patient shielding.
+
+## 4. Regulation and QA
+- Lists the licences, approvals and records required for the department.
+- Assists with a light-beam/X-ray field alignment test and records the result.
+- Completes an incident report for a simulated wrong-patient exposure.
+
+## Self-check: am I ready?
+- I understand how X-rays are produced and how exposure factors affect images and dose.
+- I justify, optimise and collimate every exposure.
+- I protect patients, colleagues, the public and myself using time, distance and shielding.
+- I follow regulations, wear my dosimeter, keep records and report incidents.

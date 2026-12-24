@@ -1,0 +1,513 @@
+SUBJECT: Contrast Studies & Other Imaging Modalities
+ALSO: Specialized Imaging Modalities
+
+=== Unit 1 – Contrast Media: Study Notes
+## What you will learn in this unit
+- Positive and negative contrast agents
+- Iodinated and barium contrast media
+- Indications and contraindications
+- Kidney function (eGFR) and metformin checks
+- Contrast reactions: mild, moderate and severe
+- The emergency trolley and drugs
+
+> Why this matters to you: contrast media let us see blood vessels, the gut and organs that are otherwise invisible. They are very safe for most people, but reactions – including life-threatening anaphylaxis – can occur suddenly. Every member of the imaging team must recognise them and know what to do.
+
+## 1. What contrast media do
+- **Contrast media** change the attenuation of a structure so it stands out from surrounding tissue.
+- **Positive (radio-opaque) contrast**: absorbs more X-rays → appears **white** – iodine and barium compounds (high atomic number).
+- **Negative (radiolucent) contrast**: absorbs fewer X-rays → appears **black** – air, carbon dioxide (CO₂), gas-producing granules.
+- **Double contrast**: both together (for example barium coating plus air in the bowel) to show the mucosal surface.
+- Other modalities have their own agents: **gadolinium** (MRI), **microbubbles** (ultrasound), **radiopharmaceuticals** (nuclear medicine).
+
+## 2. Iodinated contrast media (ICM)
+| Type | Examples | Features |
+|---|---|---|
+| **Ionic high-osmolar** (HOCM) | Diatrizoate | Older; many reactions – now rarely used intravascularly |
+| **Non-ionic low-osmolar** (LOCM) | Iohexol, iopamidol, iopromide, ioversol | **Standard today** for CT, angiography, urography |
+| **Non-ionic iso-osmolar** (IOCM) | Iodixanol | Same osmolality as blood; used in some high-risk patients and intra-arterial work |
+- Routes: **intravenous** (CT, urography), **intra-arterial** (angiography), **oral/rectal** (water-soluble GI studies), **intrathecal** (myelography – only agents licensed for this route), **intra-articular**, into cavities (HSG, sinograms).
+- Concentration is expressed in **mg iodine/ml** (for example 300 or 350 mgI/ml); doses are based on weight and examination.
+- **Warm** contrast to body temperature (reduces viscosity and discomfort); check expiry, clarity and correct product before use.
+- **Water-soluble** iodinated agents (for example diluted iohexol) are used **orally** when **perforation** is suspected, because barium leaking into the abdomen causes peritonitis.
+
+## 3. Barium sulphate
+- **Insoluble**, inert, not absorbed – used for the **gastrointestinal tract** (swallow, meal, follow-through, enema).
+- Excellent mucosal coating; cheap.
+- **Contraindications**: suspected **perforation** (barium peritonitis – very dangerous), suspected large-bowel obstruction (for barium by mouth), recent biopsy through the bowel wall (enema), risk of aspiration (use special agents and speech therapist guidance).
+- **Side effects**: constipation (advise fluids and possibly laxatives), white stools for a few days; rarely impaction.
+
+## 4. Indications and contraindications for iodinated contrast – screening
+Before giving iodinated contrast, a screening checklist is completed (based on ACR, ESUR and RCR guidance):
+| Question | Why |
+|---|---|
+| **Previous reaction to iodinated contrast?** | Strongest risk factor for another reaction – radiologist decides; alternative test or premedication per local policy |
+| **Asthma, other allergies** (especially severe) | Higher risk; "seafood/iodine allergy" is **not** a contraindication – shellfish allergy does not predict contrast reactions |
+| **Kidney function** – known kidney disease, diabetes on medication, dehydration, recent AKI | Risk of **post-contrast acute kidney injury (PC-AKI)** |
+| **Metformin** | Risk of lactic acidosis if kidneys fail |
+| **Thyroid disease** (hyperthyroidism), planned radioactive iodine treatment or thyroid scan | Iodine load can worsen hyperthyroidism and blocks iodine uptake for weeks |
+| **Pregnancy and breastfeeding** | Contrast may be given if needed; neonatal thyroid check after in-utero exposure in some guidelines; **breastfeeding can continue** (ACR, ESUR) |
+| **Myasthenia gravis, phaeochromocytoma, sickle cell disease** | Rare precautions |
+| **Beta-blockers** | May make anaphylaxis harder to treat |
+
+## 5. eGFR and metformin
+- **eGFR** (estimated glomerular filtration rate) from a recent creatinine test identifies patients at risk of PC-AKI.
+- Current international guidance (ACR–National Kidney Foundation consensus 2020; ESUR 2018) considers the risk significant mainly when **eGFR is below 30 ml/min/1.73 m²** (or in AKI) for **intravenous** contrast; precautions include confirming the need, using the lowest dose, avoiding repeated doses within 48–72 hours, and **IV hydration** (usually normal saline) as prescribed for high-risk patients. Do **not** withhold necessary contrast from patients on dialysis or those with eGFR above 30 unnecessarily.
+- **Metformin**: ACR and ESUR advise that patients with **eGFR 30 or above and no AKI** can continue metformin; those with **eGFR below 30, AKI, or receiving intra-arterial contrast with first-pass renal exposure** should **stop metformin at the time of contrast and for 48 hours**, restarting after kidney function is confirmed stable. Follow your department policy.
+
+## 6. Contrast reactions
+### 6.1 Types
+- **Allergic-like (hypersensitivity) reactions** – not true allergy in most cases, but similar symptoms; can happen with the first exposure.
+- **Physiological reactions** – related to the chemical effects (warmth, nausea, vasovagal reaction).
+- **Delayed reactions** – skin rashes appearing hours to a week later.
+- **Extravasation** – contrast leaking into tissues at the injection site.
+
+### 6.2 Severity and treatment (adapted from the ACR Manual on Contrast Media)
+| Severity | Signs and symptoms | Treatment (by the team; doses per protocol) |
+|---|---|---|
+| **Mild** | Limited hives (urticaria), itching, nasal congestion, sneezing, mild nausea or a single vomit, warmth, mild anxiety | **Observe** at least 20–30 minutes; reassure; antihistamine if needed (as prescribed) |
+| **Moderate** | Widespread hives, facial swelling without breathing difficulty, wheeze (bronchospasm) with mild breathlessness, throat tightness without hypoxia, vasovagal reaction responding to treatment | Call the radiologist; oxygen; for bronchospasm – **salbutamol inhaler/nebuliser**; for diffuse hives or facial swelling – consider **adrenaline IM**; IV access and monitoring |
+| **Severe (life-threatening)** | Anaphylaxis: difficulty breathing, severe wheeze, stridor, low oxygen, **hypotension**, fast pulse, collapse, seizures, cardiac arrest | **Call the emergency (code) team**; **adrenaline (epinephrine) IM 0.5 mg (adult) of 1 mg/ml** into the outer thigh (ACR uses 0.3 mg; follow local protocol), repeat every 5 minutes if needed; **oxygen** high flow; **lay flat with legs raised** (or sit up if breathing is the main problem); **IV fluids** (rapid saline); airway support; **CPR** if cardiac arrest |
+| **Vasovagal reaction** | **Low BP with slow pulse** (bradycardia), sweating, pallor, faintness | Legs up, oxygen, IV fluids; atropine if severe (doctor) |
+- Most severe reactions occur within **20 minutes** of injection – patients should **remain in the department for at least 15–30 minutes** after IV contrast, with the cannula left in place until they are cleared.
+- **Document** every reaction (type, severity, treatment, agent used); inform the patient and referrer; record the allergy in the patient's records; report through incident/pharmacovigilance systems.
+
+### 6.3 Extravasation
+- Swelling, pain, tightness at the injection site, often noticed during **power injection** in CT.
+- **Actions**: stop the injection; elevate the limb; apply cold compresses; mark the area; inform the radiologist; observe for **compartment syndrome** (severe pain, pallor, reduced pulses, numbness, blistering) – needs urgent surgical review; document and follow up.
+- Prevention: good cannula position (test flush with saline), appropriate cannula size, injector pressure limits, watching the site during injection.
+
+## 7. The emergency trolley and drugs
+Every room where contrast is given must have **immediate access** to:
+- **Oxygen** with masks (including non-rebreather) and suction.
+- **Adrenaline (epinephrine) 1 mg/ml** ampoules or auto-injectors, **salbutamol** inhaler/nebuliser, **antihistamine** (for example chlorphenamine), **IV fluids** (normal saline), atropine, hydrocortisone (as per local protocol).
+- **Airway equipment**: bag-valve-mask, oral airways.
+- **Defibrillator (AED)** and BP monitor, pulse oximeter.
+- **Anaphylaxis algorithm** displayed (for example Resuscitation Council UK, World Allergy Organization, ACR).
+- Trolley **checked daily** (and after use), with a signed log; drugs in date.
+- Staff trained in **BLS** and anaphylaxis management, with regular drills.
+
+## Summary
+- Positive contrast (iodine, barium) appears white; negative contrast (air, CO₂) appears black; double contrast shows mucosa.
+- Non-ionic low- or iso-osmolar iodinated agents are standard; water-soluble agents replace barium when perforation is suspected.
+- Screen every patient: previous reaction, asthma/allergies, kidney function, metformin, thyroid, pregnancy; shellfish allergy is not a contraindication.
+- PC-AKI risk is mainly with eGFR below 30 or AKI; stop metformin only for eGFR below 30, AKI or certain intra-arterial use.
+- Recognise mild, moderate and severe reactions; severe anaphylaxis needs adrenaline IM, oxygen, fluids, legs up and the emergency team; observe patients 15–30 minutes.
+- Manage extravasation and watch for compartment syndrome; check the emergency trolley daily.
+
+## Check your understanding
+1. Give two examples each of positive and negative contrast agents.
+2. Why is barium contraindicated when perforation is suspected, and what is used instead?
+3. List six questions on a contrast screening checklist.
+4. Is "seafood allergy" a contraindication to iodinated contrast? Explain.
+5. When should metformin be stopped after iodinated contrast?
+6. Describe the signs of a severe contrast reaction and the first actions.
+7. How long should patients stay in the department after IV contrast?
+8. What should be done if contrast extravasates during a CT injection?
+
+## Answers
+1. Positive: iodinated contrast, barium sulphate. Negative: air, carbon dioxide.
+2. Barium leaking into the abdomen causes severe peritonitis; water-soluble iodinated contrast is used.
+3. Any six: previous contrast reaction, asthma, other allergies, kidney disease, diabetes/metformin, recent AKI or dehydration, thyroid disease or planned iodine treatment, pregnancy, breastfeeding, beta-blockers, myasthenia or phaeochromocytoma.
+4. No – shellfish allergy does not predict contrast reactions; only previous contrast reactions and severe allergies/asthma increase risk.
+5. When eGFR is below 30, in AKI, or with certain intra-arterial injections – stop at the time of contrast and for 48 hours until kidney function is stable.
+6. Breathing difficulty, stridor, severe wheeze, low oxygen, hypotension, fast pulse, collapse, seizures; call the emergency team, give IM adrenaline, high-flow oxygen, lay flat with legs raised (or sit up if breathless), IV fluids, CPR if needed.
+7. At least 15–30 minutes, with the cannula in place.
+8. Stop the injection, elevate the limb, apply cold compresses, mark the area, inform the radiologist, observe for compartment syndrome, document and follow up.
+
+=== Unit 2 – Fluoroscopic Contrast Procedures: Study Notes
+## What you will learn in this unit
+- Barium swallow, meal, follow-through and enema
+- Intravenous urography (IVU) and CT urography
+- Hysterosalpingography (HSG)
+- Micturating cystourethrogram (MCU)
+- Fistulogram and sinogram
+- Radiation protection in fluoroscopy
+
+> Why this matters to you: although CT, MRI and endoscopy have replaced many fluoroscopic studies, barium swallows, HSGs, MCUs and fistulograms are still performed worldwide. The radiographer prepares the patient, room and contrast, operates the equipment and protects everyone from radiation.
+
+## 1. General preparation for fluoroscopic procedures
+- Check the request, identity, pregnancy status (essential for abdominal/pelvic studies), allergies and contrast screening.
+- Explain the procedure; obtain consent (written for some).
+- Prepare the room: fluoroscopy unit tested, contrast warmed and checked, emergency trolley available, suction, protective aprons and thyroid shields for staff, lead drapes.
+- Patient in a gown, metal removed.
+- After the procedure: aftercare instructions, documentation of contrast used, fluoroscopy time and DAP.
+
+## 2. Barium studies
+| Study | Purpose | Preparation | Key points |
+|---|---|---|---|
+| **Barium swallow** (oesophagus) | Swallowing problems (dysphagia), reflux, strictures, motility | Usually **nil by mouth 4–6 hours** if stomach also examined; none for swallow only in some departments | Patient drinks barium standing, images in several positions; **videofluoroscopy** with speech therapist for swallowing assessment |
+| **Barium meal** (stomach and duodenum) | Now rarely used (endoscopy preferred) | Nil by mouth about **6 hours** | Effervescent granules for double contrast; smooth-muscle relaxant (for example hyoscine butylbromide or glucagon) sometimes given – check contraindications |
+| **Small-bowel follow-through** | Small bowel disease (largely replaced by CT/MR enterography) | Nil by mouth; low-residue diet | Images taken at intervals as barium moves; time markers |
+| **Barium enema** (colon) | Largely replaced by **CT colonography** and colonoscopy | **Bowel preparation** (low-residue diet and laxatives) | Rectal tube, barium and air insufflation; relaxant; rotating patient; check for perforation risk, recent biopsy |
+- **Aftercare**: drink plenty of fluids; stools white for a few days; take laxatives if advised; report severe abdominal pain or no bowel movement for several days.
+
+## 3. Intravenous urography (IVU) and CT urography
+- **IVU** shows the kidneys, ureters and bladder as iodinated contrast is excreted. A control (KUB) image, then images at timed intervals after IV injection (for example immediate nephrogram, 5, 10–15 minutes, post-micturition).
+- In most countries **CT urography** (for haematuria) and **non-contrast CT KUB** (for stones) have largely replaced IVU, but IVU is still used where CT is not available.
+- **Preparation**: contrast screening (kidney function, allergies, metformin); some departments use bowel preparation (not essential); empty bladder before the control film.
+
+## 4. Hysterosalpingography (HSG)
+- Contrast is injected through the cervix to show the **uterine cavity and fallopian tubes** – mainly for **infertility** (tubal patency).
+- **Timing**: in the **follicular phase – usually days 7–10 of the menstrual cycle** (after bleeding stops and **before ovulation**) to avoid irradiating an early pregnancy; advise avoiding unprotected intercourse from the start of the period until the test, or confirm a negative pregnancy test as per protocol.
+- **Contraindications**: pregnancy, active pelvic infection, active bleeding, recent pelvic surgery.
+- **Procedure**: gynaecologist or radiologist inserts a speculum and catheter; water-soluble contrast is injected under fluoroscopy; images show free "spill" into the peritoneum if tubes are patent.
+- **Aftercare**: mild cramps and spotting are common; report fever, severe pain or abnormal discharge (infection). Antibiotics as per protocol for some patients.
+- **Sono-HSG (HyCoSy)** – an ultrasound alternative without radiation.
+
+## 5. Micturating cystourethrogram (MCU / VCUG)
+- Shows the bladder and urethra during voiding and detects **vesico-ureteric reflux** (urine flowing back to the kidneys) – common in **children with urinary tract infections**, and posterior urethral valves in boys.
+- **Procedure**: urinary catheter (aseptic technique) → bladder filled with water-soluble contrast → images during filling and **during voiding** (catheter removed) → post-void image.
+- **Prophylactic antibiotics** may be given as per protocol; child-friendly approach, parent present, play specialist where available.
+- **Radiation protection**: pulsed fluoroscopy, last-image-hold, minimal screening, collimation; children are especially radiosensitive. Ultrasound-based (contrast-enhanced voiding urosonography) and nuclear medicine alternatives exist.
+
+## 6. Fistulogram and sinogram
+- **Fistulogram**: contrast injected into a **fistula** (abnormal connection between two surfaces, for example enterocutaneous) or into a **dialysis arteriovenous fistula/graft** to assess narrowing (often followed by angioplasty in interventional radiology).
+- **Sinogram**: contrast injected into a **sinus tract** (a blind-ending track, for example from an abscess) to show its extent.
+- Aseptic technique; water-soluble contrast; images in several projections.
+
+## 7. Radiation protection in fluoroscopy
+- **Patient**: justified procedure; experienced operator; pulsed fluoroscopy, low frame rate, **last-image-hold**; collimation; minimise magnification; keep the patient close to the detector and far from the tube; record **fluoroscopy time, DAP and number of images**; compare to DRLs.
+- **Staff**: lead aprons and thyroid shields; **lead glasses** for staff near the table; ceiling-suspended screens and table skirts; stand on the **detector side** (less scatter) rather than the tube side; step back when not needed; personal dosimeters; minimise time near the patient during screening.
+- **High-dose procedures** (long interventional cases) – monitor skin dose; follow-up for possible skin injury if thresholds are exceeded.
+
+## Summary
+- Prepare: identity, pregnancy, allergies, contrast screening, consent, room and emergency equipment.
+- Barium studies: swallow (dysphagia), meal, follow-through, enema – many replaced by endoscopy, CT and MRI; aftercare for barium.
+- IVU largely replaced by CT urography and CT KUB.
+- HSG on days 7–10 of the cycle for tubal patency; watch for infection.
+- MCU for reflux in children with aseptic catheterisation and strict dose minimisation.
+- Fistulograms and sinograms outline abnormal tracks.
+- Fluoroscopy protection: pulsed mode, last-image-hold, collimation, aprons, thyroid shields, lead glasses, stand on the detector side, record dose.
+
+## Check your understanding
+1. What preparation is needed for a barium meal?
+2. Give aftercare advice following a barium study.
+3. Which tests have largely replaced the IVU?
+4. When in the menstrual cycle is an HSG performed, and why?
+5. What is the main indication for an MCU in children?
+6. What is the difference between a fistula and a sinus?
+7. List six ways to reduce patient dose in fluoroscopy.
+8. Where should staff stand during fluoroscopy to reduce their dose?
+
+## Answers
+1. Nil by mouth for about 6 hours; check contraindications to relaxant drugs; pregnancy check.
+2. Drink plenty of fluids, expect white stools, take laxatives if advised, report severe pain or constipation lasting several days.
+3. CT urography (haematuria) and non-contrast CT KUB (stones).
+4. Days 7–10 (after bleeding stops, before ovulation) to avoid irradiating an early pregnancy.
+5. Detecting vesico-ureteric reflux (after UTIs) and posterior urethral valves in boys.
+6. A fistula connects two epithelial surfaces; a sinus is a blind-ending track.
+7. Any six: justification, pulsed fluoroscopy, low frame rate, last-image-hold, collimation, minimal magnification, patient close to detector, minimal screening time, recording and auditing dose.
+8. On the detector (image receptor) side, away from the tube side, and stepped back when not needed.
+
+=== Unit 3 – Ultrasound and Mammography: Study Notes
+## What you will learn in this unit
+- Principles of ultrasound and transducers
+- Doppler ultrasound (introduction)
+- Patient preparation for abdominal and pelvic scans
+- Legal requirements for ultrasound in pregnancy
+- Mammography equipment and compression
+- Mammography projections and breast screening
+
+> Why this matters to you: ultrasound is the most widely used imaging method in the world after plain radiography and uses no ionising radiation. Mammography saves lives through early breast cancer detection. Both depend on good patient preparation and communication.
+
+## 1. Principles of ultrasound
+- Ultrasound uses **high-frequency sound waves** (above 20 kHz; diagnostic ultrasound uses about **2–18 MHz**).
+- A **transducer (probe)** contains **piezoelectric crystals** that turn electricity into sound pulses and returning echoes back into electrical signals.
+- Sound travels through tissues (average about 1,540 m/s) and **reflects** at boundaries between tissues of different acoustic impedance; the machine measures the time of each echo to build an image.
+- **Appearances**: fluid (bladder, cysts) – **black (anechoic)**; soft tissue – grey; bone, gas and stones – very **bright (echogenic)** with **acoustic shadowing** behind them (which is why ultrasound cannot see through bone or bowel gas).
+- **Gel** is needed between probe and skin to remove air.
+- **Frequency trade-off**: higher frequency → better resolution but less penetration (superficial structures: thyroid, breast, tendons, vessels – 7–18 MHz linear probes); lower frequency → deeper penetration (abdomen, pelvis – 2–6 MHz curvilinear probes); **endocavity** probes (transvaginal, transrectal) give close, high-resolution views; **phased array** probes for the heart.
+- **Advantages**: no ionising radiation, real-time, portable, relatively cheap, guides procedures (biopsies, cannulation). **Limitations**: operator-dependent, poor through bone and gas, limited in obese patients.
+- **Safety**: ultrasound is considered very safe; follow **ALARA** for exposure time and output (thermal and mechanical indices – TI and MI), especially in obstetrics (WFUMB, AIUM, BMUS guidance).
+
+## 2. Doppler ultrasound (introduction)
+- The **Doppler effect**: the frequency of echoes changes when they reflect from moving blood cells – used to measure **blood flow direction and speed**.
+- **Colour Doppler** – flow shown in colour (by convention red and blue indicate direction relative to the probe, not arteries/veins).
+- **Spectral (pulsed-wave) Doppler** – waveform of velocity over time.
+- **Uses**: deep vein thrombosis, carotid stenosis, peripheral arterial disease, dialysis fistulas, fetal well-being (umbilical artery), organ transplants, testicular torsion.
+
+## 3. Patient preparation
+| Examination | Preparation |
+|---|---|
+| **Upper abdomen** (liver, gallbladder, pancreas, kidneys) | **Fasting about 6–8 hours** (water allowed in many departments) – gallbladder distended, less bowel gas |
+| **Pelvis – transabdominal** (bladder, uterus, ovaries, prostate) | **Full bladder** – drink about 1 litre of water 1 hour before and do not empty the bladder |
+| **Transvaginal** | Empty bladder; explanation, consent, chaperone offered; probe covered and disinfected per guidelines |
+| **Obstetric** (early pregnancy) | Moderately full bladder for transabdominal; later pregnancy usually no preparation |
+| **Renal** | Often moderately full bladder to assess the bladder too |
+| **Superficial** (thyroid, breast, scrotum, musculoskeletal) | No special preparation |
+- **Probe disinfection**: external probes cleaned after each patient; **endocavity probes** need **high-level disinfection** (not just wipes with low-level disinfectants) and a probe cover for each patient (international guidance, for example WFUMB/AIUM).
+
+## 4. Ultrasound and the law on pre-natal sex determination
+Several countries prohibit the use of ultrasound to reveal or select the sex of a fetus, to prevent sex-selective abortion. Staff must know and follow such laws and never communicate fetal sex where prohibited.
+
+> In India: the **Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994 (PC-PNDT Act)** prohibits sex determination and sex selection. Every ultrasound facility must be **registered** with the Appropriate Authority, display the registration certificate and a prominent notice that **"disclosure of the sex of the foetus is prohibited under law"**, maintain records, and complete **Form F** for every pregnant woman scanned (with the doctor's declaration), retaining records for **two years** and submitting monthly reports. Ultrasound machines may only be sold to registered facilities. Violations carry imprisonment and fines, and only qualified registered persons may perform the scans.
+
+## 5. Mammography equipment
+- Dedicated X-ray units for the breast: **low kV (about 25–35 kV)** to maximise contrast between similar soft tissues; anode/filter combinations such as **molybdenum, rhodium or tungsten** with suitable filters; **small focal spots** (0.1–0.3 mm) for fine detail (microcalcifications); **direct digital (a-Se) detectors**.
+- **Compression paddle**: firm compression is essential – it **reduces breast thickness** (lower dose and scatter), **spreads tissue** (less overlap), **holds the breast still** (no motion blur) and brings tissue closer to the detector (sharper). Explain to the patient: it may be uncomfortable but lasts only a few seconds; women can tell the radiographer if it is too painful.
+- **Digital breast tomosynthesis (DBT, "3-D mammography")**: several low-dose images from different angles reconstructed into slices – improves detection in dense breasts.
+- **QA** is especially strict (daily, weekly and annual tests – for example under EUREF European guidelines, US MQSA).
+
+## 6. Mammography projections and screening
+- **Standard projections** (each breast):
+  - **Cranio-caudal (CC)** – beam from above; shows medial and lateral tissue; nipple in profile.
+  - **Medio-lateral oblique (MLO)** – beam angled (about 40–60° depending on build), parallel to the pectoral muscle; shows the most breast tissue including the axillary tail; **pectoral muscle visible down to the nipple level** and the inframammary fold open.
+- **Supplementary views**: spot compression, magnification, true lateral.
+- **Image criteria**: all breast tissue included, nipple in profile, no skin folds, adequate compression, no motion, correct labelling (R/L, CC/MLO).
+- **Patient care**: privacy, female radiographer where preferred/required, clear explanation, no deodorant or talcum powder on the day (they can mimic calcifications), note scars, implants (special Eklund displacement views), and symptoms.
+- **Breast screening**: the **WHO** recommends organised mammography screening for women aged **50–69 years every 2 years** in well-resourced settings; many countries screen from 40 or 45 to 74. In low-resource settings WHO and others promote **clinical breast examination** and early diagnosis programmes (WHO Global Breast Cancer Initiative).
+
+> In India: under the National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD), women aged 30 years and above are screened for breast cancer by **clinical breast examination** at Ayushman Arogya Mandirs, with referral for mammography or ultrasound when needed.
+
+## Summary
+- Ultrasound uses 2–18 MHz sound waves from piezoelectric transducers; fluid is black, bone and gas cause shadowing; higher frequency = better resolution but less depth.
+- Doppler shows blood flow (colour and spectral).
+- Preparation: fasting 6–8 hours for upper abdomen; full bladder for transabdominal pelvis; empty bladder for transvaginal; high-level disinfection for endocavity probes.
+- Laws such as India's PC-PNDT Act prohibit fetal sex determination; registration, notices and Form F records are compulsory there.
+- Mammography: low kV, small focal spot, firm compression, CC and MLO projections with strict image criteria; tomosynthesis improves detection.
+- WHO recommends screening women aged 50–69 every 2 years where resources allow.
+
+## Check your understanding
+1. How does ultrasound produce an image?
+2. Why can ultrasound not see through bone or bowel gas?
+3. Compare high- and low-frequency probes.
+4. What preparation is needed for an upper abdominal scan and a transabdominal pelvic scan?
+5. List four legal requirements for ultrasound facilities under India's PC-PNDT Act.
+6. Give four reasons why compression is used in mammography.
+7. Name the two standard mammography projections and one image criterion for each.
+8. Why should women not wear deodorant on the day of mammography?
+
+## Answers
+1. The transducer sends sound pulses; echoes return from tissue boundaries and are converted to signals; the time of each echo builds the image.
+2. Almost all sound is reflected at bone and gas interfaces, producing acoustic shadows.
+3. High frequency: better resolution, less penetration (superficial). Low frequency: deeper penetration, lower resolution (abdomen/pelvis).
+4. Upper abdomen: fasting about 6–8 hours. Transabdominal pelvis: full bladder (about 1 litre of water 1 hour before).
+5. Any four: registration with the Appropriate Authority; display of registration and the notice that sex disclosure is prohibited; Form F for every pregnant woman; records kept two years and monthly reports; only qualified persons scan; machines sold only to registered facilities.
+6. Reduces thickness (lower dose and scatter), spreads tissue, prevents motion, brings tissue closer to the detector for sharpness.
+7. CC – nipple in profile, medial and lateral tissue included. MLO – pectoral muscle visible to nipple level, inframammary fold open.
+8. Deodorants and talc can contain particles that mimic calcifications.
+
+=== Unit 4 – CT and MRI: Study Notes
+## What you will learn in this unit
+- Principles of computed tomography (CT) and its development
+- CT patient preparation, contrast and power injectors
+- CT dose awareness
+- Principles of magnetic resonance imaging (MRI)
+- MRI safety zones and the screening checklist
+- Implants, devices and other MRI hazards
+
+> Why this matters to you: CT and MRI are now central to diagnosis in emergencies, cancer and neurology. CT gives relatively high radiation doses; MRI has no ionising radiation but powerful magnets that can turn metal objects into deadly projectiles. Safety is everyone's responsibility.
+
+## 1. CT principles
+- An X-ray tube and a ring of detectors **rotate around the patient**; attenuation measurements from many angles are reconstructed by computer into **cross-sectional images (slices)**.
+- **Hounsfield units (HU)** measure attenuation: **water 0**, **air −1,000**, fat about −100, soft tissue +20 to +80, acute blood +50 to +80, **dense bone up to +1,000** or more.
+- **Windowing** displays HU ranges as grey scale (for example brain, lung, bone and soft-tissue windows).
+- **Development**: the first clinical scanner (Hounsfield and Cormack, 1971–72; Nobel Prize 1979) took minutes per slice; generations progressed to **slip-ring helical (spiral) scanning** (continuous rotation as the table moves) and **multidetector CT (MDCT)** with 64–320 detector rows – whole-body scans in seconds, 3-D reconstructions, CT angiography, cardiac CT; **dual-energy** and **photon-counting CT** are newer developments.
+- **Uses**: head injury and stroke, trauma, chest (pulmonary embolism, lung cancer), abdomen (acute abdomen, cancer staging), CT angiography, guided biopsies.
+
+## 2. CT patient preparation and contrast
+- **Request check, identity, pregnancy status**, contrast screening (Unit 1), recent creatinine where required.
+- **Oral contrast** (water or diluted iodinated/neutral agents) for some abdominal scans – given over 30–60 minutes before scanning.
+- **Fasting** for a few hours is used by some departments before contrast scans (no longer required by many guidelines).
+- **IV cannula**: usually **18–20G** in an antecubital vein for **power injection**; check patency with saline flush; secure well.
+- **Remove metal** from the scan area; gown.
+- Explain **breath-holding** and the feeling of warmth/metallic taste/"feeling of passing urine" after contrast injection (normal and harmless).
+- **Positioning**: supine, usually head-first or feet-first as per protocol; arms above the head for chest/abdomen (out of the beam), by the sides for head/neck; centred in the gantry (off-centre positioning increases dose and noise with automatic exposure control).
+
+## 3. Power (pressure) injectors
+- Deliver contrast at **controlled rates** (for example 3–5 ml/second for CT angiography) followed by a **saline chaser**, timed with the scan (**bolus tracking** or test bolus).
+- **Safety**: check the cannula and connections; use **pressure limits**; purge all air from syringes and tubing (risk of **air embolism**); watch the injection site during the first seconds; follow single-use and multi-patient tubing rules; ensure the cannula is compatible with power injection (central lines only if "power-injectable").
+- Stop immediately if the patient reports pain or swelling (extravasation – Unit 1).
+
+## 4. CT dose awareness
+- CT accounts for a large share of medical radiation dose worldwide; typical effective doses 2–10 mSv (Radiation Physics subject).
+- Scanners display **CTDIvol** (mGy) and **DLP** (mGy·cm); these are recorded and compared to **DRLs**.
+- Optimisation: justified requests, **automatic tube current modulation**, appropriate kV (lower kV for children and CT angiography), **iterative/AI reconstruction**, limited scan length, avoiding unnecessary multiphase scans, **paediatric protocols**.
+
+## 5. MRI principles
+- MRI uses a **strong magnetic field** (commonly **1.5 or 3 tesla** – tens of thousands of times Earth's field), **radiofrequency (RF) pulses** and **gradient coils**.
+- **Hydrogen nuclei (protons)** in water and fat align with the magnetic field; RF pulses tip them; as they **relax** they emit signals that are localised by gradients and reconstructed into images.
+- Different **sequences** (T1-weighted, T2-weighted, FLAIR, diffusion, fat-suppressed, MR angiography) show different tissue properties – excellent **soft-tissue contrast** for brain, spine, joints, pelvis, liver and heart.
+- **No ionising radiation**; examinations are longer (15–60 minutes), noisy, and in a confined space.
+- **Gadolinium-based contrast agents (GBCA)**: very safe, but rare allergic-like reactions; **nephrogenic systemic fibrosis (NSF)** in patients with severe kidney disease was linked mainly to older agents – today **macrocyclic / ACR Group II agents** are preferred and the risk is extremely low; small amounts of gadolinium retention in the brain have been found (no proven harm) – use only when needed.
+
+## 6. MRI safety zones (ACR Manual on MR Safety)
+| Zone | Description | Access |
+|---|---|---|
+| **Zone I** | General public areas outside the MRI suite | Free |
+| **Zone II** | Reception and waiting area; patient screening | Patients and public under supervision |
+| **Zone III** | Control room and preparation; restricted – risk from **ferromagnetic objects** | **Only screened people**, under supervision of MR-trained staff; access controlled (locked doors) |
+| **Zone IV** | The **scanner room** itself | Only screened patients and MR-trained staff; clearly marked; **the magnet is always on** |
+> The MRI magnet is **always on**, even when no scan is running and even during a power cut. A ferromagnetic object (oxygen cylinder, wheelchair, trolley, scissors, pen, hair clips, mobile phone) brought into Zone IV can be pulled into the magnet at high speed as a **projectile**, causing fatal injuries.
+
+## 7. Screening checklist and implants
+- **Every person** entering Zone IV (patients, relatives, staff, cleaners, firefighters) must be **screened** with a written checklist and verbal questions. Key questions:
+  - **Pacemaker, implantable defibrillator (ICD), neurostimulator, cochlear implant, insulin pump**, or other electronic device?
+  - **Aneurysm clips**, heart valves, stents, coils, filters?
+  - **Metal fragments**, especially **in the eyes** (metal workers, welders, grinders – may need an orbit X-ray), shrapnel or bullets?
+  - Joint replacements, plates, screws, rods?
+  - Previous surgery, tattoos or permanent make-up, medication patches (some contain metal – remove), body piercings?
+  - **Pregnancy** (MRI is generally avoided in the first trimester unless needed; gadolinium avoided in pregnancy unless essential)?
+  - Claustrophobia, ability to lie still, weight within table limits?
+- **Implant categories**: **MR Safe** (no risk), **MR Conditional** (safe only under specific conditions – field strength, SAR limits, programming of devices; the conditions must be checked from the manufacturer's information), **MR Unsafe** (must not enter Zone IV).
+- **Other hazards**:
+  - **RF heating and burns**: no loops of cables or body parts touching (hands clasped, thighs touching – use pads); remove metallic clothing; monitor **SAR** (specific absorption rate).
+  - **Acoustic noise**: up to 110 dB or more – **ear protection** (earplugs and/or headphones) for everyone in the room.
+  - **Gradient effects**: peripheral nerve stimulation (tingling).
+  - **Quench**: in an emergency, the magnet's helium can be released ("quench") to switch off the field; it vents through a pipe – if it leaks into the room, oxygen levels fall (evacuate). Quench only for real emergencies (for example a person pinned by a large object).
+  - **Medical emergencies**: remove the patient **out of Zone IV** before resuscitation – the arrest team's equipment is ferromagnetic.
+- **Patient care**: explain the noise and duration, offer music/headphones, alarm call bell (squeeze ball), mirrors and lighting for claustrophobia, sedation or anaesthesia for some children and anxious adults (with MR-conditional monitoring).
+
+## Summary
+- CT: rotating tube and detectors reconstruct slices; HU (water 0, air −1,000, bone up to +1,000); helical MDCT gives fast, detailed scans.
+- CT preparation: identity, pregnancy, contrast screening, cannula for power injection, remove metal, breath-holding, arms up, centred in gantry.
+- Power injectors: pressure limits, purge air, watch the site.
+- CT doses are high – record CTDIvol and DLP, compare to DRLs, use optimisation tools.
+- MRI: strong magnetic field, RF pulses, gradients; excellent soft-tissue contrast; no ionising radiation; gadolinium (prefer macrocyclic agents).
+- MRI zones I–IV; the magnet is always on; projectiles kill; screen everyone; MR Safe/Conditional/Unsafe; burns, noise, quench, and remove patients from Zone IV for resuscitation.
+
+## Check your understanding
+1. Give the Hounsfield units of water, air and dense bone.
+2. What is helical CT and why was it an advance?
+3. List six preparation steps for a contrast CT.
+4. Name three safety checks when using a power injector.
+5. Describe MRI Zones I–IV.
+6. Why is a metal oxygen cylinder in the MRI room so dangerous?
+7. List eight items on an MRI screening checklist.
+8. What is the difference between MR Safe, MR Conditional and MR Unsafe?
+9. What should be done if a patient has a cardiac arrest in the MRI scanner?
+
+## Answers
+1. Water 0; air −1,000; dense bone up to +1,000 or more.
+2. Continuous rotation while the table moves, giving fast volume scanning and 3-D data with fewer missed areas.
+3. Any six: request and identity check, pregnancy status, contrast screening, creatinine where needed, oral contrast if required, IV cannula and patency check, remove metal, gown, explain breath-holding and contrast sensations, positioning and centring.
+4. Any three: cannula patency and compatibility, pressure limits, purge air, check connections, watch the injection site.
+5. Zone I – public; Zone II – reception and screening; Zone III – restricted control area for screened people; Zone IV – magnet room for screened patients and MR-trained staff only.
+6. The magnet is always on and pulls ferromagnetic objects in at high speed as projectiles, causing serious or fatal injury.
+7. Any eight: pacemaker/ICD, neurostimulator, cochlear implant, insulin pump, aneurysm clips, valves/stents, metal in eyes, shrapnel, joint replacements, previous surgery, tattoos, medication patches, piercings, pregnancy, claustrophobia, weight.
+8. MR Safe: no risk; MR Conditional: safe only under specified conditions; MR Unsafe: must never enter the magnet room.
+9. Call for help, start CPR and move the patient out of Zone IV to a safe area before the arrest team and equipment approach.
+
+=== Unit 5 – Nuclear Medicine and Interventional Radiology: Study Notes
+## What you will learn in this unit
+- Radionuclides and radiopharmaceuticals (introduction)
+- The gamma camera, SPECT and PET-CT
+- Radioactive waste and contamination control
+- Common interventional radiology procedures
+- The technician's role in the IR suite and cath lab
+
+> Why this matters to you: nuclear medicine shows how organs **work** rather than only how they look, and interventional radiology treats many conditions through a pinhole instead of open surgery. Both involve special radiation-safety and teamwork skills.
+
+## 1. Radionuclides and radiopharmaceuticals
+- A **radionuclide** is an unstable atom that decays, emitting radiation (gamma rays, positrons, beta particles).
+- **Half-life**: the time for half of the radioactivity to decay. After **10 half-lives**, activity falls to less than 0.1 % (about 1/1,000) of the original.
+- A **radiopharmaceutical** = radionuclide + a pharmaceutical that carries it to the target organ.
+| Radionuclide | Half-life | Emission | Example uses |
+|---|---|---|---|
+| **Technetium-99m (Tc-99m)** | **6 hours** | Gamma 140 keV | Most widely used: bone scans (Tc-MDP), thyroid, kidney (DTPA, DMSA, MAG3), lung perfusion (MAA), heart (sestamibi) |
+| **Fluorine-18 (F-18)** | **About 110 minutes** | Positron | **FDG PET-CT** for cancer, infection, brain |
+| **Iodine-131 (I-131)** | 8 days | Beta and gamma | Treatment of hyperthyroidism and thyroid cancer |
+| **Iodine-123** | 13 hours | Gamma | Thyroid imaging |
+| **Gallium-68 (Ga-68)** | 68 minutes | Positron | PSMA and DOTATATE PET |
+| **Lutetium-177** | About 6.7 days | Beta and gamma | Targeted radionuclide therapy |
+- **Tc-99m** is obtained from a **molybdenum-99 generator** in the department; F-18 is made in a cyclotron.
+- Activities are measured in **becquerels** (Bq; MBq for clinical doses) in a **dose calibrator** before administration.
+
+## 2. Imaging equipment
+- **Gamma camera**: a large detector (sodium iodide crystal + photomultiplier tubes or newer solid-state detectors) with a **collimator** that records gamma rays from the patient, producing **planar** images of distribution of the tracer.
+- **SPECT** (single-photon emission CT): the gamma camera rotates around the patient to produce **3-D slices**; often combined with CT (**SPECT-CT**).
+- **PET-CT** (positron emission tomography): positrons annihilate with electrons, producing **two 511 keV gamma photons** in opposite directions, detected by a ring of detectors; combined with CT for anatomy and attenuation correction.
+- **FDG PET preparation**: fasting about 4–6 hours, controlled blood glucose, rest and warmth before injection (to avoid muscle and brown-fat uptake), uptake period of about 60 minutes in a quiet room.
+- **Radiation protection**: the patient becomes a radiation source after injection – staff minimise time close to injected patients; patients are advised on contact with infants and pregnant women for a period after some studies (especially therapy); pregnancy and breastfeeding checks before administration (breastfeeding may need interruption for some agents).
+
+## 3. Radioactive waste and contamination control
+- **Handling**: dispense and inject behind **lead or tungsten syringe shields** and **L-block shields** (PET uses thicker shielding); wear gloves, lab coat; **ring dosimeters** for hand doses.
+- **No eating, drinking, smoking or applying cosmetics** in radioactive areas.
+- **Contamination monitoring**: survey hands, work surfaces and areas with contamination monitors at the end of work and after spills.
+- **Spills**: contain with absorbent material, wear gloves, clean from the outside inwards, monitor, label and store waste, report to the RSO.
+- **Waste**: short-lived waste is stored in shielded, labelled containers for **decay-in-storage** (commonly about 10 half-lives) until it reaches background levels, then disposed of as normal clinical waste after monitoring and removing radiation labels; sharps in shielded sharps containers; patient urine from therapy may require special arrangements as per regulator.
+- **Records**: receipt, use and disposal of radioactive materials; area surveys; personnel dosimetry.
+
+> In India: nuclear medicine facilities require an AERB licence, an approved RSO, shielded hot labs and documented waste disposal, following the Atomic Energy (Radiation Protection) Rules, 2004 and the Atomic Energy (Safe Disposal of Radioactive Wastes) Rules, 1987.
+
+## 4. Interventional radiology (IR)
+**Interventional radiology** uses imaging guidance (fluoroscopy, ultrasound, CT) to perform **minimally invasive procedures** through needles and catheters.
+| Category | Examples |
+|---|---|
+| **Vascular** | Angiography, **angioplasty** and **stenting** of narrowed arteries, **embolisation** (stopping bleeding, treating fibroids, aneurysms, tumours), thrombolysis/thrombectomy (including **mechanical thrombectomy for stroke**), IVC filters, dialysis access interventions, varicocele embolisation |
+| **Non-vascular** | Image-guided **biopsies**, **drainage** of abscesses and fluid collections, nephrostomy, biliary drainage and stents, gastrostomy, tumour ablation (radiofrequency, microwave), vertebroplasty |
+| **Vascular access** | PICC lines, tunnelled central lines, ports |
+- **Seldinger technique** (1953): needle into the vessel → guidewire through the needle → needle removed → catheter/sheath passed over the wire – the basis of most vascular access.
+- **Cardiac catheterisation laboratories (cath labs)** perform coronary angiography, angioplasty and stenting (PCI), pacemaker insertion – similar equipment and roles.
+
+## 5. The technician's/radiographer's role in IR and the cath lab
+- **Preparation**: room, angiography system and injector checks; sterile trolley set-up assistance; consumables (catheters, wires, sheaths, stents) in stock; emergency trolley and defibrillator ready.
+- **Patient preparation**: identity, consent (by the operator), allergies and contrast screening, blood tests (coagulation, kidney function), fasting status, cannula, positioning on the table, monitoring leads, warming.
+- **WHO Surgical Safety Checklist** adapted for IR (sign in, time out, sign out).
+- **During the procedure**: operate the imaging system (fluoroscopy, DSA runs, road-mapping), position the C-arm, programme the injector, label and store images; record fluoroscopy time, DAP, air kerma, contrast volume; maintain sterility; anticipate equipment needs; communicate clearly with the team.
+- **Radiation protection**: aprons, thyroid shields, **lead glasses**, ceiling screens, table skirts, dosimeters (including outside apron and eye-lens monitoring where required), pulsed low-dose modes, collimation, keep hands out of the beam, step back during DSA runs; monitor patient skin dose (follow-up if high).
+- **After the procedure**: help with haemostasis/closure devices, patient transfer, documentation, cleaning and restocking; post-procedure observation instructions (puncture site bleeding, limb pulses).
+
+## Summary
+- Radiopharmaceuticals combine a radionuclide and a carrier; Tc-99m (6 hours, 140 keV) is the workhorse; F-18 FDG (110 minutes) is used in PET-CT; 10 half-lives reduce activity to below 0.1 %.
+- Gamma camera, SPECT(-CT) and PET-CT image tracer distribution; FDG PET needs fasting, glucose control, rest.
+- Use syringe and L-block shields, ring dosimeters, no eating in hot areas, monitor contamination, decay-in-storage waste, keep records.
+- IR performs vascular and non-vascular minimally invasive procedures using the Seldinger technique.
+- The technician prepares room and patient, follows the safety checklist, operates imaging and injectors, records dose and contrast, maintains sterility and radiation protection.
+
+## Check your understanding
+1. What is a half-life, and how much activity remains after 10 half-lives?
+2. Give the half-life and main use of Tc-99m and F-18.
+3. How does PET detect positron emission?
+4. List four preparation steps before an FDG PET-CT.
+5. Describe how to manage a small radioactive spill.
+6. Explain the Seldinger technique.
+7. Name four vascular and four non-vascular IR procedures.
+8. List six responsibilities of the radiographer in the IR suite.
+
+## Answers
+1. The time for activity to fall by half; less than 0.1 % (about 1/1,000) after 10 half-lives.
+2. Tc-99m: 6 hours – bone, thyroid, kidney, lung, heart scans. F-18: about 110 minutes – FDG PET-CT for cancer, infection and brain.
+3. Positrons annihilate with electrons, producing two 511 keV photons in opposite directions detected simultaneously by a detector ring.
+4. Fasting 4–6 hours, blood glucose control, rest and warmth before injection, quiet uptake period of about 60 minutes (plus pregnancy/breastfeeding check).
+5. Contain with absorbent material, wear gloves, clean from outside inwards, monitor the area, label and store waste, report to the RSO.
+6. Needle into the vessel, guidewire through the needle, remove needle, pass catheter or sheath over the wire.
+7. Vascular: angioplasty, stenting, embolisation, thrombectomy, IVC filter, dialysis access intervention. Non-vascular: biopsy, abscess drainage, nephrostomy, biliary drainage, gastrostomy, tumour ablation, vertebroplasty.
+8. Any six: room and equipment checks, patient preparation, safety checklist, operating imaging and injector, image labelling and storage, recording dose and contrast, maintaining sterility, radiation protection, assisting after the procedure, documentation and restocking.
+
+=== Practical Guide – Contrast Studies & Other Imaging Modalities
+## How to use this guide
+Practise each activity in the skills lab and in observation postings in fluoroscopy, CT, MRI, ultrasound, mammography, nuclear medicine and IR, under supervision. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Contrast media
+- ★ Completes a contrast screening checklist, including eGFR and metformin checks, and identifies patients needing radiologist review.
+- Prepares and warms contrast correctly and checks product, expiry and clarity.
+- ★ Takes part in a contrast reaction drill: recognises mild, moderate and severe reactions and performs the first actions, including calling for help.
+- ★ Checks the emergency trolley and signs the log.
+- Manages a simulated extravasation.
+
+## 2. Fluoroscopy
+- Prepares a patient for a barium swallow and gives aftercare advice.
+- Prepares the room and patient for an HSG, including timing and pregnancy checks.
+- Demonstrates fluoroscopy radiation protection (pulsed mode, last-image-hold, staff positioning, dose recording).
+
+## 3. Ultrasound and mammography
+- Explains preparation for upper abdominal and pelvic scans.
+- Demonstrates probe cleaning and explains high-level disinfection for endocavity probes.
+- Explains the legal requirements for ultrasound in pregnancy in your country (for example Form F in India).
+- Observes mammography and explains compression and CC/MLO image criteria.
+
+## 4. CT and MRI
+- Prepares a patient for contrast CT, including cannulation check (observation) and injector safety.
+- ★ Completes an MRI safety screening form with a "patient" and identifies contraindications.
+- ★ Explains MRI zones and the projectile hazard; demonstrates the procedure for an emergency in the MRI room.
+
+## 5. Nuclear medicine and IR
+- Observes radiopharmaceutical handling and explains shielding, contamination monitoring and waste decay-in-storage.
+- Observes an IR procedure and describes the technician's role, the safety checklist and dose recording.
+
+## Self-check: am I ready?
+- I screen every patient for contrast safety and can respond to reactions.
+- I prepare patients correctly for fluoroscopy, ultrasound, CT, MRI, mammography and nuclear medicine.
+- I follow strict MRI and radiation safety rules.
+- I work effectively and safely as part of the interventional team.

@@ -1,0 +1,484 @@
+SUBJECT: Imaging Equipment & Digital Image Processing
+ALSO: Radiographic Imaging
+
+=== Unit 1 – X-ray Equipment: Study Notes
+## What you will learn in this unit
+- Types of X-ray generators
+- The control console
+- Tube supports, tables, Bucky and vertical stands
+- Mobile and portable X-ray units
+- Fluoroscopy units
+- Dental and OPG units
+
+> Why this matters to you: you will use many different machines – fixed rooms, ward mobiles, theatre C-arms and dental units. Knowing how each works lets you use it safely, get good images and spot faults early.
+
+## 1. X-ray generators
+The generator supplies the high voltage (kV) and current (mA) to the X-ray tube and controls the exposure time.
+| Type | Voltage waveform | Notes |
+|---|---|---|
+| **Single-phase** | Large ripple (100 %) | Old, low output; still in some small or dental units |
+| **Three-phase (6- or 12-pulse)** | Ripple about 4–13 % | Higher output; older fixed rooms |
+| **High-frequency (inverter)** | Ripple below about 1–4 % – almost constant | **Standard today** – compact, efficient, accurate, lower dose for the same image |
+| **Capacitor-discharge / battery-powered** | – | Some mobile units – battery-powered mobiles store energy and give consistent output independent of the ward socket |
+- Generator power rating: from about 2–5 kW (dental, small mobiles) to **50–100 kW** (general rooms, CT, angiography).
+
+## 2. The control console
+Typical controls and displays:
+- **Power on/off**, key switch (prevents unauthorised use).
+- **Patient and examination selection** – often from the **modality worklist** (Unit 4) with **anatomical programmes (APR)** that preset kV, mAs, focus, AEC chambers and image processing.
+- **kV, mA, time or mAs** selection; **AEC** on/off and chamber selection; **focal spot** (fine/broad).
+- **Receptor selection** (table Bucky, wall Bucky, free detector).
+- **Exposure switch** – usually two-stage: **"prep"** (rotor starts, filament heats) then **"expose"**. Must be operated from behind the protective barrier, with a view of the patient.
+- **Indicators**: exposure-on light and sound, tube heat load, error messages; **DAP display**.
+- **Exposure index** after acquisition (digital).
+
+## 3. Tube supports, tables and stands
+- **Floor-mounted tube stand** or **ceiling-suspended tube** (more flexible, moves in all directions, with detents/locks for standard positions and auto-tracking to the receptor).
+- **Collimator** with light beam and often a **DAP meter**.
+- **X-ray table**: floating (moves in all directions), height-adjustable (for safe patient transfer), with a **Bucky tray** (moving grid and detector/cassette holder) and AEC chambers.
+- **Vertical (wall) Bucky stand**: for erect chest, erect abdomen, standing spine and limb work; adjustable height; often tilts.
+- **Long-length imaging** (whole spine, full leg) – stitching of multiple images.
+- **Safety**: check locks before positioning patients; watch for collision with tube heads; maximum table weight limits (bariatric patients); keep cables tidy.
+
+## 4. Mobile and portable units
+| Type | Description | Uses |
+|---|---|---|
+| **Mobile X-ray unit** | Motor-driven trolley with tube arm, generator (often battery), and increasingly **built-in wireless DR** display | Wards, ICU, emergency department, theatre recovery |
+| **Portable X-ray unit** | Lightweight, hand-carried (some handheld units), lower output | Home visits, field and camp screening (for example tuberculosis screening with hand-held units plus AI reading – WHO-endorsed for TB screening) |
+| **Mobile C-arm (fluoroscopy)** | C-shaped arm with tube and image detector | Theatre (orthopaedics, urology), pain procedures |
+- **Practical points**: charge batteries after use; drive carefully (use the deadman/drive controls, watch for corridors and lifts); park in a safe place; clean after every patient (especially in isolation areas); carry detectors in protective bags; observe mobile radiation protection rules (Radiation Physics subject).
+
+## 5. Fluoroscopy units
+- **Fluoroscopy** gives **real-time moving images** – used for barium studies, contrast procedures, interventional work and theatre.
+- Components: X-ray tube (usually **under the table**), **image receptor** above the patient – older **image intensifier (II)** with TV camera, or modern **flat-panel detector (FPD)**; monitors; foot switch; **last-image-hold**; **pulsed fluoroscopy** options; dose display (DAP, air kerma at reference point); fluoroscopy timer with **5-minute alarm**.
+- **Remote-controlled tables** (operator in control room) reduce staff dose.
+- **Angiography (cath lab) systems**: high-power, single or bi-plane C-arms with digital subtraction angiography (DSA).
+- Dose-reduction features: pulsed mode, low frame rate, collimation, copper filtration, keeping the detector close to the patient, avoiding magnification.
+
+## 6. Dental and OPG units
+- **Intraoral dental units**: wall-mounted, low kV (60–70 kV), small fixed mA, long cone (rectangular collimation reduces dose); receptors are small sensors (digital) or phosphor plates.
+- **Orthopantomography (OPG, panoramic)**: tube and detector rotate around the patient's head to produce a single flat image of the whole jaw and teeth; patient stands or sits still with a bite block, Frankfort plane horizontal; common errors include head tilt, tongue not on palate (dark band) and movement.
+- **Cephalometric** attachment (lateral skull for orthodontics).
+- **Cone-beam CT (CBCT)**: 3-D dental and maxillofacial imaging with higher doses than OPG – must be justified.
+
+> In India: all diagnostic X-ray equipment, including dental, mobile and C-arm units, must have AERB type approval and the facility must be registered or licensed with AERB through eLORA before use.
+
+## Summary
+- High-frequency generators give near-constant voltage and are standard today.
+- The console selects patient and protocol (APR), kV, mAs, focus, AEC and receptor; the two-stage exposure switch is used from behind the barrier.
+- Tube supports, tables and wall stands need correct locking and safe patient handling.
+- Mobile units serve wards and ICU; portable/handheld units serve field and TB screening; C-arms serve theatres.
+- Fluoroscopy units give real-time images; flat-panel detectors, pulsed mode and last-image-hold reduce dose.
+- Dental intraoral, OPG and CBCT units each have their own techniques and dose levels.
+
+## Check your understanding
+1. Why are high-frequency generators preferred?
+2. What happens at the "prep" and "expose" stages of the exposure switch?
+3. List four safety checks when using a ceiling-suspended tube and table.
+4. Give three uses of mobile X-ray units and two uses of portable units.
+5. Name four dose-reduction features of a fluoroscopy unit.
+6. Give three common positioning errors on an OPG.
+
+## Answers
+1. Near-constant voltage gives efficient, consistent X-ray output with lower patient dose; they are compact and accurate.
+2. Prep: the anode rotates and the filament heats; expose: high voltage is applied and X-rays are produced.
+3. Any four: locks engaged, avoid collision, table height for safe transfer, weight limits, tidy cables, correct detents/tracking.
+4. Mobile: wards, ICU, emergency department, theatre recovery. Portable: home visits, field/camp screening such as TB.
+5. Any four: pulsed fluoroscopy, low frame rate, last-image-hold, collimation, copper filtration, detector close to patient, avoiding magnification, timer alarm.
+6. Any three: head tilted, tongue not on palate, patient movement, wrong bite block position.
+
+=== Unit 2 – Image Receptors: Study Notes
+## What you will learn in this unit
+- Film–screen radiography (history and principles)
+- Computed radiography (CR)
+- Indirect and direct digital radiography (DR)
+- Wireless detectors and their care
+- Detector calibration and gain correction
+
+> Why this matters to you: the image receptor captures the X-rays that pass through the patient. Each type has strengths, weaknesses and handling rules – a dropped detector can cost more than a car, and a poorly erased CR plate can cause a misdiagnosis.
+
+## 1. Film–screen radiography (history and principles)
+- For about a century, images were recorded on **X-ray film** in a **cassette** with **intensifying screens** that converted X-rays to light (reducing dose).
+- Film was chemically **processed** (developer, fixer, wash, dry) in a darkroom or automatic processor.
+- Problems: limited **latitude** (small range of correct exposures), chemicals and silver waste, darkroom artefacts, storage space, no electronic sharing.
+- Most countries have moved to digital imaging, but film is still used in some places; principles of density and contrast learned from film still apply.
+
+## 2. Computed radiography (CR)
+- Uses a cassette containing an **imaging plate (IP)** coated with a **photostimulable phosphor** (for example barium fluorobromide doped with europium).
+- **Exposure**: X-rays excite electrons into "traps" in the phosphor, storing a **latent image**.
+- **Reading**: in the **CR reader**, a **red laser** scans the plate; trapped electrons are released and emit **blue light**, which is collected by a light guide and **photomultiplier tube** and converted into a digital signal.
+- **Erasure**: the plate is flooded with bright white light to remove remaining energy, ready for re-use.
+- **Practical rules**:
+  - Read plates promptly – the latent image **fades** with time (signal loss within hours).
+  - **Erase plates** that have not been used for a period (for example 48 hours, per manufacturer) – background radiation causes fogging.
+  - Handle carefully – scratches and dust cause artefacts; clean plates and cassettes as per manufacturer.
+  - Check the barcode/ID so the image is matched to the correct patient.
+- Advantages: uses existing X-ray rooms (cassette-based), cheaper than DR. Disadvantages: slower workflow, slightly lower efficiency (higher dose) than modern DR.
+
+## 3. Digital radiography (DR) – flat-panel detectors
+| Type | How it works | Notes |
+|---|---|---|
+| **Indirect conversion DR** | X-rays → **scintillator** (caesium iodide, CsI, or gadolinium oxysulphide, GOS) → light → **amorphous silicon photodiodes** → electrical charge → read by a **thin-film transistor (TFT)** array | Most common; **CsI** has needle-like crystals that reduce light spread – higher efficiency and sharpness than GOS |
+| **Direct conversion DR** | X-rays → **amorphous selenium (a-Se)** → electrical charge directly → TFT array | No light spread – very sharp; widely used in **mammography** |
+| **CCD/CMOS-based detectors** | Scintillator + light-sensitive chips | Some dental and small-field detectors |
+- **Detective quantum efficiency (DQE)** measures how efficiently a detector uses X-rays: higher DQE → same image quality at lower dose. Modern CsI DR has higher DQE than CR and film–screen.
+- **Advantages of DR**: image in seconds, high efficiency, wide dynamic range, integrated with workflow.
+- **Pixel size** (often about 100–150 µm in general radiography, smaller in mammography) affects spatial resolution.
+
+## 4. Wireless detectors and care
+- **Wireless (cassette-sized) DR detectors** can be used in the Bucky, free-standing (for example cross-table views) and with mobile units.
+- **Battery care**: charge spare batteries, swap as needed, follow manufacturer instructions; low battery may stop acquisition.
+- **Pairing/registration**: the detector must be correctly assigned to the room or mobile; check the console shows the right detector **before exposing** (otherwise the exposure is wasted and must be repeated).
+- **Handling**: detectors are **fragile and expensive** – never drop, avoid excessive weight on the panel (check weight limits for standing or sitting on it), use protective covers and handles, keep away from liquids; clean with approved disinfectants (Unit 5).
+- **Infection control**: use covers (plastic bags) in isolation areas, for incontinent patients and in theatre; disinfect after each patient.
+
+## 5. Detector calibration and gain correction
+- Each detector element (pixel) responds slightly differently; **calibration** creates correction maps:
+  - **Offset (dark) correction** – removes signal present without X-rays.
+  - **Gain (flat-field) correction** – evens out pixel sensitivity using uniform exposures.
+  - **Defect map** – identifies dead or bad pixels and interpolates them.
+- Calibration is done at installation and periodically (for example every 6 months or as the manufacturer advises) by trained staff or engineers; temperature changes and ageing affect it.
+- **Signs calibration is needed**: uniform patterns, lines, blotches or "ghost" images on flat-field test exposures; new dead pixel clusters.
+
+## Summary
+- Film–screen is largely historical; principles remain useful.
+- CR uses photostimulable phosphor plates read by laser and erased with light; read promptly and erase unused plates.
+- Indirect DR uses a scintillator (CsI best) and amorphous silicon/TFT; direct DR uses amorphous selenium; higher DQE means lower dose.
+- Wireless detectors: check pairing before exposure, care for batteries, never drop, use covers and disinfect.
+- Calibration (offset, gain, defect maps) keeps detectors uniform.
+
+## Check your understanding
+1. Describe how a CR imaging plate records and releases an image.
+2. Why must CR plates be read promptly and erased if unused?
+3. Compare indirect and direct DR.
+4. What is DQE and why does it matter?
+5. List five rules for caring for wireless detectors.
+6. What are offset, gain and defect corrections?
+
+## Answers
+1. X-rays excite electrons into traps in the phosphor (latent image); a red laser in the reader releases them, emitting blue light that is converted to a digital signal; bright light erases the plate.
+2. The latent image fades over time, and stored background radiation fogs unused plates.
+3. Indirect: X-rays → scintillator → light → photodiodes/TFT. Direct: X-rays → amorphous selenium → charge → TFT, with no light spread (sharper).
+4. Detective quantum efficiency – how efficiently the detector uses X-rays; higher DQE allows the same image quality at lower dose.
+5. Any five: check pairing/assignment before exposing; charge and swap batteries; never drop; respect weight limits; use covers; keep away from liquids; disinfect after each patient.
+6. Offset: removes signal without X-rays; gain: evens out pixel sensitivity; defect map: identifies and corrects dead pixels.
+
+=== Unit 3 – Image Quality: Study Notes
+## What you will learn in this unit
+- Brightness (density) and contrast
+- Spatial resolution and noise
+- Magnification and distortion
+- Exposure index and deviation index
+- Common artefacts and their causes
+- Reject and repeat analysis
+
+> Why this matters to you: a radiograph is only useful if it shows the anatomy and disease clearly. You must judge every image before the patient leaves, decide whether it meets the criteria, and learn from repeats.
+
+## 1. Brightness and contrast
+- **Density** (film) or **brightness** (digital display) is how dark or light the image appears. In digital systems, brightness is largely adjusted by software, so **exposure errors show as noise or as a high exposure index, not as a dark or light image**.
+- **Contrast** is the difference between neighbouring areas (for example bone and soft tissue).
+  - **Subject contrast** – from the body (densities, thicknesses) and kV.
+  - **Image (display) contrast** – changed by processing and window settings.
+- High kV → more grey tones (lower contrast, wide latitude); low kV → black-and-white (high contrast).
+
+## 2. Spatial resolution and sharpness
+**Spatial resolution** is the ability to show small details separately (measured in line pairs per mm). Sharpness is reduced by **unsharpness**:
+| Type of unsharpness | Cause | How to reduce |
+|---|---|---|
+| **Geometric** (penumbra) | Large focal spot, long OID, short SID | Small focal spot, part close to detector, adequate SID |
+| **Motion** | Patient, organ or equipment movement | Short exposure time, immobilisation, clear breathing instructions |
+| **Receptor** | Light spread in scintillator, pixel size | Suitable detector (CsI, small pixels) |
+
+## 3. Noise
+- **Noise** is random variation (graininess, "mottle") in the image. **Quantum noise** comes from too few X-ray photons reaching the detector – **under-exposure (too low mAs)**.
+- Noise hides fine detail and low-contrast structures.
+- Remedy: adequate mAs for the body part, correct AEC use; avoid over-exposure (dose creep) – aim for the target exposure index.
+- **Signal-to-noise ratio (SNR)** and **contrast-to-noise ratio (CNR)** describe image quality.
+
+## 4. Magnification and distortion
+- **Magnification**: all radiographic images are slightly enlarged because the beam diverges. **Magnification factor = SID ÷ SOD** (source-to-object distance). Reduce by keeping OID small and SID long.
+  - Example: SID 100 cm, OID 10 cm → SOD 90 cm → magnification 100 ÷ 90 = 1.11 (11 %).
+- **Distortion**: unequal magnification of parts of an object, changing its **shape** – **elongation** or **foreshortening** – caused by misalignment of the tube, part and detector (for example a tilted part or angled beam). Keep the part parallel to the detector and the central ray perpendicular unless an angle is intended.
+
+## 5. Exposure index (EI) and deviation index (DI)
+(See Radiation Physics subject.) Check them on every image:
+| DI | Meaning | Action (typical department guidance) |
+|---|---|---|
+| Below −3 | Severe under-exposure | Repeat likely (too noisy) – review technique |
+| −3 to −1 | Under-exposed | Check noise; accept if diagnostic; review technique |
+| −1 to +1 | **Target range** | Good |
+| +1 to +3 | Over-exposed | Accept if diagnostic; review technique (dose creep) |
+| Above +3 | Significant over-exposure | Do not repeat for this alone (repeating adds dose) unless saturated/clipped; report and review |
+- EI is affected by collimation, prostheses and positioning – interpret with care.
+
+## 6. Common artefacts and their causes
+| Artefact | Appearance | Cause | Prevention |
+|---|---|---|---|
+| **Patient-related** | Unexpected bright shapes | Jewellery, hair clips, clothing with buttons/zips, dentures, ECG leads, hair braids | Ask patients to remove items; gowns; check before exposing |
+| **Motion** | Blurred edges, double outlines | Movement, breathing | Explain, immobilise, short time |
+| **Grid lines / grid cut-off** | Lines or uneven brightness | Stationary grid, off-centre, wrong distance, upside-down grid | Correct grid use |
+| **Moiré pattern** | Wavy interference lines | Grid line frequency interacting with pixel/laser sampling | Use appropriate grid frequency, moving grid |
+| **Ghosting / double exposure** (CR) | Previous image faintly visible | Plate not fully erased; two exposures on one plate | Proper erasure; one exposure per plate |
+| **Dead pixels / detector lines** | Bright or dark dots or lines | Detector defect or calibration error | Calibration, service |
+| **Dust and scratches** (CR) | White specks, lines | Dirty or damaged plates | Clean and inspect plates |
+| **Fog** | Grey, low contrast | Scatter, unerased plates exposed to background | Collimation, grids, erase plates |
+| **Saturation (clipping)** | Area with no detail – completely black | Severe over-exposure, direct exposure at skin edges | Correct exposure; collimation |
+| **Processing artefacts** | Halo or "rebound" around metal; wrong look | Wrong anatomical program or edge enhancement | Correct APR selection |
+| **Wrong marker / no marker** | Side not shown or wrong | Marker forgotten or misplaced | Place markers before exposure; never add "electronic" markers as a routine substitute without policy |
+
+## 7. Image evaluation – a checklist
+For every image, check:
+1. **Correct patient** and examination, date, **side marker**.
+2. **Anatomy**: all required structures included, correct projection.
+3. **Positioning**: no rotation, correct alignment.
+4. **Collimation**: visible, appropriate, not cutting anatomy.
+5. **Exposure**: EI/DI acceptable, noise acceptable, no saturation.
+6. **Sharpness**: no motion.
+7. **Artefacts**: none obscuring anatomy.
+8. **Processing**: correct protocol applied.
+
+## 8. Reject and repeat analysis
+- **Repeat (reject) analysis** records every rejected image with the reason (positioning, exposure, motion, artefact, equipment, wrong patient/examination).
+- Reject rate = rejected images ÷ total images × 100. International guidance (for example AAPM Task Group 151) suggests a target of about **8 %** for general radiography (investigate above about **10 %**; very low rates, for example below 5 %, may suggest poor-quality images are being accepted).
+- Analyse by reason, room and staff group (anonymously) – use results for **training** and **equipment fixes**, not blame.
+- In digital systems, **deleted images must still be counted** – check that the system records rejects.
+
+## Summary
+- In digital imaging, exposure errors appear as noise or abnormal EI rather than dark/light images; contrast depends on kV and processing.
+- Sharpness is reduced by geometric, motion and receptor unsharpness; noise comes from too few photons.
+- Magnification = SID ÷ SOD; distortion comes from misalignment.
+- Check EI/DI on every image; DI −1 to +1 is the target.
+- Know common artefacts and how to prevent them.
+- Evaluate every image with a checklist; run reject analysis (target about 8 %).
+
+## Check your understanding
+1. How does under-exposure appear on a digital image?
+2. Name three types of unsharpness and one way to reduce each.
+3. Calculate the magnification: SID 110 cm, OID 20 cm.
+4. What is distortion and what causes it?
+5. Give six artefacts and their causes.
+6. List the eight points of image evaluation.
+7. What is the suggested target reject rate for general radiography, and how should reject data be used?
+
+## Answers
+1. As noise (graininess/mottle) and a low exposure index (negative DI).
+2. Geometric – small focal spot, small OID, adequate SID; motion – short exposure, immobilisation, breathing instructions; receptor – suitable detector (CsI, small pixels).
+3. SOD = 110 − 20 = 90 cm; magnification = 110 ÷ 90 = 1.22 (22 %).
+4. Unequal magnification changing shape (elongation or foreshortening), caused by misalignment of tube, part and detector.
+5. Any six: jewellery (patient items), motion (movement), grid lines (grid misuse), moiré (grid–pixel interference), ghosting (unerased plate), dead pixels (detector defect), dust/scratches (dirty plates), fog (scatter/unerased plates), saturation (over-exposure), halo (processing), missing marker.
+6. Correct patient/exam/marker; anatomy included; positioning; collimation; exposure (EI/DI, noise); sharpness; artefacts; processing.
+7. About 8 % (investigate above about 10 %); for training and equipment improvement, not blame.
+
+=== Unit 4 – Digital Imaging and Informatics: Study Notes
+## What you will learn in this unit
+- Image processing: windowing, look-up tables, edge enhancement
+- The DICOM standard
+- PACS and RIS workflow
+- Modality worklists and correct patient identification
+- Archiving, printing and CDs/DVDs
+- Teleradiology
+
+> Why this matters to you: in a digital department, an image is only as useful as the data attached to it. A wrong name, a missing marker or an image sent to the wrong patient's record can lead to serious harm. You are the guardian of image data.
+
+## 1. Image processing
+After acquisition, raw detector data is processed automatically according to the **anatomical programme (APR)** selected.
+- **Histogram analysis**: the software finds the range of values that represent anatomy and scales the image to a standard brightness – which is why the correct APR and collimation matter (a wrong APR or poor collimation gives a poorly processed image).
+- **Look-up tables (LUTs)**: map raw values to display grey levels, setting the contrast "curve" for each body part.
+- **Windowing**:
+  - **Window width (WW)** – range of grey levels shown → controls **contrast** (narrow window = high contrast).
+  - **Window level (WL / centre)** – the middle value → controls **brightness**.
+  - Used heavily in CT (for example lung window and soft-tissue window).
+- **Edge enhancement / unsharp masking** – makes edges look sharper (for example fine bone detail); too much causes halo artefacts and can hide or mimic disease.
+- **Noise reduction** and **multi-frequency processing**.
+- **Rules**: use the **correct APR**; do not apply heavy post-processing to hide poor technique; **original data must not be altered** in ways that misrepresent the image; annotations must follow policy.
+
+## 2. DICOM
+- **DICOM** (Digital Imaging and Communications in Medicine) is the **international standard** for medical images and related information (published by NEMA, also ISO 12052).
+- A DICOM file contains the **image pixels plus a "header"** with patient name, ID, date of birth, sex, examination, date and time, accession number, modality, equipment, exposure factors, dose and more.
+- DICOM also defines **network services**: storage (send images), query/retrieve, modality worklist, printing, structured reports (for example dose reports).
+- Equipment from different manufacturers can communicate if they support the same DICOM services (documented in their **conformance statements**).
+- **HL7** (and the newer **FHIR**) are standards for exchanging text information (orders, reports) between hospital systems; **IHE** profiles describe how systems should work together.
+
+## 3. PACS and RIS
+| System | Purpose |
+|---|---|
+| **HIS** (hospital information system) | Patient registration, admissions, billing, electronic records |
+| **RIS** (radiology information system) | Requests (orders), scheduling, patient arrival, examination status, reporting, billing, statistics |
+| **PACS** (picture archiving and communication system) | Receives, stores, displays and distributes images; viewing stations; archives |
+| **Modalities** | X-ray, CT, MRI, US, etc. – acquire images |
+**Typical digital workflow**:
+1. Doctor **orders** the examination (HIS/RIS) → accession number created.
+2. Patient arrives; RIS marks them **arrived**.
+3. The modality receives the **modality worklist (MWL)** entry with patient demographics and accession number.
+4. The radiographer **selects the correct patient from the worklist**, verifies identity, performs the examination.
+5. Images are **sent to PACS**; examination marked **complete** (MPPS message).
+6. Radiologist **reports** using PACS viewer and RIS/voice recognition.
+7. Report and images are **available** to clinicians in the HIS/EMR or via web viewers.
+
+## 4. Patient identification and data correction
+- **Always** confirm identity with **at least two identifiers** (for example full name and date of birth or hospital number) against the request and worklist **before** exposure.
+- **Choose from the worklist** – do not type details manually unless in an emergency procedure (manual entry causes spelling errors and "orphan" studies that PACS cannot match).
+- **Emergency / unknown patients**: use the hospital's temporary ID system (for example "Unknown Male" with a temporary number) and merge later through the official process.
+- **Errors** (wrong patient, wrong side marker, wrong examination code): **do not delete or re-send quietly** – follow the **PACS correction procedure** (usually by trained PACS administrators), document the correction and inform the radiologist if a report may be affected. Wrong-patient images can cause wrong treatment.
+- **Side markers** must be placed **at the time of exposure** (lead markers); electronic annotation is only a supplement according to policy.
+
+## 5. Archiving, printing and media
+- **Archives**: short-term (fast) and long-term storage, with **backup** copies in a different location (disaster recovery); increasingly **cloud-based** or vendor-neutral archives (VNA).
+- **Retention periods** are set by national law and hospital policy (often many years; longer for children).
+- **Printing** on dry laser film or paper when needed – use correct layouts, include patient details and markers.
+- **CD/DVD/USB or web links** for patients: include a DICOM viewer; check the patient's identity before handing over; follow consent and data-protection rules; record what was given.
+- **Data protection**: images and reports are confidential health data – protected under laws such as the EU **GDPR** and national data-protection laws. Use strong passwords, log off, do not share images on personal phones or social media, and anonymise images for teaching.
+
+> In India: the Digital Personal Data Protection Act, 2023 governs personal data, and the Ayushman Bharat Digital Mission (ABDM) promotes interoperable digital health records using standards such as DICOM, HL7 FHIR and the ABHA health ID.
+
+## 6. Teleradiology (introduction)
+- **Teleradiology** is the transmission of images to radiologists at another location for reporting – used for night cover, rural hospitals, specialist opinions and screening programmes.
+- Requirements: secure, encrypted transmission; adequate bandwidth; reporting-quality monitors; clear clinical information; legal and licensing compliance; agreed responsibilities and turnaround times; quality audits (ACR–ESR and other professional guidance).
+- **AI tools** increasingly assist with triage and detection (for example chest X-ray TB screening) – they support, not replace, qualified reporting.
+
+## Summary
+- Processing uses histogram analysis, LUTs, windowing (WW = contrast, WL = brightness) and edge enhancement – select the correct APR and collimate well.
+- DICOM is the international image standard (pixels + header + network services); HL7/FHIR exchange text data.
+- Workflow: order → arrival → modality worklist → examination → PACS → report → clinicians.
+- Two identifiers, select from worklist, lead markers at exposure; correct errors through the official PACS procedure.
+- Archive with backup; follow retention and data-protection laws; teleradiology must be secure and quality-assured.
+
+## Check your understanding
+1. What do window width and window level control?
+2. Why does selecting the wrong anatomical programme give a poor image?
+3. What information is stored in a DICOM header?
+4. Describe the steps of the PACS/RIS workflow.
+5. Why should patient details be selected from the worklist rather than typed?
+6. What should you do if images were sent under the wrong patient's name?
+7. List four requirements for safe teleradiology.
+
+## Answers
+1. Window width – contrast (range of grey levels); window level – brightness (centre value).
+2. Processing (histogram analysis and LUT) is tuned for each body part; the wrong programme mis-scales grey levels and edge enhancement.
+3. Patient name, ID, date of birth, sex, examination, date/time, accession number, modality, equipment, exposure factors, dose and other data.
+4. Order → arrival → modality worklist → identity check and examination → images sent to PACS and exam completed → radiologist report → results available to clinicians.
+5. To avoid spelling errors and mismatched ("orphan") studies, and to ensure the correct accession number.
+6. Do not delete or quietly re-send; follow the PACS correction procedure, document it and inform the radiologist.
+7. Any four: secure encrypted transmission, adequate bandwidth, reporting-quality monitors, clinical information, legal/licensing compliance, defined responsibilities and turnaround, quality audits.
+
+=== Unit 5 – Equipment Care and Quality Assurance: Study Notes
+## What you will learn in this unit
+- Daily start-up, warm-up and checks
+- Cleaning and infection control of equipment
+- Preventing detector drops and damage
+- Preventive maintenance and fault reporting
+- The radiographer's QA programme and records
+
+> Why this matters to you: well-cared-for equipment produces consistent images, protects patients and staff, and lasts longer. The radiographer performs many routine checks that catch problems before they affect patients.
+
+## 1. Daily start-up and checks
+1. **Switch on** in the correct order (mains, generator, console, workstation) as per manufacturer.
+2. **Tube warm-up** (Radiation Physics subject) and **detector calibration check** if prompted.
+3. **Visual and mechanical check**: cables intact, no oil leaks, collimator light working, locks and detents working, table movements smooth, emergency stop buttons accessible, wall stand and Bucky secure.
+4. **Safety systems**: warning lights, door interlocks (if fitted), exposure sound/indicator.
+5. **Detectors**: charged, paired, clean; CR plates erased.
+6. **Connectivity**: worklist loads, test image sends to PACS.
+7. **Emergency equipment** in the department (oxygen, suction, emergency trolley) checked.
+8. **Record** checks in the daily QA log; report any fault before using the room.
+- **Shut-down** at the end of the day in the correct order; park tubes safely; charge mobiles and detectors.
+
+## 2. Cleaning and infection control
+- Patients' skin, blood and body fluids contact tables, Buckies, detectors, chin rests, handles and positioning aids – a recognised route for **hospital-acquired infections** (including MRSA and *C. difficile*).
+- **Between every patient**: clean contact surfaces (table, detector, wall stand, positioning pads, sandbags covered with wipeable material) with approved detergent/disinfectant wipes compatible with the equipment.
+- **Use disposable covers or plastic bags** over detectors for wounds, incontinence, isolation patients and in theatre; change paper sheets or pillow covers.
+- **Isolation and infectious patients**: follow transmission-based precautions; use dedicated or covered equipment; mobiles cleaned after use; terminal cleaning of room if required.
+- **Hand hygiene** before and after patient contact (WHO "5 Moments").
+- **Do not spray liquids** directly onto consoles, detectors or electrical parts; use manufacturer-approved products (some alcohols and chlorine products damage plastics and screens).
+- **Lead aprons**: wipe after use, especially collars.
+
+## 3. Preventing detector drops and damage
+- Use the **handle and protective bag/case**; carry with two hands.
+- Never leave detectors on chairs, beds or table edges where they can fall.
+- Use **detector holders** for cross-table and free-standing views.
+- Check **weight limits** (for example for standing views); spread weight with support when patients lie on detectors.
+- Avoid twisting or bending; keep away from liquids.
+- Report any drop immediately, even if it appears undamaged – internal damage may cause artefacts or failure later; the detector should be checked before further use.
+
+## 4. Preventive maintenance and fault reporting
+- **Preventive maintenance (PM)** by the manufacturer or biomedical engineers at set intervals (for example every 6 or 12 months): mechanical safety, electrical safety, calibration, firmware updates.
+- **Fault reporting**:
+  - Stop using the equipment if it is unsafe or gives wrong results.
+  - **Tag it "out of service"**.
+  - Record error codes, time, what happened, and any patient involved.
+  - Report to the in-charge and biomedical/service team.
+  - Report any **patient or staff injury, unintended exposure or near miss** through the incident system.
+- **After repairs**: check function and, where needed, QA/physics tests before clinical use (especially after tube or generator replacement).
+
+## 5. The radiographer's QA programme
+| Frequency | Examples of radiographer QC tasks |
+|---|---|
+| **Daily** | Warm-up, visual checks, warning lights, detector status, PACS connectivity, monitor visual check (TG18 or SMPTE pattern) |
+| **Weekly** | Detector flat-field/uniformity check, CR plate cleaning (as per manufacturer), reject analysis review |
+| **Monthly** | Light/X-ray field alignment, central ray alignment, AEC consistency test with phantom, cleaning of collimator mirror and filters |
+| **Quarterly** | Reject analysis report, EI/DI audit |
+| **Yearly** | Lead apron inspection, full physics/QA survey (or as per regulator, for example every two years), DRL review |
+- Keep a **QA log book or electronic record**: date, test, result, tolerance, action taken, signature.
+- Trends (for example slowly increasing EI for the same phantom) reveal developing problems before they affect patients.
+
+## Summary
+- Start up in order, warm up the tube, check equipment, safety systems, detectors and connectivity, and record.
+- Clean contact surfaces between every patient with approved products; use covers for isolation, wounds and theatre; hand hygiene always.
+- Protect detectors from drops and overload; report every drop.
+- Follow PM schedules; tag faulty equipment out of service and report clearly; check after repairs.
+- Run daily, weekly, monthly, quarterly and yearly QC tasks and keep records.
+
+## Check your understanding
+1. List eight items of the daily start-up check.
+2. Why is equipment cleaning between patients important, and what must be avoided when cleaning?
+3. Give five ways to prevent detector damage.
+4. What should you do when you discover an equipment fault?
+5. Give one daily, one weekly, one monthly and one yearly QC task.
+6. Why are QC trends useful?
+
+## Answers
+1. Any eight: switch-on sequence, tube warm-up, detector calibration check, cables and leaks, collimator light, locks and movements, emergency stops, warning lights and interlocks, detectors charged and paired, worklist and PACS test, emergency equipment, recording.
+2. Equipment surfaces can transmit hospital infections; avoid spraying liquids on electrical parts and using non-approved products that damage equipment.
+3. Any five: use handle and case, two hands, never leave on chairs/edges, use holders, respect weight limits, avoid bending, keep away from liquids, report drops.
+4. Stop use if unsafe, tag out of service, record error codes and details, report to in-charge and service team, report any incident.
+5. Daily: warm-up or monitor check. Weekly: detector uniformity or reject review. Monthly: light/X-ray field alignment or AEC test. Yearly: lead apron inspection or physics survey.
+6. They reveal gradual deterioration before it affects patients.
+
+=== Practical Guide – Imaging Equipment & Digital Image Processing
+## How to use this guide
+Practise each skill in the X-ray department under supervision of a qualified radiographer. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Equipment operation
+- ★ Starts up and shuts down an X-ray room in the correct order, including tube warm-up.
+- Operates the console: patient selection, APR, kV, mAs, AEC, focus and receptor.
+- Operates ceiling tube, table and wall stand safely with locks and detents.
+- Drives and positions a mobile unit safely; charges it after use.
+
+## 2. Receptors
+- Processes and erases a CR plate correctly (where CR is used).
+- ★ Checks wireless detector pairing and battery before exposure.
+- Handles and stores detectors safely; uses covers for isolation patients.
+
+## 3. Image quality
+- ★ Evaluates images using the eight-point checklist and decides whether to accept or repeat.
+- Identifies common artefacts from sample images and states their causes.
+- Records EI and DI and explains whether exposure was on target.
+- Calculates a reject rate from department data and suggests improvements.
+
+## 4. Digital workflow
+- ★ Selects the patient from the modality worklist after checking two identifiers.
+- Applies windowing and correct processing; sends, retrieves and checks studies on PACS.
+- Describes the correction procedure for a wrong-patient image.
+- Burns a patient CD/DVD following identity and data-protection rules.
+
+## 5. Care and QA
+- ★ Cleans equipment between patients with approved products.
+- Completes the daily QA log.
+- Performs a light/X-ray field alignment check under supervision.
+- Tags faulty equipment and writes a clear fault report.
+
+## Self-check: am I ready?
+- I operate fixed, mobile and fluoroscopy equipment safely.
+- I handle detectors carefully and keep them working.
+- I evaluate every image and learn from repeats.
+- I protect patient data and identity throughout the digital workflow.
+- I keep equipment clean, checked and documented.

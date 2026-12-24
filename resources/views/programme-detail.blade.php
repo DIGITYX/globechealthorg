@@ -93,6 +93,9 @@
                                         </span>
                                     </summary>
                                     <div class="main-font fze pd-html pd-topic">{!! $s->topic !!}</div>
+                                    @if($notesUrl = ($notesMap ??= \App\Http\Controllers\StudyNotesController::linkMap())[\App\Support\LmsMaterials::key((string) $s->subject_name)] ?? null)
+                                        <div class="pd-topic pt-0 no-print"><a href="{{ $notesUrl }}" class="fze"><i class="bi bi-journal-text me-1" aria-hidden="true"></i>Study notes outline, AI lectures and PDF for this subject</a></div>
+                                    @endif
                                 </details>
                             @endforeach
                         @endforeach

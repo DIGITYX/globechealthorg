@@ -56,6 +56,33 @@ Artisan::command('lms:materials {file?}', function () {
     }
 })->purpose('Import LMS self-study material into the courses');
 
+// Automatic: re-import the study material when a file in resources/lms-materials changes (after a deploy).
+Schedule::call(function () {
+    $files = glob(resource_path('lms-materials') . '/*.txt') ?: [];
+    $sig = sha1(implode('|', array_map(fn ($f) => basename($f) . ':' . sha1_file($f), $files)));
+    if ($files && \Illuminate\Support\Facades\Cache::get('lms-materials-sig') !== $sig) {
+        Artisan::call('lms:materials');
+        \Illuminate\Support\Facades\Cache::forever('lms-materials-sig', $sig);
+    }
+})->everyTenMinutes()->name('lms-materials-auto')->withoutOverlapping();
+
+// AI lectures (video + audio) for the study material: made on this server with free tools; remade when a unit's text changes.
+Artisan::command('lms:media {--limit=2} {--id=*} {--force}', function () {
+    if ($ids = $this->option('id')) {
+        foreach (\Illuminate\Support\Facades\DB::table('lms_materials')->whereIn('id', $ids)->get() as $m) {
+            $r = \App\Support\LmsMedia::make($m);
+            $this->line("#{$m->id} {$m->title}: " . ($r['ok'] ? "ready — {$r['slides']} slides, " . gmdate('H:i:s', $r['audio_sec']) : 'FAILED — ' . $r['error']));
+        }
+
+        return;
+    }
+    $r = \App\Support\LmsMedia::run((int) $this->option('limit'), (bool) $this->option('force'), function ($m, $r) {
+        $this->line("#{$m->id} {$m->title}: " . ($r['ok'] ? "ready — {$r['slides']} slides, " . gmdate('H:i:s', $r['audio_sec']) : 'FAILED — ' . mb_substr($r['error'], -300)));
+    });
+    $this->info(isset($r['skipped']) ? 'Skipped: ' . $r['skipped'] : "made {$r['made']}, failed {$r['failed']}, still to make {$r['left']}");
+})->purpose('Make AI video and audio lectures for the study material');
+Schedule::command('lms:media --limit=2')->everyFiveMinutes()->name('lms-media')->withoutOverlapping(120)->runInBackground();
+
 // GAHSC's own YouTube channel: primary site only.
 Schedule::call(fn () => \App\Support\YoutubeChannel::sync())->dailyAt('04:30')->name('youtube-sync')->withoutOverlapping();
 

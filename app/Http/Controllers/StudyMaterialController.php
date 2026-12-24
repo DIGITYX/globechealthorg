@@ -75,6 +75,30 @@ class StudyMaterialController extends Controller
         return view('lms.study.index', ['actor' => $actor, 'courses' => $courses, 'counts' => $counts]);
     }
 
+    /** The lesson's material and the reader's name, after checking the admin / centre may open this course. */
+    private function lessonFor(int $id, int $lessonId): array
+    {
+        $actor = $this->actor();
+        abort_unless($this->courses($actor)->firstWhere('id', $id), 404);
+        $reader = $actor['type'] === 'admin'
+            ? 'Admin · ' . (Auth::guard('admin')->user()->name ?? 'Head office')
+            : 'Centre · ' . $actor['centre'];
+
+        return [LmsLearnController::materialOf(LmsLearnController::lessonOf($id, $lessonId)), $reader];
+    }
+
+    public function lecture(int $id, int $lessonId, string $kind)
+    {
+        return \App\Support\LmsMedia::stream($this->lessonFor($id, $lessonId)[0], $kind);
+    }
+
+    public function notesPdf(int $id, int $lessonId)
+    {
+        [$m, $reader] = $this->lessonFor($id, $lessonId);
+
+        return \App\Support\LmsMedia::pdf($m, $reader);
+    }
+
     public function course(int $id, ?int $lessonId = null)
     {
         $actor = $this->actor();

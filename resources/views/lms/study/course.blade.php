@@ -34,6 +34,7 @@
                 <p><a href="{{ $current->url }}" target="_blank" rel="noopener">Open the link <i class="bi bi-box-arrow-up-right"></i></a></p>
             @endif
             @if($current->material_id)
+                <x-lms-lecture :lesson="$current" :course-id="$course->id" route="study-material" />
                 {!! \App\Support\LmsMaterials::html($current->body) !!}
             @elseif(trim((string) $current->body) !== '')
                 <div class="sm-plain">@foreach(preg_split("/\R{2,}/", trim((string) $current->body)) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div>

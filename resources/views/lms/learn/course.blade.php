@@ -95,6 +95,7 @@
                             </div>
                         @elseif($current->material_id)
                             <x-lms-material-style />
+                            <x-lms-lecture :lesson="$current" :course-id="$course['id']" route="learn" />
                             <div class="lp-text lp-material">{!! \App\Support\LmsMaterials::html($current->body) !!}</div>
                         @else
                             <div class="lp-text">@foreach(preg_split("/\R{2,}/", trim((string) $current->body)) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div>

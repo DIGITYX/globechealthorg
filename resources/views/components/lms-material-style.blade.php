@@ -9,6 +9,8 @@
     .lm-body ul, .lm-body ol { padding-left: 1.4em; margin-bottom: 1em; }
     .lm-body li { margin-bottom: .3em; }
     .lm-body .lm-key { background: #fff8e1; border-left: 5px solid {{ brand('accent', '#FBD13A') }}; border-radius: 6px; padding: .75em 1em; margin: 1em 0; }
+    .lm-body .lm-india { background: #e8f5e9; border-left: 5px solid #2e7d32; border-radius: 6px; padding: .75em 1em; margin: 1em 0; }
+    .lm-body .lm-india-tag { color: #2e7d32; margin-right: .25em; }
     .lm-body .lm-table { font-size: 15px; background: #fff; }
     .lm-body .lm-table th { background: {{ brand('primary', '#7A0202') }}12; }
     @media print { .lm-body { display: none; } }

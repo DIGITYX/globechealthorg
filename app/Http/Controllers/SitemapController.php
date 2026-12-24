@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 class SitemapController extends Controller
 {
     /** URI prefixes/words that are never public pages (panels, logins, JSON endpoints, forms' result steps). */
-    private const SKIP = '#^(_|api|sanctum|storage|up$|sitemap|robots|admin|institute|center|student-portal|studentmarksheet|studentcertificate|login-verify|track-visitor|landing|online-payment|online-admission/|enrollment-verification/|employer-registration/|staff|exam-manage|exam-evaluate|exam-invigilate|class-manage|lms-manage|learn|erp|my-fees|portal-activation|online-exam/|exam-form/print|panel/|notifications|support$|support-desk|ai$|wa/|attendance-scan|fellowship/apply/done|google-reviews|manifest\.webmanifest|sw\.js|offline$)|login|logout|verify-|fetch|download|export|generate|delete|status#';
+    private const SKIP = '#^(_|api|sanctum|storage|up$|sitemap|robots|admin|institute|center|student-portal|studentmarksheet|studentcertificate|login-verify|track-visitor|landing|online-payment|online-admission/|enrollment-verification/|employer-registration/|staff|exam-manage|exam-evaluate|exam-invigilate|class-manage|lms-manage|learn|erp|my-fees|portal-activation|online-exam/|exam-form/print|panel/|notifications|support$|support-desk|ai$|wa/|attendance-scan|fellowship/apply/done|google-reviews|study-notes|study-material|manifest\.webmanifest|sw\.js|offline$)|login|logout|verify-|fetch|download|export|generate|delete|status#';
 
     public function index()
     {
@@ -50,6 +50,14 @@ class SitemapController extends Controller
             }
             foreach (BlogsContent::pluck('id') as $id) {
                 $urls[] = ['loc' => route('blog-detail', $id), 'priority' => '0.5'];
+            }
+            // Study notes: public outline pages only (and only where there is material).
+            $notes = \App\Support\LmsMaterials::subjects();
+            if ($notes->isNotEmpty()) {
+                $urls[] = ['loc' => route('study-notes'), 'priority' => '0.7'];
+            }
+            foreach ($notes as $s) {
+                $urls[] = ['loc' => route('study-notes.show', $s->slug), 'priority' => '0.7'];
             }
 
             $urls = collect($urls)->unique('loc')->values();

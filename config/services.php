@@ -42,6 +42,12 @@ return [
         'whatsapp' => env('DIGITYX_WHATSAPP'),
     ],
 
+    // AI lectures for the study material (App\Support\LmsMedia): free, offline voice on our own server.
+    'lms_media' => [
+        'python' => env('LMS_MEDIA_PYTHON', '/opt/gahsc-media/venv/bin/python'),
+        'voice' => env('LMS_MEDIA_VOICE', '/opt/gahsc-media/voices/en_US-lessac-medium.onnx'),
+    ],
+
     'google_places' => [
         'key' => env('GOOGLE_PLACES_KEY'),
         'place_id' => env('GOOGLE_PLACE_ID'),

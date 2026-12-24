@@ -186,6 +186,32 @@ class LmsLearnController extends Controller
         return LmsManageController::streamPdf($this->lessonOf($id, $lessonId));
     }
 
+    /** AI lecture of a study-material lesson (audio, video or the video's poster). */
+    public function lecture(int $id, int $lessonId, string $kind)
+    {
+        $student = $this->student();
+        abort_unless($student && $this->courses($student)->firstWhere('id', $id), 403);
+
+        return \App\Support\LmsMedia::stream(self::materialOf($this->lessonOf($id, $lessonId)), $kind);
+    }
+
+    /** Notes PDF of a study-material lesson, with the student's name and enrollment no. on every page. */
+    public function notesPdf(int $id, int $lessonId)
+    {
+        $student = $this->student();
+        abort_unless($student && $this->courses($student)->firstWhere('id', $id), 403);
+
+        return \App\Support\LmsMedia::pdf(self::materialOf($this->lessonOf($id, $lessonId)), trim($student['name'] . ' (' . $student['enrollment_no'] . ')'));
+    }
+
+    public static function materialOf(object $lesson): object
+    {
+        $m = $lesson->material_id ? DB::table('lms_materials')->where('id', $lesson->material_id)->where('is_published', true)->first() : null;
+        abort_unless($m, 404);
+
+        return $m;
+    }
+
     /** Certificate of completion, issued once every lesson is done (QR-verifiable, same record on every visit). */
     public function certificate(int $id)
     {

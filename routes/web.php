@@ -1181,6 +1181,8 @@ Route::controller(\App\Http\Controllers\StudyMaterialController::class)->group(f
     Route::get("study-material", "index")->name("study-material");
     Route::get("study-material/{id}", "course")->whereNumber('id')->name("study-material-course");
     Route::get("study-material/{id}/lesson/{lessonId}", "course")->whereNumber(['id', 'lessonId'])->name("study-material-lesson");
+    Route::get("study-material/{id}/lesson/{lessonId}/lecture/{kind}", "lecture")->whereNumber(['id', 'lessonId'])->whereIn('kind', ['audio', 'video', 'poster'])->name("study-material-lecture");
+    Route::get("study-material/{id}/lesson/{lessonId}/notes.pdf", "notesPdf")->whereNumber(['id', 'lessonId'])->name("study-material-pdf")->middleware('throttle:30,1');
 });
 // LMS — students ("My Learning").
 Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\App\Http\Controllers\LmsLearnController::class)->group(function () {
@@ -1189,6 +1191,8 @@ Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\A
     Route::get("learn/{id}/lesson/{lessonId}", "course")->whereNumber(['id', 'lessonId'])->name("learn-lesson");
     Route::post("learn/{id}/lesson/{lessonId}/complete", "complete")->whereNumber(['id', 'lessonId'])->name("learn-complete")->middleware('throttle:60,1');
     Route::get("learn/{id}/lesson/{lessonId}/pdf", "pdf")->whereNumber(['id', 'lessonId'])->name("learn-pdf");
+    Route::get("learn/{id}/lesson/{lessonId}/lecture/{kind}", "lecture")->whereNumber(['id', 'lessonId'])->whereIn('kind', ['audio', 'video', 'poster'])->name("learn-lecture");
+    Route::get("learn/{id}/lesson/{lessonId}/notes.pdf", "notesPdf")->whereNumber(['id', 'lessonId'])->name("learn-notes-pdf")->middleware('throttle:30,1');
     Route::post("learn/{id}/lesson/{lessonId}/quiz", "quiz")->whereNumber(['id', 'lessonId'])->name("learn-quiz")->middleware('throttle:30,1');
     Route::get("learn/{id}/certificate", "certificate")->whereNumber('id')->name("learn-certificate");
     Route::post("learn/{id}/lesson/{lessonId}/submit", "submit")->whereNumber(['id', 'lessonId'])->name("learn-submit")->middleware('throttle:10,1');
@@ -1397,6 +1401,9 @@ Route::get("blog/{id}", [HomeController::class, "BlogDetail"])->name("blog-detai
 Route::get("courses", [HomeController::class, "AllCourses"])->name("all-courses");
 Route::get("course/{id}", [HomeController::class, "CourseDetail"])->name("course-detail");
 Route::get("programme/{id}/{slug?}", [HomeController::class, "ProgrammeDetail"])->whereNumber("id")->name("programme-detail");
+// Study notes: public outline only (the notes, PDF and AI lectures open after admission).
+Route::get("study-notes", [\App\Http\Controllers\StudyNotesController::class, "index"])->name("study-notes");
+Route::get("study-notes/{slug}", [\App\Http\Controllers\StudyNotesController::class, "show"])->where('slug', '[a-z0-9-]+')->name("study-notes.show");
 Route::get("department-courses/{department}", [HomeController::class, "DepartmentCourses"])->name("department-courses");
 Route::get("partners", [HomeController::class, "AllPartners"])->name("all-partners");
 Route::get("videos", [HomeController::class, "videos"])->name("youtube-videos");

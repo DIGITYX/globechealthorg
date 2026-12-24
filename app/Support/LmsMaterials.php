@@ -20,6 +20,7 @@ use RuntimeException;
  *   - bullet / 1. numbered item
  *   | cell | cell |   (first row = header; a |---| row is ignored)
  *   > Key point text   (highlighted box)
+ *   > In India: text   (country box: Indian laws, schemes, helplines; the main text is international)
  *   **bold**
  *   blank line = new paragraph
  */
@@ -73,7 +74,7 @@ class LmsMaterials
             $keep = [];
             foreach ($parsed['units'] as $i => [$title, $body]) {
                 $pos = $i + 1;
-                $row = ['subject_title' => $parsed['subject'], 'title' => mb_substr($title, 0, 250), 'body' => $body,
+                $row = ['subject_title' => $parsed['subject'], 'also_keys' => $also ? json_encode(array_values($also)) : null, 'title' => mb_substr($title, 0, 250), 'body' => $body,
                     'words' => str_word_count(strip_tags($body)), 'is_published' => true, 'updated_at' => now()];
                 $id = DB::table('lms_materials')->where('subject_key', $key)->where('position', $pos)->value('id');
                 if ($id) {
@@ -181,7 +182,11 @@ class LmsMaterials
             }
             if (preg_match('/^>\s?(.*)$/u', $t, $m)) {
                 $flush();
-                $out[] = '<div class="lm-key"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>' . $inline($m[1]) . '</div>';
+                if (preg_match('/^In India:\s*(.*)$/u', $m[1], $in)) {
+                    $out[] = '<div class="lm-india"><strong class="lm-india-tag">In India</strong> ' . $inline($in[1]) . '</div>';
+                } else {
+                    $out[] = '<div class="lm-key"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>' . $inline($m[1]) . '</div>';
+                }
                 continue;
             }
             if (preg_match('/^(?:[-•*])\s+(.+)$/u', $t, $m) || preg_match('/^(\d+)[.)]\s+(.+)$/u', $t, $n)) {
@@ -213,5 +218,137 @@ class LmsMaterials
         $flush();
 
         return '<div class="lm-body">' . implode("\n", $out) . '</div>';
+    }
+
+    /**
+     * The body as plain blocks (for slides, audio and the public outline):
+     * ['h2'|'h3'|'p'|'key'|'india', text] · ['ul', items] · ['ol', items, start] · ['table', rows].
+     * Text keeps **bold** markers; callers strip them.
+     */
+    public static function tokens(?string $body): array
+    {
+        $blocks = [];
+        $para = [];
+        $list = null;
+        $table = [];
+        $flush = function () use (&$blocks, &$para, &$list, &$table) {
+            if ($para) {
+                $blocks[] = ['p', implode(' ', $para)];
+                $para = [];
+            }
+            if ($list) {
+                $blocks[] = $list;
+                $list = null;
+            }
+            if ($table) {
+                $blocks[] = ['table', $table];
+                $table = [];
+            }
+        };
+        foreach (explode("\n", str_replace(["\r\n", "\r"], "\n", trim((string) $body))) as $raw) {
+            $t = trim($raw);
+            if ($t === '') {
+                $flush();
+                continue;
+            }
+            if (preg_match('/^(#{2,3})\s+(.+)$/u', $t, $m)) {
+                $flush();
+                $blocks[] = [strlen($m[1]) === 2 ? 'h2' : 'h3', $m[2]];
+                continue;
+            }
+            if (str_starts_with($t, '|')) {
+                if ($para || $list) {
+                    $tmp = $table; $table = []; $flush(); $table = $tmp;
+                }
+                if (!preg_match('/^\|[\s:|-]+\|?$/', $t)) {
+                    $table[] = array_map('trim', explode('|', trim($t, '|')));
+                }
+                continue;
+            }
+            if ($table) {
+                $flush();
+            }
+            if (preg_match('/^>\s?(.*)$/u', $t, $m)) {
+                $flush();
+                $blocks[] = preg_match('/^In India:\s*(.*)$/u', $m[1], $in) ? ['india', $in[1]] : ['key', $m[1]];
+                continue;
+            }
+            if (preg_match('/^[-•*]\s+(.+)$/u', $t, $m) || preg_match('/^(\d+)[.)]\s+(.+)$/u', $t, $n)) {
+                $kind = !empty($n) ? 'ol' : 'ul';
+                if ($para) {
+                    $blocks[] = ['p', implode(' ', $para)];
+                    $para = [];
+                }
+                if (!$list || $list[0] !== $kind) {
+                    if ($list) {
+                        $blocks[] = $list;
+                    }
+                    $list = $kind === 'ol' ? ['ol', [], (int) $n[1]] : ['ul', []];
+                }
+                $list[1][] = $kind === 'ol' ? $n[2] : $m[1];
+                $n = null;
+                continue;
+            }
+            $n = null;
+            if ($list) {
+                $blocks[] = $list;
+                $list = null;
+            }
+            $para[] = $t;
+        }
+        $flush();
+
+        return $blocks;
+    }
+
+    /** URL slug of a subject (public outline page). */
+    public static function slug(string $subjectTitle): string
+    {
+        return \Illuminate\Support\Str::slug(str_replace('&', ' and ', $subjectTitle)) ?: 'subject';
+    }
+
+    /** Learning goals of a unit: the list under its "What you will learn" heading. */
+    public static function goals(?string $body): array
+    {
+        $tokens = self::tokens($body);
+        foreach ($tokens as $i => $b) {
+            if (in_array($b[0], ['h2', 'h3'], true) && stripos($b[1], 'what you will learn') !== false) {
+                $next = $tokens[$i + 1] ?? null;
+
+                return $next && in_array($next[0], ['ul', 'ol'], true) ? array_map(fn ($s) => str_replace('**', '', $s), $next[1]) : [];
+            }
+        }
+
+        return [];
+    }
+
+    /** Section headings of a unit (numbered "## 1. …" sections; not the learning goals, summary or questions). */
+    public static function sections(?string $body): array
+    {
+        $out = [];
+        foreach (self::tokens($body) as $b) {
+            if ($b[0] === 'h2' && !preg_match('/what you will learn|^summary|check your understanding|^answers|how to use this guide|self-check/i', $b[1])) {
+                $out[] = str_replace('**', '', preg_replace('/^\d+(\.\d+)*\.?\s*/', '', $b[1]));
+            }
+        }
+
+        return $out;
+    }
+
+    /** Published subjects for the public outline pages: slug => [title, key, also keys, units, words]. */
+    public static function subjects(): \Illuminate\Support\Collection
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('lms_materials')) {
+            return collect();
+        }
+
+        return DB::table('lms_materials')->where('is_published', true)->orderBy('subject_title')->orderBy('position')->get()
+            ->groupBy('subject_key')->map(function ($units) {
+                $first = $units->first();
+
+                return (object) ['slug' => self::slug($first->subject_title), 'title' => $first->subject_title, 'key' => $first->subject_key,
+                    'also' => json_decode((string) ($first->also_keys ?? ''), true) ?: [], 'units' => $units->values(),
+                    'words' => (int) $units->sum('words'), 'audio_sec' => (int) $units->sum('audio_sec'), 'updated_at' => $units->max('updated_at')];
+            })->keyBy('slug');
     }
 }

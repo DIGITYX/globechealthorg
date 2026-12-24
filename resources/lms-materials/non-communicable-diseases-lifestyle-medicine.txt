@@ -1,0 +1,721 @@
+SUBJECT: Non-Communicable Diseases & Lifestyle Medicine
+
+=== Unit 1 – NCD Burden and Risk Factors: Study Notes
+## What you will learn in this unit
+- What non-communicable diseases (NCDs) are and why they matter
+- The global and Indian burden of NCDs
+- The main modifiable risk factors: tobacco, alcohol, unhealthy diet, physical inactivity and air pollution
+- Metabolic risk factors and the life-course approach
+- Global targets and the "best buys" for NCD prevention
+
+> Why this matters to you: NCDs – heart disease, stroke, cancer, diabetes and chronic lung disease – cause about three out of every four deaths in the world, and many of them happen before the age of 70. Most are preventable. Front-line health workers who can measure risk, counsel people and follow them up are the backbone of NCD control.
+
+## 1. What are NCDs?
+- **Non-communicable diseases** are chronic conditions that are not passed from person to person. They usually develop slowly and last a long time.
+- **The "4 × 4 (or 5 × 5)" framework (WHO)**:
+  - **Main diseases**: cardiovascular diseases (heart attack, stroke), cancers, chronic respiratory diseases (COPD, asthma) and diabetes – with **mental health conditions** often added as the fifth.
+  - **Main behavioural risk factors**: tobacco use, harmful use of alcohol, unhealthy diet, physical inactivity – with **air pollution** added as the fifth.
+- Other important NCDs: chronic kidney disease (CKD), liver disease, oral diseases, hearing and vision loss, musculoskeletal conditions, sickle cell disease and other blood disorders.
+
+## 2. The burden
+- WHO estimates that NCDs kill about **41–43 million people a year – roughly 74 % of all deaths worldwide**. About **17–18 million** of these deaths are **premature** (before 70 years), and most of them happen in **low- and middle-income countries**.
+- **Leading causes of NCD deaths**: cardiovascular diseases (about 19 million), cancers (about 10 million), chronic respiratory diseases (about 4 million) and diabetes (about 2 million, including kidney deaths caused by diabetes).
+- **Economic impact**: high out-of-pocket costs, lost productivity, and families pushed into poverty – NCDs are a development issue, not only a health issue.
+
+> In India: NCDs cause about **63–65 % of all deaths** (ICMR–PHFI–IHME India State-Level Disease Burden studies). India has one of the world's largest populations of people with diabetes (the ICMR-INDIAB study, 2023, estimated about 101 million adults with diabetes and 136 million with prediabetes) and about 315 million adults with hypertension. Heart disease starts about 10 years earlier in Indians than in many Western populations.
+
+## 3. Modifiable behavioural risk factors
+### 3.1 Tobacco
+- Tobacco kills **more than 8 million people a year** worldwide, including about 1.3 million non-smokers exposed to **second-hand smoke**.
+- **Forms**: smoked (cigarettes, bidis, hookah, cigars) and **smokeless** (gutkha, khaini, zarda, betel quid with tobacco, mishri, snuff). E-cigarettes and heated tobacco products are also harmful.
+- **Harms**: cancers (lung, mouth, throat, oesophagus, bladder, cervix and others), heart attack, stroke, peripheral vascular disease, COPD, TB progression, low birth weight, stillbirth, erectile dysfunction, gum disease.
+- **Benefits of quitting** begin within hours: heart rate and carbon monoxide fall within a day; heart attack risk halves in about a year; stroke and many cancer risks fall substantially over 5–10 years.
+- **WHO FCTC MPOWER measures**: **M**onitor use; **P**rotect from smoke; **O**ffer help to quit; **W**arn about dangers (pictorial warnings); **E**nforce advertising bans; **R**aise taxes.
+
+> In India: about **28.6 % of adults (267 million)** use tobacco in some form (GATS-2, 2016–17), and smokeless tobacco is more common than smoking. Laws include **COTPA, 2003** (no smoking in public places, no sale to under-18s or within 100 yards of educational institutions, pictorial warnings), the **Prohibition of Electronic Cigarettes Act, 2019**, and the **National Tobacco Control Programme (NTCP)**. The national quitline is **1800-112-356**, and **mCessation** offers SMS-based support.
+
+### 3.2 Harmful use of alcohol
+- Alcohol causes about **2.6 million deaths a year** worldwide.
+- **Harms**: liver disease (fatty liver, hepatitis, cirrhosis), cancers (mouth, throat, oesophagus, liver, breast, bowel), hypertension, heart muscle disease, atrial fibrillation, pancreatitis, injuries, road traffic crashes, violence, depression, suicide, foetal alcohol spectrum disorder.
+- **No level of alcohol is entirely safe** for cancer risk (WHO). Advise "less is better", and none in pregnancy, while driving, for under-18s, or with certain medicines.
+- **Screening**: the **AUDIT** (10 questions) or **AUDIT-C** (3 questions); **brief interventions** in primary care reduce harmful drinking.
+- **WHO SAFER package**: **S**trengthen restrictions on availability; **A**dvance drink-driving countermeasures; **F**acilitate access to screening, brief interventions and treatment; **E**nforce bans or restrictions on advertising; **R**aise prices through taxes.
+
+### 3.3 Unhealthy diet
+- Major dietary risks: **high salt (sodium)**, **low whole grains**, **low fruit and vegetables**, **low legumes, nuts and seeds**, **high processed and red meat**, **sugar-sweetened beverages**, **trans fats**, and **ultra-processed foods**.
+- **WHO recommendations for adults**:
+  - **Salt less than 5 g a day** (about one level teaspoon; sodium less than 2 g).
+  - **Free sugars less than 10 % of energy**, ideally less than 5 % (about 25 g or 6 teaspoons).
+  - **Fats**: total fat no more than 30 % of energy; saturated fat less than 10 %; **industrial trans fat eliminated** (less than 1 %).
+  - **Fruit and vegetables at least 400 g a day** (five portions).
+  - Whole grains, legumes, nuts and seeds; plenty of water.
+- **Practical advice**: less salt in cooking, fewer pickles, papads, chips and processed snacks; read food labels; avoid sugary drinks; use a variety of oils in moderation; avoid reheated (re-used) frying oil; fill half the plate with vegetables and fruit (the "healthy plate").
+
+> In India: FSSAI's **Eat Right India** movement promotes safe, healthy and sustainable diets. FSSAI limits industrial trans fat to **2 % of total fat** in oils and foods (since 2022). The ICMR-NIN **Dietary Guidelines for Indians (2024)** give practical food-group advice, including "My Plate for the Day".
+
+### 3.4 Physical inactivity
+- About **31 % of adults worldwide** do not meet activity recommendations (WHO, 2022 data).
+- **WHO guidelines (2020)**:
+| Group | Recommendation |
+|---|---|
+| **Children and adolescents (5–17 years)** | At least an **average of 60 minutes a day** of moderate-to-vigorous activity, mostly aerobic; vigorous activity and muscle/bone strengthening **3 days a week**; limit recreational screen time |
+| **Adults (18–64 years)** | **150–300 minutes a week of moderate** or **75–150 minutes of vigorous** aerobic activity (or a mix); **muscle-strengthening on 2 or more days**; reduce sitting time |
+| **Older adults (65+)** | As adults, plus **balance and strength training on 3 or more days** a week to prevent falls |
+| **Pregnant and postpartum women** | At least 150 minutes a week of moderate activity, if there are no contraindications |
+| **People with chronic conditions or disability** | As adults, adapted to ability – "some activity is better than none" |
+- **Moderate activity** means you can talk but not sing (brisk walking, cycling, housework, dancing); **vigorous** means you can say only a few words (running, fast cycling, sports).
+- **Benefits**: lower risk of heart disease, stroke, diabetes, hypertension, several cancers, depression and dementia; better weight control, sleep, bone health and mood.
+
+> In India: the **Fit India Movement** (2019) promotes daily physical activity, and **Khelo India** supports sport.
+
+### 3.5 Air pollution
+- **Ambient (outdoor) and household air pollution** together cause about **7 million deaths a year** (WHO) – mostly from stroke, heart disease, COPD, lung cancer and pneumonia.
+- **Main pollutants**: fine particulate matter (**PM2.5** and PM10), ozone, nitrogen dioxide, sulphur dioxide and carbon monoxide.
+- **Household air pollution** comes from cooking with solid fuels (wood, dung, crop waste, coal) and kerosene – women and children are most exposed.
+- **WHO Air Quality Guidelines (2021)**: annual PM2.5 **5 µg/m³**; 24-hour PM2.5 **15 µg/m³**.
+- **Protective actions**: clean cooking fuels (LPG, electricity), good kitchen ventilation, avoiding outdoor exertion on high-pollution days, well-fitted N95 masks for vulnerable people, and policy action (clean transport and industry, no crop burning).
+
+> In India: the **Pradhan Mantri Ujjwala Yojana** gives LPG connections to poor households, the **National Clean Air Programme (NCAP)** targets city air pollution, and the **National Programme on Climate Change and Human Health** covers air-pollution-related illness. The **Air Quality Index (AQI)** has six categories from "Good" to "Severe".
+
+## 4. Metabolic (intermediate) risk factors
+- Behavioural risk factors lead to **metabolic risk factors**, which then cause disease:
+| Metabolic risk factor | Common thresholds (adults) |
+|---|---|
+| **Raised blood pressure** | **140/90 mmHg or more** on repeated readings (many guidelines now use 130/80 for some groups) |
+| **Raised blood glucose** | Fasting plasma glucose **126 mg/dL (7.0 mmol/L) or more**, or HbA1c **6.5 % or more** = diabetes |
+| **Overweight and obesity** | BMI **25 or more** = overweight; **30 or more** = obese (WHO). Asian cut-offs: **23 or more** overweight, **25 or more** obese (India consensus) |
+| **Central (abdominal) obesity** | Waist circumference: Asian Indian cut-offs **90 cm or more in men, 80 cm or more in women** |
+| **Raised blood lipids** | Total cholesterol **190 mg/dL (5.0 mmol/L) or more**; LDL targets depend on risk |
+
+- **Body mass index (BMI)** = weight (kg) ÷ height (m)². Example: 70 kg, 1.60 m → 70 ÷ 2.56 = **27.3** (obese by Asian Indian criteria).
+
+## 5. The life-course approach and social determinants
+- Risk builds up across life: **maternal undernutrition** and low birth weight (the "thrifty phenotype"), childhood obesity, adolescent tobacco and alcohol use, adult lifestyle, then multiple illnesses in old age.
+- **Social determinants**: poverty, education, urbanisation, food environment, work patterns, gender, access to care and commercial influences (marketing of tobacco, alcohol, sugary drinks and ultra-processed foods – the "**commercial determinants of health**").
+- **Prevention levels**:
+  - **Primordial** – stop risk factors from arising (for example healthy school environments, food policies).
+  - **Primary** – reduce risk factors (quit tobacco, more activity).
+  - **Secondary** – early detection and treatment (screening for BP, sugar and cancer).
+  - **Tertiary** – reduce complications and disability (rehabilitation, palliative care).
+
+## 6. Global targets and "best buys"
+- **UN Sustainable Development Goal target 3.4**: reduce **premature NCD deaths by one-third by 2030** (from 2015) and promote mental health and well-being.
+- **WHO Global Action Plan for NCDs (extended to 2030)**: 9 voluntary targets, including a **25 % relative reduction in premature NCD mortality**, a **30 % reduction in salt intake and in tobacco use**, a **25 % reduction in raised BP**, **halting the rise in diabetes and obesity**, and **80 % availability of essential NCD medicines and technologies**.
+- **WHO "best buys" (Appendix 3, updated 2023)**: cost-effective policies such as tobacco taxes, plain packaging and smoke-free laws; alcohol taxes and marketing restrictions; salt reduction through reformulation and labelling; trans fat elimination; mass media for physical activity; and in health services – drug therapy and counselling for people at high cardiovascular risk, HPV vaccination, and cervical cancer screening.
+
+## Summary
+- NCDs (cardiovascular disease, cancer, chronic respiratory disease, diabetes, and mental health conditions) cause about 74 % of deaths worldwide and about 63–65 % in India, many of them premature.
+- The main behavioural risks are tobacco, alcohol, unhealthy diet, physical inactivity and air pollution; they lead to raised BP, glucose, weight and lipids.
+- Key advice: no tobacco; less alcohol; salt under 5 g, limited sugar and no trans fat, 400 g of fruit and vegetables a day; 150–300 minutes of moderate activity a week plus strength training; clean cooking fuel.
+- Use Asian cut-offs for BMI (23/25) and waist (90/80 cm) in Indian adults.
+- Prevention works at primordial, primary, secondary and tertiary levels; SDG 3.4 aims to cut premature NCD deaths by one-third by 2030.
+
+## Check your understanding
+1. Name the five main NCDs and the five main risk factors in WHO's framework.
+2. What proportion of global deaths are due to NCDs?
+3. List the six MPOWER measures.
+4. What is WHO's recommended maximum salt intake?
+5. How much physical activity should adults do each week?
+6. Calculate the BMI of a person weighing 82 kg who is 1.70 m tall, and classify it using Asian cut-offs.
+7. What are the waist circumference cut-offs for Asian Indian men and women?
+8. Explain the four levels of prevention with one NCD example each.
+9. What is SDG target 3.4?
+
+## Answers
+1. Diseases: cardiovascular disease, cancer, chronic respiratory disease, diabetes, mental health conditions. Risk factors: tobacco, harmful alcohol use, unhealthy diet, physical inactivity, air pollution.
+2. About 74 % (around 41–43 million deaths a year).
+3. Monitor, Protect, Offer help, Warn, Enforce bans, Raise taxes.
+4. Less than 5 g of salt a day (under 2 g of sodium).
+5. 150–300 minutes of moderate or 75–150 minutes of vigorous aerobic activity, plus muscle strengthening on 2 or more days.
+6. 82 ÷ (1.70 × 1.70) = 82 ÷ 2.89 ≈ 28.4 – obese by Asian Indian cut-offs (25 or more).
+7. 90 cm or more in men; 80 cm or more in women.
+8. Primordial – healthy school food policy; primary – tobacco cessation; secondary – BP screening and treatment; tertiary – cardiac rehabilitation after a heart attack.
+9. Reduce premature NCD mortality by one-third by 2030 and promote mental health and well-being.
+
+=== Unit 2 – Hypertension and Diabetes: Study Notes
+## What you will learn in this unit
+- Measuring blood pressure correctly and diagnosing hypertension
+- Treatment and follow-up of hypertension
+- Screening and diagnosis of diabetes
+- Diabetes management, self-care and complications
+- Improving adherence to treatment
+- Protocol-based care: WHO HEARTS and the India Hypertension Control Initiative
+- Follow-up registers and cohort monitoring
+
+> Why this matters to you: hypertension is the world's leading risk factor for death, yet only about one in five people with it have it under control. Diabetes affects more than 500 million adults. Both are silent for years. Accurate measurement, simple protocols and steady follow-up by community and primary care workers can prevent heart attacks, strokes, kidney failure, blindness and amputations.
+
+## 1. Hypertension
+### 1.1 Burden
+- About **1.3 billion adults aged 30–79** have hypertension worldwide (WHO Global Report on Hypertension, 2023). About **46 % are unaware**, and only about **21 % have it controlled**.
+- Hypertension is a major cause of **stroke, heart attack, heart failure, chronic kidney disease, dementia and early death**.
+
+### 1.2 Measuring BP correctly
+- Use a **validated, calibrated** automated device (preferred) or a calibrated aneroid device; mercury devices are being phased out (Minamata Convention).
+- **Preparation**: no smoking, caffeine or exercise for 30 minutes; empty bladder; **sit quietly for 5 minutes**; back supported; feet flat on the floor; legs uncrossed; arm bare and supported at **heart level**; no talking.
+- **Cuff size**: the bladder should encircle **80 %** of the arm; use a large cuff for big arms (a small cuff gives falsely high readings).
+- **Take 2–3 readings 1–2 minutes apart** and use the **average** of the last two; at the first visit measure both arms and use the higher arm afterwards.
+- **Confirm the diagnosis** with readings on at least **two separate days** (unless BP is very high or there are symptoms), or with **home BP monitoring** or **24-hour ambulatory monitoring** where available (these also detect "white-coat" and "masked" hypertension).
+
+### 1.3 Classification (office BP, adults)
+| Category | Systolic (mmHg) | | Diastolic (mmHg) |
+|---|---|---|---|
+| **Normal** | Less than 130 | and | Less than 85 |
+| **High-normal** | 130–139 | and/or | 85–89 |
+| **Grade 1 hypertension** | 140–159 | and/or | 90–99 |
+| **Grade 2 hypertension** | 160 or more | and/or | 100 or more |
+
+- (Based on the International Society of Hypertension 2020 guideline. The US ACC/AHA guideline uses lower thresholds – stage 1 from 130/80 – so follow your national protocol.)
+- **Hypertensive urgency or emergency**: BP **180/110 or more**, especially with symptoms (severe headache, chest pain, breathlessness, confusion, weakness, blurred vision, reduced urine) – **refer urgently**.
+
+### 1.4 Treatment
+- **Lifestyle (for everyone)**: reduce salt to less than 5 g a day; DASH-style diet rich in vegetables, fruit, whole grains, pulses and low-fat dairy; weight loss if overweight (about **1 mmHg fall per kg lost**); regular aerobic activity; stop tobacco; limit alcohol; manage stress; good sleep.
+- **Medicines**: WHO's 2021 guideline recommends starting drugs at **140/90 or more** (or 130–139 systolic in people with heart disease, diabetes, CKD or high CVD risk), with a **target below 140/90** for most and **below 130 systolic** for those with high risk.
+- **Main first-line drug classes**:
+  - **Calcium channel blockers** (for example **amlodipine**) – side effect: ankle swelling.
+  - **ACE inhibitors** (for example enalapril, ramipril) – dry cough; **ARBs** (for example **telmisartan**, losartan) – fewer coughs. Both: check potassium and kidney function; **avoid in pregnancy**.
+  - **Thiazide or thiazide-like diuretics** (for example chlorthalidone, hydrochlorothiazide, indapamide).
+- **Single-pill combinations** improve adherence and control.
+- **Follow-up**: **monthly** until BP is controlled, then every **3–6 months**; check adherence and side effects before increasing doses.
+
+### 1.5 WHO HEARTS and the India Hypertension Control Initiative
+- **WHO HEARTS technical package** for cardiovascular disease management in primary care:
+  - **H**ealthy-lifestyle counselling.
+  - **E**vidence-based treatment protocols (simple, standard, step-by-step drug protocols).
+  - **A**ccess to essential medicines and technology.
+  - **R**isk-based CVD management.
+  - **T**eam-based care and task sharing.
+  - **S**ystems for monitoring.
+
+> In India: the **India Hypertension Control Initiative (IHCI)**, launched in 2017 by the Ministry of Health, ICMR, state governments and WHO India, uses **simple drug protocols** (often starting with amlodipine, then adding telmisartan and a diuretic), **reliable drug supply**, **task sharing** with nurses and community health officers, **patient-centred follow-up** (refills near home) and **digital information systems**. Patients are tracked through the **NCD portal** and digital apps. The **"75 by 25" initiative** (2023) aimed to put 75 million people with hypertension or diabetes on standard care by 2025.
+
+## 2. Diabetes mellitus
+### 2.1 Types
+| Type | Key features |
+|---|---|
+| **Type 1** | Autoimmune destruction of insulin-producing cells; usually children and young adults; needs **insulin for life**; risk of **diabetic ketoacidosis** |
+| **Type 2** | About **90–95 %** of cases; insulin resistance plus reduced insulin secretion; linked to obesity, inactivity, family history, age; often no symptoms for years |
+| **Gestational diabetes (GDM)** | High glucose first found in pregnancy; risks to mother and baby; higher future type 2 risk |
+| **Other types** | Monogenic diabetes (MODY), pancreatic disease, drug-induced (steroids) |
+
+### 2.2 Symptoms
+- Thirst, frequent urination (especially at night), tiredness, weight loss, blurred vision, slow-healing wounds, recurrent infections (skin, urinary, genital thrush), tingling in the feet. Many people with type 2 diabetes have **no symptoms**.
+
+### 2.3 Screening and diagnosis
+- **Who to screen**: adults **30 years or older** (national programmes), or younger people with risk factors – overweight, family history, past GDM, hypertension, inactivity, high-risk ethnic groups (South Asians).
+- **Risk scores**: the **Indian Diabetes Risk Score (IDRS)** uses age, waist, physical activity and family history (score of 60 or more = high risk).
+- **Diagnostic criteria (WHO/ADA)**:
+| Test | Diabetes | Prediabetes (impaired) |
+|---|---|---|
+| **Fasting plasma glucose** (8 hours with no food) | **126 mg/dL (7.0 mmol/L) or more** | 100/110–125 mg/dL (ADA from 100; WHO from 110) |
+| **2-hour plasma glucose after 75 g OGTT** | **200 mg/dL (11.1 mmol/L) or more** | 140–199 mg/dL |
+| **HbA1c** | **6.5 % (48 mmol/mol) or more** | 5.7–6.4 % (ADA) |
+| **Random plasma glucose** with classic symptoms | **200 mg/dL (11.1 mmol/L) or more** | — |
+- Without symptoms, **confirm with a repeat test** on another day.
+- **Capillary (finger-prick) glucose** with a glucometer is used for **screening**; diagnosis should be confirmed with a laboratory venous plasma test where possible.
+
+> In India: GDM is screened using a **single-step 75 g OGTT with a 2-hour value of 140 mg/dL or more**, done regardless of fasting state (DIPSI criteria, national GDM guidelines 2018), at the first antenatal visit and again at 24–28 weeks.
+
+### 2.4 Management
+- **Self-management education**: understanding diabetes, healthy eating, activity, medicines, glucose monitoring, foot care, sick-day rules, hypoglycaemia.
+- **Diet**: regular meals; whole grains and millets instead of refined grains; more vegetables, pulses and fibre; portion control (the plate method); fewer sweets, sugary drinks and fried foods; fruit in moderation (whole fruit, not juice).
+- **Activity**: at least 150 minutes a week, plus strength training; **break up long sitting**; a walk after meals lowers glucose.
+- **Weight loss** of **5–10 %** improves control; larger losses (about 15 kg) can put early type 2 diabetes into **remission** (DiRECT trial).
+- **Medicines**:
+  - **Metformin** – first line for most people with type 2 diabetes; take with food; side effects include stomach upset and vitamin B12 deficiency; stop if kidney function is very low or with contrast dye as advised.
+  - **Sulfonylureas** (glimepiride, gliclazide) – risk of **hypoglycaemia** and weight gain.
+  - **DPP-4 inhibitors** (sitagliptin, vildagliptin, teneligliptin).
+  - **SGLT2 inhibitors** (empagliflozin, dapagliflozin) – also protect the heart and kidneys; risk of genital infections and dehydration.
+  - **GLP-1 receptor agonists** (liraglutide, semaglutide) – weight loss and heart protection.
+  - **Insulin** – type 1, and type 2 when other drugs are not enough, in pregnancy or during acute illness.
+  - **Statins** and BP control for heart protection.
+- **Targets (individualise)**: HbA1c **below 7 %** for many adults (less strict for frail older people); fasting glucose about **80–130 mg/dL**; **BP below 130/80** where it can be achieved safely; LDL according to risk; no tobacco.
+
+### 2.5 Acute complications
+| Complication | Features | Action |
+|---|---|---|
+| **Hypoglycaemia** (glucose **below 70 mg/dL**) | Sweating, shaking, hunger, palpitations, confusion, unusual behaviour, seizures, unconsciousness | If awake and able to swallow: **15–20 g fast-acting sugar** (glucose tablets, 150–200 mL juice, 3–4 teaspoons sugar in water); recheck in 15 minutes and repeat if still low; then a snack. If unconscious: nothing by mouth, recovery position, call an ambulance, **glucagon** or IV glucose by trained staff |
+| **Diabetic ketoacidosis (DKA)** | Mostly type 1: thirst, vomiting, abdominal pain, fast deep breathing, fruity breath, drowsiness | **Emergency referral** |
+| **Hyperosmolar hyperglycaemic state (HHS)** | Mostly older people with type 2: severe dehydration, very high glucose, confusion | **Emergency referral** |
+
+### 2.6 Chronic complications
+- **Microvascular**: **retinopathy** (leading cause of preventable blindness – **yearly eye exam**), **nephropathy** (urine albumin and eGFR **yearly**), **neuropathy** (numbness, pain, foot ulcers).
+- **Macrovascular**: heart attack, stroke, peripheral arterial disease.
+- **Diabetic foot**: neuropathy plus poor circulation leads to ulcers, infection and **amputation**. **Foot care**: inspect the feet daily (use a mirror); wash and dry carefully between the toes; moisturise but not between the toes; cut nails straight across; never walk barefoot; wear well-fitting footwear; check shoes for stones; do not use hot water bottles; report any cut, blister, colour change or swelling at once. Health workers should **examine the feet at least yearly** (sensation with a 10 g monofilament, pulses, skin).
+- Others: infections, gum disease, depression, erectile dysfunction, fatty liver.
+
+## 3. Adherence to treatment
+- WHO estimates that only about **50 %** of people with long-term conditions take their medicines as prescribed.
+- **Reasons**: no symptoms, side effects, cost, distance to the clinic, stock-outs, complex regimens, forgetfulness, beliefs ("I feel fine", "medicines damage kidneys"), use of alternative remedies, poor understanding, depression, stigma.
+- **Ways to improve**:
+  - Simple regimens: **once-daily** doses and **single-pill combinations**.
+  - **Free, reliable supply** close to home; refills for 1–3 months for stable patients.
+  - Clear explanation that hypertension and diabetes are **lifelong** and need treatment even without symptoms.
+  - Reminders: pill boxes, phone alarms, SMS, linking pills to daily routines.
+  - **Ask non-judgementally**: "Many people miss some tablets – how many have you missed this week?"
+  - Involve family; peer support groups.
+  - Treat side effects; review regularly.
+  - **Track missed visits** and contact patients (phone calls, home visits by ASHAs or community workers).
+
+## 4. Follow-up registers and cohort monitoring
+- **Registers** (paper or digital) record each enrolled patient: ID, name, contact details, address, age, sex, diagnosis, date of registration, treatment, each visit's BP or glucose, medicines dispensed and next due date.
+- **Key indicators (HEARTS/IHCI)**:
+  - **Registered patients** (cumulative).
+  - **BP controlled**: percentage of patients registered more than 3 months ago whose **last BP was below 140/90**.
+  - **BP uncontrolled**: last BP at or above 140/90.
+  - **Missed visits / lost to follow-up**: no visit in the last 3 months.
+  - Similar indicators for blood sugar control in diabetes.
+- **Cohort analysis**: track patients registered in the same quarter over time to see how many are controlled, uncontrolled or lost.
+- **Use the data**: make a **due list** each week, call or visit defaulters, check drug stocks, and review clinic performance in team meetings.
+
+> In India: the **NP-NCD** uses the **NCD portal / NCD application** (Comprehensive Primary Health Care NCD IT system) for population enumeration, screening and follow-up. Some states use the **Simple app** for hypertension and diabetes registers under IHCI.
+
+## Summary
+- Hypertension affects about 1.3 billion adults; only about 1 in 5 is controlled. Measure BP correctly (validated device, correct cuff, rest 5 minutes, repeat readings, confirm on separate days).
+- Treat with lifestyle change plus protocol-based medicines (amlodipine, ACE inhibitor/ARB, thiazide; single-pill combinations), targeting below 140/90 (below 130 systolic for high-risk patients).
+- Diabetes: diagnose by fasting glucose of 126 mg/dL or more, 2-hour OGTT of 200 or more, HbA1c of 6.5 % or more, or random glucose of 200 or more with symptoms; manage with education, diet, activity, weight loss and medicines (metformin first line), monitoring HbA1c, eyes, kidneys and feet.
+- Recognise and treat hypoglycaemia quickly (15–20 g fast sugar, recheck in 15 minutes); refer DKA and HHS urgently.
+- Improve adherence with simple regimens, a reliable supply, education, reminders and defaulter tracing.
+- HEARTS and IHCI rely on standard protocols, drug supply, team-based care and registers with control and lost-to-follow-up indicators.
+
+## Check your understanding
+1. List six steps for measuring BP accurately.
+2. What happens to the BP reading if the cuff is too small?
+3. Classify a BP of 152/94 mmHg.
+4. Name the three main first-line classes of antihypertensive drugs, with one example each.
+5. What are the WHO HEARTS components?
+6. State four criteria for diagnosing diabetes.
+7. How do you treat a conscious patient with a blood glucose of 55 mg/dL?
+8. List six pieces of foot-care advice for a person with diabetes.
+9. Give five reasons for poor adherence and five ways to improve it.
+10. How is the "BP controlled" indicator calculated?
+
+## Answers
+1. Any six: validated device, correct cuff size, rest 5 minutes, no smoking or caffeine for 30 minutes, back supported and feet flat, arm at heart level, no talking, 2–3 readings averaged, confirm on separate days.
+2. It reads falsely high.
+3. Grade 1 hypertension.
+4. Calcium channel blockers (amlodipine); ACE inhibitors/ARBs (enalapril/telmisartan); thiazide or thiazide-like diuretics (chlorthalidone).
+5. Healthy-lifestyle counselling, Evidence-based protocols, Access to medicines and technology, Risk-based management, Team-based care, Systems for monitoring.
+6. Fasting plasma glucose of 126 mg/dL or more; 2-hour OGTT glucose of 200 mg/dL or more; HbA1c of 6.5 % or more; random glucose of 200 mg/dL or more with symptoms.
+7. Give 15–20 g of fast-acting sugar, recheck after 15 minutes, repeat if still below 70, then give a snack or meal.
+8. Any six: inspect daily, wash and dry between the toes, moisturise (not between the toes), cut nails straight, never walk barefoot, wear well-fitting footwear, check shoes, avoid hot water bottles, report injuries at once.
+9. Reasons: no symptoms, side effects, cost, distance, stock-outs, complex regimens, forgetfulness, beliefs. Ways: once-daily or combination pills, free local supply, education, reminders, family support, defaulter tracing.
+10. Patients registered more than 3 months ago whose last BP was below 140/90, divided by all patients registered more than 3 months ago, × 100.
+
+=== Unit 3 – Cancers: Screening, Early Detection and Palliative Care: Study Notes
+## What you will learn in this unit
+- The global and Indian burden of cancer
+- Warning signs of cancer
+- Tobacco-related cancers and oral cancer screening
+- Breast cancer awareness and clinical breast examination
+- Cervical cancer: HPV, vaccination and screening (VIA, HPV tests)
+- Linking patients to diagnosis, treatment and palliative care
+
+> Why this matters to you: about one in five people develop cancer in their lifetime. Many common cancers – mouth, breast and cervix – can be found early by simple examinations in the community, when treatment is cheaper and cure rates are much higher. Late diagnosis is the main reason cancer survival is lower in low- and middle-income countries.
+
+## 1. Burden
+- Globally there are about **20 million new cancer cases** and about **9.7 million cancer deaths a year** (GLOBOCAN 2022). The most common cancers worldwide are lung, breast, colorectal, prostate and stomach cancer.
+- About **30–50 % of cancers could be prevented** by avoiding risk factors (tobacco, alcohol, unhealthy diet, inactivity, obesity, infections, air pollution, occupational exposures, UV radiation).
+
+> In India: about **1.46 million new cancer cases** were estimated in 2022 (ICMR-National Cancer Registry Programme), expected to rise further. **Breast cancer** is the most common cancer in women, followed by **cervical cancer**; in men **lip and oral cavity cancer** and **lung cancer** lead. **Tobacco-related cancers** make up about **one-third** of cancers in men. Most patients present at an advanced stage.
+
+## 2. Causes and risk factors
+| Risk factor | Main cancers |
+|---|---|
+| **Tobacco (smoked and smokeless), areca nut (supari)** | Lung, mouth, throat, oesophagus, stomach, pancreas, bladder, kidney, cervix |
+| **Alcohol** | Mouth, throat, oesophagus, liver, breast, colorectal |
+| **Infections** | **HPV** – cervix, anus, oropharynx; **hepatitis B and C** – liver; **Helicobacter pylori** – stomach; **HIV** – Kaposi sarcoma, lymphomas, cervical cancer; **Epstein–Barr virus** – nasopharynx, lymphomas |
+| **Obesity, inactivity, unhealthy diet** (processed meat, low fibre) | Breast, colorectal, endometrium, kidney, oesophagus, pancreas, liver |
+| **Radiation** (UV, X-rays, radon) | Skin, leukaemia, lung |
+| **Occupational and environmental** (asbestos, benzene, arsenic, air pollution) | Lung, mesothelioma, bladder, leukaemia, skin |
+| **Reproductive and hormonal factors** | Breast (early periods, late menopause, few or no children, late first pregnancy, no breastfeeding) |
+| **Family history and genetics** | Breast, ovary (BRCA), colorectal |
+
+- **Prevention through vaccination**: **HPV vaccine** (cervical and other cancers) and **hepatitis B vaccine** (liver cancer).
+
+## 3. Warning signs of cancer
+- Teach the community to see a health worker for any of these lasting **more than 2–3 weeks**:
+  - A **lump or swelling** anywhere (breast, neck, armpit, testis).
+  - A **sore or ulcer that does not heal**, especially in the mouth.
+  - **White or red patches** in the mouth; difficulty opening the mouth.
+  - **Unusual bleeding or discharge**: bleeding between periods, after sex or after menopause; blood in urine, stool, sputum or vomit; nipple discharge.
+  - **Persistent cough or hoarseness**; difficulty swallowing.
+  - **Change in bowel or bladder habits**.
+  - **Unexplained weight loss**, fatigue, fever or night sweats.
+  - **Change in a mole or wart** (size, shape, colour, bleeding).
+  - Persistent indigestion or unexplained pain.
+
+## 4. Oral cancer
+### 4.1 Risk factors and precancers
+- **Smokeless tobacco**, betel quid with areca nut, smoking, alcohol, poor oral hygiene, sharp teeth, and HPV (oropharynx).
+- **Oral potentially malignant disorders**:
+  - **Leukoplakia** – a white patch that cannot be scraped off.
+  - **Erythroplakia** – a red velvety patch (higher cancer risk).
+  - **Oral submucous fibrosis** – stiffness and blanching of the mouth lining with **reduced mouth opening**, caused by areca nut.
+  - **Lichen planus** (some forms).
+
+### 4.2 Oral visual examination (OVE)
+- **Equipment**: good light (torch), gloves, two tongue depressors or mouth mirrors, gauze.
+- **Steps**:
+  1. Ask about tobacco, areca nut and alcohol use and symptoms.
+  2. Look at the face and neck for asymmetry; **feel the neck** for enlarged lymph nodes.
+  3. Ask the patient to remove dentures.
+  4. Examine systematically: **lips** (outer and inner), **labial and buccal mucosa** (inside of the cheeks – the most common site in Indian tobacco chewers), **gums**, **tongue** (top, sides – lift with gauze – and underside), **floor of the mouth**, **hard and soft palate**, tonsils and the back of the throat.
+  5. Check mouth opening (normally about three fingers wide).
+  6. Record findings on a diagram.
+- **Refer** anyone with a white or red patch, a non-healing ulcer (more than 2 weeks), a lump, reduced mouth opening, or a neck node, to a dentist, ENT or oral surgeon for biopsy.
+- **Counsel** every tobacco and areca nut user to quit (5As/5Rs – see Unit 5), whatever the result.
+
+## 5. Breast cancer
+- Breast cancer is the **most common cancer in women** worldwide (about 2.3 million new cases a year). Survival is over 90 % when found early in high-income countries, but much lower where diagnosis is late.
+- **WHO Global Breast Cancer Initiative**: aims for **60 % of invasive cancers diagnosed at stage I or II**, **diagnosis within 60 days** of first presentation, and **80 % of patients completing treatment**.
+- **Breast awareness**: women should know how their breasts normally look and feel, and report changes promptly:
+  - A **lump** in the breast or armpit.
+  - Change in **size or shape**.
+  - **Skin dimpling**, puckering or "orange-peel" skin (peau d'orange).
+  - **Nipple changes**: pulled in (new inversion), rash, **discharge** (especially bloody).
+  - Persistent pain in one area.
+- **Clinical breast examination (CBE)** by a trained health worker (usually women aged **30–65**):
+  1. Privacy, consent, a female chaperone, explanation.
+  2. **Inspection** with arms at the sides, raised above the head, and hands pressed on the hips: look for asymmetry, skin changes, nipple changes.
+  3. **Palpation** with the woman lying down and her arm above her head: use the pads of the middle three fingers in small circles with light, medium and deep pressure; cover the whole breast in a **vertical strip** (lawn-mower) pattern from the collarbone to the bra line and from the armpit to the breastbone; include the **armpit and above the collarbone**.
+  4. Gently check the nipple for discharge (do not squeeze hard).
+  5. Repeat on the other side; record findings and refer any lump or suspicious change.
+- **Mammography** screening every 1–2 years (women about 40/50–74) is used in high-income countries; in many low- and middle-income countries CBE with rapid referral for ultrasound, mammogram and biopsy is recommended first.
+
+## 6. Cervical cancer
+### 6.1 Cause and elimination strategy
+- Almost all cervical cancers are caused by **persistent infection with high-risk HPV** (types 16 and 18 cause about 70 %). It is transmitted sexually and usually clears, but persistent infection can lead to precancer and then cancer over **10–20 years** – giving a long window for screening.
+- Women living with **HIV** are about **six times** more likely to develop cervical cancer.
+- **WHO Global Strategy for cervical cancer elimination (90-70-90 targets by 2030)**:
+  - **90 %** of girls fully **vaccinated** with HPV vaccine by age 15.
+  - **70 %** of women **screened** with a high-performance test by age 35 and again by 45.
+  - **90 %** of women with precancer or invasive cancer **treated**.
+
+### 6.2 HPV vaccination
+- Recommended for **girls aged 9–14** (before sexual activity); WHO now endorses a **single dose** schedule for girls and young women aged 9–20.
+
+> In India: indigenous quadrivalent HPV vaccine (**Cervavac**, Serum Institute of India) has been developed; HPV vaccination for girls is being introduced in the national immunisation programme in phases.
+
+### 6.3 Screening methods
+| Method | How it works | Notes |
+|---|---|---|
+| **HPV DNA test** | Detects high-risk HPV in a cervical or **self-collected vaginal** sample | **WHO's preferred test**; screen every 5–10 years from age 30 (25 for women with HIV, every 3–5 years) |
+| **VIA (visual inspection with acetic acid)** | Apply **3–5 % acetic acid** to the cervix; after **1 minute**, look for **well-defined acetowhite areas** near the transformation zone | Low cost, immediate result, done by trained nurses or midwives; used where HPV testing is not available; every 3 years |
+| **Pap smear (cytology)** | Cells examined under a microscope | Needs laboratory and pathologists; every 3 years |
+
+- **"Screen and treat"**: when VIA is positive (or HPV positive with VIA triage), eligible lesions are treated in the **same visit** with **thermal ablation** or **cryotherapy**, or by **LEEP** (loop excision) – reducing loss to follow-up.
+- **VIA procedure (for trained providers)**: consent and privacy; lithotomy position; sterile speculum; identify the cervix and **squamocolumnar junction**; apply acetic acid with a swab; wait 1 minute; record negative, positive or suspicious for cancer; draw a diagram; counsel and treat or refer.
+- **Symptoms of cervical cancer**: bleeding after sex, between periods or after menopause; foul-smelling discharge; pelvic pain – these need **examination and referral**, not just screening.
+
+> In India: the **Operational Framework for Management of Common Cancers (2016)** under NP-NCD recommends **oral visual examination** for adults 30+, **CBE** for women 30–65 every 5 years, and **VIA** for women 30–65 every 5 years, delivered at sub-centres and Ayushman Arogya Mandirs by ANMs, ASHAs and community health officers, with referral to higher centres.
+
+## 7. Other cancers to be aware of
+- **Lung cancer**: persistent cough, coughing blood, breathlessness, chest pain, weight loss – often mistaken for TB; low-dose CT screening for heavy smokers in some countries.
+- **Colorectal cancer**: blood in stool, change in bowel habit, anaemia, weight loss; screening with faecal immunochemical tests (FIT) or colonoscopy in many countries.
+- **Prostate cancer**: urinary symptoms in older men; PSA testing only after informed discussion.
+- **Childhood cancers** (leukaemia, brain tumours, retinoblastoma – white pupil reflex): early referral saves lives; WHO's CureAll framework aims for at least 60 % survival worldwide by 2030.
+
+## 8. Linking to diagnosis, treatment and palliative care
+- **Pathway**: awareness → screening or symptom recognition → **referral** → diagnosis (biopsy, imaging) → staging → treatment (surgery, radiotherapy, chemotherapy, hormone therapy, targeted and immunotherapy) → follow-up and survivorship.
+- **Role of the health worker**: make referral easy (written slips, appointments, phone follow-up); explain why it matters and reduce fear; trace women who miss appointments; support treatment completion; counsel family; help with financial support schemes.
+- **Palliative care** (WHO): an approach that improves the quality of life of patients and families facing life-threatening illness, through **prevention and relief of suffering** – early identification and treatment of pain and other physical, psychosocial and spiritual problems. It should start **early**, alongside curative treatment, not only at the end of life.
+  - Pain relief following the **WHO approach** (by mouth, by the clock, for the individual), including oral **morphine** when needed.
+  - Symptom control (nausea, constipation, breathlessness, wounds), emotional support, home-based care and bereavement support.
+
+> In India: cancer care is supported under NP-NCD, **Ayushman Bharat PM-JAY** (financial protection for treatment), the **Health Minister's Cancer Patient Fund**, and the **National Programme for Palliative Care (NPPC)**. **Tertiary Cancer Care Centres** and **State Cancer Institutes** have been strengthened. Kerala's community-based palliative care network is often cited as a model. The **NDPS Amendment Act, 2014** made access to essential narcotic drugs such as morphine easier.
+
+## Summary
+- Cancer causes about 9.7 million deaths a year worldwide; 30–50 % are preventable. In India, breast, cervical, oral and lung cancers lead, and tobacco causes about a third of cancers in men.
+- Teach the warning signs; anything lasting more than 2–3 weeks should be checked.
+- Oral cancer: examine the whole mouth systematically; refer white or red patches, non-healing ulcers, reduced mouth opening; counsel all tobacco and areca users to quit.
+- Breast cancer: breast awareness, CBE for women 30–65, rapid referral of lumps; WHO GBCI targets early stage, diagnosis within 60 days, and treatment completion.
+- Cervical cancer: caused by HPV; elimination through 90-70-90 (vaccination, screening with HPV tests or VIA, treatment such as thermal ablation in a "screen and treat" approach).
+- Make referral pathways work, trace defaulters, and link patients to early palliative care with pain relief.
+
+## Check your understanding
+1. Which infections cause cancer? Name the cancers they cause.
+2. List eight warning signs of cancer.
+3. What is leukoplakia, and what is oral submucous fibrosis?
+4. Describe the steps of an oral visual examination.
+5. What changes in the breast should a woman report?
+6. Describe the technique of palpation in clinical breast examination.
+7. What are WHO's 90-70-90 targets?
+8. How is VIA performed and what is a positive result?
+9. What is the "screen and treat" approach?
+10. What is palliative care, and when should it start?
+
+## Answers
+1. HPV – cervix, anus, oropharynx; hepatitis B and C – liver; H. pylori – stomach; HIV – Kaposi sarcoma, lymphoma, cervical cancer; EBV – nasopharynx and lymphomas.
+2. Any eight: lump, non-healing sore, white or red mouth patches, unusual bleeding or discharge, persistent cough or hoarseness, difficulty swallowing, change in bowel or bladder habit, unexplained weight loss, mole changes, persistent indigestion or pain.
+3. Leukoplakia is a white patch in the mouth that cannot be scraped off; oral submucous fibrosis is stiffening and blanching of the mouth lining with reduced mouth opening, caused by areca nut.
+4. Ask history, inspect the face and feel the neck nodes, remove dentures, examine lips, cheeks, gums, tongue (top, sides, underside), floor of the mouth, palate and throat in good light, check mouth opening, record and refer.
+5. A lump, change in size or shape, skin dimpling or orange-peel skin, nipple inversion, rash or discharge, persistent localised pain.
+6. Woman lying down with her arm above her head; pads of the three middle fingers in small circles with light, medium and deep pressure, in vertical strips covering the whole breast, armpit and above the collarbone.
+7. 90 % of girls vaccinated with HPV vaccine by 15; 70 % of women screened with a high-performance test by 35 and 45; 90 % of women with precancer or cancer treated.
+8. After a speculum examination, 3–5 % acetic acid is applied to the cervix; after 1 minute, a well-defined acetowhite area near the transformation zone is a positive result.
+9. Treating eligible screen-positive women (for example with thermal ablation) in the same visit, to avoid loss to follow-up.
+10. Care that improves the quality of life of patients and families facing life-threatening illness by preventing and relieving pain and other physical, psychosocial and spiritual suffering; it should start early, alongside curative treatment.
+
+=== Unit 4 – Other NCDs: Chronic Respiratory, Kidney, Stroke, Mental Health and Oral Health: Study Notes
+## What you will learn in this unit
+- Chronic respiratory diseases: COPD and asthma
+- Chronic kidney disease (CKD)
+- Stroke: recognition, prevention and rehabilitation
+- Mental health and its links with NCDs
+- Oral health as part of NCD care
+
+> Why this matters to you: these conditions often occur together with hypertension and diabetes ("multimorbidity") and share the same risk factors. A health worker who looks at the whole person – lungs, kidneys, brain, mind and mouth – can prevent many complications.
+
+## 1. Chronic respiratory diseases (CRD)
+### 1.1 COPD (chronic obstructive pulmonary disease)
+- A long-term lung disease with **persistent breathlessness, cough and sputum** caused by narrowed airways and damaged air sacs (emphysema). It is the **third leading cause of death** worldwide (about 3.5 million deaths a year).
+- **Causes**: tobacco smoking, **household air pollution** from solid fuels, outdoor pollution, occupational dusts and chemicals, past TB, poor lung growth in childhood.
+- **Diagnosis**: **spirometry** – post-bronchodilator **FEV₁/FVC below 0.70** (GOLD criteria). Suspect COPD in anyone over 40 with breathlessness, chronic cough or sputum and exposure to risk factors.
+- **Management**: **stop smoking** (the most effective measure), avoid smoke exposure, **inhaled bronchodilators** (salbutamol for relief; long-acting LAMA/LABA), correct **inhaler technique**, **pulmonary rehabilitation** (exercise and breathing training), **influenza and pneumococcal vaccination**, nutrition, oxygen for severe low oxygen levels, and an action plan for flare-ups.
+- **Exacerbation warning signs**: more breathlessness, more or discoloured sputum, fever, confusion, blue lips, SpO₂ below about 88 % – seek care urgently.
+
+### 1.2 Asthma
+- Chronic inflammation of the airways with **variable** wheeze, breathlessness, chest tightness and cough, often worse at night or early morning, triggered by allergens (dust mites, pollen, pets, moulds), smoke, cold air, infections, exercise and some medicines (aspirin, beta-blockers).
+- **Diagnosis**: history plus evidence of **variable airflow** (spirometry with reversibility, peak flow variability).
+- **Management (GINA)**: **inhaled corticosteroids (ICS)** are the foundation – GINA now advises that adults and adolescents should **not rely on salbutamol alone**; an ICS-formoterol inhaler for relief and maintenance is preferred. Teach technique (spacer), avoid triggers, give a **written asthma action plan**, review regularly.
+- **Severe attack**: cannot speak in sentences, RR above 25–30, pulse above 110–120, peak flow below 50 % of best, SpO₂ below 92 %, silent chest, exhaustion – **emergency**.
+
+## 2. Chronic kidney disease (CKD)
+- **Definition**: abnormal kidney structure or function for **more than 3 months** – **eGFR below 60 mL/min/1.73 m²** and/or markers of damage such as **albuminuria** (urine albumin-to-creatinine ratio 30 mg/g or more).
+- About **1 in 10 adults** worldwide have CKD; most do not know it.
+- **Main causes**: **diabetes** and **hypertension** (together the majority), glomerulonephritis, kidney stones and obstruction, polycystic kidney disease, repeated use of painkillers (NSAIDs) and some traditional remedies, and **CKD of unknown cause (CKDu)** among agricultural workers in hot regions (heat stress, dehydration, agrochemicals) – reported from parts of Andhra Pradesh (Uddanam), Odisha, Sri Lanka and Central America.
+- **Symptoms appear late**: tiredness, swelling of the feet and face, reduced or frothy urine, itching, poor appetite, nausea, breathlessness, anaemia, high BP.
+- **Screening**: people with diabetes, hypertension, heart disease, family history or older age – **urine albumin (dipstick or ACR) and serum creatinine (eGFR) at least yearly**.
+- **Slowing progression**: control BP (ACE inhibitor or ARB if there is albuminuria) and glucose; **SGLT2 inhibitors** protect the kidneys; stop smoking; avoid **NSAIDs** and nephrotoxic drugs; adjust drug doses; moderate salt and protein; treat anaemia; vaccinate against hepatitis B before dialysis.
+- **Advanced CKD (kidney failure, eGFR below 15)**: dialysis (haemodialysis or peritoneal dialysis), transplantation or conservative care.
+
+> In India: the **Pradhan Mantri National Dialysis Programme (PMNDP, 2016)** provides free dialysis for poor patients at district hospitals, including peritoneal dialysis.
+
+## 3. Stroke
+- Stroke is the **second leading cause of death** and a leading cause of disability worldwide. About 85 % are **ischaemic** (a clot blocks an artery); the rest are **haemorrhagic** (bleeding).
+- **Main risk factors**: **hypertension** (the most important), diabetes, smoking, atrial fibrillation, high cholesterol, obesity, inactivity, alcohol, air pollution.
+- **Recognise stroke – BE FAST**:
+| Letter | Sign |
+|---|---|
+| **B – Balance** | Sudden loss of balance or coordination |
+| **E – Eyes** | Sudden loss of vision in one or both eyes, or double vision |
+| **F – Face** | Face drooping on one side – ask the person to smile |
+| **A – Arms** | Weakness or numbness of one arm – ask them to raise both arms |
+| **S – Speech** | Slurred or strange speech, or difficulty understanding |
+| **T – Time** | **Time to call an ambulance** – note the time symptoms started |
+- **Act immediately**: call an ambulance (in India **108**); take the person to a hospital with **CT scanning and stroke treatment**; do not give food, drink or aspirin until a scan has ruled out bleeding and swallowing has been checked; recovery position if drowsy.
+- **"Time is brain"**: clot-busting treatment (**thrombolysis**) can be given within about **4.5 hours** of onset, and **mechanical thrombectomy** up to 24 hours in selected patients.
+- **TIA (transient ischaemic attack)**: stroke symptoms that resolve within minutes to hours – a **warning sign** needing urgent assessment.
+- **Secondary prevention**: BP control, antiplatelets or anticoagulants as prescribed, statins, diabetes control, no tobacco, activity, healthy diet.
+- **Rehabilitation**: physiotherapy, occupational therapy, speech and swallowing therapy, prevention of pressure injuries, contractures, falls, depression and aspiration; support for carers.
+
+## 4. Mental health and NCDs
+- Mental disorders affect about **1 in 8 people** worldwide; **depression** is a leading cause of disability.
+- **Two-way links**:
+  - People with diabetes, heart disease, cancer, COPD or stroke have **2–3 times higher rates of depression** and anxiety.
+  - Depression worsens adherence, self-care and outcomes, and increases the risk of heart disease and diabetes.
+  - Severe mental illness (schizophrenia, bipolar disorder) is linked with **10–20 years shorter life expectancy**, mostly due to NCDs (smoking, obesity, side effects of medicines, poor access to care).
+  - Alcohol and tobacco use are both risk factors for NCDs and mental disorders.
+- **Screening** in NCD clinics: **PHQ-2/PHQ-9** for depression, **GAD-2/GAD-7** for anxiety.
+- **Integrated care**: ask about mood, sleep, stress and suicidal thoughts; brief psychological support (problem solving, behavioural activation); refer according to **WHO mhGAP** guidance; monitor weight, glucose and lipids in people on antipsychotics.
+
+> In India: the **National Mental Health Programme (NMHP)** and **District Mental Health Programme**, **Tele-MANAS** (toll-free **14416** or 1800-891-4416), and the **Mental Healthcare Act, 2017** support access to mental health care. Ayushman Arogya Mandirs include mental health screening in their service packages.
+
+## 5. Oral health
+- Oral diseases affect about **3.5 billion people** – the most common NCDs. The main ones are **dental caries** (tooth decay), **periodontal (gum) disease**, **tooth loss** and **oral cancer**.
+- **Shared risk factors**: **sugar**, tobacco, areca nut, alcohol, poor hygiene.
+- **Links**: gum disease is linked with **diabetes** (two-way relationship), heart disease and poor pregnancy outcomes.
+- **Prevention**:
+  - Brush **twice a day** with **fluoride toothpaste** (1,000–1,500 ppm; a smear for children under 3, a pea-sized amount for ages 3–6), especially last thing at night.
+  - **Reduce sugar**, especially between meals and sugary drinks.
+  - No tobacco or areca nut.
+  - Regular dental check-ups; fluoride varnish and fissure sealants for children.
+  - Clean dentures daily and remove them at night.
+- **WHO Global Oral Health Strategy and Action Plan (2023–2030)** calls for oral health to be part of primary care and universal health coverage.
+
+> In India: the **National Oral Health Programme (NOHP)** strengthens dental services at district and lower levels and integrates oral cancer screening.
+
+## Summary
+- COPD (spirometry FEV₁/FVC below 0.70) – quit smoking, clean fuel, inhalers with good technique, pulmonary rehabilitation, vaccines; asthma – inhaled corticosteroid-based treatment, action plans, recognise severe attacks.
+- CKD – mostly caused by diabetes and hypertension; screen with urine albumin and eGFR yearly; control BP and glucose, avoid NSAIDs, use ACE inhibitors/ARBs and SGLT2 inhibitors.
+- Stroke – BE FAST, call an ambulance and note the time; thrombolysis within 4.5 hours; treat TIA urgently; secondary prevention and rehabilitation.
+- Mental health and NCDs are linked both ways – screen with PHQ and GAD tools and provide integrated care.
+- Oral diseases are the most common NCDs – fluoride toothpaste twice daily, less sugar, no tobacco or areca nut.
+
+## Check your understanding
+1. What are the main causes of COPD, and how is it diagnosed?
+2. Why should adults with asthma not rely on salbutamol alone?
+3. Define CKD and list its main causes.
+4. Which tests are used to screen for CKD, and how often?
+5. What does BE FAST stand for?
+6. Why is time important in stroke?
+7. Explain two ways mental health and NCDs affect each other.
+8. Give five oral health messages for the community.
+
+## Answers
+1. Smoking, household and outdoor air pollution, occupational dust and chemicals, past TB; diagnosed by spirometry with a post-bronchodilator FEV₁/FVC below 0.70.
+2. Relying on reliever alone without inhaled corticosteroids increases the risk of severe attacks and death; GINA recommends ICS-containing treatment.
+3. Abnormal kidney structure or function for more than 3 months (eGFR below 60 and/or albuminuria). Causes: diabetes, hypertension, glomerulonephritis, stones/obstruction, polycystic disease, NSAIDs, CKDu.
+4. Urine albumin (dipstick or ACR) and serum creatinine with eGFR, at least yearly in people at risk.
+5. Balance, Eyes, Face, Arms, Speech, Time.
+6. Brain cells die quickly; clot-busting treatment works only within about 4.5 hours, and thrombectomy within a limited window.
+7. NCDs increase the risk of depression, and depression worsens adherence and outcomes; severe mental illness shortens life mainly through NCDs.
+8. Brush twice daily with fluoride toothpaste, reduce sugar, avoid tobacco and areca nut, regular dental check-ups, clean dentures daily.
+
+=== Unit 5 – NCD Programmes and Lifestyle Medicine: Study Notes
+## What you will learn in this unit
+- National and international NCD programmes
+- Population-based screening for adults aged 30 and above
+- The Community Based Assessment Checklist (CBAC)
+- Lifestyle medicine: its six pillars
+- Lifestyle counselling, the 5As and 5Rs for tobacco cessation
+- Yoga and physical activity promotion
+
+> Why this matters to you: NCD programmes only work when people are reached at home, screened, put on treatment and helped to change their lifestyle. Community health workers, nurses and community health officers do most of this work.
+
+## 1. International frameworks
+- **WHO Package of Essential NCD Interventions (WHO PEN)** for primary care: simple protocols for CVD risk assessment, hypertension, diabetes, asthma and COPD, cancer early diagnosis and palliative care, using basic equipment (BP machine, glucometer, peak flow meter, weighing scale, tape) and essential medicines.
+- **WHO HEARTS** for cardiovascular disease (see Unit 2).
+- **CVD risk charts (WHO 2019)**: estimate the **10-year risk** of heart attack or stroke from age, sex, smoking, systolic BP and either cholesterol and diabetes (laboratory chart) or BMI (non-laboratory chart). People with **risk of 20 % or more** (or established CVD) should get **statins**, BP drugs and intensive counselling.
+- **Primary health care and universal health coverage**: NCD care is integrated in the Astana Declaration (2018) and WHO's PHC approach.
+
+## 2. NCD programmes in India
+> In India: the **National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD)** – earlier NPCDCS (2010), renamed in 2023 – covers hypertension, diabetes, common cancers (oral, breast, cervical), chronic respiratory diseases, CKD, stroke and NAFLD. It provides **NCD clinics** at district hospitals and community health centres, **cardiac care units**, day-care chemotherapy, and screening at **Ayushman Arogya Mandirs** (formerly Health and Wellness Centres). Related programmes include the **National Tobacco Control Programme**, **National Programme for Health Care of the Elderly**, **National Programme for Palliative Care**, **National Oral Health Programme**, **National Programme for Climate Change and Human Health**, the **Pradhan Mantri National Dialysis Programme** and the **National Mental Health Programme**.
+
+## 3. Population-based screening (PBS)
+- **Who**: all adults **aged 30 and above** in the community, every year or as per programme (cancers every 5 years).
+- **Steps**:
+  1. **Enumeration** – the ASHA lists all families and members aged 30+ in her area (in the NCD app or family folder).
+  2. **Risk assessment** – the ASHA fills the **CBAC form** at home and mobilises people for screening.
+  3. **Screening** at Ayushman Arogya Mandir/sub-centre or camps by the ANM or **Community Health Officer (CHO)**: BP, random blood glucose (capillary), oral visual examination, CBE, VIA (where available), BMI and waist.
+  4. **Referral** of screen-positive people to the PHC medical officer for confirmation and treatment initiation.
+  5. **Treatment and follow-up** – medicines dispensed close to home, monthly follow-up, lifestyle counselling, recording in the register/app.
+- **Screening thresholds (common programme cut-offs)**: BP **140/90 or more** – refer for confirmation; random capillary glucose **140 mg/dL or more** – refer for confirmation (check your programme guideline).
+
+## 4. Community Based Assessment Checklist (CBAC)
+> In India: the CBAC form, filled by ASHAs, has **Part A (risk score)** and **Part B (early warning signs)**.
+| Risk factor (Part A) | Scoring |
+|---|---|
+| **Age** | 30–39 = 0; 40–49 = 1; 50–59 = 2; 60 or more = 3 |
+| **Tobacco** (smoke or smokeless) | Never = 0; used to consume in the past / sometimes now = 1; daily = 2 |
+| **Alcohol** daily | No = 0; Yes = 1 |
+| **Waist (cm)** | Women 80 or less / men 90 or less = 0; women 81–90 / men 91–100 = 1; women more than 90 / men more than 100 = 2 |
+| **Physical activity** of at least 150 minutes a week | Yes = 0; No = 1 |
+| **Family history** of high BP, diabetes or heart disease (parents or siblings) | No = 0; Yes = 2 |
+
+- A total score **above 4** indicates higher risk and the need for priority screening (all people aged 30+ are still screened).
+- **Part B** records symptoms such as breathlessness, cough for more than 2 weeks, blood in sputum, fever or night sweats (TB screening), lumps, ulcers, white or red mouth patches, difficulty opening the mouth, voice change, bleeding after menopause or after sex, breast changes, fits, weakness, memory problems and others – anyone with these is referred.
+- Newer CBAC versions also include questions on **COPD risk** (cooking fuel, crop burning, occupational exposure) and **elderly function**.
+
+## 5. Lifestyle medicine
+- **Lifestyle medicine** uses evidence-based lifestyle changes to **prevent, treat and sometimes reverse** chronic disease. The **six pillars** (American College of Lifestyle Medicine):
+| Pillar | Key advice |
+|---|---|
+| **1. Healthy eating** | Mostly whole, plant-predominant foods: vegetables, fruit, whole grains and millets, pulses, nuts and seeds; limit salt, sugar, refined and ultra-processed food |
+| **2. Physical activity** | 150–300 minutes a week of moderate activity plus strength training; reduce sitting |
+| **3. Restorative sleep** | **7–9 hours** for adults; regular schedule; limit screens and caffeine before bed; screen for sleep apnoea in snorers with obesity |
+| **4. Stress management** | Breathing exercises, yoga, meditation, mindfulness, time in nature, social support; seek help for depression and anxiety |
+| **5. Avoidance of risky substances** | No tobacco, areca nut or illicit drugs; limit alcohol |
+| **6. Positive social connection** | Family and community ties; loneliness and isolation increase mortality as much as major risk factors |
+
+## 6. Lifestyle counselling
+- **Principles**: be respectful and non-judgemental; personalise advice; focus on **one or two small, specific goals** at a time; involve the family; follow up.
+- **Use motivational interviewing (OARS)**: **O**pen questions, **A**ffirmations, **R**eflective listening, **S**ummarising; explore the person's own reasons to change; respect autonomy.
+- **Stages of change**: precontemplation → contemplation → preparation → action → maintenance (relapse is common and part of the process).
+- **SMART goals**: for example "I will walk for 30 minutes after dinner on 5 days this week", rather than "I will exercise more".
+
+### 6.1 The 5As – for people ready to quit tobacco
+| Step | Action |
+|---|---|
+| **Ask** | About tobacco use at every visit, and record it |
+| **Advise** | Clear, strong, personalised advice to quit ("Quitting is the most important thing you can do for your health") |
+| **Assess** | Willingness to quit in the next 30 days |
+| **Assist** | Set a **quit date**, remove tobacco from home, plan for triggers and withdrawal, offer **nicotine replacement therapy** (gum, patch, lozenge) or medicines if available, refer to the quitline |
+| **Arrange** | Follow-up within the first week and the first month |
+
+### 6.2 The 5Rs – for people not yet ready to quit
+| Step | Action |
+|---|---|
+| **Relevance** | Why quitting is personally relevant (health, family, money) |
+| **Risks** | Short- and long-term risks of continuing, including to others |
+| **Rewards** | Benefits of quitting (better health, money saved, better taste and smell, setting an example) |
+| **Roadblocks** | Barriers (withdrawal, weight gain, stress, friends who use) and how to overcome them |
+| **Repetition** | Repeat at every visit |
+- **Brief advice** of 3–5 minutes by any health worker increases quit rates.
+- **Withdrawal symptoms** (craving, irritability, poor concentration, increased appetite) peak in the first week and fade over 2–4 weeks; the **4Ds** help with cravings: **D**elay, **D**rink water, **D**eep breathing, **D**o something else.
+
+## 7. Yoga and physical activity promotion
+- **Yoga** combines postures (asanas), breathing practices (**pranayama**) and meditation. Evidence shows it can help **lower BP**, improve **glucose control**, reduce **stress, anxiety and back pain**, and improve flexibility and balance.
+- **Safety**: start slowly with a trained instructor; avoid inversions and breath-holding with uncontrolled hypertension or glaucoma; adapt for pregnancy, joint problems and older people; stop if there is pain, chest discomfort or dizziness.
+
+> In India: the **Common Yoga Protocol** (Ministry of AYUSH) is a 45-minute sequence used on **International Day of Yoga (21 June)**; Ayushman Arogya Mandirs run regular wellness sessions including yoga.
+
+- **Promoting activity in the community**: walking groups, safe parks and footpaths, school physical education, workplace activity breaks, active travel (walking and cycling), activity prescriptions, and counting steps (about **7,000–10,000 steps** a day is linked with lower mortality).
+- **Before starting vigorous exercise**, people with heart disease, chest pain, uncontrolled BP or diabetes complications should get medical advice; moderate activity like walking is safe for most people.
+
+## Summary
+- WHO PEN and HEARTS give simple primary care protocols; CVD risk charts guide treatment for people at high risk (20 % or more).
+- India's NP-NCD screens all adults 30+ for hypertension, diabetes and oral, breast and cervical cancer at Ayushman Arogya Mandirs, after enumeration and CBAC risk assessment by ASHAs (score above 4 = higher risk).
+- Lifestyle medicine has six pillars: healthy eating, activity, sleep, stress management, avoiding risky substances, social connection.
+- Counsel using OARS and SMART goals; use the 5As for people ready to quit tobacco and the 5Rs for those not yet ready.
+- Yoga and regular activity lower BP, glucose and stress – start safely and build up.
+
+## Check your understanding
+1. What is WHO PEN?
+2. Who should receive statins according to WHO CVD risk charts?
+3. Describe the steps of population-based screening.
+4. Calculate the CBAC score for a 52-year-old man who chews tobacco daily, does not drink alcohol, has a waist of 96 cm, is inactive and has a father with diabetes.
+5. List the six pillars of lifestyle medicine.
+6. What are the 5As and 5Rs, and when is each used?
+7. Write a SMART goal for physical activity.
+8. What are the 4Ds for coping with cravings?
+9. List three safety precautions for yoga.
+
+## Answers
+1. WHO's Package of Essential NCD Interventions – simple protocols and basic tools for managing NCDs in primary care.
+2. People with a 10-year CVD risk of 20 % or more, or with established cardiovascular disease (and many with diabetes over 40).
+3. Enumeration of adults 30+, CBAC risk assessment by ASHA, screening at the health centre, referral of screen-positives, treatment and follow-up with records.
+4. Age 2 + tobacco 2 + alcohol 0 + waist 1 + inactivity 1 + family history 2 = 8 (higher risk).
+5. Healthy eating, physical activity, restorative sleep, stress management, avoiding risky substances, positive social connection.
+6. 5As (Ask, Advise, Assess, Assist, Arrange) – for people willing to quit; 5Rs (Relevance, Risks, Rewards, Roadblocks, Repetition) – for those not yet ready.
+7. For example: "I will walk briskly for 30 minutes after dinner on 5 days each week for the next month."
+8. Delay, Drink water, Deep breathing, Do something else.
+9. Any three: start slowly with a trained instructor; avoid inversions and breath-holding with uncontrolled hypertension or glaucoma; adapt for pregnancy and joint problems; stop for pain, chest discomfort or dizziness.
+
+=== Practical Guide – Non-Communicable Diseases & Lifestyle Medicine
+## How to use this guide
+Practise each activity in the classroom and skills lab, then in health centres and community screening camps under supervision. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. BP and blood glucose screening camp
+- ★ Measures BP correctly with a validated device (preparation, cuff size, position, repeat readings, averaging) and classifies the result.
+- ★ Performs capillary blood glucose testing safely (hand hygiene, lancet disposal, meter quality check) and interprets the result against programme thresholds.
+- ★ Measures weight, height, BMI (with Asian cut-offs) and waist circumference correctly.
+- Organises a camp: registration, flow of stations, privacy, referral slips, infection control and waste disposal.
+- ★ Refers screen-positive people and recognises emergencies (BP 180/110 or more with symptoms, hypoglycaemia).
+
+## 2. CBAC form
+- ★ Completes the CBAC form for at least five community members, scores Part A correctly and identifies Part B warning signs for referral.
+- Explains the purpose of screening to families in simple language.
+
+## 3. Oral cancer screening demonstration
+- ★ Performs a systematic oral visual examination on a model or volunteer, including neck palpation and mouth opening, and records findings on a diagram.
+- Identifies photographs of leukoplakia, erythroplakia, oral submucous fibrosis and oral cancer.
+- Describes CBE steps on a breast model and the VIA procedure (observation only unless trained).
+
+## 4. Counselling role-play
+- ★ Conducts tobacco cessation counselling using the 5As with a "ready" client and the 5Rs with a "not ready" client.
+- ★ Counsels a person with newly diagnosed hypertension or diabetes on medicines, diet, salt, activity, adherence and follow-up, using OARS and SMART goals.
+- Teaches hypoglycaemia recognition and foot care.
+- Demonstrates correct inhaler and spacer technique.
+
+## 5. Follow-up register
+- ★ Records patients in a hypertension/diabetes register (paper or app), prepares a weekly due list and identifies missed visits.
+- ★ Calculates the percentage of patients with controlled BP and those lost to follow-up for a sample quarter.
+- Plans defaulter tracing with the ASHA and reports medicine stock needs.
+
+## Self-check: am I ready?
+- I can explain the burden of NCDs and their main risk factors.
+- I measure BP, glucose, BMI and waist accurately and act on the results.
+- I can screen for oral, breast and cervical cancers within my role and refer promptly.
+- I counsel people on lifestyle change and tobacco cessation respectfully and effectively.
+- I keep accurate registers and use them to follow up every patient.

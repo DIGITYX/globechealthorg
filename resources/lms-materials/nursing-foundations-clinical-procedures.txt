@@ -1,0 +1,837 @@
+SUBJECT: Nursing Foundations & Clinical Procedures
+
+=== Unit 1 – The Nursing Process: Study Notes
+## What you will learn in this unit
+- What the nursing process is and why it is used
+- Holistic assessment
+- Nursing diagnosis (NANDA-I overview)
+- Setting goals and planning care
+- Implementation
+- Evaluation
+- Writing care plans
+
+> Why this matters to you: the nursing process is the problem-solving method used by nurses and care staff worldwide. It turns "doing tasks" into planned, individual, safe care. Whether you are a nurse, nursing assistant or allied health worker, thinking in this structured way helps you notice problems early and work as part of the team.
+
+## 1. What is the nursing process?
+- The **nursing process** is a **systematic, patient-centred, goal-oriented method** of planning and giving care. It is used internationally (for example by the American Nurses Association, the International Council of Nurses and nursing councils in many countries, including the Indian Nursing Council).
+- **Five steps** – remember **ADPIE**:
+  1. **A**ssessment
+  2. **D**iagnosis (nursing diagnosis)
+  3. **P**lanning (goals and interventions)
+  4. **I**mplementation
+  5. **E**valuation
+- **Characteristics**: cyclical and continuous; individualised; holistic (physical, psychological, social, spiritual); evidence-based; collaborative (patient, family, team); documented.
+- **Benefits**: consistent, safe and individual care; continuity between shifts; clear communication; accountability; a basis for quality audits and legal records.
+- **Scope of practice**: registered nurses lead the nursing process; nursing assistants, GDA/GNM students and allied workers contribute to assessment (observations), implementation and reporting **within their training and job description**.
+
+## 2. Assessment
+- **Assessment** is the systematic collection, organisation, validation and documentation of information about the patient.
+- **Types**:
+  - **Initial (admission) assessment** – comprehensive baseline.
+  - **Focused (problem-oriented) assessment** – on a specific problem (for example pain, breathing).
+  - **Ongoing (continuous) assessment** – each shift, after interventions.
+  - **Emergency assessment** – rapid ABCDE.
+- **Types of data**:
+  - **Subjective data** – what the patient says ("I feel dizzy", "My pain is 7 out of 10").
+  - **Objective data** – what you observe or measure (BP 90/60 mmHg, wound redness, SpO₂ 91 %).
+- **Sources**: the patient (primary source), family and carers, health records, other team members, test results, literature.
+- **Methods**: **interview** (open and closed questions, active listening), **observation** (inspection), **physical examination** (inspection, palpation, percussion, auscultation – by trained staff), **measurement** (vital signs, weight, fluid balance), and **standardised tools**.
+- **Holistic assessment frameworks**:
+  - **Gordon's 11 functional health patterns** – health perception and management, nutrition-metabolic, elimination, activity-exercise, sleep-rest, cognitive-perceptual, self-perception, role-relationship, sexuality-reproductive, coping-stress tolerance, values-beliefs.
+  - **Roper–Logan–Tierney model (12 activities of living)** – maintaining a safe environment, communicating, breathing, eating and drinking, eliminating, personal cleansing and dressing, controlling body temperature, mobilising, working and playing, expressing sexuality, sleeping, dying.
+  - **Maslow's hierarchy of needs** – for prioritising.
+- **Common assessment tools**:
+| Area | Tool |
+|---|---|
+| Pressure injury risk | **Braden scale** (lower score = higher risk; ≤18 commonly indicates risk), Waterlow, Norton |
+| Falls risk | **Morse Fall Scale**, STRATIFY |
+| Pain | Numeric rating scale (0–10), Wong–Baker FACES, FLACC, PAINAD |
+| Nutrition | MUST, MNA |
+| Consciousness | AVPU, GCS |
+| Deterioration | Early warning scores (for example NEWS2) |
+| VTE risk | Hospital VTE risk assessment tools |
+| Delirium | 4AT, CAM |
+| Skin and wounds | Wound assessment charts |
+- **Validate** data (check unusual findings, re-measure, compare with other sources); **organise** data by system or framework; **document** accurately and promptly.
+
+## 3. Nursing diagnosis
+- A **nursing diagnosis** is a **clinical judgement about a person's, family's or community's response to actual or potential health problems or life processes**. It describes problems that nurses can treat independently – it is **different from a medical diagnosis**.
+| Medical diagnosis | Nursing diagnosis |
+|---|---|
+| Identifies the disease (pneumonia, diabetes, fractured femur) | Identifies the patient's response (ineffective airway clearance, risk for unstable blood glucose, impaired physical mobility) |
+| Made by a doctor | Made by a registered nurse |
+| Usually stays the same during the illness | Changes as the patient's responses change |
+- **NANDA International (NANDA-I)** publishes the standard list of nursing diagnoses (updated every few years; the 2024–2026 edition contains over 260 diagnoses grouped into 13 domains, such as health promotion, nutrition, elimination and exchange, activity/rest, perception/cognition, coping/stress tolerance, safety/protection and comfort).
+- **Types of nursing diagnoses**:
+  - **Problem-focused (actual)** – a problem present now (for example *Acute pain*).
+  - **Risk** – the patient is vulnerable to developing a problem (for example *Risk for infection*, *Risk for falls*).
+  - **Health promotion** – readiness to improve well-being (for example *Readiness for enhanced nutrition*).
+  - **Syndrome** – a cluster of diagnoses occurring together.
+- **Writing a diagnosis – PES format** (for problem-focused diagnoses):
+  - **P – Problem** (the NANDA-I label)
+  - **E – Etiology** (related factors – "related to")
+  - **S – Signs and symptoms** (defining characteristics – "as evidenced by")
+  - Example: *Ineffective airway clearance* **related to** thick secretions and weak cough **as evidenced by** crackles on auscultation, productive cough and SpO₂ 92 %.
+  - Risk diagnoses have no signs (the problem has not happened): *Risk for falls* **related to** postural hypotension and diuretic therapy.
+- **Prioritising** problems:
+  - **ABCs** (airway, breathing, circulation) first.
+  - **Maslow** – physiological needs and safety before higher needs.
+  - Actual problems usually before risk problems (unless the risk is serious and imminent).
+  - The patient's own priorities.
+- **Collaborative problems** – potential complications that nurses monitor and manage together with doctors (for example *Potential complication: haemorrhage* after surgery).
+
+## 4. Planning – goals and interventions
+### 4.1 Goals and expected outcomes
+- **Goals** describe the desired change in the patient's condition or behaviour. They must be **patient-centred** and **SMART**: Specific, Measurable, Achievable, Relevant, Time-bound.
+  - Poor: "Patient will feel better."
+  - Good: "Patient will report pain of 3/10 or less within 1 hour of analgesia." "Patient will walk 20 metres with a frame and one assistant by day 3."
+- **Short-term goals** (hours to days) and **long-term goals** (weeks to months).
+- **Nursing Outcomes Classification (NOC)** provides standard outcome measures.
+### 4.2 Nursing interventions
+- **Interventions** are actions to achieve the goals. **Nursing Interventions Classification (NIC)** lists standard interventions.
+- **Types**:
+  - **Independent** – nurse-initiated (positioning, skin care, education, monitoring).
+  - **Dependent** – require a doctor's order (giving medicines, IV fluids).
+  - **Collaborative/interdependent** – with other professionals (physiotherapy, dietitian).
+- Interventions should be **specific** (what, how often, by whom), **evidence-based**, and include **rationales** (why).
+- Involve the **patient and family** in planning; respect their preferences, culture and consent.
+
+## 5. Implementation
+- **Implementation** means carrying out the planned interventions.
+- **Before acting**: reassess the patient; check the plan is still appropriate; gather equipment; explain and obtain **consent**; ensure privacy; perform **hand hygiene**; identify the patient correctly (at least **two identifiers**).
+- **During**: perform interventions safely and competently; communicate; observe the patient's response; maintain dignity.
+- **After**: make the patient comfortable; dispose of waste safely; hand hygiene; **document** what was done and the response; report abnormal findings.
+- **Delegation**: registered nurses delegate suitable tasks using the **five rights of delegation** (right task, circumstances, person, direction/communication, supervision/evaluation) and remain accountable.
+
+## 6. Evaluation
+- **Evaluation** compares the patient's actual response with the expected outcomes.
+- **Questions**: Was the goal **met**, **partially met** or **not met**? Why? Is the diagnosis still valid? Should interventions be continued, modified or stopped? Are there new problems?
+- Evaluation is **continuous** – it restarts the cycle (reassessment).
+- Example: Goal – "Patient's SpO₂ will be ≥94 % on room air within 48 hours." Evaluation – "Goal partially met: SpO₂ 93 % on room air, crackles reduced; continue chest physiotherapy and deep breathing exercises; review in 24 hours."
+
+## 7. Writing care plans
+- A **nursing care plan** is the written record of the nursing process for a patient.
+- **Formats**: standardised (pre-printed) care plans, individualised care plans, **care pathways** (multidisciplinary plans for specific conditions), electronic care plans, and **concept maps** (used in education).
+- **Typical columns**:
+| Assessment (data) | Nursing diagnosis | Goal / expected outcome | Interventions | Rationale | Evaluation |
+|---|---|---|---|---|---|
+| Subjective: "It hurts to breathe deeply." Objective: RR 26/min, SpO₂ 91 %, productive cough, crackles right base, temperature 38.4 °C | Ineffective airway clearance related to retained secretions as evidenced by crackles, productive cough and SpO₂ 91 % | SpO₂ ≥94 % and clearer breath sounds within 48 hours | 1. Position upright (semi-Fowler's or high Fowler's). 2. Encourage deep breathing and coughing every 2 hours. 3. Give oxygen as prescribed to target SpO₂. 4. Encourage oral fluids 2–2.5 L/day unless restricted. 5. Monitor RR, SpO₂, temperature every 4 hours and report deterioration. 6. Give antibiotics and nebulisers as prescribed | 1. Improves lung expansion. 2. Mobilises secretions. 3. Corrects hypoxaemia. 4. Thins secretions. 5. Early detection of deterioration. 6. Treats infection and bronchospasm | Day 2: SpO₂ 95 % on 2 L/min, crackles reduced – partially met; continue and wean oxygen |
+- **Good care plans** are individualised, current (updated when the condition changes), clear, signed and dated, and shared with the team.
+
+## Summary
+- The nursing process (ADPIE) is a systematic, holistic, cyclical, patient-centred method of care.
+- Assessment collects subjective and objective data from many sources using interviews, observation, examination, measurement and tools (Braden, Morse, pain scales, MUST, GCS, NEWS2), organised by frameworks such as Gordon's patterns or the activities of living.
+- Nursing diagnoses (NANDA-I) describe the patient's response; types are problem-focused, risk, health promotion and syndrome; write them in PES format; prioritise by ABC and Maslow.
+- Planning sets SMART patient-centred goals and independent, dependent and collaborative interventions with rationales.
+- Implementation follows safe practice: reassess, consent, privacy, hand hygiene, identification, competent care, documentation, delegation with the five rights.
+- Evaluation judges whether goals were met and revises the plan.
+- Care plans record assessment, diagnosis, goals, interventions, rationales and evaluation.
+
+## Check your understanding
+1. What does ADPIE stand for?
+2. Distinguish subjective from objective data with examples.
+3. Name four standardised assessment tools and what they assess.
+4. How does a nursing diagnosis differ from a medical diagnosis?
+5. Write a PES-format nursing diagnosis for a patient with a painful surgical wound.
+6. Rewrite as a SMART goal: "Patient will drink more."
+7. Distinguish independent, dependent and collaborative interventions with examples.
+8. What questions are asked during evaluation?
+
+## Answers
+1. Assessment, Diagnosis, Planning, Implementation, Evaluation.
+2. Subjective: what the patient reports (for example "I feel sick"). Objective: what is observed or measured (for example vomiting 200 mL, pulse 110/min).
+3. Any four: Braden (pressure injury risk), Morse (falls risk), numeric rating scale (pain), MUST (malnutrition), GCS (consciousness), NEWS2 (deterioration), 4AT (delirium).
+4. A medical diagnosis identifies the disease and is made by a doctor; a nursing diagnosis identifies the patient's response to health problems, is made by a nurse and changes as the response changes.
+5. For example: Acute pain related to surgical incision as evidenced by pain score 7/10, guarding of the abdomen and reluctance to move.
+6. For example: "Patient will drink at least 1.5 litres of oral fluids in 24 hours, recorded on the fluid balance chart, by tomorrow 8 am."
+7. Independent: nurse-initiated (repositioning); dependent: requires an order (giving prescribed antibiotics); collaborative: with other professionals (mobilisation plan with the physiotherapist).
+8. Was the goal met, partially met or not met? Why? Is the diagnosis still valid? Should interventions continue, change or stop? Are there new problems?
+
+=== Unit 2 – Basic Clinical Procedures: Study Notes
+## What you will learn in this unit
+- Standard precautions and the aseptic non-touch technique (ANTT)
+- Wound assessment and aseptic wound dressing
+- Urinary catheterisation – assisting and catheter care
+- Nasogastric tube insertion – assisting, placement checks and care
+- Oxygen therapy
+- Nebulisation
+- Oral and nasal suctioning
+
+> Why this matters to you: these are among the most common procedures in any ward, ICU, nursing home or home-care setting. Done well, they relieve suffering and prevent complications; done poorly, they cause infections, injuries and even deaths (for example misplaced nasogastric tubes). Always work within your training, follow local policy, and ask for supervision when unsure.
+
+## 1. General principles for every procedure
+1. **Check** the order/care plan and local policy; know the procedure and your scope.
+2. **Identify** the patient with at least **two identifiers** (name and date of birth/hospital number) – check against the wristband.
+3. **Explain** the procedure, its purpose and what the patient will feel; obtain **informed consent** (verbal or written per policy); answer questions.
+4. **Privacy and dignity**: curtains/screens, cover the patient, chaperone where appropriate.
+5. **Hand hygiene** using the **WHO "My 5 Moments for Hand Hygiene"**: (1) before touching a patient, (2) before a clean/aseptic procedure, (3) after body fluid exposure risk, (4) after touching a patient, (5) after touching patient surroundings.
+6. **Prepare equipment**: check sterility, packaging integrity and expiry dates.
+7. **PPE** according to risk (gloves, apron/gown, mask, eye protection).
+8. **Position** the patient comfortably and safely; use good body mechanics (adjust bed height).
+9. **Perform** the procedure, observing the patient's response throughout.
+10. **After**: make the patient comfortable; dispose of **sharps** immediately into a sharps container (never recap needles) and waste according to biomedical waste rules; clean equipment; hand hygiene.
+11. **Document** and **report** findings and any problems.
+
+## 2. Asepsis and the aseptic non-touch technique (ANTT)
+- **Asepsis**: the absence of pathogenic micro-organisms.
+  - **Medical asepsis (clean technique)** – reduces the number and spread of micro-organisms (hand hygiene, cleaning, clean gloves).
+  - **Surgical asepsis (sterile technique)** – eliminates all micro-organisms from an area (operating theatre, insertion of central lines).
+- **ANTT®** (Aseptic Non Touch Technique, developed in the UK and used internationally) is a framework for safe aseptic practice:
+  - **Key-Parts**: the parts of equipment that, if contaminated, could cause infection (for example a needle tip, the inside of a dressing, the tip of a catheter, a syringe tip).
+  - **Key-Sites**: the parts of the patient (wounds, insertion sites, puncture sites).
+  - **Principle**: **identify and protect Key-Parts and Key-Sites** – never touch them directly, or only with sterile gloves/equipment.
+  - **Standard ANTT**: for technically simple, short procedures with few small Key-Parts (for example IV medication administration, simple dressings, cannulation) – **main aseptic field** (a clean tray), **non-sterile gloves** usually, non-touch of Key-Parts, micro-critical aseptic fields (caps, packaging).
+  - **Surgical ANTT**: for technically complex, long procedures or large/many Key-Parts (for example urinary catheter insertion, central line insertion, complex wounds) – **critical aseptic field** (sterile drape), **sterile gloves**, full barrier precautions as needed.
+- **Rules for a sterile field**: open packs away from yourself; only sterile items touch the sterile field; a 2.5 cm (1 inch) border is considered non-sterile; keep the field in sight and above waist level; do not reach across; if in doubt, consider it contaminated and replace.
+
+## 3. Wound care and aseptic dressing
+### 3.1 Wound types and healing
+- **Acute wounds**: surgical incisions, traumatic wounds (lacerations, abrasions), burns.
+- **Chronic wounds**: pressure injuries, venous leg ulcers, arterial ulcers, diabetic foot ulcers – fail to heal in an expected time (often >4–6 weeks).
+- **Healing by**: **primary intention** (edges brought together – sutures, staples, glue), **secondary intention** (open wound heals from the base – granulation), **tertiary intention** (delayed primary closure).
+- **Phases of healing**: **haemostasis** → **inflammation** (days 1–5) → **proliferation** (granulation, about days 3–21) → **maturation/remodelling** (weeks to a year or more).
+- **Factors delaying healing**: infection, poor blood supply, diabetes, smoking, malnutrition (low protein, vitamin C, zinc), older age, obesity, steroids, immunosuppression, pressure, moisture imbalance, repeated trauma, foreign bodies.
+### 3.2 Wound assessment
+- **Location**, **size** (length × width × depth in cm), **tissue type** in the wound bed:
+  - **Black** – necrotic (dead) tissue (eschar).
+  - **Yellow** – slough.
+  - **Red** – granulation tissue (healthy).
+  - **Pink** – epithelialisation (new skin).
+  - **Green** – infection.
+- **Exudate** (amount: none, low, moderate, high; type: serous – clear; sanguineous – bloody; serosanguineous; purulent – pus), **odour**, **wound edges** (rolled, undermined), **surrounding skin** (redness, swelling, maceration), **pain**.
+- **Signs of infection**: increasing pain, **redness** spreading (cellulitis), **swelling**, **warmth**, **pus**, odour, delayed healing, fever, wound breakdown – report and take a swab if ordered.
+- **TIME framework** for wound bed preparation: **T**issue (remove non-viable tissue), **I**nfection/inflammation (manage), **M**oisture balance, **E**dge (advancement of the wound edge).
+### 3.3 Aseptic dressing procedure (general steps)
+1. Check the care plan, previous assessment and any prescribed dressing; assess pain – give analgesia beforehand if needed.
+2. Identify the patient, explain, gain consent, ensure privacy, position for access.
+3. Hand hygiene; clean the trolley/tray; gather equipment (dressing pack, cleansing solution – usually **sterile 0.9 % sodium chloride** or as per policy, prescribed dressing, gloves, apron, waste bag, tape).
+4. Hand hygiene; apron; open the dressing pack using non-touch technique to create the aseptic field; add sterile items.
+5. Loosen the old dressing; remove it with clean gloves (or the disposal bag over the hand); **observe** the old dressing (exudate, odour); dispose; remove gloves; hand hygiene.
+6. Put on **sterile gloves** (or non-sterile with non-touch technique for simple wounds per local ANTT policy).
+7. **Assess the wound** (as above); measure or photograph as per policy (with consent).
+8. **Clean** only if necessary (visible debris, exudate): gently irrigate or wipe from the **cleanest area outwards** – for incisions, clean along the incision line from top to bottom using a new swab for each stroke; for open wounds, from the centre outwards. Avoid cotton wool (fibres).
+9. Apply the prescribed **dressing** – choose to maintain a **moist wound environment** (for example films, hydrocolloids, foams, alginates, hydrogels, antimicrobial dressings such as silver or honey according to the wound) and secure without excessive tension.
+10. Dispose of waste in the correct colour-coded bags; remove PPE; hand hygiene.
+11. Make the patient comfortable; **document** wound assessment, the procedure, products used, patient response and the next dressing date; report concerns.
+- **Suture/staple removal**: only when ordered (often 5–14 days depending on site); remove alternate sutures first to check healing; use a sterile suture cutter and forceps; apply adhesive strips if needed.
+
+## 4. Urinary catheterisation – assisting and catheter care
+- **Indications** for an indwelling urinary catheter (examples): acute urinary retention or obstruction, accurate measurement of urine output in critically ill patients, during and after certain surgeries, to assist healing of open sacral/perineal wounds in incontinent patients, end-of-life comfort. **Avoid unnecessary catheters** – catheter-associated urinary tract infection (CAUTI) is one of the commonest healthcare-associated infections.
+- **Types**: intermittent (in-and-out), indwelling (Foley) – urethral or suprapubic; sizes in **French/Charrière (Ch)** – use the **smallest size** that drains well (often 12–14 Ch for adults).
+### 4.1 Assisting with insertion (performed by trained staff using surgical ANTT)
+- Prepare: explain, consent, privacy, chaperone; hand hygiene; position (women supine with knees bent and apart; men supine with legs slightly apart); good lighting.
+- Equipment: sterile catheterisation pack, catheter of correct size and type, **sterile water-filled syringe** for the balloon (per manufacturer – often 10 mL), **sterile lubricant/anaesthetic gel** (single-use), cleansing solution (sterile saline or per policy), sterile gloves, drainage bag (closed system), securing device, specimen container if needed.
+- During insertion the assistant may: open packs aseptically, maintain the patient's position and comfort, hold the light, pass items without contaminating the sterile field, reassure the patient.
+- Key safety steps: inflate the balloon **only after urine flows** (to avoid inflating in the urethra); in men, the catheter is inserted fully before inflation; replace the foreskin after catheterising an uncircumcised man (to prevent **paraphimosis**); never force against resistance.
+- Document: indication, date, catheter type and size, balloon volume, batch/lot number, residual volume, urine appearance, any difficulties, review date.
+### 4.2 Catheter care (CAUTI prevention bundle)
+- **Hand hygiene** and gloves before handling the catheter or bag.
+- **Maintain a closed drainage system** – do not disconnect unnecessarily; take samples from the **sampling port** using ANTT.
+- Keep the **drainage bag below the level of the bladder** (but not on the floor) to prevent backflow; keep tubing free of kinks; secure the catheter to the thigh to prevent pulling.
+- **Empty the bag** regularly (when about two-thirds full) into a clean, separate container for each patient; avoid contact between the drainage tap and the container.
+- Daily **meatal hygiene** with soap and water (as part of routine washing).
+- Encourage oral fluids (unless restricted).
+- **Review the need daily** and **remove as soon as possible** (nurse-led removal protocols help).
+- **Observe and report**: reduced or no urine output (check for kinks, blockage), cloudy or offensive urine, blood, fever, pain, leakage around the catheter, signs of sepsis.
+
+## 5. Nasogastric (NG) tubes – assisting and care
+- **Uses**: enteral feeding when swallowing is unsafe (for example after stroke), giving medicines, decompression of the stomach (bowel obstruction, post-operative), gastric aspiration.
+- **Types**: fine-bore tubes for feeding (polyurethane/silicone); wide-bore (Ryle's) tubes for drainage/decompression.
+### 5.1 Insertion (by trained staff) – key points
+- Explain; agree a **stop signal** (for example raising a hand); position **upright** (high Fowler's) with head neutral/slightly flexed.
+- Measure the tube length using the **NEX** method: **N**ose tip → **E**arlobe → **X**iphisternum; mark this length.
+- Lubricate; insert along the floor of the nose; ask the patient to **swallow** (sips of water if safe) as the tube advances; stop if severe coughing, choking, cyanosis or distress (tube may be in the airway).
+- **Never** insert NG tubes in patients with **base-of-skull fractures** or severe facial trauma without specialist guidance.
+### 5.2 Confirming tube position – a critical safety step
+- **Misplaced NG tubes in the lungs** have caused serious harm and deaths; this is a "**never event**" in the UK when feeding through a misplaced tube.
+- **Accepted methods** (UK NHS Improvement/NPSA guidance, widely adopted):
+  1. **Aspirate testing with pH indicator strips**: obtain aspirate; **pH between 1 and 5.5** indicates gastric placement – safe to use (proceed per policy).
+  2. If pH >5.5 or no aspirate – do **not** use the tube; follow the local algorithm (reposition, wait and retest); a **chest X-ray** reviewed by a competent person is the definitive method.
+- **Unsafe methods – do NOT use**: the "**whoosh test**" (auscultation of injected air), testing aspirate with blue litmus paper, interpreting the absence of respiratory distress as proof of placement, or the appearance of aspirate alone.
+- **Check position**: after initial insertion, **before each feed or medicine**, after vomiting/coughing episodes, if the tube appears displaced (check the external length marking at the nostril), and at least once a day during continuous feeding.
+### 5.3 Care of a patient with an NG tube
+- Secure the tube (nasal bridle or tape) and **record the external length**; check daily.
+- **Nostril care**: clean, check for pressure damage; alternate the position of tape.
+- **Mouth care** regularly (the patient may not be eating).
+- Position the patient **upright at least 30–45°** during feeds and for 30–60 minutes after to reduce aspiration risk.
+- **Flush** the tube with water (usually 30 mL in adults, per policy) before and after feeds and between medicines to prevent blockage; use **enteral syringes** (ENFit) only – never IV syringes (to prevent wrong-route errors).
+- Give medicines only in suitable forms (liquids; do not crush modified-release or enteric-coated tablets – check with the pharmacist).
+- Monitor tolerance: nausea, vomiting, distension, diarrhoea, aspiration signs (coughing, breathlessness, fever), fluid balance, weight, blood glucose, electrolytes (**refeeding syndrome** risk in malnourished patients).
+
+## 6. Oxygen therapy
+- **Oxygen is a medicine** – it needs a prescription (except in emergencies, per protocol), with a **target saturation range**.
+- **Targets** (adapted from the British Thoracic Society): **94–98 %** for most acutely ill adults; **88–92 %** for patients at risk of hypercapnic respiratory failure (for example many COPD patients, severe obesity, neuromuscular disease) unless otherwise specified.
+### 6.1 Delivery devices
+| Device | Typical flow | Approximate FiO₂ | Notes |
+|---|---|---|---|
+| **Nasal cannula (prongs)** | 1–4 L/min (up to about 6) | About 24–40 % | Comfortable; can eat and talk; may dry the nose |
+| **Simple face mask** | 5–10 L/min | About 35–60 % | Minimum 5 L/min to avoid CO₂ rebreathing |
+| **Venturi mask (fixed performance)** | Colour-coded valves (24 %, 28 %, 31 %, 35 %, 40 %, 60 %) with specified flows | Accurate, fixed | Preferred for patients needing controlled oxygen (COPD) |
+| **Non-rebreather mask with reservoir bag** | 10–15 L/min (bag must stay inflated) | About 60–90 % | Emergencies, critically ill |
+| **High-flow nasal oxygen** | Up to 60 L/min, heated and humidified | 21–100 % | Specialist/critical care |
+| **Bag-valve-mask** | 15 L/min | High | Assisted ventilation |
+### 6.2 Safety
+- **Fire risk**: oxygen supports combustion – **no smoking** or naked flames, keep away from heat sources, avoid oil-based products on the face, display "No Smoking – Oxygen in use" signs; store cylinders upright and secured.
+- Check the **cylinder contents and labelling** (in many countries medical oxygen cylinders are **black with a white shoulder**; colour coding varies – always read the label), regulator, flowmeter and tubing.
+- **Humidification** for high flows or long-term use, or when secretions are thick.
+- **Monitor**: SpO₂, respiratory rate, effort, colour, consciousness, heart rate; **escalate** if oxygen needs are increasing; record oxygen device and flow on the observation chart.
+- **Too much oxygen** (hyperoxaemia) can be harmful in some patients (CO₂ retention, possibly worse outcomes in some conditions); **too little** causes hypoxia – aim for the target range.
+- **Skin care**: pressure damage behind ears and on the nose from tubing and masks – pad and check.
+
+## 7. Nebulisation
+- A **nebuliser** converts liquid medicine into a fine mist inhaled through a mask or mouthpiece – used for bronchodilators (salbutamol, ipratropium), steroids (budesonide), saline, some antibiotics.
+- **Procedure**:
+  1. Check the prescription (drug, dose, diluent, driving gas – **oxygen or air**: for patients at risk of hypercapnia, **air-driven nebulisers** with supplemental nasal oxygen are often used).
+  2. Identify the patient; explain; hand hygiene; position **upright**.
+  3. Record baseline observations (RR, pulse, SpO₂, peak flow if applicable).
+  4. Put the medicine into the nebuliser chamber (add saline to the prescribed volume if needed); attach to the mask or mouthpiece and to the gas source; set flow typically **6–8 L/min** (per device instructions) to produce a fine mist.
+  5. Ask the patient to breathe normally through the mouth; continue until the chamber is empty and sputtering (about 5–10 minutes).
+  6. Observe for side effects (salbutamol – tremor, palpitations, tachycardia; ipratropium – dry mouth, risk of glaucoma if the mist gets into eyes – use a mouthpiece if at risk).
+  7. Reassess and record observations after treatment; document; report lack of improvement.
+  8. **Clean** the nebuliser chamber (rinse, dry) after each use and replace per policy; single-patient use.
+- **Inhalers with spacers** are often as effective as nebulisers for mild–moderate asthma and are preferred where possible (fewer aerosols, faster).
+
+## 8. Oral and nasal suctioning
+- **Purpose**: remove secretions from the mouth, pharynx (or artificial airways) when the patient cannot clear them – to maintain a clear airway and prevent aspiration.
+- **Indications**: audible gurgling secretions, visible secretions, reduced SpO₂ with secretions, patients unable to cough (reduced consciousness, weakness, after stroke).
+- **Equipment**: suction source (wall or portable) with collection canister, tubing, **Yankauer (rigid) suction tip** for the mouth, **sterile suction catheters** (soft) for nasopharyngeal suction, gloves, apron, eye protection, mask, water to flush tubing, oxygen, pulse oximeter.
+- **Pressure**: use the **lowest effective pressure** – commonly **80–150 mmHg (about 11–20 kPa)** for adults (lower for children), per local policy.
+- **Procedure (oropharyngeal)**:
+  1. Explain; position semi-upright (or on the side if consciousness reduced); pre-oxygenate if needed.
+  2. Hand hygiene; PPE; check suction is working.
+  3. Insert the Yankauer gently along the side of the mouth to the back of the mouth (avoid deep insertion to prevent gagging and vomiting); apply suction while gently withdrawing.
+  4. **Limit each suction pass to about 10–15 seconds**; allow the patient to rest and re-oxygenate between passes.
+  5. Observe SpO₂, heart rate (vagal stimulation can cause bradycardia), colour and secretions (amount, colour, consistency, blood).
+  6. Flush tubing with water; dispose of single-use items; hand hygiene; mouth care; document.
+- **Nasopharyngeal suction** (trained staff): measure catheter length (tip of nose to earlobe), lubricate, insert without suction, apply suction on withdrawal with a gentle rotating motion; **avoid** in patients with base-of-skull fractures, nasal trauma or bleeding disorders unless specifically instructed.
+- **Complications**: hypoxia, bradycardia/arrhythmias, mucosal trauma and bleeding, vomiting and aspiration, laryngospasm, infection, anxiety.
+
+## Summary
+- Every procedure: check the order, identify, explain and consent, privacy, hand hygiene (WHO 5 Moments), equipment checks, PPE, safe positioning, observation, safe disposal, documentation.
+- ANTT protects Key-Parts and Key-Sites; Standard ANTT for simple procedures, Surgical ANTT (sterile field, sterile gloves) for complex ones.
+- Wounds: understand healing and delaying factors; assess size, tissue type, exudate, edges, surrounding skin, pain and infection; clean only if needed; choose dressings to maintain moist healing; document.
+- Urinary catheters: only when indicated; assist insertion aseptically; CAUTI bundle – closed system, bag below bladder, hygiene, daily review, early removal.
+- NG tubes: NEX measurement; confirm position with pH 1–5.5 or X-ray, never the whoosh test; check before every use; upright position; flush with enteral syringes; monitor for refeeding syndrome.
+- Oxygen: prescribed to target (94–98 % or 88–92 %); choose the right device; fire safety; monitor and escalate.
+- Nebulisers: correct drug and driving gas, upright position, observations before and after, clean equipment.
+- Suctioning: lowest effective pressure, 10–15 seconds per pass, monitor SpO₂ and heart rate, avoid nasal suction with skull fractures.
+
+## Check your understanding
+1. List the WHO 5 Moments for Hand Hygiene.
+2. What are Key-Parts and Key-Sites in ANTT? Give an example of each.
+3. Describe the colours of tissue in a wound bed and what they mean.
+4. In which direction should a surgical incision be cleaned?
+5. List six elements of a CAUTI prevention bundle.
+6. Why must the urinary catheter balloon be inflated only after urine flows?
+7. Describe the NEX measurement and the accepted methods for confirming NG tube placement.
+8. Which NG placement checks must NOT be used?
+9. What are the target oxygen saturations for most acutely ill adults and for patients at risk of hypercapnia?
+10. What is the maximum duration of a single suction pass, and which complications should you watch for?
+
+## Answers
+1. Before touching a patient; before a clean/aseptic procedure; after body fluid exposure risk; after touching a patient; after touching patient surroundings.
+2. Key-Parts are parts of equipment that must not be contaminated (for example a syringe tip or catheter tip); Key-Sites are parts of the patient (for example a wound or cannula insertion site).
+3. Black – necrotic tissue; yellow – slough; red – granulation (healthy); pink – epithelialisation (new skin); green – infection.
+4. Along the incision line from the cleanest area (top) to bottom, using a new swab for each stroke.
+5. Any six: insert only when indicated, aseptic insertion, closed drainage, bag below bladder and off the floor, no kinks, secure catheter, empty regularly with separate container, meatal hygiene, hand hygiene before handling, daily review and early removal.
+6. To make sure the balloon is in the bladder, not in the urethra, preventing urethral trauma.
+7. Measure from the nose tip to the earlobe to the xiphisternum. Confirm by aspirate with pH 1–5.5 on CE-marked pH strips; if not possible, chest X-ray interpreted by a competent person.
+8. The "whoosh" test (auscultating air), blue litmus paper, absence of respiratory distress, and the appearance of aspirate alone.
+9. 94–98 % for most acutely ill adults; 88–92 % for patients at risk of hypercapnia.
+10. About 10–15 seconds; hypoxia, bradycardia/arrhythmias, mucosal trauma and bleeding, vomiting/aspiration, laryngospasm, infection.
+
+=== Unit 3 – Medication Administration: Study Notes
+## What you will learn in this unit
+- The rights of medication administration
+- Giving oral medicines
+- Topical, eye, ear, nasal and inhaled medicines
+- Injection routes – awareness and assisting
+- Monitoring intravenous (IV) fluids
+- Medication errors: prevention and reporting
+
+> Why this matters to you: medication errors are a leading cause of avoidable harm in health care worldwide. WHO's third Global Patient Safety Challenge, "Medication Without Harm", aims to reduce severe avoidable medication-related harm. Every person who handles medicines – nurse, assistant, pharmacist, carer – has a part in keeping patients safe. Only give medicines that your role, training and local law allow.
+
+## 1. Legal and professional framework
+- Medicines are prescribed by authorised prescribers (doctors and, in some countries, nurse prescribers or pharmacists), dispensed by pharmacists and **administered** by authorised staff (registered nurses, midwives and others according to law and policy).
+- **Nursing assistants and allied staff** may help with medicines only as permitted by their job description and local policy (for example prompting or assisting with oral medicines in care homes), never independently with injections unless trained and authorised.
+- **Controlled drugs** (opioids and other narcotic or psychotropic substances) are governed by special laws (in India the **NDPS Act, 1985** and the Drugs and Cosmetics Act and Rules) – stored in locked cupboards, recorded in a register, checked and witnessed by two authorised staff.
+- **Never** administer a medicine you did not prepare yourself (except in specific team procedures), give medicines from an unlabelled container, or sign for a medicine you did not give.
+
+## 2. The rights of medication administration
+- Traditionally **five rights**, now often extended to **ten** or more:
+| Right | What to check |
+|---|---|
+| **1. Right patient** | At least **two identifiers** (name and date of birth/hospital number) checked against the wristband and the prescription; ask the patient to state their name; check allergy status |
+| **2. Right drug** | Compare the drug name on the label with the prescription **three times** (when taking it from storage, when preparing it, before giving it); watch for **look-alike sound-alike (LASA)** drugs |
+| **3. Right dose** | Calculate carefully; double-check high-risk calculations with a colleague; check units (mg vs microgram) – write "micrograms" and "units" in full to avoid 1000-fold or 10-fold errors |
+| **4. Right route** | Oral, sublingual, topical, inhaled, rectal, IM, SC, IV, enteral tube – never give a drug by a route it is not intended for |
+| **5. Right time** | Correct time and frequency; timing in relation to meals; time-critical medicines (for example insulin, Parkinson's medicines, antibiotics in sepsis, anti-epileptics) |
+| **6. Right documentation** | Record immediately **after** giving – never before; record omissions and reasons |
+| **7. Right reason (indication)** | Understand why the medicine is given; question unclear orders |
+| **8. Right response (evaluation)** | Monitor the effect and side effects (for example BP after antihypertensives, pain score after analgesia, blood glucose after insulin) |
+| **9. Right to refuse** | The patient (with capacity) may refuse; explain consequences; document and inform the prescriber |
+| **10. Right to information/education** | Explain the medicine, its purpose and key side effects |
+- Also check the **right form** (tablet, liquid – can it be crushed?), **expiry date** and **storage** (cold chain).
+- **Allergies**: always check and document allergies (and the type of reaction) before giving any medicine; patients with allergies often wear a **red wristband** (colour coding varies).
+- **High-alert medicines** (higher risk of severe harm if errors occur – Institute for Safe Medication Practices list): **insulin**, **anticoagulants** (heparin, warfarin, DOACs), **opioids**, **concentrated potassium chloride** and other concentrated electrolytes, **chemotherapy**, **neuromuscular blocking agents**, sedatives, IV digoxin, oral methotrexate (weekly dosing errors). Use **independent double checks**, standard concentrations, clear labelling and separate storage.
+
+## 3. Oral medicines
+- **Forms**: tablets, capsules, liquids (syrups, suspensions), sublingual and buccal tablets (absorbed directly through the mouth lining), orally disintegrating tablets.
+- **Procedure (medication round)**:
+  1. Hand hygiene; check the medication chart for each patient (drug, dose, route, time, last dose given, allergies, prescriber's signature).
+  2. Prepare **one patient at a time** – never pre-pour medicines for several patients.
+  3. Check the label against the chart three times; check expiry date.
+  4. Dispense without touching tablets (use the container cap or a medicine pot); measure liquids at **eye level** using an oral syringe or measuring cup.
+  5. Identify the patient; check allergies; explain the medicine.
+  6. Check relevant observations before certain drugs (for example **pulse before digoxin**, **BP before antihypertensives**, **blood glucose before insulin or oral hypoglycaemics**, **respiratory rate and sedation before opioids**).
+  7. Position the patient **upright**; give water; **stay until the medicine is swallowed** (unless self-administration has been assessed and approved).
+  8. Document immediately; observe for effects.
+- **Special points**:
+  - **Do not crush** modified-release (MR, SR, XL), enteric-coated or certain hazardous tablets; ask the pharmacist about alternatives.
+  - **Swallowing difficulty (dysphagia)**: request a swallowing assessment; use liquid forms or alternative routes as prescribed.
+  - Give medicines **with food or on an empty stomach** as directed (for example levothyroxine on an empty stomach).
+  - Sublingual GTN for angina – sit the patient down (may cause hypotension), check BP.
+
+## 4. Topical, eye, ear, nasal and inhaled medicines
+| Route | Key points |
+|---|---|
+| **Topical (skin)** | Gloves; clean the area; apply a thin layer as directed; **transdermal patches** (for example fentanyl, nicotine, GTN) – remove the old patch, rotate sites, record the site and time, avoid heat on fentanyl patches, fold and dispose of used patches safely |
+| **Eye drops and ointment** | Check which eye; head tilted back, patient looks up; pull down the lower eyelid to form a pocket; instil into the **lower conjunctival sac** without touching the eye; ask the patient to close the eye gently and press on the inner corner (**nasolacrimal occlusion**) for about 1–2 minutes; wait about 5 minutes between different drops; drops before ointment; one bottle per patient; note the opening date (many drops are discarded about 28 days after opening) |
+| **Ear drops** | Warm the bottle in the hand (cold drops cause dizziness); patient lies with the affected ear up; **adults – pull the pinna up and back; children under about 3 years – pull down and back**; instil along the canal wall; stay in position for a few minutes |
+| **Nasal drops/sprays** | Blow the nose first; tilt the head as directed; aim sprays slightly away from the nasal septum; never share devices |
+| **Metered-dose inhaler (MDI)** | Shake; breathe out fully; seal lips around the mouthpiece (or **spacer**); press once at the start of a **slow, deep breath**; hold the breath for about 10 seconds; wait 30–60 seconds between puffs; rinse the mouth after inhaled **steroids** (prevents oral thrush) |
+| **Dry powder inhaler (DPI)** | Load as per device; breathe out away from the device; take a **quick, deep, forceful breath** in; hold the breath; do not shake or breathe into the device |
+| **Rectal** | Privacy; left lateral position; lubricate; insert gently; ask the patient to retain |
+
+## 5. Injection routes – awareness and assisting
+- Injections must be given **only by trained, authorised staff**. Others may assist by preparing and positioning the patient, comforting, and ensuring safe sharps disposal.
+- **WHO safe injection principles**: a **new sterile syringe and needle for every injection** (auto-disable or re-use prevention syringes recommended); prefer single-dose vials; **never recap needles**; dispose immediately into a **puncture-proof sharps container** at the point of use (fill no more than three-quarters); hand hygiene; avoid unnecessary injections.
+| Route | Site examples | Angle | Typical volume (adult) | Notes |
+|---|---|---|---|---|
+| **Intradermal (ID)** | Inner forearm, upper arm (BCG, tuberculin skin test, rabies ID vaccine) | **10–15°**, bevel up | About 0.1 mL | Forms a small bleb |
+| **Subcutaneous (SC)** | Abdomen (avoid 5 cm around the navel), outer upper arm, front of thigh | **45–90°** depending on needle length and fat | Up to about 1–2 mL | Insulin, heparin/LMWH, some vaccines; **rotate sites**; do not rub after heparin |
+| **Intramuscular (IM)** | **Deltoid** (up to about 1 mL – vaccines), **vastus lateralis** (preferred in infants), **ventrogluteal** (preferred over dorsogluteal for larger volumes) | **90°** | Up to about 2–3 mL (site dependent) | Avoid the dorsogluteal site where possible (sciatic nerve risk); Z-track technique for irritant drugs |
+| **Intravenous (IV)** | Peripheral cannula or central line | — | — | Trained staff only; check patency, compatibility, rate; watch for phlebitis, extravasation and reactions |
+- **Assisting**: explain; check identity and allergies; position and expose the site while keeping dignity; reassure and distract (especially children); observe for **anaphylaxis** after injections and know where the **emergency kit** (adrenaline) is.
+- **Needlestick injury**: encourage gentle bleeding, **wash with soap and running water** (do not scrub or suck), **report immediately**, and get assessed for **post-exposure prophylaxis** (HIV PEP ideally within 2 hours and no later than 72 hours), hepatitis B status and follow-up tests.
+
+## 6. IV fluid monitoring
+- IV fluids (for example **0.9 % sodium chloride**, **Ringer's lactate/Hartmann's**, **5 % glucose**) are **prescribed medicines**.
+- **At each check**: confirm the prescription (fluid, volume, rate, additives), patient identity, bag label and expiry, clarity of fluid, intact bag, correct giving set (with an **infusion pump** where available).
+- **Calculating drip rates (gravity sets)**:
+  - **Drops per minute = (volume in mL × drop factor) ÷ time in minutes**.
+  - Common drop factors: **20 drops/mL** for many standard sets (some are 15 drops/mL), **60 drops/mL** for micro (paediatric) sets – check the packaging.
+  - Example: 1,000 mL over 8 hours with a 20 drops/mL set = (1,000 × 20) ÷ 480 ≈ **42 drops per minute**.
+  - **mL per hour** = volume ÷ hours (1,000 mL over 8 hours = 125 mL/hour).
+- **Monitor regularly** (for example hourly or per policy):
+  - **Rate** and volume infused; pump alarms.
+  - **Cannula site** using a **visual infusion phlebitis (VIP) score** – redness, pain, swelling, hardness (phlebitis); cool, swollen skin with leakage (**infiltration/extravasation**) – stop and report.
+  - **Fluid balance chart** – all input and output.
+  - **Fluid overload**: breathlessness, crackles, rising respiratory rate, falling SpO₂, oedema, raised BP – especially in older people and those with heart or kidney failure.
+  - **Dehydration/under-infusion**: thirst, dry mouth, low urine output, tachycardia, hypotension.
+  - Blood results (electrolytes, glucose, kidney function) as ordered.
+- **Cannula care**: record the insertion date; keep the dressing clean and intact; flush per policy; **remove when no longer needed** or at signs of phlebitis; review regularly according to local policy.
+
+## 7. Medication errors and reporting
+- A **medication error** is any preventable event that may cause or lead to inappropriate medication use or patient harm while the medication is in the control of the health professional, patient or consumer.
+- **Types**: wrong patient, drug, dose (including decimal and unit errors), route, time or frequency; omission; duplication; giving to an allergic patient; wrong rate; monitoring failure; prescribing and dispensing errors; expired drugs.
+- **Common causes**: illegible or ambiguous prescriptions, verbal orders, dangerous abbreviations ("U" for units read as "0"), LASA drugs, calculation errors, **interruptions**, fatigue, staffing pressure, unfamiliar drugs or devices, poor communication at transitions (admission, transfer, discharge), identification failures.
+- **Prevention**:
+  - Apply the rights of administration every time.
+  - **No-interruption zones** or "do not disturb" tabards during medication rounds.
+  - Write "units" in full; use leading zeros (0.5 mg) and **no trailing zeros** (5 mg, not 5.0 mg).
+  - **Independent double checks** for high-alert medicines.
+  - **Medication reconciliation** at admission, transfer and discharge.
+  - Barcode scanning and electronic prescribing where available.
+  - Separate storage of LASA drugs; "Tall Man" lettering (for example hydrOXYzine vs hydrALAZINE).
+  - Involve patients ("Ask me what this medicine is for").
+- **If an error occurs**:
+  1. **Check the patient** immediately – assess, monitor and minimise harm.
+  2. **Inform** the nurse in charge and the prescriber at once.
+  3. Follow instructions (antidote, monitoring).
+  4. **Report** through the incident reporting system promptly and honestly – report near misses too.
+  5. **Document** the facts in the record.
+  6. Be **open with the patient** (duty of candour/open disclosure).
+  7. Take part in learning (root cause analysis) in a **just culture** – learning, not blame, while addressing reckless behaviour.
+- **Adverse drug reactions (ADRs)** – harmful, unintended responses at normal doses – are reported to pharmacovigilance systems (in India the **Pharmacovigilance Programme of India, PvPI**; internationally through national centres to WHO's **VigiBase**).
+
+## Summary
+- Give medicines only within your legal role and training; controlled drugs need locked storage, registers and witnesses.
+- Apply the rights (patient, drug, dose, route, time, documentation, reason, response, refusal, information) plus form, expiry and storage; check allergies; double-check high-alert medicines.
+- Oral medicines: one patient at a time, check three times, measure accurately, upright position, watch the patient swallow, check observations for certain drugs, never crush MR or enteric-coated tablets.
+- Use correct techniques for skin, patches, eyes, ears, nose, inhalers (MDI with spacer, DPI) and rectal routes.
+- Injections (ID 10–15°, SC 45–90°, IM 90°) by authorised staff only; safe injection practice; manage needlestick injuries promptly.
+- IV fluids: check prescriptions, calculate rates (mL × drop factor ÷ minutes), monitor the site, fluid balance and signs of overload or dehydration.
+- Prevent errors; if one happens – check the patient, inform, report, document, be open, learn; report ADRs.
+
+## Check your understanding
+1. List ten rights of medication administration.
+2. When should the drug label be checked against the prescription?
+3. Name five high-alert medicines.
+4. Which observations should be checked before giving digoxin, antihypertensives, insulin and opioids?
+5. Why should modified-release tablets not be crushed?
+6. Describe how to instil eye drops correctly.
+7. How should the pinna be pulled for ear drops in an adult and in a young child?
+8. State the needle angles for intradermal, subcutaneous and intramuscular injections.
+9. Calculate the drip rate for 500 mL over 4 hours with a 20 drops/mL set.
+10. List the steps to take after a medication error.
+
+## Answers
+1. Right patient, drug, dose, route, time, documentation, reason, response, right to refuse, right to information.
+2. Three times – when taking it from storage, when preparing it and before giving it.
+3. Any five: insulin, anticoagulants, opioids, concentrated potassium chloride, chemotherapy, neuromuscular blockers, sedatives, oral methotrexate, IV digoxin.
+4. Digoxin – pulse; antihypertensives – BP; insulin – blood glucose; opioids – respiratory rate and sedation level.
+5. Crushing can release the whole dose at once (toxicity) or destroy a protective coating.
+6. Check which eye, tilt the head back, patient looks up, pull down the lower lid, instil into the lower conjunctival sac without touching the eye, close gently and press the inner corner for 1–2 minutes, wait 5 minutes between drops.
+7. Adult – up and back; child under about 3 years – down and back.
+8. Intradermal 10–15°; subcutaneous 45–90°; intramuscular 90°.
+9. (500 × 20) ÷ 240 ≈ 42 drops per minute.
+10. Check and monitor the patient, inform the nurse in charge and prescriber, follow instructions, report through the incident system, document, be open with the patient, take part in learning.
+
+=== Unit 4 – Specimens, Investigations and Peri-operative Care: Study Notes
+## What you will learn in this unit
+- Principles of specimen collection
+- Collecting urine, stool, sputum, swab and blood samples
+- Preparing patients for X-ray, ultrasound, CT/MRI and endoscopy
+- The pre-operative checklist
+- Post-operative observations and care
+- Blood transfusion checks – assisting
+
+> Why this matters to you: a wrong label, a contaminated sample or a missed pre-operative check can lead to a wrong diagnosis, a cancelled operation or even a fatal transfusion. These are areas where careful, systematic practice by every team member directly protects patients.
+
+## 1. Principles of specimen collection
+- **Most laboratory errors occur in the pre-analytical phase** (before testing) – wrong patient, wrong tube, poor sample, delays.
+- **General rules**:
+  1. Check the **request**: patient details, test, sample type, clinical information, special requirements (fasting, timing).
+  2. **Identify the patient** with two identifiers; explain; obtain consent.
+  3. Hand hygiene and **PPE**; treat all specimens as potentially infectious.
+  4. Use the **correct container** (sterile where needed) and volume; collect cultures **before antibiotics** where possible.
+  5. **Label at the bedside, immediately after collection, in front of the patient** – name, ID number, date of birth, date and **time of collection**, sample type/site, your initials (or barcode labels). Never pre-label or label away from the patient.
+  6. Close containers securely; place in a **sealed biohazard bag** with the request form in the separate pocket.
+  7. **Transport promptly** in the right conditions (room temperature, on ice, protected from light, within time limits).
+  8. Document the collection.
+
+## 2. Common specimens
+| Specimen | Key points |
+|---|---|
+| **Midstream urine (MSU)** | Clean the genital area; pass the first part of the stream into the toilet; collect the **middle** portion into a sterile container without touching the inside; send within about 2 hours or refrigerate per lab instructions |
+| **Catheter specimen (CSU)** | **Never from the drainage bag**; clean the sampling port and aspirate with a sterile syringe using ANTT (briefly clamp the tubing below the port if needed, then unclamp) |
+| **24-hour urine** | Discard the first void at the start time, then collect all urine for 24 hours including the final void at the end time; some containers contain preservatives – handle carefully |
+| **Stool** | Clean container; a walnut-sized portion (or about 5 mL liquid) using the scoop, free from urine and water; send promptly |
+| **Sputum** | Early morning, before eating; rinse the mouth with water; breathe deeply and cough from the chest (not saliva) into a sterile container; for TB, collect in a well-ventilated area away from others; national TB guidelines specify the number of samples |
+| **Wound swab** | Clean the wound with saline first; rotate the swab over about 1 cm² of viable tissue with enough pressure to express fluid (**Levine technique**); avoid pus and necrotic tissue; use transport medium |
+| **Throat swab** | Swab tonsils and the back of the throat, avoiding the tongue |
+| **Blood** | **Venepuncture** by trained staff; correct tubes and **order of draw** (commonly: blood cultures → citrate (light blue) → serum (red/gold) → heparin (green) → EDTA (lavender) → fluoride oxalate (grey)); invert tubes gently; never draw from an arm with a running infusion; blood cultures need strict asepsis (2 % chlorhexidine in 70 % alcohol for the skin, disinfect bottle tops) |
+| **Capillary blood glucose** | Wash and dry the hands; use the side of the fingertip; check meter quality control and strip expiry |
+
+## 3. Preparing patients for investigations
+- **General**: explain; consent (written for invasive procedures); check identity, allergies (contrast, latex), **pregnancy status** for women of reproductive age, kidney function for contrast studies, medicines (anticoagulants, diabetes medicines); fasting; remove metal for imaging; arrange transport and escort.
+| Investigation | Typical preparation (follow local protocols) |
+|---|---|
+| **Plain X-ray** | Remove metal from the area; gown; pregnancy check where relevant |
+| **Abdominal ultrasound** | Often **fasting about 6–8 hours** |
+| **Pelvic ultrasound (transabdominal)** | **Full bladder** – drink about 1 litre of water an hour before and do not void |
+| **CT with contrast** | Kidney function (eGFR), allergy history, metformin guidance per protocol, IV cannula, hydration; observe for contrast reactions |
+| **MRI** | **Safety screening** – pacemakers and other implants, cochlear implants, metal fragments (especially in the eyes), aneurysm clips, pregnancy, claustrophobia; remove all metal, cards, phones, hearing aids and patches with metal; ear protection |
+| **Upper GI endoscopy** | **Nil by mouth** about 6 hours for food and 2 hours for clear fluids (per protocol); consent; remove dentures; if sedated – escort home and no driving for 24 hours |
+| **Colonoscopy** | **Bowel preparation** (low-residue diet, prescribed laxatives, clear fluids); watch hydration and electrolytes, especially in older people |
+- **After procedures**: observe vital signs and consciousness after sedation; watch for complications (bleeding, severe pain after endoscopy, contrast reactions); allow eating only after the gag reflex returns following throat spray.
+
+## 4. Pre-operative care and checklist
+### 4.1 Preparation
+- **Assessment**: history, allergies, medicines (anticoagulants, antiplatelets, diabetes medicines, herbal remedies), previous anaesthetics, smoking and alcohol, **VTE risk**, pressure injury risk, nutrition, frailty, cognition; baseline observations, weight and height.
+- **Investigations** as ordered (blood count, group and cross-match, kidney function, glucose, coagulation, ECG, chest X-ray).
+- **Education**: what to expect, pain control, breathing and leg exercises, early mobilisation.
+- **Fasting** (ASA and many national guidelines for healthy adults having elective surgery): **solids until 6 hours** before anaesthesia, **clear fluids until 2 hours** before (some guidelines now allow up to 1 hour), **breast milk 4 hours** for infants – follow local anaesthesia instructions.
+- **Skin**: shower on the day or the day before; **remove hair only if necessary, with clippers** – razors increase surgical site infection.
+- **Medicines**: give or withhold as the anaesthetist instructs.
+- **Consent** by the surgeon – signed, dated, correct procedure and side.
+- **Site marking** by the surgeon with an indelible marker, with the patient involved, especially for left/right, levels or digits.
+### 4.2 Ward-to-theatre checklist
+| Item | Check |
+|---|---|
+| Identity | Wristband(s) match notes and consent |
+| Consent and site marking | Signed; correct procedure; mark visible |
+| Allergies | Documented; allergy band |
+| Fasting | Time of last food and fluid |
+| Observations | Recent vital signs; blood glucose for diabetics |
+| Weight and height | Recorded |
+| Investigations | Results available; blood cross-matched if needed |
+| Medicines | Pre-medication given; anticoagulant status; regular medicines given or withheld as instructed |
+| Jewellery, prostheses, make-up | Removed or taped; dentures, hearing aids, glasses, contact lenses documented; nail varnish removed (affects pulse oximetry) |
+| Bladder | Emptied or catheter in place |
+| Gown | Worn |
+| Pregnancy status | Checked where policy requires |
+| Pressure and VTE measures | Assessed; stockings or other measures as prescribed |
+| Notes and imaging | Go with the patient |
+| Signatures | Ward nurse and receiving theatre nurse |
+- **In theatre**: the **WHO Surgical Safety Checklist** – **Sign In** (before induction), **Time Out** (before incision), **Sign Out** (before leaving the operating room).
+
+## 5. Post-operative observations and care
+- **Handover from recovery**: procedure, anaesthesia, events, blood loss, fluids, drains, catheters, analgesia, antiemetics, observations and instructions (position, diet, mobilisation, monitoring, VTE prophylaxis, antibiotics).
+- **Frequency** (example – follow local policy): every **15 minutes for the first hour**, every **30 minutes for 2 hours**, **hourly for 2–4 hours**, then **4-hourly** if stable – more often if unstable.
+- **Observe**:
+  - **Airway and breathing**: respiratory rate, SpO₂, oxygen, colour (opioid respiratory depression).
+  - **Circulation**: pulse, BP, capillary refill, skin colour and temperature.
+  - **Consciousness and sedation score**.
+  - **Temperature**: hypothermia early (warm the patient); fever later (infection).
+  - **Pain** at rest and on movement.
+  - **Nausea and vomiting** (PONV).
+  - **Wound and drains**: bleeding, haematoma, drainage amount and colour.
+  - **Fluid balance** and **urine output** (aim for at least about **0.5 mL/kg/hour** in adults).
+  - **Neurovascular checks** of limbs after orthopaedic or vascular surgery.
+  - **Early warning score** – escalate on triggers.
+| Complication | Signs | Action |
+|---|---|---|
+| **Haemorrhage/shock** | Tachycardia, hypotension, pallor, cold clammy skin, restlessness, more drainage or swelling, low urine output | Call for help, ABCDE, oxygen, pressure on external bleeding, lie flat, IV fluids as ordered, inform surgeon |
+| **Respiratory depression** | Low RR and SpO₂, drowsiness, pinpoint pupils | Stimulate, support airway, oxygen, call for help, naloxone as prescribed |
+| **Atelectasis/pneumonia** | Fever, breathlessness, cough, crackles | Deep breathing, coughing, early mobilisation, physiotherapy |
+| **Urinary retention** | Unable to void, distended bladder | Help to void, bladder scan, catheterise as ordered |
+| **DVT/PE** | Calf pain or swelling; sudden breathlessness, chest pain | Prevent with mobilisation, leg exercises, hydration, stockings, LMWH as prescribed; report urgently |
+| **Wound infection or dehiscence** | Redness, pus, fever; wound opening | Report; cover a dehisced wound with a sterile moist dressing and call the surgeon |
+| **Paralytic ileus** | Distension, absent bowel sounds, vomiting | Nil by mouth, NG tube as ordered, IV fluids |
+| **Delirium** | Acute confusion, especially in older people | Find causes, reorientate, involve family, avoid unnecessary sedatives |
+- **Enhanced Recovery After Surgery (ERAS)**: shorter fasting, carbohydrate drinks, minimally invasive surgery, opioid-sparing analgesia, early eating and mobilisation, early removal of drains and catheters – faster recovery with fewer complications.
+
+## 6. Blood transfusion checks – assisting
+- **ABO-incompatible transfusion** (wrong blood to the wrong patient) can be fatal; most errors are **identification failures** at sampling or at the bedside.
+### 6.1 Before transfusion
+- **Valid prescription** and indication; **informed consent**; baseline observations.
+- **Cross-match sample**: positive identification at the bedside and **labelling at the bedside immediately**; many systems require **two separate samples** for patients without a historical blood group.
+- **Collect** the unit with the correct documentation; start promptly (many guidelines: red cells started within 30 minutes of removal from controlled storage and completed within **4 hours**).
+### 6.2 Bedside check (two trained staff or an electronic system, per policy)
+1. Ask the patient (if able) to state their **full name and date of birth**; check against the **wristband**.
+2. Check the wristband details against the **compatibility label** on the bag and the **prescription**.
+3. Check the **bag**: blood group and unit number match the compatibility label; component type matches the prescription; **special requirements** (irradiated, CMV-negative) met; **expiry**; bag intact – no leaks, clots, discolouration.
+4. Sign the transfusion record.
+- **Never** check away from the bedside, check two patients' units together, or rely on the bed number.
+### 6.3 During and after
+- Use a **blood administration set with a filter**; never add medicines to blood; flush only with 0.9 % sodium chloride.
+- **Observations**: pulse, BP, temperature, respiratory rate (and SpO₂) **before starting**, **15 minutes after starting** each unit and **at the end** – more often if concerned; watch the patient closely in the first 15 minutes.
+- **Signs of a reaction**: fever, chills, rigors, rash, itching, flushing, breathlessness, wheeze, chest or loin pain, hypotension, tachycardia, anxiety, dark urine, bleeding.
+- **If a reaction is suspected**:
+  1. **Stop the transfusion immediately**; keep the line open with 0.9 % saline through a new giving set.
+  2. Recheck the patient's identity against the bag.
+  3. **Call the doctor**; ABCDE; treat (anaphylaxis – IM adrenaline).
+  4. Return the bag and set to the blood bank with samples as per protocol.
+  5. Document and report to **haemovigilance** (in India the **Haemovigilance Programme of India**).
+- Watch for **transfusion-associated circulatory overload (TACO)** – breathlessness, hypertension, crackles – especially in older people and those with heart or kidney disease.
+- **Document** unit numbers, start and end times, observations and any reaction.
+
+## Summary
+- Most laboratory errors are pre-analytical – check requests, identify patients, use correct containers, label at the bedside after collection and transport correctly.
+- Collect MSU, CSU (never from the bag), 24-hour urine, stool, sputum, swabs and blood correctly (order of draw; asepsis for cultures).
+- Prepare patients for imaging and endoscopy: fasting, full bladder, contrast checks, MRI safety screening, bowel preparation, escort after sedation.
+- Pre-operative care: assessment, education, fasting (solids 6 h, clear fluids 2 h), clippers, consent, site marking and the checklist; the WHO Surgical Safety Checklist in theatre.
+- Post-operative care: structured handover, frequent observations, pain, PONV, wound and drains, fluid balance and urine output, early warning scores; recognise haemorrhage, respiratory depression, DVT/PE, infection, ileus and delirium; ERAS.
+- Transfusion: identification at sampling and bedside; observations before, at 15 minutes and at the end; stop immediately for a reaction and report to haemovigilance.
+
+## Check your understanding
+1. Where do most laboratory errors occur?
+2. Why must specimens be labelled at the bedside after collection?
+3. How should a catheter specimen of urine be collected?
+4. Describe how to collect a good sputum sample.
+5. What safety screening is needed before an MRI?
+6. State common fasting times before elective surgery.
+7. Why are clippers preferred to razors for pre-operative hair removal?
+8. List eight items on a pre-operative checklist.
+9. What are the signs of post-operative haemorrhage?
+10. When are observations done during a transfusion, and what do you do if a reaction occurs?
+
+## Answers
+1. In the pre-analytical phase (before testing).
+2. To prevent wrong-patient labelling errors.
+3. From the sampling port with a sterile syringe using ANTT after cleaning the port – never from the drainage bag.
+4. Early morning before eating, rinse the mouth with water, breathe deeply and cough from the chest into a sterile container, avoid saliva, in a well-ventilated area.
+5. Screening for pacemakers and implants, metal fragments, clips, pregnancy and claustrophobia; remove all metal objects, cards, phones and hearing aids.
+6. Solids until about 6 hours before; clear fluids until about 2 hours before (per local guidance).
+7. Razors cause tiny cuts that increase surgical site infection.
+8. Any eight: identity bands, consent, site marking, allergies, fasting times, observations, weight and height, investigations and cross-match, medicines, jewellery and prostheses, bladder emptied, gown, pregnancy status, VTE and pressure measures, notes and imaging, signatures.
+9. Tachycardia, hypotension, pallor, cold clammy skin, restlessness, more drainage or wound swelling, low urine output.
+10. Before starting, 15 minutes after starting each unit and at the end. For a reaction: stop, keep the line open with saline, recheck identity, call the doctor, ABCDE and treat, return the bag, document and report.
+
+=== Unit 5 – Documentation and Handover: Study Notes
+## What you will learn in this unit
+- Principles of good documentation
+- Nursing notes and care records
+- Observation and other charts
+- Handover using SBAR and other tools
+- Legal aspects of records
+- Electronic nursing records
+
+> Why this matters to you: "If it isn't documented, it wasn't done." Records are how the team communicates, how care continues between shifts, and how you are protected if your care is questioned. Poor handover is one of the most common causes of preventable harm.
+
+## 1. Purposes of documentation
+- **Communication** between team members and shifts.
+- **Continuity and coordination** of care.
+- **Legal record** – evidence in complaints, inquiries and courts.
+- **Accountability**.
+- **Quality improvement, audit and accreditation** (NABH, JCI).
+- **Research and education**.
+- **Billing and insurance**.
+- **Statistics and planning**.
+
+## 2. Principles of good documentation
+- Records must be **factual, objective, accurate, complete, contemporaneous, legible and attributable**:
+  - **Factual and objective**: what you saw, heard, measured and did; describe behaviour rather than labels ("shouting and throwing cups", not "aggressive"); quote the patient where helpful.
+  - **Complete**: assessments, interventions, responses, communications, advice, refusals.
+  - **Contemporaneous**: write as soon as possible after the event; never in advance.
+  - **Legible and clear**: approved abbreviations only; no jargon or offensive remarks.
+  - **Attributable**: **date, time (24-hour clock), signature, printed name and designation** on every entry.
+  - **Chronological**; a late entry is clearly marked "**late entry**" with the current date and time and the time it refers to.
+- **Correcting errors**: **one line through the error** so it stays readable, write "error" (per policy), date, time and sign. **Never** use correction fluid, erase, scribble out, tear out pages or leave blank spaces. Electronic records use the amendment function – the original stays in the audit trail.
+- **Do not**: write for someone else, sign for care you did not give, alter records after a complaint or incident, add opinions or blame, or write "as before" without assessing.
+- **Confidentiality**: keep records secure; lock screens; access only for care.
+
+## 3. Nursing notes and care records
+- **Nursing records include**: admission assessment, care plans, risk assessments (falls, pressure injury, nutrition, VTE), progress notes, observation charts, medication records, fluid balance, wound charts, consent forms, incident reports, discharge plans.
+- **Progress note formats**:
+| Format | Structure |
+|---|---|
+| **SOAP / SOAPIE** | **S**ubjective, **O**bjective, **A**ssessment, **P**lan, (**I**ntervention, **E**valuation) |
+| **DAR (focus charting)** | **D**ata, **A**ction, **R**esponse |
+| **PIE** | **P**roblem, **I**ntervention, **E**valuation |
+| **Narrative** | Chronological account |
+| **Charting by exception** | Only deviations from standards recorded |
+- **Example (SOAPIE)**:
+  - *S*: "My chest feels tight and I can't catch my breath."
+  - *O*: RR 28/min, SpO₂ 89 % on room air, pulse 112/min, audible wheeze, accessory muscle use.
+  - *A*: Acute breathlessness, possible asthma exacerbation; NEWS2 7.
+  - *P*: Sit upright, oxygen to target, urgent medical review, nebuliser as prescribed.
+  - *I*: Positioned upright; oxygen started; doctor informed at 14:10 using SBAR, attended 14:15; salbutamol nebuliser at 14:20.
+  - *E*: 14:40 – RR 22/min, SpO₂ 95 %, wheeze reduced, feels better; continue hourly observations.
+  - Signed, name, designation, date and time.
+
+## 4. Charts
+| Chart | Key points |
+|---|---|
+| **Observation / early warning score chart** | Temperature, pulse, respiratory rate, BP, SpO₂, oxygen, consciousness, pain; **NEWS2/PEWS/MEOWS** score and escalation |
+| **Fluid balance chart** | All intake (oral, IV, enteral) and output (urine, vomit, drains, stool, NG aspirate) with times; 24-hour totals and running balance |
+| **Medication administration record** | Signed when given; codes for omissions with reasons |
+| **Neurological observation chart** | GCS, pupils, limb power – head injury, stroke, neurosurgery |
+| **Blood glucose chart** | Values, times, insulin, hypoglycaemia actions |
+| **Pain chart** | Scores, interventions, reassessment |
+| **Repositioning/skin chart (SSKIN)** | Surface, Skin inspection, Keep moving, Incontinence/moisture, Nutrition |
+| **Food and fluid chart** | For patients at nutritional risk |
+| **Bowel chart** | Frequency and type (Bristol Stool Chart types 1–7) |
+| **Wound chart** | Size, tissue, exudate, dressing, review date |
+| **Intentional rounding** | Regular checks of pain, position, personal needs and call bell in reach |
+- **Charts only help if abnormal values are acted on** – follow the escalation guidance and record whom you told, when and the outcome.
+
+## 5. Handover
+- **Handover** is the transfer of professional responsibility and accountability for some or all aspects of a patient's care – at shift change, transfer between wards, to theatre or investigations, and at discharge.
+- Poor handover leads to omissions, delays, duplication and harm; WHO recommends **standardised handover**.
+### 5.1 SBAR
+| Element | Content | Example |
+|---|---|---|
+| **S – Situation** | Who you are, the patient, what is happening now | "This is Asha, staff nurse, Ward 4. I'm calling about Mr Ramesh Kumar, 68, bed 12. His BP has dropped to 82/50 and he is confused." |
+| **B – Background** | Relevant history and treatment | "He had a bowel resection this morning and is on a morphine pump. BP was 130/80 at 2 pm." |
+| **A – Assessment** | Your findings and concern | "Pulse 124, RR 26, SpO₂ 93 % on 2 L; the drain has 400 mL fresh blood in an hour; NEWS2 is 9. I think he is bleeding." |
+| **R – Recommendation/Request** | What you need and by when | "Please come and see him now. Shall I start IV fluids and send a cross-match?" – read back instructions |
+### 5.2 Other tools and practice
+- **I-PASS**: **I**llness severity, **P**atient summary, **A**ction list, **S**ituation awareness and contingency planning, **S**ynthesis by receiver.
+- **ISBAR** adds **I**dentify yourself and the patient.
+- **Bedside handover** involves the patient and family and allows visual checks; keep sensitive details private.
+- **Good practice**: protected time, few interruptions, face to face where possible, sickest patients first, pending tasks and results, risks (falls, allergies, resuscitation status, infection precautions), safeguarding concerns; the receiver asks questions and reads back key actions.
+
+## 6. Legal aspects of records
+- **Records are legal documents** – courts, consumer forums, police (medico-legal cases), insurers, regulators and patients may request them.
+- The physical record belongs to the hospital, but the **information is the patient's**, who usually has a right of access and copies.
+- Share information only with those involved in care or with consent, unless the law requires otherwise (notifiable diseases, court orders, child protection, serious risk to others).
+- In negligence cases, care is judged largely by what is recorded.
+- **Medico-legal cases** (road accidents, assaults, burns, poisoning, suspected abuse, unnatural deaths): record arrival time, history in the patient's own words, exact injury descriptions with body diagrams, police intimation and belongings; preserve evidence.
+
+> In India: Indian Medical Council regulations (applied by the National Medical Commission) require indoor patient records to be kept for **3 years** and copies to be supplied within **72 hours** of a request; many hospitals keep records longer (medico-legal records until the case closes, and longer under NABH guidance and state rules). The **Consumer Protection Act, 2019** covers deficient services; the **Digital Personal Data Protection Act, 2023** covers digital personal data; the **Mental Healthcare Act, 2017** gives patients rights of access and confidentiality; the Indian Nursing Council and State Nursing Councils set standards for nursing records.
+
+- **Internationally**: HIPAA (USA), GDPR and the UK Data Protection Act 2018 govern health records; professional codes such as the UK NMC Code and the ICN Code of Ethics for Nurses require accurate record-keeping.
+
+## 7. Electronic nursing records
+- **Electronic health records** and nursing information systems provide assessment templates, care plans, **eMAR with barcode scanning**, observation charts with automatic early warning scores and alerts, fluid balance totals, handover reports and audit data.
+- **Advantages**: legible, available in many places, real-time results, decision-support alerts (allergies, interactions, deterioration), fewer transcription errors, audit trails.
+- **Risks**: downtime, alert fatigue, copy-paste errors, documentation burden, privacy breaches, wrong-patient selection.
+- **Good practice**:
+  - Use **your own login**; never share passwords; lock or log out when leaving.
+  - Confirm the **correct patient** on screen.
+  - Do not **copy and paste** old notes without updating them.
+  - Enter data at the time of care; consider alerts properly.
+  - Use paper downtime procedures when systems fail and back-enter later.
+  - Open records **only for patients in your care** – every access is logged.
+- In India, the **Ayushman Bharat Digital Mission (ABDM)** links records to the **ABHA** health ID with the patient's consent.
+
+## Summary
+- Documentation supports communication, continuity, legal protection, accountability, quality and data.
+- Good records are factual, objective, accurate, complete, contemporaneous, legible, attributable and chronological; correct errors with a single line; never alter.
+- Nursing records include assessments, care plans, risk tools, progress notes (SOAPIE, DAR, PIE) and charts – always act on abnormal results and record escalation.
+- Hand over with SBAR or I-PASS, at the bedside where possible, with protected time and read-back.
+- Records are legal documents – follow confidentiality, access, medico-legal and retention rules (India: 3 years, copies within 72 hours; DPDP Act 2023).
+- Electronic records: own login, correct patient, no copy-paste, timely entry, downtime procedures, access only for care.
+
+## Check your understanding
+1. List six purposes of nursing documentation.
+2. What does "contemporaneous" mean?
+3. How should an error in a paper record be corrected?
+4. Write a SOAP note for a patient with post-operative pain.
+5. What must a fluid balance chart include?
+6. What does SBAR stand for? Give an example of each part.
+7. What is I-PASS?
+8. Why do records matter so much in negligence cases?
+9. List five rules for using electronic nursing records safely.
+
+## Answers
+1. Any six: communication, continuity, legal record, accountability, quality and audit, accreditation, research and education, billing, statistics.
+2. Written at the time of the event or as soon as possible afterwards.
+3. One line through it so it stays readable, write "error" (per policy), date, time and sign; never erase, use correction fluid or remove pages.
+4. For example: S – "My wound hurts, 8 out of 10." O – grimacing, guarding, pulse 104, BP 140/90, dressing dry. A – post-operative pain not controlled. P – give prescribed analgesia, reposition, reassess in 30 minutes, inform the doctor if still above 4.
+5. All intake (oral, IV, enteral) and output (urine, vomit, drains, stool, NG aspirate) with times, 24-hour totals and running balance.
+6. Situation, Background, Assessment, Recommendation – examples as in the table.
+7. A structured handover tool: Illness severity, Patient summary, Action list, Situation awareness and contingency planning, Synthesis by receiver.
+8. Courts judge care mainly from the record; missing or poor records suggest care was not given and weaken the defence.
+9. Own login, never share passwords, lock or log out, confirm the correct patient, avoid copy-paste, document at the time of care, use downtime procedures, access only patients in your care.
+
+=== Practical Guide – Nursing Foundations & Clinical Procedures
+## How to use this guide
+Practise each skill in the skills laboratory on manikins and simulated patients, then perform it under supervision in clinical areas. Work only within your scope of practice and local policies. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Writing a care plan
+- ★ Performs a holistic assessment (or case study) using a framework (Roper–Logan–Tierney or Gordon) and at least three risk tools (for example Braden, Morse, MUST).
+- ★ Writes a care plan with prioritised PES-format nursing diagnoses, SMART goals, interventions with rationales and an evaluation.
+- Updates the care plan after reassessment.
+
+## 2. Aseptic dressing
+- ★ Performs an aseptic wound dressing using ANTT: hand hygiene, protection of Key-Parts and Key-Sites, wound assessment, cleaning only when needed in the correct direction, the prescribed dressing, safe disposal and documentation.
+- Removes sutures or staples when ordered.
+
+## 3. Oxygen and nebuliser set-up
+- ★ Sets up oxygen with the correct device and flow for a prescribed target saturation; checks the supply; explains fire safety; monitors and records SpO₂.
+- ★ Sets up and gives a nebuliser (simulated prescription): correct drug and driving gas, upright position, observations before and after, cleaning.
+- Teaches MDI-with-spacer technique.
+
+## 4. Oral suction
+- ★ Performs oropharyngeal suction on a manikin: equipment check, PPE, correct pressure, Yankauer technique, no more than 10–15 seconds per pass, re-oxygenation, monitoring SpO₂ and heart rate, documentation.
+
+## 5. Medication round simulation
+- ★ Conducts a simulated medication round: rights of administration, allergy checks, observations before specific drugs, one patient at a time, watching swallowing, correct documentation.
+- Calculates doses and IV drip rates correctly.
+- Demonstrates eye drops, ear drops, topical medicines and transdermal patches.
+- ★ Describes the actions after a medication error and completes a simulated incident report.
+
+## 6. Injection technique on a model
+- Demonstrates ID, SC and IM technique on a model (angles, sites, volumes) with safe sharps disposal and no recapping, where included in the learner's scope of training.
+- Describes immediate needlestick injury management.
+
+## 7. Specimens, pre-operative checklist and transfusion
+- ★ Collects and labels specimens at the bedside (MSU, CSU from the sampling port, sputum, wound swab) and packages them for transport.
+- ★ Completes a pre-operative checklist for a simulated patient and hands over to theatre staff.
+- Performs post-operative observations at the correct frequency and escalates abnormal findings.
+- ★ Demonstrates the bedside transfusion identity check with a colleague and describes observations and actions for a suspected reaction.
+
+## 8. Documentation and handover
+- ★ Writes a SOAPIE note and completes observation and fluid balance charts accurately.
+- ★ Gives an SBAR handover for a deteriorating patient with read-back of instructions.
+
+## Self-check: am I ready?
+- I can use the nursing process to assess, plan, implement and evaluate individual care.
+- I perform clinical procedures safely, aseptically and with dignity.
+- I follow the rights of medication administration and report errors openly.
+- I collect specimens correctly and prepare patients safely for investigations, surgery and transfusion.
+- I document accurately and hand over clearly using SBAR.

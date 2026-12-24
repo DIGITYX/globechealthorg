@@ -1,0 +1,725 @@
+SUBJECT: Hospital Support Services
+
+=== Unit 1 – Housekeeping and Environmental Cleaning: Study Notes
+## What you will learn in this unit
+- The role of housekeeping in infection prevention and patient experience
+- Principles and methods of cleaning
+- Cleaning agents and disinfectants
+- Area risk zoning and cleaning schedules
+- Spill management (blood and body fluids, mercury, chemicals)
+- Terminal cleaning and pest control
+- Quality checks and audits
+
+> Why this matters to you: dirty surfaces and equipment spread hospital-acquired infections such as MRSA, C. difficile and multidrug-resistant Gram-negative bacteria – germs can survive on surfaces for weeks or months. A clean, safe, pleasant environment also makes patients feel cared for. Housekeeping staff are an essential part of the infection prevention team.
+
+## 1. Role of housekeeping
+- **Objectives**: a clean, safe, hygienic and attractive environment; **prevention of infection**; safety from hazards (wet floors, sharp objects, chemicals); comfort and dignity for patients; supporting staff efficiency; protecting buildings and equipment.
+- **Scope**: patient areas (wards, ICUs, OTs, isolation rooms), public areas (corridors, waiting areas, toilets, lifts), offices, kitchens, laboratories, external areas; linen handling at the point of use; waste collection; pest control coordination; furnishing and décor.
+- **Organisation**: housekeeping manager/executive housekeeper, supervisors, housekeeping attendants (sanitary workers), often outsourced with hospital monitoring; close links with the **infection prevention and control (IPC) committee**, nursing, engineering and biomedical waste teams.
+
+## 2. Principles of cleaning
+- **Cleaning before disinfection**: cleaning removes dirt and organic matter (blood, body fluids) that **protect germs and inactivate disinfectants**. Most surfaces need only **detergent and water**; disinfection is added for high-risk areas, outbreaks and contamination.
+- **Clean from clean to dirty** – e.g. bed area before toilet.
+- **Clean from top to bottom** – high surfaces before low surfaces and the floor last.
+- **Clean from the far end towards the exit** so you do not walk over cleaned areas.
+- **Use the "S"-shaped (figure-8) wiping pattern** without going over the same area twice; fold the cloth into quarters to get several clean faces.
+- **Change cleaning solutions** frequently (e.g. after each room or when visibly dirty) – dirty water spreads germs.
+- **Dry methods that raise dust** (dry sweeping, dusting with a feather duster) should be avoided in patient areas – use **damp dusting** and **damp/wet mopping**.
+- **High-touch surfaces** (bed rails, call bells, door handles, light switches, tables, monitor screens, IV poles, taps, toilet flush handles) need **more frequent cleaning** – at least daily and more often in high-risk areas.
+- **Colour coding** of cleaning equipment prevents cross-contamination (NPSA UK coding is widely used):
+| Colour | Area |
+|---|---|
+| **Red** | **Toilets, bathrooms, washrooms, sluice rooms** |
+| **Blue** | **General low-risk areas** – wards, offices, corridors |
+| **Green** | **Kitchens and food areas** (catering departments, ward kitchens) |
+| **Yellow** | **Isolation rooms** and infectious areas |
+- (Colour codes vary – follow your hospital policy.)
+- **Microfibre cloths and mops** remove more microorganisms than cotton and use less chemical; launder at high temperatures after each use.
+- **Two- or three-bucket system** for mopping: one with cleaning solution, one with clean rinse water (and wring separately) – or flat mops with fresh pads for each room.
+- **Warning signs** for wet floors; clean in sections to leave a dry walkway.
+
+## 3. Cleaning agents and disinfectants
+| Agent | Uses | Notes |
+|---|---|---|
+| **Neutral detergent** | Routine cleaning of most surfaces and floors | Removes dirt; safe for most materials |
+| **Sodium hypochlorite (bleach)** | Blood spills (**1 % – 10,000 ppm available chlorine**), general disinfection (**0.1 % – 1,000 ppm**), C. difficile and outbreaks (often 1,000–5,000 ppm) | **Corrodes metals**, bleaches fabrics, irritates skin and lungs; **prepare fresh daily**; never mix with acids or ammonia (toxic gases); inactivated by organic matter |
+| **Alcohol 70 %** | Small surfaces, equipment (stethoscopes, thermometers) | Fast, evaporates; flammable; not for large areas or spills; ineffective against spores |
+| **Quaternary ammonium compounds (QACs)** | General surface disinfection | Low toxicity; less effective against some organisms |
+| **Hydrogen peroxide (accelerated or vapour)** | Surfaces; whole-room decontamination after infectious patients | Broad spectrum; vapour systems need trained operators |
+| **Phenolics** | Floors in some settings | Avoid in neonatal units |
+| **Ultraviolet (UV-C) devices** | Additional room disinfection after cleaning | Not a substitute for cleaning |
+
+- **Preparing hypochlorite (example)**: from **5 % stock** (household bleach) – to make **0.5 %**, mix **1 part bleach with 9 parts water**; to make **1 %**, mix **1 part with 4 parts water**. Formula: **parts of water = (% concentrate ÷ % required) − 1**.
+- **Safety**: read **safety data sheets (SDS)**; wear gloves, apron and eye protection when preparing; label containers with name, concentration and date; store chemicals safely, away from food and patients; never decant into food or drink bottles.
+- **Contact time**: disinfectants must stay wet on the surface for the time stated (often 1–10 minutes).
+
+## 4. Area zoning and cleaning frequencies
+| Risk zone | Examples | Typical frequency |
+|---|---|---|
+| **Very high risk** | **Operation theatres, ICUs, burns units, transplant units, neonatal ICU, isolation rooms, labour rooms** | Before and after each case/session, terminal clean daily, high-touch surfaces several times a day |
+| **High risk** | **General wards, emergency department, dialysis, sterile services (CSSD), laboratories, toilets in patient areas** | At least **twice daily**, high-touch surfaces more often, toilets **3 or more times a day** |
+| **Moderate risk** | **Outpatient areas, radiology, physiotherapy, corridors, waiting areas** | Daily, with spot cleaning |
+| **Low risk** | **Offices, stores, medical records, administrative areas** | Daily or as scheduled |
+
+- **Cleaning schedules** list each area, item, method, agent, frequency and responsible person; staff sign after cleaning; supervisors check.
+- **Example ward daily schedule**:
+  - **Morning** – empty bins, damp-dust high-touch surfaces, clean sinks and toilets, wet-mop floors.
+  - **Midday** – toilets, high-touch surfaces, spot cleaning.
+  - **Evening** – toilets, floors, bins.
+  - **Weekly** – walls to hand height, windows, vents, curtains checked (curtains changed per policy and when soiled).
+- **Discharge (terminal) cleaning**: after a patient is discharged, transferred or dies – thorough cleaning (and disinfection where required) of the bed, mattress (check for damage – a damaged cover lets fluid in), locker, table, chair, equipment, curtains (change), walls and floor.
+- **Isolation room cleaning**: clean **last**, with dedicated (yellow) equipment and appropriate PPE; use disinfectant as per the organism (e.g. chlorine for C. difficile and norovirus); terminal clean after discharge, sometimes with hydrogen peroxide vapour.
+- **Operation theatres**: cleaning **before the first case**, **between cases** (surfaces near the patient and visible spills) and **terminal cleaning at the end of the day**; traffic control and closed doors.
+
+## 5. Spill management
+### 5.1 Blood and body fluid spills
+1. **Isolate the area**, put up a warning sign.
+2. Wear **gloves and an apron** (plus eye protection and mask for large spills/splashes).
+3. **Small spills (less than about 10 mL)**: wipe with paper towels, then clean with detergent and disinfect (0.1–0.5 % hypochlorite).
+4. **Large spills**: cover with **absorbent material/paper towels**, pour **1 % hypochlorite** (10,000 ppm) or **chlorine-releasing granules** over it from the outside towards the centre; leave for the **contact time (about 10 minutes)**; scoop up with a scraper and dustpan into a **yellow biomedical waste bag**; clean the area with detergent and water; dry.
+5. Pick up **broken glass** with forceps or a scoop, never with the hands, into a puncture-proof container.
+6. Remove PPE, perform **hand hygiene**, and document.
+- **Spill kits** should be available in every clinical area (gloves, apron, goggles, mask, absorbent, granules or hypochlorite, scoop and scraper, yellow bags, sign, instructions).
+
+### 5.2 Mercury spills
+- Mercury thermometers and BP machines are being phased out (Minamata Convention), but spills still happen.
+- **Do not** use a vacuum cleaner or broom (spreads vapour); remove jewellery; ventilate the room; collect droplets using a **syringe without a needle**, card or **sticky tape**, put them in a sealed container with water; label as **hazardous waste**; use a **mercury spill kit**; never pour down a drain.
+
+### 5.3 Chemical spills
+- Check the **SDS**; ventilate; use appropriate PPE; contain with absorbent; neutralise if indicated; dispose of as chemical waste; report.
+
+## 6. Pest control
+- Pests (rats, cockroaches, flies, mosquitoes, ants, bedbugs, birds, stray animals) spread disease, damage property and harm the hospital's reputation.
+- **Integrated pest management (IPM)**: **prevention first** – food stored in closed containers, prompt waste removal, sealed drains and cracks, screened windows, no stagnant water (mosquito breeding – Aedes), cleanliness; regular **inspection and monitoring**; then targeted treatment by **licensed pest control contractors** using approved chemicals, avoiding patient areas during treatment and protecting food and equipment.
+- **Records**: pest sighting log, contractor visit reports, chemicals used, follow-up.
+- **Bedbugs**: inspect mattresses and furniture; isolate infested items; heat or professional treatment.
+
+## 7. Quality checks and audits
+- **Visual inspection checklists** by supervisors (daily) and audits by the IPC team (monthly) – scoring cleanliness of each element.
+- **Objective methods**:
+  - **Fluorescent marker (UV gel) audits** – invisible marks are placed on surfaces before cleaning and checked with a UV torch afterwards to see whether they were removed.
+  - **ATP bioluminescence** testing – measures organic residue on surfaces.
+  - **Microbiological swabs** – for outbreak investigation or special areas, not routinely.
+- **Key indicators**: cleaning audit scores, complaints, response time to spills and requests, compliance with schedules, HAI trends.
+- **Training**: induction and refresher training on methods, chemicals, PPE, hand hygiene, waste segregation and spill management.
+
+> In India: the **Kayakalp** award scheme (launched 2015) assesses public health facilities on **hospital upkeep, sanitation and hygiene, waste management, infection control, support services, hygiene promotion and "beyond the hospital" (surroundings)** through internal, peer and external assessments, rewarding high-scoring facilities. The **Swachh Bharat Mission** and **NQAS** standards also cover cleanliness.
+
+## Summary
+- Housekeeping prevents infection, keeps people safe and supports patient comfort and dignity.
+- Clean before disinfecting; clean to dirty, top to bottom, far end to exit; damp methods only; high-touch surfaces often; colour-coded equipment; change solutions often.
+- Use detergent for routine cleaning; hypochlorite (0.1 % general, 1 % for blood spills), alcohol and other disinfectants correctly and safely, observing contact times.
+- Clean by risk zone using written schedules; terminal clean after discharge; isolation rooms last with dedicated equipment.
+- Manage blood, mercury and chemical spills safely using spill kits.
+- Prevent pests with integrated pest management.
+- Check quality with checklists, fluorescent marker and ATP audits; Kayakalp assesses cleanliness in Indian public facilities.
+
+## Check your understanding
+1. Why must surfaces be cleaned before disinfection?
+2. State four principles of cleaning direction and method.
+3. What are the common colour codes for cleaning equipment?
+4. How would you prepare 1 % hypochlorite from a 5 % bleach solution?
+5. List four precautions when using hypochlorite.
+6. Give examples of very-high-risk, high-risk, moderate-risk and low-risk areas.
+7. Describe how to manage a large blood spill.
+8. What must you not do when cleaning up a mercury spill?
+9. What is a fluorescent marker audit?
+10. What areas does Kayakalp assess?
+
+## Answers
+1. Dirt and organic matter protect germs and inactivate disinfectants.
+2. Clean to dirty; top to bottom; far end towards the exit; damp dusting/mopping (no dry sweeping); S-shaped wiping; change solutions often.
+3. Red – toilets and bathrooms; blue – general areas; green – kitchens; yellow – isolation (follow local policy).
+4. Parts of water = (5 ÷ 1) − 1 = 4; mix 1 part bleach with 4 parts water.
+5. Any four: prepare fresh daily, wear PPE, never mix with acids or ammonia, label containers, store safely, avoid on metals, observe contact time.
+6. Very high – OT, ICU, NICU, isolation; high – general wards, emergency, dialysis, toilets; moderate – OPD, radiology, corridors; low – offices, stores.
+7. Isolate the area, wear PPE, cover with absorbent, apply 1 % hypochlorite or chlorine granules from the outside in, leave about 10 minutes, scoop into a yellow bag, clean with detergent, dry, remove PPE, hand hygiene, document.
+8. Do not use a vacuum cleaner or broom, do not touch with bare hands, do not pour down a drain.
+9. Invisible fluorescent marks are placed on surfaces before cleaning and checked with a UV light afterwards to see if they were removed.
+10. Hospital upkeep, sanitation and hygiene, waste management, infection control, support services, hygiene promotion, and beyond the hospital.
+
+=== Unit 2 – Laundry and Linen Management: Study Notes
+## What you will learn in this unit
+- The linen cycle
+- Categories of linen and segregation
+- Collection and transport of soiled linen
+- Washing and disinfection processes
+- Storage, distribution and inventory control
+- Safety in the laundry
+
+> Why this matters to you: used linen can carry large numbers of germs – but with correct handling and washing, the risk of infection from hospital linen is very low. Mistakes – shaking sheets, mixing infected and clean linen, leaving sharps in bedding – can spread infection and injure staff.
+
+## 1. The linen cycle
+- **Clean linen store → ward → use on patient → collection of soiled linen at the bedside → segregation → transport to the laundry → sorting and counting → washing and disinfection → drying → ironing/folding → inspection and mending (or condemning) → storage → distribution back to the wards**.
+- Linen services may be **in-house** or **outsourced** – the hospital must still monitor quality, quantities and infection control.
+- **Linen par levels**: hospitals often maintain about **3–5 sets ("par") per bed** in circulation – one on the bed, one in the ward store, one in the laundry, and reserve stock.
+
+## 2. Categories and segregation of linen
+| Category | Description | Bag (follow local policy) |
+|---|---|---|
+| **Used (soiled) linen** | Linen used by patients, not contaminated with blood or body fluids, and not from isolation | White or coloured cloth bag (often **white/blue**) |
+| **Infected/contaminated linen** | Linen soiled with **blood, body fluids or excreta**, or from patients with known or suspected infections (e.g. **TB, MRSA, C. difficile, norovirus, scabies, hepatitis, HIV with blood soiling**) | **Leak-proof bag** – often a **red or yellow water-soluble (alginate) bag** placed inside a cloth bag, so it goes into the washing machine unopened |
+| **Heat-sensitive linen** | Items that cannot be washed at high temperatures (e.g. some patient clothing, woollens) | Separate bags; low-temperature wash with chemical disinfection |
+| **Clean linen** | Washed and ready for use | Stored covered on clean shelves |
+- **Sharps, instruments, dentures, personal items and waste must be removed** before linen is placed in the bag.
+
+## 3. Handling soiled linen at the point of use
+- **Hand hygiene** before and after; **gloves and apron** when handling soiled or infected linen.
+- **Do not shake** linen (spreads germs and skin scales into the air).
+- **Roll** soiled linen inwards (dirty side in) and place it **directly into the correct bag at the bedside** – bring the linen trolley to the bed; do not put linen on the floor or other surfaces; do not carry it against your clothing.
+- **Fill bags no more than two-thirds**; tie securely; label with ward name if required.
+- **Heavy soiling**: remove solid matter (faeces) into the sluice/bedpan washer before bagging – do **not** rinse linen by hand in ward sinks.
+- **Store** bagged soiled linen in a designated area (not in patient areas) until collection, at least **daily** (more often in busy areas).
+
+## 4. Transport
+- **Separate trolleys** for clean and soiled linen, or separate times/routes; trolleys cleaned regularly; **clean linen covered** during transport.
+- Collection schedule fixed (e.g. morning and afternoon); **counting** at handover (use a **linen exchange register** – items sent, received, short).
+- Lifts and corridors: avoid transporting soiled linen through food or clean areas where possible.
+
+## 5. Laundry layout and process
+- **One-way flow from dirty to clean** with a **physical barrier** (wall) between the soiled side and clean side; **barrier (pass-through) washing machines** loaded on the dirty side and unloaded on the clean side are ideal.
+- **Steps**:
+  1. **Receiving and sorting** on the soiled side – staff wear **gloves, aprons/gowns, masks and boots**; check for sharps; **infected linen bags are not opened** – loaded directly into machines.
+  2. **Pre-wash/sluice** to remove soil (cold water first for blood, which is fixed by heat).
+  3. **Main wash** with detergent.
+  4. **Thermal disinfection** – e.g. **71 °C for at least 3 minutes or 65 °C for at least 10 minutes** (UK HTM 01-04 standard), or about **71 °C for 25 minutes** (CDC guidance for hot water washing). For heat-sensitive items, **chemical disinfection** (e.g. chlorine bleach at the correct concentration or other approved products) at lower temperatures.
+  5. **Rinsing** (and a final "sour" rinse to neutralise alkali).
+  6. **Hydro-extraction (spin), tumble drying** and **calendering/ironing** – high heat adds further germ killing.
+  7. **Inspection** – stains, tears, holes; send for **mending** or **condemn** (worn-out items) with records.
+  8. **Folding, packing** (OT linen goes to CSSD for sterilisation) and storage.
+- **OT and labour room linen** is often **sterilised** after laundering, or **disposable** drapes are used.
+- **Water, energy and chemical use** should be monitored; dosing systems ensure correct chemical amounts.
+
+## 6. Storage and distribution
+- **Clean linen stores**: clean, dry, dust-free, well ventilated, **shelves at least 15–20 cm (6–8 inches) above the floor** and away from walls and ceilings; covered or closed cupboards; **no storage of other items** (no food, chemicals or waste); **first-in, first-out (FIFO)** rotation.
+- Ward linen cupboards stocked to **par levels** daily; avoid overstocking (linen in patient rooms may be considered contaminated after discharge in some policies).
+- Clean linen must not be stored in sluice rooms or toilets.
+
+## 7. Inventory control
+- **Linen inventory**: physical counts of all linen in circulation – wards, laundry, stores – usually **monthly or quarterly**.
+- **Records**: linen exchange registers, stock register, condemnation register, purchase records.
+- **Loss and wastage**: theft, damage, misuse (as cleaning rags), poor washing practices – calculate **loss rate** and investigate.
+- **Linen life**: e.g. a cotton bedsheet may last about **150–200 washes**; plan replacement purchases.
+- **Linen planning** example: a 100-bed ward with 4 par levels of 2 bedsheets per bed needs 100 × 2 × 4 = **800 bedsheets** in circulation.
+- **Specifications** for purchasing: fabric type (cotton, polyester-cotton blends), colour coding by department, size, weight, hospital logo/marking.
+
+## 8. Safety in the laundry
+- **Infection**: PPE, hand hygiene, **hepatitis B vaccination** of laundry workers, sharps awareness and needlestick reporting.
+- **Chemical**: SDS, PPE, automated dosing, ventilation.
+- **Heat and burns**: from hot machines, steam and ironers; guards on machines; training.
+- **Manual handling**: trolleys with good wheels, limit bag weight, lifting technique.
+- **Fire**: lint removal from dryers (lint is highly flammable), fire extinguishers, no smoking.
+- **Noise and slips**: ear protection, dry floors, good drainage.
+
+## Summary
+- The linen cycle runs from the clean store to the patient, to segregation, transport, washing, drying, inspection, storage and back.
+- Segregate used, infected (water-soluble bags inside outer bags) and heat-sensitive linen; remove sharps and personal items; do not shake linen; bag at the bedside; fill bags two-thirds.
+- Separate clean and soiled transport; count linen at exchange.
+- Laundries follow a one-way flow with a barrier; thermal disinfection (e.g. 71 °C for 3 minutes or 65 °C for 10 minutes) or chemical disinfection for heat-sensitive items.
+- Store clean linen covered, off the floor, FIFO; maintain par levels; inventory regularly and track losses.
+- Protect laundry staff from infection, chemicals, heat, manual handling, fire and noise.
+
+## Check your understanding
+1. Describe the steps of the linen cycle.
+2. What is infected linen, and how is it bagged?
+3. Why should linen not be shaken?
+4. List five rules for handling soiled linen at the bedside.
+5. Why are barrier washing machines ideal?
+6. Give one thermal disinfection standard for linen.
+7. Why should blood-stained linen be rinsed in cold water first?
+8. State five requirements for a clean linen store.
+9. Calculate the number of pillow covers needed for a 50-bed ward with 1 pillow per bed and 5 par levels.
+10. List four hazards for laundry workers and one control for each.
+
+## Answers
+1. Clean store → ward → use → collection and segregation at the bedside → transport → sorting and counting → washing and disinfection → drying → ironing/folding → inspection/mending → storage → distribution.
+2. Linen soiled with blood, body fluids or excreta, or from patients with infections; placed in a leak-proof water-soluble bag inside an outer bag and loaded into the machine unopened.
+3. Shaking spreads germs and skin scales into the air.
+4. Hand hygiene and PPE; remove sharps and personal items; roll dirty side in; bag directly at the bedside; do not put linen on the floor; fill bags no more than two-thirds; do not carry against clothing.
+5. They are loaded on the dirty side and unloaded on the clean side, preventing recontamination of clean linen.
+6. 71 °C for at least 3 minutes, or 65 °C for at least 10 minutes.
+7. Hot water fixes blood stains (coagulates proteins).
+8. Clean, dry, ventilated; shelves off the floor and away from walls; covered; no other items; FIFO rotation.
+9. 50 × 1 × 5 = 250 pillow covers.
+10. Infection – PPE and hepatitis B vaccine; chemicals – SDS and automated dosing; heat – machine guards and training; manual handling – trolleys and weight limits; fire – lint removal.
+
+=== Unit 3 – Central Sterile Services Department (CSSD): Study Notes
+## What you will learn in this unit
+- The role and layout of CSSD
+- The Spaulding classification of instruments
+- The decontamination cycle: collection, cleaning, inspection, packing
+- Sterilisation methods
+- Monitoring sterilisation: physical, chemical and biological indicators
+- Storage, distribution, traceability and recall
+
+> Why this matters to you: an instrument that looks clean can still carry germs or spores. Inadequate reprocessing has caused outbreaks of surgical site infections, hepatitis and even prion disease. CSSD staff stand between patients and these infections – every step must be done correctly every time.
+
+## 1. Role and layout of CSSD
+- **CSSD** (also called sterile processing department, SPD) **receives, cleans, disinfects, inspects, packs, sterilises, stores and distributes** reusable medical devices, instruments and supplies for the whole hospital (OTs, wards, ICUs, OPDs, labour rooms).
+- **Centralisation** gives better quality control, trained staff, efficient equipment use and traceability.
+- **Layout – one-way flow from dirty to clean to sterile**, with physical separation:
+  1. **Receiving and decontamination (dirty) area** – negative pressure relative to adjacent areas; washing sinks, ultrasonic cleaners, washer-disinfectors.
+  2. **Inspection, assembly and packing (clean) area** – positive pressure, good lighting and magnification.
+  3. **Sterilisation area** – autoclaves, low-temperature sterilisers.
+  4. **Sterile storage** – positive pressure, controlled temperature (about **18–24 °C**) and relative humidity (**not above 70 %**, commonly kept at 30–60 %), limited access.
+  5. **Dispatch (issue) area**.
+- Staff in each zone wear the appropriate attire; **no movement of items backwards** from dirty to clean.
+
+## 2. Spaulding classification
+| Category | Contact | Examples | Processing required |
+|---|---|---|---|
+| **Critical** | Enter **sterile tissue or the vascular system** | Surgical instruments, implants, needles, urinary catheters, cardiac catheters | **Sterilisation** |
+| **Semi-critical** | Contact **mucous membranes or non-intact skin** | Endoscopes (flexible), laryngoscope blades, anaesthesia breathing circuits, vaginal specula, probes | At least **high-level disinfection (HLD)**; sterilise if possible |
+| **Non-critical** | Contact **intact skin** only | BP cuffs, stethoscopes, bedpans, crutches, bed rails | **Low-level disinfection or cleaning** |
+
+- **Single-use devices** must **not** be reprocessed unless a regulated reprocessing programme allows it.
+
+## 3. The decontamination cycle
+### 3.1 Point-of-use care and collection
+- At the end of the procedure, **wipe off gross soil** and keep instruments **moist** (enzymatic spray, damp towel) – dried blood is very hard to remove; open hinged instruments; remove and dispose of **sharps** and disposables safely.
+- Transport in **closed, leak-proof, labelled containers or trolleys** to CSSD promptly; separate from clean items.
+
+### 3.2 Cleaning
+- **The most important step** – sterilisation cannot work if organic material and biofilm remain.
+- **PPE in the decontamination area**: fluid-resistant gown or apron, heavy-duty gloves, **face protection** (mask and visor/goggles), head cover, footwear.
+- **Methods**:
+  - **Manual cleaning**: under the water surface (to avoid splashes) with **enzymatic or neutral detergent**, soft brushes (including lumen brushes); never use abrasive steel wool; then rinse.
+  - **Ultrasonic cleaning**: high-frequency sound waves remove soil from crevices and joints; then rinse.
+  - **Automated washer-disinfectors**: clean, thermally disinfect (e.g. **A0 value 600** for most instruments – about 90 °C for 1 minute; A0 3000 for instruments contaminated with heat-resistant viruses), rinse and dry – **preferred** for consistency and staff safety.
+- **Rinsing** with good-quality (ideally treated/RO) water; **drying** fully (moisture causes wet packs and corrosion).
+
+### 3.3 Inspection and assembly
+- **Inspect** every instrument under **good light and magnification** for cleanliness (no visible soil, stains), damage (cracks, burrs, corrosion), function (scissors cut, jaws align, ratchets hold, insulation intact on diathermy instruments).
+- Lubricate hinged instruments with **water-soluble, steam-permeable lubricant** where required.
+- **Assemble sets** according to a standard **tray list** (checklist); count; open hinged instruments; protect sharp tips.
+
+### 3.4 Packing
+- **Packaging materials** allow the sterilant in and keep microorganisms out: **sterilisation wraps (non-woven, double-layer)**, **paper–plastic peel pouches**, **rigid containers with filters**; cotton muslin is used in some settings but is less effective as a barrier.
+- **Wrapping techniques**: envelope or square fold, two layers (sequential or simultaneous).
+- **Labelling** (on the tape or label, not on the wrap): contents/set name, **sterilisation date**, **load number and steriliser number**, **expiry or "event-related" shelf life**, and packer's initials – essential for **traceability**.
+- Place **chemical indicators** inside each pack (internal) and indicator tape outside (external).
+- **Pack size and weight** limits (e.g. sets not more than about 7–11 kg) for effective sterilisation and drying.
+
+## 4. Sterilisation methods
+| Method | Typical parameters | Uses | Notes |
+|---|---|---|---|
+| **Steam (moist heat) – autoclave** | **121 °C for 15–30 minutes** (gravity) or **134 °C for 3–4 minutes** (pre-vacuum), at about 15 psi and 30 psi respectively; plus drying time | **Most heat- and moisture-stable instruments, linen, dressings** | **Preferred method** – fast, cheap, non-toxic, reliable; pre-vacuum autoclaves remove air better; daily **Bowie–Dick test** for air removal |
+| **Dry heat (hot air oven)** | **160 °C for 2 hours** or **170 °C for 1 hour** (after reaching temperature) | Glassware, powders, oils, some metal instruments | Slow; damages rubber, plastics and fabrics |
+| **Ethylene oxide (ETO)** | About 37–63 °C, several hours plus **aeration (8–12 hours or more)** | Heat- and moisture-sensitive items (plastics, electronics) | **Toxic, flammable, carcinogenic** – needs controlled room, monitoring and aeration |
+| **Hydrogen peroxide gas plasma** | About 45–55 °C, cycle about 30–75 minutes | Heat-sensitive devices, electronics, some endoscopes | No toxic residues; cannot process cellulose (paper, linen), liquids or long narrow lumens beyond limits; needs special packaging (Tyvek, polypropylene) |
+| **Low-temperature steam formaldehyde (LTSF)** | About 60–80 °C | Heat-sensitive items | Formaldehyde is toxic |
+| **Chemical sterilants / HLD** (glutaraldehyde 2 %, ortho-phthalaldehyde, peracetic acid) | HLD: e.g. glutaraldehyde **20 minutes**; sterilisation: up to **10 hours** | Flexible endoscopes (HLD) | Rinse thoroughly with sterile water; ventilation and PPE; test minimum effective concentration |
+| **Radiation (gamma, electron beam)** | Industrial | Single-use disposables (syringes, sutures, gloves) | Used by manufacturers |
+- **Immediate-use (flash) sterilisation** of unwrapped items should only be used in **urgent situations**, never for implants or for convenience.
+
+## 5. Monitoring sterilisation
+- **Physical (mechanical) monitoring**: record **time, temperature and pressure** for every cycle (printouts or digital logs); operator checks and signs.
+- **Chemical indicators (ISO 11140 classes)**:
+  - **Type 1 – process indicators** (autoclave tape on the outside) – show the pack has been exposed to the process, **not** that it is sterile.
+  - **Type 2 – Bowie–Dick test** – daily, in an empty pre-vacuum autoclave before the first load, to check **air removal and steam penetration**; a uniform colour change = pass.
+  - **Types 4, 5 and 6 – internal indicators** (multi-variable, **integrators**, emulators) placed **inside each pack** in the most difficult place to reach; checked by the user before use.
+- **Biological indicators (BIs)**: contain highly resistant **bacterial spores** – ***Geobacillus stearothermophilus*** for steam and hydrogen peroxide; ***Bacillus atrophaeus*** for ETO and dry heat. Run at least **weekly** (preferably **daily**) and **with every load containing implants** (implants should be **held until the BI result is negative** where possible). Incubate; **no growth (no colour change)** = pass; a control BI from the same lot must show growth.
+- **Failed indicator**: do **not** release the load; **quarantine**; recall items from that load (and back to the last negative BI if a BI failed); inform supervisor and IPC; check the steriliser; document.
+- **Validation and maintenance**: installation, operational and performance qualification; preventive maintenance; calibration of gauges; water quality testing.
+
+## 6. Storage, distribution and recall
+- **Sterile store**: clean, dry, controlled temperature and humidity, limited access, closed or covered shelves **at least 20–25 cm above the floor**, 45 cm below the ceiling and 5 cm from outside walls; handle packs minimally and with clean dry hands; **FIFO**.
+- **Shelf life**: **event-related sterility** – a pack is sterile until an event compromises it (**wet, torn, dropped, crushed, seal broken, past manufacturer expiry for some materials**). Many hospitals also apply time-related dates (e.g. per policy) for stock rotation.
+- **Before use**: check the pack is intact and dry, the indicator has changed, labels are correct and it is within date.
+- **Distribution**: covered, clean trolleys; separate from soiled items; issue records.
+- **Traceability**: records linking **each set to the steriliser, load, cycle, operator and patient** (patient record sticker) – allows **recall** if a problem is found; computerised tracking with barcodes is increasingly used.
+- **Recall procedure**: identify affected loads, retrieve unused items, inform users and IPC/clinicians of items already used, investigate and document.
+
+> In India: CSSD standards are described in the **NABH** accreditation standards, **Indian Public Health Standards (IPHS)**, **NQAS** and the **National Guidelines for Infection Prevention and Control in Healthcare Facilities (NCDC, 2020)**. International references include ISO 17665 (steam sterilisation), ISO 11140 (chemical indicators), CDC/HICPAC Guideline for Disinfection and Sterilization in Healthcare Facilities (2008, updated), AAMI ST79 and WHO's **Decontamination and Reprocessing of Medical Devices for Health-care Facilities (2016)**.
+
+## Summary
+- CSSD centralises reprocessing with a one-way dirty → clean → sterile flow and pressure differentials.
+- Spaulding: critical items need sterilisation, semi-critical at least high-level disinfection, non-critical low-level disinfection.
+- Keep instruments moist at the point of use; clean thoroughly (manual, ultrasonic, washer-disinfector) with full PPE; inspect, lubricate, assemble, pack and label for traceability.
+- Steam autoclaving (121 °C 15–30 minutes or 134 °C 3–4 minutes) is preferred; low-temperature methods (ETO, hydrogen peroxide plasma) for heat-sensitive items.
+- Monitor every cycle physically, use chemical indicators (external, internal, Bowie–Dick daily) and biological indicators (at least weekly and with implant loads); quarantine and recall after failures.
+- Store sterile packs correctly with event-related shelf life; check packs before use; maintain traceability.
+
+## Check your understanding
+1. Describe the zones of a CSSD and the direction of flow.
+2. Explain the Spaulding classification with examples.
+3. Why must instruments be kept moist after use?
+4. Why is cleaning the most important step?
+5. What should be checked when inspecting instruments?
+6. What information should be on a sterile pack label?
+7. State the steam sterilisation parameters at 121 °C and 134 °C.
+8. What is the Bowie–Dick test?
+9. Which organisms are used in biological indicators for steam and for ETO?
+10. What do you do if a biological indicator is positive?
+11. What does "event-related sterility" mean?
+
+## Answers
+1. Receiving/decontamination (dirty, negative pressure) → inspection, assembly and packing (clean) → sterilisation → sterile storage (positive pressure) → dispatch; one-way flow.
+2. Critical (sterile tissue/vascular – surgical instruments) – sterilisation; semi-critical (mucous membranes – endoscopes, laryngoscope blades) – high-level disinfection; non-critical (intact skin – BP cuffs) – low-level disinfection or cleaning.
+3. Dried blood and tissue are hard to remove and can protect germs from sterilisation.
+4. Remaining organic matter and biofilm prevent sterilants from reaching microorganisms.
+5. Cleanliness, damage (cracks, corrosion, burrs), function (cutting, alignment, ratchets) and insulation integrity.
+6. Set name/contents, sterilisation date, steriliser and load number, expiry/shelf-life information, packer's initials.
+7. 121 °C for 15–30 minutes; 134 °C for 3–4 minutes (plus drying).
+8. A daily test in an empty pre-vacuum autoclave before the first load to check air removal and steam penetration.
+9. Geobacillus stearothermophilus for steam (and hydrogen peroxide); Bacillus atrophaeus for ETO (and dry heat).
+10. Do not release the load, quarantine and recall items back to the last negative BI, inform the supervisor and IPC, check the steriliser and document.
+11. A pack remains sterile until an event such as wetting, tearing, dropping or seal damage compromises it, rather than expiring at a fixed time.
+
+=== Unit 4 – Dietary Services and Hospital Stores: Study Notes
+## What you will learn in this unit
+- The role of hospital dietary (food) services
+- Kitchen layout, food safety and hygiene (HACCP)
+- Therapeutic diets and diet distribution to patients
+- Hospital stores: types and organisation
+- Inventory control methods (ABC, VED, FSN, EOQ, reorder level)
+- Indenting, receiving, issuing and stock registers
+
+> Why this matters to you: up to a third of hospital patients are malnourished, and poor food or late meals slow recovery. At the same time, unsafe food can cause outbreaks among already vulnerable patients. Stores make sure that medicines, consumables and supplies are always available – a stock-out of a single item can stop an operation or put a life at risk, while overstocking wastes money and leads to expired items.
+
+## 1. Dietary services
+- **Objectives**: provide **safe, nutritious, appetising** food that meets each patient's **clinical and cultural needs**, at the right time and temperature; support recovery; provide nutrition counselling; serve staff and visitors (canteen).
+- **Staff**: chief dietitian/dietitians, food service supervisor, cooks, kitchen assistants, diet distributors (ward boys/girls), cleaners – may be partly outsourced.
+- **Nutrition screening on admission** (e.g. **MUST**, NRS-2002) identifies patients at risk, who are referred to the dietitian.
+
+## 2. Kitchen layout and food safety
+- **Layout – one-way flow**: **receiving** → **storage** (dry store, cold rooms/refrigerators, freezers) → **preparation** (separate areas for **raw meat/fish**, **vegetables** and **cooked food**) → **cooking** → **holding and tray assembly** → **dispatch** → **dishwashing** (separate) → **waste** area. Avoid crossing of raw and cooked food or clean and dirty items.
+- **Structure**: washable walls and floors with good drainage, fly-proof screens, good ventilation and exhaust, adequate lighting, **hand-washing stations** with soap and running water, pest control.
+- **Temperature control**:
+  - **Danger zone**: **5–60 °C** (bacteria multiply rapidly).
+  - Refrigerators **0–5 °C**; freezers **−18 °C or below**.
+  - Cook food thoroughly – **core temperature at least 70–75 °C** (e.g. poultry, minced meat).
+  - **Hot holding at 63 °C or above**; cold holding at 5 °C or below.
+  - Cool cooked food quickly (within about 2 hours) if not served; reheat only once to at least 75 °C.
+  - Record temperatures on logs daily.
+- **Food handler hygiene**: **pre-employment medical check-up** and periodic health checks (including stool examination for typhoid carriers where policy requires), reporting of diarrhoea, vomiting, jaundice, skin infections; clean uniforms, **head covers**, aprons; short clean nails, no jewellery; **hand washing** before handling food, after toilet, after touching raw food, waste or the face; no smoking, eating or spitting in the kitchen; cover cuts with waterproof (blue) dressings.
+- **Separate colour-coded chopping boards and knives** (e.g. red – raw meat, blue – raw fish, green – vegetables, yellow – cooked meat, white – bakery/dairy).
+- **Cleaning**: clean as you go; scheduled deep cleaning; dishwashing with hot water and detergent, then sanitising (e.g. final rinse at about 82 °C or chemical sanitiser).
+- **Food samples**: keep a **sample of each cooked meal** (about 100–200 g, labelled) refrigerated for **48–72 hours** – essential for investigating food poisoning.
+- **HACCP (Hazard Analysis and Critical Control Points)**: an internationally recognised (Codex Alimentarius) food safety system with **7 principles**:
+  1. Conduct a **hazard analysis** (biological, chemical, physical hazards).
+  2. Determine **critical control points (CCPs)** (e.g. cooking, cooling, hot holding).
+  3. Establish **critical limits** (e.g. core temperature at least 75 °C).
+  4. Establish **monitoring** procedures.
+  5. Establish **corrective actions**.
+  6. Establish **verification** procedures.
+  7. Establish **record-keeping and documentation**.
+
+> In India: hospital kitchens must hold an **FSSAI licence/registration** under the **Food Safety and Standards Act, 2006**, follow **Schedule 4** hygiene requirements and may obtain **FoSTaC**-trained food safety supervisors; FSSAI's **Eat Right Campus** certification covers hospitals. NABH requires documented dietary services processes.
+
+## 3. Therapeutic diets and distribution
+- **Diet orders** are written by the doctor or dietitian and communicated to the kitchen through **diet sheets/diet indents** or the hospital information system **by a fixed time** each day; changes (new admissions, nil by mouth, discharges) are updated promptly.
+| Diet | Main features | Example uses |
+|---|---|---|
+| **Normal (full) diet** | Balanced | Patients without special needs |
+| **Clear liquid** | Clear fluids – water, clear soups, strained juices, ORS | After surgery, before procedures |
+| **Full liquid** | Milk, custards, soups, juices | Transition diet |
+| **Soft/semi-solid** | Easily chewed and swallowed – khichdi, porridge, mashed foods | Recovery, chewing problems |
+| **Texture-modified (IDDSI levels)** | Minced, puréed, thickened fluids – **IDDSI framework** levels 0–7 | **Dysphagia** (stroke, older people) |
+| **Diabetic** | Controlled carbohydrates, high fibre, regular timing, no added sugar | Diabetes |
+| **Low-salt** | Usually 2–5 g salt/day; no added salt, pickles or papads | Hypertension, heart failure, kidney and liver disease |
+| **Renal** | Controlled protein, potassium, phosphorus, sodium and fluid | Chronic kidney disease |
+| **High-protein, high-calorie** | Extra milk, eggs, pulses, supplements | Malnutrition, burns, TB, cancer |
+| **Low-fat** | Reduced fat | Pancreatitis, gall bladder disease |
+| **Gluten-free** | No wheat, barley, rye | Coeliac disease |
+| **Enteral (tube) feeds** | Standard or blenderised feeds through NG/PEG tubes | Unable to eat |
+- **Also respect** allergies (clearly flagged), cultural and religious preferences (vegetarian, Jain, halal), and patient choice where possible.
+- **Diet distribution**:
+  - **Centralised tray system**: trays assembled in the kitchen with patient name, bed and diet label – better portion and diet control.
+  - **Decentralised (bulk) system**: food sent in bulk to ward pantries and served there.
+  - Use **insulated or heated food trolleys** to keep hot food above 63 °C and cold food below 5 °C; deliver at **fixed meal times**; **check patient identity and diet** before serving (two identifiers, wristband, allergy band).
+  - **Protected mealtimes**: non-urgent clinical activities stop during meals; staff help patients who need assistance (red tray or other flag systems identify patients needing help).
+  - Record **food intake** for at-risk patients (food charts).
+  - Collect trays promptly; record feedback and wastage (plate waste audits).
+- **Infectious patients**: food served in the usual way with standard precautions; disposables only if policy requires.
+
+## 4. Hospital stores
+- **Objectives**: ensure **uninterrupted availability** of the right items, in the right **quantity**, **quality**, at the right **time** and **cost**; safe storage; minimise waste, theft and expiry.
+- **Types of stores**:
+  - **Medical stores / pharmacy stores** – drugs, IV fluids, vaccines (cold chain), consumables.
+  - **General stores** – stationery, cleaning materials, linen, furniture.
+  - **Surgical/consumable stores** – surgical items, sutures, implants.
+  - **Engineering and maintenance stores** – spare parts, electrical items.
+  - **Kitchen stores** – dry rations, perishable items.
+  - **Sub-stores** in departments and wards for daily needs.
+- **Storage principles**:
+  - **Clean, dry, well-ventilated, pest-free and secure**; shelves and pallets **off the floor** and away from walls.
+  - **FEFO (first expiry, first out)** for items with expiry dates, otherwise **FIFO**.
+  - **Bin cards** (stock card on each shelf) and clear labelling; items arranged logically (alphabetically, by category or by frequency of use).
+  - **Special storage**: **cold chain** (2–8 °C) for vaccines, insulin and some drugs, with temperature logs and alarms; **controlled drugs** in double-locked cupboards with registers; **flammables** (spirit, ether) in a separate fire-safe store; **hazardous chemicals** with SDS; **heavy items** on lower shelves.
+  - **Fire safety**: extinguishers, no smoking, clear exits.
+
+## 5. Inventory control methods
+| Method | Basis | Use |
+|---|---|---|
+| **ABC analysis** | **Annual consumption value** (unit cost × annual use) | **A items** – about **10–20 % of items, 70–80 % of value** – tight control, frequent ordering, close monitoring; **B items** – about 30 % of items, 15–25 % of value – moderate control; **C items** – about 50–60 % of items, 5–10 % of value – simple control, bulk ordering |
+| **VED analysis** | **Criticality** to patient care | **Vital** – stock-out stops essential services or endangers life (e.g. adrenaline, oxygen, insulin, blood bags) – keep buffer stock; **Essential** – important but short stock-outs can be tolerated; **Desirable** – useful but not critical |
+| **ABC–VED matrix** | Combining cost and criticality | Category I (AV, AE, AD, BV, CV) – top management attention; II and III – progressively less |
+| **FSN analysis** | **Movement/usage frequency** | **Fast-moving**, **Slow-moving**, **Non-moving** – identifies obsolete stock for disposal |
+| **SDE analysis** | **Availability** in the market | **Scarce**, **Difficult**, **Easy** to procure |
+| **HML analysis** | **Unit price** | **High**, **Medium**, **Low** cost items |
+
+- **Key stock levels**:
+  - **Lead time** – time between placing an order and receiving it.
+  - **Buffer (safety) stock** – extra stock to cover unexpected demand or delays = (maximum daily usage − average daily usage) × lead time, or a simple policy (e.g. 2 weeks' supply).
+  - **Reorder level (ROL)** = **(average daily usage × lead time in days) + buffer stock**.
+    - Example: 50 IV sets used per day, lead time 10 days, buffer stock 200 → ROL = (50 × 10) + 200 = **700**. Place an order when stock falls to 700.
+  - **Maximum stock level** – upper limit to avoid overstocking.
+  - **Economic order quantity (EOQ)** = **√(2 × annual demand × ordering cost per order ÷ annual holding cost per unit)** – the order size that minimises total ordering and holding costs.
+    - Example: annual demand 12,000 units, ordering cost ₹500, holding cost ₹12 per unit per year → EOQ = √(2 × 12,000 × 500 ÷ 12) = √1,000,000 = **1,000 units**.
+- **Just-in-time (JIT)** and **vendor-managed inventory** reduce storage costs where suppliers are reliable.
+
+## 6. Indenting, receiving, issuing and records
+- **Indent (requisition)**: a written or electronic request from a ward or department to the store (or from the store to the purchase department), listing items, quantities, current stock and signatures of the authorised person.
+  - **Regular (scheduled) indents** – weekly or monthly, based on consumption and par levels.
+  - **Emergency indents** – for urgent needs, with justification.
+- **Procurement**: through purchase committees and approved suppliers, rate contracts, tenders; in Indian public facilities via **GeM (Government e-Marketplace)**, state medical services corporations and the **Drugs and Vaccines Distribution Management System (DVDMS / e-Aushadhi)**.
+- **Receiving**:
+  1. Check delivery against the **purchase order** and **delivery challan/invoice**.
+  2. **Count and inspect** – quantity, quality, damage, **batch numbers and expiry dates** (many hospitals reject drugs with less than a set shelf life, e.g. 2/3 or 75 % remaining), cold chain maintained.
+  3. Record in the **goods received note (GRN)** and **stock register**; refer defective items to the inspection committee; return or reject with documentation.
+- **Issuing**: against signed indents; FEFO/FIFO; record in the issue register and bin card; the receiver signs.
+- **Records**:
+  - **Stock register/ledger** – receipts, issues and balance for each item.
+  - **Bin card** – running balance at the shelf.
+  - **Indent book**, **GRN register**, **issue register**, **expiry register**, **condemnation register**, **cold chain temperature log**.
+  - Increasingly maintained in **computerised inventory systems** (HIS/ERP) with barcodes.
+- **Stock verification**: **physical stock-taking** (monthly for A items, at least yearly for all items) compared with records; investigate discrepancies; **monitor expiry** (list items expiring in the next 3 months and redistribute or return); **condemnation and disposal** of expired, damaged or obsolete items per policy (expired drugs as pharmaceutical waste under BMW Rules).
+- **Indicators**: **stock-out rate** of essential items, number of days of stock-out, inventory turnover, value of expired stock, indent fill rate, lead time compliance.
+
+## Summary
+- Dietary services provide safe, nutritious, timely meals meeting clinical and cultural needs, with nutrition screening and dietitian input.
+- Kitchens need one-way flow, temperature control (danger zone 5–60 °C; cook to at least 70–75 °C; hot hold at 63 °C or above; refrigerate at 0–5 °C), food handler hygiene, colour-coded boards, retained food samples and HACCP.
+- Therapeutic diets (liquid, soft, IDDSI texture-modified, diabetic, low-salt, renal, high-protein) are ordered in writing and served with identity checks, insulated trolleys, protected mealtimes and intake monitoring.
+- Stores ensure uninterrupted supply with correct storage (FEFO/FIFO, cold chain, controlled drugs, flammables).
+- Use ABC (value), VED (criticality), FSN (movement) and other analyses; calculate reorder level, buffer stock and EOQ.
+- Indent, receive (check against orders, expiry and quality), issue and record accurately; verify stock and manage expiry.
+
+## Check your understanding
+1. What is the temperature "danger zone" for food, and what are safe hot-holding and refrigeration temperatures?
+2. List six food handler hygiene rules.
+3. Why should food samples be retained, and for how long?
+4. List the seven HACCP principles.
+5. What is the IDDSI framework used for?
+6. Describe how meals should be distributed to patients safely.
+7. Explain ABC and VED analysis with examples.
+8. A store uses 40 boxes of gloves a day, the lead time is 7 days and the buffer stock is 120 boxes. Calculate the reorder level.
+9. Calculate the EOQ for annual demand of 7,200 units, ordering cost ₹400 per order and holding cost ₹16 per unit per year.
+10. What checks should be made when receiving drugs?
+
+## Answers
+1. 5–60 °C; hot holding at 63 °C or above; refrigeration at 0–5 °C.
+2. Any six: health checks and reporting illness, clean uniform, head cover and apron, hand washing at key times, short clean nails, no jewellery, cover cuts with waterproof dressings, no smoking, eating or spitting in the kitchen.
+3. To investigate food poisoning outbreaks; refrigerated for 48–72 hours.
+4. Hazard analysis, critical control points, critical limits, monitoring, corrective actions, verification, record-keeping.
+5. Describing standard levels of texture-modified foods and thickened drinks for people with dysphagia.
+6. Diet orders sent on time, labelled trays, insulated trolleys keeping correct temperatures, fixed meal times, identity, diet and allergy checks, protected mealtimes with assistance, intake recording, prompt tray collection.
+7. ABC – by annual consumption value (A: few items, most value, e.g. implants; C: many cheap items, e.g. cotton). VED – by criticality (Vital: adrenaline, oxygen; Essential: antibiotics; Desirable: some comfort items).
+8. (40 × 7) + 120 = 400 boxes.
+9. √(2 × 7,200 × 400 ÷ 16) = √360,000 = 600 units.
+10. Match to purchase order and invoice; count; inspect quality and damage; check batch numbers, expiry dates and remaining shelf life; check cold chain; record in the GRN and stock register.
+
+=== Unit 5 – Transport, Facility and Safety Services: Study Notes
+## What you will learn in this unit
+- Patient transport within the hospital (porters)
+- Ambulance services
+- Security services
+- Biomedical waste management
+- Utilities: water, electricity and medical gases
+- Fire safety and facility maintenance
+
+> Why this matters to you: a patient whose oxygen cylinder runs out in a lift, a power failure in the ICU without a working generator, or a fire with blocked exits can turn a hospital into a place of harm. Support services keep the building, its systems and its people safe 24 hours a day.
+
+## 1. Patient transport within the hospital
+- **Porters (patient transport attendants, ward boys/girls)** move patients between wards, OTs, imaging, labs and discharge, and also move specimens, records, medicines, equipment and linen.
+- **Before moving a patient**:
+  - **Confirm identity** (two identifiers, wristband) and destination; check the request/slip.
+  - **Check the patient's condition** with the nurse – is an escort needed (nurse or doctor for unstable, ventilated or sedated patients)?
+  - Choose the correct **equipment**: wheelchair, trolley (stretcher), bed, carry chair; check brakes, side rails, footrests, oxygen cylinder level, IV pole and infusion pumps.
+  - Bring the **records**, X-rays, and any medicines or equipment needed.
+- **During transport**: use safe moving and handling techniques and aids (slide sheets, transfer boards, hoists – no manual lifting of heavy patients); **side rails up** on trolleys; feet first on trolleys (head first when going downhill/ramps per local practice); keep the patient covered for **dignity and warmth**; watch the patient's condition; secure drains, catheters and lines; use lifts reserved for patients; communicate with the patient.
+- **Handover** at the destination to the responsible staff and document.
+- **Infection prevention**: clean wheelchairs and trolleys after each use (especially after infectious patients); PPE as required; inform the receiving department of isolation needs.
+- **Mortuary transport**: dignity, identification tags, covered trolley, mortuary register.
+- **Pneumatic tube systems** and dedicated runners may transport samples; **never send** certain samples (e.g. CSF, blood for blood bank in some policies) by tube.
+
+## 2. Ambulance services
+| Type | Description |
+|---|---|
+| **Basic Life Support (BLS) ambulance** | Staffed by trained emergency medical technicians (EMTs); oxygen, suction, splints, spinal board, BLS equipment, automated external defibrillator (AED) |
+| **Advanced Life Support (ALS) ambulance** | Paramedic/doctor; cardiac monitor-defibrillator, ventilator, drugs, airway equipment, infusion pumps |
+| **Patient transport vehicle** | Non-emergency transfers (e.g. dialysis, discharge) |
+| **Neonatal transport ambulance** | Transport incubator, neonatal ventilator |
+| **Mortuary van/hearse** | Transport of the deceased |
+- **Inter-facility transfer**: decide based on need and stability; **communicate with the receiving hospital** in advance (SBAR); **stabilise** first (airway, breathing, circulation, splints); send a **referral letter** with summary, investigations and treatment; consent; appropriate escort and ambulance; monitor and document during transfer.
+- **Ambulance readiness**: daily checklist of equipment, oxygen, drugs (expiry), fuel, cleanliness; **disinfection** after each patient (especially after infectious cases); vehicle maintenance logs; communication devices; GPS tracking.
+- **Response time indicators**: call-to-dispatch, dispatch-to-scene, scene-to-hospital times.
+
+> In India: **108** is the toll-free emergency ambulance number (operated by states, often in public–private partnership), **102** for pregnant women and sick infants (free transport under **Janani Shishu Suraksha Karyakram, JSSK**), and **112** is the integrated emergency number. Ambulance standards are covered by the **National Ambulance Code (AIS-125)**.
+
+## 3. Security services
+- **Objectives**: protect **patients, staff, visitors, property and information**; prevent violence, theft and child abduction; control access; support emergency response.
+- **Measures**:
+  - **Access control**: limited entry points, ID badges for staff, visitor passes and visiting hours, restricted areas (ICU, OT, NICU, pharmacy, stores, server rooms) with card or key access.
+  - **CCTV surveillance** of entrances, corridors, parking, cash counters, pharmacy (with privacy rules – not in patient rooms or toilets).
+  - **Patrolling** and security posts; incident reporting registers.
+  - **Infant and child security**: tagging of newborns (matching mother and baby bands, electronic tags), controlled access to maternity and paediatric wards, **"Code Pink"** for suspected abduction (lockdown of exits).
+  - **Violence prevention**: training staff in de-escalation; panic buttons in emergency and OPD; **"Code Grey"/"Code Black"** procedures (codes vary); police liaison; legal protection.
+  - **Medico-legal support**: police intimation, custody of belongings and evidence.
+  - **Traffic and parking** management; keeping ambulance routes clear.
+  - **Lost and found** and **patients' valuables** register.
+  - **Information security**: protecting records and IT systems.
+- **Emergency colour codes** (examples; follow hospital policy): **Code Red – fire**, **Code Blue – cardiac/respiratory arrest**, **Code Pink – infant/child abduction**, **Code Yellow – external disaster/mass casualty**, **Code Black – bomb threat**, **Code Orange – hazardous material spill**, **Code Grey/Purple – violent person**.
+
+> In India: many states have laws protecting health workers from violence (e.g. state **Medicare Service Persons and Medicare Service Institutions (Prevention of Violence and Damage to Property) Acts**), and the **Epidemic Diseases (Amendment) Act, 2020** made violence against health workers during epidemics a non-bailable offence.
+
+## 4. Biomedical waste management
+- About **85 %** of health-care waste is **general, non-hazardous** waste; about **15 %** is **hazardous** (infectious, sharps, chemical, pharmaceutical, radioactive) (WHO). Poor management can cause injuries and infections (hepatitis B, C, HIV), pollution and toxic emissions.
+- **Principles**: **segregation at the point of generation** into colour-coded containers, safe collection, storage, transport, treatment and disposal; waste minimisation; staff training and protection.
+
+> In India: the **Bio-Medical Waste Management Rules, 2016** (amended 2018 and 2019) require:
+
+| Category | Waste types | Container | Treatment/disposal |
+|---|---|---|---|
+| **Yellow** | **Human anatomical waste, animal waste, soiled waste** (dressings, swabs, plaster casts and items contaminated with blood/body fluids), **expired or discarded medicines**, chemical waste, discarded linen/mattresses contaminated with blood, microbiology and lab cultures (pre-treated), chemical liquid waste (separate collection) | **Yellow non-chlorinated plastic bags** (or containers) | **Incineration, plasma pyrolysis or deep burial** (deep burial only in rural/remote areas with approval); microbiology waste pre-treated on site |
+| **Red** | **Contaminated recyclable waste** – tubing, bottles, IV sets, catheters, urine bags, syringes **without needles**, vacutainers with needles cut, gloves | **Red non-chlorinated plastic bags or containers** | **Autoclaving/microwaving/hydroclaving**, then shredding and recycling (not landfilled or incinerated) |
+| **White (translucent)** | **Waste sharps including metals** – needles, syringes with fixed needles, needles from needle cutters, scalpels, blades | **Puncture-proof, leak-proof, tamper-proof white translucent containers** | Autoclaving/dry heat sterilisation, then shredding, mutilation or encapsulation; sent to iron foundries or sanitary landfill |
+| **Blue** | **Glassware** (broken or discarded, contaminated glass, medicine vials and ampoules) and **metallic body implants** | **Puncture-proof, leak-proof boxes or containers with blue markings** | Disinfection (autoclaving, chemical) then recycling |
+
+- **Key requirements (BMW Rules 2016)**:
+  - **No chlorinated plastic bags**, gloves or blood bags (phased out).
+  - **Pre-treatment of laboratory and microbiology waste**, blood bags and highly infectious waste on site (autoclave/microwave) per WHO/NACO guidelines.
+  - **Bar-coded bags/containers** and **GPS-tracked vehicles** for transfer to the **Common Bio-medical Waste Treatment Facility (CBWTF)**.
+  - Waste must be handed over **within 48 hours**.
+  - Storage in a secure, labelled area with the **biohazard symbol**.
+  - **Training** of all health-care workers at induction and yearly; **immunisation** (hepatitis B, tetanus) of waste handlers.
+  - **Records** maintained and an **annual report (Form IV)** submitted to the State Pollution Control Board by 30 June; accident reporting; BMW management committee for larger hospitals; monthly records displayed on the website.
+- **General waste** (food, paper, packaging) is handled through municipal solid waste systems with segregation (wet/dry) under the **Solid Waste Management Rules, 2016**.
+- **Other hazardous waste**: mercury (hazardous waste rules), cytotoxic drugs (yellow, incineration at high temperature), radioactive waste (Atomic Energy Regulatory Board rules), e-waste (E-Waste Management Rules, 2022), used batteries.
+- **Needlestick injuries** during waste handling: follow the exposure protocol (wash, report, PEP).
+
+## 5. Utilities and engineering services
+### 5.1 Water supply
+- **Requirements**: safe drinking water (meeting **BIS IS 10500** in India or WHO Guidelines for Drinking-water Quality); adequate quantity – hospitals need a large supply (often cited as about **350–450 litres per bed per day** for large hospitals, more with laundry and kitchen); **24-hour supply** with storage (e.g. at least 2 days' requirement) and backup.
+- **Special water**: **purified (RO) water for dialysis** (monitored to AAMI/ISO 23500 standards), **treated water for CSSD and laboratories**, hot water for kitchens and laundry.
+- **Water safety plan (WHO)**: risk assessment, regular testing (bacteriological and chemical), **tank cleaning at least every 6 months**, chlorination with residual chlorine monitoring, **Legionella control** in hot water systems and cooling towers (hot water stored at 60 °C, distributed at 50 °C or above; cold water below 20–25 °C), flushing of rarely used outlets.
+- **Effluent treatment plant (ETP)/sewage treatment plant (STP)** for liquid waste as required by pollution control boards.
+
+### 5.2 Electricity
+- Hospitals need **uninterrupted power**: **dual supply feeders**, **diesel generator sets** with **automatic mains failure (AMF) panels** that start within seconds, and **UPS** (uninterruptible power supply) for critical equipment (ventilators, monitors, OT lights, IT servers) with zero changeover time.
+- **Emergency (essential) circuits** marked (e.g. red sockets) for critical equipment.
+- **Electrical safety**: earthing, isolation transformers in OTs and ICUs, regular testing, no overloading of sockets or extension boards, report damaged cables and plugs, **lock-out/tag-out** during maintenance.
+- **Energy conservation**: LED lighting, efficient HVAC, solar panels.
+- **HVAC (heating, ventilation and air-conditioning)**: OTs need **HEPA filtration**, **positive pressure**, about **20 or more air changes per hour**, controlled temperature (about **21 ± 3 °C**) and humidity; **airborne infection isolation rooms** need **negative pressure** and at least **12 air changes per hour**.
+
+### 5.3 Medical gases
+- **Oxygen** (from **cylinders**, **liquid medical oxygen (LMO) tanks** or **pressure swing adsorption (PSA) plants**), **nitrous oxide**, **medical air**, **vacuum (suction)**, **carbon dioxide** (laparoscopy) and **Entonox**.
+- **Cylinder colour codes vary by country** – follow national standards and always **read the label**:
+  - **Oxygen**: **black body with white shoulder** in India (IS 3933); **white** under ISO 32 (UK, Europe); **green** in the USA.
+  - **Nitrous oxide**: **blue** (French blue).
+  - **Carbon dioxide**: grey.
+  - **Medical air**: grey body with black and white shoulder (varies).
+  - **Entonox** (50 % oxygen + 50 % nitrous oxide): blue body with blue and white shoulder.
+- **Manifold rooms** (banks of cylinders with automatic changeover), **pipelines** to wards with **colour-coded, gas-specific outlets** (non-interchangeable connectors, e.g. pin-index systems on cylinders), **area valve service units** (to isolate zones in a fire), and **alarms** for low or high pressure.
+- **Cylinder safety**: store upright and **chained/secured**, in a cool, dry, ventilated store away from heat, oil and grease (oxygen + oil can explode); separate full and empty cylinders; **no smoking or naked flames**; handle with trolleys (never roll or drop); check labels, valve and contents before use; close valves when not in use.
+- **Daily checks** of oxygen supply levels and pressures by the gas plant operator; **oxygen audit** and stewardship (the COVID-19 pandemic showed how critical oxygen planning is).
+
+> In India: medical gas pipeline systems follow **IS 7396** and **NFPA 99**/ISO 7396 internationally; cylinders are regulated under the **Gas Cylinders Rules, 2016** (PESO – Petroleum and Explosives Safety Organisation). Many public hospitals installed **PSA oxygen plants** during the COVID-19 pandemic.
+
+## 6. Fire safety and facility maintenance
+- **Fire prevention**: no smoking; safe electrical practices; storage of flammables; oxygen safety; kitchen safety; clear corridors; regular inspections.
+- **Fire protection systems**: smoke and heat **detectors**, **alarms**, **sprinklers**, **fire extinguishers** of the correct type, **fire hydrants and hose reels**, fire doors (kept closed, not wedged open), **illuminated exit signs**, emergency lighting, evacuation plans displayed.
+- **Fire extinguisher types**:
+| Type | Use on | Do not use on |
+|---|---|---|
+| **Water** | Class A – paper, wood, cloth | Electrical, flammable liquids |
+| **Foam** | Class A and B – flammable liquids | Live electrical equipment |
+| **Carbon dioxide (CO₂)** | Electrical fires, Class B liquids | Confined spaces (asphyxiation) |
+| **Dry chemical powder (ABC)** | Multi-purpose – A, B, C (gases) and electrical | Indoors where possible (reduces visibility, damages equipment) |
+| **Wet chemical** | Class F/K – cooking oil fires | — |
+
+- **RACE** (in a fire): **R**escue anyone in immediate danger, **A**larm (activate the alarm, call the fire number – in India **101**/112), **C**onfine (close doors and windows, shut off oxygen at the zone valve with authorisation), **E**xtinguish (if small and safe) or **E**vacuate.
+- **PASS** (using an extinguisher): **P**ull the pin, **A**im at the base of the fire, **S**queeze the handle, **S**weep from side to side.
+- **Evacuation**: **horizontal evacuation** first (to the next fire compartment on the same floor), then vertical (down stairs – **never use lifts** in a fire); move patients in the nearest danger first, ambulant patients, then wheelchair and bed-bound patients (using evacuation sheets/sledges).
+- **Fire drills** at least every 6 months (often quarterly) in each department; **fire NOC** (no-objection certificate) from the fire department; trained **fire safety officer**.
+
+> In India: hospital fire safety follows the **National Building Code of India, 2016 (Part 4 – Fire and Life Safety)**, state fire services acts and Ministry of Health guidelines issued after several hospital fires (2020–2021), including mandatory fire audits, electrical load audits and drills.
+
+- **Facility maintenance**:
+  - **Preventive maintenance** schedules for buildings, plumbing, electrical systems, lifts, HVAC, generators and medical equipment; **breakdown (corrective) maintenance** with complaint registers and response times.
+  - **Biomedical engineering**: equipment inventory, installation, calibration, preventive maintenance, **annual maintenance contracts (AMC/CMC)**, condemnation; **Biomedical Equipment Management and Maintenance Programme (BMMP)** in India's public facilities.
+  - **Lift safety**: annual inspection and licences, emergency alarms, trained operators.
+  - **Disaster preparedness**: **hospital disaster management plan** with incident command system, surge capacity, mass casualty triage, drills (WHO **Hospital Safety Index**).
+
+## Summary
+- Porters move patients safely: confirm identity, choose and check equipment, safe handling aids, dignity, monitoring, handover and cleaning.
+- Ambulances (BLS, ALS, patient transport, neonatal) need readiness checks, disinfection and proper inter-facility transfer communication; in India 108, 102 and 112.
+- Security controls access, uses CCTV, prevents violence and infant abduction and uses emergency codes.
+- Biomedical waste is segregated at source by colour (India: yellow – incineration; red – autoclave and recycle; white – sharps; blue – glass and metal implants), with no chlorinated plastics, barcode tracking and handover within 48 hours.
+- Utilities: safe, adequate water with a water safety plan; uninterrupted power (generators, UPS); correct HVAC; medical gases with colour-coded cylinders, pipelines, alarms and safe handling.
+- Fire safety: prevention, detection and protection systems, RACE and PASS, horizontal evacuation first, regular drills; planned maintenance and disaster preparedness.
+
+## Check your understanding
+1. List six checks before transporting a patient within the hospital.
+2. Differentiate a BLS and an ALS ambulance.
+3. What steps should be taken before an inter-facility transfer?
+4. List five hospital security measures and explain Code Pink.
+5. Into which colour category (India) would you place: a used IV set, a blood-soaked dressing, a used needle, a broken ampoule, expired tablets?
+6. Why are chlorinated plastic bags not allowed?
+7. What are the minimum requirements for hospital power backup?
+8. How should oxygen cylinders be stored and handled?
+9. What do RACE and PASS stand for?
+10. Why is horizontal evacuation used first in a hospital fire?
+
+## Answers
+1. Any six: confirm identity and destination, check the patient's condition and escort needs, correct and checked equipment (brakes, rails, oxygen level), records and medicines, secure lines and drains, safe handling aids, dignity and warmth, handover.
+2. BLS – EMTs with oxygen, suction, splints, AED; ALS – paramedic/doctor with monitor-defibrillator, ventilator, drugs and advanced airway equipment.
+3. Assess need and stability, communicate with the receiving hospital, stabilise, prepare a referral letter, consent, appropriate escort and ambulance, monitor and document.
+4. Any five: access control, ID badges, visitor passes, CCTV, patrols, newborn tagging, panic buttons, de-escalation training. Code Pink – suspected infant or child abduction, triggering lockdown of exits.
+5. Used IV set – red; blood-soaked dressing – yellow; used needle – white (translucent sharps container); broken ampoule – blue; expired tablets – yellow.
+6. Burning chlorinated plastics releases toxic dioxins and furans.
+7. Dual feeders where possible, diesel generators with automatic mains failure changeover, and UPS for critical equipment with zero changeover.
+8. Upright and chained, in a cool, dry, ventilated store away from heat, oil and grease; full and empty separated; no smoking or flames; moved on trolleys; labels, valves and contents checked; valves closed when not in use.
+9. RACE – Rescue, Alarm, Confine, Extinguish/Evacuate. PASS – Pull, Aim, Squeeze, Sweep.
+10. Moving patients to the next fire compartment on the same floor is quicker and safer, especially for bed-bound patients, than using stairs.
+
+=== Practical Guide – Hospital Support Services
+## How to use this guide
+Practise each activity in the skills lab and during supervised visits to support departments. Always wear the correct PPE and follow local policies. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Cleaning schedule and technique
+- ★ Prepares a written cleaning schedule for a ward and an OT, showing areas, methods, agents, frequency and responsibility.
+- ★ Demonstrates damp dusting and wet mopping with the correct colour-coded equipment, direction and two-bucket system.
+- ★ Prepares 0.1 % and 1 % hypochlorite from stock bleach with correct PPE and labelling.
+- Performs a terminal clean of a bed space and an isolation room (simulated).
+- Conducts a fluorescent marker cleaning audit and reports the results.
+
+## 2. Linen cycle
+- ★ Handles soiled and infected linen correctly at the bedside (no shaking, correct bags, sharps check).
+- Traces the linen cycle during a laundry visit and identifies the dirty–clean barrier, wash temperatures and storage standards.
+- Calculates linen par requirements for a ward and maintains a linen exchange register.
+
+## 3. CSSD visit
+- ★ Describes the flow of instruments through CSSD and the PPE in each zone.
+- ★ Inspects, assembles and packs an instrument set (practice) with internal and external indicators and a complete label.
+- Interprets Bowie–Dick, chemical indicator and biological indicator results and describes the recall procedure.
+
+## 4. Stock register and dietary services
+- ★ Maintains a stock register and bin card for sample items, records receipts and issues, and calculates the balance.
+- ★ Performs ABC and VED analysis on a sample list and calculates reorder level and EOQ.
+- Prepares an indent and checks a delivery against the purchase order (expiry, batch, quantity).
+- Observes kitchen hygiene and temperature logs; checks patient identity and diet before serving a meal tray (simulated).
+
+## 5. Spill drill and safety
+- ★ Manages a simulated blood spill using a spill kit.
+- ★ Segregates biomedical waste correctly into colour-coded containers from a mixed set of items.
+- Demonstrates safe patient transport by wheelchair and trolley with handover.
+- ★ Participates in a fire drill: demonstrates RACE and PASS and describes the evacuation route.
+- Checks and secures oxygen cylinders and identifies medical gas outlets.
+
+## Self-check: am I ready?
+- I can keep hospital areas clean and safe using correct methods, agents and schedules.
+- I handle linen, waste and spills in ways that prevent infection and injury.
+- I understand how instruments are decontaminated and sterilised, and how sterility is monitored.
+- I can maintain stores and stock records, and support safe food services.
+- I know how to transport patients safely and respond to fire and other emergencies.

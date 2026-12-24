@@ -1,0 +1,667 @@
+SUBJECT: Hospital Statistics & Health Reporting
+
+=== Unit 1 – Census and Service Data: Study Notes
+## What you will learn in this unit
+- Why hospitals collect statistics
+- Sources of hospital data: registers, ADT records and the medical record
+- Bed complement and types of beds
+- The daily inpatient census and its calculation
+- Outpatient (OPD) and emergency statistics
+- Data quality principles
+
+> Why this matters to you: every decision a hospital makes – how many nurses to roster, how many beds to open, which services to expand, whether infection control is working – depends on accurate counts. Medical records and health information staff are the people who produce these numbers. A single mistake in the daily census flows into every monthly report, indicator and plan.
+
+## 1. Purposes of hospital statistics
+- **Planning and management**: staffing, beds, equipment, budgets, new services.
+- **Quality and patient safety**: monitoring death rates, infection rates, complications, readmissions.
+- **Accreditation and regulation**: NABH, JCI and national licensing require standard indicators.
+- **Public health reporting**: national information systems, disease surveillance, vital registration.
+- **Finance and insurance**: billing, case-mix and claims (DRGs, PM-JAY packages).
+- **Research and education**.
+- **Accountability** to government, boards and the public.
+
+## 2. Sources of hospital data
+- **Admission, Discharge and Transfer (ADT) records** – in the **hospital information system (HIS)** or registers.
+- **Admission register**, **discharge register**, **transfer register** (between wards), **death register**, **birth register** (labour room), **OPD register**, **emergency/casualty register**, **operation theatre register**, **medico-legal case (MLC) register**, **laboratory and radiology registers**, **blood bank register**.
+- **Ward census sheets** completed daily by nursing staff.
+- **The medical record** (case sheet) – the source for diagnoses (coded with **ICD-10/ICD-11**) and procedures.
+- **Standard definitions** must be used so numbers can be compared – based on WHO, AHIMA (American Health Information Management Association) and national definitions.
+
+## 3. Key definitions
+| Term | Definition |
+|---|---|
+| **Inpatient** | A patient who is formally **admitted** and occupies a hospital bed, usually overnight |
+| **Outpatient** | A patient who receives care **without being admitted** |
+| **Inpatient admission** | The formal acceptance of a patient for inpatient care |
+| **Discharge** | Formal release of an inpatient – includes **discharge home, transfer to another hospital, leaving against medical advice (LAMA/DAMA), absconding and death** |
+| **Live discharge** | All discharges **excluding deaths** |
+| **Intra-hospital transfer** | Movement between wards/units within the hospital – **not** an admission or discharge for the hospital as a whole |
+| **Census** | The number of inpatients present at a particular time |
+| **Inpatient service day (patient day)** | A unit of service: **one patient occupying a bed for one day** (between two consecutive census-taking times) |
+| **Length of stay (LOS)** | Number of days from admission to discharge for one patient |
+| **Newborn (NB)** | A baby born in the hospital – usually counted **separately** from adults and children |
+| **Bassinet** | A bed or cot in the newborn nursery – counted separately from the bed complement |
+
+## 4. Bed complement
+- **Bed complement (bed count)**: the number of **inpatient beds**, staffed and equipped, available for use on a given day.
+- **Authorised (sanctioned) beds** – approved by licensing; **available/staffed beds** – actually set up and staffed.
+- **Usually excluded** from the bed complement: **newborn bassinets** (counted separately), **labour room beds**, **recovery room beds**, **emergency/casualty observation beds**, **day-care and dialysis beds**, **examination couches**, and beds for staff.
+- **Temporary beds** (extra beds placed in corridors during overcrowding) are counted in the census but not added to the bed complement unless the hospital formally increases it.
+- **ICU and HDU beds** are included but often reported separately as well.
+
+## 5. The daily inpatient census
+- The census is taken at the **same time every day** – usually **midnight** (the census-taking time) – using ward census sheets or the HIS.
+- **Formula**:
+  - **Inpatients at the end of the day = inpatients at the start of the day + admissions + transfers in − discharges (including deaths) − transfers out**.
+  - For the hospital as a whole, internal transfers cancel out.
+- **Inpatient service days for a day** = **census at midnight + patients admitted and discharged on the same day (A&D)**.
+  - A patient admitted and discharged (or dying) on the same day, before the census is taken, still counts as **one inpatient service day**.
+- **Example – Ward 3 (30 beds) on 5 March**:
+| Item | Number |
+|---|---|
+| Patients remaining at midnight on 4 March | 26 |
+| + Admissions on 5 March | 6 |
+| + Transfers in | 2 |
+| − Discharges (live) | 4 |
+| − Deaths | 1 |
+| − Transfers out | 1 |
+| = **Census at midnight 5 March** | **28** |
+| Patients admitted and discharged the same day | 1 |
+| **Inpatient service days for 5 March** | **28 + 1 = 29** |
+
+- **Monthly totals**: add each day's inpatient service days to get **total inpatient service days for the month** – the key figure for occupancy.
+- **Average daily inpatient census** = **total inpatient service days ÷ number of days in the period**.
+  - Example: 870 service days in a 30-day month → 870 ÷ 30 = **29 patients per day**.
+- **Check**: the census must never exceed the number of patients physically present; reconcile census sheets with the ADT system daily.
+
+## 6. Discharge days and length of stay
+- **Length of stay (LOS) for one patient** = discharge date − admission date.
+  - A patient admitted and discharged on the **same day** has a LOS of **1 day**.
+  - Example: admitted 3 March, discharged 8 March → LOS = **5 days**.
+  - Admitted in one month and discharged in another: count the **actual** days (e.g. admitted 28 February 2026, discharged 3 March 2026 → **3 days** in a non-leap year).
+- **Total length of stay (discharge days)** = sum of LOS of all patients discharged in the period (including deaths). This is used to calculate the average length of stay (Unit 2).
+- **Do not confuse** inpatient service days (counted for patients present each day, whether or not discharged) with discharge days (counted only at discharge).
+
+## 7. Outpatient and emergency statistics
+- **OPD attendance**:
+  - **New cases** – first visit for a given illness or first visit in the year (per hospital policy).
+  - **Old (follow-up/repeat) cases** – later visits.
+  - **Total attendance = new + old**.
+- **Reported by**: department/speciality, age group, sex, diagnosis (ICD), day of week and hour (to plan staffing), referrals in and out.
+- **Common OPD indicators**:
+  - **Average daily OPD attendance** = total attendance ÷ number of OPD working days.
+  - **New-to-old ratio**.
+  - **OPD waiting time** (registration to consultation) – an NABH patient-experience indicator.
+  - **Admissions from OPD** as a percentage of attendance.
+- **Emergency department statistics**: total visits, triage categories, arrivals by ambulance, admissions from emergency, deaths in emergency, **brought-dead cases**, medico-legal cases, patients leaving without being seen, LAMA, **time to initial assessment**, length of stay in the emergency department.
+- **Other service statistics**: surgeries (major/minor, elective/emergency), deliveries (normal, assisted, caesarean), laboratory tests, imaging, blood units issued, dialysis sessions, ambulance trips.
+
+## 8. Data quality
+- Good data are **accurate, complete, consistent, timely, valid (match definitions), reliable, accessible and confidential**.
+- **Common errors**: double counting, missed same-day admissions/discharges, counting transfers as admissions, wrong census time, transcription errors, missing diagnoses, late entries.
+- **Good practices**: standard definitions and forms; one census time; daily reconciliation of ward sheets with the HIS; supervisor checks; data validation rules in software; regular **data quality audits**; training; a data dictionary.
+
+## Summary
+- Hospital statistics support planning, quality, accreditation, public health reporting, finance and accountability.
+- Data come from ADT records, registers, census sheets and coded medical records using standard definitions (WHO, AHIMA, national).
+- Bed complement includes staffed inpatient beds and excludes bassinets, labour, recovery, emergency observation and day-care beds.
+- Census at midnight = start + admissions + transfers in − discharges − deaths − transfers out; inpatient service days = midnight census + same-day admissions and discharges.
+- LOS = discharge date − admission date (same day = 1); total discharge days are used for ALOS.
+- OPD statistics distinguish new and old cases; emergency statistics include triage, admissions, deaths and MLCs.
+- Ensure accuracy, completeness, consistency and timeliness through definitions, reconciliation and audits.
+
+## Check your understanding
+1. Give five purposes of hospital statistics.
+2. What is the difference between an inpatient and an outpatient?
+3. Which beds are normally excluded from the bed complement?
+4. Define an inpatient service day.
+5. A ward had 40 patients at midnight; next day there were 8 admissions, 3 transfers in, 6 live discharges, 2 deaths and 2 transfers out, and 1 patient was admitted and discharged the same day. Calculate the midnight census and the inpatient service days.
+6. Calculate the LOS for a patient admitted on 25 June and discharged on 2 July.
+7. What is the difference between inpatient service days and discharge days?
+8. A hospital had 3,600 total inpatient service days in a 30-day month. What is the average daily census?
+9. List six characteristics of good-quality data.
+
+## Answers
+1. Any five: planning and management, quality and safety, accreditation, public health reporting, finance and insurance, research, accountability.
+2. An inpatient is formally admitted and occupies a bed; an outpatient receives care without admission.
+3. Newborn bassinets, labour room beds, recovery beds, emergency observation beds, day-care and dialysis beds, examination couches, staff beds.
+4. A unit of measure for one patient occupying a bed for one day between two census-taking times (including same-day admission and discharge cases).
+5. Census = 40 + 8 + 3 − 6 − 2 − 2 = 41; service days = 41 + 1 = 42.
+6. 5 days remaining in June (26–30) + 2 in July = 7 days.
+7. Inpatient service days count each patient present each day; discharge days are the total LOS counted only when patients are discharged.
+8. 3,600 ÷ 30 = 120 patients per day.
+9. Any six: accurate, complete, consistent, timely, valid, reliable, accessible, confidential.
+
+=== Unit 2 – Hospital Indicators: Study Notes
+## What you will learn in this unit
+- Bed occupancy rate (BOR)
+- Average length of stay (ALOS)
+- Bed turnover rate and turnover interval
+- Gross and net death rates and other mortality rates
+- Hospital-acquired infection rates
+- Caesarean section, surgical and other clinical rates
+- Interpreting indicators together
+
+> Why this matters to you: indicators turn raw counts into information managers can act on. A high bed occupancy rate may mean the hospital needs more beds – or that patients stay too long. A rising infection rate may signal a problem in the ICU. You must calculate indicators correctly, using the right numerator and denominator, and understand what they mean.
+
+## 1. Rates, ratios and percentages – a reminder
+- **Rate** = (number of times an event happened ÷ number of times it could have happened) × a base (100, 1,000).
+- Always state the **time period** and the **base**.
+- Use **standard formulae**, so results can be compared across months and with other hospitals.
+
+## 2. Bed occupancy rate (BOR)
+- **BOR (%) = (total inpatient service days in the period ÷ (bed complement × number of days in the period)) × 100**.
+- **Example**: 200 beds; June (30 days); inpatient service days 4,920.
+  - Bed days available = 200 × 30 = 6,000.
+  - BOR = 4,920 ÷ 6,000 × 100 = **82 %**.
+- **If the bed complement changes** during the period, add the bed days available for each part: e.g. 200 beds for 20 days and 220 for 10 days → (200 × 20) + (220 × 10) = 4,000 + 2,200 = **6,200** bed days.
+- **Interpretation**: many experts consider about **80–85 %** efficient and safe for general hospitals; **above about 85–90 %** – frequent bed shortages, delays, more infections and staff stress; **below about 60–70 %** – under-use of resources. BOR can exceed 100 % when temporary beds are used.
+- Calculate **department-wise** (medicine, surgery, ICU) and **newborn** occupancy separately (newborn bassinet days ÷ bassinet count × days).
+
+## 3. Average length of stay (ALOS)
+- **ALOS = total length of stay (discharge days) of discharged patients ÷ number of discharges (including deaths)** in the period.
+- **Example**: 640 discharges (including deaths) in June with a total LOS of 3,200 days → ALOS = 3,200 ÷ 640 = **5 days**.
+- **Approximation** (when discharge days are not available): total inpatient service days ÷ discharges (only accurate in stable periods).
+- **Influenced by**: case-mix (severity, age, specialities), surgical techniques (day surgery, laparoscopy), efficiency of investigations and discharge planning, availability of rehabilitation and home care, insurance rules, social factors.
+- **Interpretation**: compare with similar hospitals and with **expected LOS** for each diagnosis; a falling ALOS usually shows efficiency but check readmission rates.
+- **Newborns** have their own ALOS; long-stay patients (e.g. psychiatry, rehabilitation) may be excluded from acute ALOS.
+
+## 4. Bed turnover rate and turnover interval
+- **Bed turnover rate** (how many patients used each bed in the period) = **total discharges (including deaths) ÷ average bed complement**.
+  - Example: 640 discharges, 200 beds → **3.2 patients per bed per month**.
+- **Turnover interval (TOI)** (average time a bed lies empty between one discharge and the next admission) = **(available bed days − inpatient service days) ÷ total discharges (including deaths)**.
+  - Example: (6,000 − 4,920) ÷ 640 = 1,080 ÷ 640 ≈ **1.7 days**.
+  - **Negative TOI** means more service days than available bed days – overcrowding (extra beds).
+  - Ideal TOI in busy hospitals is often **less than 1 day** (time to clean and prepare the bed).
+- **Relationship**: BOR, ALOS and TOI are linked – if ALOS stays the same and BOR rises, TOI falls.
+- **Pabon Lasso model**: plots BOR against bed turnover to classify wards or hospitals into four zones (efficient zone = high BOR and high turnover).
+
+## 5. Mortality rates
+| Rate | Formula | Notes |
+|---|---|---|
+| **Gross (crude) death rate** | **Total inpatient deaths ÷ total discharges (including deaths) × 100** | All deaths, whatever the time after admission |
+| **Net (institutional) death rate** | **(Total inpatient deaths − deaths within 48 hours of admission) ÷ (total discharges − deaths within 48 hours) × 100** | Excludes deaths under 48 hours, assumed to be due to illness at arrival rather than hospital care (AHIMA definition) |
+| **Postoperative death rate** | **Deaths within 10 days after surgery ÷ total patients operated on × 100** | Some systems use 30 days |
+| **Anaesthesia death rate** | Deaths caused by anaesthetic agents ÷ number of anaesthetics given × 100 | Should be very low |
+| **Maternal death rate (hospital)** | Maternal deaths ÷ obstetric discharges (including deaths) × 100 | Hospital indicator – not the same as the population maternal mortality ratio |
+| **Neonatal death rate (hospital)** | Newborn deaths ÷ newborn discharges (including deaths) × 100 | Separate from adult and child rates |
+| **Fetal death (stillbirth) rate** | Intermediate and late fetal deaths ÷ (live births + intermediate and late fetal deaths) × 100 | Definitions vary by gestational age/weight |
+- **Deaths in the emergency department before admission** and **brought-dead** cases are usually **not** included in inpatient death rates (report them separately).
+- **Example**: 640 discharges including 20 deaths, of which 8 occurred within 48 hours:
+  - Gross death rate = 20 ÷ 640 × 100 = **3.1 %**.
+  - Net death rate = (20 − 8) ÷ (640 − 8) × 100 = 12 ÷ 632 × 100 = **1.9 %**.
+- **Case fatality rate** for a specific disease = deaths from that disease ÷ patients with that disease × 100.
+- **Autopsy rate** = autopsies ÷ inpatient deaths × 100.
+- Compare death rates **adjusted for case-mix** (for example the **hospital standardised mortality ratio, HSMR**) when comparing hospitals.
+
+## 6. Hospital-acquired infection (HAI) rates
+- **Crude HAI rate** = number of HAIs ÷ number of discharges × 100.
+- **Device-associated infection rates** (international standard – CDC NHSN, NABH):
+  - **CLABSI** (central line-associated bloodstream infection) rate = **number of CLABSIs ÷ number of central line days × 1,000**.
+  - **CAUTI** (catheter-associated urinary tract infection) rate = CAUTIs ÷ urinary catheter days × 1,000.
+  - **VAP/VAE** (ventilator-associated pneumonia/event) rate = VAPs ÷ ventilator days × 1,000.
+- **Surgical site infection (SSI) rate** = SSIs ÷ number of surgeries (of that type) × 100.
+- **Device utilisation ratio** = device days ÷ patient days.
+- **Example**: an ICU had 3 CLABSIs and 1,200 central line days in a quarter → 3 ÷ 1,200 × 1,000 = **2.5 per 1,000 line days**.
+- **Other infection indicators**: hand hygiene compliance, needlestick injury rate, rates of multidrug-resistant organisms.
+
+## 7. Caesarean section, surgical and other rates
+- **Caesarean section rate** = **caesarean deliveries ÷ total deliveries × 100**.
+  - WHO notes that rates above about **10 %** at population level are not linked with lower maternal and newborn mortality; WHO recommends the **Robson Ten-Group Classification** to monitor and compare caesarean rates in hospitals.
+- **Other obstetric rates**: instrumental delivery rate, episiotomy rate, **postpartum haemorrhage** rate, low-birth-weight rate.
+- **Surgical indicators**: number of surgeries per surgeon or OT, **OT utilisation rate**, **cancellation rate**, **return to OT within 48 hours**, **unplanned readmissions within 30 days**, adherence to the **WHO Surgical Safety Checklist**.
+- **Consultation rate**: consultations ÷ discharges × 100.
+- **LAMA/DAMA rate**: patients leaving against medical advice ÷ discharges × 100.
+- **Readmission rate**: unplanned readmissions within 30 days ÷ discharges × 100.
+- **Patient fall rate**: falls ÷ inpatient days × 1,000.
+- **Pressure injury incidence** per 1,000 patient days.
+- **Medication error rate**, **transfusion reaction rate**, **patient satisfaction score**.
+
+## 8. Interpreting indicators
+- **Look at several indicators together**: e.g. a high BOR with a long ALOS and a long TOI suggests inefficient discharge; a short ALOS with rising readmissions may mean patients are discharged too early.
+- **Compare**: over time (trends), against **targets/benchmarks** and with similar hospitals; adjust for case-mix.
+- **Small numbers** make rates unstable – use longer periods or report counts.
+- **Explain changes**: new services, seasonal illness (monsoon fevers), staff shortages, data errors.
+- **Present** with clear tables and charts (Unit 5) and recommend actions.
+
+## Summary
+- BOR = service days ÷ (beds × days) × 100; about 80–85 % is generally efficient.
+- ALOS = total discharge days ÷ discharges (including deaths).
+- Bed turnover = discharges ÷ beds; turnover interval = (available bed days − service days) ÷ discharges.
+- Gross death rate = deaths ÷ discharges × 100; net death rate excludes deaths within 48 hours of admission.
+- Device-associated infection rates are per 1,000 device days; SSI per 100 surgeries.
+- Caesarean rate = caesareans ÷ deliveries × 100 – monitor with the Robson classification.
+- Interpret indicators together, against trends, benchmarks and case-mix.
+
+## Check your understanding
+1. A 150-bed hospital recorded 3,875 inpatient service days in a 31-day month. Calculate the BOR.
+2. There were 900 discharges (including deaths) with total LOS of 4,050 days. Calculate ALOS.
+3. Using the hospital in Q1 and 900 discharges, calculate the bed turnover rate and turnover interval.
+4. Explain the difference between gross and net death rates.
+5. There were 25 deaths among 1,000 discharges; 10 deaths occurred within 48 hours. Calculate both death rates.
+6. An ICU had 4 CAUTIs and 1,600 urinary catheter days. Calculate the CAUTI rate.
+7. Out of 420 deliveries, 147 were by caesarean section. Calculate the caesarean rate.
+8. What may a high BOR with a negative turnover interval indicate?
+9. Why should a short ALOS be checked against readmission rates?
+
+## Answers
+1. Available bed days = 150 × 31 = 4,650; BOR = 3,875 ÷ 4,650 × 100 ≈ 83.3 %.
+2. 4,050 ÷ 900 = 4.5 days.
+3. Turnover rate = 900 ÷ 150 = 6 patients per bed; TOI = (4,650 − 3,875) ÷ 900 = 775 ÷ 900 ≈ 0.86 days.
+4. Gross includes all inpatient deaths; net excludes deaths within 48 hours of admission (from both numerator and denominator) to reflect hospital care more closely.
+5. Gross = 25 ÷ 1,000 × 100 = 2.5 %; net = 15 ÷ 990 × 100 ≈ 1.5 %.
+6. 4 ÷ 1,600 × 1,000 = 2.5 per 1,000 catheter days.
+7. 147 ÷ 420 × 100 = 35 %.
+8. Overcrowding – more patients than staffed beds (extra/temporary beds in use).
+9. Patients discharged too early may return; a short ALOS with rising readmissions is not true efficiency.
+
+=== Unit 3 – Vital Statistics and Civil Registration: Study Notes
+## What you will learn in this unit
+- What vital statistics are and why they matter
+- Civil registration of births and deaths
+- Medical Certification of Cause of Death (MCCD)
+- Stillbirths and infant deaths
+- Notifiable diseases
+- Key population health rates
+
+> Why this matters to you: hospitals are where many births and deaths happen. If they are not registered promptly and correctly, children cannot get birth certificates, families cannot claim inheritance or insurance, and the country does not know what its people are dying from. Hospital records staff prepare and submit these reports.
+
+## 1. Vital statistics and CRVS
+- **Vital events**: **live births, deaths, fetal deaths (stillbirths)**, marriages, divorces, adoptions.
+- **Civil Registration and Vital Statistics (CRVS)** system: the continuous, permanent, compulsory and universal recording of vital events (UN definition). It provides **legal documents** (birth and death certificates) and **statistics** (fertility, mortality, causes of death).
+- **Benefits**: legal identity (SDG target 16.9 – legal identity for all, including birth registration), access to school, health care, social protection, voting and inheritance; planning and monitoring health programmes.
+- **WHO definitions**:
+  - **Live birth**: complete expulsion or extraction of a product of conception that, after separation, **breathes or shows any other evidence of life** (heartbeat, umbilical cord pulsation, voluntary muscle movement), regardless of gestational age.
+  - **Fetal death (stillbirth)**: death before complete expulsion or extraction; for international comparison WHO uses **28 weeks or more gestation** (or 1,000 g or more, or 35 cm or more) – a **late fetal death**.
+  - **Neonatal death**: death of a live-born baby within the first **28 days** (early neonatal: first 7 days).
+  - **Infant death**: death before the first birthday.
+  - **Maternal death**: death of a woman while pregnant or within **42 days** of the end of pregnancy, from any cause related to or aggravated by the pregnancy or its management, but not from accidental or incidental causes.
+
+> In India: the **Registration of Births and Deaths (RBD) Act, 1969**, amended in **2023**, makes registration **compulsory**. Births and deaths must be reported to the local **Registrar** within **21 days**; late registration needs extra permissions and fees (within 30 days, within 1 year, after 1 year with an executive magistrate/authorised officer order). In **hospitals and institutions**, the **medical officer in charge** is responsible for reporting. Since **1 October 2023**, registration is done digitally through the **Civil Registration System (CRS)** portal, and the **digital birth certificate** serves as a single document for proof of date of birth for school admission, driving licence, voter registration, Aadhaar, marriage registration and government jobs. The **Registrar General of India (RGI)** coordinates CRS, the **Sample Registration System (SRS)** and **Medical Certification of Cause of Death (MCCD)** reports.
+
+## 2. Medical certification of cause of death
+- The **International Form of Medical Certificate of Cause of Death (WHO)** – used in most countries, including India (Form 4 for institutional deaths, Form 4A for non-institutional deaths).
+- Must be completed by the **doctor who attended the deceased** during the last illness.
+- **Part I** – the **chain of events** leading directly to death:
+  - **Line (a)** – the **immediate cause** (the final disease or condition).
+  - **Line (b), (c), (d)** – the conditions leading to (a), with the **underlying cause of death** on the **lowest used line**.
+  - **Time interval** between onset and death for each.
+- **Part II** – **other significant conditions** contributing to death but not part of the chain.
+- **Underlying cause of death** (WHO): "the disease or injury which initiated the train of morbid events leading directly to death, or the circumstances of the accident or violence which produced the fatal injury". This is the cause tabulated in mortality statistics (coded with **ICD-10/ICD-11**).
+- **Example**:
+  - I (a) **Hypovolaemic shock** – 2 hours
+  - I (b) **Bleeding duodenal ulcer** – 2 days
+  - II **Type 2 diabetes mellitus**; **osteoarthritis treated with NSAIDs**
+  - Here the **bleeding duodenal ulcer** (lowest line used) is the underlying cause.
+- **Common errors**:
+  - Writing only the **mode of death** ("cardiac arrest", "cardiorespiratory failure", "multi-organ failure") without the underlying disease.
+  - Wrong order (underlying cause on line a).
+  - Abbreviations, illegible writing, more than one cause per line.
+  - Using "old age" when a disease is known; leaving time intervals blank.
+  - Missing **external cause** (for example "road traffic accident – pedestrian hit by car") for injuries.
+- **Medico-legal deaths** (unnatural deaths – injury, poisoning, suspicious circumstances) are reported to the **police**; the cause is certified after **post-mortem** examination.
+- **Verbal autopsy**: a structured interview with family members to determine the probable cause of death when no medical certificate exists (used in SRS and research).
+
+## 3. Stillbirths and infant deaths
+- **Stillbirths** must be registered (in India within 21 days, as a stillbirth – no birth certificate is issued).
+- **Classify stillbirths**: **antepartum** (macerated – death before labour) and **intrapartum** (fresh – death during labour; most are preventable with good intrapartum care).
+- **Perinatal death audit / Maternal and Perinatal Death Surveillance and Response (MPDSR)**: review each death to find preventable factors and act.
+- **Child death review** for infant and child deaths.
+
+> In India: **Maternal Death Surveillance and Response (MDSR)** and **Child Death Review (CDR)** guidelines require facility-based and community-based review of every maternal and child death; maternal deaths are notified within 24 hours.
+
+## 4. Notifiable diseases
+- **Notifiable diseases** are infections and conditions that **must be reported by law** to public health authorities so they can respond quickly (outbreak investigation, contact tracing, vaccination).
+- **International Health Regulations (IHR, 2005)**: countries must notify WHO within **24 hours** of assessing an event that may be a **public health emergency of international concern**. **Always notifiable to WHO**: **smallpox, wild-type poliomyelitis, new subtypes of human influenza, SARS**; other events (cholera, plague, yellow fever, viral haemorrhagic fevers and others) are assessed using the IHR decision instrument.
+- **Hospital role**: identify notifiable cases, report immediately (by phone and form), complete case investigation forms, collect samples, maintain the notifiable disease register.
+
+> In India: lists vary by state and are made under state Public Health Acts and the **Epidemic Diseases Act, 1897 (amended 2020)**. Nationally notifiable conditions include **TB** (via Ni-kshay), **leprosy** in many states, **AFP/polio**, **measles-rubella**, **diphtheria, pertussis, neonatal tetanus**, **cholera**, **dengue, malaria, JE/AES**, **plague**, **rabies**, **hepatitis**, **snakebite** (made notifiable by many states from 2024), **maternal deaths**, **COVID-19** and others. IDSP/IHIP collects weekly S, P and L forms and immediate outbreak alerts.
+
+## 5. Key population health rates
+| Rate | Formula |
+|---|---|
+| **Crude birth rate (CBR)** | Live births in a year ÷ mid-year population × 1,000 |
+| **Crude death rate (CDR)** | Deaths in a year ÷ mid-year population × 1,000 |
+| **Infant mortality rate (IMR)** | Infant deaths (under 1 year) ÷ live births × 1,000 |
+| **Neonatal mortality rate (NMR)** | Deaths in the first 28 days ÷ live births × 1,000 |
+| **Under-5 mortality rate (U5MR)** | Probability of dying before age 5 per 1,000 live births |
+| **Perinatal mortality rate** | (Stillbirths + early neonatal deaths) ÷ (live births + stillbirths) × 1,000 |
+| **Stillbirth rate** | Stillbirths ÷ (live births + stillbirths) × 1,000 |
+| **Maternal mortality ratio (MMR)** | Maternal deaths ÷ live births × **100,000** |
+| **Total fertility rate (TFR)** | Average number of children a woman would have at current age-specific fertility rates |
+
+> In India: the **Sample Registration System** gives the latest official estimates – for example, **IMR 26 per 1,000 live births (2021)**, **NMR 19**, **U5MR 31**, and **MMR 93 per 100,000 live births (2019–21)**. SDG targets are **MMR below 70** and **NMR 12 or less**, **U5MR 25 or less** by 2030.
+
+## Summary
+- CRVS records vital events continuously and gives legal identity and statistics; use WHO definitions for live birth, stillbirth, neonatal, infant and maternal deaths.
+- In India, the RBD Act 1969 (amended 2023) requires registration within 21 days through the CRS portal; hospital medical officers are responsible for institutional events.
+- MCCD: Part I gives the chain from immediate to underlying cause (lowest line); Part II gives contributing conditions; avoid modes of death and abbreviations.
+- Register stillbirths, review maternal, perinatal and child deaths (MPDSR, CDR).
+- Notifiable diseases must be reported at once; IHR requires notifying WHO of potential international emergencies within 24 hours.
+- Know key rates: CBR, CDR, IMR, NMR, U5MR, perinatal, stillbirth, MMR (per 100,000) and TFR.
+
+## Check your understanding
+1. What is CRVS, and why is it important?
+2. Define a live birth and a maternal death (WHO).
+3. Within how many days must births and deaths be registered in India?
+4. What is the underlying cause of death, and where is it written on the MCCD?
+5. Why is "cardiorespiratory arrest" not an acceptable cause of death?
+6. Arrange this sequence correctly on an MCCD: pneumonia, stroke, hypertension.
+7. What are notifiable diseases? Give five examples from India.
+8. In a district there were 20,000 live births, 500 infant deaths and 30 maternal deaths. Calculate the IMR and MMR.
+9. What is the difference between an antepartum and an intrapartum stillbirth?
+
+## Answers
+1. The continuous, compulsory, universal recording of births, deaths and other vital events; it gives legal identity and essential population and health statistics.
+2. Live birth: a baby that shows any sign of life after complete delivery, regardless of gestation. Maternal death: death during pregnancy or within 42 days of its end from causes related to or aggravated by pregnancy, not accidental causes.
+3. Within 21 days.
+4. The disease or injury that started the chain of events leading to death; written on the lowest used line of Part I.
+5. It is a mode of death that happens in every death and gives no information about the disease that caused it.
+6. I (a) pneumonia; I (b) stroke; I (c) hypertension (underlying cause).
+7. Diseases that must be reported by law to health authorities; for example TB, AFP/polio, measles, cholera, dengue, malaria, rabies, plague, diphtheria, neonatal tetanus.
+8. IMR = 500 ÷ 20,000 × 1,000 = 25 per 1,000 live births; MMR = 30 ÷ 20,000 × 100,000 = 150 per 100,000 live births.
+9. Antepartum stillbirth – the baby died before labour began (often macerated); intrapartum – the baby died during labour (fresh, often preventable).
+
+=== Unit 4 – Health Reporting Systems: Study Notes
+## What you will learn in this unit
+- Health information systems and the international frameworks behind them
+- The Health Management Information System (HMIS)
+- Disease surveillance reporting (IDSP/IHIP)
+- Programme reports: TB, RCH and others
+- Quality indicators for accreditation (NABH)
+- Dashboards and data use
+
+> Why this matters to you: a hospital does not report only to its own managers. Every month it sends data to district, state and national systems that decide where medicines, staff and money go. Late, incomplete or wrong reports can hide an outbreak or deny a district its fair share of resources.
+
+## 1. Health information systems (HIS)
+- WHO's **Health Metrics Network framework** describes six components of a national HIS: **resources**, **indicators**, **data sources**, **data management**, **information products** and **dissemination and use**.
+- **Main data sources**:
+  - **Population-based**: census, **CRVS**, household surveys (in India, **NFHS** – the National Family Health Survey, a Demographic and Health Survey; **SRS**).
+  - **Institution-based**: facility service records (**HMIS**), disease surveillance, resource records (staff, equipment, finance).
+- **DHIS2 (District Health Information Software 2)** is a free, open-source platform used by national HMIS in more than 80 countries.
+- **WHO SCORE** technical package: **S**urvey populations and health risks; **C**ount births, deaths and causes of death; **O**ptimise health service data; **R**eview progress and performance; **E**nable data use for policy and action.
+- **Standards**: ICD-10/ICD-11 for diseases, **SNOMED CT** for clinical terms, **LOINC** for lab tests, **HL7 FHIR** for data exchange, and data protection laws.
+
+## 2. HMIS
+> In India: the **Health Management Information System (HMIS)** web portal, launched under the National Health Mission in 2008, collects **monthly facility-wise data** from sub-centres, PHCs, CHCs, sub-district and district hospitals, medical colleges and reporting private facilities.
+
+- **What is reported (typical monthly format)**:
+  - **Reproductive and maternal health**: antenatal registrations (and within the first trimester), ANC check-ups, high-risk pregnancies, haemoglobin testing and anaemia, deliveries (home/institutional; normal/assisted/caesarean), complications, postnatal care, maternal deaths.
+  - **Newborn and child health**: live births, birth weight, low birth weight, stillbirths, breastfeeding within 1 hour, SNCU/NBSU admissions, **immunisation** by antigen, childhood diseases (diarrhoea, pneumonia), infant and child deaths.
+  - **Family planning**: sterilisations, IUCDs, injectable contraceptives, oral pills, condoms distributed.
+  - **Disease programmes**: TB, malaria, leprosy, NCD screening and treatment.
+  - **Hospital services**: OPD and IPD attendance, emergency cases, surgeries, lab tests, radiology, AYUSH services, **bed occupancy**, deaths by cause and age.
+  - **Infrastructure and stock**: drug availability, equipment status.
+- **Timelines**: data entered by the facility **by the 5th–10th of the following month** (state-specific); district validation; state and national analysis.
+- **Data validation**: HMIS has built-in **validation rules** (e.g. deliveries cannot exceed pregnant women registered; caesareans cannot exceed deliveries) – resolve flagged errors before submitting.
+- **Data items must match registers** – keep supporting registers and tally sheets for audit.
+
+## 3. Disease surveillance reporting
+- **Disease surveillance** is the ongoing, systematic collection, analysis and interpretation of health data, and the timely sharing of information with those who need to act.
+- **Types**: **indicator-based** (routine reporting of defined diseases) and **event-based** (news reports, rumours, unusual events); **passive** and **active**; **sentinel** (selected sites).
+- **WHO Integrated Disease Surveillance and Response (IDSR)** is used in many African countries.
+
+> In India: the **Integrated Disease Surveillance Programme (IDSP)** reports on the **Integrated Health Information Platform (IHIP)**:
+> - **S form** – **syndromic** cases (fever, cough, diarrhoea, jaundice, unusual events) reported by health workers.
+> - **P form** – **presumptive** cases diagnosed by doctors (e.g. suspected dengue, typhoid, malaria).
+> - **L form** – **laboratory-confirmed** cases.
+> - Reports are usually **weekly** (Monday–Sunday), and **outbreaks or unusual events are reported immediately**. District Surveillance Units analyse trends, and **Rapid Response Teams** investigate alerts.
+
+## 4. Programme reports
+| Programme | Typical reports (India) | International equivalent |
+|---|---|---|
+| **TB (NTEP)** | Patient notification, treatment and outcomes in **Ni-kshay**; quarterly case-finding and outcome cohorts; private sector notifications | WHO TB recording and reporting framework |
+| **Reproductive and child health (RCH)** | **RCH portal** – name-based tracking of every pregnant woman and child (ANC, delivery, PNC, immunisation) through a unique RCH ID; **U-WIN** for digital immunisation records | WHO/UNICEF immunisation reporting (JRF) |
+| **Malaria and vector-borne (NCVBDC)** | Monthly epidemiological (M-forms) and case reports; dengue sentinel reports | WHO malaria reporting |
+| **HIV (NACP)** | Monthly ICTC, ART centre and STI clinic reports in **SIMS** (Strategic Information Management System) | UNAIDS Global AIDS Monitoring |
+| **NCDs (NP-NCD)** | Screening, diagnosis and follow-up in the **NCD portal** | WHO STEPS, HEARTS reporting |
+| **Leprosy (NLEP)** | Monthly case detection, MDT and disability reports (**Nikusth**) | WHO leprosy reporting |
+| **Blood banks** | Units collected, issued and screened; transfusion reactions (Haemovigilance) | WHO global database on blood safety |
+| **Biomedical waste** | Annual report to the State Pollution Control Board (Form IV) under BMW Rules 2016 | National environmental rules |
+
+- **Government insurance schemes** (for example **PM-JAY**) need pre-authorisation and claims data with diagnosis and procedure codes.
+- **ABDM (Ayushman Bharat Digital Mission)** links facility records through the **Health Facility Registry**, **Healthcare Professionals Registry** and **ABHA** IDs.
+
+## 5. Quality indicators and accreditation
+- **Accreditation bodies** (NABH in India, **JCI** internationally) require hospitals to **monitor, analyse and act on quality indicators**.
+
+> In India: the **NABH hospital accreditation standards (5th edition, 2020)** require monthly monitoring of key performance indicators, reported to NABH. Examples include:
+
+| Area | Example indicators |
+|---|---|
+| **Access and assessment** | Time for initial assessment of emergency patients and of in-patients; OPD waiting time; return to emergency within 72 hours with similar complaints |
+| **Clinical care** | Percentage of cases where care plan with desired outcomes is documented; **unplanned return to OT**; **re-intubation within 48 hours**; percentage of re-scheduled surgeries |
+| **Medication safety** | **Medication errors** per 1,000 prescriptions or patient days; adverse drug reactions; **near misses** |
+| **Infection control** | **CAUTI, VAP, CLABSI rates per 1,000 device days**; **SSI rate**; **hand hygiene compliance rate**; **needlestick injuries** |
+| **Patient safety** | **Patient falls**; **pressure ulcers developed after admission**; incidence of transfusion reactions; percentage of sentinel events reported and analysed |
+| **Patient experience** | Patient satisfaction; complaints and resolution time; **LAMA/DAMA rate** |
+| **Management** | Bed occupancy, ALOS, stock-outs of essential drugs, staff turnover, **discharge time** (from discharge order to patient leaving) |
+
+- **Using indicators for improvement**: set targets, display trends (**run charts, control charts**), analyse causes (root cause analysis, fishbone diagram), implement changes (PDSA cycles), and re-measure.
+- **National public health facility standards**: **NQAS** (National Quality Assurance Standards), **Kayakalp** (cleanliness), **LaQshya** (labour rooms and maternity OTs) and **MusQan** (child-friendly services).
+
+## 6. Dashboards and data use
+- A **dashboard** shows key indicators visually on one screen or page for quick decisions – for example a daily **bed management dashboard** (occupied, vacant, expected discharges, ICU beds), or a monthly **quality dashboard**.
+- **Good dashboard design**:
+  - Few, important indicators aligned with goals.
+  - Clear titles, units, time period and data source.
+  - **Targets and thresholds** with simple colour signals (e.g. green/amber/red, with a text label for colour-blind users).
+  - Trends rather than single numbers.
+  - Updated regularly from reliable data.
+  - Drill-down to department or ward.
+- **Data use culture**: review meetings (monthly performance review), feedback to data providers, action plans with responsibility and deadlines, recognition of good performance.
+- **Confidentiality**: aggregate data for reports; protect patient identity (remove names, IDs); restrict access to identifiable data; follow the **DPDP Act, 2023** in India or GDPR/HIPAA elsewhere.
+
+> In India: national dashboards include the **HMIS portal** reports, **Ni-kshay** dashboards, **U-WIN**, **e-Hospital** and state **CM dashboards**; the **Health Dynamics of India** report (formerly Rural Health Statistics) presents infrastructure and human resources data.
+
+## Summary
+- National HIS draw on census, CRVS, surveys, facility data and surveillance; DHIS2 and the WHO SCORE package support strong systems.
+- India's HMIS collects monthly facility data on RCH, family planning, immunisation, diseases, hospital services and stock, with validation rules – submit on time and keep supporting registers.
+- IDSP/IHIP collects weekly S, P and L forms and immediate outbreak alerts.
+- Programme reports: Ni-kshay (TB), RCH portal and U-WIN, NCVBDC forms, NACO SIMS, NCD portal, Nikusth, haemovigilance, BMW reports.
+- NABH/JCI require quality indicators (infection rates, medication errors, falls, waiting times, returns to OT) used for improvement.
+- Dashboards present a few key indicators with targets and trends to support decisions, while protecting confidentiality.
+
+## Check your understanding
+1. Name four population-based and two institution-based sources of health data.
+2. What is DHIS2?
+3. List six types of data reported monthly in HMIS.
+4. Give two examples of HMIS validation rules.
+5. Explain the S, P and L forms of IDSP.
+6. Which portal is used for TB reporting, and which for name-based maternal and child tracking in India?
+7. List eight NABH quality indicators.
+8. What are the features of a good dashboard?
+9. How should patient confidentiality be protected in reports?
+
+## Answers
+1. Population-based: census, CRVS, NFHS/DHS, SRS. Institution-based: HMIS facility records, disease surveillance (also resource records).
+2. A free, open-source health information software platform used for national HMIS in many countries.
+3. Any six: ANC and deliveries, newborn data, immunisation, family planning, disease programme data, OPD/IPD attendance, surgeries, lab tests, deaths, drug stock.
+4. Deliveries cannot exceed registered pregnancies; caesareans cannot exceed total deliveries (or live births cannot exceed deliveries plus multiple births).
+5. S – syndromic cases reported by health workers; P – presumptive diagnoses by doctors; L – laboratory-confirmed cases.
+6. Ni-kshay for TB; the RCH portal (and U-WIN for immunisation) for maternal and child tracking.
+7. Any eight: emergency initial assessment time, OPD waiting time, return to emergency within 72 hours, unplanned return to OT, re-intubation, medication errors, ADRs, CAUTI/VAP/CLABSI rates, SSI rate, hand hygiene compliance, needlestick injuries, falls, pressure ulcers, transfusion reactions, patient satisfaction, LAMA rate, discharge time.
+8. Few important indicators, clear titles and units, targets with colour signals and labels, trends, regular updates, drill-down options.
+9. Use aggregated data, remove names and IDs, restrict access to identifiable data, follow data protection laws.
+
+=== Unit 5 – Data Presentation and Analysis: Study Notes
+## What you will learn in this unit
+- Types of data and variables
+- Frequency distributions and tables
+- Choosing and drawing charts
+- Measures of central tendency and dispersion
+- Rates, ratios and proportions in practice
+- Trends and simple time-series analysis
+- Building simple reports and dashboards in a spreadsheet
+
+> Why this matters to you: numbers in a register mean little until they are organised and presented clearly. A well-designed table or chart lets a manager see a problem in seconds; a confusing one can lead to the wrong decision. These are everyday skills for medical records and health information staff.
+
+## 1. Types of data
+| Type | Description | Examples |
+|---|---|---|
+| **Qualitative (categorical) – nominal** | Categories with no order | Sex, blood group, ward, diagnosis |
+| **Qualitative – ordinal** | Categories with a natural order | Triage category, pain level (mild/moderate/severe), cancer stage |
+| **Quantitative – discrete** | Whole-number counts | Number of admissions, number of children |
+| **Quantitative – continuous** | Any value within a range | Weight, height, BP, length of stay in hours |
+- **Primary data** are collected for the purpose; **secondary data** come from existing records (registers, HMIS).
+
+## 2. Frequency distributions and tables
+- A **frequency distribution** shows how often each value or class occurs.
+- **For grouped continuous data**: choose about **5–15 class intervals** of equal width, non-overlapping (e.g. 0–9, 10–19 years), covering all values.
+- **Relative frequency (%)** = class frequency ÷ total × 100; **cumulative frequency** adds up frequencies.
+- **Example – age of admissions in March**:
+| Age group (years) | Number of admissions | Percentage |
+|---|---|---|
+| 0–14 | 96 | 16 % |
+| 15–29 | 108 | 18 % |
+| 30–44 | 132 | 22 % |
+| 45–59 | 150 | 25 % |
+| 60 and over | 114 | 19 % |
+| **Total** | **600** | **100 %** |
+
+- **Rules for good tables**:
+  - A **number and clear title** stating **what, where and when** (e.g. "Table 1: Admissions by age group, City Hospital, March 2026").
+  - Labelled rows and columns with **units**.
+  - **Totals**; percentages that add to 100 (note rounding).
+  - **Source** and footnotes (definitions, missing data).
+  - Keep it simple – one main message per table.
+- **Cross-tabulation (two-way table)**: shows two variables together (e.g. ward × outcome, sex × diagnosis).
+
+## 3. Charts and graphs
+| Chart | Best for | Notes |
+|---|---|---|
+| **Bar chart** | Comparing categories (admissions by department) | Bars of equal width with gaps; start the axis at zero; sort bars by size where order does not matter |
+| **Clustered or stacked bar chart** | Comparing sub-groups (admissions by department and sex) | Stacked bars show parts of a whole |
+| **Histogram** | Distribution of continuous data (LOS, age) | **No gaps** between bars; area represents frequency |
+| **Line graph** | **Trends over time** (monthly BOR, weekly fever cases) | Time on the horizontal axis; a few lines only |
+| **Pie chart** | Parts of a whole at one time point (share of deliveries by type) | Use only with **few categories (up to about 5)**; percentages must add to 100; bar charts are often clearer |
+| **Scatter plot** | Relationship between two continuous variables (age and LOS) | Shows correlation, not causation |
+| **Epidemic curve** | Cases by date of onset in an outbreak | A histogram over time |
+| **Spot map / choropleth map** | Geographical distribution (cases by village) | Protect privacy |
+| **Run chart / control chart** | Quality improvement monitoring | Shows the median or mean and control limits to detect real change |
+| **Population pyramid** | Age and sex structure | Males on one side, females on the other |
+
+- **Good chart principles**: a clear title, labelled axes with units, a legend only when needed, **start bar chart axes at zero**, avoid 3-D effects and clutter, use consistent colours, highlight the key message, and state the data source.
+
+## 4. Measures of central tendency and dispersion
+- **Mean (average)** = sum of values ÷ number of values. Affected by **extreme values** (outliers).
+- **Median** = the middle value when the data are arranged in order (for an even number of values, the average of the two middle values). **Better for skewed data** such as LOS or waiting times.
+- **Mode** = the most frequent value.
+- **Example** – LOS (days) of 9 patients: 2, 3, 3, 4, 4, 4, 5, 6, 23.
+  - Mean = 54 ÷ 9 = **6 days**; median = **4 days**; mode = **4 days**. The one long stay (23 days) pulls the mean up – the median better describes a "typical" stay.
+- **Dispersion (spread)**:
+  - **Range** = highest − lowest (23 − 2 = 21 days).
+  - **Interquartile range (IQR)** – the middle 50 % of values (Q3 − Q1); used with the median.
+  - **Standard deviation (SD)** – average distance of values from the mean; used with the mean for symmetrical data. In a normal distribution about **68 %** of values lie within 1 SD and about **95 %** within 2 SD of the mean.
+- **Percentiles** (e.g. 90th percentile waiting time) are useful targets: "90 % of patients are seen within 30 minutes".
+
+## 5. Rates, ratios and proportions
+- **Proportion**: part ÷ whole (numerator included in the denominator), often a percentage – e.g. caesareans ÷ deliveries × 100.
+- **Ratio**: one quantity ÷ another unrelated quantity – e.g. **nurse-to-patient ratio 1:6**, **sex ratio** (females per 1,000 males in India), new-to-old OPD ratio.
+- **Rate**: events ÷ population at risk in a time period × base – e.g. infection rate per 1,000 device days.
+- **Percentage change** = (new value − old value) ÷ old value × 100. Example: admissions rose from 500 to 575 → 75 ÷ 500 × 100 = **15 % increase**.
+- **Percentage points** are used for a change between two percentages (BOR from 75 % to 80 % is a **5 percentage point** rise, or a 6.7 % relative rise).
+
+## 6. Trends and time-series
+- **Plot data over time** (line or run charts) to see:
+  - **Trend** – long-term rise or fall.
+  - **Seasonality** – regular patterns (monsoon rises in fever and diarrhoea admissions; winter respiratory peaks).
+  - **Irregular** variation and **sudden changes** (outbreaks, new services, data errors).
+- **Moving averages** (e.g. 3-month) smooth short-term fluctuations.
+- **Compare like with like**: same month last year, per 1,000 population or per bed to allow for growth.
+- **Run chart rules** (quality improvement): a **shift** (6 or more consecutive points above or below the median) or a **trend** (5 or more points continuously rising or falling) suggests a real (non-random) change.
+
+## 7. Spreadsheet skills for reporting
+- **Organise data**: one row per record, one column per variable; clear headers; consistent formats (dates, codes); no merged cells in data tables; keep raw data separate from analysis.
+- **Useful functions** (Microsoft Excel, LibreOffice Calc or Google Sheets):
+  - **SUM, AVERAGE, MEDIAN, MODE, MIN, MAX, COUNT, COUNTA**.
+  - **COUNTIF/COUNTIFS** and **SUMIF/SUMIFS** – e.g. =COUNTIFS(C:C,"Medicine",D:D,"Death") counts deaths in Medicine.
+  - **ROUND**, percentages using cell references (e.g. =B2/B$10).
+  - **DATEDIF** or subtraction of dates for LOS (=discharge date − admission date).
+  - **IF** for categories (e.g. =IF(E2>=48,"Late","Within 48h")).
+  - **VLOOKUP/XLOOKUP** to bring in ward names or codes.
+- **PivotTables**: summarise large data quickly (admissions by month and department; deaths by cause).
+- **Charts**: insert bar, line and pie charts from summary tables; add titles, axis labels and data labels.
+- **Conditional formatting**: highlight values above targets (e.g. BOR above 90 % in red), with text labels too.
+- **Data validation**: drop-down lists to reduce entry errors.
+- **Protect** sheets and files with personal data; share only aggregated results.
+- **Free tools**: LibreOffice Calc, Google Sheets; for larger systems DHIS2, and free business-intelligence tools such as Looker Studio or Metabase.
+
+## 8. Writing a monthly statistical report
+- **Structure**:
+  1. **Title page** – hospital, department, period, prepared by, date.
+  2. **Executive summary** – key findings and recommended actions in a few bullet points.
+  3. **Service statistics** – OPD, emergency, admissions, discharges, surgeries, deliveries.
+  4. **Indicators** – BOR, ALOS, turnover, death rates, infection and quality indicators, with targets and comparison with the previous month and the same month last year.
+  5. **Tables and charts**, numbered and titled.
+  6. **Notes on data quality** – missing data, definition changes.
+  7. **Recommendations** and follow-up of previous actions.
+- **Check before submitting**: totals add up, figures match HMIS submissions, percentages are correct, no patient identifiers, approved by the supervisor.
+
+## Summary
+- Know data types (nominal, ordinal, discrete, continuous) and build clear frequency tables with titles, units, totals and sources.
+- Choose charts to match the message: bar (categories), histogram (distributions), line (trends), pie (few parts of a whole), scatter (relationships), run/control charts (quality).
+- Use mean with SD for symmetrical data and median with IQR for skewed data like LOS; percentiles make useful targets.
+- Distinguish proportions, ratios and rates; percentage change vs percentage points.
+- Look for trends, seasonality and sudden changes; use run chart rules.
+- Use spreadsheet functions (COUNTIFS, SUMIFS, AVERAGE, MEDIAN), PivotTables, charts, conditional formatting and validation to produce monthly reports and dashboards.
+
+## Check your understanding
+1. Classify these variables: blood group, triage category, number of admissions, body weight.
+2. List five rules for a good statistical table.
+3. Which chart would you use to show (a) monthly BOR over two years, (b) admissions by department, (c) distribution of LOS, (d) share of normal, assisted and caesarean deliveries?
+4. Calculate the mean, median and mode of these waiting times (minutes): 10, 15, 15, 20, 25, 30, 95.
+5. Why is the median often better than the mean for LOS?
+6. Admissions fell from 800 to 720. What is the percentage change?
+7. BOR rose from 72 % to 78 %. Express the change in percentage points and as a relative change.
+8. Write a spreadsheet formula to count discharges from the Surgery ward in column B when column C records "Discharge".
+9. What is a run chart "shift"?
+10. List the main sections of a monthly hospital statistical report.
+
+## Answers
+1. Blood group – nominal; triage category – ordinal; number of admissions – discrete; body weight – continuous.
+2. Any five: numbered clear title (what, where, when), labelled rows and columns with units, totals, percentages adding to 100, source and footnotes, simple with one message.
+3. (a) Line graph; (b) bar chart; (c) histogram; (d) pie chart (or a 100 % stacked bar).
+4. Mean = 210 ÷ 7 = 30 minutes; median = 20 minutes; mode = 15 minutes.
+5. LOS is usually skewed by a few very long stays, which pull the mean up; the median shows the typical stay.
+6. (720 − 800) ÷ 800 × 100 = −10 % (a 10 % decrease).
+7. 6 percentage points; relative change = 6 ÷ 72 × 100 ≈ 8.3 %.
+8. =COUNTIFS(B:B,"Surgery",C:C,"Discharge").
+9. Six or more consecutive points all above or all below the median, suggesting a real change.
+10. Title page, executive summary, service statistics, indicators with targets and comparisons, tables and charts, data quality notes, recommendations.
+
+=== Practical Guide – Hospital Statistics & Health Reporting
+## How to use this guide
+Practise each task with sample (anonymised) data in the computer lab and then in the medical records department under supervision. Never take identifiable patient data outside the hospital. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Daily census
+- ★ Completes a ward census sheet and a hospital daily census from ADT data, including transfers and same-day admissions and discharges.
+- ★ Calculates inpatient service days and the average daily census for a month.
+- Reconciles ward census sheets with the HIS and resolves discrepancies.
+
+## 2. Indicator calculation
+- ★ Calculates BOR, ALOS, bed turnover rate and turnover interval for a sample month (including a change in bed complement).
+- ★ Calculates gross and net death rates, a caesarean section rate and a device-associated infection rate per 1,000 device days.
+- Interprets the results together and writes three recommendations.
+
+## 3. Vital registration and certification
+- ★ Completes a birth and a death report in the format required by the Civil Registration System (practice forms).
+- ★ Reviews sample MCCD forms, identifies errors (mode of death, wrong sequence, abbreviations) and rewrites the cause of death correctly.
+- Completes a notifiable disease report and an IDSP-style S/P/L form for a case scenario.
+
+## 4. Monthly HMIS-style report
+- ★ Compiles a monthly facility report from registers (OPD, IPD, deliveries, immunisation, deaths) and checks it against validation rules.
+- Prepares a list of NABH quality indicators for a ward with numerators, denominators and targets.
+
+## 5. Spreadsheet charts and dashboard
+- ★ Enters sample data correctly in a spreadsheet and uses COUNTIFS, SUMIFS, AVERAGE and MEDIAN to summarise it.
+- ★ Builds a PivotTable and creates a correctly labelled bar chart, line chart and pie chart.
+- Creates a one-page dashboard with targets and conditional formatting, and a run chart for one indicator.
+- Writes a short monthly statistical report with an executive summary.
+
+## Self-check: am I ready?
+- I can take an accurate daily census and calculate inpatient service days.
+- I calculate and interpret hospital indicators using standard formulae.
+- I understand vital registration, cause-of-death certification and notifiable disease reporting.
+- I can compile programme and HMIS reports accurately and on time.
+- I present data clearly in tables, charts and dashboards while protecting confidentiality.

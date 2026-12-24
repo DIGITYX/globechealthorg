@@ -1,0 +1,725 @@
+SUBJECT: Communicable Disease Control Programmes
+
+=== Unit 1 – Tuberculosis: Study Notes
+## What you will learn in this unit
+- How TB spreads and who is at risk
+- Signs and symptoms; presumptive TB
+- Case finding: passive, active and contact screening
+- Diagnosis: sputum microscopy, rapid molecular tests (CBNAAT/Truenat), chest X-ray
+- Treatment of drug-sensitive and drug-resistant TB; adherence support
+- TB preventive treatment (TPT)
+- National programmes: NTEP and Ni-kshay
+
+> Why this matters to you: TB is the world's leading infectious killer – about 10.8 million people fall ill and 1.25 million die each year (WHO Global TB Report 2024). India has the largest share, about a quarter of all cases. TB is curable and preventable, but only if people are found early, tested properly and supported to finish treatment. Front-line workers make that happen.
+
+## 1. The disease
+- **Cause**: *Mycobacterium tuberculosis*, a slow-growing, acid-fast bacillus (AFB).
+- **Spread**: through the **air** when a person with **pulmonary TB** coughs, sneezes, speaks or sings, releasing droplet nuclei that can stay in the air for hours. Extrapulmonary TB (lymph nodes, pleura, bones, spine, abdomen, brain, kidneys) is usually not infectious.
+- **Infection vs disease**: about a **quarter of the world's population** has **TB infection** (latent – no symptoms, not infectious). About **5–10 %** develop **TB disease** in their lifetime, most within 2 years of infection.
+- **Risk factors for disease**: **HIV** (about 18 times higher risk), **undernutrition** (the largest attributable risk factor in India), **diabetes**, smoking, alcohol, silicosis, kidney failure, immunosuppressive drugs, young children, older people, crowded and poorly ventilated housing, prisons, mining.
+
+## 2. Symptoms and presumptive TB
+- **Pulmonary TB**: **cough for 2 weeks or more** (WHO now encourages screening any cough), fever (especially evening), **night sweats**, **weight loss**, loss of appetite, chest pain, **blood in sputum (haemoptysis)**, breathlessness.
+- **Extrapulmonary TB**: painless neck lymph node swelling, back pain with deformity (spine), abdominal pain and swelling, headache and neck stiffness (meningitis), joint swelling.
+- **Children**: failure to gain weight, persistent fever, cough, contact with an adult with TB.
+- **Presumptive TB**: a person with symptoms or signs suggestive of TB – they must be **tested**.
+
+> In India: presumptive pulmonary TB includes cough of 2 weeks or more, fever for 2 weeks or more, significant weight loss, haemoptysis, or any abnormality on chest X-ray. In people living with HIV, contacts, diabetics and other key populations, **any** of these symptoms of any duration qualifies.
+
+## 3. Case finding
+- **Passive case finding**: testing people who come to health facilities with symptoms.
+- **Active case finding (ACF)**: house-to-house screening in **vulnerable populations** (slums, tribal areas, prisons, migrants, mines, old-age homes) by health workers.
+- **Contact screening**: all **household and close contacts** of a TB patient are screened for symptoms (and by chest X-ray where available); those with symptoms are tested, and those without are evaluated for **TPT**.
+- **Systematic screening** of high-risk groups: people living with HIV, diabetics, smokers, undernourished people, people with past TB.
+- **Chest X-ray** is a sensitive **screening** tool, including AI-assisted reading, but diagnosis needs bacteriological confirmation where possible.
+
+## 4. Diagnosis
+### 4.1 Sputum collection (see also clinical procedures)
+- **Two samples** are commonly collected: one **spot** sample at the visit and one **early morning** sample (or two spot samples an hour apart).
+- Explain how to produce sputum (deep breath, cough from the chest – not saliva); collect **outdoors or in a well-ventilated area**, away from others; use a labelled, leak-proof container; at least **2–5 mL**, mucopurulent; transport within about 3 days in a cool box (or as per lab instructions).
+
+### 4.2 Tests
+| Test | What it shows | Notes |
+|---|---|---|
+| **Sputum smear microscopy (Ziehl–Neelsen or fluorescence/LED)** | Acid-fast bacilli | Cheap, fast; misses about half of cases; cannot detect drug resistance |
+| **Rapid molecular tests – CBNAAT (GeneXpert) and Truenat** | TB DNA **and rifampicin resistance** | WHO-recommended **initial test** for all presumptive TB; result in about 2 hours |
+| **Line probe assay (LPA)** | Resistance to isoniazid, rifampicin, fluoroquinolones, second-line injectables | For drug-resistant TB work-up |
+| **Liquid culture (MGIT) and drug susceptibility testing** | Growth of TB and full resistance pattern | Gold standard; takes weeks |
+| **Chest X-ray** | Cavities, infiltrates, effusion | Screening and supportive |
+| **Urine LF-LAM** | TB antigen | For seriously ill people with advanced HIV |
+| **Tuberculin skin test / IGRA** | TB infection | Cannot distinguish infection from disease |
+| **Histopathology, FNAC, fluid tests** | Extrapulmonary TB | Lymph node, pleural fluid, CSF |
+
+> In India: the programme aims for **Universal Drug Susceptibility Testing (UDST)** – every diagnosed patient is tested at least for rifampicin resistance (NAAT). Presumptive TB samples are transported from peripheral facilities to NAAT sites via sample transport systems.
+
+## 5. Treatment
+### 5.1 Drug-sensitive TB (adults)
+- **Intensive phase – 2 months**: **isoniazid (H), rifampicin (R), pyrazinamide (Z), ethambutol (E)** – "2HRZE".
+- **Continuation phase – 4 months**: **isoniazid, rifampicin, ethambutol** in India (4HRE), or HR in many other countries – total **6 months**.
+- **Fixed-dose combinations (FDCs)** given **daily**, dosed by **weight band**.
+- WHO also recommends a **4-month regimen** (rifapentine–moxifloxacin) for some people aged 12+, and a 4-month regimen for children with non-severe TB.
+- **Common side effects**: orange-red urine and tears (rifampicin – harmless; can stain contact lenses), nausea, joint pain (pyrazinamide), tingling of the feet (isoniazid – prevented with **pyridoxine**), **jaundice** (hepatitis – stop and refer), **vision changes** (ethambutol – refer), rash.
+- **Rifampicin reduces the effect** of hormonal contraceptives, some HIV drugs and others – advise barrier methods or alternatives.
+
+### 5.2 Drug-resistant TB (DR-TB)
+- **MDR/RR-TB**: resistant to rifampicin (with or without isoniazid). **Pre-XDR** adds fluoroquinolone resistance; **XDR** adds bedaquiline or linezolid resistance.
+- **Causes**: incomplete or irregular treatment, poor-quality drugs, transmission of resistant strains.
+- **WHO-recommended regimens**: all-oral shorter regimens such as **BPaLM** (bedaquiline, pretomanid, linezolid, moxifloxacin) for **6 months** for eligible patients aged 14+; longer individualised regimens for others.
+- Needs **close monitoring** (ECG for QT prolongation, blood counts, liver tests, vision and nerve checks for linezolid).
+
+### 5.3 Adherence and patient support
+- Directly observed treatment (**DOT**) has been replaced in many programmes by **patient-centred care** with **treatment supporters** (health worker, community volunteer, family member) and **digital adherence technologies** (99DOTS, pill boxes that record opening, video-observed therapy).
+- **Support**: counselling, nutrition, help with costs and travel, treating alcohol and tobacco use, managing side effects early, tracing missed doses within 1–2 days, stigma reduction.
+- **Monitoring**: weight monthly (adjust doses), sputum tests at the end of the intensive phase and end of treatment, clinical review.
+- **Treatment outcomes**: cured, treatment completed, treatment failed, died, **lost to follow-up** (treatment interrupted for 2 consecutive months or more), not evaluated. **Treatment success** = cured + completed.
+
+### 5.4 Infection control
+- Separate coughing patients in waiting areas ("**fast-track**" them), **cough etiquette** and masks for patients, **ventilation** (open windows, fans), **N95 respirators** for staff in high-risk areas, UV germicidal irradiation where available.
+- Patients usually become much less infectious within **2 weeks** of effective treatment.
+
+## 6. TB preventive treatment (TPT)
+- Treating **TB infection** prevents progression to disease.
+- **Who**: **household contacts** (all ages, after TB disease is ruled out), **people living with HIV**, and others with high risk (dialysis, anti-TNF therapy, transplant, silicosis).
+- **Regimens**: **6 months of daily isoniazid (6H)**, **3 months of weekly rifapentine and isoniazid (3HP)**, **3 months of daily rifampicin and isoniazid (3HR)**, 1 month daily rifapentine-isoniazid (1HP), or 4 months daily rifampicin (4R). Contacts of MDR-TB patients may receive levofloxacin for 6 months.
+- **Always rule out TB disease first** (symptom screen, chest X-ray where available).
+
+## 7. Programmes and targets
+- **WHO End TB Strategy**: by 2035, reduce TB deaths by **95 %** and incidence by **90 %** compared with 2015, and **no families facing catastrophic costs** due to TB.
+- **BCG vaccine** at birth protects young children against severe forms (TB meningitis and miliary TB) but gives limited protection against adult pulmonary TB.
+
+> In India: the **National TB Elimination Programme (NTEP)** – renamed from RNTCP in 2020 – follows the **National Strategic Plan** aiming to end TB ahead of the global SDG target. Key components:
+> - **Ni-kshay** – the web and mobile case-based surveillance system: every TB patient is **notified**, and treatment, test results and outcomes are recorded. **TB notification is mandatory** for public and private providers, laboratories and chemists (since 2012; non-notification is punishable).
+> - **Ni-kshay Poshan Yojana** – nutritional support by direct benefit transfer (increased to **₹1,000 per month** during treatment in 2024).
+> - **Pradhan Mantri TB Mukt Bharat Abhiyaan** – **Ni-kshay Mitras** (individuals, companies, NGOs) adopt patients and give food baskets.
+> - Free diagnosis and drugs, private sector engagement (Patient Provider Support Agencies), **TB Mukt Panchayat** initiative, 100-day intensified campaign (2024–25) with active case finding in vulnerable groups.
+> - TB helpline **1800-11-6666**.
+
+## Summary
+- TB spreads through the air from people with pulmonary TB; risk is higher with HIV, undernutrition, diabetes, smoking and alcohol.
+- Suspect TB with cough of 2 weeks or more, fever, night sweats, weight loss or haemoptysis, and test with rapid molecular tests (CBNAAT/Truenat) that also detect rifampicin resistance.
+- Drug-sensitive TB: 2 months HRZE + 4 months HR(E), daily FDCs by weight band; DR-TB: all-oral regimens such as 6-month BPaLM.
+- Support adherence with patient-centred care, treatment supporters, digital tools, nutrition and early follow-up of missed doses.
+- Screen contacts and give TPT (6H, 3HP, 3HR) after ruling out disease.
+- India's NTEP uses Ni-kshay for mandatory notification and tracking, Ni-kshay Poshan Yojana for nutrition support, and Ni-kshay Mitras for community support.
+
+## Check your understanding
+1. How does TB spread, and which form is infectious?
+2. List five risk factors for developing TB disease.
+3. Who is a presumptive TB patient?
+4. What is the advantage of CBNAAT over sputum microscopy?
+5. Describe the standard regimen for drug-sensitive TB.
+6. Name four side effects of first-line TB drugs and what to do about each.
+7. What is MDR-TB, and what causes it?
+8. Who should receive TB preventive treatment, and what must be done first?
+9. What is Ni-kshay?
+10. Define "lost to follow-up" in TB treatment.
+
+## Answers
+1. Through airborne droplet nuclei when a person with pulmonary TB coughs, sneezes or speaks; pulmonary TB is infectious, most extrapulmonary TB is not.
+2. Any five: HIV, undernutrition, diabetes, smoking, alcohol, silicosis, immunosuppressive drugs, young or old age, crowding.
+3. A person with symptoms or signs suggestive of TB (for example cough of 2 weeks or more, fever, weight loss, haemoptysis, abnormal chest X-ray).
+4. It is more sensitive, gives results in about 2 hours, and detects rifampicin resistance.
+5. Two months of isoniazid, rifampicin, pyrazinamide and ethambutol, then four months of isoniazid, rifampicin (and ethambutol in India), daily FDCs by weight.
+6. Orange urine – reassure; tingling feet – pyridoxine and report; jaundice – stop and refer; vision changes – stop ethambutol and refer; nausea – take with food or at bedtime; joint pain – report.
+7. TB resistant to at least rifampicin and isoniazid; caused by incomplete or irregular treatment, poor-quality drugs and transmission of resistant strains.
+8. Household contacts, people living with HIV and other high-risk groups; TB disease must be ruled out first.
+9. India's web and mobile case-based TB surveillance system for notification, treatment monitoring and benefit payments.
+10. Treatment interrupted for 2 consecutive months or more.
+
+=== Unit 2 – Vector-borne Diseases: Study Notes
+## What you will learn in this unit
+- Vectors and how vector-borne diseases spread
+- Malaria: diagnosis with RDT and blood smear, treatment and prevention
+- Dengue and chikungunya
+- Japanese encephalitis (JE)
+- Kala-azar (visceral leishmaniasis)
+- Lymphatic filariasis
+- Integrated vector management and the national programme
+
+> Why this matters to you: vector-borne diseases cause more than 17 % of all infectious diseases and about 700,000 deaths a year worldwide. Malaria alone causes about 600,000 deaths, mostly young children in Africa. In South Asia, dengue outbreaks are growing every year with urbanisation and climate change. Early diagnosis, correct treatment and community action against mosquitoes save lives.
+
+## 1. Vectors
+| Vector | Diseases | Breeding and biting habits |
+|---|---|---|
+| **Anopheles mosquito** (female) | **Malaria**, lymphatic filariasis (in some regions) | Clean, still water – ponds, paddy fields, wells, tanks; bites mainly at **night** |
+| **Aedes aegypti and Aedes albopictus** | **Dengue, chikungunya, Zika**, yellow fever | **Clean water in containers** – coolers, tyres, flower pots, overhead tanks, discarded cups; bites in the **daytime** (early morning and late afternoon) |
+| **Culex mosquito** | **Lymphatic filariasis** (Culex quinquefasciatus), **Japanese encephalitis** (Culex tritaeniorhynchus, breeding in paddy fields) | Dirty, polluted water – drains, cesspits (filaria); rice fields (JE); bites at night |
+| **Sandfly (Phlebotomus)** | **Kala-azar** (visceral leishmaniasis), cutaneous leishmaniasis | Cracks in mud walls, damp dark places, cattle sheds; bites at dusk and night |
+| **Ticks, mites, fleas, lice** | Scrub typhus (mites), plague (fleas), Kyasanur Forest Disease (ticks), relapsing fever (lice) | Various |
+
+## 2. Malaria
+### 2.1 Basics
+- **Cause**: *Plasmodium* parasites – **P. falciparum** (most dangerous, can cause **severe and cerebral malaria**), **P. vivax** (can relapse months later from dormant liver forms – **hypnozoites**), P. malariae, P. ovale, P. knowlesi.
+- **Symptoms**: **fever with chills and rigors**, sweating, headache, body ache, vomiting; periodicity may not be seen. Young children, pregnant women and non-immune travellers are at highest risk.
+- **Severe malaria danger signs**: confusion, drowsiness or coma, convulsions, repeated vomiting, inability to drink, severe weakness (cannot sit or stand), breathing difficulty, jaundice, dark urine, very little urine, bleeding, severe anaemia, low blood glucose – **refer immediately** after a first dose of treatment if possible.
+
+### 2.2 Diagnosis – "test before treat"
+- **Every suspected case must be tested** – with a **rapid diagnostic test (RDT)** or **microscopy** – within 24 hours of fever onset where possible.
+- **RDT (bivalent – detects P. falciparum and P. vivax)**:
+  1. Check expiry and storage; wear gloves.
+  2. Clean the finger (ring or middle finger, side of the tip) with spirit and let it dry.
+  3. Prick with a sterile lancet; wipe away the first drop.
+  4. Collect the specified blood volume (usually 5 µL) with the loop/pipette and place it in the sample well.
+  5. Add the stated drops of **buffer**.
+  6. Read at the **stated time** (usually 15–20 minutes, not after 30).
+  7. **Interpretation**: control line must appear (otherwise **invalid** – repeat); Pf line = P. falciparum; Pv/Pan line = P. vivax or other species; both = mixed infection.
+  8. Dispose of the lancet in a sharps box; record the result.
+- **Blood smear microscopy**: **thick smear** to detect parasites (more sensitive) and **thin smear** to identify the species; stained with Giemsa or JSB stain. Prepare both on one slide, label it, dry, and send to the lab. Microscopy also measures **parasite density** and is used to monitor treatment response.
+
+### 2.3 Treatment (follow national guidelines)
+- **Uncomplicated P. falciparum**: **artemisinin-based combination therapy (ACT)**.
+  - **India**: **artesunate + sulfadoxine-pyrimethamine (AS+SP)** for 3 days in most areas; **artemether-lumefantrine (AL)** in the north-eastern states; plus a **single dose of primaquine** (0.25 mg/kg, gametocytocidal, on day 2) to block transmission – not in pregnancy or infants under 6 months.
+- **P. vivax**: **chloroquine for 3 days** + **primaquine 0.25 mg/kg daily for 14 days** to prevent relapse (**radical cure**). Primaquine is **not given in pregnancy, infants under 6 months, or people with severe G6PD deficiency** (risk of haemolysis – watch for dark urine).
+- **Severe malaria**: **injectable artesunate** (preferred) or artemether/quinine; **pre-referral rectal artesunate** in young children where available.
+- **Malaria in pregnancy**: ACTs (artemether-lumefantrine or as per national policy) in all trimesters per updated WHO guidance; avoid primaquine.
+- Give medicines with food; **directly observe** the first dose; complete the full course.
+
+### 2.4 Prevention
+- **Long-lasting insecticidal nets (LLINs)** – sleep under them every night.
+- **Indoor residual spraying (IRS)** of houses.
+- **Source reduction**: remove stagnant water, larvivorous fish (Gambusia, guppy) in ponds and wells.
+- Personal protection: long sleeves, repellents, screens.
+- **Malaria vaccines** (RTS,S and R21) for children in endemic African regions.
+- **Case management** itself is a control measure – early diagnosis and full treatment reduce transmission.
+
+## 3. Dengue
+- **Cause**: dengue virus (**4 serotypes**); spread by **Aedes** mosquitoes. A second infection with a different serotype carries a higher risk of **severe dengue**.
+- **Phases**: **febrile** (2–7 days of high fever, headache, **pain behind the eyes**, muscle and joint pain, rash) → **critical** (around days 3–7, often as the fever falls – plasma leakage, risk of shock and bleeding) → **recovery**.
+- **Warning signs (WHO)**: **abdominal pain or tenderness, persistent vomiting, fluid accumulation, mucosal bleeding, lethargy or restlessness, liver enlargement, rising haematocrit with rapidly falling platelets** – admit.
+- **Severe dengue**: shock (cold extremities, weak pulse, narrow pulse pressure), severe bleeding, organ damage.
+- **Diagnosis**: **NS1 antigen** (days 1–5), **IgM ELISA** (after day 5); platelet count and haematocrit monitoring.
+- **Management**: **no specific antiviral**. Rest; **plenty of oral fluids** (ORS, soups, coconut water); **paracetamol** for fever; **never give aspirin, ibuprofen or other NSAIDs** (bleeding risk); no injections into muscle; watch urine output and warning signs daily, especially as the fever falls. Platelet transfusion is **not** routinely needed – careful fluid management is the key.
+
+## 4. Chikungunya
+- Aedes-borne virus; sudden high fever with **severe, often disabling joint pain** (hands, wrists, ankles), rash; joint pain may last **months**. Death is rare.
+- **Treatment**: rest, fluids, **paracetamol**; avoid NSAIDs until dengue is ruled out; physiotherapy for long-lasting joint pain.
+
+## 5. Aedes control (dengue, chikungunya, Zika)
+- **"Dry day" once a week**: empty, scrub and dry water containers (coolers, buckets, flower vases, pet bowls); cover water tanks; dispose of tyres, coconut shells, plastic cups; clear roof gutters.
+- **Larval surveys**: house index, container index, **Breteau index** (positive containers per 100 houses).
+- **Anti-larval measures**: temephos in containers that cannot be emptied, larvivorous fish; fogging only during outbreaks (adult mosquitoes).
+- **Personal protection**: full-sleeved clothing, repellents, window screens, bed nets for daytime sleepers (infants, patients).
+
+## 6. Japanese encephalitis (JE)
+- **Virus** spread by **Culex** mosquitoes that breed in **paddy fields**; **pigs** (amplifying hosts) and **water birds** (reservoirs) maintain the cycle; humans are dead-end hosts.
+- Most infections cause no symptoms, but encephalitis causes **fever, headache, vomiting, confusion, convulsions, coma**; about **20–30 %** of cases die, and many survivors have lasting brain damage. Children are most affected.
+- **Prevention**: **JE vaccination** (live attenuated SA-14-14-2 or killed vaccines), vector control, keeping pigs away from homes, personal protection.
+- **Acute Encephalitis Syndrome (AES)** surveillance captures JE and other causes (scrub typhus, enteroviruses, toxins).
+
+> In India: JE vaccine is part of the **Universal Immunisation Programme** in endemic districts – two doses at **9–12 months** and **16–24 months**; adult campaigns in high-burden districts. Gorakhpur (UP), Assam and Bihar have historically had large AES/JE outbreaks.
+
+## 7. Kala-azar (visceral leishmaniasis)
+- **Cause**: *Leishmania donovani*, spread by **sandflies**. Humans are the only reservoir in South Asia.
+- **Symptoms**: **prolonged fever (more than 2 weeks)**, weight loss, **enlarged spleen and liver**, anaemia, darkening of the skin ("kala-azar" means "black fever"). Untreated, it is usually fatal.
+- **Diagnosis**: **rK39 rapid diagnostic test** in a person with fever for more than 2 weeks and a palpable spleen, in an endemic area.
+- **Treatment**: **single-dose liposomal amphotericin B** (preferred in South Asia) or combination regimens.
+- **Post-kala-azar dermal leishmaniasis (PKDL)**: skin patches or nodules after treatment – a reservoir of infection, needs treatment.
+- **Control**: early diagnosis and treatment, **indoor residual spraying** (synthetic pyrethroids), plastering cracks in mud walls, keeping cattle sheds away from houses.
+
+> In India: kala-azar is endemic in parts of **Bihar, Jharkhand, West Bengal and Uttar Pradesh**. India achieved the elimination target (fewer than 1 case per 10,000 people at block level) in all endemic blocks by 2023 and is working to sustain it.
+
+## 8. Lymphatic filariasis
+- **Cause**: *Wuchereria bancrofti* (mostly) and *Brugia malayi*, spread by **Culex** (and Anopheles, Mansonia) mosquitoes.
+- Adult worms damage the lymphatic system, causing **lymphoedema**, **elephantiasis** (usually legs) and **hydrocele** – leading to disability, stigma and poverty.
+- **Diagnosis**: night blood smear for microfilariae (taken between 8 pm and midnight, when they circulate), antigen tests (**filariasis test strip**).
+- **Elimination strategy (WHO GPELF)**:
+  - **Mass drug administration (MDA)** once a year to the entire eligible population in endemic areas: **DEC + albendazole (DA)** or **ivermectin + DEC + albendazole (IDA – triple drug therapy)**. Not given to children under 2, pregnant women or seriously ill people. **Swallow the tablets in front of the drug distributor** – never on an empty stomach.
+  - **Morbidity management and disability prevention (MMDP)**: daily washing and drying of the affected limb, skin care, treating wounds, exercise, elevation, proper footwear, preventing acute attacks; **hydrocele surgery**.
+
+> In India: filariasis is endemic in about 345 districts. MDA rounds (IDA in many districts) are conducted under the national programme, with the goal of elimination ahead of the global 2030 target.
+
+## 9. Programme and integrated vector management
+- **Integrated vector management (IVM)**: combining **environmental management** (source reduction, drainage), **biological control** (larvivorous fish, Bti), **chemical control** (larvicides, IRS, LLINs, fogging in outbreaks) and **personal protection**, guided by surveillance and community participation, with attention to **insecticide resistance**.
+- **Surveillance indicators** for malaria: **Annual Blood Examination Rate (ABER)** – people tested per 100 population per year (target 10 % or more); **Slide/test positivity rate**; **Annual Parasite Incidence (API)** – confirmed cases per 1,000 population per year.
+
+> In India: the **National Center for Vector Borne Diseases Control (NCVBDC)** – formerly NVBDCP – covers **malaria, dengue, chikungunya, JE, kala-azar and lymphatic filariasis**. The **National Framework for Malaria Elimination (2016–2030)** aims for zero indigenous cases by 2027 and elimination by 2030. ASHAs are trained to perform RDTs, prepare slides and give treatment in villages. Dengue cases are reported through IDSP and sentinel surveillance hospitals; many cities have dengue control by-laws.
+
+## Summary
+- Know the vectors: Anopheles (malaria, night), Aedes (dengue/chikungunya/Zika, day, clean containers), Culex (filariasis, JE), sandflies (kala-azar).
+- Malaria: test every fever case (RDT or smear) before treating; ACT for falciparum with single-dose primaquine; chloroquine plus 14-day primaquine for vivax (check pregnancy, age, G6PD); injectable artesunate for severe malaria; prevent with LLINs, IRS and source reduction.
+- Dengue: watch for warning signs as the fever falls; fluids and paracetamol only – no NSAIDs or aspirin; weekly dry day to remove Aedes breeding.
+- JE: vaccinate children in endemic areas; recognise encephalitis; AES surveillance.
+- Kala-azar: rK39 test, single-dose liposomal amphotericin B, IRS; treat PKDL.
+- Filariasis: annual MDA (DA/IDA) taken in front of the distributor; morbidity care for lymphoedema and hydrocele surgery.
+
+## Check your understanding
+1. Match each vector with its diseases and biting time.
+2. Why is P. falciparum malaria dangerous, and why does P. vivax relapse?
+3. List eight danger signs of severe malaria.
+4. Describe how to perform and read a malaria RDT.
+5. What is the treatment for uncomplicated P. vivax malaria, and when is primaquine not given?
+6. List the warning signs of dengue.
+7. Why should NSAIDs not be given in dengue?
+8. What is a "dry day"?
+9. How is kala-azar diagnosed and treated?
+10. What is MDA in filariasis, and who should not take the drugs?
+
+## Answers
+1. Anopheles – malaria – night; Aedes – dengue, chikungunya, Zika – daytime; Culex – filariasis, JE – night; sandfly – kala-azar – dusk and night.
+2. Falciparum can cause severe and cerebral malaria and death quickly; vivax has dormant liver forms (hypnozoites) that reactivate.
+3. Any eight: confusion, coma, convulsions, repeated vomiting, inability to drink, severe weakness, breathing difficulty, jaundice, dark urine, little urine, bleeding, severe anaemia, low glucose.
+4. Check expiry, gloves, clean and prick the finger, wipe the first drop, collect the set volume, place it in the well, add buffer, read at the stated time; the control line must appear; Pf line, Pv/Pan line or both.
+5. Chloroquine for 3 days plus primaquine 0.25 mg/kg daily for 14 days; primaquine not in pregnancy, infants under 6 months or severe G6PD deficiency.
+6. Abdominal pain or tenderness, persistent vomiting, fluid accumulation, mucosal bleeding, lethargy or restlessness, liver enlargement, rising haematocrit with rapidly falling platelets.
+7. They increase the risk of bleeding (and stomach and kidney harm).
+8. A weekly day when all water containers are emptied, scrubbed and dried to stop Aedes breeding.
+9. rK39 rapid test in a person with more than 2 weeks of fever and an enlarged spleen; treated with single-dose liposomal amphotericin B.
+10. Annual mass drug administration (DEC + albendazole, or IDA) to the whole eligible population; not given to children under 2, pregnant women or seriously ill people.
+
+=== Unit 3 – Water- and Food-borne Diseases and Outbreak Control: Study Notes
+## What you will learn in this unit
+- How faecal–oral diseases spread
+- Diarrhoea and cholera: assessment of dehydration, ORS and zinc
+- Typhoid fever
+- Hepatitis A and E
+- Polio and acute flaccid paralysis (AFP) surveillance
+- Investigating and controlling an outbreak
+
+> Why this matters to you: unsafe water, poor sanitation and poor hygiene cause about 1.4 million deaths a year. Diarrhoea is still a leading killer of children under five – yet almost every death is preventable with ORS, zinc, safe water, toilets and handwashing. Detecting a cluster of cases early can stop an outbreak before it spreads.
+
+## 1. The faecal–oral route
+- Germs in faeces reach the mouth through the **"F-diagram"**: **F**aeces → **F**luids (water), **F**ingers, **F**lies, **F**ields (soil), **F**ood → new host.
+- **Barriers**: safe toilets (primary barrier), **handwashing with soap** at critical times (after defecation, after cleaning a child, before preparing food, before eating, before feeding a child), safe water (treatment and safe storage), food hygiene, fly control.
+- **WHO Five Keys to Safer Food**: **keep clean**; **separate raw and cooked**; **cook thoroughly**; **keep food at safe temperatures** (below 5 °C or above 60 °C); **use safe water and raw materials**.
+
+## 2. Diarrhoea and cholera
+### 2.1 Definitions
+- **Diarrhoea**: **3 or more loose or watery stools in 24 hours** (or more frequent than normal for the person). Frequent passing of formed stools, or the loose "pasty" stools of breastfed babies, is not diarrhoea.
+- **Types**: **acute watery diarrhoea** (including cholera); **dysentery** (blood in stool – Shigella, amoebiasis); **persistent diarrhoea** (14 days or more).
+- **Cholera**: caused by *Vibrio cholerae* O1/O139; sudden profuse painless **"rice-water" stools**, vomiting, rapid severe dehydration and shock – can kill within hours if untreated.
+
+### 2.2 Assessing dehydration (WHO/IMNCI, children)
+| Signs | No dehydration | Some dehydration | Severe dehydration |
+|---|---|---|---|
+| **General condition** | Well, alert | **Restless, irritable** | **Lethargic or unconscious** |
+| **Eyes** | Normal | Sunken | Sunken |
+| **Thirst** | Drinks normally | **Thirsty, drinks eagerly** | **Drinks poorly or unable to drink** |
+| **Skin pinch** | Goes back quickly | **Goes back slowly** | **Goes back very slowly (more than 2 seconds)** |
+| **Treatment plan** | **Plan A** – home care | **Plan B** – ORS in the facility | **Plan C** – IV fluids urgently |
+- Two or more signs in a column are needed for classification.
+
+### 2.3 Treatment
+- **Plan A (home)**: extra fluids (ORS, soups, rice water, plain water); **continue feeding and breastfeeding**; **zinc**; know when to return (not drinking, getting sicker, blood in stool, fever).
+  - ORS after each loose stool: **50–100 mL** under 2 years; **100–200 mL** for 2–10 years; as much as wanted for older children and adults.
+- **Plan B**: **ORS 75 mL/kg over 4 hours** in the facility, then reassess.
+- **Plan C**: **IV Ringer's lactate** (or normal saline) **100 mL/kg** – infants under 12 months: 30 mL/kg in 1 hour then 70 mL/kg in 5 hours; older children and adults: 30 mL/kg in 30 minutes then 70 mL/kg in 2½ hours; give ORS as soon as the patient can drink; refer if IV is not possible (ORS by NG tube).
+- **Low-osmolarity ORS**: one packet in **1 litre of clean water**; use within 24 hours. Home-made: 6 level teaspoons of sugar and ½ level teaspoon of salt in 1 litre of clean water.
+- **Zinc**: for children – **10 mg a day for under 6 months, 20 mg a day for 6 months to 5 years, for 14 days** – reduces duration and severity and prevents future episodes.
+- **Antibiotics only when indicated**: dysentery (e.g. ciprofloxacin or azithromycin per guidelines) and suspected cholera with severe dehydration (doxycycline or azithromycin). **Anti-motility drugs are not used** in children.
+
+> In India: the **Stop Diarrhoea Campaign** (formerly Intensified Diarrhoea Control Fortnight) runs each year before and during the monsoon – ASHAs distribute **ORS-zinc co-packs** to households with children under five and set up ORS-zinc corners.
+
+### 2.4 Prevention
+- Safe water and sanitation (**Swachh Bharat Mission**, **Jal Jeevan Mission** in India), handwashing, exclusive breastfeeding for 6 months, vitamin A, **rotavirus vaccine**, **measles vaccine**, **oral cholera vaccine** in high-risk areas and outbreaks, food hygiene.
+
+## 3. Typhoid (enteric) fever
+- **Cause**: *Salmonella* Typhi and Paratyphi; spread through contaminated food and water; **chronic carriers** (gall bladder) can spread it for years – especially food handlers.
+- **Symptoms**: **gradually rising fever** over several days, headache, malaise, abdominal pain, constipation or diarrhoea, coated tongue, relatively slow pulse, enlarged spleen, rose spots (rare).
+- **Complications** (usually in the 2nd–3rd week): **intestinal bleeding and perforation**, encephalopathy.
+- **Diagnosis**: **blood culture** (best in the first week); the **Widal test** has poor accuracy and should be interpreted cautiously; rapid tests vary.
+- **Treatment**: according to local sensitivity – **azithromycin** (uncomplicated), **ceftriaxone** (severe); resistance to fluoroquinolones is widespread in South Asia, and extensively drug-resistant (XDR) typhoid has spread from Pakistan.
+- **Prevention**: safe water, sanitation, food hygiene, **typhoid conjugate vaccine (TCV)** from 6 months of age, screening food handlers.
+
+## 4. Hepatitis A and E
+| Feature | Hepatitis A | Hepatitis E |
+|---|---|---|
+| **Spread** | Faecal–oral (food, water, close contact) | Faecal–oral, mainly **contaminated drinking water**; large waterborne outbreaks |
+| **Who** | Mostly children (often mild) | Young adults |
+| **Danger** | Rarely severe; more severe in adults | **High mortality in pregnant women (up to 20–25 %) in the third trimester** |
+| **Chronic?** | No | Usually no (except in immunosuppressed) |
+| **Vaccine** | Yes | Licensed in China only |
+- **Symptoms**: fever, tiredness, nausea, loss of appetite, abdominal pain, **dark urine**, pale stools, **jaundice** (yellow eyes and skin).
+- **Care**: rest, adequate food and fluids (no special "jaundice diet" needed – avoid starving the patient), **avoid alcohol and unnecessary medicines** (especially paracetamol overdose and herbal remedies); refer if confused, drowsy, bleeding, persistent vomiting, or pregnant.
+- **Prevention**: safe water (chlorination, boiling), sanitation, handwashing, food hygiene.
+
+## 5. Polio and AFP surveillance
+- **Poliovirus** spreads by the faecal–oral route; about **1 in 200 infections** causes **irreversible paralysis** (usually of the legs). There is no cure – only prevention.
+- **Vaccines**: **oral polio vaccine (OPV)** – cheap, gives intestinal immunity, used in campaigns; **inactivated polio vaccine (IPV)** – injection, no risk of vaccine-derived virus. Rarely, OPV virus can mutate in under-immunised communities and cause **circulating vaccine-derived poliovirus (cVDPV)** outbreaks.
+- **Wild poliovirus** remains endemic only in **Pakistan and Afghanistan**.
+- **Acute flaccid paralysis (AFP) surveillance**: every case of **sudden onset of floppy weakness in a child under 15 years** (or anyone with suspected polio) must be **reported immediately**, with **two stool samples collected 24–48 hours apart within 14 days of paralysis onset**, kept in a **cold chain (2–8 °C)** and sent to a WHO-accredited lab. A **60-day follow-up** examination checks for residual paralysis. **Environmental (sewage) surveillance** also detects poliovirus.
+
+> In India: India was certified **polio-free in 2014** (last wild case in January 2011, Howrah, West Bengal). Polio vaccination under the **UIP**: OPV at birth and 6, 10, 14 weeks plus a booster at 16–24 months; **fractional IPV (fIPV)** intradermal at 6 and 14 weeks (and a third dose at 9 months from 2023). **Pulse Polio** campaigns continue, and AFP surveillance is coordinated with WHO's National Public Health Support Programme (NPSP).
+
+## 6. Outbreak investigation and control
+- An **outbreak** is the occurrence of **more cases than expected** in a particular place and time (for some diseases – cholera, polio, plague – **a single case** is an outbreak trigger).
+- **Steps** (they often overlap):
+  1. **Prepare** – team, supplies (sample kits, ORS, IV fluids, chlorine tablets), coordination.
+  2. **Confirm the outbreak** – compare with usual numbers; rule out reporting artefacts.
+  3. **Confirm the diagnosis** – clinical features and **laboratory samples** (stool, water, blood).
+  4. **Make a case definition** – clinical criteria plus **time, place and person** (for example "any person in Ward 5 with 3 or more loose stools in 24 hours since 1 July").
+  5. **Find cases systematically** – house-to-house search; line list (name, age, sex, address, onset date, symptoms, outcome).
+  6. **Describe by time, place and person** – **epidemic curve** (point source vs continuing source), **spot map** (clusters around a water source), age/sex distribution and attack rates.
+  7. **Form hypotheses** about the source and spread.
+  8. **Test hypotheses** – analytical studies (case–control, cohort), environmental sampling.
+  9. **Implement control measures** – **as early as possible**, often before the source is confirmed: treat cases (ORS corners, treatment centres), chlorinate water and repair leaking pipes, distribute chlorine tablets, health education on boiling water and handwashing, close contaminated food outlets, vaccination where appropriate.
+  10. **Communicate** – reports to authorities, the community and the media.
+  11. **Maintain surveillance** to confirm the outbreak has ended (usually **two incubation periods** with no new cases).
+- **Attack rate** = new cases during the outbreak ÷ population at risk × 100. **Case fatality rate (CFR)** = deaths ÷ cases × 100 (cholera CFR should be below 1 % with good treatment).
+- **Water quality checks**: residual chlorine at the tap (**0.2–0.5 mg/L**, at least 0.5 mg/L during outbreaks), using orthotoluidine (OT) or DPD tests; **H₂S strip tests** for faecal contamination.
+
+> In India: the **Integrated Disease Surveillance Programme (IDSP)** – now part of the **Integrated Health Information Platform (IHIP)** – collects **S** (syndromic, by health workers), **P** (presumptive, by doctors) and **L** (laboratory-confirmed) forms weekly, and **Rapid Response Teams (RRTs)** at district and state level investigate outbreaks.
+
+## Summary
+- Block the faecal–oral route with toilets, handwashing with soap, safe water and food hygiene (WHO Five Keys).
+- Assess dehydration (Plans A, B, C); give low-osmolarity ORS and zinc for 14 days; continue feeding; antibiotics only for dysentery and severe cholera.
+- Typhoid: blood culture for diagnosis, local-sensitivity antibiotics, typhoid conjugate vaccine.
+- Hepatitis E is dangerous in pregnancy; hepatitis A is mostly mild in children – both prevented by safe water and sanitation.
+- AFP surveillance: report every case of acute flaccid paralysis under 15 immediately and collect two stool samples 24–48 hours apart within 14 days.
+- Outbreak response: confirm, define, find and describe cases, act early on control, communicate and continue surveillance.
+
+## Check your understanding
+1. Draw or describe the F-diagram and the barriers that stop it.
+2. Classify a child who is restless, has sunken eyes, drinks eagerly and has a slow skin pinch, and state the treatment.
+3. What is the dose and duration of zinc for a 2-year-old with diarrhoea?
+4. How do you prepare low-osmolarity ORS, and how long can it be used?
+5. Why is the Widal test unreliable?
+6. Why is hepatitis E particularly dangerous?
+7. What is AFP, and what samples are collected?
+8. List the steps of an outbreak investigation.
+9. A village of 2,000 people has 80 cases of cholera and 2 deaths. Calculate the attack rate and CFR.
+10. What residual chlorine level should be found at the tap?
+
+## Answers
+1. Faeces → fluids, fingers, flies, fields, food → mouth; barriers are safe toilets, handwashing, safe water, food hygiene and fly control.
+2. Some dehydration – Plan B: ORS 75 mL/kg over 4 hours in the facility, then reassess; continue breastfeeding and give zinc.
+3. 20 mg a day for 14 days.
+4. Dissolve one packet in 1 litre of clean drinking water; use within 24 hours.
+5. It cross-reacts with other infections and past vaccination or exposure, giving false positives and false negatives.
+6. It can cause liver failure with mortality of up to 20–25 % in pregnant women in the third trimester, and spreads in large waterborne outbreaks.
+7. Sudden onset of floppy weakness in a child under 15; two stool samples 24–48 hours apart within 14 days of onset, sent in a cold chain.
+8. Prepare, confirm the outbreak, confirm the diagnosis, make a case definition, find cases, describe by time, place and person, form and test hypotheses, implement control, communicate, maintain surveillance.
+9. Attack rate = 80 ÷ 2,000 × 100 = 4 %; CFR = 2 ÷ 80 × 100 = 2.5 %.
+10. 0.2–0.5 mg/L (at least 0.5 mg/L during outbreaks).
+
+=== Unit 4 – HIV, Sexually Transmitted Infections and Viral Hepatitis: Study Notes
+## What you will learn in this unit
+- HIV: transmission, testing, treatment and prevention
+- Prevention of parent-to-child transmission (PPTCT) and elimination of vertical transmission
+- Sexually transmitted infections (STIs) and syndromic management
+- Hepatitis B and C
+- Stigma, confidentiality and counselling
+
+> Why this matters to you: about 40 million people are living with HIV, about 1.3 million become infected each year, and 296 million people live with chronic hepatitis B and 58 million with hepatitis C – most without knowing it. Testing, treatment and prevention tools are now highly effective; the main barriers are stigma, late diagnosis and people dropping out of care.
+
+## 1. HIV
+### 1.1 Transmission
+- HIV is spread through **unprotected sexual intercourse** (vaginal or anal), **sharing needles and syringes**, **transfusion of unscreened blood**, and **from mother to child** during pregnancy, birth or breastfeeding.
+- HIV is **not** spread by hugging, shaking hands, sharing food, utensils or toilets, mosquito bites, or caring for someone with HIV using standard precautions.
+- **U = U (Undetectable = Untransmittable)**: a person on effective treatment with a **sustained undetectable viral load does not transmit HIV sexually**.
+
+### 1.2 Course of infection
+- **Acute infection** (2–4 weeks): flu-like illness in some. **Window period**: early weeks when antibodies may not yet be detectable.
+- **Chronic infection**: years without symptoms while CD4 cells fall.
+- **AIDS**: advanced disease with **opportunistic infections** (TB – the commonest cause of death, pneumocystis pneumonia, cryptococcal meningitis, oral and oesophageal candidiasis, toxoplasmosis), cancers and wasting.
+
+### 1.3 Testing
+- **Voluntary, confidential**, with **informed consent**, **pre-test information** and **post-test counselling** (WHO's "5 Cs": **C**onsent, **C**onfidentiality, **C**ounselling, **C**orrect results, **C**onnection to care).
+- **Rapid antibody tests**: a reactive result is confirmed using a **national testing algorithm** of **three different tests** (in India, a single positive needs confirmation with three tests). **HIV self-testing** is recommended by WHO.
+- **Infant diagnosis**: babies of HIV-positive mothers keep maternal antibodies for up to 18 months, so **early infant diagnosis (EID)** uses **DNA PCR** at 6 weeks and later.
+- Offer testing to: pregnant women, TB patients, STI patients, key populations (sex workers, men who have sex with men, transgender people, people who inject drugs), partners and children of people with HIV, migrants.
+
+### 1.4 Treatment
+- **"Treat All"**: everyone diagnosed with HIV starts **antiretroviral therapy (ART)**, ideally **on the same day or within 7 days**, regardless of CD4 count.
+- **Preferred first-line regimen (WHO)**: **TLD** – tenofovir + lamivudine + **dolutegravir**, one pill once a day.
+- **Monitoring**: **viral load** at 6 months and then yearly – the goal is **viral suppression (below 1,000 copies/mL)**, ideally undetectable.
+- **Adherence**: daily, lifelong; counselling, reminders, multi-month dispensing, community refills, support groups.
+- **Prevent opportunistic infections**: **cotrimoxazole prophylaxis** where indicated; **TB preventive treatment** for all PLHIV after excluding TB; screening for TB at every visit; cryptococcal antigen screening in advanced disease.
+- **UNAIDS 95-95-95 targets** (by 2025, carried to 2030): **95 %** of people with HIV know their status; **95 %** of those diagnosed are on ART; **95 %** of those on ART are virally suppressed.
+
+### 1.5 Prevention
+- **Condoms** (male and female) – correct and consistent use.
+- **Pre-exposure prophylaxis (PrEP)** – daily oral tenofovir-based pills (or long-acting injectables such as cabotegravir and lenacapavir) for people at high risk.
+- **Post-exposure prophylaxis (PEP)** – **28 days of ART started within 72 hours** (ideally within 2 hours) after occupational exposure (needlestick) or sexual exposure, including after sexual assault.
+- **Harm reduction** for people who inject drugs: **needle–syringe programmes** and **opioid substitution therapy** (buprenorphine, methadone).
+- **Safe blood** (screening of all donations), standard precautions in health care, male circumcision (in high-prevalence African settings), treatment as prevention (U = U), STI treatment.
+
+## 2. Prevention of parent-to-child transmission (PPTCT)
+- Without intervention, **15–45 %** of babies born to mothers with HIV become infected; with full PPTCT, risk falls **below 2 %** (below 1 % with good viral suppression).
+- **Key steps**:
+  1. **Test all pregnant women** for HIV (and syphilis and hepatitis B – **triple elimination**) at the first antenatal visit.
+  2. **Lifelong ART** for every pregnant and breastfeeding woman with HIV, started immediately.
+  3. **Viral load monitoring** during pregnancy and breastfeeding.
+  4. **Institutional delivery** with safe practices.
+  5. **Infant prophylaxis**: nevirapine (and zidovudine for high-risk infants) for 6–12 weeks.
+  6. **Infant feeding**: **exclusive breastfeeding for 6 months** while the mother is on ART, then complementary foods with continued breastfeeding (WHO).
+  7. **Early infant diagnosis** and cotrimoxazole prophylaxis from 6 weeks.
+  8. Family planning and partner testing.
+- **WHO Global Validation of Elimination of Mother-to-Child Transmission (EMTCT)** of HIV, syphilis and hepatitis B – several countries (Cuba, Thailand, Belarus, Sri Lanka, Malaysia, Maldives and others) have been validated.
+
+## 3. Sexually transmitted infections (STIs)
+- More than **1 million STIs are acquired every day** worldwide. Many have no symptoms, especially in women. STIs increase HIV risk and can cause **infertility, ectopic pregnancy, chronic pelvic pain, stillbirth, congenital infections and cervical cancer (HPV)**.
+- **Common STIs**: **syphilis** (*Treponema pallidum*), **gonorrhoea**, **chlamydia**, **trichomoniasis** (curable); **herpes (HSV-2)**, **HPV**, HIV, hepatitis B (viral).
+- **Syphilis**: painless genital ulcer (primary) → rash on palms and soles (secondary) → latent → late complications (heart, brain); **congenital syphilis** causes stillbirth and infant illness – **screen every pregnant woman** (RPR/VDRL or rapid treponemal tests) and treat with **benzathine penicillin**.
+
+### 3.1 Syndromic case management
+- Where laboratory tests are limited, WHO recommends treating STIs according to **syndromes** (groups of symptoms and signs) using flowcharts, so patients are **treated at the first visit**.
+| Syndrome | Likely causes | Treat for (per national guidelines) |
+|---|---|---|
+| **Urethral discharge** (men) | Gonorrhoea, chlamydia | Both gonorrhoea and chlamydia |
+| **Vaginal discharge** | Vaginal infections (bacterial vaginosis, candida, trichomonas) and/or cervical infections (gonorrhoea, chlamydia) | According to risk assessment and speculum findings |
+| **Genital ulcer disease** | Syphilis, herpes, chancroid | Syphilis and chancroid; herpes if vesicles |
+| **Lower abdominal pain** (women) | **Pelvic inflammatory disease** (gonorrhoea, chlamydia, anaerobes) | PID regimen; **refer urgently** if pregnant, missed period, recent delivery or abortion, or severe illness (rule out ectopic pregnancy) |
+| **Scrotal swelling** | Gonorrhoea, chlamydia; torsion | Treat infection; **urgent referral** to rule out torsion if sudden |
+| **Inguinal bubo** | Chancroid, lymphogranuloma venereum | Per guidelines |
+| **Neonatal conjunctivitis** | Gonorrhoea, chlamydia | Treat baby and both parents |
+
+- **The 4 Cs of STI management**: **C**ompliance with treatment, **C**ounselling (risk reduction), **C**ondom promotion and provision, **C**ontact (partner) notification and treatment.
+- Always **offer HIV and syphilis testing**; treat partners to prevent re-infection.
+
+> In India: STI/RTI services are delivered through **Designated STI/RTI Clinics (DSRCs)**, branded **"Suraksha Clinics"**, with colour-coded pre-packed kits (Kits 1–7) for each syndrome.
+
+## 4. Hepatitis B and C
+| Feature | Hepatitis B | Hepatitis C |
+|---|---|---|
+| **Spread** | **Mother to child at birth** (main route in Asia), blood, sex, unsafe injections | **Blood** – unsafe injections and medical procedures, sharing needles, unscreened blood; sexual and vertical transmission less common |
+| **Chronic infection** | **About 90 % of infected newborns** become chronic carriers, but only about 5 % of infected adults | About **70 %** of infected people develop chronic infection |
+| **Complications** | Cirrhosis, **liver cancer** | Cirrhosis, liver cancer |
+| **Test** | **HBsAg** (rapid test) | **Anti-HCV antibody**, confirmed by **HCV RNA** (viral load) |
+| **Treatment** | Lifelong **tenofovir** or entecavir for those who need it – suppresses but rarely cures | **Direct-acting antivirals** (sofosbuvir + daclatasvir or velpatasvir) for **12 weeks** – **cure in more than 95 %** |
+| **Vaccine** | **Yes – birth dose within 24 hours** plus 3 doses (in India, 6, 10 and 14 weeks as pentavalent) | No vaccine |
+- **Prevention**: hepatitis B **birth dose** (most important for preventing vertical transmission) plus infant series; **hepatitis B immunoglobulin** for babies of HBsAg-positive mothers where available; antiviral treatment in pregnancy for mothers with high viral load; **vaccination of health workers**; safe injections and blood; harm reduction.
+- **WHO goal**: eliminate viral hepatitis as a public health threat by **2030** (90 % reduction in new infections, 65 % reduction in deaths).
+
+> In India: the **National Viral Hepatitis Control Programme (NVHCP, 2018)** provides **free testing and treatment** for hepatitis B and C at model treatment centres and treatment centres, and prevention including birth-dose vaccination and screening of pregnant women for HBsAg. HIV is managed under the **National AIDS and STD Control Programme (NACP Phase V)** by **NACO** – **ICTCs** (Integrated Counselling and Testing Centres) for testing, **ART centres** and Link ART centres for treatment, targeted interventions for key populations, and the **HIV/AIDS (Prevention and Control) Act, 2017**, which prohibits discrimination and requires confidentiality and informed consent. The national helpline is **1097**.
+
+## 5. Stigma, confidentiality and counselling
+- **Stigma and discrimination** stop people from testing, disclosing and staying on treatment. Examples in health care: refusing care, unnecessary double gloving, labelling files, gossip.
+- **Good practice**: **standard precautions for every patient** (no special treatment for known HIV status), confidentiality of results and records, non-judgemental language ("person living with HIV", not "AIDS patient"), private counselling spaces, **informed consent** for tests and disclosure, support for partner notification (with consent).
+- **Counselling skills**: listen, give accurate information, assess risk, help make a risk-reduction plan, discuss disclosure, link to care, follow up.
+
+## Summary
+- HIV spreads through sex, blood, needles and from mother to child; not through casual contact. U = U.
+- Test with consent and counselling using the national algorithm; start ART (TLD) for all, quickly; monitor viral load; prevent TB and other infections; aim for 95-95-95.
+- Prevent HIV with condoms, PrEP, PEP within 72 hours, harm reduction, safe blood and treatment as prevention.
+- PPTCT: test all pregnant women (HIV, syphilis, hepatitis B), lifelong ART, infant prophylaxis, breastfeeding with maternal ART, early infant diagnosis.
+- STIs: syndromic management with treatment at the first visit; 4 Cs; screen pregnant women for syphilis.
+- Hepatitis B: birth dose vaccine, HBsAg testing, tenofovir; hepatitis C: anti-HCV and HCV RNA testing, curable with 12 weeks of DAAs.
+- Reduce stigma: standard precautions for all, confidentiality, respectful language.
+
+## Check your understanding
+1. List the routes of HIV transmission and four ways it is not spread.
+2. What does U = U mean?
+3. What are the 5 Cs of HIV testing?
+4. What is the preferred first-line ART regimen, and when should it start?
+5. Explain the UNAIDS 95-95-95 targets.
+6. When should PEP be started, and for how long?
+7. List the main steps of PPTCT.
+8. What is syndromic management, and why is it used?
+9. What are the 4 Cs of STI management?
+10. Compare hepatitis B and C in terms of spread, vaccine and treatment.
+
+## Answers
+1. Unprotected sex, sharing needles, unscreened blood, mother to child. Not spread by hugging, sharing food or utensils, toilets, mosquito bites.
+2. A person with HIV on effective treatment with a sustained undetectable viral load does not transmit HIV sexually.
+3. Consent, Confidentiality, Counselling, Correct results, Connection to care.
+4. Tenofovir + lamivudine + dolutegravir (TLD); start on the same day or within 7 days of diagnosis.
+5. 95 % of people with HIV know their status; 95 % of those diagnosed are on ART; 95 % of those on ART are virally suppressed.
+6. Within 72 hours (ideally within 2 hours), for 28 days.
+7. Test all pregnant women, lifelong ART for mothers, viral load monitoring, institutional delivery, infant prophylaxis, exclusive breastfeeding with maternal ART, early infant diagnosis, cotrimoxazole, family planning and partner testing.
+8. Treating STIs based on groups of symptoms and signs using flowcharts, so patients are treated at the first visit where lab tests are limited.
+9. Compliance, Counselling, Condoms, Contact (partner) treatment.
+10. Hepatitis B: mainly mother-to-child, blood and sex; vaccine available (birth dose); lifelong suppressive tenofovir. Hepatitis C: mainly blood; no vaccine; cured in over 95 % with 12 weeks of direct-acting antivirals.
+
+=== Unit 5 – Leprosy, Zoonoses and One Health: Study Notes
+## What you will learn in this unit
+- Leprosy: signs, skin examination, classification and multidrug therapy (MDT)
+- Prevention of disability and stigma reduction in leprosy
+- Rabies: animal bite management and post-exposure prophylaxis
+- Leptospirosis and scrub typhus
+- Other important zoonoses
+- The One Health approach
+
+> Why this matters to you: leprosy is completely curable, yet late diagnosis still leaves thousands of people with permanent disability every year. Rabies is almost 100 % fatal once symptoms start – and almost 100 % preventable with prompt wound washing and vaccination. About 60 % of human infectious diseases come from animals, so human, animal and environmental health must be managed together.
+
+## 1. Leprosy (Hansen's disease)
+### 1.1 Basics
+- **Cause**: *Mycobacterium leprae*, a slow-growing bacillus that affects the **skin and peripheral nerves**. Incubation is long – on average **3–5 years**, sometimes 20 years.
+- **Spread**: probably through **droplets from the nose and mouth** during prolonged close contact with untreated patients. It is **not** spread by casual contact, and patients become non-infectious soon after starting MDT.
+- About **200,000 new cases** are detected worldwide each year; **India accounts for more than half**, followed by Brazil and Indonesia.
+
+### 1.2 Cardinal signs (WHO) – leprosy is diagnosed if **at least one** is present
+1. **Definite loss of sensation in a pale (hypopigmented) or reddish skin patch**.
+2. **Thickened or enlarged peripheral nerve**, with loss of sensation and/or weakness of the muscles supplied by it.
+3. **Acid-fast bacilli in a slit-skin smear**.
+
+### 1.3 Skin and nerve examination
+- **Privacy, good daylight, examine the whole body** (with consent and a chaperone), including back, buttocks and soles.
+- **Look** for patches (number, colour, size, borders), shiny or infiltrated skin, nodules, ear-lobe thickening, loss of eyebrows, dryness, ulcers, claw hand, foot drop, eye closure problems.
+- **Test sensation** in the patch with a wisp of cotton or the tip of a ballpoint pen: explain with eyes open, then test with eyes closed, comparing with normal skin; ask the person to point to where they were touched.
+- **Palpate nerves** for thickening and tenderness: **ulnar** (above the elbow), **median** (wrist), **radial cutaneous** (wrist), **common peroneal** (behind the knee, neck of fibula), **posterior tibial** (behind the inner ankle), **great auricular** (neck), facial nerve branches.
+- **Voluntary muscle testing (VMT) and sensory testing (ST)** of hands, feet and eyes – recorded at diagnosis and regularly during treatment to detect early nerve damage.
+
+### 1.4 Classification and treatment (WHO 2018)
+| Type | Criteria | MDT (adults) | Duration |
+|---|---|---|---|
+| **Paucibacillary (PB)** | **1–5 skin lesions**, no nerve or only one nerve involved, smear negative | **Rifampicin + clofazimine + dapsone** (three drugs, as for MB, per WHO 2018) | **6 months** (6 blister packs within 9 months) |
+| **Multibacillary (MB)** | **6 or more skin lesions**, or more than one nerve involved, or smear positive | **Rifampicin 600 mg + clofazimine 300 mg once a month (supervised); clofazimine 50 mg + dapsone 100 mg daily** | **12 months** (12 blister packs within 18 months) |
+- MDT is supplied **free** by WHO through national programmes in **blister calendar packs** (adult and child).
+- **Side effects**: reddish urine (rifampicin), **reddish-brown skin discolouration** (clofazimine – fades after treatment), dapsone allergy or anaemia (rare but serious – stop and refer).
+- **Leprosy reactions** – acute inflammation during or after treatment, which can quickly damage nerves:
+  - **Type 1 (reversal) reaction**: existing patches become red and swollen; nerve pain and new weakness.
+  - **Type 2 reaction (erythema nodosum leprosum, ENL)**: painful red nodules, fever, joint pain, eye inflammation.
+  - Both need **urgent treatment** (usually **corticosteroids** under medical supervision); continue MDT.
+- **Post-exposure prophylaxis (PEP)**: **single-dose rifampicin (SDR)** for **contacts** of new patients reduces their risk (WHO recommended).
+
+### 1.5 Disability prevention and rehabilitation
+- **WHO disability grading**: **Grade 0** – no disability; **Grade 1** – loss of sensation in hands or feet without visible damage; **Grade 2** – visible deformity or damage (claw hand, ulcers, foot drop, eye closure problems, reduced vision).
+- **Self-care** for people with anaesthetic hands and feet: **daily inspection**, soaking in water for 20 minutes, scraping thickened skin, oiling, protective footwear (microcellular rubber), protecting hands from heat (cloth pads when cooking), resting injured parts; for the eyes – inspecting, protecting from dust (glasses), blinking exercises.
+- **Reconstructive surgery** for deformities; ulcer care; vocational rehabilitation.
+
+### 1.6 Stigma
+- Leprosy carries strong stigma; laws once discriminated against affected people.
+- Messages: **leprosy is curable**, **MDT is free**, **patients become non-infectious after starting treatment**, deformity is preventable with early treatment, and affected people can live, marry and work normally.
+
+> In India: the **National Leprosy Eradication Programme (NLEP)** provides free MDT, **Leprosy Case Detection Campaigns (LCDC)** with house-to-house search by ASHAs and male volunteers, the **Sparsh Leprosy Awareness Campaign** (from 30 January, Anti-Leprosy Day), **SDR-PEP** for contacts, **disability care and reconstructive surgery** with support payments, and the **National Strategic Plan and Roadmap for Leprosy (2023–2027)** aiming for **zero transmission by 2030**. Leprosy was made a **notifiable disease** in many states. The **Nikusth** portal records cases.
+
+## 2. Rabies
+### 2.1 The disease
+- A **viral encephalitis** spread mainly by the **bite or scratch of an infected dog** (about **99 % of human cases**), and also cats, monkeys, mongooses, jackals, bats and other mammals, or **saliva on broken skin or mucous membranes**.
+- Incubation is usually **1–3 months** (can be from days to years) – shorter with bites on the head, neck and hands.
+- **Once symptoms start, rabies is almost always fatal**: fever, pain or tingling at the bite site, then agitation, **hydrophobia** (fear of water due to painful throat spasms), aerophobia, paralysis, coma and death.
+- About **59,000 deaths a year** worldwide; India accounts for about a third. WHO's **"Zero by 30"** goal aims to end dog-mediated rabies deaths by 2030.
+
+### 2.2 WHO categories of exposure and management
+| Category | Type of contact | Management |
+|---|---|---|
+| **Category I** | Touching or feeding animals, licks on **intact** skin | **Wash** the area; **no PEP** needed |
+| **Category II** | **Nibbling** of uncovered skin; minor **scratches or abrasions without bleeding** | **Wound washing + rabies vaccine** immediately |
+| **Category III** | **Single or multiple transdermal bites or scratches** (with bleeding); licks on broken skin; contamination of mucous membranes (eyes, mouth) with saliva; **any contact with bats** | **Wound washing + rabies vaccine + rabies immunoglobulin (RIG) or monoclonal antibody** |
+
+### 2.3 Wound management – immediately
+1. **Wash the wound thoroughly with soap (or detergent) and plenty of running water for at least 15 minutes** – this alone greatly reduces risk.
+2. Apply an antiseptic (povidone-iodine or alcohol).
+3. **Do not** apply chilli, oil, turmeric, lime, herbs or other substances; **do not suture** immediately (if essential, delay and infiltrate RIG first); avoid bandaging tightly.
+4. Give **tetanus** prophylaxis and antibiotics as needed.
+
+### 2.4 Post-exposure prophylaxis (PEP)
+- **Vaccine** (cell-culture or embryonated egg vaccines):
+  - **Intramuscular (Essen 4-dose)**: 1 dose on **days 0, 3, 7 and 14–28** in the **deltoid** (anterolateral thigh in young children) – **never in the buttock**.
+  - **Intradermal (updated Thai Red Cross / IPC 1-week regimen)**: **0.1 mL at two sites on days 0, 3 and 7** – saves vaccine and cost (used widely in India).
+- **Rabies immunoglobulin (RIG)** for Category III: **infiltrate as much as possible into and around the wound(s)** on day 0 (equine RIG 40 IU/kg or human RIG 20 IU/kg, or **rabies monoclonal antibodies**); not given after day 7 of the first vaccine dose.
+- **Start PEP immediately**, no matter how long ago the bite occurred, and **do not wait** to observe the animal (though if a dog or cat remains healthy for **10 days**, the course may be stopped per guidelines).
+- **Previously vaccinated** people: wound care + 2 booster doses (days 0 and 3), no RIG.
+- **Pre-exposure prophylaxis (PrEP)**: for high-risk groups (veterinarians, lab staff, animal handlers, children in high-risk areas) – doses on days 0 and 7.
+- **Prevention**: **dog vaccination** (at least 70 % coverage stops transmission), **animal birth control** (sterilisation), responsible pet ownership, waste management, education (especially children – do not disturb dogs while eating or sleeping or with puppies).
+
+> In India: the **National Rabies Control Programme (NRCP)** and the **National Action Plan for Dog Mediated Rabies Elimination (NAPRE) by 2030** provide free anti-rabies vaccine and RIG in public facilities; human rabies is a **notifiable disease**. The **Animal Birth Control Rules, 2023** guide dog sterilisation and vaccination.
+
+## 3. Leptospirosis
+- **Cause**: *Leptospira* bacteria in the **urine of infected animals** (especially **rats**, also cattle, pigs, dogs).
+- **Spread**: contact of **skin cuts or mucous membranes** with contaminated **water or soil** – flooding, paddy fields, sewers, farms. Peaks during and after the **monsoon and floods**.
+- **At-risk groups**: farmers (paddy, sugarcane), sewer workers, sanitation workers, veterinarians, fishermen, people wading in floodwater.
+- **Symptoms**: sudden fever, severe headache, **muscle pain (especially calves)**, **red eyes (conjunctival suffusion)**; severe form (**Weil's disease**): **jaundice, kidney failure, bleeding, lung haemorrhage** – can be fatal.
+- **Diagnosis**: IgM ELISA, rapid tests, PCR; **microscopic agglutination test (MAT)** is the reference.
+- **Treatment**: start early – **doxycycline** (mild) or **penicillin/ceftriaxone** (severe); do not wait for test results in endemic settings.
+- **Prevention**: protective footwear and gloves, covering cuts, rodent control, avoiding floodwater, **doxycycline chemoprophylaxis** (200 mg weekly) for high-risk exposure during floods per local guidelines.
+
+> In India: leptospirosis is endemic in coastal states – **Kerala, Tamil Nadu, Maharashtra, Gujarat, Karnataka** and the Andaman and Nicobar Islands – and is covered by the **Programme for Prevention and Control of Leptospirosis (PPCL)**.
+
+## 4. Scrub typhus
+- **Cause**: *Orientia tsutsugamushi*, spread by the bite of **infected larval mites (chiggers)** found in scrub vegetation, grass and fields.
+- **Symptoms**: fever, headache, muscle pain, cough, **a painless black scab (eschar)** at the bite site (often in hidden places – armpit, groin, under the breast, waist – **search the whole body**), swollen lymph nodes, rash.
+- **Complications**: pneumonitis, meningoencephalitis (an important cause of **AES**), kidney failure, shock.
+- **Diagnosis**: IgM ELISA, PCR; Weil–Felix test is unreliable.
+- **Treatment**: **doxycycline** (or **azithromycin** in pregnancy and young children) – rapid improvement within 48 hours.
+- **Prevention**: avoid sitting or lying on grass, wear long clothing, repellents, clear vegetation around houses.
+
+## 5. Other important zoonoses
+| Zoonosis | Source and spread | Key points |
+|---|---|---|
+| **Brucellosis** | Raw milk, contact with infected cattle, goats | Undulant fever, joint pain; boil or pasteurise milk |
+| **Anthrax** | Infected animal carcasses, hides | Skin black eschar; do not open carcasses; animal vaccination |
+| **Plague** | Rat fleas | Bubonic and pneumonic forms; rodent and flea control |
+| **Avian influenza (H5N1)** | Infected poultry | Culling, PPE for workers, surveillance |
+| **Nipah virus** | Fruit bats; contaminated raw date palm sap; person-to-person | Severe encephalitis; outbreaks in Kerala and Bangladesh; strict infection control |
+| **Kyasanur Forest Disease (KFD, "monkey fever")** | Tick bites in forests of the Western Ghats | Vaccine and repellents; monkey deaths are a warning sign |
+| **Crimean–Congo haemorrhagic fever (CCHF)** | Ticks, livestock blood | Bleeding fever; health-care transmission risk |
+| **Zoonotic TB, toxoplasmosis, hydatid disease, cysticercosis** | Animals and contaminated food | Food hygiene, meat inspection, deworming of dogs |
+| **Mpox** | Contact with infected animals or people | Rash, fever; isolation and vaccination of contacts |
+
+## 6. One Health
+- **One Health** is an integrated approach recognising that the **health of people, animals and the environment are closely linked**. It brings together human health, veterinary, agriculture, wildlife, environment and other sectors.
+- **Why it matters**: about **60 % of known and 75 % of emerging infectious diseases are zoonotic** (for example COVID-19, Nipah, avian influenza); **antimicrobial resistance (AMR)** spreads between people, animals and the environment; food safety; climate change.
+- **Quadripartite partners**: **WHO**, **FAO**, **WOAH** (World Organisation for Animal Health) and **UNEP** – the **One Health Joint Plan of Action (2022–2026)**.
+- **Examples**: joint outbreak investigation of zoonoses by human and veterinary teams; dog vaccination for rabies; surveillance of bird flu in poultry and people; responsible antibiotic use in humans and animals; safe slaughter and food markets; wildlife habitat protection.
+- **Health worker role**: ask about animal exposure and occupation; report unusual animal deaths or clusters; educate on safe animal handling, food safety and rodent control; work with veterinary staff.
+
+> In India: the **National One Health Mission** (approved 2024) and the **National Institute of One Health** at Nagpur coordinate human, animal and environmental health; the **National One Health Programme for Prevention and Control of Zoonoses** works through state and district zoonosis committees, and the **National Action Plan on AMR** addresses antibiotic resistance.
+
+## Summary
+- Leprosy: suspect with an anaesthetic patch or thickened nerve; examine the whole body and nerves; classify PB (1–5 lesions) or MB (6 or more, or smear positive); give free MDT (6 or 12 months); treat reactions urgently; prevent disability with self-care; SDR-PEP for contacts; fight stigma.
+- Rabies: wash every animal wound with soap and water for 15 minutes; categorise exposure; give vaccine (IM days 0, 3, 7, 14–28 or ID days 0, 3, 7) and RIG for Category III; start immediately; vaccinate dogs.
+- Leptospirosis (rat urine, floods – calf pain, red eyes, jaundice, kidney failure) and scrub typhus (mite bites – look for an eschar) both respond to early doxycycline.
+- One Health links human, animal and environmental health to control zoonoses and AMR.
+
+## Check your understanding
+1. What are WHO's three cardinal signs of leprosy?
+2. How do you test sensation in a skin patch?
+3. Name the peripheral nerves you palpate in leprosy and where.
+4. Differentiate PB and MB leprosy and their treatment durations.
+5. What are leprosy reactions, and why are they urgent?
+6. What is the first and most important step after a dog bite?
+7. Classify a bleeding bite on the calf by a stray dog and state the management.
+8. Give the intramuscular and intradermal rabies vaccine schedules.
+9. Who is at risk of leptospirosis, and how is it prevented?
+10. What is an eschar, and where should you look for it?
+11. Define One Health and give two examples.
+
+## Answers
+1. Loss of sensation in a pale or reddish skin patch; a thickened peripheral nerve with loss of sensation or muscle weakness; acid-fast bacilli in a slit-skin smear.
+2. Explain with the eyes open, then with the eyes closed touch the patch and normal skin with a wisp of cotton or pen tip and ask the person to point to the spot.
+3. Ulnar (above the elbow), median and radial cutaneous (wrist), common peroneal (behind the knee), posterior tibial (behind the inner ankle), great auricular (neck).
+4. PB: 1–5 lesions, smear negative – 6 months of MDT. MB: 6 or more lesions, more than one nerve or smear positive – 12 months.
+5. Acute inflammation of skin and nerves (type 1 reversal or type 2 ENL); nerves can be permanently damaged within days, so corticosteroids are needed quickly.
+6. Wash the wound with soap and running water for at least 15 minutes.
+7. Category III: wound washing, antiseptic, rabies vaccine and rabies immunoglobulin infiltrated into the wound, plus tetanus prophylaxis.
+8. IM: days 0, 3, 7 and 14–28; ID: 0.1 mL at two sites on days 0, 3 and 7.
+9. Farmers, sewer and sanitation workers, vets, fishermen and people in floodwater; prevented by footwear and gloves, covering cuts, rodent control, avoiding floodwater, doxycycline prophylaxis for high-risk exposure.
+10. A painless black scab at the mite bite site in scrub typhus; look in hidden areas – armpits, groin, under the breasts, waist.
+11. An integrated approach linking human, animal and environmental health; examples – dog vaccination for rabies, joint zoonosis outbreak investigation, AMR control across sectors.
+
+=== Practical Guide – Communicable Disease Control Programmes
+## How to use this guide
+Practise each skill in the skills lab and then in health facilities, laboratories and the community under supervision. Use full infection prevention precautions. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. TB screening and sputum collection
+- ★ Screens a person for TB symptoms using the national checklist and identifies presumptive TB.
+- ★ Instructs a patient to produce a good sputum sample in a ventilated area, labels the container correctly and packs it for transport.
+- Explains TB treatment, side effects, adherence and nutrition support to a patient and family.
+- Lists household contacts and explains contact screening and TPT.
+
+## 2. Ni-kshay demonstration
+- ★ Demonstrates notification of a TB patient in Ni-kshay (or a training version): patient details, diagnosis, test results, treatment initiation and treatment supporter.
+- Records adherence, follow-up tests and treatment outcomes; describes the Ni-kshay Poshan Yojana benefit process.
+
+## 3. Malaria RDT and blood slide
+- ★ Performs a malaria RDT safely (finger prick, sample, buffer, reading time) and interprets positive, negative and invalid results.
+- ★ Prepares a thick and thin blood smear on one slide, labels and dries it correctly.
+- Describes treatment according to species and national guidelines, including primaquine precautions.
+- Conducts a household larval survey and "dry day" demonstration.
+
+## 4. Diarrhoea and outbreak response
+- ★ Assesses dehydration in a child (simulated) and chooses Plan A, B or C.
+- ★ Prepares ORS correctly and teaches a caregiver ORS and zinc use.
+- Tests residual chlorine in drinking water.
+- Prepares a line list and an epidemic curve from given outbreak data and calculates attack and case fatality rates.
+
+## 5. Leprosy skin examination
+- ★ Examines the whole skin (with privacy and consent), tests sensation in a patch and palpates the main peripheral nerves on a volunteer or model.
+- Classifies cases as PB or MB from case scenarios and states the MDT regimen.
+- Demonstrates self-care for anaesthetic hands and feet.
+
+## 6. Animal bite management
+- ★ Demonstrates wound washing for 15 minutes, categorises exposures from scenarios and states the PEP schedule.
+
+## 7. Contact tracing and counselling
+- ★ Conducts contact tracing for a TB (or other) case: lists contacts, screens them, refers and records.
+- ★ Conducts pre-test and post-test HIV counselling role-play following the 5 Cs, with confidentiality.
+- Uses an STI syndromic flowchart for a case scenario and explains the 4 Cs.
+
+## Self-check: am I ready?
+- I can recognise, test for and support treatment of TB, malaria, dengue, diarrhoeal diseases, HIV, STIs, hepatitis and leprosy.
+- I follow national programme guidelines and report notifiable diseases promptly.
+- I can investigate and help control an outbreak.
+- I protect myself and others with infection prevention measures.
+- I treat every patient with respect and confidentiality, without stigma.

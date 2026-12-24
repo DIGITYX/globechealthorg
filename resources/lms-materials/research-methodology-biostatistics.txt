@@ -1,0 +1,842 @@
+SUBJECT: Research Methodology & Biostatistics
+
+=== Unit 1 – Research Basics: Study Notes
+## What you will learn in this unit
+- Why research is needed in healthcare
+- Types of research: quantitative, qualitative and mixed methods
+- The steps of the research process
+- How to search the literature (PubMed, Google Scholar and others)
+- Research ethics, informed consent and ethics committees
+- International and national ethical guidelines
+
+> Why this matters to you: every guideline you follow – how to clean hands, how to dress a wound, how to position a patient for an X-ray – exists because someone did research. Health professionals who understand research can judge evidence, improve their own practice and contribute new knowledge.
+
+## 1. What research is and why it is needed
+- **Research** is a **systematic, organised investigation** to answer a question or test an idea, producing new knowledge that can be **checked and repeated** by others.
+- **Why research is needed in healthcare**:
+  - To find the **causes** of diseases and their risk factors.
+  - To test whether **treatments, tests and procedures** work and are safe.
+  - To **improve quality** of care and patient safety.
+  - To measure **needs** and plan services.
+  - To replace **tradition and habit** with evidence ("we have always done it this way" is not evidence).
+  - To support **evidence-based practice** (Unit 5).
+- **Sources of knowledge** (from weakest to strongest): tradition, authority, trial and error, personal experience, logical reasoning, **systematic research**.
+- **Types by purpose**:
+| Type | Purpose | Example |
+|---|---|---|
+| **Basic (pure) research** | Increase fundamental knowledge | How a virus enters a cell |
+| **Applied research** | Solve practical problems | Which dressing heals pressure sores faster |
+| **Action research** | Change practice in a specific setting while studying it | Ward staff test and improve a new handover method |
+| **Operational / health systems research** | Improve how services run | Why patients miss dialysis sessions; waiting times in OPD |
+
+## 2. Quantitative, qualitative and mixed methods
+| Feature | **Quantitative research** | **Qualitative research** |
+|---|---|---|
+| Question | How many? How much? Is there a difference or association? | Why? How? What is the experience? |
+| Data | **Numbers** – measurements, counts, scores | **Words, observations, images** – interviews, focus groups, field notes |
+| Sample | Larger, often randomly selected | Smaller, purposively selected people who can give rich information |
+| Analysis | **Statistics** | **Thematic or content analysis** – finding patterns and themes |
+| Results | Generalisable to a population (if sampling is good) | In-depth understanding of meaning in context |
+| Researcher's role | Objective, detached | Close involvement; reflexivity (aware of own influence) |
+| Examples | Survey of hand hygiene compliance; trial of two wound dressings | Experiences of patients starting dialysis; why mothers do not complete vaccination |
+- **Mixed methods** combine both – for example a survey of waiting times (quantitative) plus interviews with patients about their experience (qualitative).
+- **Main qualitative approaches**: phenomenology (lived experience), grounded theory (building theory from data), ethnography (culture of a group), case study.
+
+## 3. The research process
+1. **Identify a problem or topic** – from practice, literature, policy needs. It should be **relevant, feasible, interesting, novel and ethical (FINER criteria)**.
+2. **Review the literature** – what is already known? What gaps exist?
+3. **Formulate the research question, aims and objectives**.
+   - Use **PICO** for clinical questions: **P**opulation/patient, **I**ntervention or exposure, **C**omparison, **O**utcome. Example: "In adults on haemodialysis (P), does a structured education session (I) compared with usual care (C) reduce interdialytic weight gain (O)?"
+   - **Objectives** are specific and measurable: "To determine the prevalence of anaemia among pregnant women attending the antenatal clinic."
+4. **Formulate hypotheses** (for analytical studies):
+   - **Null hypothesis (H₀)**: there is no difference or association (for example "education has no effect on weight gain").
+   - **Alternative hypothesis (H₁)**: there is a difference or association.
+5. **Define variables**:
+   - **Independent variable**: the presumed cause or intervention (education session).
+   - **Dependent variable**: the outcome (weight gain).
+   - **Confounding variables**: other factors that may affect the outcome (age, diabetes).
+   - **Operational definitions**: exactly how each variable will be measured (for example "anaemia = haemoglobin below 11 g/dL").
+6. **Choose the study design** (Unit 2).
+7. **Choose the population, sample and sampling method** (Unit 2).
+8. **Develop and test data collection tools** (Unit 3).
+9. **Obtain ethics approval and permissions**.
+10. **Collect data** (pilot study first).
+11. **Analyse data** (Unit 4).
+12. **Interpret and discuss** results in light of previous research and limitations.
+13. **Write and disseminate** – report, dissertation, presentation, publication (Unit 5).
+14. **Use the findings** to improve practice.
+- A **research proposal (protocol)** sets out steps 1–9 in writing before starting: title, background, objectives, methods, ethics, timeline (Gantt chart), budget and references.
+
+## 4. Literature search
+### 4.1 Why review the literature?
+- Avoid repeating work already done; learn methods and tools others used; find gaps; build the background and justification for your study; compare your results later.
+### 4.2 Types of sources
+| Type | Description | Examples |
+|---|---|---|
+| **Primary** | Original research reported by the researchers | Journal articles reporting a study |
+| **Secondary** | Summaries or reviews of primary research | Review articles, textbooks, systematic reviews |
+| **Grey literature** | Not published commercially | Government reports, WHO documents, theses, conference abstracts |
+- **Peer-reviewed** journals are checked by independent experts before publication – generally more reliable.
+### 4.3 Databases and search tools
+| Tool | Content |
+|---|---|
+| **PubMed** (US National Library of Medicine; free) | Over 35 million citations in biomedicine and life sciences (MEDLINE plus more); many free full texts via PubMed Central (PMC) |
+| **Google Scholar** (free) | Broad search across disciplines, including theses and grey literature; shows "cited by" counts |
+| **Cochrane Library** | Systematic reviews of healthcare interventions – high-quality evidence |
+| **CINAHL** (subscription) | Nursing and allied health literature |
+| **WHO IRIS** and **WHO Global Index Medicus** | WHO publications and regional literature |
+| **Embase, Scopus, Web of Science** (subscription) | Large biomedical and citation databases |
+### 4.4 How to search effectively
+1. Break your question into concepts (use PICO).
+2. List **keywords and synonyms** for each concept (for example "pressure ulcer", "pressure sore", "bedsore", "decubitus").
+3. Use **Boolean operators**:
+   - **AND** narrows (both terms must appear): pressure ulcer AND prevention.
+   - **OR** broadens (either term): pressure ulcer OR bedsore.
+   - **NOT** excludes: ulcer NOT gastric.
+4. Use **quotation marks** for phrases ("hand hygiene"), **truncation** (nurs* finds nurse, nurses, nursing).
+5. Use **MeSH terms** (Medical Subject Headings) in PubMed – controlled vocabulary that finds articles on a topic whatever words authors used.
+6. Apply **filters**: publication date (for example last 10 years), language, article type (systematic review, RCT), species (humans), free full text.
+7. Read titles → abstracts → full texts of relevant articles; record each reference.
+8. Use **reference management** software (free tools such as **Zotero** or Mendeley) to store references and create citations.
+### 4.5 Critical appraisal
+- Ask: Is the question clear? Was the design appropriate? Was the sample adequate and representative? Were measurements valid? Were results analysed correctly? Are conclusions supported? Are there conflicts of interest?
+- Checklists such as **CASP** (Critical Appraisal Skills Programme) help appraise different study types.
+
+## 5. Research ethics
+### 5.1 Historical lessons
+- **Nuremberg Code (1947)**: after Nazi medical experiments – voluntary consent is absolutely essential.
+- **Declaration of Helsinki** (World Medical Association, 1964, revised several times, most recently 2024): ethical principles for medical research involving human participants.
+- **Tuskegee syphilis study** (USA, 1932–1972): treatment was withheld from African American men with syphilis – led to the **Belmont Report (1979)**.
+### 5.2 Core ethical principles (Belmont Report)
+| Principle | Meaning in research |
+|---|---|
+| **Respect for persons (autonomy)** | Informed, voluntary consent; extra protection for vulnerable people |
+| **Beneficence** (and non-maleficence) | Maximise benefits, minimise harm; risks must be justified |
+| **Justice** | Fair selection of participants; fair distribution of burdens and benefits |
+- Other key principles: **confidentiality and privacy**, scientific validity (poorly designed research is unethical because it wastes participants' time and exposes them to risk for nothing), transparency, accountability.
+### 5.3 Informed consent
+- **Elements**: purpose of the study; what participants will do and for how long; risks and discomforts; benefits; alternatives; **confidentiality**; that participation is **voluntary** and they can **withdraw at any time without penalty or loss of care**; contact details for questions; compensation for research-related injury where relevant.
+- Given in **simple language** the person understands, with time to ask questions and decide; documented by signature or thumb impression (with an impartial witness for those who cannot read).
+- **Vulnerable participants**: children (parental consent plus the child's **assent** when able), persons with mental or intellectual disability (legally authorised representative), prisoners, pregnant women, people in dependent relationships (students, employees, patients of the researcher) – extra protection needed.
+- Audio or video recording requires separate consent.
+### 5.4 Ethics committees
+- All research with human participants (including surveys and interviews) must be reviewed and approved by an independent **ethics committee (EC)** / **institutional review board (IRB)** before starting.
+- The committee checks scientific merit, risks and benefits, consent process, confidentiality and fairness, and monitors ongoing studies.
+- **ICH-GCP** (International Council for Harmonisation – Good Clinical Practice, E6) is the international quality standard for clinical trials of medicines; trials should be registered in a public registry (WHO International Clinical Trials Registry Platform) before enrolling participants.
+### 5.5 Research misconduct (see also Unit 5)
+- **Fabrication** (making up data), **falsification** (changing data or results) and **plagiarism** (FFP) are serious misconduct.
+
+> In India: the **ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants (2017)** set out general principles (including essentiality, voluntariness, non-exploitation, privacy and confidentiality, accountability, risk minimisation and others), requirements for informed consent and for ethics committees; ethics committees reviewing clinical trials and bioavailability/bioequivalence studies must be **registered** with the Central Licensing Authority (CDSCO) under the New Drugs and Clinical Trials Rules, 2019, and committees reviewing other biomedical and health research register with the Department of Health Research (DHR). Clinical trials must be registered with the **Clinical Trials Registry – India (CTRI)**. ICMR also has specific guidelines for research with children (2017). The **Digital Personal Data Protection Act, 2023** applies to personal data.
+
+## Summary
+- Research is systematic investigation producing verifiable knowledge; healthcare needs it to find causes, test treatments and improve care.
+- Quantitative research uses numbers and statistics; qualitative research uses words and themes; mixed methods combine both.
+- The research process runs from topic and literature review through question (PICO), hypotheses, variables, design, sampling, tools, ethics, data collection, analysis, writing and use.
+- Literature searching uses databases (PubMed, Google Scholar, Cochrane), keywords, Boolean operators, MeSH and filters, followed by critical appraisal.
+- Ethics: Nuremberg Code, Declaration of Helsinki, Belmont principles (respect, beneficence, justice); informed consent; ethics committee approval; trial registration.
+
+## Check your understanding
+1. Give three reasons why research is needed in healthcare.
+2. Compare quantitative and qualitative research in four ways.
+3. Write a PICO question about a topic in your field.
+4. What are the null and alternative hypotheses?
+5. Distinguish independent and dependent variables with an example.
+6. How do AND and OR change a literature search?
+7. List eight elements of informed consent.
+8. Name the three principles of the Belmont Report.
+
+## Answers
+1. Any three: find causes, test treatments and procedures, improve quality and safety, measure needs, replace tradition with evidence, support evidence-based practice.
+2. Quantitative: numbers, larger random samples, statistics, generalisable. Qualitative: words, small purposive samples, thematic analysis, in-depth understanding.
+3. Example: In patients having a chest X-ray (P), does a picture-based explanation (I) compared with verbal explanation (C) reduce repeat exposures due to poor inspiration (O)?
+4. Null: there is no difference or association. Alternative: there is a difference or association.
+5. Independent: the presumed cause (an education session); dependent: the outcome (weight gain between dialysis sessions).
+6. AND narrows the search to articles containing both terms; OR broadens it to articles with either term.
+7. Purpose, procedures and duration, risks, benefits, alternatives, confidentiality, voluntary participation and right to withdraw, contact details (and compensation where relevant).
+8. Respect for persons, beneficence and justice.
+
+=== Unit 2 – Study Design and Sampling: Study Notes
+## What you will learn in this unit
+- Descriptive and analytical study designs
+- Surveys
+- Population and sample
+- Probability and non-probability sampling methods
+- Basics of sample size
+
+> Why this matters to you: a study's design and sample decide whether its results can be trusted. A brilliant analysis cannot rescue data from the wrong people collected in the wrong way.
+
+## 1. Study designs
+### 1.1 Overview
+| Category | Designs | Key question |
+|---|---|---|
+| **Descriptive** | Case report, case series, cross-sectional survey, ecological study | What is happening? Who, where, when? |
+| **Analytical observational** | Case-control, cohort, analytical cross-sectional | Is an exposure associated with an outcome? |
+| **Experimental (interventional)** | Randomised controlled trial (RCT), quasi-experimental (non-randomised, before–after) | Does an intervention work? |
+| **Evidence synthesis** | Systematic review, meta-analysis | What does all the evidence together show? |
+### 1.2 Descriptive designs
+- **Case report / case series**: detailed description of one or a few patients – useful for new diseases or rare side effects; no comparison group.
+- **Cross-sectional study**: measures exposure and outcome at **one point in time** in a defined population – gives **prevalence**. Example: survey of back pain among radiographers in a city. Cannot easily establish which came first.
+- **Ecological study**: compares groups (countries, districts) rather than individuals – for example salt consumption and stroke rates by country; risk of the **ecological fallacy** (assuming group associations apply to individuals).
+### 1.3 Analytical observational designs
+| | **Case-control** | **Cohort** |
+|---|---|---|
+| Starts with | People with the disease (cases) and without (controls) | People without the disease, classified by exposure |
+| Direction | Looks **back** to past exposure (retrospective) | Follows **forward** to see who develops disease (prospective; can also be historical) |
+| Best for | **Rare diseases**, outbreaks, many exposures | **Rare exposures**, many outcomes, establishing temporality |
+| Measure | **Odds ratio (OR)** | **Relative risk (RR)**, incidence, attributable risk |
+| Time and cost | Quick, cheap | Long, expensive |
+| Main biases | Recall bias, selection of controls | Loss to follow-up |
+### 1.4 Experimental designs
+- **Randomised controlled trial (RCT)**: participants are randomly allocated to intervention or control; **randomisation** balances known and unknown confounders; **blinding** reduces bias; **allocation concealment** prevents researchers predicting allocation. Reported following the **CONSORT** statement.
+- **Quasi-experimental**: intervention without randomisation (for example comparing two wards, or measuring before and after a training programme) – easier but more open to bias.
+- **Crossover trial**: each participant receives both treatments in random order with a "washout" period.
+### 1.5 Hierarchy of evidence
+1. Systematic reviews and meta-analyses of RCTs
+2. Individual RCTs
+3. Cohort studies
+4. Case-control studies
+5. Cross-sectional studies
+6. Case series and case reports
+7. Expert opinion
+- The best design is the one that fits the question – for example a prevalence question needs a cross-sectional survey, not an RCT. Qualitative questions need qualitative designs.
+### 1.6 Bias and confounding (validity threats)
+- **Selection bias**: participants are not representative (for example only volunteers, who may be healthier).
+- **Information/measurement bias**: errors in measuring exposure or outcome (faulty BP machine, leading questions, recall bias).
+- **Observer bias**: researchers' expectations influence measurements – reduced by blinding and standard methods.
+- **Confounding**: a third factor linked to both exposure and outcome – controlled by randomisation, restriction, matching, stratification or statistical adjustment.
+- **Hawthorne effect**: people change behaviour because they know they are being observed (for example hand hygiene compliance rises during audits).
+
+## 2. Surveys
+- A **survey** collects information from a sample of people using questionnaires or interviews to describe characteristics, knowledge, attitudes, practices (**KAP surveys**) or prevalence.
+- **Modes**: face-to-face interview, telephone, self-administered paper questionnaire, online (free tools such as Google Forms, KoboToolbox, ODK).
+| Mode | Advantages | Disadvantages |
+|---|---|---|
+| Face-to-face | High response; clarification possible; suitable for low literacy | Costly, interviewer bias |
+| Telephone | Cheaper, quick | Excludes those without phones; shorter surveys |
+| Self-administered paper | Cheap, private | Low response; needs literacy; no clarification |
+| Online | Very cheap, automatic data entry | Excludes those without internet; low response; sample bias |
+- **Steps**: define objectives → define population → choose sampling method and size → develop and pilot questionnaire → train data collectors → collect data → check and enter → analyse → report.
+- **Response rate** = completed responses ÷ people approached × 100; low response rates (often below about 60–70 %) raise concerns about **non-response bias**.
+
+## 3. Population and sample
+| Term | Meaning | Example |
+|---|---|---|
+| **Target population** | The whole group to which you want to generalise results | All adults with type 2 diabetes in a district |
+| **Study (accessible) population** | The part you can actually reach | Adults with diabetes attending three district clinics |
+| **Sampling frame** | The list from which the sample is drawn | Clinic registers |
+| **Sample** | The people actually selected and studied | 300 patients |
+| **Sampling unit** | The unit selected | Individual, household, village, school |
+| **Inclusion criteria** | Characteristics participants must have | Aged 30–70, diagnosed for at least 1 year |
+| **Exclusion criteria** | Characteristics that exclude people | Pregnant women, those too ill to be interviewed |
+- **Why sample?** Studying everyone (a **census**) is usually too costly and slow; a good sample can give accurate estimates.
+- **Representativeness**: a sample should resemble the population so results can be generalised (**external validity**).
+- **Parameter** = a value in the population (true prevalence); **statistic** = the estimate from the sample.
+
+## 4. Sampling methods
+### 4.1 Probability (random) sampling – every unit has a known, non-zero chance of selection
+| Method | How it works | Example | Notes |
+|---|---|---|---|
+| **Simple random sampling** | Each unit has an equal chance; select using random number tables, a lottery or a computer | Pick 100 of 1,000 registered patients by random numbers | Needs a complete list |
+| **Systematic sampling** | Select every **k**th unit after a random start (k = population ÷ sample size) | 1,000 patients, need 100: k = 10; random start 7 → patients 7, 17, 27… | Easy; problem if the list has a pattern |
+| **Stratified sampling** | Divide the population into **strata** (age groups, sex, wards) and sample randomly from each | Random samples from each of 5 hospital departments in proportion to their size | Ensures subgroups are represented; more precise |
+| **Cluster sampling** | Randomly select **groups** (villages, schools), then study all or some units within them | Randomly choose 30 villages; survey all children under 5 in each | Practical for large areas; less precise (design effect) – the WHO **30×7 cluster survey** for immunisation coverage is an example |
+| **Multistage sampling** | Sampling in stages (districts → blocks → villages → households) | National Family Health Surveys | Used in large national surveys |
+### 4.2 Non-probability sampling – chance of selection unknown; results less generalisable
+| Method | How it works | Use |
+|---|---|---|
+| **Convenience** | Whoever is easily available | Pilot studies, student projects – high risk of bias |
+| **Purposive (judgemental)** | Researcher chooses people who have the information needed | Qualitative research – key informants |
+| **Quota** | Fill quotas for categories (for example 50 men, 50 women) non-randomly | Market research, rapid surveys |
+| **Snowball** | Participants refer others | Hard-to-reach groups (people who inject drugs, sex workers, rare diseases) |
+- **Saturation**: in qualitative research, sampling continues until no new themes emerge.
+
+## 5. Sample size – basics
+- **Too small**: results imprecise; real differences may be missed (low **power**); wastes participants' time.
+- **Too large**: wastes resources; may expose more people than necessary to risk.
+### 5.1 Factors that determine sample size
+- **Expected prevalence or effect size** (smaller effects need larger samples).
+- **Desired precision** (margin of error) – narrower margins need larger samples.
+- **Confidence level** (usually 95 %).
+- **Power** (usually 80 % or 90 %) for comparative studies – the probability of detecting a real difference.
+- **Variability** in the population (larger standard deviation needs larger samples).
+- **Design effect** for cluster sampling (often 1.5–2).
+- **Expected non-response** – add extra (for example 10 %).
+### 5.2 Formula for estimating a prevalence (proportion)
+**n = Z² × p × (1 − p) ÷ d²**
+- **Z** = 1.96 for 95 % confidence
+- **p** = expected prevalence (as a decimal)
+- **d** = absolute margin of error (as a decimal)
+- **Worked example**: expected prevalence of anaemia among adolescent girls = 50 % (0.5); desired precision ±5 % (0.05).
+  n = 1.96² × 0.5 × 0.5 ÷ 0.05² = 3.8416 × 0.25 ÷ 0.0025 = **384**.
+  Adding 10 % for non-response: 384 ÷ 0.9 ≈ **427**.
+- If the prevalence is unknown, use p = 0.5, which gives the largest (safest) sample.
+- For comparative studies (two groups), use standard formulas or free software such as **OpenEpi**, **G*Power** or **Epi Info** (from US CDC).
+
+## Summary
+- Designs: descriptive (case reports, cross-sectional, ecological), analytical (case-control, cohort), experimental (RCT, quasi-experimental) and systematic reviews.
+- Case-control looks back from disease (OR); cohort follows forward from exposure (RR); RCTs randomise.
+- Bias (selection, measurement, observer), confounding and the Hawthorne effect threaten validity.
+- Surveys use interviews or questionnaires; response rate matters.
+- Target population → study population → sampling frame → sample, defined by inclusion and exclusion criteria.
+- Probability sampling: simple random, systematic, stratified, cluster, multistage. Non-probability: convenience, purposive, quota, snowball.
+- Sample size depends on prevalence/effect, precision, confidence, power, variability, design effect and non-response; n = Z²p(1−p)/d².
+
+## Check your understanding
+1. What type of study would you use to find the prevalence of hypertension in a village?
+2. Give two advantages and two disadvantages of a cohort study.
+3. What is the Hawthorne effect?
+4. Define sampling frame and give an example.
+5. Explain systematic sampling with a worked example.
+6. When would you use stratified sampling?
+7. Which sampling method suits a qualitative study of nurses' experiences of night shifts?
+8. Calculate the sample size for an expected prevalence of 20 %, precision ±5 %, 95 % confidence.
+
+## Answers
+1. A cross-sectional survey.
+2. Advantages: shows temporality, measures incidence, can study many outcomes, good for rare exposures. Disadvantages: long, costly, loss to follow-up, inefficient for rare diseases.
+3. People change their behaviour because they know they are being observed.
+4. The list from which the sample is drawn – for example the register of all patients attending a clinic.
+5. Select every kth unit after a random start: 500 students, sample 50 → k = 10; random start 4 → students 4, 14, 24, …
+6. When the population has important subgroups (age, sex, departments) that must all be represented.
+7. Purposive sampling (continuing to saturation).
+8. n = 1.96² × 0.2 × 0.8 ÷ 0.05² = 3.8416 × 0.16 ÷ 0.0025 ≈ 246 (about 273 with 10 % added for non-response).
+
+=== Unit 3 – Data Collection: Study Notes
+## What you will learn in this unit
+- Questionnaires and interviews
+- Observation checklists
+- Data entry and management
+- Data quality
+- Pilot testing of tools
+- Reliability and validity
+
+> Why this matters to you: research is only as good as its data. Poorly worded questions, untrained data collectors or careless data entry produce results that are wrong – and wrong results can harm patients when they change practice.
+
+## 1. Types of data
+| Type | Description | Examples |
+|---|---|---|
+| **Primary data** | Collected by the researcher for this study | Questionnaire responses, measurements |
+| **Secondary data** | Already collected for another purpose | Hospital records, registers, census, national surveys (NFHS, DHS) |
+### 1.1 Variables and scales of measurement
+| Scale | Description | Examples | Suitable statistics |
+|---|---|---|---|
+| **Nominal** (categorical) | Categories with **no order** | Sex, blood group, religion, yes/no | Counts, percentages, mode |
+| **Ordinal** (categorical) | Categories with an **order** but unequal intervals | Pain mild/moderate/severe; education level; Likert scales | Median, percentiles |
+| **Interval** (numerical) | Equal intervals, **no true zero** | Temperature in °C | Mean, SD |
+| **Ratio** (numerical) | Equal intervals **with a true zero** | Weight, height, age, haemoglobin, income | Mean, SD, ratios |
+- **Discrete** numerical: whole numbers (number of children). **Continuous**: any value in a range (blood pressure).
+
+## 2. Questionnaires
+### 2.1 Types of questions
+| Type | Example | Advantages | Disadvantages |
+|---|---|---|---|
+| **Closed (structured)** | "Do you wash your hands before touching a patient? Always / Sometimes / Never" | Quick, easy to analyse | Limits answers; may force choices |
+| **Open-ended** | "What makes it difficult to wash your hands?" | Rich detail; unexpected answers | Hard to analyse; takes longer |
+| **Multiple choice** | Tick one or more options | Easy to answer | Options must be complete ("Other, specify") |
+| **Likert scale** | "Hand hygiene is important: Strongly agree / Agree / Neutral / Disagree / Strongly disagree" | Measures attitudes | Central tendency bias |
+| **Rating scale** | Pain 0–10 | Simple, sensitive | Subjective |
+### 2.2 Writing good questions
+- Use **simple, clear language**; translate and **back-translate** into local languages.
+- **One idea per question** – avoid double-barrelled questions ("Is the clinic clean and friendly?").
+- Avoid **leading questions** ("Don't you agree that…?") and **loaded words**.
+- Avoid **negatives and double negatives**.
+- Make response options **mutually exclusive** and **exhaustive** (age 20–29, 30–39, not 20–30, 30–40).
+- Specify **time frames** ("in the last 7 days").
+- Ask **sensitive questions** later, after building rapport, and keep them non-judgemental.
+- Logical order: introduction and consent → easy general questions → specific questions → demographic details (often at the end).
+- Keep it as **short** as possible – every question should link to an objective.
+- Use **validated tools** where they exist (for example PHQ-9 for depression, WHOQOL-BREF for quality of life), with permission and proper translation.
+
+## 3. Interviews
+| Type | Description | Use |
+|---|---|---|
+| **Structured** | Same questions in the same order; closed responses (interviewer-administered questionnaire) | Surveys; low-literacy populations |
+| **Semi-structured** | A topic guide with open questions and probes; flexible order | Qualitative research; exploring experiences |
+| **Unstructured (in-depth)** | Conversation around a topic | Deep exploration |
+| **Focus group discussion (FGD)** | 6–10 similar participants discuss a topic led by a moderator | Community views, norms, programme feedback |
+- **Interviewing skills**: introduce yourself and the study; get consent; build rapport; be neutral (do not show approval or disapproval); listen actively; probe ("Can you tell me more?"); record accurately (notes or audio with consent); thank the participant.
+- **Interviewer training** and standard instructions reduce **interviewer bias**.
+
+## 4. Observation and observation checklists
+- **Observation** records what people actually **do** rather than what they say – for example hand hygiene compliance, adherence to a procedure, patient behaviour.
+- **Structured observation** uses a **checklist** with predefined items:
+| Item | Done correctly | Not done / incorrect | Not applicable |
+|---|---|---|---|
+| Hand hygiene before patient contact | | | |
+| Patient identification with two identifiers | | | |
+| Lead apron provided for gonad protection | | | |
+- **Participant observation** (qualitative): the researcher takes part in the setting while observing.
+- **Problems**: **Hawthorne effect**, observer bias, inter-observer differences – reduced by training, clear definitions, unobtrusive observation and checking **inter-observer agreement** (for example Cohen's kappa).
+- **Other data collection methods**: physical measurements (BP, weight, Hb), laboratory tests, record reviews (with a data extraction form), diaries, photographs.
+
+## 5. Data entry and management
+### 5.1 Before collecting data
+- Design a **codebook**: variable names, descriptions, codes (1 = male, 2 = female; 9 = missing), units, valid ranges.
+- Give each participant a **unique ID**; keep the list linking IDs to names separately and securely.
+### 5.2 Entering data
+- Use a spreadsheet (**Microsoft Excel**, **LibreOffice Calc**, **Google Sheets**) or free statistical/data tools (**Epi Info**, **EpiData**, **KoboToolbox/ODK** for mobile collection, **R**, **JASP**, **PSPP**).
+- **One row per participant, one column per variable**; first row = variable names; no merged cells; numbers in numeric format.
+- Use **data validation** (drop-down lists, allowed ranges) to prevent errors.
+- **Double data entry** (two people enter the same data; compare and correct differences) for important studies.
+### 5.3 Data cleaning
+- Check for **out-of-range values** (age 250), **inconsistencies** (male and pregnant), **duplicates** and **missing data**.
+- Use frequency tables, sorting and filters to find errors; correct from the original forms.
+- Document every change.
+### 5.4 Storage and security
+- Back up data regularly; password-protect files; store paper forms in locked cabinets; share de-identified data only; keep data for the period required by institutional policy.
+
+## 6. Data quality
+- **Dimensions of data quality**: **accuracy**, **completeness**, **consistency**, **timeliness**, **validity** (values make sense), **reliability**.
+- **How to ensure quality**:
+  - Clear tools and instructions; trained and supervised data collectors.
+  - Pilot testing.
+  - **Field checking**: supervisors review forms the same day; return to participants for missing information.
+  - Random **re-interviews** or re-checks of a sample (for example 5–10 %).
+  - Calibrated instruments (weighing scales, BP machines).
+  - Data validation and double entry.
+  - Regular feedback to data collectors.
+
+## 7. Pilot testing
+- A **pilot study (pre-test)** tries out the tools and procedures on a small group (often 10–30 people or about 5–10 % of the sample) **similar to the study population but not included in the main study**.
+- **Purposes**: check that questions are understood; find confusing, sensitive or missing questions; measure time needed; test data collection procedures, logistics and data entry; train data collectors; estimate response rates and values needed for sample size.
+- Revise the tools after the pilot, and record the changes.
+
+## 8. Reliability and validity
+### 8.1 Reliability – consistency
+A reliable tool gives the **same results** when used repeatedly under the same conditions.
+| Type | Meaning | How assessed |
+|---|---|---|
+| **Test–retest** | Stable over time | Same people complete the tool twice, 1–2 weeks apart; correlation |
+| **Inter-rater (inter-observer)** | Different observers agree | Two observers rate the same events; **Cohen's kappa** |
+| **Internal consistency** | Items in a scale measure the same concept | **Cronbach's alpha** (about 0.7 or above usually acceptable) |
+### 8.2 Validity – accuracy
+A valid tool **measures what it claims to measure**.
+| Type | Meaning |
+|---|---|
+| **Face validity** | Looks appropriate to participants and experts at first glance |
+| **Content validity** | Covers all aspects of the concept – judged by an expert panel (content validity index) |
+| **Criterion validity** | Agrees with a "gold standard" – **concurrent** (at the same time) or **predictive** (predicts a future outcome) |
+| **Construct validity** | Behaves as theory predicts (correlates with related measures, not with unrelated ones) |
+- **Relationship**: a tool can be reliable without being valid (a scale that always reads 2 kg too heavy is consistent but wrong), but it **cannot be valid without being reliable**.
+- **Target analogy**: shots tightly grouped away from the centre = reliable, not valid; tightly grouped in the centre = reliable and valid.
+### 8.3 Internal and external validity of a study
+- **Internal validity**: results are true for the people studied (free of bias and confounding).
+- **External validity (generalisability)**: results apply to other people and settings.
+
+## Summary
+- Data may be primary or secondary; variables are nominal, ordinal, interval or ratio.
+- Questionnaires use clear, single-idea, non-leading questions with exhaustive, mutually exclusive options; use validated tools where possible.
+- Interviews may be structured, semi-structured, unstructured or focus groups; observation checklists record actual practice.
+- Data entry uses a codebook, unique IDs, one row per participant, validation, double entry and cleaning; data must be stored securely.
+- Data quality depends on training, supervision, piloting, calibration and checking.
+- Pilot testing refines tools and procedures.
+- Reliability = consistency (test–retest, inter-rater, internal consistency); validity = accuracy (face, content, criterion, construct).
+
+## Check your understanding
+1. Classify these variables by scale: blood group, pain (mild/moderate/severe), haemoglobin, temperature in °C.
+2. Rewrite this question to fix it: "Don't you think the hospital staff are kind and helpful?"
+3. Compare structured and semi-structured interviews.
+4. What is a codebook?
+5. List five ways to improve data quality.
+6. Give four purposes of a pilot study.
+7. Define reliability and validity, and explain why a reliable tool may not be valid.
+8. What does Cronbach's alpha measure?
+
+## Answers
+1. Blood group – nominal; pain – ordinal; haemoglobin – ratio; temperature in °C – interval.
+2. Split it and remove leading wording: "How would you rate the kindness of hospital staff?" and "How would you rate the helpfulness of hospital staff?" (each on a 5-point scale).
+3. Structured: fixed questions and order, closed answers, for surveys. Semi-structured: a topic guide with open questions and probes, flexible, for qualitative research.
+4. A document listing each variable's name, description, codes, units and valid ranges.
+5. Any five: clear tools, training, supervision, piloting, field checking, re-checks, calibrated instruments, data validation, double entry, feedback.
+6. Any four: check understanding of questions, find problems, measure time, test procedures and data entry, train data collectors, estimate response rate.
+7. Reliability is consistency; validity is accuracy. A tool can give consistent but wrong results (a scale always 2 kg too heavy).
+8. Internal consistency – how well items in a scale measure the same concept.
+
+=== Unit 4 – Biostatistics: Study Notes
+## What you will learn in this unit
+- Presenting data in tables and graphs
+- Measures of central tendency: mean, median, mode
+- Measures of dispersion: range, interquartile range, variance, standard deviation
+- Percentages, ratios, proportions and rates
+- The normal distribution
+- Basics of statistical inference: confidence intervals, p-values and common tests
+- Health indicators
+
+> Why this matters to you: statistics turn raw data into understandable information. You will read statistics in every guideline, report and article – and you will need simple statistics to describe your own work, audits and projects.
+
+## 1. Biostatistics and types of statistics
+- **Biostatistics** is the application of statistics to biology, medicine and health.
+- **Descriptive statistics** summarise data (tables, graphs, means, percentages).
+- **Inferential statistics** use a sample to draw conclusions about a population (confidence intervals, hypothesis tests).
+
+## 2. Tables
+### 2.1 Frequency distribution table
+- Shows how often each value or group of values occurs.
+- **Example**: haemoglobin of 50 antenatal women.
+| Hb (g/dL) | Frequency (n) | Percentage (%) | Cumulative % |
+|---|---|---|---|
+| < 7.0 | 3 | 6 | 6 |
+| 7.0 – 9.9 | 12 | 24 | 30 |
+| 10.0 – 10.9 | 15 | 30 | 60 |
+| ≥ 11.0 | 20 | 40 | 100 |
+| **Total** | **50** | **100** | |
+### 2.2 Rules for good tables
+- Clear, numbered **title** saying what, where, when (Table 1: Haemoglobin levels of antenatal women, District Hospital X, January 2026).
+- Column and row headings with **units**.
+- Class intervals **mutually exclusive**, usually equal width, not too many (about 5–15).
+- **Totals** shown; percentages add to 100 (or note rounding).
+- **Source** and footnotes where needed.
+### 2.3 Cross-tabulation (two-way / contingency table)
+| Hand hygiene training | Compliant | Non-compliant | Total |
+|---|---|---|---|
+| Trained | 45 (75 %) | 15 (25 %) | 60 |
+| Not trained | 20 (50 %) | 20 (50 %) | 40 |
+| Total | 65 | 35 | 100 |
+
+## 3. Graphs and charts
+| Graph | Data type | Use |
+|---|---|---|
+| **Bar chart** | Categorical (nominal/ordinal) | Compare categories; bars **separated** by gaps (for example cases by district) |
+| **Clustered / stacked bar chart** | Categorical by subgroup | Compare across two variables |
+| **Pie chart** | Categorical parts of a whole | Proportions (best with few categories; percentages add to 100) |
+| **Histogram** | Continuous numerical | Distribution of values; bars **touching**; area proportional to frequency |
+| **Frequency polygon** | Continuous numerical | Joins midpoints of histogram bars; compare distributions |
+| **Line graph** | Trend over time | Monthly admissions, IMR over years |
+| **Scatter plot** | Two numerical variables | Relationship (for example age and BP) – correlation |
+| **Box-and-whisker plot** | Numerical | Median, quartiles, range, outliers |
+| **Epidemic curve** | Cases by date of onset | Outbreaks |
+| **Map (spot/choropleth)** | Geographical | Distribution by place |
+- **Good graphs**: title, labelled axes with units, scale starting at zero for bar charts, legend, source; avoid 3-D effects and clutter that distort comparisons.
+- Free tools: Excel, LibreOffice Calc, Google Sheets, R, JASP.
+
+## 4. Measures of central tendency
+| Measure | Definition | Calculation | Best for |
+|---|---|---|---|
+| **Mean** (arithmetic average) | Sum of values ÷ number of values | x̄ = Σx ÷ n | Numerical data with a **symmetrical** distribution; affected by **extreme values (outliers)** |
+| **Median** | Middle value when values are arranged in order | Odd n: middle value; even n: average of the two middle values. Position = (n + 1) ÷ 2 | **Skewed** data or ordinal data (for example length of hospital stay, income); not affected by outliers |
+| **Mode** | Most frequent value | Count | Nominal data; may be none or several (bimodal) |
+### Worked example
+Days of hospital stay for 9 patients: 2, 3, 3, 4, 4, 4, 5, 6, 23
+- **Mean** = (2 + 3 + 3 + 4 + 4 + 4 + 5 + 6 + 23) ÷ 9 = 54 ÷ 9 = **6 days**
+- **Median** = 5th value = **4 days**
+- **Mode** = **4 days**
+- The one long stay (23 days) pulls the mean up – the median better represents a "typical" patient here.
+### Skewness
+- **Symmetrical (normal)**: mean = median = mode.
+- **Positively (right) skewed**: long tail to the right; mean > median > mode (for example income, hospital stay).
+- **Negatively (left) skewed**: long tail to the left; mean < median < mode (for example gestational age at birth).
+
+## 5. Measures of dispersion (spread)
+| Measure | Definition | Notes |
+|---|---|---|
+| **Range** | Highest − lowest value | Simple; affected by extremes |
+| **Interquartile range (IQR)** | Q3 − Q1 (the middle 50 % of values) | Used with the median for skewed data |
+| **Variance (s²)** | Average of squared deviations from the mean: Σ(x − x̄)² ÷ (n − 1) | Units are squared |
+| **Standard deviation (SD, s)** | Square root of the variance | Same units as data; used with the mean |
+| **Coefficient of variation (CV)** | SD ÷ mean × 100 % | Compares variability of different measures |
+### Worked example: standard deviation
+Systolic BP (mmHg) of 5 people: 110, 120, 130, 140, 150
+1. Mean = 650 ÷ 5 = **130**
+2. Deviations from the mean: −20, −10, 0, +10, +20
+3. Squared deviations: 400, 100, 0, 100, 400 → sum = **1,000**
+4. Variance = 1,000 ÷ (5 − 1) = **250**
+5. SD = √250 ≈ **15.8 mmHg**
+- Report as **mean ± SD**: 130 ± 15.8 mmHg. For skewed data report **median (IQR)**.
+- **Standard error of the mean (SE)** = SD ÷ √n – measures how precisely the sample mean estimates the population mean (used to calculate confidence intervals).
+
+## 6. Percentages, ratios, proportions and rates
+| Measure | Formula | Example |
+|---|---|---|
+| **Percentage** | Part ÷ whole × 100 | 45 of 60 trained staff compliant = 75 % |
+| **Proportion** | Part ÷ whole (numerator included in denominator) | 0.75 |
+| **Ratio** | a ÷ b (numerator not part of denominator) | Sex ratio 940 females per 1,000 males; nurse–patient ratio 1:6 |
+| **Rate** | Events in a time period ÷ population at risk × multiplier | 12 hospital-acquired infections in 1,500 patient-days = 8 per 1,000 patient-days |
+- **Incidence** (new cases) and **prevalence** (all existing cases) are explained in the epidemiology subject; **prevalence ≈ incidence × duration**.
+- **Percentage change** = (new − old) ÷ old × 100 (for example admissions rose from 200 to 250 → +25 %).
+
+## 7. The normal distribution
+- A **symmetrical, bell-shaped** curve; many biological measurements approximately follow it (height, BP, haemoglobin in healthy adults).
+- **Properties**:
+  - Mean = median = mode, at the centre.
+  - Defined by its **mean** and **SD**.
+  - Total area under the curve = 1 (100 %).
+  - **About 68 %** of values lie within **±1 SD** of the mean; **about 95 %** within **±2 SD** (precisely ±1.96 SD); **about 99.7 %** within **±3 SD**.
+- **Use**: defining **normal (reference) ranges** – often the mean ± 2 SD, containing the central 95 % of healthy people (so 5 % of healthy people fall outside "normal").
+- **Example**: adult height in a population has mean 160 cm and SD 8 cm. About 95 % of adults are between 144 and 176 cm.
+- **Z-score** = (value − mean) ÷ SD – how many SDs a value is from the mean. Used in child growth standards (WHO): **weight-for-height below −2 SD = wasting; height-for-age below −2 SD = stunting; below −3 SD = severe**.
+
+## 8. Basics of statistical inference
+### 8.1 Confidence interval (CI)
+- A **95 % confidence interval** gives a range within which we are reasonably confident the true population value lies.
+- For a mean: **x̄ ± 1.96 × SE**. For a proportion: **p ± 1.96 × √[p(1 − p) ÷ n]**.
+- **Example**: in a sample of 400, prevalence of anaemia = 50 %. SE = √(0.5 × 0.5 ÷ 400) = 0.025. 95 % CI = 50 % ± 4.9 % = **45.1 % to 54.9 %**.
+- Narrower CIs come from larger samples. For OR or RR, a 95 % CI that **includes 1** means the result is not statistically significant.
+### 8.2 Hypothesis testing and p-values
+- Start with the **null hypothesis (H₀)** – no difference.
+- The **p-value** is the probability of getting results at least as extreme as those observed **if the null hypothesis were true**.
+- If **p < 0.05** (the usual **significance level, α**), the result is called **statistically significant** – we reject H₀.
+- **Errors**:
+| | H₀ actually true | H₀ actually false |
+|---|---|---|
+| **Reject H₀** | **Type I error (α)** – false positive | Correct (**power** = 1 − β) |
+| **Do not reject H₀** | Correct | **Type II error (β)** – false negative; often due to a small sample |
+- **Statistical significance is not the same as clinical importance**: a very large study may find a "significant" but tiny, unimportant difference; always look at the **size of the effect** and its CI.
+### 8.3 Common statistical tests (awareness)
+| Situation | Test |
+|---|---|
+| Compare two proportions / association between two categorical variables | **Chi-square test** (Fisher's exact test for small numbers) |
+| Compare means of two independent groups (normal data) | **Independent (unpaired) t-test** |
+| Compare means before and after in the same people | **Paired t-test** |
+| Compare means of three or more groups | **ANOVA** |
+| Skewed or ordinal data, two groups | **Mann–Whitney U test** (unpaired), **Wilcoxon signed-rank test** (paired) |
+| Relationship between two numerical variables | **Pearson correlation (r)** (normal data), **Spearman correlation** (ranked data) |
+| Predict an outcome from one or more variables | **Linear regression** (numerical outcome), **logistic regression** (yes/no outcome) |
+- **Correlation coefficient r** ranges from −1 (perfect negative) to +1 (perfect positive); 0 means no linear relationship. **Correlation does not prove causation**.
+- Free software: **Epi Info**, **OpenEpi**, **JASP**, **PSPP**, **R**.
+
+## 9. Health indicators
+Health indicators summarise the health of populations and the performance of health services. Good indicators are **valid, reliable, specific, sensitive, feasible and relevant**.
+| Category | Examples |
+|---|---|
+| **Mortality** | Crude death rate, infant mortality rate (per 1,000 live births), neonatal mortality rate, under-five mortality rate, maternal mortality ratio (per 100,000 live births), case fatality rate |
+| **Morbidity** | Incidence and prevalence of diseases, notification rates, hospital admission rates |
+| **Disability** | Disability prevalence, DALYs (YLL + YLD) |
+| **Nutrition** | Low birth weight, stunting, wasting, underweight, anaemia |
+| **Health care delivery and utilisation** | Doctor–population and nurse–population ratios, bed occupancy rate, immunisation coverage, institutional deliveries, antenatal coverage |
+| **Hospital statistics** | Average length of stay (ALOS), bed occupancy rate, bed turnover rate, hospital-acquired infection rate per 1,000 patient-days |
+| **Socio-economic** | Literacy, per capita income, access to safe water and sanitation |
+| **Composite** | Life expectancy, Human Development Index |
+### Hospital statistics formulas
+- **Bed occupancy rate** = (total inpatient days in the period ÷ [available beds × days in the period]) × 100.
+  Example: 100 beds, 30 days, 2,400 inpatient days → 2,400 ÷ 3,000 × 100 = **80 %**.
+- **Average length of stay** = total inpatient days ÷ number of discharges (including deaths).
+  Example: 2,400 ÷ 600 = **4 days**.
+- **Bed turnover rate** = discharges (including deaths) ÷ available beds in the period. Example: 600 ÷ 100 = **6** per bed per month.
+- **Gross death rate (hospital)** = deaths ÷ discharges (including deaths) × 100.
+
+> In India: key population indicators come from the **Sample Registration System (SRS)** (birth, death and infant mortality rates, maternal mortality ratio), the **National Family Health Survey (NFHS)** and the Census; programme data are reported through the **Health Management Information System (HMIS)**; the NITI Aayog Health Index ranks states on health outcomes and governance.
+
+## Summary
+- Descriptive statistics summarise data; inferential statistics generalise from samples.
+- Tables need clear titles, headings, units, totals and sources; choose graphs to suit the data type (bar for categories, histogram for continuous data, line for trends, scatter for relationships).
+- Mean (symmetrical data), median (skewed/ordinal data), mode (nominal data).
+- Range, IQR, variance and SD measure spread; report mean ± SD or median (IQR).
+- Ratios, proportions, percentages and rates; rates need time and a population at risk.
+- Normal distribution: about 68 %, 95 % and 99.7 % within ±1, ±2, ±3 SD; Z-scores in growth standards.
+- 95 % CIs and p-values; p < 0.05 conventionally significant; type I and II errors; significance is not clinical importance.
+- Health indicators measure mortality, morbidity, disability, nutrition, services and hospital performance.
+
+## Check your understanding
+1. Which graph would you use for: (a) number of patients by blood group, (b) distribution of birth weights, (c) monthly admissions over two years, (d) age and systolic BP?
+2. Calculate the mean, median and mode: 4, 7, 7, 8, 9, 10, 18.
+3. Why might the median be better than the mean for hospital length of stay?
+4. Calculate the SD of: 4, 6, 8, 10, 12.
+5. What percentage of values lie within ±2 SD of the mean in a normal distribution?
+6. A child's weight-for-height Z-score is −2.5. What does this mean?
+7. What does p = 0.03 mean?
+8. Calculate the bed occupancy rate: 50 beds, 31 days, 1,240 inpatient days.
+
+## Answers
+1. (a) Bar chart (or pie chart); (b) histogram; (c) line graph; (d) scatter plot.
+2. Mean = 63 ÷ 7 = 9; median = 8; mode = 7.
+3. Length of stay is usually right-skewed – a few very long stays pull the mean up, while the median represents the typical patient.
+4. Mean = 8; squared deviations 16, 4, 0, 4, 16 = 40; variance = 40 ÷ 4 = 10; SD = √10 ≈ 3.16.
+5. About 95 %.
+6. The child is 2.5 SD below the median weight-for-height – moderate wasting (between −2 and −3 SD).
+7. If there were truly no difference, there would be a 3 % probability of results this extreme; as p < 0.05, the result is statistically significant.
+8. 1,240 ÷ (50 × 31) × 100 = 1,240 ÷ 1,550 × 100 = 80 %.
+
+=== Unit 5 – Research Reporting and Evidence-Based Practice: Study Notes
+## What you will learn in this unit
+- The format of a research report and dissertation
+- Referencing in Vancouver style
+- Presenting findings in writing, posters and talks
+- Evidence-based practice
+- Plagiarism and research integrity
+- Writing an abstract
+
+> Why this matters to you: research that is not reported clearly cannot be checked, used or built upon. Clear, honest writing and correct referencing are the final – and essential – steps of the research process.
+
+## 1. Format of a research report or dissertation
+Most health research reports follow the **IMRaD** structure (Introduction, Methods, Results and Discussion), with additional parts:
+| Section | Contents |
+|---|---|
+| **Title page** | Clear, specific title (often including design, population and setting); author(s), institution, supervisor, date |
+| **Declaration and certificates** | Statement that the work is original; supervisor's certificate (for dissertations) |
+| **Acknowledgements** | Thanks to supervisors, participants, funders |
+| **Abstract** | 150–300 words summarising the whole study (see section 6) |
+| **Table of contents, list of tables and figures, abbreviations** | |
+| **1. Introduction** | Background, problem statement, rationale (why the study matters), research question, aims and objectives, hypotheses, operational definitions |
+| **2. Review of literature** | Summary and critique of previous studies, organised by themes; identifies the gap |
+| **3. Methodology** | Design, setting, population, sample size and sampling, inclusion and exclusion criteria, tools and their reliability/validity, pilot study, data collection procedure, data analysis plan, ethical considerations (ethics approval, consent, confidentiality) |
+| **4. Results** | Findings presented objectively with tables and graphs, in the order of objectives; no interpretation here |
+| **5. Discussion** | Interpretation of main findings; comparison with other studies; strengths and **limitations**; implications for practice |
+| **6. Conclusion and recommendations** | Main answer to the research question; recommendations for practice, education, policy and further research |
+| **References** | All sources cited, in the required style |
+| **Appendices** | Consent forms, questionnaires, ethics approval letter, permission letters, raw data summaries |
+- **Reporting guidelines** improve completeness (see the EQUATOR Network): **CONSORT** (RCTs), **STROBE** (observational studies), **PRISMA** (systematic reviews), **COREQ** (qualitative studies), **SQUIRE** (quality improvement).
+- **Writing style**: clear, concise, past tense for methods and results; avoid unexplained abbreviations; be precise with numbers (give both n and %); use consistent units.
+
+## 2. Referencing in Vancouver style
+- **Why reference?** Acknowledge others' work, allow readers to find sources, support your statements, and avoid plagiarism.
+- The **Vancouver style** (a **numbered** style used by most medical journals, based on the ICMJE recommendations and the US National Library of Medicine's *Citing Medicine*):
+  - Sources are numbered **in the order they are first cited** in the text, using numbers in brackets [1] or superscripts¹.
+  - The same number is used every time that source is cited again.
+  - The reference list at the end is in **numerical order**, not alphabetical.
+### 2.1 Citing in the text
+- "Hand hygiene is the most effective measure to prevent healthcare-associated infections [1]."
+- "Several studies have reported low compliance among junior staff [2–4]."
+### 2.2 Reference list formats (examples)
+- **Journal article**: Authors (surname and initials, up to six, then "et al."). Title of article. Abbreviated journal title. Year;Volume(Issue):Pages.
+  - Example format: Sharma A, Rao K, Das P. Hand hygiene compliance in a tertiary hospital. J Infect Prev. 2024;25(3):112-8.
+- **Book**: Author(s). Title of book. Edition. Place of publication: Publisher; Year.
+  - Example format: Polit DF, Beck CT. Nursing research: generating and assessing evidence for nursing practice. 11th ed. Philadelphia: Wolters Kluwer; 2021.
+- **Chapter in a book**: Author(s) of chapter. Chapter title. In: Editor(s), editors. Book title. Edition. Place: Publisher; Year. p. pages.
+- **Website or online report**: Author/organisation. Title [Internet]. Place: Publisher; Year [cited Year Month Day]. Available from: URL
+  - Example format: World Health Organization. WHO guidelines on hand hygiene in health care [Internet]. Geneva: WHO; 2009 [cited 2026 Jan 10]. Available from: URL
+- (The journal example above is an illustration of the format, not a real article. Always copy details exactly from the actual source.)
+- **Tips**: be consistent; check every in-text number matches the list; use reference management software (Zotero, Mendeley) to format automatically. Other styles (for example **APA**, an author–date style) are used in some fields – follow your institution's or journal's requirement.
+
+## 3. Presenting findings
+### 3.1 In writing
+- Lead with the **main finding** for each objective.
+- Use **tables** for exact numbers and **graphs** for patterns; don't repeat everything in both text and table – highlight key points.
+- Report numbers with percentages (n, %), means with SD, medians with IQR, effect sizes with 95 % CIs and p-values.
+### 3.2 Oral presentations
+- Typical structure: title → background and objectives → methods → key results → conclusions and recommendations → acknowledgements.
+- **Slides**: one main message per slide; large readable fonts (at least about 24 pt); few words (bullet points, not paragraphs); clear graphs; consistent design; rehearse to keep within time (often 10–15 minutes); prepare for questions.
+### 3.3 Posters
+- Title and authors at the top; sections in columns (introduction, methods, results, conclusions); large visuals; readable from about 1–2 metres; minimal text.
+### 3.4 Dissemination
+- Share results with **participants and the community**, the institution and staff, conferences, journals and policy makers. Negative or "no difference" results are also important to share – unpublished negative results cause **publication bias**.
+
+## 4. Evidence-based practice (EBP)
+- **Definition** (Sackett and colleagues, 1996): "the conscientious, explicit and judicious use of current best evidence in making decisions about the care of individual patients."
+- EBP integrates **three components**:
+  1. **Best available research evidence**.
+  2. **Clinical expertise** of the professional.
+  3. **Patient values, preferences and circumstances**.
+  (Plus the clinical context and available resources.)
+### 4.1 The 5 A's of EBP
+1. **Ask** a focused clinical question (PICO).
+2. **Acquire** the best evidence (search databases, guidelines, systematic reviews).
+3. **Appraise** the evidence critically (validity, results, applicability).
+4. **Apply** the evidence with clinical expertise and patient preferences.
+5. **Assess (audit)** the outcome and your performance.
+### 4.2 Sources of pre-appraised evidence
+- **Clinical practice guidelines** (WHO, national bodies such as NICE in the UK, professional societies).
+- **Systematic reviews** (Cochrane Library).
+- Evidence summaries and point-of-care tools.
+### 4.3 Barriers and facilitators
+- Barriers: lack of time, access to journals, skills, organisational support; resistance to change.
+- Facilitators: training, free databases, journal clubs, supportive managers, clinical audits, quality improvement projects.
+### 4.4 Clinical audit and quality improvement
+- **Clinical audit**: compares actual practice against an agreed standard, makes changes, then **re-audits** (the audit cycle).
+- **Plan–Do–Study–Act (PDSA)** cycles test small changes rapidly.
+- Audits and QI projects are a practical way for allied health professionals to use evidence and data in daily work.
+
+## 5. Plagiarism and research integrity
+### 5.1 Plagiarism
+- **Plagiarism** is presenting someone else's words, ideas, data or images as your own without proper acknowledgement.
+- **Forms**:
+  - Copy-pasting text without quotation marks and citation.
+  - Paraphrasing too closely without citation.
+  - Using others' figures or data without permission and citation.
+  - **Self-plagiarism**: reusing your own previously published work without acknowledgement (duplicate publication).
+  - Submitting someone else's work (or work bought or written by others, including AI-generated text presented as your own without disclosure, where rules prohibit it) as your own.
+- **How to avoid**: take careful notes with sources; quote directly with quotation marks and citation; paraphrase in your own words **and** cite; reference everything you use; check with similarity software where available; follow your institution's rules about AI tools.
+- **Consequences**: rejection of work, cancellation of degrees, retraction of publications, disciplinary action.
+### 5.2 Research integrity
+- **Principles** (for example the Singapore Statement on Research Integrity, 2010): honesty, accountability, professional courtesy and fairness, good stewardship of research.
+- **Research misconduct**: **fabrication**, **falsification** and **plagiarism** (FFP).
+- **Questionable research practices**: selective reporting of results, "p-hacking" (running many analyses until something is significant), hiding conflicts of interest, gift or ghost authorship, poor data storage.
+- **Authorship** (ICMJE criteria): substantial contribution to the work; drafting or critically revising it; final approval; and accountability for the work.
+- **Conflicts of interest** (financial or personal) must be declared.
+
+> In India: the **University Grants Commission (Promotion of Academic Integrity and Prevention of Plagiarism in Higher Educational Institutions) Regulations, 2018** set graded penalties based on the level of similarity in theses and dissertations, and institutions use similarity-checking software for research work. ICMR guidelines also cover responsible conduct of research.
+
+## 6. Writing an abstract
+- The **abstract** is a short, complete summary of the study – often the only part people read, so it must stand alone.
+- **Structured abstract** (usual in health sciences; about 150–300 words):
+  - **Background/Introduction**: the problem and why it matters (1–2 sentences).
+  - **Objective(s)**: what the study aimed to do.
+  - **Methods**: design, setting, participants, sample size, tools, analysis.
+  - **Results**: main findings with key numbers (n, %, means, CIs, p-values).
+  - **Conclusion**: the main take-home message and implication.
+  - **Keywords**: 3–6 terms (MeSH where possible).
+- **Tips**: write it **last**; no references, no new information not in the paper; avoid undefined abbreviations; respect the word limit.
+### Example of a structured abstract (fictional study for illustration)
+- **Background**: Hand hygiene prevents healthcare-associated infections, but compliance is often low.
+- **Objective**: To assess hand hygiene compliance among nursing staff before and after a training programme in a district hospital.
+- **Methods**: A before–after study observed 600 hand hygiene opportunities (300 before, 300 after training) using the WHO observation form, across four wards over two months. Compliance was compared using the chi-square test.
+- **Results**: Compliance increased from 42 % (126/300) before training to 68 % (204/300) after training (p < 0.001). Compliance was lowest "after touching patient surroundings".
+- **Conclusion**: A short training programme was associated with a substantial improvement in hand hygiene compliance; regular reinforcement and monitoring are recommended.
+- **Keywords**: hand hygiene; infection control; nursing staff; training; compliance.
+
+## Summary
+- Reports follow IMRaD plus title, abstract, literature review, conclusions, references and appendices; use reporting guidelines (CONSORT, STROBE, PRISMA, COREQ).
+- Vancouver style numbers references in the order cited and lists them numerically.
+- Present findings clearly in text, tables, graphs, slides and posters, and share them with participants and others.
+- EBP combines research evidence, clinical expertise and patient values; the 5 A's: ask, acquire, appraise, apply, assess.
+- Plagiarism and fabrication/falsification are serious misconduct; integrity includes honesty, proper authorship and declaring conflicts of interest.
+- A structured abstract summarises background, objective, methods, results and conclusion in 150–300 words.
+
+## Check your understanding
+1. What does IMRaD stand for?
+2. What goes in the methodology chapter of a dissertation?
+3. How are references numbered in the Vancouver style?
+4. Write the Vancouver format for a journal article.
+5. What are the three components of evidence-based practice?
+6. List the 5 A's of EBP.
+7. Give four forms of plagiarism and three ways to avoid it.
+8. List the headings of a structured abstract.
+
+## Answers
+1. Introduction, Methods, Results and Discussion.
+2. Design, setting, population, sample size and sampling, inclusion and exclusion criteria, tools with reliability and validity, pilot study, data collection procedure, analysis plan and ethical considerations.
+3. In the order they are first cited in the text; the same number is reused for repeat citations; the list is in numerical order.
+4. Authors. Title of article. Abbreviated journal title. Year;Volume(Issue):Pages.
+5. Best research evidence, clinical expertise, and patient values and preferences.
+6. Ask, acquire, appraise, apply, assess.
+7. Forms: copy-pasting without citation, close paraphrasing without citation, using others' figures or data without credit, self-plagiarism, submitting others' work. Avoid by: quoting with quotation marks and citation, paraphrasing and citing, referencing everything, using similarity checks.
+8. Background, objective, methods, results, conclusion (and keywords).
+
+=== Practical Guide – Research Methodology & Biostatistics
+## How to use this guide
+Complete each practical exercise in class or in your workplace under the supervision of your trainer or research guide. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Designing a questionnaire
+- ★ Writes a clear research question (PICO where relevant) and specific objectives for a mini project.
+- ★ Designs a short questionnaire linked to the objectives, with clear, single-idea, non-leading questions and exhaustive response options.
+- Prepares an information sheet and consent form in simple language.
+- ★ Pilot tests the questionnaire on 5–10 people and revises it.
+
+## 2. Literature search
+- Searches PubMed and Google Scholar using keywords, Boolean operators and filters.
+- Lists at least five relevant references correctly in Vancouver style.
+
+## 3. Data entry and charts in a spreadsheet
+- ★ Creates a codebook and enters data with one row per participant and one column per variable, using data validation.
+- Cleans the data (checks ranges, missing values, duplicates).
+- ★ Produces a correctly labelled frequency table, bar chart, histogram or line graph as appropriate.
+
+## 4. Calculating statistics
+- ★ Calculates the mean, median, mode, range and standard deviation for a numerical variable.
+- ★ Calculates percentages, ratios and rates, and a health or hospital indicator (for example bed occupancy rate).
+- Calculates a sample size for estimating a prevalence.
+- Interprets a 95 % confidence interval and a p-value from a given result.
+
+## 5. Writing a mini project report
+- ★ Writes a short report using the IMRaD structure, including ethical considerations and limitations.
+- ★ Writes a structured abstract of no more than 250 words.
+- Cites and references sources correctly; the report passes a plagiarism check.
+
+## 6. Presentation
+- Presents the project in 10 minutes with clear slides or a poster and answers questions.
+
+## Self-check: am I ready?
+- I can describe the research process and the main study designs.
+- I can plan sampling and collect data ethically, accurately and reliably.
+- I can summarise data with tables, graphs and simple statistics and interpret basic statistical results.
+- I can write and present a short research report with correct referencing and integrity.
+- I use research evidence, with clinical expertise and patient preferences, to improve my practice.

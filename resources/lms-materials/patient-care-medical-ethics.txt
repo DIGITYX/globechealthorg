@@ -1,0 +1,698 @@
+SUBJECT: Patient Care & Medical Ethics
+
+=== Unit 1 – Patient Communication in Imaging: Study Notes
+## What you will learn in this unit
+- Why communication matters in the imaging department
+- The stages of a patient's imaging journey and what to say at each
+- Verbal and non-verbal communication skills
+- Communicating with patients who have special needs
+- Handling anxiety, complaints and difficult conversations
+- Communicating with colleagues: requests, handovers and urgent findings
+
+> Why this matters to you: a radiographer often has only a few minutes with each patient, yet in that time must identify them, explain the examination, get their cooperation in sometimes uncomfortable positions, and keep them safe. Good communication produces better images, fewer repeat exposures and patients who feel respected.
+
+## 1. Why communication matters in imaging
+- **Image quality**: patients who understand instructions keep still, hold their breath correctly and adopt the right position – reducing **repeat exposures** and radiation dose.
+- **Safety**: correct identification, pregnancy checks, allergy and contrast history, metal checks before MRI, and informed consent all depend on clear communication.
+- **Anxiety**: imaging rooms are unfamiliar, with large machines, noise, darkness and staff in protective clothing; many patients fear the result (cancer, fracture) or radiation itself.
+- **Dignity**: examinations may require undressing, exposure of the body or intimate procedures.
+- **Complaints and legal claims** commonly arise from poor communication rather than technical error.
+
+## 2. The patient's imaging journey
+| Stage | What the radiographer does and says |
+|---|---|
+| **Before the patient arrives** | Check the request: correct patient, clear clinical indication, correct examination, justification; prepare the room and equipment |
+| **Greeting** | Introduce yourself by name and role ("Hello, my name is Asha, I'm the radiographer who will take your X-ray today"); use the patient's preferred name |
+| **Identification** | Ask the patient to **state** their full name and date of birth (open questions, not "Are you Mr Kumar?"); check against the request and wristband; at least **two identifiers** |
+| **Explanation** | What the examination involves, how long it takes, what they will feel, what they need to do, who else is present |
+| **Safety checks** | Pregnancy status for persons of reproductive age (as per local protocol), previous imaging, allergies, kidney function and medicines for contrast, metal/implants for MRI |
+| **Consent** | Confirm understanding and agreement; written consent for procedures where required |
+| **Preparation** | Gown, removal of jewellery and artefacts, privacy |
+| **During the examination** | Clear, simple positioning and breathing instructions; tell the patient before you move or touch them; reassure; check comfort |
+| **After the examination** | Explain what happens next (when and how results will be available), any aftercare (for example after contrast), help to dress and leave safely |
+- **Results**: radiographers generally do not give diagnoses to patients – explain that the images will be reported by the radiologist/doctor and how the results will reach them. However, **never mislead** the patient, and escalate urgent findings according to protocol.
+
+## 3. Communication skills
+### 3.1 Verbal communication
+- Use **plain language**, avoiding jargon ("Take a deep breath in and hold it" rather than "Full inspiration and suspend respiration").
+- **Short, specific instructions** one at a time.
+- **Check understanding** ("Can you show me how you will hold your breath?") – the **teach-back** method.
+- Adjust tone and speed; speak clearly, especially through the control room intercom.
+- Use the patient's own language where possible; use **professional interpreters** rather than family members (especially children) for important information.
+### 3.2 Non-verbal communication
+- Eye contact (where culturally appropriate), facial expression, open posture, appropriate touch.
+- Position yourself at the patient's level when talking to someone in a wheelchair or bed.
+- Note the patient's non-verbal cues: grimacing, trembling, avoiding eye contact – may indicate pain, fear or embarrassment.
+### 3.3 Active listening and empathy
+- Give full attention; do not interrupt; acknowledge feelings ("I can see this is painful; I'll be as quick and gentle as I can").
+- **Empathy** is understanding the patient's feelings and showing it; it is different from sympathy (feeling sorry for them).
+### 3.4 Touch and positioning
+- Always **explain before touching** and ask permission ("I need to place your hand here – is that alright?").
+- Use the flat of the hand, gentle movements; use positioning aids rather than holding.
+- Respect cultural and religious sensitivities about touch and gender; offer a **chaperone** for intimate examinations.
+
+## 4. Patients with special communication needs
+| Patient group | Approach |
+|---|---|
+| **Children** | Speak to the child at their level; simple, honest explanations; play and distraction; involve parents (who may stay if not pregnant, wearing a lead apron when they hold the child, as per radiation protection rules); praise cooperation; immobilisation devices when needed |
+| **Older people** | Allow time; check hearing aids and glasses; avoid patronising language ("dear"); assess for confusion and frailty |
+| **Hearing impairment** | Face the patient, speak clearly without shouting, use gestures, written instructions, sign language interpreters; agree signals in advance (for example a tap on the shoulder to breathe in) since you cannot speak from the control room |
+| **Visual impairment** | Introduce yourself and others present; describe what you are doing; guide them by offering your arm; describe the room layout |
+| **Language barriers** | Professional interpreters, translated leaflets, pictures, demonstrations |
+| **Learning disability or autism** | Involve carers; use simple words and pictures; reduce noise and waiting; allow extra time; follow the person's communication passport if available; reasonable adjustments |
+| **Dementia or confusion** | Calm environment, short instructions, carers present, check capacity for consent |
+| **Patients in pain or seriously ill** | Minimal movement, efficient technique, adapt positions, keep them informed |
+| **Anxious or claustrophobic patients (CT, MRI)** | Explain noise and duration; show the scanner; call button; music or ear protection; keep talking via intercom; involve a relative; sedation only as prescribed |
+
+## 5. Anxiety, complaints and difficult conversations
+### 5.1 Reducing anxiety
+- Warm greeting, explanation of each step, privacy, minimal waiting with updates on delays, reassurance about radiation (in simple terms, for example comparing a chest X-ray dose to a few days of natural background radiation).
+### 5.2 Questions about results
+- "What does it show?" – be honest that you are not able to give the result; explain who will and when; show understanding of their worry.
+### 5.3 Handling complaints and anger
+1. Stay calm; listen without interrupting.
+2. Acknowledge feelings and apologise for the experience ("I'm sorry you've had to wait so long").
+3. Find out the facts; do not blame colleagues or argue.
+4. Explain what you can do; involve a senior if needed.
+5. Inform the patient about the formal complaints procedure if they wish.
+6. Document and report according to policy.
+- If there is risk of **violence**, keep yourself safe (exit route, call security) and report the incident.
+### 5.4 Breaking bad news
+- Not usually the radiographer's role, but you may be present. Use protocols such as **SPIKES** (Setting, Perception, Invitation, Knowledge, Emotions/Empathy, Strategy/Summary) as taught by your service.
+
+## 6. Communication with colleagues
+- **Imaging requests**: must contain patient identifiers, clinical history and question, examination requested, referrer details, pregnancy and other safety information. Return or query incomplete or unjustified requests.
+- **Handovers**: use structured tools such as **SBAR** (Situation, Background, Assessment, Recommendation).
+  - Example: "S – I'm calling about Mr Singh in X-ray room 2. B – He came for a chest X-ray after a fall. A – He has become drowsy and his oxygen saturation is 88 %. R – Please come and review him now."
+- **Urgent and unexpected findings**: radiographers who notice a critical finding (for example a pneumothorax, free air under the diaphragm) should follow the local **escalation protocol** – inform the radiologist or referring clinician promptly and document it. Some services have formal radiographer preliminary clinical evaluation ("red dot" or comment) systems.
+- **Professional teamwork**: respectful communication with radiologists, nurses, doctors, porters; speak up about safety concerns.
+
+## Summary
+- Good communication improves image quality, safety, patient experience and reduces repeat exposures and complaints.
+- At each stage – greeting, identification (two identifiers, open questions), explanation, safety checks, consent, examination, aftercare – communication is essential.
+- Use plain language, teach-back, empathy, explanation before touch and appropriate non-verbal skills.
+- Adapt communication for children, older people, sensory impairment, language barriers, learning disability, dementia, pain and anxiety.
+- Be honest when asked about results; handle complaints calmly; follow escalation protocols for urgent findings; use SBAR for handovers.
+
+## Check your understanding
+1. Give four reasons why communication is important in imaging.
+2. How should you identify a patient correctly?
+3. Rewrite this instruction in plain language: "Abduct your arm and suspend respiration on full inspiration."
+4. How would you communicate breathing instructions to a patient who is deaf?
+5. What would you say to a patient who asks, "Is it cancer?" after a chest X-ray?
+6. List five steps in handling a complaint.
+7. What does SBAR stand for?
+
+## Answers
+1. Any four: better image quality and fewer repeats, safety checks, reducing anxiety, maintaining dignity, consent, preventing complaints.
+2. Ask the patient to state their full name and date of birth (open questions) and check against the request form and wristband – at least two identifiers.
+3. "Lift your arm out to the side. Now take a deep breath in and hold it."
+4. Explain face to face before the exposure, use gestures and written instructions, and agree a signal (for example a light tap or a visual sign) for when to breathe in and hold.
+5. Acknowledge their worry honestly, explain that the radiographer cannot give the result, that a doctor will report the images and how and when the results will reach them.
+6. Stay calm and listen, acknowledge and apologise for the experience, find the facts, explain what you can do and involve a senior, inform about the formal procedure, document and report.
+7. Situation, Background, Assessment, Recommendation.
+
+=== Unit 2 – Basic Patient Care Procedures in the Imaging Department: Study Notes
+## What you will learn in this unit
+- Patient preparation, privacy and dignity
+- Observing the patient: vital signs and warning signs
+- Infection prevention and control in imaging
+- Safe moving and handling: transfers and positioning aids
+- Caring for patients with lines, tubes, drains and oxygen
+- Caring for special groups: children, older people, trauma and ward patients, isolation patients
+
+> Why this matters to you: patients come to imaging at their most vulnerable – injured, ill, in pain, on stretchers, with drips, catheters and oxygen. The radiographer is responsible for their care while they are in the department.
+
+## 1. Patient preparation, privacy and dignity
+- **Preparation** for specific examinations (fasting, bowel preparation, full bladder, stopping certain medicines) is given in advance in writing and checked on arrival.
+- **Changing**: private changing cubicles; clean gowns that close properly; allow patients to keep underwear on where it does not affect the examination; secure storage for belongings.
+- **Removing artefacts**: jewellery, hair clips, bras with wires, clothing with buttons, zips and metal threads in the area being imaged; dentures for some head and neck examinations.
+- **Dignity**: knock before entering; close doors and curtains; expose only the area needed; cover the patient with a sheet; use the patient's name; respect cultural, religious and gender preferences (for example a female radiographer or chaperone where requested and possible).
+- **Chaperones**: offer for intimate examinations (for example hysterosalpingography, mammography in some settings, examinations needing undressing of sensitive areas); record the chaperone's name.
+
+## 2. Observing the patient
+### 2.1 Vital signs and normal adult ranges (approximate)
+| Sign | Normal adult range |
+|---|---|
+| **Temperature** | 36.1 – 37.2 °C (oral) |
+| **Pulse** | 60 – 100 beats per minute, regular |
+| **Respiratory rate** | 12 – 20 breaths per minute |
+| **Blood pressure** | Around 120/80 mmHg; below 90 mmHg systolic is low |
+| **Oxygen saturation (SpO₂)** | 95 – 100 % on air (88–92 % may be the target for some patients with chronic lung disease) |
+| **Consciousness** | Alert (ACVPU: Alert, new Confusion, responds to Voice, responds to Pain, Unresponsive) |
+- Many hospitals use **early warning scores** (such as the UK's **NEWS2**) combining these observations to identify deteriorating patients – a high score requires urgent escalation.
+### 2.2 Warning signs to watch for and report immediately
+- Difficulty breathing, noisy breathing, blue lips (cyanosis).
+- Pale, cold, clammy skin; sweating; weak fast pulse (shock).
+- New confusion, drowsiness, slurred speech, weakness of one side (possible stroke).
+- Chest pain.
+- Fainting or collapse.
+- Bleeding, vomiting, severe pain.
+- Rash, itching, swelling of the face or lips after contrast (allergic-like reaction).
+- **Never leave a seriously ill patient alone** in the imaging room or waiting area; a nurse or doctor should accompany unstable patients.
+
+## 3. Infection prevention and control (IPC) in imaging
+- Imaging equipment is touched by many patients – a potential route of cross-infection.
+### 3.1 Standard precautions (for every patient)
+- **Hand hygiene** at WHO's **five moments**: before touching a patient, before a clean/aseptic procedure, after body fluid exposure risk, after touching a patient, after touching patient surroundings. Use alcohol-based hand rub or soap and water (soap and water when hands are visibly dirty and for *Clostridioides difficile* or norovirus).
+- **Personal protective equipment (PPE)** according to risk: gloves, apron/gown, mask, eye protection.
+- **Cleaning and disinfection** of equipment between patients: X-ray table, detector/cassettes, chest stand, positioning aids, lead aprons, ultrasound probes (according to manufacturer instructions and local policy).
+- Clean paper or disposable sheet on the table for each patient; clean linen.
+- **Respiratory hygiene** and cough etiquette.
+- **Safe sharps handling and waste segregation** (biomedical waste colour coding as per national rules).
+### 3.2 Transmission-based precautions
+| Type | Examples | Additional precautions |
+|---|---|---|
+| **Contact** | MRSA, *C. difficile*, multidrug-resistant organisms, scabies | Gloves and apron/gown; dedicated equipment; thorough cleaning after; schedule at the end of a list where possible |
+| **Droplet** | Influenza, meningococcal infection | Surgical mask within about 1–2 metres; patient wears a mask if tolerated |
+| **Airborne** | Tuberculosis, measles, chickenpox | **N95/FFP2 respirator**; patient wears a surgical mask; minimise time in the department; room with adequate ventilation; consider portable imaging on the ward |
+### 3.3 Portable (mobile) radiography and isolation
+- Plan: take only what you need; cover the detector with a protective plastic cover; use a **two-person technique** where possible ("clean" radiographer handles the machine and controls, "dirty" radiographer handles the patient and detector).
+- Clean the machine and detector after use.
+### 3.4 Aseptic technique
+- For procedures such as contrast injection, arthrography, interventional procedures and some fluoroscopic examinations: hand hygiene, sterile gloves, sterile field, skin preparation, no-touch technique.
+
+## 4. Safe moving and handling
+### 4.1 Principles
+- **Assess before moving**: patient's weight, mobility, pain, injuries (especially possible spinal injury), lines and tubes, ability to cooperate; environment; equipment and number of staff needed.
+- **Encourage the patient to do as much as they safely can**.
+- **Good body mechanics**: stable base with feet apart, bend knees not back, keep the load close, avoid twisting, move smoothly, coordinate with a clear command ("Ready, steady, slide").
+- **Use equipment**: slide sheets, transfer boards, hoists, patient transfer devices – manual lifting of the whole weight of an adult should be avoided.
+### 4.2 Common transfers
+| Transfer | Method |
+|---|---|
+| **Wheelchair to X-ray table** | Brakes on; footplates removed; patient stands with support and pivots or uses a transfer board; table lowered to wheelchair height if possible |
+| **Trolley/stretcher to table** | Trolley at the same height as the table and brakes on; at least 3–4 staff; **slide sheet or transfer board**; one person controls the head; move on a clear command |
+| **Suspected spinal injury** | Keep the spine in line; **log-roll** with a trained team, with one person controlling the head and neck; many trauma images (for example CT or lateral cervical spine) are obtained without moving the patient from the trolley |
+| **Bed-bound patient (portable imaging)** | Raise the bed to working height; roll the patient to place the detector, using slide sheets; support the patient's head and lines |
+### 4.3 Positioning aids
+- Foam pads and wedges, sandbags, Velcro straps, compression bands, head clamps, paediatric immobilisers (for example "octagonal" or "papoose" devices), radiolucent sponges.
+- Aids improve comfort and immobilisation and reduce the need for staff to hold the patient.
+- **Holding patients during exposure** should be avoided; if necessary, use a relative or carer (not pregnant), never the same member of staff repeatedly, with protective apron and gloves, out of the primary beam, according to local radiation protection rules.
+### 4.4 Falls prevention
+- Help patients on and off high tables (step stool with a handle); never leave a confused, sedated, older or child patient alone on a table; use side rails on trolleys.
+
+## 5. Patients with lines, tubes, drains and oxygen
+| Device | Care in imaging |
+|---|---|
+| **Intravenous (IV) cannula and infusions** | Keep the bag **above** the level of the patient's heart; avoid pulling the line during transfers; check the site for swelling; do not disconnect without trained staff |
+| **Urinary catheter** | Keep the drainage bag **below** bladder level and off the floor; avoid kinking; do not lift it above the patient during transfers (prevents backflow and infection) |
+| **Chest drain** | Keep the drainage bottle **below** chest level and upright; never clamp unless instructed; watch for disconnection |
+| **Oxygen** | Ensure the cylinder has enough oxygen for the examination time; keep the prescribed flow rate; secure the cylinder; **no oxygen cylinders (ferromagnetic) in the MRI room** – use MRI-conditional equipment |
+| **Nasogastric tube** | Avoid dislodging; X-ray to confirm position is a common request – follow protocol |
+| **Tracheostomy or endotracheal tube** | Accompanied by a trained nurse/anaesthetist; avoid tension on tubes |
+| **Monitoring (ECG leads, pulse oximeter)** | Move leads out of the area of interest if safe and permitted; may need MRI-conditional monitoring |
+| **Traction and splints** | Do not remove without medical instruction |
+| **Colostomy/stoma bag** | Respect dignity; keep the bag sealed |
+
+## 6. Care for special groups
+### 6.1 Children
+- Parent-friendly, child-friendly environment; explain to child and parent; distraction (toys, bubbles, videos); immobilisation devices; quick, accurate technique; **radiation protection** (strict collimation, correct exposure factors, gonad shielding as per current local policy).
+- **Safeguarding**: be alert to signs of possible **non-accidental injury** (for example injuries inconsistent with the history, multiple fractures of different ages, fractures in non-mobile infants) and follow local safeguarding procedures – report concerns, do not investigate yourself.
+### 6.2 Older people
+- Skin is fragile (handle gently, avoid friction); bones may be osteoporotic; risk of falls and confusion; warmth and comfort; hearing and vision aids.
+### 6.3 Trauma and emergency patients
+- Follow the trauma team's priorities (ATLS principles: airway with cervical spine protection, breathing, circulation, disability, exposure); minimise patient movement; adapt projections; work efficiently.
+### 6.4 Ward and critically ill patients (portable imaging)
+- Check the request and identity at the bedside; coordinate with the nurse; protect other patients and staff (distance of at least about 2 metres from the tube and the patient, apron for those who must stay; warning "X-ray" announcement before exposure); restore the patient's position and bed rails after.
+### 6.5 Pregnant patients
+- Check pregnancy status according to local protocol before examinations that involve the abdomen and pelvis or high doses; if pregnant, refer to the radiologist/referrer to confirm justification, consider alternatives (ultrasound, MRI), and optimise technique. (Ethics and law are covered in Units 4 and 5.)
+### 6.6 Patients with diabetes
+- Prolonged fasting may cause **hypoglycaemia** – schedule early; watch for sweating, shakiness, confusion; give glucose if conscious and able to swallow.
+- **Metformin and iodinated contrast**: follow local guidelines on kidney function (eGFR) checks and whether to withhold metformin.
+
+## Summary
+- Prepare patients properly and protect their privacy and dignity; offer chaperones.
+- Observe patients; know normal vital signs and warning signs; never leave unstable patients alone.
+- Apply standard precautions (hand hygiene, PPE, cleaning between patients) and transmission-based precautions for contact, droplet and airborne infections; use a two-person technique for isolation patients.
+- Move and handle safely: assess, use equipment, good body mechanics, log-roll for suspected spinal injury; avoid holding patients during exposure.
+- Care for IV lines (bag above), catheters (bag below bladder), chest drains (bottle below chest, never clamp), oxygen (enough supply; none in MRI).
+- Adapt care for children (and safeguarding), older people, trauma, ward and critically ill, pregnant and diabetic patients.
+
+## Check your understanding
+1. List five ways to maintain a patient's dignity in the X-ray department.
+2. What are the normal adult ranges for pulse, respiratory rate and oxygen saturation?
+3. List the WHO five moments of hand hygiene.
+4. What extra precautions are needed for a patient with suspected pulmonary tuberculosis?
+5. Describe how to transfer a patient from a trolley to the X-ray table.
+6. Where should a urinary catheter bag and an IV infusion bag be kept during transfer?
+7. What should you do if you suspect non-accidental injury in a child?
+8. Why should patients with diabetes be scheduled early if fasting?
+
+## Answers
+1. Any five: private changing, proper gowns, expose only the necessary area, cover with a sheet, close doors and curtains, knock before entering, offer a chaperone, respect cultural/gender preferences, use the patient's name.
+2. Pulse 60–100/min, respiratory rate 12–20/min, SpO₂ 95–100 % on air.
+3. Before touching a patient, before a clean/aseptic procedure, after body fluid exposure risk, after touching a patient, after touching patient surroundings.
+4. Airborne precautions: staff wear N95/FFP2 respirators, the patient wears a surgical mask, minimise time in the department, well-ventilated room, consider portable imaging, clean equipment after.
+5. Assess the patient; trolley at the same height as the table with brakes on; at least 3–4 staff; use a slide sheet or transfer board; one person controls the head; move on a clear command; protect lines and tubes.
+6. Catheter bag below bladder level (and off the floor); IV bag above heart level.
+7. Follow the local safeguarding procedure: report concerns to the radiologist/senior and the safeguarding lead, document accurately; do not investigate yourself.
+8. To prevent hypoglycaemia from prolonged fasting.
+
+=== Unit 3 – First Aid and Medical Emergencies in the Imaging Department: Study Notes
+## What you will learn in this unit
+- Emergency preparedness in imaging
+- The primary survey (DRS ABCDE)
+- Basic life support and cardiac arrest
+- Common emergencies: fainting, falls, seizures, hypoglycaemia, breathing difficulty, bleeding
+- Contrast reactions and anaphylaxis
+- Special situations: MRI emergencies and extravasation
+- Documentation and incident reporting
+
+> Why this matters to you: patients collapse in imaging departments – from a simple faint to anaphylaxis after contrast or a cardiac arrest on the CT table. The first few minutes, and how well the team is prepared, often decide the outcome.
+
+## 1. Emergency preparedness
+- **Every imaging area** should have, checked regularly (daily/weekly with a signed log):
+  - **Resuscitation trolley/emergency kit** with oxygen, suction, bag-valve-mask, airways, defibrillator (AED), emergency medicines (including **adrenaline/epinephrine**), IV equipment.
+  - Pulse oximeter and blood pressure monitor.
+  - Emergency call system and posted emergency numbers.
+- **Staff training**: basic life support (BLS) for all; recognition of contrast reactions; regular drills.
+- **Know the plan**: who calls the emergency team, who starts CPR, who fetches the trolley, how to get the patient off the table safely.
+- Special planning is needed for **MRI**, because standard resuscitation equipment is dangerous in the scanner room (section 6).
+
+## 2. The primary survey: DRS ABCDE
+1. **D – Danger**: check the area is safe for you, the patient and others (electrical hazards, radiation exposure stopped, magnetic field).
+2. **R – Response**: speak loudly and tap the shoulders: "Are you all right?"
+3. **S – Send for help**: call for colleagues and the emergency/resuscitation team; ask someone to bring the emergency trolley and defibrillator.
+4. **A – Airway**: open with **head tilt – chin lift** (jaw thrust if spinal injury suspected); clear visible obstruction.
+5. **B – Breathing**: look, listen and feel for **no more than 10 seconds**; count rate; give oxygen if trained and indicated.
+6. **C – Circulation**: pulse, skin colour and temperature, bleeding, blood pressure.
+7. **D – Disability**: level of consciousness (ACVPU), blood glucose.
+8. **E – Exposure**: look for rashes, bleeding, injuries, while maintaining dignity and warmth.
+- If the patient is **unresponsive and not breathing normally** (or only gasping) → **cardiac arrest** → start CPR.
+
+## 3. Basic life support and cardiac arrest (adult, following ILCOR-based guidelines)
+1. Call for help / activate the emergency system; send for an **AED**.
+2. Start **chest compressions** immediately:
+   - Centre of the chest (lower half of the sternum).
+   - **Depth 5–6 cm**, **rate 100–120 per minute**, allow full recoil; minimise interruptions.
+   - On an X-ray or CT table: the table provides a firm surface; ensure the table is locked and at a suitable height; if on a soft mattress or MRI table, move the patient to a firm surface.
+3. **Rescue breaths** if trained: **30 compressions : 2 breaths** with a pocket mask or bag-valve-mask with oxygen.
+4. **Attach the AED** as soon as it arrives; follow voice prompts; ensure no one touches the patient during analysis and shocks.
+5. Continue until the resuscitation team takes over or the patient shows signs of life.
+- Swap compressors **every 2 minutes** to maintain quality.
+- **Choking** (conscious adult): encourage coughing; if ineffective, up to **5 back blows** then up to **5 abdominal thrusts**; repeat; if unconscious, start CPR.
+- **Recovery position** for an unconscious patient who is breathing normally (if no spinal injury suspected); monitor breathing.
+
+## 4. Common emergencies
+### 4.1 Fainting (vasovagal syncope)
+- Common with anxiety, pain, needles, standing for long periods (for example erect radiography), fasting, heat.
+- **Signs**: pallor, sweating, nausea, dizziness, slow pulse, brief loss of consciousness.
+- **Action**: help the patient lie down (or sit with head low) before they fall; **raise the legs**; loosen tight clothing; fresh air; reassure; check ABC; give water once fully recovered; record and inform; do not let them stand or leave until recovered.
+- **Prevention**: ask about fainting history; keep at-risk patients seated or lying; watch patients during erect examinations.
+### 4.2 Falls
+- Do not lift a fallen patient immediately; check for injury (head, hip, wrist, spine); call for help; use proper equipment to move them; inform the doctor; complete an incident report.
+### 4.3 Seizures
+- **Do**: note the time; protect the head (cushion); move hard objects away; lower the patient from the table or prevent falling; after the jerking stops, place in the recovery position; check breathing; stay with them; reassure.
+- **Don't**: restrain the patient or put anything in the mouth.
+- **Call for medical help** if the seizure lasts **more than 5 minutes**, recurs, the patient is injured, it is a first seizure, or breathing does not recover.
+### 4.4 Hypoglycaemia
+- **Signs**: sweating, trembling, hunger, confusion, irritability, pallor, fast pulse, drowsiness – may progress to seizures and coma.
+- **Conscious and able to swallow**: give **15–20 g of fast-acting glucose** (glucose tablets, sugar dissolved in water, fruit juice); recheck after 15 minutes; repeat if needed; then a longer-acting carbohydrate snack.
+- **Unconscious**: do not give anything by mouth; recovery position; call the emergency team (IV glucose or glucagon by trained staff).
+### 4.5 Breathing difficulty
+- Sit the patient upright; loosen clothing; give oxygen as prescribed/protocol; help with their inhaler (asthma); call for help; monitor SpO₂.
+### 4.6 Chest pain
+- Stop the examination; sit the patient comfortably; call for help; record vital signs and ECG as per protocol; aspirin only as directed by a doctor or protocol.
+### 4.7 Bleeding
+- Apply **direct pressure** with a clean dressing; elevate if possible; wear gloves; call for help for heavy bleeding; watch for signs of **shock** (pale, cold, clammy, fast weak pulse, low BP) – lie the patient flat, raise legs if no injury contraindicates, keep warm.
+- After needle removal (cannulation, contrast injection): firm pressure for several minutes.
+### 4.8 Vomiting
+- Turn the patient onto their side to prevent aspiration (especially if lying flat, sedated or with spinal precautions – log-roll); suction ready; reassure.
+
+## 5. Contrast reactions and anaphylaxis
+### 5.1 Types of adverse reactions to iodinated and gadolinium contrast
+| Severity | Allergic-like reactions | Physiological reactions |
+|---|---|---|
+| **Mild** | Limited urticaria (hives), itching, mild skin swelling, nasal congestion, sneezing | Nausea, brief vomiting, flushing, warmth, headache, mild hypertension, vasovagal reaction that resolves |
+| **Moderate** | Diffuse urticaria, facial swelling without breathing difficulty, wheeze with mild breathing difficulty | Protracted vomiting, chest pain, vasovagal reaction requiring treatment |
+| **Severe** | **Anaphylaxis**: laryngeal oedema, severe bronchospasm, hypotensive shock | Arrhythmia, seizures, hypertensive emergency |
+(Classification as in international contrast media guidelines, for example the ACR Manual on Contrast Media.)
+- Most reactions occur **within 20–30 minutes** of injection – patients should remain in or near the department and be observed for at least this time after contrast according to local policy.
+- **Risk factors**: previous reaction to contrast (the most important), asthma, multiple allergies, heart disease, anxiety.
+### 5.2 Recognising anaphylaxis
+- Sudden onset of **airway** problems (swelling of tongue or throat, hoarse voice, stridor), **breathing** problems (wheeze, breathlessness), and/or **circulation** problems (pale, clammy, low BP, fainting), usually with skin changes (urticaria, flushing, swelling) – but skin changes may be absent.
+### 5.3 Immediate action
+1. **Stop the injection**; keep the IV line in place.
+2. **Call for help** – emergency/resuscitation team and the radiologist.
+3. Position: lie flat with legs raised if hypotensive (sit up if breathing difficulty and BP adequate); never make the patient stand.
+4. **Adrenaline (epinephrine) intramuscularly** – the first-line treatment for anaphylaxis, given by trained staff according to protocol: adult dose **0.5 mg IM (0.5 mL of 1 mg/mL, i.e. 1:1000)** into the anterolateral thigh; repeat after 5 minutes if no improvement (doses differ for children and must follow the current local/national guideline).
+5. **High-flow oxygen**; airway support.
+6. **IV fluids** for hypotension (as directed).
+7. Monitor pulse, BP, SpO₂, ECG; start CPR if cardiac arrest.
+8. Further medicines (antihistamines, bronchodilators, steroids) per medical direction – these are **not** substitutes for adrenaline.
+- Radiographers' role: recognise early, stop injection, call for help, position, give oxygen, bring the emergency kit, assist the team, record times.
+### 5.4 After a reaction
+- Document the reaction, the contrast agent name and dose, treatment given and outcome; report through the adverse event/pharmacovigilance system; inform the patient and record the reaction prominently in their records for future examinations.
+
+> In India: adverse drug reactions, including contrast reactions, can be reported to the **Pharmacovigilance Programme of India (PvPI)** run by the Indian Pharmacopoeia Commission; incidents in radiation facilities that involve radiation exposure are reported according to **AERB** requirements.
+
+## 6. Special situations
+### 6.1 Emergencies in MRI
+- The **magnet is always on**. Standard resuscitation trolleys, oxygen cylinders, defibrillators and many monitors are **ferromagnetic** and can become dangerous projectiles.
+- **Action**: start CPR immediately, then **remove the patient from the scanner room** (Zone IV) to a designated safe area as quickly as possible while continuing resuscitation; the resuscitation team must **not** enter the scanner room with non-MRI-safe equipment.
+- **Quench** (emergency shutdown of a superconducting magnet's field) is used only when a person is trapped against the magnet by a ferromagnetic object or in a fire – it takes time to ramp down and has its own risks (helium release).
+- Watch for **burns** (from looped cables, skin-to-skin contact, unsuitable devices) and acoustic injury; provide hearing protection.
+### 6.2 Contrast extravasation
+- Leakage of contrast from the vein into surrounding tissues, more common with **power injectors**, fragile veins and poorly sited cannulas.
+- **Signs**: swelling, pain, tightness, redness at the injection site.
+- **Action**: stop the injection; leave or remove the cannula as per protocol; elevate the limb; apply cold or warm compresses as per local protocol; mark the area; inform the radiologist; monitor for skin blistering, increasing pain, reduced circulation or sensation (risk of **compartment syndrome** – needs urgent surgical review); document and give the patient written advice.
+
+## 7. Documentation and incident reporting
+- **Record** all emergencies: time, what happened, actions taken, medicines given (by whom), response, people informed, outcome.
+- Complete an **incident report** for falls, contrast reactions, extravasation, wrong-patient or wrong-examination events, equipment failures and near misses.
+- Incident reporting is about **learning, not blame** (a "just culture").
+- Debrief the team after serious events; restock and check the emergency equipment.
+
+## Summary
+- Be prepared: checked emergency equipment, trained staff, clear plans, special arrangements for MRI.
+- Use DRS ABCDE to assess any collapsed patient; start CPR if unresponsive and not breathing normally.
+- Adult CPR: compressions 5–6 cm deep at 100–120/min, 30:2, AED as soon as possible, swap every 2 minutes.
+- Manage fainting (lie down, raise legs), falls, seizures (protect, don't restrain, recovery position), hypoglycaemia (glucose if conscious), breathing difficulty, chest pain, bleeding (direct pressure) and vomiting.
+- Contrast reactions are mild, moderate or severe; anaphylaxis needs stopping the injection, calling for help, positioning, IM adrenaline by trained staff, oxygen and fluids.
+- In MRI, remove the patient from the scanner room for resuscitation; manage extravasation promptly.
+- Document and report all incidents to support learning.
+
+## Check your understanding
+1. What does DRS ABCDE stand for?
+2. State the rate and depth of chest compressions for an adult and the compression–ventilation ratio.
+3. How would you manage a patient who faints during an erect chest X-ray?
+4. List three things you should and two things you should not do during a seizure.
+5. What is the first-line treatment for anaphylaxis, and what is the usual adult IM dose?
+6. Why must resuscitation equipment not be taken into the MRI scanner room?
+7. List the signs of contrast extravasation and the immediate actions.
+8. Why is incident reporting important?
+
+## Answers
+1. Danger, Response, Send for help, Airway, Breathing, Circulation, Disability, Exposure.
+2. 100–120 compressions per minute, 5–6 cm deep, 30 compressions to 2 breaths.
+3. Support them to lie down (or lower to the floor safely), raise the legs, loosen clothing, check ABC, reassure, keep them lying until recovered, record and inform.
+4. Do: note the time, protect the head, move objects away, recovery position afterwards, stay with them. Don't: restrain them or put anything in the mouth.
+5. Intramuscular adrenaline (epinephrine); usual adult dose 0.5 mg (0.5 mL of 1 mg/mL) into the anterolateral thigh, repeated after 5 minutes if needed, per protocol.
+6. Most standard equipment is ferromagnetic and can be pulled into the magnet as a dangerous projectile; the magnet is always on.
+7. Swelling, pain, tightness and redness at the site. Stop injection, elevate the limb, apply compresses per protocol, mark the area, inform the radiologist, monitor and document, give written advice.
+8. It allows the organisation to learn from errors and near misses and prevent them from happening again, in a just (not blaming) culture.
+
+=== Unit 4 – Ethical Considerations in Radiology: Study Notes
+## What you will learn in this unit
+- The four principles of healthcare ethics applied to imaging
+- Informed consent in radiology
+- Confidentiality and data protection for images and reports
+- Justification and optimisation as ethical duties in radiation protection
+- Pregnancy and imaging
+- Ethical issues in special situations: children, incidental findings, research, prenatal sex determination, medico-legal imaging
+- Codes of conduct for radiographers
+
+> Why this matters to you: every examination you perform exposes a person to radiation, touches their body, or produces sensitive information about them. Ethics is not abstract philosophy – it guides daily decisions about whether to proceed, how to protect the patient, and who may see their images.
+
+## 1. The four principles of healthcare ethics
+(Beauchamp and Childress)
+| Principle | Meaning | Applied in imaging |
+|---|---|---|
+| **Autonomy** | Respect the patient's right to make informed decisions about their own body | Explain the examination and obtain consent; respect refusal; protect privacy |
+| **Beneficence** | Act in the patient's best interests | Produce diagnostic-quality images; ensure the examination will help the patient |
+| **Non-maleficence** | "First, do no harm" | Avoid unnecessary radiation; correct patient and side; safe handling; avoid contrast harm |
+| **Justice** | Fairness – treat patients equally; fair use of resources | No discrimination by sex, caste, religion, income, disability; prioritise by clinical need; avoid wasting scanner time on unjustified tests |
+- Other important values: **dignity**, **honesty (veracity)**, **confidentiality**, **accountability**, **professional competence**.
+- **Ethical dilemmas** occur when principles conflict – for example a patient refusing an examination the doctor considers important (autonomy vs beneficence), or pressure to perform an unjustified scan.
+
+## 2. Informed consent in radiology
+### 2.1 Requirements for valid consent
+1. **Capacity**: the person can understand, retain and weigh the information and communicate a decision.
+2. **Information**: adequate explanation of the procedure, its purpose, benefits, risks (including radiation and contrast risks), alternatives and the consequences of not having it.
+3. **Voluntariness**: no pressure or coercion.
+### 2.2 Types of consent
+| Type | Examples in imaging |
+|---|---|
+| **Implied consent** | A patient who comes for a chest X-ray, listens to the explanation and positions themselves as asked is implying consent – but still explain and check agreement |
+| **Verbal (expressed) consent** | Most plain radiography and simple examinations – record that the examination was explained and agreed |
+| **Written consent** | **Invasive or higher-risk procedures**: interventional procedures (angiography, biopsy, drainage), many contrast procedures (per local policy), procedures under sedation or anaesthesia, research |
+- Consent for interventional procedures is usually taken by the **operator** (radiologist) or a trained, delegated person.
+- Consent can be **withdrawn at any time** – stop the procedure if safe to do so.
+### 2.3 Special situations
+- **Children**: consent from a parent or legal guardian; seek the child's **assent**; older children may have increasing rights to decide, according to law.
+- **Adults lacking capacity** (unconscious, severe dementia): act in the person's **best interests** according to law, involving legal representatives or relatives where appropriate.
+- **Emergencies**: necessary treatment or imaging to save life or prevent serious harm may proceed without consent when the person cannot consent and no representative is available; document the reasons.
+- **Refusal**: a competent adult may refuse even if the refusal seems unwise – explain the consequences, inform the referrer, document, and do not force.
+- **Language barriers**: use a professional interpreter.
+
+## 3. Confidentiality and data protection
+- Images and reports are **confidential health records**; patients have a right to privacy.
+- **Principles**:
+  - Access only the records you need for your work (**need to know**); never browse records of family, friends, celebrities or colleagues out of curiosity.
+  - Do not discuss patients in public areas (corridors, lifts, canteens).
+  - **Never share patient images on social media or personal messaging apps**, even "anonymised" interesting cases, unless done through approved, de-identified, consented channels.
+  - Secure the **PACS** (picture archiving and communication system) and **RIS**: personal login, no password sharing, log off or lock screens, position monitors so others cannot see.
+  - Remove or protect identifiers when images are used for **teaching, publications or research** (and obtain consent/approval as required).
+  - Release images and reports only to authorised persons (the patient, their authorised representative, treating clinicians, or by legal order) according to policy.
+- **When confidentiality may be breached**: with the patient's consent; when required by law (court order, notifiable diseases); to protect the patient or others from serious harm (for example child safeguarding) – following policy and with senior advice.
+
+> In India: the **Digital Personal Data Protection Act, 2023** governs the processing of digital personal data, including health data, and requires consent and reasonable security safeguards; the **Ayushman Bharat Digital Mission (ABDM)** provides consent-based sharing of health records linked to the ABHA number. Medical records should be preserved as per the regulator's rules and hospital policies.
+
+## 4. Justification and optimisation – ethics of radiation
+The **International Commission on Radiological Protection (ICRP)** principles for medical exposure are also ethical principles:
+### 4.1 Justification
+- Every medical exposure must do **more good than harm** – the expected benefit (diagnosis, treatment decision) must outweigh the radiation risk.
+- Justification is shared: the **referrer** provides clinical information; the **practitioner** (radiologist, or radiographer under protocols) decides whether the exposure is justified.
+- **Referral guidelines** (for example the European Commission and Royal College of Radiologists' **iRefer**, the **ACR Appropriateness Criteria**, or national guidelines) help decide the right test.
+- Consider **alternatives without ionising radiation** (ultrasound, MRI) where they give equivalent information.
+- Avoid **repeat examinations** – check whether recent images exist.
+- **Ethical duty**: radiographers should question requests that appear unjustified (for example a lumbar spine X-ray for non-specific acute back pain without red flags in many guidelines, or routine pre-employment chest X-rays without indication) and follow local protocols.
+### 4.2 Optimisation (ALARA)
+- Doses should be **as low as reasonably achievable** consistent with obtaining the required diagnostic information.
+- Correct technique, collimation, exposure factors, positioning to avoid repeats, shielding where policy requires, paediatric protocols, and use of **diagnostic reference levels (DRLs)** to compare doses.
+### 4.3 Dose limits
+- **Dose limits do not apply to patients** (their protection comes from justification and optimisation) but apply to radiation workers and the public.
+### 4.4 Communicating radiation risk
+- Patients have a right to honest information about radiation risks in understandable terms – compare with natural background radiation, and balance against the risk of not having the examination.
+
+## 5. Pregnancy and imaging
+- The embryo/fetus is more sensitive to radiation, especially during organogenesis and early fetal development.
+- **Pregnancy enquiry**: for persons of reproductive age (commonly 12–55 years, per local policy) before examinations that directly irradiate the abdomen/pelvis or involve high doses, ask about the possibility of pregnancy, record the answer, and follow local policy (for example a "28-day rule" or "10-day rule" for certain high-dose examinations, or pregnancy testing when uncertain).
+- **If pregnant or possibly pregnant**:
+  - Inform the radiologist/practitioner to **re-justify** the examination.
+  - Consider postponing until after pregnancy, or using non-ionising alternatives.
+  - If the examination is justified (for example suspected pulmonary embolism, serious trauma), proceed with **optimised technique**; the fetal dose from most examinations outside the abdomen and pelvis is very low.
+  - Document the discussion, and that the patient was informed and agreed.
+- Fetal doses below about **100 mGy** are not considered a reason for termination of pregnancy (ICRP Publication 84); most diagnostic examinations give far lower fetal doses. Anxious patients should be counselled by the radiologist or medical physicist.
+- **Iodinated contrast in pregnancy**: used only if clearly needed; neonatal thyroid function may be checked after birth per guidelines. **Gadolinium** is generally avoided unless essential.
+- **Breastfeeding**: international guidelines (for example ACR, ESUR) state that breastfeeding can usually continue after iodinated or gadolinium contrast; the mother may choose to express and discard milk for 12–24 hours if concerned. For nuclear medicine, specific interruption periods apply.
+
+## 6. Ethical issues in special situations
+### 6.1 Children
+- More radiosensitive and longer life expectancy – strict justification and paediatric protocols ("Image Gently" campaign principles).
+- Safeguarding concerns must be reported (see Unit 2).
+### 6.2 Incidental findings
+- Imaging often finds unexpected abnormalities ("incidentalomas"). Follow local protocols for reporting; avoid unnecessary anxiety and over-investigation; ensure significant findings are not lost.
+### 6.3 Research and teaching
+- Research using images requires ethics committee approval and appropriate consent; anonymise data; "research" exposures with no direct benefit to the participant need special justification and dose constraints.
+### 6.4 Prenatal sex determination
+- Using ultrasound or any technique to determine and disclose the **sex of the fetus** for the purpose of sex selection is unethical and illegal in many countries because it leads to female foeticide and skewed sex ratios.
+
+> In India: the **Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994 (PCPNDT Act)** prohibits determination and disclosure of the sex of the fetus. All ultrasound clinics and machines must be **registered**, display a notice that sex determination is not done, keep **Form F** records for every pregnant woman scanned, and qualified persons only may perform scans. Violation is punishable with imprisonment and fines and can lead to suspension of registration.
+
+### 6.5 Medico-legal and forensic imaging
+- Imaging requested by police or courts (age estimation, injury documentation, detecting concealed objects) – requires proper authorisation, consent where applicable, accurate identification, chain of custody for images and strict confidentiality.
+- **Imaging without clinical benefit** (for example for non-medical purposes such as security screening or age assessment) raises special ethical questions and must follow legal requirements.
+### 6.6 Conflicts of interest and commercial pressures
+- Unnecessary scans for profit, kickbacks for referrals ("cut practice"), or pressure to meet targets at the expense of quality are unethical.
+
+## 7. Codes of conduct for radiographers
+Professional bodies around the world publish codes of ethics – for example the **International Society of Radiographers and Radiological Technologists (ISRRT)**, the UK **Health and Care Professions Council (HCPC)** standards and the **American Society of Radiologic Technologists (ASRT)** Code of Ethics. Common themes:
+- Act in the **best interests** of patients; treat everyone with **respect and dignity**, without discrimination.
+- **Communicate** effectively; obtain **consent**.
+- Maintain **confidentiality**.
+- Practise **safely and within your scope** of practice and competence; ask for help when needed.
+- Apply **radiation protection** principles to patients, colleagues and the public.
+- Maintain and develop knowledge and skills (**continuing professional development**).
+- Be **honest and trustworthy**; report errors and concerns (**duty of candour**).
+- Keep accurate **records**.
+- Maintain **professional boundaries** – no inappropriate relationships with patients.
+- Promote and protect the **reputation of the profession**, including on social media.
+
+> In India: the **National Commission for Allied and Healthcare Professions (NCAHP) Act, 2021** establishes a regulatory framework for allied health professionals, including medical radiology and imaging technologists, with registration and professional conduct standards being developed through the Commission and State Councils.
+
+## Summary
+- Four principles: autonomy, beneficence, non-maleficence and justice, plus dignity, honesty and confidentiality.
+- Valid consent needs capacity, information and voluntariness; implied, verbal or written according to risk; special rules for children, adults lacking capacity, emergencies and refusal.
+- Images and reports are confidential – need-to-know access, secure PACS, no social media sharing.
+- Justification (benefit outweighs risk) and optimisation (ALARA) are ethical duties; dose limits don't apply to patients.
+- Pregnancy enquiry, re-justification, alternatives and optimised technique protect the fetus; communicate risks honestly.
+- Special issues: children, incidental findings, research, prenatal sex determination (illegal in many countries), medico-legal imaging, conflicts of interest.
+- Professional codes emphasise patient interests, respect, consent, confidentiality, safe practice, CPD, honesty and boundaries.
+
+## Check your understanding
+1. Explain the four principles of healthcare ethics with an imaging example for each.
+2. What three elements make consent valid?
+3. Which imaging procedures usually require written consent?
+4. List five ways to protect confidentiality of images.
+5. Explain justification and optimisation.
+6. What steps should be taken if a patient referred for a pelvic X-ray says she may be pregnant?
+7. Why is prenatal sex determination prohibited in many countries?
+8. List six common themes in radiographers' codes of conduct.
+
+## Answers
+1. Autonomy: explaining and obtaining consent, respecting refusal. Beneficence: producing diagnostic-quality images that help the patient. Non-maleficence: avoiding unnecessary radiation and wrong-patient errors. Justice: treating all patients fairly and prioritising by clinical need.
+2. Capacity, adequate information and voluntariness.
+3. Interventional procedures (angiography, biopsy, drainage), many contrast procedures per policy, procedures under sedation or anaesthesia, research.
+4. Any five: need-to-know access, no discussion in public, no sharing on social media/messaging apps, personal logins without password sharing, lock screens, position monitors, anonymise for teaching/research, release only to authorised persons.
+5. Justification: each exposure must do more good than harm, with benefits outweighing risks. Optimisation: keep doses as low as reasonably achievable while obtaining the needed diagnostic information.
+6. Do not proceed; inform the radiologist/referrer to re-justify the exam; consider postponement or alternatives such as ultrasound/MRI; if justified, proceed with optimised technique; document the discussion and the patient's agreement.
+7. Because it is used for sex-selective abortion, causing discrimination against girls and skewed sex ratios.
+8. Any six: act in patients' best interests, respect and non-discrimination, communication and consent, confidentiality, safe practice within scope, radiation protection, CPD, honesty and duty of candour, accurate records, professional boundaries.
+
+=== Unit 5 – Professional Practice, Patient Safety and Legal Responsibilities: Study Notes
+## What you will learn in this unit
+- Patient safety in imaging: common errors and how to prevent them
+- Pause-and-check procedures
+- Radiation incidents and their reporting
+- Legal responsibilities: negligence, scope of practice and record keeping
+- Regulation of radiation facilities
+- Professional behaviour, teamwork and self-care
+
+> Why this matters to you: imaging errors – wrong patient, wrong side, wrong examination, unintended exposure – are preventable. Simple safety checks every time, and an honest culture of reporting, protect patients and protect you.
+
+## 1. Common patient safety incidents in imaging
+| Incident | Examples | Prevention |
+|---|---|---|
+| **Wrong patient** | Two patients with the same name; ward patient brought without a wristband | Two identifiers with open questions; check wristband against the request; extra care with similar names |
+| **Wrong examination or side** | Left vs right; wrong body part; misread request | Read the request carefully; confirm with the patient; anatomical side markers in the primary beam at exposure |
+| **Unintended or excessive exposure** | Repeat due to poor positioning; wrong protocol; exposing a pregnant patient unknowingly; CT protocol errors | Pause-and-check; pregnancy enquiry; correct protocols; dose monitoring |
+| **Contrast errors** | Missed allergy history; wrong dose; extravasation; poor kidney function not checked | Contrast safety checklist; eGFR checks as per policy |
+| **MRI safety incidents** | Projectiles; burns; implanted devices | MRI safety screening forms and zoning; trained staff |
+| **Falls and handling injuries** | Patient falls from table | Supervision, step stools, side rails, handling aids |
+| **Missed or delayed communication** | Critical findings not acted on | Escalation protocols; urgent alerts |
+| **Lost or misfiled images** | Images under the wrong patient record | Correct registration; checking before sending to PACS |
+
+## 2. Pause-and-check
+- A simple, structured final check **before every exposure**, widely recommended (for example by the UK Society of Radiographers' "Pause and Check" approach). The **3-point check**:
+  1. **Patient** – right patient (identity), pregnancy status checked where applicable.
+  2. **Anatomy** – right side, right site, right examination, justified request.
+  3. **User checks** – right equipment settings, exposure factors, protocol, markers, and that **previous images** have been reviewed.
+  - Many departments extend this to six steps with the mnemonic **PAUSED**: **P**atient (identity and pregnancy status), **A**natomy, **U**ser checks, **S**ystem and settings, **E**xposure and markers, **D**raw to a close (send images to PACS, give aftercare, explain how results will be received).
+- Similar to the **WHO Surgical Safety Checklist**, which is also adapted for interventional radiology ("time out" before the procedure).
+
+## 3. Radiation incidents and reporting
+- A **radiation incident** includes any exposure that is **unintended** (wrong patient or body part), **much greater than intended** (equipment fault, wrong protocol), or exposure of staff or public above expected levels; also loss or damage of radioactive sources.
+- **What to do**:
+  1. Make the situation safe; stop further exposure.
+  2. Inform the senior radiographer, radiologist and **Radiation Safety Officer (RSO)**.
+  3. Estimate the dose (with the medical physicist).
+  4. Inform the referrer and the patient (**duty of candour** – patients should be told honestly when something has gone wrong).
+  5. Complete an incident report; investigate the root cause; learn and change practice.
+  6. Report to the national regulator when required by law.
+- **Root cause analysis** looks at systems, not just individuals – for example poor request design, similar-looking names, staff fatigue, lack of training.
+
+## 4. Legal responsibilities
+### 4.1 Duty of care and negligence
+- Healthcare professionals have a **duty of care** to their patients.
+- **Negligence** occurs when: (1) there was a duty of care, (2) the professional **breached** it by failing to meet the expected standard (what a reasonably competent professional would do), (3) the patient suffered **harm**, and (4) the harm was **caused** by the breach.
+- Examples: failing to check identity, leading to wrong-patient exposure; leaving a confused patient unattended on a table who then falls; ignoring signs of a contrast reaction.
+### 4.2 Scope of practice
+- Work **within your training, competence and legal authorisation**; do not perform procedures (for example IV cannulation or contrast injection) unless trained, authorised and following protocol; ask for supervision when unsure.
+- **Delegation**: the person delegating must ensure the other person is competent; the person accepting must refuse tasks beyond their competence.
+### 4.3 Record keeping
+- Records are legal documents. Record: patient identifiers, examination performed, projections, exposure factors or dose indicators (as required), contrast used (name, dose, batch, route), pregnancy status check, consent, any incidents or reactions, operator's identity, date and time.
+- Records must be **accurate, timely, legible, dated and signed (or electronically authenticated)**; never alter records without a clear, dated, signed correction.
+### 4.4 Consent and battery
+- Touching or examining a patient without valid consent may amount to assault/battery in law.
+### 4.5 Workplace rights and responsibilities
+- Employers must provide a safe workplace (radiation monitoring, protective equipment, training); employees must follow safety rules, wear **personal dosimeters**, and report hazards.
+
+## 5. Regulation of radiation facilities
+- Internationally, the **IAEA Basic Safety Standards (GSR Part 3)** set requirements for radiation protection, including medical exposures; national regulators license facilities and enforce standards.
+- Typical requirements:
+  - **Licensing/registration** of equipment and facilities.
+  - **Approved room design and shielding**.
+  - **Quality assurance (QA)** testing of equipment.
+  - Qualified staff and a designated **radiation protection officer**.
+  - **Personnel monitoring** (dosimeters such as TLD or OSL badges) and dose records.
+  - Warning signs and lights; trefoil symbol; controlled and supervised areas.
+  - Incident reporting.
+
+> In India: the **Atomic Energy Regulatory Board (AERB)** regulates medical X-ray facilities under the **Atomic Energy (Radiation Protection) Rules, 2004** and the AERB Safety Code for Medical Diagnostic X-ray Equipment and Installations. Facilities need a **licence/registration through the e-LORA (e-Licensing of Radiation Applications) system**, type-approved equipment, layout approval, QA tests, a designated **Radiological Safety Officer (RSO)** and personnel monitoring. Annual effective dose limits for radiation workers follow ICRP recommendations (20 mSv per year averaged over 5 years, not exceeding 30 mSv in any single year as per AERB). The **PCPNDT Act** governs ultrasound for prenatal diagnosis.
+
+## 6. Professional behaviour, teamwork and self-care
+### 6.1 Professional behaviour
+- Punctual, appropriately dressed (clean uniform, identity badge, dosimeter), courteous to all.
+- Honest about mistakes; accepts feedback; supports colleagues.
+- Maintains competence through **CPD** (courses, journals, audits, conferences).
+- Uses social media responsibly – no patient information, no unprofessional content in uniform or relating to work.
+### 6.2 Teamwork
+- Imaging involves radiologists, radiographers, nurses, medical physicists, porters, administrative staff and referring clinicians – mutual respect and clear communication (closed-loop instructions, SBAR) improve safety.
+- **Speaking up**: anyone who sees a safety risk should feel able to say "Stop – I have a concern", regardless of seniority.
+### 6.3 Self-care and occupational health
+- **Musculoskeletal injuries** from moving patients and heavy equipment (portable machines, lead aprons) – use handling aids, correct techniques, well-fitted aprons (two-piece aprons distribute weight).
+- **Radiation protection for staff**: time, distance, shielding; wear dosimeters correctly; never be in the primary beam.
+- **Infection risk**: vaccination (hepatitis B, influenza), PPE, needle-stick injury protocol.
+- **Stress and burnout**: workload, shift work, emotional distress from trauma and seriously ill patients – seek support, take breaks, use employee support services; look out for colleagues.
+- **Violence and aggression**: training in de-escalation, reporting incidents.
+
+## Summary
+- Common imaging safety incidents: wrong patient, wrong side or examination, unintended exposure, contrast and MRI incidents, falls, missed communication, misfiled images.
+- Pause-and-check before every exposure (patient, anatomy, user checks; PAUSED).
+- Radiation incidents: make safe, inform RSO and seniors, estimate dose, be candid with the patient, report and learn.
+- Negligence requires duty, breach, harm and causation; work within scope; keep accurate records; consent avoids battery.
+- Radiation facilities are licensed and regulated (IAEA BSS; national regulators), with QA, RSOs, dosimetry and incident reporting.
+- Professionalism includes CPD, teamwork, speaking up, responsible social media use and self-care.
+
+## Check your understanding
+1. List five common patient safety incidents in imaging and one prevention method for each.
+2. What does the 3-point "pause and check" include?
+3. What steps should be taken after a wrong-patient exposure?
+4. List the four elements of negligence.
+5. What should be recorded for a contrast-enhanced CT examination?
+6. List five typical regulatory requirements for an X-ray facility.
+7. Give four ways radiographers can protect their own health at work.
+
+## Answers
+1. Any five with prevention, e.g. wrong patient (two identifiers), wrong side (confirm with patient and use markers), unintended exposure (pregnancy check, correct protocol), contrast reaction missed (contrast checklist), MRI projectile (screening and zoning), falls (supervision and step stools).
+2. Patient (identity, pregnancy), anatomy (side, site, examination, justification), user checks (equipment settings, exposure, markers, previous images).
+3. Stop further exposure, inform the senior, radiologist and RSO, estimate the dose, inform the referrer and patient honestly, complete an incident report, investigate root causes, report to the regulator if required, and learn from it.
+4. Duty of care, breach of duty, harm, and causation.
+5. Patient identifiers, examination and protocol, dose indicators, contrast agent name, dose, batch and route, kidney function/allergy checks, pregnancy status, consent, any reactions, operator, date and time.
+6. Any five: licensing/registration, approved shielding/layout, type-approved equipment, QA testing, radiation safety officer, personnel monitoring, warning signs, incident reporting.
+7. Any four: use handling aids and correct technique, wear well-fitted aprons and dosimeters, time/distance/shielding, vaccinations and PPE, managing stress and seeking support, de-escalation training.
+
+=== Practical Guide – Patient Care & Medical Ethics
+## How to use this guide
+Practise each skill in the skills lab and then in the imaging department under the supervision of your trainer or senior radiographer. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Communication and identification
+- ★ Greets and introduces themselves, and identifies the patient using two identifiers with open questions, checking the wristband and request.
+- ★ Explains the examination in plain language, checks understanding (teach-back) and obtains consent.
+- Adapts communication for a child, an older person, a person with hearing impairment and a patient who speaks another language (role play).
+- Makes an SBAR call to report a deteriorating patient (role play).
+
+## 2. Patient handling techniques
+- ★ Performs a safe trolley-to-table transfer with a slide sheet or transfer board as part of a team.
+- ★ Performs a safe wheelchair-to-table transfer.
+- Demonstrates the log-roll for a patient with suspected spinal injury (as a team member).
+- ★ Manages IV lines, urinary catheters, oxygen and chest drains correctly during transfers.
+- Uses positioning and immobilisation aids appropriately, avoiding holding patients during exposure.
+
+## 3. Infection prevention
+- ★ Performs hand hygiene correctly at the five moments.
+- Puts on and removes PPE correctly for contact, droplet and airborne precautions.
+- ★ Cleans and disinfects the table, detector and positioning aids between patients.
+- Performs a two-person portable examination for an isolation patient (simulation).
+
+## 4. First aid and emergencies
+- ★ Performs adult CPR (compressions and ventilations) on a manikin and uses an AED.
+- ★ Recognises and manages a fainting patient, a seizure and hypoglycaemia (simulation).
+- ★ Recognises signs of a contrast reaction and anaphylaxis, stops the injection, calls for help and assists the team (simulation).
+- Checks the emergency trolley and records the check.
+- Describes the MRI emergency procedure and the position of the safe resuscitation area.
+
+## 5. Ethics, safety and documentation
+- ★ Carries out the pause-and-check (PAUSED) before every exposure.
+- ★ Conducts a pregnancy enquiry correctly and knows when to involve the radiologist.
+- Demonstrates confidentiality in practice (secure PACS use, no public discussion).
+- ★ Documents an examination, including contrast details and any incidents, and completes an incident report form (simulation).
+
+## Self-check: am I ready?
+- I communicate respectfully and clearly with every patient and colleague.
+- I move, position and care for patients safely, including those with lines, tubes and infections.
+- I can recognise emergencies and give effective first aid and basic life support until help arrives.
+- I apply ethical principles – consent, confidentiality, justification and optimisation – in every examination.
+- I follow safety checks, keep accurate records and report incidents honestly.

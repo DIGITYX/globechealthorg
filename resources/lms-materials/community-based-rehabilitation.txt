@@ -1,0 +1,714 @@
+SUBJECT: Community-Based Rehabilitation
+
+=== Unit 1 – CBR Concepts: Study Notes
+## What you will learn in this unit
+- What disability is, using the WHO model
+- The history and principles of community-based rehabilitation (CBR)
+- The WHO CBR matrix: health, education, livelihood, social and empowerment
+- Community-based inclusive development (CBID)
+- The role of the CBR worker
+- Participation and empowerment of persons with disabilities
+
+> Why this matters to you: the WHO estimates that about 1.3 billion people – roughly 1 in 6 of the world's population – live with significant disability, and most live in low- and middle-income countries where specialist rehabilitation centres are few and far away. CBR brings rehabilitation, inclusion and rights to people where they live.
+
+## 1. Understanding disability
+### 1.1 From the medical model to the rights-based model
+| Model | How it sees disability | Typical response |
+|---|---|---|
+| **Charity model** | Persons with disabilities are objects of pity who need help | Donations, institutions; people have little say |
+| **Medical model** | Disability is a problem inside the person, to be cured or fixed by professionals | Treatment, surgery, therapy only |
+| **Social model** | Disability is created by **barriers** in society – steps, attitudes, lack of sign language, exclusion from school | Remove barriers; change society |
+| **Rights-based (human rights) model** | Persons with disabilities are **rights holders** with the same rights as everyone else | Laws, equal opportunity, participation, reasonable accommodation |
+- CBR today follows the **rights-based approach**, combined with good health and rehabilitation services.
+
+### 1.2 The WHO International Classification of Functioning, Disability and Health (ICF, 2001)
+- The ICF describes functioning and disability as the result of interaction between a **health condition** and **contextual factors**:
+| Component | Meaning | Example (a woman with a leg amputation after diabetes) |
+|---|---|---|
+| **Body functions and structures** | Physiological functions and body parts; problems are **impairments** | Loss of the lower leg |
+| **Activities** | Execution of tasks; problems are **activity limitations** | Difficulty walking and fetching water |
+| **Participation** | Involvement in life situations; problems are **participation restrictions** | Cannot go to market or work; stops attending community meetings |
+| **Environmental factors** | Physical, social and attitudinal environment – **barriers or facilitators** | Rough paths and stairs (barriers); a prosthesis and supportive family (facilitators) |
+| **Personal factors** | Age, sex, education, coping style | 55 years old, motivated, can read |
+- **Disability** is the umbrella term for impairments, activity limitations and participation restrictions. The same impairment can cause very different disability depending on the environment – which is why CBR works on the environment as much as on the person.
+
+### 1.3 The UN Convention on the Rights of Persons with Disabilities (UNCRPD, 2006)
+- An international human rights treaty, adopted in 2006 and in force since 2008; ratified by most countries.
+- It describes persons with disabilities as including "those who have long-term physical, mental, intellectual or sensory impairments which in interaction with various barriers may hinder their full and effective participation in society on an equal basis with others."
+- **General principles** (Article 3): respect for dignity and autonomy, **non-discrimination**, full and effective **participation and inclusion**, respect for difference, **equality of opportunity**, **accessibility**, equality between men and women, respect for the evolving capacities of children with disabilities.
+- Important articles for CBR: accessibility (9), living independently and being included in the community (19), personal mobility (20), education (24), health (25), **habilitation and rehabilitation (26)**, work and employment (27), participation in political and public life (29).
+
+> In India: India ratified the UNCRPD in 2007. The **Rights of Persons with Disabilities (RPwD) Act, 2016** replaced the 1995 Act, recognises **21 specified disabilities** (including locomotor disability, blindness, low vision, hearing impairment, speech and language disability, intellectual disability, autism spectrum disorder, cerebral palsy, muscular dystrophy, chronic neurological conditions, specific learning disabilities, mental illness, multiple sclerosis, thalassaemia, haemophilia, sickle cell disease, multiple disabilities, acid attack victims, Parkinson's disease, dwarfism and leprosy-cured persons), defines **benchmark disability** (40 % or more) and provides reservation of at least 4 % in government jobs and 5 % in higher education seats for persons with benchmark disabilities. The **Unique Disability ID (UDID)** card is issued through a national online portal.
+
+## 2. History and principles of CBR
+### 2.1 History
+- **Late 1970s – 1980s**: WHO launched CBR after the **Alma-Ata Declaration (1978)** on primary health care, as a way to bring rehabilitation to the large majority of persons with disabilities who had no access to institutions. The 1989 WHO manual *Training in the Community for People with Disabilities* (Helander and colleagues) guided early programmes.
+- **1994**: a joint position paper by **ILO, UNESCO and WHO** defined CBR as "a strategy within community development for the rehabilitation, equalization of opportunities and social inclusion of all people with disabilities", implemented through the combined efforts of persons with disabilities, their families and communities, and health, education, vocational and social services. (Updated in 2004.)
+- **2010**: WHO, ILO, UNESCO and IDDC published the **CBR Guidelines**, introducing the **CBR matrix** and linking CBR to the UNCRPD.
+- **Today**: CBR is increasingly described as **community-based inclusive development (CBID)**, and WHO's **Rehabilitation 2030** initiative calls for strengthening rehabilitation within health systems, including at the community level.
+
+### 2.2 Principles of CBR
+The CBR Guidelines base CBR on the principles of the UNCRPD plus two more:
+| Principle | What it means in practice |
+|---|---|
+| **Participation** | Persons with disabilities and families take part in planning, delivering and evaluating CBR – "nothing about us without us" |
+| **Inclusion** | Persons with disabilities use the same schools, health centres, jobs and community activities as everyone else |
+| **Accessibility** | Removing physical, communication and information barriers |
+| **Non-discrimination and equality** | Equal treatment regardless of disability, sex, caste, religion or age |
+| **Gender equality** | Special attention to women and girls with disabilities, who face double discrimination |
+| **Respect for children** | Respecting the evolving capacities of children with disabilities and their right to an identity |
+| **Empowerment** (additional) | Persons with disabilities gain control over decisions in their own lives; self-advocacy |
+| **Sustainability** (additional) | Programmes rely on local resources, communities and government systems so they continue after external funding ends |
+
+## 3. The WHO CBR matrix
+The matrix has **five components**, each with **five elements**. No single programme must do all 25 elements; programmes choose according to local needs and work in partnership.
+| **Health** | **Education** | **Livelihood** | **Social** | **Empowerment** |
+|---|---|---|---|---|
+| Promotion | Early childhood | Skills development | Personal assistance | Advocacy and communication |
+| Prevention | Primary | Self-employment | Relationships, marriage and family | Community mobilization |
+| Medical care | Secondary and higher | Wage employment | Culture and arts | Political participation |
+| Rehabilitation | Non-formal | Financial services | Recreation, leisure and sports | Self-help groups |
+| Assistive devices | Lifelong learning | Social protection | Justice | Disabled people's organizations |
+### 3.1 Brief notes on each component
+- **Health**: persons with disabilities have the same right to general health care as others, and often have greater needs (secondary conditions such as pressure ulcers, contractures, urinary infections). CBR workers promote healthy living, prevent impairments (immunisation, safe delivery, road safety, iodised salt, nutrition), link people to medical care and rehabilitation, and help obtain **assistive products** (wheelchairs, crutches, hearing aids, spectacles, prosthetics).
+- **Education**: from early stimulation to school, college, non-formal and lifelong learning; promotion of **inclusive education** in ordinary schools.
+- **Livelihood**: vocational skills, self-employment, wage jobs, access to loans and savings, and social protection (pensions, allowances).
+- **Social**: personal assistance, relationships and family life, culture, sport and recreation, and access to justice.
+- **Empowerment**: advocacy, community mobilisation, political participation (voting, standing for office), self-help groups and **organisations of persons with disabilities (OPDs)** – also called disabled people's organisations (DPOs).
+
+## 4. Community-based inclusive development (CBID)
+- CBID is the broader goal of CBR: **communities where persons with disabilities are included in all development** – mainstream schools, health programmes, water and sanitation, poverty reduction, disaster planning.
+- It is linked to the **Sustainable Development Goals (SDGs)** and the principle of **"leave no one behind"**; several SDG targets explicitly mention persons with disabilities (education, employment, accessible cities, data).
+- **Twin-track approach**: (1) **mainstream** disability into all general programmes, and (2) provide **disability-specific** support (rehabilitation, assistive devices, sign language) where needed.
+
+## 5. Role of the CBR worker
+A CBR worker (also called community rehabilitation worker, CBR facilitator or multipurpose rehabilitation worker) is usually from the local community and may be a person with a disability or a family member.
+| Role | Examples |
+|---|---|
+| **Identifier** | Finds persons with disabilities through surveys and home visits; early identification in children |
+| **Assessor** | Basic home assessment of function, needs and environment |
+| **Trainer and teacher** | Teaches simple exercises, daily living skills and caregiver techniques |
+| **Link and referral agent** | Connects families to health centres, specialists, schools, schemes and certificates |
+| **Facilitator** | Helps form self-help groups and parent groups; encourages community action |
+| **Advocate** | Supports people to claim rights and entitlements; raises awareness against stigma |
+| **Record keeper** | Keeps individual files, registers, monthly reports |
+| **Team member** | Works with doctors, physiotherapists, occupational therapists, speech therapists, special educators, social workers, ASHAs/community health workers and local government |
+### 5.1 Qualities of a good CBR worker
+- Respect for persons with disabilities as equals; uses **person-first or preferred language** (for example "a person with a hearing impairment", not "the deaf one"), and respects what individuals prefer.
+- Good communication, patience and listening.
+- Problem-solving with locally available resources.
+- Honesty, confidentiality and reliability.
+- Knows the **limits of their skills** and refers appropriately.
+
+## 6. Participation and empowerment
+- **Participation** means persons with disabilities are **decision-makers**, not passive recipients: they set goals for their own rehabilitation and are represented on CBR committees.
+- **Ladder of participation**: from being informed → consulted → involved → partnership → control. Good CBR moves people up this ladder.
+- **Empowerment** grows through: information about rights, peer support in self-help groups, earning an income, leadership training, and visible roles in the community.
+- **Stigma and attitudes**: many barriers are attitudinal – beliefs that disability is a curse, that children with disabilities cannot learn, or that women with disabilities should not marry. CBR workers challenge these through awareness events, role models and inclusive community activities.
+
+## Summary
+- Disability results from interaction between impairments and barriers (ICF; social and rights-based models).
+- The UNCRPD (2006) sets out rights including rehabilitation, education, work and community living.
+- CBR began after Alma-Ata (1978) and is a strategy within community development for rehabilitation, equal opportunities and inclusion.
+- The CBR matrix has five components – health, education, livelihood, social, empowerment – each with five elements.
+- CBID and the twin-track approach aim to include persons with disabilities in all development.
+- The CBR worker identifies, assesses, trains, refers, facilitates, advocates and records, always promoting participation and empowerment.
+
+## Check your understanding
+1. How does the social model of disability differ from the medical model?
+2. Name the three ICF levels at which problems can occur, with an example each.
+3. When was the UNCRPD adopted, and name four of its general principles.
+4. List the five components of the WHO CBR matrix.
+5. What is the twin-track approach?
+6. List six roles of a CBR worker.
+7. What does "nothing about us without us" mean?
+
+## Answers
+1. The medical model sees disability as a problem in the person to be fixed; the social model sees disability as created by barriers in society that must be removed.
+2. Impairment (loss of a leg), activity limitation (difficulty walking), participation restriction (cannot go to work or market).
+3. 2006; any four: dignity and autonomy, non-discrimination, participation and inclusion, respect for difference, equality of opportunity, accessibility, gender equality, respect for children.
+4. Health, education, livelihood, social, empowerment.
+5. Mainstreaming disability into all general programmes while also providing disability-specific support.
+6. Any six: identifier, assessor, trainer, referral agent, facilitator, advocate, record keeper, team member.
+7. Persons with disabilities must take part in every decision that affects them.
+
+=== Unit 2 – Identification and Assessment: Study Notes
+## What you will learn in this unit
+- How to plan and carry out a community disability survey
+- Early identification of disability in children
+- Home assessment of the person, family and environment
+- Simple screening tools
+- Referral pathways
+
+> Why this matters to you: you cannot include people you have not found. Many persons with disabilities – especially children, women, older people and those with mental or intellectual disabilities – are hidden at home. Finding them early and assessing their needs correctly is the foundation of every CBR plan.
+
+## 1. Community survey
+### 1.1 Purposes
+- Find out **how many** persons with disabilities live in the area, **what kinds** of disability, their **ages, sex** and **needs**.
+- Identify **resources**: health centres, schools, NGOs, self-help groups, local craftsmen, government schemes.
+- Build **relationships** with families and community leaders.
+- Provide a **baseline** for planning and later evaluation.
+### 1.2 Planning the survey
+1. Meet local leaders (village council, ward members, religious leaders, school heads) and explain the purpose.
+2. Get a **map** of the area and a list of households (from health workers' family registers or local government records).
+3. Prepare a simple, tested **survey form** (see below).
+4. Train survey volunteers, including persons with disabilities, on respectful questioning and confidentiality.
+5. Visit **every household** (house-to-house) – relying only on people coming forward misses many.
+### 1.3 Asking about disability: the Washington Group questions
+- Asking "Is anyone in this house disabled?" misses many people because of stigma and different understandings.
+- The **Washington Group Short Set** (UN Washington Group on Disability Statistics) asks about **difficulty in functioning** instead. For each household member aged 5 and above:
+  1. Do you have difficulty **seeing**, even if wearing glasses?
+  2. Do you have difficulty **hearing**, even if using a hearing aid?
+  3. Do you have difficulty **walking or climbing steps**?
+  4. Do you have difficulty **remembering or concentrating**?
+  5. Do you have difficulty with **self-care**, such as washing all over or dressing?
+  6. Using your usual language, do you have difficulty **communicating** (understanding or being understood)?
+- Answers: no difficulty / some difficulty / a lot of difficulty / cannot do at all. People with "a lot of difficulty" or "cannot do at all" in any domain are usually counted as persons with disability.
+- For children aged 2–17, the **UNICEF/Washington Group Child Functioning Module** includes extra areas such as learning, behaviour, playing and making friends.
+### 1.4 Survey form – key information
+| Section | Information |
+|---|---|
+| Household | Address, head of household, number of members, main income |
+| Person | Name, age, sex, relationship, education, occupation |
+| Functioning | Washington Group answers; main difficulty; since when; cause if known |
+| Services | Any treatment, aids, disability certificate/ID, pension, school enrolment |
+| Needs | What the person and family say they need most |
+| Consent | Permission to record information and for follow-up |
+- Store forms safely; share personal information only with consent and only for the person's benefit.
+
+## 2. Early identification of disability in children
+- The first **five years** are when the brain develops fastest. Early identification and **early intervention** can greatly reduce disability (for example hearing aids and speech therapy before age 1–2; early physiotherapy for cerebral palsy; early correction of clubfoot by the Ponseti method).
+### 2.1 Risk factors to watch
+- Prematurity, low birth weight, birth asphyxia (baby did not cry at birth), neonatal jaundice needing treatment, neonatal infections (meningitis).
+- Consanguineous marriage, family history of disability.
+- Maternal infections in pregnancy (rubella, cytomegalovirus, Zika), alcohol or drug use.
+- Severe malnutrition, repeated ear infections, head injury, seizures.
+### 2.2 Developmental milestones (approximate ages – a child much later than these needs assessment)
+| Area | Milestone | Usually by |
+|---|---|---|
+| Gross motor | Holds head steady | 3–4 months |
+| | Sits without support | 6–9 months |
+| | Walks alone | 12–18 months |
+| Fine motor | Reaches and grasps objects | 4–6 months |
+| | Pincer grasp (thumb and finger) | 9–12 months |
+| Hearing and language | Turns to sound | 4–6 months |
+| | Says first words | 12 months |
+| | Joins two words | 24 months |
+| Social | Social smile | 6–8 weeks |
+| | Recognises family, stranger anxiety | 6–9 months |
+| Vision | Follows a moving face or object | 2–3 months |
+### 2.3 Warning signs ("red flags") at any age
+- Loss of skills already gained (regression).
+- No response to sound or name; does not look at faces; no eye contact.
+- Very floppy or very stiff body; uses one side of the body only.
+- Squint after 6 months, white reflex in the pupil, eyes that do not follow objects.
+- Fits (seizures).
+- No words by 16–18 months; no meaningful phrases by 2 years.
+- Parent concern – always take a parent's worry seriously.
+
+> In India: the **Rashtriya Bal Swasthya Karyakram (RBSK)** under the National Health Mission screens children from birth to 18 years for the "4 Ds" – Defects at birth, Diseases, Deficiencies and Developmental delays including disability – through mobile health teams and **District Early Intervention Centres (DEICs)**.
+
+## 3. Home assessment
+A home assessment looks at the **person**, the **family** and the **environment**, using the ICF thinking from Unit 1.
+### 3.1 The person
+- Main health condition and impairments (for example weakness of the right arm and leg after a stroke).
+- **Functional abilities** in daily activities: eating, drinking, dressing, bathing, toileting, moving in bed, sitting, standing, walking, communicating, learning, behaviour.
+- Pain, pressure sores, contractures (joints stiff in a bent position), continence, swallowing difficulties, seizures, mood.
+- Current aids and whether they fit and are used.
+- The person's **own goals** – "I want to go back to my tailoring work", "I want my son to go to school".
+### 3.2 The family
+- Who provides care; their health, time, knowledge and stress.
+- Income, food security, entitlements received.
+- Attitudes – overprotection or neglect; beliefs about the cause of disability.
+### 3.3 The environment
+- **Home**: steps, floor surface, space for a wheelchair, toilet type and distance, lighting, water source.
+- **Community**: distance and paths to the school, market, health centre, place of worship; transport.
+- **Attitudes** of neighbours, teachers, employers.
+### 3.4 Simple functional scoring
+- Use a simple scale for each activity: **independent**, **needs some help**, **needs full help**. Repeat at follow-up visits to show progress.
+- Recognised tools include the **Barthel Index** for activities of daily living in adults and WHO's **WHODAS 2.0** (WHO Disability Assessment Schedule) for overall functioning; use them only after training.
+
+## 4. Simple screening tools a CBR worker can use
+| Area | Simple screening |
+|---|---|
+| **Vision** | Can the child follow a torch or bright object? Count fingers at 3 metres; simple E-chart (**tumbling E**) for those who cannot read; refer anyone who cannot see the large letters at 6 metres or has a white pupil or squint |
+| **Hearing** | Responds to voice from behind (without seeing lips), rattle or clap at about 1 metre on each side for infants; whisper test for older children and adults; history of ear discharge |
+| **Development** | Milestone checklists by age; parent questionnaires |
+| **Mobility** | Watch sitting, standing and walking; look for stiffness, weakness, deformities (clubfoot, hip, spine) |
+| **Mental health and intellectual disability** | Learning difficulties in school, unusual behaviour, withdrawal; trained workers may use simple WHO mhGAP-based questions and refer |
+| **Leprosy** | Pale or reddish patches with loss of sensation; weakness or numbness of hands or feet – early treatment prevents disability |
+- **Screening is not diagnosis**: a positive screen means **refer for proper assessment**.
+
+## 5. Referral
+- **When to refer**: suspected new impairment, deterioration, red-flag signs, need for diagnosis, surgery, assistive devices, specialist therapy, certification, or when a need is beyond your skill.
+- **Where**: primary health centre, district hospital, rehabilitation centre, ENT and eye services, mental health services, early intervention centres, special educators, legal aid and social welfare offices.
+- **How to refer well**:
+  1. Explain to the person and family why referral is needed and what will happen.
+  2. Write a clear **referral letter**: name, age, address, problem, findings, what has been done, what is requested, your name and contact.
+  3. Help with transport, appointments and documents where possible.
+  4. Record the referral.
+  5. **Follow up**: did they go? What was the result? Carry out the advice at home.
+- **Two-way referral**: ask the specialist to send back advice so you can continue the programme at home.
+
+## Summary
+- Community surveys go house-to-house, use functioning questions (Washington Group) and identify resources as well as people.
+- Early identification in children uses risk factors, milestones and red flags; early intervention reduces disability.
+- Home assessment covers the person, family and environment, and records the person's own goals.
+- Simple screening tools (vision, hearing, development, mobility, leprosy) identify who needs referral – screening is not diagnosis.
+- Good referral is explained, written, supported, recorded and followed up.
+
+## Check your understanding
+1. Why do surveys ask about difficulties in functioning rather than "Is anyone disabled?"
+2. List the six domains of the Washington Group Short Set.
+3. By what age do most children walk alone? Say first words?
+4. List five red flags of developmental problems.
+5. What three areas does a home assessment cover?
+6. How would you screen an infant's hearing in a home?
+7. List the steps of a good referral.
+
+## Answers
+1. Because stigma and different understandings of "disability" cause many people to be missed; functioning questions are more accurate and comparable.
+2. Seeing, hearing, walking/climbing, remembering/concentrating, self-care, communicating.
+3. Walks alone by 12–18 months; first words by about 12 months.
+4. Any five: loss of skills, no response to sound or name, no eye contact, very floppy or stiff, uses one side only, squint after 6 months, white pupil, fits, no words by 16–18 months, parent concern.
+5. The person, the family and the environment.
+6. Make a sound (rattle, clap, voice) about 1 metre from each side, out of the baby's sight, and watch for turning or startle.
+7. Explain, write a clear referral letter, help with access, record it, and follow up (two-way referral).
+
+=== Unit 3 – Home-based Interventions: Study Notes
+## What you will learn in this unit
+- How to set goals and plan home-based rehabilitation
+- Home exercise programmes for common conditions
+- Training in activities of daily living
+- Caregiver training and support
+- Making simple aids from local materials
+- Follow-up visits and recording progress
+
+> Why this matters to you: most rehabilitation happens not in a clinic but in the home, every day, done by the person and their family. A CBR worker's skill is to turn professional advice into simple, safe, regular home activities that families can do.
+
+## 1. Planning home-based rehabilitation
+### 1.1 Setting goals
+- Goals come from the **person and family**, guided by the assessment.
+- Use **SMART** goals: **S**pecific, **M**easurable, **A**chievable, **R**elevant, **T**ime-bound.
+  - Poor goal: "Improve walking."
+  - SMART goal: "Ravi will walk from his bed to the toilet (10 metres) with a walking stick and supervision within 4 weeks."
+- Break big goals into **small steps** and celebrate each success.
+### 1.2 The home programme
+- Written or drawn (pictures for families who cannot read) instructions for each activity.
+- **Who** does it, **how often** (for example twice daily), **how many** repetitions.
+- **Safety** points and when to stop.
+- Agreed with the supervising therapist where available.
+
+## 2. Home exercise programmes
+### 2.1 General principles
+- Start gently; increase slowly. Exercises should not cause severe pain.
+- Move each joint **slowly and smoothly** through its range; **never force** a stiff joint.
+- Little and often is better than a lot occasionally.
+- Make exercise **part of daily life and play** (for children) – carrying, reaching for toys, helping with chores.
+- Stop and refer if there is swelling, new severe pain, chest pain, breathlessness or a fall.
+### 2.2 Types of exercise
+| Type | Purpose | Example |
+|---|---|---|
+| **Passive range of motion** | Keep joints moving when the person cannot move them; prevent contractures | Caregiver gently bends and straightens the elbow, knee, ankle of a person with paralysis, 10 times each, twice daily |
+| **Active-assisted** | Person moves with some help | Person lifts the arm while the caregiver supports it |
+| **Active** | Person moves independently | Straight-leg raises, ankle pumps |
+| **Strengthening** | Build muscle strength | Sit-to-stand from a chair 10 times; lifting a water bottle |
+| **Stretching** | Lengthen tight muscles | Calf stretch against a wall, hamstring stretch |
+| **Balance and coordination** | Reduce falls, improve control | Standing with support, stepping, reaching while sitting |
+| **Breathing** | Clear chest, improve breathing | Deep breathing, huffing, changing position |
+### 2.3 Examples for common conditions
+- **Stroke (hemiplegia)**:
+  - Position the person in bed with the weak arm supported, not hanging; turn every 2 hours if bedbound.
+  - Passive and active-assisted movement of the weak side; encourage use of the weak hand in daily tasks.
+  - Practice rolling, sitting up, sit-to-stand, standing balance and walking with support.
+  - Prevent shoulder pain: never pull on the weak arm.
+- **Cerebral palsy (children)**:
+  - Good **positioning** for sitting, lying and standing (corner seat, side-lying, standing frame) to prevent deformities and help function.
+  - Gentle stretching of tight muscles (calves, hamstrings, hip adductors).
+  - Play-based activities to develop head control, sitting, reaching, hand use and communication.
+  - Feeding in an upright position to reduce choking.
+- **Spinal cord injury (paraplegia)**:
+  - **Pressure sore prevention**: turn every 2 hours in bed; lift the body (push-ups) every 15–30 minutes in a wheelchair; check skin daily; use a cushion.
+  - Passive movements of the legs; strengthening of the arms and shoulders for transfers.
+  - Bladder and bowel programme as advised (intermittent catheterisation, regular bowel routine).
+- **Older person with knee osteoarthritis**: quadriceps strengthening, gentle walking, weight control, use of a walking stick in the opposite hand.
+- **Leprosy-affected person with insensitive hands and feet**: **daily self-care** – soak, scrape (gently remove hard skin), oil; inspect for wounds; protect with footwear and gloves.
+
+## 3. Activities of daily living (ADL) training
+- ADLs include **eating, drinking, dressing, grooming, bathing, toileting, moving about** and, for independent living, cooking, shopping and managing money (instrumental ADLs).
+### 3.1 Principles
+- Let the person do as much as possible themselves – **do not do for them what they can learn to do**.
+- Break tasks into small steps (**task analysis**) and teach one step at a time; give help only where needed and reduce it gradually.
+- Use **backward chaining** for children and persons with intellectual disability: the helper does all the steps except the last; the learner completes the last step and experiences success; then the last two steps, and so on.
+- Adapt the task or environment: one-handed techniques, larger handles, non-slip mats, clothes with front openings and Velcro.
+### 3.2 Examples
+- **Dressing after stroke**: put the weak arm into the sleeve first; take it out last.
+- **Eating**: thicken the spoon handle with cloth or foam; a plate with a raised edge or a bowl on a wet cloth to stop slipping.
+- **Toileting**: a commode chair or a stool with a hole; a grab rail made from a pole fixed to the wall; a raised seat.
+- **Bathing**: sit on a stool; long-handled scrubber; keep the floor non-slip.
+
+## 4. Caregiver training and support
+- Caregivers (often mothers, wives or daughters) carry heavy physical and emotional loads. Supporting them is part of CBR.
+### 4.1 What to teach
+- Safe **lifting and transfers** (bed to chair, chair to toilet): bend the knees, keep the back straight, keep the person close, use the person's own strength, use a transfer board where possible.
+- **Positioning** and turning to prevent pressure sores and contractures.
+- How to do the **home exercise programme**.
+- **Communication** strategies: speak clearly, face the person, use gestures and pictures; for hearing impairment learn basic **sign language**; for intellectual disability use simple words and routine.
+- Recognising **warning signs** (pressure sores, fever, urinary infection, seizures, breathing problems, depression) and when to seek help.
+- **Behaviour support**: praise good behaviour, consistent routines, avoid punishment.
+### 4.2 Caring for the caregiver
+- Ask how the caregiver is coping; look for exhaustion, depression, back pain.
+- Encourage sharing of care within the family; respite through neighbours or groups.
+- Connect them with **parent support groups** and self-help groups.
+- Help them access pensions, allowances and services.
+
+## 5. Simple aids from local materials
+Low-cost, locally made aids can greatly improve independence. Make them with the person, check fit and safety, and teach correct use.
+| Aid | Local materials | Use |
+|---|---|---|
+| **Parallel bars** | Bamboo poles or wooden rails fixed to posts | Standing and walking practice |
+| **Walking stick** | Smooth strong wood or bamboo; rubber tip | Support and balance – height to the wrist crease when standing |
+| **Corner seat** | Cardboard (appropriate paper-based technology), wood, or a wooden box | Supported sitting for children with cerebral palsy |
+| **Standing frame** | Wood with padded straps | Standing for children who cannot stand alone; helps hips, bones and digestion |
+| **Thick-handled spoon** | Cloth, foam, bamboo wrapped around the handle | Eating with weak grip |
+| **Grab rail** | Wooden or metal pole fixed securely | Toilet, bathing, steps |
+| **Ramp** | Wood, earth and stones, concrete | Wheelchair access over steps |
+| **Communication board** | Card with pictures or letters | Communication for people who cannot speak |
+| **Positioning wedge or roll** | Rolled blankets, foam, cloth | Side-lying, preventing deformities |
+| **Splints (simple)** | Plaster, cardboard, thermoplastic (by trained staff) | Keeping wrist or ankle in a good position |
+- **Safety**: smooth edges, stable base, no splinters, weight-bearing tested, regular checks as children grow.
+- Complex devices (wheelchairs, prostheses, orthoses, hearing aids) must be prescribed and fitted by trained personnel – the WHO **Guidelines on the provision of manual wheelchairs in less-resourced settings** stress assessment, fitting, user training and follow-up.
+
+> In India: under the **ADIP scheme** (Assistance to Disabled Persons for Purchase/Fitting of Aids and Appliances), eligible persons with disabilities can get free or subsidised aids through ALIMCO (Artificial Limbs Manufacturing Corporation of India) camps and implementing agencies.
+
+## 6. Follow-up visits
+- **Frequency**: more often at the start (weekly), then monthly or as needed.
+- At each visit:
+  1. Ask the person and family about progress and problems.
+  2. **Observe** the person doing activities – do not rely only on reports.
+  3. Check exercises are done correctly; correct and re-teach.
+  4. Check aids (fit, wear, use), skin, contractures and general health.
+  5. **Measure progress** against goals (functional scores, distances walked, tasks done independently).
+  6. Update goals and the plan together.
+  7. Record the visit.
+- **Closing a case**: when goals are achieved and the family can continue independently; keep a link for future needs.
+
+## Summary
+- Home rehabilitation is planned with the person and family using SMART goals.
+- Home exercise programmes include passive, active, strengthening, stretching, balance and breathing exercises – never force joints; stop and refer if warning signs appear.
+- ADL training uses task analysis, backward chaining and adaptations.
+- Caregivers learn safe handling, positioning, exercises, communication and warning signs, and need support themselves.
+- Simple aids can be made from local materials; complex devices need professional fitting.
+- Follow-up visits observe, correct, measure progress and update the plan.
+
+## Check your understanding
+1. Rewrite "Help Meena walk better" as a SMART goal.
+2. What is the difference between passive and active-assisted exercise?
+3. Give three ways to prevent pressure sores in a person with paraplegia.
+4. Explain backward chaining with an example.
+5. List four things to teach a caregiver.
+6. Name four simple aids that can be made from local materials and their uses.
+7. List the main activities at a follow-up visit.
+
+## Answers
+1. Example: "Meena will walk from her house to the water pump (30 metres) with a walking frame and without help within 6 weeks."
+2. In passive exercise the caregiver moves the joint without the person's effort; in active-assisted the person moves with some help.
+3. Turn every 2 hours in bed, lift the body in the wheelchair every 15–30 minutes, check the skin daily, use a cushion, keep skin clean and dry.
+4. The helper does all steps of a task except the last, which the learner completes; then the last two, and so on – for example putting on a shirt: the learner first only pulls it down at the end.
+5. Any four: safe lifting and transfers, positioning and turning, home exercises, communication strategies, warning signs, behaviour support.
+6. Any four: parallel bars (walking practice), corner seat (supported sitting), thick-handled spoon (eating), grab rail (toilet), ramp (access), communication board (communication), standing frame (standing).
+7. Ask about progress, observe activities, check and correct exercises, check aids and skin, measure progress against goals, update goals and plan, record the visit.
+
+=== Unit 4 – Inclusion and Livelihood: Study Notes
+## What you will learn in this unit
+- Inclusive education
+- Vocational training for persons with disabilities
+- Self-employment, wage employment and social protection schemes
+- Accessibility and accessibility audits
+- Self-help groups of persons with disabilities
+
+> Why this matters to you: rehabilitation that ends with someone able to walk but still excluded from school, work and community life has not achieved its purpose. Inclusion and livelihood bring dignity, independence and an end to poverty for persons with disabilities and their families.
+
+## 1. Inclusive education
+### 1.1 Concepts
+| Approach | Description |
+|---|---|
+| **Exclusion** | Children with disabilities do not go to school at all |
+| **Segregation** | Children attend separate special schools only for children with disabilities |
+| **Integration** | Children with disabilities attend ordinary schools but must fit into the existing system with little change |
+| **Inclusion** | Ordinary schools **change** their teaching, buildings and attitudes so all children learn together, with support as needed |
+- The UNCRPD (Article 24) and UNESCO's **Salamanca Statement (1994)** support inclusive education; special schools may still have a role for some children, but the goal is an inclusive system. SDG 4 calls for inclusive and equitable quality education for all.
+### 1.2 The CBR worker's role
+- Identify out-of-school children with disabilities and help families enrol them.
+- Talk with teachers and headteachers; reduce fears and stigma.
+- Help arrange **reasonable accommodations**: seating near the board for a child with low vision or hearing loss; extra time in exams; a scribe; ramps and accessible toilets; materials in large print or Braille; sign language interpreters.
+- Link with **special educators** and **resource teachers**.
+- Encourage **peer support** ("buddy" systems).
+- Promote early childhood education and non-formal and adult learning for those who missed school.
+
+> In India: the **RPwD Act, 2016** requires inclusive education in government and government-aided institutions. **Samagra Shiksha** provides for inclusive education of children with special needs (aids, resource support, transport/escort allowances, stipends for girls) and the **National Education Policy 2020** supports inclusive education. Free education for children with benchmark disabilities up to 18 years is provided under the RPwD Act.
+
+## 2. Vocational training
+- Choose training based on the **person's interests, abilities and local market demand** – not on stereotypes (for example "blind people can only make candles").
+- **Options**:
+  - Mainstream vocational training institutes and skill programmes with reasonable accommodation.
+  - **Apprenticeship** with local craftspeople or businesses (tailoring, mobile repair, carpentry, computer work, agriculture, food processing).
+  - Specialised training centres where mainstream options are not yet accessible.
+- **Steps**: assess interests and skills → explore local market → choose trade → arrange training and accommodations → support during training → link to employment or self-employment.
+- **Soft skills**: communication, money management, punctuality and customer service matter as much as technical skills.
+
+## 3. Livelihood: self-employment, wage employment and schemes
+### 3.1 Self-employment
+- Small businesses: shop, tailoring, poultry, goat rearing, vegetable selling, phone recharge and repair, handicrafts.
+- **Steps**: identify an idea → simple business plan (costs, income, market) → skills training → start-up capital (savings, group loans, microfinance, government schemes) → support and follow-up.
+### 3.2 Wage employment
+- Help with job searching, applications, interviews, travel training.
+- Work with employers on **reasonable accommodation** (adapted tasks, accessible workplace, flexible hours, assistive technology) and awareness.
+- **Supported employment**: a job coach helps a person (often with intellectual disability or mental illness) learn and keep a job in an ordinary workplace.
+### 3.3 Financial services and social protection
+- Access to **bank accounts**, savings groups and credit on equal terms.
+- **Social protection**: disability pensions or allowances, health insurance, food security programmes, housing schemes – often a key first step out of poverty.
+
+> In India: the **Department of Empowerment of Persons with Disabilities (DEPwD)** runs schemes for scholarships, skill training, aids and appliances (ADIP) and accessibility; the **Indira Gandhi National Disability Pension Scheme** provides pensions to eligible persons with severe disability in BPL households (amounts topped up differently by each state); the **National Divyangjan Finance and Development Corporation (NDFDC)** offers concessional loans for self-employment; persons with disabilities are prioritised in programmes such as **MGNREGA** and the National Rural Livelihoods Mission. Most benefits require a **disability certificate/UDID card**, so helping people obtain one is a key CBR task.
+
+## 4. Accessibility and accessibility audits
+### 4.1 Universal design
+- **Universal design** means designing buildings, products and services usable by everyone, to the greatest extent possible, without adaptation – for example level entrances, wide doors, clear signs with pictures, websites readable by screen readers.
+- **Types of accessibility**: physical (buildings, transport, roads), information and communication (sign language, Braille, easy-to-read formats, captions, accessible websites), and attitudinal.
+### 4.2 Key standards (typical international values; follow national codes)
+| Feature | Good practice |
+|---|---|
+| **Ramp** | Gentle slope – **1:12** maximum (1 cm rise for every 12 cm length), gentler where possible; handrails on both sides; non-slip surface; landings at top and bottom |
+| **Doors** | Clear width at least about **90 cm** for wheelchairs; lever handles |
+| **Accessible toilet** | Turning space about 150 cm diameter; grab rails; door opening outward; washbasin at accessible height |
+| **Paths** | Firm, level, non-slip; at least about 120 cm wide; no obstacles; tactile paving for people with visual impairment |
+| **Signs** | Large, high-contrast letters, pictures, Braille where useful |
+| **Parking** | Reserved spaces near the entrance |
+| **Communication** | Information in sign language, captions, easy-to-read and Braille |
+### 4.3 Conducting an accessibility audit
+1. Choose the place (school, health centre, panchayat office, market, place of worship) and get permission.
+2. Form an audit team that **includes persons with different disabilities** (wheelchair user, person with visual impairment, person with hearing impairment).
+3. Use a **checklist** following the route a person would take: arrival and parking → path → entrance and ramp → doors → corridors → counters → toilets → drinking water → signs and information → emergency exits.
+4. Measure (slope, widths, heights) and photograph barriers.
+5. Rate each item: accessible / partly accessible / not accessible.
+6. Write a short report with **practical, low-cost recommendations** (for example "build a ramp at the main entrance; move the drinking water tap lower; add picture signs").
+7. Present to the authority and follow up.
+
+> In India: the **Accessible India Campaign (Sugamya Bharat Abhiyan)** (2015) aims to make built environment, transport and ICT accessible; the **Harmonised Guidelines and Standards for Universal Accessibility in India (2021)** give building standards; the RPwD Act makes accessibility of public buildings and services mandatory.
+
+## 5. Self-help groups of persons with disabilities
+- A **self-help group (SHG)** is a small group (usually 10–20 people) who meet regularly, save money, give small loans to members, and support each other.
+- **Disability SHGs** or mixed groups including persons with disabilities provide:
+  - **Peer support** and reduced isolation.
+  - **Savings and credit** for livelihoods.
+  - **Collective voice** to claim entitlements and challenge discrimination.
+  - **Leadership** opportunities.
+- **Forming a group**: identify interested persons → meetings to discuss purpose → agree on rules (meeting days, savings amount, loan rules, leadership) → keep simple records (attendance, savings, loans) → open a bank account → link with banks and livelihood programmes.
+- Groups may federate into larger **organisations of persons with disabilities (OPDs)** at block, district or state level, which advocate for rights and services.
+- Parents of children with intellectual disability or autism often form **parent associations**.
+
+## Summary
+- Inclusive education changes schools so all children learn together, with reasonable accommodations; CBR workers enrol children and support teachers.
+- Vocational training matches the person's interests, abilities and local market.
+- Livelihood options include self-employment, wage and supported employment, financial services and social protection; certificates/IDs unlock many benefits.
+- Accessibility covers physical, information and attitudinal barriers; audits use checklists, measurements and teams including persons with disabilities.
+- Self-help groups provide peer support, savings and credit, a collective voice and leadership, and can grow into OPDs.
+
+## Check your understanding
+1. Distinguish integration from inclusion.
+2. Give four reasonable accommodations for a child with low vision in school.
+3. What are the steps to help someone start a small business?
+4. What is supported employment?
+5. What is the maximum recommended slope of a ramp?
+6. Who should be on an accessibility audit team?
+7. List four benefits of self-help groups for persons with disabilities.
+
+## Answers
+1. In integration the child must fit into an unchanged ordinary school; in inclusion the school changes its teaching, buildings and attitudes to meet all children's needs.
+2. Any four: seat near the board, large print materials, good lighting, magnifiers, extra time, high-contrast writing, oral instructions, a buddy.
+3. Identify an idea, make a simple business plan, train in skills, arrange start-up capital, start and receive follow-up support.
+4. A job coach helps a person, often with intellectual disability or mental illness, to learn and keep a job in an ordinary workplace.
+5. 1:12 (gentler is better).
+6. Persons with different disabilities (for example wheelchair user, person with visual impairment, person with hearing impairment) along with the CBR worker.
+7. Peer support, savings and credit, collective voice for rights, leadership, reduced isolation.
+
+=== Unit 5 – CBR Programme Management: Study Notes
+## What you will learn in this unit
+- Planning a CBR programme using the management cycle
+- Working with local government, NGOs and other partners
+- Records and reporting
+- Monitoring and evaluation
+- Advocacy
+
+> Why this matters to you: good intentions are not enough – a CBR programme needs a clear plan, good partners, reliable records and regular review to make a lasting difference and to keep the trust of communities and funders.
+
+## 1. The management cycle
+The CBR Guidelines describe a cycle:
+1. **Situation analysis** – understanding the community, persons with disabilities, resources and gaps.
+2. **Planning and design** – setting objectives, activities, responsibilities, budget.
+3. **Implementation** – carrying out activities.
+4. **Monitoring** – continuous tracking of progress.
+5. **Evaluation** – periodic assessment of results and impact, which feeds back into a new situation analysis.
+
+## 2. Planning a CBR programme
+### 2.1 Situation analysis
+- Data from the **community survey** (Unit 2): numbers, types of disability, ages, needs.
+- **Resource mapping**: health facilities, rehabilitation services, schools, vocational centres, banks, NGOs, OPDs, government schemes, local leaders and volunteers.
+- **Stakeholder consultation**: persons with disabilities, families, local government, health and education staff.
+- **Problem and priority analysis**: for example many out-of-school children with disabilities; few people have disability certificates; no accessible health centre.
+### 2.2 Setting objectives
+- An overall **goal** (for example "Persons with disabilities in Block X are included in community life and enjoy their rights").
+- Specific, measurable **objectives**:
+  - "By the end of year 1, 80 % of identified persons with disabilities will have a disability certificate/ID."
+  - "By the end of year 2, 70 % of identified children with disabilities aged 6–14 will be enrolled in school."
+### 2.3 Activities, resources and budget
+- For each objective list activities, who is responsible, timeline (a simple **Gantt chart**), resources needed and costs.
+- Budget items: staff salaries and training, travel, materials for aids, awareness events, group support, monitoring.
+- A **logical framework (logframe)** summarises goal, outcomes, outputs, activities, indicators, means of verification and assumptions.
+### 2.4 Staffing and training
+- CBR managers, CBR workers, volunteers; links to professionals (therapists, special educators, doctors).
+- Initial and refresher training; supportive supervision.
+- Involve persons with disabilities as **staff and leaders**, not only as beneficiaries.
+
+## 3. Working with local government, NGOs and partners
+- CBR is **multisectoral**; no single agency can meet all needs.
+| Partner | What they can contribute |
+|---|---|
+| **Local government / village councils** | Include disability in local development plans and budgets; ramps and accessible buildings; identify beneficiaries for schemes; certificates and documents |
+| **Health services** | Screening, treatment, referral, rehabilitation, assistive devices |
+| **Education departments and schools** | Inclusive education, resource teachers |
+| **Social welfare / disability departments** | Pensions, certificates, scholarships, aids |
+| **NGOs and faith-based organisations** | Technical expertise, funding, training, services |
+| **OPDs and SHGs** | Voice of persons with disabilities, advocacy, peer support |
+| **Banks and livelihood programmes** | Credit, skill training, jobs |
+| **Private sector** | Employment, CSR funding |
+| **Community volunteers** | Identification, home support, awareness |
+- **How to build partnerships**: attend local meetings; present survey findings; agree roles in writing (for example a memorandum of understanding); share credit for successes; communicate regularly.
+- **Inclusion in local planning**: encourage persons with disabilities to attend village assemblies (gram sabha or equivalent) and raise their needs.
+
+> In India: **panchayats** can allocate part of their funds for the welfare of persons with disabilities, and the RPwD Act requires state and district-level committees on disability. The **Rehabilitation Council of India (RCI)** regulates training of rehabilitation professionals and recognises CBR training courses; the **District Disability Rehabilitation Centres (DDRCs)** provide rehabilitation services at the district level.
+
+## 4. Records and reporting
+### 4.1 Records a CBR programme should keep
+| Record | Content |
+|---|---|
+| **Community register** | All persons with disabilities identified: name, age, sex, address, type of disability, date identified |
+| **Individual file** | Assessment, goals, home programme, visit notes, referrals and results, aids provided, entitlements received, progress scores, consent |
+| **Visit diary** | Daily record of visits and activities |
+| **Referral register** | Who was referred, where, why, outcome |
+| **Group records** | SHG meetings, savings, loans |
+| **Activity records** | Awareness events, training, audits with attendance |
+| **Stock register** | Materials and aids |
+| **Financial records** | Income and expenditure with receipts |
+### 4.2 Good record-keeping
+- Clear, accurate, dated and signed; written at the time.
+- **Confidential**: stored securely; shared only with consent; digital records password-protected.
+- **Disaggregated data**: by sex, age, type of disability – to see who is being reached and who is left out.
+### 4.3 Reporting
+- **Monthly reports** from CBR workers to supervisors: new persons identified, visits, referrals, aids, children enrolled, people linked to schemes, problems.
+- **Quarterly and annual reports** to management, partners and funders.
+- Include **stories** (with consent) as well as numbers – they show real change.
+- Share findings **back with the community and persons with disabilities**.
+
+## 5. Monitoring and evaluation (M&E)
+### 5.1 Monitoring
+- **Continuous** tracking of activities and outputs against the plan: are we doing what we said we would?
+- Uses records, monthly reports, supervision visits and team meetings.
+### 5.2 Evaluation
+- **Periodic** (mid-term, end of project) assessment of **outcomes and impact**: did lives change? Were objectives achieved? Was it efficient, relevant, sustainable?
+- **Participatory evaluation**: persons with disabilities and families help decide what to measure and give their views (focus groups, interviews).
+### 5.3 Indicators
+| Level | Example indicators |
+|---|---|
+| **Input** | Number of CBR workers trained; budget spent |
+| **Process/activity** | Number of home visits; awareness events held |
+| **Output** | Number of persons assessed; aids provided; persons referred |
+| **Outcome** | % of children with disabilities enrolled in school; % with disability certificates; % earning income; improvement in functional scores |
+| **Impact** | Improved quality of life, participation and inclusion; reduced poverty |
+- WHO has published a **CBR Indicators Manual** (2015) to help programmes measure results across the matrix.
+### 5.4 Using results
+- Celebrate and share successes.
+- Identify problems and change strategies.
+- Feed findings into the next planning cycle.
+
+## 6. Advocacy
+- **Advocacy** means speaking up and taking action to change policies, practices, attitudes and resource allocation so that the rights of persons with disabilities are respected.
+### 6.1 Levels
+- **Self-advocacy**: persons with disabilities speak for themselves.
+- **Peer and group advocacy**: SHGs and OPDs.
+- **Community and policy advocacy**: with village councils, district officials, schools, employers, media.
+### 6.2 Steps
+1. Identify the issue (for example the health centre has no ramp; children with disabilities are refused admission).
+2. Collect evidence (survey data, audit report, stories).
+3. Identify who has the power to change it.
+4. Develop clear, polite messages and specific requests.
+5. Build alliances (OPDs, parents, community leaders, media).
+6. Take action (meetings, petitions, awareness events, use of grievance mechanisms and the law).
+7. Follow up and celebrate successes.
+### 6.3 Awareness activities
+- International Day of Persons with Disabilities – **3 December**.
+- Street plays, songs, school programmes, sports events with persons with disabilities, sharing positive role models.
+- Respectful language and images in all communication.
+
+## Summary
+- The management cycle: situation analysis, planning, implementation, monitoring, evaluation.
+- Plans have a goal, measurable objectives, activities, responsibilities, timelines and a budget (logframe).
+- CBR is multisectoral: partnerships with local government, health, education, welfare, NGOs, OPDs, banks and employers.
+- Records are accurate, confidential and disaggregated; reports include numbers and stories.
+- Monitoring is continuous; evaluation is periodic and participatory; indicators range from inputs to impact.
+- Advocacy changes policies and attitudes, led as far as possible by persons with disabilities.
+
+## Check your understanding
+1. List the five stages of the CBR management cycle.
+2. Write a measurable objective for a CBR programme.
+3. Name five partners of a CBR programme and what each contributes.
+4. List six records a CBR programme should keep.
+5. Distinguish monitoring from evaluation.
+6. Give one example each of an output and an outcome indicator.
+7. List the steps of advocacy.
+
+## Answers
+1. Situation analysis, planning and design, implementation, monitoring, evaluation.
+2. Example: "By the end of year 2, 70 % of identified children with disabilities aged 6–14 will be enrolled in school."
+3. Any five, e.g. local government (plans, budgets, schemes), health services (treatment, devices), schools (inclusive education), welfare departments (pensions, certificates), OPDs (advocacy, peer support), banks (credit).
+4. Any six: community register, individual files, visit diary, referral register, group records, activity records, stock register, financial records.
+5. Monitoring is continuous tracking of activities and outputs; evaluation is periodic assessment of outcomes and impact.
+6. Output: number of persons provided with aids. Outcome: percentage of children with disabilities enrolled in school.
+7. Identify the issue, collect evidence, identify decision-makers, develop messages and requests, build alliances, take action, follow up.
+
+=== Practical Guide – Community-Based Rehabilitation
+## How to use this guide
+Carry out each practical in the community under the supervision of your trainer or CBR supervisor, always with the consent of the persons and families involved. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Community disability survey
+- ★ Explains the purpose of the survey to community leaders and households and obtains consent.
+- ★ Asks the Washington Group functioning questions respectfully and records answers accurately.
+- Maps resources in the area (health, education, livelihood, social services, groups).
+- Compiles survey results by age, sex and type of difficulty.
+
+## 2. Home assessment and home exercise programme
+- ★ Assesses a person's functioning in daily activities, family situation and home environment, and records the person's own goals.
+- ★ Writes at least two SMART goals with the person and family.
+- ★ Designs a home exercise or ADL programme with clear instructions (pictures where needed), frequency and safety points.
+- ★ Teaches the programme to the person and caregiver and checks that they can do it correctly.
+- Demonstrates safe transfer and positioning techniques to a caregiver.
+
+## 3. Making a low-cost aid
+- Selects an aid that meets an assessed need (for example corner seat, thick-handled spoon, parallel bars, communication board).
+- ★ Makes the aid from local materials; checks stability, smooth edges and safe fit.
+- Teaches correct use and plans follow-up checks.
+
+## 4. Accessibility audit
+- ★ Conducts an accessibility audit of a public building with a team that includes persons with disabilities, using a checklist and measurements.
+- Writes a short report with practical, low-cost recommendations and presents it to the responsible authority.
+
+## 5. Case report
+- ★ Writes a case report on one person with disability: background, assessment (ICF), goals, interventions, referrals, entitlements obtained, progress and plan, maintaining confidentiality.
+- Presents the case to the group and reflects on what was learned.
+
+## Self-check: am I ready?
+- I respect persons with disabilities as rights holders and involve them in every decision.
+- I can identify, assess and refer persons with disabilities in my community.
+- I can plan and teach safe home-based interventions and make simple aids.
+- I can support inclusion in education, livelihood and community life and help people access their entitlements.
+- I keep accurate, confidential records and contribute to programme planning, monitoring and advocacy.

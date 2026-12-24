@@ -6,8 +6,9 @@ SUBJECT: Basic Pharmacology & Medication Safety
 - Sources and names of medicines (chemical, generic, brand)
 - Dosage forms
 - Prescriptions and their parts
-- Laws and schedules that control medicines in India
-- Essential medicines, generic medicines and Jan Aushadhi
+- How medicines are regulated internationally (WHO, national regulators, prescription-only and controlled drugs)
+- A worked example: the laws and schedules that control medicines in India
+- Essential medicines (WHO Model List) and generic medicines
 
 > Why this matters to you: medicines are one of the most common treatments in health care – and one of the most common causes of preventable harm. Whatever your role, you will handle, store, observe or explain medicines, so you need a sound basic understanding of them.
 
@@ -46,7 +47,7 @@ Every medicine has three names:
 |---|---|---|
 | Chemical name | Describes the chemical structure; long and complex | N-(4-hydroxyphenyl) acetamide |
 | **Generic name** | Official, non-proprietary name used worldwide; written in small letters | **paracetamol** (called acetaminophen in the USA) |
-| Brand (trade) name | Given by the company that sells it; capital first letter, often with ® or ™ | Many brands of paracetamol are sold in India |
+| Brand (trade) name | Given by the company that sells it; capital first letter, often with ® or ™ | Many brands of paracetamol are sold in every country |
 
 The **same generic medicine is sold under many brand names**, at very different prices. Using generic names avoids confusion and duplication (for example a patient taking two brands of paracetamol at the same time without realising, which can cause liver damage). The National Medical Commission's regulations encourage doctors to prescribe by generic name.
 
@@ -77,7 +78,15 @@ Parts of a prescription:
 8. Prescriber's signature (and stamp).
 Common abbreviations (OD, BD, TDS, QID, HS, AC, PC, SOS, STAT) are explained in the Healthcare Fundamentals subject; error-prone abbreviations must be avoided.
 
-## 6. Medicine laws and schedules in India
+## 6. How medicines are regulated
+Every country has a **national medicines regulatory authority** that approves medicines, licenses manufacturers and pharmacies, and monitors safety – for example the US Food and Drug Administration (FDA), the European Medicines Agency (EMA), the UK MHRA and India's CDSCO. The WHO sets international standards (prequalification of medicines and vaccines, the International Pharmacopoeia, International Nonproprietary Names). Common principles everywhere:
+- Medicines are classified as **prescription-only** or **over-the-counter (OTC)**.
+- **Controlled drugs** (opioids, many sedatives and stimulants) are covered by the UN **Single Convention on Narcotic Drugs (1961)** and the **Convention on Psychotropic Substances (1971)**: special prescriptions, locked storage, registers and penalties for misuse.
+- Only registered pharmacists may dispense; manufacturers must follow **Good Manufacturing Practice (GMP)**.
+
+### 6.1 Worked example: medicine laws and schedules in India
+> In India: the following laws and schedules control medicines.
+
 | Law / body | Key points |
 |---|---|
 | **Drugs and Cosmetics Act, 1940** and **Rules, 1945** | Main law controlling the import, manufacture, sale and distribution of drugs and cosmetics; defines drug schedules |
@@ -87,7 +96,7 @@ Common abbreviations (OD, BD, TDS, QID, HS, AC, PC, SOS, STAT) are explained in 
 | **Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954** | Prohibits advertisements claiming magical cures for listed diseases |
 | **New Drugs and Clinical Trials Rules, 2019** | Regulate approval of new drugs and conduct of clinical trials |
 
-### 6.1 Important schedules
+### 6.2 India's important schedules
 | Schedule | Meaning |
 |---|---|
 | **Schedule H** | Prescription-only medicines; label carries "Rx" and the warning "Schedule H drug – To be sold by retail on the prescription of a Registered Medical Practitioner only" |
@@ -97,28 +106,30 @@ Common abbreviations (OD, BD, TDS, QID, HS, AC, PC, SOS, STAT) are explained in 
 | **Schedule M** | Good Manufacturing Practices for drug manufacturers |
 | **Over-the-counter (OTC)** | Medicines that may be sold without prescription (for example some antacids, ORS, simple pain relievers in limited packs) – but they can still cause harm |
 
-> The "**Red Line**" campaign: many antibiotic packs carry a **vertical red line** to show that they must be used only on a doctor's prescription – part of India's fight against antimicrobial resistance.
+> In India: under the "Red Line" campaign many antibiotic packs carry a vertical red line to show that they must be used only on a doctor's prescription – part of India's fight against antimicrobial resistance.
 
 ## 7. Essential and generic medicines
-- **Essential medicines** are those that meet the priority health-care needs of the population. India publishes the **National List of Essential Medicines (NLEM)**, based on the WHO Model List. Prices of many NLEM medicines are controlled by the **National Pharmaceutical Pricing Authority (NPPA)**.
-- Government hospitals and health centres provide many essential medicines **free** (Free Drugs Service Initiative under the National Health Mission).
-- **Generic medicines** contain the same active ingredient, strength and dosage form as branded products and must meet the same quality standards. **Pradhan Mantri Bhartiya Janaushadhi Kendras** sell quality generic medicines at much lower prices.
+- **Essential medicines** are those that meet the priority health-care needs of the population. The WHO publishes the **Model List of Essential Medicines** (updated every two years; first published in 1977), and more than 150 countries base their own national lists on it.
+- Making essential medicines available and affordable is part of universal health coverage; many countries give them free in public facilities.
+- **Generic medicines** contain the same active ingredient, strength and dosage form as branded products and must meet the same quality standards; they are usually much cheaper.
+
+> In India: the National List of Essential Medicines (NLEM) is based on the WHO Model List; prices of many NLEM medicines are controlled by the National Pharmaceutical Pricing Authority (NPPA); government facilities give many essential medicines free (Free Drugs Service Initiative); Pradhan Mantri Bhartiya Janaushadhi Kendras sell quality generic medicines at much lower prices.
 
 ## Summary
 - Pharmacokinetics is what the body does to a drug; pharmacodynamics is what the drug does to the body.
 - Medicines have chemical, generic and brand names – use generic names to avoid confusion.
 - Know the dosage forms; never crush enteric-coated or sustained-release tablets.
 - A prescription has defined parts and must be legible and complete.
-- The Drugs and Cosmetics Act, NDPS Act and Pharmacy Act control medicines; know Schedules H, H1 and X and the Red Line on antibiotics.
-- Essential medicines (NLEM) are free in government facilities; Jan Aushadhi Kendras sell low-cost generics.
+- National regulators (FDA, EMA, MHRA, CDSCO and others) control medicines; UN conventions control narcotic and psychotropic drugs; in India know the Drugs and Cosmetics Act, NDPS Act, Pharmacy Act, Schedules H, H1 and X and the Red Line.
+- The WHO Model List of Essential Medicines guides national lists (India's NLEM); generics are equally effective and cheaper.
 
 ## Check your understanding
 1. Define pharmacokinetics and pharmacodynamics.
 2. What is the difference between a generic name and a brand name? Why is the generic name safer?
 3. Why must enteric-coated and sustained-release tablets not be crushed?
 4. List the main parts of a prescription.
-5. What is a Schedule H1 drug, and what does the red vertical line on an antibiotic pack mean?
-6. What is the NLEM?
+5. In India, what is a Schedule H1 drug, and what does the red vertical line on an antibiotic pack mean?
+6. What is the WHO Model List of Essential Medicines, and what is India's version called?
 
 ## Answers
 1. Pharmacokinetics – what the body does to a drug (absorption, distribution, metabolism, excretion); pharmacodynamics – what the drug does to the body (its actions and effects).
@@ -126,7 +137,7 @@ Common abbreviations (OD, BD, TDS, QID, HS, AC, PC, SOS, STAT) are explained in 
 3. Enteric coating protects the stomach (or protects the drug from stomach acid), and sustained-release tablets release the drug slowly – crushing may cause stomach damage or release the whole dose at once, causing toxicity.
 4. Prescriber's details and registration number, date, patient's details, Rx, medicine name with strength and form, quantity, directions (dose, route, frequency, duration), prescriber's signature.
 5. A Schedule H1 drug is a prescription-only medicine (certain antibiotics, anti-TB and habit-forming drugs) with a red Rx and boxed warning, for which pharmacies keep a sales register. The red line means the antibiotic must only be used on a doctor's prescription.
-6. The National List of Essential Medicines – the list of medicines that meet India's priority health needs, many of which are price-controlled and given free in government facilities.
+6. The WHO's list of medicines that meet the priority health needs of populations, which countries use to make their own lists; India's version is the National List of Essential Medicines (NLEM), many of which are price-controlled and given free in government facilities.
 
 === Unit 2 – How Medicines Work and How the Body Handles Them: Study Notes
 ## What you will learn in this unit
@@ -184,7 +195,7 @@ Removal from the body, mainly by the **kidneys** in urine; also in bile and faec
 | Sex | Hormones and body composition can change responses |
 | **Pregnancy and breastfeeding** | Some drugs harm the developing baby (for example some anti-epileptics, isotretinoin, warfarin, some ACE inhibitors) or pass into breast milk – always check before use |
 | **Liver and kidney disease** | Drugs build up – lower doses or avoidance |
-| Genetics | Some people break down drugs faster or slower; some have inherited reactions (for example G6PD deficiency – common in parts of India – haemolysis with some antimalarials and other drugs) |
+| Genetics | Some people break down drugs faster or slower; some have inherited reactions (for example G6PD deficiency – common in Africa, the Mediterranean, the Middle East and South Asia – haemolysis with some antimalarials and other drugs) |
 | Other diseases | Heart failure, thyroid disease, malnutrition alter effects |
 | Other medicines, food, alcohol, tobacco | Interactions |
 | Time of administration | With or without food; morning or night |
@@ -224,7 +235,9 @@ Some medicines must not be stopped suddenly (steroids, anti-epileptics, beta-blo
 | Duplication | Two brands of the same drug (for example two paracetamol products, or a cold remedy containing paracetamol plus paracetamol tablets) |
 
 ## 5. Pharmacovigilance – reporting ADRs
-**Pharmacovigilance** is the science and activities of detecting, assessing, understanding and preventing adverse effects of medicines. India runs the **Pharmacovigilance Programme of India (PvPI)**, coordinated by the Indian Pharmacopoeia Commission. Health-care professionals and also patients can report suspected ADRs using the ADR reporting form, the ADR PvPI mobile app or the toll-free helpline (**1800-180-3024**).
+**Pharmacovigilance** is the science and activities of detecting, assessing, understanding and preventing adverse effects of medicines. Every country runs a national pharmacovigilance system, and reports from more than 150 countries are pooled in the **WHO Programme for International Drug Monitoring** (the Uppsala Monitoring Centre's VigiBase), so that rare reactions are noticed quickly. Health-care professionals – and in most countries patients too – can report suspected ADRs.
+
+> In India: the Pharmacovigilance Programme of India (PvPI), coordinated by the Indian Pharmacopoeia Commission, takes reports through the ADR reporting form, the ADR PvPI mobile app or the toll-free helpline 1800-180-3024.
 Your role: observe for and **report** any new or unexpected symptom after a medicine is started (rash, itching, swelling, breathing difficulty, dizziness, confusion, vomiting, diarrhoea, bleeding, yellow eyes, unusual tiredness) to the nurse or doctor immediately, and record it. Never assume "it is nothing". Make sure **allergies** are recorded and visible (allergy band, front of the file).
 
 ## Summary
@@ -234,7 +247,7 @@ Your role: observe for and **report** any new or unexpected symptom after a medi
 - Know the difference between side effects, ADRs, allergy, anaphylaxis and toxicity.
 - Some medicines cause tolerance and dependence and must not be stopped suddenly.
 - Watch for interactions, including duplicate brands and herbal products.
-- Report suspected ADRs promptly; PvPI collects reports nationally.
+- Report suspected ADRs promptly; national systems (PvPI in India) feed the WHO international database.
 
 ## Check your understanding
 1. Give two advantages and two disadvantages each of the oral and intravenous routes.
@@ -254,7 +267,7 @@ Your role: observe for and **report** any new or unexpected symptom after a medi
 5. A side effect is an expected, usually mild unwanted effect (for example drowsiness with an antihistamine); an allergic reaction is an immune reaction that may be serious (for example a rash or anaphylaxis after penicillin).
 6. Any three: steroids, anti-epileptics, beta-blockers, benzodiazepines, antidepressants, opioids.
 7. Any three: warfarin with aspirin (bleeding), iron with tea or milk (less absorption), alcohol with sedatives (excess drowsiness), metronidazole with alcohol (vomiting), two paracetamol brands (overdose).
-8. Report immediately to the nurse or doctor (do not give the next dose until reviewed), watch for swelling or breathing difficulty (anaphylaxis – emergency), and record it; it may be reported to PvPI.
+8. Report immediately to the nurse or doctor (do not give the next dose until reviewed), watch for swelling or breathing difficulty (anaphylaxis – emergency), and record it; it may be reported to the national pharmacovigilance programme (PvPI in India).
 
 === Unit 3 – Common Groups of Medicines: Study Notes
 ## What you will learn in this unit
@@ -276,20 +289,20 @@ Your role: observe for and **report** any new or unexpected symptom after a medi
 | Group | Examples | Care points |
 |---|---|---|
 | **Antibiotics** (antibacterials) | Penicillins (amoxicillin), cephalosporins (cefixime, ceftriaxone), macrolides (azithromycin), fluoroquinolones (ciprofloxacin), aminoglycosides (gentamicin), tetracyclines (doxycycline), metronidazole, cotrimoxazole | Work only on bacteria – **not on viruses** (colds, most sore throats, flu, most diarrhoea); **complete the course** as prescribed; check allergies (especially penicillin); watch for rash, diarrhoea; give at regular intervals |
-| Antivirals | Oseltamivir (flu), acyclovir (herpes, chickenpox), antiretrovirals (HIV), hepatitis B and C medicines | HIV medicines must be taken **every day for life** without missing doses – free through the National AIDS Control Programme |
+| Antivirals | Oseltamivir (flu), acyclovir (herpes, chickenpox), antiretrovirals (HIV), hepatitis B and C medicines | HIV medicines must be taken **every day for life** without missing doses – free in many countries (in India through the National AIDS Control Programme) |
 | Antifungals | Fluconazole, clotrimazole cream | Fungal infections of skin, mouth, vagina |
-| Antimalarials | Chloroquine, artemisinin-based combinations (ACT), primaquine | Follow the national malaria treatment guidelines; primaquine can cause haemolysis in G6PD deficiency |
-| **Anti-TB medicines** | Isoniazid, rifampicin, pyrazinamide, ethambutol (fixed-dose combinations) | Free under the National TB Elimination Programme; taken **daily for at least 6 months**; rifampicin turns urine, tears and sweat **orange-red** (harmless); report yellow eyes, vomiting, abdominal pain (liver), tingling (isoniazid – pyridoxine is given), vision changes (ethambutol); missing doses causes drug-resistant TB |
-| Anthelmintics | Albendazole | Deworming (national programme for children) |
+| Antimalarials | Chloroquine, artemisinin-based combinations (ACT), primaquine | Follow WHO and national malaria treatment guidelines; primaquine can cause haemolysis in G6PD deficiency |
+| **Anti-TB medicines** | Isoniazid, rifampicin, pyrazinamide, ethambutol (fixed-dose combinations) | Free under national TB programmes (WHO-recommended regimens; in India the National TB Elimination Programme); taken **daily for at least 6 months**; rifampicin turns urine, tears and sweat **orange-red** (harmless); report yellow eyes, vomiting, abdominal pain (liver), tingling (isoniazid – pyridoxine is given), vision changes (ethambutol); missing doses causes drug-resistant TB |
+| Anthelmintics | Albendazole | Deworming (WHO-recommended school and child programmes) |
 
 ### 2.1 Antimicrobial resistance (AMR)
-**AMR** happens when bacteria, viruses, fungi and parasites change so that medicines no longer work against them. Resistant infections are harder and costlier to treat and kill many people. India has a high burden of AMR. Causes include unnecessary antibiotic use (for viral infections), incomplete courses, self-medication with leftover antibiotics, buying antibiotics without prescription, poor infection control, and antibiotic use in animals.
+**AMR** happens when bacteria, viruses, fungi and parasites change so that medicines no longer work against them. Resistant infections are harder and costlier to treat; the WHO lists AMR as one of the top global public-health threats – bacterial AMR directly caused about 1.27 million deaths in 2019, and countries follow the WHO Global Action Plan on AMR (2015). South Asia, including India, has a high burden. Causes include unnecessary antibiotic use (for viral infections), incomplete courses, self-medication with leftover antibiotics, buying antibiotics without prescription, poor infection control, and antibiotic use in animals.
 Everyone can help:
 - Use antibiotics only when prescribed; never self-medicate or share.
 - Complete the prescribed course; do not keep leftovers.
 - Follow hand hygiene and infection-control practices.
 - Support vaccination (prevents infections).
-- Remember the **Red Line**: antibiotics are prescription-only.
+- Antibiotics are prescription-only (in India, remember the Red Line).
 
 ## 3. Heart and blood vessel medicines
 | Group | Examples | Uses | Care points |
@@ -347,7 +360,11 @@ Inhaler technique matters more than the medicine – a **spacer** helps most peo
 | Uterotonics | Oxytocin, misoprostol | Prevent and treat bleeding after childbirth (by trained staff) |
 
 ## 9. Vaccines and immunological products
-Vaccines prevent infection by preparing the immune system. India's **Universal Immunisation Programme** provides free vaccines (for example BCG, hepatitis B, OPV and IPV, pentavalent, rotavirus, PCV, measles–rubella, JE in some areas, DPT boosters, Td) to children and pregnant women. Vaccines must be kept in the **cold chain** at **+2 to +8 °C** (some are damaged by freezing); records of vaccination are kept (for example on the U-WIN digital platform). Common mild reactions: pain and swelling at the site, mild fever; report severe reactions (AEFI – adverse event following immunisation).
+Vaccines prevent infection by preparing the immune system. The WHO's **Essential Programme on Immunization** (and the Immunization Agenda 2030) recommends vaccines that every country gives free to children – for example BCG, hepatitis B, polio, DTP-containing (pentavalent), Hib, pneumococcal, rotavirus, measles–rubella and HPV – plus tetanus–diphtheria for pregnant women.
+
+> In India: the Universal Immunisation Programme gives these free (including JE in some areas); vaccination records are kept on the U-WIN digital platform.
+
+Vaccines must be kept in the **cold chain** at **+2 to +8 °C** (some are damaged by freezing); every vaccination is recorded. Common mild reactions: pain and swelling at the site, mild fever; report severe reactions (AEFI – adverse event following immunisation).
 Immunoglobulins (anti-rabies, anti-tetanus, anti-D) and **anti-snake venom** are other important products.
 
 ## 10. Emergency and high-alert medicines (awareness)
@@ -455,7 +472,9 @@ If an error happens: check the patient, inform the nurse/doctor immediately, fol
 | Home | Out of reach and sight of children; away from heat and humidity; insulin in the fridge door (not the freezer) |
 
 ## 5. Disposal of medicines
-- Expired, damaged or unused medicines in hospitals are disposed of according to the **Bio-Medical Waste Management Rules, 2016** – cytotoxic drugs and discarded medicines go into the **yellow** category waste for incineration; vials and ampoules (glass) as per the rules into the **blue** container (after disinfection where required); sharps into puncture-proof white containers.
+- Expired, damaged or unused medicines in hospitals are pharmaceutical waste (WHO category) and are disposed of according to national waste rules – usually high-temperature incineration; cytotoxic waste is kept separate; sharps go into puncture-proof containers.
+
+> In India: under the Bio-Medical Waste Management Rules, 2016, cytotoxic drugs and discarded medicines go into yellow category waste for incineration; glass vials and ampoules into the blue container (after disinfection where required); sharps into white puncture-proof containers.
 - Controlled drugs are destroyed only in the presence of authorised witnesses with records.
 - At home: do not throw medicines into drains, toilets or open garbage; return them to the pharmacy or a take-back programme where available, or follow local guidance.
 
@@ -590,7 +609,7 @@ Used for patients who cannot use inhalers well or in severe attacks: medicine so
 
 ### 5.3 Pregnancy and breastfeeding
 - Many medicines cross the placenta or enter breast milk. No medicine (including herbal products) should be taken in pregnancy without medical advice.
-- Iron and folic acid (IFA) and calcium are routinely given in pregnancy under the national programme; vaccination with Td is given.
+- The WHO recommends daily iron and folic acid (and calcium where diets are low in calcium) in pregnancy, and tetanus–diphtheria (Td) vaccination; in India these are given free under the national programme.
 - Report any medicine use by pregnant or breastfeeding women to the nurse or doctor.
 
 ## 6. Adherence
@@ -600,9 +619,9 @@ Ways to help:
 - Simple explanation of **why** each medicine is needed and what happens if it is missed.
 - Link doses to daily routines (after brushing teeth, with meals).
 - Pill organisers, blister packs, phone alarms, medicine calendars, family reminders.
-- Report side effects and cost problems so the doctor can adjust treatment (free medicines are available at government facilities and low-cost generics at Jan Aushadhi Kendras).
+- Report side effects and cost problems so the doctor can adjust treatment (free medicines are often available at government facilities, and generics are cheaper – in India at Jan Aushadhi Kendras).
 - Never shame the patient – ask in an open, non-judgemental way: "Many people find it hard to take tablets every day – how is it going for you?"
-- For TB, support **daily observed or digitally monitored treatment** and nutrition support schemes such as Ni-kshay Poshan Yojana.
+- For TB, support **daily observed or digitally monitored treatment** and nutrition support (in India, Ni-kshay Poshan Yojana).
 
 ## 7. Patient education about medicines
 Patients and carers should know (taught by the nurse, pharmacist or doctor; reinforced by you):
@@ -617,10 +636,10 @@ Patients and carers should know (taught by the nurse, pharmacist or doctor; rein
 Use simple language, pictures and the teach-back method; give a written schedule in the patient's language.
 
 ## 8. Self-medication, traditional remedies and online pharmacies
-- **Self-medication** with antibiotics, steroids, painkillers and "injections for quick relief" is common in India and causes harm, including antimicrobial resistance, stomach bleeding and kidney damage. Encourage patients to use medicines only on medical advice.
+- **Self-medication** with antibiotics, steroids, painkillers and "injections for quick relief" is common in many countries (including India) and causes harm, including antimicrobial resistance, stomach bleeding and kidney damage. Encourage patients to use medicines only on medical advice.
 - Many people also use **Ayurvedic, Unani, Siddha, homoeopathic and home remedies**. Ask about them respectfully and inform the doctor, because some interact with other medicines or contain harmful substances (for example some unregulated products have been found to contain steroids or heavy metals).
 - **Online pharmacies**: advise patients to buy only from licensed pharmacies, with a valid prescription for prescription medicines, and to check the packaging and expiry date.
-- Beware of **spurious and counterfeit medicines**: unusual packaging, spelling mistakes, very low prices, missing batch number or expiry date – report suspicions. Many medicine packs now carry a **QR code** (mandatory for top-selling brands) that can be scanned to check authenticity.
+- Beware of **spurious and counterfeit medicines**: unusual packaging, spelling mistakes, very low prices, missing batch number or expiry date – report suspicions. The WHO estimates that about 1 in 10 medical products in low- and middle-income countries is substandard or falsified. Many packs now carry a **QR code** or serial number that can be scanned to check authenticity (in India this is mandatory for top-selling brands).
 
 ## Summary
 - Assist with oral medicines only as authorised: upright, full glass of water, correct food timing, no crushing without approval, report refusals.
@@ -657,7 +676,7 @@ Practise these skills in the skills lab with dummy medicines and devices, and ob
 ## 1. Knowledge
 - Reads a prescription and identifies all its parts.
 - Identifies the generic name, brand name, strength, dosage form, batch number, manufacturing and expiry dates, schedule warnings and storage instructions on five medicine labels.
-- Explains Schedule H, H1 and X and the Red Line campaign.
+- Explains prescription-only, OTC and controlled medicines; and India's Schedules H, H1 and X and the Red Line campaign.
 - States the main uses and key side effects for 20 commonly used medicines.
 
 ## 2. Safety
@@ -684,7 +703,7 @@ Practise these skills in the skills lab with dummy medicines and devices, and ob
 - Role-plays a non-judgemental adherence conversation.
 
 ## 5. Reporting
-- ★ Recognises and reports a simulated adverse drug reaction; completes a PvPI ADR form (practice copy).
+- ★ Recognises and reports a simulated adverse drug reaction; completes a national ADR reporting form (in India the PvPI form – practice copy).
 - Completes an incident report for a simulated medication error.
 
 ## Self-check: am I ready?

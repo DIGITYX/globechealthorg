@@ -6,11 +6,12 @@ ALSO: Introduction to Healthcare
 - The meaning of health, illness and disease
 - What decides a person's health (determinants of health)
 - The levels of prevention
-- How health care in India is organised: primary, secondary and tertiary care
-- Public and private health services and the main national health schemes
+- How health systems are organised worldwide: primary, secondary and tertiary care, the WHO building blocks and universal health coverage
+- The main models of health financing around the world
+- A worked example: India's public and private health services and national schemes
 - The departments and services of a hospital
 
-> Why this matters to you: you are joining one of the largest workforces in the country. Knowing how the health system is organised helps you understand where your job fits, where to refer patients and how your work connects with that of doctors, nurses and other health workers.
+> Why this matters to you: you are joining the health workforce – one of the largest workforces in the world, with a global shortage the WHO estimates at about 10 million health workers by 2030. Knowing how the health system is organised helps you understand where your job fits, where to refer patients and how your work connects with that of doctors, nurses and other health workers.
 
 ## 1. Health and disease
 ### 1.1 Definition of health
@@ -49,7 +50,9 @@ Health is not "all or nothing". It is a **continuum** from excellent health thro
 | Occupational | Caused by work | Silicosis, noise-induced deafness, back injury |
 | Mental | Affects thinking, mood or behaviour | Depression, anxiety, schizophrenia |
 
-India now faces a "double burden": infectious diseases such as TB, malaria and diarrhoea are still common, while NCDs – heart disease, stroke, diabetes, cancer and chronic lung disease – cause most deaths.
+Worldwide, **NCDs cause about 74 % of all deaths** (WHO) – mainly heart disease, stroke, cancer, chronic lung disease and diabetes. Many low- and middle-income countries face a **"double burden"**: infectious diseases such as TB, malaria and diarrhoea are still common while NCDs are rising fast.
+
+> In India: NCDs now cause about two-thirds of deaths, while TB, malaria, dengue and diarrhoeal diseases remain important.
 
 ## 2. Determinants of health
 Many things outside the hospital decide how healthy a person is:
@@ -77,13 +80,40 @@ Allied health and care workers contribute at every level – teaching hygiene (p
 ## 4. Levels of health care
 | Level | Where | What it provides |
 |---|---|---|
-| **Primary care** | Health sub-centres / Ayushman Arogya Mandir (formerly Health and Wellness Centres), Primary Health Centres (PHC), urban PHCs, family doctors, clinics | First contact with the health system: common illnesses, maternal and child care, immunisation, family planning, screening for NCDs, health education |
-| **Secondary care** | Community Health Centres (CHC), sub-district and district hospitals | Specialists (medicine, surgery, obstetrics and gynaecology, paediatrics), operations, admissions, emergency care, laboratory and X-ray |
-| **Tertiary care** | Medical college hospitals, AIIMS, super-speciality hospitals | Advanced specialist care: heart surgery, cancer treatment, neurosurgery, transplants, ICUs; also teaching and research |
+| **Primary care** | Community health workers, health posts and primary health centres, family doctors (general practitioners), clinics | First contact with the health system: common illnesses, maternal and child care, immunisation, family planning, screening for NCDs, health education |
+| **Secondary care** | District and general hospitals, community hospitals | Specialists (medicine, surgery, obstetrics and gynaecology, paediatrics), operations, admissions, emergency care, laboratory and X-ray |
+| **Tertiary care** | University and teaching hospitals, super-speciality and national referral hospitals | Advanced specialist care: heart surgery, cancer treatment, neurosurgery, transplants, ICUs; also teaching and research |
 
 A good system works by **referral**: patients are treated at the lowest level that can manage them safely and are referred upward when needed, then referred back for follow-up.
 
-## 5. The public health system in India
+### 4.1 Primary health care and universal health coverage
+- The **Declaration of Alma-Ata (1978)** and the **Declaration of Astana (2018)** made **primary health care** the foundation of health systems everywhere: care that is close to people, affordable, and covers prevention, treatment, rehabilitation and palliative care.
+- **Universal health coverage (UHC)** means that everyone can use the quality health services they need **without suffering financial hardship**. It is target 3.8 of the United Nations **Sustainable Development Goals (SDG 3: "Good health and well-being")**, which all countries have agreed to reach by 2030.
+
+### 4.2 The WHO building blocks of a health system
+The WHO describes six building blocks that every health system needs:
+| Building block | Meaning |
+|---|---|
+| Service delivery | Safe, effective, people-centred care at every level |
+| Health workforce | Enough trained, well-distributed and motivated health workers |
+| Health information | Reliable data on health, services and results |
+| Medical products and technologies | Essential medicines, vaccines and equipment of good quality |
+| Financing | Enough money, raised fairly, so people are protected from heavy costs |
+| Leadership and governance | Policies, laws, regulation and accountability |
+
+### 4.3 How countries pay for health care
+| Model | How it works | Examples |
+|---|---|---|
+| Tax-funded national health service ("Beveridge" model) | The government pays for and mostly provides care from general taxes; free or low-cost at the point of use | UK (NHS), Sri Lanka, Nordic countries |
+| Social health insurance ("Bismarck" model) | Workers and employers pay into health insurance funds; providers may be public or private | Germany, France, Japan |
+| National health insurance | A single public insurer pays mainly private providers | Canada, South Korea, Taiwan |
+| Mixed / out-of-pocket | Public services exist, but many people pay directly when they use care; private insurance for some | Many low- and middle-income countries, including India; the USA uses a mix of private insurance and public programmes |
+
+High **out-of-pocket spending** pushes millions of families into poverty every year, which is why countries are expanding public insurance and free services as part of UHC.
+
+## 5. Worked example: the health system in India
+> In India: this section describes India's system in detail. If you work in another country, learn your own country's structure, schemes and emergency numbers in the same way.
+
 Health is mainly a **state subject** in India: states run most hospitals, while the central **Ministry of Health and Family Welfare (MoHFW)** sets national policy, funds national programmes and runs some institutions.
 
 ### 5.1 Rural health structure (approximate population norms)
@@ -91,7 +121,7 @@ Health is mainly a **state subject** in India: states run most hospitals, while 
 |---|---|---|---|
 | Sub-centre / Ayushman Arogya Mandir – SC | 5,000 | 3,000 | ANM (auxiliary nurse midwife), multipurpose health worker, Community Health Officer; first contact, immunisation, antenatal care |
 | Primary Health Centre (PHC) | 30,000 | 20,000 | Medical officer, nurses, pharmacist, lab technician; 4–6 beds |
-| Community Health Centre (CHC) | 1,20,000 | 80,000 | 4 specialists (physician, surgeon, obstetrician–gynaecologist, paediatrician); about 30 beds; referral unit |
+| Community Health Centre (CHC) | 120,000 | 80,000 | 4 specialists (physician, surgeon, obstetrician–gynaecologist, paediatrician); about 30 beds; referral unit |
 | Sub-district and district hospital | Sub-district / district | | Wide range of specialities, emergency, blood bank, operation theatre |
 
 At village level, the **ASHA** (Accredited Social Health Activist) – usually one per about 1,000 people – links families with health services. The **Anganwadi worker** (under the Integrated Child Development Services) provides nutrition and pre-school education. Village Health, Sanitation and Nutrition Committees plan local action.
@@ -129,7 +159,7 @@ A **hospital** is an institution that provides diagnosis, treatment, nursing car
 ### 6.1 Types of hospital
 - By ownership: government, private, trust/charitable, corporate.
 - By services: **general** (many specialities) or **speciality** (eye, cancer, maternity, mental health, orthopaedic).
-- By size and level: PHC, CHC, district hospital, teaching hospital.
+- By size and level: primary health centre, community or district hospital, teaching or tertiary hospital.
 
 ### 6.2 Main departments and services
 | Area | Examples |
@@ -137,7 +167,7 @@ A **hospital** is an institution that provides diagnosis, treatment, nursing car
 | Patient-care (clinical) departments | Outpatient department (OPD), emergency / casualty, inpatient wards, intensive care unit (ICU, ICCU, NICU, PICU), operation theatre (OT), labour room, dialysis unit, physiotherapy |
 | Diagnostic departments | Laboratory (pathology, biochemistry, microbiology), radiology and imaging (X-ray, ultrasound, CT, MRI), ECG, endoscopy |
 | Support services | Pharmacy, Central Sterile Supply Department (CSSD), blood bank, dietary (kitchen), laundry and linen, housekeeping, biomedical waste management, biomedical engineering, ambulance and transport, mortuary |
-| Administrative services | Front office and registration, medical records department (MRD), billing and insurance desk (TPA/PM-JAY), human resources, stores and purchase, IT, security |
+| Administrative services | Front office and registration, medical records department (MRD), billing and insurance desk, human resources, stores and purchase, IT, security |
 
 > Patients see the whole hospital through the person in front of them. Whether you work in the ward, the laboratory or at the front desk, your courtesy and care shape the patient's experience.
 
@@ -146,7 +176,9 @@ A **hospital** is an institution that provides diagnosis, treatment, nursing car
 - Symptoms are subjective, signs are objective.
 - Health depends on biology, lifestyle, environment, income, education and health services.
 - Prevention works at primordial, primary, secondary and tertiary levels.
-- Care is organised as primary, secondary and tertiary, linked by referral.
+- Care is organised as primary, secondary and tertiary, linked by referral; primary health care is the foundation (Alma-Ata 1978, Astana 2018).
+- Universal health coverage (SDG target 3.8) means quality care for everyone without financial hardship; the WHO lists six building blocks of a health system.
+- Countries pay for care through taxes, social insurance, national insurance or out-of-pocket payments.
 - India's public system runs from ASHA and sub-centres through PHC, CHC and district hospitals to medical colleges; key schemes include NHM and Ayushman Bharat.
 - Hospitals have clinical, diagnostic, support and administrative departments.
 
@@ -154,17 +186,19 @@ A **hospital** is an institution that provides diagnosis, treatment, nursing car
 1. Write the WHO definition of health.
 2. What is the difference between a sign and a symptom? Give two examples of each.
 3. Name the four levels of prevention with one example each.
-4. What services are provided at a CHC, and how many people does it serve in plain areas?
-5. What are the two pillars of Ayushman Bharat?
-6. Name four support services in a hospital.
+4. What is universal health coverage, and which Sustainable Development Goal includes it?
+5. Name the six WHO building blocks of a health system.
+6. In India's system, what services are provided at a CHC, and what are the two pillars of Ayushman Bharat?
+7. Name four support services in a hospital.
 
 ## Answers
 1. "Health is a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity."
 2. A symptom is felt and reported by the patient (pain, nausea); a sign is observed or measured by someone else (fever on a thermometer, swelling, rash, high BP).
 3. Primordial – tobacco-free laws; primary – immunisation; secondary – BP or cancer screening; tertiary – physiotherapy after stroke.
-4. Specialist care in medicine, surgery, obstetrics–gynaecology and paediatrics, about 30 beds, emergency, laboratory and X-ray, acting as a referral unit; it serves about 1,20,000 people in plain areas.
-5. Ayushman Arogya Mandir (comprehensive primary care centres) and Pradhan Mantri Jan Arogya Yojana (PM-JAY) health insurance up to ₹5 lakh per family per year.
-6. Any four: pharmacy, CSSD, blood bank, kitchen/dietary, laundry, housekeeping, biomedical waste management, biomedical engineering, ambulance, mortuary.
+4. Everyone can use the quality health services they need without financial hardship; it is target 3.8 of SDG 3 ("Good health and well-being").
+5. Service delivery, health workforce, health information, medical products and technologies, financing, leadership and governance.
+6. A CHC gives specialist care in medicine, surgery, obstetrics–gynaecology and paediatrics, about 30 beds, emergency, laboratory and X-ray, and acts as a referral unit for about 120,000 people in plain areas. Ayushman Bharat's two pillars are Ayushman Arogya Mandir (comprehensive primary care centres) and PM-JAY health insurance of up to ₹5 lakh per family per year.
+7. Any four: pharmacy, CSSD, blood bank, kitchen/dietary, laundry, housekeeping, biomedical waste management, biomedical engineering, ambulance, mortuary.
 
 === Unit 2 – The Health-care Team and the Allied Health Worker: Study Notes
 ## What you will learn in this unit
@@ -204,7 +238,9 @@ A **hospital** is an institution that provides diagnosis, treatment, nursing car
 The **patient and family** are the most important members of the team: good care is planned with them, not just for them.
 
 ## 2. Allied and healthcare professionals
-"Allied health" means health professions other than medicine and nursing that support diagnosis, treatment, rehabilitation and care. In India the **NCAHP Act, 2021** lists many professional groups, including medical laboratory and life sciences, trauma burn care and surgical/anaesthesia technology, physiotherapy, nutrition science, ophthalmic sciences, occupational therapy, community care and behavioural health, medical radiology imaging and therapeutic technology, medical technologists and physician associates, and health information management.
+"Allied health" means health professions other than medicine and nursing that support diagnosis, treatment, rehabilitation and care. The WHO and most countries recognise many allied health groups, including medical laboratory and life sciences, trauma burn care and surgical/anaesthesia technology, physiotherapy, nutrition science, ophthalmic sciences, occupational therapy, community care and behavioural health, medical radiology imaging and therapeutic technology, medical technologists and physician associates, and health information management.
+
+> In India: the National Commission for Allied and Healthcare Professions (NCAHP) Act, 2021 regulates the education and practice of these professions and lists the recognised professional groups.
 
 Allied health workers are trained through certificate, diploma and degree courses and through skill-development programmes.
 
@@ -291,7 +327,7 @@ At the change of shift, information about each patient is passed to the next tea
 
 ## Summary
 - Care is given by a team in which the patient and family are central.
-- Allied health professionals are regulated in India under the NCAHP Act, 2021.
+- Allied health professionals are regulated by national law in most countries (in India, the NCAHP Act, 2021).
 - Work only within your scope of practice; accept delegated tasks only if trained, and report back.
 - Good health workers are compassionate, honest, reliable, observant and respectful.
 - Report promptly using SBAR; give a clear handover.
@@ -475,7 +511,7 @@ Start with the **suffix**, then the **prefix**, then the **root**:
 
 ## 6. Spelling and pronunciation
 - One wrong letter changes the meaning: **ileum** (small intestine) and **ilium** (hip bone); **hypo**glycaemia and **hyper**glycaemia; **perineal** (between the legs) and **peroneal** (of the leg); **ureter** and **urethra**; **abduction** and **adduction**.
-- British spellings (used in Indian textbooks) and American spellings differ: haemorrhage / hemorrhage, oedema / edema, anaemia / anemia, diarrhoea / diarrhea, paediatrics / pediatrics, oesophagus / esophagus. Both are correct; be consistent in your workplace.
+- British spellings (used in the UK, India, Australia and many other countries) and American spellings differ: haemorrhage / hemorrhage, oedema / edema, anaemia / anemia, diarrhoea / diarrhea, paediatrics / pediatrics, oesophagus / esophagus. Both are correct; be consistent in your workplace.
 - Some letters are silent: "pn" in pneumonia sounds like "n"; "ps" in psychiatry sounds like "s"; "pt" in ptosis sounds like "t".
 - When unsure, **ask** and check – never guess at a word in a doctor's order or a report.
 
@@ -748,9 +784,11 @@ Some abbreviations have caused serious medication errors and are on "do-not-use"
 | Volume | 1 litre (L) = 1,000 millilitres (ml); 1 ml = 1 cc; 1 teaspoon ≈ 5 ml; 1 tablespoon ≈ 15 ml; 1 standard cup ≈ 200–250 ml |
 | Temperature | °C = (°F – 32) × 5/9; °F = (°C × 9/5) + 32. 37 °C = 98.6 °F; 38 °C = 100.4 °F |
 | Pressure | Blood pressure in millimetres of mercury (mmHg) |
-| Blood glucose | mg/dL (India); mmol/L in some countries (mg/dL ÷ 18 = mmol/L) |
+| Blood glucose | mg/dL (India, USA and others) or mmol/L (UK, Europe, Australia and others); mg/dL ÷ 18 = mmol/L |
 
-**Body mass index (BMI)** = weight in kg ÷ (height in metres)². For Indian adults, the recommended cut-offs are: below 18.5 underweight; 18.5–22.9 normal; 23–24.9 overweight; 25 and above obese.
+**Body mass index (BMI)** = weight in kg ÷ (height in metres)². WHO adult cut-offs: below 18.5 underweight; 18.5–24.9 normal; 25–29.9 overweight; 30 and above obese. Lower cut-offs are used for Asian populations because risk rises at lower weights.
+
+> In India: the recommended adult cut-offs are below 18.5 underweight; 18.5–22.9 normal; 23–24.9 overweight; 25 and above obese.
 
 ### 5.2 The 24-hour clock
 Hospitals record time in the 24-hour clock to avoid confusion between morning and evening.
@@ -779,7 +817,7 @@ For times after noon, add 12 to the hour (4 p.m. = 16:00).
 4. Expand: TPR, NPO, BD, TDS, HS, SOS, LAMA, MLC.
 5. Why should "U" not be written for "units"?
 6. Convert 39 °C to °F, 7:30 p.m. to the 24-hour clock, and 2.5 kg to grams.
-7. Calculate the BMI of a person who weighs 72 kg and is 1.60 m tall, and classify it for an Indian adult.
+7. Calculate the BMI of a person who weighs 72 kg and is 1.60 m tall, and classify it using the WHO and the Asian/Indian cut-offs.
 
 ## Answers
 1. Kidney, liver, bone, skin, nerve, bladder.
@@ -788,7 +826,7 @@ For times after noon, add 12 to the hour (4 p.m. = 16:00).
 4. Temperature, pulse, respiration; nothing by mouth; twice a day; three times a day; at bedtime; if necessary (one dose); left against medical advice; medico-legal case.
 5. It can be mistaken for a 0 or 4, so 10 U can be read as 100 – a ten-fold overdose (for example of insulin).
 6. 39 × 9/5 + 32 = 102.2 °F; 19:30; 2,500 g.
-7. 72 ÷ (1.6 × 1.6) = 72 ÷ 2.56 = 28.1 – obese by the Indian cut-off (25 and above).
+7. 72 ÷ (1.6 × 1.6) = 72 ÷ 2.56 = 28.1 – overweight by the WHO cut-off (25–29.9) and obese by the Asian/Indian cut-off (25 and above).
 
 === Unit 5 – Patient Rights, Ethics, Records and the Care Environment: Study Notes
 ## What you will learn in this unit
@@ -803,7 +841,11 @@ For times after noon, add 12 to the hour (4 p.m. = 16:00).
 > Why this matters to you: patients trust health workers with their bodies, their information and sometimes their lives. Respecting their rights, keeping accurate records and providing a safe environment is part of every task you do.
 
 ## 1. Patient rights
-The **Charter of Patients' Rights** prepared by the National Human Rights Commission and shared by the Ministry of Health and Family Welfare lists the rights that every patient in India should have. They include:
+Patients' rights are recognised internationally – in the **Universal Declaration of Human Rights**, the **World Medical Association's Declaration of Lisbon on the Rights of the Patient** and the WHO's patient-safety and people-centred-care guidance – and in national charters in most countries. The common rights are listed below (this list follows India's charter, which is one of the most detailed).
+
+> In India: the Charter of Patients' Rights was prepared by the National Human Rights Commission and adopted by the Ministry of Health and Family Welfare for all hospitals and clinics.
+
+Patients' rights include:
 1. Right to **information** about the illness, treatment and expected costs.
 2. Right to **records and reports** – copies of case papers and test reports.
 3. Right to **emergency medical care** without first demanding payment.
@@ -863,7 +905,9 @@ Types of consent:
 
 **Privacy** means protecting the patient's body and space: close doors and curtains, cover the patient during care, expose only the part being treated, knock before entering, and have a same-gender attendant present when appropriate.
 
-Personal information in hospital records is also protected under India's **Digital Personal Data Protection Act, 2023**, which requires organisations to collect, use and share personal data only for lawful purposes and to keep it secure.
+Personal and health information is also protected by **data-protection laws** in most countries (for example the EU's GDPR and the USA's HIPAA), which require organisations to collect, use and share personal data only for lawful purposes and to keep it secure.
+
+> In India: personal data is protected under the Digital Personal Data Protection Act, 2023.
 
 ## 5. Medico-legal basics
 - **Negligence** – failure to give the standard of care expected of a reasonably trained person, causing harm (for example not putting up bed rails for a confused patient as ordered, who then falls). Health workers can be held responsible.
@@ -871,7 +915,9 @@ Personal information in hospital records is also protected under India's **Digit
 - **False imprisonment** – unlawfully restraining a patient or stopping them from leaving.
 - **Defamation** – saying or writing false things that damage a person's reputation.
 - **Medico-legal cases (MLC)** – injuries from accidents, assault, burns, poisoning, suspected suicide attempts, sexual assault and other cases that involve the police. Keep all clothing, belongings and samples safely as directed; do not wash away evidence; record accurately.
-- **Mandatory reporting** – suspected child sexual abuse must be reported under the POCSO Act, 2012; report your concerns to your supervisor at once.
+- **Mandatory reporting** – in most countries suspected child abuse (and in many, abuse of vulnerable adults) must be reported; report your concerns to your supervisor at once.
+
+> In India: suspected child sexual abuse must be reported under the POCSO Act, 2012.
 - **Restraints** – physical restraints are used only on a doctor's order, as a last resort, with frequent checks and documentation.
 
 Protect yourself by working within your scope, following procedures, recording accurately and reporting promptly.
@@ -964,9 +1010,9 @@ Moving a patient within or between hospitals: prepare the patient, collect the r
 Practise each activity in the skills lab or during supervised clinical posting. Ask your trainer to observe you and sign when you can do it correctly without help.
 
 ## 1. Knowing your health system
-- Visit (or study) a nearby sub-centre / Ayushman Arogya Mandir, PHC or CHC and list the services and staff available.
-- Draw the referral pathway from an ASHA to a district hospital for a pregnant woman with danger signs.
-- Prepare a chart of national emergency and helpline numbers for your area.
+- Visit (or study) a nearby primary health centre and a district or community hospital (in India: a sub-centre / Ayushman Arogya Mandir, PHC or CHC) and list the services and staff available.
+- Draw the referral pathway from a community health worker (in India: the ASHA) to a district hospital for a pregnant woman with danger signs.
+- Prepare a chart of the emergency and helpline numbers for your country and area.
 
 ## 2. Hospital orientation
 - Draw a simple map of your training hospital showing the OPD, emergency, wards, ICU, OT, laboratory, radiology, pharmacy, CSSD, blood bank, waste storage area, fire exits and extinguishers.

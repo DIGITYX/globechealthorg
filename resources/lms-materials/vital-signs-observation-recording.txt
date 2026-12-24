@@ -249,12 +249,12 @@ At risk: newborns (especially low-birth-weight babies), older people (especially
 Care: move to a warm place, remove wet clothing, cover with dry warm blankets (including the head – but not the face), give warm (not hot) sweet drinks if fully conscious and able to swallow, warm the room. Handle gently. Do not rub the limbs or use very hot water bottles directly on the skin (risk of burns). Newborns: dry immediately after birth, skin-to-skin contact with the mother ("kangaroo mother care"), cover the head, delay the first bath. Severe hypothermia is an emergency.
 
 ## 5. Heat-related illness
-In hot Indian summers and heat waves, heat illness is common, especially in older people, children, outdoor workers, people with chronic illness and those on some medicines.
+In hot weather and heat waves – becoming more frequent worldwide with climate change – heat illness is common, especially in older people, children, outdoor workers, people with chronic illness and those on some medicines.
 | Condition | Signs | Action |
 |---|---|---|
 | Heat cramps | Painful muscle cramps after sweating | Rest in shade, ORS or salted lemon water, gentle stretching |
 | Heat exhaustion | Heavy sweating, weakness, dizziness, headache, nausea, fast weak pulse; temperature normal or slightly high | Move to a cool place, lie down with legs raised, loosen clothing, cool with wet cloths and a fan, give ORS or water if conscious; get help if not better in 30 minutes |
-| Heat stroke | Temperature 40 °C or more, **confusion, fits or unconsciousness**, hot skin (may be dry or sweaty), fast pulse | **Emergency – call 108/112.** Cool rapidly by any means: move to shade, remove clothes, spray or pour cool water, fan, ice packs to the neck, armpits and groin; nothing by mouth if confused |
+| Heat stroke | Temperature 40 °C or more, **confusion, fits or unconsciousness**, hot skin (may be dry or sweaty), fast pulse | **Emergency – call the emergency number (for example 112 in many countries, 911 in North America, 999 in the UK; 108 or 112 in India).** Cool rapidly by any means: move to shade, remove clothes, spray or pour cool water, fan, ice packs to the neck, armpits and groin; nothing by mouth if confused |
 
 ## 6. Thermometers
 | Type | Use | Notes |
@@ -417,7 +417,7 @@ Pulse oximeters and cardiac monitors show a heart rate. They are useful but can 
 
 The usual ratio of pulse to respirations in adults is about **4 : 1** (for example pulse 80, respiration 20).
 
-Fast breathing in a child is an important sign of **pneumonia**. Under the national guidelines for childhood illness (IMNCI), fast breathing is: 60 or more per minute under 2 months; 50 or more per minute from 2 to 12 months; 40 or more per minute from 1 to 5 years.
+Fast breathing in a child is an important sign of **pneumonia**. Under the WHO guidelines for childhood illness (IMCI – called IMNCI in India), fast breathing is: 60 or more per minute under 2 months; 50 or more per minute from 2 to 12 months; 40 or more per minute from 1 to 5 years.
 
 ### 2.2 Factors affecting respiration
 - **Increase**: exercise, fever, pain, anxiety, low oxygen, high altitude, anaemia, acidosis (for example diabetic ketoacidosis), lung and heart disease, sepsis.
@@ -483,7 +483,7 @@ People change their breathing when they know it is being watched. So:
 - Common errors and how to avoid them
 - Low BP, postural drop and hypertension care
 
-> Why this matters to you: about one in four adults in India has high blood pressure, and most do not know it. Accurate BP measurement – in the ward, clinic, health camp or home – is one of the most useful skills you will have. Wrong technique easily gives readings 10–20 mmHg too high or too low, leading to wrong treatment.
+> Why this matters to you: about one in three adults in the world has high blood pressure (WHO), and nearly half of them do not know it. Accurate BP measurement – in the ward, clinic, health camp or home – is one of the most useful skills you will have. Wrong technique easily gives readings 10–20 mmHg too high or too low, leading to wrong treatment.
 
 ## 1. Blood pressure
 **Blood pressure (BP)** is the pressure of the blood against the walls of the arteries.
@@ -497,7 +497,7 @@ BP depends on: **cardiac output** (heart rate × stroke volume), **peripheral re
 
 ## 2. Normal and abnormal values
 ### 2.1 Adults
-The International Society of Hypertension (2020) classification, widely used in India, for BP measured in the clinic:
+The International Society of Hypertension (2020) classification, used in many countries, for BP measured in the clinic (some countries, such as the USA, use lower cut-offs – follow your local guideline):
 | Category | Systolic (mmHg) | | Diastolic (mmHg) |
 |---|---|---|---|
 | Normal | Below 130 | and | below 85 |
@@ -622,8 +622,10 @@ If both arms cannot be used, BP may be measured on the **thigh** (popliteal arte
 
 ## 10. Hypertension – the care worker's role
 - Accurate measurement and recording; report high readings.
-- Health education: reduce salt (less than 5 g/day – about one teaspoon, including salt in pickles, papad, namkeen and processed foods), eat more fruit and vegetables, be active (at least 150 minutes of moderate activity a week), keep a healthy weight, stop tobacco, limit alcohol, manage stress, sleep well.
-- Encourage patients to take medicines regularly even when they feel well, and to attend follow-up; under the national NCD programme BP screening and medicines are provided free at government Ayushman Arogya Mandirs and hospitals.
+- Health education: reduce salt (less than 5 g/day – about one teaspoon, including salt in bread, pickles, sauces, salty snacks and processed foods), eat more fruit and vegetables, be active (at least 150 minutes of moderate activity a week), keep a healthy weight, stop tobacco, limit alcohol, manage stress, sleep well.
+- Encourage patients to take medicines regularly even when they feel well, and to attend follow-up; many countries provide BP screening and essential medicines free through primary health care.
+
+> In India: under the national NCD programme, BP screening (from age 30) and medicines are free at government Ayushman Arogya Mandirs and hospitals.
 - Teach correct home BP measurement with a validated digital device.
 
 ## Summary
@@ -779,8 +781,10 @@ Performed only by trained and authorised staff, following the glucometer instruc
 - For bed-bound adults, length may be measured lying flat or estimated from forearm (ulna) length or knee height using standard tables.
 
 ### 5.3 BMI and other measurements
-- **BMI = weight (kg) ÷ height (m)²**. Indian adult cut-offs: below 18.5 underweight; 18.5–22.9 normal; 23–24.9 overweight; 25 or above obese.
-- **Waist circumference** (midway between the lowest rib and the top of the hip bone, at the end of a normal breath): for Indian adults, a waist of 90 cm or more in men and 80 cm or more in women indicates increased risk of diabetes and heart disease.
+- **BMI = weight (kg) ÷ height (m)²**. WHO adult cut-offs: below 18.5 underweight; 18.5–24.9 normal; 25–29.9 overweight; 30 or above obese. Because Asian people develop diabetes and heart disease at lower weights, the WHO suggests lower action points for Asian populations (overweight from 23, obese from 27.5).
+
+> In India: national guidelines use 18.5–22.9 as normal, 23–24.9 as overweight and 25 or above as obese.
+- **Waist circumference** (midway between the lowest rib and the top of the hip bone, at the end of a normal breath): the WHO / International Diabetes Federation risk levels are 94 cm or more in men and 80 cm or more in women for Europeans, and 90 cm or more in men and 80 cm or more in women for South Asian, Chinese and Japanese people.
 - **Mid-upper arm circumference (MUAC)**: used to screen children aged 6–59 months for malnutrition – below 11.5 cm indicates severe acute malnutrition.
 - **Head circumference** in infants (around the widest part of the head above the eyebrows and ears).
 - Growth of children is plotted on **WHO growth charts**.
@@ -908,7 +912,7 @@ Practise each procedure on classmates and manikins in the skills lab until you a
 ## 9. Height, weight and I/O
 - Checks the scale reads zero; weighs without shoes, same time and clothing.
 - Measures height correctly with a stadiometer.
-- Calculates BMI and classifies it using Indian cut-offs.
+- Calculates BMI and classifies it using WHO and the local (for example Asian/Indian) cut-offs.
 - ★ Measures output in a graduated jug at eye level; records intake and output at the time; totals the chart for the shift.
 
 ## 10. Early warning score and reporting

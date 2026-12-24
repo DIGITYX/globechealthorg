@@ -512,26 +512,53 @@ Items must always move in **one direction – from dirty to clean to sterile** �
 
 === Unit 4 – Biomedical Waste Management: Study Notes
 ## What you will learn in this unit
-- What biomedical waste is and why it must be handled carefully
-- The main points of India's Bio-Medical Waste Management Rules, 2016 (as amended)
-- The colour-coding system – yellow, red, white and blue
+- What health-care (biomedical) waste is and why it must be handled carefully
+- The WHO categories of health-care waste and the international principles of safe management
+- How a national law applies them – India's Bio-Medical Waste Management Rules, 2016, as a worked example
+- Colour-coding of bags and containers (and why you must learn your own country's and hospital's code)
 - Safe handling of sharps
 - Segregation, storage, transport, treatment and disposal
 - Records and the annual report
 - First aid and post-exposure prophylaxis after a needle-stick injury
 
 ## 1. What is biomedical waste?
-**Biomedical waste (BMW)** is any waste generated during the diagnosis, treatment or immunisation of humans or animals, or in research and biological testing. It includes used dressings, swabs, gloves, syringes, needles, IV sets, catheters, body parts, blood bags, culture plates, expired medicines and chemical waste.
+**Health-care waste** – called **biomedical waste (BMW)** in many countries – is any waste generated during the diagnosis, treatment or immunisation of humans or animals, or in research and biological testing. It includes used dressings, swabs, gloves, syringes, needles, IV sets, catheters, body parts, blood bags, culture plates, expired medicines and chemical waste.
 
-About **75–90 %** of the waste from a hospital is general waste – similar to household waste (paper, food leftovers, packaging) – and is not hazardous. Only about **10–25 %** is hazardous biomedical waste. Correct **segregation at the point of generation** keeps the two apart. If infected waste is mixed with general waste, all of it becomes infected and dangerous.
+According to the WHO, about **85 %** (range 75–90 %) of the waste from a hospital is general waste – similar to household waste (paper, food leftovers, packaging) – and is not hazardous. Only about **15 %** (10–25 %) is hazardous. Correct **segregation at the point of generation** keeps the two apart. If infected waste is mixed with general waste, all of it becomes infected and dangerous.
 
 Dangers of poorly managed waste:
 - Needle-stick injuries and infection (HBV, HCV, HIV) to healthcare workers, cleaners, waste handlers and rag-pickers
 - Spread of infection in the community; reuse of syringes and needles by illegal recyclers
 - Pollution of soil, water and air (burning plastics releases toxic dioxins)
-- Legal penalties for the hospital under the Environment (Protection) Act, 1986
+- Legal penalties for the hospital under national environmental and waste laws
 
-## 2. Bio-Medical Waste Management Rules, 2016 (India)
+## 2. The international framework (WHO)
+The WHO handbook **"Safe management of wastes from health-care activities"** is the main international guide; most countries base their laws on it. International agreements also apply: the **Basel Convention** (movement of hazardous waste between countries), the **Stockholm Convention** (reducing dioxins and furans from burning waste) and the **Minamata Convention on Mercury** (phasing out mercury thermometers and BP instruments).
+
+### 2.1 WHO categories of health-care waste
+| Category | Examples |
+|---|---|
+| **Sharps** | Needles, syringes with fixed needles, scalpels, blades, lancets, broken glass |
+| **Infectious** | Items soiled with blood or body fluids, laboratory cultures and stocks, waste from isolation wards, used dialysis equipment |
+| **Pathological** | Human tissues, organs, body parts, placenta, foetuses, unused blood products |
+| **Pharmaceutical** (including **cytotoxic**) | Expired or unused medicines and vaccines; cytotoxic (anti-cancer) drugs and items contaminated with them |
+| **Chemical** | Laboratory reagents, disinfectants, solvents, film developer, batteries, **mercury** from broken thermometers |
+| **Radioactive** | Waste from nuclear medicine and radiotherapy (handled by specialised staff under radiation-safety law) |
+| **Non-hazardous (general)** | Paper, packaging, food waste – like household waste |
+
+### 2.2 International principles
+- **Segregate at the point of generation** – the single most important step everywhere in the world.
+- **Waste hierarchy**: prevent and reduce waste first, then reuse safely, recycle, treat, and finally dispose.
+- **"Duty of care"** and **"polluter pays"** – the facility that produces waste is responsible for it until it is safely disposed of.
+- Prefer **non-burn treatment** (autoclave, microwave) where possible, because burning plastics releases toxic dioxins.
+- Protect workers: training, PPE, **hepatitis B vaccination** and a clear post-exposure plan.
+
+### 2.3 Colour codes differ between countries
+The WHO recommends a simple scheme (for example **yellow** for infectious and pathological waste, **yellow or other marked puncture-proof containers for sharps**, **brown** for chemical and pharmaceutical waste, **black** for general waste), but each country sets its own legal code – the same colour can mean different things in different countries. **Always learn and follow the colour chart of your country and your hospital.** The rest of this unit uses India's rules as a detailed worked example.
+
+## 3. Worked example: India's Bio-Medical Waste Management Rules, 2016
+> In India: biomedical waste is controlled by the Bio-Medical Waste Management Rules, 2016 (amended 2018 and 2019) under the Environment (Protection) Act, 1986. The points below apply to every facility in India.
+
 These rules were notified by the Ministry of Environment, Forest and Climate Change and amended in 2018 and 2019. The **Central Pollution Control Board (CPCB)** and the **State Pollution Control Boards/Committees** enforce them. Key points:
 - They apply to **every** place that generates biomedical waste: hospitals, nursing homes, clinics, dispensaries, laboratories, blood banks, AYUSH hospitals, veterinary hospitals, health camps and vaccination camps.
 - The occupier (head of the institution) is responsible for safe handling and must obtain **authorisation** from the State Pollution Control Board.
@@ -545,8 +572,8 @@ These rules were notified by the Ministry of Environment, Forest and Climate Cha
 - Major accidents (for example a spill or a fire involving BMW) must be reported.
 - Liquid waste must be segregated and treated before release into drains.
 
-## 3. Colour coding and categories
-Under the 2016 rules, biomedical waste is segregated into **four colour categories** (yellow, red, white and blue). General (non-hazardous) waste goes into separate **black** (or green, for wet/compostable) bins as per local municipal rules – never into the BMW bags.
+### 3.1 India's colour coding and categories
+Under India's 2016 rules, biomedical waste is segregated into **four colour categories** (yellow, red, white and blue). General (non-hazardous) waste goes into separate **black** (or green, for wet/compostable) bins as per local municipal rules – never into the BMW bags.
 
 | Category | Container | Types of waste | Treatment / disposal |
 |---|---|---|---|
@@ -564,7 +591,7 @@ Important practical rules:
 - Keep bins with **foot-operated (pedal) lids** near the point of care.
 - Put a **colour-coding chart** above every set of bins.
 
-## 4. Sharps handling
+## 4. Sharps handling (all countries)
 Sharps cause most of the serious injuries from biomedical waste. Rules:
 - **Never recap** a used needle. (If recapping cannot be avoided for a specific procedure, use the one-handed "scoop" technique as trained.)
 - Never bend, break or remove needles by hand.
@@ -594,7 +621,7 @@ The person who creates the waste puts it into the correct coloured container **a
 - Liquid waste (for example from laboratories and washing) is treated before discharge into the drain system.
 
 ## 6. Records and annual report
-The institution must keep:
+Every country requires records of waste. Under India's rules the institution must keep:
 - **Daily records** of the quantity (kg) of each category of waste generated and handed over to the CBWTF, with bar-code details.
 - **Training records** of staff (induction and annual), and **immunisation records** (hepatitis B, tetanus).
 - Records of **needle-stick injuries** and other accidents, and the action taken.
@@ -618,34 +645,38 @@ The doctor will:
 - Record the details: date and time, how it happened, the device, depth of injury, amount of blood, and the source patient.
 - Assess the **risk**: deep injury, visible blood on the device, a needle that was in a vein or artery, and a source with high viral load mean higher risk.
 - With consent and counselling, test the **source patient** (HIV, HBsAg, anti-HCV) and the **exposed worker** (baseline tests).
-- **HIV PEP**: if indicated, antiretroviral medicines are given for **28 days**, following the national (NACO) guidelines – the doctor decides the drugs. Follow-up HIV tests are done (for example at 6 weeks and 3 months, as per current guidelines).
+- **HIV PEP**: if indicated, antiretroviral medicines are given for **28 days**, following WHO and national guidelines – the doctor decides the drugs.
+> In India: occupational PEP follows the National AIDS Control Organisation (NACO) guidelines; PEP medicines are available free at government ART centres and designated hospitals. Follow-up HIV tests are done (for example at 6 weeks and 3 months, as per current guidelines).
 - **Hepatitis B**: depends on the worker's vaccination status and antibody level – a vaccinated worker with protective antibodies needs nothing more; others may need a booster or the full vaccine course and **hepatitis B immunoglobulin (HBIG)**, ideally within 24 hours (up to 7 days).
 - **Hepatitis C**: there is no PEP; follow-up testing allows early treatment if infection occurs.
 - During follow-up the worker should practise safe sex, not donate blood, and get counselling and support. The information is **confidential**.
 - An **incident report** is filled in so that the cause can be found and future injuries prevented (for example by providing safety devices or more sharps containers).
 
 ## Summary
-- Biomedical waste is hazardous; general waste is not – segregate at the source.
-- BMW Rules 2016: authorisation, segregation, pre-treatment of lab waste, 48-hour storage limit, bar-coding, training, records for 5 years, annual report by 30 June.
-- Yellow – anatomical and soiled waste, expired medicines, chemical waste; Red – contaminated recyclable plastics and gloves; White – sharps in puncture-proof containers; Blue – glassware and metal implants.
+- About 85 % of hospital waste is general and 15 % hazardous (WHO); segregate at the source.
+- WHO categories: sharps, infectious, pathological, pharmaceutical/cytotoxic, chemical, radioactive and general; colour codes differ by country – follow your own.
+- India's BMW Rules 2016: authorisation, segregation, pre-treatment of lab waste, 48-hour storage limit, bar-coding, training, records for 5 years, annual report by 30 June.
+- India's colour code: Yellow – anatomical and soiled waste, expired medicines, chemical waste; Red – contaminated recyclable plastics and gloves; White – sharps in puncture-proof containers; Blue – glassware and metal implants.
 - Never recap needles; dispose of sharps at the point of use; fill containers only to three-quarters.
 - After a needle-stick: wash with soap and water, do not squeeze, report at once; PEP for HIV ideally within 2 hours (max 72 hours) for 28 days; HBV protection by vaccine/HBIG.
 
 ## Check your understanding
-1. Which colour bag or container would you use for: (a) a blood-soaked dressing, (b) a used IV set, (c) a used needle, (d) a broken glass ampoule, (e) used gloves?
-2. What is the maximum time untreated biomedical waste may be stored?
-3. Why should bags and sharps containers be filled only up to three-quarters?
-4. List the first-aid steps after a needle-stick injury.
-5. Within how many hours should HIV post-exposure prophylaxis ideally be started, and what is the latest?
-6. To whom and by what date is the annual biomedical waste report submitted?
+1. Name the WHO categories of health-care waste and give one example of each.
+2. Using India's colour code, which colour bag or container would you use for: (a) a blood-soaked dressing, (b) a used IV set, (c) a used needle, (d) a broken glass ampoule, (e) used gloves?
+3. Under India's rules, what is the maximum time untreated biomedical waste may be stored?
+4. Why should bags and sharps containers be filled only up to three-quarters?
+5. List the first-aid steps after a needle-stick injury.
+6. Within how many hours should HIV post-exposure prophylaxis ideally be started, and what is the latest?
+7. Under India's rules, to whom and by what date is the annual biomedical waste report submitted?
 
 ## Answers
-1. (a) Yellow; (b) Red; (c) White puncture-proof container; (d) Blue cardboard box/container; (e) Red.
-2. 48 hours.
-3. To allow safe closing and tying without pressing the waste, and to prevent sharps sticking out, spills and injuries.
-4. Stay calm, stop safely; wash the wound with soap and running water and let it bleed; do not squeeze, scrub, suck or apply bleach; rinse eyes or mouth with plenty of water if splashed; report immediately to the supervisor/PEP doctor; fill an incident report.
-5. Ideally within 2 hours; not later than 72 hours.
-6. To the State Pollution Control Board (or Committee), by 30 June each year, for the previous calendar year.
+1. Sharps (needles), infectious (blood-soaked dressing), pathological (placenta), pharmaceutical/cytotoxic (expired tablets, anti-cancer drugs), chemical (laboratory reagents, mercury), radioactive (nuclear medicine waste), general (paper, food waste).
+2. (a) Yellow; (b) Red; (c) White puncture-proof container; (d) Blue cardboard box/container; (e) Red.
+3. 48 hours.
+4. To allow safe closing and tying without pressing the waste, and to prevent sharps sticking out, spills and injuries.
+5. Stay calm, stop safely; wash the wound with soap and running water and let it bleed; do not squeeze, scrub, suck or apply bleach; rinse eyes or mouth with plenty of water if splashed; report immediately to the supervisor/PEP doctor; fill an incident report.
+6. Ideally within 2 hours; not later than 72 hours.
+7. To the State Pollution Control Board (or Committee), by 30 June each year, for the previous calendar year.
 
 === Unit 5 – Patient & Workplace Safety: Study Notes
 ## What you will learn in this unit
@@ -665,7 +696,7 @@ The doctor will:
 Most errors do not happen because one person is careless. They happen when **systems** have weak points: unclear communication, tired staff, similar-looking medicines, missing checks. Safe hospitals build **safety barriers** (checklists, identification bands, double checks) and encourage everyone to speak up.
 
 ### 1.1 International Patient Safety Goals (IPSG)
-The International Patient Safety Goals, published by Joint Commission International and used together with WHO patient-safety guidance (and reflected in India's NABH standards), set six priorities:
+The International Patient Safety Goals, published by Joint Commission International and used together with WHO patient-safety guidance set six priorities that hospitals around the world follow:
 | Goal | What it means in daily work |
 |---|---|
 | 1. Identify patients correctly | Use at least two identifiers before every care activity |
@@ -674,6 +705,8 @@ The International Patient Safety Goals, published by Joint Commission Internatio
 | 4. Ensure safe surgery | Correct site, correct procedure, correct patient – site marking and the WHO Surgical Safety Checklist |
 | 5. Reduce the risk of healthcare-associated infections | Hand hygiene programme (Units 1–3) |
 | 6. Reduce the risk of patient harm resulting from falls | Fall-risk assessment and prevention |
+
+> In India: hospital accreditation by NABH (National Accreditation Board for Hospitals & Healthcare Providers) includes these patient-safety goals; many Indian hospitals are also JCI-accredited.
 
 ## 2. Correct patient identification
 Wrong-patient errors can be deadly: a wrong blood transfusion, a medicine given to the wrong person, a wrong specimen label, or the wrong diet.

@@ -3,7 +3,7 @@ SUBJECT: Nutrition, Elimination & Mobility Care
 === Unit 1 – Nutrition and Helping Patients to Eat and Drink: Study Notes
 ## What you will learn in this unit
 - Why nutrition matters in illness and recovery
-- A balanced diet using Indian foods
+- A balanced diet using local foods (WHO healthy-diet principles, with Indian examples)
 - Malnutrition – how to recognise and screen for it
 - Hospital and therapeutic diets
 - How to help patients eat and drink safely
@@ -20,7 +20,7 @@ SUBJECT: Nutrition, Elimination & Mobility Care
 - Water is needed for every body process; dehydration causes confusion, constipation, urinary infection, kidney injury and falls.
 
 ## 2. A balanced diet
-A balanced diet contains the right amounts of all nutrients from a variety of foods. The **National Institute of Nutrition (ICMR-NIN)** dietary guidelines for Indians recommend getting food from several groups every day:
+A balanced diet contains the right amounts of all nutrients from a variety of foods. The **WHO healthy-diet guidance** and every country's food-based dietary guidelines (for example the US "MyPlate", the UK "Eatwell Guide" and India's ICMR-NIN guidelines) agree on the same basics: eat from several food groups every day, mostly plant foods, with limited salt, sugar and unhealthy fats. Use foods that are local, affordable and culturally acceptable to the patient. The examples below are common South Asian foods; substitute the local equivalent elsewhere.
 | Food group | Examples | Main nutrients |
 |---|---|---|
 | Cereals and millets | Rice, wheat (atta, chapati), jowar, bajra, ragi, oats | Energy (carbohydrates), some protein, B vitamins, fibre (whole grains) |
@@ -31,10 +31,12 @@ A balanced diet contains the right amounts of all nutrients from a variety of fo
 | Nuts, seeds and fats/oils | Groundnuts, sesame, flax seeds, cooking oils, ghee (in moderation) | Energy, essential fats, vitamin E |
 | Water | Plain water, buttermilk, soups, coconut water | Hydration |
 
-Healthy-eating messages: half the plate vegetables and fruits; whole grains and millets; a pulse or protein food at each main meal; limit **salt** (less than 5 g a day), **sugar** and fried or highly processed foods; drink enough water (about 8–10 glasses a day for most adults, unless restricted); use iodised salt.
+Healthy-eating messages: half the plate vegetables and fruits; whole grains and millets; a pulse or protein food at each main meal; limit **salt** (less than 5 g a day), **sugar** and fried or highly processed foods; drink enough water (about 8–10 glasses a day for most adults, unless restricted); use iodised salt. These match the WHO recommendations: at least 400 g of fruit and vegetables a day, free sugars below 10 % of energy (ideally below 5 %), salt below 5 g a day.
+
+> In India: the ICMR-National Institute of Nutrition "Dietary Guidelines for Indians" (2024) recommend "My Plate for the Day" – about half the plate vegetables and fruits, with cereals and millets, pulses, nuts and milk making up the rest.
 
 ## 3. Malnutrition
-**Malnutrition** means poor nutrition – either **undernutrition** (too little energy, protein or nutrients) or **overnutrition** (overweight and obesity). Both are common in India.
+**Malnutrition** means poor nutrition – either **undernutrition** (too little energy, protein or nutrients) or **overnutrition** (overweight and obesity). Both are common worldwide – the WHO calls this the "double burden of malnutrition", and many countries (including India) have both at the same time.
 
 ### 3.1 Signs of undernutrition
 Weight loss, loose clothes or dentures, thin arms and legs, low BMI, weakness, tiredness, poor wound healing, pressure ulcers, frequent infections, pale skin and nails (anaemia), swelling (in severe protein deficiency), dry hair and skin, low mood.
@@ -125,7 +127,7 @@ Record on the **food chart**: date, time, what was offered, how much was eaten, 
 
 ## Summary
 - Good nutrition and hydration speed recovery, healing and immunity.
-- A balanced Indian diet includes cereals and millets, pulses, milk, vegetables, fruits, nuts and enough water, with limited salt, sugar and fried foods.
+- A balanced diet (WHO and national guidelines) includes cereals and millets, pulses, milk, vegetables, fruits, nuts and enough water, with limited salt, sugar and fried foods.
 - Screen for malnutrition (MUST), weigh accurately, record intake and report.
 - Give the right therapeutic diet and respect religious and allergy requirements.
 - Prepare the patient, sit upright, sit at eye level, small mouthfuls, no rushing, watch for choking, upright 30 minutes after.
@@ -133,7 +135,7 @@ Record on the **food chart**: date, time, what was offered, how much was eaten, 
 
 ## Check your understanding
 1. List five reasons why nutrition is important in illness.
-2. Name the food groups in a balanced diet with an Indian example of each.
+2. Name the food groups in a balanced diet with a local example of each.
 3. List six signs of undernutrition.
 4. What are the three steps of MUST?
 5. Which diet would you expect for a patient with heart failure and swelling, and for a patient with diabetes?
@@ -204,7 +206,9 @@ IV fluids (for example normal saline, Ringer's lactate, dextrose) are prescribed
 **Never** adjust, start, stop, disconnect or flush an IV line unless you are trained and authorised.
 
 ## 5. Oral rehydration solution (ORS)
-ORS replaces water and salts lost in diarrhoea and vomiting and has saved millions of children's lives. The WHO / UNICEF **low-osmolarity ORS** is supplied free through government health facilities and ASHAs.
+ORS replaces water and salts lost in diarrhoea and vomiting and has saved millions of children's lives. The WHO / UNICEF **low-osmolarity ORS** is the international standard, usually given together with **zinc** for children.
+
+> In India: ORS and zinc are supplied free through government health facilities, ASHAs and Anganwadi centres.
 - Dissolve **one packet in exactly 1 litre of clean drinking water** (boiled and cooled if water safety is uncertain); do not add sugar or salt; do not boil the solution.
 - Use within **24 hours**; make a fresh batch after that.
 - Give small frequent sips with a cup and spoon; if the child vomits, wait 10 minutes and continue more slowly.
@@ -670,7 +674,7 @@ Prevention:
 Practise each skill in the skills lab, then under supervision in the ward. Your trainer will sign each skill when you perform it safely and correctly. Critical steps are marked ★.
 
 ## 1. Nutrition and feeding
-- Plans a balanced day's menu from Indian foods and a low-salt and a diabetic variation.
+- Plans a balanced day's menu from local foods and a low-salt and a diabetic variation.
 - Weighs a patient accurately and calculates BMI and a MUST score.
 - ★ Checks the correct diet and allergies before serving.
 - ★ Positions the patient upright and sits at eye level to feed; small mouthfuls; checks the mouth is clear; watches for signs of aspiration.

@@ -9,17 +9,19 @@ SUBJECT: Home Care Practice
 - Working with families and respecting the home
 - Documentation and communication in home care
 
-> Why this matters to you: more and more patients in India are cared for at home – after hospital discharge, with chronic illness, disability, old age, or at the end of life. Home care workers are trusted to work alone inside people's homes, so skill, honesty and judgement are essential.
+> Why this matters to you: more and more patients around the world are cared for at home – after hospital discharge, with chronic illness, disability, old age, or at the end of life. Home care workers are trusted to work alone inside people's homes, so skill, honesty and judgement are essential.
 
 ## 1. What is home health care?
 **Home health care** is the provision of health and personal care services to people in their own homes. It aims to help people recover, stay as independent as possible, manage long-term conditions, avoid unnecessary hospital admissions, and live and die with dignity in familiar surroundings.
 
-### 1.1 Why home care is growing in India
+### 1.1 Why home care is growing worldwide
 - A growing number of older people, many living alone or with an elderly spouse as children work in other cities or abroad.
 - More people living with chronic diseases (diabetes, heart disease, stroke, cancer, kidney disease, COPD).
 - Shorter hospital stays and the high cost of hospital care.
 - Patients' wish to recover and be cared for at home.
-- Growth of private home-care agencies and government home-based care programmes (for example home visits by ASHAs and ANMs, home-based newborn care, palliative care and geriatric home-care services under national programmes).
+- Growth of private home-care agencies and government home-based care programmes; the WHO promotes community-based long-term care and palliative care as part of universal health coverage.
+
+> In India: government home-based care includes home visits by ASHAs and ANMs, home-based newborn care, and palliative and geriatric home-care services under national programmes.
 
 ### 1.2 Advantages and challenges
 | Advantages | Challenges |
@@ -92,14 +94,14 @@ In home care, records are especially important because different workers and the
 - Know whom to call for help, day and night, and keep the numbers saved.
 
 ## Summary
-- Home health care provides health and personal care in the patient's home; it is growing rapidly in India.
+- Home health care provides health and personal care in the patient's home; it is growing rapidly worldwide.
 - Services include personal care, nursing, elder care, post-hospital care, mother and newborn care, rehabilitation, palliative care and tele-health.
 - The care plan guides what the home care worker does; work within your training and role.
 - Respect the home, belongings, customs and privacy; work positively and neutrally with families.
 - Document every visit accurately and report changes promptly.
 
 ## Check your understanding
-1. Give five reasons why home care is growing in India.
+1. Give five reasons why home care is growing.
 2. List four advantages and four challenges of home care.
 3. Name eight typical duties of a home care worker.
 4. List five tasks a home care worker must not do.
@@ -136,12 +138,12 @@ In home care, records are especially important because different workers and the
 Home care workers travel alone and enter unfamiliar homes. Your safety comes first.
 - Make sure your agency or supervisor knows your **schedule** and where you are; check in and out as per policy (app or phone call).
 - Travel in daylight where possible; use safe, known routes and reliable transport; avoid isolated short cuts.
-- Carry a charged phone with emergency numbers (**112**, agency, supervisor) on speed dial; carry minimal cash and no valuables.
+- Carry a charged phone with emergency numbers (the national emergency number – **112** in India – agency, supervisor) on speed dial; carry minimal cash and no valuables.
 - Wear your uniform and ID; dress modestly and practically.
 - Before entering, observe: is the home safe? Are there aggressive animals (ask for dogs to be tied up), intoxicated or threatening people, or signs of violence?
 - Inside: note the exits; keep your bag and phone with you; stay alert.
-- If you feel **unsafe** at any time – threats, harassment, weapons, drunk or aggressive behaviour, sexual advances – **leave immediately**, go to a safe place, and inform your supervisor (and police on 112 if needed). Your safety is more important than completing the visit.
-- Report every incident of harassment or violence; you have the right to work free of sexual harassment (POSH Act, 2013).
+- If you feel **unsafe** at any time – threats, harassment, weapons, drunk or aggressive behaviour, sexual advances – **leave immediately**, go to a safe place, and inform your supervisor (and the police on the emergency number if needed). Your safety is more important than completing the visit.
+- Report every incident of harassment or violence; you have the right to work free of sexual harassment (ILO Convention 190; in India the POSH Act, 2013).
 
 ## 3. Steps of a home visit
 ### 3.1 Arrival
@@ -168,7 +170,7 @@ Home care workers travel alone and enter unfamiliar homes. Your safety comes fir
 |---|---|
 | General safety | Clutter, loose rugs, wires, poor lighting, steep stairs, unsafe electrical wiring, gas cylinders and stoves |
 | Bedroom | Bed height, access to both sides for care, space for a commode or wheelchair, lighting, ventilation |
-| Bathroom and toilet | Slippery floors, grab bars, Indian or western toilet, need for a commode or raised seat, hot water safety |
+| Bathroom and toilet | Slippery floors, grab bars, squat (Indian-style) or sitting (western) toilet, need for a commode or raised seat, hot water safety |
 | Hygiene | Water supply, hand washing facilities, cleanliness, pests (mosquitoes, flies, rats) |
 | Equipment | Hospital bed, air mattress, oxygen concentrator or cylinder, wheelchair – working and used safely |
 | Supplies | Linen, adult diapers, gloves, medicines, food |
@@ -245,7 +247,7 @@ Waste from home care (dressings, diapers, gloves, used syringes and lancets, exp
 
 ## Answers
 1. Any six: share schedule and check in/out; travel in daylight and safe routes; charged phone with emergency numbers; minimal valuables; uniform and ID; observe before entering; know the exits; keep bag and phone with you; leave if unsafe; report incidents.
-2. Stay calm, do not argue, leave immediately to a safe place, inform the supervisor and call 112 if needed, and report the incident in writing.
+2. Stay calm, do not argue, leave immediately to a safe place, inform the supervisor and call the emergency number if needed, and report the incident in writing.
 3. Greet and show ID, follow customs, hand hygiene, ask about changes, assess the patient and environment, give planned care, teach family, leave the patient safe and comfortable, clean equipment and dispose of waste, hand hygiene, complete records, confirm next visit, report.
 4. Any eight: clutter and rugs, wires, lighting, stairs, gas and electrical safety, bed height and access, bathroom safety, water supply and hand washing facilities, cleanliness and pests, equipment safety, supplies, family support, phone and emergency access.
 5. Any five: keep the inside clean; place the bag on a clean hard surface, never the floor or bed; clean hands before opening; take out only what is needed; clean equipment before returning it; leave the bag outside isolation rooms; restock and clean regularly.
@@ -269,7 +271,7 @@ The principles are the same as in hospital (see the Patient Care subject), but a
 - **Bed bath** with buckets or basins: use two containers (one soapy, one rinse) and change water often; protect the bed with a plastic sheet under a towel.
 - **Hair wash in bed**: improvise a trough with a plastic sheet rolled at the edges, draining into a bucket.
 - **Bathing in the bathroom**: a plastic chair with non-slip feet as a shower chair; non-slip mat; a mug and bucket for pouring warm water; check water temperature.
-- **Indian-style toilet**: squatting may be impossible for weak or older patients – a commode chair or a portable raised toilet seat over the pan helps.
+- **Squat (Indian-style) toilet**: squatting may be impossible for weak or older patients – a commode chair or a portable raised toilet seat over the pan helps.
 - **Oral care, nail care, perineal care, dressing** as usual, using the family's items.
 - Respect the family's routines and preferences (for example bath before prayer, oil massage).
 
@@ -345,13 +347,17 @@ Hospital beds (brakes, side rails, height), air mattresses (switched on, correct
 - Record intake and report weight loss, poor appetite, vomiting or swallowing problems.
 
 ## 7. Mother and newborn care at home
-Under the national **Home-Based Newborn Care (HBNC)** programme, ASHAs visit newborns at home several times in the first 6 weeks (for example on days 3, 7, 14, 21, 28 and 42 after an institutional birth). Private home care workers may also support new mothers. Within your role and training:
+The WHO recommends at least **four postnatal contacts** for mother and baby in the first 6 weeks – within 24 hours, on day 3, between days 7 and 14, and at 6 weeks – ideally including home visits.
+
+> In India: under the Home-Based Newborn Care (HBNC) programme, ASHAs visit newborns at home on days 3, 7, 14, 21, 28 and 42 after an institutional birth.
+
+Private home care workers may also support new mothers. Within your role and training:
 ### 7.1 Supporting the mother
 - Rest, nutritious food (extra meals, iron and calcium tablets as prescribed), plenty of fluids.
 - Hygiene: perineal care, changing pads frequently, hand washing.
 - Breastfeeding support (below).
 - Emotional support – watch for **postnatal depression** (persistent sadness, crying, not coping, not caring for the baby, thoughts of self-harm) and report.
-- **Danger signs in the mother** – report immediately / call 108: heavy bleeding (soaking a pad within an hour), fever, foul-smelling discharge, severe headache or blurred vision, fits, breathlessness or chest pain, severe abdominal pain, painful swollen leg, painful red breast with fever.
+- **Danger signs in the mother** – report immediately / call the emergency number (108 in India): heavy bleeding (soaking a pad within an hour), fever, foul-smelling discharge, severe headache or blurred vision, fits, breathlessness or chest pain, severe abdominal pain, painful swollen leg, painful red breast with fever.
 
 ### 7.2 Newborn care
 - **Breastfeeding**: start within the first hour of birth; **exclusive breastfeeding for 6 months** (no water, honey, ghutti or other feeds); feed on demand, 8–12 times in 24 hours; good attachment (baby's mouth wide open, chin touching the breast, more of the dark area visible above the mouth than below, lower lip turned out); burp after feeds.
@@ -439,34 +445,38 @@ Warning signs of a boundary problem: keeping secrets with the patient, feeling y
 
 ## 3. Abuse and neglect at home
 Older and dependent people can be abused or neglected at home by family members, other carers or visitors. Watch for: unexplained injuries, fear or withdrawal in the presence of a particular person, poor hygiene, untreated pressure ulcers, dehydration and malnutrition, being locked in or isolated, missing money or belongings, being shouted at or insulted, medicines withheld or over-used.
-Action: do not confront the suspected abuser or investigate; ensure immediate safety (call 112 if the person is in danger); **report to your supervisor at once**; record facts objectively. Helplines: **Elder Line 14567**, **Women's helpline 181**, **Childline 1098**, **112**. Under POCSO, suspected child sexual abuse must be reported.
+Action: do not confront the suspected abuser or investigate; ensure immediate safety (call the emergency number if the person is in danger); **report to your supervisor at once**; record facts objectively. Know the helplines in your country.
+
+> In India: Elder Line 14567, Women's helpline 181, Childline 1098, emergency 112; under POCSO, suspected child sexual abuse must be reported.
 
 ## 4. Emergencies at home
 ### 4.1 Preparation
 - Know the patient's conditions, allergies, medicines and "**emergency plan**" (for example hypoglycaemia plan, seizure plan, DNAR documents if any).
-- Keep a list of emergency numbers by the phone: **112 / 108**, the family, the doctor, the agency and the nearest hospital.
+- Keep a list of emergency numbers by the phone: the **emergency number** (112 / 108 in India), the family, the doctor, the agency and the nearest hospital.
 - Know the address and landmarks to give the ambulance; know whether a stretcher can get in and out.
 - Keep a small first aid kit.
 
 ### 4.2 Responding
 - Use the first aid and BLS principles (see the First Aid subject): check danger, response, call for help, airway, breathing, CPR if needed.
 - Common home emergencies: falls, choking, chest pain, stroke, seizures, hypoglycaemia, breathing difficulty, severe bleeding, burns and scalds, fainting, poisoning (especially children and confused older people taking the wrong medicines), electric shock.
-- Call **108/112** early; send someone to wait for and guide the ambulance; collect the patient's medicine list, reports and ID card to send with them.
+- Call the **emergency number** early; send someone to wait for and guide the ambulance; collect the patient's medicine list, reports and ID card to send with them.
 - Inform the family (if not present) and your supervisor.
 - Record what happened and what you did, with times.
 
 ### 4.3 Fire safety at home
-Gas cylinder safety (switch off the regulator when not in use; if you smell gas – do not switch lights on or off, open doors and windows, turn off the regulator, leave and call the gas agency emergency number or 112); safe use of diyas and agarbattis away from curtains and oxygen; electrical safety (no overloaded sockets); know how to get out quickly.
+Gas cylinder safety (switch off the regulator when not in use; if you smell gas – do not switch lights on or off, open doors and windows, turn off the regulator, leave and call the gas company's emergency number or the emergency number); safe use of diyas and agarbattis away from curtains and oxygen; electrical safety (no overloaded sockets); know how to get out quickly.
 
 ## 5. Palliative and end-of-life care at home
-Many people prefer to spend their last days at home, among family. Palliative home-care teams (from hospitals, hospices, NGOs and government programmes – including the community palliative care networks of states such as Kerala, which are widely recognised) provide symptom control and support.
+Many people prefer to spend their last days at home, among family. Palliative home-care teams (from hospitals, hospices, NGOs and government programmes – the WHO calls for palliative care to be part of primary health care everywhere; the community palliative care network of Kerala, India, is a widely recognised model) provide symptom control and support.
 The home care worker's role:
 - **Comfort**: frequent mouth care, gentle positioning, skin care, keeping clean and dry, a calm and quiet room.
 - **Symptoms**: observe and report pain, breathlessness, nausea, constipation, restlessness and noisy breathing; help the family follow the doctor's plan for comfort medicines (oral morphine is an important, safe and legal pain medicine when prescribed – report any concerns).
 - **Nutrition**: offer small amounts of preferred food and fluids as the patient wishes; explain to the family that reduced appetite near the end of life is natural.
 - **Emotional and spiritual support**: listen; allow the person to talk about fears and wishes; support prayers and rituals; encourage family presence.
 - **Family support**: explain changes in simple words (with the nurse), involve them in care, encourage rest, and be with them.
-- **Advance wishes**: respect the person's documented wishes about place of care and treatments; India recognises **advance medical directives (living wills)** following Supreme Court judgments (2018, simplified in 2023).
+- **Advance wishes**: respect the person's documented wishes about place of care and treatments; many countries recognise **advance directives (living wills)** in law.
+
+> In India: advance medical directives (living wills) are recognised following Supreme Court judgments (2018, simplified in 2023).
 - **After death at home**: inform the doctor or agency to confirm death and arrange the death certificate; follow the family's religious and cultural practices; support the family; inform your supervisor; complete records.
 
 ## 6. Teaching and supporting family caregivers
@@ -492,13 +502,13 @@ Home care work can be lonely and physically and emotionally demanding.
 - Keep professional boundaries: warm but professional; no money, valuable gifts, relationships or favours outside the plan; report boundary problems early.
 - Protect confidentiality of the patient and family.
 - Recognise and report abuse and neglect; know the helplines.
-- Prepare for emergencies with plans and numbers; respond with first aid and call 108/112 early.
+- Prepare for emergencies with plans and numbers; respond with first aid and call the emergency number early.
 - Provide compassionate palliative and end-of-life care at home; respect advance wishes and religious practices.
 - Teach and support family caregivers; look after yourself.
 
 ## Check your understanding
 1. What are professional boundaries? Give five examples of boundary violations.
-2. A patient's son offers you ₹2,000 as a "thank you". What should you do?
+2. A patient's son offers you a large cash gift as a "thank you". What should you do?
 3. What should you keep ready for emergencies in a home?
 4. What should you do if you smell gas in a patient's home?
 5. List six ways a home care worker supports a dying patient and family.
@@ -508,8 +518,8 @@ Home care work can be lonely and physically and emotionally demanding.
 ## Answers
 1. Limits that keep the care relationship professional and safe. Violations: accepting money or valuable gifts, borrowing or lending money, a romantic relationship, sharing personal problems, visiting outside work hours, taking sides in family disputes, using the patient's belongings.
 2. Politely refuse, thank them, explain that agency rules do not allow it, and inform your supervisor.
-3. The patient's emergency plan, conditions, allergies and medicine list; emergency numbers (112/108, family, doctor, agency, hospital); address and landmarks; a first aid kit; documents to send with the patient.
-4. Do not switch lights or appliances on or off or light any flame; open doors and windows; turn off the gas regulator; get everyone out; call the gas agency emergency number or 112 from outside.
+3. The patient's emergency plan, conditions, allergies and medicine list; emergency numbers (the emergency number – 112/108 in India – family, doctor, agency, hospital); address and landmarks; a first aid kit; documents to send with the patient.
+4. Do not switch lights or appliances on or off or light any flame; open doors and windows; turn off the gas regulator; get everyone out; call the gas company's emergency number or the emergency number from outside.
 5. Any six: frequent mouth care, gentle positioning and skin care, calm environment, observing and reporting symptoms, offering preferred small amounts of food and drink, listening and emotional support, supporting prayers and rituals, involving and comforting the family, respecting advance wishes.
 6. Hand hygiene, safe moving and turning, skin and pressure care, safe feeding and choking recognition, toileting and catheter care, danger signs and when to call for help, home monitoring and records.
 7. Any four: exhaustion, irritability, poor sleep, health problems, isolation, feeling overwhelmed, neglecting their own needs.
@@ -546,7 +556,7 @@ Practise these skills in the skills lab using a simulated home, then during supe
 
 ## 5. Ethics, emergencies and palliative care
 - Role-plays refusing a gift politely and reporting it.
-- Role-plays an emergency at home (for example a fall or hypoglycaemia), including calling 108/112 with the address and landmarks.
+- Role-plays an emergency at home (for example a fall or hypoglycaemia), including calling the emergency number with the address and landmarks.
 - Gives comfort care to a manikin representing a dying patient and explains to the "family" what is happening, with the trainer as the nurse.
 
 ## Self-check: am I ready?

@@ -32,18 +32,23 @@ For serious injuries, the first hour (the **golden hour**) is critical: rapid fi
 - Knows their limits – does not attempt what they are not trained to do; gets expert help early.
 - Keeps their own safety first.
 
-## 2. Legal and ethical points in India
+## 2. Legal and ethical points
+- Most countries have **Good Samaritan** laws or principles that protect a person who gives reasonable first aid in good faith, within their training, from being blamed for harm. A trained health worker may have a **duty to help** when on duty, and in some countries even off duty.
+- Always ask for **consent** if the person is conscious ("I am trained in first aid – may I help you?"). If the person is unconscious, consent is implied.
+- Act only within your training; hand over to professionals when they arrive and give a clear report.
+- Respect privacy and dignity; keep information confidential.
+
+> In India: the Supreme Court, the Good Samaritan guidelines and the Motor Vehicles Act give these specific rights and protections:
+
 - The **Supreme Court** (Parmanand Katara case, 1989) held that every doctor and hospital must give immediate medical aid to an injured person to preserve life, without waiting for police formalities.
 - The **Good Samaritan** guidelines (Ministry of Road Transport and Highways, 2015, endorsed by the Supreme Court in 2016) and **Section 134A of the Motor Vehicles Act** (added in 2019) protect a person who in good faith helps an accident victim: they cannot be held liable for injury or death caused by their help given in good faith, are free to leave after taking the victim to hospital, need not give their name, and cannot be forced to be a witness.
 - Hospitals must not demand payment before giving emergency care to accident victims.
-- Always ask for **consent** if the person is conscious ("I am trained in first aid – may I help you?"). If the person is unconscious, consent is implied.
-- Respect privacy and dignity; keep information confidential.
 
 ## 3. Managing an emergency – step by step
 ### 3.1 Assess the situation and make it safe
 Before you approach, look around for **danger** to yourself, bystanders and the casualty:
 - Road traffic – park safely, switch on hazard lights, warn other vehicles, switch off the engines of crashed vehicles.
-- Fire, smoke, gas leak – do not enter; call the fire service (101) / 112.
+- Fire, smoke, gas leak – do not enter; call the fire service (in India 101 or 112).
 - Electricity – switch off the power at the mains before touching the person.
 - Water – do not jump in unless trained; throw a rope, pole or floating object.
 - Violence – wait for the police.
@@ -53,7 +58,9 @@ Before you approach, look around for **danger** to yourself, bystanders and the 
 
 ### 3.2 Call for help
 - Shout for help from people nearby.
-- Call **112** (national emergency number) or **108** (emergency ambulance in most states); in hospital, call the emergency team or "Code Blue" as per hospital policy.
+- Call your country's **emergency number** – **112** works in India, the European Union and many other countries (and on most mobile phones even where another number is used); **911** in North America; **999** in the UK and some Commonwealth countries; **000** in Australia. In hospital, call the emergency team or "Code Blue" as per hospital policy.
+
+> In India: call **112** (national emergency number) or **108** (emergency ambulance in most states); **102** is the ambulance for pregnant women and infants in many states. In this subject, "call the emergency number" means 112/108 in India.
 - Give clear information: **exact location** with landmarks, what happened, number of casualties, their condition (conscious? breathing? bleeding?), any hazards, and your phone number. Stay on the line and follow the dispatcher's instructions – put the phone on speaker.
 - Send someone to meet and guide the ambulance and to fetch an **AED** if available.
 
@@ -63,7 +70,7 @@ The primary survey quickly finds and treats life-threatening problems, in order:
 |---|---|---|
 | **D** | Danger | Check for danger to yourself, bystanders and the casualty |
 | **R** | Response | Gently tap the shoulders and shout "Are you all right? Open your eyes!" – use AVPU |
-| **S** | Send / Shout for help | Call 112/108 and ask for an AED |
+| **S** | Send / Shout for help | Call the emergency number and ask for an AED |
 | **A** | Airway | Open the airway: head tilt and chin lift (jaw thrust if spinal injury is suspected and you are trained); look in the mouth and remove only visible obstructions |
 | **B** | Breathing | Look, listen and feel for normal breathing for no more than 10 seconds. Occasional gasps (agonal breathing) are **not** normal breathing |
 | **C** | Circulation / CPR | If not breathing normally – start CPR. If breathing – check for and control severe bleeding, look for signs of shock |
@@ -119,15 +126,15 @@ Check the kit regularly, replace used items and expired items, and keep it where
 
 ## Summary
 - First aid aims to preserve life, prevent worsening and promote recovery.
-- Good Samaritans who help accident victims in good faith are protected by law in India.
-- Always check for danger first; call 112/108; give the exact location.
+- Good Samaritans who help in good faith are protected by law in most countries (in India by the MoRTH guidelines and Section 134A of the Motor Vehicles Act).
+- Always check for danger first; call the emergency number; give the exact location.
 - Primary survey: DRSABCD (or <C>ABCDE for trauma); secondary survey: SAMPLE history, head-to-toe check, vital signs.
 - Triage sorts many casualties into red, yellow, green and black.
 - Keep a complete first aid kit and protect yourself from infection.
 
 ## Check your understanding
 1. What are the three aims of first aid?
-2. What protection does the law give to a Good Samaritan in India?
+2. What protection does the law give to a Good Samaritan (use India's law as the example)?
 3. List the steps of DRSABCD.
 4. What does SAMPLE stand for?
 5. What information should you give when calling an ambulance?
@@ -183,7 +190,7 @@ A short seizure-like jerking may also happen at the moment of collapse. After it
 ### 4.1 Sequence
 1. **Danger** – make sure the area is safe.
 2. **Response** – tap the shoulders and shout.
-3. **Shout for help**; call **112/108** (or the hospital emergency number) and put the phone on speaker; ask someone to **bring an AED**.
+3. **Shout for help**; call **the emergency number** (or the hospital emergency number) and put the phone on speaker; ask someone to **bring an AED**.
 4. **Airway** – lay the person on their back on a firm surface; tilt the head back and lift the chin.
 5. **Breathing** – look, listen and feel for no more than 10 seconds.
 6. If not breathing normally, start **chest compressions** immediately.
@@ -304,7 +311,7 @@ Often happens while eating. The person may clutch the throat (universal choking 
 
 ### 8.4 If the choking person becomes unconscious
 1. Lower them carefully to the ground.
-2. Call 112/108 (if not already done).
+2. Call the emergency number (if not already done).
 3. **Start CPR** (compressions first). Compressions may force the object out.
 4. Each time you open the airway to give breaths, **look in the mouth** and remove any object you can see.
 
@@ -347,7 +354,7 @@ Often happens while eating. The person may clutch the throat (universal choking 
 - Head, neck and spinal injuries
 - Bandages, slings and splints
 
-> Why this matters to you: road traffic accidents are a leading cause of death in young people in India. Most injury deaths happen from bleeding, airway problems and head injury in the first hour. Simple actions – pressure on a wound, keeping a neck still, cooling a burn – save lives and prevent disability.
+> Why this matters to you: road traffic injuries are the leading cause of death for children and young people aged 5–29 worldwide (WHO). Most injury deaths happen from bleeding, airway problems and head injury in the first hour. Simple actions – pressure on a wound, keeping a neck still, cooling a burn – save lives and prevent disability.
 
 ## 1. Bleeding (haemorrhage)
 ### 1.1 Types of bleeding
@@ -370,7 +377,7 @@ Bleeding may be **external** (visible) or **internal** (inside the body – for 
    - Tighten until the bleeding stops; note the **time** it was applied (write it on the casualty's forehead or tourniquet).
    - **Do not loosen or remove it** – this will be done in hospital. Tell the ambulance team.
 7. Check circulation beyond the bandage (colour, warmth, capillary refill); loosen a bandage (not a tourniquet) if it is too tight.
-8. Treat for shock, call 112/108, and monitor.
+8. Treat for shock, call the emergency number, and monitor.
 
 Raising (elevating) the injured limb is no longer considered important – focus on direct pressure.
 
@@ -406,7 +413,7 @@ Do **not** remove an object stuck in a wound (knife, glass, rod) – it may be p
 
 ### 2.3 First aid
 1. Treat the cause (for example stop the bleeding).
-2. Call **112/108**.
+2. Call **the emergency number**.
 3. Help the person **lie down** flat (if breathing allows). If there is no injury to the legs, hips or spine, the legs may be raised slightly as taught in your first aid course.
 4. Loosen tight clothing; **keep them warm** with a blanket (above and below), but do not overheat.
 5. Reassure; keep calm and still.
@@ -456,7 +463,7 @@ Size is estimated by the **rule of nines** in adults (head 9 %, each arm 9 %, fr
 5. **Cover** the burn loosely with **clean cling film** (laid on in strips, not wrapped round a limb) or a clean non-fluffy cloth or sterile non-stick dressing. Do not use cotton wool.
 6. Do **not burst blisters**.
 7. Give paracetamol for pain only if within your role and policy.
-8. Seek medical care for: burns larger than the person's palm, full-thickness burns, burns of the face, hands, feet, genitals, joints, or all around a limb; burns in children, older people and pregnant women; electrical and chemical burns; and **any burn with smoke inhalation** (soot around the nose or mouth, hoarse voice, coughing, breathing difficulty – the airway can swell quickly: call 112/108).
+8. Seek medical care for: burns larger than the person's palm, full-thickness burns, burns of the face, hands, feet, genitals, joints, or all around a limb; burns in children, older people and pregnant women; electrical and chemical burns; and **any burn with smoke inhalation** (soot around the nose or mouth, hoarse voice, coughing, breathing difficulty – the airway can swell quickly: call the emergency number).
 
 ### 4.3 Chemical burns
 Protect yourself (gloves); brush off dry powder; **flush with plenty of running water for at least 20 minutes**; remove contaminated clothing; do not try to neutralise acid with alkali or vice versa. For the **eye**, hold the eyelids open and pour water gently from the inner corner outward for at least 20 minutes, protecting the other eye; get urgent eye care.
@@ -495,7 +502,7 @@ If unsure whether it is a sprain or fracture, treat as a fracture.
 ### 6.1 Head injuries
 Any head injury can be serious. **Concussion** is a brief disturbance of brain function (dazed, brief loss of consciousness, headache, confusion, memory loss). **Compression** (bleeding inside the skull) may develop hours later.
 
-Danger signs – call 112/108:
+Danger signs – call the emergency number:
 - Unconsciousness, even briefly; increasing drowsiness; confusion.
 - Severe or worsening headache; repeated vomiting.
 - Unequal pupils; weakness or numbness of one side; slurred speech.
@@ -514,7 +521,7 @@ Suspect a spinal injury after falls from height, diving into shallow water, road
 5. Ambulance teams use cervical collars, scoop stretchers and vacuum mattresses.
 
 ### 6.3 Chest and abdominal injuries
-- **Chest**: breathlessness, pain, coughing blood, a wound that "sucks" air – sit the person up leaning towards the injured side, cover an open chest wound with a dressing (in current first aid guidance it is left open or with a vented dressing, not sealed airtight), call 112/108.
+- **Chest**: breathlessness, pain, coughing blood, a wound that "sucks" air – sit the person up leaning towards the injured side, cover an open chest wound with a dressing (in current first aid guidance it is left open or with a vented dressing, not sealed airtight), call the emergency number.
 - **Abdomen**: internal bleeding and shock are common. If organs protrude, do not push them back; cover with a clean damp dressing or cling film; lay the person with knees bent; nothing by mouth.
 
 ## 7. Bandages, slings and splints
@@ -558,7 +565,7 @@ A **splint** keeps a fractured limb still. Commercial splints (padded aluminium,
 
 ## Answers
 1. Arterial – bright red, spurting; venous – dark red, steady flow; capillary – slow oozing.
-2. Gloves; expose the wound; firm direct pressure with a dressing; lay the person down; pressure bandage (add pads on top if blood soaks through); tourniquet 5–7 cm above the wound if bleeding cannot be controlled (note the time); check circulation; treat shock; call 112/108.
+2. Gloves; expose the wound; firm direct pressure with a dressing; lay the person down; pressure bandage (add pads on top if blood soaks through); tourniquet 5–7 cm above the wound if bleeding cannot be controlled (note the time); check circulation; treat shock; call the emergency number.
 3. Pale, cold, clammy skin; fast weak pulse; fast shallow breathing; thirst; dizziness; anxiety or confusion. First aid: treat the cause, call for help, lay the person down, keep warm, loosen clothing, reassure, nothing by mouth, monitor and be ready for CPR.
 4. Sit down and lean forward, pinch the soft part of the nose for 10–15 minutes, breathe through the mouth and spit out blood; seek help if it does not stop in 20–30 minutes.
 5. They do not cool the burn, can trap heat, damage tissue and cause infection. Cool with running tap water for 20 minutes, remove jewellery, cover with cling film, keep the person warm and seek care.
@@ -588,7 +595,7 @@ Signs:
 - Women, older people and diabetics may have mild or unusual symptoms (breathlessness, tiredness, indigestion-like pain).
 
 First aid:
-1. **Call 112/108 immediately** – say you suspect a heart attack.
+1. **Call the emergency number immediately** – say you suspect a heart attack.
 2. Help the person **rest** in the most comfortable position, usually half-sitting with knees bent and supported; loosen tight clothing. Do not let them walk.
 3. If they have their own prescribed medicine for angina (for example a nitrate spray or tablet under the tongue), help them take it as prescribed.
 4. If they are **not allergic** to aspirin, are not already on blood thinners and have no bleeding problems, emergency services or a doctor may advise them to **chew one aspirin tablet** (150–300 mg). Follow your workplace policy.
@@ -604,7 +611,7 @@ Recognise using **BE-FAST**:
 - **F – Face**: drooping of one side of the face (ask them to smile).
 - **A – Arms**: weakness or numbness of one arm (ask them to raise both arms – one drifts down).
 - **S – Speech**: slurred speech, difficulty speaking or understanding.
-- **T – Time**: note the time symptoms started and call **112/108** immediately.
+- **T – Time**: note the time symptoms started and call **the emergency number** immediately.
 
 First aid: call immediately and say "stroke"; note the time of onset (or when the person was last seen well); keep them comfortable, lying with the head and shoulders slightly raised, or in the recovery position if drowsy; **nothing by mouth** (swallowing may be affected); reassure – they may understand even if they cannot speak; monitor and be ready for CPR. A **transient ischaemic attack (TIA)** – stroke symptoms that go away within minutes – is a warning sign and still needs urgent medical review.
 
@@ -623,7 +630,7 @@ First aid:
 2. **Protect from injury** – move away hard or sharp objects; cushion the head with something soft; loosen tight clothing around the neck; remove glasses.
 3. **Do not** restrain the person, **do not** put anything in the mouth (not a spoon, finger, cloth or key – they will not swallow their tongue), **do not** give water or medicine by mouth, and do not try to wake them with smells (onion, shoes) or water.
 4. When the jerking stops, check breathing and place in the **recovery position**; wipe away saliva; stay with them; reassure as they wake; protect their privacy.
-5. **Call 112/108** if: it is the first seizure; it lasts **more than 5 minutes**; another seizure follows without recovery; the person is injured, pregnant, diabetic, or in water; breathing does not return to normal; or they do not wake up.
+5. **Call the emergency number** if: it is the first seizure; it lasts **more than 5 minutes**; another seizure follows without recovery; the person is injured, pregnant, diabetic, or in water; breathing does not return to normal; or they do not wake up.
 
 **Febrile convulsions** in children aged 6 months to 5 years: protect from injury as above, remove excess clothing to cool, recovery position afterwards, and get medical assessment – look for the cause of the fever.
 
@@ -635,7 +642,7 @@ First aid:
 1. If conscious and able to swallow: give **15–20 g of fast-acting sugar** – glucose tablets, 3–4 teaspoons of sugar or glucose powder in water, 150–200 ml of fruit juice or a non-diet soft drink.
 2. If they improve within 10–15 minutes, give a snack containing starch (biscuits, bread, chapati) or their next meal. Recheck sugar if a glucometer is available.
 3. If not improved, repeat the sugar once and call for help.
-4. If **unconscious**: nothing by mouth; recovery position; call 112/108; check breathing.
+4. If **unconscious**: nothing by mouth; recovery position; call the emergency number; check breathing.
 
 ### 5.2 Hyperglycaemia (high blood sugar)
 Develops over hours or days: thirst, frequent urination, dry skin, tiredness, deep fast breathing, fruity (acetone) breath, vomiting, drowsiness. Needs urgent medical care – call for help. If unsure whether sugar is low or high and the person is conscious, **give sugar** – it may save the brain from hypoglycaemia and will not significantly harm someone with high sugar in the short term.
@@ -646,7 +653,7 @@ Signs: breathlessness, wheeze, cough, chest tightness, difficulty speaking; in s
 First aid:
 1. Sit the person **upright, leaning slightly forward**; reassure; do not lie them down.
 2. Help them use their **reliever inhaler** (usually blue, for example salbutamol) as prescribed – a **spacer** makes it work better.
-3. If there is no improvement, or the attack is severe, call **112/108**, and continue the reliever as per their asthma plan or dispatcher advice.
+3. If there is no improvement, or the attack is severe, call **the emergency number**, and continue the reliever as per their asthma plan or dispatcher advice.
 4. If they become unconscious and stop breathing normally, start CPR.
 
 ### 6.2 Hyperventilation (panic attack)
@@ -656,7 +663,7 @@ Fast breathing caused by anxiety, with tingling of the fingers and around the mo
 A rapid, life-threatening allergic reaction, triggered by foods (peanuts, shellfish), insect stings, medicines (antibiotics such as penicillin, painkillers, contrast dyes) or latex. It can start within minutes.
 Signs: itchy rash (hives), flushing, swelling of the lips, tongue, face and throat; hoarse voice, difficulty swallowing; wheeze, breathlessness; dizziness, collapse (low BP); vomiting, abdominal pain.
 First aid:
-1. **Call 112/108** – say "anaphylaxis".
+1. **Call the emergency number** – say "anaphylaxis".
 2. If the person has an **adrenaline auto-injector**, help them use it (or give it if trained): into the **outer mid-thigh**, through clothing if necessary, hold as per the device instructions. Note the time. A second dose may be given after 5 minutes if there is no improvement and a second injector is available.
 3. Position: if breathing is difficult, let them **sit up**; if they feel faint or BP is low, lay them **flat with legs raised**; do not make them stand or walk suddenly.
 4. Remove the trigger if possible (for example stop an infusion – in hospital, call the nurse/doctor immediately; scrape out a bee sting).
@@ -667,7 +674,7 @@ In hospital, adrenaline is given by intramuscular injection by doctors and nurse
 Poisons may be **swallowed** (medicines, pesticides, kerosene, household cleaners, alcohol, plants), **inhaled** (carbon monoxide, smoke, gases), **absorbed through the skin** (pesticides), or **injected** (drugs, bites and stings).
 General first aid:
 1. **Safety** – protect yourself (gloves; ventilate rooms with gas; do not enter enclosed spaces with fumes).
-2. Check DRSABCD; call **112/108**.
+2. Check DRSABCD; call **the emergency number**.
 3. Find out **what, how much and when**; keep the container, tablet strip, plant or vomit to send with the person.
 4. **Do not induce vomiting** (it can damage the throat and lungs, especially with kerosene, petrol and corrosives).
 5. Corrosive (acid/alkali) swallowed: if conscious, let them rinse the mouth with water; do not give large amounts of liquid.
@@ -675,40 +682,42 @@ General first aid:
 7. Skin contamination: remove contaminated clothing (with gloves) and wash the skin with plenty of soap and water for at least 15–20 minutes.
 8. If unconscious and breathing, recovery position; if not breathing, CPR – use a face shield or give compression-only CPR if the poison is on the person's lips (for example pesticides).
 
-> Organophosphate pesticide poisoning is common in rural India. Signs: small pupils, excess saliva and sweating, vomiting, diarrhoea, muscle twitching, breathing difficulty, slow pulse. Remove contaminated clothes, wash the skin, keep the container, and get to hospital urgently – specific antidotes (atropine, pralidoxime) are given there.
+> Organophosphate pesticide poisoning is common in farming areas of Asia, Africa and Latin America (including rural India). Signs: small pupils, excess saliva and sweating, vomiting, diarrhoea, muscle twitching, breathing difficulty, slow pulse. Remove contaminated clothes, wash the skin, keep the container, and get to hospital urgently – specific antidotes (atropine, pralidoxime) are given there.
 
-**Carbon monoxide** from charcoal stoves (angithi) or generators in closed rooms in winter causes headache, dizziness, vomiting, confusion and unconsciousness; often several people in a room are affected. Get everyone into fresh air and call for help.
+**Carbon monoxide** from charcoal stoves or braziers (angithi in India), gas heaters or generators in closed rooms in winter causes headache, dizziness, vomiting, confusion and unconsciousness; often several people in a room are affected. Get everyone into fresh air and call for help.
 
 ## 9. Bites and stings
 ### 9.1 Snake bite
-India has the highest number of snakebite deaths in the world. Most are caused by the "**big four**": **spectacled cobra, common krait, Russell's viper and saw-scaled viper**. Kraits often bite people sleeping on the floor at night; the bite may be almost painless, and the person may wake with abdominal pain and weakness.
+Snakebite kills about 80,000–140,000 people a year worldwide (WHO), mostly in South Asia and sub-Saharan Africa; the WHO lists it as a neglected tropical disease. Which snakes matter depends on the region – learn the venomous snakes of your area.
+
+> In India: the country has the highest number of snakebite deaths in the world (about 58,000 a year). Most are caused by the "**big four**": **spectacled cobra, common krait, Russell's viper and saw-scaled viper**. Kraits often bite people sleeping on the floor at night; the bite may be almost painless, and the person may wake with abdominal pain and weakness.
 
 Signs of envenomation: pain and swelling at the bite (vipers), bleeding from gums or wounds, blood in urine (vipers), drooping eyelids, double vision, difficulty swallowing and breathing, weakness and paralysis (cobra, krait).
 
-First aid – follow the national protocol "**Do it R.I.G.H.T.**":
+First aid follows the same principles worldwide (WHO); India's national protocol summarises them as "**Do it R.I.G.H.T.**":
 - **R – Reassure**: most bites are not from venomous snakes, and effective treatment exists; panic speeds up the spread of venom.
 - **I – Immobilise**: keep the person and the bitten limb **still**, as for a fracture (splint and sling). Do not let them walk. Remove rings, bangles, anklets and tight clothing from the bitten limb before it swells.
-- **G.H. – Go to Hospital** immediately – by ambulance (108) or any available vehicle. **Anti-snake venom (ASV)** is given free in government hospitals.
+- **G.H. – Go to Hospital** immediately – by ambulance or any available vehicle. **Anti-snake venom (ASV)** is the only specific treatment (free in government hospitals in India).
 - **T – Tell the doctor** about the symptoms that develop on the way.
 
 **Do NOT**: apply a tight tourniquet, cut the wound, suck out venom, apply ice, chemicals, herbs or "black stone", give alcohol, or go to a traditional healer – these waste precious time and cause harm. Do not try to catch or kill the snake (a photograph from a safe distance may help).
 
 ### 9.2 Dog and animal bites – rabies
-Rabies is almost 100 % fatal once symptoms appear, but **completely preventable** by prompt wound care and vaccination. Dog bites cause most human rabies in India; cats, monkeys and other mammals can also transmit it.
+Rabies is almost 100 % fatal once symptoms appear, but **completely preventable** by prompt wound care and vaccination. Rabies kills about 59,000 people a year worldwide (WHO), mostly in Asia and Africa, and dog bites cause up to 99 % of human cases (India has about a third of the world's rabies deaths); cats, monkeys, bats and other mammals can also transmit it.
 1. **Immediately wash the wound** thoroughly with **soap and running water for at least 15 minutes** – this greatly reduces the risk.
 2. Apply an antiseptic (for example povidone-iodine or alcohol).
 3. Do not apply chilli, turmeric, oil, lime or other home remedies; do not bandage tightly; stitches are usually avoided or delayed.
-4. Go to a health facility **the same day** for **anti-rabies vaccine** (free in government facilities) and, for severe (category III) bites – deep bites, scratches that bleed, licks on broken skin or mucous membranes – **rabies immunoglobulin** into the wound. Complete the full vaccine schedule.
+4. Go to a health facility **the same day** for **anti-rabies vaccine** (free in government facilities in India and many other countries) and, for severe (category III) bites – deep bites, scratches that bleed, licks on broken skin or mucous membranes – **rabies immunoglobulin** into the wound. Complete the full vaccine schedule.
 5. Tetanus protection as needed.
 
 ### 9.3 Scorpion sting
-Common in parts of rural India; can cause severe pain, sweating, vomiting, very high or low BP and heart failure, especially in children. Keep calm and still, wash the area, apply a cold pack, and get to hospital quickly (effective treatment such as prazosin is given by doctors).
+Dangerous scorpions are found in hot, dry regions of India, the Middle East, North Africa, Mexico and Brazil; stings can cause severe pain, sweating, vomiting, very high or low BP and heart failure, especially in children. Keep calm and still, wash the area, apply a cold pack, and get to hospital quickly (effective treatment such as prazosin is given by doctors).
 
 ### 9.4 Bee, wasp and other insect stings
-Scrape out a bee sting with a fingernail or card edge (do not squeeze), wash, apply a cold pack. Watch for signs of anaphylaxis – call 112/108 if they appear. Many stings (swarm attacks) or stings in the mouth or throat are emergencies.
+Scrape out a bee sting with a fingernail or card edge (do not squeeze), wash, apply a cold pack. Watch for signs of anaphylaxis – call the emergency number if they appear. Many stings (swarm attacks) or stings in the mouth or throat are emergencies.
 
 ## 10. Heat and cold
-- **Heat exhaustion and heat stroke** – see the Vital Signs subject: heat stroke (40 °C or more with confusion) is an emergency – call 112/108 and **cool rapidly** with cool water, wet cloths, fanning and ice packs to the neck, armpits and groin.
+- **Heat exhaustion and heat stroke** – see the Vital Signs subject: heat stroke (40 °C or more with confusion) is an emergency – call the emergency number and **cool rapidly** with cool water, wet cloths, fanning and ice packs to the neck, armpits and groin.
 - **Hypothermia** – move to a warm place, remove wet clothes, wrap in dry blankets (covering the head), give warm sweet drinks if fully conscious, handle gently, get help.
 - **Frostbite** (high altitude, extreme cold) – do not rub; rewarm in warm (not hot) water only if there is no risk of refreezing; get medical help.
 
@@ -731,7 +740,7 @@ Scrape out a bee sting with a fingernail or card edge (do not squeeze), wash, ap
 - **Blow to the eye**: cold pack (no pressure on the eye); seek care if vision changes.
 
 ## Summary
-- Heart attack: call 112/108, rest, own medicines, aspirin only if advised and not contraindicated, be ready for CPR.
+- Heart attack: call the emergency number, rest, own medicines, aspirin only if advised and not contraindicated, be ready for CPR.
 - Stroke: BE-FAST, note the time, call immediately, nothing by mouth.
 - Seizure: protect, time it, nothing in the mouth, recovery position, call if over 5 minutes or first fit.
 - Hypoglycaemia: 15–20 g fast sugar if able to swallow; nothing by mouth if unconscious.
@@ -923,7 +932,7 @@ First aid and CPR can only be learned by doing. Practise each skill on manikins 
 ## 1. Scene assessment and primary survey
 - ★ Checks for danger before approaching.
 - Checks response loudly and gently (AVPU).
-- ★ Shouts for help and calls 112/108 with exact location; asks for an AED.
+- ★ Shouts for help and calls the emergency number with exact location; asks for an AED.
 - ★ Opens the airway with head tilt – chin lift; checks breathing for no more than 10 seconds.
 - Performs a secondary survey with SAMPLE history and head-to-toe check; records vital signs with times.
 - Gives a handover using ATMIST.

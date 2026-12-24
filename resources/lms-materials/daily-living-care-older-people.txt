@@ -2,17 +2,19 @@ SUBJECT: Daily Living Care for Older People
 
 === Unit 1 – Understanding Ageing: Study Notes
 ## What you will learn in this unit
-- Population ageing in India
+- Population ageing around the world (with India as an example)
 - Normal physical changes of ageing in each body system
 - Psychological and social changes in later life
 - Myths and facts about ageing; ageism
 - Healthy and active ageing
-- Rights, laws and schemes for older people in India
+- International rights and policies for older people, and a worked example of national laws and schemes (India)
 
-> Why this matters to you: India's older population is growing fast, and more and more care workers are needed in hospitals, care homes and homes. Knowing what is normal ageing and what is illness helps you give the right care and notice problems early.
+> Why this matters to you: the world's population is ageing fast, and more and more care workers are needed in hospitals, care homes and homes. Knowing what is normal ageing and what is illness helps you give the right care and notice problems early.
 
-## 1. Ageing in India
-In India a person aged **60 years and above** is generally considered a **senior citizen**. According to the India Ageing Report 2023 (UNFPA and the International Institute for Population Sciences), there were about **15 crore** (149 million) people aged 60+ in India in 2022 – about **one in ten** people – and this share is expected to roughly **double to about one in five by 2050**. People are living longer because of better health care, nutrition and sanitation, while families are becoming smaller and more young people move away for work. As a result, many older people live alone or only with an elderly spouse, and paid care workers are increasingly needed.
+## 1. Population ageing
+The United Nations and the WHO usually describe people aged **60 years and above** as older people (some high-income countries use 65). Worldwide, about **1 in 6 people will be aged 60 or over by 2030**, and the number of people aged 80 or over is expected to triple between 2020 and 2050 (WHO). Ageing is fastest in low- and middle-income countries. People are living longer because of better health care, nutrition and sanitation, while families are becoming smaller and more young people move away for work – so many older people live alone or only with an elderly spouse, and paid care workers are increasingly needed everywhere.
+
+> In India: a person aged 60 years and above is generally considered a senior citizen. According to the India Ageing Report 2023 (UNFPA and the International Institute for Population Sciences), there were about **15 crore** (149 million) people aged 60+ in India in 2022 – about **one in ten** people – and this share is expected to roughly double to about one in five by 2050.
 
 Stages often described: **young-old** (60–69), **middle-old** (70–79) and **oldest-old** (80+). There is great variation – some people are fit and active at 85, others are frail at 65.
 
@@ -65,7 +67,20 @@ The WHO describes **healthy ageing** as developing and maintaining the functiona
 - **Safe home** environment.
 - **Purpose** – meaningful roles and choices.
 
-## 6. Rights, laws and schemes for older people in India
+## 6. Rights, laws and schemes for older people
+### 6.1 International framework
+| Framework | Key points |
+|---|---|
+| **UN Principles for Older Persons** (1991) | Independence, participation, care, self-fulfilment and dignity |
+| **Madrid International Plan of Action on Ageing** (2002) | Older people in development; health and well-being into old age; supportive environments |
+| **UN Decade of Healthy Ageing 2021–2030** (WHO) | Change how we think about age (combat ageism), age-friendly communities, person-centred integrated care, long-term care for those who need it |
+| **WHO ICOPE** (Integrated Care for Older People) | Screening and care plans to keep up intrinsic capacity – mobility, memory, vision, hearing, mood and nutrition |
+
+Most countries also have laws on the maintenance and protection of older people, pensions, health cover and helplines. Find out what applies where you work.
+
+### 6.2 Worked example: India
+> In India: the following laws and schemes support older people.
+
 | Measure | Key points |
 |---|---|
 | Maintenance and Welfare of Parents and Senior Citizens Act, 2007 | Children and heirs must maintain parents and senior citizens; tribunals for claims; abandoning a senior citizen is an offence; states to set up old-age homes and medical facilities |
@@ -77,12 +92,12 @@ The WHO describes **healthy ageing** as developing and maintaining the functiona
 | Other benefits | Concessions and priority services in some transport, banks and hospitals; income tax benefits; Senior Citizens' Savings Scheme |
 
 ## Summary
-- India's older population is about one in ten people and growing; many live alone.
+- About 1 in 6 people worldwide will be 60 or over by 2030 (in India about 1 in 10 today); many live alone.
 - Normal ageing changes affect every system and increase risk of falls, skin damage, dehydration, infection and sensory loss.
 - Serious memory loss, incontinence, depression and frequent falls are not "just old age" – report them.
 - Avoid ageism and elderspeak; respect older people's experience and choices.
 - Support healthy ageing through activity, nutrition, mental and social engagement and preventive care.
-- Know the main laws, schemes and the Elder Line 14567.
+- Know the UN principles and the Decade of Healthy Ageing, and the national laws, schemes and helplines (in India the Elder Line 14567).
 
 ## Check your understanding
 1. Give five normal physical changes of ageing and what each means for care.
@@ -90,7 +105,7 @@ The WHO describes **healthy ageing** as developing and maintaining the functiona
 3. List four myths about ageing and the facts.
 4. What is ageism? Give two examples.
 5. List six ways to support healthy ageing.
-6. What benefit does the Ayushman Vay Vandana card give?
+6. Name the five UN Principles for Older Persons. In India, what benefit does the Ayushman Vay Vandana card give?
 
 ## Answers
 1. Any five, for example: thin skin – gentle handling and pressure care; reduced muscle strength – help with mobility; reduced thirst – offer drinks regularly; presbycusis – face the person and speak clearly; slower bowel – fibre and fluids; stiff arteries – stand up slowly.
@@ -98,7 +113,7 @@ The WHO describes **healthy ageing** as developing and maintaining the functiona
 3. Any four from the table – for example: all old people become senile (most do not); they cannot learn (they can); incontinence is normal (often treatable); they are a burden (many contribute).
 4. Stereotyping or discrimination because of age – for example talking to an older person as if to a child, or making decisions without asking them.
 5. Any six: physical activity, healthy eating, mental activity, social contact, preventive check-ups and vaccines, no tobacco, safe home, meaningful roles.
-6. Health cover of up to ₹5 lakh a year under PM-JAY for all senior citizens aged 70 and above, regardless of income.
+6. Independence, participation, care, self-fulfilment and dignity. The Ayushman Vay Vandana card gives health cover of up to ₹5 lakh a year under PM-JAY for all senior citizens aged 70 and above, regardless of income.
 
 === Unit 2 – Common Health Problems in Older People: Study Notes
 ## What you will learn in this unit
@@ -139,7 +154,7 @@ These common problems cause a great deal of disability and are often wrongly acc
 | **Chronic kidney disease** | Often from diabetes and BP; fluid and diet restrictions |
 | **Cancer** | More common with age; pain and symptom control, emotional support |
 | **Enlarged prostate** | Frequency, poor stream, retention – report inability to pass urine |
-| **Cataract, glaucoma, macular degeneration** | Poor vision; cataract surgery is very effective and free under national programmes |
+| **Cataract, glaucoma, macular degeneration** | Poor vision; cataract surgery is very effective and is one of the most cost-effective operations in the world (free under national programmes in India and many other countries) |
 | **Hearing loss** | Hearing aids; communication techniques |
 
 ## 4. Illness can look different in older people
@@ -306,7 +321,7 @@ Activity gives purpose and pleasure and keeps the mind and body active.
 - **Cold**: warm clothing in layers, cap and socks, warm drinks, safe heating (never charcoal stoves in a closed room – carbon monoxide).
 - **Medicines**: stored safely and correctly; expired medicines discarded.
 - **Scams and fraud**: older people are targeted by phone and online fraud. Remind them never to share OTPs, bank PINs, passwords or card details with callers, and to check with family before acting on calls claiming to be from banks, police or courier companies ("digital arrest" calls are scams). Report cyber fraud to the national cyber crime helpline **1930**.
-- **Security**: lock doors; check identity of strangers; keep emergency numbers (112, family, doctor) near the phone and saved on the mobile.
+- **Security**: lock doors; check identity of strangers; keep emergency numbers (the national emergency number – 112 in India – family, doctor) near the phone and saved on the mobile.
 
 ## Summary
 - Enable, do not disable: support independence, choice, dignity and positive risk-taking.
@@ -342,7 +357,7 @@ Activity gives purpose and pleasure and keeps the mind and body active.
 - Recognising and responding to elder abuse
 - Supporting family carers
 
-> Why this matters to you: millions of older Indians live with dementia, most cared for at home by families who receive little help. Skilled, patient, person-centred care makes an enormous difference to their quality of life – and to their families.
+> Why this matters to you: more than 55 million people worldwide live with dementia (WHO) – over 5 million in India – most cared for at home by families who receive little help. Skilled, patient, person-centred care makes an enormous difference to their quality of life – and to their families.
 
 ## 1. Dementia
 **Dementia** is a group of symptoms caused by diseases that damage the brain, leading to a progressive decline in memory, thinking, language, judgement and the ability to carry out daily activities. It is **not a normal part of ageing**.
@@ -418,14 +433,14 @@ Medicines that sedate are used only when other approaches fail and are prescribe
 ## 6. Elder abuse
 Older people may be abused by family members, carers or staff – physical, emotional, financial, sexual abuse and neglect (see the Communication & Ethics subject). Financial abuse (taking money, property or pension; pressure to sign documents) and neglect are especially common.
 Warning signs: unexplained injuries, fear of a carer, withdrawal, poor hygiene, malnutrition, dehydration, untreated medical problems, missing money or belongings, sudden changes to bank accounts or property, being isolated from visitors.
-Action: listen and believe; keep the person safe; do not confront the suspected abuser; **report** to your supervisor; record facts. The **Elder Line 14567** and police (112) can help; the Maintenance and Welfare of Parents and Senior Citizens Act, 2007 provides legal protection.
+Action: listen and believe; keep the person safe; do not confront the suspected abuser; **report** to your supervisor; record facts. Elder-abuse helplines and the police can help (in India: Elder Line 14567, police 112); the Maintenance and Welfare of Parents and Senior Citizens Act, 2007 provides legal protection.
 
 ## 7. Supporting family carers
-Most older people with dementia or disability in India are cared for at home by family – often a daughter, daughter-in-law or elderly spouse – who may become exhausted, isolated and stressed.
+In most countries – and especially in India – older people with dementia or disability are cared for at home by family – often a daughter, daughter-in-law or elderly spouse – who may become exhausted, isolated and stressed.
 - Recognise **carer stress**: tiredness, irritability, poor sleep, health problems, guilt, depression.
 - Listen; acknowledge their effort; teach practical skills (safe moving, communication, managing behaviours).
-- Encourage them to take breaks, share care with other family members, look after their own health, and join support groups (for example those run by the Alzheimer's and Related Disorders Society of India – ARDSI – and local NGOs).
-- Inform them of services: geriatric clinics under NPHCE, day-care centres, respite care, home-care services, pensions and assistive device schemes, Elder Line 14567.
+- Encourage them to take breaks, share care with other family members, look after their own health, and join support groups (for example those of Alzheimer's Disease International members such as the Alzheimer's and Related Disorders Society of India – ARDSI – and local NGOs).
+- Inform them of services: geriatric clinics, day-care centres, respite care, home-care services, pensions, assistive device schemes and helplines (in India: NPHCE clinics, Rashtriya Vayoshri Yojana, Elder Line 14567).
 - Report concerns about carer exhaustion or risk to the older person.
 
 ## Summary
@@ -489,7 +504,7 @@ Practise in the skills lab, in care homes and in home-visit placements under sup
 
 ## 5. Safeguarding and carers
 - ★ Responds correctly to a role-played disclosure of financial abuse.
-- Gives a family carer information about support services and the Elder Line 14567.
+- Gives a family carer information about support services and the older-person helpline (Elder Line 14567 in India).
 - Explains fraud safety to an older person.
 
 ## Self-check: am I ready?

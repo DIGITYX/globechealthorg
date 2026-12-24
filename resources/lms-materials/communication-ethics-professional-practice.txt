@@ -249,7 +249,7 @@ The care worker's role:
 ## 7. Interpreters and communication aids
 - Use **trained interpreters** (in person, phone or video) for important information – consent, diagnosis, discharge instructions. Avoid using children, and be careful with family members, who may change or filter the message.
 - When working with an interpreter: speak to the **patient**, not the interpreter; use short sentences; pause for interpretation; check understanding.
-- **Communication aids**: picture boards, alphabet boards, writing materials, hearing aids, amplifiers, sign language interpreters (Indian Sign Language), large-print and Braille materials, and apps.
+- **Communication aids**: picture boards, alphabet boards, writing materials, hearing aids, amplifiers, sign language interpreters (for example Indian Sign Language, British Sign Language), large-print and Braille materials, and apps.
 
 ## Summary
 - Adapt communication to age, ability, culture and emotional state.
@@ -284,7 +284,8 @@ The care worker's role:
 - Codes of conduct for health workers
 - Consent, capacity and refusal
 - Confidentiality and data protection
-- Important Indian laws that affect health workers
+- International human-rights and ethics frameworks, and the kinds of laws every country has for health workers
+- A worked example: important Indian laws that affect health workers
 - Negligence, documentation and protecting yourself legally
 
 > Why this matters to you: ethical and legal mistakes can harm patients and end careers. Knowing your duties and the rights of patients helps you do the right thing even under pressure.
@@ -331,7 +332,7 @@ Most employers and professional bodies have a written code of conduct. Common ex
 For consent to be **valid**, it must be:
 1. **Informed** – the person understands the nature, purpose, benefits, risks and alternatives, in a language they understand.
 2. **Voluntary** – no pressure, threats or tricks.
-3. Given by a person with **capacity** – able to understand, remember, weigh up the information and communicate a decision. In India, adults are generally those aged **18 years** and above; for children and people who lack capacity, consent is given by a parent or legal guardian or according to law.
+3. Given by a person with **capacity** – able to understand, remember, weigh up the information and communicate a decision. The age of adulthood for consent is set by each country's law (18 years in India and most countries); for children and people who lack capacity, consent is given by a parent or legal guardian or according to law.
 4. **Specific** – for the particular procedure.
 
 Forms of consent: **implied** (holding out an arm), **verbal** (for routine care), **written** (for operations, anaesthesia, transfusion, HIV testing, research and risky procedures – obtained by the responsible doctor).
@@ -344,11 +345,29 @@ A competent adult may refuse care even if staff disagree. Respond by: respecting
 Health workers have a legal and ethical duty to keep patient information confidential.
 - Share information only with those **directly involved** in the patient's care who need it.
 - Confidentiality may be broken **only** when the patient consents, when the law requires it (for example notifiable diseases, court orders, medico-legal cases, reporting child sexual abuse), or to prevent serious harm – these decisions are made by senior staff.
-- Particular laws protect especially sensitive information: the **HIV and AIDS (Prevention and Control) Act, 2017** requires confidentiality of HIV status and prohibits discrimination; the **Mental Healthcare Act, 2017** protects the confidentiality of people with mental illness.
-- The **Digital Personal Data Protection Act, 2023** requires organisations to process personal data lawfully, for a clear purpose, securely, and with consent where required.
+- Most countries have extra protection for especially sensitive information such as HIV status, mental health, sexual and reproductive health, and genetic results.
+- **Data-protection laws** (for example the EU's GDPR, the USA's HIPAA) require organisations to process personal data lawfully, for a clear purpose, securely, and with consent where required.
+
+> In India: the HIV and AIDS (Prevention and Control) Act, 2017 and the Mental Healthcare Act, 2017 protect confidentiality of HIV status and mental illness; the Digital Personal Data Protection Act, 2023 governs personal data.
 - Never post about patients, their photos or workplace incidents on social media, even without names.
 
-## 5. Important Indian laws for health workers
+## 5. Laws and international frameworks for health workers
+### 5.1 International frameworks
+Health workers everywhere work within international human-rights and ethics standards:
+| Framework | Key points for health workers |
+|---|---|
+| **Universal Declaration of Human Rights** (UN, 1948) | Equal dignity and rights for every person; the right to health care |
+| **UN Convention on the Rights of the Child** (1989) | The best interests of the child come first; protection from abuse, neglect and exploitation |
+| **UN Convention on the Rights of Persons with Disabilities** (2006) | Equality, accessibility, non-discrimination and supported decision-making |
+| **Convention on the Elimination of All Forms of Discrimination against Women** (CEDAW, 1979) | Equal access to health care, including family planning |
+| **WMA Declaration of Geneva** and **ICN Code of Ethics for Nurses** | The professional duties of doctors and nurses – the model for all health workers' codes |
+| **WHO Global Code of Practice on the International Recruitment of Health Personnel** (2010) | Fair, ethical recruitment of health workers who move between countries |
+
+Every country turns these into national laws. Wherever you work, find out the laws on: **registration of your profession**; **consumer protection and negligence**; **child protection and mandatory reporting**; **abortion and prenatal sex selection**; **organ donation**; **mental health**; **disability rights**; **HIV and non-discrimination**; **data protection**; and **sexual harassment at work**.
+
+### 5.2 Worked example: important Indian laws for health workers
+> In India: the following laws apply to every health worker.
+
 | Law | Key points for health workers |
 |---|---|
 | **National Commission for Allied and Healthcare Professions Act, 2021** | Regulates education, registration and practice of allied and healthcare professionals; sets professional standards |
@@ -390,7 +409,7 @@ Protect patients and yourself:
 - Follow your code of conduct and keep professional boundaries.
 - Valid consent is informed, voluntary, given by a person with capacity and specific; refusal must be respected and reported.
 - Confidentiality is a legal and ethical duty, with limited exceptions decided by senior staff.
-- Know the key Indian laws: NCAHP, Consumer Protection, POCSO, PCPNDT, MTP, Mental Healthcare, RPwD, HIV/AIDS, POSH and others.
+- International frameworks (UDHR, UN conventions on children, disability and women, WMA and ICN codes) are turned into national laws; in India the key laws include NCAHP, Consumer Protection, POCSO, PCPNDT, MTP, Mental Healthcare, RPwD, HIV/AIDS and POSH.
 - Negligence requires duty, breach, harm and causation; follow procedures, document and report to stay safe.
 
 ## Check your understanding
@@ -399,7 +418,7 @@ Protect patients and yourself:
 3. What makes consent valid?
 4. A patient refuses to be weighed. What should you do?
 5. When can confidentiality be broken, and who decides?
-6. Which law bans sex determination of an unborn child?
+6. Which Indian law bans sex determination of an unborn child?
 7. What must you do if you suspect a child has been sexually abused?
 8. What four elements must be proved for negligence?
 
@@ -410,7 +429,7 @@ Protect patients and yourself:
 4. Respect the refusal; ask gently why; explain why weighing is needed; offer another time; report to the nurse and record the refusal.
 5. With the patient's consent, when the law requires it (notifiable diseases, court orders, medico-legal cases, child abuse reporting) or to prevent serious harm – decided by senior staff according to law and policy.
 6. The Pre-Conception and Pre-Natal Diagnostic Techniques (PCPNDT) Act, 1994.
-7. Report it immediately to your supervisor so that it is reported to the police or child protection authorities as required under the POCSO Act; do not investigate yourself; keep the child safe; record facts accurately.
+7. Report it immediately to your supervisor so that it is reported to the police or child protection authorities as required by law (in India, the POCSO Act); do not investigate yourself; keep the child safe; record facts accurately.
 8. A duty of care, a breach of that duty, harm, and that the breach caused the harm.
 
 === Unit 4 – Professionalism and Workplace Skills: Study Notes
@@ -497,7 +516,9 @@ Self-care strategies:
 - Talk to colleagues, supervisors or counsellors; peer support; debriefing after difficult events.
 - Learn to say no politely when overloaded; ask for help.
 - Avoid tobacco, alcohol and drugs as coping methods.
-- Free, confidential mental health support is available through **Tele-MANAS (14416 or 1-800-891-4416)**.
+- Use free, confidential mental health support – most countries have a national mental-health or crisis helpline; many employers offer counselling.
+
+> In India: Tele-MANAS gives free mental health support on 14416 or 1-800-891-4416.
 
 ## 6. Customer service in health care
 Patients and families are also "customers" who judge the hospital by their experience. Good service:
@@ -517,7 +538,11 @@ Patients and families are also "customers" who judge the hospital by their exper
 - Protection from **violence** at work – report every incident; many states have special laws punishing violence against health workers.
 
 ### 7.2 Sexual harassment at the workplace
-Under the **POSH Act, 2013**, sexual harassment includes unwelcome physical contact, demands or requests for sexual favours, sexually coloured remarks, showing pornography, and any other unwelcome physical, verbal or non-verbal conduct of a sexual nature. Every workplace with 10 or more employees must have an **Internal Committee**; complaints should be made in writing, generally within 3 months of the incident. If you experience or see harassment: say no clearly if safe, keep a record, tell a trusted person, and complain to the Internal Committee or your supervisor.
+Sexual harassment at work is prohibited by law in most countries and by the ILO Violence and Harassment Convention, 2019 (No. 190). It includes unwelcome physical contact, demands or requests for sexual favours, sexually coloured remarks, showing pornography, and any other unwelcome physical, verbal or non-verbal conduct of a sexual nature. Every workplace should have a clear complaints procedure.
+
+> In India: under the POSH Act, 2013, every workplace with 10 or more employees must have an Internal Committee; complaints should be made in writing, generally within 3 months of the incident.
+
+If you experience or see harassment: say no clearly if safe, keep a record, tell a trusted person, and complain to the Internal Committee or your supervisor.
 
 ### 7.3 Your responsibilities
 Follow policies and lawful instructions, attend training, use PPE, report hazards, incidents and injuries, protect patients and colleagues, and respect organisational property.
@@ -576,7 +601,7 @@ Hepatitis B vaccination; needle-stick and exposure reporting; safe moving and ha
 - Recognising and responding to abuse and neglect
 - Stigma and discrimination in health care
 
-> Why this matters to you: India is one of the most diverse countries in the world – in language, religion, caste, culture, income and ability. Every patient deserves equal respect and care. Health workers also have a duty to protect people who cannot protect themselves.
+> Why this matters to you: health workers care for people of every language, religion, caste, ethnicity, culture, income and ability – and in many countries, for migrants and refugees too. Every patient deserves equal respect and care. Health workers also have a duty to protect people who cannot protect themselves.
 
 ## 1. Diversity, equality and inclusion
 - **Diversity** – the differences between people: age, gender, gender identity, sexual orientation, religion, caste, language, region, culture, income, education, disability, health status.
@@ -598,18 +623,22 @@ Culture shapes how people understand illness, express pain, make decisions, eat,
 ## 3. Gender-sensitive care
 - Ensure **privacy and dignity** for all; offer a female attendant when a male examines a female patient (and vice versa where possible).
 - Recognise the effects of gender inequality on health – women may delay care, eat last and least, have less control over money and decisions.
-- Be alert to **gender-based violence** (domestic violence, sexual violence) – signs include unexplained injuries, fear of the partner, delay in seeking care. Under national guidelines, survivors of sexual violence must be given **free medical care and examination** in all hospitals; inform the nurse/doctor, ensure privacy and dignity, preserve evidence, and offer support. The **One Stop Centres (Sakhi)** and the women's helpline **181** provide help.
-- **Transgender and gender-diverse people** have the right to care without discrimination under the Transgender Persons (Protection of Rights) Act, 2019. Use the name and pronouns the person prefers; ask respectfully which ward or facility they prefer where possible; maintain confidentiality; never laugh, stare or make comments.
-- **Sexual orientation**: treat all patients and their partners with respect; consensual same-sex relationships between adults are not a crime in India (Supreme Court, 2018).
+- Be alert to **gender-based violence** (domestic violence, sexual violence) – signs include unexplained injuries, fear of the partner, delay in seeking care. The WHO guidelines on responding to sexual violence call for immediate, free and respectful medical care; inform the nurse/doctor, ensure privacy and dignity, preserve evidence, and offer support.
+
+> In India: survivors of sexual violence must be given free medical care and examination in all hospitals; the One Stop Centres (Sakhi) and the women's helpline 181 provide help.
+- **Transgender and gender-diverse people** have the right to care without discrimination (in India, under the Transgender Persons (Protection of Rights) Act, 2019). Use the name and pronouns the person prefers; ask respectfully which ward or facility they prefer where possible; maintain confidentiality; never laugh, stare or make comments.
+- **Sexual orientation**: treat all patients and their partners with respect; laws differ between countries, but health workers must give every patient the same respectful care (in India, consensual same-sex relationships between adults are not a crime – Supreme Court, 2018).
 
 ## 4. Disability etiquette and accessibility
-The **Rights of Persons with Disabilities Act, 2016** recognises 21 conditions (including locomotor disability, blindness and low vision, deafness and hard of hearing, intellectual disability, autism, cerebral palsy, mental illness, multiple sclerosis, thalassaemia, haemophilia, acid attack survivors and others) and requires equality, accessibility and non-discrimination.
+The **UN Convention on the Rights of Persons with Disabilities** requires equal, accessible and non-discriminatory care for people with disabilities.
+
+> In India: the Rights of Persons with Disabilities Act, 2016 recognises 21 conditions (including locomotor disability, blindness and low vision, deafness and hard of hearing, intellectual disability, autism, cerebral palsy, mental illness, multiple sclerosis, thalassaemia, haemophilia, acid attack survivors and others) and requires equality, accessibility and non-discrimination.
 - Use **person-first** respectful language: "a person who uses a wheelchair", not "wheelchair-bound" or "handicapped".
 - Speak **directly** to the person, not to their companion or interpreter.
 - **Ask before helping** and ask how to help.
 - Do not touch or move mobility aids (wheelchairs, sticks) without permission – they are part of the person's personal space; keep them within reach.
 - For a person with visual impairment: identify yourself, offer your arm to guide, describe surroundings, never pet or distract a guide dog.
-- For a person who is deaf: get attention with a gentle tap or wave, face them, speak clearly, use writing or Indian Sign Language interpreters.
+- For a person who is deaf: get attention with a gentle tap or wave, face them, speak clearly, use writing or a sign language interpreter (Indian Sign Language in India).
 - For a person with intellectual disability or autism: simple language, extra time, a calm environment, predictable routine, involve carers who know them well.
 - **Accessibility**: ramps, lifts, accessible toilets, signage, low counters, written materials in accessible formats, reserved parking.
 
@@ -627,7 +656,9 @@ The **Rights of Persons with Disabilities Act, 2016** recognises 21 conditions (
 ### 5.1 What to do
 1. If someone **tells** you about abuse: stay calm, listen, believe them, do not ask leading questions or investigate, do **not promise to keep it secret** – explain that you must tell someone who can help.
 2. Make sure the person is **safe** now.
-3. **Report immediately** to your supervisor or the designated safeguarding person, following workplace policy. For children, reporting is required under the **POCSO Act**; the **Childline** number is **1098**. For older people the national **Elder Line** is **14567**. For women, **181**; in emergencies, **112**.
+3. **Report immediately** to your supervisor or the designated safeguarding person, following workplace policy. In most countries reporting suspected child abuse is required by law. Learn the child, older-person and women's helplines in your country.
+
+> In India: reporting child sexual abuse is required under the POCSO Act; Childline 1098; Elder Line 14567; women's helpline 181; emergencies 112.
 4. **Record** what you saw and heard, in the person's own words, with date and time – facts only.
 5. **Preserve evidence** – do not wash or change clothing in cases of assault unless medically necessary, as instructed.
 6. Maintain confidentiality – share only with those who need to know.
@@ -647,7 +678,7 @@ The **Rights of Persons with Disabilities Act, 2016** recognises 21 conditions (
 - Ask about and respect cultural and religious needs.
 - Provide gender-sensitive care, recognise gender-based violence and respect transgender people's identity.
 - Follow disability etiquette: person-first language, speak directly, ask before helping.
-- Recognise types of abuse and neglect; listen, keep safe, report immediately, record facts; helplines: 1098 (children), 14567 (older people), 181 (women), 112 (emergency).
+- Recognise types of abuse and neglect; listen, keep safe, report immediately, record facts; know your country's helplines (in India: 1098 children, 14567 older people, 181 women, 112 emergency).
 - Fight stigma with respectful language, standard precautions for all and confidentiality.
 
 ## Check your understanding
@@ -665,7 +696,7 @@ The **Rights of Persons with Disabilities Act, 2016** recognises 21 conditions (
 3. Use the name and pronouns the person prefers, without comment, and keep their information confidential.
 4. Any six: person-first language; speak directly to the person; ask before helping; do not move mobility aids without permission; identify yourself to people with visual impairment and offer your arm; face deaf people and use writing or sign language; give extra time; ensure accessibility.
 5. Physical – unexplained bruises; emotional – fear and withdrawal; sexual – genital injuries or infections; financial – missing money; neglect – malnutrition and untreated pressure ulcers.
-6. Stay calm, listen and believe her, do not promise secrecy, make sure she is safe, report immediately to your supervisor, record what she said in her own words with date and time, and inform her of help such as the 181 helpline.
+6. Stay calm, listen and believe her, do not promise secrecy, make sure she is safe, report immediately to your supervisor, record what she said in her own words with date and time, and inform her of help such as the women's helpline (181 in India).
 7. Standard precautions are used for all patients because any patient may have an undiagnosed infection; extra measures only for people with HIV are unnecessary, stigmatising and discriminatory.
 
 === Practical Guide – Communication and Professional Practice Skills Checklists
@@ -709,7 +740,7 @@ Communication and professional skills are learned through role-play, observation
 - Takes a cultural and religious preferences history respectfully.
 - Demonstrates disability etiquette, including guiding a person with visual impairment.
 - ★ Responds correctly to a role-played disclosure of abuse: listen, no secrecy promise, safety, report, record.
-- States the helpline numbers 112, 1098, 14567 and 181.
+- States the emergency, child, older-person and women's helpline numbers for their country (in India: 112, 1098, 14567 and 181).
 
 ## Self-check: am I ready?
 - I communicate clearly, kindly and respectfully with every patient, family member and colleague.

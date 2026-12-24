@@ -419,9 +419,11 @@ A straw-coloured fluid that is about 91 % water. It carries dissolved proteins (
 |---|---|---|---|
 | Red blood cells (erythrocytes) | About 4.5–5.5 million per mm³ (men), 4–5 million (women) | Carry oxygen (and some CO₂) using **haemoglobin** | No nucleus; live about 120 days; made in red marrow; need iron, vitamin B12 and folic acid |
 | White blood cells (leucocytes) | 4,000–11,000 per mm³ | Defence against infection | Rise in infection (leucocytosis) |
-| Platelets (thrombocytes) | 1.5–4 lakh per mm³ | Blood clotting | Fragments of large marrow cells; live about 7–10 days |
+| Platelets (thrombocytes) | 150,000–400,000 per mm³ | Blood clotting | Fragments of large marrow cells; live about 7–10 days |
 
-**Haemoglobin (Hb)** normal values: about 13–17 g/dL in men and 12–15 g/dL in women. Low haemoglobin is **anaemia**, which causes tiredness, breathlessness, pale skin and fast pulse. Iron-deficiency anaemia is very common in India, especially in women, adolescent girls and children.
+**Haemoglobin (Hb)** normal values: about 13–17 g/dL in men and 12–15 g/dL in women. Low haemoglobin is **anaemia**, which causes tiredness, breathlessness, pale skin and fast pulse. Iron-deficiency anaemia is the commonest nutritional disorder in the world (WHO), especially in women, adolescent girls and young children.
+
+> In India: about half of women and two-thirds of young children are anaemic (NFHS-5); the national Anaemia Mukt Bharat programme gives iron and folic acid supplements, deworming and testing.
 
 Types of white blood cells:
 - **Neutrophils** (the most numerous) – swallow bacteria (phagocytosis); they form pus.
@@ -564,7 +566,7 @@ Types of immunity:
 | Deep vein thrombosis (DVT) | Clot in a deep leg vein, risk from immobility | Calf pain, swelling, warmth, redness – report; do not massage the leg |
 | Shock | Not enough blood flow to the organs | Fast weak pulse, low BP, cold clammy pale skin, confusion, low urine |
 | Leukaemia | Cancer of white blood cells | Infections, bleeding, tiredness |
-| Thalassaemia, sickle cell disease | Inherited haemoglobin disorders, common in parts of India | Anaemia; need regular transfusions in severe forms |
+| Thalassaemia, sickle cell disease | Inherited haemoglobin disorders, common in Africa, the Mediterranean, the Middle East and South and South-East Asia (including India) | Anaemia; need regular transfusions in severe forms |
 | Haemophilia | Inherited lack of a clotting factor | Prolonged bleeding, joint bleeds |
 
 ## Summary
@@ -689,7 +691,7 @@ Normal adult respiratory rate: **12–20 breaths per minute** at rest; newborns 
 |---|---|---|
 | Common cold, sinusitis, pharyngitis | Upper respiratory infections, mostly viral | Rest, fluids, respiratory hygiene |
 | Pneumonia | Infection of the alveoli; fever, cough, breathlessness, chest pain | Upright position, fluids, oxygen as prescribed, deep breathing |
-| Tuberculosis (TB) | Bacterial, spread by airborne droplets; cough over 2 weeks, fever, night sweats, weight loss, blood in sputum | Airborne precautions; full course of free treatment under the national TB programme (Ni-kshay); encourage adherence |
+| Tuberculosis (TB) | Bacterial, spread by airborne droplets; cough over 2 weeks, fever, night sweats, weight loss, blood in sputum | Airborne precautions; full course of treatment, free under national TB programmes in most countries (in India: the National TB Elimination Programme, Ni-kshay); encourage adherence |
 | Asthma | Reversible narrowing of airways; triggered by dust, smoke, cold, exercise, allergens | Sit upright, give prescribed inhaler, keep calm; avoid triggers |
 | COPD (chronic bronchitis, emphysema) | Long-term airway damage, mostly from smoking and indoor smoke from biomass fuel (chulha) | Controlled oxygen as prescribed; breathing exercises; stop smoking |
 | Lung cancer | Mostly caused by smoking | Comfort and support |
@@ -857,7 +859,7 @@ An adult normally needs about **2–2.5 litres of fluid** a day (more in hot wea
 | Cirrhosis | Permanent scarring of the liver (alcohol, hepatitis B/C, fatty liver) | Fluid in the abdomen (ascites), bleeding, confusion |
 | Haemorrhoids (piles) | Swollen veins at the anus; bleeding, pain | Avoid straining; fibre and fluids |
 | Hernia | Part of the intestine bulges through a weak area of the abdominal wall (groin, navel) | Avoid heavy lifting; report pain, redness or a bulge that will not go back |
-| Intestinal worms | Roundworm, hookworm; anaemia and poor growth in children | Deworming (albendazole) as per national programme; hand washing; wearing footwear |
+| Intestinal worms | Roundworm, hookworm; anaemia and poor growth in children | Deworming (albendazole) as per WHO and national deworming programmes; hand washing; wearing footwear |
 
 ## Summary
 - The GI tract runs from mouth to anus; accessory organs are teeth, tongue, salivary glands, liver, gall bladder and pancreas.
@@ -1233,7 +1235,7 @@ Hearing loss can be **conductive** (wax, infection, eardrum damage) or **sensori
 - The structure and functions of the skin
 - Common skin problems and pressure ulcers
 
-> Why this matters to you: diabetes is extremely common in India, and you will help check blood glucose, recognise hypo- and hyperglycaemia, care for diabetic feet and support mothers and newborns. Skin care and the prevention of pressure ulcers are among the most important jobs of any care worker.
+> Why this matters to you: about 1 in 9 adults in the world has diabetes (International Diabetes Federation), and you will help check blood glucose, recognise hypo- and hyperglycaemia, care for diabetic feet and support mothers and newborns. Skin care and the prevention of pressure ulcers are among the most important jobs of any care worker.
 
 ## 1. The endocrine system
 **Endocrine glands** are ductless glands that release chemical messengers called **hormones** straight into the blood. Hormones travel to **target organs** and change how they work. Hormone control is slower than nervous control but lasts longer.
@@ -1280,7 +1282,9 @@ Normal fasting blood glucose is about **70–100 mg/dL**, and below 140 mg/dL tw
 | Type 2 | Body resists insulin and makes too little; most common type (about 90 %); linked to overweight, inactivity, family history; managed with diet, exercise, tablets and sometimes insulin |
 | Gestational | Develops in pregnancy; increases later risk of type 2 |
 
-Diagnosis is usually fasting glucose 126 mg/dL or more, random glucose 200 mg/dL or more with symptoms, or HbA1c 6.5 % or more. India has one of the largest numbers of people with diabetes in the world.
+Diagnosis is usually fasting glucose 126 mg/dL or more, random glucose 200 mg/dL or more with symptoms, or HbA1c 6.5 % or more (WHO and American Diabetes Association criteria).
+
+> In India: India has the second-largest number of adults with diabetes in the world (after China); screening and medicines are free under the national NCD programme at Ayushman Arogya Mandirs.
 
 Classic symptoms: **polyuria** (passing a lot of urine), **polydipsia** (great thirst), **polyphagia** (hunger), weight loss, tiredness, blurred vision, slow-healing wounds and repeated infections.
 

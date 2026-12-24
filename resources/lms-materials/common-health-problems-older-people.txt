@@ -1,0 +1,739 @@
+SUBJECT: Common Health Problems of Older People
+
+=== Unit 1 – Geriatric Syndromes: Study Notes
+## What you will learn in this unit
+- What geriatric syndromes are and why they matter
+- Falls: causes, risk assessment and prevention
+- Frailty: recognition and management
+- Urinary incontinence
+- Delirium
+- Pressure ulcers (pressure injuries)
+- Polypharmacy
+
+> Why this matters to you: older people often do not present with "typical" disease. Instead, illness shows up as a fall, new confusion, incontinence or "just not coping". These geriatric syndromes are common, have many causes, and lead to loss of independence, hospital admission and death – but many can be prevented or improved if carers and health workers notice them early.
+
+## 1. Geriatric syndromes
+- **Geriatric syndromes** are common health conditions in older people that **do not fit neatly into one disease category**. They usually result from **several factors acting together** (multiple illnesses, medicines, age-related changes, environment).
+- **Examples**: **falls, frailty, incontinence, delirium, pressure ulcers, polypharmacy**, dizziness, sleep problems, malnutrition, functional decline.
+- **Shared risk factors**: **older age, cognitive impairment, functional impairment, reduced mobility**, multimorbidity, sensory loss, malnutrition.
+- **Atypical presentation of illness**: a **urinary infection or pneumonia** may present as **confusion, falls or loss of appetite** rather than fever or cough; a **heart attack** may present with breathlessness or weakness instead of chest pain. **Any sudden change in function or behaviour in an older person is a warning sign**.
+- **Comprehensive geriatric assessment (CGA)**: a multidimensional, team-based assessment of medical, functional, psychological, social and environmental needs, followed by a care plan – shown to improve survival and independence.
+- **WHO ICOPE (Integrated Care for Older People)** screens **intrinsic capacity** in six domains: **cognition, mobility, nutrition (vitality), vision, hearing and depressive symptoms**, and also continence and other risks, at community level.
+
+> In India: the **National Programme for Health Care of the Elderly (NPHCE, 2010)** provides geriatric OPDs and wards at district hospitals, rehabilitation and home-based care through primary health care, and Regional Geriatric Centres and **National Centres for Ageing** (AIIMS Delhi and Madras Medical College). The **Longitudinal Ageing Study in India (LASI)** provides national data. People aged 60+ (about **153 million in 2021**, expected to be about 20 % of the population by 2050) are covered under the **Ayushman Vay Vandana** card (PM-JAY for all aged 70+, 2024).
+
+## 2. Falls
+### 2.1 Why falls matter
+- About **one in three people over 65** (and half of those over 80) **fall each year**. Falls are the **leading cause of injury deaths** in older people and cause **hip fractures**, head injuries, loss of confidence ("fear of falling"), reduced activity and admission to care homes.
+- A "**long lie**" (remaining on the floor for more than an hour) causes dehydration, pressure injuries, pneumonia, hypothermia and muscle breakdown (rhabdomyolysis).
+
+### 2.2 Risk factors
+| Intrinsic (personal) | Extrinsic (environmental and other) |
+|---|---|
+| Previous falls | Poor lighting, especially at night |
+| **Muscle weakness, poor balance and gait problems** | **Slippery floors**, wet bathrooms, loose rugs and mats |
+| **Visual impairment** (cataract, glasses not worn or wrong) | Clutter, wires, uneven surfaces, stairs without rails |
+| **Dizziness, low BP on standing (orthostatic hypotension)** | **Inappropriate footwear** (loose slippers, high heels) |
+| **Medicines** – sedatives, sleeping pills, antidepressants, antipsychotics, antihypertensives, diuretics, opioids, **four or more medicines** | Beds and toilets at the wrong height; no grab bars |
+| **Cognitive impairment, dementia, delirium** | Pets, crowded rooms |
+| **Urinary urgency and nocturia** | Restraints and bed rails used inappropriately |
+| Parkinson's disease, stroke, arthritis, foot problems, neuropathy, diabetes | Unfamiliar environments (hospital admission) |
+| Fear of falling, alcohol, malnutrition, vitamin D deficiency | |
+
+### 2.3 Assessment
+- **Ask every older person at least once a year**: "Have you fallen in the past year? Do you feel unsteady when standing or walking? Do you worry about falling?" (**World Falls Guidelines, 2022**; CDC STEADI).
+- **Simple tests**:
+  - **Timed Up and Go (TUG)**: time taken to rise from a chair, walk **3 metres**, turn, walk back and sit down; **12 seconds or more** suggests increased falls risk.
+  - **30-second chair stand test**: number of full stands in 30 seconds (below age norms indicates weakness).
+  - **4-stage balance test**: feet side-by-side, semi-tandem, tandem, one leg – unable to hold tandem stance for 10 seconds indicates risk.
+  - **Gait speed**: slower than **0.8 m/s** indicates risk.
+- **Multifactorial assessment** for people at high risk: falls history, medicines review, **lying and standing BP** (a fall of **20 mmHg systolic or 10 mmHg diastolic** within 3 minutes of standing = orthostatic hypotension), vision, feet and footwear, cognition, continence, home hazards, bone health.
+- **Hospital tools**: **Morse Fall Scale** and others for inpatients.
+
+### 2.4 Prevention
+- **Exercise** – the most effective intervention: **balance and strength training at least 3 times a week**, progressive, for at least 3 months (e.g. **Otago programme**, **tai chi**, yoga adapted for balance).
+- **Medicines review**: reduce or stop sedatives and other fall-risk medicines (deprescribing).
+- **Vision**: cataract surgery, correct glasses (avoid multifocals when walking outdoors).
+- **Home safety**: good lighting (night lights to the toilet), remove loose rugs and clutter, **grab bars** in toilets and bathrooms, non-slip mats, raised toilet seats, rails on both sides of stairs, frequently used items at waist height.
+- **Footwear**: well-fitting, closed, low-heeled shoes with non-slip soles.
+- **Treat orthostatic hypotension**: rise slowly, fluids, review medicines.
+- **Bone health**: calcium, vitamin D, osteoporosis treatment, **hip protectors** in care homes.
+- **Continence care**: regular toileting, commode near the bed at night.
+- **Walking aids** assessed and fitted by a physiotherapist.
+- **Personal alarm devices** for people living alone.
+
+### 2.5 After a fall
+1. **Do not rush to lift** the person. Check for **danger, response, breathing** and injuries (head, neck, back, hip – **shortened, externally rotated leg** suggests hip fracture).
+2. If injured or unable to get up: **keep them warm and comfortable, call for help (108/112)**; do not move if spinal injury is suspected.
+3. If uninjured and able: help them get up **slowly** using a sturdy chair (roll onto the side, get onto hands and knees, kneel facing a chair, put one foot forward and push up to sit); use lifting equipment in care settings.
+4. **Observe** for 24 hours (especially if on anticoagulants or after a head injury – watch for **drowsiness, vomiting, headache, confusion**).
+5. **Report and document**; find the **cause** (infection, low BP, medicines, hazards) and update the care plan.
+- **Teach older people how to get up from the floor** and how to call for help.
+
+## 3. Frailty
+- **Frailty** is a state of **increased vulnerability** due to reduced reserves in many body systems, so that a **minor stress** (an infection, a new medicine, a fall, surgery) causes a **large decline** in health and function.
+- Affects about **10 % of people over 65** and about a quarter to half of those over 85.
+- **Fried frailty phenotype** – frail if **3 or more** of: **unintentional weight loss** (about 4.5 kg or 5 % in a year), **exhaustion**, **weakness** (low grip strength), **slow walking speed**, **low physical activity**. (1–2 = pre-frail.)
+- **Clinical Frailty Scale (CFS)** – a 9-point scale from **1 (very fit)** to **9 (terminally ill)**; **5 = mildly frail** (needs help with higher activities like finances, transport, heavy housework), **6 = moderately frail** (help with outdoor activities and bathing), **7 = severely frail** (dependent for personal care).
+- **Screening**: gait speed, TUG, PRISMA-7 questionnaire, FRAIL scale.
+- **Management** – frailty can be **slowed or partly reversed**:
+  - **Progressive resistance (strength) and balance exercise**.
+  - **Nutrition**: adequate energy and **protein (about 1.0–1.2 g/kg/day)**; oral nutritional supplements if malnourished; vitamin D.
+  - **Medicines review** (reduce polypharmacy).
+  - Treat underlying conditions (anaemia, depression, heart failure, thyroid disease).
+  - **Social support** and activities.
+  - **Advance care planning** – discussing preferences early, since frail people are at high risk during acute illness.
+
+## 4. Urinary incontinence
+- **Urinary incontinence** is any **involuntary leakage of urine**. It is **common but not a normal part of ageing** – it can usually be **improved or cured**. It causes skin damage, falls, infections, social isolation, depression and carer stress, and is often hidden because of embarrassment.
+| Type | Features | Common causes |
+|---|---|---|
+| **Stress** | Leakage on **coughing, sneezing, laughing, lifting** | Weak pelvic floor (childbirth, menopause), prostate surgery in men |
+| **Urge (overactive bladder)** | **Sudden strong urge**, frequency, nocturia, leaking before reaching the toilet | Detrusor overactivity, stroke, Parkinson's, dementia |
+| **Mixed** | Stress + urge | |
+| **Overflow** | Frequent dribbling, weak stream, incomplete emptying, **distended bladder** | **Enlarged prostate**, constipation, diabetic neuropathy, medicines (anticholinergics) |
+| **Functional** | Normal bladder but **unable to reach or use the toilet in time** | Poor mobility, dementia, toilet far away, clothing hard to remove |
+- **Transient (reversible) causes – "DIAPPERS"**: **D**elirium, **I**nfection (UTI), **A**trophic vaginitis/urethritis, **P**harmaceuticals (diuretics, sedatives), **P**sychological (depression), **E**xcess urine output (diabetes, heart failure, too much fluid or caffeine), **R**estricted mobility, **S**tool impaction (constipation).
+- **Assessment**: history, **bladder diary** (3 days – times, volumes, leaks, fluid intake), urine dipstick, check for constipation, post-void residual (bladder scan), medicines review.
+- **Management**:
+  - Treat reversible causes (constipation, infection, medicines).
+  - **Pelvic floor muscle training** (for at least **3 months**) – first line for stress and mixed incontinence in women.
+  - **Bladder training** – gradually increasing the interval between voids (urge incontinence).
+  - **Prompted and timed voiding** for people with dementia.
+  - **Fluids**: adequate (about 1.5–2 litres a day unless restricted) – **do not restrict fluids** to avoid leaks (causes dehydration and UTIs); reduce caffeine and alcohol; less fluid in the 2 hours before bed.
+  - **Toilet access**: clear path, night lights, commode, urinal, raised seat, easy clothing (elastic waists, Velcro).
+  - **Medicines** as prescribed (e.g. mirabegron; anticholinergics with caution because of confusion risk), surgery for some.
+  - **Containment products** (pads, pants, sheaths) – chosen for the individual, changed promptly with **skin care** (gentle cleansing, barrier creams) to prevent **incontinence-associated dermatitis**.
+  - **Indwelling catheters** only when clearly needed (risk of infection – CAUTI).
+- **Faecal incontinence** – causes include constipation with overflow, diarrhoea, neurological disease; manage the cause, regular toileting and skin care.
+
+## 5. Delirium
+- **Delirium** is an **acute, fluctuating disturbance of attention, awareness and thinking**, caused by an underlying medical problem. It is a **medical emergency** – it is linked with longer hospital stays, falls, dementia and death.
+- **Affects** up to **one in three older patients** admitted to hospital, and more after surgery (hip fracture) and in ICU. **About one-third of cases can be prevented**.
+- **Types**: **hyperactive** (agitation, restlessness, hallucinations), **hypoactive** (drowsy, withdrawn, quiet – **easily missed**), **mixed**.
+- **Features**: **sudden onset** (hours to days), **fluctuating** course (often worse at night), **inattention**, disorganised thinking, altered alertness, disorientation, perceptual disturbances, sleep–wake reversal.
+- **Delirium vs dementia**: delirium is **sudden and fluctuating with impaired attention**; dementia is **gradual and progressive** with initially normal alertness – but people with dementia are at **high risk** of delirium.
+- **Screening**: **4AT test** (alertness, AMT4 orientation, attention – months backwards, acute change/fluctuating course); **CAM (Confusion Assessment Method)**.
+- **Common causes – "PINCH ME"**: **P**ain, **I**nfection (UTI, pneumonia), **N**utrition/dehydration, **C**onstipation, **H**ydration, **M**edicines (sedatives, opioids, anticholinergics, alcohol or benzodiazepine withdrawal), **E**nvironment (unfamiliar place, sensory loss, sleep disruption); also low oxygen, low or high blood sugar, electrolyte imbalance, urinary retention, stroke, heart attack.
+- **Prevention and management** (non-drug first):
+  - **Find and treat the cause** – report any acute confusion to the doctor immediately.
+  - **Reorientation**: clocks, calendars, clear communication, introduce yourself.
+  - **Glasses and hearing aids** in place.
+  - **Family involvement**; familiar objects.
+  - **Hydration and nutrition**; manage **constipation and urinary retention**; treat **pain**.
+  - **Early mobilisation**.
+  - **Sleep hygiene**: quiet, dim at night, avoid procedures at night.
+  - **Avoid restraints** and unnecessary catheters and room moves.
+  - **Review medicines**; antipsychotics only short-term for severe distress or danger, as prescribed.
+
+## 6. Pressure ulcers (pressure injuries)
+- **Localised damage to the skin and underlying tissue**, usually over a **bony prominence**, caused by **pressure**, or pressure with **shear** (and friction).
+- **Common sites**: **sacrum, heels, hips (greater trochanter), buttocks (ischial tuberosities)**, elbows, shoulder blades, back of the head, ears; also under **devices** (oxygen tubing, catheters, splints, masks).
+- **Risk factors**: **immobility** (bed or chair-bound, stroke, sedation, fractures), **poor nutrition and hydration**, **moisture** (incontinence, sweating), **reduced sensation**, poor circulation, diabetes, older age, frailty, previous pressure ulcers.
+- **Risk assessment**: **Braden Scale** (6 areas: sensory perception, moisture, activity, mobility, nutrition, friction and shear; scores 6–23 – **18 or less = at risk**, 12 or less = high risk), **Waterlow** or Norton scores – on admission and regularly.
+- **Categories (NPIAP/EPUAP)**:
+| Category/Stage | Description |
+|---|---|
+| **Stage 1** | **Non-blanchable redness** of intact skin (on darker skin, may look purplish or darker, with warmth, firmness or pain) |
+| **Stage 2** | **Partial-thickness skin loss** – shallow open wound or intact/ruptured blister |
+| **Stage 3** | **Full-thickness skin loss** – fat visible, no bone or tendon |
+| **Stage 4** | **Full-thickness tissue loss** – **bone, tendon or muscle exposed** |
+| **Unstageable** | Base covered by slough or eschar, depth unknown |
+| **Deep tissue injury** | Persistent deep red, maroon or purple discolouration, or blood-filled blister |
+- **Prevention – SSKIN bundle**:
+  - **S**urface – pressure-redistributing **mattresses and cushions** (foam, alternating air).
+  - **S**kin inspection – at least daily, especially bony areas and under devices.
+  - **K**eep moving – **reposition regularly** (e.g. every **2–4 hours** in bed according to risk and surface; 30° tilt; heels "floated" off the bed with a pillow under the calves; limit sitting time for high-risk people); use slide sheets to avoid shear; head of bed no higher than 30° where possible.
+  - **I**ncontinence/moisture – keep skin clean and dry, barrier creams.
+  - **N**utrition and hydration – adequate protein and calories, dietitian referral.
+- **Do not massage** reddened areas (causes more damage).
+- **Report and document** any skin changes; pressure ulcers acquired in care are a **quality and safety indicator**.
+
+## 7. Polypharmacy
+- **Polypharmacy** usually means taking **five or more regular medicines**. It is common in older people with several long-term conditions (about 40 % of people over 65 in some countries).
+- **Appropriate polypharmacy** – many medicines may be needed and beneficial. **Problematic polypharmacy** – medicines that are **unnecessary, harmful, duplicated or interacting**.
+- **Risks**: **adverse drug reactions** (a common cause of hospital admissions in older people), **falls, confusion and delirium**, **drug interactions**, poor adherence, **prescribing cascades** (a side effect treated as a new disease with another medicine – e.g. amlodipine causing ankle swelling treated with a diuretic), cost.
+- **Why older people are more sensitive**: reduced kidney and liver function, more body fat and less water, more sensitive brain, multiple prescribers.
+- **Medication review** (see Unit 5): regular **structured review** of all medicines (including over-the-counter, herbal and traditional remedies) – is each medicine still needed, effective and safe? – and **deprescribing** where appropriate, with the patient's involvement.
+
+## Summary
+- Geriatric syndromes (falls, frailty, incontinence, delirium, pressure ulcers, polypharmacy) have many interacting causes; illness often presents atypically – any sudden change in function is a warning sign.
+- Falls: ask about falls yearly, assess (TUG 12 seconds or more = risk, lying/standing BP), prevent with strength and balance exercise, medicine review, vision care, home safety and footwear; respond calmly after a fall and find the cause.
+- Frailty (Fried phenotype, Clinical Frailty Scale) can be improved with exercise, nutrition, medicine review and support.
+- Urinary incontinence is common but not normal: identify the type and reversible causes (DIAPPERS); pelvic floor and bladder training, toileting programmes, fluids and skin care.
+- Delirium is sudden, fluctuating confusion – a medical emergency; screen with 4AT, find the cause (PINCH ME) and use non-drug prevention.
+- Prevent pressure ulcers with Braden assessment and SSKIN; never massage red areas.
+- Review medicines regularly to avoid problematic polypharmacy.
+
+## Check your understanding
+1. What are geriatric syndromes? Give five examples.
+2. How might a urinary infection present in an older person?
+3. List six intrinsic and four extrinsic risk factors for falls.
+4. Describe the Timed Up and Go test and its cut-off.
+5. How is orthostatic hypotension measured?
+6. List six fall prevention measures.
+7. What are the five criteria of the Fried frailty phenotype?
+8. Name the types of urinary incontinence and give one cause of each.
+9. Why should fluids not be restricted in incontinence?
+10. How does delirium differ from dementia?
+11. What does SSKIN stand for?
+12. What is a prescribing cascade?
+
+## Answers
+1. Common conditions in older people with multiple causes that do not fit a single disease category – falls, frailty, incontinence, delirium, pressure ulcers, polypharmacy.
+2. As new confusion, falls, loss of appetite, incontinence or general decline, sometimes without fever or urinary symptoms.
+3. Intrinsic: previous falls, weakness, poor balance, visual impairment, orthostatic hypotension, fall-risk medicines, dementia, urgency. Extrinsic: poor lighting, slippery floors, loose rugs, clutter, poor footwear, no grab bars.
+4. Rise from a chair, walk 3 m, turn, walk back and sit; 12 seconds or more suggests increased falls risk.
+5. Measure BP after lying for 5 minutes, then at 1 and 3 minutes after standing; a fall of 20 mmHg systolic or 10 mmHg diastolic indicates orthostatic hypotension.
+6. Strength and balance exercise, medicine review, vision correction, home hazard removal and grab bars, good footwear, treating orthostatic hypotension, bone health, continence care, walking aids, alarms.
+7. Unintentional weight loss, exhaustion, weak grip strength, slow walking speed, low physical activity.
+8. Stress – weak pelvic floor; urge – overactive bladder/stroke; overflow – enlarged prostate; functional – poor mobility or dementia; mixed – combination.
+9. It causes dehydration, concentrated urine (which irritates the bladder), constipation and UTIs, which can worsen incontinence.
+10. Delirium is sudden, fluctuating, with impaired attention and caused by an acute medical problem; dementia is gradual, progressive and long-term.
+11. Surface, Skin inspection, Keep moving, Incontinence/moisture, Nutrition.
+12. When a side effect of a medicine is mistaken for a new condition and treated with another medicine.
+
+=== Unit 2 – Chronic Diseases in Older People: Study Notes
+## What you will learn in this unit
+- Multimorbidity in older people
+- Hypertension in older people
+- Diabetes in older people
+- Heart failure
+- COPD
+- Osteoarthritis, rheumatoid arthritis and osteoporosis
+- Chronic kidney disease
+
+> Why this matters to you: most people over 65 live with two or more long-term conditions. Their care must be adapted to age, frailty and the person's own goals – what is right for a fit 50-year-old may harm a frail 85-year-old. Carers and community workers see older people every day and can spot when a condition is getting worse.
+
+## 1. Multimorbidity
+- **Multimorbidity** = living with **two or more long-term conditions**. More than half of people over 65 have it.
+- **Challenges**: many medicines and appointments, conflicting advice, treatment burden, interacting diseases, polypharmacy, fragmented care.
+- **Person-centred approach**: ask **"What matters to you?"**; agree priorities; coordinate care through one key worker; simplify treatment; review regularly (NICE multimorbidity guidance; WHO ICOPE).
+
+## 2. Hypertension in older people
+- Very common – about **60–70 %** of people over 65. Systolic BP rises with age due to **stiffer arteries** (isolated systolic hypertension).
+- **Benefits of treatment** in older people are well proven – fewer **strokes, heart failure and dementia** (HYVET trial in people over 80).
+- **Measurement**: also measure **standing BP** (orthostatic hypotension is common, especially with diabetes, Parkinson's and medicines).
+- **Targets** (examples – individualise): many guidelines aim for **below 140/90** (or systolic 130–139 if tolerated) for people over 65; **less strict targets for frail people** (e.g. below 150/90 in people over 80 in some guidelines), avoiding dizziness and falls.
+- **Medicines**: start low, go slow; **calcium channel blockers** (amlodipine) and **thiazide-like diuretics** are often preferred; ACE inhibitors/ARBs for diabetes and kidney disease (check potassium and kidney function); avoid alpha-blockers as first line (orthostatic hypotension).
+- **Watch for side effects**: dizziness on standing, falls, **low sodium (hyponatraemia) with thiazides**, high potassium with ACE inhibitors/ARBs, ankle swelling with amlodipine, dehydration in hot weather or illness (**sick-day rules** – temporarily stopping diuretics and ACE inhibitors/ARBs during vomiting or diarrhoea, per prescriber advice).
+
+## 3. Diabetes in older people
+- About **one in four people over 65** has diabetes in many countries (higher in South Asians).
+- **Special features**: **hypoglycaemia is more dangerous** (falls, fractures, heart attack, confusion mistaken for dementia, fewer warning signs); dehydration and **hyperosmolar hyperglycaemic state**; more complications (eye, kidney, nerve, foot); cognitive impairment affects self-care.
+- **Individualised HbA1c targets** (e.g. American Diabetes Association/IDF guidance):
+  - **Healthy older adults** with few conditions: **below 7.0–7.5 %**.
+  - **Complex/intermediate** (multiple conditions, mild-to-moderate cognitive impairment): **below 8.0 %**.
+  - **Very complex/poor health** (end-stage illness, moderate–severe dementia, long-term care): **avoid relying on HbA1c**; aim to **avoid hypoglycaemia and symptomatic high sugar**.
+- **Medicines**: **metformin** (check kidney function), DPP-4 inhibitors (low hypoglycaemia risk), SGLT2 inhibitors (watch dehydration and genital infections), insulin when needed (simple regimens, support for injections); **avoid long-acting sulfonylureas** like glibenclamide (prolonged hypoglycaemia).
+- **Care**: regular meals, **foot checks** by carers, eye checks, recognising and treating hypoglycaemia (15–20 g fast sugar), sick-day rules, diabetes education for carers.
+
+## 4. Heart failure
+- **Heart failure** – the heart cannot pump enough blood to meet the body's needs. Affects about **10 % of people over 70**.
+- **Causes**: coronary heart disease (heart attack), **hypertension**, valve disease (aortic stenosis), atrial fibrillation, cardiomyopathy, anaemia, thyroid disease.
+- **Symptoms and signs**: **breathlessness** on exertion, lying flat (**orthopnoea** – needs more pillows) or at night (**paroxysmal nocturnal dyspnoea**), **ankle and leg swelling**, **tiredness**, reduced exercise tolerance, **weight gain**, cough at night, confusion and poor appetite in older people.
+- **NYHA classes I–IV**: from no limitation (I) to symptoms at rest (IV).
+- **Diagnosis**: **NT-proBNP/BNP** blood test, ECG, **echocardiogram** (ejection fraction), chest X-ray.
+- **Treatment**: as prescribed – **diuretics** (furosemide) for fluid; for reduced ejection fraction the "four pillars" – **ACE inhibitor/ARB/ARNI (sacubitril–valsartan), beta-blocker, mineralocorticoid receptor antagonist (spironolactone), SGLT2 inhibitor**; treat the cause; vaccinations (influenza, pneumococcal); cardiac rehabilitation.
+- **Self-care and monitoring by carers**:
+  - **Weigh daily** at the same time (after passing urine, before breakfast) – report a gain of **more than 2 kg in 3 days** (or per local advice).
+  - Watch for **increasing breathlessness, swelling, needing more pillows, reduced urine, dizziness**.
+  - **Salt**: moderate restriction (avoid very salty foods); **fluids** as advised (some people are asked to limit to about 1.5–2 litres a day).
+  - Take medicines regularly; avoid NSAIDs (worsen fluid retention); stay as active as possible.
+  - Know **when to seek urgent help**: severe breathlessness at rest, chest pain, fainting, frothy pink sputum.
+
+## 5. COPD in older people
+- COPD (see also NCD notes) is common in older people with a history of smoking or **biomass smoke** exposure (especially older women in rural areas).
+- **Symptoms**: chronic breathlessness, cough, sputum, wheeze, frequent chest infections, weight loss in advanced disease.
+- **Management**: **stop smoking**, avoid smoke; **inhalers with correct technique** – many older people cannot use metered-dose inhalers well (arthritis, weak grip, cognitive problems) – use a **spacer** or another device; **pulmonary rehabilitation**; **influenza, pneumococcal and RSV vaccines**; nutrition; **written action plan** for flare-ups (rescue antibiotics and steroids as prescribed); **oxygen therapy** only when prescribed (with **no smoking or naked flames** nearby); breathing techniques (pursed-lip breathing, positioning – leaning forward).
+- **Exacerbation warning signs**: more breathlessness, change in sputum colour or amount, fever, confusion, drowsiness, blue lips – seek medical help promptly.
+
+## 6. Arthritis and osteoporosis
+### 6.1 Osteoarthritis (OA)
+- The **most common joint disease** – breakdown of joint cartilage with bone changes; affects **knees, hips, hands and spine**.
+- **Risk factors**: age, female sex, **obesity**, previous joint injury, occupation (kneeling, squatting, heavy lifting), genetics.
+- **Symptoms**: **joint pain worse with activity and relieved by rest**, **morning stiffness lasting less than 30 minutes**, stiffness after rest ("gelling"), reduced movement, crepitus (grating), bony swellings (Heberden's nodes in finger joints), deformity (bow legs).
+- **Management**:
+  - **Exercise** (strengthening – especially quadriceps for knee OA – and aerobic activity) is **core treatment**.
+  - **Weight loss** if overweight (each 1 kg lost reduces knee load several-fold).
+  - **Education**, pacing activities, **walking aids** (stick in the opposite hand), supportive footwear, knee braces, heat or cold packs.
+  - **Medicines**: **topical NSAIDs** (gels) first for knee and hand OA; **paracetamol** (limited benefit); oral NSAIDs for short periods with caution (stomach bleeding, kidney damage, heart failure, BP); intra-articular steroid injections.
+  - **Joint replacement surgery** for severe disease.
+
+### 6.2 Rheumatoid arthritis (RA)
+- An **autoimmune inflammatory** disease affecting **small joints of the hands and feet symmetrically**, with **morning stiffness lasting more than 1 hour**, swelling, warmth, fatigue; can affect lungs, eyes and blood vessels.
+- **Early referral** for **disease-modifying drugs (DMARDs)** such as **methotrexate** (taken **once weekly** – a common, dangerous error is daily dosing) prevents joint damage.
+
+### 6.3 Gout
+- Sudden, very painful, red, hot, swollen joint (often the **big toe**) due to **urate crystals**; triggers include alcohol, red meat and seafood, dehydration, diuretics. Treat attacks as prescribed; long-term allopurinol for recurrent attacks.
+
+### 6.4 Osteoporosis
+- **Reduced bone density and quality**, so bones break easily (**fragility fractures** – from a fall from standing height or less) – most commonly the **hip, spine (vertebral compression fractures), wrist** and upper arm.
+- About **one in three women and one in five men over 50** will have an osteoporotic fracture.
+- **Risk factors**: **female sex and menopause**, age, low body weight, **previous fracture**, family history of hip fracture, **long-term steroids**, smoking, alcohol, low calcium and vitamin D, inactivity, rheumatoid arthritis, some medicines (anti-epileptics, proton pump inhibitors long-term).
+- **"Silent" until a fracture**; vertebral fractures cause **back pain, loss of height and stooped posture (kyphosis)**.
+- **Assessment**: **FRAX** tool (10-year fracture probability), **DXA scan** (T-score **−2.5 or below** = osteoporosis; −1 to −2.5 = osteopenia).
+- **Prevention and treatment**:
+  - **Weight-bearing and muscle-strengthening exercise**, balance training.
+  - **Calcium** (about 1,000–1,200 mg a day from diet – milk, curd, paneer, ragi, sesame, green leafy vegetables – or supplements) and **vitamin D** (sunlight, supplements – deficiency is very common in India).
+  - **Stop smoking, limit alcohol**, **prevent falls**.
+  - **Medicines**: **bisphosphonates** (alendronate – take on an empty stomach with a full glass of water, stay upright for 30 minutes, once weekly; zoledronic acid yearly infusion), denosumab, teriparatide.
+- **Hip fracture**: pain in the groin or hip after a fall, unable to bear weight, **shortened and externally rotated leg** – needs urgent surgery (ideally within **36–48 hours**), pain relief, delirium prevention, early mobilisation and **orthogeriatric** care; about 20–30 % die within a year, so prevention is vital.
+
+## 7. Chronic kidney disease (CKD) in older people
+- Kidney function **declines with age**; CKD is common in older people with **diabetes, hypertension and heart disease**.
+- **Often silent** – detected by **eGFR and urine albumin** tests (at least yearly in people at risk).
+- **Medicines and CKD**: many drugs need **dose adjustment** (e.g. some antibiotics, metformin, gabapentin, digoxin, DOACs); **avoid NSAIDs**; avoid dehydration; take care with **contrast dye**; check potassium.
+- **Acute kidney injury (AKI)** in older people is often caused by **dehydration, infection, NSAIDs, ACE inhibitors/ARBs and diuretics during illness** – watch fluid intake and urine output, especially in hot weather and during diarrhoea or vomiting.
+- **Management**: control BP and glucose, ACE inhibitor/ARB and SGLT2 inhibitor as prescribed, manage anaemia and bone health, diet advice (salt, potassium, phosphorus as needed), **shared decision-making** about dialysis vs **conservative kidney management** in frail older people.
+
+## Summary
+- Most older people have multimorbidity – use a person-centred approach focused on what matters to them, with coordinated, simplified treatment.
+- Hypertension: treating it prevents strokes and heart failure even over 80; check standing BP, start low and go slow, and use less strict targets for frail people.
+- Diabetes: individualise HbA1c targets (below 7.0–7.5 % for healthy, below 8.0 % for complex, avoid hypoglycaemia in poor health); avoid long-acting sulfonylureas; foot care and sick-day rules.
+- Heart failure: breathlessness, orthopnoea, swelling and fatigue; daily weights (report more than 2 kg in 3 days), medicines, salt moderation, avoid NSAIDs.
+- COPD: stop smoking, correct inhaler technique with spacers, vaccines, pulmonary rehabilitation, action plans.
+- Osteoarthritis: exercise and weight loss first, topical NSAIDs; RA needs early DMARDs (methotrexate weekly); osteoporosis: calcium, vitamin D, exercise, falls prevention and bone medicines; hip fracture needs urgent surgery.
+- CKD: test eGFR and urine albumin, adjust drug doses, avoid NSAIDs and dehydration.
+
+## Check your understanding
+1. What is multimorbidity, and what is the key question for person-centred care?
+2. Why should standing BP be measured in older people?
+3. What HbA1c target would you expect for a frail 85-year-old with moderate dementia?
+4. Why is hypoglycaemia particularly dangerous in older people?
+5. List five symptoms of heart failure.
+6. What daily monitoring should carers do for a person with heart failure?
+7. Why might an older person with COPD not benefit from an inhaler, and what can help?
+8. Differentiate osteoarthritis from rheumatoid arthritis.
+9. List six risk factors for osteoporosis.
+10. How should alendronate be taken?
+11. What are the signs of a hip fracture?
+12. Why are older people at risk of acute kidney injury?
+
+## Answers
+1. Living with two or more long-term conditions; "What matters to you?"
+2. Orthostatic hypotension is common and increases falls; BP treatment may need to be adjusted.
+3. No strict HbA1c target – avoid hypoglycaemia and symptomatic hyperglycaemia.
+4. It causes falls, fractures, heart problems and confusion; older people often have fewer warning symptoms.
+5. Breathlessness on exertion or lying flat, waking at night breathless, ankle swelling, tiredness, weight gain, night cough, confusion.
+6. Daily weight at the same time (report more than 2 kg gain in 3 days), check for more breathlessness, swelling, extra pillows needed, reduced urine; help with medicines and salt/fluid advice.
+7. Weak grip, arthritis, poor coordination or cognitive problems make MDIs hard to use; spacers or alternative devices and repeated teaching help.
+8. OA – degenerative, large weight-bearing joints and hands, pain with activity, morning stiffness under 30 minutes. RA – autoimmune, symmetrical small joints, swelling and warmth, morning stiffness over 1 hour, systemic features.
+9. Any six: female sex/menopause, older age, low body weight, previous fracture, family history, long-term steroids, smoking, alcohol, low calcium/vitamin D, inactivity.
+10. Once weekly on an empty stomach with a full glass of water, remaining upright for 30 minutes before eating or other medicines.
+11. Groin or hip pain after a fall, inability to bear weight, shortened and externally rotated leg.
+12. Reduced kidney reserve plus dehydration, infections, NSAIDs, and diuretics or ACE inhibitors/ARBs continued during illness.
+
+=== Unit 3 – Neurological Conditions: Study Notes
+## What you will learn in this unit
+- Stroke in older people: recognition, care and rehabilitation
+- Dementia: an overview for general care
+- Parkinson's disease
+- Peripheral neuropathy
+- Sleep disorders in older people
+
+> Why this matters to you: stroke and dementia are among the biggest causes of disability and dependence in later life, and Parkinson's disease is the fastest-growing neurological condition in the world. Good everyday care – safe swallowing, positioning, mobility, communication, medicines on time – makes a huge difference to recovery and quality of life.
+
+## 1. Stroke
+### 1.1 Recognition – act FAST
+- **Stroke** is sudden brain damage due to **blocked blood supply (ischaemic – about 85 %)** or **bleeding (haemorrhagic)**. About **three-quarters of strokes occur in people over 65**.
+- **BE FAST**: **B**alance loss, **E**yes (vision loss), **F**ace drooping, **A**rm weakness, **S**peech difficulty, **T**ime to call **108/112** – note the time of onset (or "last known well").
+- **TIA (mini-stroke)**: symptoms that resolve quickly – still an emergency (high risk of stroke in the next days).
+- **Emergency care**: rapid transport to a **stroke-ready hospital** for CT scan; **clot-busting treatment (thrombolysis) within about 4.5 hours** and **thrombectomy** up to 24 hours in selected patients; **nothing by mouth** until swallowing is screened.
+
+### 1.2 Care after a stroke
+- **Swallowing (dysphagia)**: affects up to half of stroke patients – risk of **aspiration pneumonia**. **Swallow screening** before any food, drink or oral medicine; follow **speech and language therapist** advice (texture-modified diet and thickened fluids – IDDSI levels); sit **upright (90°)** for meals and for 30 minutes after; small mouthfuls; good **oral hygiene**. Signs of aspiration: coughing, choking, wet/gurgly voice, chest infections.
+- **Positioning**: support the **weak arm** (on a pillow, never pull on it – risk of **shoulder subluxation and pain**); alternate positions; avoid lying on the weak side for long; good sitting posture.
+- **Mobility**: early, gradual mobilisation with physiotherapy; prevent falls; prevent **contractures** with range-of-motion exercises.
+- **Communication**: **aphasia** (difficulty understanding or expressing language) or **dysarthria** (slurred speech) – speak slowly and simply, one question at a time, use yes/no questions, gestures, pictures and communication boards; give time; do not finish sentences for them.
+- **Continence**: regular toileting; avoid long-term catheters.
+- **Mood and cognition**: **post-stroke depression** (about one in three), anxiety, emotional lability (sudden crying or laughing), memory and attention problems, **neglect** (ignoring one side – place items and approach on the unaffected side, then gradually encourage attention to the affected side).
+- **Secondary prevention**: BP control, antiplatelets or anticoagulants (for atrial fibrillation), statins, diabetes control, stop smoking, healthy diet, activity.
+- **Complications to watch for**: pneumonia, DVT, pressure ulcers, falls, shoulder pain, seizures, UTIs, constipation, depression.
+- **Rehabilitation** (physiotherapy, occupational therapy, speech therapy) continues for months; **carer training** and home adaptations.
+
+## 2. Dementia – an overview
+- (Dementia is covered in detail in *Mental Health of Older People*.)
+- **Dementia** is a syndrome of **progressive decline in memory and other thinking abilities** severe enough to interfere with daily life. About **57 million people** live with dementia worldwide (WHO, 2021), and about 10 million new cases occur each year.
+- **Main types**: **Alzheimer's disease** (60–70 %), **vascular dementia**, **dementia with Lewy bodies**, **frontotemporal dementia**, mixed.
+- **Warning signs**: forgetting recent events, repeating questions, getting lost in familiar places, difficulty with familiar tasks, problems with language, poor judgement, misplacing things, changes in mood and personality, withdrawal.
+- **Physical health in dementia**: people with dementia often cannot report **pain, constipation, infection or hunger** – watch for **behaviour changes** as a sign; use observational pain tools (**Abbey Pain Scale, PAINAD**); support eating and drinking; prevent falls and delirium.
+- **Up to 45 % of dementia may be preventable** by addressing 14 modifiable risk factors across life (Lancet Commission 2024) – including **hearing loss, high LDL cholesterol, hypertension, diabetes, smoking, obesity, physical inactivity, excess alcohol, depression, social isolation, air pollution, low education, head injury and untreated vision loss**.
+
+## 3. Parkinson's disease
+- A **progressive neurodegenerative disease** caused by loss of **dopamine-producing cells** in the brain. It affects about **1 % of people over 60**.
+- **Main motor features**:
+  - **Tremor** – "pill-rolling", **at rest**, often starting on one side.
+  - **Bradykinesia** – **slowness of movement**, small handwriting (micrographia), reduced facial expression ("masked face"), soft voice.
+  - **Rigidity** – stiffness ("cogwheel").
+  - **Postural instability and gait problems** – **shuffling, stooped walk**, reduced arm swing, **freezing** (feet feel stuck), turning difficulty, **falls**.
+- **Non-motor features**: constipation, loss of smell, **sleep problems** (acting out dreams – REM sleep behaviour disorder), depression, anxiety, **orthostatic hypotension**, urinary urgency, drooling, **swallowing difficulty**, pain, fatigue, dementia in later stages, hallucinations.
+- **Treatment**: **levodopa** (with carbidopa), dopamine agonists, MAO-B inhibitors and others; deep brain stimulation for some.
+- **Medicines on time – critical**: **"Get It On Time"** – Parkinson's medicines must be given at **exactly the prescribed times** (often several times a day); delays of even 30 minutes can cause severe stiffness, inability to move, swallow or speak, falls and aspiration. **Never stop suddenly** (risk of a dangerous reaction similar to neuroleptic malignant syndrome).
+- **Avoid** medicines that block dopamine: **haloperidol, metoclopramide, prochlorperazine** and most antipsychotics (worsen symptoms) – check with the doctor/pharmacist.
+- **Levodopa and protein**: high-protein meals can reduce absorption – some people take it 30–60 minutes before meals.
+- **Care**:
+  - **Physiotherapy** – walking strategies (**cues**: counting, rhythm, stepping over a line, metronome to overcome freezing), balance and strength, **large movements** (LSVT BIG).
+  - **Speech therapy** – voice (LSVT LOUD) and swallowing.
+  - **Occupational therapy** – adapted cutlery, buttons, home safety.
+  - **Fall prevention**, constipation management (fluids, fibre, activity), managing orthostatic hypotension, support for mood and sleep, **carer support**.
+
+## 4. Peripheral neuropathy
+- **Damage to the peripheral nerves**, often starting in the **feet** ("**glove and stocking**" distribution).
+- **Causes**: **diabetes** (most common), **vitamin B12 deficiency** (including long-term **metformin** or acid-suppressing medicines, vegetarian diets), **alcohol**, kidney disease, hypothyroidism, chemotherapy, some antibiotics (isoniazid without pyridoxine), leprosy, HIV.
+- **Symptoms**: **numbness, tingling, burning pain** (often worse at night), loss of sensation (injuries go unnoticed), **poor balance** (falls), weakness, foot deformities.
+- **Care**:
+  - **Daily foot inspection** by the person or a carer (mirror), washing and careful drying, moisturiser (not between the toes), proper nail care, **never walking barefoot**, well-fitting shoes, checking bath water temperature with the elbow or a thermometer (burn risk), no hot water bottles.
+  - **Annual foot examination** by health workers (monofilament, vibration, pulses); urgent review for ulcers, colour changes or swelling.
+  - Treat the cause (glucose control, B12 replacement), pain management (as prescribed – e.g. amitriptyline, duloxetine, pregabalin, with care for sedation and falls), balance training.
+
+## 5. Sleep disorders
+- **Normal changes with age**: lighter sleep, more frequent waking, earlier bedtime and waking (**phase advance**), slightly less deep sleep – but older people still need about **7–8 hours**.
+- **Common problems**:
+| Disorder | Features | Notes |
+|---|---|---|
+| **Insomnia** | Difficulty falling or staying asleep, early waking, daytime tiredness | Often due to pain, nocturia, depression, anxiety, caffeine, inactivity, medicines |
+| **Obstructive sleep apnoea (OSA)** | **Loud snoring, pauses in breathing, gasping**, daytime sleepiness, morning headache | Linked to hypertension, heart disease, stroke and cognitive decline; treated with **CPAP**, weight loss |
+| **Restless legs syndrome** | Uncomfortable urge to move the legs in the evening/night, relieved by movement | Check iron (ferritin), kidney disease |
+| **REM sleep behaviour disorder** | Acting out dreams (shouting, kicking) | Can precede Parkinson's disease or Lewy body dementia |
+| **Circadian rhythm problems** | Day–night reversal, "sundowning" in dementia | Light exposure, routines |
+| **Nocturia** | Waking at night to pass urine | Fluid timing, heart failure, prostate, diabetes, diuretics given late |
+- **Sleep hygiene advice (first line)**:
+  - Regular sleeping and waking times; **morning daylight** and physical activity during the day.
+  - **Limit daytime naps** (to about 20–30 minutes, before 3 pm).
+  - Avoid **caffeine** (tea, coffee, cola) after midday, alcohol and heavy meals in the evening; reduce fluids in the 2 hours before bed.
+  - A comfortable, quiet, dark, cool bedroom; bed used only for sleep.
+  - A relaxing routine before bed; get up if unable to sleep after about 20 minutes and return when sleepy.
+  - Treat pain, nocturia, depression and other causes.
+- **Cognitive behavioural therapy for insomnia (CBT-I)** is the most effective long-term treatment.
+- **Avoid sleeping pills** (benzodiazepines such as diazepam, alprazolam, and "Z-drugs" such as zolpidem) in older people where possible – they cause **falls, fractures, confusion, daytime drowsiness, dependence** and road accidents; they are on the **Beers criteria** list (Unit 5).
+
+## Summary
+- Stroke: recognise with BE FAST and act immediately; after stroke, screen swallowing before oral intake, support the weak arm, mobilise early, communicate patiently with aphasia, watch mood, prevent complications and recurrence.
+- Dementia: progressive cognitive decline; watch for pain and illness through behaviour changes; up to 45 % may be preventable by tackling risk factors.
+- Parkinson's: tremor at rest, slowness, rigidity, gait problems and many non-motor symptoms; give medicines exactly on time, never stop suddenly, avoid dopamine-blocking drugs, and use therapy and cues for walking.
+- Peripheral neuropathy (diabetes, B12 deficiency, alcohol): daily foot care, safe footwear, checking water temperature, falls prevention.
+- Sleep problems are common; use sleep hygiene and CBT-I, screen for sleep apnoea, and avoid sleeping pills where possible.
+
+## Check your understanding
+1. What does BE FAST stand for?
+2. Why must swallowing be screened before giving food or medicines after a stroke?
+3. How should you position and handle a weak arm after a stroke?
+4. Give five tips for communicating with a person who has aphasia.
+5. How might pain or infection show in a person with dementia?
+6. List the four main motor features of Parkinson's disease.
+7. Why must Parkinson's medicines be given on time?
+8. Name two medicines that should usually be avoided in Parkinson's disease.
+9. List the causes of peripheral neuropathy and four foot-care rules.
+10. List six sleep hygiene tips and explain why sleeping pills are risky in older people.
+
+## Answers
+1. Balance, Eyes, Face, Arm, Speech, Time.
+2. Many stroke patients have dysphagia; unscreened oral intake can cause choking and aspiration pneumonia.
+3. Support it on a pillow, never pull on it or lift by it, position it well in bed and chair, and gently exercise it to prevent stiffness and shoulder pain.
+4. Any five: speak slowly and simply, one question at a time, use yes/no questions, gestures and pictures, give time, reduce background noise, do not finish their sentences, check understanding.
+5. As changes in behaviour – agitation, withdrawal, crying out, refusing food or care, new confusion, falls.
+6. Rest tremor, bradykinesia (slowness), rigidity, postural instability/gait problems.
+7. Delays cause severe stiffness and immobility, swallowing and speech problems, falls and aspiration; sudden stopping can cause a dangerous reaction.
+8. Any two: haloperidol, metoclopramide, prochlorperazine (most antipsychotics).
+9. Causes – diabetes, B12 deficiency, alcohol, kidney disease, hypothyroidism, chemotherapy, leprosy, HIV. Rules – inspect feet daily, never walk barefoot, check water temperature, well-fitting shoes, careful nail care, moisturise but not between toes.
+10. Regular times, morning light and daytime activity, short early naps, no caffeine after midday, reduce evening fluids and alcohol, quiet dark bedroom, relaxing routine. Sleeping pills cause falls, fractures, confusion, drowsiness and dependence.
+
+=== Unit 4 – Sensory and Other Problems: Study Notes
+## What you will learn in this unit
+- Vision loss: cataract, glaucoma, macular degeneration and diabetic retinopathy
+- Hearing loss and hearing aids
+- Oral and dental problems
+- Constipation
+- Malnutrition and dehydration
+
+> Why this matters to you: poor vision and hearing cut people off from others, increase falls and are linked with depression and dementia – yet many problems are easily corrected with glasses, cataract surgery or hearing aids. Constipation, dental pain, malnutrition and dehydration are common, often missed, and can trigger delirium, falls and hospital admission.
+
+## 1. Vision loss
+- At least **2.2 billion people** have a vision impairment worldwide; at least **1 billion** cases could have been prevented or are untreated – mainly **uncorrected refractive error and cataract** (WHO World Report on Vision).
+| Condition | Features | Management |
+|---|---|---|
+| **Presbyopia** | Difficulty with near vision (reading) after about 40 | Reading glasses |
+| **Cataract** | Clouding of the lens – **gradual painless blurring**, glare, faded colours, poor night vision; the **leading cause of blindness** in India and worldwide | **Surgery** (small-incision or phacoemulsification with intraocular lens) – safe and highly effective |
+| **Glaucoma** | Raised eye pressure damages the optic nerve – **gradual loss of side (peripheral) vision**, often **no symptoms** until late ("silent thief of sight"); **acute angle-closure**: sudden painful red eye, blurred vision, haloes, headache, vomiting – **emergency** | Regular eye checks after 40 (especially with family history); **eye drops used daily for life**; laser or surgery |
+| **Age-related macular degeneration (AMD)** | Loss of **central vision** – difficulty reading and recognising faces, straight lines look wavy | Wet AMD: injections into the eye; low-vision aids; stop smoking |
+| **Diabetic retinopathy** | Often no symptoms until advanced | **Yearly eye screening** (retinal photography) for all people with diabetes; laser, injections; control sugar and BP |
+- **Effects of vision loss**: falls, reduced independence, depression, social isolation, medication errors, inability to read labels or recognise people.
+- **Helping people with vision impairment**:
+  - Introduce yourself and say when you leave; speak directly to the person.
+  - **Good lighting** without glare; **contrasting colours** (e.g. a coloured edge on steps, dark mug for a light drink); large print; magnifiers; talking clocks.
+  - Keep the environment **consistent** – do not move furniture or belongings without telling them.
+  - Guide by offering your arm (the person holds above your elbow and walks half a step behind).
+  - **Check glasses are clean, the correct pair and being worn**.
+  - Describe the plate as a clock face ("rice at 6 o'clock").
+
+> In India: the **National Programme for Control of Blindness and Visual Impairment (NPCBVI)** provides free cataract surgery, spectacles for school children and older people, and screening for diabetic retinopathy and glaucoma. Cataract accounts for about 66 % of blindness in people aged 50 and over (national survey 2015–19).
+
+## 2. Hearing loss
+- **Age-related hearing loss (presbycusis)** affects about **one in three people over 65** and most people over 75 – gradual, both ears, especially **high-pitched sounds** (difficulty hearing consonants, women's and children's voices, and in noisy places).
+- **Other causes**: **ear wax**, noise exposure, ear infections, medicines (some antibiotics, chemotherapy, high-dose aspirin), Ménière's disease; **sudden hearing loss** is an emergency (see a doctor within 24–72 hours).
+- **Effects**: communication difficulties, social isolation, depression, reduced safety, and hearing loss is the **largest modifiable risk factor for dementia** – using hearing aids may reduce this risk.
+- **Signs**: asking people to repeat, turning the TV up loud, difficulty on the phone, withdrawing from conversations, answering inappropriately.
+- **Screening**: ask; **whisper test**; WHO **hearWHO** app; audiometry.
+- **Communicating with a person with hearing loss**:
+  - Get their **attention first**; face them in good light (to allow lip-reading); do not cover your mouth.
+  - **Speak clearly, at a normal pace, slightly louder – do not shout** (distorts speech); lower the pitch.
+  - Reduce **background noise** (turn off the TV).
+  - **Rephrase** rather than repeat the same words; write key information; check understanding.
+- **Hearing aid care**:
+  - Insert correctly; check it is switched on and the volume is right.
+  - **Check and change batteries** (or charge rechargeable aids) regularly; store spare batteries safely (**button batteries are dangerous if swallowed**).
+  - Clean the earmould daily; check for wax blockage; keep dry (remove before showering).
+  - **Whistling (feedback)** suggests poor fit or wax.
+  - Store safely at night, in a labelled case (aids are often lost in hospitals).
+- **Ear wax**: softening drops (olive oil) for a few days; **do not use cotton buds** (push wax in); syringing or microsuction by trained staff.
+
+> In India: the **National Programme for Prevention and Control of Deafness (NPPCD)** supports screening, treatment and hearing aids.
+
+## 3. Oral and dental problems
+- **Common problems**: **tooth decay** (especially **root caries** as gums recede), **gum (periodontal) disease**, tooth loss, **ill-fitting dentures**, **dry mouth (xerostomia)** from medicines (antidepressants, antihistamines, diuretics), oral **candidiasis (thrush)**, mouth ulcers, and **oral cancer** (tobacco, areca nut, alcohol).
+- **Effects**: pain, **poor eating and malnutrition**, speech problems, social embarrassment, **aspiration pneumonia** (from bacteria in dental plaque in frail and dependent people), poor diabetes control.
+- **Oral care for dependent older people**:
+  - Brush teeth **twice a day** with **fluoride toothpaste** (high-fluoride paste if prescribed) and a soft brush; clean between teeth; spit, do not rinse.
+  - **Dentures**: remove and clean **daily** with a brush and soap or denture cleaner (not toothpaste, which scratches) over a basin of water or a towel (to prevent breakage); **remove at night** and store in a labelled container of water; clean the gums and tongue; check fit and sore spots.
+  - **Mouth care for people who cannot swallow or are unconscious**: position on the side, use a small soft brush or swab with minimal water, suction if available.
+  - **Dry mouth**: sips of water, sugar-free gum, saliva substitutes, medicine review.
+  - **Check the mouth** regularly for ulcers, white or red patches, swelling or bleeding – any **ulcer lasting more than 2–3 weeks** needs referral (possible cancer).
+  - Regular **dental check-ups**; reduce sugary foods and drinks between meals.
+
+## 4. Constipation
+- **Constipation**: fewer than **3 bowel movements a week**, hard or lumpy stools (**Bristol Stool Chart types 1–2**), straining, or a feeling of incomplete emptying. Very common in older people, especially in care homes.
+- **Causes**: **low fibre and fluid intake**, **immobility**, **medicines** (**opioids**, iron, calcium, anticholinergics, some antidepressants, antacids with aluminium, calcium channel blockers), ignoring the urge, lack of privacy, depression, Parkinson's disease, diabetes, hypothyroidism, high calcium, **bowel cancer** (red flags).
+- **Complications**: **faecal impaction** (with **overflow diarrhoea** – liquid stool leaking around hard stool, often mistaken for diarrhoea), abdominal pain, **urinary retention**, **delirium**, loss of appetite, nausea, haemorrhoids, faecal incontinence.
+- **Red flags – refer**: blood in the stool, **unexplained weight loss**, a recent change in bowel habit (especially over 50–60), anaemia, persistent abdominal pain or vomiting, abdominal swelling – possible bowel cancer or obstruction.
+- **Prevention and management**:
+  - **Fluids** about 1.5–2 litres a day (unless restricted).
+  - **Fibre**: whole grains, fruit (papaya, guava, prunes, figs), vegetables, pulses, isabgol (psyllium) – increase gradually with fluids.
+  - **Activity** – walking and abdominal exercises.
+  - **Toilet routine**: after breakfast (gastro-colic reflex); privacy and time; **a footstool to raise the knees** (squatting position) helps.
+  - **Review medicines**.
+  - **Laxatives** as prescribed – osmotic (**lactulose, polyethylene glycol/macrogol**), stimulant (senna, bisacodyl), suppositories or enemas; **people on opioids usually need regular laxatives**.
+  - **Keep a bowel chart** for at-risk people.
+
+## 5. Malnutrition and dehydration
+### 5.1 Malnutrition
+- **Undernutrition** affects many older people – in hospitals and care homes up to a third or more. It causes **weakness, frailty, falls, poor wound healing, pressure ulcers, infections, longer hospital stays and death**.
+- **Causes**: poor appetite (age, illness, depression), dental and swallowing problems, **loneliness and living alone**, poverty, difficulty shopping and cooking, dementia, medicines (nausea, altered taste), chronic diseases, alcohol, restrictive diets, **missed meals in hospitals**.
+- **Screening**: **MUST** (Malnutrition Universal Screening Tool – BMI, unplanned weight loss, acute disease effect) or **MNA (Mini Nutritional Assessment)** designed for older people; weigh regularly (monthly in care homes); watch for loose clothes, rings and dentures.
+- **Note**: in older people, BMI **below about 22** may indicate undernutrition; **unplanned weight loss of more than 5 % in 3–6 months** is significant.
+- **Sarcopenia**: age-related loss of **muscle mass and strength** – contributes to frailty and falls; prevented by **protein and resistance exercise**.
+- **Interventions**:
+  - **Treat causes** (dental care, depression, swallowing assessment, medicine review).
+  - **Food first**: **small, frequent, energy- and protein-dense meals and snacks** (milk, curd, paneer, eggs, dal, nuts, ghee/oil added to food), fortified foods, favourite foods, attractive presentation.
+  - **Help with eating**: sit upright, assistance and adapted cutlery, enough time, **protected mealtimes**, eating with others.
+  - **Oral nutritional supplements** when advised by a dietitian.
+  - **Vitamin D and B12** checks; adequate protein (**1.0–1.2 g/kg/day**, more if ill).
+  - **Food and fluid charts** to monitor intake.
+  - Community support: meal services, help with shopping.
+
+### 5.2 Dehydration
+- Older people are at **high risk**: **reduced thirst sensation**, lower body water, kidney changes, **fear of incontinence** (deliberately drinking less), difficulty reaching drinks, dementia, swallowing problems, **diuretics and laxatives**, hot weather, fever, diarrhoea and vomiting.
+- **Signs**: thirst (may be absent), **dry mouth and tongue**, **dark, strong-smelling, reduced urine**, tiredness, **dizziness on standing**, headache, **confusion (delirium)**, constipation, **falls**, fast pulse, low BP, sunken eyes. (Skin turgor is unreliable in older people.)
+- **Effects**: **delirium, falls, UTIs, constipation, pressure ulcers, acute kidney injury**, blood clots, death in heatwaves.
+- **Prevention**:
+  - Aim for about **1.5–2 litres (6–8 glasses) a day** unless the doctor has restricted fluids (e.g. heart failure).
+  - **Offer drinks regularly** (e.g. every hour or with every contact – "drink rounds"); keep drinks **within reach** in easy-to-hold cups.
+  - Offer a variety: water, buttermilk, lassi, coconut water, soups, dal, fruit (watermelon), jelly, ice lollies.
+  - **More in hot weather and illness** (ORS for diarrhoea).
+  - Reassure about continence – toilet access rather than fluid restriction.
+  - **Record intake** on fluid charts for at-risk people; use urine colour charts.
+
+## Summary
+- Vision loss is mostly due to uncorrected refractive error and cataract – check glasses, refer for cataract surgery and regular eye checks (glaucoma, diabetic retinopathy); adapt the environment with light, contrast and consistency.
+- Hearing loss is very common and linked with dementia: face the person, speak clearly without shouting, reduce noise, care for hearing aids and remove wax safely.
+- Oral health affects nutrition and pneumonia risk: brush twice daily with fluoride paste, clean dentures daily and remove them at night, and refer non-healing ulcers.
+- Constipation is common (opioids, low fibre/fluids, immobility); watch for impaction with overflow and red flags; use fluids, fibre, activity, routine and laxatives.
+- Screen for malnutrition (MUST/MNA) and act with food-first, high-protein strategies and eating help; prevent dehydration with regular drinks within reach and fluid charts.
+
+## Check your understanding
+1. What are the two leading causes of vision impairment worldwide?
+2. Why is glaucoma called the "silent thief of sight", and what are the signs of acute angle-closure?
+3. List five ways to help a person with poor vision.
+4. Give five tips for communicating with a person who has hearing loss.
+5. How should a hearing aid be cared for?
+6. Describe denture care.
+7. What is overflow diarrhoea?
+8. List five red flags in an older person with constipation.
+9. List six causes of malnutrition in older people.
+10. Why are older people at high risk of dehydration, and what are its signs?
+
+## Answers
+1. Uncorrected refractive error and cataract.
+2. It causes gradual loss of side vision with no symptoms until late; acute angle-closure causes a sudden painful red eye, blurred vision, haloes, headache and vomiting – an emergency.
+3. Introduce yourself, good lighting without glare, contrasting colours, large print and magnifiers, consistent environment, guide with your arm, check glasses are clean and worn, describe food as a clock face.
+4. Get attention first, face the person in good light, speak clearly at normal pace without shouting, reduce background noise, rephrase, write things down, check understanding.
+5. Insert correctly, check it is on, change or charge batteries, clean the earmould daily, check for wax, keep dry, store safely in a labelled case at night.
+6. Remove and clean daily with a brush and soap or denture cleaner over water or a towel, remove at night and store in labelled water, clean gums and tongue, check fit and sore spots.
+7. Liquid stool leaking around hard impacted stool – often mistaken for diarrhoea.
+8. Blood in the stool, unexplained weight loss, recent change in bowel habit, anaemia, persistent abdominal pain, vomiting or abdominal swelling.
+9. Any six: poor appetite, dental or swallowing problems, loneliness, poverty, difficulty shopping or cooking, dementia, depression, medicines, chronic diseases, alcohol, missed hospital meals.
+10. Reduced thirst, less body water, kidney changes, fear of incontinence, difficulty reaching drinks, dementia, diuretics, heat and illness. Signs: dry mouth, dark reduced urine, dizziness, confusion, constipation, falls, fast pulse, low BP.
+
+=== Unit 5 – Medicines and Monitoring: Study Notes
+## What you will learn in this unit
+- Why older people are more vulnerable to medicine problems
+- Safe medicine use and medication review
+- The Beers criteria and STOPP/START – awareness
+- Medicine adherence aids
+- Monitoring vital signs and blood glucose in older people
+- Recognising and escalating acute deterioration
+
+> Why this matters to you: adverse drug reactions cause a significant share of hospital admissions in older people, and many are preventable. Carers, nurses and community workers are often the first to notice that a medicine is causing harm – or that an older person is quietly becoming seriously ill.
+
+## 1. Why older people are more vulnerable
+- **Pharmacokinetic changes** (how the body handles drugs): reduced **kidney function** (drugs and metabolites build up – e.g. digoxin, gabapentin, some antibiotics, DOACs, metformin), reduced liver metabolism, **more body fat and less body water** (fat-soluble drugs such as diazepam last longer; water-soluble drugs reach higher levels), lower albumin.
+- **Pharmacodynamic changes** (how the body responds): increased **brain sensitivity** (sedatives, opioids, anticholinergics → confusion, falls), impaired BP reflexes (orthostatic hypotension), reduced thirst.
+- **Multimorbidity and polypharmacy**, multiple prescribers, over-the-counter and herbal medicines, **cognitive impairment, poor vision and hearing, dexterity problems** (opening packs, using inhalers, injecting insulin), swallowing difficulty, cost.
+
+## 2. Safe medicine use
+- **"Start low, go slow"** – begin with low doses and increase gradually.
+- **Keep an up-to-date medicine list** (name, dose, time, purpose, prescriber) – including over-the-counter, herbal, Ayurvedic and homeopathic remedies – and **bring all medicines ("brown bag review")** to appointments.
+- **Medicine reconciliation** at every transition (admission, discharge, transfer, new prescriber).
+- **Check for**: duplicates (same drug under different brand names – common with generics), interactions, correct dose for kidney function, **side effects** (new confusion, falls, dizziness, constipation, nausea, rash, bleeding).
+- **Medication review – structured approach** (e.g. **NO TEARS** or the 7-step polypharmacy approach):
+  1. What matters to the patient? (goals and preferences)
+  2. Identify essential medicines (that should not be stopped).
+  3. Does the patient take **unnecessary** medicines?
+  4. Are therapeutic objectives being achieved?
+  5. Is the patient at risk of **adverse effects**, or already experiencing them?
+  6. Is the treatment **cost-effective**?
+  7. Is the patient **willing and able** to take medicines as intended?
+- **Deprescribing**: planned, supervised reduction or stopping of medicines that are no longer needed or are causing harm – always **by the prescriber, with the patient**, often gradually (e.g. benzodiazepines, antidepressants, beta-blockers, steroids, PPIs must be tapered).
+- **Safe use at home**: store medicines in a cool, dry place out of reach of children; keep in original packs with labels; check expiry dates; **dispose of unused medicines safely** (return to pharmacy, not in drains); never share medicines.
+- **Crushing tablets** only after checking with the pharmacist (modified-release and enteric-coated tablets must not be crushed); use liquid forms where available.
+
+## 3. Beers criteria and STOPP/START – awareness
+- **The American Geriatrics Society (AGS) Beers Criteria®** (updated **2023**) list **potentially inappropriate medications (PIMs)** for older adults – to be **avoided or used with caution**, for example:
+| Medicine group | Examples | Main concerns |
+|---|---|---|
+| **Benzodiazepines and "Z-drugs"** | Diazepam, alprazolam, lorazepam, clonazepam, zolpidem | **Falls, fractures, confusion, delirium, dependence**, road accidents |
+| **First-generation antihistamines and other strongly anticholinergic drugs** | Chlorpheniramine, promethazine, diphenhydramine, hydroxyzine; amitriptyline (higher doses); oxybutynin | **Confusion, dry mouth, constipation, urinary retention, blurred vision**, falls |
+| **Long-acting sulfonylureas** | Glibenclamide (glyburide), glimepiride | **Prolonged hypoglycaemia** |
+| **NSAIDs (long-term)** | Ibuprofen, diclofenac, naproxen | **Stomach bleeding**, kidney damage, heart failure, high BP |
+| **Antipsychotics** in dementia (for behaviour) | Haloperidol, risperidone, olanzapine | **Stroke, death**, falls, sedation – use only if non-drug approaches fail and the person is at risk of harm |
+| **Muscle relaxants** | Methocarbamol, chlorzoxazone | Sedation, anticholinergic effects |
+| **Proton pump inhibitors (long-term without clear need)** | Omeprazole, pantoprazole | C. difficile infection, fractures, low B12 and magnesium |
+| **Sliding-scale insulin alone** | — | Hypoglycaemia without benefit |
+| **Digoxin** at higher doses | — | Toxicity (nausea, confusion, visual changes, slow pulse) |
+| **Aspirin for primary prevention** (no heart disease) | — | Bleeding risk outweighs benefit in older adults |
+- **STOPP/START criteria** (Europe, version 3, 2023): **STOPP** lists inappropriate prescriptions to **stop**; **START** lists beneficial medicines that are often **missed** (e.g. statins after stroke, anticoagulants for atrial fibrillation, vitamin D and bone treatment for osteoporosis, laxatives with opioids).
+- **Anticholinergic burden** scales add up the anticholinergic effects of all medicines – a high total increases confusion, falls and dementia risk.
+- **Role of carers and assistants**: you do not change medicines, but you should **report** possible side effects (new confusion, drowsiness, falls, dizziness, constipation, urinary retention, bleeding or bruising, rash, poor appetite) promptly and **never give** over-the-counter remedies without checking.
+
+## 4. Medicine adherence aids
+- **Non-adherence** is common (forgetting, confusion, side effects, too many medicines, cost, beliefs, swallowing or dexterity problems).
+- **Aids**:
+  - **Simplify** the regimen with the prescriber (once-daily medicines, combination tablets, aligning times with routines such as meals).
+  - **Pill organisers / medicine boxes** (dosette boxes) with compartments for days and times – filled weekly by the person, a family member or pharmacist (**multi-compartment compliance aids**).
+  - **Blister packs** prepared by pharmacies.
+  - **Medication charts** with large print, pictures and colour coding.
+  - **Reminders**: alarms, phone apps, **automatic pill dispensers** with alarms, calendar ticks, linking to daily habits (after brushing teeth).
+  - **Easy-open caps**, large labels, magnifiers, inhaler spacers, insulin pens with large dials, **liquid forms** for swallowing difficulty.
+  - **Family and carer support**; regular follow-up; teach-back ("Tell me how you will take this").
+- **Preparing a medicine box (practical points)**:
+  1. Hand hygiene; clean, dry box labelled with the person's name.
+  2. Use the **current prescription list**; check each medicine against it (name, strength, dose, time).
+  3. Check expiry dates.
+  4. Fill **one medicine at a time** into the correct compartments (morning, afternoon, evening, night) for each day.
+  5. Some medicines **should not** go in boxes – **liquids, inhalers, eye drops, insulin**, dispersible or moisture-sensitive tablets, "as needed" medicines, and medicines whose dose changes (warfarin) – check with the pharmacist.
+  6. Double-check; record what was filled and by whom; store safely.
+  7. Check at the next fill whether doses were missed – report missed doses to the nurse/doctor.
+
+## 5. Monitoring vital signs and blood glucose in older people
+- **Know the person's baseline** – small changes matter more than single readings.
+- **Temperature**: older people often have **lower baseline temperatures** and may **not develop a fever** with serious infection – a rise of **1.1 °C (2 °F) above their baseline**, or a temperature of **37.8 °C or above** (or repeated 37.2 °C or above orally) may indicate infection; **hypothermia** (below 35 °C) is a risk in cold weather.
+- **Pulse**: rate (60–100), **rhythm** (irregular – **atrial fibrillation** is common and increases stroke risk), volume; count for a **full minute** when irregular.
+- **Respiratory rate**: often the **first sign of deterioration** (above **20 breaths/minute** is concerning; above 24 is a strong warning) – count for a full minute without the person knowing.
+- **BP**: sitting and **standing** (orthostatic hypotension); **low BP** in a person who is usually hypertensive may indicate sepsis, dehydration or bleeding.
+- **Oxygen saturation (SpO₂)**: normally **94–98 %**; target **88–92 %** in people with COPD at risk of CO₂ retention (as prescribed); cold fingers, nail polish and poor circulation affect readings.
+- **Consciousness and confusion**: **new confusion** = a red flag (use **ACVPU** – Alert, new Confusion, responds to Voice, Pain, Unresponsive).
+- **Pain**: self-report scales, or observational tools (**PAINAD, Abbey**) for people with dementia.
+- **Weight**: monthly (nutrition) or daily (heart failure).
+- **Blood glucose monitoring** (capillary): wash and dry hands (fruit residue gives falsely high readings), use the side of the fingertip, rotate fingers, check meter calibration and strip expiry; record values and times; **hypoglycaemia below 70 mg/dL (4 mmol/L)** – treat with 15–20 g fast-acting sugar and recheck after 15 minutes; report persistently high values (e.g. above 250–300 mg/dL) or ketones; agreed targets are often **less strict** for frail people (e.g. about 100–180 or 108–180 mg/dL before meals).
+
+## 6. Recognising acute deterioration
+- Older people often deteriorate **subtly** – carers who know them best are often the first to notice "**something is not right**".
+- **Soft signs** of deterioration: new or worse **confusion or drowsiness**, **reduced eating or drinking**, **less mobile, falls**, new **incontinence**, **"off legs"**, being unusually quiet or agitated, change in skin colour (pale, mottled, blue), feeling cold or clammy, **reduced urine**, increased breathlessness.
+- **Tools**:
+  - **NEWS2** (National Early Warning Score) – scores respiratory rate, SpO₂, oxygen use, systolic BP, pulse, consciousness (ACVPU) and temperature; a total of **5 or more** (or **3 in any single parameter**) needs **urgent clinical review**; **7 or more** = emergency response.
+  - **"Stop and Watch"** (INTERACT) and **soft-signs tools** for care homes and home care.
+  - **RESTORE2** combines soft signs, NEWS2 and SBAR for care homes.
+- **Sepsis** – a life-threatening emergency, common in older people (from urinary, chest, skin and abdominal infections): watch for **new confusion, fast breathing (22 or more), low BP (systolic 100 or less)** (qSOFA), fast pulse, mottled skin, very low or no urine, high or **low temperature**; act immediately – **"Think sepsis"**, call for urgent medical help or an ambulance.
+- **Escalation**: report promptly to the nurse or doctor (or call **108/112** in an emergency) using **SBAR** – **S**ituation, **B**ackground, **A**ssessment (including observations and NEWS2), **R**ecommendation – and document what you observed, whom you told and when.
+- **Advance care plans**: respect the person's documented wishes about treatment and hospital transfer, while still ensuring comfort and appropriate care.
+
+## Summary
+- Ageing changes how the body handles and responds to medicines; start low and go slow; keep a complete medicine list; reconcile at transitions; review regularly and deprescribe safely with the prescriber.
+- Beers and STOPP/START criteria identify potentially inappropriate medicines (benzodiazepines, anticholinergics, long-acting sulfonylureas, long-term NSAIDs, antipsychotics in dementia) and commonly omitted beneficial ones; report suspected side effects.
+- Adherence aids include simplified regimens, medicine boxes, blister packs, charts and reminders; fill boxes carefully and exclude unsuitable medicines.
+- Monitor against the person's baseline: fever may be absent, respiratory rate is an early warning, check standing BP and SpO₂, watch for new confusion; check glucose correctly and treat hypoglycaemia.
+- Recognise soft signs, use NEWS2 and Stop and Watch, think sepsis, and escalate quickly using SBAR.
+
+## Check your understanding
+1. Give three reasons why older people are more sensitive to medicines.
+2. What is a "brown bag review"?
+3. List the seven steps of a structured medication review.
+4. What is deprescribing, and who should do it?
+5. Name five medicine groups on the Beers criteria and the main concern with each.
+6. What does START identify?
+7. List five medicine adherence aids.
+8. Which medicines should not be placed in a medicine box?
+9. Why may fever be absent in an older person with infection?
+10. List six "soft signs" of deterioration.
+11. What NEWS2 score needs urgent review?
+12. What are the warning signs of sepsis in an older person?
+
+## Answers
+1. Reduced kidney and liver function, changes in body fat and water, increased brain sensitivity, impaired BP reflexes, multimorbidity and polypharmacy.
+2. Bringing all medicines (including over-the-counter and herbal ones) to the appointment for review.
+3. Identify what matters to the patient; identify essential medicines; identify unnecessary medicines; check therapeutic objectives are met; check for adverse effects; consider cost-effectiveness; check the patient is willing and able to take them.
+4. The planned, supervised reduction or stopping of medicines that are no longer needed or are harmful – by the prescriber, together with the patient.
+5. Benzodiazepines – falls and confusion; anticholinergic antihistamines – confusion and retention; long-acting sulfonylureas – hypoglycaemia; NSAIDs – bleeding and kidney damage; antipsychotics in dementia – stroke and death.
+6. Beneficial medicines that are often missed in older people (e.g. anticoagulants for atrial fibrillation, statins after stroke, osteoporosis treatment, laxatives with opioids).
+7. Any five: simplified regimens, medicine boxes, blister packs, large-print charts, alarms and apps, automatic dispensers, easy-open caps, family support, teach-back.
+8. Liquids, inhalers, eye drops, insulin, dispersible or moisture-sensitive tablets, "as needed" medicines and variable-dose medicines such as warfarin.
+9. Older people often have a lower baseline temperature and a reduced fever response; a small rise above baseline may be significant.
+10. Any six: new confusion or drowsiness, reduced eating or drinking, reduced mobility or falls, new incontinence, unusual quietness or agitation, skin colour changes, cold or clammy skin, reduced urine, breathlessness.
+11. A total of 5 or more, or 3 in any single parameter (7 or more = emergency).
+12. New confusion, fast breathing (22 or more), low systolic BP (100 or less), fast pulse, mottled skin, little or no urine, high or low temperature.
+
+=== Practical Guide – Common Health Problems of Older People
+## How to use this guide
+Practise each skill in the skills lab and with older people in hospitals, day-care centres, care homes or the community under supervision. Always ask for consent and respect dignity. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Falls risk assessment
+- ★ Asks the three key falls questions and performs the Timed Up and Go, 30-second chair stand and 4-stage balance tests, interpreting the results.
+- ★ Measures lying and standing BP and identifies orthostatic hypotension.
+- ★ Completes a home or ward hazard checklist and recommends prevention measures.
+- Demonstrates how to help an uninjured older person up from the floor and what to do if injury is suspected.
+
+## 2. Blood pressure and glucose monitoring
+- ★ Measures and records BP, pulse (including rhythm for a full minute), respiratory rate, temperature, SpO₂ and consciousness, and calculates a NEWS2 score.
+- ★ Performs capillary blood glucose testing correctly and responds to hypoglycaemia.
+- Recognises soft signs of deterioration and escalates using SBAR.
+
+## 3. Medicine box preparation
+- ★ Fills a weekly medicine box accurately from a prescription list, excluding unsuitable medicines, and documents it.
+- Identifies potentially inappropriate medicines in a sample medicine list (Beers awareness) and lists side effects to report.
+- Teaches an older person or carer to use an adherence aid, using teach-back.
+
+## 4. Pressure ulcer risk (Braden) assessment
+- ★ Completes a Braden Scale assessment and plans prevention using SSKIN.
+- ★ Inspects the skin over bony prominences, recognises Stage 1 damage on light and dark skin, and repositions a person safely using a slide sheet.
+- Performs oral care and denture care for a dependent person.
+
+## 5. Case presentation of a geriatric syndrome
+- ★ Presents a case (falls, delirium, incontinence or frailty) covering history, causes, assessment tools (e.g. 4AT, bladder diary, Clinical Frailty Scale, MUST), care plan and referrals.
+- Communicates effectively with an older person with hearing or vision impairment.
+
+## Self-check: am I ready?
+- I can recognise geriatric syndromes and their warning signs.
+- I can support older people living with chronic, neurological and sensory conditions.
+- I know how to prevent falls, pressure ulcers, constipation, malnutrition and dehydration.
+- I support safe medicine use and report side effects.
+- I monitor vital signs and blood glucose, recognise deterioration and refer early.

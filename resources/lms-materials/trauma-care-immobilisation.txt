@@ -1,0 +1,839 @@
+SUBJECT: Trauma Care & Immobilisation
+
+=== Unit 1 – Trauma Principles: Study Notes
+## What you will learn in this unit
+- The burden of trauma and road traffic injury
+- Kinematics: how the mechanism of injury predicts injuries
+- The golden hour and the platinum ten minutes
+- Scene safety and the primary survey (XABCDE)
+- Trauma triage criteria
+- Scene time and transport decisions
+
+> Why this matters to you: injuries kill about 4.4 million people a year – nearly 8 % of all deaths – and leave tens of millions more with disabilities. Many trauma deaths happen in the first minutes and hours, from bleeding or a blocked airway, and are preventable with fast, organised care. Prehospital and emergency staff who follow a systematic approach save lives.
+
+## 1. Burden of trauma
+- **Injuries** cause about **4.4 million deaths a year** worldwide (WHO); they are a leading cause of death for people aged **5–29 years**.
+- **Road traffic injuries** kill about **1.19 million people a year** (WHO Global Status Report on Road Safety 2023) – more than **90 %** in low- and middle-income countries; **pedestrians, cyclists and motorcyclists** ("vulnerable road users") make up more than half of deaths.
+- **Other causes**: **falls** (especially older people and children), **burns**, **drowning**, interpersonal **violence**, self-harm, occupational injuries (construction, agriculture, mining), disasters.
+- **Trimodal distribution of trauma deaths** (classic model):
+  1. **Immediate (seconds to minutes)** – severe brain or spinal cord injury, heart or major vessel rupture – mostly preventable only by **injury prevention**.
+  2. **Early (minutes to a few hours)** – **haemorrhage**, airway obstruction, tension pneumothorax, head injury with expanding bleeding – **preventable with rapid prehospital and hospital trauma care** (the focus of this subject).
+  3. **Late (days to weeks)** – sepsis and multi-organ failure – reduced by good early care.
+- **UN Decade of Action for Road Safety 2021–2030** aims to **halve road deaths and injuries by 2030**; the **Safe System approach** – safe roads, safe vehicles, safe speeds, safe road users and **post-crash care**.
+
+> In India: about **1.7 lakh (170,000) people die in road crashes each year** (Ministry of Road Transport and Highways, 2022–23) – about **one-tenth of global road deaths**. Two-wheeler riders are the largest group. The **Motor Vehicles (Amendment) Act, 2019** increased penalties and introduced the **Good Samaritan** protection (Section 134A) – people who help crash victims cannot be harassed or forced to give details or pay hospital charges. The **cashless treatment scheme for road accident victims (2025)** covers treatment up to ₹1.5 lakh for 7 days. Emergency numbers: **108** (ambulance) and **112** (integrated emergency).
+
+## 2. Kinematics and mechanism of injury
+- **Kinematics** is the study of energy transfer: **kinetic energy = ½ × mass × velocity²** – so **speed matters more than mass** (doubling the speed quadruples the energy).
+- **Understanding the mechanism** helps predict **hidden injuries**.
+| Mechanism | Likely injuries |
+|---|---|
+| **Frontal car crash** (unrestrained) | "Up-and-over": head and face, cervical spine, chest (steering wheel – rib fractures, cardiac and lung contusion, aortic injury), abdomen. "Down-and-under": knees, femurs, hip dislocation, acetabulum |
+| **Side impact (T-bone)** | Head, neck (lateral flexion), chest (ribs, lung), **pelvis**, **liver (right side)** or **spleen (left side)**, humerus |
+| **Rear impact** | **Neck hyperextension (whiplash)**, cervical spine |
+| **Rollover / ejection** | Multiple severe injuries; **ejection increases death risk many times** |
+| **Seat-belt injuries** | Lap-belt – abdominal organs, **lumbar spine (Chance fracture)**; shoulder belt – clavicle, sternum, chest ("seat-belt sign" bruising suggests internal injury) |
+| **Motorcycle crash** | **Head injury** (if no helmet), limbs (femur, tibia), pelvis, spine; "laying the bike down" causes abrasions ("road rash") |
+| **Pedestrian hit by a vehicle** | Adults: **legs (bumper)**, then hip/pelvis, then **head on the bonnet/windscreen and ground**; children: chest, abdomen and head (smaller height) |
+| **Falls** | Height **more than 3 m** (or 2–3 times the person's height) is high-risk; **feet-first** – heel (calcaneus) fractures, legs, pelvis, **spine (axial loading)**, wrist; head-first – head and neck. **Older people** can suffer serious injuries from **ground-level falls** |
+| **Blast** | Primary (pressure wave – ears, lungs, bowel), secondary (fragments), tertiary (thrown against objects), quaternary (burns, crush, inhalation) |
+| **Penetrating (stab, gunshot)** | Depends on site, depth and energy; internal damage may be far greater than the skin wound suggests; **never remove impaled objects** |
+- **Blunt trauma** (crashes, falls, assaults) – energy spread over a wide area, causing crushing, shearing and compression; **penetrating trauma** – energy concentrated along a track.
+- **Clues at the scene**: vehicle damage (intrusion into the passenger compartment, bent steering wheel, "bull's-eye" windscreen), **death of another occupant in the same vehicle**, ejection, helmet damage, height of fall.
+
+## 3. The golden hour and platinum ten minutes
+- **The golden hour**: the concept that the **first hour after injury** is critical – patients with severe injuries have the best chance of survival if they reach **definitive surgical care** (an operating theatre or trauma centre) quickly.
+- **The platinum ten minutes**: prehospital teams should aim to spend **no more than about 10 minutes on scene** for critically injured patients (unless entrapped) – doing only **life-saving interventions** (bleeding control, airway, decompression of tension pneumothorax where trained, spinal motion restriction, rapid packaging) and transporting quickly.
+- **"Load and go" vs "stay and play"**: for **time-critical trauma**, rapid transport with treatment en route; avoid prolonged on-scene procedures (e.g. repeated IV attempts) that delay surgery.
+- **Trauma systems** – prehospital care, communication, designated **trauma centres** and rehabilitation working together – reduce preventable deaths (WHO Prehospital Trauma Care Systems; WHO Emergency Care System Framework).
+
+## 4. Scene safety and assessment
+### 4.1 Scene size-up
+1. **Safety first** – for you, your team, the patient and bystanders: **traffic** (park safely, hazard lights, reflective jackets, cones), fire, fuel leaks, electricity, unstable vehicles or structures, violence, chemicals, water.
+2. **Standard precautions** – gloves, eye protection (body substance isolation).
+3. **Number of patients** – call for more resources early (**mass casualty** – start triage).
+4. **Mechanism of injury**.
+5. **Additional resources** – police, fire service, extrication, more ambulances.
+
+### 4.2 Primary survey – XABCDE
+- The **primary survey** identifies and treats **life-threatening problems in order of what kills first**. Modern prehospital trauma (PHTLS) uses **XABCDE**:
+| Step | Assess | Immediate actions |
+|---|---|---|
+| **X – eXsanguinating haemorrhage** | **Severe external bleeding** – spurting or pooling blood, soaked clothing | **Direct pressure**, **tourniquet** for limb bleeding, **wound packing** for junctional wounds (groin, armpit, neck) – **before the airway** |
+| **A – Airway with spinal motion restriction** | Talking? Noisy breathing (snoring, gurgling, stridor)? Blood, vomit, teeth, burns in the airway? | **Jaw thrust** (avoid head tilt if spinal injury is possible), **suction**, airway adjuncts (OPA/NPA – NPA avoided in suspected basal skull fracture), advanced airway by trained staff; **manual in-line stabilisation** of the head and neck |
+| **B – Breathing** | Rate, depth, symmetry, **SpO₂**, chest wall movement, wounds, **tracheal position**, breath sounds, **neck veins** | **Oxygen** to target SpO₂ (94–98 %), support ventilation with bag-valve-mask, **seal open chest wounds** (vented dressing), **needle decompression** of tension pneumothorax (trained staff) |
+| **C – Circulation** | Pulse (rate, quality), **skin colour, temperature, moisture**, **capillary refill**, BP, **hidden bleeding** – chest, abdomen, **pelvis, long bones (femur)**, external | **Control bleeding**, **pelvic binder** for suspected pelvic fracture, splint femur fractures, IV/IO access, **fluids/blood per protocol** (permissive hypotension), **prevent hypothermia** |
+| **D – Disability** | **Level of consciousness** (**AVPU or GCS**), **pupils** (size, equality, reaction), limb movement and sensation, **blood glucose** | Protect the airway if GCS is low, prevent hypoxia and hypotension (secondary brain injury), treat low glucose |
+| **E – Exposure/Environment** | Remove clothing to **look for all injuries** (front and back – **log roll**), **temperature** | **Prevent hypothermia** – cover with blankets, warm the ambulance, warm fluids |
+- **Reassess** constantly; any deterioration → go back to X.
+- **Critical findings** = **"load and go"** with treatment en route.
+
+### 4.3 Secondary survey
+- **After** life threats are managed (often in the ambulance or hospital): **head-to-toe examination**, full set of vital signs, and **history** using **SAMPLE** – **S**igns and symptoms, **A**llergies, **M**edications (especially **anticoagulants**), **P**ast medical history (and pregnancy), **L**ast oral intake, **E**vents leading to the injury – plus **AT-MIST handover**.
+- **Handover to the hospital – AT-MIST**: **A**ge, **T**ime of injury, **M**echanism, **I**njuries found, **S**igns (vital signs and trends), **T**reatment given.
+
+## 5. Trauma triage criteria
+- **Field triage** decides which patients need a **trauma centre**. The **US National Guideline for the Field Triage of Injured Patients (2021)** uses two categories:
+| Category | Examples |
+|---|---|
+| **Red criteria – high risk for serious injury** (transport to the highest-level trauma centre) | **Injury patterns**: penetrating injuries to the head, neck, torso and proximal limbs; **skull deformity**; suspected **spinal injury with new motor or sensory loss**; **chest wall instability or deformity (flail chest)**; **suspected pelvic fracture**; **two or more proximal long-bone fractures**; crushed, degloved, mangled or pulseless limb; **amputation proximal to the wrist or ankle**; **active bleeding requiring a tourniquet or wound packing**. **Mental status and vital signs**: **unable to follow commands (GCS motor below 6)**; **respiratory rate below 10 or above 29**, respiratory distress or need for respiratory support; **SpO₂ below 90 %**; **systolic BP below 90 mmHg** (age 10–64); **SBP below 110** (age 65+); **heart rate greater than SBP** (shock index above 1) |
+| **Yellow criteria – moderate risk** (transport to a trauma centre, may be a lower level) | **Mechanism**: high-risk crash – **partial or complete ejection**, significant intrusion (more than 30 cm at the occupant site), need for extrication, **death of a passenger in the same vehicle**, child unrestrained or in an unsecured child seat; **pedestrian/cyclist thrown, run over or struck at more than about 30 km/h**; rider separated from a motorised vehicle with significant impact; **fall from height more than 3 m (10 feet)** for adults. **EMS judgement and special considerations**: **older adults** (low-level falls with head injury), **anticoagulant use**, **pregnancy over 20 weeks**, children, burns with trauma, **EMS provider's concern** |
+- **Mass casualty triage** (e.g. **START** – Simple Triage and Rapid Treatment; **SALT**): **Red (immediate)**, **Yellow (delayed)**, **Green (minor – "walking wounded")**, **Black (dead/expectant)** – based on walking, breathing, respiratory rate (above 30), radial pulse or capillary refill (more than 2 seconds), and ability to follow commands.
+
+## 6. Scene time and transport decisions
+- **Aim for on-scene time of 10 minutes or less** for critical trauma (the platinum ten minutes), except when **entrapped** (extrication may be needed – perform life-saving interventions while the fire service works).
+- **Do on scene**: **X–A–B–C** life-saving interventions – haemorrhage control, airway, ventilation, chest seal/decompression, pelvic binder, rapid splinting/packaging.
+- **Do en route**: IV/IO access, fluids, detailed secondary survey, further splinting, analgesia, reassessment, pre-alert.
+- **Destination**: **the right patient to the right hospital in the right time** – a **trauma centre** with surgery, CT and blood availability, even if it is not the nearest, when the patient meets triage criteria and the transport time is acceptable; nearest appropriate facility for an unmanageable airway or cardiac arrest (per local protocol).
+- **Mode**: ground ambulance; **air ambulance/helicopter** for long distances or difficult terrain where available.
+- **Pre-alert** the receiving hospital (**ATMIST**) so the trauma team is ready.
+- **Traumatic cardiac arrest**: treat **reversible causes** first (control bleeding, open the airway and oxygenate, decompress the chest, restore volume) – chest compressions are less important than fixing the cause (**HOTT**: **H**ypovolaemia, **O**xygenation, **T**ension pneumothorax, **T**amponade).
+
+## Summary
+- Injuries kill about 4.4 million people a year; road traffic injuries cause about 1.19 million deaths, with India accounting for about one-tenth. Most early trauma deaths (bleeding, airway, tension pneumothorax) are preventable.
+- Kinetic energy rises with the square of speed; the mechanism of injury predicts hidden injuries.
+- The golden hour and platinum ten minutes stress rapid life-saving care and transport to definitive surgery.
+- Make the scene safe, then perform the XABCDE primary survey: catastrophic bleeding first, then airway with spinal motion restriction, breathing, circulation, disability and exposure; follow with SAMPLE and AT-MIST handover.
+- Use field triage criteria (red/yellow) to choose a trauma centre and START/SALT in mass casualties.
+- Keep scene time short, do only life-saving interventions on scene, pre-alert and treat reversible causes in traumatic arrest (HOTT).
+
+## Check your understanding
+1. What proportion of global road deaths occurs in India?
+2. What does the Good Samaritan law in India protect?
+3. Why does speed matter more than mass in injury severity?
+4. What injuries would you expect in an unrestrained driver in a frontal crash?
+5. What are the three peaks of trauma deaths?
+6. Explain the golden hour and the platinum ten minutes.
+7. List the steps of the XABCDE primary survey and one action for each.
+8. What does SAMPLE stand for?
+9. Give six "red" field triage criteria.
+10. What is AT-MIST?
+11. What is HOTT in traumatic cardiac arrest?
+
+## Answers
+1. About one-tenth (around 1.7 lakh deaths a year).
+2. People who help road crash victims cannot be harassed, forced to reveal their identity or pay hospital charges.
+3. Kinetic energy = ½ × mass × velocity²; doubling speed quadruples the energy.
+4. Head, face and cervical spine injuries; chest injuries (ribs, lungs, heart, aorta) from the steering wheel; abdominal injuries; knee, femur and hip injuries from the dashboard.
+5. Immediate (seconds–minutes), early (minutes–hours), late (days–weeks).
+6. The golden hour – the first hour after injury when rapid definitive care gives the best chance of survival; platinum ten minutes – aim for no more than about 10 minutes on scene for critical patients.
+7. X – tourniquet or direct pressure for catastrophic bleeding; A – jaw thrust and suction with spinal motion restriction; B – oxygen, chest seal or decompression; C – bleeding control, pelvic binder, IV access; D – AVPU/GCS, pupils, glucose; E – expose, log roll, prevent hypothermia.
+8. Signs and symptoms, Allergies, Medications, Past history, Last oral intake, Events.
+9. Any six: penetrating injury to head, neck or torso; skull deformity; spinal injury with neurological deficit; flail chest; suspected pelvic fracture; two or more proximal long-bone fractures; mangled or pulseless limb; amputation above wrist or ankle; bleeding needing a tourniquet; GCS motor below 6; RR below 10 or above 29; SpO₂ below 90 %; SBP below 90.
+10. Age, Time of injury, Mechanism, Injuries, Signs (vital signs), Treatment – a structured trauma handover.
+11. Hypovolaemia, Oxygenation, Tension pneumothorax, Tamponade – reversible causes to treat first.
+
+=== Unit 2 – Bleeding and Shock: Study Notes
+## What you will learn in this unit
+- Types of bleeding
+- Direct pressure and wound packing
+- Tourniquet application
+- Haemostatic dressings
+- Types and stages of shock
+- Preventing hypothermia
+- Fluid therapy and permissive hypotension – awareness
+
+> Why this matters to you: uncontrolled bleeding is the leading cause of preventable death after injury – a person can bleed to death in 3–5 minutes from a major limb artery. "Stop the Bleed" skills – pressure, packing and tourniquets – are simple, can be learned by anyone, and are the first priority in the XABCDE approach.
+
+## 1. Types of bleeding
+| Type | Features | Danger |
+|---|---|---|
+| **Arterial** | **Bright red**, **spurting** in time with the pulse, hard to control | **Life-threatening within minutes** |
+| **Venous** | **Darker red**, **steady flow**, easier to control (but large veins can bleed heavily) | Significant blood loss possible |
+| **Capillary** | **Oozing** from grazes and small cuts | Usually minor; clots quickly |
+- **External bleeding** is visible; **internal bleeding** is hidden – in the **chest, abdomen, pelvis, retroperitoneum and thighs** ("**blood on the floor and four more**": chest, abdomen, pelvis, long bones). A fractured **femur** can hide **1–1.5 litres** of blood and a **pelvic fracture** several litres.
+- **Signs of internal bleeding**: signs of shock without visible bleeding, abdominal pain, swelling or rigidity, bruising (e.g. "seat-belt sign", flank bruising), vomiting or coughing blood, blood in urine or stool, swelling of the thigh, pelvic pain or instability.
+- **Life-threatening (catastrophic) bleeding**: spurting blood, **blood pooling on the ground**, blood soaking through clothing or bandages, **amputation**, bleeding with signs of shock.
+- **Adult blood volume** is about **70 mL/kg** (about 5 litres in a 70 kg adult); **children about 80 mL/kg** (small volumes are significant).
+- **Anticoagulants** (warfarin, DOACs, antiplatelets) increase bleeding – ask early.
+
+## 2. Direct pressure and wound packing
+### 2.1 Direct pressure
+- **Gloves on** (if available – do not delay life-saving care).
+- **Expose** the wound to find the source.
+- **Press firmly and directly on the bleeding point** with a dressing, gauze or clean cloth, using the **heel of the hand**, ideally with your **body weight** above the wound, and **keep pressing for at least 3–5 minutes (often 10)** without lifting to check.
+- If blood soaks through, **do not remove** the dressing – add more on top and **press harder** (or repack).
+- Apply a **pressure bandage** (e.g. an **Israeli/emergency bandage** with a pressure bar) once bleeding is controlled.
+- **Elevation** of the limb is no longer emphasised as a primary method (limited evidence); **direct pressure is the key**.
+
+### 2.2 Wound packing
+- Used for **deep wounds** and **junctional areas** where tourniquets cannot be applied – **groin, armpit, neck**, buttocks – and large cavity wounds of limbs.
+- **Steps**:
+  1. Expose the wound; remove excess pooled blood if possible to see the bleeding source.
+  2. Using **haemostatic gauze** or plain gauze/clean cloth, **pack firmly into the depth of the wound**, directly onto the bleeding point, using your fingers to push it in, **filling the entire wound cavity** – keep feeding it in until it is tightly packed.
+  3. **Apply firm direct pressure** over the packed wound for **at least 3 minutes** (haemostatic gauze) or **10 minutes** (plain gauze).
+  4. Apply a **pressure bandage** over the top.
+  5. Reassess for re-bleeding.
+- **Do not pack** the chest or abdominal cavities (open chest or abdominal wounds are managed differently – Unit 3 and 4); neck wounds – pack and press carefully, **avoid circumferential pressure** on the neck.
+
+## 3. Tourniquet application
+- A **tourniquet** is a band tightened around a limb to **stop arterial blood flow** – **the first-line treatment for life-threatening limb bleeding** that cannot be controlled by direct pressure, or when pressure is not possible (multiple casualties, unsafe scene, amputation, inaccessible wound).
+- **Evidence from military and civilian trauma** shows tourniquets save lives with **few complications** when used correctly – used for up to about **2 hours** with minimal risk of permanent damage.
+- **Commercial tourniquets**, e.g. **CAT (Combat Application Tourniquet)**, SOF-T, are recommended; **improvised tourniquets** (a cloth band at least **4–5 cm wide** with a stick as a windlass) are less reliable but may be used if no commercial device is available; **never use thin cords, wires or ropes**.
+- **How to apply (CAT)**:
+  1. **Place it high and tight** – **5–7.5 cm (2–3 inches) above the wound**, not over a joint; if the wound site is unclear or in a hurry, place it **as high on the limb as possible** (upper arm or upper thigh).
+  2. **Pull the strap tight** through the buckle and secure it with Velcro so that it is tight around the limb (you should not be able to slide fingers underneath).
+  3. **Twist the windlass** until the **bleeding stops** and the **distal pulse is absent**.
+  4. **Lock the windlass** in the clip and secure it with the strap.
+  5. **Note the time of application** – write it on the tourniquet's label or the patient's forehead ("T" + time).
+  6. **Reassess** – if bleeding continues, tighten further or **apply a second tourniquet** just above the first.
+- **Important points**:
+  - **It hurts** – warn the patient, give analgesia when possible, but **do not loosen** it because of pain.
+  - **Leave it visible** – do not cover it with clothing or blankets.
+  - **Do not remove** in the prehospital setting except per protocol (conversion to a pressure dressing by trained staff when transport is very prolonged); removal is done in hospital.
+  - A **loose tourniquet is dangerous** – it blocks veins but not arteries and **increases bleeding**.
+  - Tourniquets are **not used on the neck, chest or abdomen**; **junctional tourniquets** exist for groin and armpit bleeding (specialist devices).
+
+## 4. Haemostatic dressings
+- **Haemostatic agents** promote clotting at the wound surface – supplied as **impregnated gauze** for packing, e.g. **kaolin-based (QuikClot Combat Gauze)** or **chitosan-based (Celox, ChitoGauze)**.
+- **Use**: **pack into the wound** onto the bleeding source and **apply firm pressure for at least 3 minutes**, then a pressure bandage.
+- **Benefits**: faster haemostasis, especially in **junctional wounds** where tourniquets cannot be used.
+- **Older loose granular agents** (zeolite powders that generated heat) are **no longer recommended**.
+- **TXA (tranexamic acid)**: an antifibrinolytic medicine that reduces death from bleeding in trauma when given **within 3 hours of injury** (CRASH-2 trial) – **1 g IV over 10 minutes**, then 1 g over 8 hours (per protocol); given by trained staff in hospitals and many ambulance services.
+
+## 5. Shock
+### 5.1 Definition and types
+- **Shock** is **inadequate tissue perfusion** (oxygen delivery) to meet the body's needs, leading to cell damage and organ failure. In trauma, **assume shock is due to bleeding (hypovolaemic/haemorrhagic) until proven otherwise**.
+| Type | Cause | Key features |
+|---|---|---|
+| **Hypovolaemic (haemorrhagic)** | **Blood loss** (external or internal), fluid loss (burns, dehydration) | **Cold, pale, clammy skin**, tachycardia, weak pulse, hypotension late |
+| **Obstructive** | **Tension pneumothorax**, **cardiac tamponade** | Shock with **distended neck veins**; tension – absent breath sounds, tracheal deviation (late), hypoxia |
+| **Distributive – neurogenic** | **Spinal cord injury** (above about T6) – loss of sympathetic tone | **Hypotension with a slow or normal pulse (bradycardia)**, **warm, dry, pink skin** below the injury, priapism, paralysis |
+| **Distributive – septic, anaphylactic** | Infection; allergy | Warm, flushed skin early; rash, wheeze (anaphylaxis) |
+| **Cardiogenic** | **Heart muscle damage** (cardiac contusion, heart attack) | Shock with breathlessness, crackles, raised neck veins, arrhythmias |
+
+### 5.2 Stages of haemorrhagic shock (ATLS classes – adult)
+| Class | Blood loss | Pulse | BP | Respiratory rate | Mental status | Other |
+|---|---|---|---|---|---|---|
+| **I** | Up to **15 %** (up to 750 mL) | Normal or slightly raised | Normal | Normal | Slightly anxious | Capillary refill normal |
+| **II** | **15–30 %** (750–1,500 mL) | **Over 100** | **Normal** (pulse pressure narrowed) | 20–30 | Anxious | Cool skin, delayed capillary refill |
+| **III** | **30–40 %** (1,500–2,000 mL) | **Over 120** | **Decreased** | 30–40 | Confused | Pale, reduced urine |
+| **IV** | **Over 40 %** (over 2,000 mL) | **Over 140** (or slowing pre-arrest) | **Markedly decreased** | Over 35 | Drowsy or unconscious | Cold, mottled, no urine |
+- **Key lessons**:
+  - **BP falls late** – a normal BP does **not** rule out shock; young people **compensate** well until they suddenly decompensate.
+  - **Early signs**: **tachycardia, cool pale skin, delayed capillary refill (more than 2 seconds), anxiety, narrowed pulse pressure, rising respiratory rate**.
+  - **Shock index** = heart rate ÷ systolic BP; **above 1.0** suggests significant shock.
+  - **Beta-blockers, pacemakers, older age and athletes** may blunt tachycardia; **pregnant women** can lose a lot of blood before signs appear.
+
+### 5.3 Management of haemorrhagic shock
+1. **Stop the bleeding** – pressure, packing, tourniquets, **pelvic binder**, femur traction splint; **definitive control** in theatre or interventional radiology is the real treatment.
+2. **Airway and oxygen** (target SpO₂ 94–98 %).
+3. **Position**: lie the patient **flat** (raising the legs is no longer routinely recommended in trauma).
+4. **Prevent hypothermia** (below).
+5. **IV or intraosseous (IO) access** (two large-bore cannulas) by trained staff.
+6. **TXA** within 3 hours (per protocol).
+7. **Rapid transport** to a trauma centre; pre-alert.
+8. **Blood products** (red cells, plasma, platelets in balanced ratios – "**damage control resuscitation**") in hospital and some prehospital systems.
+
+## 6. Preventing hypothermia
+- **Hypothermia (core temperature below 35 °C)** develops quickly in trauma patients – from blood loss, exposure, wet clothing, cold surfaces, cold IV fluids, alcohol and reduced heat production – **even in warm climates**.
+- It is part of the **"lethal triad"** (or "**lethal diamond**") of trauma: **hypothermia + acidosis + coagulopathy** (+ hypocalcaemia) – each worsens the others, and **cold blood does not clot**.
+- **Prevention**:
+  - **Expose only what you need** to examine, then **cover** the patient immediately.
+  - **Remove wet clothing**; dry the patient.
+  - **Insulate from the ground** (blankets under as well as over), use **space/foil blankets**, **hypothermia prevention kits** or warm blankets; cover the head.
+  - **Warm the ambulance** (heater on).
+  - **Warm IV fluids and blood** (fluid warmers).
+  - Monitor temperature.
+
+## 7. Fluid therapy and permissive hypotension – awareness
+- **Old practice** – giving large volumes of crystalloid (saline) to restore normal BP – causes **"popping the clot"** (raising BP dislodges clots and increases bleeding), **dilution of clotting factors**, hypothermia and acidosis, worsening outcomes.
+- **Current approach (damage control resuscitation)**:
+  - **Permissive (hypotensive) resuscitation**: in **penetrating or blunt torso trauma without head injury**, give **small boluses (e.g. 250 mL)** only to maintain a **palpable radial pulse** or a **systolic BP of about 80–90 mmHg** (or mean arterial pressure about 50–65) until bleeding is surgically controlled.
+  - **Head injury exception**: in **traumatic brain injury**, maintain **higher BP (systolic at least 100–110 mmHg)** – low BP causes secondary brain damage.
+  - **Blood and plasma are the preferred fluids** where available; limit crystalloids; **warm all fluids**.
+  - **Do not delay transport** to obtain IV access – it can be done en route.
+- These decisions are made by **trained paramedics, doctors and nurses** following **local protocols**.
+
+## Summary
+- Arterial bleeding is bright red and spurting; venous is darker and steady; capillary oozes. Internal bleeding hides in the chest, abdomen, pelvis and thighs.
+- Control external bleeding with firm direct pressure, wound packing (especially junctional areas) and pressure bandages.
+- For life-threatening limb bleeding, apply a tourniquet "high and tight", tighten until bleeding stops, note the time, never loosen for pain, and add a second if needed.
+- Haemostatic gauze plus 3 minutes of pressure speeds clotting; TXA within 3 hours reduces deaths.
+- Shock is inadequate perfusion – in trauma, assume haemorrhage; BP falls late, so watch pulse, skin, capillary refill, mental state and shock index; neurogenic shock has low BP with slow pulse and warm skin.
+- Prevent hypothermia (lethal triad); use permissive hypotension in torso trauma but maintain higher BP in head injury; rapid transport to definitive care.
+
+## Check your understanding
+1. Describe arterial, venous and capillary bleeding.
+2. Where can large amounts of blood be lost internally?
+3. Describe the steps of wound packing.
+4. When is a tourniquet indicated?
+5. Describe how to apply a CAT tourniquet.
+6. Why is a loose tourniquet dangerous?
+7. How long should pressure be held after packing with haemostatic gauze?
+8. What is TXA, and when should it be given?
+9. List four types of shock and one cause of each.
+10. Why is BP a late sign of shock? List four earlier signs.
+11. What is the "lethal triad" of trauma?
+12. What is permissive hypotension, and when should it not be used?
+
+## Answers
+1. Arterial – bright red, spurting with the pulse; venous – darker red, steady flow; capillary – oozing.
+2. Chest, abdomen, pelvis (retroperitoneum) and long bones (especially the femur) – plus "on the floor" externally.
+3. Expose, find the source, pack gauze firmly into the depth of the wound onto the bleeding point until the cavity is filled, hold firm pressure for at least 3 minutes (haemostatic) or 10 minutes (plain), apply a pressure bandage, reassess.
+4. Life-threatening limb bleeding not controlled by direct pressure, or when pressure is impossible (multiple casualties, unsafe scene, amputation).
+5. Place 5–7.5 cm above the wound (or high on the limb), pull the strap tight, twist the windlass until bleeding stops and the distal pulse is absent, lock it, secure the strap, note the time, reassess and add a second if needed.
+6. It blocks venous return but not arterial inflow, increasing bleeding.
+7. At least 3 minutes.
+8. Tranexamic acid – an antifibrinolytic that reduces death from bleeding when given within 3 hours of injury.
+9. Hypovolaemic – haemorrhage; obstructive – tension pneumothorax or tamponade; distributive – spinal cord injury (neurogenic), sepsis, anaphylaxis; cardiogenic – cardiac contusion or heart attack.
+10. The body compensates by increasing heart rate and constricting vessels until large blood loss (30 %+). Earlier signs: tachycardia, cool pale clammy skin, delayed capillary refill, anxiety, narrowed pulse pressure, rising respiratory rate.
+11. Hypothermia, acidosis and coagulopathy (with hypocalcaemia in the "lethal diamond").
+12. Giving limited fluid to maintain a radial pulse or systolic BP of about 80–90 mmHg until surgical bleeding control; not used in traumatic brain injury, where higher BP is needed.
+
+=== Unit 3 – Head, Spine and Chest Injuries: Study Notes
+## What you will learn in this unit
+- Traumatic brain injury and the Glasgow Coma Scale
+- Signs of raised intracranial pressure
+- Spinal injury and spinal motion restriction (collar, scoop, vacuum mattress)
+- Tension pneumothorax
+- Open chest wounds
+- Flail chest
+- Cardiac tamponade – awareness
+
+> Why this matters to you: head injury is the leading cause of death and disability after trauma, and chest injuries cause about a quarter of trauma deaths. Many of these deaths come from preventable "secondary" damage – low oxygen, low BP, a missed tension pneumothorax – or from careless handling of an unstable spine. Simple, correct actions in the first minutes make the difference.
+
+## 1. Traumatic brain injury (TBI)
+### 1.1 Types
+- **Primary brain injury**: damage at the moment of impact – **contusion**, **diffuse axonal injury** (shearing), lacerations; cannot be reversed.
+- **Secondary brain injury**: further damage in the minutes to days after – caused by **hypoxia, hypotension**, raised intracranial pressure, swelling, low or high blood sugar, seizures, fever, hypercapnia or hypocapnia – **largely preventable**. A **single episode of low BP (systolic below 90) or low oxygen (SpO₂ below 90 %)** significantly increases death after severe TBI.
+- **Specific injuries**:
+  - **Concussion (mild TBI)**: brief confusion or loss of consciousness, headache, dizziness, nausea, memory loss around the event.
+  - **Skull fractures**: linear, depressed, open; **basal skull fracture** signs – **"raccoon eyes"** (bruising around both eyes), **Battle's sign** (bruising behind the ear – appears later), **blood or clear fluid (CSF) from the nose or ears**, haemotympanum.
+  - **Extradural (epidural) haematoma**: usually arterial (middle meningeal artery) after a temporal skull fracture; classic **"lucid interval"** – brief loss of consciousness, then waking up, then rapid deterioration.
+  - **Subdural haematoma**: venous bleeding; **acute** (severe injury) or **chronic** (older people and people on anticoagulants or with alcohol misuse – may follow a minor fall and present days or weeks later with confusion, headache, drowsiness or weakness).
+  - **Intracerebral haemorrhage and contusions**; **traumatic subarachnoid haemorrhage**.
+
+### 1.2 Glasgow Coma Scale (GCS)
+| Component | Response | Score |
+|---|---|---|
+| **Eye opening (E)** | Spontaneous | 4 |
+| | To sound (voice) | 3 |
+| | To pressure (pain) | 2 |
+| | None | 1 |
+| **Verbal response (V)** | Orientated | 5 |
+| | Confused | 4 |
+| | Words (inappropriate) | 3 |
+| | Sounds (incomprehensible) | 2 |
+| | None | 1 |
+| **Motor response (M)** | Obeys commands | 6 |
+| | Localising (to pressure) | 5 |
+| | Normal flexion (withdrawal) | 4 |
+| | Abnormal flexion (decorticate) | 3 |
+| | Extension (decerebrate) | 2 |
+| | None | 1 |
+- **Total 3–15**. Record each part as well as the total, e.g. **"GCS 10 (E3 V3 M4)"**; use "**NT**" (not testable) when a part cannot be assessed (e.g. V "T" when intubated, or eyes swollen shut).
+- **Pressure stimulus**: **trapezius squeeze**, **supraorbital notch pressure** (not if facial fractures), or **fingertip pressure**; avoid sternal rub.
+- **Severity of TBI**: **mild 13–15**, **moderate 9–12**, **severe 3–8**. **GCS 8 or less** – the airway is at risk ("**8 – intubate**").
+- **The motor score** is the best predictor of outcome; **a fall of 2 or more points** (or 1 point in motor score) is significant deterioration.
+- **AVPU** (Alert, Voice, Pain, Unresponsive) or **ACVPU** (adds new Confusion) is a quick alternative: **P** roughly equals GCS 8.
+- **Paediatric GCS** has modified verbal responses for young children.
+- **Pupils**: size (in mm), **equality** and **reaction to light** – a **new unilateral fixed, dilated pupil** with falling GCS suggests **brain herniation** on that side.
+
+### 1.3 Prehospital management of TBI
+- **Prevent secondary brain injury – "avoid the 2 Hs"**:
+  - **Hypoxia** – maintain airway; **oxygen to SpO₂ 94–98 %**; ventilate if breathing is inadequate.
+  - **Hypotension** – maintain **systolic BP at least 100–110 mmHg** (adults); treat bleeding and shock.
+- **Ventilation**: normal ventilation (end-tidal CO₂ about 4.5–5 kPa / 35–40 mmHg where monitored); **avoid hyperventilation** except briefly for signs of herniation per protocol.
+- **Spinal motion restriction** – about **5 % of serious head injuries** have spinal injuries.
+- **Position**: if the spine is not a concern and BP is adequate, **head up 20–30°** (or tilting the whole board) helps venous drainage; avoid tight collars that obstruct neck veins.
+- **Check blood glucose**; treat seizures (per protocol); manage nausea and vomiting (protect the airway – suction, log roll to the side).
+- **Rapid transport** to a hospital with **CT and neurosurgery**; record GCS and pupils every few minutes and **report trends**.
+- **Anticoagulated or older patients** with any head injury need hospital assessment (high risk of bleeding).
+
+### 1.4 Minor head injury advice (after discharge)
+- A responsible adult should stay with the person for **24 hours**.
+- **Return immediately** for: **worsening headache**, **repeated vomiting**, **increasing drowsiness** or difficulty waking, **confusion or strange behaviour**, **seizures**, **weakness or numbness**, **slurred speech**, **unequal pupils**, **clear fluid from the nose or ears**, blood from the ears.
+- Rest, avoid alcohol and sedatives, no driving or contact sports until recovered; graded return to activities (concussion protocols).
+
+## 2. Signs of raised intracranial pressure (ICP)
+- The skull is a closed box; bleeding or swelling raises the pressure, **reducing blood flow to the brain** and eventually **pushing brain tissue through openings (herniation)** – fatal without urgent treatment.
+- **Early signs**: **headache**, **vomiting**, **falling level of consciousness** (restlessness, confusion, drowsiness – the most sensitive sign), irritability.
+- **Late signs**:
+  - **Pupil changes** – a **dilated, sluggish or fixed pupil** (usually on the side of the lesion), later both.
+  - **Limb weakness** (opposite side), abnormal posturing (decorticate or decerebrate).
+  - **Cushing's triad**: **rising BP (widened pulse pressure), slowing pulse (bradycardia), irregular breathing** – a **pre-terminal sign** of herniation.
+  - Seizures.
+- **Action**: **emergency** – secure the airway, oxygenate and ventilate normally, maintain BP, **head up 30°** if possible, rapid transport to neurosurgery and pre-alert.
+
+## 3. Spinal injury and spinal motion restriction
+### 3.1 Spinal injury
+- **Spinal column injuries** (fractures, dislocations) can damage the **spinal cord**, causing **paralysis**, loss of sensation, breathing problems (high cervical injuries – C3–C5 supply the diaphragm: "**C3, 4, 5 keeps the diaphragm alive**"), **neurogenic shock** (low BP with slow pulse) and loss of bladder and bowel control.
+- **Mechanisms**: high-speed crashes, **falls from height**, diving into shallow water, sports, **falls in older people** (even from standing height – osteoporosis, arthritis), axial loading, hanging.
+- **Signs**: **neck or back pain or tenderness**, deformity, **weakness, numbness, tingling or paralysis** in limbs, priapism, loss of bladder or bowel control, diaphragmatic breathing, neurogenic shock. **Absence of symptoms does not rule out injury** in an unreliable patient.
+
+### 3.2 Spinal motion restriction (SMR) – current approach
+- The emphasis has moved from **rigid "immobilisation" of everyone** (long spine boards and collars for all) to **selective spinal motion restriction** – long boards and rigid collars can cause pain, **pressure ulcers**, breathing restriction, raised ICP and aspiration, and may not reduce harm.
+- **Selective SMR** – use a validated decision rule (e.g. **NEXUS** or the **Canadian C-spine Rule**). **Spinal motion restriction is needed** if any of the following (NEXUS-based):
+  - **Altered mental status** (GCS below 15, intoxication).
+  - **Neurological deficit**.
+  - **Midline spinal tenderness**.
+  - **Distracting injury** (another painful injury that may mask spinal pain).
+  - **Intoxication** (alcohol or drugs).
+  - Also consider **dangerous mechanism** and **age 65 or over** (Canadian C-spine Rule).
+- **Penetrating trauma** (e.g. stab or gunshot wounds) without neurological deficit usually **does not need SMR** – rapid transport matters more.
+- **SMR methods**:
+  - **Manual in-line stabilisation (MILS)**: hold the head in a neutral position with both hands – the first step; maintain until fully secured.
+  - **Cervical collar** – correctly **sized** and applied (see below); some services use collars selectively or not at all (e.g. a head block system or vacuum mattress alone) per local guidelines.
+  - **Scoop (orthopaedic) stretcher** – splits into two halves to lift the patient with minimal movement.
+  - **Vacuum mattress** – moulds to the body when air is removed; **more comfortable, better immobilisation and fewer pressure injuries** than a long spine board – preferred for transport.
+  - **Long spine board** – mainly an **extrication device** to slide the patient out of a vehicle or difficult location; **minimise time on it** (transfer to a vacuum mattress or stretcher).
+  - **Head blocks and straps** (head secured last, after the body, to avoid neck movement if the patient moves).
+  - **Extrication devices** (Kendrick Extrication Device – KED) for seated patients in vehicles (stable patients only; time-critical patients use **rapid extrication**).
+  - **Self-extrication**: alert, stable patients without neurological deficit may be asked to get out of the vehicle themselves (guided) – shown to cause less spinal movement than assisted extrication.
+- **Cervical collar sizing (typical method)**:
+  1. Hold the head in a neutral position (MILS by a second person).
+  2. Measure with your fingers the distance from the **top of the shoulder (trapezius)** to the **angle of the jaw** (or chin, per manufacturer).
+  3. Adjust or choose the collar so the distance between the sizing line and the bottom of the plastic matches the finger measurement.
+  4. Slide the back part behind the neck, position the chin piece, and secure the Velcro – snug but **not tight** (should be able to fit a finger; it must not obstruct breathing or neck veins).
+  5. **Continue MILS** – a collar alone does not fully immobilise the neck.
+- **Log roll** (to examine the back, place a scoop or board, or turn a vomiting patient): **at least 4 people** (ideally 5) – the person at the **head controls and leads** ("ready, brace, roll"); roll **as one unit** keeping the head, neck and body aligned; examine the back quickly; roll back on command.
+- **Older people** with kyphosis may need **padding** behind the head to keep a neutral (for them) position; forcing a neutral position can cause injury.
+- **Helmet removal** (motorcyclists): **two-person technique** if the airway needs to be managed – one stabilises the neck from below while the other spreads and removes the helmet; follow local protocol.
+
+## 4. Chest injuries
+### 4.1 Tension pneumothorax
+- **Air enters the pleural space and cannot escape** (one-way valve) – pressure builds, **collapsing the lung** and **pushing the heart and great vessels**, reducing venous return – **obstructive shock** and cardiac arrest within minutes.
+- **Causes**: blunt or penetrating chest trauma, **positive-pressure ventilation** (bag-valve-mask or ventilator), an open chest wound sealed completely.
+- **Signs**:
+  - **Increasing breathlessness**, agitation, **rising respiratory rate**, **falling SpO₂**.
+  - **Absent or reduced breath sounds** on the affected side; hyper-resonance on percussion; reduced chest movement.
+  - **Tachycardia, hypotension** (shock).
+  - **Distended neck veins** (may be absent if there is also blood loss).
+  - **Tracheal deviation away from the affected side** – a **late** sign, often not seen.
+  - In ventilated patients: **rising airway pressure**, difficulty bagging, falling SpO₂ and BP.
+- **Treatment – an emergency**: **needle decompression** (thoracocentesis) by trained staff – in adults, the **4th or 5th intercostal space just anterior to the mid-axillary line** (preferred) or the **2nd intercostal space in the mid-clavicular line**, using a long cannula (at least 8 cm); then **chest drain** or **finger thoracostomy** by advanced practitioners; high-flow oxygen; rapid transport. **Do not wait for X-ray** – it is a clinical diagnosis.
+
+### 4.2 Open chest wound ("sucking chest wound")
+- A wound through the chest wall into the pleural space – **air is sucked in** through the wound with each breath (bubbling, sucking sound), causing an **open pneumothorax**; if the wound is larger than about two-thirds of the trachea's diameter, air enters through the wound rather than the airway.
+- **Treatment**:
+  - **Cover with a vented (valved) chest seal** – e.g. a commercial seal with a one-way valve (Asherman, HyFin Vent) – allows air out but not in.
+  - If no vented seal: leave the wound **open** or cover with a **non-occlusive dressing** (the older "three-sided dressing" is less reliable); a fully occlusive seal can cause a tension pneumothorax.
+  - **Monitor for tension pneumothorax** – if the patient deteriorates, **"burp" the seal** (lift an edge to release air) or remove it; decompress if needed.
+  - Oxygen; position of comfort (often sitting up if no spinal concern, or lying on the injured side); rapid transport.
+
+### 4.3 Flail chest
+- **Two or more adjacent ribs fractured in two or more places**, creating a **free-floating segment** of chest wall that moves **inwards on inspiration and outwards on expiration** (**paradoxical movement**).
+- The main danger is the **underlying lung contusion** (bruising), causing hypoxia, plus pain that limits breathing; often with pneumothorax or haemothorax.
+- **Signs**: paradoxical movement (may be hidden by muscle spasm early), **severe pain**, breathlessness, crepitus, hypoxia, bruising.
+- **Treatment**: **oxygen**, **analgesia** (essential to allow breathing), **support ventilation** (bag-valve-mask or CPAP/intubation by trained staff) if breathing is inadequate; position of comfort; **do not strap or bind the chest tightly**; rapid transport; monitor for pneumothorax.
+- **Rib fractures in older people** are dangerous – pneumonia and death risk rise with each broken rib; pain relief and breathing exercises are vital.
+
+### 4.4 Haemothorax
+- **Blood in the pleural space** – a massive haemothorax (more than 1,500 mL) causes shock and breathing difficulty: absent breath sounds and **dullness to percussion** on the affected side, flat neck veins (blood loss). Treatment: oxygen, manage shock, rapid transport for a chest drain and surgery.
+
+### 4.5 Cardiac tamponade – awareness
+- **Blood collects in the pericardial sac** around the heart (usually after **penetrating injury** to the chest, especially the area between the nipples and below), **preventing the heart from filling** – obstructive shock.
+- **Beck's triad**: **hypotension**, **distended neck veins**, **muffled (distant) heart sounds** – often hard to detect in the field; also tachycardia, **pulsus paradoxus**, PEA cardiac arrest.
+- **Diagnosis** by **ultrasound (FAST/eFAST)** in hospital; **treatment** – urgent **surgical decompression** (thoracotomy) or pericardiocentesis by trained clinicians.
+- **Prehospital**: recognise, treat shock, **rapid transport** and pre-alert a trauma centre; in traumatic cardiac arrest with penetrating chest injury, some advanced teams perform **resuscitative thoracotomy**.
+- **Other chest injuries**: **pulmonary contusion**, **blunt cardiac injury** (arrhythmias), **traumatic aortic rupture** (high-speed deceleration), **diaphragmatic rupture**, tracheobronchial injury, **commotio cordis** (cardiac arrest from a blow to the chest – needs CPR and an AED).
+
+## Summary
+- TBI: prevent secondary injury by avoiding hypoxia (SpO₂ 94–98 %) and hypotension (systolic at least 100–110 mmHg); record GCS (E4 V5 M6; mild 13–15, moderate 9–12, severe 3–8; 8 or less – protect the airway) and pupils frequently; watch for raised ICP (falling consciousness, vomiting, unequal pupils, Cushing's triad).
+- Spinal injury: use selective spinal motion restriction (NEXUS/Canadian criteria); MILS, correctly sized collar, scoop stretcher and vacuum mattress; minimise long-board use; log roll with 4–5 people.
+- Tension pneumothorax: breathlessness, absent breath sounds, falling SpO₂ and BP, distended neck veins – immediate needle decompression by trained staff.
+- Open chest wound: vented chest seal and watch for tension; flail chest: oxygen, analgesia, ventilation support; massive haemothorax and cardiac tamponade (Beck's triad) need rapid transport for surgery.
+
+## Check your understanding
+1. Differentiate primary and secondary brain injury.
+2. List four signs of a basal skull fracture.
+3. What is a "lucid interval", and which injury is it associated with?
+4. Calculate the GCS: eyes open to voice, confused speech, localises to pressure.
+5. What GCS score defines severe TBI, and why is GCS 8 important?
+6. List the early and late signs of raised ICP, including Cushing's triad.
+7. Which criteria indicate the need for spinal motion restriction?
+8. How do you size and apply a cervical collar?
+9. Why are vacuum mattresses preferred over long spine boards for transport?
+10. List five signs of tension pneumothorax and its emergency treatment.
+11. How should an open chest wound be managed?
+12. What is Beck's triad?
+
+## Answers
+1. Primary – damage at the moment of impact; secondary – further damage afterwards from hypoxia, hypotension, raised ICP and other causes, which is largely preventable.
+2. Raccoon eyes, Battle's sign, CSF or blood from the nose or ears, haemotympanum.
+3. A period of waking up after initial loss of consciousness before rapid deterioration; extradural haematoma.
+4. E3 + V4 + M5 = 12.
+5. GCS 3–8; at 8 or less the person cannot reliably protect their airway.
+6. Early – headache, vomiting, falling consciousness, restlessness; late – dilated or fixed pupil, limb weakness, abnormal posturing, seizures, Cushing's triad (rising BP, slowing pulse, irregular breathing).
+7. Altered mental status, neurological deficit, midline spinal tenderness, distracting injury, intoxication (and dangerous mechanism or age 65+).
+8. With MILS, measure the finger-width distance from the top of the shoulder to the angle of the jaw, set the collar to that size, slide the back behind the neck, place the chin piece and secure it snugly, continuing MILS.
+9. They mould to the body, immobilise well, are more comfortable and cause fewer pressure injuries and less breathing restriction.
+10. Increasing breathlessness, absent breath sounds on one side, falling SpO₂, tachycardia and hypotension, distended neck veins (tracheal deviation late); emergency needle decompression by trained staff, oxygen and rapid transport.
+11. Apply a vented chest seal (or leave open/non-occlusive dressing if none), give oxygen, monitor for tension pneumothorax (burp or remove the seal), transport rapidly.
+12. Hypotension, distended neck veins and muffled heart sounds – signs of cardiac tamponade.
+
+=== Unit 4 – Abdomen, Pelvis and Limbs: Study Notes
+## What you will learn in this unit
+- Abdominal trauma
+- Pelvic fractures and pelvic binders
+- Long-bone fractures and splinting
+- Traction splints
+- Dislocations
+- Amputations and crush injuries
+- Compartment syndrome
+
+> Why this matters to you: abdominal and pelvic injuries can bleed massively without any external sign, and limb injuries – while rarely fatal on their own – can cause lifelong disability if not splinted, assessed and treated correctly. Knowing how to apply a pelvic binder and a traction splint can save a life.
+
+## 1. Abdominal trauma
+- **Blunt** (crashes, falls, assaults, handlebar injuries in children) – **spleen and liver** most commonly injured (solid organs bleed); also bowel, pancreas, kidneys, diaphragm, bladder. **Penetrating** (stab, gunshot) – liver, bowel, major vessels.
+- **Signs**: abdominal **pain, tenderness, guarding, rigidity**, **distension**, bruising (**seat-belt sign**, flank or umbilical bruising), **shoulder-tip pain** (Kehr's sign – blood irritating the diaphragm, suggests splenic injury), **shock without an obvious external cause**, blood in urine (kidney or bladder), vomiting blood. **Signs may be absent early** – a normal examination does not rule out injury.
+- **Prehospital management**:
+  - XABCDE; **treat shock**, permissive hypotension (no head injury); TXA per protocol; **rapid transport** to a trauma centre – the treatment is often **surgery** or interventional radiology.
+  - **Nothing by mouth**.
+  - **Evisceration** (organs protruding through a wound): **do not push organs back**; cover with **moist sterile dressings** (saline) and then a non-adherent or plastic covering to keep them moist and warm; position with knees slightly bent if no spinal injury.
+  - **Impaled objects**: **never remove** – stabilise in place with bulky dressings and bandage around them; remove only in theatre (except if it obstructs the airway or CPR).
+- **Hospital assessment**: **FAST** (Focused Assessment with Sonography in Trauma) ultrasound for free fluid, **CT scan** in stable patients, surgery for unstable patients.
+
+## 2. Pelvic fractures and pelvic binders
+- **Pelvic ring fractures** result from **high-energy trauma** (crashes, pedestrians struck, motorcycle crashes, falls from height, crush) – or **low-energy falls in older people** with osteoporosis (usually stable).
+- **Unstable pelvic fractures** can **tear large veins and arteries** – **several litres of blood** can be lost into the pelvis and retroperitoneum – a major cause of preventable trauma death.
+- **Suspect a pelvic fracture** with: a **high-energy mechanism**, **pelvic pain** (hip, groin, lower back), **shock without another obvious cause**, **leg length discrepancy or rotation** (without a hip fracture), bruising or swelling of the perineum, scrotum or labia, **blood at the urethral meatus**, inability to pass urine.
+- **Do NOT "spring" or rock the pelvis** to test for instability – it can **dislodge clots and worsen bleeding**; assume it is unstable and apply a binder.
+- **Pelvic binder (pelvic circumferential compression device)**:
+  - **Purpose**: **reduces the pelvic volume**, holds the bones together, and **tamponades (compresses) bleeding**.
+  - **Apply early** for suspected pelvic fracture with a significant mechanism or shock (do not wait for X-ray).
+  - **Position**: centred over the **greater trochanters** (the bony prominences at the top of the thighs, **not over the iliac crests/hips** – a common error).
+  - **Steps (e.g. SAM Pelvic Sling, T-POD)**:
+    1. Remove objects from pockets; minimise movement (slide the binder under the knees and gently "see-saw" it up to the level of the trochanters, or place during a scoop/log roll with minimal rolling).
+    2. Centre the binder on the greater trochanters.
+    3. **Bring the knees and feet together** – tape or tie the knees and ankles (internal rotation helps close the pelvis).
+    4. **Tighten** according to the device (e.g. SAM sling clicks when the correct force is reached); secure.
+    5. Reassess circulation and vital signs; record the time.
+  - **Improvised binder**: a folded **sheet** wrapped around the pelvis at the trochanter level and tightened with a twist and secured (clamp/tie).
+  - **Leave in place** until hospital imaging and treatment; do not remove in the field.
+- **Also**: manage shock; minimise movement (scoop stretcher, vacuum mattress); rapid transport; **do not catheterise** if urethral injury is suspected (blood at the meatus).
+
+## 3. Long-bone fractures
+- **Types**: **closed** (skin intact) or **open/compound** (bone or wound connects with the outside – high infection risk); **displaced** or undisplaced; transverse, oblique, spiral, comminuted; **greenstick** in children.
+- **Signs**: pain, **swelling**, **deformity**, **shortening or rotation**, loss of function, **crepitus** (do not test deliberately), tenderness, bruising, abnormal movement.
+- **Blood loss**: **femur 1–1.5 litres** (more with bilateral or open fractures); **tibia about 500 mL–1 litre**; **humerus about 500 mL**; **pelvis up to several litres**.
+- **Neurovascular assessment (before and after splinting)** – distal to the injury:
+  - **Circulation** – pulse, **capillary refill**, colour, temperature (pale, cold, pulseless limb = emergency).
+  - **Sensation** – light touch.
+  - **Movement** – wiggle fingers or toes.
+  - Record; report any change.
+- **Principles of splinting**:
+  1. **Control bleeding** and cover **open wounds** with sterile dressings (do not push bone ends back in; gross contamination may be removed per protocol; give antibiotics early in hospital).
+  2. **Check neurovascular status**.
+  3. **Splint in the position found** if there is a good pulse, or **gently realign to anatomical position with gentle traction** if the limb is severely deformed and **pulseless** or if needed for transport (per protocol, with analgesia; stop if resistance or severe pain).
+  4. **Immobilise the joint above and below** a fracture (for a joint injury, immobilise the bone above and below).
+  5. **Pad** bony prominences and gaps.
+  6. **Recheck neurovascular status**, and regularly thereafter; loosen if swelling increases.
+  7. **Elevate and apply cold packs** where appropriate (minor injuries).
+  8. **Analgesia** (e.g. inhaled methoxyflurane, Entonox, IV morphine or fentanyl per protocol) – splinting itself reduces pain.
+- **Types of splints**: **SAM splints** (mouldable padded aluminium), **vacuum splints**, **box/cardboard splints**, **inflatable (air) splints**, **traction splints** (femur), **slings** (arm, collar-and-cuff), **pillow splints** (ankle), **buddy splinting** (fingers to the adjacent finger; leg to the other leg for transport), improvised splints (rolled newspapers, boards, blankets).
+- **Common upper limb injuries**: **clavicle fracture** (sling), **shoulder dislocation**, **humerus**, **elbow** (supracondylar fractures in children – check the radial pulse and hand function carefully), **forearm and wrist (Colles' fracture** after a fall on an outstretched hand in older women) – splint and sling.
+- **Hip fracture** in older people: shortened, **externally rotated leg**, groin pain – **analgesia** (fascia iliaca block in some systems), padding between the legs, scoop or vacuum mattress, careful transfer.
+
+## 4. Traction splints
+- **Indication**: **mid-shaft femur fracture** (isolated) – traction **reduces pain, bleeding and muscle spasm**, and realigns the bone.
+- **Contraindications**: fractures **near the hip or knee**, **pelvic fracture**, **hip dislocation**, **lower leg or ankle injury on the same side** (the ankle hitch pulls through it), partial amputation, severe open fracture with bone ends that would be pulled back in (per protocol).
+- **Types**: **Hare traction splint**, **Sager splint** (single pole on the inner thigh; can be used bilaterally), **Kendrick Traction Device (KTD)**, CT-6.
+- **Procedure (general – follow the device instructions)**:
+  1. **Check neurovascular status** distal to the injury.
+  2. **Manual stabilisation and manual traction** by one rescuer (pulling gently along the long axis of the leg).
+  3. **Measure** the splint against the uninjured leg (from the ischial tuberosity/groin to beyond the heel).
+  4. Apply the **ankle hitch** (padded strap around the ankle).
+  5. Position the splint (ischial pad against the buttock/groin).
+  6. Apply **mechanical traction** – about **10 % of body weight** (up to about **7 kg/15 lb**) for the Sager; for others until pain eases and the leg length matches the other side.
+  7. Secure the **thigh and leg straps** (avoiding the fracture site).
+  8. **Recheck neurovascular status**; reassess traction during transport.
+- **Evidence and practice**: traction splints are being used **less often** in some systems because many patients with femur fractures have other injuries; follow local protocol.
+
+## 5. Dislocations
+- A **dislocation** is displacement of bones at a joint; common sites – **shoulder** (anterior), **elbow**, fingers, **patella (kneecap)**, **hip** (usually posterior after "dashboard" injuries – the leg is **shortened, flexed, adducted and internally rotated**), **knee** (rare but dangerous – damage to the **popliteal artery**).
+- **Signs**: severe pain, obvious **deformity**, loss of movement, swelling; check **neurovascular status** – nerve and vessel injury is common (e.g. axillary nerve in shoulder dislocation – numbness over the deltoid; popliteal artery in knee dislocation).
+- **Management**: **splint in the position found** (most); support (sling for the shoulder – often the patient holds the arm in the most comfortable position; pillows); analgesia; **reduction** (putting back) only by trained staff per protocol (e.g. patellar dislocations are sometimes reduced in the field; simple finger dislocations); **urgent hospital care for knee and hip dislocations** and any with absent pulses.
+
+## 6. Amputations and crush injuries
+### 6.1 Traumatic amputation
+- **Control bleeding first** – a **tourniquet** high and tight above the stump (amputations are often bleeding heavily, though some vessels spasm and bleed less initially); direct pressure and packing; dress the stump with a moist sterile dressing.
+- **Care of the amputated part** (for possible reattachment – fingers, hands in particular):
+  1. **Find it** and send it with the patient – but do not delay transport searching.
+  2. **Rinse gently** with saline only if heavily contaminated.
+  3. **Wrap in a sterile gauze lightly moistened with saline** (not soaking).
+  4. Place it in a **sealed plastic bag**, labelled with name and time.
+  5. Place the bag in a container of **water with ice** ("ice and water") – **never put the part directly on ice or in water**, and never freeze it.
+- **Partial amputations**: splint in a normal position, keep the part attached, dress, and treat bleeding.
+- **Degloving injuries** (skin torn off): cover with moist sterile dressings, splint, and transport.
+
+### 6.2 Crush injuries and crush syndrome
+- **Crush injury**: direct tissue damage from compression (building collapse, entrapment in vehicles, machinery, earthquakes).
+- **Crush syndrome (traumatic rhabdomyolysis)**: when a large muscle mass (e.g. a leg or pelvis) has been crushed for a prolonged period (often **more than about 1–4 hours**), toxins (**potassium, myoglobin, acids**) build up in the trapped tissue; when the pressure is released, they flood into the circulation, causing **sudden cardiac arrest (hyperkalaemia)**, **shock** (fluid shifts into damaged tissue) and **acute kidney failure** (myoglobin – dark "cola-coloured" urine).
+- **Management** (by trained teams, ideally with medical support during rescue):
+  - **Safety** – trained rescue teams (fire service, NDRF in India).
+  - **Before release** of a prolonged crush: **IV fluids** (e.g. 1–1.5 L normal saline/hour per protocol), cardiac monitoring; some protocols use a **tourniquet** on the crushed limb before release if fluids cannot be given; be ready for cardiac arrest.
+  - After release: continue fluids, monitor ECG, urine output (aim for high output), **treat hyperkalaemia** (calcium, salbutamol, insulin–glucose by trained staff), transport for dialysis if needed.
+  - **Short-duration crush** (e.g. a limb trapped for a few minutes): release as soon as possible.
+
+## 7. Compartment syndrome
+- **Increased pressure within a closed muscle compartment** (surrounded by tough fascia) – from **swelling or bleeding** after **fractures** (especially **tibia**, forearm, supracondylar elbow fractures in children), **crush injuries**, burns, tight casts or bandages, prolonged lying on a limb (drug overdose), reperfusion after vascular injury.
+- The pressure **cuts off blood flow** to muscles and nerves – **permanent muscle death and nerve damage within 6 hours**, loss of the limb, kidney failure.
+- **Signs – the early sign is pain**:
+  - **Pain out of proportion** to the injury, **not relieved by usual analgesia** – the **most important early sign**.
+  - **Pain on passive stretching** of the muscles in the compartment (e.g. moving the toes or fingers).
+  - **Tense, swollen, "woody" compartment**.
+  - **Paraesthesia** (tingling, numbness).
+  - **Late signs** – **pallor, pulselessness, paralysis** (the "5 Ps": pain, paraesthesia, pallor, pulselessness, paralysis/poikilothermia) – **a palpable pulse does not rule out compartment syndrome**.
+- **Management**:
+  - **Report immediately** – it is a **surgical emergency** (fasciotomy).
+  - **Loosen or remove tight bandages, splints or casts** (split casts down to the skin).
+  - Keep the limb at **heart level** (**do not elevate** – raising it further reduces blood flow; do not apply ice).
+  - Regular **neurovascular observations** (e.g. hourly) for all patients at risk, and document.
+
+## Summary
+- Abdominal trauma (spleen, liver) can bleed silently – suspect it with mechanism, bruising, pain and unexplained shock; cover eviscerations with moist dressings, never remove impaled objects, transport rapidly for surgery.
+- Suspect pelvic fracture with high-energy mechanisms, pelvic pain or unexplained shock; never spring the pelvis; apply a pelvic binder over the greater trochanters with knees and feet together.
+- Long-bone fractures: control bleeding, cover open wounds, check neurovascular status before and after, splint the joints above and below, pad, give analgesia.
+- Traction splints are for isolated mid-shaft femur fractures – not with pelvic, hip, knee or same-side lower leg injuries.
+- Splint most dislocations as found and check pulses and nerves; knee and hip dislocations are emergencies.
+- Amputations: tourniquet, dress the stump, keep the part wrapped in moist gauze in a sealed bag on ice and water. Prolonged crush can cause crush syndrome – trained teams give fluids before release.
+- Compartment syndrome: pain out of proportion and on passive stretch – loosen dressings, keep at heart level and report urgently.
+
+## Check your understanding
+1. Which abdominal organs are most commonly injured in blunt trauma, and what is Kehr's sign?
+2. How would you manage an evisceration and an impaled object?
+3. List five signs suggesting a pelvic fracture.
+4. Why should the pelvis not be "sprung" to test for instability?
+5. Where should a pelvic binder be placed?
+6. What is the blood loss from a closed femur fracture?
+7. List the principles of splinting.
+8. What is the indication for a traction splint, and name three contraindications?
+9. How should an amputated finger be preserved?
+10. Explain crush syndrome and why release can cause cardiac arrest.
+11. What is the earliest sign of compartment syndrome, and what should you do?
+
+## Answers
+1. Spleen and liver; shoulder-tip pain from blood irritating the diaphragm, suggesting splenic injury.
+2. Evisceration – do not push organs back; cover with moist sterile dressings and a covering to keep warm. Impaled object – never remove; stabilise in place with bulky dressings.
+3. Any five: high-energy mechanism, pelvic/hip/groin pain, unexplained shock, leg length discrepancy or rotation, perineal/scrotal bruising, blood at the urethral meatus, inability to pass urine.
+4. It can dislodge clots and cause further bleeding.
+5. Centred over the greater trochanters (not the iliac crests), with the knees and feet tied together.
+6. About 1–1.5 litres.
+7. Control bleeding and cover open wounds, check neurovascular status, splint in position found or gently realign if pulseless, immobilise joints above and below, pad, recheck neurovascular status, analgesia.
+8. Isolated mid-shaft femur fracture; contraindications – fractures near the hip or knee, pelvic fracture, hip dislocation, same-side lower leg or ankle injury, partial amputation.
+9. Wrap in sterile gauze lightly moistened with saline, place in a sealed labelled plastic bag, and put the bag in a container of ice and water – never directly on ice.
+10. Prolonged crushing causes potassium, myoglobin and acids to build up in trapped muscle; on release they enter the circulation, causing hyperkalaemic cardiac arrest, shock and kidney failure.
+11. Pain out of proportion to the injury (and on passive stretch); loosen or remove tight dressings and casts, keep the limb at heart level, and report urgently as a surgical emergency.
+
+=== Unit 5 – Burns and Special Trauma: Study Notes
+## What you will learn in this unit
+- Burn depth and estimating burn size (rule of nines)
+- Burn first aid and dressing
+- Inhalation injury
+- Electrical and chemical burns
+- Trauma in children, older people and pregnant women
+- Drowning and blast injury – awareness
+
+> Why this matters to you: burns kill about 180,000 people a year, most in low- and middle-income countries, and India has one of the highest burdens of burn injuries in the world, largely among women and children in domestic settings. Correct first aid – cooling with running water for 20 minutes – reduces burn depth, scarring and the need for surgery. Children, older people and pregnant women respond differently to injury, and care must be adapted.
+
+## 1. Burns – depth and size
+### 1.1 Burn depth
+| Depth | Layers affected | Appearance | Sensation | Healing |
+|---|---|---|---|---|
+| **Superficial (epidermal)** | Epidermis only | **Red, dry, no blisters** (e.g. sunburn), blanches | **Painful** | 3–7 days, no scarring – **not counted** in burn size (TBSA) |
+| **Superficial partial-thickness** | Epidermis + upper dermis | **Pink, moist, blisters**, blanches with brisk capillary refill | **Very painful** | About 2–3 weeks, minimal scarring |
+| **Deep partial-thickness** | Deeper dermis | **Mottled red/white**, may have blisters, slow or absent capillary refill | Reduced pain (pressure sensation may remain) | More than 3 weeks; often needs grafting; scarring |
+| **Full-thickness** | Whole dermis, may involve fat and deeper | **White, waxy, leathery, brown or charred**, dry, **no blanching**, may see thrombosed vessels | **Painless** (nerve endings destroyed), though surrounding areas hurt | Does not heal without **surgery (skin grafting)** |
+- Burns often have **mixed depths** and can **deepen over 24–48 hours** – reassess.
+
+### 1.2 Burn size – total body surface area (TBSA)
+- **Rule of nines (adults)**:
+| Area | % TBSA |
+|---|---|
+| **Head and neck** | **9 %** |
+| **Each arm** (whole) | **9 %** each (18 % total) |
+| **Front of trunk** (chest + abdomen) | **18 %** |
+| **Back of trunk** | **18 %** |
+| **Each leg** (whole) | **18 %** each (36 % total) |
+| **Perineum/genitalia** | **1 %** |
+
+- **Children** have proportionally **larger heads and smaller legs** – use a **Lund and Browder chart** (e.g. an infant's head is about **18 %** and each leg about **14 %**); the **"rule of nines" is not accurate in children**.
+- **Palmar method**: the **patient's palm with fingers closed** (palm + fingers) is about **1 % of their TBSA** – useful for small or scattered burns.
+- **Do not include superficial (red only) burns** in TBSA calculations.
+- **Significance**: adults with **more than 15 % TBSA** (children more than 10 %) need **IV fluid resuscitation** (e.g. **Parkland formula**: 4 mL × weight (kg) × % TBSA in the first 24 hours, **half in the first 8 hours from the time of injury** – modified by many centres) and specialist burn care.
+
+### 1.3 Referral to a burns centre (examples – ABA/ISBI guidance)
+- Partial-thickness burns **more than 10 % TBSA** (lower thresholds for children and older people).
+- Burns of the **face, hands, feet, genitalia, perineum or major joints**.
+- **Full-thickness** burns of any size in any age group.
+- **Electrical burns** (including lightning), **chemical burns**.
+- **Inhalation injury**.
+- **Circumferential burns** of limbs or chest.
+- Burns with **trauma**, in people with significant medical conditions, in **children** (when facilities are lacking), or with suspected **non-accidental injury** (abuse) or self-harm.
+
+## 2. Burn first aid and dressing
+### 2.1 First aid – "Stop, Drop, Cool, Cover"
+1. **Stop the burning process**: remove the person from the source; **"Stop, Drop and Roll"** if clothes are on fire (or smother with a blanket); turn off electricity before touching electrical burn victims; ensure your safety.
+2. **Remove clothing and jewellery** near the burn (rings, bangles, watches – before swelling) – **unless stuck to the skin** (leave it).
+3. **Cool the burn with cool running water (about 8–25 °C) for 20 minutes** – effective **up to 3 hours** after the injury; **do not use ice or iced water** (causes further damage and hypothermia).
+4. **Keep the person warm** – cool the burn, not the patient (especially children and large burns – watch for hypothermia).
+5. **Cover the burn** loosely with **cling film** (laid in strips, not wrapped tightly around limbs) or a clean, non-fluffy, non-adherent dressing or clean plastic bag (for hands) – reduces pain and infection and allows assessment.
+6. **Pain relief** (paracetamol or as per protocol; IV opioids or inhaled analgesia by trained staff).
+7. **Seek medical help** for all but minor burns (call 108/112 for large burns, inhalation injury, electrical burns, children and older people).
+- **Do NOT** apply **toothpaste, butter, oil, ghee, turmeric, ink, cow dung, raw egg, ice** or other home remedies; **do not burst blisters** (in first aid); do not use fluffy cotton wool.
+- **Kerosene stove burns, LPG cylinder accidents and burns from loose clothing (saree, dupatta)** while cooking are common in India – prevention: safe stoves and cylinders, cooking on raised platforms, tight-fitting clothing near flames, keeping children away from the kitchen and hot liquids.
+
+### 2.2 Hospital and wound care (awareness)
+- **Assessment**: ABCDE, TBSA, depth, circumferential burns (may need **escharotomy** – cutting through tight burned skin to restore circulation or allow breathing), tetanus status.
+- **Fluid resuscitation** for major burns (Parkland), urine output monitoring (**0.5 mL/kg/hour adults; 1 mL/kg/hour children**) via catheter.
+- **Wound cleaning** with mild soap and water or saline; **removal of loose skin and large or tense blisters** per protocol; **dressings** – non-adherent dressings (paraffin gauze), silver-containing dressings, hydrocolloids, **silver sulfadiazine** for some burns (not on the face; avoid in pregnancy near term and in newborns), biological dressings; dressing changes per protocol; watch for **infection** (increasing pain, redness, discharge, fever, smell).
+- **Nutrition** (high energy and protein), pain control, **physiotherapy** (prevent contractures – positioning and splinting), psychological support, scar management (pressure garments), rehabilitation.
+
+> In India: about **6–7 million burn injuries** occur each year; the **National Programme for Prevention and Management of Burn Injuries (NPPMBI)** supports burns units in medical colleges and district hospitals, training and awareness.
+
+## 3. Inhalation injury
+- **Damage to the airway and lungs** from **heat, smoke, toxic gases** and chemicals – the main cause of death in house fires.
+- **Types**:
+  - **Upper airway thermal injury** – swelling above the vocal cords → **airway obstruction**, which can develop **rapidly over hours**.
+  - **Lower airway chemical injury** from smoke – bronchospasm, pneumonia, ARDS.
+  - **Systemic toxicity**: **carbon monoxide (CO)** poisoning (headache, confusion, nausea, collapse – **SpO₂ readings are falsely normal**; skin colour may be "cherry red" late) and **cyanide** poisoning (from burning plastics).
+- **Suspect inhalation injury** with: **burns in an enclosed space**, **facial burns**, **singed nasal hair, eyebrows or eyelashes**, **soot in the mouth or nose**, **carbonaceous (black) sputum**, **hoarse voice**, **stridor**, cough, wheeze, breathlessness, drooling or difficulty swallowing, altered consciousness.
+- **Management**: **high-flow oxygen (100 % via a non-rebreather mask)** – treats CO poisoning; sit upright if conscious and no spinal injury; **early airway assessment and intubation** by skilled staff if there are signs of airway compromise (stridor, hoarseness, deep facial burns) – **before swelling makes it impossible**; rapid transport; consider cyanide antidote (hydroxocobalamin) in hospital.
+
+## 4. Electrical and chemical burns
+### 4.1 Electrical burns
+- **Safety first** – **do not touch** the person until the power is **switched off** (or they are separated using a dry non-conducting object for low voltage); for **high-voltage** lines (power lines), **stay at least 18 m (20 yards) away** and call the electricity board and emergency services.
+- **Low voltage** (domestic, below 1,000 V) vs **high voltage** (industrial, power lines) vs **lightning**.
+- **Injuries**: **entry and exit wounds** (often small) – but **extensive deep tissue damage** inside along the current's path ("tip of the iceberg"); **cardiac arrhythmias and cardiac arrest** (ventricular fibrillation with low-voltage AC; asystole with lightning); muscle damage (**rhabdomyolysis**, kidney failure), **compartment syndrome**, fractures and dislocations (muscle spasms, falls), **spinal injury**, cataracts later.
+- **Management**: safety; **CPR and AED** if in cardiac arrest (in lightning strikes with multiple victims, **treat the apparently dead first** – "reverse triage" – because they may be in respiratory/cardiac arrest that responds to CPR); cool and cover burns; **ECG monitoring**; IV fluids; **all high-voltage injuries and those with symptoms go to hospital**; watch urine (dark urine = myoglobin).
+
+### 4.2 Chemical burns
+- **Acids** (sulphuric, hydrochloric, nitric – **acid attacks** are a crime) and **alkalis** (lime/chuna, cement, drain cleaners, oven cleaners, bleach) – **alkalis penetrate deeper** and cause more severe damage.
+- **Management**:
+  1. **Protect yourself** – gloves, eye protection; ventilation.
+  2. **Remove contaminated clothing and jewellery**.
+  3. **Brush off dry chemicals** (e.g. lime, cement) **before** irrigating.
+  4. **Irrigate with large volumes of running water** for at least **20 minutes** (longer for alkalis – often 30–60 minutes or more); let the water drain away from unaffected skin.
+  5. **Do not try to neutralise** acids with alkalis or vice versa (causes heat and more damage).
+  6. **Eye exposure**: **immediate irrigation** for at least **20–30 minutes** (hold the eyelids open; remove contact lenses), then urgent eye assessment.
+  7. Identify the chemical (container, label, safety data sheet); call poisons information; transport.
+- **Special chemicals**: **hydrofluoric acid** (calcium gluconate gel), phenol, white phosphorus (keep wet) – specialist advice.
+
+> In India: **acid attack** is a specific offence under the **Bharatiya Nyaya Sanhita, 2023** (Sections 124 and earlier IPC 326A/326B); the sale of acid is regulated (Supreme Court directions, 2013); hospitals must provide **free treatment** to acid attack survivors, and compensation schemes exist.
+
+## 5. Special populations in trauma
+### 5.1 Children
+- **Different anatomy and physiology**: **larger head** (more head injuries; flex the neck when lying flat – place padding under the shoulders), **smaller airway** (easily obstructed), **compliant ribs** (serious lung injury without rib fractures), **organs less protected** (liver and spleen), **higher surface area** (lose heat quickly – **hypothermia**), **higher blood volume per kg (about 80 mL/kg)** but small absolute volumes.
+- **Children compensate well for blood loss** – **tachycardia and delayed capillary refill** are early signs; **hypotension is a very late, pre-arrest sign**.
+- **Normal vital signs vary with age** – use age-appropriate charts (e.g. **Broselow tape** for weight-based equipment and doses).
+- **Common injuries**: falls, road crashes (pedestrians), burns (hot liquids – scalds), drowning, dog bites, poisoning.
+- **Non-accidental injury (child abuse)** – suspect with: **delay in seeking care**, **inconsistent or changing history**, injury **not matching the child's developmental stage** (e.g. fractures in non-mobile infants), bruises on **ears, neck, buttocks, genitals, back**, **patterned injuries** (hand marks, belt, cigarette burns, immersion scald "glove or stocking" burns with clear edges), multiple injuries of different ages, torn frenulum in infants – **report according to child protection laws** (in India, the **POCSO Act, 2012** for sexual abuse and **Juvenile Justice Act**).
+- **Involve parents**, explain, reduce fear; use child-appropriate pain assessment and analgesia.
+
+### 5.2 Older people (geriatric trauma)
+- **Falls from standing height** are the **leading cause** of injury in older people and can cause **serious injury** (hip, pelvis, spine, head, ribs) – **low-energy mechanism does not mean minor injury**.
+- **Reduced reserve**: heart, lung and kidney disease; **medications mask shock** (beta-blockers prevent tachycardia; "normal" BP may be low for a hypertensive person) and **increase bleeding** (anticoagulants, antiplatelets – high risk of **intracranial haemorrhage** after even minor head injuries).
+- **Osteoporosis** – fractures with minor force; **rib fractures** – high pneumonia and death risk; **spine** – kyphosis needs padding; cervical fractures (odontoid) from minor falls.
+- **Skin** is fragile – pad well, avoid pressure injuries on boards (minimise time), skin tears.
+- **Hypothermia** develops quickly.
+- **Delirium** and **dementia** complicate assessment.
+- **Consider the cause of the fall** – syncope, stroke, heart rhythm problems, low blood sugar, infection; and elder abuse.
+- **Lower threshold for trauma centre transport** (e.g. SBP below 110 in people 65+ is a red flag).
+
+### 5.3 Pregnant women
+- **Two patients** – but **the best care for the baby is good resuscitation of the mother**.
+- **Physiological changes**: blood volume increases by up to about **45–50 %** – a pregnant woman can lose **1,500 mL or more before showing signs** of shock (the fetus may already be compromised as blood is diverted away from the uterus); heart rate rises by about 10–15 bpm; BP is lower in the second trimester; **breathing is faster**, oxygen reserve lower; stomach emptying slower (**aspiration risk**).
+- **Supine hypotension syndrome**: after about **20 weeks**, the heavy uterus **compresses the inferior vena cava** when the woman lies flat, reducing blood return to the heart and causing hypotension – **manually displace the uterus to the left** or **tilt the whole board/stretcher 15–30° to the left** (keeping spinal alignment).
+- **Specific injuries**: **placental abruption** (abdominal pain, uterine tenderness, vaginal bleeding – may be concealed, fetal distress) even after minor trauma; **uterine rupture**; preterm labour; fetal injury; **domestic violence** is a common cause of trauma in pregnancy – ask privately.
+- **Management**: XABCDE, **high-flow oxygen**, **left lateral tilt/manual uterine displacement**, treat shock aggressively, rapid transport to a hospital with **obstetric and trauma care**; **Rh-negative mothers** need anti-D after trauma; all pregnant women with more than minor trauma need **fetal monitoring (at least 4–6 hours)** after 20–24 weeks.
+- **Cardiac arrest in pregnancy**: high-quality CPR with manual uterine displacement; **perimortem caesarean section (resuscitative hysterotomy)** within **4–5 minutes** of arrest (after about 20 weeks) by trained teams in hospital improves the chance of survival for both.
+
+## 6. Drowning and blast injury – awareness
+### 6.1 Drowning
+- **Drowning** is "the process of experiencing **respiratory impairment** from submersion or immersion in liquid" (WHO). It kills about **300,000 people a year**; **children aged 1–4 years** are at highest risk; in India, drowning is a leading cause of death in children, especially in rural areas with open water (ponds, wells, buckets).
+- **The main problem is hypoxia** – so **rescue breaths are essential**.
+- **Rescue**: **do not become a victim** – "**Reach, Throw, Don't Go**" (reach with a pole, throw a rope or float); only trained rescuers enter the water.
+- **Resuscitation**: if not breathing normally, **give 5 initial rescue breaths**, then CPR (30 compressions : 2 breaths) – oxygen as soon as available; **do not try to drain water** from the lungs (abdominal thrusts are not recommended); **spinal injury** is rare unless diving or high-impact – do not delay rescue breaths for spinal precautions; manage **hypothermia**; **all drowning patients** who needed rescue or resuscitation should go to hospital (lung problems can develop hours later).
+- **Prevention**: barriers (covering wells and water tanks, fences around ponds), **supervision of young children** (crèches), teaching school-age children basic swimming and water safety, safe boats and life jackets, flood preparedness.
+
+### 6.2 Blast injury
+- **Explosions** (industrial accidents, gas cylinders, firecrackers, terrorist attacks, mines) cause:
+  - **Primary** – the **pressure wave** damages air-filled organs: **ears** (ruptured eardrums – a marker of exposure), **lungs** ("**blast lung**" – breathlessness, coughing blood, hypoxia, may appear hours later), **bowel** (perforation), eyes.
+  - **Secondary** – **flying debris and fragments** – penetrating injuries (the most common).
+  - **Tertiary** – the person is **thrown** against objects – blunt trauma, fractures, head injuries.
+  - **Quaternary** – everything else – **burns**, crush injuries, inhalation of smoke and dust, toxic exposures, psychological trauma.
+- **Scene safety**: **secondary devices**, structural collapse, fire, chemicals – wait for clearance by police/bomb squad and fire service.
+- **Mass casualty triage** (START/SALT), haemorrhage control (tourniquets are frequently needed), oxygen for blast lung, avoid excess fluids (lung injury), rapid transport; **preserve forensic evidence** where possible.
+
+## Summary
+- Burn depth ranges from superficial (red, painful, not counted in TBSA) to full-thickness (white/leathery, painless, needs grafting); estimate TBSA with the rule of nines (adults), Lund and Browder (children) or the palm method (1 %); refer major, special-area, electrical, chemical, inhalation and circumferential burns.
+- First aid: stop the burning, remove jewellery, cool with running water for 20 minutes (up to 3 hours), keep the patient warm, cover loosely with cling film; no ice, oils or home remedies.
+- Suspect inhalation injury with enclosed-space burns, facial burns, soot, hoarse voice or stridor – give 100 % oxygen and get early airway management; SpO₂ is falsely normal in CO poisoning.
+- Electrical burns: ensure power is off, check for cardiac arrest and arrhythmias, expect hidden deep damage; chemical burns: brush off powders, irrigate copiously for at least 20 minutes, never neutralise.
+- Children compensate until sudden collapse and may suffer abuse; older people suffer serious injury from minor falls and anticoagulants; pregnant women hide blood loss, need left lateral tilt and fetal monitoring.
+- Drowning: reach, throw, don't go; 5 rescue breaths then CPR; blast injuries have four mechanisms, with blast lung and ear injuries as markers.
+
+## Check your understanding
+1. Describe the four depths of burns.
+2. Using the rule of nines, calculate the TBSA of an adult with partial-thickness burns of the whole right arm and the front of the trunk.
+3. Why is the rule of nines not accurate for children?
+4. List six criteria for referral to a burns centre.
+5. Describe burn first aid and list four things not to do.
+6. List six signs of inhalation injury.
+7. Why is pulse oximetry unreliable in CO poisoning?
+8. What are the key safety steps for an electrical injury, and why are electrical burns described as "the tip of the iceberg"?
+9. How should a chemical burn from dry lime be managed?
+10. Why is hypotension a late sign in injured children?
+11. Why should a pregnant trauma patient over 20 weeks be tilted to the left?
+12. What does "Reach, Throw, Don't Go" mean, and how does CPR differ in drowning?
+
+## Answers
+1. Superficial – red, dry, painful, no blisters; superficial partial-thickness – pink, moist, blisters, very painful; deep partial-thickness – mottled, reduced pain, slow capillary refill; full-thickness – white, waxy, leathery or charred, painless.
+2. Right arm 9 % + front of trunk 18 % = 27 %.
+3. Children have proportionally larger heads and smaller legs; a Lund and Browder chart is used.
+4. Any six: partial-thickness burns more than 10 % TBSA; burns of the face, hands, feet, genitalia, perineum or major joints; full-thickness burns; electrical burns; chemical burns; inhalation injury; circumferential burns; burns with trauma or major illness; suspected abuse.
+5. Stop the burning, remove clothing and jewellery (unless stuck), cool with running water for 20 minutes, keep the person warm, cover loosely with cling film, give pain relief, seek help. Do not use ice, apply toothpaste/oil/butter/home remedies, burst blisters, or use fluffy cotton wool.
+6. Burns in an enclosed space, facial burns, singed nasal hair or eyebrows, soot in the mouth or nose, black sputum, hoarse voice, stridor, breathlessness, wheeze, altered consciousness.
+7. Pulse oximeters cannot distinguish carboxyhaemoglobin from oxyhaemoglobin, so readings appear falsely normal.
+8. Switch off the power (stay 18 m from high-voltage lines) before touching the person; small surface wounds can hide extensive deep tissue, muscle and organ damage along the current's path.
+9. Protect yourself, remove contaminated clothing, brush off the dry lime first, then irrigate with large volumes of running water for at least 20 minutes (longer for alkalis), and transport; do not neutralise.
+10. Children compensate for blood loss by tachycardia and vasoconstriction until they suddenly decompensate; low BP appears only when they are near arrest.
+11. The uterus compresses the inferior vena cava when she lies flat, reducing venous return and causing hypotension.
+12. Rescue by reaching with a pole or throwing a rope or float without entering the water. In drowning, give 5 initial rescue breaths before starting CPR, because hypoxia is the main problem.
+
+=== Practical Guide – Trauma Care & Immobilisation
+## How to use this guide
+Practise each skill on manikins and with simulated patients in the skills lab, then in emergency departments and ambulances under supervision. Always ensure scene safety and use standard precautions. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Trauma assessment scenarios
+- ★ Performs a scene size-up (safety, precautions, number of patients, mechanism, resources).
+- ★ Performs an XABCDE primary survey on a simulated trauma patient, recognises and treats life threats in order, and makes a load-and-go decision within 10 minutes.
+- Performs a secondary survey with SAMPLE history and gives an AT-MIST handover.
+- Applies field triage criteria and START triage in a mass casualty exercise.
+- Assesses and records GCS and pupils accurately and recognises signs of raised ICP.
+
+## 2. Tourniquet and wound packing
+- ★ Applies a commercial tourniquet (CAT) to an arm and a leg correctly within 60 seconds, notes the time and reassesses.
+- ★ Packs a junctional wound model with haemostatic or plain gauze, holds pressure and applies a pressure bandage.
+- Recognises the signs and stages of haemorrhagic shock and describes prevention of hypothermia.
+
+## 3. Collar sizing and spinal motion restriction
+- ★ Applies spinal decision criteria (NEXUS/Canadian) to scenarios.
+- ★ Maintains manual in-line stabilisation, sizes and applies a cervical collar correctly.
+- Applies head blocks and straps in the correct order.
+
+## 4. Log roll and scoop stretcher
+- ★ Leads and participates in a log roll with a team of 4–5, maintaining spinal alignment.
+- ★ Applies a scoop stretcher and transfers the patient to a vacuum mattress; demonstrates rapid and self-extrication principles.
+- Demonstrates two-person helmet removal.
+
+## 5. Traction splint and pelvic binder
+- ★ Applies a pelvic binder (commercial or improvised sheet) over the greater trochanters with knees and feet tied together.
+- ★ Applies a traction splint to a simulated mid-shaft femur fracture with neurovascular checks before and after.
+- Splints upper and lower limb fractures with SAM or vacuum splints and slings, checking circulation, sensation and movement.
+- Preserves an amputated part correctly and describes compartment syndrome recognition.
+- Applies a vented chest seal and describes the signs of tension pneumothorax.
+
+## 6. Burn dressing
+- ★ Estimates TBSA using the rule of nines and the palm method, and identifies burn depth from photographs.
+- ★ Demonstrates burn first aid (cooling for 20 minutes, removal of jewellery, warmth) and applies cling film and a non-adherent dressing.
+- Describes management of inhalation, electrical and chemical burns, and adaptations for children, older people and pregnant women.
+
+## Self-check: am I ready?
+- I can make a scene safe and assess trauma patients systematically with XABCDE.
+- I can stop life-threatening bleeding with pressure, packing and tourniquets, and recognise shock.
+- I can apply spinal motion restriction selectively and move patients safely.
+- I can splint fractures, apply pelvic binders and traction splints, and recognise compartment syndrome.
+- I can give correct burn first aid and adapt care for special groups.

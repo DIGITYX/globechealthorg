@@ -1,0 +1,686 @@
+SUBJECT: Mental Health of Older People
+
+=== Unit 1 – Mental Health in Ageing: Study Notes
+## What you will learn in this unit
+- Mental health and well-being in later life
+- Normal cognitive ageing versus disease
+- Loneliness and social isolation
+- Risk and protective factors for mental health in older people
+- Stigma and ageism
+- Screening tools used in older people's mental health
+
+> Why this matters to you: about 14 % of adults aged 60 and over live with a mental disorder (WHO), yet most are never diagnosed or treated – symptoms are often dismissed as "just old age". Carers, nurses and community workers are well placed to notice changes, listen, screen and help older people get support.
+
+## 1. Mental health in later life
+- **WHO defines mental health** as a state of well-being in which a person realises their abilities, can cope with the normal stresses of life, can work productively and contribute to their community.
+- **Most older people have good mental health** – many report greater emotional stability and life satisfaction than younger adults. But later life brings particular challenges: **bereavement, retirement, chronic illness, pain, disability, sensory loss, loss of independence, financial insecurity, caring responsibilities, elder abuse** and changes in family structures.
+- **Common mental health conditions in older people**: **depression**, **anxiety**, **dementia**, **delirium**, **substance use** (alcohol, sleeping pills, tobacco), psychotic disorders (late-onset or long-standing), **suicidal behaviour**.
+- **Healthy ageing (WHO)**: the process of developing and maintaining the **functional ability** that enables well-being in older age. The **UN Decade of Healthy Ageing (2021–2030)** focuses on age-friendly environments, **combating ageism**, integrated care and long-term care.
+
+> In India: the **Longitudinal Ageing Study in India (LASI Wave 1, 2017–18)** found that about **8–9 % of older adults had probable major depression** by short screening, while about 30 % reported depressive symptoms; most had never been diagnosed. Mental health care for older people is provided through the **National Mental Health Programme**, **District Mental Health Programme**, **NPHCE** geriatric clinics and **Tele-MANAS (14416)**. The **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** protects older people's rights to maintenance and care.
+
+## 2. Normal cognitive ageing
+- **Changes that are normal with age**:
+  - **Slower processing speed** – taking longer to learn new things or respond.
+  - **Mild word-finding difficulty** ("tip of the tongue").
+  - **Reduced divided attention** – harder to do several things at once.
+  - **Occasional forgetfulness** – misplacing keys or forgetting a name but **remembering later**.
+  - Knowledge, vocabulary and wisdom ("crystallised intelligence") are **maintained or improve**.
+- **Signs that are NOT normal ageing** – suggest **mild cognitive impairment (MCI) or dementia**:
+| Normal ageing | Possible dementia |
+|---|---|
+| Sometimes forgetting a name or appointment but remembering later | **Frequently forgetting recent events or conversations**, repeating questions |
+| Occasionally misplacing things | **Putting things in odd places** (keys in the fridge) and being unable to retrace steps |
+| Occasionally needing help with new technology | **Difficulty with familiar tasks** (cooking a known recipe, paying bills) |
+| Sometimes forgetting the day but working it out | **Losing track of the date, season or place**; getting lost in familiar areas |
+| Occasional word-finding difficulty | **Frequent problems following or joining conversations** |
+| Making an occasional poor decision | **Poor judgement** (giving money to strangers), neglecting hygiene |
+| Feeling weary of social obligations at times | **Withdrawal**, apathy, personality and mood changes |
+- **Mild cognitive impairment (MCI)**: memory or thinking problems greater than expected for age, noticeable to the person or others, but **daily functioning is largely preserved**. About **10–15 % per year** progress to dementia; some stay stable or improve.
+- **Reversible causes of cognitive problems** to rule out: **depression** ("pseudodementia"), **delirium**, **vitamin B12 or folate deficiency**, **hypothyroidism**, **medicines** (anticholinergics, sedatives), alcohol, sleep apnoea, hearing and vision loss, normal pressure hydrocephalus, infections, brain tumour or subdural haematoma (after a fall).
+- **Keeping the brain healthy**: physical activity, social engagement, learning new skills, controlling BP and diabetes, treating hearing loss, good sleep, a healthy diet (Mediterranean or traditional plant-rich diets), avoiding smoking and excess alcohol.
+
+## 3. Loneliness and social isolation
+- **Social isolation** = having **few social contacts** (objective). **Loneliness** = the **painful feeling** that one's social relationships are inadequate (subjective) – a person can be lonely among many people.
+- About **one in four older people** experience social isolation and up to a third feel lonely (WHO, 2021).
+- **Causes**: **bereavement** (death of a spouse and friends), **living alone**, children migrating to cities or abroad, **retirement**, poor health and mobility, **hearing and vision loss**, poverty, lack of transport, **caring for a sick spouse**, digital exclusion, ageism, moving to a care home.
+- **Effects**: **increased risk of death** (comparable to smoking 15 cigarettes a day or obesity in some studies), **heart disease and stroke**, **depression and anxiety**, **dementia** (about 50 % higher risk), suicide, poorer sleep, reduced immunity, more use of health services.
+- **Screening**: ask about contacts and feelings ("How often do you feel lonely?"); **UCLA 3-item Loneliness Scale**.
+- **Interventions**:
+  - **Social prescribing** – linking people with community activities (senior citizens' clubs, day-care centres, religious and cultural groups, yoga or walking groups, volunteering, intergenerational programmes).
+  - **Befriending** services (volunteers visit or phone regularly).
+  - **Group activities** (music, art, gardening, exercise).
+  - **Treating hearing loss**, providing transport and mobility aids.
+  - **Digital inclusion** – teaching phone and video calls.
+  - **Psychological support** (CBT for loneliness), support after bereavement.
+  - **Family engagement**; respecting the older person's choices.
+
+## 4. Risk and protective factors
+| Risk factors | Protective factors |
+|---|---|
+| **Chronic physical illness** (stroke, heart disease, diabetes, cancer, Parkinson's), **chronic pain** | Good physical health and **physical activity** |
+| **Disability**, loss of independence, sensory loss | Independence and sense of control |
+| **Bereavement and loss** (spouse, friends, role, home) | **Strong social networks**, close relationships, community participation |
+| **Social isolation and loneliness** | **Meaningful activity** and purpose (work, volunteering, caring for grandchildren, hobbies) |
+| **Poverty**, financial insecurity, housing problems | **Financial security** (pensions, social protection) |
+| **Elder abuse and neglect** | **Spirituality and religious participation** |
+| **Caring for a sick or disabled family member** | **Resilience** and positive coping skills |
+| **Past history of mental illness**, family history | Access to **health and social care** |
+| **Alcohol, sleeping pills**, other substance use | Education and lifelong learning |
+| **Medicines** (steroids, beta-blockers, some others), hospital admission | Age-friendly environments |
+| Living in a **care home**, low education, female sex (for depression), being widowed | Respect and positive attitudes to ageing |
+
+## 5. Stigma and ageism
+- **Ageism** – stereotypes, prejudice and discrimination based on age – affects **one in two people** worldwide (WHO Global Report on Ageism, 2021). It is linked with **poorer physical and mental health, social isolation and shorter lives** (people with negative views of ageing live on average **7.5 years less** in one study).
+- **Examples in health care**: assuming symptoms are "just old age", not offering treatment (e.g. psychological therapy) because of age, speaking to the family instead of the older person, "elderspeak" (talking down, using pet names), excluding older people from decisions.
+- **Mental health stigma** adds to this – many older people see depression as weakness, fear being labelled "mad", or fear being sent to an institution; families may hide dementia.
+- **How to reduce stigma and ageism**:
+  - **Respect** – address people by their preferred name; speak directly to them; involve them in decisions.
+  - **Do not assume** decline is normal – assess and treat.
+  - Use **person-first, respectful language** ("a person living with dementia", not "demented" or "senile").
+  - **Education** of the public and health workers; **intergenerational contact**.
+  - **Policies and laws** against age discrimination.
+
+## 6. Screening tools
+| Tool | Purpose | Key points |
+|---|---|---|
+| **Mini-Cog** | Cognitive screening | **3-word recall + clock drawing**; about 3 minutes; score 0–5 (below 3 suggests cognitive impairment) – see Unit 2 |
+| **Abbreviated Mental Test (AMT/AMTS – 10 items, or AMT4)** | Cognitive screening, especially in hospitals | Age, time, address recall, year, place, recognition of people, date of birth, a historical date, current leader, counting backwards from 20; below 8/10 suggests impairment |
+| **MMSE / MoCA / HMSE** | More detailed cognitive assessment | **Mini-Mental State Examination** (30 points), **Montreal Cognitive Assessment** (30 points – better for MCI), **Hindi Mental State Examination (HMSE)** adapted for low-literacy Indian populations; adjusted for education |
+| **4AT** | **Delirium** screening | Alertness, AMT4, attention (months backwards), acute change – score 4 or more = possible delirium |
+| **Geriatric Depression Scale (GDS-15)** | **Depression** screening | 15 yes/no questions; **score of 5 or more suggests depression** – see Unit 4 |
+| **PHQ-2 / PHQ-9** | Depression screening | Used in all adults; PHQ-9 score of 10 or more = moderate depression |
+| **GAD-7** | Anxiety screening | Score 10 or more suggests significant anxiety |
+| **AUDIT-C** | Alcohol use screening | — |
+| **Zarit Burden Interview** | **Carer burden** | See Unit 5 |
+| **Elder Abuse Suspicion Index (EASI)** | Elder abuse screening | See Unit 5 |
+- **Screening is not diagnosis** – positive screens need **assessment by a doctor or mental health professional**.
+- **Good practice**: explain the purpose and ask consent; ensure **glasses and hearing aids** are used; quiet room; consider **education, language, culture and sensory impairment**; do not rush; record results and refer.
+
+## Summary
+- Most older people have good mental health, but depression, anxiety, dementia, delirium and substance use are common and under-recognised; about 14 % of adults over 60 have a mental disorder.
+- Normal ageing brings slower processing and occasional forgetfulness; frequent forgetting of recent events, difficulty with familiar tasks, disorientation and poor judgement suggest MCI or dementia – rule out reversible causes.
+- Loneliness and social isolation harm health as much as major risk factors; social prescribing, befriending, group activities and treating hearing loss help.
+- Risk factors include illness, pain, bereavement, isolation, poverty and abuse; protective factors include activity, relationships, purpose and security.
+- Ageism and stigma lead to missed diagnoses; respect and involve older people.
+- Use screening tools (Mini-Cog, AMT, MMSE/MoCA/HMSE, 4AT, GDS, PHQ, GAD-7) correctly and refer positive results.
+
+## Check your understanding
+1. List five common mental health conditions in older people.
+2. Give four normal cognitive changes with ageing.
+3. Give five signs that suggest dementia rather than normal ageing.
+4. What is mild cognitive impairment?
+5. List six reversible causes of cognitive problems.
+6. What is the difference between loneliness and social isolation?
+7. List six effects of loneliness on health.
+8. What is social prescribing? Give three examples.
+9. Give three examples of ageism in health care.
+10. Name screening tools for cognition, delirium, depression and anxiety.
+
+## Answers
+1. Depression, anxiety, dementia, delirium, substance use (alcohol, sleeping pills), psychosis, suicidal behaviour.
+2. Slower processing speed, mild word-finding difficulty, reduced divided attention, occasional forgetfulness remembered later.
+3. Frequently forgetting recent events and repeating questions, misplacing things in odd places, difficulty with familiar tasks, getting lost in familiar places, poor judgement, withdrawal and personality change.
+4. Memory or thinking problems greater than expected for age but with daily functioning largely preserved; some people progress to dementia.
+5. Depression, delirium, B12/folate deficiency, hypothyroidism, medicines, alcohol, sleep apnoea, hearing/vision loss, infection, subdural haematoma, normal pressure hydrocephalus.
+6. Social isolation is having few social contacts (objective); loneliness is the painful feeling that relationships are inadequate (subjective).
+7. Higher death risk, heart disease and stroke, depression and anxiety, dementia, suicide, poor sleep, reduced immunity.
+8. Linking people to community activities and support; for example senior citizens' clubs, day-care centres, walking or yoga groups, volunteering, befriending.
+9. Assuming symptoms are "just old age", not offering treatment because of age, speaking to the family instead of the person, using patronising "elderspeak".
+10. Cognition – Mini-Cog, AMT, MMSE, MoCA, HMSE; delirium – 4AT; depression – GDS-15, PHQ-9; anxiety – GAD-7.
+
+=== Unit 2 – Dementia: Study Notes
+## What you will learn in this unit
+- What dementia is and its impact
+- Main types of dementia
+- Stages and symptoms
+- The diagnosis pathway
+- Mini-Cog and MMSE – awareness and use
+- Medicines for dementia – awareness
+- Risk reduction
+
+> Why this matters to you: someone in the world develops dementia every 3 seconds. It is a leading cause of disability and dependence in older people and is now the seventh leading cause of death worldwide. Early recognition lets people plan, get treatment for treatable causes, receive support and live well for as long as possible.
+
+## 1. What is dementia?
+- **Dementia** is a **syndrome** (a group of symptoms) caused by diseases of the brain, in which there is a **progressive decline in memory and other cognitive abilities** (thinking, orientation, language, judgement, planning) and often **behaviour and mood**, **severe enough to interfere with daily life and independence**.
+- It is **not a normal part of ageing**, although age is the strongest risk factor.
+- About **57 million people** live with dementia worldwide (2021), about 60 % in low- and middle-income countries, with nearly **10 million new cases each year**; global costs are over US$1.3 trillion a year. Women are more affected.
+- **Young-onset dementia**: symptoms before age 65.
+
+> In India: an estimated **8.8 million people aged 60 and over (about 7.4 %)** live with dementia (LASI-DAD study, 2023), most undiagnosed. Support is available through NPHCE memory clinics, the **Dementia India Report** recommendations, ARDSI (Alzheimer's and Related Disorders Society of India) and Tele-MANAS.
+
+## 2. Types of dementia
+| Type | Proportion | Key features |
+|---|---|---|
+| **Alzheimer's disease** | **60–70 %** | Build-up of **amyloid plaques and tau tangles**; **gradual onset, slowly progressive**; early **short-term memory loss** (recent events, repeating questions), then language, orientation, reasoning and visuospatial problems |
+| **Vascular dementia** | About 15–20 % | Caused by **strokes or small-vessel disease** (hypertension, diabetes, smoking); may have **sudden onset or "stepwise" decline** after strokes; slowed thinking, problems with planning and attention more than memory early; physical signs (weakness, gait problems) |
+| **Mixed dementia** | Common in very old people | Alzheimer's + vascular changes |
+| **Dementia with Lewy bodies (DLB)** | About 5–10 % | **Fluctuating attention and alertness**, **vivid visual hallucinations** (people or animals), **parkinsonism** (stiffness, slowness, falls), **REM sleep behaviour disorder**; **very sensitive to antipsychotics** (can cause severe, sometimes fatal reactions) |
+| **Parkinson's disease dementia** | — | Dementia developing **years after** Parkinson's motor symptoms |
+| **Frontotemporal dementia (FTD)** | About 2–5 % (more common in young-onset) | Often starts at **45–65**; early **personality and behaviour change** (disinhibition, loss of empathy, apathy, compulsive behaviour, overeating) or **language problems**; memory may be preserved early |
+| **Other** | — | Alcohol-related brain damage (including **Korsakoff syndrome** – thiamine deficiency), HIV-associated, Huntington's disease, Creutzfeldt–Jakob disease, after traumatic brain injury |
+
+## 3. Stages and symptoms
+- Dementia progresses differently in each person; stages are a rough guide. Alzheimer's disease often lasts **8–10 years** from diagnosis (range 3–20).
+| Stage | Typical features |
+|---|---|
+| **Early (mild)** | Forgetting recent events and conversations, repeating questions, misplacing things, **difficulty with complex tasks** (finances, cooking, medicines), word-finding problems, losing track of time, **mood changes** (anxiety, depression, irritability, withdrawal), mostly independent with some support |
+| **Middle (moderate)** | **Increasing memory loss** (including names of family), **disorientation** (getting lost, not knowing the time or place), **needs help with personal care** (dressing, bathing, toileting), repetitive questions and actions, **behavioural and psychological symptoms** (agitation, wandering, sleep disturbance, suspicion, hallucinations), speech difficulties, incontinence may start |
+| **Late (severe)** | **Total dependence** for care, **little or no speech**, not recognising family, **difficulty walking, swallowing and eating** (weight loss, aspiration pneumonia), **incontinence**, frailty, infections, bed-bound; **palliative care needs** |
+- **Cognitive domains affected**: **memory**, **orientation**, **language** (aphasia), **attention**, **executive function** (planning, judgement), **visuospatial skills** (misjudging steps, getting lost), **recognition** (agnosia), **skilled movements** (apraxia – difficulty dressing or using a spoon).
+- **Functional impact**: **instrumental activities of daily living (IADLs)** are lost first (finances, shopping, cooking, medicines, transport, phone), then **basic ADLs** (bathing, dressing, toileting, eating, mobility).
+
+## 4. Diagnosis pathway
+1. **Recognition** – the person, family or a health worker notices changes; **ask** about memory and functioning (an informant's history is essential).
+2. **Screening** in primary care – **Mini-Cog**, AMT, GPCOG, or brief tools in the local language (e.g. **HMSE**); **WHO mhGAP** guidance for primary care.
+3. **Assessment** by a doctor:
+   - **History**: onset, progression, which abilities are affected, effect on daily life, mood, behaviour, medicines, alcohol, family history, vascular risk factors.
+   - **Examination**: physical and neurological (stroke signs, parkinsonism), vision and hearing.
+   - **Cognitive testing**: MMSE, MoCA, Addenbrooke's (ACE-III).
+   - **Exclude reversible causes and delirium**: **blood tests** – full blood count, **vitamin B12, folate, thyroid function**, kidney and liver function, calcium, glucose; sometimes syphilis and HIV tests.
+   - **Depression screening**.
+4. **Brain imaging** – **CT or MRI** (rule out tumours, subdural haematoma, normal pressure hydrocephalus; show strokes and atrophy patterns).
+5. **Specialist referral** (memory clinic, geriatrician, psychiatrist, neurologist) for complex or young-onset cases; specialised tests in some centres (PET scans, CSF or blood biomarkers for amyloid and tau).
+6. **Sharing the diagnosis** – honestly and sensitively, with the person (and family, with consent), with **written information**, **post-diagnostic support** (care planning, education, carer support, legal and financial planning, **advance care planning** while the person still has capacity), and follow-up.
+
+## 5. Mini-Cog and MMSE – awareness
+### 5.1 Mini-Cog (about 3 minutes)
+1. **Three-word registration**: say three unrelated words (e.g. "banana, sunrise, chair") and ask the person to repeat them (up to three attempts).
+2. **Clock drawing test**: ask the person to draw a clock face with all the numbers, then set the hands to **"ten past eleven"** (11:10).
+   - **Normal clock (2 points)**: all numbers in the correct sequence and positions, and hands pointing correctly to 11 and 2. **Abnormal = 0 points**.
+3. **Three-word recall**: ask the person to recall the three words (**1 point for each** word recalled without cues).
+- **Total score 0–5**: **3–5 = lower likelihood of dementia** (does not rule it out); **0–2 = positive screen** – refer for assessment.
+- Advantages: quick, little influence of language and education, needs only paper and pencil.
+
+### 5.2 Mini-Mental State Examination (MMSE) – awareness
+- A **30-point** test covering **orientation to time (5) and place (5)**, **registration** of three words (3), **attention and calculation** (serial 7s from 100 or spelling "WORLD" backwards) (5), **recall** of the three words (3), **language** – naming two objects, repeating a phrase, following a three-stage command, reading and obeying ("Close your eyes"), writing a sentence (8), and **copying intersecting pentagons** (1).
+- **Interpretation (guide)**: **24–30 = normal** (adjust for education), **18–23 = mild impairment**, **10–17 = moderate**, **below 10 = severe**.
+- **Limitations**: influenced by **education, language, culture, sensory impairment**; insensitive to mild impairment (MoCA is better); copyrighted.
+- **Hindi Mental State Examination (HMSE)** and other locally adapted tools are used for people with little formal education in India.
+- **Trained staff** should administer cognitive tests in a standardised way; **results support but do not make a diagnosis**.
+
+## 6. Medicines for dementia – awareness
+- **There is no cure** for most dementias, but some medicines may help symptoms for a time.
+| Group | Examples | Use | Common side effects |
+|---|---|---|---|
+| **Cholinesterase inhibitors** | **Donepezil**, rivastigmine (also as a **patch**), galantamine | Mild to moderate **Alzheimer's**; also **Lewy body** and Parkinson's dementia | **Nausea, vomiting, diarrhoea, loss of appetite, weight loss, slow pulse (bradycardia), fainting**, vivid dreams, muscle cramps |
+| **NMDA receptor antagonist** | **Memantine** | Moderate to severe Alzheimer's; with or instead of cholinesterase inhibitors | Dizziness, headache, constipation, drowsiness |
+| **Anti-amyloid antibodies** | Lecanemab, donanemab | Early Alzheimer's with confirmed amyloid (approved in some countries) | Brain swelling or bleeding (ARIA) – needs MRI monitoring; modest benefit, high cost |
+- **Treat other conditions** that worsen cognition: BP, diabetes, hearing and vision loss, depression, pain, sleep problems; **stop or reduce medicines that worsen cognition** (anticholinergics, sedatives).
+- **Antipsychotics** (e.g. risperidone) are used **only** for severe distress or risk of harm when non-drug approaches have failed, at the lowest dose for the shortest time, with regular review – they **increase the risk of stroke and death** in people with dementia; **avoid in Lewy body dementia**.
+- **Carers' role**: give medicines as prescribed, watch for side effects (especially **falls, fainting, slow pulse, weight loss**), report changes, and use **adherence aids** (Unit 5 of *Common Health Problems of Older People*).
+
+## 7. Risk reduction
+- The **Lancet Commission (2024)** estimates that **about 45 % of dementia** cases worldwide could be prevented or delayed by addressing **14 modifiable risk factors** across life:
+  - **Early life**: **less education**.
+  - **Midlife**: **hearing loss, high LDL cholesterol, depression, traumatic brain injury, physical inactivity, diabetes, smoking, hypertension, obesity, excess alcohol**.
+  - **Later life**: **social isolation, air pollution, untreated vision loss**.
+- **WHO guidelines on risk reduction of cognitive decline and dementia (2019)**: physical activity, stopping tobacco, healthy (e.g. Mediterranean-style) diet, reducing harmful alcohol use, managing weight, BP, diabetes and cholesterol; cognitive training and social activity have some supporting evidence.
+- **Practical messages**: "What is good for the heart is good for the brain"; protect the head (helmets, seat belts, fall prevention); get hearing and eyes tested and use aids; stay socially and mentally active.
+
+## Summary
+- Dementia is a progressive decline in memory and thinking that affects daily life; it is not normal ageing. About 57 million people worldwide and about 8.8 million older Indians are affected.
+- Main types: Alzheimer's (gradual memory loss), vascular (stepwise, after strokes), Lewy body (fluctuations, hallucinations, parkinsonism, antipsychotic sensitivity), frontotemporal (behaviour or language change, younger onset), mixed.
+- Stages progress from mild (forgetfulness, complex tasks) to moderate (disorientation, needs personal care, behavioural symptoms) to severe (total dependence, swallowing problems, palliative needs).
+- Diagnosis: informant history, screening, assessment, blood tests to exclude reversible causes, imaging, specialist referral, sensitive disclosure and post-diagnostic support.
+- Mini-Cog (3-word recall + clock; 0–2 = positive) and MMSE (30 points) support assessment but do not diagnose.
+- Cholinesterase inhibitors and memantine help some symptoms; avoid antipsychotics where possible.
+- About 45 % of dementia may be preventable by tackling 14 risk factors.
+
+## Check your understanding
+1. Define dementia.
+2. Compare the early features of Alzheimer's disease and vascular dementia.
+3. What are the key features of dementia with Lewy bodies, and why are antipsychotics dangerous in it?
+4. Describe the three stages of dementia.
+5. Which daily activities are usually lost first?
+6. List the blood tests used to exclude reversible causes of cognitive impairment.
+7. Describe how to perform and score the Mini-Cog.
+8. What areas does the MMSE test, and what are its limitations?
+9. Name two cholinesterase inhibitors and three side effects.
+10. List eight modifiable risk factors for dementia.
+
+## Answers
+1. A syndrome of progressive decline in memory and other cognitive abilities, often with behaviour and mood changes, severe enough to interfere with daily life.
+2. Alzheimer's – gradual onset with early short-term memory loss; vascular – sudden or stepwise decline after strokes, with slowed thinking and planning problems and often physical signs.
+3. Fluctuating attention and alertness, visual hallucinations, parkinsonism and REM sleep behaviour disorder; antipsychotics can cause severe, sometimes fatal reactions.
+4. Mild – forgetfulness, difficulty with complex tasks, mood changes; moderate – disorientation, needs help with personal care, behavioural symptoms; severe – total dependence, little speech, swallowing and walking problems, incontinence.
+5. Instrumental activities – finances, shopping, cooking, managing medicines, transport, using the phone.
+6. Full blood count, vitamin B12, folate, thyroid function, kidney and liver function, calcium, glucose (and sometimes syphilis and HIV).
+7. Register three words; ask the person to draw a clock with all numbers and hands at ten past eleven (2 points if normal); recall the three words (1 point each). Total 0–5; 0–2 is a positive screen.
+8. Orientation, registration, attention and calculation, recall, language and copying; it is affected by education, language, culture and sensory loss, is insensitive to mild impairment and is copyrighted.
+9. Donepezil, rivastigmine (or galantamine); nausea, diarrhoea, loss of appetite, slow pulse, fainting, vivid dreams.
+10. Any eight: low education, hearing loss, high LDL cholesterol, depression, head injury, physical inactivity, diabetes, smoking, hypertension, obesity, excess alcohol, social isolation, air pollution, untreated vision loss.
+
+=== Unit 3 – Dementia Care: Study Notes
+## What you will learn in this unit
+- Person-centred dementia care
+- Communicating with people living with dementia
+- Behavioural and psychological symptoms of dementia (BPSD)
+- Wandering and safety
+- Meaningful activities and reminiscence
+- Daily care: eating, personal care, continence and sleep
+
+> Why this matters to you: people with dementia keep their feelings, personality and need for connection long after memory fades. How you speak, approach and support them can turn a frightening day into a calm one. Good dementia care prevents distress, reduces the need for sedating medicines and supports families.
+
+## 1. Person-centred care
+- **Person-centred care** (Tom Kitwood) sees **the person first, not the disease** – valuing them, understanding their life story and perspective, and creating a **supportive social environment**.
+- **VIPS framework** (Dawn Brooker):
+  - **V – Valuing** people with dementia and those who care for them.
+  - **I – Individualised** care, recognising each person's uniqueness.
+  - **P – Perspective** of the person – seeing the world from their point of view.
+  - **S – Social** environment that supports well-being and relationships.
+- **Kitwood's psychological needs**: **comfort, attachment, inclusion, occupation and identity** – all centred on **love**.
+- **"Malignant social psychology"** – everyday actions that undermine the person: **ignoring**, talking about them in front of them, rushing (outpacing), infantilising, labelling, mocking, **forcing**, withholding, accusing, disempowering.
+- **Practical steps**:
+  - Learn the person's **life story** – a **"This is me" / "About me"** document: preferred name, family, work, interests, routines, likes and dislikes, food preferences, religion, what calms or upsets them.
+  - **Offer choices** (two simple options), support independence – "**do with**, not **do for**".
+  - Maintain **routines** and familiar people and objects.
+  - **Dignity and privacy** in personal care.
+  - Involve the person and family in care planning; respect advance decisions.
+  - **Rights**: people with dementia have equal rights (UN Convention on the Rights of Persons with Disabilities); decisions about capacity follow the law.
+
+> In India: the **Mental Healthcare Act, 2017** and the **Rights of Persons with Disabilities Act, 2016** protect rights; the Mental Healthcare Act allows **advance directives** and **nominated representatives**.
+
+## 2. Communication
+- **Before you speak**: approach **from the front**, at eye level; reduce noise and distractions; make sure **glasses and hearing aids** are in use; say the person's name and **introduce yourself** every time ("Hello Mrs Sharma, I'm Ravi, your nurse").
+- **Speaking**:
+  - **Calm, gentle, warm tone**; smile; relaxed body language (people with dementia read non-verbal cues).
+  - **Short, simple sentences**; **one idea or instruction at a time** ("Let's put on your shirt" – then "Now this arm").
+  - **Closed or choice questions** ("Would you like tea or juice?") rather than open questions ("What would you like?").
+  - **Give time** to respond – wait; do not interrupt or finish sentences.
+  - **Rephrase** rather than repeat if not understood; use **gestures, pictures and objects** (show the cup).
+  - Avoid **quizzing** ("Do you remember who I am?") and **arguing or correcting** (you cannot win an argument with someone with dementia).
+- **Listening**: look for the **feelings and meaning behind words and behaviour** (e.g. "I want to go home" may mean "I feel unsafe or lost"); **validate feelings** ("You miss your mother – tell me about her").
+- **Touch**: gentle, respectful touch (holding a hand) can reassure, but always watch the response.
+- **If the person believes something untrue** (e.g. waiting for a parent who died long ago): **do not repeatedly correct** – this causes fresh grief. Respond to the emotion, reassure and gently redirect; **"therapeutic fibbing"** is debated – honesty with compassion and redirection is usually preferred.
+- **In late dementia**: communicate through **tone, touch, music, eye contact and presence**.
+
+## 3. Behavioural and psychological symptoms of dementia (BPSD)
+- Up to **90 %** of people with dementia experience BPSD at some point – **agitation, aggression, restlessness, wandering, shouting, repetitive questions, apathy, depression, anxiety, delusions** (e.g. accusing others of stealing), **hallucinations**, **sleep disturbance**, **sundowning** (worse in the late afternoon or evening), disinhibition, refusing care.
+- **Behaviour is communication** – it usually expresses an **unmet need** or distress.
+- **Common causes**:
+  - **Physical**: **pain** (most common and often missed), **infection (UTI)**, **constipation**, urinary retention, hunger, thirst, tiredness, being too hot or cold, **delirium**, medicine side effects, sensory loss.
+  - **Psychological**: fear, boredom, loneliness, depression, frustration, feeling rushed or controlled.
+  - **Environmental**: noise, crowds, unfamiliar places, poor lighting (shadows misinterpreted), too much or too little stimulation, changes in routine or staff.
+  - **Approach of carers**: rushing, confronting, unclear instructions, invasion of personal space.
+- **Assessment – the ABC approach**:
+  - **A – Antecedent**: What happened just before? (time, place, people, activity)
+  - **B – Behaviour**: What exactly happened? (describe objectively)
+  - **C – Consequence**: What happened after? How did others respond?
+  - Record on a **behaviour chart** for several days to find **patterns and triggers**.
+  - Also use **DICE** (Describe, Investigate, Create a plan, Evaluate) or **TIME** approaches; check for pain with **PAINAD or Abbey**.
+- **Non-drug interventions (first line)**:
+  - **Treat physical causes** (pain relief, treat infection and constipation).
+  - **Adapt the approach**: stay calm, do not argue, give space, try again later, **distract and redirect** (a walk, a cup of tea, music).
+  - **Adapt the environment**: reduce noise, good lighting (especially in the evening), familiar objects, clear signs (pictures on the toilet door).
+  - **Meaningful activity** and exercise (reduce boredom and restlessness).
+  - **Routine** – consistent timings and carers.
+  - **Music** (especially personalised playlists), aromatherapy, massage, pet therapy, doll therapy (with care and consent).
+  - **Sundowning**: more activity and light during the day, a calm evening routine, close curtains before dark, avoid caffeine late.
+- **Aggression – safety**: keep a safe distance; do not corner the person; remove dangers; leave and return later if safe; protect others; report and review triggers.
+- **Medicines** only when there is **severe distress or risk of harm** and non-drug approaches have failed – at the lowest dose for the shortest time, with review (see Unit 2); **treat depression** and **pain** properly.
+
+## 4. Wandering and safety
+- **Wandering (walking about)** may have a purpose: looking for someone or something, **boredom**, restlessness, pain, needing the toilet, following old routines (going to work, collecting children), feeling lost, too much noise.
+- **Risks**: getting lost, injury, exposure to heat or cold, traffic accidents, exhaustion, dehydration.
+- **Reducing risk while respecting freedom**:
+  - Understand the **reason** and meet the need (toilet, food, activity, company).
+  - Provide **safe walking** routes and secure gardens; regular **accompanied walks** and exercise.
+  - **Identification**: a bracelet or card with name and phone number; recent photograph kept by the family; GPS trackers (with consent and ethical consideration).
+  - Door alarms, sensor mats, disguised doors (with care to avoid unlawful restraint).
+  - Inform neighbours and local shopkeepers.
+  - **Never lock a person in alone** or use physical restraints – restraints increase injury, agitation and death.
+- **If a person goes missing**: search immediately (nearby areas, previous homes and workplaces), **inform the police early** with a photograph and description.
+- **Home safety**: remove or lock away **medicines, chemicals, sharp tools, matches**; **gas safety** (automatic shut-off, remove knobs); stove guards; hot water temperature control; good lighting and night lights; remove trip hazards; grab bars; contrasting colours for toilet seats and steps; **smoke alarms**; manage **driving** (dementia often makes driving unsafe – assess and plan with the family); protect against **financial exploitation and scams**.
+
+## 5. Activities and reminiscence
+- **Meaningful activity** maintains abilities, gives purpose and pleasure, reduces BPSD and supports identity.
+- **Choose activities** based on the person's **past interests, current abilities and stage**:
+  - **Everyday tasks**: folding clothes, laying the table, sorting vegetables, simple cooking, watering plants, dusting.
+  - **Physical**: walking, chair exercises, dancing, gardening, gentle yoga.
+  - **Creative**: music, singing **bhajans or familiar songs**, painting, crafts, flower arranging.
+  - **Social**: tea groups, festivals, prayer, visits from grandchildren, pets.
+  - **Sensory** (later stages): hand massage, textured objects, rummage boxes, soft music, familiar scents (flowers, spices).
+  - **Cognitive stimulation therapy (CST)** – structured group sessions (about 14 sessions) with themed activities; shown to improve cognition and quality of life in mild to moderate dementia (recommended by WHO and NICE).
+- **Reminiscence**:
+  - **Reminiscence therapy** uses **past memories** (which are often better preserved than recent ones) – talking about earlier life with the help of **photographs, music, objects, films, smells and familiar items** (old coins, wedding photos, school books, traditional utensils).
+  - **Life story work**: creating a **life story book or box** with the person and family – supports conversation, identity and person-centred care.
+  - **How to run a reminiscence session**: small group or one-to-one; quiet comfortable room; choose a theme (childhood, festivals, food, work, weddings, music); use prompts; ask open, gentle questions ("Tell me about this…"); **listen and value** every contribution; do not test memory; be sensitive to **painful memories** (partition, war, bereavement) – respond with empathy and support; end on a positive note.
+- **Good practice**: offer choice; focus on enjoyment not results; break tasks into small steps; adapt as abilities change; watch for tiredness.
+
+## 6. Daily care
+- **Eating and drinking**: regular meals in a calm place; contrasting coloured plates; **finger foods** for those who cannot use cutlery; one item at a time; prompts and gentle help; **watch for swallowing difficulty** (coughing, pocketing food); offer drinks frequently; monitor weight; **eating with others**; consider taste changes (sweet foods often preferred).
+- **Personal care**: follow the person's routines and preferences; explain each step; **cover the body** for dignity; warm room; give the person something to hold or do; break tasks down; lay clothes out in order; adapted clothing (elastic waists, Velcro); try again later if refused.
+- **Continence**: **regular, prompted toileting**; signs on the toilet door; easy clothing; watch non-verbal signs of needing the toilet (restlessness, pulling at clothes); treat constipation and UTIs.
+- **Sleep**: daytime activity and daylight, limit naps, calm bedtime routine, avoid caffeine late, night lights, treat pain and nocturia; avoid sedatives where possible.
+- **Late-stage and end-of-life care**: comfort, mouth care, pressure care, pain relief, careful hand feeding ("comfort feeding"), **advance care planning** and palliative care; **feeding tubes are not recommended** in advanced dementia as they do not prolong life or prevent aspiration.
+
+## Summary
+- Person-centred care (VIPS) values the person, individualises care, sees their perspective and supports relationships; learn their life story and avoid malignant social psychology.
+- Communicate calmly from the front at eye level, introduce yourself, use short simple sentences, choices, time, gestures; do not argue or quiz; respond to feelings.
+- BPSD is common and usually signals unmet needs (pain, infection, constipation, fear, boredom, environment); use ABC charts, treat causes and use non-drug approaches first.
+- Manage wandering by meeting needs, safe walking, ID and alerting systems, never restraining; make the home safe (medicines, gas, driving, finances).
+- Meaningful activities, cognitive stimulation and reminiscence support identity and well-being.
+- Support eating, personal care, continence and sleep with dignity; plan comfort-focused end-of-life care.
+
+## Check your understanding
+1. What does VIPS stand for?
+2. Give five examples of "malignant social psychology".
+3. List eight tips for communicating with a person with dementia.
+4. A woman with dementia keeps saying she must go home to cook for her children. How would you respond?
+5. List six physical causes of distressed behaviour in dementia.
+6. Explain the ABC approach.
+7. Describe five non-drug interventions for agitation.
+8. Why might a person with dementia wander, and how can risks be reduced?
+9. What is reminiscence therapy, and how should a session be conducted?
+10. Why are feeding tubes not recommended in advanced dementia?
+
+## Answers
+1. Valuing people, Individualised care, Perspective of the person, Social environment.
+2. Any five: ignoring, talking about them in front of them, outpacing (rushing), infantilising, labelling, mocking, forcing, withholding, accusing, disempowering.
+3. Approach from the front at eye level, reduce noise, check glasses and hearing aids, introduce yourself, calm tone and smile, short simple sentences, one instruction at a time, choice questions, give time, use gestures and objects, do not argue or quiz, validate feelings.
+4. Do not argue or correct harshly; acknowledge her feelings ("You are a caring mother – tell me about your children"), reassure her that they are safe and looked after, and gently redirect to an activity (perhaps helping prepare food).
+5. Pain, infection (UTI), constipation, urinary retention, hunger, thirst, tiredness, temperature discomfort, delirium, medicine side effects, sensory loss.
+6. Recording the Antecedent (what happened before), the Behaviour (what happened) and the Consequence (what happened after) to find triggers and patterns.
+7. Any five: treating physical causes, staying calm and not arguing, distraction and redirection, reducing noise and improving lighting, meaningful activity and exercise, routine, music, massage, pet therapy.
+8. Looking for someone or something, boredom, restlessness, pain, needing the toilet, old routines, feeling lost. Reduce risk by meeting the need, safe walking areas and accompanied walks, ID bracelets and photos, door alarms or trackers with consent, informing neighbours, never restraining.
+9. Using past memories with photos, music and objects to stimulate conversation and well-being; quiet setting, a theme, open gentle questions, valuing contributions, no memory testing, sensitivity to painful memories, ending positively.
+10. They do not prolong life, prevent aspiration or improve comfort, and they cause distress and complications; careful hand (comfort) feeding is preferred.
+
+=== Unit 4 – Depression, Anxiety and Delirium: Study Notes
+## What you will learn in this unit
+- Late-life depression: recognition and management
+- Using the Geriatric Depression Scale
+- Anxiety in older people
+- Delirium in the mental health context
+- Suicide risk in older people
+
+> Why this matters to you: depression is not a normal part of ageing, but it is often missed because older people describe tiredness, pain or poor sleep rather than sadness. Older men have some of the highest suicide rates of any group. Recognising depression, anxiety and delirium – and asking directly about suicidal thoughts – saves lives.
+
+## 1. Late-life depression
+- **Depression** affects about **7 % of older adults** worldwide (WHO) and many more have significant depressive symptoms; rates are higher in people with **chronic illness, disability, in hospitals and care homes**, after **stroke**, and in **carers**.
+- **Core symptoms**: **persistent low mood** and/or **loss of interest or pleasure (anhedonia)** for at least **2 weeks**, plus others such as: tiredness and loss of energy, **sleep problems**, **appetite and weight change**, poor concentration, **feelings of worthlessness, guilt or being a burden**, hopelessness, slowed movement or agitation, **thoughts of death or suicide**.
+- **How it may look different in older people**:
+  - Less likely to say "I feel sad"; more likely to report **physical symptoms** (pain, fatigue, constipation, dizziness, poor sleep) or **anxiety**.
+  - **Irritability**, withdrawal, **loss of interest in self-care**, refusing food or medicines.
+  - **Memory and concentration complaints** ("pseudodementia" – often says "I don't know" rather than trying).
+  - **Increased use of health services** without a clear physical cause.
+  - **Psychotic depression** (delusions of poverty, guilt, illness) is more common in later life.
+- **Risk factors**: physical illness (stroke, heart disease, diabetes, Parkinson's, cancer), **chronic pain**, disability, **bereavement**, loneliness, poverty, caring burden, previous depression, family history, **medicines** (steroids, beta-blockers, some others), alcohol, **vascular disease of the brain** ("vascular depression"), dementia.
+- **Consequences**: poorer quality of life, worse outcomes of physical illness, poor adherence, malnutrition, **increased mortality**, **suicide**.
+- **Differentiating depression and dementia** (they often co-exist):
+| Depression | Dementia |
+|---|---|
+| Relatively **rapid onset** (weeks to months) | **Gradual onset** (months to years) |
+| Person **complains** of memory problems | Person often **unaware** or minimises problems; family notices |
+| "**I don't know**" answers; poor effort on tests | Tries but gives wrong answers; confabulates |
+| Mood consistently low | Mood fluctuates, may be apathetic |
+| Improves with treatment | Progressive |
+
+### 1.1 Management
+- **Assessment** by a doctor or mental health professional: history, **suicide risk**, physical health (thyroid, B12, anaemia), medicines, alcohol, social situation.
+- **Psychological therapies** – effective in older people: **cognitive behavioural therapy (CBT)**, **problem-solving therapy**, **behavioural activation** (planning pleasant and meaningful activities), interpersonal therapy, **reminiscence/life review therapy**, counselling; group therapies.
+- **Antidepressants** for moderate to severe depression – e.g. **SSRIs** (sertraline, escitalopram); start low; take **4–6 weeks** for full effect; continue for **at least 12 months** after recovery (longer for recurrent depression); **side effects** in older people: **low sodium (hyponatraemia – confusion, falls)**, **bleeding risk** (especially with aspirin, NSAIDs or anticoagulants), falls, nausea; **avoid tricyclics** (amitriptyline – anticholinergic, falls, heart rhythm problems); **never stop suddenly**.
+- **Social interventions**: tackling loneliness, social prescribing, day centres, financial and housing support, carer support.
+- **Physical activity**, good sleep, treating pain and physical illness, reducing alcohol.
+- **Electroconvulsive therapy (ECT)** is safe and effective for **severe or psychotic depression** or when life is at risk (refusing food and fluids, high suicide risk).
+- **Monitoring**: mood, suicidal thoughts (especially early in treatment), side effects, adherence; repeat GDS or PHQ-9.
+
+## 2. Geriatric Depression Scale (GDS-15)
+- A **screening tool** designed for older people with **15 yes/no questions** about the **past week**; it avoids physical symptoms that may be due to illness. Takes about 5–7 minutes; can be read aloud.
+- **Questions** (the answer in brackets scores 1 point):
+  1. Are you basically satisfied with your life? (**No**)
+  2. Have you dropped many of your activities and interests? (**Yes**)
+  3. Do you feel that your life is empty? (**Yes**)
+  4. Do you often get bored? (**Yes**)
+  5. Are you in good spirits most of the time? (**No**)
+  6. Are you afraid that something bad is going to happen to you? (**Yes**)
+  7. Do you feel happy most of the time? (**No**)
+  8. Do you often feel helpless? (**Yes**)
+  9. Do you prefer to stay at home, rather than going out and doing new things? (**Yes**)
+  10. Do you feel you have more problems with memory than most? (**Yes**)
+  11. Do you think it is wonderful to be alive now? (**No**)
+  12. Do you feel pretty worthless the way you are now? (**Yes**)
+  13. Do you feel full of energy? (**No**)
+  14. Do you feel that your situation is hopeless? (**Yes**)
+  15. Do you think that most people are better off than you are? (**Yes**)
+- **Scoring**: **0–4 = normal**; **5–8 = mild depression**; **9–11 = moderate**; **12–15 = severe**. A score of **5 or more** suggests depression and needs **further assessment**.
+- **Shorter versions**: **GDS-4** or GDS-5 for quick screening. Validated **Hindi and other Indian language versions** exist.
+- **Limitations**: less reliable in **moderate to severe dementia** (use the **Cornell Scale for Depression in Dementia**, which uses carer and observer information).
+- **Always ask about suicidal thoughts** if the score is high or the person seems hopeless (the GDS does not ask directly).
+
+## 3. Anxiety in older people
+- **Anxiety disorders** affect about **3–4 %** of older adults (more have significant symptoms), often **co-existing with depression** and physical illness.
+- **Types**: **generalised anxiety disorder** (persistent worry about health, family, money), **phobias** (especially **fear of falling** leading to restricted activity), **panic disorder**, **health anxiety**, post-traumatic stress (past trauma, recent abuse or disaster), obsessive–compulsive disorder.
+- **Symptoms**: worry, restlessness, irritability, poor sleep, poor concentration, muscle tension, **physical symptoms** – palpitations, breathlessness, dizziness, sweating, trembling, stomach upset – which can be confused with **heart, lung or thyroid disease** (and vice versa).
+- **Physical causes and contributors to rule out**: thyroid overactivity, heart rhythm problems, **COPD/asthma**, low blood sugar, **medicines** (salbutamol, steroids, thyroxine excess, decongestants), **caffeine**, alcohol or **benzodiazepine withdrawal**, pain, early dementia, delirium.
+- **Screening**: **GAD-7** or GAD-2; Geriatric Anxiety Inventory.
+- **Management**:
+  - **Psychological approaches**: education, **CBT**, relaxation training, **breathing exercises** (slow breathing – breathe in for 4, out for 6), mindfulness, yoga, problem-solving.
+  - **Treat physical causes**; reduce caffeine and alcohol; physical activity; good sleep.
+  - **Medicines**: **SSRIs** if needed; **avoid long-term benzodiazepines** (falls, confusion, dependence).
+  - **Fear of falling**: balance and strength training, falls prevention, graded exposure.
+- **Helping in an anxiety or panic episode**: stay calm, speak slowly, help slow breathing, ground the person (name five things they can see), reassure that the feeling will pass, and check for physical causes such as chest pain.
+
+## 4. Delirium (mental health perspective)
+- (See also *Common Health Problems of Older People*, Unit 1.)
+- **Delirium** is an **acute brain failure** – sudden confusion, inattention and altered awareness due to a physical cause; **a medical emergency**, not a psychiatric disorder to be sedated away.
+- It is often **misdiagnosed as dementia, depression or psychosis** – especially **hypoactive delirium** (quiet, withdrawn, sleepy), which is mistaken for depression.
+- **People with dementia** are at **2–5 times higher risk**; delirium can **accelerate cognitive decline**.
+- **Distressing experiences**: vivid hallucinations, paranoid ideas, fear – people often **remember** the frightening experience afterwards; explain and reassure during and after.
+- **Recognition**: **4AT**; any **sudden change in mental state** reported by family ("She's not herself") should be taken seriously.
+- **Management**: **find and treat the cause** (infection, dehydration, medicines, pain, constipation, retention, low oxygen, electrolytes); **non-drug measures** – reorientation, glasses and hearing aids, family presence, consistent staff, calm and well-lit environment, sleep, mobility, hydration and nutrition; **avoid restraints and unnecessary sedation**; low-dose antipsychotic only for severe distress or danger, short term (not in Lewy body dementia or Parkinson's).
+- **Recovery** can take days to weeks; some people do not fully recover.
+
+## 5. Suicide risk in older people
+- **Suicide rates are highest in older age groups in many countries**, especially in **older men**. Older people use **more lethal methods**, make **fewer attempts before dying** (more planning, fewer warning signs), and many **saw a doctor in the month before** their death.
+- **Risk factors**:
+  - **Depression** (the strongest), other mental disorders, alcohol misuse.
+  - **Physical illness**, **chronic pain**, disability, **terminal illness**, recent diagnosis (e.g. cancer, dementia).
+  - **Social isolation and loneliness**, **bereavement** (especially widowhood), living alone.
+  - **Feeling a burden** to family, loss of independence, financial problems, **elder abuse**, family conflict.
+  - **Previous suicide attempts** or self-harm.
+  - **Access to means** (pesticides – a major method in rural India – medicines, firearms, ropes).
+  - Male sex, **recent discharge from hospital**, moving into a care home.
+- **Warning signs**: talking about death or **wanting to die** ("I won't be a burden much longer"), **hopelessness**, giving away belongings, **putting affairs in order** (a will, saying goodbye), **refusing food, fluids or medicines**, withdrawal, stockpiling medicines, sudden calm after a period of depression, increased alcohol use.
+- **Asking about suicide**:
+  - **Asking does not put the idea into someone's head** – it allows them to talk and can be protective.
+  - Ask **directly and calmly**, in private: "Sometimes when people feel this low, they think life isn't worth living. Have you felt like that?" → "**Have you had thoughts of ending your life?**" → "Have you made any plans? Do you have the means?"
+  - **Listen without judgement**; take every disclosure seriously.
+- **Immediate actions**:
+  - If there is **immediate danger** (a plan, means, intent): **do not leave the person alone**; remove means if safe (medicines, pesticides, ropes); **call emergency services (112)** or take the person to an emergency department; inform the supervisor/doctor.
+  - Otherwise: **urgent referral** to a doctor or mental health team; involve the family (with consent where possible); **safety planning** (warning signs, coping strategies, people and places for support, professional contacts, making the environment safe); follow-up contact.
+  - **Document** what was said and what you did.
+- **Prevention**: treat depression; reduce **access to means** (safe storage of pesticides – locked storage boxes, community pesticide storage; limiting medicine supplies); tackle loneliness; good pain and palliative care; support after bereavement; training of gatekeepers (health workers, pharmacists, community leaders); **follow-up after self-harm or hospital discharge**.
+
+> In India: helplines include **Tele-MANAS 14416** (or 1-800-891-4416, 24/7), **KIRAN 1800-599-0019**, and **Elderline 14567** (national helpline for senior citizens). Attempted suicide is **effectively decriminalised** under Section 115 of the **Mental Healthcare Act, 2017**, which presumes severe stress and requires the government to provide care and rehabilitation. The **National Suicide Prevention Strategy (2022)** aims to reduce suicide mortality by 10 % by 2030.
+
+## Summary
+- Late-life depression is common but not normal; it often presents with physical complaints, anxiety, irritability, withdrawal or memory complaints. Treat with psychological therapies, social support, activity and, when needed, antidepressants (SSRIs – watch for low sodium and bleeding), and ECT for severe cases.
+- The GDS-15 (score 5 or more suggests depression) is a useful screen; ask about suicidal thoughts when scores are high.
+- Anxiety often co-exists with depression and physical illness; rule out physical causes, use CBT and breathing techniques, avoid long-term benzodiazepines.
+- Delirium is a medical emergency often mistaken for dementia or depression; find the cause and use non-drug care.
+- Older people, especially men, have high suicide rates; know the risk factors and warning signs, ask directly, never leave someone at immediate risk alone, remove means and get urgent help.
+
+## Check your understanding
+1. List six symptoms of depression.
+2. How may depression present differently in older people?
+3. Give four differences between depression and dementia.
+4. What side effects of SSRIs are important in older people?
+5. How is the GDS-15 scored and interpreted?
+6. List five physical causes that can mimic anxiety.
+7. Describe a simple breathing exercise for anxiety.
+8. Why is hypoactive delirium easily missed?
+9. List eight risk factors for suicide in older people.
+10. How would you ask an older person about suicidal thoughts, and what would you do if they have a plan?
+
+## Answers
+1. Low mood, loss of interest, tiredness, sleep problems, appetite or weight change, poor concentration, worthlessness or guilt, hopelessness, slowed movement or agitation, thoughts of death.
+2. With physical complaints (pain, fatigue, poor sleep), anxiety, irritability, withdrawal, neglect of self-care, memory complaints, and less often with stated sadness.
+3. Depression – rapid onset, person complains of memory problems, "I don't know" answers, consistently low mood, improves with treatment; dementia – gradual onset, person often unaware, tries but answers wrongly, fluctuating mood, progressive.
+4. Low sodium (confusion, falls), bleeding risk (especially with aspirin, NSAIDs or anticoagulants), falls, nausea; discontinuation symptoms if stopped suddenly.
+5. 15 yes/no questions, 1 point for each depressive answer; 0–4 normal, 5–8 mild, 9–11 moderate, 12–15 severe; 5 or more needs further assessment.
+6. Overactive thyroid, heart rhythm problems, COPD/asthma, low blood sugar, medicines (salbutamol, steroids), caffeine, alcohol or benzodiazepine withdrawal.
+7. Sit comfortably, breathe in slowly through the nose for a count of 4, breathe out slowly through the mouth for a count of 6, and repeat for a few minutes.
+8. The person is quiet, sleepy and withdrawn rather than agitated, so it is mistaken for tiredness or depression.
+9. Any eight: depression, alcohol misuse, physical illness, chronic pain, disability, isolation, bereavement, feeling a burden, financial problems, elder abuse, previous attempts, access to means, male sex, recent hospital discharge.
+10. Ask directly and calmly in private ("Have you had thoughts of ending your life? Have you made plans?"), listen without judgement. If there is a plan: do not leave them alone, remove means if safe, call emergency services or take them to an emergency department, inform the doctor, involve family and document.
+
+=== Unit 5 – Family and Carer Support: Study Notes
+## What you will learn in this unit
+- Educating families about dementia and mental health in later life
+- Carer stress and burden
+- Recognising elder abuse and neglect
+- Respite care and support groups
+- Referral services and pathways
+
+> Why this matters to you: most older people with dementia or mental illness are cared for at home by family members – often a spouse who is also old, or a daughter or daughter-in-law balancing work and children. Carers have high rates of depression, physical illness and financial strain. Supporting carers is one of the most effective ways to support the older person.
+
+## 1. Educating families
+- **Why**: families who understand the condition cope better, communicate better, feel less guilt and frustration, and can plan ahead; education reduces BPSD and delays care-home admission.
+- **Key topics**:
+  - **What the condition is** (dementia, depression, delirium), its causes, likely course and treatments – correcting myths (e.g. "dementia is just old age", "depression is weakness", "they are doing it on purpose").
+  - **Communication skills** and person-centred approaches (Unit 3).
+  - **Understanding and managing behaviour** – unmet needs, triggers, ABC approach.
+  - **Daily care**: eating, hygiene, continence, sleep, safety at home, falls prevention.
+  - **Medicines**: purpose, side effects, adherence aids, avoiding sedatives and over-the-counter remedies without advice.
+  - **Recognising warning signs**: delirium (sudden change), infection, dehydration, pain, suicidal thoughts.
+  - **Looking after themselves** as carers.
+  - **Legal and financial planning**: wills, **power of attorney**, bank arrangements, **advance directives** and **nominated representatives** (Mental Healthcare Act 2017), protection from scams.
+  - **Advance care planning** and end-of-life wishes while the person can still participate.
+  - **Services and entitlements** (pensions, disability certificates, health schemes, day care, helplines).
+- **Methods**: individual counselling, family meetings, **carer training programmes** (e.g. **WHO iSupport for Dementia** – a free online skills and support programme for carers, available in several languages including Hindi), leaflets, videos, support groups, telephone follow-up.
+
+## 2. Carer stress and burden
+- **Carer burden**: the physical, emotional, social and financial strain of caring.
+- **Signs of carer stress**: exhaustion, **poor sleep**, irritability and anger, **anxiety and depression**, feeling trapped or guilty, **social isolation**, neglecting their own health, **financial strain**, loss of job or income, increased alcohol use, back pain from lifting, **thoughts of harming** themselves or the person cared for.
+- **Higher risk**: caring for someone with severe BPSD, incontinence or night-time disturbance; **older spouse carers**; lack of support; poor relationship before illness; women balancing multiple roles; carers with their own health problems.
+- **Assessment**: ask the carer directly "**How are you coping?**"; **Zarit Burden Interview** (22-item or short 4/12-item versions – higher scores mean greater burden); screen for depression (PHQ-9).
+- **Supporting carers**:
+  - **Recognise and value** the carer; listen; acknowledge feelings (grief, guilt, anger are normal).
+  - **Education and skills training** (above).
+  - **Practical help**: sharing care among family members, home care assistance, **day care**, **respite care**, aids and equipment (commodes, grab bars, incontinence products), meals.
+  - **Emotional support**: counselling, **support groups**, peer carers, faith and community support.
+  - **Health care for carers**: their own check-ups, treatment of depression, back care training.
+  - **Financial and legal advice**: pensions, disability benefits, carer allowances where available, tax benefits.
+  - **Self-care advice**: rest, regular breaks ("me time"), keeping up friendships and interests, exercise, healthy eating, accepting help, **planning for emergencies** (who will care if the carer is ill?).
+  - **Crisis plans** and contact numbers.
+
+## 3. Elder abuse and neglect
+- **Definition (WHO)**: "a single or repeated act, or lack of appropriate action, occurring within any relationship where there is an **expectation of trust**, which causes **harm or distress to an older person**".
+- About **one in six people aged 60 and over** experienced some form of abuse in community settings in the past year (WHO), and rates are much higher in institutions (about two in three staff reported committing abuse in one review). It is **greatly under-reported**.
+| Type | Examples | Possible signs |
+|---|---|---|
+| **Physical** | Hitting, pushing, burning, rough handling, **inappropriate restraint**, misuse of medicines (over-sedation) | **Unexplained bruises** (especially on the arms, face, back, in different stages of healing), fractures, burns, grip marks, injuries inconsistent with explanation, delays in seeking care, drowsiness |
+| **Psychological/emotional** | Shouting, threats, humiliation, insults, **isolation**, ignoring, controlling, threatening to send to an institution | Fear, anxiety, withdrawal, depression, agitation, reluctance to talk in front of the carer |
+| **Financial/material** | **Theft**, misuse of pension or property, forced changes to wills or property transfer, pressure to sign documents, scams | Unexplained withdrawals, unpaid bills despite income, missing belongings, sudden changes to will or property ownership, lack of money for basics |
+| **Sexual** | Any non-consensual sexual contact | Genital bruising, infections, bleeding, distress during personal care |
+| **Neglect** (by carers) | **Failure to provide** food, water, hygiene, medicines, medical care, safety, supervision | **Malnutrition, dehydration**, poor hygiene, **pressure ulcers**, untreated medical problems, dirty clothing or bedding, being left alone for long periods, unsafe living conditions |
+| **Abandonment** | Deserting an older person (e.g. at a hospital, pilgrimage site or station) | Older person left without support |
+| **Self-neglect** | Person fails to care for themselves (often linked with dementia, depression, alcohol) | Squalor, hoarding, refusing help, poor hygiene and nutrition |
+| **Loss of dignity and respect / systemic** | Disrespect, denial of rights, ageist institutional practices | — |
+- **Risk factors**: dementia and BPSD, dependence, social isolation, carer stress and burnout, **carer mental illness or substance misuse**, **financial dependence of the abuser** on the older person, history of family violence, shared living with poor relationships, lack of support services, ageist attitudes.
+- **Screening**: **Elder Abuse Suspicion Index (EASI)** – 6 questions (5 asked of the older person, 1 observation by the health worker), e.g. "Has anyone prevented you from getting food, clothes, medication, glasses, hearing aids or medical care?", "Have you been upset because someone talked to you in a way that made you feel shamed or threatened?", "Has anyone tried to force you to sign papers or use your money against your will?"
+- **What to do if you suspect abuse**:
+  1. **Ensure immediate safety** – if in danger, call emergency services (**112**) or police.
+  2. **Talk to the older person privately**, in a calm, non-judgemental way; listen and **believe**; do not promise to keep it secret if there is risk – explain who you need to tell.
+  3. **Respect autonomy** – an older person with capacity can make choices about their life, but you still report concerns per policy; for people without capacity, act in their best interests.
+  4. **Document** objectively – what you saw and heard, exact words, injuries (body map, photographs where permitted), dates and times.
+  5. **Report** to your supervisor, the doctor, the **safeguarding lead** or social worker according to policy; medical examination and treatment.
+  6. **Refer** to support services – **Elderline 14567**, police senior citizens' cells, legal aid, **Maintenance Tribunals**, shelters/old-age homes, counselling, carer support (if the abuse arises from carer stress).
+  7. **Do not confront** the suspected abuser yourself if it may increase risk.
+
+> In India: the **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** obliges children and relatives to maintain older parents (maintenance tribunals can order monthly maintenance), allows **revocation of property transfers** made on condition of care that is not provided, and makes **abandonment of a senior citizen an offence** (punishable with imprisonment up to 3 months and/or a fine). Domestic violence laws and the Bharatiya Nyaya Sanhita (criminal law) also apply. **World Elder Abuse Awareness Day** is observed on **15 June**.
+
+## 4. Respite care and support groups
+- **Respite care** gives carers a **planned break** while the older person is cared for by others – reducing burnout and helping carers continue caring at home.
+- **Types**: **in-home respite** (a care worker or volunteer comes to the house for some hours), **day-care centres** (dementia day care, senior citizens' day care), **short-term residential stays** in a care home or hospital respite bed, family or community arrangements, **emergency respite** when the carer is ill.
+- **Preparing for respite**: share the "**About me**" life story document, routines, medicines and care needs; visit the service beforehand; take familiar items; expect some initial confusion.
+- **Support groups**: carers (and sometimes people with early dementia) meet regularly to share experiences, learn practical tips, and gain emotional support – reducing isolation and depression; available in person, by phone or online. **Memory cafés** and **Alzheimer's cafés** offer informal social support for people with dementia and families together.
+
+> In India: **ARDSI (Alzheimer's and Related Disorders Society of India)** chapters run day-care centres, helplines and support groups in many cities; **Dementia Care Notes** and other organisations provide online resources; the **Integrated Programme for Senior Citizens (IPSrC)** under the **Atal Vayo Abhyuday Yojana (AVYAY)** supports old-age homes, day-care centres and mobile medicare units through NGOs.
+
+## 5. Referral services and pathways
+- **Know local services and when to refer**:
+| Need | Referral to |
+|---|---|
+| **Suspected dementia or MCI** | Doctor → **memory clinic**, geriatrician, psychiatrist or neurologist |
+| **Depression, anxiety, psychosis** | Doctor, **psychiatrist**, psychologist, **District Mental Health Programme**, Tele-MANAS |
+| **Suicidal thoughts with a plan** | **Emergency (112)**, emergency department, urgent psychiatry |
+| **Sudden confusion (delirium)** | **Urgent medical review** – same day or emergency |
+| **Elder abuse** | Safeguarding lead, social worker, police, **Elderline 14567**, legal aid, maintenance tribunal |
+| **Carer burnout** | Counselling, support groups, respite, day care, social services |
+| **Swallowing, mobility, home adaptations** | Speech therapist, physiotherapist, occupational therapist |
+| **Financial and legal planning** | Social worker, legal aid services, pension and welfare offices |
+| **Palliative care in advanced dementia** | Palliative care team, home-based care |
+| **Alcohol or sleeping-pill dependence** | Doctor, de-addiction services, **Tele-MANAS** |
+- **Good referral practice**: explain the reason and what to expect, obtain consent, give clear written information (names, addresses, phone numbers), make appointments where possible, share relevant information with consent, **follow up** to check the referral happened, and document.
+- **Multidisciplinary team**: doctors, nurses, psychiatrists, psychologists, social workers, therapists, pharmacists, community health workers, carers and volunteers working together around the older person and family.
+
+> In India: key services include **NPHCE geriatric clinics**, **District Mental Health Programme** clinics, **Tele-MANAS (14416)**, **Elderline (14567)**, **Ayushman Arogya Mandirs** (which include elderly and mental health care packages), **Ayushman Vay Vandana cards** (PM-JAY cover for people aged 70+), the **Indira Gandhi National Old Age Pension Scheme**, **Rashtriya Vayoshri Yojana** (free assistive devices such as hearing aids, spectacles and walking aids for BPL seniors), and state senior citizens' welfare departments.
+
+## Summary
+- Educate families about the condition, communication, behaviour, daily care, medicines, warning signs, self-care, legal and financial planning and services (e.g. WHO iSupport).
+- Carer burden is common – ask carers how they are coping, assess (Zarit), and offer education, practical help, respite, emotional support, health care and financial advice.
+- Elder abuse (physical, psychological, financial, sexual, neglect, abandonment) affects about one in six older people; know the signs, screen (EASI), ensure safety, document, report and refer.
+- Respite care and support groups help carers continue caring and reduce isolation.
+- Refer appropriately – memory clinics, mental health services, emergency care for suicide risk and delirium, safeguarding, therapists, palliative care – and follow up.
+
+## Check your understanding
+1. List eight topics to include when educating a family about dementia.
+2. What is WHO iSupport?
+3. List eight signs of carer stress.
+4. How can carers be supported? Give six ways.
+5. Define elder abuse and list its main types.
+6. Give four signs each of physical abuse, financial abuse and neglect.
+7. What are the steps to take if you suspect elder abuse?
+8. What does the Maintenance and Welfare of Parents and Senior Citizens Act, 2007 provide?
+9. What is respite care? Name three types.
+10. To whom would you refer an older person with (a) sudden confusion, (b) suicidal thoughts with a plan, (c) suspected financial abuse, (d) memory problems for six months?
+
+## Answers
+1. Any eight: what the condition is and its course, myths, communication skills, behaviour management, daily care, home safety, medicines, warning signs, carer self-care, legal and financial planning, advance care planning, services and entitlements.
+2. A free online WHO skills-training and support programme for carers of people with dementia, available in several languages.
+3. Exhaustion, poor sleep, irritability, anxiety and depression, guilt, feeling trapped, isolation, neglect of own health, financial strain, increased alcohol use, back pain, thoughts of harm.
+4. Recognising and listening, education and skills training, practical help and home care, day care and respite, counselling and support groups, health care for the carer, financial and legal advice, self-care and crisis planning.
+5. A single or repeated act, or lack of appropriate action, within a relationship of trust that causes harm or distress to an older person; physical, psychological, financial, sexual, neglect, abandonment (also self-neglect and loss of dignity).
+6. Physical – unexplained bruises, fractures, burns, grip marks. Financial – unexplained withdrawals, unpaid bills, missing belongings, sudden will or property changes. Neglect – malnutrition, dehydration, poor hygiene, pressure ulcers, untreated illness.
+7. Ensure safety (call 112 if needed), talk privately and listen, respect autonomy, document objectively, report per policy, refer to support services, do not confront the abuser yourself.
+8. Obliges children and relatives to maintain older parents (enforced by tribunals), allows revocation of property transfers when promised care is not given, and makes abandonment an offence.
+9. A planned break for carers while others care for the older person; in-home respite, day-care centres, short-term residential stays (also emergency respite).
+10. (a) Urgent medical review; (b) emergency services/emergency department; (c) safeguarding lead/social worker, police, Elderline; (d) doctor and memory clinic.
+
+=== Practical Guide – Mental Health of Older People
+## How to use this guide
+Practise each skill through role-play in class, then with older people and families in clinics, day centres, care homes or the community under supervision. Always obtain consent, ensure privacy and respect dignity. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Mini-Cog screening
+- ★ Administers the Mini-Cog correctly (three-word registration, clock drawing at ten past eleven, recall), scores it and explains the next steps without alarming the person.
+- Prepares the setting (quiet room, glasses and hearing aids in place) and adapts for low literacy or sensory loss.
+- Describes the MMSE/HMSE domains and when to refer for detailed assessment.
+
+## 2. Geriatric Depression Scale
+- ★ Administers the GDS-15 sensitively, scores and interprets it.
+- ★ Asks directly about suicidal thoughts in a role-play and describes the actions for immediate risk.
+- Screens for anxiety with the GAD-7 and teaches a slow-breathing exercise.
+
+## 3. Communication role-play with a person with dementia
+- ★ Demonstrates person-centred communication: approach, introduction, simple sentences, choices, waiting, gestures, validating feelings and redirection.
+- ★ Responds appropriately when the person asks for a deceased relative or wants to "go home".
+- Completes an "About me" life story document with a person and family.
+
+## 4. Reminiscence activity
+- ★ Plans and conducts a reminiscence session (theme, prompts, open questions, sensitivity to painful memories) for an individual or small group.
+- Plans a week of meaningful activities suited to a person's interests and stage of dementia.
+
+## 5. Behaviour-management case discussion
+- ★ Analyses a case of distressed behaviour using an ABC chart, identifies possible unmet needs (including pain with PAINAD), and writes a non-drug care plan.
+- ★ Identifies signs of elder abuse in a case scenario, screens with EASI, and describes documentation, reporting and referral.
+- Assesses carer burden (Zarit) and prepares a carer support and referral plan, including respite and support groups.
+
+## Self-check: am I ready?
+- I can distinguish normal ageing from dementia, depression and delirium, and use screening tools correctly.
+- I provide person-centred dementia care and communicate with warmth and patience.
+- I understand distressed behaviour as communication and use non-drug approaches first.
+- I recognise depression, anxiety and suicide risk and act promptly.
+- I support families and carers, recognise abuse, and refer to the right services.

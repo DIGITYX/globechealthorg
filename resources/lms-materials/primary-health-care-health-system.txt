@@ -1,0 +1,762 @@
+SUBJECT: Primary Health Care & Health System
+
+=== Unit 1 – The Concept of Primary Health Care: Study Notes
+## What you will learn in this unit
+- The meaning of primary health care (PHC)
+- The Alma-Ata (1978) and Astana (2018) declarations
+- The principles of PHC: equity, community participation, intersectoral coordination and appropriate technology
+- Universal health coverage (UHC)
+- Sustainable Development Goal 3
+- Selective versus comprehensive PHC
+
+> Why this matters to you: primary health care is the foundation of every strong health system. WHO estimates that around 90 % of essential health interventions can be delivered through PHC, and that scaling up PHC in low- and middle-income countries could save 60 million lives by 2030. Every community health worker, nurse and health officer is part of this system.
+
+## 1. What is primary health care?
+- **Primary health care (PHC)** is a **whole-of-society approach to health** that aims to ensure the **highest possible level of health and well-being** and their equitable distribution, by focusing on people's needs **as early as possible along the continuum** from health promotion and disease prevention to treatment, rehabilitation and palliative care, and **as close as feasible to people's everyday environment** (WHO/UNICEF, 2018).
+- **Three components of PHC (WHO 2018)**:
+  1. **Primary care and essential public health functions** as the core of integrated health services – meeting people's health needs throughout life.
+  2. **Multisectoral policy and action** – addressing the broader **determinants of health** (education, water and sanitation, nutrition, housing, income, environment, gender).
+  3. **Empowering individuals, families and communities** to take charge of their own health – as advocates, co-developers of services and self-carers.
+- **Primary care** (first-contact clinical services) is **part of** PHC, but PHC is much broader.
+- **Features of good primary care ("4 Cs" – Barbara Starfield)**: **first Contact** (accessible entry point), **Continuity** (long-term person-focused relationship), **Comprehensiveness** (most health needs met), **Coordination** (referral and follow-up across services).
+
+## 2. The Alma-Ata Declaration (1978)
+- Adopted at the **International Conference on Primary Health Care** at **Alma-Ata** (now Almaty), Kazakhstan (then USSR), on **12 September 1978**, organised by WHO and UNICEF, with 134 countries.
+- **Key messages**:
+  - **Health is a fundamental human right** – "a state of complete physical, mental and social well-being, and not merely the absence of disease or infirmity".
+  - **Gross inequality** in health between and within countries is **politically, socially and economically unacceptable**.
+  - **PHC is the key** to achieving **"Health for All by the year 2000"**.
+  - PHC is **essential health care** based on **practical, scientifically sound and socially acceptable methods and technology**, made **universally accessible** to individuals and families **through their full participation** and **at a cost the community and country can afford**, in the spirit of **self-reliance and self-determination**.
+- **Eight essential elements of PHC (Alma-Ata)** – remembered as "**ELEMENTS**":
+  1. **E**ducation about prevailing health problems and how to prevent and control them.
+  2. **L**ocally endemic disease prevention and control.
+  3. **E**xpanded programme of immunisation against major infectious diseases.
+  4. **M**aternal and child health care, including family planning.
+  5. **E**ssential drugs provision.
+  6. **N**utrition – promotion of food supply and proper nutrition.
+  7. **T**reatment of common diseases and injuries.
+  8. **S**afe water supply and basic sanitation.
+- (India and many countries added **mental health**, **oral health** and others later.)
+
+## 3. The Declaration of Astana (2018)
+- Adopted at the **Global Conference on Primary Health Care** in **Astana**, Kazakhstan, on **25–26 October 2018**, **40 years after Alma-Ata**.
+- **Renews commitment** to PHC as the **foundation for achieving universal health coverage and the health-related Sustainable Development Goals**.
+- **Four commitments**:
+  1. **Make bold political choices for health across all sectors** (health in all policies).
+  2. **Build sustainable primary health care**.
+  3. **Empower individuals and communities**.
+  4. **Align stakeholder support** to national policies, strategies and plans.
+- **New emphases** compared with Alma-Ata: **non-communicable diseases and mental health**, **ageing populations**, **digital health and new technologies**, **quality and patient safety**, **financing and financial protection**, **health workforce**, **emergencies and climate change**, and the role of the **private sector**.
+- **Operational Framework for PHC (WHO/UNICEF, 2020)** lists **14 levers** (4 strategic – e.g. political commitment, governance, financing, community engagement; 10 operational – e.g. models of care, health workforce, physical infrastructure, medicines and products, engagement of private providers, purchasing and payment systems, digital technologies, quality improvement, research, monitoring and evaluation).
+
+## 4. Principles of PHC
+| Principle | Meaning | Examples |
+|---|---|---|
+| **Equity (equitable distribution)** | Health services must be **shared equally by all**, irrespective of ability to pay; **priority to those in greatest need** (rural, poor, marginalised – "**proportionate universalism**") | Sub-centres in remote villages; free services for the poor; tribal health programmes; reaching urban slums |
+| **Community participation** | People are **involved in planning, implementing and monitoring** their own health care – not passive recipients; **self-reliance** | Village Health, Sanitation and Nutrition Committees; ASHAs selected by the community; community-based monitoring; Jan Arogya Samitis |
+| **Intersectoral coordination** | Health depends on many sectors – **agriculture, food, education, water and sanitation, housing, public works, communication, women and child development, rural development** – which must work together | Anganwadi–ASHA–ANM convergence (Village Health and Nutrition Days), school health with education department, water safety with the water department, road safety with transport |
+| **Appropriate technology** | Technology that is **scientifically sound, adaptable to local needs, acceptable to users, affordable and maintainable** with local resources | ORS for diarrhoea, growth charts, rapid diagnostic tests, kangaroo mother care, solar-powered vaccine fridges, mobile phones for reporting, low-cost latrines |
+- **Additional principles** often included: **focus on prevention and promotion**, **decentralisation**, **integration of services**, **use of community health workers** and **referral systems**.
+
+## 5. Universal health coverage (UHC)
+- **UHC** means that **all people have access to the full range of quality health services they need, when and where they need them, without financial hardship** (WHO).
+- **Three dimensions (the "UHC cube")**:
+  1. **Population coverage** – **who** is covered (extend to the uninsured).
+  2. **Service coverage** – **which services** are covered (promotion, prevention, treatment, rehabilitation, palliation).
+  3. **Financial coverage** – **what proportion of costs** is covered (reduce out-of-pocket payments).
+- **UHC is not** free coverage for every possible intervention, only about health financing, or only about individual treatment – it includes population-based public health services.
+- **Measurement (SDG indicators)**:
+  - **SDG 3.8.1 – UHC Service Coverage Index** (0–100) based on 14 tracer indicators (family planning, antenatal care, immunisation, childcare, TB, HIV, malaria, water and sanitation, hypertension, diabetes, tobacco, hospital access, health workforce, IHR capacity). The global average was about **68 in 2021**.
+  - **SDG 3.8.2 – financial hardship**: households spending more than **10 % or 25 %** of their budget on health (catastrophic spending). About **2 billion people** face financial hardship from health spending and about 1.3 billion are pushed or further pushed into poverty.
+- **PHC is the most efficient and equitable route to UHC**.
+- **Universal Health Coverage Day** is observed on **12 December**.
+
+> In India: **out-of-pocket expenditure** fell from about **64 % (2013–14)** to about **39–40 % (2021–22)** of total health expenditure (National Health Accounts), but remains high. Government health spending is about **1.8–2 % of GDP**; the **National Health Policy 2017** set a target of **2.5 % of GDP** by 2025. **Ayushman Bharat (2018)** has two pillars: **Ayushman Arogya Mandirs** (comprehensive primary health care) and **PM-JAY** (hospital cover of **₹5 lakh per family per year** for secondary and tertiary care, extended in 2024 to all people aged 70+).
+
+## 6. Sustainable Development Goal 3
+- The **17 Sustainable Development Goals (SDGs)**, adopted by the UN in **2015** for **2030**, follow the **Millennium Development Goals (2000–2015)**.
+- **SDG 3: "Ensure healthy lives and promote well-being for all at all ages"** – main targets:
+| Target | Summary |
+|---|---|
+| **3.1** | Reduce the global **maternal mortality ratio to below 70 per 100,000 live births** |
+| **3.2** | End preventable deaths of newborns and under-5s – **neonatal mortality at most 12** and **under-5 mortality at most 25 per 1,000 live births** |
+| **3.3** | End the epidemics of **AIDS, TB, malaria and neglected tropical diseases**, and combat **hepatitis, water-borne and other communicable diseases** |
+| **3.4** | Reduce **premature mortality from NCDs by one-third** and promote mental health and well-being |
+| **3.5** | Strengthen prevention and treatment of **substance abuse** (narcotic drugs and harmful alcohol use) |
+| **3.6** | **Halve road traffic deaths and injuries** (by 2020 originally; extended to 2030) |
+| **3.7** | **Universal access to sexual and reproductive health care**, including family planning |
+| **3.8** | **Achieve universal health coverage**, including financial risk protection |
+| **3.9** | Reduce deaths and illnesses from **hazardous chemicals and air, water and soil pollution** |
+| **3.a** | Strengthen implementation of the **WHO Framework Convention on Tobacco Control** |
+| **3.b** | Support research and development of **vaccines and medicines**; access to affordable essential medicines |
+| **3.c** | Increase **health financing and the health workforce** in developing countries |
+| **3.d** | Strengthen capacity for **early warning, risk reduction and management of health risks** |
+- **Other SDGs linked to health**: SDG 1 (poverty), **2 (zero hunger – nutrition)**, 4 (education), **5 (gender equality)**, **6 (clean water and sanitation)**, 7 (clean energy), 11 (sustainable cities), 13 (climate action), 16 (peace and justice – birth registration).
+
+> In India: **NITI Aayog's SDG India Index** tracks state progress; India's MMR fell to **93 per 100,000 live births (2019–21)**, NMR to about 19 and U5MR to about 31 per 1,000 live births (SRS 2021).
+
+## 7. Selective versus comprehensive PHC
+- **Comprehensive PHC** – the **Alma-Ata vision**: addresses **all major health problems** and the **underlying social, economic and political causes** of ill health, with community participation, intersectoral action and equity; long-term and holistic.
+- **Selective PHC** – proposed in **1979** (Walsh and Warren) as an "interim strategy" because comprehensive PHC was considered too costly and slow: focuses on a **small number of cost-effective interventions** for the **diseases causing the most deaths**, delivered as **vertical programmes**.
+  - Example: UNICEF's **GOBI-FFF** – **G**rowth monitoring, **O**ral rehydration, **B**reastfeeding, **I**mmunisation, plus **F**amily planning, **F**emale education and **F**ood supplementation.
+| Feature | Comprehensive PHC | Selective PHC |
+|---|---|---|
+| Scope | **Broad** – all health needs and social determinants | **Narrow** – a few priority diseases/interventions |
+| Approach | **Horizontal**, integrated | **Vertical**, disease-specific programmes |
+| Community role | **Active participation**, empowerment | Mainly recipients |
+| Intersectoral action | Central | Limited |
+| Results | Slower, sustainable, strengthens health systems | **Quick, measurable results**; easier to fund and monitor |
+| Criticism | Seen as expensive and vague | Fragments health systems, neglects other needs and causes of ill health, donor-driven |
+- **Current consensus**: **integrate** – use effective priority interventions **within** strong, comprehensive PHC systems (e.g. **diagonal approaches** where disease programmes strengthen the whole system). India's **Comprehensive Primary Health Care (CPHC)** through Ayushman Arogya Mandirs moves from selective (mainly RCH and communicable diseases) to comprehensive care (Unit 4).
+
+## Summary
+- PHC is a whole-of-society approach combining primary care and public health, multisectoral action on determinants, and community empowerment; good primary care offers first contact, continuity, comprehensiveness and coordination.
+- Alma-Ata (1978) declared health a human right and called for "Health for All" through PHC with eight essential elements (ELEMENTS); Astana (2018) renewed this as the foundation for UHC and the SDGs.
+- PHC principles: equity, community participation, intersectoral coordination, appropriate technology (plus prevention, decentralisation and integration).
+- UHC means quality services for all without financial hardship – covering population, services and costs; India's Ayushman Bharat supports both primary care and financial protection.
+- SDG 3 targets include MMR below 70, NMR 12 or less, U5MR 25 or less, ending major epidemics, reducing NCD deaths by one-third and achieving UHC by 2030.
+- Comprehensive PHC addresses all needs and determinants; selective PHC focuses on a few interventions; integration within strong systems is the current approach.
+
+## Check your understanding
+1. Define primary health care and list its three components (WHO 2018).
+2. What are Starfield's "4 Cs" of primary care?
+3. When and where was the Alma-Ata Declaration adopted, and what was its goal?
+4. List the eight essential elements of PHC.
+5. What are the four commitments of the Declaration of Astana?
+6. Explain each of the four principles of PHC with an Indian example.
+7. Define UHC and describe its three dimensions.
+8. List six SDG 3 targets.
+9. What is GOBI-FFF?
+10. Compare comprehensive and selective PHC.
+
+## Answers
+1. A whole-of-society approach to health focusing on people's needs from promotion to palliation, as close as possible to their everyday environment; components – primary care and public health functions, multisectoral policy and action, and empowered people and communities.
+2. First contact, continuity, comprehensiveness, coordination.
+3. On 12 September 1978 at Alma-Ata (Kazakhstan, then USSR); "Health for All by the year 2000".
+4. Education about health problems, locally endemic disease control, immunisation, maternal and child health including family planning, essential drugs, nutrition, treatment of common diseases and injuries, safe water and sanitation.
+5. Bold political choices for health across all sectors, sustainable PHC, empowering individuals and communities, aligning stakeholder support with national plans.
+6. Equity – sub-centres in remote areas and free services for the poor; community participation – VHSNCs and ASHAs; intersectoral coordination – Village Health and Nutrition Days with ICDS; appropriate technology – ORS, RDTs, solar vaccine fridges.
+7. All people have access to the quality health services they need without financial hardship; dimensions – population coverage (who), service coverage (which services) and financial coverage (proportion of costs).
+8. Any six: MMR below 70; NMR 12 or less and U5MR 25 or less; end AIDS, TB, malaria and NTDs; reduce NCD deaths by one-third; substance abuse; halve road deaths; universal SRH access; UHC; reduce pollution deaths; tobacco control; vaccines and medicines; workforce; health risk management.
+9. UNICEF's selective PHC package: Growth monitoring, Oral rehydration, Breastfeeding, Immunisation, Family planning, Female education, Food supplementation.
+10. Comprehensive – broad, integrated, community-driven, addresses determinants, slower but sustainable; selective – a few cost-effective interventions via vertical programmes, quick measurable results but can fragment systems.
+
+=== Unit 2 – The Health System in India: Study Notes
+## What you will learn in this unit
+- The structure of India's public health system
+- Sub-centres and Ayushman Arogya Mandirs
+- Primary Health Centres (PHCs) and Community Health Centres (CHCs)
+- Sub-district and district hospitals
+- Urban health: Urban PHCs and the National Urban Health Mission
+- Population norms and staffing under the Indian Public Health Standards (IPHS 2022)
+- The international perspective: health system building blocks
+
+> Why this matters to you: to work well in PHC you must understand where each facility fits, what services it should provide, who staffs it and how patients move between levels. This helps you refer people correctly, plan services and hold the system accountable for meeting standards.
+
+## 1. Health systems – the international view
+- WHO defines a **health system** as all the organisations, institutions, resources and people whose **primary purpose is to improve health**.
+- **WHO's six building blocks** (2007):
+  1. **Service delivery**.
+  2. **Health workforce**.
+  3. **Health information systems**.
+  4. **Access to essential medicines** (and vaccines and technologies).
+  5. **Financing**.
+  6. **Leadership and governance**.
+- **Goals of health systems**: improved health (level and equity), **responsiveness**, **social and financial risk protection**, and **improved efficiency**.
+- **Levels of care**:
+  - **Primary** – first contact (sub-centres, PHCs, family doctors, community health workers).
+  - **Secondary** – specialist care at district and sub-district hospitals (CHCs as first referral units).
+  - **Tertiary** – highly specialised care (medical colleges, super-specialty hospitals, AIIMS).
+- **Health care in India** is delivered by the **public sector** (central, state, local bodies), the **private sector** (which provides most outpatient care – about 70 % in many surveys – and a large share of hospitalisation), **voluntary/NGO and charitable organisations**, and **AYUSH** (Ayurveda, Yoga and Naturopathy, Unani, Siddha, Sowa-Rigpa and Homoeopathy) systems.
+
+## 2. Governance of health in India
+- **Health is a State subject** under the **Seventh Schedule** of the Constitution (State List: public health, sanitation, hospitals and dispensaries); some areas are on the **Union List** (international health, port quarantine, central institutes) and the **Concurrent List** (medical education, prevention of communicable diseases spreading between states, family planning, food adulteration, drugs).
+- **Central level**: **Ministry of Health and Family Welfare (MoHFW)** – Department of Health and Family Welfare and Department of Health Research (ICMR); **Directorate General of Health Services (DGHS)** – technical advice; **Central Council of Health and Family Welfare**; **NITI Aayog** (policy); Ministry of AYUSH.
+- **State level**: State Ministry/Department of Health; **Directorate of Health Services**; State Health Mission and Society (NHM).
+- **District level**: **Chief Medical Officer (CMO) / District Health Officer**, **District Health Society**, district programme officers.
+- **Block level**: Block Medical Officer, CHC.
+- **Local self-government**: **Panchayati Raj Institutions** (73rd Amendment, 1992) and **Urban Local Bodies** (74th Amendment) have health, sanitation and water responsibilities.
+- **National Health Mission (NHM)**: launched as the **National Rural Health Mission (NRHM) in 2005** and the **National Urban Health Mission (NUHM) in 2013**, merged as NHM – provides flexible funds, ASHAs, infrastructure, free drugs and diagnostics, ambulance services and programme management to states.
+
+## 3. The rural health care structure
+| Level | Population covered (plains) | Population covered (hilly/tribal/difficult areas) | Main role |
+|---|---|---|---|
+| **Village – ASHA** | About **1,000** | Habitation-wise in tribal/hilly areas | Community link worker (Unit 3) |
+| **Sub-centre (SC) / Ayushman Arogya Mandir-SHC** | **5,000** | **3,000** | **First contact point** between the community and the health system |
+| **Primary Health Centre (PHC) / AAM-PHC** | **30,000** | **20,000** | First contact with a medical officer; referral unit for 6 sub-centres |
+| **Community Health Centre (CHC)** | **1,20,000** | **80,000** | **First Referral Unit (FRU)** with specialists; referral for 4 PHCs |
+| **Sub-district hospital (SDH)** | Sub-division/taluk (about 5–6 lakh) | — | Secondary care between CHC and district hospital |
+| **District hospital (DH)** | District (about 10–20 lakh or more) | — | Secondary (and some tertiary) care, referral hub |
+| **Medical colleges and tertiary hospitals** | State/regional | — | Tertiary care, teaching and research |
+- These population norms come from the **Indian Public Health Standards (IPHS)** and the **Rural Health Statistics/Health Dynamics of India** reports.
+- **Approximate numbers (Health Dynamics of India 2022–23)**: about **1.6 lakh sub-centres**, about **25,000–31,000 PHCs** (rural and urban), about **5,500–6,000 CHCs**, about **1,200 sub-district hospitals** and about **800 district hospitals**; there are significant **shortfalls in specialists at CHCs** (often over 70–80 %).
+
+## 4. Sub-centre and Ayushman Arogya Mandir
+### 4.1 Sub-centre (SHC)
+- The **most peripheral** and first contact point of the public health system.
+- **Staff (IPHS 2022)**: at least **one Auxiliary Nurse Midwife (ANM)/Multipurpose Health Worker (Female)** and **one Multipurpose Health Worker (Male)**; with an **additional second ANM** as per need; when upgraded to an **Ayushman Arogya Mandir**, a **Community Health Officer (CHO)** – a **Mid-Level Health Provider** (BSc Nursing or BAMS/BSc Community Health with a bridge course in community health) – leads the team. **ASHAs** (about 5–6 per sub-centre area) support it.
+- **Services**: antenatal and postnatal care, **normal deliveries** (in "delivery point" sub-centres), immunisation, family planning (pills, condoms, IUCD insertion by trained ANMs, injectable contraceptives), child health, nutrition counselling, treatment of minor ailments, **NCD screening** (BP, sugar, oral, breast, cervical), TB and malaria (RDTs, slides, DOT support), first aid, health education, records (eligible couple register, RCH registers).
+
+### 4.2 Ayushman Arogya Mandir (AAM) – formerly Health and Wellness Centre
+- Announced in **2018** under **Ayushman Bharat**; sub-centres and PHCs (rural and urban) upgraded to deliver **Comprehensive Primary Health Care (CPHC)**; **more than 1.7 lakh AAMs** were operational by 2024–25. Renamed **Ayushman Arogya Mandir** in **2023** with the tagline "**Arogyam Parmam Dhanam**".
+- **Key features**:
+  - **Expanded range of services** – **12 service packages** (Unit 4), including NCDs, mental health, eye, ENT, oral, elderly and palliative care, emergencies.
+  - **Free essential medicines** (about 105 at SHC-AAMs and 172 at PHC-AAMs per national lists) and **diagnostics** (about 14 at SHC-AAMs and 63 at PHC-AAMs).
+  - **Teleconsultation** (**eSanjeevani**) linking CHOs to doctors.
+  - **Population enumeration** and **family health folders**, risk assessment with **CBAC**, continuity of care and follow-up.
+  - **Wellness activities** – yoga, meditation, physical activity sessions, health promotion days.
+  - **Jan Arogya Samiti** for community engagement and accountability.
+  - **IT-enabled** records (NCD portal, ABHA IDs), and performance-linked payments to CHOs and teams.
+
+## 5. Primary Health Centre (PHC)
+- Established after the **Bhore Committee (1946)** recommendations; the **cornerstone of rural health services**.
+- **Types**: **24×7 PHCs** (round-the-clock delivery and emergency services, with at least 3 staff nurses) and **non-24×7 PHCs**.
+- **Beds**: about **6 beds** (IPHS 2022; more in 24×7 PHCs).
+- **Staff (IPHS 2022 – essential)**: **Medical Officer (MBBS)** – at least 1 (2 in 24×7 PHCs, one may be an AYUSH MO), **staff nurses** (3 for 24×7 PHCs), pharmacist, laboratory technician, **Lady Health Visitor (LHV)/Public Health Nurse** (supervises ANMs), Health Assistant (Male), **accountant/data entry operator**, support staff; plus **AYUSH MO** (desirable), counsellor, etc.
+- **Functions**: OPD and minor procedures, **24×7 deliveries and newborn care** (24×7 PHCs), **essential and emergency obstetric and newborn care (basic)**, family planning services (including sterilisation camps), **national health programmes** (TB, malaria, leprosy, NCD, mental health, etc.), **laboratory services** (haemoglobin, blood sugar, urine, malaria, sputum microscopy/NAAT samples, HIV and syphilis screening), referral, **supervision** of sub-centres and ASHAs, disease surveillance (IDSP) and outbreak response, health education, records and reports (HMIS).
+
+## 6. Community Health Centre (CHC)
+- A **30-bedded (IPHS 2022: 30–50 bedded) hospital** serving as a **First Referral Unit (FRU)** for about 4 PHCs and a block.
+- **Specialists (IPHS)**: **General Surgeon, Physician, Obstetrician–Gynaecologist, Paediatrician, Anaesthetist** (often filled by trained MBBS doctors under multi-skilling), plus Dental Surgeon, Public Health Specialist, AYUSH MO, Ophthalmologist in some; **General Duty Medical Officers**; staff nurses (about 10–19+), pharmacists, lab technicians, radiographer, and others.
+- **Facilities and services**: **24×7 emergency**, **operation theatre** (caesarean sections), **labour room**, **newborn stabilisation unit (NBSU)**, **blood storage unit**, **X-ray** and ultrasound, laboratory, **comprehensive emergency obstetric care (CEmOC)**, specialist OPDs, NCD clinics, **ICTC** (HIV testing), TB diagnosis (NAAT in many), dental services, mental health services, physiotherapy (desirable), **ambulance services**, referral to district hospitals.
+- **FRU criteria**: a facility is a functional FRU if it provides **24-hour emergency obstetric care including caesarean section**, **newborn care** and **blood storage**.
+
+## 7. Sub-district and district hospitals
+- **Sub-district hospitals (SDH)** – 31–100 beds at taluk/sub-division level; specialist services between CHC and district hospital.
+- **District hospitals (DH)** – usually **100–500 beds** (IPHS categories by district population); the **apex of the district health system**:
+  - Specialist services in medicine, surgery, obstetrics and gynaecology, paediatrics, orthopaedics, ophthalmology, ENT, dermatology, psychiatry, dental, anaesthesia, radiology, pathology, emergency medicine.
+  - **ICU, HDU**, **SNCU** (Special Newborn Care Unit), **NRC** (Nutritional Rehabilitation Centre), **blood bank**, **dialysis** (PMNDP), **burns unit**, **geriatric ward** (NPHCE), **NCD clinic and cardiac care unit**, **DEIC** (District Early Intervention Centre – RBSK), **trauma care**, **One Stop Centre** for violence against women (Sakhi), **DR-TB centre**, ART centre, mental health (DMHP), **critical care blocks** under PM-ABHIM.
+  - **Training** of health workers (District Training Centres), and increasingly **teaching** (district hospitals being upgraded to medical colleges).
+- **Pradhan Mantri Ayushman Bharat Health Infrastructure Mission (PM-ABHIM, 2021)** – strengthens infrastructure at all levels: **Building-less sub-centres and urban AAMs**, **Integrated Public Health Labs** in districts, **Critical Care Hospital Blocks**, surveillance and research capacity.
+
+## 8. Urban health
+- India's urban population (about **35–36 %**) includes large numbers of **urban poor** in slums and informal settlements, with **poor health indicators** despite proximity to hospitals – due to crowded living, poor sanitation, informal work, migration and lack of entitlement documents.
+- **National Urban Health Mission (NUHM, 2013)** – part of NHM, for cities and towns with populations above 50,000:
+  - **Urban Primary Health Centre (UPHC)**: for about **50,000 population** (IPHS 2022: 30,000–50,000), located in or near slums, run by the local body or health department; **Medical Officer(s), staff nurses, ANMs, pharmacist, lab technician**; OPD, immunisation, antenatal care, family planning, NCD screening, labs, programmes; **no inpatient beds** (some have delivery points). Upgraded to **Ayushman Arogya Mandir – UPHC**.
+  - **Urban Ayushman Arogya Mandirs (U-AAM)** – for about **15,000–20,000 population**, with a medical officer, staff nurse, MPW and support staff – extends primary care closer to urban communities (PM-ABHIM).
+  - **Urban Community Health Centre (UCHC)**: 30–50 beds for about **2.5 lakh population** (5 lakh in metros) – referral and inpatient care.
+  - **Polyclinics** (specialist OPDs for clusters of UPHCs) in some cities.
+  - **Outreach**: **urban ASHAs** (1 per 1,000–2,500 population), **Mahila Arogya Samitis (MAS)** – women's community groups for 50–100 households, **Urban Health and Nutrition Days (UHND)**, special outreach camps for slums, homeless people and migrants.
+  - **Urban health challenges**: coordination between municipal and state health departments, private sector dominance, non-communicable diseases, air pollution, road traffic injuries, mental health, vector-borne diseases (dengue), heat stress.
+
+## 9. Indian Public Health Standards (IPHS 2022)
+- **IPHS** are a set of **uniform standards** for public health facilities – first issued in **2007**, revised in **2012** and **2022** – covering **services, human resources, infrastructure, drugs, diagnostics, equipment, quality and governance**, to make facilities functional and accountable.
+- **IPHS 2022 key features**:
+  - Standards for **Sub-centres/AAM-SHC, PHCs/AAM-PHC, UPHCs, U-AAMs, CHCs, UCHCs, sub-district and district hospitals**.
+  - Aligned with **Comprehensive Primary Health Care** (12 service packages) and **PM-ABHIM**.
+  - **"Essential" and "desirable"** categories for staff, services and equipment.
+  - **Free drugs and diagnostics** lists by facility level.
+  - Emphasis on **quality** (NQAS), **patient rights and charter**, **grievance redressal**, **Kayakalp** (cleanliness), **biomedical waste management**, **infection prevention**, **disaster preparedness**, **IT systems**, **green and climate-resilient facilities**, and **disability-friendly** design.
+  - **Assessment and certification** – facilities are assessed (self-assessment on the IPHS dashboard) and supported to meet standards.
+
+| Facility | Key staffing highlights (IPHS 2022, essential – summary) |
+|---|---|
+| **AAM-SHC** | 1 CHO (MLHP), 2 MPW (Female/ANM), 1 MPW (Male); ASHAs |
+| **AAM-PHC (24×7)** | 2 MOs (MBBS; one may be AYUSH), 3+ staff nurses, pharmacist, lab technician, LHV, MPW (Male), accountant/data assistant, support staff |
+| **UPHC** | 1–2 MOs, 3 staff nurses, ANMs (1 per 10,000), pharmacist, lab technician, public health manager, data/accounts staff, support staff |
+| **CHC (30–50 beds)** | 6 specialists (medicine, surgery, O&G, paediatrics, anaesthesia, plus public health), dental surgeon, GDMOs, AYUSH MO, 10–19+ staff nurses, pharmacists, lab technicians, radiographer, ECG technician, ophthalmic assistant, dresser, support staff |
+| **District hospital** | Specialists across all major disciplines by bed category, nurses at about **1 per 3–6 beds** (more for ICU/SNCU), allied health and support staff |
+- (Exact numbers depend on facility category and workload – always refer to the IPHS 2022 document for your facility.)
+- **Related quality programmes**: **NQAS (National Quality Assurance Standards)**, **LaQshya** (labour rooms and maternity OTs), **MusQan** (child-friendly services), **Kayakalp** (cleanliness and infection control), **SUMAN** (Surakshit Matritva Aashwasan – assured, respectful maternity care).
+
+## Summary
+- WHO's six building blocks: service delivery, workforce, information, medicines, financing, governance; levels of care are primary, secondary and tertiary.
+- Health is a State subject; MoHFW, DGHS and NITI Aayog guide national policy; NHM (NRHM 2005 + NUHM 2013) supports states.
+- Rural structure (plains/hilly): ASHA per 1,000; sub-centre 5,000/3,000; PHC 30,000/20,000; CHC 1,20,000/80,000; then sub-district and district hospitals and medical colleges.
+- Sub-centres and PHCs are being upgraded to Ayushman Arogya Mandirs led by CHOs, providing 12 CPHC service packages, free medicines and diagnostics, teleconsultation and wellness activities.
+- PHCs have medical officers and (24×7) delivery services; CHCs are First Referral Units with specialists, caesarean section, newborn care and blood storage; district hospitals provide specialist and critical care.
+- Urban health under NUHM: UPHCs (about 50,000 population), U-AAMs, UCHCs, urban ASHAs and Mahila Arogya Samitis.
+- IPHS 2022 sets standards for services, staff, infrastructure, drugs, diagnostics and quality at every level.
+
+## Check your understanding
+1. List WHO's six building blocks of a health system.
+2. Under which schedule of the Constitution is health a State subject?
+3. Give the population norms for a sub-centre, PHC and CHC in plains and hilly/tribal areas.
+4. Who is a Community Health Officer, and where do they work?
+5. List six services provided at a sub-centre.
+6. What are the key features of an Ayushman Arogya Mandir?
+7. List the staff of a 24×7 PHC.
+8. What makes a CHC a functional First Referral Unit?
+9. Name six special units found in a district hospital.
+10. Describe the urban primary health care structure under NUHM.
+11. What is IPHS, and what does IPHS 2022 emphasise?
+
+## Answers
+1. Service delivery, health workforce, health information systems, access to essential medicines, financing, leadership and governance.
+2. The Seventh Schedule (State List).
+3. Sub-centre – 5,000 (plains), 3,000 (hilly/tribal); PHC – 30,000/20,000; CHC – 1,20,000/80,000.
+4. A mid-level health provider (BSc Nursing or BAMS/BSc Community Health with a bridge course) who leads the team at a sub-centre-level Ayushman Arogya Mandir.
+5. Any six: antenatal and postnatal care, deliveries (at delivery points), immunisation, family planning, child health and nutrition counselling, treatment of minor ailments, NCD screening, TB and malaria services, first aid, health education, records.
+6. 12 CPHC service packages, free essential medicines and diagnostics, teleconsultation (eSanjeevani), population enumeration and CBAC, wellness activities (yoga), Jan Arogya Samiti, IT-enabled records, led by a CHO.
+7. Two medical officers (one may be AYUSH), at least three staff nurses, pharmacist, laboratory technician, LHV, MPW (Male), accountant/data assistant and support staff.
+8. 24-hour emergency obstetric care including caesarean section, newborn care and blood storage.
+9. Any six: ICU/HDU, SNCU, NRC, blood bank, dialysis unit, burns unit, geriatric ward, NCD clinic/cardiac care unit, DEIC, trauma care, One Stop Centre, DR-TB centre, ART centre, critical care block.
+10. Urban ASHAs and Mahila Arogya Samitis in the community; Urban AAMs (15,000–20,000); UPHCs (about 50,000) for primary care; UCHCs (2.5–5 lakh) for referral and inpatient care; polyclinics in some cities; outreach through UHNDs and camps.
+11. Indian Public Health Standards – uniform standards for services, human resources, infrastructure, drugs, diagnostics, equipment, quality and governance; IPHS 2022 emphasises CPHC packages, free drugs and diagnostics, quality (NQAS, Kayakalp), patient rights, IT, green and disability-friendly facilities, and self-assessment.
+
+=== Unit 3 – Community Health Workers: Study Notes
+## What you will learn in this unit
+- Community health workers (CHWs) – the international perspective
+- The roles of the ASHA, ANM and Multipurpose Health Worker (Male)
+- The Anganwadi Worker and convergence with ICDS
+- The Village Health, Sanitation and Nutrition Committee (VHSNC)
+- Community-based monitoring
+- Incentives and performance monitoring of ASHAs
+
+> Why this matters to you: community health workers are the bridge between families and the health system. WHO estimates there are millions of CHWs worldwide, and evidence shows they improve immunisation, maternal and child survival, TB and malaria outcomes and NCD control. India's ASHA programme – about one million women – is one of the largest community health worker programmes in the world, and the ASHAs were honoured with the WHO Director-General's Global Health Leaders Award in 2022.
+
+## 1. Community health workers – international perspective
+- **CHWs** are health workers who are **members of the communities** where they work, are **selected by and answerable to** those communities, receive **shorter training** than professional health workers, and provide **promotive, preventive and basic curative services** and **links** to the health system.
+- **WHO guideline on health policy and system support to optimise CHW programmes (2018)** recommends:
+  - **Selection** from the community, with appropriate education and attributes (and community acceptance).
+  - **Pre-service training** based on competencies, with **certification**.
+  - **Supportive supervision**.
+  - **Fair remuneration** (financial package commensurate with job demands) – not only volunteers.
+  - **Contracts** with rights and responsibilities; **career ladder**.
+  - **Integration** into the health system: supplies, data systems, referral.
+  - **Community engagement** and mobilisation of community resources.
+- **Examples worldwide**: **Health Extension Workers** (Ethiopia), **Lady Health Workers** (Pakistan), **Community Health Agents** (Brazil's Family Health Strategy), **Female Community Health Volunteers** (Nepal), **barefoot doctors** (China, historical).
+
+## 2. Accredited Social Health Activist (ASHA)
+- Introduced in **2005** under the **National Rural Health Mission**, now under NHM (rural and urban ASHAs).
+- **Selection**: a **woman resident of the village**, preferably **married, widowed or divorced**, aged **25–45 years**, with education **up to Class 10** (relaxed where suitable candidates are not available; Class 8 in some areas), with good communication and leadership skills; selected by the **Gram Sabha/VHSNC** through a community process.
+- **Norm**: **one ASHA per 1,000 population** (rural); per **habitation** in tribal, hilly and desert areas; urban – one per 1,000–2,500 population (slums).
+- **Training**: **induction training** and **modules 6 and 7** (skills in maternal, newborn and child health – home-based newborn care), later **NCD, CPHC and other modules**; **certification** by the National Institute of Open Schooling (NIOS) for ASHAs and ASHA facilitators.
+- **Roles** – an ASHA is a **"health activist"** who works in three main ways:
+  1. **Facilitator/mobiliser** – creates awareness, **mobilises the community** for health, accompanies women for institutional delivery, ensures participation in **Village Health, Sanitation and Nutrition Days (VHSNDs)**.
+  2. **Link worker** – connects families with services; **escorts** pregnant women and sick children to facilities; helps people access entitlements (JSY, PM-JAY cards, Ni-kshay Poshan).
+  3. **Provider of basic services** – first-contact care at the household level.
+- **Key tasks**:
+  - **Maternal health**: early registration of pregnancy, ensuring 4+ ANC visits, IFA and calcium tablets, birth preparedness, **institutional delivery**, postnatal visits, identifying danger signs.
+  - **Newborn and child health**: **Home-Based Newborn Care (HBNC)** – **6–7 home visits** in the first 42 days (days 3, 7, 14, 21, 28 and 42; plus day 1 for home deliveries), weighing, keeping the baby warm, breastfeeding support, identifying sick newborns; **Home-Based Care for Young Children (HBYC)** – quarterly visits from 3 to 15 months; immunisation mobilisation; ORS and zinc; identifying pneumonia.
+  - **Family planning**: counselling, distribution of **condoms, oral pills and emergency contraceptives**, **pregnancy test kits**, supporting sterilisation and IUCD acceptance.
+  - **Communicable diseases**: **TB** (identifying presumptive cases, sputum collection support, treatment support), **malaria** (RDTs and treatment in endemic areas), leprosy case search, dengue/fever surveillance.
+  - **NCDs and CPHC**: **population enumeration**, **CBAC** (Community Based Assessment Checklist) for people aged 30+, mobilising for screening, follow-up of patients on treatment.
+  - **Other**: nutrition counselling, **adolescent health**, sanitation and hygiene promotion, first aid, **drug kit** (paracetamol, ORS, zinc, IFA, chloroquine/ACT where applicable, cotrimoxazole for pneumonia in some states, contraceptives, dressing material, thermometer), maintaining the **village health register** and records.
+- **Support structure**:
+  - **ASHA Facilitator** – supervises and mentors about **20 ASHAs**.
+  - **Block Community Mobiliser** / Block ASHA Coordinator, **District Community Mobiliser**, **State ASHA Resource Centre**.
+  - **ASHA Ghar/rest rooms** at facilities; ASHA grievance redressal committees.
+- **Social security**: ASHAs are covered under **Pradhan Mantri Jeevan Jyoti Bima Yojana**, **Pradhan Mantri Suraksha Bima Yojana**, **Pradhan Mantri Shram Yogi Maandhan** (pension) in many states, and **Ayushman Bharat PM-JAY coverage (2024)**.
+
+## 3. Auxiliary Nurse Midwife (ANM) – Multipurpose Health Worker (Female)
+- A **trained health worker** (18–24 months ANM course recognised by the **Indian Nursing Council**), based at a **sub-centre/AAM**.
+- **Key roles**:
+  - **Maternal health**: ANC registration and check-ups (BP, weight, Hb, urine, abdominal examination), **IFA, calcium, deworming, TT/Td** vaccination, identification and referral of **high-risk pregnancies**, **conducting normal deliveries** (skilled birth attendant – SBA-trained), **postnatal care**, management of minor complications, **PPH prevention** (oxytocin/misoprostol).
+  - **Child health**: **immunisation sessions** (cold chain, AEFI management), growth monitoring, IMNCI (management of childhood illness), newborn care.
+  - **Family planning**: counselling, **IUCD insertion**, injectable contraceptives (MPA), oral pills, condoms; follow-up.
+  - **Adolescent health**: counselling, IFA (WIFS), menstrual hygiene.
+  - **Disease control**: TB, malaria (slides, RDTs, treatment), leprosy, NCD screening, IDSP reporting (S form).
+  - **Organising** **Village Health, Sanitation and Nutrition Days**; **supervising and supporting ASHAs**; school health.
+  - **Records and reports**: eligible couple register, MCH registers, **RCH portal** entries, immunisation records, HMIS, stock registers.
+
+## 4. Multipurpose Health Worker (Male) – MPW (M)
+- Based at the sub-centre; trained for about **1 year**; supervised by the **Health Assistant (Male)** at the PHC.
+- **Key roles**:
+  - **Communicable disease control**: **malaria** (fever surveillance, blood slides/RDTs, treatment, **vector control** – anti-larval measures, spraying supervision), **TB** (case finding, treatment support), leprosy, filariasis (MDA), **dengue/chikungunya** (source reduction), **IDSP** surveillance and outbreak response.
+  - **Environmental sanitation**: **water source chlorination** (well disinfection, residual chlorine testing), sanitation and hygiene promotion, **ODF** support.
+  - **NCD screening and follow-up**, especially of men.
+  - **Family planning**: motivating men – **non-scalpel vasectomy (NSV)**, condoms.
+  - **Health education**, school health, first aid, **disaster response**.
+  - **Records**: fever register, chlorination records, surveillance forms.
+- Many states have **shortages of MPW (M)** posts.
+
+## 5. Anganwadi Worker and convergence with ICDS
+- **Anganwadi Worker (AWW)** – works at the **Anganwadi Centre (AWC)** under the **Integrated Child Development Services (ICDS)** scheme (launched **2 October 1975**), now **Mission Saksham Anganwadi and Poshan 2.0**, under the **Ministry of Women and Child Development**.
+- **Norm**: one AWC per **400–800 population** (rural/urban) and **300–800** in tribal areas (mini-AWC for 150–400); staffed by an **Anganwadi Worker** and an **Anganwadi Helper (AWH)**.
+- **Six ICDS services**:
+| Service | Beneficiaries | Provided by |
+|---|---|---|
+| **Supplementary nutrition** (take-home rations, hot cooked meals) | Children 6 months–6 years, pregnant and lactating women, (adolescent girls under SAG in aspirational districts and the NE) | AWW/AWH |
+| **Pre-school non-formal education** (ECCE) | Children 3–6 years | AWW |
+| **Nutrition and health education** | Women 15–45 years | AWW with ANM/ASHA |
+| **Immunisation** | Children under 6 years, pregnant women | ANM (health system) |
+| **Health check-ups** | Children, pregnant and lactating women | ANM/MO (health system) |
+| **Referral services** | Children, pregnant and lactating women | Health system |
+- **Growth monitoring** – weighing children monthly and plotting on **WHO growth standards**, identifying **underweight, stunting and wasting**; using the **Poshan Tracker** app (real-time monitoring of beneficiaries).
+- **Convergence of AWW–ASHA–ANM ("AAA")**: the three front-line workers plan together, share **due lists**, jointly hold **Village Health, Sanitation and Nutrition Days (VHSND)** at the AWC (immunisation, ANC, growth monitoring, counselling, family planning), track pregnant women, newborns and malnourished children, and refer **severely acute malnourished (SAM)** children to **Nutritional Rehabilitation Centres (NRCs)**. **POSHAN Abhiyaan (2018)** strengthened this convergence (e.g. **Poshan Maah** every September).
+
+## 6. Village Health, Sanitation and Nutrition Committee (VHSNC)
+- Constituted under NRHM at the **revenue village level** as a **sub-committee of the Gram Panchayat**, to plan and monitor health, nutrition and sanitation at the village level and promote **community ownership**.
+- **Composition (guidelines)**: about **15 or more members**, with at least **50 % women** and representation of **SC, ST, OBC, minorities and marginalised groups**; includes the **elected Panchayat member** (often the chairperson – preferably a woman), **ASHA** (often member-secretary/convenor), **AWW**, ANM (special invitee), school teacher, SHG members, community-based organisations, and beneficiaries.
+- **Untied fund**: an annual grant of about **₹10,000** per VHSNC (under NHM) for local health actions – e.g. cleaning drains, emergency transport for poor patients, health camps, supporting nutrition for malnourished children, sanitation and water safety, VHSND arrangements.
+- **Functions**:
+  - Prepare a **Village Health Plan** based on community needs.
+  - **Monitor** services – ASHA, AWC, sub-centre, VHSNDs, school health; maintain a **village health register**.
+  - Organise **health awareness** campaigns and community action on **sanitation, water and nutrition**.
+  - Support **ASHAs** and address local barriers (e.g. transport for deliveries).
+  - Address **social determinants** – gender, caste discrimination, alcohol.
+  - **Monthly meetings**, records of decisions and expenditure (social audit).
+- **Urban equivalent**: **Mahila Arogya Samiti (MAS)** – a group of 10–12 women per 50–100 households in urban slums, with an annual untied grant (e.g. ₹5,000).
+- **Facility-level committees**: **Rogi Kalyan Samiti (RKS) / Hospital Management Society** at PHCs, CHCs and hospitals, and **Jan Arogya Samiti (JAS)** at Ayushman Arogya Mandirs – include community representatives and manage untied funds for facility improvement.
+
+## 7. Community-based monitoring (CBM) and accountability
+- **Community-based monitoring and planning (CBMP)** – introduced under NRHM's **community action for health** component – enables **communities and civil society** to **monitor public health services** against entitlements and standards, give feedback and participate in planning.
+- **Process**:
+  1. Form and train **monitoring and planning committees** at village (VHSNC), PHC, block, district and state levels, with NGOs as facilitators.
+  2. Inform communities about their **entitlements** (free services, JSY/JSSK, drugs, diagnostics, referral transport).
+  3. Collect information using **report cards** (green/yellow/red ratings), community surveys, facility visits, testimonies.
+  4. Hold **Jan Samvad / Jan Sunwai (public hearings)** where communities present findings to officials.
+  5. **Action planning** and follow-up; feedback to health authorities.
+- **Benefits**: improved availability of staff, drugs and services, reduced informal payments, greater responsiveness; **Maharashtra's CBMP** has been widely documented.
+- **Other accountability mechanisms**: **social audits**, **grievance redressal** (helplines such as **104**, NHM toll-free numbers, CPGRAMS), **citizen's charters**, **Mera Aspataal** (patient feedback app), RKS/JAS meetings.
+- **International**: community scorecards, participatory action research, and WHO's emphasis on **social participation** (WHA resolution 2024).
+
+## 8. Incentives and performance monitoring of ASHAs
+- ASHAs were designed as **honorary volunteers** compensated through **performance-based incentives** for specific tasks, plus (since **2018**) **fixed monthly payments** for routine and recurrent activities.
+- **Payment components (central NHM norms, with state top-ups)**:
+  - **Routine and recurring activities** – a fixed amount (increased to **₹2,000 per month** at the central level in 2018) for tasks such as maintaining village health registers, attending VHSNDs and meetings, preparing due lists, mobilising for immunisation and family planning.
+  - **Activity-based incentives** – e.g. **JSY** (for accompanying institutional deliveries – about ₹600 in rural high-focus states), **full immunisation** of a child, **HBNC visits** (₹250 for the full set), **HBYC visits**, TB treatment support (e.g. ₹1,000 for a drug-sensitive TB patient completing treatment), **NCD screening and follow-up** (CBAC, treatment adherence), family planning (spacing, sterilisation motivation), malaria case detection, leprosy case detection, pregnancy test kits, and others.
+  - **AAM-linked team-based incentives** under CPHC (shared with the CHO and MPWs) for achieving service delivery indicators.
+  - **States** add their own fixed honoraria (many states pay ₹5,000–10,000 or more per month in total).
+- **Performance monitoring**:
+  - **Indicators** (e.g. NHM's **10 functionality indicators** – percentage of newborns visited under HBNC, institutional deliveries escorted, children fully immunised, VHSND attendance, TB/malaria support, NCD screening coverage, VHSNC meetings, etc.).
+  - **ASHA diary/register** and **ASHA payment vouchers**; increasingly **digital records** (**ANMOL** for ANMs, **ASHA apps** in many states, NCD app, U-WIN).
+  - **Supportive supervision** by ASHA Facilitators (monthly cluster meetings, field visits, checklists); **ASHA Sammelan** (meetings) at PHCs.
+  - **Timely and transparent payments** – **Direct Benefit Transfer** to bank accounts; delays in payment demotivate ASHAs.
+  - **Grading** of ASHAs for targeted support and re-training (not punitive).
+- **Challenges**: workload, delays in payments, lack of recognition, safety during night visits, limited career progression – addressed through **career pathways** (e.g. ASHAs can become **ANMs, GNMs or ASHA Facilitators** through reserved seats and bridge courses in some states), recognition events and social security schemes.
+
+## Summary
+- CHWs are community members with shorter training who deliver promotive, preventive and basic curative services and link families to the health system; WHO recommends selection by the community, competency-based training, supervision, fair pay and integration.
+- ASHAs (one per 1,000 population) act as facilitators, link workers and providers – maternal and newborn care (HBNC, HBYC), family planning, TB, malaria, NCD enumeration and CBAC, drug kits and records – supported by ASHA Facilitators.
+- ANMs at sub-centres provide ANC, deliveries, immunisation, family planning, disease control and supervision; MPW (Male) focuses on communicable disease control, water and sanitation, and men's health.
+- Anganwadi Workers deliver the six ICDS services; AWW–ASHA–ANM convergence at VHSNDs improves nutrition and child health.
+- VHSNCs (50 % women, untied funds) plan and monitor village health; MAS in urban areas; RKS and JAS at facilities.
+- Community-based monitoring uses report cards and public hearings for accountability.
+- ASHAs receive fixed monthly payments plus activity-based incentives; performance is monitored through indicators, digital records and supportive supervision.
+
+## Check your understanding
+1. Define a community health worker and list four WHO recommendations for CHW programmes.
+2. What are the selection criteria for an ASHA?
+3. Describe the three roles of an ASHA with examples.
+4. List the HBNC visit schedule.
+5. What does an ASHA drug kit contain?
+6. List six responsibilities of an ANM.
+7. What are the main responsibilities of an MPW (Male)?
+8. List the six ICDS services and who provides each.
+9. What is the composition and role of a VHSNC, and how is its untied fund used?
+10. Describe the process of community-based monitoring.
+11. How are ASHAs paid, and how is their performance monitored?
+
+## Answers
+1. A community member, selected by and answerable to the community, with shorter training, who provides basic health services and links to the system. WHO recommends community selection, competency-based training and certification, supportive supervision, fair remuneration, contracts and career ladders, and integration into the health system.
+2. A woman resident of the village, preferably married, widowed or divorced, aged 25–45, educated up to Class 10 (relaxable), with good communication and leadership skills, selected through a community process.
+3. Facilitator/mobiliser (awareness, VHSND participation), link worker (escorting women for delivery, accessing entitlements), provider of basic services (ORS, contraceptives, HBNC, first aid).
+4. Days 3, 7, 14, 21, 28 and 42 after birth (plus day 1 for home births).
+5. Paracetamol, ORS, zinc, IFA, contraceptives (condoms, pills, emergency pills), pregnancy test kits, antimalarials and RDTs where applicable, cotrimoxazole in some states, dressing materials, thermometer.
+6. Any six: ANC check-ups and high-risk identification, normal deliveries, postnatal care, immunisation, family planning including IUCD insertion, adolescent health, disease control and surveillance, organising VHSNDs, supervising ASHAs, records and RCH portal entries.
+7. Communicable disease control (malaria, TB, leprosy, filariasis, dengue), vector control, water chlorination and sanitation, NCD screening of men, family planning motivation for men, health education, surveillance and records.
+8. Supplementary nutrition, pre-school education and nutrition and health education (by the AWW/AWH); immunisation, health check-ups and referral (by the health system – ANM/MO).
+9. About 15+ members, at least 50 % women, with representation of marginalised groups – Panchayat member, ASHA, AWW, ANM, teachers, SHGs; it prepares the village health plan, monitors services, promotes sanitation and nutrition and supports ASHAs; the untied fund (about ₹10,000 a year) is used for local health actions such as drain cleaning, emergency transport and nutrition support.
+10. Form and train committees, inform communities about entitlements, collect data using report cards and surveys, present findings at public hearings, prepare action plans and follow up.
+11. A fixed monthly amount for routine activities plus activity-based incentives (JSY, immunisation, HBNC, TB support, NCD tasks) and state top-ups, paid by DBT; performance is monitored using functionality indicators, registers and digital apps, and supportive supervision by ASHA Facilitators.
+
+=== Unit 4 – Services and Packages: Study Notes
+## What you will learn in this unit
+- Comprehensive Primary Health Care (CPHC) and the 12 service packages
+- Essential medicines and the free drugs initiative
+- Essential diagnostics and the free diagnostics initiative
+- Teleconsultation (eSanjeevani) and digital health
+- Wellness activities: yoga and health promotion at Ayushman Arogya Mandirs
+- International comparisons: essential packages and WHO lists
+
+> Why this matters to you: when people know that their nearest health centre offers free, good-quality care for most of their needs – from pregnancy to diabetes to mental health – they use it earlier, pay less and are referred appropriately. Understanding what each facility should provide helps you deliver, explain and advocate for these services.
+
+## 1. Comprehensive Primary Health Care (CPHC)
+- Earlier primary care in India focused mainly on **reproductive and child health** and **communicable diseases** (a "selective" approach). The **National Health Policy 2017** and **Ayushman Bharat (2018)** shifted to **Comprehensive Primary Health Care** – a wider range of services, continuity of care and health promotion, delivered at **Ayushman Arogya Mandirs** close to people.
+- **Key elements of CPHC**:
+  - **Population enumeration** and **empanelment** of every family to a team (ASHA, MPWs, CHO).
+  - **Risk assessment** (CBAC) and **screening**.
+  - **Expanded service packages** (below).
+  - **Continuum of care** – referral to higher facilities and **back-referral** for follow-up close to home.
+  - **Free essential medicines and diagnostics**.
+  - **Teleconsultation**.
+  - **Health promotion and wellness**.
+  - **IT systems** (family health records, ABHA IDs).
+  - **Community engagement** (Jan Arogya Samiti, VHSNC, MAS).
+
+## 2. The 12 CPHC service packages
+| No. | Service package | Examples of services at AAMs |
+|---|---|---|
+| **1** | **Care in pregnancy and childbirth** | ANC registration and check-ups, high-risk pregnancy identification and referral, normal delivery (at delivery points), PNC, IFA, calcium, deworming, Td |
+| **2** | **Neonatal and infant health care** | Newborn care, HBNC, breastfeeding support, immunisation, identifying sick newborns, low-birth-weight care, growth monitoring |
+| **3** | **Childhood and adolescent health care** | Immunisation, IMNCI (diarrhoea, pneumonia), nutrition (SAM/MAM identification), deworming, adolescent counselling (RKSK), WIFS, menstrual hygiene |
+| **4** | **Family planning, contraceptive services and other reproductive health care** | Counselling, condoms, pills, emergency contraception, injectables, IUCD, referral for sterilisation, RTI/STI management |
+| **5** | **Management of communicable diseases** including national health programmes | TB, leprosy, malaria, dengue, filariasis, hepatitis, HIV screening and referral |
+| **6** | **Management of common communicable diseases and general outpatient care for acute simple illnesses and minor ailments** | Fever, cough and cold, diarrhoea, skin infections, minor injuries |
+| **7** | **Screening, prevention, control and management of non-communicable diseases** | **Hypertension, diabetes, common cancers (oral, breast, cervical)**, COPD, CKD screening and follow-up |
+| **8** | **Care for common ophthalmic and ENT problems** | Vision testing, refractive error, cataract identification, ear discharge, hearing screening, wax |
+| **9** | **Basic oral health care** | Oral hygiene education, screening for caries and oral cancer, referral |
+| **10** | **Elderly and palliative health care services** | Geriatric assessment, falls prevention, home-based care for bedridden patients, palliative care, pain relief |
+| **11** | **Emergency medical services** including burns and trauma | First aid, stabilisation and referral (108), animal bites, poisoning, snakebite |
+| **12** | **Screening and basic management of mental health ailments** | Screening for depression, anxiety, psychosis, epilepsy, substance use; referral; follow-up (with Tele-MANAS and DMHP) |
+- **Implementation is phased** – packages 1–7 first, then the rest – with training of CHOs, ANMs and ASHAs, operational guidelines for each package, and referral linkages.
+- **Additional services** added at many AAMs: **TB Mukt Bharat**, **sickle cell disease screening** (National Sickle Cell Anaemia Elimination Mission, 2023 – screening of people up to 40 years in tribal areas), **Ayushman Bharat card (PM-JAY) enrolment**, ABHA ID creation, **climate-sensitive illness** awareness.
+- **AAMs also run health promotion days** (a calendar of about 39 health days, e.g. World Health Day, World TB Day, Yoga Day).
+
+## 3. Essential medicines and the free drugs initiative
+- **Essential medicines** (WHO) are those that **satisfy the priority health care needs** of a population, selected with regard to **disease prevalence, public health relevance, evidence of efficacy and safety, and comparative cost-effectiveness**; they should be **available at all times**, in adequate amounts, appropriate dosage forms, with assured quality, at affordable prices.
+- **WHO Model List of Essential Medicines** – first published in **1977**, updated every 2 years (the **23rd list in 2023**, about 500 medicines) plus a children's list; used by more than 150 countries to develop national lists.
+
+> In India: the **National List of Essential Medicines (NLEM)** – latest **NLEM 2022** with **384 medicines** – is categorised by level of care (primary, secondary, tertiary). Prices of NLEM medicines are controlled under the **Drugs (Prices Control) Order, 2013** by the **National Pharmaceutical Pricing Authority (NPPA)**.
+
+- **Free Drugs Service Initiative (NHM, 2015)**: states provide **free essential medicines** at all public health facilities, with **facility-level Essential Medicine Lists** (e.g. about **105 medicines at SHC-AAMs** and **172 at PHC-AAMs** under CPHC; more at CHCs and district hospitals).
+- **Supply chain**: **state medical services corporations** (e.g. Tamil Nadu Medical Services Corporation – a widely cited model, Rajasthan's **Mukhyamantri Nishulk Dawa Yojana**), centralised procurement, quality testing, **warehouses**, IT-based inventory systems (**DVDMS/e-Aushadhi**), indenting based on consumption, **buffer stocks**.
+- **Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)** – **Janaushadhi Kendras** (over 10,000–15,000 outlets) sell quality **generic medicines** at **50–90 % lower prices**.
+- **Rational use of medicines**: prescribing by **generic name**, standard treatment guidelines, avoiding unnecessary antibiotics and injections (antimicrobial resistance), patient counselling.
+- **Health worker role**: maintain **stock registers**, check **expiry dates** (FEFO), store medicines correctly (temperature, cold chain for vaccines and insulin), report **stock-outs** early, dispense with clear instructions, and record **adverse drug reactions** (PvPI).
+
+## 4. Essential diagnostics and the free diagnostics initiative
+- **WHO Model List of Essential In Vitro Diagnostics (EDL)** – first published in **2018** – lists tests needed at community, primary and referral levels.
+
+> In India: the **Free Diagnostics Service Initiative (FDSI, 2015)** and the **National Essential Diagnostics List (NEDL, ICMR 2019)** ensure free essential tests – e.g. about **14 tests at SHC-AAMs** and **63 at PHC-AAMs**, with more at CHCs and district hospitals – through in-house labs, **hub-and-spoke** sample transport, or **public–private partnerships**; free **X-ray and CT** services under PPP in many districts; **Integrated Public Health Laboratories** under PM-ABHIM.
+
+- **Examples at SHC-AAMs** (point-of-care tests): **haemoglobin**, **blood glucose**, **urine pregnancy test**, **urine dipstick (protein, sugar)**, **malaria RDT**, **dengue RDT** (in some states), **HIV and syphilis screening** (in pregnancy), **hepatitis B (HBsAg)**, **visual inspection with acetic acid (VIA)** by trained staff, sputum collection for TB, blood smear collection, **water quality testing** (H₂S strips).
+- **Examples at PHC-AAMs**: complete blood count, blood grouping, blood sugar, lipid profile, kidney and liver function tests, urine microscopy, sputum microscopy (and NAAT sample referral), typhoid tests, ECG (in some), and others.
+- **Quality**: internal quality control, external quality assessment (EQAS), calibration, safe sample collection and transport, **biomedical waste** management, timely reporting (SMS reports).
+
+## 5. Teleconsultation and digital health
+- **Teleconsultation/telemedicine**: providing health care at a distance using information and communication technology – improves **access** in remote areas, reduces travel and costs, supports **CHOs** with specialist advice, and enables follow-up.
+- **WHO Global Strategy on Digital Health (2020–2025)** encourages countries to adopt digital health solutions that are **people-centred, equitable, secure and interoperable**.
+
+> In India: **eSanjeevani** – the national telemedicine service of MoHFW – has two models: **eSanjeevani AB-HWC** (**provider-to-provider** – connecting CHOs at AAMs with doctors and specialists at hub hospitals) and **eSanjeevani OPD** (**patient-to-doctor** from home via a smartphone or computer). By 2024 it had provided **more than 25–30 crore consultations**, one of the largest telemedicine programmes in the world. The **Telemedicine Practice Guidelines (2020)** (Board of Governors/NMC) set rules – consent, identification of patient and doctor, documentation, which medicines can be prescribed remotely (Lists O, A, B; prohibited list for controlled drugs). **Tele-MANAS (14416)** provides tele-mental health. The **Ayushman Bharat Digital Mission (ABDM, 2021)** creates **ABHA** (14-digit health IDs), **Health Facility Registry**, **Healthcare Professionals Registry** and consent-based sharing of health records; **Aarogya Setu**, **CoWIN/U-WIN**, **Ni-kshay**, **NCD portal** and **RCH portal** are other digital platforms.
+
+- **Good teleconsultation practice at an AAM**:
+  1. Identify the patient (name, age, ABHA ID) and obtain **consent**.
+  2. Take a good **history** and **vital signs**; perform examinations as guided (photos of skin lesions, BP, glucose, SpO₂).
+  3. Present the case clearly to the doctor (e.g. using SBAR).
+  4. Follow the doctor's advice; **dispense medicines** from the AAM stock as e-prescribed; give clear instructions.
+  5. **Refer** physically when needed (emergencies, procedures, unclear diagnosis).
+  6. Document; schedule follow-up.
+  7. Maintain **privacy and confidentiality** (private space, secure systems).
+
+## 6. Wellness activities and health promotion at AAMs
+- AAMs aim to keep people healthy, not only to treat illness – **"wellness"** activities promote physical, mental and social well-being.
+- **Activities**:
+  - **Yoga sessions** – regular group sessions (e.g. the **Common Yoga Protocol** of the Ministry of AYUSH) led by trained CHOs, yoga instructors or AYUSH staff; **International Day of Yoga (21 June)**.
+  - **Meditation and stress management**, **pranayama** (breathing exercises).
+  - **Physical activity groups** – walking clubs, Zumba/aerobics, sports (Fit India).
+  - **Health promotion and counselling** – healthy diet (millets, less salt, sugar and oil – **Eat Right India**), tobacco and alcohol cessation, weight management, sleep hygiene, mental well-being, menstrual hygiene, sanitation.
+  - **Health calendar days** – World Health Day, World No Tobacco Day, World Hypertension Day, World Diabetes Day, Breastfeeding Week, Poshan Maah, World Mental Health Day, Swachhta days.
+  - **Community groups** – self-help groups, adolescent groups, senior citizens' groups, school health and wellness ambassadors (Ayushman Bharat School Health and Wellness Programme).
+  - **Kitchen gardens and herbal gardens** at AAMs; demonstrations of healthy cooking.
+- **Benefits**: reduced NCD risk, better mental health, social connection, community trust in the AAM, and earlier use of services.
+- **Monitoring**: number of wellness sessions held, participants, follow-up of risk factors (BP, weight, tobacco use).
+
+## 7. International comparisons
+- **Essential health service packages** define what services a health system guarantees – e.g. **WHO's UHC Compendium** (a database of about 4,000 interventions to help countries design packages), the **Disease Control Priorities (DCP3)** "essential UHC" package, and national packages such as **Thailand's Universal Coverage Scheme**, **Brazil's Family Health Strategy**, **Ethiopia's Health Extension Programme** packages and the **UK NHS primary care** contract.
+- **Common features** of strong PHC systems: **defined population** per team, **free or low-cost access** at the point of care, **essential medicines lists**, **gatekeeping and referral**, **continuity** with a known team, **multidisciplinary teams** (doctors, nurses, CHWs, pharmacists), **digital records**, and community participation.
+
+## Summary
+- CPHC expands primary care from RCH and communicable diseases to 12 service packages covering pregnancy and childbirth, newborns, children and adolescents, family planning, communicable diseases, acute illnesses, NCDs, eye and ENT, oral health, elderly and palliative care, emergencies, and mental health – delivered at Ayushman Arogya Mandirs.
+- Essential medicines (WHO list; India's NLEM 2022 with 384 medicines) are provided free through the Free Drugs Service Initiative (about 105 at SHC-AAMs and 172 at PHC-AAMs), supported by state supply chains; Janaushadhi Kendras sell affordable generics.
+- Free diagnostics (FDSI, NEDL) provide point-of-care tests at SHC-AAMs (about 14) and PHC-AAMs (about 63), with hub-and-spoke and PPP models.
+- eSanjeevani provides provider-to-provider and patient-to-doctor teleconsultation; ABDM builds digital health records with ABHA IDs; follow Telemedicine Practice Guidelines.
+- Wellness activities – yoga, meditation, physical activity, healthy eating and health days – keep communities healthy.
+
+## Check your understanding
+1. How does CPHC differ from earlier primary care in India?
+2. List the 12 CPHC service packages.
+3. Define essential medicines (WHO).
+4. How many medicines are in India's NLEM 2022, and who controls their prices?
+5. What is the Free Drugs Service Initiative, and how are medicines supplied?
+6. List eight point-of-care tests available at SHC-AAMs.
+7. Describe the two eSanjeevani models.
+8. List the steps of a good teleconsultation at an AAM.
+9. What is ABDM, and what is an ABHA ID?
+10. List six wellness activities at AAMs.
+
+## Answers
+1. Earlier care focused mainly on reproductive and child health and communicable diseases; CPHC provides a wider range of services (NCDs, mental health, eye, ENT, oral, elderly, palliative, emergency care) with enumeration, continuity, free medicines and diagnostics, teleconsultation and wellness, close to the community.
+2. Pregnancy and childbirth; neonatal and infant health; childhood and adolescent health; family planning and reproductive health; communicable diseases; acute simple illnesses; NCDs; eye and ENT; oral health; elderly and palliative care; emergency services including burns and trauma; mental health.
+3. Medicines that satisfy the priority health care needs of the population, selected for public health relevance, efficacy, safety and cost-effectiveness, which should be available at all times in adequate amounts, appropriate forms, assured quality and affordable prices.
+4. 384 medicines; the National Pharmaceutical Pricing Authority under the Drugs (Prices Control) Order, 2013.
+5. An NHM initiative to provide free essential medicines at all public facilities; medicines are procured centrally by state medical services corporations, quality tested, stored in warehouses and distributed using IT-based inventory systems.
+6. Any eight: haemoglobin, blood glucose, urine pregnancy test, urine dipstick, malaria RDT, dengue RDT, HIV and syphilis screening, HBsAg, VIA, sputum and blood smear collection, water quality testing.
+7. eSanjeevani AB-HWC – provider-to-provider (CHO at an AAM consults a doctor at a hub); eSanjeevani OPD – patient-to-doctor from home.
+8. Identify the patient and get consent, take history and vital signs, present the case clearly, follow advice and dispense medicines, refer physically when needed, document and schedule follow-up, maintain privacy.
+9. The Ayushman Bharat Digital Mission, which builds India's digital health ecosystem; ABHA is a 14-digit health ID used to link a person's health records with consent.
+10. Any six: yoga sessions, meditation and pranayama, walking and exercise groups, healthy diet counselling and cooking demonstrations, tobacco cessation counselling, health calendar days, community and school wellness groups, herbal/kitchen gardens.
+
+=== Unit 5 – Referral and Records: Study Notes
+## What you will learn in this unit
+- Referral pathways and the continuum of care
+- Referral transport
+- Family health registers and records
+- HMIS and the RCH portal
+- Supportive supervision
+
+> Why this matters to you: a primary care system only works if patients who need more care get to the right place in time – and come back for follow-up. Accurate registers and reports show who has been reached and who has been missed, and supportive supervision helps front-line workers do their best work.
+
+## 1. Referral pathways
+- **Referral** is the process by which a health worker **transfers responsibility for some aspect of a patient's care** to another, usually more specialised, health worker or facility, when the needs exceed the capacity of the current level.
+- **Types**:
+  - **Upward referral** – from a lower to a higher level (ASHA → SC/AAM → PHC → CHC/FRU → district hospital → medical college).
+  - **Back-referral (reverse referral)** – from a higher level back to primary care for **follow-up and continuity** (e.g. a diabetes patient stabilised at the district hospital returns to the AAM for monthly medicines and monitoring).
+  - **Horizontal (lateral) referral** – between facilities at the same level or to other services (e.g. to an NRC, ICTC, DEIC, One Stop Centre, social welfare).
+  - **Emergency referral** vs **elective (routine) referral**.
+  - **Self-referral** – patients bypassing primary care (common in India – leads to overcrowding of tertiary hospitals).
+- **A good referral system** (WHO) has:
+  - **Clear protocols** – when and where to refer for each condition (e.g. danger signs in pregnancy, newborns and children; IMNCI; NCD protocols).
+  - **Defined referral pathways** (facility mapping – which facility provides which service, 24×7 availability).
+  - **Pre-referral treatment and stabilisation** (e.g. first dose of antibiotics, ORS, magnesium sulphate for eclampsia, oxytocin for PPH, keeping a newborn warm – kangaroo mother care during transport, rectal artesunate).
+  - **Communication** with the receiving facility (phone/teleconsultation) before referral.
+  - **Referral slip** with essential information.
+  - **Transport** (below).
+  - **Feedback** from the receiving facility (counter-referral slip) and **follow-up** at the community level.
+  - **Monitoring** of referrals (registers, referral audits).
+- **Common barriers**: lack of transport, cost, distance, poor roads, lack of trust, social factors (needing permission from family members), unavailability of specialists or beds at referral facilities, lack of feedback, poor documentation.
+- **Common referral situations in primary care**:
+  - **Pregnancy danger signs**: vaginal bleeding, severe headache or blurred vision, convulsions, high BP, severe abdominal pain, fever, reduced fetal movements, leaking fluid, swelling of the face and hands, severe anaemia, prolonged labour.
+  - **Newborn danger signs**: not feeding well, convulsions, fast breathing (60+), chest in-drawing, temperature above 37.5 °C or below 35.5 °C, movement only when stimulated, jaundice on palms and soles, umbilical redness.
+  - **Child danger signs (IMNCI)**: unable to drink or breastfeed, vomiting everything, convulsions, lethargic or unconscious; severe pneumonia, severe dehydration, severe acute malnutrition with complications.
+  - **NCDs**: BP 180/110 or above with symptoms, uncontrolled diabetes, suspected cancer (lumps, non-healing ulcers, abnormal VIA), stroke signs, chest pain.
+  - **TB**, **mental health** (suicide risk), **trauma and emergencies** (108).
+
+### 1.1 The referral slip
+- **Contents**:
+  1. **Patient details**: name, age, sex, address, phone, **ABHA/ID/RCH number**, name of the accompanying person.
+  2. **Referring facility and health worker**: name, designation, contact number.
+  3. **Date and time** of referral.
+  4. **Receiving facility** and department.
+  5. **Reason for referral** and provisional diagnosis.
+  6. **Relevant history** and **findings** (vital signs, weight, investigations).
+  7. **Treatment given before referral** (drug, dose, time).
+  8. **Urgency** (emergency/urgent/routine) and **mode of transport**.
+  9. **Signature**.
+  10. **Counter-referral section** – for the receiving facility to record diagnosis, treatment and **follow-up advice** to be sent back.
+- Keep a **copy/entry in the referral register** (date, patient, reason, facility referred to, outcome, feedback received).
+
+## 2. Referral transport
+- Timely transport prevents delays – the "**three delays model**" (Thaddeus and Maine, 1994) explains maternal deaths: **delay 1 – in deciding to seek care**, **delay 2 – in reaching a facility** (transport), **delay 3 – in receiving adequate care** at the facility. Referral systems must address all three.
+
+> In India: emergency and referral transport under NHM includes –
+> - **Dial 108** – emergency response service (medical, police, fire in some states), with **Basic Life Support (BLS)** and **Advanced Life Support (ALS)** ambulances, free of cost; operated by states, often through public–private partnerships.
+> - **Dial 102** – **patient transport service**, mainly for **pregnant women and sick infants** – free **home-to-facility, inter-facility and drop-back home** transport under **Janani Shishu Suraksha Karyakram (JSSK)**.
+> - **112** – the integrated **Emergency Response Support System**.
+> - **Mobile Medical Units (MMUs)** for remote areas; **boat ambulances** in riverine areas; **bike ambulances** in difficult terrain; **Janani Express** and community-arranged vehicles (VHSNC untied funds).
+> - **JSSK (2011)** entitles all pregnant women delivering in public facilities and sick infants (later extended to 1 year) to **free delivery and caesarean section, drugs, diagnostics, diet, blood and transport** – no out-of-pocket expenses.
+
+- **Health worker role**: know the numbers and how to call; give clear location details (landmarks); prepare the patient (pre-referral treatment, referral slip, documents, ABHA/PM-JAY card); ensure someone accompanies; keep the patient warm, positioned safely, monitored; inform the receiving facility; record the referral and follow up.
+
+## 3. Family health registers and records
+- **Why records matter**: to know **who lives in the area** and what they need, plan services, track **due lists** (immunisation, ANC, NCD follow-up), avoid missing anyone, monitor progress and report.
+- **Population enumeration and family folders (CPHC)**:
+  - ASHAs (with MPWs) **enumerate every household and individual** in their area – name, age, sex, relationship, ABHA ID, Aadhaar (optional), phone, socio-economic details, disabilities, chronic conditions, pregnancy, children, vaccination status, risk factors.
+  - Each family gets a **family health folder** (paper or digital) kept at the AAM; individuals aged 30+ undergo **CBAC**; data are entered in the **NCD/CPHC app**.
+  - Updated regularly – births, deaths, migration, new marriages.
+- **Key registers at the community and sub-centre level**:
+| Register | Contents |
+|---|---|
+| **Village Health Register (ASHA)** | Households, members, eligible couples, pregnant women, births, deaths, immunisation, NCD screening and follow-up |
+| **Eligible Couple Register (ECR)** | Married couples with the wife aged **15–49**, number of children, contraceptive use, unmet need |
+| **Maternal and Child Health (MCH) register / RCH register** | Pregnancy registration, ANC visits and findings, high-risk factors, delivery details, PNC, newborn details, immunisation |
+| **Immunisation register / due list** | Children and pregnant women due for each vaccine; U-WIN digital records |
+| **Birth and death register** | Vital events in the area (supports civil registration within 21 days) |
+| **NCD register** | People screened, diagnosed, on treatment, follow-up, control status |
+| **TB, malaria, leprosy registers** | Presumptive cases, tests, treatment and outcomes |
+| **Stock register** | Medicines, vaccines, contraceptives, consumables – receipts, issues, balance, expiry |
+| **OPD register (AAM)** | Daily patients, diagnosis, treatment, referrals |
+| **Referral register** | Patients referred, reason, place, outcome, feedback |
+| **VHSND / meeting registers** | Attendance and services provided; VHSNC minutes and expenditure |
+- **Mother and Child Protection (MCP) Card**: a **joint MoHFW–MoWCD card** kept by the family – records pregnancy care, delivery, newborn care, immunisation, growth charts and key messages; links health and ICDS services.
+- **Good record-keeping**: complete, accurate, legible, up to date; consistent IDs; **confidentiality** (secure storage, limited access); reconcile paper and digital entries; use records to prepare **due lists** for each VHSND and home visit.
+
+## 4. HMIS and the RCH portal
+- **Health Management Information System (HMIS)** – launched in **2008** under NRHM – a **web-based portal** where **every public facility** (and some private facilities) reports **monthly aggregated data** on service delivery: ANC, deliveries, PNC, immunisation, family planning, child health, disease programmes, OPD/IPD, laboratory tests, deaths, infrastructure and stocks. Data are validated at block and district levels and used for **monitoring indicators** (e.g. full immunisation coverage, institutional deliveries) and **planning (Programme Implementation Plans)**. (See also *Hospital Statistics & Health Reporting*.)
+- **Reproductive and Child Health (RCH) portal** – formerly the **Mother and Child Tracking System (MCTS, 2009)** – a **name-based tracking system**:
+  - Each pregnant woman and child receives a **unique RCH ID**.
+  - Records **pregnancy registration, ANC visits, high-risk status, delivery, PNC**, child **immunisation** and growth, family planning.
+  - Generates **work plans and due lists** for ANMs and ASHAs; sends **SMS reminders** to beneficiaries (e.g. through **Kilkari** voice messages – weekly audio messages on pregnancy and child care to families' mobile phones – and **Mobile Academy** training for ASHAs).
+  - Used to track **JSY payments** and identify left-outs and drop-outs.
+- **ANMOL (ANM Online)** – a **tablet-based app** for ANMs to enter and update RCH data in real time.
+- **U-WIN (2023–24)** – digital registration and tracking of **every vaccination** of pregnant women and children (like CoWIN), issuing digital vaccination certificates.
+- **Other portals**: **Ni-kshay** (TB), **NCD portal** (CPHC), **IHIP** (disease surveillance), **eSanjeevani** (teleconsultation), **Poshan Tracker** (ICDS), **PM-JAY TMS**.
+- **Data quality and use**: enter data on time, check for completeness and consistency, validate with registers, avoid double entry, **analyse data at the local level** (e.g. which households missed vaccines, which villages have low institutional delivery) and **act on it** (targeted home visits, VHSND planning, community meetings).
+
+## 5. Supportive supervision
+- **Supportive supervision** is a process that **promotes quality performance** of health workers through **mentoring, joint problem-solving and two-way communication**, rather than inspection and fault-finding.
+| Traditional supervision | Supportive supervision |
+|---|---|
+| Inspection, fault-finding, blame | **Mentoring, coaching**, joint problem-solving |
+| One-way, top-down orders | **Two-way communication**, listening |
+| Irregular, focused on records | **Regular, planned**, focused on **performance and quality of care** |
+| Supervisor as "boss" | Supervisor as **facilitator and resource** |
+| Little feedback | **Constructive feedback**, recognition of good work |
+| Problems escalated without support | **On-the-spot solutions**, follow-up of agreed actions, help with supplies and systems |
+- **Steps of a supportive supervision visit**:
+  1. **Plan**: review previous visit reports, data (HMIS, due lists), set objectives, prepare a **checklist** (e.g. NHM supportive supervision checklists for SCs, PHCs, ASHAs, VHSNDs), inform the team.
+  2. **Conduct the visit**: greet and build rapport; **observe** service delivery (e.g. ANC check-up, immunisation session, cold chain, counselling, infection prevention); review records and stocks; **talk to clients** and community members (exit interviews); identify strengths and gaps.
+  3. **On-the-job training**: demonstrate correct practices, coach, update knowledge.
+  4. **Joint problem-solving**: discuss findings with the team; agree on **action points** with responsibility and deadlines; identify support needed from higher levels (staff, drugs, equipment, funds).
+  5. **Feedback**: constructive – start with positives, be specific, focus on actions not persons.
+  6. **Document**: complete the checklist and report; share with the team and higher authorities.
+  7. **Follow up**: track progress on agreed actions at the next visit; escalate unresolved system problems.
+- **Who supervises whom (examples)**: ASHA Facilitator → ASHAs; **ANM/CHO** → ASHAs; **LHV** → ANMs; **Health Assistant (Male)** → MPWs (M); **Medical Officer (PHC)** → the whole PHC team; Block and District Programme Managers → facilities; **District/State quality teams** → NQAS assessment.
+- **Tools**: checklists, **mobile apps** for supervision (e.g. in many states), dashboards, **peer review**, quality improvement cycles (PDSA), **monthly review meetings** at PHC/block levels.
+- **Benefits**: better quality of care, improved data quality, higher motivation and retention, problems solved faster.
+
+## Summary
+- Referral transfers care to a higher (or other) level when needed; good systems have protocols, facility mapping, pre-referral treatment, communication, referral slips, transport, feedback (counter-referral) and follow-up; back-referral returns patients to primary care for continuity.
+- The three delays model shows why transport and quality at facilities matter; in India, 108 (emergency), 102 (JSSK patient transport) and 112 support referral.
+- Population enumeration, family folders and registers (village health register, eligible couple, MCH/RCH, immunisation, NCD, stock, referral) underpin planning and due lists; the MCP card links health and nutrition.
+- HMIS collects monthly facility data; the RCH portal and ANMOL track each mother and child by name; U-WIN records vaccinations; data must be accurate and used locally.
+- Supportive supervision replaces inspection with mentoring, joint problem-solving, feedback and follow-up, using checklists and data.
+
+## Check your understanding
+1. Define referral and list four types.
+2. What are the features of a good referral system?
+3. List the contents of a referral slip.
+4. Explain the three delays model.
+5. What is the difference between the 108 and 102 services, and what does JSSK provide?
+6. Why is population enumeration important in CPHC?
+7. What is an eligible couple register?
+8. What is the MCP card?
+9. Compare HMIS and the RCH portal.
+10. Give five differences between traditional and supportive supervision.
+11. List the steps of a supportive supervision visit.
+
+## Answers
+1. Transferring responsibility for some aspect of a patient's care to another, usually more specialised, worker or facility; types – upward, back (reverse), horizontal, emergency/elective (and self-referral).
+2. Clear protocols, defined pathways and facility mapping, pre-referral stabilisation, communication with the receiving facility, referral slips, transport, counter-referral feedback, community follow-up and monitoring.
+3. Patient details and ID, referring facility and worker, date and time, receiving facility, reason and provisional diagnosis, history and findings, pre-referral treatment, urgency and transport, signature, and a counter-referral section.
+4. Delays in deciding to seek care, in reaching a facility, and in receiving adequate care at the facility – each contributes to maternal (and other) deaths.
+5. 108 is the free emergency ambulance service; 102 is free patient transport mainly for pregnant women and sick infants. JSSK provides free delivery and caesarean section, drugs, diagnostics, diet, blood and transport for pregnant women and sick infants in public facilities.
+6. It ensures every household and person is known and empanelled, allowing risk assessment, due lists, continuity of care and that no one is missed.
+7. A register of married couples where the wife is aged 15–49, recording children and contraceptive use, used for family planning services.
+8. The Mother and Child Protection Card – a joint health–ICDS card kept by the family recording pregnancy care, delivery, newborn care, immunisation, growth and key messages.
+9. HMIS collects monthly aggregated service data from each facility; the RCH portal is a name-based system tracking each pregnant woman and child with a unique ID and generating due lists.
+10. Traditional – inspection and blame, one-way, irregular, record-focused, little feedback; supportive – mentoring, two-way communication, planned and regular, performance-focused, constructive feedback and joint problem-solving.
+11. Plan (review data, checklist), conduct the visit (observe, review records, talk to clients), on-the-job training, joint problem-solving with action points, constructive feedback, documentation, and follow-up.
+
+=== Practical Guide – Primary Health Care & Health System
+## How to use this guide
+Complete these activities during field postings to sub-centres, Ayushman Arogya Mandirs, PHCs and the community under supervision. Respect families' privacy and obtain consent before collecting information. Your trainer signs each item when you complete it competently. Critical items are marked ★.
+
+## 1. Visit to a sub-centre/AAM and PHC
+- ★ Observes and describes the structure, staffing, services (12 CPHC packages), medicines and diagnostics available at a sub-centre/AAM and a PHC, comparing them with IPHS 2022 norms.
+- Observes a VHSND, an immunisation session, an NCD screening session, a teleconsultation (eSanjeevani) and a wellness (yoga) session.
+- Interviews an ASHA, ANM, CHO, MPW and Anganwadi Worker about their roles, challenges and support.
+- Attends a VHSNC, Jan Arogya Samiti or Rogi Kalyan Samiti meeting (where possible) and records the decisions.
+
+## 2. Family health survey
+- ★ Conducts a family health survey of at least 10 households using a structured format (members, ages, education, occupation, income, housing, water and sanitation, immunisation, ANC, contraception, chronic illnesses, disabilities, risk factors, health-seeking behaviour).
+- ★ Completes CBAC for members aged 30 and above and identifies people needing screening or referral.
+- Analyses the survey findings and presents a simple community diagnosis with priority problems.
+
+## 3. Preparing a referral slip
+- ★ Prepares complete referral slips for case scenarios (e.g. a pregnant woman with danger signs, a sick newborn, a person with BP 190/115 and headache), including pre-referral treatment and transport arrangements (108/102).
+- Maintains a referral register entry and describes how counter-referral feedback is followed up.
+
+## 4. Village health register exercise
+- ★ Updates a sample village health register and eligible couple register from survey data, and prepares due lists for ANC, immunisation and NCD follow-up.
+- Fills in a sample HMIS monthly format and an RCH portal data sheet (or practice version) and checks data for errors.
+- Uses a supportive supervision checklist during a mock supervision visit and gives constructive feedback.
+
+## Self-check: am I ready?
+- I can explain the concept, principles and history of PHC, UHC and SDG 3.
+- I understand the structure of India's rural and urban health system and IPHS norms.
+- I know the roles of ASHAs, ANMs, MPWs, Anganwadi Workers and community committees, and how they work together.
+- I can describe CPHC service packages, free medicines and diagnostics, teleconsultation and wellness activities.
+- I can make appropriate referrals, keep accurate records and reports, and take part in supportive supervision.

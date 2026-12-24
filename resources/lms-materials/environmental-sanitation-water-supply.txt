@@ -1,0 +1,661 @@
+SUBJECT: Environmental Sanitation & Water Supply
+
+=== Unit 1 – Water Supply: Study Notes
+## What you will learn in this unit
+- Sources of water and their safety
+- Water-related diseases and how they spread
+- Drinking-water quality standards (WHO and BIS IS 10500)
+- Collecting water samples for physical, chemical and bacteriological tests
+- Household water treatment and safe storage
+
+> Why this matters to you: about 2.1 billion people still lack safely managed drinking water, and unsafe water, sanitation and hygiene cause more than 1 million deaths a year, mostly from diarrhoea. Health inspectors, sanitary workers and community health staff are the people who find contaminated sources, test water and teach families to make it safe.
+
+## 1. Sources of water
+| Source | Examples | Quality and risks |
+|---|---|---|
+| **Rain water** | Roof harvesting, rain tanks | Fairly pure at first, but picks up dust, bird droppings and roof contaminants; needs first-flush diversion, covered storage and cleaning |
+| **Surface water** | Rivers, streams, lakes, ponds, reservoirs, canals | **Most likely to be contaminated** by sewage, animal waste, industrial and agricultural run-off; always needs treatment |
+| **Ground water – shallow** | Dug wells, shallow hand pumps | Can be contaminated by nearby latrines, soak pits, drains and animal sheds |
+| **Ground water – deep** | Tube wells, bore wells, deep hand pumps, springs | Usually **bacteriologically safer** (filtered by soil), but may contain **excess fluoride, arsenic, iron, nitrate, salinity** |
+| **Piped supply** | Treated municipal water | Safe at the plant, but can be contaminated in the network through **leaking pipes, intermittent supply and illegal connections** |
+| **Other** | Tanker water, packaged drinking water, water kiosks | Quality varies; check licences and storage |
+
+- **Safe distances (common guideline)**: wells or hand pumps should be at least **15 m (50 feet)** from latrines, soak pits and cattle sheds, and preferably **uphill**.
+- **Sanitary protection of wells**: a raised **parapet wall** (about 1 m), a sloping **cement platform** around it (at least 1–2 m) with a drain, a **cover**, a **hand pump** or a dedicated bucket and rope (no individual buckets), and no washing or bathing near the well.
+
+## 2. Water-related diseases
+| Group | How they spread | Examples |
+|---|---|---|
+| **Water-borne** | **Drinking** contaminated water (faecal–oral) | **Cholera, typhoid, hepatitis A and E, bacillary dysentery, amoebiasis, giardiasis, rotavirus, polio** |
+| **Water-washed (water-scarce)** | **Too little water** for personal hygiene | **Scabies, trachoma, skin infections**, louse-borne typhus, diarrhoea |
+| **Water-based** | A parasite spends part of its life cycle in an **aquatic host** | **Guinea worm (dracunculiasis – eradicated in India in 2000)**, schistosomiasis |
+| **Water-related vector-borne** | **Insects breeding in water** | **Malaria, dengue, chikungunya, filariasis, JE** |
+| **Chemical** | Toxic chemicals in water | **Fluorosis** (fluoride), **arsenicosis** (arsenic), **methaemoglobinaemia ("blue baby")** (nitrate), lead poisoning |
+
+- **Fluorosis**: **dental fluorosis** (mottled, brown-stained teeth) above about **1.5 mg/L** of fluoride; **skeletal fluorosis** (bone pain, stiffness, deformities) with long exposure to higher levels.
+- **Arsenicosis**: skin pigmentation and thickening of the palms and soles (keratosis), cancers of the skin, lung and bladder.
+
+> In India: high fluoride affects ground water in parts of Rajasthan, Andhra Pradesh, Telangana, Gujarat, Karnataka and other states; arsenic affects the Ganga–Brahmaputra plains (West Bengal, Bihar, Uttar Pradesh, Assam, Jharkhand). The **National Programme for Prevention and Control of Fluorosis (NPPCF)** supports diagnosis and management.
+
+## 3. Water quality standards
+- **Safe drinking water** must be **free from disease-causing organisms and harmful chemicals**, and acceptable in **colour, taste and odour**.
+- **WHO Guidelines for Drinking-water Quality (4th edition, with addenda)** are the international reference. They recommend **water safety plans** (Unit 2) and **health-based targets**.
+- **Key parameters**:
+| Parameter | WHO guideline / BIS IS 10500:2012 acceptable limit | Notes |
+|---|---|---|
+| **E. coli or thermotolerant coliforms** | **Must not be detectable in any 100 mL sample** | The main indicator of **faecal contamination** |
+| **Total coliforms** | Not detectable in 100 mL (BIS) | Indicator of general contamination/treatment failure |
+| **Turbidity** | **1 NTU** acceptable (BIS; 5 NTU permissible) | Cloudiness protects germs from chlorine |
+| **pH** | **6.5–8.5** | Affects chlorine effectiveness and corrosion |
+| **Total dissolved solids (TDS)** | **500 mg/L** acceptable (2,000 permissible without alternative) | Taste; salinity |
+| **Fluoride** | **1.0 mg/L** acceptable, 1.5 mg/L permissible (BIS); WHO guideline 1.5 mg/L | Higher levels cause fluorosis |
+| **Arsenic** | **0.01 mg/L** (10 µg/L) | Carcinogen |
+| **Nitrate** | **45 mg/L** as NO₃ (BIS); WHO 50 mg/L | Methaemoglobinaemia in infants |
+| **Iron** | **1.0 mg/L** (BIS, amended) | Taste, staining |
+| **Lead** | **0.01 mg/L** | Toxic to the brain, especially in children |
+| **Residual free chlorine** | **At least 0.2 mg/L** at the consumer's tap (BIS); **0.5 mg/L** at the point of supply/during outbreaks | Shows the water is protected against re-contamination; WHO suggests at least 0.2 and up to about 0.5 mg/L |
+- **BIS IS 10500:2012** gives an **acceptable limit** and, for some parameters, a **permissible limit in the absence of an alternative source**.
+
+## 4. Water sampling
+### 4.1 General principles
+- **Use the right container** for each test, **label** it (source, location, date, time, collector, sample number), fill in the **request form** with field observations (e.g. residual chlorine, weather, nearby pollution), and **transport quickly** (bacteriological samples in a **cool box at 4–10 °C**, analysed **within 6 hours**, at most 24 hours).
+- **Sanitary inspection** at the same time – note risks such as cracked platforms, nearby latrines, stagnant water and open wells.
+
+### 4.2 Bacteriological samples
+- Use a **sterile glass or plastic bottle** (about 200–300 mL), usually containing **sodium thiosulphate** to neutralise chlorine. **Do not rinse the bottle**; do not touch the inside of the bottle or cap.
+- **From a tap**: remove any attachments; clean the tap outlet; **flame or disinfect the tap** (e.g. with a spirit swab or flame if metal); open fully and let water run for **2–3 minutes**, then reduce the flow and fill the bottle, leaving an **air space** of about 2–3 cm; cap immediately.
+- **From a well or tank**: tie a weighted sterile bottle to a clean string; lower it into the water **without touching the walls**; let it fill below the surface; raise it, pour off a little to leave an air space, and cap.
+- **From a river or pond**: hold the bottle near its base, plunge it neck downwards about **20–30 cm below the surface**, tilt it to fill with the mouth facing the current; avoid surface scum and the bank.
+- **Laboratory methods**: **multiple-tube (MPN – most probable number)** method or **membrane filtration**; field kits with **H₂S strips** (a black colour in 24–48 hours indicates faecal contamination) or portable incubators for E. coli testing.
+
+### 4.3 Physical and chemical samples
+- Use a **clean 1–2 litre plastic (polyethylene) bottle**; rinse it **three times with the water to be sampled**; fill completely (no air space for most chemical tests); seal and label.
+- **Field tests** (with **field test kits (FTKs)**): pH, turbidity, residual chlorine, fluoride, nitrate, iron, hardness, chloride, TDS (meter), arsenic (kits).
+- **Positive field test results are confirmed** at a district or state water testing laboratory.
+
+> In India: under the **Jal Jeevan Mission (JJM, 2019)** – which aims to give every rural household a functional tap connection – **five women in every village** are trained to test water with field test kits, and results are entered on the **Water Quality Management Information System (WQMIS)**. A network of district and state **NABL-accredited water testing laboratories** confirms results.
+
+## 5. Household water treatment and safe storage (HWTS)
+- **Treat water at home** when the source is unsafe – WHO recommends HWTS as an effective way to reduce diarrhoea.
+| Method | How to do it | Notes |
+|---|---|---|
+| **Boiling** | Bring water to a **rolling boil for at least 1 minute** (3 minutes at high altitudes above 2,000 m); cool covered | Kills all pathogens; uses fuel; does not remove chemicals; flat taste (aerate by pouring) |
+| **Chlorination** | **Chlorine tablets** (e.g. NaDCC tablets – one tablet per specified volume, such as **1 tablet for 20 litres**) or liquid chlorine/bleach solution; wait **30 minutes** before drinking | Cheap; gives residual protection; less effective in turbid water (filter first); follow product instructions |
+| **Filtration** | Ceramic candle filters, biosand filters, membrane filters; cloth filtration (folded sari cloth) removes some particles and copepods | Clean candles regularly; candles must be undamaged; many filters do not remove all viruses unless combined with chlorination |
+| **Solar disinfection (SODIS)** | Fill clear **PET bottles** (up to 2 litres) with clear water and expose to full sunlight for **6 hours** (2 days if cloudy) | Free; only for low-turbidity water; small volumes |
+| **Flocculation–disinfection sachets** | Powder that settles dirt and chlorinates | Useful for very turbid water and emergencies |
+| **Reverse osmosis (RO) and UV purifiers** | Electric household units | Remove dissolved salts (RO) or kill germs (UV); RO wastes water and removes useful minerals; UV needs clear water and electricity |
+- **Safe storage**: a **clean, covered container with a narrow mouth or a tap**; clean it regularly; **do not dip hands or cups** into the water – use a long-handled ladle or pour; keep it off the floor and away from children and animals.
+- **Combine** with handwashing with soap and safe sanitation for the greatest health benefit.
+
+## Summary
+- Surface water is most at risk; deep ground water is usually bacteriologically safer but may contain fluoride, arsenic, nitrate or iron. Protect wells with platforms, parapets, covers and distance from latrines.
+- Water-related diseases include water-borne (cholera, typhoid, hepatitis), water-washed (scabies, trachoma), water-based (guinea worm), vector-borne (malaria, dengue) and chemical (fluorosis, arsenicosis) diseases.
+- Safe water has no detectable E. coli in 100 mL; know key limits from WHO and BIS IS 10500 (turbidity 1 NTU, pH 6.5–8.5, fluoride 1.0–1.5 mg/L, arsenic 0.01 mg/L, nitrate 45 mg/L, residual chlorine at least 0.2 mg/L).
+- Collect bacteriological samples aseptically in sterile bottles with an air space and test within 6 hours; chemical samples in clean bottles rinsed with the sample.
+- Household treatment (boiling, chlorination, filtration, SODIS) and safe storage greatly reduce disease.
+
+## Check your understanding
+1. Compare the safety of surface water and deep ground water.
+2. List four features of a sanitary well.
+3. Classify these diseases: cholera, scabies, guinea worm, dengue, fluorosis.
+4. What is the main indicator of faecal contamination, and what is the standard?
+5. What is the BIS acceptable limit for fluoride, and what happens above 1.5 mg/L?
+6. Describe how to collect a bacteriological water sample from a tap.
+7. How should chemical water samples differ from bacteriological samples?
+8. What is an H₂S strip test?
+9. Describe three household water treatment methods.
+10. Give four rules for safe storage of drinking water at home.
+
+## Answers
+1. Surface water is easily contaminated by sewage and run-off and always needs treatment; deep ground water is usually safer from germs but may contain harmful chemicals such as fluoride or arsenic.
+2. Raised parapet wall, sloping cement platform with a drain, cover, hand pump or common bucket, at least 15 m from latrines and uphill.
+3. Cholera – water-borne; scabies – water-washed; guinea worm – water-based; dengue – water-related vector-borne; fluorosis – chemical.
+4. E. coli (thermotolerant coliforms); none detectable in any 100 mL sample.
+5. 1.0 mg/L (permissible 1.5); above 1.5 mg/L dental fluorosis, and with long exposure to higher levels skeletal fluorosis.
+6. Remove attachments, clean and flame/disinfect the tap, run water for 2–3 minutes, reduce the flow, fill a sterile bottle (with thiosulphate) without rinsing or touching inside, leave an air space, cap, label, and send in a cool box within 6 hours.
+7. Use a clean (not necessarily sterile) bottle rinsed three times with the sample water, filled completely without an air space.
+8. A simple field test in which a strip in a bottle of water turns black within 24–48 hours if faecal (hydrogen sulphide-producing) bacteria are present.
+9. Any three: boiling for at least 1 minute; chlorination with tablets and 30 minutes' wait; filtration; SODIS (6 hours of sunlight in clear PET bottles).
+10. Covered container with a narrow mouth or tap; clean it regularly; no dipping of hands or cups; keep it off the floor and away from children and animals.
+
+=== Unit 2 – Water Purification: Study Notes
+## What you will learn in this unit
+- Large-scale water purification: storage, filtration and disinfection
+- Slow sand and rapid sand filters
+- Chlorination: chlorine demand, break-point chlorination and residual chlorine
+- Testing residual chlorine
+- Disinfection of wells and tanks
+- Emergency water supply
+- Water safety plans (WHO)
+
+> Why this matters to you: a single failure in treatment or a leaking pipe can expose thousands of people to contaminated water in a day – many large outbreaks of hepatitis E, typhoid and cholera have started this way. Knowing how water is purified and how to check chlorine lets you spot failures early and act.
+
+## 1. Large-scale purification – overview
+- **Typical steps in a conventional treatment plant**: **intake → screening → (pre-chlorination/aeration) → storage/sedimentation → coagulation and flocculation → sedimentation (clarification) → filtration → disinfection → storage → distribution**.
+
+## 2. Storage
+- Storing raw water in reservoirs for some days gives **natural purification**:
+  - **Physical**: suspended matter settles (about 90 % reduction in turbidity in a week).
+  - **Chemical**: oxidation of organic matter.
+  - **Biological**: the number of pathogenic bacteria falls sharply (up to about 90 % in a week).
+- **Disadvantage**: algae growth and taste and odour problems with long storage.
+
+## 3. Coagulation, flocculation and sedimentation
+- **Coagulants** such as **alum (aluminium sulphate)**, ferric salts or poly-aluminium chloride (PAC) are added; they neutralise the charges on fine particles so they clump into **flocs** (with gentle mixing – flocculation).
+- Flocs **settle** in sedimentation tanks, carrying many bacteria and particles with them.
+- Natural coagulants such as **Moringa oleifera seeds** and the traditional **nirmali (Strychnos potatorum) seeds** have been used in villages.
+
+## 4. Filtration
+| Feature | **Slow sand filter** ("biological" or English filter) | **Rapid sand filter** ("mechanical" or American filter) |
+|---|---|---|
+| **Rate of filtration** | **Slow** – about **2–3 million litres per acre per day** (0.1–0.4 m³/m²/hour) | **Rapid** – about **200 million litres per acre per day** (about 40–50 times faster) |
+| **Pre-treatment** | Plain sedimentation | **Coagulation and rapid sedimentation required** |
+| **Sand size** | Fine (0.2–0.3 mm) | Coarser (0.4–0.7 mm) |
+| **Key mechanism** | **"Vital layer" (schmutzdecke)** – a slimy biological layer of algae, bacteria and protozoa on the sand surface that traps and destroys germs | Mainly mechanical trapping of flocs |
+| **Cleaning** | **Scraping** the top 1–2 cm of sand every few weeks or months | **Backwashing** daily (water and air forced upwards) |
+| **Bacterial removal** | **99.9 %** or more | 98–99 % |
+| **Space and cost** | Large land area, low running costs, simple to operate | Small area, higher running and skill costs |
+| **Use** | Small towns, rural schemes | Cities, large plants |
+- **Filtration alone does not make water fully safe** – disinfection is still needed.
+- **Membrane filtration** (micro-, ultra-, nano-filtration, reverse osmosis) is used in modern plants and for desalination or removing specific chemicals.
+- **Defluoridation**: the **Nalgonda technique** (alum and lime) developed in India, activated alumina filters, and RO. **Arsenic removal**: adsorption filters, coagulation with iron, community arsenic removal plants.
+
+## 5. Disinfection and chlorination
+- **Requirements of a good disinfectant**: kills pathogens in reasonable contact time at the water's temperature and pH; safe for people at the doses used; leaves a **residual** to protect against re-contamination; cheap, easily available and easy to measure.
+- **Chlorine** meets these best and is the most widely used method. Others: **ozone**, **UV radiation** (no residual), **chloramines**, chlorine dioxide.
+
+### 5.1 How chlorine works
+- Chlorine reacts with water to form **hypochlorous acid (HOCl)** – the most effective disinfecting form – and hypochlorite ions (OCl⁻). HOCl predominates at **pH below about 7.5**, so chlorination works best in **slightly acidic to neutral water**.
+- **Chlorine demand**: the amount of chlorine used up by organic matter, ammonia, iron and other substances before any residual is left.
+- **Free residual chlorine**: chlorine remaining as HOCl and OCl⁻ after the demand is satisfied – this is what protects the water.
+- **Combined chlorine**: chlorine combined with ammonia (chloramines) – a weaker disinfectant.
+
+### 5.2 Rules of chlorination
+1. Water should be **clear** (low turbidity) – particles protect germs.
+2. **Determine the chlorine demand** of the water.
+3. **Contact period of at least 30 minutes** (for free chlorine) before use.
+4. **Free residual chlorine of 0.5 mg/L** after 30 minutes of contact at the treatment point (the minimum recommended at the plant; at least **0.2 mg/L at the farthest tap**).
+5. **Chlorine dose = chlorine demand + free residual chlorine** required.
+
+### 5.3 Break-point chlorination
+- As increasing doses of chlorine are added to water containing ammonia and organic matter:
+  1. Chlorine first reacts with reducing substances – **no residual**.
+  2. It then forms **chloramines** – **combined residual rises**.
+  3. More chlorine destroys the chloramines – the **residual falls**.
+  4. The lowest point is the **break-point**; beyond it, every extra unit of chlorine appears as **free residual chlorine**.
+- Chlorinating **beyond the break-point** ensures free residual chlorine, better disinfection and fewer taste and odour problems.
+- **Super-chlorination**: adding a high dose of chlorine and then **dechlorinating** – used for heavily polluted water or emergencies.
+
+### 5.4 Methods of chlorinating
+- **Chlorine gas** with a **chlorinator** (large plants) – efficient and cheap but hazardous (needs trained staff, leak detectors).
+- **Bleaching powder (chlorinated lime)** – contains about **33 % available chlorine** when fresh (loses strength on exposure to air, light and moisture – store in closed, dark containers in a cool dry place).
+- **Sodium hypochlorite solution**, **high-test hypochlorite (HTH – about 60–70 % available chlorine)** and **chlorine tablets (NaDCC)**.
+
+### 5.5 Testing residual chlorine
+- **Orthotoluidine (OT) test**: add **0.1 mL (2–3 drops) of OT reagent to 1 mL of water** (or as per kit, e.g. 10 drops to 10 mL); a **yellow colour** develops; compare with standard colours – read **within 10 seconds for free chlorine** and after **15–20 minutes for total chlorine** (free + combined). OT reagent is toxic – handle carefully.
+- **DPD (N,N-diethyl-p-phenylenediamine) test**: tablets or powder give a **pink/red** colour; read with a **comparator or digital colorimeter** – now the preferred method (WHO).
+- **Chloroscope** or test strips in the field.
+- Test residual chlorine **daily** at the plant and **regularly at taps** throughout the distribution network, especially at the ends of the network and in outbreak areas.
+
+## 6. Disinfection of wells and tanks
+### 6.1 Well disinfection (bleaching powder method)
+1. **Find the volume of water** in the well:
+   - Volume (litres) = **3.14 × r² × h × 1,000**, where r = radius in metres and h = depth of water in metres (or use **(3.14 × d² × h ÷ 4) × 1,000**, where d = diameter).
+   - Example: diameter 2 m (r = 1 m), water depth 4 m → 3.14 × 1 × 4 × 1,000 = **12,560 litres**.
+2. **Find the chlorine demand** of the water – with **Horrock's apparatus**, which uses a series of cups with increasing amounts of bleaching powder solution and a starch–iodide indicator to find the dose that gives a residual (or follow local tables). A rough guide for routine disinfection is about **2.5 g of good-quality bleaching powder per 1,000 litres** to give about 0.5 mg/L residual.
+3. **Calculate the amount** of bleaching powder needed for the well's volume (e.g. 12,560 litres × 2.5 g ÷ 1,000 ≈ **31 g**). In outbreaks, higher doses (super-chlorination) may be used.
+4. **Dissolve** the bleaching powder in a bucket of water to make a **thin paste**, add more water, stir and let the lime settle for about **10 minutes**; pour the **clear supernatant** into the well (discard the sediment).
+5. **Mix** by lowering and raising the bucket several times.
+6. Leave a **contact period of at least 1 hour** before use.
+7. **Test residual chlorine** (OT/DPD) – it should be about **0.5 mg/L**; if not, repeat.
+8. Wells are usually disinfected **once a week** routinely and **more often (daily or every other day) during outbreaks**.
+- **Pot chlorinators**: a double earthen pot or a perforated plastic container filled with bleaching powder and coarse sand, lowered into the well – releases chlorine slowly for about **1–3 weeks** (in wells with about 1,000–1,500 litres daily draw).
+
+### 6.2 Overhead and storage tanks
+- **Clean tanks at least every 6 months** (and after floods or contamination): empty the tank, remove sludge, scrub walls and floor, rinse, **disinfect with a strong chlorine solution** (e.g. about **50 mg/L** with a contact time of several hours, or as per local guidelines), drain and refill, then check residual chlorine before use. Keep tanks **covered** and **mosquito-proof**; record the date of cleaning.
+- **New or repaired pipelines** are flushed and disinfected (e.g. about 50 mg/L chlorine for 24 hours) before use.
+
+## 7. Emergency water supply
+- **Disasters** (floods, earthquakes, cyclones, displacement camps) damage water sources and increase disease risk.
+- **Sphere minimum standards** (humanitarian): at least **15 litres per person per day** for drinking, cooking and basic hygiene; water points within **500 m** of households; queuing time under 30 minutes; **maximum 250 people per tap** (with a flow of 7.5 L/min); **no faecal coliforms per 100 mL** at the point of delivery; **free residual chlorine 0.2–0.5 mg/L** at the tap.
+- **Priorities**: provide enough water first, then improve quality; protect existing sources; **bulk chlorination** of tankers and storage tanks; **household chlorine tablets** with instructions; boil-water advisories; **safe water containers** (10–20 litre jerrycans with lids) distributed to families; regular residual chlorine monitoring.
+- After floods, **disinfect wells and tanks** before use (pump out, clean, super-chlorinate, test).
+
+## 8. Water safety plans (WHO)
+- A **water safety plan (WSP)** is a **comprehensive risk assessment and risk management approach** covering all steps of water supply **"from catchment to consumer"** – recommended by WHO as the most effective way to ensure safe drinking water.
+- **Main steps**:
+  1. **Assemble a team** (operators, managers, health staff, community).
+  2. **Describe the water supply system** (catchment, treatment, storage, distribution, users).
+  3. **Identify hazards and hazardous events** and **assess risks** (e.g. sewage in the catchment, filter failure, low pressure in pipes allowing back-siphonage, open tanks).
+  4. **Identify control measures** and validate them.
+  5. **Develop an improvement plan**.
+  6. **Monitor control measures** (e.g. residual chlorine, turbidity).
+  7. **Verify** effectiveness (water quality testing, audits, consumer complaints).
+  8. **Prepare management procedures** for normal and emergency conditions.
+  9. **Develop supporting programmes** (training, hygiene, maintenance).
+  10. **Plan and carry out periodic review** (and after incidents).
+- **Sanitation safety plans (SSPs)** apply the same approach to sanitation systems.
+
+> In India: the **CPHEEO (Central Public Health and Environmental Engineering Organisation) Manual on Water Supply and Treatment** guides design and operation; **Jal Jeevan Mission** promotes village action plans and source sustainability; urban water supply is supported under **AMRUT 2.0**.
+
+## Summary
+- Large-scale purification uses storage, coagulation and sedimentation, filtration and disinfection.
+- Slow sand filters work through the biological vital layer and remove 99.9 % of bacteria; rapid sand filters need coagulation and backwashing but treat large volumes quickly.
+- Chlorination is the main disinfection method: clear water, determine demand, 30 minutes' contact, 0.5 mg/L free residual at the plant and at least 0.2 mg/L at the tap; chlorinate beyond the break-point.
+- Test residual chlorine with DPD (preferred) or OT.
+- Disinfect wells by calculating volume and dose of bleaching powder (about 2.5 g per 1,000 litres routinely), adding the clear supernatant, waiting 1 hour and testing for 0.5 mg/L residual; clean tanks every 6 months.
+- In emergencies: at least 15 litres per person per day, no faecal coliforms, 0.2–0.5 mg/L residual chlorine.
+- Water safety plans manage risks from catchment to consumer.
+
+## Check your understanding
+1. List the steps in conventional large-scale water treatment.
+2. What is the "vital layer", and in which filter is it found?
+3. Give four differences between slow and rapid sand filters.
+4. State the rules of chlorination.
+5. Explain break-point chlorination.
+6. How is the OT test performed and read?
+7. Calculate the volume of water in a well 1.5 m in diameter with 6 m of water, and the amount of bleaching powder needed at 2.5 g per 1,000 litres.
+8. Why is only the clear supernatant of bleaching powder solution poured into a well?
+9. What are the Sphere minimum standards for emergency water quantity and quality?
+10. What is a water safety plan?
+
+## Answers
+1. Intake, screening, storage, coagulation and flocculation, sedimentation, filtration, disinfection, storage and distribution.
+2. A slimy biological layer of algae, bacteria and protozoa on the sand surface of a slow sand filter, which traps and destroys germs.
+3. Slow: slow rate, plain sedimentation, fine sand, vital layer, scraping, 99.9 % bacterial removal, large area. Rapid: 40–50 times faster, coagulation needed, coarser sand, backwashing, 98–99 % removal, small area.
+4. Clear water; determine chlorine demand; at least 30 minutes' contact; free residual of 0.5 mg/L after contact (at least 0.2 mg/L at the tap); dose = demand + residual.
+5. As chlorine is added, it first reacts with reducing substances, then forms chloramines (combined residual rises), then destroys them (residual falls to the break-point); beyond this point, added chlorine appears as free residual chlorine.
+6. Add the OT reagent to the water sample (e.g. 0.1 mL to 1 mL); a yellow colour develops; compare with standards within 10 seconds for free chlorine and after 15–20 minutes for total chlorine.
+7. Radius 0.75 m: 3.14 × 0.75² × 6 × 1,000 = 3.14 × 0.5625 × 6,000 ≈ 10,598 litres; bleaching powder ≈ 10,598 × 2.5 ÷ 1,000 ≈ 26.5 g.
+8. The sediment (lime) is useless for disinfection and makes the water turbid.
+9. At least 15 litres per person per day; no faecal coliforms per 100 mL at delivery; free residual chlorine 0.2–0.5 mg/L at the tap.
+10. A comprehensive risk assessment and management approach covering all steps of water supply from catchment to consumer, recommended by WHO.
+
+=== Unit 3 – Excreta Disposal and Sewage: Study Notes
+## What you will learn in this unit
+- Why safe excreta disposal matters
+- Types of sanitary latrines
+- The septic tank
+- Sewerage and sewage treatment basics
+- Open defecation free (ODF) status and the Swachh Bharat Mission
+- Faecal sludge management
+
+> Why this matters to you: one gram of faeces can contain millions of viruses and bacteria and thousands of parasite eggs. Toilets are the first barrier in the F-diagram – but a toilet only protects health if the faeces are safely contained, emptied, transported and treated. Health and sanitation workers help communities build, use and maintain safe systems.
+
+## 1. Importance of safe excreta disposal
+- Unsafe disposal spreads **diarrhoeal diseases, typhoid, cholera, hepatitis A and E, polio, intestinal worms (roundworm, hookworm, whipworm), schistosomiasis** and **trachoma** (flies).
+- Repeated diarrhoea and worm infections contribute to **child stunting** and **anaemia**.
+- Open defecation also affects **women's safety and dignity**.
+- **The sanitation chain (service chain)**: **containment (toilet and pit/tank) → emptying → transport → treatment → safe disposal or reuse**. The **SDG 6.2** target is **safely managed sanitation** for all, where excreta are safely disposed of in situ or treated off-site.
+
+## 2. Requirements of a sanitary latrine
+- **Faeces must not contaminate** surface soil, ground water or surface water.
+- **No access for flies or animals** to the excreta.
+- **No handling of fresh excreta**; if unavoidable, minimise it.
+- **Free from odours** and unsightly conditions.
+- **Simple, cheap, easy to use and maintain**, acceptable to users (including children, older people and people with disabilities – handrails, ramps, seats).
+- **Water for anal cleansing and handwashing** with soap nearby; privacy; a light and a door with an inside latch.
+
+## 3. Types of latrines
+| Type | Description | Notes |
+|---|---|---|
+| **Simple pit latrine** | A hole in the ground with a squatting slab | Cheap; flies and smell; risk of ground water pollution; not considered "improved" without a slab |
+| **Bore-hole latrine** | A narrow bore (about 40 cm diameter, 4–8 m deep) | Fills quickly; risk of ground water contamination |
+| **Ventilated improved pit (VIP) latrine** | A pit with a **vent pipe** (screened with fly-proof mesh) that removes smells and traps flies attracted to the light at the top | Fewer flies and odours; dark interior needed |
+| **Pour-flush (water-seal) latrine** | A pan with a **U-shaped water seal (trap)** of about **2 cm (20 mm)** depth that prevents flies and smell; flushed with 1–3 litres of water | Common in India; connected to pits or septic tanks |
+| **Twin-pit pour-flush latrine** | Two leach pits used **alternately** – when one is full (in about **3–5 years** for a family of 5–6), the junction chamber directs flow to the second; the first pit's contents become **safe, odourless manure** after about 1–2 years of rest | **Recommended by WHO and Swachh Bharat Mission for rural areas**; pits at least **1 m apart** and preferably **10 m or more from water sources** (3 m minimum in some guidelines, depending on soil and ground water) |
+| **Septic tank latrine** | Pour-flush or cistern-flush toilet draining to a septic tank with a soak pit | For houses and institutions without sewers |
+| **Ecological sanitation (EcoSan) / urine-diverting dry toilet (UDDT)** | Urine and faeces collected separately; faeces dried with ash or soil | Useful in water-scarce or high-water-table areas; produces fertiliser |
+| **Bio-toilet/bio-digester toilet** | Anaerobic bacteria digest waste (DRDO technology) | Used in **Indian Railways** trains and some high-altitude or flood-prone areas |
+| **Sewered flush toilet** | Connected to a sewer network | Safest when the sewage is treated |
+
+- **Elevated or raised pits** are used in **flood-prone or high-water-table areas**.
+- **Manual scavenging** – manual cleaning of dry latrines, pits and sewers – is **illegal and a violation of human dignity**.
+
+> In India: the **Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013** bans manual scavenging and hazardous manual cleaning of sewers and septic tanks without protective gear; mechanised cleaning is promoted under the **NAMASTE scheme** (National Action for Mechanised Sanitation Ecosystem, 2023).
+
+## 4. The septic tank
+- A **watertight underground chamber** (usually two compartments) where sewage from a house or institution is **retained for about 24–48 hours (1–3 days)**.
+- **How it works**:
+  - **Solids settle** to form **sludge** at the bottom; grease and light materials float as **scum**.
+  - **Anaerobic bacteria** digest the organic solids (reducing volume, producing gases).
+  - The partly treated liquid (**effluent**) flows out through a **T-pipe** to a **soak pit** or **drain field (leach field)**, where it is further treated by the soil.
+- **Design points**: at least **1.2 m deep liquid** (common minimum), adequate capacity per user (e.g. about 70–100 litres per person plus sludge storage), **inlet and outlet T-pipes**, a **vent pipe** (to release gases), inspection covers, located at least **15–20 m from wells** and downhill.
+- **Maintenance**: **desludge every 2–3 years** (or when the sludge and scum fill about one-third of the tank) using **mechanical vacuum trucks (cesspool vehicles)**, never by manual entry – septic tanks contain **toxic gases (hydrogen sulphide, methane)** that have killed many workers. Do not put chemicals, oils, plastics, sanitary pads or excess detergents into toilets; leave some sludge as a seed for bacteria.
+- **Effluent and sludge are still infectious** – they must be treated, not discharged into open drains or water bodies.
+
+## 5. Sewerage and sewage treatment – basics
+- **Sewage** = wastewater from toilets (**black water**), kitchens and bathrooms (**sullage/grey water**), plus some industrial waste and storm water (in combined systems). It is about **99.9 % water** and **0.1 % solids**, but highly infectious and rich in organic matter.
+- **Sewerage** is the network of underground pipes (sewers) that carries sewage to treatment; **separate systems** carry sewage and storm water in different pipes; **combined systems** carry both.
+- **Strength of sewage**: measured by **biochemical oxygen demand (BOD)** – the oxygen used by micro-organisms to break down organic matter in 5 days at 20 °C (BOD₅). Domestic sewage BOD is about **200–300 mg/L**. **Chemical oxygen demand (COD)** and **suspended solids** are also measured.
+- **Sewage treatment plant (STP) stages**:
+| Stage | Process | Removes |
+|---|---|---|
+| **Preliminary** | **Screening** (rags, plastics), **grit chambers** (sand, grit), grease traps | Large solids, grit |
+| **Primary** | **Primary sedimentation tanks** – solids settle as primary sludge | About 30–40 % BOD, 50–70 % suspended solids |
+| **Secondary (biological)** | **Activated sludge process** (aeration with microbes), **trickling filters**, sequencing batch reactors, **oxidation ponds/waste stabilisation ponds** (cheap, for small towns), **UASB reactors** | Most remaining organic matter (BOD reduced by about 85–95 %) |
+| **Tertiary (advanced)** | Filtration, **disinfection (chlorination, UV)**, nutrient removal | Pathogens, nitrogen, phosphorus – for reuse |
+| **Sludge treatment** | Thickening, **anaerobic digestion** (biogas), drying beds, composting | Produces biogas and manure |
+- **Effluent discharge standards** are set by pollution control boards (in India, for example, BOD below about **10–30 mg/L** depending on location and new norms; faecal coliforms limits).
+- **Treated wastewater** can be reused for irrigation, industry and flushing – reducing pressure on fresh water.
+
+## 6. Open defecation free (ODF) and Swachh Bharat Mission
+- **ODF** means **no visible faeces in the environment** and **every household and institution uses a safe technology option** for disposal of faeces.
+- **Community-Led Total Sanitation (CLTS)**: a participatory approach that triggers communities to recognise the problem ("walk of shame", **faeces calculation**, **mapping of defecation areas**, demonstrating how faeces reach food) so they decide collectively to end open defecation, rather than relying only on toilet subsidies.
+- **Behaviour change** is as important as construction – toilets must be **used by all family members, all the time**, and maintained.
+
+> In India: the **Swachh Bharat Mission (SBM)** launched on **2 October 2014** built more than **10 crore (100 million) household toilets**, and all villages declared themselves **ODF by 2 October 2019**. **SBM-Grameen Phase II (2020–2025/26)** focuses on **ODF Plus** – sustaining ODF and adding **solid and liquid waste management** (grey water, faecal sludge, plastic waste, biodegradable waste – e.g. **GOBARdhan**) with village categories ODF Plus Aspiring, Rising and Model. **SBM-Urban 2.0** aims for **garbage-free cities** and safe wastewater management; **Swachh Survekshan** ranks cities on cleanliness. ODF verification uses third-party checks, and **ODF+** and **ODF++** (urban) include safe faecal sludge management.
+
+## 7. Faecal sludge management (FSM)
+- **Faecal sludge** = the material that accumulates in **pits and septic tanks** in non-sewered areas (about **60 %** of India's urban households depend on on-site systems).
+- **FSM chain**: **safe containment → scheduled/regular emptying by mechanised vehicles → safe transport → treatment at a faecal sludge treatment plant (FSTP) or co-treatment at an STP → safe reuse or disposal**.
+- **Treatment methods**: **planted drying beds**, **unplanted drying beds**, settling-thickening tanks, **co-composting** with organic solid waste, anaerobic digestion, **mobile treatment units**.
+- **Health and safety**: workers must use **PPE** (gloves, boots, masks, coveralls), mechanised equipment, gas detectors; **never enter tanks** without safety measures; immunisation (tetanus, hepatitis A/B where available) and health check-ups.
+- **Dangers of unsafe practice**: dumping of sludge in rivers, drains, fields or open land; contamination of water and crops.
+
+> In India: the **National Policy on Faecal Sludge and Septage Management (FSSM), 2017** guides cities; Odisha, Maharashtra, Tamil Nadu and other states have built many FSTPs, and many towns offer **scheduled desludging** services.
+
+## Summary
+- Safe excreta disposal blocks faecal–oral and worm transmission; the whole sanitation chain (containment, emptying, transport, treatment, disposal) must be safe.
+- Sanitary latrines prevent contamination of soil and water and access by flies; types include VIP, pour-flush water-seal, twin-pit (recommended for rural India), septic tank, EcoSan and bio-toilets.
+- Septic tanks retain sewage 1–3 days for settling and anaerobic digestion; effluent goes to a soak pit; desludge every 2–3 years by machine – never manual entry.
+- Sewage treatment: preliminary (screening, grit), primary (sedimentation), secondary (biological – activated sludge, ponds), tertiary (disinfection) and sludge treatment; BOD measures strength.
+- ODF means no visible faeces and safe toilet use by all; CLTS and Swachh Bharat Mission (ODF Plus) drive behaviour change and waste management.
+- Faecal sludge management makes on-site sanitation safe through mechanised emptying and treatment.
+
+## Check your understanding
+1. List the five steps of the sanitation chain.
+2. State five requirements of a sanitary latrine.
+3. How does a VIP latrine reduce flies and odour?
+4. Explain how a twin-pit latrine works and why it is recommended.
+5. How does a septic tank work, and how often should it be desludged?
+6. Why must workers never enter septic tanks without protection?
+7. What is BOD?
+8. Describe the stages of sewage treatment.
+9. Define ODF and describe CLTS.
+10. What does ODF Plus add?
+
+## Answers
+1. Containment, emptying, transport, treatment, safe disposal or reuse.
+2. Any five: no contamination of soil or water, no access for flies or animals, no handling of fresh excreta, no odour, simple and cheap, acceptable and accessible, water and soap nearby, privacy.
+3. A screened vent pipe draws air and smell out of the pit; flies are attracted to the light at the top of the pipe and are trapped by the mesh.
+4. Two leach pits are used alternately; when one fills, flow is switched to the other; the contents of the resting pit decompose into safe manure. It is cheap, needs little water and avoids handling fresh faeces.
+5. Solids settle as sludge and are digested by anaerobic bacteria, scum floats, and the clarified effluent goes to a soak pit; desludge every 2–3 years by machine.
+6. Septic tanks contain toxic and asphyxiating gases such as hydrogen sulphide and methane, which have killed many workers; manual entry is also illegal in India.
+7. Biochemical oxygen demand – the oxygen used by micro-organisms to break down organic matter in water over 5 days at 20 °C; a measure of pollution strength.
+8. Preliminary (screening, grit removal), primary sedimentation, secondary biological treatment (activated sludge, trickling filters, ponds), tertiary treatment (filtration, disinfection, nutrient removal) and sludge treatment.
+9. ODF – no visible faeces in the environment and all households and institutions use safe toilets. CLTS – a participatory approach that triggers communities (mapping, faeces calculation, shame and disgust) to collectively end open defecation.
+10. Sustaining ODF plus solid and liquid waste management (grey water, faecal sludge, plastic and biodegradable waste) and visual cleanliness.
+
+=== Unit 4 – Drainage, Housing and Air: Study Notes
+## What you will learn in this unit
+- Storm water and sullage drainage
+- Housing standards and the health effects of poor housing
+- Overcrowding
+- Ventilation and lighting
+- Indoor and outdoor air pollution
+- Noise pollution
+
+> Why this matters to you: where people live shapes their health. Stagnant drains breed mosquitoes, crowded rooms spread TB and respiratory infections, smoky kitchens damage lungs, and noise disturbs sleep and raises blood pressure. Environmental health staff inspect housing, drains and air, and advise families and local bodies on improvements.
+
+## 1. Drainage
+- **Storm water drainage**: removes **rain water** from roads and settlements to prevent **flooding, water-logging and mosquito breeding**.
+- **Sullage (grey water)**: waste water from **kitchens, bathrooms and washing** – it contains soap, food particles, oils and some germs; if it stagnates it breeds **Culex mosquitoes** (filariasis), causes smells and muddy, slippery surfaces.
+- **Types of drains**: open (surface) drains – cheap but easily blocked and polluted; covered drains; underground pipes.
+- **Good drains** are **lined (cement)**, with a **smooth surface**, adequate **slope** (gradient) for self-cleansing velocity, a **semicircular or U-shaped bottom**, covers where possible, and **regular cleaning** (no dumping of solid waste).
+- **Household disposal of sullage**: **soak pit** (a pit filled with stones/brickbats with a grease trap, where grey water soaks into the soil – used in villages), **kitchen gardens** (grey water used for plants), connection to drains or sewers.
+- **Soak pit**: about **1 m × 1 m × 1 m** (or a circular pit), filled with **graded stones (larger at the bottom)**, with a covered top and an inlet pipe through a silt/grease chamber; located at least about **10 m from wells**; not suitable where the ground water is high or the soil is clayey.
+
+> In India: SBM-Grameen Phase II supports **community and household soak pits, magic pits and grey water management** structures in villages.
+
+## 2. Housing and health
+- WHO defines healthy housing as shelter that supports **physical, mental and social well-being** – a sense of home, safety, privacy and community.
+- **Health problems linked with poor housing**: **respiratory infections and TB** (overcrowding, poor ventilation), **asthma** (damp, mould, dust mites, smoke), **diarrhoea and worms** (no safe water or toilet), **vector-borne diseases** (stagnant water, no screens), **injuries** (falls, fires, burns, electrical faults), **heat and cold stress**, **lead poisoning** (old paint), **mental stress** (crowding, noise, insecurity), **carbon monoxide poisoning** (unvented heaters, charcoal braziers).
+- **WHO Housing and Health Guidelines (2018)** recommend: preventing **crowding**; indoor temperatures that protect against cold (at least about **18 °C**) and heat (heat action plans); **injury hazard reduction** (stairs, windows); **accessible housing** for people with disabilities; and reducing **damp, mould, radon, lead, asbestos and indoor air pollution**.
+- **Criteria for healthful housing (examples from public health texts)**:
+  - **Site**: elevated, well drained, away from industrial pollution, breeding places and noise.
+  - **Structure**: strong walls and roof, **damp-proof** floor and walls (plinth at least about 2–3 feet/60–90 cm above ground), impervious floor.
+  - **Rooms**: adequate number and size (e.g. at least about **9.5 m² floor area** per living room in Indian guidelines), height about **3 m** (10 feet) in hot climates.
+  - **Windows**: **window area at least 1/5 of the floor area** (and doors and windows together about 2/5); windows opening to the outside.
+  - **Kitchen**: separate, with a chimney or ventilation; **safe water supply**, **sanitary latrine**, drainage, safe disposal of solid waste.
+  - **Lighting**: **daylight factor at least 1 %** in living rooms (traditional standard), electric lighting.
+  - **Protection** from rodents and insects (screens, sealed gaps); safe electrical wiring; fire safety.
+
+## 3. Overcrowding
+- **Overcrowding** means too many people in a house or room for the space available – it increases the spread of **TB, respiratory infections, meningitis, skin diseases (scabies)**, accidents, lack of privacy, stress and domestic violence.
+- **Indicators**:
+  - **Persons per room**: commonly, **more than 2 persons per room** indicates overcrowding (e.g. 1 room – 2 persons; 2 rooms – 3; 3 rooms – 5; 4 rooms – 7; 5 or more – 10, with 2 more per additional room – a traditional standard).
+  - **Floor space per person**: about **50–110 square feet (4.5–10 m²)** depending on age, in traditional standards (e.g. at least 110 sq ft for a room for 2 persons; children under 10 counted as half).
+  - **Sex separation**: persons over 10 years of opposite sex (other than married couples) should not have to sleep in the same room.
+- **Urban slums and informal settlements** are often severely overcrowded.
+
+> In India: the **Pradhan Mantri Awas Yojana** (Gramin and Urban) supports pucca housing with basic amenities (toilet, LPG, electricity, water) for poor households.
+
+## 4. Ventilation and lighting
+- **Ventilation** replaces stale indoor air with fresh outdoor air, removing **heat, moisture, odours, carbon dioxide, pollutants and airborne germs**.
+- **Natural ventilation**: windows, doors, cross-ventilation (openings on opposite walls), ventilators near the ceiling (hot air rises – "stack effect"), wind.
+- **Mechanical ventilation**: exhaust fans (kitchens, toilets), air conditioning with fresh air intake, **negative-pressure rooms** in hospitals.
+- **Standards**: about **1,000–1,500 cubic feet** of air space per person in older standards; **air changes**: living rooms about **2–3 air changes per hour**; **hospital airborne isolation rooms at least 12 air changes per hour**; OTs about 20 or more; WHO's natural ventilation guideline for health-care settings suggests about **60 litres/second/patient** in general wards and **160 L/s/patient** in airborne precaution rooms.
+- **Indicators of poor ventilation**: stuffiness, condensation, smells, **CO₂ above about 1,000 ppm** (indoor CO₂ meters are used to check classrooms and clinics).
+- **Lighting**: good **natural light** reduces accidents and eye strain, improves mood, and sunlight helps dry damp spaces; artificial lighting levels are set for tasks (e.g. offices about 300–500 lux, operating theatres much higher).
+- **Effects of poor lighting**: eye strain, headaches, accidents, poor work performance.
+
+## 5. Air pollution
+### 5.1 Indoor (household) air pollution
+- **Sources**: **cooking and heating with solid fuels** (wood, dung, crop waste, coal) and kerosene in open fires or simple stoves; **tobacco smoke**; incense and mosquito coils; building materials (formaldehyde); **damp and mould**; **radon** (in some regions); unvented heaters (**carbon monoxide**).
+- **Health effects**: **pneumonia in children** (about half of pneumonia deaths in children under 5 in low-income settings are linked to household air pollution), **COPD**, **lung cancer**, **stroke and heart disease**, **cataract**, low birth weight; **CO poisoning** (headache, dizziness, confusion, collapse, death).
+- WHO estimates about **3.2 million deaths a year** from household air pollution.
+- **Solutions**: **clean fuels** (LPG, biogas, electricity, solar); **improved cookstoves** with chimneys; **cooking outdoors or in a well-ventilated separate kitchen**; keeping children away from smoke; **smoke-free homes**; never using charcoal braziers or generators indoors.
+
+### 5.2 Outdoor (ambient) air pollution
+- **Sources**: **vehicles**, **industries and power plants**, **construction and road dust**, **burning of crop residues and garbage**, brick kilns, diesel generators, firecrackers, and natural sources (dust storms, forest fires).
+- **Main pollutants**: **particulate matter (PM10 and PM2.5)** – the most harmful; **nitrogen dioxide (NO₂)**, **sulphur dioxide (SO₂)**, **ozone (O₃)**, **carbon monoxide (CO)**, lead, ammonia.
+- **Health effects**: **asthma attacks, COPD, lung cancer, heart attacks, stroke, low birth weight, reduced lung growth in children**; WHO estimates about **4.2 million deaths a year** from ambient air pollution (and about 6.7–7 million combined with household pollution).
+- **WHO Air Quality Guidelines (2021)**: **PM2.5** annual mean **5 µg/m³**, 24-hour mean **15 µg/m³**; **PM10** annual **15 µg/m³**, 24-hour **45 µg/m³**; NO₂ annual **10 µg/m³**.
+
+> In India: the **National Ambient Air Quality Standards (NAAQS, 2009)** set PM2.5 at **40 µg/m³ (annual)** and **60 µg/m³ (24-hour)**, and PM10 at **60 and 100 µg/m³**. The **National Clean Air Programme (NCAP, 2019)** aims to cut particulate levels in non-attainment cities by **up to 40 % by 2025–26** (against 2017). The **Graded Response Action Plan (GRAP)** in Delhi-NCR triggers actions as pollution rises. **Pradhan Mantri Ujjwala Yojana** provides LPG connections to poor households.
+
+- **Protective advice** on high-pollution days: stay indoors with windows closed, avoid outdoor exercise and traffic routes, use **well-fitted N95/FFP2 masks** outdoors for vulnerable people, keep reliever inhalers handy, use air purifiers where affordable, avoid burning waste.
+
+## 6. Noise pollution
+- **Noise** is unwanted sound, measured in **decibels (dB(A))** – a logarithmic scale (an increase of 10 dB is perceived as roughly **twice as loud**).
+- **Examples**: whisper about 30 dB; normal conversation about **60 dB**; heavy traffic about 80–85 dB; motorcycle about 90–95 dB; firecrackers and loudspeakers 100–130 dB; **pain threshold about 120–140 dB**.
+- **Health effects**:
+  - **Auditory**: **noise-induced hearing loss** (permanent, from long exposure above about **85 dB(A) for 8 hours**), **tinnitus**, temporary threshold shift; acoustic trauma from very loud sudden noise.
+  - **Non-auditory**: **sleep disturbance**, **annoyance and stress**, **raised blood pressure and heart disease**, poor concentration and learning in children, accidents (masking warning signals).
+- **WHO Environmental Noise Guidelines (2018)** recommend, for example, road traffic noise below **53 dB L_den** and below **45 dB at night**; **WHO safe listening**: limit personal audio devices (e.g. 80 dB for adults for up to 40 hours a week).
+- **Control**: at the **source** (quieter machines, silencers, maintenance, traffic management, bans on pressure horns), along the **path** (barriers, distance, green belts, sound insulation), and at the **receiver** (**ear plugs and ear muffs**, limiting exposure time, audiometry for workers).
+
+> In India: the **Noise Pollution (Regulation and Control) Rules, 2000** set ambient limits – **silence zones** (within 100 m of hospitals, schools and courts) **50 dB(A) by day and 40 dB(A) by night**; residential 55/45; commercial 65/55; industrial 75/70. **Loudspeakers are not allowed at night (10 pm – 6 am)** except in closed spaces or with specific permission.
+
+## Summary
+- Drains remove storm water and sullage; good drains are lined, sloped and cleaned; soak pits manage household grey water.
+- Poor housing causes respiratory infections, TB, asthma, injuries, vector-borne and diarrhoeal diseases and stress; follow WHO Housing and Health Guidelines and criteria for site, structure, rooms, windows, kitchens, water and sanitation.
+- Overcrowding (e.g. more than 2 persons per room) spreads infection and harms well-being.
+- Ventilation removes heat, moisture, pollutants and germs (watch CO₂ levels); good lighting prevents accidents and eye strain.
+- Household air pollution from solid fuels and outdoor pollution (PM2.5 above WHO's 5 µg/m³ annual guideline) cause pneumonia, COPD, heart disease, stroke and lung cancer; promote clean fuels and pollution control.
+- Noise above 85 dB(A) over long periods damages hearing and also raises stress and blood pressure; silence zones near hospitals have a limit of 50/40 dB(A) in India.
+
+## Check your understanding
+1. What is sullage, and what problems does it cause if it stagnates?
+2. Describe the construction of a soak pit.
+3. List six health problems linked to poor housing.
+4. What is the recommended window area for a room?
+5. Give two indicators of overcrowding.
+6. Why is ventilation important, and what CO₂ level suggests poor ventilation?
+7. List the health effects of household air pollution and three ways to reduce it.
+8. What are WHO's 2021 annual guideline values for PM2.5 and PM10?
+9. At what level and duration does noise cause hearing loss?
+10. What are the noise limits for silence zones in India?
+
+## Answers
+1. Waste water from kitchens, bathrooms and washing; if it stagnates it breeds mosquitoes (Culex), causes smells, mud and slippery surfaces, and spreads germs.
+2. A pit about 1 m × 1 m × 1 m filled with graded stones or brickbats (larger at the bottom), with an inlet pipe through a grease/silt chamber and a covered top, at least about 10 m from wells.
+3. Any six: respiratory infections, TB, asthma, diarrhoea and worms, vector-borne diseases, injuries and burns, heat or cold stress, lead or CO poisoning, mental stress.
+4. At least one-fifth of the floor area.
+5. More than 2 persons per room; inadequate floor space per person (or opposite-sex persons over 10 years sharing a room).
+6. It removes heat, moisture, odours, pollutants and airborne germs; CO₂ above about 1,000 ppm suggests poor ventilation.
+7. Pneumonia in children, COPD, lung cancer, heart disease and stroke, cataract, low birth weight, CO poisoning; reduce with clean fuels (LPG, electricity), improved stoves with chimneys, cooking in a ventilated kitchen and keeping children away from smoke.
+8. PM2.5 5 µg/m³; PM10 15 µg/m³.
+9. Long-term exposure above about 85 dB(A) for 8 hours a day.
+10. 50 dB(A) by day and 40 dB(A) by night.
+
+=== Unit 5 – Climate, Environment and the Sanitary Inspector: Study Notes
+## What you will learn in this unit
+- Climate change and its effects on health
+- Heat-related illness and heat action plans
+- Environmental laws (basics)
+- The Air Quality Index and health advisories
+- Roles and duties of the sanitary (health) inspector
+
+> Why this matters to you: WHO calls climate change the single biggest health threat facing humanity. Heatwaves, floods, droughts, air pollution and changing patterns of mosquito-borne diseases are already affecting communities. Environmental health staff are at the front line of preparing for and responding to these threats.
+
+## 1. Climate change and health
+- **Climate change** is the long-term change in temperatures and weather patterns, mainly caused by **burning fossil fuels** (coal, oil, gas), which releases **greenhouse gases** (carbon dioxide, methane, nitrous oxide). The world is already about **1.1–1.3 °C warmer** than pre-industrial times.
+- **Health impacts**:
+| Climate hazard | Health effects |
+|---|---|
+| **Heatwaves** | Heat exhaustion, **heatstroke**, worsening of heart, lung and kidney disease, deaths (especially older people, infants, outdoor workers, people with chronic illness) |
+| **Floods, cyclones, storms** | Drowning, injuries, displacement, **water-borne diseases** (cholera, leptospirosis, hepatitis), damage to health facilities, mental health effects |
+| **Droughts** | Water scarcity, **malnutrition**, poor hygiene, migration, conflict |
+| **Changing rainfall and temperature** | Spread of **vector-borne diseases** (dengue, malaria) to new areas and seasons |
+| **Air pollution and wildfires** | Respiratory and cardiovascular disease |
+| **Sea-level rise** | Salinisation of drinking water, displacement |
+| **Food systems** | Lower crop yields and nutrition quality, food insecurity |
+| **Mental health** | Anxiety, trauma and loss after disasters ("eco-anxiety") |
+- **Health systems' response**:
+  - **Adaptation** – building **climate-resilient health systems**: early warning systems, heat action plans, disease surveillance linked to weather data, resilient facilities (flood-proof, solar power, water storage), emergency preparedness.
+  - **Mitigation** – reducing emissions: health care itself causes about **4–5 % of global emissions**; "green" hospitals use energy efficiency, solar power, low-carbon transport, waste reduction and avoid high-warming anaesthetic gases (desflurane).
+- **Co-benefits**: active travel (walking, cycling), clean energy and plant-rich diets both reduce emissions and improve health.
+
+> In India: the **National Programme on Climate Change and Human Health (NPCCHH, 2019)** under NCDC supports state action plans on climate and health, heat-related illness surveillance, air pollution illness, and climate-resilient green health facilities.
+
+## 2. Heat-related illness and heat action plans
+| Condition | Features | Action |
+|---|---|---|
+| **Heat rash (prickly heat)** | Small itchy red spots | Cool, dry skin; loose cotton clothes |
+| **Heat cramps** | Painful muscle cramps after exertion and sweating | Rest in shade, ORS or salt–sugar drinks, gentle stretching |
+| **Heat exhaustion** | Heavy sweating, weakness, dizziness, headache, nausea, fast pulse, body temperature usually below 40 °C, mind clear | Move to a cool place, lie down with legs raised, loosen clothing, **cool with water and fanning**, ORS/fluids; seek care if no improvement in 1 hour |
+| **Heatstroke – emergency** | **Body temperature 40 °C or above**, **confusion, altered behaviour, seizures or unconsciousness**, hot skin (may be dry or sweating) | **Call an ambulance (108/112)**; **rapid cooling at once** – cold water immersion if possible, or wetting with cold water and fanning, ice packs to neck, armpits and groin; do not give fluids if unconscious; transport to hospital |
+- **Prevention advice**: drink water frequently even if not thirsty; avoid going out in the hottest hours (about **12–3 pm**); wear light, loose, light-coloured cotton clothes and a hat or umbrella; ORS, lassi, buttermilk, lemon water; avoid alcohol, tea, coffee and sugary or heavy drinks in excess; never leave children or pets in parked vehicles; check on older and isolated neighbours; work–rest cycles for outdoor workers; keep homes cool (shade, curtains, cool roofs, ventilation at night).
+- **Heat action plans (HAPs)** – pioneered in **Ahmedabad (2013)** after the 2010 heatwave – include:
+  - **Early warning system** with colour-coded alerts from the meteorological department.
+  - **Public awareness** campaigns before and during the heat season.
+  - **Capacity building** of health workers to recognise and treat heat illness.
+  - **Health system preparedness**: cool rooms, ORS, ice packs and IV fluids in hospitals; ambulances ready.
+  - **Inter-agency coordination**: drinking water kiosks, shaded areas, changed work hours, school timings, cooling centres, **cool-roof programmes**.
+  - **Surveillance** of heat illness and deaths, and evaluation.
+
+> In India: the **India Meteorological Department (IMD)** issues heatwave warnings with **green, yellow, orange and red** codes; a heatwave is declared when the maximum temperature is at least **40 °C in the plains** (37 °C in coastal areas, 30 °C in hills) and **4.5–6.4 °C above normal**, or 45 °C or more regardless of normal. The **National Disaster Management Authority (NDMA)** issues guidelines for heat action plans, which many states and cities have adopted.
+
+## 3. Environmental laws – basics
+- **International**: the **Stockholm Conference (1972)**, **Montreal Protocol (1987 – ozone layer)**, **UN Framework Convention on Climate Change (1992)** and the **Paris Agreement (2015)** – limit warming to well below 2 °C, aiming for 1.5 °C; the **Basel Convention** (hazardous waste), **Minamata Convention** (mercury), **Stockholm Convention** (persistent organic pollutants).
+
+> In India: key laws include –
+> - **Water (Prevention and Control of Pollution) Act, 1974** – created the **Central and State Pollution Control Boards (CPCB/SPCBs)**; requires **consent** to establish and operate industries that discharge effluents; prohibits discharge of polluting matter into water bodies beyond standards. (Amended in 2024 to decriminalise some minor offences.)
+> - **Air (Prevention and Control of Pollution) Act, 1981** – air pollution control areas, emission standards, consent for industries.
+> - **Environment (Protection) Act, 1986** – an "umbrella" law after the **Bhopal gas tragedy (1984)**; the central government can set standards, regulate hazardous substances and issue rules, such as the **Bio-Medical Waste Management Rules 2016**, **Solid Waste Management Rules 2016**, **Plastic Waste Management Rules 2016 (single-use plastic ban from 2022)**, **E-Waste Rules 2022**, **Hazardous Waste Rules 2016**, **Noise Rules 2000**, and **Environmental Impact Assessment (EIA)** notifications.
+> - **National Green Tribunal Act, 2010** – the **NGT** hears environmental cases quickly.
+> - The **Constitution**: **Article 21** (right to life, interpreted by courts to include a clean environment), **Article 48A** (state's duty to protect the environment) and **Article 51A(g)** (citizens' duty).
+> - **Public Health Acts** of states, municipal by-laws, the **Food Safety and Standards Act, 2006**, and **COTPA, 2003** (smoke-free public places) also matter for environmental health.
+
+## 4. Air Quality Index and health advisories
+- The **Air Quality Index (AQI)** converts complex pollutant data into a single number and colour category to communicate health risk.
+
+> In India: the **National AQI (2014)** uses up to eight pollutants (PM10, PM2.5, NO₂, SO₂, CO, O₃, NH₃, Pb) and has six categories:
+
+| AQI | Category | Possible health impact and advice |
+|---|---|---|
+| **0–50** | **Good** (dark green) | Minimal impact |
+| **51–100** | **Satisfactory** (light green) | Minor breathing discomfort for sensitive people |
+| **101–200** | **Moderate** (yellow) | Breathing discomfort for people with lung disease, asthma and heart disease – reduce prolonged outdoor exertion |
+| **201–300** | **Poor** (orange) | Breathing discomfort for most people on prolonged exposure – sensitive groups avoid outdoor exertion |
+| **301–400** | **Very poor** (red) | Respiratory illness on prolonged exposure – everyone should avoid outdoor exertion; sensitive groups stay indoors |
+| **401–500** | **Severe** (maroon) | Affects healthy people and seriously affects those with existing disease – stay indoors, keep activity low, follow emergency measures |
+- Other countries use similar indices (e.g. the US EPA AQI, UK Daily Air Quality Index).
+- **Health advisories** are issued through apps (**SAMEER** in India), media and health facilities; health workers should advise **high-risk groups** – children, older people, pregnant women, people with asthma, COPD and heart disease, and outdoor workers.
+
+## 5. The sanitary (health) inspector
+- The **sanitary inspector** (also called health inspector or environmental health officer) works for municipalities, health departments, railways, cantonments, ports and institutions to protect public health through environmental control.
+- **Main roles and duties**:
+  1. **Water supply**: inspect sources, conduct **sanitary surveys**, collect samples, supervise chlorination and well disinfection, investigate complaints.
+  2. **Sanitation**: inspect latrines, drains, sewers and septic tanks; supervise **solid waste collection and disposal**; monitor **ODF** and public toilets; supervise sanitation workers and their safety.
+  3. **Food safety**: inspect **eating establishments, food markets, slaughterhouses** and street vendors; collect food samples; enforce licensing (in coordination with **food safety officers** under the FSS Act).
+  4. **Communicable disease control**: outbreak investigation, **vector control** (anti-larval measures, fogging, rodent control), disinfection, contact tracing, surveillance reporting, supporting vaccination campaigns.
+  5. **Housing and nuisances**: inspect dangerous or insanitary buildings; act on **public nuisances** (stagnant water, offensive trades, noise, smoke, garbage dumping) under municipal and public health laws.
+  6. **Offensive and dangerous trades**: licensing and inspection (tanneries, slaughterhouses, dairies, brick kilns).
+  7. **Schools, fairs, festivals and pilgrimages**: sanitation arrangements, water supply and food safety at mass gatherings.
+  8. **Disaster response**: water, sanitation and hygiene in relief camps.
+  9. **Birth and death registration** (in some municipalities).
+  10. **Health education** of communities, food handlers and traders.
+  11. **Records and reports**: inspection reports, notices, prosecutions, monthly reports.
+- **Skills**: knowledge of laws and standards, observation and inspection, sampling, report writing, communication, negotiation and enforcement, teamwork with engineers, doctors and community leaders.
+- **Sanitary survey**: a systematic **on-site inspection** of a water supply or locality to identify **hazards** – using a standard **checklist** with yes/no risk questions (e.g. WHO sanitary inspection forms), scoring risk (low, medium, high, very high), photographs, maps and recommendations for remedial action.
+
+## Summary
+- Climate change harms health through heat, floods, droughts, vector-borne diseases, air pollution, food insecurity and mental stress; health systems must adapt (resilience, early warning) and mitigate (green facilities).
+- Recognise and act on heat illness – heatstroke (40 °C or above with confusion) needs immediate cooling and an ambulance; heat action plans provide early warnings, awareness, preparedness and coordination.
+- Know the basics of international agreements and Indian laws (Water Act 1974, Air Act 1981, Environment Protection Act 1986 and its rules, NGT, constitutional provisions).
+- The AQI's six categories guide health advice, especially for high-risk groups.
+- Sanitary inspectors protect public health through water, sanitation, food, vector and nuisance control, inspections, sampling, enforcement, education and reporting.
+
+## Check your understanding
+1. List six health effects of climate change.
+2. What is the difference between climate change adaptation and mitigation in health?
+3. Differentiate heat exhaustion from heatstroke and give first aid for each.
+4. List five components of a heat action plan.
+5. When does IMD declare a heatwave in the plains?
+6. Name three Indian environmental laws and their main purpose.
+7. What are the six AQI categories in India?
+8. What advice would you give a person with asthma when the AQI is 320?
+9. List eight duties of a sanitary inspector.
+10. What is a sanitary survey?
+
+## Answers
+1. Any six: heat illness and deaths, injuries and drowning in floods, water-borne diseases, malnutrition, spread of vector-borne diseases, respiratory disease from air pollution and fires, displacement, mental health effects.
+2. Adaptation – preparing health systems to cope with climate impacts (early warning, resilient facilities, surveillance); mitigation – reducing greenhouse gas emissions from the health sector and society.
+3. Heat exhaustion – sweating, weakness, dizziness, temperature usually below 40 °C, mind clear: cool place, lie down with legs up, cool and give fluids/ORS. Heatstroke – temperature 40 °C or above with confusion, seizures or unconsciousness: emergency – call an ambulance and cool rapidly (cold water, fanning, ice packs).
+4. Early warning system, public awareness, training health workers, hospital preparedness, inter-agency coordination (water, shade, work hours, cooling centres, cool roofs), surveillance and evaluation.
+5. When the maximum temperature is at least 40 °C and 4.5–6.4 °C above normal (or 45 °C or more regardless of normal).
+6. Water Act 1974 – prevents water pollution and created pollution control boards; Air Act 1981 – controls air pollution; Environment (Protection) Act 1986 – umbrella law allowing standards and rules (such as BMW, plastic and noise rules).
+7. Good, Satisfactory, Moderate, Poor, Very poor, Severe.
+8. AQI 320 is "very poor": stay indoors as much as possible with windows closed, avoid outdoor exertion, use a well-fitted N95 mask if going out, keep the reliever inhaler and action plan ready, seek help if symptoms worsen.
+9. Any eight: water source inspection and sampling, chlorination supervision, sanitation and waste inspection, food establishment inspection, outbreak investigation, vector and rodent control, nuisance control, licensing of offensive trades, mass-gathering sanitation, disaster WASH, registration duties, health education, records and reports.
+10. A systematic on-site inspection of a water supply or locality using a checklist to identify and score hazards, with recommendations for remedial action.
+
+=== Practical Guide – Environmental Sanitation & Water Supply
+## How to use this guide
+Practise each skill in the laboratory and the field under supervision. Use gloves and other protection when sampling and inspecting. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Water sampling and field test kit
+- ★ Collects a bacteriological water sample aseptically from a tap and from a well, labels it and transports it correctly.
+- ★ Collects a chemical sample and uses a field test kit to test pH, turbidity, fluoride, nitrate, iron and hardness; records and interprets the results against BIS IS 10500/WHO limits.
+- Performs an H₂S strip test and reads the result.
+- Demonstrates household water treatment (chlorine tablet dosing, boiling, SODIS) and safe storage to a family.
+
+## 2. Residual chlorine test
+- ★ Tests free residual chlorine at a tap using the OT or DPD method and interprets the result (at least 0.2 mg/L at the tap; 0.5 mg/L at supply).
+- Prepares a chlorine solution of a given strength from bleaching powder.
+
+## 3. Well disinfection
+- ★ Calculates the volume of water in a well and the amount of bleaching powder required.
+- ★ Disinfects a well (or demonstrates on a model) using the supernatant method, observes the contact time and confirms the residual chlorine.
+- Describes how a pot chlorinator is prepared and used.
+
+## 4. Sanitary survey of a locality
+- ★ Conducts a sanitary survey of a water source and a locality using a standard checklist; scores the risks; maps hazards (open drains, garbage, stagnant water, unsafe latrines).
+- Inspects household housing conditions (ventilation, crowding, kitchen smoke) and gives advice.
+- Identifies mosquito breeding sites and recommends source reduction.
+
+## 5. Latrine and drainage inspection report
+- ★ Inspects household and public latrines (type, water seal, cleanliness, distance from water sources, handwashing facility, use by all family members) and writes an inspection report with recommendations.
+- ★ Inspects drains and soak pits and recommends improvements.
+- Describes safe septic tank desludging and worker safety.
+
+## Self-check: am I ready?
+- I can assess water sources, collect samples and test drinking water.
+- I can disinfect wells and tanks and check residual chlorine.
+- I understand safe excreta disposal, septic tanks, sewage treatment and faecal sludge management.
+- I can inspect housing, drainage, air and noise problems and advise improvements.
+- I understand climate and health risks, heat action plans, environmental laws and the role of the sanitary inspector.

@@ -1,0 +1,532 @@
+SUBJECT: Epidemiology & Disease Surveillance
+
+=== Unit 1 – Basics of Epidemiology: Study Notes
+## What you will learn in this unit
+- The definition and uses of epidemiology
+- The epidemiological triad and the web of causation
+- The natural history of disease
+- Levels of prevention
+- Concepts of causation, including the Bradford Hill criteria
+
+> Why this matters to you: epidemiology is the science behind public health decisions – from finding the source of a cholera outbreak to proving that smoking causes lung cancer. Field workers who understand it collect better data and act faster.
+
+## 1. Definition and uses
+- **Epidemiology** is "the study of the **distribution and determinants** of health-related states or events in specified populations, and the **application** of this study to the control of health problems" (Last's Dictionary of Epidemiology; WHO).
+  - **Distribution**: **who** is affected (person), **where** (place) and **when** (time) – **descriptive epidemiology**.
+  - **Determinants**: **why** and **how** – causes and risk factors – **analytical epidemiology**.
+  - **Application**: using the knowledge to prevent and control disease.
+- **Uses of epidemiology**:
+  1. Measuring the **burden** of disease in a community (community diagnosis).
+  2. Identifying **causes and risk factors**.
+  3. Describing the **natural history** of diseases.
+  4. **Planning and evaluating** health services and programmes.
+  5. **Detecting and controlling outbreaks**.
+  6. Evaluating **treatments, vaccines and screening** (trials).
+  7. Informing **health policy** and laws.
+- **A famous example**: in 1854, **John Snow** mapped cholera deaths in London around the **Broad Street water pump**, showed that cases clustered around it, and had the pump handle removed – before the cholera germ was discovered. This is often called the birth of modern epidemiology.
+
+## 2. The epidemiological triad
+| Component | Meaning | Examples |
+|---|---|---|
+| **Agent** | The factor whose presence (or absence) causes disease | Biological (bacteria, viruses, parasites), chemical (lead, pesticides), physical (heat, radiation), nutritional (deficiency or excess) |
+| **Host** | The person (or animal) who may get the disease | Age, sex, genetics, immunity, nutrition, behaviour, occupation |
+| **Environment** | External conditions that affect agent and host | Physical (climate, water, housing), biological (vectors, animals), social (poverty, overcrowding, culture) |
+- Disease occurs when the balance among the three is disturbed. **Vectors** (mosquitoes, flies, ticks) may link agent and host.
+- For **non-communicable diseases** with many causes, the **web of causation** (multifactorial causation) is more useful: for example heart disease results from interacting factors – diet, tobacco, inactivity, high BP, diabetes, genes, stress, poverty.
+- The **chain of infection** (for communicable diseases): infectious agent → reservoir → portal of exit → mode of transmission → portal of entry → susceptible host. Breaking any link prevents spread.
+
+## 3. Natural history of disease
+| Stage | Description | Prevention level |
+|---|---|---|
+| **Stage of susceptibility** | Risk factors present; no disease | Primordial and primary prevention |
+| **Stage of subclinical disease** (incubation or latent period) | Disease present but no symptoms | Secondary prevention (screening) |
+| **Stage of clinical disease** | Signs and symptoms appear | Secondary (early treatment) and tertiary |
+| **Stage of recovery, disability or death** | Outcome | Tertiary (rehabilitation, palliative care) |
+- **Incubation period**: time between infection and onset of symptoms (for example cholera hours to 5 days; measles about 10–14 days; hepatitis B 1–6 months). Knowing it helps identify the time of exposure in outbreaks and set quarantine periods.
+- **"Iceberg phenomenon"**: for many diseases (diabetes, hypertension, TB infection, HIV) the clinically visible cases are only the tip; many more undiagnosed and subclinical cases lie "below the waterline" – which is why screening and active case finding matter.
+
+## 4. Levels of prevention (review)
+- **Primordial**: prevent risk factors from arising (healthy policies, environments).
+- **Primary**: health promotion and specific protection (vaccines, clean water, bed nets).
+- **Secondary**: early diagnosis and treatment (screening, case finding).
+- **Tertiary**: disability limitation and rehabilitation.
+(See the Community Health subject for examples.)
+
+## 5. Concepts of causation
+- **Association is not causation**: two things may occur together by chance, because of **bias** (systematic error in selecting or measuring), or because of **confounding** (a third factor linked to both – for example coffee drinking appears linked to lung cancer only because coffee drinkers smoke more).
+- **Bradford Hill criteria (1965)** help judge whether an association is likely to be causal:
+| Criterion | Meaning |
+|---|---|
+| **Strength** | Strong associations (large relative risks) are more likely causal |
+| **Consistency** | Repeated in different studies, places and populations |
+| **Specificity** | A specific exposure linked to a specific disease (less essential) |
+| **Temporality** | The cause comes **before** the effect – the only essential criterion |
+| **Biological gradient (dose–response)** | More exposure → more disease (for example more cigarettes → more lung cancer) |
+| **Plausibility** | Biologically sensible |
+| **Coherence** | Fits with existing knowledge |
+| **Experiment** | Removing the exposure reduces disease |
+| **Analogy** | Similar exposures cause similar effects |
+- **Necessary and sufficient causes**: *Mycobacterium tuberculosis* is **necessary** for TB but not **sufficient** (most infected people never become ill – host and environment matter).
+
+## Summary
+- Epidemiology studies the distribution (person, place, time) and determinants of health events and applies the results to control health problems.
+- Uses include community diagnosis, finding causes, outbreak control, planning and evaluation.
+- Agent–host–environment triad; web of causation for NCDs; chain of infection.
+- Natural history: susceptibility, subclinical, clinical, outcome; incubation period; iceberg phenomenon.
+- Association may be due to chance, bias or confounding; Bradford Hill criteria judge causation – temporality is essential.
+
+## Check your understanding
+1. Define epidemiology.
+2. List five uses of epidemiology.
+3. What did John Snow do in 1854, and why is it important?
+4. Give two examples each of agent, host and environmental factors.
+5. What is the iceberg phenomenon?
+6. Explain confounding with an example.
+7. Which Bradford Hill criterion is essential, and why?
+
+## Answers
+1. The study of the distribution and determinants of health-related states or events in specified populations, and the application of this study to the control of health problems.
+2. Any five: measuring disease burden, identifying causes, describing natural history, planning and evaluating services, controlling outbreaks, evaluating treatments and vaccines, informing policy.
+3. He mapped cholera deaths, linked them to the Broad Street pump and had its handle removed – showing that careful observation and mapping can identify and control a source of disease.
+4. Agent: bacteria, lead. Host: age, immunity. Environment: climate, overcrowding.
+5. The visible clinical cases are only a small part of all cases; many undiagnosed and subclinical cases exist in the community.
+6. A third factor linked to both exposure and outcome creates a false association – for example coffee appears linked to lung cancer because coffee drinkers smoke more.
+7. Temporality – the cause must come before the effect.
+
+=== Unit 2 – Measures of Disease Frequency and Health Indicators: Study Notes
+## What you will learn in this unit
+- Rates, ratios and proportions
+- Incidence and prevalence
+- Mortality indicators: CDR, IMR, NMR, U5MR, MMR, CFR
+- Morbidity indicators
+- Disability-adjusted life years (DALYs)
+
+> Why this matters to you: numbers turn observations into evidence. Without correct denominators and calculations, you cannot compare villages, detect outbreaks or show that a programme works.
+
+## 1. Rates, ratios and proportions
+| Measure | Definition | Example |
+|---|---|---|
+| **Ratio** | One number divided by another; the numerator is **not part of** the denominator | **Sex ratio** = females per 1,000 males; doctor–population ratio |
+| **Proportion** | Part divided by the whole; numerator **is included** in the denominator; often a percentage | Proportion of children fully immunised (%) |
+| **Rate** | Number of events in a time period divided by the **population at risk** during that period, times a multiplier | Incidence rate, death rate per 1,000 per year |
+- A rate always includes **time**, a **defined population** and a **multiplier** (10ⁿ: 100, 1,000, 100,000).
+- The **population at risk** should include only people who could have the event (for example only women for cervical cancer; only live births for infant deaths).
+- **Mid-year population** is often used as the denominator for annual rates.
+
+## 2. Incidence and prevalence
+### 2.1 Incidence
+- **Incidence (rate)** = **new cases** of a disease during a period ÷ **population at risk** during that period × 10ⁿ.
+- Measures the **risk** of developing disease; used for studying causes and for outbreaks.
+- **Attack rate** = new cases during an outbreak ÷ population at risk × 100 (a form of incidence for short periods).
+- **Secondary attack rate** = cases among contacts (after the first case) ÷ number of susceptible contacts × 100 – measures infectiousness within households.
+
+### 2.2 Prevalence
+- **Point prevalence** = **all cases (old and new)** at a point in time ÷ population at that time × 10ⁿ.
+- **Period prevalence** = all cases during a period ÷ average population × 10ⁿ.
+- Measures the **burden** of disease – useful for planning services (beds, medicines, staff) for chronic conditions.
+- **Relationship**: **Prevalence ≈ Incidence × Mean duration** (when the situation is stable).
+  - Prevalence rises when incidence increases, duration increases (for example better treatment that prolongs life without cure – such as ART for HIV), or people with the disease move in.
+  - Prevalence falls when incidence decreases, cure is faster, deaths increase, or cases move away.
+
+### 2.3 Worked examples
+1. In a town of 50,000 people, 200 new cases of TB were notified in 2025. **Incidence** = 200 ÷ 50,000 × 100,000 = **400 per 100,000 per year**.
+2. A household survey of 1,200 adults finds 312 with hypertension. **Prevalence** = 312 ÷ 1,200 × 100 = **26 %**.
+3. A measles case occurs in a family; there are 5 other susceptible children; 3 develop measles. **Secondary attack rate** = 3 ÷ 5 × 100 = **60 %**.
+
+## 3. Mortality indicators
+| Indicator | Formula | Notes |
+|---|---|---|
+| **Crude death rate (CDR)** | Deaths in a year ÷ mid-year population × 1,000 | Affected by age structure – compare populations with **age-standardised** rates |
+| **Crude birth rate (CBR)** | Live births in a year ÷ mid-year population × 1,000 | |
+| **Infant mortality rate (IMR)** | Deaths under 1 year in a year ÷ **live births** in the same year × 1,000 | Sensitive indicator of health and socio-economic development |
+| **Neonatal mortality rate (NMR)** | Deaths in the first **28 days** ÷ live births × 1,000 | Early neonatal = first 7 days |
+| **Perinatal mortality rate** | Stillbirths (after 28 weeks) + early neonatal deaths ÷ (live births + stillbirths) × 1,000 | Reflects quality of antenatal and delivery care |
+| **Under-five mortality rate (U5MR)** | Deaths under 5 years ÷ live births × 1,000 | Key SDG indicator |
+| **Maternal mortality ratio (MMR)** | Maternal deaths ÷ **live births** × **100,000** | A maternal death is the death of a woman while pregnant or within **42 days** of the end of pregnancy, from causes related to or aggravated by the pregnancy, not from accidental causes |
+| **Case fatality rate (CFR)** | Deaths from a disease ÷ cases of that disease × 100 | Measures **severity/killing power** (for example rabies CFR almost 100 % once symptoms appear) |
+| **Proportional mortality** | Deaths from a cause ÷ all deaths × 100 | Share of deaths due to a cause |
+- **Worked example**: a district recorded 30,000 live births and 54 maternal deaths in a year. MMR = 54 ÷ 30,000 × 100,000 = **180 per 100,000 live births**.
+- **Life expectancy at birth**: average number of years a newborn is expected to live at current death rates.
+
+> In India: national estimates of IMR, NMR, U5MR and MMR come from the **Sample Registration System (SRS)** of the Office of the Registrar General; household survey data come from the **National Family Health Survey (NFHS)**, and births and deaths are registered under the Registration of Births and Deaths Act, 1969 (amended 2023 to create digital registers).
+
+## 4. Morbidity indicators
+- Incidence and prevalence (above).
+- **Notification rates** of reportable diseases.
+- **Hospital and clinic attendance and admission rates**.
+- **Absenteeism** from school or work.
+- **Nutritional indicators**: stunting, wasting, underweight, anaemia prevalence.
+- **Disability rates**.
+
+## 5. Disability-adjusted life years (DALYs) – awareness
+- Deaths alone miss the burden of conditions that cause long illness or disability (depression, back pain, blindness).
+- **DALY = YLL + YLD**:
+  - **YLL** (years of life lost) – years lost because of early death compared with a standard life expectancy.
+  - **YLD** (years lived with disability) – years lived in less than full health, weighted by severity.
+- **One DALY = one lost year of healthy life.** The **Global Burden of Disease (GBD)** study (IHME and WHO) uses DALYs to rank causes – for example showing the large burden of NCDs, mental disorders and road injuries.
+- **QALYs** (quality-adjusted life years) are used in health economics to compare interventions.
+
+## Summary
+- Ratio: numerator not part of denominator; proportion: part of the whole; rate: events over time in the population at risk.
+- Incidence = new cases (risk); prevalence = all cases (burden); prevalence ≈ incidence × duration.
+- Attack rate and secondary attack rate measure spread in outbreaks.
+- Mortality indicators: CDR, IMR, NMR, perinatal rate, U5MR (per 1,000 live births), MMR (per 100,000 live births), CFR (%), proportional mortality.
+- DALY = YLL + YLD – one lost year of healthy life.
+
+## Check your understanding
+1. Distinguish a ratio, a proportion and a rate with examples.
+2. Calculate the incidence: 45 new dengue cases in a population of 15,000 in one year (per 1,000).
+3. Why can better treatment increase the prevalence of a disease?
+4. Define a maternal death and calculate MMR: 12 maternal deaths, 8,000 live births.
+5. What does the case fatality rate measure?
+6. What two components make up the DALY?
+
+## Answers
+1. Ratio: sex ratio (females per 1,000 males); proportion: percentage of immunised children; rate: deaths per 1,000 population per year.
+2. 45 ÷ 15,000 × 1,000 = 3 per 1,000 per year.
+3. People live longer with the disease without being cured, so duration increases and more existing cases accumulate.
+4. Death of a woman while pregnant or within 42 days of the end of pregnancy from pregnancy-related causes (not accidental); MMR = 12 ÷ 8,000 × 100,000 = 150 per 100,000 live births.
+5. The severity or killing power of a disease – the percentage of cases who die.
+6. Years of life lost (YLL) and years lived with disability (YLD).
+
+=== Unit 3 – Study Designs and Screening Tests: Study Notes
+## What you will learn in this unit
+- Descriptive studies
+- Case-control studies and the odds ratio
+- Cohort studies and the relative risk
+- Randomised controlled trials
+- Screening tests: sensitivity, specificity and predictive values
+
+> Why this matters to you: health decisions should be based on good evidence. Knowing how studies are designed helps you understand guidelines, take part in surveys correctly, and explain why some evidence is stronger than other evidence.
+
+## 1. Types of studies
+| Type | Purpose | Examples |
+|---|---|---|
+| **Descriptive** | Describe disease by **person, place and time**; generate hypotheses | Case reports, case series, cross-sectional surveys (for example a household survey of anaemia prevalence), ecological studies |
+| **Analytical (observational)** | Test hypotheses about causes | **Case-control**, **cohort** |
+| **Experimental (interventional)** | Test interventions | **Randomised controlled trials (RCTs)**, field and community trials |
+- **Hierarchy of evidence** (strongest first): systematic reviews and meta-analyses of RCTs → RCTs → cohort studies → case-control studies → cross-sectional studies → case series/reports → expert opinion.
+
+## 2. Cross-sectional studies
+- A **snapshot** at one point in time: exposure and disease are measured together.
+- Measures **prevalence** (for example NFHS, Demographic and Health Surveys).
+- Quick and relatively cheap, but cannot easily show which came first (temporality).
+
+## 3. Case-control studies
+- Start with **people who have the disease (cases)** and **people without it (controls)**, then look **back** to compare past exposures.
+- Good for **rare diseases** and outbreaks; quick and cheap.
+- Measure of association: the **odds ratio (OR)**.
+|  | Disease (cases) | No disease (controls) |
+|---|---|---|
+| **Exposed** | a | b |
+| **Not exposed** | c | d |
+**OR = (a × d) ÷ (b × c)**
+- **Example** (food-borne outbreak): of 40 ill people (cases), 30 ate chicken salad; of 60 well people (controls), 15 ate it. a = 30, c = 10, b = 15, d = 45. OR = (30 × 45) ÷ (15 × 10) = 1,350 ÷ 150 = **9** – people who ate the salad had 9 times the odds of illness, pointing to the salad as the likely source.
+- **Weaknesses**: **recall bias** (cases remember exposures differently), selection of controls; cannot measure incidence.
+
+## 4. Cohort studies
+- Start with people **free of disease**, classify them by **exposure**, and **follow them forward** in time to see who develops disease.
+- Measures **incidence** in exposed and unexposed groups; shows temporality clearly; can study multiple outcomes.
+- Measure of association: the **relative risk (RR)**.
+**RR = incidence in exposed ÷ incidence in unexposed = [a ÷ (a + b)] ÷ [c ÷ (c + d)]**
+- **Example**: 1,000 smokers and 1,000 non-smokers followed for 10 years; 20 smokers and 2 non-smokers develop lung cancer. Incidence in smokers = 20/1,000; non-smokers = 2/1,000. **RR = 10**.
+- **Attributable risk** = incidence in exposed − incidence in unexposed = 18 per 1,000 – the excess risk due to smoking.
+- Interpretation: **RR or OR = 1** – no association; **above 1** – exposure increases risk; **below 1** – exposure protects (for example vaccines).
+- **Weaknesses**: long, expensive, loss to follow-up; inefficient for rare diseases.
+- Famous examples: the **Framingham Heart Study** (USA, 1948–) identified major heart disease risk factors; the **British Doctors Study** (Doll and Hill) on smoking.
+
+## 5. Randomised controlled trials (RCTs)
+- Participants are **randomly allocated** to receive the intervention or a comparison (placebo or standard care), then followed for outcomes.
+- **Randomisation** balances known and unknown factors between groups, removing confounding.
+- **Blinding** (single, double) prevents bias in reporting and assessment.
+- **Ethics**: informed consent, ethics committee approval, registration of trials, ability to stop early for harm or clear benefit (Declaration of Helsinki; ICH-GCP guidelines).
+- **Community/field trials**: interventions given to whole communities (for example water fluoridation, mass drug administration).
+
+> In India: clinical trials must be registered with the **Clinical Trials Registry – India (CTRI)** and follow the New Drugs and Clinical Trials Rules, 2019 and ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants (2017).
+
+## 6. Screening tests
+- **Screening** identifies people who probably have a disease among apparently healthy people; positives need **diagnostic confirmation**.
+|  | Disease present | Disease absent |
+|---|---|---|
+| **Test positive** | a – true positive (TP) | b – false positive (FP) |
+| **Test negative** | c – false negative (FN) | d – true negative (TN) |
+| Measure | Formula | Meaning |
+|---|---|---|
+| **Sensitivity** | a ÷ (a + c) × 100 | Ability to **correctly identify those with the disease** (few false negatives) – important when missing a case is dangerous |
+| **Specificity** | d ÷ (b + d) × 100 | Ability to **correctly identify those without the disease** (few false positives) – important when false positives cause harm or cost |
+| **Positive predictive value (PPV)** | a ÷ (a + b) × 100 | Probability that a person who tests positive really has the disease |
+| **Negative predictive value (NPV)** | d ÷ (c + d) × 100 | Probability that a person who tests negative really does not have it |
+- **PPV depends on prevalence**: in low-prevalence populations, even a good test produces many false positives – which is why screening is targeted at higher-risk groups.
+- **Worked example**: 1,000 women screened for anaemia with a colour scale; 200 truly anaemic. The test is positive in 160 of the anaemic and 80 of the non-anaemic.
+  - a = 160, c = 40, b = 80, d = 720.
+  - Sensitivity = 160 ÷ 200 = **80 %**; Specificity = 720 ÷ 800 = **90 %**; PPV = 160 ÷ 240 = **67 %**; NPV = 720 ÷ 760 = **95 %**.
+- **Criteria for screening programmes** (Wilson and Jungner): see the Community Health subject – important condition, early stage, acceptable test, effective treatment, facilities, cost-effective, continuous process.
+
+## Summary
+- Descriptive studies describe person, place and time; analytical studies (case-control, cohort) test causes; RCTs test interventions.
+- Cross-sectional: prevalence snapshot.
+- Case-control: cases vs. controls, look back; odds ratio = ad/bc; good for rare diseases and outbreaks; recall bias.
+- Cohort: exposed vs. unexposed, follow forward; relative risk; attributable risk; long and costly.
+- RCTs: randomisation, blinding, ethics and registration.
+- Screening: sensitivity, specificity, PPV, NPV; PPV falls with low prevalence.
+
+## Check your understanding
+1. Name the three main types of epidemiological study.
+2. How does a case-control study differ from a cohort study?
+3. Calculate the OR: cases exposed 25, cases unexposed 15, controls exposed 20, controls unexposed 60.
+4. In a cohort, incidence among exposed is 30 per 1,000 and among unexposed 10 per 1,000. What are the RR and attributable risk?
+5. Why does randomisation make RCTs strong evidence?
+6. Define sensitivity and specificity.
+7. Why is the PPV of a screening test low when a disease is rare?
+
+## Answers
+1. Descriptive, analytical (case-control and cohort) and experimental (RCTs).
+2. Case-control starts with disease status and looks back at exposure; cohort starts with exposure status in disease-free people and follows forward for disease.
+3. OR = (25 × 60) ÷ (20 × 15) = 1,500 ÷ 300 = 5.
+4. RR = 30 ÷ 10 = 3; attributable risk = 20 per 1,000.
+5. It balances known and unknown factors between groups, removing confounding.
+6. Sensitivity: the proportion of people with the disease who test positive. Specificity: the proportion without the disease who test negative.
+7. With few true cases, most positive results come from false positives among the many people without the disease.
+
+=== Unit 4 – Disease Surveillance: Study Notes
+## What you will learn in this unit
+- Definition and purposes of surveillance
+- Types of surveillance
+- National and international surveillance systems
+- Case definitions
+- Data flow, analysis and feedback
+- Early warning signals
+
+> Why this matters to you: an outbreak detected in the first week can often be stopped; detected in the fifth week, it may already have killed many people. Surveillance – done well at the community and facility level – is the early warning system of public health.
+
+## 1. Definition and purposes
+- **Public health surveillance** is "the **continuous, systematic collection, analysis and interpretation** of health-related data needed for the planning, implementation and evaluation of public health practice, closely integrated with the **timely dissemination** of these data to those who need to know" (WHO).
+- In short: **information for action**.
+- **Purposes**:
+  - **Early detection of outbreaks** and unusual events.
+  - Monitoring **trends** (seasonal patterns, increases or decreases).
+  - Measuring **burden** and identifying high-risk groups and areas.
+  - **Evaluating** programmes (for example falling measles cases after vaccination campaigns).
+  - Guiding **resource allocation** and policy.
+  - Monitoring **elimination and eradication** (polio, measles, malaria, kala-azar).
+
+## 2. Types of surveillance
+| Type | Description | Example |
+|---|---|---|
+| **Passive** | Health facilities report cases routinely as they see them | Weekly disease reports |
+| **Active** | Health staff actively search for cases (visits, record reviews, house-to-house) | Fever surveys in malaria areas; searching for acute flaccid paralysis (AFP) cases |
+| **Sentinel** | Selected sites report detailed data, often with lab tests | Sentinel sites for influenza or HIV |
+| **Syndromic** | Based on **symptoms/syndromes** before diagnosis is confirmed | "Fever with rash", "acute watery diarrhoea" |
+| **Laboratory-based** | Confirmed laboratory results | Typing of cholera, dengue serotypes, polio virus |
+| **Event-based** | Unstructured information – media reports, rumours, community alerts, hotlines | News of unusual deaths in a village |
+| **Community-based** | Trained community members report defined events | Community health workers reporting clusters |
+| **Environmental** | Testing water, sewage, vectors | Wastewater surveillance for polio and SARS-CoV-2 |
+| **Integrated** | One system covering several diseases | Integrated Disease Surveillance and Response (IDSR) in Africa; IDSP in India |
+- **AFP surveillance** for polio: every case of acute flaccid paralysis in a child under 15 is reported and investigated with stool samples – a model of sensitive surveillance.
+
+## 3. National and international systems
+- **International Health Regulations (IHR, 2005)**: legally binding for 196 States; countries must build core capacities to **detect, assess, report and respond** to public health events, and **notify WHO within 24 hours** of assessing an event that may constitute a **public health emergency of international concern (PHEIC)** (examples: COVID-19, mpox, polio, Ebola).
+- WHO's **Global Outbreak Alert and Response Network (GOARN)** and regional networks support responses.
+
+> In India: the **Integrated Disease Surveillance Programme (IDSP)** (launched 2004) operates Surveillance Units at central, state and district levels with **Rapid Response Teams (RRTs)**. Weekly data on epidemic-prone diseases are reported on three formats: **S-form** (syndromic – by health workers in the community), **P-form** (presumptive – by doctors in clinics and hospitals) and **L-form** (laboratory-confirmed – by laboratories). Since 2021 reporting is through the digital **Integrated Health Information Platform (IHIP)**, enabling near real-time, location-based reporting and automatic alerts. A media-scanning cell tracks event-based information.
+
+## 4. Case definitions
+- A **case definition** is a set of standard criteria for deciding whether a person has a particular disease for surveillance purposes – ensuring **everyone counts cases the same way**.
+- Usually three levels:
+  - **Suspected**: clinical features only (sensitive – catches most cases).
+  - **Probable**: clinical features plus epidemiological link or supportive test.
+  - **Confirmed**: laboratory confirmation (specific).
+- **Examples (simplified, WHO-style)**:
+  - **Suspected measles**: fever **and** maculopapular rash **and** cough, runny nose or conjunctivitis (or any person a clinician suspects of measles).
+  - **Acute watery diarrhoea / suspected cholera**: in an area with no outbreak – a person aged 2 years or more with acute watery diarrhoea and severe dehydration or dying of it; during an outbreak – any person with acute watery diarrhoea.
+  - **AFP**: any child under 15 with sudden onset of floppy weakness in any limb, or any person of any age with paralytic illness suspected to be polio.
+- During outbreaks, case definitions may be broadened or narrowed as information grows.
+
+## 5. Data flow, analysis and feedback
+1. **Collection**: forms or digital entry at community, facility and laboratory level – complete, accurate, **on time** (for example weekly by a fixed day, including **"zero reporting"** when there are no cases, so silence is not mistaken for no disease).
+2. **Compilation**: at block/district level.
+3. **Analysis**: by **time** (trends, comparison with the same week in previous years), **place** (maps, clusters) and **person** (age, sex, occupation).
+4. **Interpretation**: is there an unusual increase? Is it real (or a reporting artefact)?
+5. **Action**: investigation, response, prevention.
+6. **Feedback and dissemination**: weekly bulletins, reports to reporting units and decision-makers – **feedback motivates reporters** and improves data quality.
+- **Quality attributes** of a good surveillance system: simplicity, flexibility, acceptability, **sensitivity**, positive predictive value, representativeness, **timeliness**, data quality, stability.
+
+## 6. Early warning signals
+Signals that should trigger immediate notification and investigation:
+- **A cluster** of cases of a similar illness in one place or time (for example several cases of fever with rash in one village).
+- **An increase above the expected number** (for example above the average of previous years for that week; or a **doubling** of cases compared to previous weeks).
+- **Any single case of certain diseases** (for example cholera in a new area, AFP, suspected measles in an elimination setting, plague, yellow fever, anthrax, rabies, diphtheria, a new or unusual disease).
+- **Unusual deaths** – of people (especially young adults) or **animals** (dead birds, livestock) – One Health signals.
+- **Unusual presentations** or patterns (cases in a new age group or area).
+- **Community rumours** and media reports.
+- **Laboratory alerts** (new strain, drug resistance).
+- Many systems use thresholds (for example **alert** and **epidemic** thresholds for malaria) to trigger action.
+
+## Summary
+- Surveillance is continuous, systematic collection, analysis, interpretation and dissemination of data for action.
+- Types: passive, active, sentinel, syndromic, laboratory, event-based, community, environmental, integrated; AFP surveillance for polio.
+- IHR (2005) requires detection, reporting (to WHO within 24 hours of assessment for potential PHEICs) and response.
+- Standard case definitions: suspected, probable, confirmed.
+- Data flow: collect (including zero reports) → compile → analyse (time, place, person) → interpret → act → feedback.
+- Early warning signals: clusters, increases above expected, single cases of high-priority diseases, unusual deaths (including animals), rumours and lab alerts.
+
+## Check your understanding
+1. Define public health surveillance.
+2. Compare passive and active surveillance with examples.
+3. What is syndromic surveillance and why is it useful?
+4. What are the three levels of a case definition?
+5. What is "zero reporting" and why is it important?
+6. List six early warning signals that should be reported immediately.
+7. Under the IHR, when must a country notify WHO?
+
+## Answers
+1. The continuous, systematic collection, analysis and interpretation of health data needed for public health action, with timely dissemination to those who need to know.
+2. Passive: facilities report cases they see (routine weekly reports). Active: staff search for cases (house-to-house fever surveys, AFP case searches).
+3. Surveillance based on symptoms before laboratory confirmation; it allows earlier detection of outbreaks.
+4. Suspected, probable and confirmed.
+5. Reporting "no cases" when there are none; it shows that the system is working and silence is not mistaken for no disease.
+6. Any six: clusters of similar illness, increase above expected, single cases of priority diseases (cholera, AFP, measles, plague), unusual deaths, animal deaths, unusual presentations, rumours, media reports, lab alerts.
+7. Within 24 hours of assessing an event that may constitute a public health emergency of international concern.
+
+=== Unit 5 – Outbreak Investigation and Response: Study Notes
+## What you will learn in this unit
+- Definitions: endemic, epidemic, outbreak, pandemic
+- The steps of outbreak investigation
+- Line lists and the epidemic curve
+- Spot maps
+- Control measures
+- Writing an outbreak report
+
+> Why this matters to you: outbreaks of cholera, dengue, measles, food poisoning, hepatitis and new infections happen every year in every country. A well-organised investigation finds the source and stops the outbreak; a poorly organised one wastes time while people fall ill.
+
+## 1. Definitions
+| Term | Meaning |
+|---|---|
+| **Endemic** | Constant presence of a disease at a usual level in an area (for example malaria in some regions) |
+| **Hyperendemic** | Persistently high level |
+| **Sporadic** | Occasional, scattered cases |
+| **Epidemic / outbreak** | More cases than **expected** in a given area, group or time period ("outbreak" usually for a localised epidemic) |
+| **Pandemic** | An epidemic spreading across several countries or continents, affecting large numbers of people (for example COVID-19, 2009 H1N1 influenza) |
+| **Cluster** | A group of cases close in time and place, which may or may not be an outbreak |
+- For some diseases, **a single case** is treated as an outbreak (for example cholera in a non-endemic area, polio, measles in an elimination setting).
+
+## 2. Steps of outbreak investigation
+(Adapted from WHO and US CDC field epidemiology guidance; steps often overlap and control measures start early.)
+1. **Prepare for field work**: assemble the team (epidemiologist, clinician, laboratory, environmental health, vector control as needed), materials (forms, sample kits, PPE, medicines), permissions, and contacts.
+2. **Confirm the existence of an outbreak**: compare the observed number of cases with the expected number (previous weeks/years); rule out artefacts (new reporting, better diagnosis, population change).
+3. **Verify the diagnosis**: review clinical findings, talk to patients, collect **samples** (stool, blood, water, food) correctly and send to laboratories.
+4. **Construct a working case definition** and **find cases systematically** (active case search in households, facilities, schools; ask about others ill).
+5. **Describe the outbreak by time, place and person** – line list, epidemic curve, spot map, age/sex tables, attack rates.
+6. **Develop hypotheses** about the source, mode of transmission and exposures (talk to cases, local staff; use descriptive data).
+7. **Evaluate (test) hypotheses** – analytical studies (case-control or cohort) comparing ill and well people.
+8. **Refine hypotheses and carry out additional studies** if needed (environmental and laboratory studies).
+9. **Implement control and prevention measures** – **as early as possible**, based on available information.
+10. **Communicate findings** – to authorities, health staff and the community; write the report.
+11. **Maintain surveillance** to monitor the effect of control measures and declare the end of the outbreak (often after **two maximum incubation periods** with no new cases).
+
+## 3. The line list
+- A table with **one row per case** and columns for key information:
+| ID | Name/initials | Age | Sex | Village/ward | Date of onset | Main symptoms | Sample taken / result | Hospitalised | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | R.K. | 8 | M | Ward 3 | 12 Jun | Watery diarrhoea, vomiting | Stool – *V. cholerae* O1 | Yes | Recovered |
+| 2 | S.D. | 34 | F | Ward 3 | 13 Jun | Watery diarrhoea | Pending | No | Recovered |
+- Keep it **updated daily**; protect confidentiality; it is the basis for all analysis.
+
+## 4. The epidemic curve
+- A **histogram** of the number of cases (vertical axis) by **date or time of onset** (horizontal axis). Choose a time interval of about **one-quarter to one-third of the incubation period** of the disease.
+- **Shapes and what they suggest**:
+| Pattern | Shape | Example |
+|---|---|---|
+| **Point source** | Sudden rise and fall within about **one incubation period** – a single peak | Food poisoning after a wedding meal |
+| **Continuous (continuing) common source** | Rise then a **plateau** as long as the source continues | A contaminated water supply that is not fixed |
+| **Intermittent common source** | Irregular peaks | Periodic contamination |
+| **Propagated (person-to-person)** | **Successive, increasingly tall peaks** about one incubation period apart | Measles, COVID-19, hepatitis A in households |
+| **Mixed** | Point source followed by person-to-person spread | Cholera from water then household spread |
+- The epidemic curve also shows the **likely exposure period** (for a point source: count back the average incubation period from the peak), whether the outbreak is growing or ending, and the effect of control measures.
+
+## 5. The spot map
+- Mark each case (by home, school or workplace) on a **map** of the area with dots or symbols; mark key features – **water sources, drains, toilets, markets, schools, health facilities, breeding sites**.
+- Clusters around a particular source suggest a common exposure (as in John Snow's cholera map). Use **attack rates by area** (cases ÷ population of each area) rather than raw dots when population sizes differ.
+- Digital tools (GPS, GIS, IHIP in India) produce maps automatically.
+
+## 6. Control measures
+Directed at the **agent/source**, the **mode of transmission** and **susceptible hosts**:
+| Target | Examples |
+|---|---|
+| **Source / reservoir** | Treat cases (ORS, antibiotics where indicated), isolate cases when appropriate, close or treat contaminated water sources, remove contaminated food, cull or vaccinate animals (zoonoses) |
+| **Transmission** | Chlorinate water and supply safe water, repair leaking pipes, sanitation, hand washing, food hygiene, **vector control** (source reduction, larvicides, fogging in emergencies, bed nets), infection control in facilities, cough etiquette and masks |
+| **Susceptible hosts** | **Vaccination** (ring or campaign – measles, cholera oral vaccine, meningitis), chemoprophylaxis for contacts (for example meningococcal disease), health education |
+| **Communication** | Clear, honest, timely messages to the public; address rumours; involve community leaders |
+- **Risk communication** is as important as technical measures – fear and misinformation can spread faster than disease.
+
+## 7. Writing an outbreak report
+A clear report documents what happened and helps prevent future outbreaks. Typical structure:
+1. **Title and summary** (key findings and actions in a few lines).
+2. **Background** – how the outbreak was detected, area, population.
+3. **Methods** – case definition, case finding, data collection, laboratory and environmental investigations, analysis.
+4. **Results** – number of cases and deaths, attack rates and CFR, epidemic curve, spot map, person characteristics, analytical study results (OR/RR), lab and environmental findings.
+5. **Discussion** – likely source and mode of transmission, limitations.
+6. **Control measures** taken and their effect.
+7. **Recommendations** – short- and long-term.
+8. **Annexes** – line list (anonymised), forms, maps.
+- Submit **preliminary reports quickly** (within days) and a final report after the outbreak; share feedback with the community and reporting staff.
+
+## Summary
+- Endemic = usual level; epidemic/outbreak = more than expected; pandemic = across countries; some diseases are outbreaks with a single case.
+- Investigation steps: prepare, confirm, verify diagnosis, case definition and case finding, describe (time, place, person), hypothesise, test, refine, control early, communicate, maintain surveillance.
+- Line list: one row per case, updated daily.
+- Epidemic curve shapes: point source (single peak), continuing source (plateau), propagated (successive peaks).
+- Spot maps show clustering around sources; use area attack rates.
+- Control measures target source, transmission and susceptible hosts; risk communication is essential.
+- Reports: summary, background, methods, results, discussion, control measures, recommendations.
+
+## Check your understanding
+1. Distinguish endemic, epidemic and pandemic.
+2. List the eleven steps of outbreak investigation.
+3. What columns should a line list contain?
+4. Describe the epidemic curve shapes of a point-source and a propagated outbreak.
+5. How do you estimate the likely exposure time in a point-source outbreak?
+6. Give two control measures each against the source, transmission and susceptible hosts in a cholera outbreak.
+7. When can an outbreak usually be declared over?
+8. List the main sections of an outbreak report.
+
+## Answers
+1. Endemic: constant usual presence in an area. Epidemic: more cases than expected in an area/time. Pandemic: an epidemic spreading across countries or continents.
+2. Prepare; confirm outbreak; verify diagnosis; case definition and case finding; describe by time, place, person; develop hypotheses; test hypotheses; refine and do additional studies; implement control measures; communicate findings; maintain surveillance.
+3. ID, name/initials, age, sex, location, date of onset, symptoms, sample/result, hospitalisation, outcome.
+4. Point source: sudden rise and fall within about one incubation period (single peak). Propagated: successive, increasingly tall peaks about one incubation period apart.
+5. Count back the average incubation period from the peak of the epidemic curve (or the minimum and maximum incubation periods from the first and last cases).
+6. Source: treat cases with ORS/antibiotics, close or treat contaminated water source. Transmission: chlorinate water, hand washing and food hygiene, sanitation. Hosts: oral cholera vaccination, health education.
+7. Usually after two maximum incubation periods with no new cases.
+8. Title and summary, background, methods, results, discussion, control measures, recommendations, annexes.
+
+=== Practical Guide – Epidemiology & Disease Surveillance
+## How to use this guide
+Complete each exercise in the classroom, at a surveillance unit and in the field under supervision of your trainer or a district surveillance officer. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Calculations
+- ★ Calculates incidence, prevalence, attack rate, secondary attack rate, CFR, IMR and MMR from given data.
+- Calculates an odds ratio and a relative risk from 2 × 2 tables and interprets them.
+- Calculates sensitivity, specificity, PPV and NPV of a screening test.
+
+## 2. Surveillance
+- ★ Applies standard case definitions to case scenarios (suspected measles, acute watery diarrhoea, AFP).
+- ★ Completes weekly syndromic and presumptive reporting forms correctly, including zero reporting (for example IDSP S and P forms on IHIP in India).
+- Identifies early warning signals from a table of weekly data and decides what to report.
+
+## 3. Outbreak exercise
+- ★ Builds a line list from case information.
+- ★ Draws an epidemic curve with an appropriate time interval and interprets its shape.
+- Draws a spot map showing cases and possible sources, and calculates attack rates by area.
+- Proposes control measures for the source, transmission and susceptible hosts.
+- Writes a short outbreak report using the standard structure.
+
+## 4. Field skills
+- Collects and packs a stool or water sample correctly (with the laboratory team) and completes the request form.
+- Communicates prevention messages to the community during an outbreak, addressing rumours respectfully.
+
+## Self-check: am I ready?
+- I understand how diseases are distributed and caused in populations.
+- I can calculate and interpret the main measures used in epidemiology.
+- I report surveillance data accurately, completely and on time, and recognise early warning signals.
+- I can take part effectively in an outbreak investigation and response.

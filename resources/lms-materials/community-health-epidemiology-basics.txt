@@ -1,0 +1,600 @@
+SUBJECT: Community Health & Epidemiology Basics
+
+=== Unit 1 – Concepts of Health: Study Notes
+## What you will learn in this unit
+- Definitions of health and community health
+- Determinants of health
+- The natural history of disease
+- Levels of prevention
+- Indicators of health
+- Primary Health Care: the Alma-Ata (1978) and Astana (2018) declarations
+
+> Why this matters to you: most illness and early death in the world can be prevented by actions outside hospitals – clean water, vaccines, nutrition, safe homes, early screening and health education. Community health workers are the link between families and the health system.
+
+## 1. What is health?
+- The **WHO Constitution (1948)** defines health as **"a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity."** Later thinking adds **spiritual** well-being and the ability to lead a socially and economically productive life.
+- **Health is a human right** (WHO Constitution; Universal Declaration of Human Rights, Article 25).
+- **Community health** (public health) focuses on the health of **whole populations** – preventing disease, promoting health and organising services – rather than only treating individuals.
+- **Positive health**: not just "not ill" but fit, active and resilient.
+
+## 2. Determinants of health
+Health is shaped by many factors – most of them outside the health sector. The **Dahlgren–Whitehead "rainbow" model** shows layers of influence:
+| Layer | Examples |
+|---|---|
+| **Individual (fixed)** | Age, sex, genes |
+| **Lifestyle factors** | Diet, physical activity, tobacco, alcohol, sexual behaviour, hygiene |
+| **Social and community networks** | Family, friends, community support, social exclusion |
+| **Living and working conditions** | Education, work, unemployment, water and sanitation, housing, food, health services, agriculture |
+| **General socio-economic, cultural and environmental conditions** | Income and poverty, gender equality, culture, laws, environment, climate |
+- The **WHO Commission on Social Determinants of Health (2008)** concluded that **social injustice kills people on a grand scale** – the conditions in which people are born, grow, live, work and age, and inequities in power, money and resources, drive most health differences.
+- **Health equity** means everyone has a fair chance to be healthy; inequalities that are avoidable and unfair are **inequities**.
+
+## 3. The natural history of disease
+The course of a disease **without intervention**:
+| Phase | What happens | Example (type 2 diabetes) |
+|---|---|---|
+| **Pre-pathogenesis** | Interaction of agent, host and environment – risk factors present but no disease | Obesity, inactivity, family history |
+| **Early pathogenesis** (sub-clinical) | Disease has started but there are no symptoms | Raised blood sugar without symptoms |
+| **Clinical disease** | Signs and symptoms | Thirst, frequent urination, tiredness |
+| **Outcome** | Recovery, disability, chronic illness or death | Complications: kidney, eye, heart disease, amputation |
+- The **epidemiological triad**: **agent** (cause – for example a germ, toxin), **host** (person – age, immunity, behaviour), **environment** (conditions that bring them together). For many diseases a **vector** (mosquito, fly) is also involved.
+
+## 4. Levels of prevention
+| Level | Aim | Examples |
+|---|---|---|
+| **Primordial** | Prevent the **risk factors** from emerging in a population | Healthy school meals, tobacco-free policies, safe cities for walking, salt reduction in processed food |
+| **Primary** | Prevent **disease** in healthy people (health promotion and specific protection) | Immunisation, clean water, hand washing, bed nets, condoms, helmets, iodised salt, health education |
+| **Secondary** | **Early detection and prompt treatment** to stop progression | Screening for hypertension, diabetes, cervical/breast/oral cancer; TB case finding; newborn screening |
+| **Tertiary** | **Limit disability** and restore function in established disease | Rehabilitation after stroke, physiotherapy, diabetic foot care, prosthetic limbs, palliative care |
+| **Quaternary** (newer) | Protect patients from **over-medicalisation** and unnecessary harm | Avoiding unnecessary tests, medicines and procedures |
+
+## 5. Indicators of health
+Indicators measure the health of a population so that problems can be found and progress tracked.
+| Indicator | Definition | Notes |
+|---|---|---|
+| **Crude death rate (CDR)** | Deaths per 1,000 population per year | General measure |
+| **Infant mortality rate (IMR)** | Deaths of infants under 1 year per **1,000 live births** | Sensitive indicator of a community's health and development |
+| **Neonatal mortality rate (NMR)** | Deaths in the first 28 days per 1,000 live births | Reflects quality of maternal and newborn care |
+| **Under-five mortality rate (U5MR)** | Deaths under 5 years per 1,000 live births | SDG target |
+| **Maternal mortality ratio (MMR)** | Maternal deaths per **100,000 live births** | Reflects access to safe pregnancy and delivery care |
+| **Life expectancy at birth** | Average years a newborn can expect to live | Global average about 73 years |
+| **Disability-adjusted life years (DALYs)** | Years of healthy life lost to illness, disability and early death | Global Burden of Disease studies |
+| **Morbidity indicators** | Incidence, prevalence, hospital admissions | See Unit 5 |
+| **Health service indicators** | Immunisation coverage, institutional deliveries, doctor–population ratio | |
+| **Social indicators** | Literacy, poverty, access to water and sanitation | |
+- **Sustainable Development Goal 3 (SDG 3)** – "Ensure healthy lives and promote well-being for all at all ages" – targets for 2030 include **MMR below 70 per 100,000 live births**, **NMR 12 or less** and **U5MR 25 or less** per 1,000 live births, ending the epidemics of AIDS, TB and malaria, reducing NCD deaths by one-third, and **universal health coverage**.
+
+## 6. Primary Health Care – Alma-Ata and Astana
+- The **Declaration of Alma-Ata (1978)**, at the International Conference on Primary Health Care (USSR, now Kazakhstan), declared **"Health for All by the year 2000"** through **Primary Health Care (PHC)** – essential health care that is **universally accessible**, **acceptable**, **affordable**, with **community participation**.
+- **Principles of PHC**: equitable distribution, community participation, intersectoral coordination (health with water, education, agriculture), appropriate technology, focus on prevention.
+- **Eight essential elements** (remember **"ELEMENTS"**):
+  - **E**ducation about health problems and prevention
+  - **L**ocally endemic disease control
+  - **E**xpanded programme of immunisation
+  - **M**aternal and child health including family planning
+  - **E**ssential drugs
+  - **N**utrition and food supply
+  - **T**reatment of common diseases and injuries
+  - **S**afe water and sanitation
+- The **Declaration of Astana (2018)** renewed the commitment to PHC as the foundation of **universal health coverage (UHC)** and the SDGs, emphasising quality, digital health, people-centred care and empowered communities.
+- **Community health workers** (for example Lady Health Workers in Pakistan, Health Extension Workers in Ethiopia, ASHAs in India) are central to PHC worldwide; the WHO guideline on community health workers (2018) supports their training, supervision and fair pay.
+
+> In India: primary health care is delivered through Sub-Health Centres (now Ayushman Arogya Mandirs – Health and Wellness Centres), Primary Health Centres (PHCs), Community Health Centres (CHCs) and district hospitals, with ASHAs (Accredited Social Health Activists, one per about 1,000 population in rural areas), ANMs, Anganwadi workers and Community Health Officers.
+
+## Summary
+- WHO defines health as complete physical, mental and social well-being; health is a human right.
+- Determinants include individual, lifestyle, community, living and working conditions and wider socio-economic factors; social determinants drive most inequities.
+- The natural history of disease runs from pre-pathogenesis to outcome; the triad is agent, host and environment.
+- Prevention: primordial, primary, secondary, tertiary (and quaternary).
+- Key indicators: IMR, NMR, U5MR (per 1,000 live births), MMR (per 100,000 live births), life expectancy, DALYs; SDG 3 sets 2030 targets.
+- Alma-Ata (1978) launched PHC and "Health for All"; Astana (2018) renewed it for UHC.
+
+## Check your understanding
+1. State the WHO definition of health.
+2. Name the five layers of the Dahlgren–Whitehead model with one example each.
+3. What are the three parts of the epidemiological triad?
+4. Give two examples of each level of prevention (primordial to tertiary).
+5. Define IMR and MMR, including their denominators.
+6. What are the SDG 3 targets for MMR, NMR and U5MR?
+7. List the eight elements of primary health care.
+
+## Answers
+1. "A state of complete physical, mental and social well-being and not merely the absence of disease or infirmity."
+2. Individual (age, genes); lifestyle (diet, tobacco); social and community networks (family support); living and working conditions (housing, water, education); general socio-economic, cultural and environmental conditions (poverty, laws, climate).
+3. Agent, host and environment.
+4. Primordial: tobacco-free policies, salt reduction in foods. Primary: immunisation, clean water. Secondary: BP and cancer screening, TB case finding. Tertiary: stroke rehabilitation, prosthetic limbs.
+5. IMR: deaths under 1 year per 1,000 live births. MMR: maternal deaths per 100,000 live births.
+6. MMR below 70 per 100,000; NMR 12 or less and U5MR 25 or less per 1,000 live births.
+7. Education, Locally endemic disease control, Expanded immunisation, Maternal and child health, Essential drugs, Nutrition, Treatment of common diseases and injuries, Safe water and sanitation.
+
+=== Unit 2 – Environment and Hygiene: Study Notes
+## What you will learn in this unit
+- Safe drinking water and household water treatment
+- Sanitation and toilets
+- Solid waste disposal
+- Housing and air quality (indoor and outdoor)
+- Personal hygiene and hand washing
+- Climate change and health
+
+> Why this matters to you: the WHO estimates that about a quarter of all deaths worldwide are linked to modifiable environmental risks – unsafe water, poor sanitation, air pollution, unsafe chemicals and climate. Simple household actions taught by community workers save many lives, especially of children.
+
+## 1. Safe water
+- **Unsafe water, sanitation and hygiene (WASH)** cause diarrhoea, cholera, typhoid, hepatitis A and E, polio and worm infections. Diarrhoea remains a leading cause of death in children under five.
+- **Safe water** is free from harmful germs and chemicals (WHO Guidelines for Drinking-water Quality). The WHO/UNICEF **Joint Monitoring Programme (JMP)** "ladder" defines **safely managed water** as water from an improved source that is **on the premises, available when needed and free from contamination**.
+- **Sources**: piped water, protected wells and springs, tube wells/boreholes and rainwater are "improved"; unprotected wells, springs and surface water (rivers, ponds) are unsafe without treatment.
+- **Contamination** often happens **after collection** – dirty containers, dipping hands or cups.
+
+### 1.1 Household water treatment and safe storage
+| Method | How | Notes |
+|---|---|---|
+| **Boiling** | Bring to a **rolling boil** (WHO: boiling for about 1 minute; longer at high altitude) | Kills germs; does not remove chemicals; uses fuel |
+| **Chlorination** | Chlorine tablets, liquid or bleaching powder as directed | Leaves **residual protection**; WHO advises a free chlorine residual of at least about **0.2–0.5 mg/L** at the point of delivery |
+| **Filtration** | Ceramic, bio-sand or membrane filters | Removes many germs and particles |
+| **Solar disinfection (SODIS)** | Clear plastic bottles in full sunlight for 6 hours (2 days if cloudy) | Low-cost; for clear water |
+| **Settling and cloth filtration** | Let particles settle, pour through folded cloth | Reduces cholera germs; use before other methods |
+- **Safe storage**: covered container with a narrow neck or tap; clean ladle; do not dip hands; clean containers regularly.
+- **Community water**: protected wells (parapet wall, cover, hand pump, drainage), periodic **chlorination of wells**, water quality testing (for example H₂S strip tests for faecal contamination), repair of leaking pipes near drains.
+
+## 2. Sanitation and toilets
+- **Safely managed sanitation** (JMP): use of improved facilities not shared with other households, where excreta are safely disposed of in situ or transported and treated elsewhere.
+- **Open defecation** spreads diarrhoea, worms and typhoid, and exposes women and girls to violence and indignity.
+- **Types of toilets**: flush/pour-flush to sewer or septic tank, **twin-pit pour-flush latrines** (one pit used while the other composts – safe and cheap), ventilated improved pit (VIP) latrines, ecological sanitation toilets.
+- **Siting**: pits at least **10–15 m** from drinking-water sources (more in sandy soils, follow local guidance) and downhill from wells.
+- **Faecal sludge management**: emptying and treating septic tank and pit contents safely – not dumping into rivers or fields.
+- **Menstrual hygiene**: access to clean materials, water, privacy and safe disposal.
+
+> In India: the Swachh Bharat Mission (launched 2014) built over 100 million household toilets and declared rural India "open defecation free" in 2019; the second phase (ODF Plus) focuses on sustaining toilet use and solid and liquid waste management. Jal Jeevan Mission (2019) aims to provide functional household tap connections to all rural homes.
+
+## 3. Solid waste disposal
+- Improperly disposed waste breeds **flies, rats and mosquitoes**, blocks drains (causing flooding and stagnant water), pollutes water and soil, and burning it pollutes the air.
+- **Principles**: **reduce, reuse, recycle**; **segregate at source** (wet/biodegradable, dry/recyclable, hazardous); composting of organic waste; sanitary landfill rather than open dumping; avoid open burning; **biomedical waste** is handled separately under special rules (see the Infection Prevention subject).
+- **Community action**: clean-up drives, removing water-holding containers (tyres, coconut shells, plastic cups) that breed mosquitoes.
+
+## 4. Housing and air quality
+### 4.1 Healthy housing
+- WHO Housing and Health Guidelines (2018): adequate space (avoid **overcrowding**, which spreads TB and respiratory infections), protection from cold and heat, safe water and sanitation, ventilation and natural light, freedom from damp and mould, injury safety (stairs, cooking areas), accessibility for older people and people with disabilities.
+### 4.2 Household (indoor) air pollution
+- About **2.1–2.3 billion people** still cook with polluting fuels (wood, dung, crop waste, charcoal, kerosene) and inefficient stoves – causing about **3 million deaths a year** (WHO), mainly from pneumonia in children, stroke, heart disease, COPD and lung cancer; women and children are most exposed.
+- Solutions: **clean fuels (LPG, biogas, electricity)**, improved cookstoves, cooking outdoors or with good ventilation, keeping children away from smoke, no smoking indoors.
+
+> In India: the Pradhan Mantri Ujjwala Yojana (2016) has provided LPG connections to over 100 million poor households to reduce smoke from cooking fuels.
+
+### 4.3 Ambient (outdoor) air pollution
+- Fine particles (**PM2.5**) from traffic, industry, power plants, crop-residue burning, construction dust and waste burning. Together, ambient and household air pollution cause around **7 million premature deaths a year** worldwide (WHO).
+- **WHO Air Quality Guidelines (2021)**: annual PM2.5 no more than **5 µg/m³** (24-hour no more than 15 µg/m³) – most of the world's population lives above this.
+- Advice on high-pollution days: reduce outdoor exertion, especially for children, older people and those with heart/lung disease; close windows during peak pollution; good-quality masks (N95/FFP2) when outdoors in severe pollution; follow local air quality index alerts.
+
+## 5. Personal hygiene
+- **Hand washing with soap** at critical times – **after using the toilet, after cleaning a child, before preparing food, before eating and before feeding a child** – can reduce diarrhoea by about 30–40 % and respiratory infections by about 20 %.
+- **Technique**: wet hands, apply soap, rub all surfaces (palms, backs, between fingers, thumbs, nails) for **at least 20 seconds**, rinse, dry with a clean cloth or air dry. Where no tap is available, use a "tippy-tap" (low-cost hand-washing device).
+- **Other hygiene practices**: bathing, clean clothes, **oral hygiene** (brushing twice daily with fluoride toothpaste), nail trimming, **food hygiene** (WHO **"Five Keys to Safer Food"**: keep clean; separate raw and cooked; cook thoroughly; keep food at safe temperatures; use safe water and raw materials), wearing footwear (prevents hookworm), menstrual hygiene, cough etiquette.
+
+## 6. Climate change and health (introduction)
+- The WHO calls climate change **the biggest health threat facing humanity**. Effects include:
+  - **Heatwaves** – heat stroke, deaths in older people, outdoor workers and those with chronic illness.
+  - **Floods, cyclones and droughts** – injuries, displacement, water and food insecurity, outbreaks of diarrhoeal disease and leptospirosis.
+  - **Changing patterns of vector-borne diseases** (malaria, dengue spreading to new areas and altitudes).
+  - **Air pollution** and wildfire smoke.
+  - **Undernutrition** from crop failures; **mental health** effects.
+- **Adaptation**: heat action plans (early warnings, cool shelters, water, changing work hours), climate-resilient health facilities, disease surveillance, disaster preparedness.
+- **Mitigation**: clean energy, active transport (walking, cycling), reducing waste – often with direct health co-benefits.
+- **Heat illness advice**: drink water regularly, avoid outdoor work at midday, wear light loose clothing, rest in shade, check on older neighbours; recognise **heat stroke** (high temperature, confusion, hot dry or sweaty skin, collapse) as an emergency – cool rapidly and call for help.
+
+> In India: the National Action Plan on Climate Change and Human Health and state/city Heat Action Plans (the first in Ahmedabad, 2013) provide early heat warnings and protective measures.
+
+## Summary
+- Safe water: protected sources, household treatment (boiling, chlorination, filtration, SODIS) and safe storage.
+- Sanitation: use and maintenance of toilets, safe pit siting, faecal sludge management, menstrual hygiene.
+- Solid waste: reduce, reuse, recycle, segregate, compost, no open dumping or burning.
+- Healthy housing; clean cooking fuels; WHO air quality guideline PM2.5 annual 5 µg/m³; air pollution causes about 7 million deaths a year.
+- Hand washing with soap at critical times; Five Keys to Safer Food; oral and menstrual hygiene.
+- Climate change threatens health through heat, disasters, disease spread and undernutrition – adapt and mitigate.
+
+## Check your understanding
+1. Name four methods of household water treatment.
+2. Why is safe storage of water as important as treatment?
+3. How far should a pit latrine be from a drinking-water source?
+4. List five health effects of household air pollution.
+5. When are the critical times for hand washing?
+6. State the WHO Five Keys to Safer Food.
+7. Give four health effects of climate change and two adaptation measures.
+
+## Answers
+1. Any four: boiling, chlorination, filtration, solar disinfection, settling and cloth filtration.
+2. Water often becomes contaminated after collection by dirty containers, hands or cups.
+3. At least about 10–15 m, and downhill (follow local guidance).
+4. Any five: pneumonia in children, stroke, heart disease, COPD, lung cancer, eye irritation, low birth weight.
+5. After using the toilet, after cleaning a child, before preparing food, before eating, before feeding a child.
+6. Keep clean; separate raw and cooked; cook thoroughly; keep food at safe temperatures; use safe water and raw materials.
+7. Any four effects: heat illness, injuries and displacement from floods/cyclones, diarrhoeal outbreaks, spread of vector-borne diseases, air pollution, undernutrition, mental health effects. Any two adaptations: heat action plans, early warnings, cool shelters, climate-resilient facilities, surveillance, disaster preparedness.
+
+=== Unit 3 – Communicable Diseases: Study Notes
+## What you will learn in this unit
+- Tuberculosis
+- Malaria, dengue and chikungunya
+- Diarrhoeal diseases
+- Viral hepatitis
+- HIV/AIDS and sexually transmitted infections
+- Vaccine-preventable diseases
+- Emerging infections including COVID-19
+
+> Why this matters to you: infectious diseases still cause millions of deaths each year, most of them in low- and middle-income countries and most of them preventable or curable. Community workers find cases early, support treatment, and teach prevention.
+
+## 1. Modes of transmission – a quick review
+| Mode | Examples |
+|---|---|
+| **Airborne / droplet** | TB, measles, influenza, COVID-19, diphtheria, pertussis |
+| **Faecal–oral** (water, food, hands) | Cholera, typhoid, hepatitis A and E, polio, rotavirus, worms |
+| **Vector-borne** | Malaria, dengue, chikungunya, Japanese encephalitis, filariasis, kala-azar |
+| **Blood and body fluids** | HIV, hepatitis B and C |
+| **Sexual** | HIV, syphilis, gonorrhoea, chlamydia, HPV, hepatitis B |
+| **Contact** (skin, objects) | Scabies, leprosy (prolonged close contact), fungal infections |
+| **Mother to child** | HIV, syphilis, hepatitis B |
+| **Animal (zoonotic)** | Rabies (dog bites), leptospirosis (rat urine), avian influenza, Nipah |
+
+## 2. Tuberculosis (TB)
+- Caused by *Mycobacterium tuberculosis*, spread through the **air** when a person with lung TB coughs, sneezes or talks.
+- TB is the world's leading infectious killer: in 2023 about **10.8 million people fell ill and 1.25 million died** (WHO Global TB Report 2024). About a quarter of the world's population has **latent TB infection** (infected but not ill).
+- **Risk factors** for disease: HIV, undernutrition, diabetes, smoking, alcohol, overcrowding, silicosis, young children, immunosuppressive medicines.
+- **Symptoms of lung TB**: **cough for 2 weeks or more**, fever (especially evening), night sweats, weight loss, loss of appetite, blood in sputum, chest pain. Extrapulmonary TB affects lymph nodes, spine, brain, abdomen and other organs.
+- **Diagnosis**: sputum testing – **rapid molecular tests** (for example Xpert MTB/RIF, Truenat) recommended by WHO as initial tests; sputum smear microscopy where molecular tests are unavailable; chest X-ray (screening, sometimes with AI reading).
+- **Treatment**: drug-sensitive TB – usually **6 months** (2 months of isoniazid, rifampicin, pyrazinamide and ethambutol, then 4 months of isoniazid and rifampicin); shorter regimens are now recommended in some groups; drug-resistant TB needs special regimens (for example the 6-month BPaLM regimen). **Completing treatment** is essential – stopping early causes relapse and drug resistance.
+- **Treatment support**: patient-centred care, digital adherence tools, nutrition support, counselling, contact tracing and **TB preventive treatment** for household contacts and people with HIV.
+- **Prevention**: early diagnosis and treatment, **cough etiquette** and ventilation, BCG vaccine at birth (protects young children from severe TB), treatment of latent TB in high-risk people, addressing undernutrition.
+- The **WHO End TB Strategy** aims to end the global TB epidemic by 2030–2035.
+
+> In India: India has the highest TB burden in the world (about a quarter of global cases). The National TB Elimination Programme (NTEP) provides free diagnosis and treatment, the Ni-kshay online system for notification (TB is a notifiable disease for both public and private providers), Ni-kshay Poshan Yojana (monthly nutritional support paid directly to patients' bank accounts) and the Pradhan Mantri TB Mukt Bharat Abhiyaan (community "Ni-kshay Mitra" support).
+
+## 3. Vector-borne diseases
+| Disease | Cause and vector | Key features | Prevention |
+|---|---|---|---|
+| **Malaria** | *Plasmodium* parasites (*P. falciparum* – most dangerous; *P. vivax*); **female *Anopheles* mosquito**, bites mainly **at night** | Fever with chills and rigors, headache, sweating; severe malaria (falciparum): confusion, convulsions, jaundice, anaemia, breathing difficulty – emergency | **Insecticide-treated bed nets**, indoor residual spraying, removing breeding sites, early diagnosis (**rapid diagnostic test** or microscopy) and complete treatment (ACTs), malaria vaccines (RTS,S and R21) for children in endemic African regions |
+| **Dengue** | Dengue virus (4 types); **_Aedes aegypti_** mosquito, bites **during the day**, breeds in **clean stored water** (containers, coolers, tyres, flower pots) | High fever, severe headache, pain behind the eyes, muscle and joint pain, rash; **warning signs**: abdominal pain, persistent vomiting, bleeding gums, lethargy, restlessness, falling platelet count – may progress to severe dengue (shock) | Remove and cover water containers, **weekly "dry day"**, larvicides, repellents, long sleeves; **paracetamol only – avoid aspirin and NSAIDs** (bleeding risk); fluids; seek care for warning signs |
+| **Chikungunya** | Chikungunya virus; *Aedes* mosquitoes | Sudden fever with **severe joint pain** (can last months), rash | Same as dengue |
+| **Japanese encephalitis** | Virus; *Culex* mosquitoes (pigs and birds are hosts) | Fever, headache, seizures, coma in children | Vaccination in endemic areas, mosquito control |
+| **Lymphatic filariasis** | Worms; *Culex* mosquitoes | Swelling of limbs (elephantiasis), hydrocele | Mass drug administration, mosquito control, limb hygiene |
+| **Kala-azar (visceral leishmaniasis)** | Parasite; sandfly | Long fever, weight loss, enlarged spleen, darkening of skin | Spraying, early treatment |
+- Global malaria burden: about **263 million cases and 597,000 deaths in 2023** (WHO World Malaria Report 2024), mostly in African children.
+
+> In India: vector-borne diseases are controlled under the National Centre for Vector Borne Diseases Control (NCVBDC, formerly NVBDCP), covering malaria, dengue, chikungunya, Japanese encephalitis, filariasis and kala-azar, with the goal of malaria elimination by 2030.
+
+## 4. Diarrhoeal diseases
+- Causes: rotavirus (in young children), cholera, *E. coli*, *Shigella* (dysentery – blood in stool), *Salmonella* (typhoid), parasites (*Giardia*, amoeba).
+- **Dehydration** is the main danger. Signs: thirst, dry mouth, sunken eyes, reduced urine, **skin pinch goes back slowly**; severe – lethargy, unable to drink, very slow skin pinch.
+- **Home management (WHO/UNICEF)**:
+  - **Low-osmolarity ORS** (oral rehydration solution) after each loose stool – the most important treatment.
+  - **Zinc for 10–14 days** for children (10 mg/day under 6 months, 20 mg/day from 6 months).
+  - **Continue breastfeeding and feeding**.
+  - Seek care for danger signs: unable to drink, repeated vomiting, blood in stool, fever, lethargy, signs of severe dehydration.
+- **ORS preparation**: one sachet in the volume of clean water stated on the packet (usually 1 litre); use within 24 hours.
+- **Prevention**: safe water, sanitation, hand washing, exclusive breastfeeding for 6 months, **rotavirus and measles vaccines**, food hygiene, typhoid conjugate vaccine where recommended.
+
+## 5. Viral hepatitis
+| Type | Spread | Prevention |
+|---|---|---|
+| **Hepatitis A and E** | **Faecal–oral** (contaminated water and food); often outbreaks; hepatitis E dangerous in pregnancy | Safe water, sanitation, hygiene; hepatitis A vaccine |
+| **Hepatitis B** | Blood, sex, **mother to child**; can become chronic → cirrhosis, liver cancer | **Hepatitis B vaccine – birth dose within 24 hours** plus infant series; safe injections; screening in pregnancy; safe sex; treatment available |
+| **Hepatitis C** | Blood (unsafe injections, transfusions, sharing needles) | Safe injections and blood; **cure with 8–12 weeks of antiviral tablets** (>95 %); no vaccine |
+| **Hepatitis D** | Only with hepatitis B | Hepatitis B vaccine |
+- Symptoms: jaundice (yellow eyes and skin), dark urine, pale stools, tiredness, nausea, abdominal pain – but **chronic hepatitis B and C are often silent** for years.
+- WHO aims to **eliminate viral hepatitis as a public health threat by 2030**.
+
+> In India: the National Viral Hepatitis Control Programme (NVHCP, 2018) provides free testing and treatment for hepatitis B and C.
+
+## 6. HIV/AIDS and sexually transmitted infections (STIs)
+- **HIV** spreads through unprotected sex, blood (shared needles, unsafe transfusions) and from mother to child (pregnancy, birth, breastfeeding). It does **not** spread through touching, sharing food, toilets, mosquitoes or hugging.
+- Without treatment, HIV destroys immunity, leading to **AIDS** and opportunistic infections (especially TB).
+- **Testing**: confidential, voluntary, with counselling and consent (the "5 Cs": consent, confidentiality, counselling, correct results, connection to care).
+- **Treatment**: **antiretroviral therapy (ART)** for everyone diagnosed, as soon as possible, lifelong. People on effective ART with an **undetectable viral load do not transmit HIV sexually ("U = U")**.
+- **Prevention**: condoms, **pre-exposure prophylaxis (PrEP)** for people at high risk, **post-exposure prophylaxis (PEP)** within **72 hours** of exposure (for example needle-stick injury), safe blood, sterile needles, **prevention of mother-to-child transmission** (testing in pregnancy, ART, safe infant feeding guidance).
+- **UNAIDS 95-95-95 targets** (by 2025): 95 % of people with HIV know their status, 95 % of them on ART, 95 % of those virally suppressed.
+- **STIs** (syphilis, gonorrhoea, chlamydia, trichomonas, herpes, HPV): symptoms include genital discharge, ulcers, pain; many are silent. Syphilis in pregnancy causes stillbirth and congenital syphilis – **screen all pregnant women**. Treat partners; promote condoms; HPV vaccine prevents cervical cancer.
+- **Stigma and discrimination** are major barriers – treat everyone with respect and maintain confidentiality.
+
+> In India: the National AIDS and STD Control Programme (NACP, phase V) provides free testing, ART and prevention services; the HIV and AIDS (Prevention and Control) Act, 2017 prohibits discrimination and protects confidentiality.
+
+## 7. Vaccine-preventable diseases
+| Disease | Key features |
+|---|---|
+| **Measles** | Very contagious (airborne); fever, rash, cough, red eyes; complications – pneumonia, diarrhoea, blindness (vitamin A deficiency), encephalitis, death; needs about **95 % two-dose coverage** for elimination |
+| **Rubella** | Mild in children, but infection in pregnancy causes **congenital rubella syndrome** (deafness, heart defects, cataracts) |
+| **Polio** | Paralysis; wild poliovirus remains only in a few countries; vaccine-derived outbreaks occur where coverage is low |
+| **Diphtheria** | Sore throat with grey membrane, airway obstruction, heart damage |
+| **Pertussis (whooping cough)** | Prolonged coughing fits with a "whoop", dangerous in infants |
+| **Tetanus** | Muscle spasms; **neonatal tetanus** from unclean cord care – prevented by immunising mothers and clean delivery |
+| **Hepatitis B, Hib, pneumococcal disease, rotavirus, Japanese encephalitis, HPV** | Covered by modern vaccine schedules |
+- **The cold chain**: most vaccines are kept at **+2 to +8 °C**; check **vaccine vial monitors (VVM)**; never freeze freeze-sensitive vaccines (for example DTP-containing, hepatitis B, PCV); use the shake test for suspected freezing; follow open-vial policy.
+- **Adverse events following immunisation (AEFI)**: mostly mild (fever, local pain); serious reactions are rare – observe for **30 minutes** after vaccination, keep an anaphylaxis kit, and report AEFIs.
+- **Vaccine hesitancy**: listen to concerns, give accurate information, use trusted community leaders.
+
+## 8. Emerging and re-emerging infections
+- **Emerging infections** are new or newly spreading diseases – about **70 % come from animals** (zoonoses). Examples: **COVID-19** (SARS-CoV-2), **Nipah virus** (bats; outbreaks in Bangladesh and Kerala, India), **avian influenza (H5N1)**, **mpox**, Ebola, Zika, MERS.
+- **COVID-19**: spread mainly by respiratory droplets and aerosols; symptoms range from none to severe pneumonia; risk higher in older people and those with chronic illness. Prevention: vaccination, ventilation, masks when appropriate, hand hygiene, staying home when ill, testing and isolation according to current guidance.
+- **One Health**: human, animal and environmental health are linked – surveillance in animals, safe food markets, rational antibiotic use and environmental protection.
+- **Antimicrobial resistance (AMR)**: overuse and misuse of antibiotics in people and animals makes infections untreatable; WHO lists AMR among the top global health threats – **never use antibiotics without prescription, complete prescribed courses, and do not use antibiotics for viral infections like colds**.
+- **International Health Regulations (IHR, 2005)**: countries must detect, assess, report and respond to public health emergencies of international concern.
+
+## Summary
+- Know the modes of transmission to choose prevention.
+- TB: cough 2 weeks or more → sputum test; 6-month treatment must be completed; BCG, contact tracing, preventive treatment, nutrition support.
+- Malaria (night-biting *Anopheles*) – bed nets, RDTs, ACTs; dengue/chikungunya (day-biting *Aedes* in clean stored water) – remove containers; paracetamol not NSAIDs.
+- Diarrhoea: low-osmolarity ORS, zinc 10–14 days, continued feeding; prevent with WASH, breastfeeding, rotavirus vaccine.
+- Hepatitis A/E faecal–oral; B and C blood-borne; HBV birth dose within 24 hours; HCV curable.
+- HIV: test with consent, ART for all, U = U, PEP within 72 hours, PMTCT; screen pregnant women for syphilis.
+- Vaccines prevent measles, rubella, polio, diphtheria, pertussis, tetanus and more; maintain the cold chain (+2 to +8 °C) and report AEFIs.
+- Emerging infections are mostly zoonotic – One Health, AMR prevention, IHR.
+
+## Check your understanding
+1. Which cough should make you suspect TB, and what test is recommended first?
+2. Why must TB treatment be completed?
+3. Compare the mosquitoes that spread malaria and dengue (biting time and breeding site).
+4. Why should dengue patients avoid aspirin and ibuprofen?
+5. Describe home management of diarrhoea in a child.
+6. When should the hepatitis B birth dose be given?
+7. What does "U = U" mean?
+8. What temperature range is used for most vaccines in the cold chain?
+9. What is One Health?
+
+## Answers
+1. Cough for 2 weeks or more; a rapid molecular test (for example Xpert or Truenat) on sputum.
+2. Stopping early causes relapse and drug-resistant TB.
+3. Malaria: *Anopheles*, bites at night, breeds in various water bodies. Dengue: *Aedes aegypti*, bites during the day, breeds in clean stored water in containers.
+4. They increase the risk of bleeding.
+5. Low-osmolarity ORS after each loose stool, zinc for 10–14 days, continue breastfeeding and feeding, seek care for danger signs.
+6. Within 24 hours of birth.
+7. Undetectable = Untransmittable – people with HIV on effective ART with undetectable viral load do not transmit HIV sexually.
+8. +2 to +8 °C.
+9. An approach recognising that human, animal and environmental health are linked and must be managed together.
+
+=== Unit 4 – Non-communicable Diseases: Study Notes
+## What you will learn in this unit
+- The global burden of non-communicable diseases (NCDs)
+- Hypertension
+- Diabetes
+- Common cancers and screening
+- Chronic respiratory diseases
+- Mental health
+- Shared risk factors and community screening
+
+> Why this matters to you: NCDs – heart disease, stroke, cancer, diabetes and chronic lung disease – cause about **three out of four deaths worldwide** (about 41 million a year, WHO), many of them before age 70. Most are linked to a few modifiable risk factors that community workers can help people change.
+
+## 1. Shared risk factors
+| Risk factor | Key facts and advice |
+|---|---|
+| **Tobacco** (smoking and smokeless) | Kills over 8 million people a year (WHO); causes cancers (lung, mouth, throat), heart disease, stroke, COPD, TB risk. Advise quitting; refer to cessation services; the WHO Framework Convention on Tobacco Control (FCTC) guides policy |
+| **Harmful use of alcohol** | Liver disease, cancers, injuries, violence; no safe level for cancer risk |
+| **Unhealthy diet** | High salt (WHO: less than **5 g salt/day**), sugar (less than 10 % of energy, ideally 5 %), trans fats and processed foods; low fruit and vegetables (at least **400 g/day**) |
+| **Physical inactivity** | WHO: adults **150–300 minutes of moderate activity per week** (or 75–150 vigorous) plus muscle strengthening twice a week; children 60 minutes daily |
+| **Air pollution** | Heart and lung disease (Unit 2) |
+| **Metabolic risks** | Raised BP, raised blood sugar, raised cholesterol, overweight and obesity (BMI 25 or above overweight, 30 or above obese; lower cut-offs such as 23 and 25 are used for Asian populations) |
+| **Stress and poor sleep** | Contribute to BP, mental illness |
+- **WHO "best buys"**: tobacco taxes and bans on advertising, alcohol taxes and restrictions, salt reduction, promotion of physical activity, BP and diabetes management in primary care, HPV vaccination and cervical screening.
+
+## 2. Hypertension (high blood pressure)
+- Defined as **BP 140/90 mmHg or above** on repeated measurements (WHO 2021 guideline). About **1.3 billion adults** have hypertension, and **almost half do not know it** (WHO 2023) – a "silent killer".
+- Causes heart attacks, **stroke**, heart failure, **kidney failure** and blindness.
+- **Correct measurement**: patient seated and rested 5 minutes, back supported, feet flat, arm supported at heart level, correct cuff size, no talking, take two readings and average (see the Vital Signs subject).
+- **Management**: lifestyle (salt reduction, weight loss, exercise, no tobacco, limit alcohol, more fruit and vegetables) and **medicines taken daily, lifelong**, even when feeling well; target usually **below 140/90** (below 130 systolic for high-risk people per WHO).
+- The **WHO HEARTS technical package** supports standard treatment protocols, team-based care and reliable medicine supply in primary care.
+
+## 3. Diabetes
+- **Type 1**: the body makes little or no insulin – usually children and young adults; needs insulin.
+- **Type 2**: the body does not use insulin well – about 90 % of cases; linked to overweight, inactivity, diet, family history and age; often silent for years.
+- **Gestational diabetes**: high blood sugar first found in pregnancy – risk to mother and baby; screen in pregnancy.
+- Over **800 million adults** were living with diabetes in 2022 (WHO/NCD-RisC), more than half untreated.
+- **Diagnosis** (WHO): fasting plasma glucose **126 mg/dl (7.0 mmol/L) or more**, 2-hour glucose 200 mg/dl (11.1 mmol/L) or more, or **HbA1c 6.5 % or more**; random glucose 200 mg/dl or more with symptoms.
+- **Symptoms**: thirst, frequent urination, weight loss, tiredness, blurred vision, slow-healing wounds, frequent infections.
+- **Complications**: heart attack, stroke, kidney failure, blindness (retinopathy), nerve damage, foot ulcers and amputation.
+- **Management**: healthy diet, activity, weight control, medicines (metformin first-line for type 2; insulin), blood sugar monitoring, **foot care** (daily inspection, proper footwear), annual eye and kidney checks, BP and cholesterol control, no tobacco.
+- **Hypoglycaemia** (low sugar – sweating, shaking, confusion): give sugar or glucose if conscious and able to swallow; get help.
+
+## 4. Cancers
+- Cancer caused nearly **10 million deaths** in 2022 (IARC GLOBOCAN). Around **30–50 % of cancers can be prevented** by avoiding risk factors and through prevention strategies (WHO).
+| Cancer | Risk factors | Prevention and early detection |
+|---|---|---|
+| **Lung** | Tobacco, air pollution, occupational exposure | No tobacco, clean air |
+| **Breast** | Age, family history, early periods, late first pregnancy, not breastfeeding, obesity, alcohol | Breast awareness, **clinical breast examination**, mammography where available (Contrast Studies subject) |
+| **Cervical** | **Human papillomavirus (HPV)** infection, smoking, HIV | **HPV vaccination** of girls aged 9–14; screening with **HPV DNA testing** (WHO preferred) or **visual inspection with acetic acid (VIA)**; treat pre-cancer. WHO's **90-70-90** targets for elimination by 2030: 90 % of girls vaccinated by 15, 70 % of women screened by 35 and again by 45, 90 % of those with disease treated |
+| **Oral (mouth)** | **Tobacco chewing and smoking, betel nut/areca**, alcohol | Quit tobacco; **oral visual examination** for white or red patches, non-healing ulcers |
+| **Colorectal** | Diet low in fibre, red and processed meat, obesity, inactivity, alcohol | Screening tests in some countries |
+| **Liver** | Hepatitis B and C, alcohol, aflatoxin | Hepatitis B vaccine, HCV treatment |
+| **Stomach** | *Helicobacter pylori*, salted foods, smoking | Treatment of *H. pylori*, diet |
+- **Warning signs to refer** (adapted from cancer awareness campaigns): a lump anywhere, non-healing sore or ulcer, unusual bleeding or discharge, change in bowel or bladder habits, persistent cough or hoarseness, difficulty swallowing, unexplained weight loss, change in a mole.
+
+## 5. Chronic respiratory diseases
+- **COPD** (chronic obstructive pulmonary disease): long-term breathlessness, cough and sputum – caused by **tobacco smoke** and **household air pollution** (biomass smoke – a major cause in women in low-income countries), occupational dust. Management: stop smoking, avoid smoke, inhalers, pulmonary rehabilitation, vaccinations (influenza, pneumococcal), treat flare-ups early.
+- **Asthma**: variable airway narrowing with wheeze, breathlessness, chest tightness and cough, often worse at night or with triggers (dust, smoke, pollen, cold air, infections). Management: avoid triggers, **inhaled steroids (preventers)** and relievers, correct inhaler technique (spacers), written action plan.
+
+## 6. Mental health
+- About **1 in 8 people** worldwide live with a mental disorder (WHO, 2019); **depression** and **anxiety** are the most common. Suicide causes about **720,000 deaths a year**, many among young people.
+- **Common conditions**: depression, anxiety, alcohol and substance use disorders, psychosis (schizophrenia), bipolar disorder, dementia, childhood developmental and behavioural conditions, epilepsy (neurological but often managed alongside mental health).
+- **Stigma** and lack of services mean most people receive no care – the "treatment gap" is over 70 % in many countries.
+- **Community role**: recognise signs (persistent sadness, loss of interest, sleep and appetite change, withdrawal, unusual behaviour, talk of suicide); listen without judgement; support and refer; involve families; reduce stigma; **take any suicide talk seriously** and get help immediately.
+- The **WHO mhGAP** (Mental Health Gap Action Programme) trains non-specialist health workers to identify and manage priority mental, neurological and substance use conditions.
+
+> In India: the National Mental Health Programme and District Mental Health Programme provide community services; Tele-MANAS (dial 14416 or 1-800-891-4416) offers free 24×7 tele-mental health support; the Mental Healthcare Act, 2017 guarantees the right to mental health care and decriminalised attempted suicide.
+
+## 7. Community screening for NCDs
+- **Screening** looks for disease or risk factors in people without symptoms, so that early treatment can begin (secondary prevention).
+- Common community screening: **BP**, **blood glucose** (fasting or random capillary), **BMI and waist circumference**, **oral examination**, **clinical breast examination**, **cervical screening (VIA/HPV)**, risk-assessment questionnaires.
+- **Principles of good screening** (Wilson and Jungner, WHO 1968): the condition is important, has a recognisable early stage, a suitable acceptable test exists, effective treatment is available, and facilities for diagnosis and treatment exist – **screening without follow-up care is not ethical**.
+- **Follow-up**: refer positives for confirmation and treatment; track them; keep registers; repeat screening at recommended intervals.
+
+> In India: under the National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD, previously NPCDCS), all people aged **30 years and above** are offered population-based screening for **hypertension, diabetes and common cancers (oral, breast, cervical)** at Ayushman Arogya Mandirs, using a Community-Based Assessment Checklist (CBAC) filled by ASHAs.
+
+## Summary
+- NCDs cause about 74 % of deaths worldwide; shared risk factors: tobacco, alcohol, unhealthy diet (salt < 5 g/day), inactivity (150–300 min/week), air pollution, raised BP, sugar, cholesterol and obesity.
+- Hypertension ≥ 140/90 – often silent; lifelong treatment; HEARTS package.
+- Diabetes: FPG ≥ 126 mg/dl or HbA1c ≥ 6.5 %; complications in heart, kidney, eye, nerves, feet; foot care.
+- Cancers: many preventable; HPV vaccination and screening (90-70-90), tobacco control, clinical breast and oral examination; know warning signs.
+- COPD from smoke; asthma with preventer inhalers and action plans.
+- Mental disorders affect 1 in 8; recognise, listen, refer, reduce stigma; mhGAP.
+- Screening must be followed by confirmation and treatment.
+
+## Check your understanding
+1. Name six shared risk factors for NCDs.
+2. What are the WHO recommendations for salt intake and physical activity?
+3. At what BP is hypertension diagnosed, and why is it called a "silent killer"?
+4. Give the WHO diagnostic thresholds for diabetes (fasting glucose and HbA1c).
+5. What are the WHO 90-70-90 targets?
+6. List six cancer warning signs.
+7. What is the main cause of COPD in women in many low-income countries?
+8. What should you do if a person talks about suicide?
+9. State three principles of a good screening programme.
+
+## Answers
+1. Any six: tobacco, harmful alcohol, unhealthy diet, physical inactivity, air pollution, raised BP, raised blood sugar, raised cholesterol, overweight/obesity.
+2. Less than 5 g salt per day; 150–300 minutes moderate activity a week plus muscle strengthening twice a week.
+3. 140/90 mmHg or above on repeated readings; it often has no symptoms until a heart attack, stroke or kidney failure occurs.
+4. Fasting plasma glucose 126 mg/dl (7.0 mmol/L) or more; HbA1c 6.5 % or more.
+5. 90 % of girls fully HPV-vaccinated by 15; 70 % of women screened by 35 and again by 45; 90 % of women with cervical disease treated.
+6. Any six: lump, non-healing sore, unusual bleeding or discharge, change in bowel/bladder habits, persistent cough or hoarseness, difficulty swallowing, unexplained weight loss, changing mole.
+7. Household air pollution from cooking with biomass fuels.
+8. Take it seriously, listen, stay with them if at immediate risk, and get help immediately (health worker, helpline, emergency services).
+9. Any three: important condition; recognisable early stage; suitable acceptable test; effective treatment; facilities for diagnosis and treatment.
+
+=== Unit 5 – Health Programmes and Basic Epidemiology: Study Notes
+## What you will learn in this unit
+- National health programmes and how they are organised
+- The immunisation schedule
+- Programmes for TB, vector-borne diseases and NCDs
+- Basic epidemiology: incidence, prevalence and rates
+- Disease surveillance
+- Steps of an outbreak investigation
+
+> Why this matters to you: health programmes turn international and national plans into services in villages and towns. Epidemiology gives the numbers that show where problems are and whether programmes are working. Community health workers collect much of this data.
+
+## 1. How health programmes are organised
+- Most countries organise priority services into **national programmes** with goals, guidelines, supplies, training, reporting and monitoring – often aligned to WHO strategies and SDG targets.
+- Typical programme areas: maternal, newborn and child health; immunisation; nutrition; TB; HIV/STIs; malaria and other vector-borne diseases; NCDs; mental health; eye care; oral health; elderly care; disease surveillance.
+- **Universal health coverage (UHC)**: everyone can obtain the quality services they need **without financial hardship** (SDG target 3.8).
+
+> In India: the **National Health Mission (NHM)** – combining the National Rural Health Mission (2005) and National Urban Health Mission (2013) – is the umbrella for most programmes: Reproductive, Maternal, Newborn, Child and Adolescent Health (RMNCH+A), the Universal Immunisation Programme, NTEP (TB), NCVBDC (vector-borne diseases), NACP (HIV), NP-NCD (non-communicable diseases), the National Leprosy Eradication Programme, the National Programme for Control of Blindness and Visual Impairment, the National Mental Health Programme, the National Programme for Health Care of the Elderly and the Integrated Disease Surveillance Programme. **Ayushman Bharat** (2018) has two pillars: **Ayushman Arogya Mandirs** (comprehensive primary care) and **PM-JAY** (hospital insurance cover up to ₹5 lakh per family per year for eligible families).
+
+## 2. Immunisation schedules
+- WHO recommends a core set of vaccines for all children worldwide, with additional vaccines by region and risk. National schedules differ slightly – **always follow the current national schedule**.
+- A **typical schedule** (based on WHO recommendations and India's Universal Immunisation Programme – check the latest version):
+| Age | Vaccines (typical) |
+|---|---|
+| **Birth** | BCG, oral polio vaccine (OPV-0), hepatitis B birth dose (within 24 hours) |
+| **6 weeks** | OPV-1, pentavalent-1 (DTP + hepatitis B + Hib), rotavirus-1, fractional IPV-1, pneumococcal conjugate (PCV-1) |
+| **10 weeks** | OPV-2, pentavalent-2, rotavirus-2 |
+| **14 weeks** | OPV-3, pentavalent-3, rotavirus-3, fIPV-2, PCV-2 |
+| **9–12 months** | Measles–rubella (MR-1), PCV booster, JE-1 (endemic areas), vitamin A (1st dose); fIPV-3 in the current Indian schedule |
+| **16–24 months** | MR-2, DPT booster-1, OPV booster, JE-2 (endemic areas), vitamin A (2nd dose, then every 6 months to 5 years) |
+| **5–6 years** | DPT booster-2 |
+| **10 and 16 years** | Td (tetanus and adult diphtheria) |
+| **Pregnant women** | Td – two doses (or one booster if vaccinated within the last 3 years) |
+| **Adolescent girls** | HPV vaccine (being introduced in many countries, including India) |
+- **Reading an immunisation card**: check the child's name and date of birth, list given vaccines with dates, calculate which are due or missed, and give or refer for **catch-up** vaccination according to the national catch-up rules. Missed vaccines should be given as soon as possible – **no need to restart the series**.
+- **Mission approaches** (for example India's Mission Indradhanush) target children who were missed (zero-dose and under-vaccinated children).
+
+## 3. Basic epidemiology
+**Epidemiology** is the study of the **distribution** (who, where, when) and **determinants** (why) of health-related events in populations, and the application of this study to control health problems.
+### 3.1 Rates, ratios and proportions
+- **Rate**: events in a population during a time period ÷ population at risk × a multiplier (per 1,000 or 100,000).
+- **Ratio**: one quantity divided by another unrelated one (for example sex ratio – females per 1,000 males).
+- **Proportion**: part of the whole, usually as a percentage (for example percentage of children immunised).
+### 3.2 Incidence and prevalence
+| Measure | Definition | Formula | Use |
+|---|---|---|---|
+| **Incidence** | Number of **new cases** in a defined population during a specified time | New cases during period ÷ population at risk × 1,000 (or 100,000) | Measures **risk** and spread – used for outbreaks and acute disease |
+| **Prevalence** | **All existing cases** (old and new) at a point in time (point prevalence) or during a period | All cases ÷ total population × 1,000 (or 100) | Measures **burden** – useful for chronic diseases and service planning |
+- **Prevalence ≈ incidence × average duration** of disease. Chronic diseases (diabetes) have high prevalence even with low incidence; short illnesses (common cold) have high incidence but low prevalence.
+- **Attack rate**: incidence during an outbreak – cases ÷ population at risk × 100.
+- **Case fatality rate (CFR)**: deaths from a disease ÷ number of cases × 100 – measures **severity**.
+
+### 3.3 Worked examples
+1. A village of 2,000 people records 50 new cases of malaria in a year. **Incidence** = 50 ÷ 2,000 × 1,000 = **25 per 1,000 per year**.
+2. On 1 January, 140 of the village's 2,000 adults have diabetes. **Point prevalence** = 140 ÷ 2,000 × 100 = **7 %**.
+3. In a district with 20,000 live births in a year, 560 infants died before their first birthday. **IMR** = 560 ÷ 20,000 × 1,000 = **28 per 1,000 live births**.
+4. 150 people ate at a wedding; 60 developed diarrhoea. **Attack rate** = 60 ÷ 150 × 100 = **40 %**.
+
+## 4. Disease surveillance
+- **Surveillance** is the **continuous, systematic collection, analysis and interpretation of health data**, and the timely sharing of information with those who need to act ("information for action").
+- **Types**: **passive** (routine reports from health facilities), **active** (health workers search for cases, for example house-to-house fever surveys), **sentinel** (selected sites report in detail), **syndromic** (based on symptoms before laboratory confirmation), **event-based** (media reports, rumours, community alerts), **laboratory-based**.
+- **Case definitions** – standard criteria so that everyone counts cases the same way (suspected, probable, confirmed).
+- **Notifiable diseases** must be reported by law (for example cholera, plague, yellow fever, TB, measles, polio/acute flaccid paralysis, COVID-19 in many countries).
+
+> In India: the **Integrated Disease Surveillance Programme (IDSP)** collects weekly reports on epidemic-prone diseases using three forms – **S (syndromic)** filled by health workers, **P (presumptive)** filled by doctors, and **L (laboratory-confirmed)** – now through the digital **Integrated Health Information Platform (IHIP)**, which enables real-time reporting and outbreak alerts. Rapid Response Teams investigate outbreaks.
+
+## 5. Outbreak investigation – basic steps
+An **outbreak (epidemic)** is the occurrence of more cases than expected in a given area and time. A widely used sequence (WHO/CDC):
+1. **Prepare** for field work (team, supplies, permissions, case definition draft).
+2. **Confirm the existence of an outbreak** – compare with expected numbers.
+3. **Verify the diagnosis** – clinical findings, laboratory samples.
+4. **Define cases** and **find cases** systematically (active search, line list).
+5. **Describe the outbreak** by **time** (epidemic curve), **place** (spot map) and **person** (age, sex, occupation, exposure).
+6. **Develop hypotheses** about source and transmission.
+7. **Test hypotheses** (analytical studies – comparing ill and well people).
+8. **Implement control and prevention measures** – **as early as possible** (do not wait for complete results): treat cases, isolate if needed, safe water and food, vector control, vaccination, health education.
+9. **Communicate findings** – report to authorities and the community.
+10. **Maintain surveillance** to confirm the outbreak has ended and prevent recurrence.
+- **Line list**: a table with one row per case (name/ID, age, sex, location, date of onset, symptoms, lab results, outcome).
+- **Epidemic curve**: a histogram of cases by date of onset – the shape suggests the type of outbreak (point source – a sharp peak; continuing source – a plateau; propagated – successive peaks from person-to-person spread).
+
+## Summary
+- National programmes deliver priority services; UHC means services without financial hardship.
+- Follow the current national immunisation schedule; read cards carefully and catch up missed doses without restarting.
+- Epidemiology studies distribution and determinants of health events.
+- Incidence = new cases (risk); prevalence = all cases (burden); attack rate and CFR for outbreaks.
+- Surveillance is information for action: passive, active, sentinel, syndromic, event-based; use standard case definitions; report notifiable diseases.
+- Outbreak investigation: prepare, confirm, verify, define and find cases, describe (time–place–person), hypothesise, test, control early, communicate, maintain surveillance.
+
+## Check your understanding
+1. What is universal health coverage?
+2. Which vaccines are given at birth in a typical schedule?
+3. A child aged 9 months has received only birth doses. What should you do?
+4. Define incidence and prevalence and explain the difference.
+5. Calculate the attack rate: 30 of 120 students fell ill after a school meal.
+6. What is surveillance, and name four types.
+7. List the ten steps of an outbreak investigation.
+8. What is a line list?
+
+## Answers
+1. Everyone can obtain the quality health services they need without suffering financial hardship.
+2. BCG, OPV-0 and hepatitis B birth dose.
+3. Give the due vaccines (catch-up) according to the national schedule without restarting the series, and plan the remaining doses.
+4. Incidence: new cases in a population over a time period (risk). Prevalence: all existing cases at a point or during a period (burden).
+5. 30 ÷ 120 × 100 = 25 %.
+6. Continuous systematic collection, analysis, interpretation and dissemination of health data for action; any four: passive, active, sentinel, syndromic, event-based, laboratory-based.
+7. Prepare; confirm outbreak; verify diagnosis; define and find cases; describe by time, place and person; develop hypotheses; test hypotheses; implement control measures; communicate findings; maintain surveillance.
+8. A table with one row per case listing identifying details, age, sex, place, onset date, symptoms, lab results and outcome.
+
+=== Practical Guide – Community Health & Epidemiology Basics
+## How to use this guide
+Complete each activity in the community and at a primary health facility under the supervision of your trainer or a qualified community health supervisor. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Community survey and family health card
+- ★ Conducts a household survey with consent, recording family members, ages, immunisation status, pregnancies, chronic illnesses, disabilities, water source, toilet use, cooking fuel and waste disposal.
+- Completes a family health card accurately and maintains confidentiality.
+- Draws a simple village map showing households, water sources, health facilities and risk areas.
+
+## 2. Home visit
+- ★ Conducts a respectful home visit: introduction, consent, privacy, listening, observation, health advice and follow-up plan.
+- Identifies at least three environmental health risks in a household and gives practical advice.
+- Demonstrates hand washing with soap and household water treatment (boiling or chlorination).
+
+## 3. Health education
+- ★ Plans and delivers a 10-minute health talk on a priority topic (for example ORS and zinc, dengue prevention, TB symptoms, hypertension, hand washing) using simple language and visual aids.
+- Uses teach-back to check understanding.
+
+## 4. Immunisation and screening
+- ★ Reads an immunisation card and identifies vaccines due or missed.
+- Explains the cold chain and the vaccine vial monitor.
+- Measures BP and BMI correctly and refers abnormal results.
+- Uses a community risk-assessment checklist for NCDs (for example CBAC in India).
+
+## 5. Epidemiology
+- ★ Calculates incidence, prevalence, IMR, attack rate and case fatality rate from given data.
+- Prepares a line list and draws an epidemic curve from outbreak data.
+- Fills a syndromic surveillance form correctly (for example IDSP S-form in India).
+
+## 6. Health facility visit
+- Visits a primary health centre and describes its services, staff, records, referral links and national programmes delivered there.
+
+## Self-check: am I ready?
+- I understand what makes communities healthy and how disease can be prevented at every level.
+- I can recognise and advise on major communicable and non-communicable diseases.
+- I can conduct surveys, home visits and health talks respectfully and effectively.
+- I can calculate basic rates and take part in surveillance and outbreak response.

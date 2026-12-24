@@ -1,0 +1,565 @@
+SUBJECT: Maternal, Child & Community Health Services
+
+=== Unit 1 – Antenatal Care: Study Notes
+## What you will learn in this unit
+- Why antenatal care matters
+- Early registration of pregnancy
+- The WHO antenatal care model and check-ups at each contact
+- Iron–folic acid, calcium and other supplements
+- Danger signs in pregnancy
+- Birth preparedness and complication readiness
+
+> Why this matters to you: about **260,000 women die each year** from complications of pregnancy and childbirth (WHO, 2023 estimates for 2020), and most of these deaths are preventable. Good antenatal care (ANC) finds problems early, prepares families for a safe birth, and links women to skilled care.
+
+## 1. Early registration
+- Every pregnancy should be **identified and registered as early as possible – ideally in the first 12 weeks**.
+- Early registration allows: confirmation of pregnancy and dating (last menstrual period, ultrasound if available), baseline tests, early folic acid, early detection of risk factors, and planning of all visits.
+- **Expected date of delivery (EDD)** by Naegele's rule: **first day of the last menstrual period (LMP) + 9 months + 7 days** (for a regular 28-day cycle).
+  - Example: LMP 10 January → EDD 17 October.
+
+> In India: pregnant women are registered by the ASHA or ANM and given a **Mother and Child Protection (MCP) card**; each pregnancy is entered in the RCH portal with a unique ID so that services can be tracked.
+
+## 2. The WHO antenatal care model (2016)
+- WHO recommends a **minimum of eight ANC contacts**: the first in the **first trimester (up to 12 weeks)**, then at **20, 26, 30, 34, 36, 38 and 40 weeks**. More contacts in late pregnancy reduce stillbirths and improve detection of complications.
+- Each contact should be a **positive pregnancy experience** – respectful, private, with time for questions.
+
+> In India: national guidelines require a **minimum of four ANC visits** (first within 12 weeks; then 14–26 weeks, 28–34 weeks and 36 weeks to term), with more visits encouraged in line with WHO recommendations; under the **Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)**, every pregnant woman in the second or third trimester can receive a free check-up by a doctor/specialist on the **9th of every month** at government facilities.
+
+### 2.1 What happens at ANC contacts
+| Area | Checks and services |
+|---|---|
+| **History** | Age, previous pregnancies and outcomes (miscarriage, stillbirth, caesarean, bleeding), illnesses (hypertension, diabetes, heart disease, TB, HIV), medicines, tobacco/alcohol, domestic violence (ask safely and privately) |
+| **Examination** | **Weight** (and height at first visit), **BP**, pallor (anaemia), swelling (oedema), breast examination as appropriate |
+| **Abdominal examination** | **Fundal height** (from about 20 weeks, roughly equals weeks of pregnancy in cm), lie and presentation (after 36 weeks), **fetal heart rate** (normal about 110–160 beats per minute) |
+| **Laboratory tests** | **Haemoglobin**, blood group and Rh, **urine** for protein and sugar, **blood glucose** (screening for gestational diabetes), **HIV**, **syphilis**, **hepatitis B**; others as indicated (malaria in endemic areas, thyroid) |
+| **Ultrasound** | WHO recommends one ultrasound **before 24 weeks** to estimate gestational age and detect multiple pregnancy and anomalies |
+| **Supplements and vaccines** | Iron–folic acid, calcium, deworming (after the first trimester in endemic areas), **tetanus–diphtheria (Td)** vaccine |
+| **Counselling** | Nutrition, rest, danger signs, birth planning, breastfeeding, family planning after birth, avoiding tobacco and alcohol |
+
+## 3. Nutrition and supplements
+| Supplement | WHO recommendation | Purpose |
+|---|---|---|
+| **Iron and folic acid** | Daily oral **30–60 mg elemental iron and 400 µg (0.4 mg) folic acid** throughout pregnancy | Prevents maternal anaemia, low birth weight and preterm birth; folic acid (ideally started **before conception**) prevents **neural tube defects** |
+| **Calcium** | **1.5–2.0 g/day** of elemental calcium in populations with low dietary calcium (often from 20 weeks; divided doses, taken separately from iron) | Reduces the risk of **pre-eclampsia** |
+| **Deworming** | Single dose of albendazole after the first trimester in areas with high worm infection | Reduces anaemia |
+| **Iodised salt** | Use iodised salt | Prevents iodine deficiency (brain development) |
+- **Diet**: extra energy and protein, especially in the second and third trimesters; a variety of foods – cereals, pulses, vegetables (green leafy), fruits, milk products, eggs, fish or meat if eaten; small frequent meals for nausea; plenty of fluids; avoid alcohol and tobacco; limit caffeine.
+- **Side effects of iron**: nausea, constipation, black stools – take after food, with vitamin C-rich foods; avoid tea/coffee with tablets.
+
+> In India: under Anemia Mukt Bharat, pregnant women receive **one IFA tablet (60 mg iron + 500 µg folic acid) daily from the second trimester for at least 180 days** (and continued after birth), **400 µg folic acid** daily in the first trimester, **calcium 500 mg twice daily** from 14 weeks for 180 days, and **albendazole 400 mg** in the second trimester.
+
+## 4. Danger signs in pregnancy
+Teach every woman and family to seek care **immediately** for:
+| Danger sign | Possible problem |
+|---|---|
+| **Vaginal bleeding** | Miscarriage, ectopic pregnancy, placenta praevia, placental abruption |
+| **Severe headache, blurred vision, swelling of face and hands, convulsions (fits)** | **Pre-eclampsia / eclampsia** |
+| **Severe abdominal pain** | Ectopic pregnancy, abruption, labour, infection |
+| **High fever** | Infection, malaria |
+| **Reduced or absent fetal movements** | Fetal distress |
+| **Leaking of fluid from the vagina** before labour | Premature rupture of membranes – infection risk |
+| **Breathlessness, severe tiredness, pallor** | Severe anaemia, heart disease |
+| **Labour pains before 37 weeks** | Preterm labour |
+| **Persistent vomiting** | Hyperemesis, dehydration |
+
+### 4.1 High-risk pregnancy
+Women with certain factors need extra care and delivery at a well-equipped facility: age below 18 or above 35, height below about 145 cm, severe anaemia (Hb below 7 g/dl), high BP, diabetes, heart or kidney disease, HIV, previous caesarean or stillbirth, multiple pregnancy, abnormal lie after 36 weeks, bleeding, Rh-negative mother (needs anti-D as per protocol), very short interval since the last birth.
+
+## 5. Birth preparedness and complication readiness
+Help each family make a **birth plan**:
+- **Place of birth** – a health facility with a **skilled birth attendant** (WHO recommends all births be attended by skilled health personnel).
+- **Transport** arranged in advance (know the emergency ambulance number).
+- **Money** saved for emergencies and costs.
+- **Blood donors** identified (in case of bleeding).
+- **Companion** of choice to accompany the woman (WHO recommends a labour companion).
+- **Items** ready: clean clothes, cloths for the baby, MCP card or records, documents.
+- **Know the danger signs** and the nearest facility for emergencies (including at night).
+- **Signs of labour**: regular painful contractions, "show" (blood-stained mucus), breaking of waters.
+
+## Summary
+- Register pregnancies early (first 12 weeks); calculate EDD by Naegele's rule.
+- WHO recommends at least eight ANC contacts; each includes history, examination, tests, supplements, vaccines and counselling.
+- Iron–folic acid daily, calcium where intake is low, deworming, iodised salt, good diet; folic acid ideally before conception.
+- Teach danger signs: bleeding, severe headache/blurred vision/fits, severe abdominal pain, fever, reduced fetal movements, leaking fluid, breathlessness.
+- Identify high-risk pregnancies and plan delivery at a suitable facility.
+- Birth preparedness: place, skilled attendant, transport, money, blood donors, companion, items.
+
+## Check your understanding
+1. Why should pregnancy be registered in the first 12 weeks?
+2. Calculate the EDD if the LMP was 5 March.
+3. How many ANC contacts does WHO recommend, and when is the first?
+4. List six checks or tests at the first ANC contact.
+5. What is the purpose of folic acid and calcium supplements?
+6. List eight danger signs in pregnancy.
+7. Name six components of a birth plan.
+
+## Answers
+1. For dating, baseline tests, early folic acid, early detection of risks and planning of care.
+2. 5 March + 9 months = 5 December + 7 days = 12 December.
+3. At least eight; the first in the first trimester (up to 12 weeks).
+4. Any six: history, weight and height, BP, pallor, haemoglobin, blood group and Rh, urine protein and sugar, blood glucose, HIV, syphilis, hepatitis B tests, ultrasound before 24 weeks.
+5. Folic acid prevents neural tube defects and anaemia; calcium reduces the risk of pre-eclampsia.
+6. Any eight: vaginal bleeding, severe headache, blurred vision, swelling of face/hands, convulsions, severe abdominal pain, high fever, reduced fetal movements, leaking fluid, breathlessness, preterm labour pains, persistent vomiting.
+7. Any six: place of birth, skilled attendant, transport, money, blood donors, companion, items ready, knowledge of danger signs and emergency facility.
+
+=== Unit 2 – Postnatal Care: Study Notes
+## What you will learn in this unit
+- The postnatal period and the WHO schedule of postnatal contacts
+- Care of the mother after birth
+- Supporting breastfeeding
+- Danger signs after delivery
+- Postpartum family planning
+- Postnatal mental health
+
+> Why this matters to you: most maternal and newborn deaths happen **around the time of birth and in the first days and weeks after it**. Yet the postnatal period is when women and babies are least likely to receive care. Home visits by community workers save lives.
+
+## 1. The postnatal period
+- The **postnatal (postpartum) period** begins immediately after the birth of the baby and extends to **six weeks (42 days)**.
+- WHO (2022 recommendations on maternal and newborn care for a positive postnatal experience):
+  - After a facility birth, mother and baby should stay **at least 24 hours** before discharge.
+  - **At least four postnatal contacts**: within the first **24 hours**, on **day 3 (48–72 hours)**, between **days 7–14**, and at **6 weeks**.
+  - Home visits during the first week are recommended for postnatal care.
+
+> In India: under **Home-Based Newborn Care (HBNC)**, ASHAs visit mothers and newborns at home on **days 3, 7, 14, 21, 28 and 42** after a facility birth (plus day 1 for home births), with extra visits for low-birth-weight and preterm babies; **Home-Based Care for Young Children (HBYC)** continues visits at 3, 6, 9, 12 and 15 months.
+
+## 2. Care of the mother
+At each contact, check and advise:
+| Area | Checks |
+|---|---|
+| **General condition** | Temperature, pulse, BP, pallor, how she feels |
+| **Bleeding (lochia)** | Normal lochia is red for a few days, then pink-brown, then yellowish-white, decreasing over 4–6 weeks; report **heavy bleeding** (soaking more than one pad in an hour), **foul smell** or clots |
+| **Uterus** | Should be firm and getting smaller each day (involution) |
+| **Perineum / caesarean wound** | Pain, swelling, redness, discharge – keep clean and dry |
+| **Breasts** | Engorgement, sore or cracked nipples, mastitis (red, painful, hot area with fever) |
+| **Bladder and bowels** | Urinating normally? Constipation? |
+| **Legs** | Pain or swelling of one calf (blood clot) |
+| **Mood** | Sadness, anxiety, sleep problems (see section 6) |
+| **Nutrition and rest** | Extra food and fluids during breastfeeding; continue **iron–folic acid for at least 3 months** after birth; adequate rest |
+| **Hygiene** | Daily bath, clean pads changed frequently, hand washing |
+
+## 3. Supporting breastfeeding
+- **WHO/UNICEF recommendations**:
+  - **Early initiation** – put the baby to the breast within **1 hour of birth** (skin-to-skin contact).
+  - **Exclusive breastfeeding for the first 6 months** – no water, honey, ghutti, animal milk, formula or other food (medicines and ORS when prescribed are allowed).
+  - Continue breastfeeding **up to 2 years or beyond**, with adequate complementary foods from 6 months.
+  - Feed **on demand** – day and night, usually 8–12 times in 24 hours.
+- **Colostrum** (thick yellowish first milk) is rich in antibodies – the baby's **"first vaccine"**; never discard it.
+- **Good positioning and attachment**:
+  - Baby's body close, facing the breast, head and body in a straight line, whole body supported.
+  - **Attachment signs**: mouth wide open, lower lip turned out, chin touching the breast, more areola visible above the mouth than below, slow deep sucks with pauses.
+- **Signs the baby is getting enough milk**: at least **6 wet nappies a day** after the first few days, regular stools, good weight gain (regains birth weight by about 10–14 days), content after feeds.
+- **Common problems**: sore or cracked nipples (usually poor attachment – correct it; apply breast milk), engorgement (feed frequently, express), mastitis (continue breastfeeding, rest, seek treatment), "not enough milk" worries (most mothers produce enough with frequent feeding and support).
+- **Benefits**: protects babies against diarrhoea, pneumonia and other infections; reduces risk of obesity and diabetes later; promotes bonding and brain development; reduces maternal risk of breast and ovarian cancer; free and always available.
+- **HIV and breastfeeding**: mothers living with HIV on effective ART are generally advised to breastfeed (WHO), following national guidance.
+- The **International Code of Marketing of Breast-milk Substitutes** (WHO, 1981) restricts promotion of formula; health workers must not promote formula.
+
+## 4. Danger signs in the mother after delivery
+Seek care **immediately** for:
+- **Heavy vaginal bleeding** (postpartum haemorrhage – the leading cause of maternal death worldwide)
+- **Fever** with or without foul-smelling discharge (puerperal sepsis)
+- **Severe headache, blurred vision, convulsions, high BP** (postpartum pre-eclampsia/eclampsia can occur up to 6 weeks after birth)
+- **Severe abdominal pain**
+- **Breathlessness or chest pain** (possible blood clot in the lung)
+- **Painful, swollen, red calf**
+- **Red, painful, hot breast** with fever
+- **Wound** opening, redness or pus
+- **Thoughts of harming herself or the baby**
+
+## 5. Postpartum family planning
+- **Healthy timing and spacing of pregnancy**: WHO recommends waiting **at least 24 months** after a live birth before trying to conceive again – shorter intervals increase risks for mother and baby.
+- Fertility can return **before periods start** – women who are not exclusively breastfeeding can become pregnant from about **4–6 weeks** after birth.
+- **Options after birth** (WHO Medical Eligibility Criteria):
+  - **Lactational amenorrhoea method (LAM)** – effective only if all three are true: **exclusive breastfeeding, no return of periods, baby under 6 months**.
+  - **Postpartum IUCD** – inserted within **48 hours** of birth (or after 4 weeks).
+  - **Progestogen-only pills, implants, injectables** – safe during breastfeeding.
+  - **Condoms** – any time; also protect against STIs.
+  - **Female sterilisation** (at caesarean or within 7 days, or after 6 weeks) or **male sterilisation (vasectomy)** for couples who want no more children.
+  - **Combined oral pills** – usually not before 6 months if breastfeeding (WHO MEC), and not before 3 weeks in non-breastfeeding women.
+- Counsel during ANC so couples can choose before the birth (Unit 4).
+
+## 6. Postnatal mental health
+- **"Baby blues"**: tearfulness, mood swings in the first 2 weeks – common (up to 80 % of mothers) and usually pass with support.
+- **Postnatal depression** affects about **1 in 7–10 women** (higher in some settings): persistent low mood, loss of interest, poor sleep (even when the baby sleeps), anxiety, guilt, difficulty caring for self or baby. Screen (for example with the Edinburgh Postnatal Depression Scale or PHQ-9) and refer; support from family and community workers helps; psychological therapies are effective.
+- **Postpartum psychosis** – rare (1–2 per 1,000) but an emergency: confusion, hallucinations, strange beliefs, severe agitation – refer urgently.
+- **Domestic violence** may start or worsen in pregnancy and after birth – ask privately and know local support services.
+
+## Summary
+- The postnatal period lasts 6 weeks; WHO recommends at least 24 hours' stay after a facility birth and at least four postnatal contacts (24 h, day 3, days 7–14, 6 weeks).
+- Check the mother's general condition, bleeding, uterus, wound, breasts, bladder, legs, mood, nutrition and hygiene; continue IFA.
+- Breastfeeding: within 1 hour, colostrum, exclusive for 6 months, continue to 2 years; good positioning and attachment.
+- Danger signs: heavy bleeding, fever, headache/fits, abdominal pain, breathlessness, calf swelling, breast infection, wound problems, thoughts of harm.
+- Wait at least 24 months before the next pregnancy; LAM only with all three conditions; many safe postpartum methods.
+- Recognise baby blues, postnatal depression and psychosis.
+
+## Check your understanding
+1. When should postnatal contacts take place according to WHO?
+2. Describe normal lochia and when to worry.
+3. List four signs of good attachment at the breast.
+4. How can a mother tell that her baby is getting enough milk?
+5. List eight danger signs for the mother after delivery.
+6. What three conditions must all be met for LAM to be effective?
+7. How do baby blues differ from postnatal depression?
+
+## Answers
+1. Within 24 hours, on day 3 (48–72 hours), between days 7–14, and at 6 weeks.
+2. Red for a few days, then pink-brown, then yellowish-white, decreasing over 4–6 weeks; worry about heavy bleeding, foul smell or large clots.
+3. Any four: mouth wide open, lower lip turned out, chin touching the breast, more areola above than below the mouth, slow deep sucks.
+4. At least 6 wet nappies a day after the first days, regular stools, good weight gain, content after feeds.
+5. Any eight: heavy bleeding, fever, foul discharge, severe headache, blurred vision, convulsions, severe abdominal pain, breathlessness, chest pain, swollen painful calf, red painful breast with fever, wound problems, thoughts of harm.
+6. Exclusive breastfeeding, no return of periods, baby under 6 months.
+7. Baby blues are common, mild and pass within about 2 weeks; postnatal depression is persistent, more severe and affects functioning – it needs assessment and support/treatment.
+
+=== Unit 3 – Child Health Services: Study Notes
+## What you will learn in this unit
+- Essential newborn care at home
+- Newborn danger signs and care of small babies
+- Immunisation (overview)
+- Growth monitoring and malnutrition
+- Infant and young child feeding
+- Common childhood illnesses
+- Community nutrition services (Anganwadi/ICDS)
+
+> Why this matters to you: about **4.8 million children died before their fifth birthday in 2023**, nearly half of them in the first month of life (UN IGME). Most died of preventable or treatable causes – prematurity, birth complications, infections, pneumonia, diarrhoea and malaria – often with malnutrition as an underlying cause.
+
+## 1. Essential newborn care
+| Practice | Details |
+|---|---|
+| **Keep warm** | Dry the baby immediately, **skin-to-skin contact** with the mother, cover the head, delay bathing for **at least 24 hours** (WHO), warm room |
+| **Breastfeed early and exclusively** | Within 1 hour (Unit 2) |
+| **Clean cord care** | Keep the cord **clean and dry**; apply nothing (no ash, oil, dung or powder); WHO recommends **chlorhexidine (7.1 %)** to the cord stump only in settings with high neonatal mortality or home births |
+| **Eye care** | Clean eyes; prophylaxis as per national policy |
+| **Vitamin K** | Injection at birth (prevents bleeding) |
+| **Immunisation at birth** | BCG, OPV-0, hepatitis B birth dose |
+| **Hygiene** | Hand washing before handling the baby |
+| **Birth registration** | Register every birth – a child's first right |
+| **Newborn examination and weight** | Identify low birth weight and problems |
+
+## 2. Newborn danger signs (WHO IMNCI)
+Refer **urgently** if the newborn has any of:
+- **Not feeding well** or unable to suck
+- **Convulsions**
+- **Fast breathing** (60 breaths per minute or more)
+- **Severe chest indrawing**
+- **Temperature 37.5 °C or above, or below 35.5 °C**
+- **Movement only when stimulated, or no movement**
+- **Yellow palms and soles**, or jaundice in the first 24 hours
+- **Umbilical redness extending to the skin or pus draining**
+- Many or severe skin pustules, bleeding, vomiting everything, very small size
+
+### 2.1 Small and sick newborns
+- **Low birth weight (LBW)**: birth weight **below 2,500 g**; **preterm**: born before **37 weeks**.
+- **Kangaroo mother care (KMC)**: continuous **skin-to-skin contact** on the mother's (or family member's) chest, **exclusive breastfeeding** and close follow-up. WHO (2022) recommends KMC for all preterm or LBW infants, **starting immediately after birth** – it reduces deaths by about a third, keeps babies warm and promotes breastfeeding and bonding.
+- Small babies need extra home visits, weight checks and early referral for danger signs.
+
+## 3. Immunisation (overview)
+- See the Community Health subject for the schedule; teach parents the importance of completing all doses on time, keeping the card safe, and what to expect after vaccination (mild fever, pain – paracetamol if advised; no hot compress on BCG site; the BCG scar develops over weeks).
+- Track **due and missed** children through registers; arrange **catch-up** vaccination.
+
+## 4. Growth monitoring and malnutrition
+- **WHO Child Growth Standards (2006)** describe how healthy children should grow.
+- **Measurements**:
+  - **Weight** (monthly in the first years, then regularly) plotted on a **growth chart** – a rising line parallel to the reference curves means good growth; a flat or falling line is a warning.
+  - **Length/height** – for stunting.
+  - **Mid-upper arm circumference (MUAC)** for children **6–59 months** using a colour-coded tape.
+  - **Oedema** of both feet – a sign of severe malnutrition.
+| Indicator | Meaning | Reflects |
+|---|---|---|
+| **Underweight** (low weight-for-age) | Weight below –2 SD | Combination of acute and chronic undernutrition |
+| **Stunting** (low height-for-age) | Height below –2 SD | **Chronic** undernutrition – long-term poor diet, infections; affects brain development |
+| **Wasting** (low weight-for-height) | Weight-for-height below –2 SD | **Acute** undernutrition – recent weight loss; high risk of death |
+| **Severe acute malnutrition (SAM)** | Weight-for-height below –3 SD, **or MUAC below 11.5 cm**, or **bilateral pitting oedema** | Needs urgent treatment – community therapeutic feeding or facility care if complications |
+| **Moderate acute malnutrition** | MUAC 11.5–12.5 cm or WHZ –3 to –2 SD | Needs nutrition support and follow-up |
+| **Overweight** | Weight-for-height above +2 SD | Rising worldwide |
+- Globally about **148 million children under five are stunted and 45 million wasted** (UNICEF/WHO/World Bank 2023).
+
+## 5. Infant and young child feeding (IYCF)
+- **0–6 months**: exclusive breastfeeding.
+- **From 6 months**: start **complementary foods** while continuing breastfeeding – thick (not watery) mashed foods, gradually increasing in **amount, thickness and variety**:
+  - **6–8 months**: 2–3 meals a day plus 1–2 snacks; start with 2–3 tablespoons, increasing.
+  - **9–11 months**: 3–4 meals plus snacks; finely chopped foods.
+  - **12–24 months**: 3–4 meals plus 1–2 snacks; family foods.
+- **Dietary diversity**: at least 5 of 8 food groups daily (breast milk; grains, roots and tubers; pulses, nuts and seeds; dairy; flesh foods; eggs; vitamin A-rich fruits and vegetables; other fruits and vegetables).
+- **Responsive feeding**: feed patiently, encourage, use a separate bowl, never force; **hygiene** – clean hands, utensils and safe water; avoid sugary drinks and junk foods.
+- **Feeding during and after illness**: continue breastfeeding and feeding; give extra meals during recovery.
+- **Micronutrients**: **vitamin A** supplementation every 6 months from 6 months to 5 years (where recommended), iron supplementation, iodised salt, deworming every 6 months from 1 year (where indicated).
+
+## 6. Common childhood illnesses (IMNCI approach)
+The WHO/UNICEF **Integrated Management of Childhood Illness (IMCI)** – in India **IMNCI** – helps health workers assess, classify and treat sick children and decide on urgent referral.
+### 6.1 General danger signs in children 2 months to 5 years – refer urgently
+- **Unable to drink or breastfeed**
+- **Vomits everything**
+- **Convulsions** (now or during this illness)
+- **Lethargic or unconscious**
+
+### 6.2 Key illnesses
+| Illness | Key signs | Community action |
+|---|---|---|
+| **Pneumonia** | Cough or difficult breathing with **fast breathing**: **50 or more breaths per minute at 2–12 months**, **40 or more at 1–5 years** (60 or more under 2 months); chest indrawing | Count breaths for a full minute when the child is calm; refer or treat with oral amoxicillin per protocol; danger signs → urgent referral |
+| **Diarrhoea** | Loose stools; dehydration signs | **ORS and zinc**, continue feeding; refer for severe dehydration, blood in stool, danger signs (Community Health subject) |
+| **Fever / malaria** | Fever in a malaria area | **Rapid diagnostic test**; treat per protocol; refer danger signs, stiff neck |
+| **Measles** | Fever, rash, cough, runny nose or red eyes | Vitamin A, nutrition, watch for complications; refer severe cases |
+| **Ear infection** | Ear pain, discharge | Refer/treat per protocol |
+| **Malnutrition and anaemia** | Wasting, oedema, MUAC, palmar pallor | Refer SAM; feeding counselling |
+- **Prevention** (WHO/UNICEF Global Action Plan for Pneumonia and Diarrhoea): breastfeeding, adequate nutrition, vaccination (pneumococcal, Hib, measles, pertussis, rotavirus), clean water, sanitation, hand washing, clean cooking fuels, early care-seeking.
+
+## 7. Community nutrition and early childhood services
+- Many countries run community nutrition centres, growth monitoring sessions and early childhood development programmes.
+> In India: the **Integrated Child Development Services (ICDS)** scheme runs **Anganwadi centres** (one per about 400–800 population) providing six services: **supplementary nutrition**, **pre-school non-formal education**, **nutrition and health education**, **immunisation**, **health check-ups** and **referral services** (the last three with the health system). Anganwadi workers, ASHAs and ANMs work together ("AAA" convergence). **Mission Poshan 2.0 / POSHAN Abhiyaan** strengthens nutrition outcomes for children, adolescent girls, pregnant women and lactating mothers, with growth monitoring tracked through the Poshan Tracker app. Severely malnourished children with complications are treated in **Nutrition Rehabilitation Centres (NRCs)**.
+
+## Summary
+- Essential newborn care: warmth, skin-to-skin, early and exclusive breastfeeding, dry cord care, vitamin K, birth vaccines, hygiene, birth registration.
+- Newborn danger signs need urgent referral; LBW is below 2,500 g; KMC starting immediately reduces deaths.
+- Track immunisation and catch up missed doses.
+- Monitor growth: underweight, stunting (chronic), wasting (acute); SAM = WHZ < –3 SD, MUAC < 11.5 cm or bilateral oedema.
+- IYCF: exclusive breastfeeding to 6 months, then diverse complementary foods with continued breastfeeding.
+- IMCI: general danger signs; fast-breathing thresholds; ORS and zinc; RDT for malaria; prevention through nutrition, vaccines and WASH.
+- Anganwadi/ICDS-type services provide nutrition, education and links to health services.
+
+## Check your understanding
+1. List six components of essential newborn care.
+2. List eight newborn danger signs.
+3. What is kangaroo mother care and when should it start?
+4. Define stunting and wasting and explain what each reflects.
+5. What are the MUAC cut-offs for severe and moderate acute malnutrition?
+6. Describe complementary feeding for a 7-month-old.
+7. What are the four general danger signs in a sick child aged 2 months to 5 years?
+8. What breathing rate indicates fast breathing in a child aged 6 months and one aged 3 years?
+
+## Answers
+1. Any six: keep warm (dry, skin-to-skin, delay bath), early and exclusive breastfeeding, clean dry cord care, eye care, vitamin K, birth vaccines, hygiene, weighing and examination, birth registration.
+2. Any eight: not feeding well, convulsions, fast breathing (60 or more), severe chest indrawing, temperature 37.5 °C or above or below 35.5 °C, movement only when stimulated or none, jaundice on palms/soles or in the first 24 hours, umbilical redness or pus, severe skin pustules, bleeding, vomiting everything.
+3. Continuous skin-to-skin contact on the mother's chest with exclusive breastfeeding and follow-up for preterm/LBW babies; WHO recommends starting immediately after birth.
+4. Stunting: low height-for-age (below –2 SD), reflecting chronic undernutrition. Wasting: low weight-for-height (below –2 SD), reflecting acute undernutrition.
+5. Severe: MUAC below 11.5 cm; moderate: 11.5–12.5 cm.
+6. Continue breastfeeding; 2–3 meals a day plus 1–2 snacks of thick mashed foods, starting with 2–3 tablespoons and increasing, with variety and good hygiene.
+7. Unable to drink or breastfeed; vomits everything; convulsions; lethargic or unconscious.
+8. 6 months: 50 or more per minute; 3 years: 40 or more per minute.
+
+=== Unit 4 – Family Planning: Study Notes
+## What you will learn in this unit
+- Benefits of family planning
+- Spacing and limiting methods and how they work
+- Counselling using informed choice
+- Common myths and how to respond
+- Emergency contraception
+- Family planning services and schemes
+
+> Why this matters to you: an estimated **over 200 million women** in low- and middle-income countries who want to avoid pregnancy are not using a modern method. Meeting this need would prevent unintended pregnancies, unsafe abortions and many maternal and child deaths. Family planning is a human right.
+
+## 1. Benefits of family planning
+- Prevents unintended pregnancies and **unsafe abortions**.
+- Reduces **maternal deaths** (fewer high-risk pregnancies) and **infant deaths** (healthy spacing of at least 24 months).
+- Lets women and couples decide the **number and timing** of children – supporting education, work and income.
+- Condoms protect against **HIV and STIs**.
+- Supports adolescent health (delaying first pregnancy).
+
+## 2. Methods
+| Method | How it works | Effectiveness with typical use* | Key points |
+|---|---|---|---|
+| **Male condom** | Barrier | About 87 % | Also protects against STIs/HIV; use correctly every time |
+| **Female condom** | Barrier | About 79 % | Woman-controlled; STI protection |
+| **Combined oral contraceptive pills (COCs)** | Prevent ovulation | About 93 % | One pill daily; not for women over 35 who smoke, or with high BP/migraine with aura (WHO MEC); delay if breastfeeding |
+| **Progestogen-only pills (POPs)** | Thicken cervical mucus, may stop ovulation | About 93 % | Suitable while breastfeeding |
+| **Injectable (DMPA) – every 3 months** | Prevents ovulation | About 96 % | Private; may cause irregular bleeding/amenorrhoea; delayed return of fertility |
+| **Implants** | Progestogen rod under the skin of the arm (3–5 years) | Over 99 % | Long-acting, reversible |
+| **Copper IUD** (for example Cu-T 380A – up to 10–12 years) | Copper prevents fertilisation | Over 99 % | Long-acting, reversible; may increase menstrual bleeding initially; can be inserted after birth |
+| **Hormonal IUD (LNG-IUS)** | Releases progestogen | Over 99 % | Lighter periods |
+| **Lactational amenorrhoea method (LAM)** | Breastfeeding suppresses ovulation | About 98 % if all three conditions met | Only up to 6 months (Unit 2) |
+| **Fertility awareness methods** (Standard Days Method, cycle beads) | Avoiding sex on fertile days | About 77–88 % | Needs regular cycles and partner cooperation |
+| **Female sterilisation (tubectomy)** | Fallopian tubes blocked or cut | Over 99 % | Permanent; surgical (laparoscopic or mini-lap) |
+| **Male sterilisation (vasectomy / no-scalpel vasectomy)** | Vas deferens blocked | Over 99 % | Permanent; simple, safe, quick; **not effective for the first 3 months** – use another method until semen test confirms |
+*Approximate figures from WHO Family Planning: A Global Handbook for Providers.
+- **Spacing methods**: temporary methods for delaying or spacing pregnancies. **Limiting methods**: permanent methods for couples who have completed their family.
+- **Long-acting reversible contraceptives (LARCs)** – implants and IUDs – are the most effective reversible methods.
+
+> In India: the national programme offers condoms, combined pills (Mala-N), the weekly non-hormonal pill **centchroman ("Chhaya")**, the injectable **MPA ("Antara")**, copper IUDs (Cu-T 380A and Cu-T 375), postpartum and post-abortion IUCD, emergency contraceptive pills, female sterilisation and no-scalpel vasectomy – free in public facilities, with home delivery of contraceptives by ASHAs and compensation schemes for sterilisation acceptors.
+
+## 3. Counselling – informed choice
+Family planning must be **voluntary**, with **full, accurate information** and **no coercion or targets** (human rights principles; WHO and UNFPA).
+- Use the **GATHER** approach:
+  - **G**reet the client respectfully.
+  - **A**sk about her/their needs, plans, health and preferences.
+  - **T**ell about the methods available (effectiveness, use, side effects, return of fertility, STI protection).
+  - **H**elp her choose the method that suits her.
+  - **E**xplain how to use it, side effects and when to return.
+  - **R**eturn / refer for follow-up.
+- Check medical eligibility (WHO **Medical Eligibility Criteria**, MEC wheel).
+- Involve the partner if the client wishes; respect privacy and confidentiality, including for adolescents and unmarried people.
+- **Explain side effects in advance** – irregular bleeding is the commonest reason for stopping methods; knowing it is harmless reduces discontinuation.
+
+## 4. Common myths and accurate responses
+| Myth | Fact |
+|---|---|
+| "Pills cause cancer or infertility" | COCs reduce the risk of ovarian and endometrial cancer; fertility returns quickly after stopping |
+| "The IUD travels to the heart or brain" | It stays in the uterus; rarely it can come out or perforate the uterus during insertion |
+| "Vasectomy makes men weak or impotent" | It does not affect strength, erections or ejaculation (semen still produced without sperm) |
+| "Injectables cause permanent infertility" | Fertility returns, though it may take several months after stopping DMPA |
+| "Condoms reduce pleasure / are only for sex workers" | Modern condoms are thin; they are a responsible choice for anyone and protect against STIs |
+| "You cannot get pregnant while breastfeeding" | Only true with LAM's three conditions; otherwise pregnancy can occur before periods return |
+| "Family planning is against religion" | Many religious leaders support birth spacing for the health of mothers and children; respect beliefs and offer options |
+
+## 5. Emergency contraception
+- Used **after unprotected sex**, contraceptive failure (broken condom, missed pills) or sexual assault.
+- **Emergency contraceptive pills (ECPs)**: **levonorgestrel 1.5 mg** single dose – as soon as possible, ideally within **72 hours** (some effect up to 120 hours); ulipristal acetate within 120 hours where available.
+- **Copper IUD** inserted within **5 days** – the most effective emergency method, and continues as regular contraception.
+- ECPs do **not** cause abortion and do not protect against STIs; they are not for regular use. Offer STI/HIV care and support for survivors of sexual violence.
+
+## 6. Safe abortion care (awareness)
+- Unsafe abortion is a major cause of maternal deaths. Where abortion is legal, it should be provided safely; **post-abortion care** (treating complications) and **post-abortion contraception** must always be available.
+> In India: the Medical Termination of Pregnancy (Amendment) Act, 2021 permits termination up to 20 weeks on the opinion of one doctor, and up to 24 weeks for specified categories of women on the opinion of two doctors, with confidentiality protected.
+
+## Summary
+- Family planning saves lives, prevents unsafe abortion and is a human right.
+- Spacing methods: condoms, pills, injectables, implants, IUDs, LAM, fertility awareness; limiting methods: tubectomy and vasectomy.
+- LARCs are the most effective reversible methods.
+- Counsel with GATHER, informed choice and no coercion; explain side effects; use the WHO MEC.
+- Correct myths with accurate information and respect.
+- Emergency contraception: LNG 1.5 mg within 72 hours (up to 120) or copper IUD within 5 days.
+
+## Check your understanding
+1. List five benefits of family planning.
+2. Name four spacing methods and two limiting methods.
+3. Which reversible methods are most effective?
+4. What does GATHER stand for?
+5. Why should side effects be explained before a method is started?
+6. How would you respond to a man who believes vasectomy will make him weak?
+7. Describe the options for emergency contraception and their time limits.
+
+## Answers
+1. Any five: prevents unintended pregnancy, prevents unsafe abortion, reduces maternal deaths, reduces infant deaths through spacing, empowers women, supports education and income, condoms prevent STIs/HIV.
+2. Spacing: any four of condoms, pills, injectables, implants, IUDs, LAM, fertility awareness. Limiting: female sterilisation and vasectomy.
+3. Implants and IUDs (long-acting reversible contraceptives).
+4. Greet, Ask, Tell, Help, Explain, Return/refer.
+5. Knowing that side effects such as irregular bleeding are expected and harmless reduces anxiety and discontinuation.
+6. Explain that vasectomy does not affect strength, erections or ejaculation; it only blocks sperm; it is simple and safe.
+7. Levonorgestrel 1.5 mg pill as soon as possible within 72 hours (some effect to 120); ulipristal within 120 hours; copper IUD within 5 days (most effective).
+
+=== Unit 5 – Community Services and Referral: Study Notes
+## What you will learn in this unit
+- Maternal and child health schemes and entitlements
+- Community health and nutrition days
+- Referral systems and emergency transport
+- Records and registers
+- Respectful maternity care
+
+> Why this matters to you: services only save lives if families know about them, can reach them in time, and are treated with respect. Community workers connect families to schemes, organise outreach sessions, arrange referral and keep the records that track every mother and child.
+
+## 1. Global commitments
+- The **Global Strategy for Women's, Children's and Adolescents' Health (2016–2030)** and the **Every Newborn Action Plan / Ending Preventable Maternal Mortality** targets guide countries towards the SDG 3 targets (MMR below 70, NMR 12 or less, U5MR 25 or less).
+- Common strategies worldwide: free or subsidised maternity care, **conditional cash transfers** to encourage facility births and check-ups, **maternity waiting homes** for remote women, community health worker programmes, emergency transport, and quality improvement in labour rooms.
+
+## 2. Maternal and child health schemes (India – examples)
+> In India, key entitlements include:
+> - **Janani Suraksha Yojana (JSY, 2005)** – a cash incentive for **institutional delivery** for eligible women (higher amounts in low-performing states and rural areas), with an incentive for the ASHA who supports the woman.
+> - **Janani Shishu Suraksha Karyakram (JSSK, 2011)** – **free** and cashless delivery including caesarean section, medicines, diagnostics, diet, blood and **free transport** (home to facility, between facilities and back home) for pregnant women, and free treatment for sick infants up to 1 year.
+> - **Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA, 2016)** – a free antenatal check-up by a doctor on the **9th of every month**, with identification of high-risk pregnancies (extended PMSMA tracks them to delivery).
+> - **Pradhan Mantri Matru Vandana Yojana (PMMVY)** – maternity benefit cash for the first child (₹5,000 in instalments) and for a second child if it is a girl (₹6,000), to compensate for wage loss and improve nutrition.
+> - **SUMAN (Surakshit Matritva Aashwasan)** – assured, dignified, respectful and free quality care for every woman and newborn visiting public facilities.
+> - **LaQshya** – quality improvement in labour rooms and maternity operation theatres.
+> - **Rashtriya Bal Swasthya Karyakram (RBSK)** – screening of children 0–18 years for the "4 Ds" (defects at birth, diseases, deficiencies and developmental delays including disability) with free treatment.
+> - **Mothers' Absolute Affection (MAA)** – breastfeeding promotion; **Anemia Mukt Bharat** – anaemia control.
+
+## 3. Village/community health and nutrition days
+- Monthly outreach sessions at the community level bring services close to families.
+> In India: the **Village Health, Sanitation and Nutrition Day (VHSND)** is held **once a month at the Anganwadi centre** (Urban Health and Nutrition Day in cities). The ANM, ASHA and Anganwadi worker provide: registration and ANC check-ups, immunisation, growth monitoring, IFA and other supplements, family planning services, health and nutrition education, counselling, referral, and distribution of take-home rations. The **Village Health, Sanitation and Nutrition Committee (VHSNC)** – with panchayat members, ASHAs and community members – plans local health actions with an untied fund.
+- **Community worker tasks on outreach days**: mobilise families using the due list, prepare the site (privacy for examinations), assist with weighing and records, give health talks, follow up defaulters.
+
+## 4. Referral systems and transport
+- **Referral** means sending a patient to a higher-level facility for care that cannot be provided locally. A good referral system ensures the patient **arrives in time, with information, and receives care**, and that the referring worker gets **feedback**.
+- **The "three delays" model** (Thaddeus and Maine, 1994) explains maternal deaths:
+  1. **Delay in deciding to seek care** (not recognising danger signs, cost, decision-making by others) – addressed by education, birth planning and empowerment.
+  2. **Delay in reaching care** (distance, transport, roads) – addressed by emergency transport and maternity waiting homes.
+  3. **Delay in receiving adequate care** at the facility (staff, blood, drugs, equipment) – addressed by quality improvement.
+- **How to refer**:
+  1. Recognise the need (danger signs).
+  2. Explain to the family why referral is needed; reassure; respect their decision but stress urgency.
+  3. **Give pre-referral care** as trained (for example keep the newborn warm with KMC during transport; first dose of medicines per protocol; ORS sips for dehydration; left lateral position for a pregnant woman with fits; keep airway clear).
+  4. **Arrange transport** – emergency ambulance or pre-arranged vehicle.
+  5. **Write a referral slip**: name, age, address, date and time, main problem, findings (vital signs), treatment given, reason for referral, referring worker's name and contact.
+  6. Inform the receiving facility if possible.
+  7. **Accompany** if possible (ASHA often accompanies).
+  8. **Follow up** after return; record the outcome.
+
+> In India: dial **108** for emergency ambulance services and **102** for free transport of pregnant women and sick infants (JSSK) in most states; **112** is the national emergency number.
+
+## 5. Records and registers
+Accurate records track each mother and child and help plan services.
+| Record | Content |
+|---|---|
+| **Eligible couple register** | Couples with women aged 15–49, family planning methods |
+| **Pregnancy/ANC register** | Each pregnant woman, visits, tests, risk factors, EDD, outcome |
+| **Delivery and postnatal register** | Place and type of birth, attendant, outcome, postnatal visits |
+| **Birth and death registers** | Vital events for registration |
+| **Immunisation register / due list** | Each child, vaccines due and given, defaulters |
+| **Growth monitoring register** | Weights, MUAC, nutrition status |
+| **Mother and child card** (for example MCP card) | Held by the family: ANC, delivery, immunisation, growth, feeding advice |
+| **Digital systems** | Name-based tracking (for example RCH portal and U-WIN in India; DHIS2 in many countries) |
+- **Good practice**: write clearly at the time, use standard formats, keep confidential, update after each contact, use records to prepare **due lists** for outreach, report maternal and child deaths for review (for example **maternal death surveillance and response – MDSR**, child death reviews).
+
+## 6. Respectful maternity care
+- WHO states that every woman has the right to **dignified, respectful care** during pregnancy and childbirth. Mistreatment (shouting, slapping, neglect, detention for non-payment, lack of privacy, non-consented procedures) violates human rights and discourages women from using facilities.
+- **Respectful care** includes: privacy and confidentiality, informed consent, a **companion of choice**, choice of birth position, pain relief options, freedom from harm and mistreatment, clear communication in the woman's language, and equitable care regardless of caste, religion, income, age or marital status.
+
+## Summary
+- Global strategies and SDG 3 targets guide maternal and child health; schemes reduce financial and access barriers.
+- India's schemes include JSY, JSSK, PMSMA, PMMVY, SUMAN, LaQshya, RBSK and Anemia Mukt Bharat.
+- Monthly community health and nutrition days (VHSND in India) bring ANC, immunisation, growth monitoring, family planning and education to villages.
+- The three delays: deciding, reaching, receiving care; referral requires recognition, explanation, pre-referral care, transport, referral slip, communication, accompaniment and follow-up.
+- Keep accurate registers and cards; use due lists; review maternal and child deaths.
+- Provide respectful maternity care.
+
+## Check your understanding
+1. Name three common strategies countries use to increase facility births.
+2. What services are provided on a village health and nutrition day?
+3. Explain the three delays model.
+4. List eight items that should appear on a referral slip.
+5. Name six registers or records kept for maternal and child health.
+6. What does respectful maternity care include?
+
+## Answers
+1. Any three: free or subsidised maternity care, conditional cash transfers, maternity waiting homes, community health workers, emergency transport, quality improvement.
+2. Registration and ANC check-ups, immunisation, growth monitoring, supplements, family planning, health and nutrition education, counselling, referral, take-home rations.
+3. Delay in deciding to seek care; delay in reaching care; delay in receiving adequate care at the facility.
+4. Any eight: name, age, address, date and time, main problem, findings/vital signs, treatment given, reason for referral, referring worker's name and contact, receiving facility.
+5. Any six: eligible couple register, pregnancy/ANC register, delivery and postnatal register, birth and death registers, immunisation register/due list, growth monitoring register, mother and child card, digital tracking systems.
+6. Privacy, confidentiality, informed consent, companion of choice, choice of birth position, pain relief options, freedom from mistreatment, clear communication, equitable care.
+
+=== Practical Guide – Maternal, Child & Community Health Services
+## How to use this guide
+Practise each activity in the skills lab, at outreach sessions and during home visits under supervision of your trainer, ANM, nurse or medical officer. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Antenatal care
+- ★ Registers a pregnancy, calculates the EDD and completes the mother's card.
+- Measures weight and BP, checks for pallor and oedema, and demonstrates fundal height measurement on a model.
+- Counsels on IFA, calcium, diet, danger signs and birth planning.
+- ★ Identifies high-risk factors from case studies and arranges referral.
+
+## 2. Postnatal and newborn care
+- ★ Conducts a postnatal home visit role-play: checks mother and newborn, recognises danger signs, supports breastfeeding.
+- ★ Assesses breastfeeding positioning and attachment and helps correct it.
+- Demonstrates kangaroo mother care.
+- Weighs a newborn and plots the weight.
+
+## 3. Child health
+- ★ Plots weights on a growth chart and interprets the growth line.
+- ★ Measures MUAC and checks for bilateral oedema; classifies nutrition status.
+- Counts a child's breathing rate for one full minute and classifies fast breathing.
+- Demonstrates ORS preparation and counsels on zinc and feeding.
+- Counsels a mother on complementary feeding using local foods.
+
+## 4. Family planning
+- ★ Conducts a family planning counselling role-play using GATHER and informed choice.
+- Demonstrates correct condom use on a model and explains pill use.
+- Responds to common myths respectfully and accurately.
+
+## 5. Community services and referral
+- Helps organise a village health and nutrition day.
+- ★ Completes a referral slip for a pregnant woman with danger signs and describes pre-referral care.
+- Prepares a due list for immunisation and ANC from registers.
+- Explains the schemes and entitlements available to a pregnant woman in your area.
+
+## Self-check: am I ready?
+- I can support women through pregnancy, birth preparation and the postnatal period.
+- I can recognise danger signs in mothers, newborns and children and refer quickly.
+- I can monitor growth, support breastfeeding and feeding, and counsel on family planning.
+- I connect families to services and schemes, keep accurate records and treat everyone with respect.

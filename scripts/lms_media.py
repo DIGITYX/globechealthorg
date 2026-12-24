@@ -81,10 +81,18 @@ def speakable(s):
             return w.capitalize()
         return ' '.join(w)
 
+    s = re.sub(r'\bRx\b', 'R X', s)
+    s = re.sub(r'(\d)\s*/\s*(\d)', r'\1 over \2', s)
+    s = re.sub(r'/\s*(day|days|min|minute|hour|hours|h|kg|ml|millilitres|L|dL|week|month|year|dose|second|sec|m2)\b', r' per \1', s)
+    for a, b in (('min', 'minute'), ('sec', 'second'), ('h', 'hour'), ('kg', 'kilogram'), ('ml', 'millilitre'), ('L', 'litre'), ('dL', 'decilitre'), ('m2', 'square metre')):
+        s = re.sub(r'\bper ' + a + r'\b', 'per ' + b, s)
+    s = re.sub(r'\+(\d)', r'\1', s)
     s = re.sub(r'\b[A-Z]{2,6}\b', acronym, s)
     s = s.replace('/', ' or ').replace('&', ' and ').replace('|', ', ')
     s = re.sub(r'[()\[\]]', ', ', s)
     s = re.sub(r'\s*,\s*(,\s*)+', ', ', s)
+    s = re.sub(r'\s*,\s*([.;:!?])', r'\1', s)
+    s = re.sub(r'\s+([,.;:!?])', r'\1', s)
     s = re.sub(r'\s+', ' ', s).strip(' ,')
     if s and s[-1] not in '.?!:':
         s += '.'
@@ -172,7 +180,7 @@ class Layout:
     def height(self, item, with_header=False):
         k = item['k']
         if k == 'trow':
-            h = self.row_h(item['row'], item['widths'])
+            h = self.row_h(item['row'], item['widths']) + (16 if item.get('last') else 0)
             if with_header:
                 h += self.row_h(item['header'], item['widths'], True)
             return h
@@ -222,7 +230,7 @@ class Layout:
                 if it['tid'] not in shown_header:
                     shown_header.add(it['tid'])
                     y = self.draw_row(draw, it['header'], widths, y, True)
-                y = self.draw_row(draw, it['row'], widths, y, False)
+                y = self.draw_row(draw, it['row'], widths, y, False) + (16 if it.get('last') else 0)
                 continue
             lines = self.text_lines(it)
             if k == 'h3':
@@ -293,9 +301,10 @@ def build_items(lay, section, tid_start):
             body = [(r + [''] * n)[:n] for r in body]
             widths = lay.col_widths(header, body)
             tid += 1
-            for r in body:
+            for ri, r in enumerate(body):
                 spoken = plain(r[0]) + '. ' + '. '.join(f'{plain(h)}: {plain(c)}' for h, c in zip(header[1:], r[1:]) if plain(c))
-                items.append({'k': 'trow', 'header': header, 'row': r, 'widths': widths, 'tid': tid, 'speech': spoken})
+                items.append({'k': 'trow', 'header': header, 'row': r, 'widths': widths, 'tid': tid, 'speech': spoken,
+                              'last': ri == len(body) - 1})
             continue
         if t in ('ul', 'ol'):
             for i, txt in enumerate(b['items']):

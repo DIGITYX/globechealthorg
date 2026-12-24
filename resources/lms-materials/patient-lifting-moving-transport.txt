@@ -1,0 +1,731 @@
+SUBJECT: Patient Lifting, Moving & Transport
+
+=== Unit 1 – Body Mechanics and Safety: Study Notes
+## What you will learn in this unit
+- Why lifting and moving patients injures health workers
+- Anatomy of the spine and how back injuries happen
+- Principles of safe lifting and body mechanics
+- Team lifting and communication
+- Risk assessment using TILE (and the safe patient handling approach)
+- Moving bariatric (very heavy) patients safely
+
+> Why this matters to you: health care workers have some of the highest rates of back injuries of any occupation – higher than many construction and warehouse workers. One bad lift can end a career. Good technique, the right equipment and good teamwork protect you, your colleagues and your patient.
+
+## 1. The problem of manual handling injuries
+- **Manual handling** – any transporting or supporting of a load (including a person) by **hand or bodily force** – lifting, lowering, pushing, pulling, carrying or moving.
+- **Musculoskeletal disorders (MSDs)** – injuries to muscles, ligaments, discs, nerves and joints, especially the **lower back**, **shoulders** and **neck** – are the most common work-related injuries in health care worldwide. Studies report that a large proportion of nurses and ambulance staff experience back pain during their careers.
+- **High-risk tasks**: lifting patients from the floor, **transferring** between bed, stretcher and chair, **repositioning** in bed, carrying stretchers **up and down stairs**, **loading and unloading** ambulances, **bariatric** patients, uncooperative or confused patients, working in **confined spaces** (homes, vehicles, bathrooms), and working **bent or twisted** for long periods.
+- **Consequences**: pain, time off work, chronic disability, staff leaving the profession, and **injuries to patients** (falls, skin tears, dislocated shoulders, fractures) from poor technique.
+- **International approach – "safe patient handling"**: avoid hazardous manual lifting whenever possible and use **equipment** (hoists, slide sheets, transfer boards, powered stretchers) and **training**. Examples: the **UK Manual Handling Operations Regulations 1992** and HSE guidance; **NIOSH** (USA) recommends that, in patient handling, staff should not manually lift **more than about 35 lb (16 kg)** of a patient's weight under ideal conditions – above this, use assistive devices; many hospitals have **"minimal lift" or "no-lift" policies**.
+
+> In India: occupational safety for health workers is covered broadly by the **Occupational Safety, Health and Working Conditions Code, 2020**, and **NABH** standards require hospitals to protect staff health and safety. Ambulance services (108/102) and hospitals train staff in safe lifting, but equipment such as hoists and powered stretchers is not yet available everywhere – so **technique, teamwork and planning** are especially important.
+
+## 2. The spine and how back injuries happen
+- **The vertebral column** has **33 vertebrae**: **7 cervical** (neck), **12 thoracic** (chest), **5 lumbar** (lower back), **5 sacral** (fused into the sacrum) and **4 coccygeal** (fused coccyx).
+- **Intervertebral discs** between the vertebrae act as **shock absorbers** – each has a tough outer ring (**annulus fibrosus**) and a soft jelly-like centre (**nucleus pulposus**).
+- **Natural curves** – cervical and lumbar **lordosis** (inward), thoracic **kyphosis** (outward) – distribute load; keeping these **neutral curves** while lifting reduces stress.
+- **Muscles** – back extensors, abdominal ("core") muscles, gluteal and leg muscles support the spine; strong **leg muscles** (quadriceps, gluteals) are much stronger than back muscles.
+- **The lumbar region** (L4–L5, L5–S1) carries the most load and is the commonest site of injury.
+- **How injuries happen**:
+  - **Bending forward from the waist** with straight legs puts huge forces on the lumbar discs – the further the load is from the body, the greater the force (the **lever effect**: a 10 kg load held at arm's length can place several times that force on the lower back).
+  - **Twisting** while lifting – the most dangerous combination with bending; discs can **bulge or herniate** ("slipped disc"), pressing on nerves (sciatica).
+  - **Sudden, jerky movements**; unexpected shifts in the patient's weight (a patient who slips or grabs).
+  - **Repeated small strains** over time ("cumulative trauma").
+  - **Fatigue**, poor fitness, previous injury.
+
+## 3. Principles of safe lifting (body mechanics)
+- **Before lifting – think and plan**:
+  1. **Assess** the task, the patient, the load and the environment (TILE – below).
+  2. **Can the lift be avoided?** Can the patient help (move themselves with guidance)? Can **equipment** be used (slide sheet, hoist, scoop, stair chair)?
+  3. **Know your limits** – and the limits of your team; call for **more help** early.
+  4. **Clear the route**; check equipment (brakes, straps, wheels).
+  5. **Explain** to the patient what will happen and how they can help.
+- **During the lift – the key rules**:
+| Rule | How |
+|---|---|
+| **Stable base** | Feet **shoulder-width apart**, one foot slightly forward if needed, on a firm, non-slip surface |
+| **Keep the load close** | Hold the patient or device **as close to your body as possible** – near your centre of gravity (around the navel) |
+| **Bend your knees and hips, not your back** | Squat down; keep the back **straight and in its natural curves ("locked-in" back)**; tighten the abdominal muscles |
+| **Lift with the legs** | Push up using the strong **leg muscles**; keep your head up and chin level |
+| **Do not twist** | Turn by **moving your feet** (pivot), not by twisting your trunk; keep nose, chest and toes facing the same direction |
+| **Smooth movements** | Lift and lower **smoothly**, without jerking |
+| **Good grip** | Use a **power grip** – palms up, hands fully around the handle, at least **25 cm (10 inches)** apart; avoid fingertip grips |
+| **Reach safely** | Avoid reaching more than **about 50 cm (15–20 inches)** in front of your body; avoid reaching overhead with a load |
+| **Push rather than pull** | When moving a stretcher or bed, **pushing** is safer than pulling; push from the area between the waist and shoulders; keep elbows bent and arms close |
+| **Adjust heights** | Raise beds and stretchers to **waist height** for care; lower them for transfers |
+- **The power lift (squat lift)** – the standard technique for lifting stretchers and devices: feet apart and flat, back locked, knees bent, grip the handle with a power grip, keep the weight centred, **stand up with the legs** while keeping the back straight; reverse to lower.
+- **The power grip** – palms facing upward, fingers bent at the same angle, hands about 25 cm apart.
+- **One-handed carrying** (e.g. a kit bag) – avoid leaning; switch hands; use both handles of a stretcher to keep balance.
+- **Carrying devices on stairs** – use a **stair chair** or tracked device where possible; keep the back locked; flex at the hips not the waist; have a **spotter** who guides and supports the rescuer walking backwards.
+- **Personal factors**: wear **appropriate footwear** (non-slip, closed toes) and uniform that allows movement; **warm up**; maintain **physical fitness** and core strength; report pain early.
+- **Never**: lift a patient by the **armpits ("drag lift")** – it can injure the patient's shoulders and the worker's back and is condemned in UK guidance; lift while twisted; lift a patient from the floor alone; allow a patient to put their arms around your neck.
+
+## 4. Team lifting and communication
+- **Team lifting** reduces the load on each person, but only if the team works **in coordination**.
+- **Principles**:
+  - **Choose partners of similar height and strength** where possible.
+  - **One person is the leader** – usually the person at the **patient's head** (who also maintains the airway and, if needed, manual in-line stabilisation of the head and neck).
+  - The leader **explains the plan** to the team and the patient: who goes where, what will be done, which direction, and the **command**.
+  - Use **clear, agreed commands** – e.g. "**Ready – steady – lift**" or "**On three: one, two, three – lift**"; everyone moves on the **same word** (agree in advance whether it is "on three" or "after three").
+  - **Communicate throughout** – warn about steps, obstacles, changes in direction; anyone can say "**Stop**" if there is a problem.
+  - **Lower together** with a command.
+  - Keep the patient informed and reassured.
+- **Number of lifters**: depends on the patient's weight, device, environment and stairs – e.g. a scoop or long board often needs **four** rescuers (one at the head, one at the feet, one at each side) for heavy patients; a wheeled stretcher can usually be moved by **two**.
+- **Closed-loop communication** – the leader gives an instruction, the team member repeats or acknowledges it, the leader confirms.
+
+## 5. Risk assessment – TILE (and LITE)
+- **TILE** (UK manual handling risk assessment; sometimes written **LITE**) – used before every handling task, formally or mentally:
+| Letter | Consider | Examples of questions |
+|---|---|---|
+| **T – Task** | What has to be done? | Does it involve lifting, holding away from the body, twisting, stooping, reaching, carrying a long distance, repeated movements, insufficient rest, sudden movements? Can it be avoided or broken into steps? |
+| **I – Individual (capability of the handler)** | Who is doing it? | Strength, height, fitness, training, health problems, pregnancy, recent injury, number of staff available |
+| **L – Load (the patient or equipment)** | What is being moved? | **Weight**, size, shape, stability; the patient's ability to cooperate, level of consciousness, pain, injuries, attachments (drips, catheters, oxygen), confusion or aggression, risk of falling |
+| **E – Environment** | Where is it being done? | Space, **floor surface** (wet, uneven, slippery), stairs, **lighting**, temperature, obstacles, narrow doorways, weather, traffic, crowd, height of surfaces |
+- Some versions add **O – Other factors**: equipment availability and condition, clothing and PPE ("**TILEO**").
+- **Patient handling assessment** in hospitals: each patient's **mobility status** (independent, needs assistance of one/two, needs hoist), recorded in the care plan and displayed at the bedside; reassessed when the condition changes.
+- **Hierarchy of control (UK regulations)**: **Avoid** hazardous manual handling where reasonably practicable → **Assess** what cannot be avoided → **Reduce** the risk (equipment, more people, changing the task or environment, training).
+- **Dynamic risk assessment** – in pre-hospital work, conditions change rapidly (a fire spreading, a crowd gathering, the patient deteriorating); keep reassessing.
+
+## 6. Bariatric patients
+- **Bariatric patients** – people with **severe obesity** (commonly BMI ≥ 40, or a weight or shape that exceeds the safe working load or size of standard equipment). The number of such patients is increasing worldwide, including in India.
+- **Risks**:
+  - **To staff**: very high loads, awkward postures, prolonged handling.
+  - **To the patient**: **breathing difficulty** when lying flat (reduced lung volumes, risk of **obstructive sleep apnoea**), **pressure injuries** (skin folds), falls, difficulty assessing (BP cuff size, IV access), **dignity** concerns.
+  - **Equipment failure** – standard stretchers (often rated about **150–250 kg** depending on model), chairs, wheelchairs and hoists may exceed their **safe working load (SWL)**.
+- **Safe practice**:
+  1. **Plan early** – call for **additional staff** and **bariatric equipment** (bariatric stretcher, wider wheelchair, bariatric hoist, inflatable lifting cushions, specialised ambulance where available).
+  2. **Check the SWL** of every device – bed, stretcher, hoist, chair, ambulance tail-lift.
+  3. **Measure the route** – door widths, lifts, stairs, corridors.
+  4. Use **slide sheets**, **air-assisted transfer mattresses** (hover mats) and **lateral transfer devices**.
+  5. **Position** with the head and upper body raised for breathing; avoid lying flat for long; avoid placing the patient prone.
+  6. **Protect dignity** – privacy, appropriate-size gowns and covers, respectful language (avoid weight-related jokes or comments).
+  7. **Communicate** with the receiving facility about the patient's size and equipment needs.
+  8. **Skin care** – check skin folds, avoid friction.
+- **Never** exceed equipment limits or attempt a lift beyond the team's capacity – wait for resources if the patient is safe; in an emergency, use the safest available option (e.g. many rescuers, a tarp/flexible stretcher, fire service support).
+
+## Summary
+- Manual handling causes many musculoskeletal injuries in health workers, especially the lower back; safe patient handling avoids hazardous manual lifting and uses equipment (NIOSH: about 16 kg maximum manual lift of a patient's weight under ideal conditions).
+- The spine has 33 vertebrae with discs and natural curves; bending, twisting, loads held far from the body, jerky movements and fatigue cause injury.
+- Safe lifting: plan, use equipment, stable base, keep the load close, bend the knees and hips with a locked-in back, lift with the legs, no twisting (pivot with the feet), smooth movements, power grip, push rather than pull, correct heights; never use the drag lift.
+- Team lifting needs a leader at the head, a clear plan, agreed commands ("on three"), continuous and closed-loop communication and the right number of lifters.
+- TILE (Task, Individual, Load, Environment, plus Other) guides risk assessment; avoid, assess and reduce; reassess dynamically.
+- Bariatric patients need early planning, extra staff, bariatric equipment within safe working loads, route checks, breathing-friendly positioning, skin care and dignity.
+
+## Check your understanding
+1. What is manual handling, and why are health workers at high risk of back injury?
+2. Describe the structure of the vertebral column and the role of intervertebral discs.
+3. Why is bending and twisting while lifting dangerous?
+4. List eight principles of safe lifting.
+5. Describe the power lift and the power grip.
+6. Why should the "drag lift" never be used?
+7. Who usually leads a team lift, and what should the leader do?
+8. Explain the TILE risk assessment with one example question for each letter.
+9. What is the hierarchy of control in manual handling?
+10. List six safety measures for moving a bariatric patient.
+
+## Answers
+1. Transporting or supporting a load by hand or bodily force; health workers frequently lift, transfer and reposition heavy, unpredictable patients in awkward postures and confined spaces.
+2. 33 vertebrae – 7 cervical, 12 thoracic, 5 lumbar, 5 sacral (fused) and 4 coccygeal (fused); discs with an annulus fibrosus and nucleus pulposus act as shock absorbers between vertebrae.
+3. Bending forward increases the lever effect and pressure on the lumbar discs, and twisting at the same time can make discs bulge or herniate and press on nerves.
+4. Any eight: plan and avoid lifting where possible, use equipment, know your limits, stable base, keep the load close, bend knees and hips with a straight back, lift with the legs, no twisting, smooth movements, power grip, push rather than pull, adjust heights, communicate.
+5. Power lift – feet apart and flat, back locked, knees bent, firm grip, weight centred, stand up using the legs; power grip – palms up, fingers fully around the handle, hands about 25 cm apart.
+6. Lifting by the armpits can dislocate or injure the patient's shoulders and strains the worker's back.
+7. The person at the patient's head; they explain the plan to the team and patient, give agreed commands, coordinate movement and maintain the airway/head support.
+8. Task – does it involve twisting or carrying far? Individual – is the handler trained and fit? Load – what is the patient's weight and ability to cooperate? Environment – is the floor slippery or the space narrow?
+9. Avoid hazardous manual handling where possible, assess what cannot be avoided, and reduce the risk with equipment, more people, task or environment changes and training.
+10. Any six: plan early and call for extra staff, use bariatric equipment, check safe working loads, measure the route, use slide sheets/air-assisted devices, position upright for breathing, protect dignity, check skin folds, inform the receiving facility, never exceed equipment limits.
+
+=== Unit 2 – Emergency and Non-Emergency Moves: Study Notes
+## What you will learn in this unit
+- When to use emergency, urgent and non-urgent moves
+- Emergency drags and carries
+- Urgent moves, including rapid extrication
+- Non-urgent moves: direct ground lift and extremity lift
+- Bed-to-stretcher transfers: direct carry, draw-sheet and slide-sheet transfers
+- Chair and wheelchair transfers
+
+> Why this matters to you: choosing the right move at the right time can save a life – a patient pulled quickly from a burning car may survive, while unnecessary rough handling of a stable patient can worsen injuries. Each move has a purpose, a technique and a risk.
+
+## 1. Types of moves – when to use them
+| Type | When | Examples |
+|---|---|---|
+| **Emergency move** | There is an **immediate danger** to the patient or rescuer, and no time to immobilise; or care cannot be given in the current position | **Fire or danger of fire**, explosives or hazardous materials, **unstable structure** (collapsing building), uncontrolled traffic, **rising water**, inability to protect the patient from other hazards; need to reach other patients with life-threatening problems; need to place the patient on a hard surface for **CPR** or to control severe bleeding |
+| **Urgent move** | **No immediate environmental danger**, but the **patient's condition** requires rapid movement and transport | **Altered mental status**, **inadequate breathing**, **shock**, life-threatening injuries – e.g. rapid extrication of a seriously injured patient from a vehicle |
+| **Non-urgent move** | The patient is **stable**, the scene is safe, and there is **time to assess and plan** | Moving from bed to stretcher, from floor to stretcher, from home to ambulance, inter-facility transfers |
+- **Key principle in emergency moves**: the **greatest danger** in moving a patient quickly is **aggravating a spinal injury**. In emergencies, **pull the patient along the long axis of the body** (in the direction of the spine – head to toe), keeping the head, neck and body **in line** as much as possible; **never pull sideways**, bend or twist the trunk.
+
+## 2. Emergency drags and carries
+- **Clothes (shirt) drag**: grasp the patient's clothing at the **shoulders/collar**, support the head on your forearms, and pull along the long axis. Do not use if the clothes might tear (e.g. very thin clothing) or would choke the patient.
+- **Blanket drag**: spread a blanket alongside the patient, roll the patient onto it (logroll if possible), wrap it around them, and pull from the head end, keeping the blanket low to the ground.
+- **Shoulder (armpit–forearm) drag**: kneel or stand at the head, place your hands under the patient's armpits from behind, grasp the patient's forearms, and drag. (The **Rautek manoeuvre** – reaching under the armpits and holding a forearm across the chest – is widely used in Europe to pull a patient out of a vehicle or along the ground.)
+- **Foot drag**: pull the patient by the ankles – **only on a smooth surface**, as a last resort; the head is not protected.
+- **Firefighter's drag**: tie the patient's wrists together, crawl over the patient, place your head through their arms and crawl, dragging the patient beneath you – useful under smoke (low air is cleaner).
+- **Blanket or sheet "rescue" from a bed**: pull the patient with the mattress or bedsheet to the floor and drag (e.g. in hospital fires).
+- **Carries** (for conscious patients who can help, or small patients):
+  - **Human crutch (one-rescuer assist)**: the patient puts an arm around your shoulders; you hold the wrist and support the waist; walk at their pace.
+  - **Cradle carry**: for children and light adults – one arm under the knees, one around the back.
+  - **Pack-strap carry**: the patient's arms are draped over your shoulders and crossed in front; you hold their wrists and lean forward to carry them on your back.
+  - **Piggyback carry**: for a conscious patient who can hold on.
+  - **Firefighter's carry**: the patient over the rescuer's shoulders – strenuous; used rarely.
+  - **Two-rescuer assist** and **two-handed or four-handed seat** carries for conscious patients.
+- **Dangers**: emergency moves can worsen injuries – use only when the danger justifies them; move to the nearest safe place and then reassess.
+
+## 3. Urgent moves – rapid extrication
+- **Rapid extrication** is used to move a **seated patient with a suspected spinal injury** from a vehicle **quickly** when their condition is **life-threatening** (e.g. airway or breathing problems, shock, cardiac arrest) and there is no time to apply a short immobilisation device (such as a **KED – Kendrick Extrication Device**).
+- **Typical technique (AAOS/NREMT-style; follow local protocol)**:
+  1. **Rescuer 1** provides **manual in-line stabilisation** of the head and neck from behind (or the side) and maintains it throughout.
+  2. **Rescuer 2** applies a **cervical collar** if available and used in local protocol.
+  3. A **long spine board or scoop** is placed on the seat or a stretcher at the door, aligned with the patient's buttocks.
+  4. Rescuers support the head, chest, pelvis and legs, and **rotate the patient in small coordinated steps** so the back faces the board, keeping the spine aligned.
+  5. The patient is **lowered onto the board** and **slid** into position along the long axis (not sideways).
+  6. The patient is secured and moved to the stretcher and ambulance.
+- **Modern practice**: many systems now emphasise **self-extrication** for alert, stable patients who can walk out of the vehicle with guidance (it causes less spinal movement than assisted extrication), and **selective spinal motion restriction** (see Trauma Care & Immobilisation). Rapid extrication is reserved for **time-critical** patients.
+- **Other urgent moves**: moving a patient with **shock** or **breathing difficulty** from an awkward position to a stretcher quickly using a scoop stretcher or blanket lift.
+
+## 4. Non-urgent moves (no suspected spinal injury)
+- **Direct ground lift** – for a patient **lying supine on the ground** with **no suspected spinal injury**, who must be lifted onto a stretcher (rarely used today because devices such as the scoop are safer):
+  1. Two or three rescuers line up on one side of the patient and **kneel** on one knee (preferably the same knee).
+  2. The patient's arms are placed on their chest if possible.
+  3. Rescuer at the head: one arm under the neck and shoulders, cradling the head, the other arm under the lower back. Second rescuer: one arm under the knees, the other above the buttocks. (Third rescuer, if available: under the waist and calves.)
+  4. **On signal**, lift the patient to the rescuers' **knees**, then **roll the patient towards the rescuers' chests**.
+  5. **On signal**, stand and carry the patient to the stretcher; reverse to lower.
+  - **Risk**: heavy load on rescuers' backs – avoid with heavy patients; use a scoop, flexible stretcher or more rescuers instead.
+- **Extremity lift** – to move a patient with **no suspected spinal or limb injuries** (e.g. from the floor to a chair or stretcher, or from a confined space):
+  1. Rescuer 1 kneels at the patient's head, places hands under the shoulders, reaches through the patient's armpits from behind and **grasps the patient's wrists** (crossed over the chest).
+  2. Rescuer 2 kneels between the patient's knees (or at the side), facing the patient's feet, and places hands under the knees.
+  3. Both move to a crouching position and **stand on signal**, using the legs; walk to the stretcher.
+- **Direct carry** – moving a supine patient from a **bed to a stretcher** placed at a right angle to the bed (head end of the stretcher at the foot of the bed): two rescuers slide their arms under the patient (head/neck, back; hips, knees), curl the patient towards their chests, lift, turn and place the patient on the stretcher. This places strain on rescuers and is used less in modern practice – prefer slide sheets.
+
+## 5. Bed-to-stretcher (lateral) transfers
+- **Draw-sheet transfer** (sheet method):
+  1. Loosen the bottom sheet of the bed (or place a draw sheet under the patient by logrolling).
+  2. Position the stretcher **alongside the bed**, at the **same height** (or slightly lower), with **brakes on** and side rails down.
+  3. Rescuers reach across the stretcher, **roll the sheet edges** close to the patient, and grip the rolled sheet at the head, chest, hips and knees.
+  4. **On signal**, **slide** (do not lift) the patient onto the stretcher in one smooth movement.
+  5. Centre the patient, raise the rails, secure the straps.
+- **Slide-sheet (low-friction) transfer** – a **slide sheet** (a tube of slippery fabric) or **transfer board** (a smooth rigid board such as a PAT slide) **bridges the gap** between the bed and stretcher; the patient slides with very little force. Most hospitals now use this as the **standard lateral transfer**. Remove the slide sheet afterwards (patients can slide off if it is left in place).
+- **Air-assisted lateral transfer mattress** (hover mat) – an inflatable mattress that creates a cushion of air, reducing friction greatly – useful for heavy patients.
+- **Repositioning in bed** ("moving up the bed") – use a **slide sheet** with two staff, bed at waist height and flat, the patient's knees bent if able and chin tucked; **never drag** the patient on the sheet without a low-friction device (causes **shear** and skin damage).
+- **Logrolling** – turning a patient as one unit (head, shoulders and pelvis together) with three to four people, for patients with suspected spinal injury or to place a device underneath (see Trauma Care & Immobilisation).
+
+## 6. Chair and wheelchair transfers
+- **Assess first**: Can the patient **bear weight**, sit balanced, follow instructions? Do they have weakness on one side (stroke)? Dizziness (postural hypotension)? Pain? Use the **least assistance** that keeps them safe – promote independence.
+- **Preparation**: wheelchair **brakes on**, **footrests swung away**, armrest removed on the transfer side if possible; chair placed at about **45°** to the bed on the patient's **stronger side**; bed lowered so the patient's feet are flat on the floor; patient wears **non-slip footwear**; check for drips and catheters.
+- **Stand-pivot transfer (one or two assistants)** – for patients who can bear some weight:
+  1. Help the patient to sit on the edge of the bed (feet flat, slightly apart); let them sit for a moment (check for dizziness).
+  2. The patient moves forward to the edge of the bed; their feet are placed under their knees.
+  3. Stand in front/at the side with a stable base; hold a **transfer (gait) belt** around the patient's waist if available (do not pull under the arms).
+  4. On "**ready, steady, stand**", the patient leans forward ("nose over toes") and pushes up from the bed with their hands while you assist.
+  5. The patient **pivots** on their feet (with small steps) until the back of their legs touches the chair; they reach back for the armrests and **sit down slowly** with control.
+  6. Replace footrests; position comfortably; check posture and safety.
+- **Sliding board transfer** – for patients who cannot stand but can sit balanced (e.g. paraplegia): a smooth board bridges the bed and chair; the patient slides across in small movements.
+- **Standing hoist / sit-to-stand aid** – for patients who can bear some weight but need support.
+- **Full-body (passive) hoist** with a **sling** – for patients who cannot bear weight: choose the **correct sling type and size**, check the hoist's **SWL** and service date, two trained staff, lift only as high as needed, keep the patient informed, guide by the sling not by pulling the patient.
+- **Pushing a wheelchair**: check the patient's feet are on footrests and hands are inside; go **backwards down kerbs and ramps** and **into lifts**; avoid sudden stops; apply brakes when stationary.
+- **Falls during transfer**: do not try to "catch" a falling patient – **guide them gently to the floor** while protecting their head and your back; then assess for injury before getting them up (use a hoist or inflatable lifting cushion – never lift from the floor manually alone).
+
+## Summary
+- Emergency moves are used when there is immediate danger; urgent moves when the patient's condition requires rapid movement; non-urgent moves when the patient is stable and there is time to plan; in emergencies, pull along the long axis of the body.
+- Emergency drags include clothes, blanket, shoulder (Rautek), foot and firefighter's drags; carries include human crutch, cradle, pack-strap and piggyback.
+- Rapid extrication moves a time-critical seated patient with possible spinal injury onto a board with manual in-line stabilisation and coordinated rotation; alert, stable patients may self-extricate.
+- Non-urgent moves without spinal injury: direct ground lift (two or three rescuers – heavy load, prefer devices), extremity lift and direct carry.
+- Lateral transfers use draw sheets, slide sheets/transfer boards or air-assisted mattresses with surfaces level and brakes on; never drag patients causing shear.
+- Chair transfers: assess, prepare (brakes, footrests, 45° on the stronger side), use stand-pivot with a gait belt, sliding boards or hoists; guide falling patients to the floor and never lift them manually alone.
+
+## Check your understanding
+1. Distinguish emergency, urgent and non-urgent moves, with two examples each.
+2. Why should a patient be pulled along the long axis of the body in an emergency move?
+3. Describe the clothes drag and the blanket drag.
+4. When is rapid extrication used, and who maintains head support?
+5. Why is self-extrication preferred for some patients?
+6. Describe the direct ground lift and its limitations.
+7. Describe the extremity lift.
+8. How is a draw-sheet or slide-sheet transfer performed?
+9. How should a wheelchair be prepared for a transfer?
+10. Describe the stand-pivot transfer.
+11. What should you do if a patient starts to fall during a transfer?
+
+## Answers
+1. Emergency – immediate danger (fire, unstable structure; need for CPR on a hard surface); urgent – patient's condition requires rapid movement (shock, inadequate breathing, altered mental status); non-urgent – stable patient and safe scene (bed to stretcher, home to ambulance).
+2. It keeps the head, neck and spine in line and reduces the risk of worsening a spinal injury.
+3. Clothes drag – grasp clothing at the shoulders, cradle the head on your forearms and pull along the long axis; blanket drag – roll the patient onto a blanket, wrap it and pull from the head end keeping it low.
+4. For a seated patient with possible spinal injury whose condition is life-threatening and who must be moved immediately; one rescuer maintains manual in-line stabilisation throughout.
+5. Alert, stable patients who walk out with guidance move their spine less than when rescuers extricate them.
+6. Two or three rescuers kneel on one side, slide arms under the head/shoulders, back, hips and knees, lift to their knees, roll the patient to their chests and stand; it places heavy loads on rescuers' backs and is unsuitable for heavy patients or suspected spinal injury.
+7. One rescuer at the head reaches through the armpits to grasp the patient's crossed wrists; the other supports under the knees; both stand together on signal.
+8. Place the stretcher alongside at the same height with brakes on, roll the sheet edges close to the patient (or use a slide sheet/board to bridge the gap), and slide the patient across on a signal; then centre, raise rails, secure and remove the slide sheet.
+9. Brakes on, footrests swung away, armrest removed on the transfer side if possible, positioned at about 45° on the patient's stronger side.
+10. Sit the patient on the edge of the bed with feet flat, move them forward, use a gait belt, stand on command with the patient leaning forward and pushing up, pivot with small steps until their legs touch the chair, and lower them slowly.
+11. Do not catch them; guide them gently to the floor while protecting their head and your back, assess for injury, and use a hoist or lifting cushion to get them up.
+
+=== Unit 3 – Carrying Devices: Study Notes
+## What you will learn in this unit
+- The wheeled (ambulance) stretcher
+- The scoop (orthopaedic) stretcher
+- The long spine board
+- The vacuum mattress
+- The stair chair
+- The flexible stretcher and other devices (basket stretcher, portable stretcher, short extrication devices)
+- Checking, cleaning and maintaining devices
+
+> Why this matters to you: the right device makes a difficult move safe and gentle; the wrong one can injure the patient or the crew. You must know each device's purpose, limits, technique and maintenance – because when you need it, there is no time to learn.
+
+## 1. General principles for all devices
+- **Know the safe working load (SWL)** and dimensions of each device.
+- **Check before use** (and at the start of every shift): no cracks or damage, straps and buckles working, wheels and brakes working, locking mechanisms functioning, clean.
+- **Secure the patient** with straps before moving; **never leave a patient unattended** on a raised stretcher or device.
+- **Keep the patient informed** and maintain dignity (covering with a sheet/blanket).
+- **Use the minimum number of moves** – each transfer causes discomfort and risk; plan the sequence (e.g. scoop → vacuum mattress → stretcher).
+- **Follow the manufacturer's instructions** and local protocols; get training on each specific model.
+- **Clean and disinfect** after every patient.
+
+## 2. The wheeled (ambulance) stretcher
+- The **main device for carrying a patient in an ambulance** – a wheeled frame with a padded mattress, adjustable backrest (to raise the head), side rails, straps (chest/shoulder harness, hips and legs), IV pole and a **locking mount** in the ambulance.
+- **Types**:
+  - **Manual (multi-level) stretchers** – crews lift and lower the stretcher to different heights; loading requires lifting.
+  - **Powered (battery-hydraulic) stretchers** and **powered loading systems** – raise, lower and load the stretcher at the push of a button, greatly **reducing back injuries**; higher capacities (often around **300 kg** or more).
+  - **Bariatric stretchers** – wider, higher SWL.
+- **Safe use**:
+  - **Two rescuers** (one at the head, one at the foot) for moving and loading.
+  - Move the stretcher **at its lowest practical position** over rough or uneven ground (lower centre of gravity = more stable); raise it on smooth surfaces to reduce bending.
+  - **Lock** the height mechanism before moving; **brakes on** when stationary and during transfers.
+  - Move **foot-end first** in most situations (so the head-end attendant can watch the patient), and **head-first** when going uphill/upstairs (follow local practice).
+  - **Never use the stretcher on stairs with the patient on it** unless designed to do so – use a stair chair or carry device.
+  - Keep **straps fastened**, including the **shoulder harness**, which prevents the patient sliding forward during sudden braking.
+  - **Rolling the stretcher**: push from the head end while the other rescuer guides from the foot end; watch for kerbs, potholes, door thresholds.
+
+## 3. The scoop (orthopaedic) stretcher
+- A **rigid stretcher that splits lengthwise into two halves** (and adjusts in length). The halves are slid under the patient from each side and **locked together** at the head and foot, "scooping" the patient up with **minimal movement**.
+- **Uses**: lifting patients from the ground or a confined space; **transferring patients with suspected spinal injury** (minimal logrolling); moving patients with hip fractures and multiple injuries; transferring to a vacuum mattress or stretcher.
+- **Technique**:
+  1. Adjust the **length** to the patient's height (lay it beside the patient); separate the halves.
+  2. **Slightly tilt** the patient (about 10–15°) on each side in turn (minimal logroll), or simply slide each half under the patient from the side.
+  3. Lock the **head end first**, then the **foot end** – make sure no skin, clothing or straps are pinched between the halves.
+  4. Apply **straps** (at least three) and a **head block** if spinal motion restriction is needed.
+  5. Lift with **four rescuers** if possible (head, foot, and each side), using the power lift.
+- **Advantages**: less spinal movement than a full logroll, fast, can be used in narrow spaces; **radiolucent** models allow X-ray/CT without removal.
+- **Limitations**: a hard surface – not for long-term use; not suitable for very heavy patients beyond its SWL; the **centre is open** (not suitable for carrying patients long distances unless strapped well; not used alone for long transport in many systems); can pinch if not locked properly.
+- **Modern guidance** (e.g. NICE NG41, many European services): the **scoop stretcher is preferred over the long spine board** for lifting and transferring patients with suspected spinal injury, combined with a **vacuum mattress** for transport.
+
+## 4. The long spine board (long backboard)
+- A **long, flat, rigid board** (wood, plastic, or composite) with **handholds** and **strap slots**, used with **head immobilisers** and **straps**.
+- **Uses**:
+  - **Extrication tool** – sliding a patient out of a vehicle or a confined space; moving from water (water rescue boards); carrying over rough terrain.
+  - **Rapid extrication** and **emergency moves**.
+  - Hard surface for **CPR** during transport.
+- **Current evidence and guidance**: spine boards are **not comfortable** and can cause **pressure injuries** (within about **30 minutes**), **breathing restriction** (especially when strapped tightly), pain and agitation. Guidelines (e.g. joint statements of the American College of Surgeons Committee on Trauma, ACEP and NAEMSP, 2018; NICE NG41, 2016) recommend using spine boards **mainly as extrication tools** and **removing the patient from the board as soon as practical** (e.g. on arrival at the stretcher/vacuum mattress or in the emergency department). Do not keep patients on a board for long transport if alternatives exist.
+- **Technique (logroll onto a board)**:
+  1. **Manual in-line stabilisation** of the head and neck by the leader at the head.
+  2. Rescuers kneel at the shoulders/chest, hips and legs on one side; reach across to the far side.
+  3. On the leader's count, **logroll** the patient towards the rescuers as one unit (head, shoulders and pelvis together).
+  4. A rescuer **slides the board** under the patient (angled), and the patient is **rolled back** onto it on command.
+  5. Centre the patient on the board by **sliding along the long axis** (in a "Z" movement – up and across) on command.
+  6. **Strap the torso first** (chest and pelvis), then the legs, then the **head last** (head immobiliser/blocks and tape) – securing the head before the body can twist the neck if the body moves.
+  7. Pad voids (behind the knees, under the small of the back, under the head as needed in adults to keep neutral alignment; under the shoulders in small children whose large heads flex the neck).
+- **Paediatric boards** have a recess for the head or require padding under the shoulders.
+
+## 5. The vacuum mattress
+- An air-tight mattress filled with **small polystyrene beads**. The patient is placed on the mattress, the sides are moulded around them, and **air is pumped out**; the beads lock together, forming a **rigid, custom-shaped support**.
+- **Advantages**:
+  - **Better immobilisation** of the whole body (including the pelvis and limbs) than a long board.
+  - **More comfortable**; **distributes pressure** – fewer pressure injuries during long transfers.
+  - Moulds around **deformities** (e.g. elderly patients with kyphosis who cannot lie flat).
+  - Insulates (reduces hypothermia).
+- **Uses**: suspected **spinal injuries**, **pelvic and hip fractures**, multiple injuries, **long transport** times, frail older people, long-distance inter-facility transfers.
+- **Technique**:
+  1. Place the mattress on the stretcher, **smooth out the beads evenly** and partially deflate if the manufacturer recommends.
+  2. Transfer the patient onto it **with a scoop stretcher** (remove the scoop after placement) or by logroll.
+  3. **Mould the mattress** around the patient's head, body and limbs (with the help of the team), keeping the spine aligned.
+  4. **Pump out the air** until the mattress is rigid.
+  5. Apply **straps**; secure the head as required.
+  6. **Check regularly** that it remains rigid (punctures will cause softening) and check the patient's breathing and circulation.
+- **Limitations**: **not a lifting device** on its own for long distances (it can flex when lifted unless supported – lift with a scoop or board underneath if carrying); vulnerable to punctures by sharp objects (glass, debris); bulky; needs a pump.
+
+## 6. The stair chair
+- A **lightweight folding chair** with wheels and carrying handles, for moving **conscious patients who can sit** **up and down stairs**, through narrow corridors, lifts and doorways.
+- **Tracked stair chairs** have **rubber tracks (caterpillar belts)** that allow the chair to **glide down stairs** in a controlled way, greatly reducing the load on the crew.
+- **Contraindications**: patients who are **unconscious**, have **altered mental status**, suspected **spinal injury**, **lower limb fractures**, those who **cannot sit**, **cardiac arrest/CPR**, severe breathing difficulty requiring airway management (unless there is no alternative).
+- **Technique (going down stairs)**:
+  1. Explain to the patient; seat them, fasten **all straps** (chest, waist, legs); place their **arms crossed on their chest or holding the straps** – they must **not grab rails or the rescuers**.
+  2. **Rescuer at the head (top)** holds the upper handles; **rescuer at the foot** holds the lower handles and faces the patient (or uses the tracks).
+  3. A **spotter** (third person) guides the foot rescuer from behind, calls out the number of steps, and watches for hazards.
+  4. Tilt the chair back slightly; descend **one step at a time**, smoothly, keeping the back locked and using the legs (with tracks, glide the chair over the edge of each step).
+  5. At the bottom, **wheel the chair** to the stretcher and transfer the patient.
+- **Advantages over carrying on a stretcher**: smaller, lighter, fits narrow spaces; the sitting position helps patients with breathing difficulty.
+
+## 7. Flexible stretcher and other devices
+- **Flexible stretcher** (e.g. **Reeves stretcher**, SKED, MegaMover-type sheets) – a **canvas, plastic or rubberised sheet** with wooden slats or rigid inserts and multiple **carrying handles**; it **wraps around the patient** and can be **rolled up** for storage.
+  - **Uses**: moving patients through **narrow spaces, hallways, stairs**, out of bathrooms, small rooms and tight corners; rescue in difficult terrain; bariatric patients (multi-handle sheets).
+  - **Limitations**: needs several rescuers (often four to six); not rigid – does not provide spinal motion restriction unless used with a board; can be uncomfortable.
+- **Basket stretcher** (**Stokes basket**) – a rigid "basket" of metal or plastic with raised sides; used in **rescue** (high-angle rope rescue, mountains, water, rough terrain, helicopters); the patient is secured inside (often on a vacuum mattress or board).
+- **Portable (folding) stretcher** – lightweight canvas stretcher used in **mass-casualty incidents**, disasters and field hospitals.
+- **Short spine board/Kendrick Extrication Device (KED)** – a vest-type device that immobilises the head, neck and torso of a **seated patient** (e.g. in a vehicle) before moving them to a long board or scoop; used for **stable** seated patients with suspected spinal injury; not used in time-critical cases (use rapid extrication instead).
+- **Carry chair (non-tracked) and wheelchair** – for short distances.
+- **Infant/child immobilisers** and **ambulance child restraint systems** (Unit 4).
+- **Lifting cushions (inflatable)** – raise a fallen patient from the floor to a sitting position safely.
+
+## 8. Cleaning and maintenance
+- **After every use**: remove linen; **clean** with detergent and water, then **disinfect** with the approved disinfectant (e.g. chlorine-based solution for blood spills, alcohol- or quaternary-ammonium-based wipes as per policy); pay special attention to straps, buckles, handles and crevices; let dry; replace linen.
+- **Blood and body fluid spills**: wear PPE, absorb, clean and disinfect (e.g. **1 % sodium hypochlorite** for spills in many Indian guidelines).
+- **Daily/shift checks**: damage, straps, wheels, brakes, locks, battery charge (powered stretchers), vacuum mattress integrity and pump.
+- **Scheduled maintenance** by trained technicians according to the manufacturer; record in a **maintenance log**; remove faulty equipment from service and label it "**Do not use**".
+- **Storage**: securely in the ambulance (so devices do not become **projectiles** in a crash), clean and dry.
+
+## Summary
+- All devices: know the safe working load, check before use, secure the patient, minimise transfers, follow instructions, clean after use.
+- Wheeled stretchers (manual, powered, bariatric) need two rescuers, low position on rough ground, locks and brakes, shoulder harness and straps; powered systems reduce back injuries.
+- The scoop stretcher splits lengthwise to lift with minimal movement; it is preferred over the spine board for lifting suspected spinal injuries; lock head end first and avoid pinching.
+- The long spine board is mainly an extrication tool; remove patients from it as soon as practical to avoid pressure injury and breathing restriction; logroll, centre, strap torso before head.
+- The vacuum mattress moulds and becomes rigid, giving comfortable immobilisation for long transport; it must be supported when lifted and protected from punctures.
+- The stair chair (tracked or non-tracked) moves seated conscious patients on stairs with a spotter; not for unconscious, spinal or limb-fracture patients.
+- Flexible (Reeves) stretchers suit narrow spaces; basket stretchers suit rescue; KEDs immobilise stable seated patients.
+- Clean and disinfect after each use, check daily, maintain and log, and store securely.
+
+## Check your understanding
+1. List five general principles for using carrying devices.
+2. How should a wheeled stretcher be moved over rough ground, and why?
+3. Why is the shoulder harness important?
+4. Describe how a scoop stretcher is applied.
+5. Why is the scoop stretcher preferred over the long spine board for lifting patients with suspected spinal injury?
+6. What are the risks of keeping a patient on a long spine board?
+7. In what order should straps be applied on a spine board, and why?
+8. What are the advantages and limitations of a vacuum mattress?
+9. List five contraindications for a stair chair.
+10. Describe how to take a patient down stairs in a stair chair.
+11. When would you use a flexible stretcher and a basket stretcher?
+12. How should devices be cleaned after use?
+
+## Answers
+1. Any five: know the SWL, check before use, secure with straps, never leave a patient unattended on a raised device, keep the patient informed, minimise transfers, follow manufacturer instructions, clean after use.
+2. At its lowest practical height, because a lower centre of gravity makes it more stable and less likely to tip.
+3. It prevents the patient from sliding forward during sudden braking or deceleration.
+4. Adjust the length, separate the halves, slide each half under the patient from the sides with minimal tilting, lock the head end then the foot end without pinching, apply straps and head blocks if needed, and lift with four rescuers.
+5. It causes less spinal movement than a full logroll, is quicker and is better tolerated; guidelines prefer it for lifting and transfer.
+6. Pressure injuries within about 30 minutes, breathing restriction, pain and agitation.
+7. Torso (chest and pelvis) first, then legs, then head last, so that securing the head before the body cannot twist the neck if the body moves.
+8. Advantages – better whole-body immobilisation, comfort, pressure distribution, moulds to deformities, insulation; limitations – not a lifting device on its own, can be punctured, bulky, needs a pump.
+9. Any five: unconsciousness, altered mental status, suspected spinal injury, lower limb fractures, inability to sit, cardiac arrest/CPR, severe breathing difficulty requiring airway care.
+10. Explain, strap the patient with arms crossed (not grabbing), one rescuer at the top handles and one at the bottom, a spotter guiding and counting steps, tilt the chair back, descend one step at a time (or glide on tracks), then wheel to the stretcher.
+11. Flexible stretcher – narrow spaces, stairs, bathrooms, bariatric patients; basket stretcher – rescue in rough terrain, high-angle, water or helicopter operations.
+12. Remove linen, clean with detergent and water, disinfect with an approved agent (1 % hypochlorite for blood spills), focusing on straps, handles and crevices, dry, and replace linen.
+
+=== Unit 4 – Positioning for Transport: Study Notes
+## What you will learn in this unit
+- Principles of positioning patients for transport
+- Positions for shock, breathing difficulty, pregnancy, unconsciousness and other conditions
+- Securing the patient and equipment in the ambulance
+- Paediatric restraint systems
+- Pressure-area care on long transfers
+- Positioning with spinal motion restriction
+
+> Why this matters to you: the way a patient lies during transport can help or harm them. A breathless patient forced to lie flat may stop breathing; a heavily pregnant woman lying on her back may faint; an unconscious patient on their back may choke. Correct positioning is simple, free – and life-saving.
+
+## 1. Principles of positioning
+- **Position for the patient's condition**, comfort and safety – the "**position of comfort**" is often the one the conscious patient chooses themselves.
+- **Protect the airway** in patients with reduced consciousness or vomiting.
+- **Maintain spinal alignment** when spinal injury is suspected.
+- Allow **access for monitoring and treatment** (airway, IV line, wounds).
+- **Secure** the patient so they cannot fall or slide.
+- **Reassess** the position after every move and during transport – the patient's condition may change.
+- **Maintain dignity and warmth** (cover with a blanket; prevent hypothermia, especially in trauma, older people and children).
+- **Explain** what you are doing.
+
+## 2. Positions for common conditions
+| Condition | Recommended position | Reason / notes |
+|---|---|---|
+| **Breathing difficulty** (asthma, COPD, heart failure, pulmonary oedema, pneumonia) | **Sitting upright** (high Fowler's – 60–90°) or **semi-sitting** (semi-Fowler's – about 30–45°) / **position of comfort**; legs may hang down in pulmonary oedema | Allows the diaphragm to move and lungs to expand; reduces venous return in heart failure; **never force a breathless patient to lie flat** |
+| **Chest pain / suspected heart attack** | **Position of comfort**, usually **semi-sitting** | Reduces the work of breathing and anxiety |
+| **Shock (low blood pressure, poor perfusion)** | **Lying flat (supine)**; keep warm; some first-aid guidelines allow **raising the legs** (about 15–30 cm) if there is **no injury** to the legs, pelvis, spine or head and it does not cause pain or breathing difficulty – follow local protocol | Improves blood flow to vital organs; avoid leg-raising in trauma; never sit a shocked patient up |
+| **Unconscious, breathing, no suspected spinal injury** | **Recovery position (lateral/semi-prone)** | Keeps the airway open, allows vomit and secretions to drain, prevents the tongue falling back |
+| **Unconscious with suspected spinal injury** | Supine with spinal motion restriction; **continuous airway monitoring**, suction ready; if vomiting – **tilt the whole device** (scoop/board/vacuum mattress) to the side as one unit | Protects both airway and spine |
+| **Vomiting or nausea (conscious)** | Position of comfort – sitting or **lateral** | Reduces aspiration risk |
+| **Pregnancy (beyond about 20 weeks)** | **Left lateral position** or **left lateral tilt** (15–30°) using a wedge under the right hip; if the patient must be supine (e.g. on a board), **manually displace the uterus to the left** | Prevents **supine hypotensive syndrome** (aortocaval compression) – the heavy uterus presses on the inferior vena cava, reducing blood return to the heart, causing fainting and fetal distress |
+| **Active labour / imminent delivery** | Semi-sitting or left lateral, as comfortable; consider delivering before or after transport as per protocol | Comfort and access |
+| **Head injury (no spinal concern or spine already secured)** | **Head of the stretcher raised about 30°** (or reverse-tilted device if immobilised), head in neutral alignment | Helps venous drainage from the brain, may lower intracranial pressure; avoid neck flexion and tight collars |
+| **Stroke** | Commonly **supine with the head slightly elevated (up to about 30°)**, or recovery position if consciousness is reduced; protect weak limbs | Airway protection and comfort; follow local stroke protocol |
+| **Abdominal pain** | Position of comfort – often **supine with knees bent** or on the side with knees drawn up | Relaxes abdominal muscles |
+| **Limb injuries** | Supine; injured limb **splinted and supported**, elevated if possible (after splinting) | Reduces pain and swelling |
+| **Hypothermia** | **Horizontal**, handled gently, insulated | Rough handling or sitting upright can trigger dangerous heart rhythms or collapse |
+| **Cardiac arrest** | **Supine on a firm surface**; CPR in a moving vehicle is difficult – use a **mechanical CPR device** if available, or stop the vehicle for key interventions per protocol | Effective chest compressions |
+| **Seizure (post-ictal)** | Recovery position | Airway protection |
+| **Frail older person / kyphosis** | Support with pillows or a vacuum mattress in the position they can tolerate | Comfort; avoid forcing flat |
+- **Recovery position (quick technique)**: kneel beside the patient; place the near arm at a right angle; bring the far arm across the chest with the back of the hand against the near cheek; bend the far knee; pull on the far knee to roll the patient towards you; adjust the top leg so the hip and knee are at right angles; tilt the head back to keep the airway open; check breathing regularly; on long transports, **change sides** (e.g. every 30 minutes) to reduce pressure on the lower arm.
+
+## 3. Securing the patient and equipment
+- **Patient securing**:
+  - **All straps fastened** – **shoulder harness** (prevents forward movement during braking), **chest strap**, **hip/pelvic strap**, **leg strap**; straps snug but not restricting breathing or circulation.
+  - **Side rails up**.
+  - **Stretcher locked** into the **ambulance mount** (check the lock by pulling on the stretcher).
+  - Patients transported on a **seat or bench** must wear a **seat belt**.
+  - **Relatives and crew** must be **seated with seat belts on** whenever possible; crew should only unbuckle for essential care.
+- **Equipment securing** – in a crash or sudden braking, **unsecured objects become dangerous projectiles** (a 5 kg oxygen cylinder in a crash at 50 km/h can strike with a force of hundreds of kilograms):
+  - **Oxygen cylinders** in their **brackets**; monitors, defibrillators, suction units and pumps in **approved mounts**.
+  - **Kit bags** in lockers or strapped; **sharps containers** fixed.
+  - **IV fluid bags** on secure hooks; lines secured to prevent dislodgement.
+  - No loose items on the stretcher or floor.
+- **Driving style**: smooth acceleration and braking, careful cornering; **sirens and lights** only when clinically needed – fast driving increases crash risk and can worsen some patients (e.g. spinal injury, labour, cardiac patients); the driver should be informed of the patient's condition.
+
+> In India: ambulance design and equipment standards are set by the **National Ambulance Code (AIS-125, 2013 – Ministry of Road Transport and Highways)**, which defines ambulance types (e.g. Type B – basic life support, Type C – advanced life support, Type D – patient transport) and requires stretcher-locking systems, secure mounts and safety features. **108** (emergency) and **102** (patient transport) services follow state operating protocols.
+
+## 4. Paediatric restraint systems
+- **Children must never be transported on a parent's lap or held in arms** in a moving ambulance – in a crash, the child can be crushed or thrown.
+- **Best-practice recommendations** (e.g. the **NHTSA Working Group Best-Practice Recommendations for the Safe Transportation of Children in Emergency Ground Ambulances, USA, 2012**, widely referenced internationally) describe situations such as:
+| Situation | Recommended way to transport |
+|---|---|
+| **Child who is not ill or injured** (e.g. accompanying a parent patient) | Ideally in a **vehicle other than the ambulance**, in an appropriate **child car seat**; if not possible, in a size-appropriate restraint in a seat |
+| **Ill or injured child not needing continuous monitoring or interventions** | In a **size-appropriate child restraint system secured to the stretcher** |
+| **Child needing continuous or intensive monitoring or interventions** | In a **size-appropriate restraint system secured to the stretcher** |
+| **Child needing spinal motion restriction or lying flat** | **Secured to a size-appropriate immobilisation device**, which is secured to the stretcher (with straps) |
+| **Child or children needing transport as part of a multiple-patient transport** (e.g. newborn with a sick mother) | Transport each as a separate patient where possible; if not, use the safest available restraint for each |
+- **Types of restraint**: **integrated child restraints** built into some stretchers, **paediatric stretcher restraint harnesses** (adjustable 5-point harness that attaches to the stretcher), **car seats** (secured to the stretcher or seat according to the manufacturer), **neonatal transport incubators** (secured in a mount) for newborns.
+- **Using a harness on a stretcher**: choose the **correct size by weight**; position the stretcher backrest as instructed; fasten all straps (shoulder straps at or below the child's shoulders for rear-facing, at or above for forward-facing in car seats); straps snug (you should not be able to pinch a fold of strap at the shoulder).
+- **Newborns**: transport in a **transport incubator** or secured in an approved neonatal restraint; keep **warm** (hypothermia is a major risk); kangaroo (skin-to-skin) care **during transport** is used in some systems where incubators are unavailable, with the mother restrained – follow local guidance (India's **Facility Based Newborn Care** guidelines encourage maintaining warmth during referral).
+- **Calm the child** – allow a parent to sit nearby (secured), use toys or distraction, and explain in child-friendly words.
+
+## 5. Pressure-area care on long transfers
+- **Pressure injuries (pressure ulcers/bedsores)** can begin within **30 minutes to 2 hours** of unrelieved pressure on a hard surface, especially in patients who are **elderly, malnourished, immobilised, unconscious, paralysed, sedated, hypotensive, hypothermic or diabetic**.
+- **High-risk areas**: **sacrum, heels**, back of the head (**occiput**), shoulder blades, elbows, hips (if lying on the side), ears; under **straps, collars and devices** (medical device-related pressure injuries).
+- **Prevention during transport**:
+  - Use a **vacuum mattress** or padded stretcher rather than a hard spine board for long journeys; **remove from spine boards** as early as possible.
+  - **Pad bony prominences** and voids (behind the knees, heels, under the head).
+  - **Check straps and collars** – snug but not too tight; check under them periodically.
+  - **Reposition** (small shifts, pressure relief by slightly lifting or tilting) where the patient's condition allows; change sides in the recovery position.
+  - Keep skin **clean and dry**; change wet linen (incontinence, sweat).
+  - Keep the patient **warm and well perfused** (pressure damage is worse with poor circulation).
+  - **Document** skin checks and hand over skin condition at arrival.
+- **Long-distance and inter-facility transfers** (several hours): plan for **pressure relief**, hydration, toileting, medicines, feeding and comfort stops (if the patient is stable).
+
+## 6. Positioning with spinal motion restriction (SMR)
+- **Spinal motion restriction** – the term now preferred to "immobilisation" – aims to **minimise unnecessary movement of the spine** in patients with suspected spinal injury (indications are covered in *Trauma Care & Immobilisation*).
+- **Principles**:
+  - Keep the **head, neck and torso in a neutral, in-line position** – nose in line with the navel; no flexion, extension or rotation.
+  - Use **manual in-line stabilisation** until the patient is secured on a device.
+  - Use a **scoop stretcher** to lift and a **vacuum mattress** or padded stretcher for transport; use a **long board** mainly for extrication.
+  - **Cervical collars**: used according to protocol (some guidelines use them selectively); correctly sized; check that they do not obstruct the airway, cause pain, or raise intracranial pressure (avoid tight collars in head injury).
+  - **Head blocks/immobilisers** and tape secure the head **after** the body is strapped.
+  - **Padding**: adults often need **padding under the head** (about 2–5 cm) to keep the neck neutral; **young children** (under about 8 years) have a **large occiput** and often need **padding under the shoulders/torso** to prevent neck flexion.
+  - **Elderly patients with kyphosis**: **do not force flat** – pad behind the head and shoulders or use a vacuum mattress to support their natural shape.
+  - **Conscious, cooperative patients** may be allowed to lie on the stretcher with the head supported (e.g. with head blocks and a collar or just padding) rather than strict board immobilisation, as per current guidelines.
+- **Managing complications during SMR**:
+  - **Vomiting** – tilt the whole device (scoop, board or vacuum mattress with the stretcher) to the side as one unit; suction ready.
+  - **Breathing** – avoid overtight chest straps; position the head of the stretcher raised (reverse Trendelenburg tilt of the whole device) if allowed.
+  - **Pregnancy** – tilt the whole device **to the left** about 15–30° or manually displace the uterus.
+  - **Agitation** – address pain, hypoxia, fear; forcing restraint on a combative patient can increase spinal movement.
+  - **Pressure areas** – see section 5.
+
+## Summary
+- Position patients for their condition, airway, spinal protection, monitoring access, security, warmth and dignity, and reassess often.
+- Breathing difficulty and chest pain – sitting or semi-sitting; shock – supine (legs raised only if no trauma, as per protocol); unconscious without spinal injury – recovery position; pregnancy beyond 20 weeks – left lateral or left tilt (prevent supine hypotension); head injury – head raised about 30°; hypothermia – horizontal and gentle handling.
+- Secure patients (shoulder harness, chest, hip and leg straps, locked stretcher, seat belts) and all equipment (oxygen cylinders, monitors, bags) to prevent projectile injuries; drive smoothly; India's National Ambulance Code (AIS-125) sets ambulance standards.
+- Never transport children on laps; use size-appropriate restraints secured to the stretcher, immobilisation devices when needed, and incubators for newborns.
+- Prevent pressure injuries on long transfers: vacuum mattresses, padding, strap checks, repositioning, dry skin, warmth and documentation.
+- Spinal motion restriction keeps the spine neutral using manual stabilisation, scoop and vacuum mattress, appropriate collars and head blocks secured last; pad under the head in adults, under the shoulders in young children; support kyphosis; tilt the whole device for vomiting or pregnancy.
+
+## Check your understanding
+1. List six principles of positioning patients for transport.
+2. How should a patient with severe breathing difficulty be positioned, and why?
+3. How is a patient in shock positioned, and when should the legs not be raised?
+4. Why is the left lateral position used in late pregnancy?
+5. How should an unconscious patient without spinal injury be positioned?
+6. How would you manage vomiting in a patient on a spine board or vacuum mattress?
+7. Why must equipment be secured in the ambulance? Give four examples.
+8. List the five situations in the paediatric ambulance transport recommendations.
+9. What are the high-risk areas for pressure injuries during transport, and how can they be prevented?
+10. Why do young children need padding under the shoulders during spinal motion restriction?
+
+## Answers
+1. Any six: position for the condition (or position of comfort), protect the airway, maintain spinal alignment when needed, allow access for monitoring, secure the patient, reassess often, keep warm and maintain dignity, explain to the patient.
+2. Sitting upright or semi-sitting (position of comfort) because it allows the diaphragm to move and the lungs to expand, and reduces venous return in heart failure.
+3. Supine and kept warm; the legs may be raised slightly only if there is no injury to the legs, pelvis, spine or head and it causes no pain or breathing difficulty, according to local protocol.
+4. To prevent supine hypotensive syndrome, where the pregnant uterus compresses the inferior vena cava and reduces venous return, causing hypotension and fetal distress.
+5. In the recovery position (lateral/semi-prone), with the airway open and breathing monitored; change sides on long journeys.
+6. Tilt the entire device and patient to the side as one unit and suction the mouth.
+7. In a crash or sudden braking, loose objects become projectiles that can kill or injure; examples – oxygen cylinders, monitors/defibrillators, kit bags, sharps containers, suction units.
+8. A child who is not ill or injured; an ill/injured child not needing continuous monitoring; a child needing continuous monitoring or interventions; a child needing spinal motion restriction or lying flat; a child transported as part of a multiple-patient transport.
+9. Sacrum, heels, occiput, shoulder blades, elbows, hips, ears and under straps/collars; prevent by using vacuum mattresses, early removal from spine boards, padding, checking straps, repositioning, keeping skin dry and the patient warm, and documenting.
+10. Their large occiput (back of the head) pushes the head forward when lying flat, flexing the neck; padding under the shoulders keeps the spine neutral.
+
+=== Unit 5 – Transport and Transfer: Study Notes
+## What you will learn in this unit
+- Loading and unloading the ambulance safely
+- Monitoring the patient during transport
+- Inter-facility transfers – planning, communication and documentation
+- Air transport (helicopter and fixed-wing) – awareness
+- Handover at hospital (MIST/ATMIST, SBAR)
+
+> Why this matters to you: the journey is part of the treatment. Patients can deteriorate in the ambulance, during a transfer between hospitals, or in the minutes of handover when information is lost. Safe loading, continuous monitoring and a clear handover make sure the patient arrives in at least as good a condition as when they left.
+
+## 1. Loading and unloading
+- **Preparation**:
+  - **Position the ambulance** on level ground, away from hazards, with enough space behind/beside it for the stretcher.
+  - Open doors fully; lower the **ramp or tail-lift** if fitted; check the stretcher **mount** is clear and ready.
+  - **Explain** to the patient; ensure **straps** are fastened, the patient is covered and **equipment** (oxygen, monitor, IV) is secured on the stretcher.
+- **Loading a wheeled stretcher (manual, two rescuers)**:
+  1. Roll the stretcher to the back of the ambulance, **head end first** (in most designs).
+  2. Position the stretcher so the **loading wheels** at the head end rest on the ambulance floor.
+  3. The rescuer at the foot end **lifts the frame** using the power lift while the other guides; the **undercarriage folds** (with release triggered by the foot-end rescuer or by design).
+  4. Roll the stretcher into the ambulance and **lock it into the mount**; check the lock by pulling.
+  5. **Never** leave the stretcher partly in or out of the vehicle unattended; **never** leave a raised stretcher alone.
+- **Powered loading systems**: the stretcher is guided into the loading arm, which lifts and loads it mechanically – follow the manufacturer's steps; keep hands and feet clear.
+- **Unloading**: reverse the process – unlock, roll out until the undercarriage is fully extended and **locked** (check visually and listen for the click), then lower to the ground with control.
+- **Common errors that cause injuries**: lifting without the power lift, twisting while loading, undercarriage not locked, loading on a slope, slippery surfaces, poor communication between the two rescuers.
+- **Other loading situations**: stair chair or wheelchair via ramp/lift; bariatric patients via winch/tail-lift systems; patients walking to the ambulance (only if stable and safe – assist them).
+
+## 2. Monitoring during transport
+- **Position yourself** where you can see the patient's face and chest, reach the airway and equipment, and remain **seated and belted** as much as possible.
+- **Ongoing assessment (reassessment)**:
+  - **Airway** – patent? secretions? vomiting? (suction ready).
+  - **Breathing** – rate, effort, **SpO₂**; oxygen supply and flow (check cylinder contents before and during long journeys).
+  - **Circulation** – pulse, BP, skin colour, capillary refill, bleeding control (dressings, tourniquet times).
+  - **Disability** – level of consciousness (**AVPU** or **GCS**), pupils, blood glucose where indicated.
+  - **Exposure/environment** – temperature, warmth, comfort, pain score.
+  - Specific checks – IV site and rate, splints and distal circulation (pulse, sensation, movement), spinal motion restriction, ECG rhythm (if monitored), fetal movements/contractions in pregnancy.
+- **Frequency (common EMS practice)**: vital signs at least **every 15 minutes for stable patients** and **every 5 minutes for unstable patients**, and **after every intervention** or change in condition.
+- **Recognise deterioration** – use early warning tools where adopted (e.g. **NEWS2** – National Early Warning Score – in many services); respond quickly: airway manoeuvres, oxygen, position change, inform the receiving hospital, call for advanced support or **divert** to the nearest appropriate facility if the patient becomes critical.
+- **Communication with the patient** – reassure, explain, keep them informed; anxious patients often feel better with a calm, attentive crew.
+- **Communication with the hospital** – a **pre-alert** for critical patients (e.g. trauma, stroke, STEMI, sepsis, obstetric emergencies) so the team is ready on arrival.
+- **Documentation** – record observations with times, treatments, responses, and events during transport on the **patient care record (PCR)/ePCR**.
+- **Safety of the crew** – stay belted; secure equipment after use; avoid standing in a moving vehicle; ask the driver to slow or stop for critical interventions where needed.
+
+## 3. Inter-facility transfer
+- **Inter-facility transfer** – moving a patient **from one health facility to another**, e.g. for higher-level care (ICU, surgery, cath lab, NICU, burns unit), diagnostics (CT, MRI), specialist treatment, or **back-transfer** closer to home.
+- **The transfer process**:
+  1. **Decision** – the sending doctor decides that transfer is in the patient's interest (benefits outweigh risks of the journey).
+  2. **Consent** – explain to the patient/family the reason, risks and destination; document consent.
+  3. **Communication and acceptance** – **doctor-to-doctor** discussion with the receiving facility; confirm **acceptance**, bed availability and the receiving unit; share key information; obtain the name of the accepting doctor.
+  4. **Stabilisation before transfer** – airway secured if at risk (intubation before departure if likely to be needed), breathing supported, bleeding controlled, IV access (two lines for unstable patients), fluids/blood, fractures splinted, pain controlled, glucose and temperature corrected – "**stabilise, then transfer**" (except where definitive care requires immediate transfer, e.g. surgery for bleeding).
+  5. **Choose the right vehicle and crew** – **BLS** (basic life support) for stable patients; **ALS** (advanced life support – paramedic/doctor, monitoring, drugs) for unstable patients; **critical care transfer** teams (ICU doctor/nurse, ventilator, infusion pumps) for ventilated or very ill patients; **neonatal transport** teams for sick newborns.
+  6. **Equipment and drugs** – monitor, defibrillator, suction, oxygen (calculate enough for the journey **plus a 50–100 % reserve** or at least 30 extra minutes), ventilator, infusion pumps with batteries, emergency drugs, IV fluids, blood if needed.
+  7. **Documentation** – **transfer form/referral letter** (reason, history, findings, investigations, treatment given, current status, vital signs trend), copies of **investigation reports and imaging**, medication chart, consent, name of accepting doctor, time of departure; the **referral slip** with a **counter-referral** section.
+  8. **During transfer** – monitoring as above; record events.
+  9. **Handover** at the receiving facility (section 5).
+- **Transfer checklist** – many systems use a checklist (e.g. "**ACCEPT**" approach used in UK critical care and trauma transfers: **A**ssessment, **C**ontrol, **C**ommunication, **E**valuation, **P**reparation and packaging, **T**ransportation).
+- **Legal and ethical aspects**: transfer must be **in the patient's interest**, not for financial reasons; a patient must **not be refused emergency stabilisation** because of inability to pay.
+
+> In India: the Supreme Court in *Pt. Parmanand Katara v. Union of India* (1989) held that every doctor must provide **emergency treatment to preserve life**; the **Clinical Establishments (Central Government) Rules, 2012** require registered establishments to provide **emergency stabilisation** and arrange transfer if needed; the **Good Samaritan** protection (Motor Vehicles (Amendment) Act, 2019 – Section 134A) protects bystanders who help road accident victims; free transport is provided under **102 (JSSK)** and **108** services, and many states run inter-facility transfer ambulances. **Cashless treatment for road accident victims** (up to ₹1.5 lakh for 7 days) was introduced nationally in 2025.
+
+- **Common risks during transfer**: deterioration, equipment failure (battery, oxygen running out), line or tube dislodgement during moves, hypothermia, inadequate staff skills, poor communication, delays. Planning prevents most of these.
+
+## 4. Air transport – awareness
+- **Air medical transport** – by **helicopter (rotary-wing)** or **aeroplane (fixed-wing)**.
+| Type | Use | Advantages | Limitations |
+|---|---|---|---|
+| **Helicopter** | Scene responses (trauma, remote areas), short-to-medium inter-facility transfers (up to about 250 km) | **Speed**, access to difficult terrain, direct to specialist centres | Weather and daylight limits, noise and vibration, small cabin, high cost, landing zone needed |
+| **Fixed-wing (air ambulance aircraft)** | Long-distance transfers (hundreds to thousands of km), repatriation | Pressurised cabin, more space, long range | Requires airports and ground ambulance transfers at both ends |
+- **Indications (general)**: time-critical patients where ground transport would take too long (major trauma, stroke for thrombectomy, STEMI, burns), remote or inaccessible locations, disasters.
+- **Physiological effects of altitude** (awareness):
+  - **Lower oxygen pressure (Dalton's law)** – as altitude increases, the partial pressure of oxygen falls → **hypoxia**; patients may need **more oxygen**.
+  - **Gas expansion (Boyle's law)** – trapped gas expands as pressure falls: **pneumothorax** can enlarge (chest drain before flight), bowel gas expands (nasogastric tube), **air splints** and **endotracheal tube cuffs** expand (check pressures or fill cuffs with saline), IV drip chambers and pressure bags change.
+  - **Cold, noise, vibration** and **motion sickness**; acceleration forces.
+- **Helicopter safety for ground crews**:
+  - **Landing zone (LZ)**: a flat, clear area (commonly at least **30 × 30 m** by day – about 100 × 100 ft – larger at night), free of wires, poles, trees and loose objects; mark the corners; keep bystanders at least **60 m** away; wet down dusty areas.
+  - **Approach only when signalled by the crew**, from the **front** (within the pilot's view), crouching; **never approach from the rear** – the **tail rotor** is invisible when turning and deadly; on slopes, approach from the **downhill** side.
+  - **No running**, no raised items (IV poles held low), secure loose items (caps, sheets).
+  - Eye and ear protection.
+
+> In India: air ambulance services are mainly private, with growing government initiatives – e.g. the **Heli-ambulance service** launched under AIIMS Rishikesh (**Sanjeevani**, 2024) for remote areas of Uttarakhand, and state helicopter services in hilly and disaster-prone regions; the **Indian Air Force** and **National Disaster Response Force** support air evacuation during disasters.
+
+## 5. Handover at hospital
+- **Handover** is the **transfer of responsibility** and **information** about a patient from one professional or team to another. Poor handovers cause **information loss**, delays and errors (WHO lists communication during handover as a key patient safety solution).
+- **Principles**:
+  - **Structured** (use a standard format), **concise**, **accurate**.
+  - **Hands-off, eyes-on** for critical patients – the receiving team **listens** to a short verbal handover **before** starting to move or treat (unless immediate life-saving action is needed), so information is not missed.
+  - Hand over to the **right person** (doctor/nurse in charge) – not just "anyone".
+  - Give **written/electronic documentation** (PCR) as well as verbal handover.
+  - **Transfer the patient** to the hospital bed/trolley safely (slide sheet), keeping lines and tubes secure; account for **belongings** and relatives.
+  - **Confirm understanding** – invite questions.
+- **MIST / ATMIST (trauma handover)**:
+| Letter | Content |
+|---|---|
+| **A – Age** (and sex) | Age of the patient |
+| **T – Time** | Time of incident and expected arrival |
+| **M – Mechanism** | Mechanism of injury (e.g. motorcycle vs truck, fall from 5 m) |
+| **I – Injuries** | Injuries found or suspected |
+| **S – Signs** | Vital signs (airway, breathing rate, SpO₂, pulse, BP, GCS) and trends |
+| **T – Treatment** | Treatment given and response (e.g. tourniquet at 10:20, oxygen, fluids, analgesia) |
+- **SBAR (medical patients and general handover)**:
+| Letter | Content |
+|---|---|
+| **S – Situation** | Who the patient is and the main problem now |
+| **B – Background** | Relevant history, medicines, allergies, events |
+| **A – Assessment** | Findings, vital signs, your impression |
+| **R – Recommendation/Request** | What is needed (e.g. urgent review, specific treatment) |
+- **Other formats**: **IMIST-AMBO** (Identification, Mechanism/medical complaint, Injuries/information, Signs, Treatment – Allergies, Medications, Background, Other), used in Australia.
+- **After handover**: complete documentation (handover time, receiving person's name), clean and restock the vehicle and equipment, report incidents or equipment problems, and **debrief** after difficult cases.
+
+## Summary
+- Loading and unloading: level ground, straps and equipment secured, two rescuers with the power lift, undercarriage locked before lowering, stretcher locked in the mount, never leave a stretcher unattended; powered systems reduce injuries.
+- Monitor continuously: airway, breathing (SpO₂, oxygen supply), circulation, disability (AVPU/GCS, glucose), exposure and specific checks; vital signs every 15 minutes if stable and every 5 if unstable; recognise deterioration (NEWS2), pre-alert, document, stay belted.
+- Inter-facility transfers need a decision in the patient's interest, consent, doctor-to-doctor acceptance, stabilisation, the right vehicle and crew (BLS/ALS/critical care), enough oxygen and battery, complete documentation (transfer form and counter-referral) and a checklist (ACCEPT); emergency stabilisation must not be refused (Parmanand Katara, Clinical Establishments Rules).
+- Air transport (helicopter and fixed-wing) is faster for time-critical and remote patients; altitude causes hypoxia and gas expansion; approach helicopters only from the front when signalled and never near the tail rotor.
+- Handover should be structured (ATMIST for trauma, SBAR for medical), "hands-off, eyes-on", to the right person, with documentation and safe transfer of the patient.
+
+## Check your understanding
+1. Describe the steps of loading a manual wheeled stretcher into an ambulance.
+2. List four common errors that cause injuries during loading.
+3. What should be reassessed during transport, and how often should vital signs be taken?
+4. What is a pre-alert and when is it used?
+5. List the steps of an inter-facility transfer.
+6. How do you decide between BLS, ALS and critical care transfer?
+7. How much oxygen should be taken for a transfer?
+8. What are the effects of altitude on patients during air transport?
+9. List five safety rules near a helicopter.
+10. What does ATMIST stand for?
+11. Explain SBAR with an example.
+12. What does "hands-off, eyes-on" handover mean?
+
+## Answers
+1. Position the stretcher head-end first at the back of the ambulance, rest the loading wheels on the floor, the foot-end rescuer lifts using the power lift as the undercarriage folds, roll it in and lock it into the mount, then check the lock.
+2. Any four: lifting without the power lift, twisting, undercarriage not locked, loading on a slope, slippery surfaces, poor communication.
+3. Airway, breathing and SpO₂, oxygen supply, circulation and bleeding, consciousness and glucose, temperature and pain, IV lines, splints and distal circulation, spinal restriction, ECG and pregnancy-specific signs; vital signs every 15 minutes if stable and every 5 minutes if unstable, and after every intervention.
+4. Advance notification to the receiving hospital about a critical patient (e.g. trauma, stroke, STEMI, sepsis, obstetric emergency) so the team is ready on arrival.
+5. Decision in the patient's interest, consent, doctor-to-doctor communication and acceptance, stabilisation, choosing the vehicle and crew, preparing equipment and drugs, documentation, monitoring during transfer, and handover.
+6. BLS for stable patients, ALS for unstable patients needing monitoring and drugs, critical care teams for ventilated or very ill patients (and neonatal teams for sick newborns).
+7. Enough for the expected journey plus a reserve of 50–100 % (or at least 30 extra minutes).
+8. Lower oxygen pressure causes hypoxia; trapped gas expands (pneumothorax, bowel gas, ETT cuffs, air splints); plus cold, noise, vibration and motion sickness.
+9. Any five: approach only when signalled, approach from the front in the pilot's view, never approach from the rear (tail rotor), crouch, approach from the downhill side on slopes, no running, keep IV poles low, secure loose items, keep bystanders away, wear eye and ear protection.
+10. Age, Time, Mechanism, Injuries, Signs, Treatment.
+11. Situation – "Mr X, 65, with severe breathlessness"; Background – "COPD, on inhalers, two days of fever"; Assessment – "RR 32, SpO₂ 86 % on air, wheeze"; Recommendation – "needs urgent medical review in resuscitation".
+12. The receiving team stops and listens to a brief structured handover before touching or moving the patient (unless immediate life-saving action is needed), so information is not lost.
+
+=== Practical Guide – Patient Lifting, Moving & Transport
+## How to use this guide
+Practise these skills in the skills lab with manikins and colleagues (taking turns as the "patient"), then under supervision in ambulances and wards. Always warm up, use correct body mechanics and stop if anyone feels pain. Your trainer signs each item when you perform it competently and safely. Critical items are marked ★.
+
+## 1. Emergency drag practice
+- ★ Performs a TILE risk assessment before each task and explains the hierarchy of control.
+- ★ Demonstrates the power lift and power grip correctly.
+- ★ Performs the clothes drag, blanket drag and shoulder (Rautek) drag along the long axis of the body.
+- Demonstrates the human crutch, cradle carry and pack-strap carry with a conscious "patient".
+- Demonstrates the direct ground lift (light "patient" only) and the extremity lift with a partner.
+
+## 2. Scoop and spine-board drills
+- ★ Applies a scoop stretcher correctly (length, minimal tilt, head end locked first, no pinching, straps and head blocks) and lifts with a team of four on command.
+- ★ Leads and takes part in a logroll onto a long spine board with manual in-line stabilisation, centres the patient using a "Z" slide, and secures straps (torso, legs, head last) with appropriate padding.
+- ★ Places a patient on a vacuum mattress, moulds it, evacuates the air and secures the patient.
+- Demonstrates tilting a secured patient for vomiting.
+- Demonstrates rapid extrication from a seated position (vehicle seat simulation).
+
+## 3. Stair-chair use
+- ★ Identifies contraindications, seats and straps the patient with arms crossed, and moves the patient down at least one flight of stairs with a partner and spotter (tracked or non-tracked chair).
+- Moves a patient through a narrow corridor and doorway using a flexible (Reeves) stretcher.
+- Performs a stand-pivot transfer from bed to wheelchair with a gait belt and a slide-sheet lateral transfer from bed to stretcher.
+
+## 4. Ambulance loading and unloading
+- ★ Loads and unloads a wheeled stretcher with a partner using the power lift and checks the undercarriage and mount locks.
+- ★ Secures the patient (shoulder harness, chest, hip and leg straps) and all equipment (oxygen cylinder, monitor, bags) in the ambulance.
+- Positions patients correctly for breathing difficulty, shock, unconsciousness (recovery position), late pregnancy (left tilt) and head injury.
+- Secures a child manikin in a paediatric stretcher harness or car seat.
+
+## 5. Inter-facility transfer simulation
+- ★ Completes a transfer checklist and transfer form for a case scenario, including acceptance, stabilisation, crew level, equipment, oxygen calculation and documents.
+- ★ Monitors a simulated patient during transport, records vital signs at the correct intervals and responds to a deterioration.
+- ★ Gives a structured handover using ATMIST (trauma) and SBAR (medical) on arrival, and transfers the patient to the hospital trolley safely.
+- Describes helicopter landing zone and approach safety.
+
+## Self-check: am I ready?
+- I can protect my back and my patient using safe body mechanics, TILE assessment and teamwork.
+- I can choose and perform emergency, urgent and non-urgent moves correctly.
+- I can use wheeled stretchers, scoop stretchers, spine boards, vacuum mattresses, stair chairs and flexible stretchers safely.
+- I can position and secure adults and children correctly for transport and prevent pressure injuries.
+- I can load, monitor, transfer and hand over patients safely.

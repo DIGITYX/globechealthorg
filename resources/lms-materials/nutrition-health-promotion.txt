@@ -1,0 +1,832 @@
+SUBJECT: Nutrition & Health Promotion
+
+=== Unit 1 – Basics of Nutrition: Study Notes
+## What you will learn in this unit
+- Key terms: nutrition, nutrients, balanced diet, malnutrition
+- Food groups and the "My Plate" approach
+- Macronutrients: carbohydrates, proteins and fats
+- Micronutrients: vitamins and minerals
+- Water and dietary fibre
+- Energy, basal metabolic rate (BMR) and energy requirements
+- Recommended Dietary Allowances (ICMR-NIN) and international dietary guidance
+
+> Why this matters to you: an unhealthy diet is now one of the leading risk factors for death and disability worldwide. In India, undernutrition (stunting, anaemia) and overnutrition (obesity, diabetes) exist side by side – sometimes in the same family. Every health worker gives food advice; it should be correct, practical and based on evidence.
+
+## 1. Key terms
+- **Nutrition** – the science of food, the nutrients in it, and how the body uses them for **growth, maintenance, repair, energy and health**.
+- **Nutrients** – chemical substances in food that the body needs:
+  - **Macronutrients** – needed in large amounts (grams): **carbohydrates, proteins, fats** (and water).
+  - **Micronutrients** – needed in small amounts (milligrams or micrograms): **vitamins and minerals**.
+- **Balanced diet** – a diet that provides **all nutrients in the right amounts and proportions** for health, growth and activity, with a small extra margin for short periods of low intake, and that is **diverse, adequate, moderate and safe**.
+- **Malnutrition (WHO)** – deficiencies, excesses or imbalances in a person's intake of energy and/or nutrients. It includes **undernutrition** (stunting, wasting, underweight, micronutrient deficiencies) and **overnutrition** (overweight, obesity, diet-related NCDs) – the "**double burden of malnutrition**".
+- **Dietitian/nutritionist** – professional who assesses nutrition and plans diets; health workers give **basic dietary advice** and refer complex cases.
+
+## 2. Food groups
+- **Traditional five food groups (ICMR-NIN)**:
+| Food group | Examples | Main nutrients |
+|---|---|---|
+| **1. Cereals, millets and their products** | Rice, wheat, ragi (finger millet), jowar (sorghum), bajra (pearl millet), maize, oats | Energy (carbohydrates), some protein, fibre (whole grains), B vitamins, iron (millets) |
+| **2. Pulses and legumes** | Dals (tur, moong, masoor, urad, chana), rajma, soybean, peas | **Protein**, fibre, B vitamins, iron, folate |
+| **3. Milk, eggs and flesh foods** | Milk, curd, paneer, eggs, fish, chicken, meat | **High-quality protein**, calcium (milk), vitamin B12, iron and zinc (meat), omega-3 fats (fish) |
+| **4. Fruits and vegetables** | Green leafy vegetables, other vegetables, roots and tubers, fruits | Vitamins (A, C, folate), minerals, **fibre**, antioxidants |
+| **5. Fats, oils, nuts, oilseeds and sugars** | Oils, ghee, butter, nuts, seeds, sugar, jaggery | Energy, essential fatty acids, vitamin E (nuts, oils) – sugars give "empty" calories |
+- **ICMR-NIN Dietary Guidelines for Indians (2024)** give **17 guidelines**, including: eat a **variety of foods** for a balanced diet; extra food and care in pregnancy and lactation; **exclusive breastfeeding for 6 months** and continued breastfeeding till 2 years or beyond; appropriate complementary feeding from 6 months; plenty of **vegetables and legumes**; **moderate use of oils**; obtain good-quality protein and essential amino acids from appropriate food combinations; **restrict salt**; **minimise ultra-processed foods** (high in fat, sugar and salt – "HFSS") and read **food labels**; avoid **protein supplements** for building body mass; adequate **water**; safe and clean food; regular **physical activity**; and **nutrient-rich diets for the elderly**.
+- **"My Plate for the Day" (ICMR-NIN 2024)** – a plate model for a 2,000 kcal diet showing that about **half the plate should be vegetables, green leafy vegetables and fruits**, with the rest from **cereals/millets** (preferably whole grains), **pulses, eggs or flesh foods**, **nuts and seeds**, and **milk or curd**; **cereals should provide no more than about 45 % of energy**, and pulses/eggs/flesh foods about **14–15 %**.
+- **International equivalents**: **WHO Healthy Diet** fact sheet; **Harvard Healthy Eating Plate**; **USDA MyPlate**; the UK **Eatwell Guide**; the **EAT-Lancet "planetary health diet"** (2019).
+- **WHO healthy diet recommendations (adults)**:
+  - At least **400 g (five portions) of fruits and vegetables** a day (excluding starchy roots).
+  - **Free sugars below 10 %** of total energy (ideally below **5 %**) – about 12 teaspoons or less (ideally 6) for an adult.
+  - **Total fat below 30 %** of energy; **saturated fat below 10 %**; **industrially produced trans fat below 1 %** (WHO aims to eliminate it).
+  - **Salt below 5 g a day** (about one level teaspoon), using **iodised salt**.
+  - Plenty of **legumes, whole grains, nuts**.
+
+## 3. Carbohydrates
+- **Functions**: the **main source of energy** (**4 kcal per gram**); the brain and red blood cells depend mainly on glucose; spare protein for body building; fibre aids digestion.
+- **Types**:
+| Type | Examples | Notes |
+|---|---|---|
+| **Monosaccharides** | Glucose, fructose (fruits, honey), galactose | Absorbed directly |
+| **Disaccharides** | Sucrose (table sugar), lactose (milk), maltose | Broken down to monosaccharides |
+| **Polysaccharides – starch** | Cereals, millets, potatoes, pulses | Main dietary energy source |
+| **Polysaccharides – fibre (non-starch)** | Cellulose, pectin, gums in whole grains, vegetables, fruits, pulses | Not digested by human enzymes; promotes bowel health |
+- **Glycaemic index (GI)** – how quickly a food raises blood glucose compared with glucose. **Low-GI foods** (whole grains, millets, pulses, most vegetables) are better for blood sugar control than **high-GI foods** (white bread, sugary drinks, polished rice in large amounts).
+- **Recommended**: carbohydrates around **45–65 %** of energy (most guidelines), mainly from **whole grains, millets, pulses, vegetables and fruits**; limit refined sugar and refined flour.
+- **Deficiency**: rare in isolation; inadequate energy leads to **protein-energy malnutrition**.
+- **Excess**: excess refined carbohydrate and sugar contributes to **obesity, type 2 diabetes, dental caries and fatty liver**.
+
+## 4. Proteins
+- **Functions**: **growth, repair and maintenance** of tissues; enzymes, hormones, antibodies, haemoglobin, transport proteins; can provide energy (**4 kcal per gram**).
+- **Amino acids** – the building blocks: **essential (indispensable) amino acids** (cannot be made by the body – e.g. **leucine, isoleucine, valine, lysine, methionine, phenylalanine, threonine, tryptophan, histidine**) must come from food.
+- **Protein quality**:
+  - **Animal proteins** (milk, eggs, meat, fish) contain all essential amino acids in good proportions – "**complete**" proteins.
+  - **Plant proteins**: cereals are low in **lysine**, pulses are low in **methionine**; combining them – **cereal-pulse combinations** such as **dal-rice, khichdi, idli-sambar, roti-dal** in a ratio of about **3:1** (cereal to pulse by raw weight) – gives good-quality protein ("**complementation**"). Soybean is a good plant protein.
+- **Requirement (ICMR-NIN 2020)**: about **0.83 g of protein per kg body weight per day** for healthy adults; more in **pregnancy, lactation, childhood, adolescence, illness and recovery**.
+- **Deficiency**: **protein-energy malnutrition** (kwashiorkor, marasmus – Unit 3), poor growth, low immunity, delayed wound healing, oedema, muscle wasting (also important in older people – **sarcopenia**).
+- **Excess**: very high protein intake from supplements is not recommended (ICMR-NIN 2024); it may burden the kidneys in those with kidney disease.
+
+## 5. Fats (lipids)
+- **Functions**: concentrated **energy (9 kcal per gram)**; carry **fat-soluble vitamins (A, D, E, K)**; provide **essential fatty acids** (linoleic – omega-6; alpha-linolenic – omega-3); cell membranes; hormones; insulation; taste.
+- **Types**:
+| Type | Sources | Effect on health |
+|---|---|---|
+| **Saturated fatty acids (SFA)** | Ghee, butter, coconut oil, palm oil, fatty meat, full-fat dairy | Raise LDL cholesterol when eaten in excess – limit to below 10 % of energy |
+| **Monounsaturated (MUFA)** | Groundnut oil, mustard oil, rice-bran oil, olive oil, nuts | Favourable for heart health |
+| **Polyunsaturated (PUFA) – omega-6** | Sunflower, safflower, soybean, corn oils | Lower LDL cholesterol; balance with omega-3 |
+| **PUFA – omega-3** | Fish, flaxseed (alsi), mustard oil, walnuts, soybean, green leafy vegetables | Heart and brain health; anti-inflammatory |
+| **Trans fats** | **Partially hydrogenated vegetable oils (vanaspati)**, bakery products, fried snacks, repeatedly heated oils | **Most harmful** – raise LDL and lower HDL; avoid |
+- **Advice**: use **a combination or rotation of different oils** (e.g. groundnut/mustard with sunflower/rice-bran) to balance fatty acids; limit visible fat to about **20–30 g a day** for adults (depending on energy needs); avoid **reheating oils** repeatedly; limit fried and bakery foods.
+
+> In India: **FSSAI** limits **industrial trans fats to not more than 2 %** of total fat in oils and fats (since January 2022) – in line with WHO's REPLACE initiative – and runs the **"Eat Right India"** movement. Reused cooking oil is regulated (Total Polar Compounds limit of 25 %).
+
+## 6. Vitamins
+| Vitamin | Main functions | Main sources | Deficiency |
+|---|---|---|---|
+| **A (retinol; beta-carotene)** | Vision in dim light, healthy skin and mucosa, immunity, growth | Liver, egg yolk, milk, **green leafy vegetables, yellow/orange fruits and vegetables** (carrot, papaya, mango, pumpkin) | **Night blindness, Bitot's spots, xerophthalmia**, keratomalacia (blindness), infections |
+| **D (cholecalciferol)** | Calcium and phosphorus absorption, bone health, immunity | **Sunlight on skin**, fish, egg yolk, fortified milk and oil | **Rickets** (children), **osteomalacia** (adults), osteoporosis risk |
+| **E (tocopherol)** | Antioxidant | Vegetable oils, nuts, seeds | Rare – nerve damage, haemolysis in premature babies |
+| **K** | Blood clotting | Green leafy vegetables; gut bacteria | **Bleeding** – newborns receive vitamin K at birth |
+| **B1 (thiamine)** | Carbohydrate metabolism, nerves | Whole grains, parboiled rice, pulses, nuts, pork | **Beriberi** (wet – heart failure; dry – neuropathy); Wernicke's encephalopathy in alcohol misuse |
+| **B2 (riboflavin)** | Energy metabolism | Milk, eggs, green leafy vegetables | Angular stomatitis, cheilosis, glossitis |
+| **B3 (niacin)** | Energy metabolism | Meat, fish, groundnuts, whole grains | **Pellagra** – dermatitis, diarrhoea, dementia (death) – seen with maize/jowar-based diets |
+| **B6 (pyridoxine)** | Protein metabolism, nerves | Cereals, pulses, meat | Neuropathy (e.g. with isoniazid), anaemia |
+| **Folate (B9)** | DNA synthesis, red blood cell formation, fetal neural tube development | **Green leafy vegetables, pulses**, liver | **Megaloblastic anaemia**; **neural tube defects** in the baby |
+| **B12 (cobalamin)** | Red blood cells, nerves | **Only animal foods** – milk, curd, eggs, meat, fish (vegetarians at risk) | Megaloblastic anaemia, **neuropathy**, memory problems |
+| **C (ascorbic acid)** | Collagen, wound healing, immunity, **iron absorption** | **Amla (Indian gooseberry), guava**, citrus fruits, tomatoes, green vegetables (destroyed by long cooking) | **Scurvy** – bleeding gums, poor wound healing |
+
+## 7. Minerals
+| Mineral | Main functions | Main sources | Deficiency / excess |
+|---|---|---|---|
+| **Iron** | Haemoglobin, oxygen transport, brain development | **Haem iron** (meat, fish, liver – well absorbed); **non-haem iron** (green leafy vegetables, pulses, millets such as bajra and ragi, jaggery, dried fruits) | **Iron-deficiency anaemia** – fatigue, breathlessness, poor school performance, low birth weight |
+| **Calcium** | Bones and teeth, muscle contraction, nerve conduction, clotting | **Milk and milk products, ragi**, sesame, green leafy vegetables, small fish eaten with bones | Rickets/osteomalacia (with vitamin D deficiency), **osteoporosis** |
+| **Iodine** | **Thyroid hormones**; brain development of the fetus and child | **Iodised salt**, seafood | **Goitre**, hypothyroidism, **cretinism**, intellectual impairment, stillbirth |
+| **Zinc** | Growth, immunity, wound healing, taste | Meat, seafood, pulses, whole grains, nuts | Growth failure, diarrhoea, poor immunity, skin lesions |
+| **Sodium** | Fluid balance, nerves | Salt, pickles, papads, processed foods | **Excess** → **hypertension**, stroke, kidney disease |
+| **Potassium** | Fluid balance, heart rhythm | Fruits (banana, coconut water), vegetables, pulses | Low – weakness, arrhythmias; high intake helps lower BP (but restricted in kidney disease) |
+| **Fluoride** | Strong teeth | Water, tea | Low – dental caries; **excess** – **dental and skeletal fluorosis** (endemic in parts of India) |
+- **Factors affecting iron absorption**:
+  - **Enhancers**: **vitamin C** (e.g. lemon, amla, guava with meals), haem iron from meat, fermentation and sprouting of grains/pulses.
+  - **Inhibitors**: **tea and coffee** with meals (tannins), **phytates** (unprocessed bran), **calcium** supplements taken with iron, antacids.
+
+## 8. Water and dietary fibre
+- **Water** – about **50–70 % of body weight**; regulates temperature, transports nutrients and wastes, lubricates joints, aids digestion.
+  - **Requirement**: roughly **2–3 litres** a day from drinks and food for adults (more in hot climates, physical work, fever, diarrhoea, pregnancy and lactation); ICMR-NIN suggests about **8 glasses** of water a day in addition to other fluids.
+  - **Signs of dehydration**: thirst, dark urine, dry mouth, fatigue, dizziness; in older people thirst sensation is reduced – encourage regular drinking.
+- **Dietary fibre** – plant components not digested by human enzymes:
+  - **Soluble fibre** (oats, pulses, fruits such as apples, guar gum, psyllium/isabgol) – lowers cholesterol and slows glucose absorption.
+  - **Insoluble fibre** (whole wheat, bran, vegetables) – adds bulk, prevents constipation.
+  - **Benefits**: prevents **constipation**, diverticular disease and haemorrhoids; lowers risk of **heart disease, type 2 diabetes, colorectal cancer**; helps weight control (satiety); feeds healthy gut bacteria.
+  - **Recommendation**: about **25–40 g a day** for adults (ICMR-NIN suggests around 40 g per 2,000 kcal; WHO at least 25 g) – through whole grains, millets, pulses, vegetables and fruits, with adequate water.
+
+## 9. Energy and basal metabolic rate
+- **Energy** is measured in **kilocalories (kcal)** or **kilojoules (kJ)**; 1 kcal = 4.184 kJ.
+- **Energy values**: carbohydrate **4 kcal/g**, protein **4 kcal/g**, fat **9 kcal/g**, alcohol **7 kcal/g**.
+- **Components of total energy expenditure (TEE)**:
+  1. **Basal metabolic rate (BMR)** – the energy needed to maintain vital functions (heartbeat, breathing, temperature, cell activity) at **complete rest**, awake, in a warm room, 12 hours after a meal – about **60–70 %** of TEE in most adults.
+  2. **Thermic effect of food** – energy used to digest, absorb and store food – about **10 %**.
+  3. **Physical activity** – the most variable part (15–30 % or more).
+- **Factors affecting BMR**: **body size and composition** (more muscle → higher BMR), **age** (falls with age), **sex** (men usually higher), **growth** (children, pregnancy), **thyroid hormones** (hyperthyroidism raises, hypothyroidism lowers), **fever** (raises about 13 % per °C), **starvation** (lowers), climate.
+- **Estimating energy needs**: **TEE = BMR × Physical Activity Level (PAL)**; PAL is about **1.4 (sedentary), 1.7–1.8 (moderate), 2.1 or more (heavy)** activity. BMR can be estimated with equations (e.g. **Schofield/FAO-WHO-UNU, Harris–Benedict, Mifflin–St Jeor**).
+- **Energy balance**: intake equal to expenditure → stable weight; surplus → weight gain (about **7,700 kcal** ≈ 1 kg of body fat, a rough estimate); deficit → weight loss.
+
+## 10. Recommended Dietary Allowances (ICMR-NIN)
+- **Nutrient requirements and RDAs for Indians** are set by an **ICMR-NIN Expert Committee**; the latest revision is **2020**.
+  - **Estimated Average Requirement (EAR)** – the intake that meets the needs of **50 %** of healthy people in a group.
+  - **Recommended Dietary Allowance (RDA)** – the intake that meets the needs of nearly all (**97.5 %**) healthy people (EAR + 2 SD).
+  - **Tolerable Upper Limit (TUL)** – the highest daily intake unlikely to cause harm.
+  - **Adequate Intake (AI)** – used where evidence is insufficient to set an EAR.
+- **Reference adults (2020)**: **man 65 kg**, **woman 55 kg**, aged 19–39 years.
+- **Approximate energy requirements (ICMR-NIN 2020)**:
+| Group | Sedentary | Moderate | Heavy |
+|---|---|---|---|
+| **Adult man (65 kg)** | about **2,110 kcal** | about **2,710 kcal** | about **3,470 kcal** |
+| **Adult woman (55 kg)** | about **1,660 kcal** | about **2,130 kcal** | about **2,720 kcal** |
+- **Additional needs (approximate)**: **pregnancy** – about **+350 kcal per day** in the second and third trimesters, with extra protein, iron, folate and calcium; **lactation** – about **+600 kcal** in the first 6 months and **+520 kcal** from 6–12 months.
+- **International reference values**: WHO/FAO nutrient requirements, US **Dietary Reference Intakes (DRIs)**, European Food Safety Authority (**EFSA**) dietary reference values, UK reference nutrient intakes (RNIs). Values differ slightly by population body size and diet.
+- **Using RDAs**: for planning diets for groups, food labelling and programmes; for individuals, they are a guide, adjusted for activity, illness and body size.
+
+## Summary
+- Nutrition is the science of food and its use by the body; nutrients include macronutrients (carbohydrates, proteins, fats, water) and micronutrients (vitamins, minerals); malnutrition includes both under- and overnutrition.
+- Five food groups and the ICMR-NIN 2024 guidelines (17 guidelines, "My Plate for the Day") recommend variety, half the plate as vegetables and fruits, cereals ≤45 % of energy, less salt, sugar, oil and ultra-processed foods; WHO limits free sugars to <10 % (ideally <5 %), fat <30 %, saturated fat <10 %, trans fat <1 %, salt <5 g, with ≥400 g fruits and vegetables.
+- Carbohydrates (4 kcal/g) are the main energy source – prefer low-GI whole grains and millets; proteins (4 kcal/g, 0.83 g/kg) build tissues – combine cereals and pulses; fats (9 kcal/g) supply essential fatty acids – rotate oils, avoid trans fats.
+- Vitamins and minerals each have specific functions and deficiency diseases (A – night blindness, D – rickets, B12 and folate – megaloblastic anaemia, C – scurvy, iron – anaemia, iodine – goitre); vitamin C enhances and tea inhibits iron absorption.
+- Water (2–3 litres) and fibre (25–40 g) are essential for health.
+- Energy needs = BMR (60–70 % of TEE) × activity; ICMR-NIN 2020 RDAs use reference adults of 65 kg (men) and 55 kg (women).
+
+## Check your understanding
+1. Define nutrition, nutrients, balanced diet and malnutrition.
+2. List the five food groups with examples and main nutrients.
+3. What does the ICMR-NIN "My Plate for the Day" recommend?
+4. List the WHO healthy diet limits for sugar, fat, saturated fat, trans fat and salt.
+5. What is the glycaemic index, and which foods have a low GI?
+6. What are essential amino acids, and how does a cereal-pulse combination improve protein quality?
+7. Name the types of dietary fat and which is most harmful.
+8. Give the deficiency disease of vitamins A, D, B1, B3, B12 and C.
+9. List three enhancers and three inhibitors of iron absorption.
+10. What are the components of total energy expenditure, and what factors affect BMR?
+11. Define EAR and RDA, and state the ICMR-NIN 2020 reference body weights.
+
+## Answers
+1. Nutrition – the science of food and how the body uses it; nutrients – chemical substances in food needed by the body; balanced diet – all nutrients in the right amounts and proportions for health; malnutrition – deficiencies, excesses or imbalances in intake of energy or nutrients.
+2. Cereals and millets (energy, B vitamins), pulses and legumes (protein, fibre), milk/eggs/flesh foods (high-quality protein, calcium, B12), fruits and vegetables (vitamins, minerals, fibre), fats, oils, nuts and sugars (energy, essential fatty acids).
+3. About half the plate as vegetables, leafy greens and fruits, the rest from whole cereals/millets, pulses/eggs/flesh foods, nuts and seeds and milk/curd; cereals no more than about 45 % of energy and pulses/flesh foods about 14–15 %.
+4. Free sugars <10 % of energy (ideally <5 %), total fat <30 %, saturated fat <10 %, trans fat <1 %, salt <5 g a day.
+5. A measure of how quickly a food raises blood glucose compared with glucose; low-GI foods include whole grains, millets, pulses and most vegetables.
+6. Amino acids the body cannot make; cereals lack lysine and pulses lack methionine, so combining them (about 3:1) supplies all essential amino acids.
+7. Saturated, monounsaturated, polyunsaturated (omega-6 and omega-3) and trans fats; trans fats are the most harmful.
+8. A – night blindness/xerophthalmia; D – rickets/osteomalacia; B1 – beriberi; B3 – pellagra; B12 – megaloblastic anaemia and neuropathy; C – scurvy.
+9. Enhancers: vitamin C, haem iron from meat, fermentation/sprouting. Inhibitors: tea/coffee with meals, phytates, calcium supplements (and antacids).
+10. BMR, thermic effect of food and physical activity; BMR is affected by body size and composition, age, sex, growth/pregnancy, thyroid hormones, fever, starvation and climate.
+11. EAR meets the needs of 50 % of healthy people; RDA meets the needs of nearly all (97.5 %); reference man 65 kg, woman 55 kg.
+
+=== Unit 2 – Nutrition through the Life Course: Study Notes
+## What you will learn in this unit
+- Nutrition in pregnancy and lactation
+- Infant and young child feeding (IYCF)
+- Nutrition of children and adolescents
+- Nutrition of adults
+- Nutrition of older people
+
+> Why this matters to you: the first 1,000 days – from conception to a child's second birthday – shape growth, brain development and lifelong health. Good nutrition at every stage after that prevents disease and keeps people active. Health workers meet people at every stage and can give the right advice at the right time.
+
+## 1. Pregnancy
+- **Why needs increase**: growth of the **fetus, placenta, uterus, breasts and blood volume**; fat stores for lactation.
+- **Recommended weight gain (Institute of Medicine, USA, 2009 – widely used)**:
+| Pre-pregnancy BMI | Total weight gain |
+|---|---|
+| Underweight (< 18.5) | 12.5–18 kg |
+| Normal (18.5–24.9) | 11.5–16 kg |
+| Overweight (25–29.9) | 7–11.5 kg |
+| Obese (≥ 30) | 5–9 kg |
+- In India, an average weight gain of about **10–12 kg** is commonly targeted; many women gain less, contributing to **low birth weight**.
+- **Key nutrients and actions**:
+  - **Energy**: about **+350 kcal/day** in the second and third trimesters (ICMR-NIN 2020) – roughly an extra meal or substantial snack (e.g. a bowl of dal, a roti, a glass of milk, a fruit).
+  - **Protein**: extra protein from pulses, milk, eggs, meat.
+  - **Iron and folic acid**: **folic acid 400 µg daily** from before conception (ideally) through the first trimester to prevent **neural tube defects**; **IFA** – in India, **one IFA tablet (60 mg elemental iron + 500 µg folic acid) daily from the 4th month for at least 180 days** in pregnancy (and 180 days after delivery), under **Anaemia Mukt Bharat**; WHO recommends 30–60 mg iron and 400 µg folic acid daily throughout pregnancy.
+  - **Calcium**: in India, **calcium 500 mg twice daily** (with vitamin D) from the second trimester; WHO recommends **1.5–2.0 g** calcium daily where dietary intake is low, to reduce **pre-eclampsia**.
+  - **Iodine**: iodised salt.
+  - **Deworming**: **albendazole 400 mg** once in the second trimester.
+  - **Avoid**: alcohol, tobacco (including smokeless), raw/undercooked meat and eggs, unpasteurised milk (Listeria), high-mercury fish, excess caffeine; unsupervised herbal remedies.
+- **Common problems**: **nausea** (small frequent meals, dry snacks, ginger), **heartburn** (small meals, not lying down after eating), **constipation** (fibre, fluids, activity), **gestational diabetes** (diet planning, monitoring), **pica** (craving for clay/chalk – check for anaemia).
+- **Cultural practices**: some families **reduce food in late pregnancy** ("eating down" to have a small baby) – counsel against this; respect harmless food customs.
+
+## 2. Lactation
+- **Energy**: about **+600 kcal/day** for the first 6 months and **+520 kcal** for 6–12 months (ICMR-NIN 2020); extra **protein, calcium, fluids** (drink to thirst – about 3 litres).
+- **Continue IFA and calcium** for 6 months after delivery (India).
+- **Diverse diet** – the mother's diet affects the vitamin and fatty-acid content of breast milk (e.g. vitamin B12, iodine, DHA).
+- **Avoid** alcohol and tobacco; most medicines are safe but check.
+- **Traditional postpartum foods** (e.g. panjiri, gond laddoos, methi, ajwain) – generally acceptable if they do not replace a balanced diet; avoid restricting vegetables, fruits or fluids.
+
+## 3. Infant and young child feeding (IYCF)
+- **WHO/UNICEF recommendations** (adopted in India's national IYCF guidelines and **MAA – Mothers' Absolute Affection** programme, 2016):
+  1. **Early initiation of breastfeeding within 1 hour of birth** – skin-to-skin contact; **colostrum** (first yellow milk – rich in antibodies and vitamin A) must be given – **no pre-lacteal feeds** (honey, ghutti, water, sugar water).
+  2. **Exclusive breastfeeding for the first 6 months** – breast milk only, **no water**, other liquids or foods (medicines, ORS, vitamins and vaccines allowed).
+  3. **Complementary foods from 6 months (180 days)** – safe, adequate and appropriate foods, **while continuing breastfeeding up to 2 years or beyond**.
+  4. **Responsive feeding**, good hygiene, and **feeding during and after illness**.
+- **Benefits of breastfeeding**:
+  - **For the baby**: perfect nutrition, protection against **diarrhoea, pneumonia** and other infections, lower risk of sudden infant death, better brain development, lower risk of obesity and diabetes later.
+  - **For the mother**: helps the uterus contract (less bleeding), delays return of fertility (**lactational amenorrhoea method** – if exclusively breastfeeding, amenorrhoeic and less than 6 months postpartum), lower risk of **breast and ovarian cancer** and type 2 diabetes, bonding, saves money.
+  - The *Lancet* Breastfeeding Series (2016) estimated that scaling up breastfeeding could prevent about **823,000 child deaths** a year worldwide.
+- **Good attachment (latch) signs**: more areola visible above the baby's mouth than below, mouth wide open, lower lip turned outward, chin touching the breast; slow deep sucks; no pain.
+- **Protecting breastfeeding**: the **International Code of Marketing of Breast-milk Substitutes (WHO, 1981)**; in India the **IMS Act, 1992 (amended 2003)** prohibits promotion of infant milk substitutes and feeding bottles; **Baby-Friendly Hospital Initiative** (Ten Steps to Successful Breastfeeding); maternity benefit (**26 weeks' paid maternity leave** under the Maternity Benefit (Amendment) Act, 2017; crèche facilities).
+- **Complementary feeding** (from 6 months):
+| Age | Texture | Frequency (breastfed child) | Amount per meal (approximate) |
+|---|---|---|---|
+| **6–8 months** | Thick porridge, well-mashed foods (dal-rice, khichdi, mashed banana, vegetables) | **2–3 meals** a day + breastfeeding (1–2 snacks may be added) | Start with 2–3 spoonfuls, increase gradually to **half a 250 ml bowl** |
+| **9–11 months** | Finely chopped or mashed foods, finger foods | **3–4 meals** + 1–2 snacks | **Half a 250 ml bowl** |
+| **12–23 months** | Family foods, chopped or mashed if needed | **3–4 meals** + 1–2 snacks | **Three-quarters to one full 250 ml bowl** |
+- **Principles**: thick rather than watery foods; **variety** – WHO **minimum dietary diversity** is at least **5 of 8 food groups** (breast milk; grains, roots, tubers; pulses, nuts, seeds; dairy; flesh foods; eggs; vitamin A-rich fruits and vegetables; other fruits and vegetables); add **a little oil/ghee** for energy; **animal-source foods** daily if possible; mash dal with rice; avoid sugar, salt, sugary drinks and packaged snacks; **hygiene** (clean hands, utensils, fresh food); **responsive feeding** (patience, encouragement, no force); feed more during **recovery from illness**.
+- **Vitamin A supplementation** in India – **100,000 IU at 9 months** (with measles-rubella vaccine) and **200,000 IU every 6 months** up to 5 years (total 9 doses).
+- **Growth monitoring** using **WHO Child Growth Standards (2006)** – weight-for-age, length/height-for-age, weight-for-height; MCP card growth charts.
+
+## 4. Children and adolescents
+- **Preschool and school children (2–9 years)**: rapid growth, high activity; need **energy-dense, nutrient-rich** foods – 3 meals and 2 healthy snacks; milk, eggs, pulses, fruits, vegetables; limit junk food, sugary drinks and screen time; **school meals** (PM POSHAN) improve nutrition and attendance.
+- **Adolescents (10–19 years)**: the **growth spurt** – about **20 % of adult height and 50 % of adult weight** are gained during adolescence; high needs for **energy, protein, iron** (especially girls after menarche), **calcium** (peak bone mass), **zinc** and **folate**.
+  - **Problems**: **anaemia** (common in Indian adolescent girls and boys), **thinness**, **overweight/obesity**, skipping breakfast, junk food, **eating disorders** (anorexia, bulimia – less common but serious), **adolescent pregnancy** (competition for nutrients between mother and fetus).
+  - **Programmes**: **WIFS (Weekly Iron and Folic Acid Supplementation)** – one IFA tablet weekly and **biannual deworming** for adolescents (10–19 years) under Anaemia Mukt Bharat; **RKSK** nutrition counselling; **Scheme for Adolescent Girls** (in some districts).
+  - **Advice**: regular meals including breakfast, iron-rich foods with vitamin C, milk/curd for calcium, physical activity at least **60 minutes a day** (WHO), limit HFSS foods and sugary drinks.
+
+## 5. Adults
+- **Goals**: maintain a **healthy weight**, prevent **NCDs** (diabetes, hypertension, heart disease, some cancers), and support work capacity.
+- **Advice**:
+  - Follow **My Plate** – half the plate vegetables and fruits; whole grains and millets; pulses or animal protein at each meal; low-fat dairy; a handful of nuts/seeds.
+  - **Salt < 5 g/day**; **sugar** minimal; **oil 20–30 g/day** (2–6 teaspoons depending on energy needs); avoid trans fats and ultra-processed foods.
+  - **Limit alcohol** (no safe level for cancer risk – WHO, 2023) and **avoid tobacco**.
+  - **Physical activity** – WHO 2020: **150–300 minutes of moderate** or **75–150 minutes of vigorous** aerobic activity per week, plus **muscle-strengthening** activities on **2 or more days**; reduce sedentary time.
+  - **Healthy weight**: for Asian Indians, **BMI 18.5–22.9 kg/m²** is normal; **waist circumference below 90 cm (men) and 80 cm (women)**.
+  - **Shift workers and manual labourers**: adequate energy, regular meal times, hydration.
+  - **Regular screening** for BP, blood sugar and weight from age 30 (NP-NCD).
+
+## 6. Older people
+- **Changes affecting nutrition**: reduced **BMR and energy needs**, but **similar or higher needs for protein, calcium, vitamin D, B12**; reduced appetite, taste and smell; **dental problems** and ill-fitting dentures; **swallowing difficulties**; reduced thirst (dehydration risk); constipation; chronic diseases and **multiple medicines** affecting appetite and absorption; **reduced stomach acid** (lower B12 absorption); loneliness, depression, poverty, disability affecting shopping and cooking.
+- **Risks**: **undernutrition** and **sarcopenia** (loss of muscle mass and strength), **frailty**, **osteoporosis**, anaemia, dehydration, falls; also **obesity** in some.
+- **Screening**: the **Mini Nutritional Assessment (MNA)**, **MUST** (Malnutrition Universal Screening Tool), weight loss history, BMI, calf circumference.
+- **Advice**:
+  - **Small, frequent, nutrient-dense meals**; soft textures if chewing is difficult (khichdi, dalia, idli, upma, curd rice, soups with pulses, eggs, paneer).
+  - **Protein at every meal** – about **1.0–1.2 g/kg/day** recommended by expert groups (e.g. PROT-AGE, ESPEN) for healthy older adults, more if ill (unless kidney disease).
+  - **Calcium and vitamin D** – milk, curd, ragi, sesame, sunlight; supplements if advised.
+  - **Fluids** – regular drinks even without thirst (about 6–8 glasses), more in hot weather.
+  - **Fibre** for constipation.
+  - **Physical activity** including **balance and strength** exercises (WHO: 3 or more days a week of balance/strength for older adults).
+  - **Dental care** and denture fitting; **eating with others** (community kitchens, family meals); social support.
+- **Programmes**: the **National Programme for Health Care of the Elderly (NPHCE)**; ICMR-NIN 2024 guideline 17 – nutrient-rich diets for the elderly.
+
+## Summary
+- Pregnancy needs about +350 kcal/day (second and third trimesters), extra protein, folic acid from before conception, IFA (from the 4th month for 180 days in India), calcium, iodine and deworming; avoid alcohol, tobacco and unsafe foods; recommended weight gain depends on pre-pregnancy BMI.
+- Lactation needs about +600 kcal/day for 6 months, fluids, a diverse diet and continued IFA/calcium.
+- IYCF: breastfeed within 1 hour, give colostrum, no pre-lacteal feeds, exclusive breastfeeding for 6 months, complementary foods from 6 months with increasing frequency, amount, thickness and variety (at least 5 of 8 food groups), continue breastfeeding to 2 years; IMS Act protects breastfeeding; vitamin A from 9 months.
+- Children need energy-dense, nutrient-rich foods; adolescents have high needs for energy, protein, iron and calcium – WIFS and deworming; limit junk food; 60 minutes of activity daily.
+- Adults should follow My Plate, limit salt, sugar, oil and alcohol, keep BMI 18.5–22.9 and waist below 90/80 cm, and do 150–300 minutes of moderate activity weekly.
+- Older people need fewer calories but as much or more protein, calcium, vitamin D, B12 and fluids; screen with MNA/MUST; give small, frequent, soft, nutrient-dense meals and encourage activity and social eating.
+
+## Check your understanding
+1. List the recommended weight gain in pregnancy for women with normal and underweight BMI.
+2. What are the key micronutrient supplements in pregnancy in India?
+3. List four foods or practices to avoid in pregnancy.
+4. What extra energy is needed during lactation?
+5. State the four main IYCF recommendations.
+6. List five benefits of breastfeeding for the baby and three for the mother.
+7. Describe complementary feeding at 6–8, 9–11 and 12–23 months.
+8. What is minimum dietary diversity?
+9. Why are adolescents at risk of anaemia, and what is WIFS?
+10. What are the WHO physical activity recommendations for adults?
+11. List six changes in older age that affect nutrition and five pieces of dietary advice for older people.
+
+## Answers
+1. Normal BMI – 11.5–16 kg; underweight – 12.5–18 kg.
+2. Folic acid (400 µg) from before conception through the first trimester; IFA tablet (60 mg iron + 500 µg folic acid) daily from the 4th month for at least 180 days; calcium 500 mg twice daily with vitamin D from the second trimester; albendazole once in the second trimester; iodised salt.
+3. Any four: alcohol, tobacco, raw or undercooked meat and eggs, unpasteurised milk, high-mercury fish, excess caffeine, "eating down", unsupervised herbal remedies.
+4. About +600 kcal/day for the first 6 months and +520 kcal/day for 6–12 months.
+5. Initiate breastfeeding within 1 hour; exclusive breastfeeding for 6 months; complementary foods from 6 months with continued breastfeeding to 2 years or beyond; responsive feeding, hygiene and feeding during illness.
+6. Baby: ideal nutrition, protection from diarrhoea and pneumonia, lower SIDS risk, better brain development, lower later obesity/diabetes. Mother: less bleeding, delayed fertility, lower breast/ovarian cancer and diabetes risk (plus bonding and saving money).
+7. 6–8 months: thick mashed foods, 2–3 meals, starting with 2–3 spoonfuls up to half a bowl; 9–11 months: finely chopped/finger foods, 3–4 meals plus 1–2 snacks, half a bowl; 12–23 months: family foods, 3–4 meals plus 1–2 snacks, three-quarters to one bowl.
+8. A child aged 6–23 months receiving foods from at least 5 of 8 defined food groups in the previous day.
+9. Rapid growth, increased blood volume and muscle mass, menstrual losses in girls and poor diets; WIFS is weekly iron and folic acid supplementation with biannual deworming for 10–19-year-olds.
+10. 150–300 minutes of moderate or 75–150 minutes of vigorous aerobic activity a week, with muscle-strengthening on 2 or more days, and less sedentary time.
+11. Changes: lower energy needs, reduced appetite/taste/smell, dental problems, swallowing difficulty, reduced thirst, constipation, chronic diseases and medicines, reduced B12 absorption, loneliness/poverty. Advice: small frequent nutrient-dense meals, soft foods if needed, protein at each meal (1.0–1.2 g/kg), calcium and vitamin D, regular fluids, fibre, activity and social eating.
+
+=== Unit 3 – Malnutrition: Study Notes
+## What you will learn in this unit
+- Undernutrition and overnutrition – the double burden
+- Measuring nutritional status (anthropometry)
+- Protein-energy malnutrition – kwashiorkor, marasmus, SAM and MAM
+- Anaemia
+- Vitamin A, vitamin D and iodine deficiency
+- Obesity and the metabolic syndrome
+- National nutrition programmes – POSHAN Abhiyaan, ICDS and others
+
+> Why this matters to you: malnutrition is the underlying cause of nearly half of all deaths in children under five worldwide (WHO). In India, NFHS-5 (2019–21) found that over one-third of young children are stunted and more than half of women are anaemic, while about a quarter of women are overweight or obese. Health workers identify malnutrition early, treat it and refer.
+
+## 1. The double burden of malnutrition
+- **Undernutrition**:
+  - **Stunting** – low **height-for-age** (below −2 SD of WHO standards) – reflects **chronic** undernutrition and repeated infections; affects brain development and adult productivity; largely **irreversible** after the first 2 years.
+  - **Wasting** – low **weight-for-height** (below −2 SD) – reflects **acute** undernutrition; high risk of death.
+  - **Underweight** – low **weight-for-age** (below −2 SD) – a composite of stunting and wasting.
+  - **Micronutrient deficiencies** ("**hidden hunger**") – iron, vitamin A, iodine, zinc, folate, B12, vitamin D.
+  - **Low birth weight** – below **2,500 g**.
+- **Overnutrition**: **overweight, obesity**, and diet-related NCDs (type 2 diabetes, hypertension, heart disease, some cancers).
+- **Global picture (UNICEF/WHO/World Bank Joint Malnutrition Estimates)**: about **150 million** children under 5 are stunted, about **45 million** wasted and about **37 million** overweight; over **1 billion people** worldwide live with obesity (Lancet/NCD-RisC, 2024).
+
+> In India: **NFHS-5 (2019–21)** found among children under 5: **stunting 35.5 %, wasting 19.3 %, underweight 32.1 %, overweight 3.4 %**; **anaemia** in **67.1 % of children aged 6–59 months** and **57.0 % of women aged 15–49**; **overweight or obesity** in about **24 % of women** and **23 % of men** aged 15–49. Causes include poverty, food insecurity, poor maternal nutrition, early marriage and pregnancy, inadequate IYCF, infections and poor sanitation, and low women's education – as well as increasing consumption of ultra-processed foods and sedentary lifestyles.
+
+- **UNICEF conceptual framework** – the causes of malnutrition operate at three levels:
+  - **Immediate**: inadequate **diet** and **disease** (infections).
+  - **Underlying**: household **food insecurity**, inadequate **care and feeding practices**, unhealthy **environment** (water, sanitation) and inadequate **health services**.
+  - **Basic/enabling**: poverty, education, gender inequality, social, economic and political factors.
+
+## 2. Measuring nutritional status
+- **ABCD of nutritional assessment**: **A**nthropometry, **B**iochemical tests, **C**linical examination, **D**ietary assessment.
+- **Anthropometry**:
+| Measure | Use and cut-offs |
+|---|---|
+| **Weight-for-age, height-for-age, weight-for-height (children)** | Compare with **WHO Child Growth Standards** using **Z-scores**: below −2 SD = moderate; below −3 SD = severe |
+| **MUAC (mid-upper arm circumference)** – children 6–59 months | **< 11.5 cm = SAM** (red); **11.5–12.5 cm = MAM** (yellow); > 12.5 cm = normal (green) |
+| **BMI (adults)** = weight (kg) ÷ height (m)² | WHO: < 18.5 underweight; 18.5–24.9 normal; 25–29.9 overweight; ≥ 30 obese. **Asian Indian cut-offs** (consensus, 2009): **normal 18.5–22.9; overweight 23–24.9; obese ≥ 25** |
+| **Waist circumference** | Increased risk – **≥ 90 cm in Asian Indian men, ≥ 80 cm in women** (WHO general: ≥ 94/80 increased, ≥ 102/88 substantially increased) |
+| **Waist–hip ratio** | WHO: substantially increased risk above **0.90 (men)** and **0.85 (women)** |
+| **Waist-to-height ratio** | Above **0.5** suggests increased risk ("keep your waist less than half your height") |
+| **BMI-for-age (5–19 years)** | WHO growth reference: overweight > +1 SD, obesity > +2 SD, thinness < −2 SD |
+- **Biochemical**: haemoglobin, serum ferritin, serum albumin, vitamin D, B12, urinary iodine (population), blood glucose, lipids.
+- **Clinical signs**: pallor (anaemia), Bitot's spots (vitamin A), goitre (iodine), angular stomatitis (riboflavin), bleeding gums (vitamin C), bow legs (rickets), oedema (kwashiorkor), visible wasting.
+- **Dietary assessment**: **24-hour recall**, food frequency questionnaire, diet history, diet diary.
+
+## 3. Protein-energy malnutrition (PEM)
+- **Marasmus** – severe **wasting** due to overall **energy deficiency**: "**skin and bones**", loss of fat and muscle, wrinkled "old man" face, very low weight, **no oedema**, alert but irritable, good appetite.
+- **Kwashiorkor** – associated with poor-quality diet and infection; key feature is **bilateral pitting oedema** (feet first, then legs, hands, face); **"moon face"**, **skin changes** ("flaky-paint" dermatosis), **hair changes** (thin, sparse, depigmented – "flag sign"), **enlarged fatty liver**, apathy, poor appetite; weight may appear less low because of oedema.
+- **Marasmic kwashiorkor** – features of both.
+- **WHO classification for children 6–59 months**:
+| Category | Criteria (any one) |
+|---|---|
+| **Severe acute malnutrition (SAM)** | **Weight-for-height below −3 SD**, OR **MUAC below 11.5 cm**, OR **bilateral pitting oedema** |
+| **Moderate acute malnutrition (MAM)** | Weight-for-height between −3 and −2 SD, OR MUAC 11.5–12.5 cm (no oedema) |
+- **Management of SAM**:
+  - **Complicated SAM** (medical complications – e.g. poor appetite/failed appetite test, severe oedema, infections, hypothermia, hypoglycaemia, dehydration, danger signs) → **inpatient care** – in India at **Nutritional Rehabilitation Centres (NRCs)** at district hospitals/CHCs, following the WHO **10 steps**: treat/prevent **hypoglycaemia**, **hypothermia**, **dehydration** (ReSoMal – rehydration solution for malnutrition), correct **electrolytes**, treat **infection** (antibiotics), correct **micronutrients**, start cautious feeding (**F-75**), rebuild tissue (**F-100** catch-up growth), sensory stimulation and emotional support, and prepare for follow-up.
+  - **Uncomplicated SAM** (good appetite, no complications) → **community-based management** (CMAM) – home treatment with **ready-to-use therapeutic food (RUTF)** or locally prepared energy-dense foods (as per state guidelines in India), antibiotics and regular follow-up.
+  - **MAM** → supplementary feeding (take-home rations under ICDS), counselling, treat infections, monitor growth.
+- **Prevention**: maternal nutrition, IYCF, immunisation, deworming, WASH, growth monitoring, treating infections, food security (Public Distribution System), women's empowerment.
+
+## 4. Anaemia
+- **Anaemia** – haemoglobin concentration **below the normal level** for age, sex and physiological state, reducing the blood's capacity to carry oxygen.
+- **WHO haemoglobin cut-offs (g/dL) – anaemia below**:
+| Group | Hb cut-off |
+|---|---|
+| Children 6–59 months | **11.0** |
+| Children 5–11 years | **11.5** |
+| Children 12–14 years | **12.0** |
+| Non-pregnant women (15 years and above) | **12.0** |
+| **Pregnant women** | **11.0** |
+| Men (15 years and above) | **13.0** |
+- **Severity** (e.g. in pregnancy): mild 10.0–10.9; moderate 7.0–9.9; **severe below 7.0 g/dL**.
+- **Causes**: **iron deficiency** (most common – poor intake, poor absorption, blood loss from menstruation, **hookworm**, pregnancy, frequent births), **folate and B12 deficiency**, **malaria**, chronic infections and inflammation, **haemoglobinopathies** (**thalassaemia, sickle cell disease** – common in some communities), chronic kidney disease.
+- **Symptoms and signs**: tiredness, weakness, **breathlessness on exertion**, palpitations, dizziness, headaches, poor concentration; **pallor** of the conjunctiva, tongue, palms and nails; **koilonychia** (spoon-shaped nails) in severe iron deficiency; heart failure in very severe anaemia.
+- **Consequences**: maternal deaths (haemorrhage), **low birth weight and preterm birth**, impaired child development and school performance, reduced work productivity.
+
+> In India: **Anaemia Mukt Bharat (2018)** uses the **6×6×6 strategy** – **six target groups** (children 6–59 months, children 5–9 years, adolescents 10–19 years, pregnant women, lactating women, women of reproductive age 20–24 years), **six interventions** (prophylactic **iron and folic acid** supplementation; **periodic deworming**; intensified **behaviour change communication** – including delayed cord clamping; **testing and treatment** using digital haemoglobinometers; mandatory provision of **IFA-fortified foods** in government programmes; addressing **non-nutritional causes** – malaria, haemoglobinopathies, fluorosis) and **six institutional mechanisms**. IFA products are colour-coded (e.g. IFA syrup for young children, pink tablets for 5–9 years, blue tablets for adolescents, red tablets for pregnant and lactating women).
+
+- **Dietary advice**: iron-rich foods (green leafy vegetables, pulses, millets like bajra and ragi, jaggery, dates, meat, fish, eggs, liver), **with vitamin C**-rich foods (amla, guava, lemon, oranges); **avoid tea/coffee with meals** (one hour gap); cook in iron utensils; fortified foods (double-fortified salt, fortified rice and wheat flour).
+
+## 5. Vitamin A, vitamin D and iodine deficiency
+### 5.1 Vitamin A deficiency (VAD)
+- **Groups at risk**: young children (especially after measles or diarrhoea), pregnant and lactating women.
+- **WHO classification of xerophthalmia (eye signs)**: **XN** – night blindness; **X1A** – conjunctival xerosis (dryness); **X1B** – **Bitot's spots** (foamy, triangular grey-white patches on the conjunctiva); **X2** – corneal xerosis; **X3A/X3B** – corneal ulceration/**keratomalacia** (softening, leading to blindness); XS – corneal scars; XF – xerophthalmic fundus.
+- VAD also increases **severity and death from infections** (measles, diarrhoea).
+- **Prevention**: diet (green leafy vegetables, yellow/orange fruits and vegetables, milk, eggs, liver), **breastfeeding**, **vitamin A supplementation** (India: 9 doses from 9 months to 5 years), food fortification (oil, milk), measles vaccination.
+- **Treatment** (WHO): vitamin A on **day 1, day 2 and day 14** (dose by age) for xerophthalmia, and in measles cases.
+
+### 5.2 Vitamin D deficiency
+- **Causes**: **lack of sunlight** (indoor lifestyles, covering clothing, pollution, darker skin needs longer exposure), low dietary intake, obesity, kidney/liver disease, exclusive breastfeeding without maternal adequacy.
+- **Effects**: **rickets** in children – **bowed legs or knock knees**, widened wrists, **rachitic rosary** (beading of ribs), delayed walking and teething, frontal bossing; **osteomalacia** in adults – bone pain, muscle weakness; **osteoporosis** and fractures in older adults.
+- **Prevention**: **sunlight exposure** (e.g. arms and face for about 15–30 minutes, several times a week, depending on skin and season – ICMR-NIN advises regular sunlight exposure), fortified foods (milk, oil), supplements for high-risk groups (infants as per paediatric guidance, pregnant women, older people), calcium-rich diet.
+
+### 5.3 Iodine deficiency disorders (IDD)
+- **Spectrum**: **goitre** (enlarged thyroid), hypothyroidism, **cretinism** (severe intellectual impairment, deaf-mutism, short stature), impaired mental function, **stillbirths, miscarriages**, low birth weight – iodine deficiency is the **world's most common preventable cause of brain damage** (WHO).
+- **Prevention**: **universal salt iodisation** – WHO/UNICEF recommend iodised salt; urinary iodine monitoring in populations.
+
+> In India: the **National Iodine Deficiency Disorders Control Programme (NIDDCP)** (started in 1962 as the National Goitre Control Programme, renamed in 1992) requires iodised salt with at least **30 ppm iodine at production** and at least **15 ppm at consumer level**; sale of non-iodised salt for human consumption is banned (with some exceptions). **Double-fortified salt** (iodine and iron) is distributed in some states.
+
+## 6. Obesity and metabolic syndrome
+- **Obesity** – abnormal or excessive fat accumulation that presents a risk to health (WHO); classified by **BMI** (and waist circumference for abdominal obesity). Asian Indians have **more body fat and abdominal fat at a lower BMI** ("**thin-fat Indian**" phenotype) – hence lower cut-offs.
+- **Causes**: energy imbalance – **energy-dense diets** (sugar, refined flour, fried and ultra-processed foods, sugary drinks), **physical inactivity**, **screen time**, poor sleep, stress; genetic factors; medicines (steroids, some antipsychotics); endocrine disorders (hypothyroidism, Cushing's – uncommon); **early life** factors (low birth weight followed by rapid weight gain).
+- **Health risks**: **type 2 diabetes**, **hypertension**, **heart disease and stroke**, fatty liver (MASLD), **osteoarthritis**, sleep apnoea, polycystic ovary syndrome, infertility, gallstones, some **cancers** (breast, colon, endometrial, liver, kidney), depression and stigma.
+- **Childhood obesity** – rising rapidly; tracks into adulthood.
+- **Management**:
+  - **Lifestyle**: a modest **energy deficit** (about 500 kcal/day for 0.5 kg weight loss per week); a balanced diet with portion control, more vegetables, pulses and whole grains, fewer sugary drinks and fried foods; **physical activity** (gradually towards 300 minutes/week for weight loss); sleep; behaviour change support.
+  - **Goal**: even **5–10 % weight loss** improves blood sugar, BP and lipids.
+  - **Medicines** (e.g. GLP-1 receptor agonists) and **bariatric surgery** for selected patients under specialist care.
+- **Metabolic syndrome** – a cluster of risk factors that increases the risk of diabetes and cardiovascular disease. **IDF definition (2005)** – **central obesity** (waist ≥ 90 cm in South Asian men, ≥ 80 cm in women) **plus any two** of:
+  - **Triglycerides ≥ 150 mg/dL** (or treatment).
+  - **HDL cholesterol < 40 mg/dL in men, < 50 mg/dL in women** (or treatment).
+  - **Blood pressure ≥ 130/85 mmHg** (or treatment).
+  - **Fasting plasma glucose ≥ 100 mg/dL** (or diagnosed type 2 diabetes).
+- **Management**: weight reduction, healthy diet, physical activity, stopping tobacco, and treatment of each component.
+
+## 7. National nutrition programmes in India
+| Programme | Year | Key features |
+|---|---|---|
+| **Integrated Child Development Services (ICDS)** | 1975 | Six services through Anganwadi Centres (supplementary nutrition, pre-school education, nutrition and health education, immunisation, health check-ups, referral) – now under **Mission Saksham Anganwadi and Poshan 2.0** |
+| **POSHAN Abhiyaan** (PM's Overarching Scheme for Holistic Nourishment) | **2018** | Aims to reduce **stunting, undernutrition, anaemia and low birth weight**; **convergence** of ministries; **ICT-based real-time monitoring** (Poshan Tracker); **Jan Andolan** – community mobilisation; **Poshan Maah** (September) and **Poshan Pakhwada** (March); focus on the **first 1,000 days** |
+| **Poshan 2.0** (Mission Saksham Anganwadi & Poshan 2.0) | 2021–22 | Merges ICDS supplementary nutrition, POSHAN Abhiyaan and the Scheme for Adolescent Girls; emphasis on **millets**, AYUSH practices, quality of rations, Saksham Anganwadis |
+| **PM POSHAN** (formerly Mid-Day Meal scheme) | 1995 (renamed 2021) | Hot cooked meals for children in government and aided schools (Balvatika to Class 8) |
+| **Anaemia Mukt Bharat** | 2018 | 6×6×6 strategy (see above) |
+| **National Iodine Deficiency Disorders Control Programme** | 1962/1992 | Iodised salt, monitoring |
+| **Vitamin A prophylaxis programme** | 1970 | Vitamin A doses for children 9 months–5 years |
+| **Nutritional Rehabilitation Centres (NRCs)** | Under NHM | Inpatient care of SAM children with complications |
+| **MAA (Mothers' Absolute Affection)** | 2016 | Breastfeeding promotion |
+| **National Food Security Act** | 2013 | Subsidised food grains through the **Public Distribution System**; maternity benefit; meals for children; now free grains under **PM Garib Kalyan Anna Yojana** |
+| **Pradhan Mantri Matru Vandana Yojana (PMMVY)** | 2017 | Cash incentive for pregnant and lactating women (first child; second child if a girl under PMMVY 2.0) for nutrition and rest |
+| **Food fortification** – rice, wheat flour, oil, milk, salt (FSSAI **+F** logo) | 2016 onwards | Fortified rice distributed through PDS and government schemes |
+| **Eat Right India** (FSSAI) | 2018 | Safe, healthy and sustainable food; "Eat Right Campus", "Eat Right School" |
+- **International**: **WHO Global Nutrition Targets 2025** (reduce stunting by 40 %, anaemia in women by 50 %, low birth weight by 30 %, no increase in childhood overweight, exclusive breastfeeding at least 50 %, wasting below 5 %) – extended to 2030; **UN Decade of Action on Nutrition (2016–2025)**; **SDG 2 – Zero Hunger** (target 2.2 – end all forms of malnutrition); **Scaling Up Nutrition (SUN)** movement.
+
+## Summary
+- Malnutrition includes undernutrition (stunting, wasting, underweight, micronutrient deficiencies, low birth weight) and overnutrition; NFHS-5 shows high stunting (35.5 %), wasting (19.3 %), anaemia (67 % in children, 57 % in women) and rising overweight; causes are immediate, underlying and basic (UNICEF framework).
+- Assessment uses anthropometry (Z-scores, MUAC, BMI with Asian cut-offs 23/25, waist ≥90/80 cm), biochemical tests, clinical signs and dietary methods.
+- SAM = WFH < −3 SD, MUAC < 11.5 cm or bilateral oedema; complicated SAM goes to NRCs (WHO 10 steps, F-75, F-100), uncomplicated SAM is managed in the community; marasmus is wasting without oedema, kwashiorkor has oedema.
+- Anaemia (WHO cut-offs, e.g. 11 g/dL in pregnancy, 12 in women, 13 in men) is mostly due to iron deficiency; Anaemia Mukt Bharat's 6×6×6 strategy addresses it.
+- Vitamin A deficiency causes xerophthalmia (night blindness, Bitot's spots, keratomalacia); vitamin D deficiency causes rickets/osteomalacia; iodine deficiency causes goitre and cretinism (iodised salt ≥15 ppm at consumer level).
+- Obesity and metabolic syndrome (IDF: central obesity plus two of high triglycerides, low HDL, BP ≥130/85, glucose ≥100) are managed mainly by lifestyle change.
+- Programmes include ICDS, POSHAN Abhiyaan/Poshan 2.0, PM POSHAN, Anaemia Mukt Bharat, NIDDCP, vitamin A prophylaxis, NRCs, MAA, NFSA, PMMVY, fortification and Eat Right India; global targets include WHO 2025/2030 targets and SDG 2.
+
+## Check your understanding
+1. Define stunting, wasting and underweight, and state what each reflects.
+2. What is the double burden of malnutrition?
+3. List the three levels of causes in the UNICEF framework.
+4. What are the Asian Indian BMI and waist circumference cut-offs?
+5. Compare marasmus and kwashiorkor.
+6. What are the WHO criteria for SAM and MAM?
+7. Where and how is complicated SAM managed?
+8. List the WHO haemoglobin cut-offs for children 6–59 months, pregnant women, non-pregnant women and men.
+9. Describe the 6×6×6 strategy of Anaemia Mukt Bharat.
+10. List the WHO classification of xerophthalmia.
+11. What is the iodine requirement for salt in India?
+12. Give the IDF criteria for metabolic syndrome.
+13. List five national nutrition programmes and their main features.
+
+## Answers
+1. Stunting – low height-for-age (chronic undernutrition); wasting – low weight-for-height (acute undernutrition); underweight – low weight-for-age (composite).
+2. The coexistence of undernutrition (stunting, wasting, micronutrient deficiencies) and overnutrition (overweight, obesity, diet-related NCDs) in the same population, household or person.
+3. Immediate (diet and disease), underlying (food insecurity, care practices, environment, health services) and basic (poverty, education, gender, social, economic and political factors).
+4. BMI normal 18.5–22.9, overweight 23–24.9, obese ≥25; waist ≥90 cm in men and ≥80 cm in women.
+5. Marasmus – severe wasting, no oedema, "skin and bones", alert, good appetite; kwashiorkor – bilateral pitting oedema, moon face, skin and hair changes, fatty liver, apathy, poor appetite.
+6. SAM – WFH < −3 SD, MUAC < 11.5 cm or bilateral pitting oedema; MAM – WFH −3 to −2 SD or MUAC 11.5–12.5 cm without oedema.
+7. In Nutritional Rehabilitation Centres, using the WHO 10 steps – treat hypoglycaemia, hypothermia, dehydration (ReSoMal), electrolytes, infection, micronutrients, cautious feeding with F-75, catch-up growth with F-100, stimulation and follow-up planning.
+8. Children 6–59 months 11.0, pregnant women 11.0, non-pregnant women 12.0, men 13.0 g/dL.
+9. Six target groups (children 6–59 months, 5–9 years, adolescents, pregnant women, lactating women, women 20–24 years), six interventions (IFA, deworming, BCC, testing and treatment, fortified foods, non-nutritional causes) and six institutional mechanisms.
+10. XN night blindness, X1A conjunctival xerosis, X1B Bitot's spots, X2 corneal xerosis, X3A/X3B corneal ulceration/keratomalacia, XS corneal scars, XF xerophthalmic fundus.
+11. At least 30 ppm at production and at least 15 ppm at consumer level.
+12. Central obesity (waist ≥90 cm men/≥80 cm women in South Asians) plus two of: triglycerides ≥150 mg/dL, HDL <40 (men)/<50 (women) mg/dL, BP ≥130/85 mmHg, fasting glucose ≥100 mg/dL (or treatment).
+13. Any five: ICDS (six services at AWCs), POSHAN Abhiyaan (stunting/anaemia/LBW reduction, convergence, Poshan Tracker, Jan Andolan), PM POSHAN (school meals), Anaemia Mukt Bharat (6×6×6), NIDDCP (iodised salt), vitamin A prophylaxis, NRCs (SAM care), MAA (breastfeeding), NFSA (PDS grains), PMMVY (cash for mothers), food fortification, Eat Right India.
+
+=== Unit 4 – Diet in Disease – Basics: Study Notes
+## What you will learn in this unit
+- Hospital diets – types and uses
+- Nutrition screening and the role of the dietitian
+- Diet in diabetes
+- Diet in hypertension and heart disease
+- Diet in kidney disease
+- Diet in fever and infection
+- Food–drug interactions (basics)
+
+> Why this matters to you: food is part of treatment. Malnutrition in hospital delays healing, increases infections and lengthens stays – yet studies worldwide show that 20–50 % of hospital patients are malnourished. Health workers serve meals, help patients eat, record intake and give everyday dietary advice that supports the doctor's and dietitian's plan.
+
+## 1. Nutrition screening and the care team
+- **Nutrition screening** – a quick process to identify patients **at risk** of malnutrition, ideally **within 24 hours of admission** (NABH/JCI expect nutrition screening as part of the initial assessment).
+- **Tools**: **MUST** (Malnutrition Universal Screening Tool – BMI, unplanned weight loss, acute disease effect), **NRS-2002** (Nutritional Risk Screening), **MNA** for older people, **STRONGkids** or **PYMS** for children.
+- **At-risk patients** are referred to the **dietitian** for **nutrition assessment** and a **nutrition care plan** (the **Nutrition Care Process**: assessment, diagnosis, intervention, monitoring and evaluation – Academy of Nutrition and Dietetics).
+- **Roles**:
+  - **Doctor** – orders the diet type in the medical orders.
+  - **Dietitian** – assesses, plans therapeutic diets, counsels patients, supervises the diet kitchen.
+  - **Nurses and care staff** – check the correct diet is served to the correct patient, **help patients to eat**, position them upright, record **intake charts**, report poor intake, weigh patients, ensure **water is within reach**.
+  - **Kitchen/food service staff** – prepare and deliver safe food on time.
+- **Protected mealtimes** – a practice (from the UK NHS) where non-urgent activities stop during meals so patients can eat with help.
+- **Red tray/red jug systems** – identify patients who need help with eating or drinking.
+
+## 2. Hospital diets
+| Diet | Description | Typical uses |
+|---|---|---|
+| **Nil by mouth (NBM/NPO)** | No food or fluids by mouth | Before surgery/procedures, acute pancreatitis, bowel obstruction, unsafe swallow – IV fluids or other feeding as ordered |
+| **Clear liquid diet** | Clear fluids that leave little residue: water, clear soups, strained dal water, coconut water, strained fruit juice without pulp, ORS, tea without milk, glucose water | Short term (1–2 days) after surgery, before colonoscopy, acute diarrhoea or vomiting recovery – **nutritionally inadequate**, so use only briefly |
+| **Full liquid diet** | All clear liquids plus milk, milkshakes, lassi, thin porridge, custard, strained soups, kanji, buttermilk, high-protein drinks | Transition from clear liquids to solids, chewing or swallowing problems, after some surgeries |
+| **Soft diet** | Soft, easily chewed and digested, low in fibre and spices: khichdi, dalia, idli, upma, mashed potato, curd rice, boiled eggs, soft-cooked vegetables, bananas, stewed fruits | Post-operative recovery, weakness, dental problems, older people, GI disorders |
+| **Normal (regular/general) diet** | A balanced diet with no restrictions | Patients without special needs |
+| **Therapeutic diets** | Modified for disease – diabetic, low-salt, low-fat, renal, high-protein high-calorie, low-residue, gluten-free, etc. | As prescribed |
+| **Texture-modified diets and thickened fluids** | **IDDSI framework** (International Dysphagia Diet Standardisation Initiative) – **levels 0–7** from thin liquids (0) to regular food (7), including pureed (4), minced and moist (5), soft and bite-sized (6) | **Dysphagia** – after stroke, in dementia, Parkinson's disease, head and neck cancer – as advised by a speech-language therapist |
+| **Enteral nutrition** | Feeding into the GI tract by tube – **nasogastric (Ryles) tube**, nasojejunal, gastrostomy (PEG) – with blenderised feeds or commercial formulas | Patients who cannot eat enough but have a working gut |
+| **Parenteral nutrition (PN)** | Nutrients given **intravenously** (central or peripheral line) | Non-functioning gut – used under specialist supervision |
+- **Principle**: "**If the gut works, use it**" – enteral feeding is preferred over parenteral nutrition because it is safer and maintains gut health.
+- **Nasogastric feeding safety**: confirm tube position before every feed (**aspirate pH ≤ 5.5** – the NHS standard; X-ray if unsure; **never use the "whoosh" test**), **head of bed raised 30–45°** during and for 30–60 minutes after feeds, flush with water before and after feeds and medicines, check for residual volumes and intolerance (as per policy), hygiene of feeds and equipment.
+- **Refeeding syndrome** – in severely malnourished patients, starting feeding too fast can cause dangerous drops in **phosphate, potassium and magnesium**, fluid overload and heart failure; at-risk patients start **slowly** with monitoring (NICE CG32).
+
+## 3. Diet in diabetes
+- **Goals**: keep blood glucose, blood pressure and lipids in target; achieve and maintain a healthy weight; prevent hypoglycaemia (in those on insulin/sulphonylureas); prevent complications; enjoy food.
+- **Key principles** (ICMR, RSSDI, ADA, IDF guidance):
+  - **No special "diabetic foods"** are needed – a healthy balanced diet suits the whole family.
+  - **Regular meals**, not skipping meals (especially on insulin/sulphonylureas); **consistent carbohydrate** at meals.
+  - **Carbohydrate quality and quantity**: prefer **whole grains, millets (ragi, jowar, bajra), pulses, vegetables**; **low-GI** foods; limit **white rice and refined flour (maida)** portions; replace part of the cereal with pulses and vegetables.
+  - **Plate method**: **half the plate non-starchy vegetables**, **a quarter protein** (dal, legumes, eggs, fish, chicken, paneer, curd), **a quarter whole grains or starchy foods**.
+  - **Avoid sugar and sugary drinks**, sweets, honey and jaggery in excess (jaggery and honey raise blood glucose like sugar); fruit **juices** are high in sugar – prefer **whole fruits** in moderate portions (e.g. one portion at a time – guava, apple, orange, papaya, pear).
+  - **Fibre**: 25–40 g/day; methi seeds, oats, pulses.
+  - **Healthy fats**: limit saturated and trans fats, fried foods.
+  - **Salt < 5 g/day** (high BP risk).
+  - **Alcohol**: avoid or limit (risk of hypoglycaemia).
+  - **Weight loss** of 5–10 % in overweight people improves control; remission of type 2 diabetes is possible with significant weight loss (e.g. the DiRECT trial, UK).
+  - **Physical activity** – at least 150 minutes a week; a short walk after meals lowers glucose.
+- **Hypoglycaemia** (blood glucose **below 70 mg/dL**) – symptoms: sweating, tremor, hunger, palpitations, confusion. **Rule of 15**: give **15 g of fast-acting carbohydrate** (e.g. 3 teaspoons of sugar or glucose in water, 150 ml of juice or regular soft drink), recheck after **15 minutes**, repeat if still low; then a snack or meal. Unconscious patients – nothing by mouth; call for help (IV glucose/glucagon).
+- **Sick-day rules**: continue fluids and easily digested carbohydrates, monitor glucose more often, seek advice (insulin adjustment).
+- **Fasting during religious occasions** (e.g. Ramadan, Navratri): plan ahead with the doctor.
+
+## 4. Diet in hypertension and heart disease
+- **Hypertension**:
+  - **Reduce salt** to **< 5 g/day** (WHO) – avoid adding salt at the table; limit **pickles, papads, chutneys, salted snacks, namkeen, sauces, processed and packaged foods, bakery items**; cook with less salt and use herbs, lemon, spices for flavour; read labels for **sodium**.
+  - **DASH diet** (Dietary Approaches to Stop Hypertension) – rich in **fruits, vegetables, whole grains, low-fat dairy, pulses, nuts**; low in saturated fat, red meat, sweets; rich in **potassium, calcium, magnesium and fibre** – lowers systolic BP by about **8–14 mmHg** (with salt reduction).
+  - **Weight loss** – each kg lost lowers BP by about 1 mmHg.
+  - **Limit alcohol**, **stop tobacco**, regular **physical activity**.
+  - **Potassium-rich foods** (fruits, vegetables, coconut water) help – but not in **kidney disease** without medical advice (risk of high potassium); salt substitutes containing potassium also need caution in kidney disease.
+- **Heart disease (coronary artery disease, heart failure, dyslipidaemia)**:
+  - **Fats**: reduce **saturated fat** (ghee, butter, coconut and palm oil, red meat, full-fat dairy) and **avoid trans fats** (vanaspati, bakery, fried snacks); use **unsaturated oils** in moderation (rotate mustard/groundnut/rice-bran/soybean oils); **omega-3** sources (fish twice a week, flaxseed, walnuts).
+  - **Dietary cholesterol** – moderate (eggs are acceptable in moderation for most people).
+  - **Fibre** – oats, pulses, vegetables and fruits lower LDL cholesterol.
+  - **Mediterranean-style or Indian heart-healthy diet** – vegetables, pulses, whole grains, nuts, fish, unsaturated oils.
+  - **Heart failure**: **salt restriction**, sometimes **fluid restriction** (e.g. 1.5–2 litres a day as advised), daily **weighing** (sudden gain of more than 1–2 kg in 2–3 days suggests fluid build-up – report), small frequent meals.
+  - **Patients on warfarin**: keep **vitamin K** intake (green leafy vegetables) **consistent** rather than avoiding it.
+
+## 5. Diet in kidney disease
+- **Chronic kidney disease (CKD)** – diet aims to **slow progression**, control **BP, fluid, electrolytes and waste products**, and prevent malnutrition. Plans are **individualised by the nephrologist and renal dietitian** according to the **stage** of CKD and whether the patient is on **dialysis**.
+| Nutrient | CKD (not on dialysis) | On dialysis |
+|---|---|---|
+| **Protein** | Moderately restricted – about **0.6–0.8 g/kg/day** (KDOQI 2020), with adequate energy to prevent malnutrition | **Increased – about 1.0–1.2 g/kg/day** (protein is lost during dialysis) – high-quality proteins (eggs, milk, fish, chicken, paneer) |
+| **Energy** | Adequate – about **25–35 kcal/kg/day** | Same |
+| **Sodium (salt)** | Restricted – **< 5 g salt/day (2 g sodium)** | Restricted |
+| **Potassium** | Restricted if blood potassium is high – limit **bananas, oranges, coconut water, tomatoes, potatoes, dried fruits**, fruit juices; **leaching** vegetables (peel, cut, soak in warm water, boil and discard the water) reduces potassium | Often restricted (especially haemodialysis) |
+| **Phosphorus** | Restricted if high – limit **processed foods with phosphate additives, cola drinks, processed cheese**, excess dairy, organ meats; **phosphate binders** with meals as prescribed | Restricted; binders |
+| **Fluids** | Usually not restricted in early CKD | **Restricted** – commonly **urine output + about 500 ml/day**; limit weight gain between dialysis sessions (e.g. about 2 kg or less) |
+- **Avoid** star fruit (toxic in kidney failure), herbal remedies and **NSAIDs** (painkillers like ibuprofen, diclofenac) without advice; potassium-based salt substitutes.
+- **Kidney stones**: plenty of fluids (urine output > 2–2.5 litres/day), reduce salt and animal protein; for calcium oxalate stones – do not restrict dietary calcium (normal calcium intake reduces oxalate absorption), limit high-oxalate foods (spinach, nuts, tea in excess) as advised.
+- **Nephrotic syndrome**: salt restriction, adequate protein (not high), lipid control.
+
+## 6. Diet in fever and infection
+- **Why needs increase**: **metabolic rate rises about 13 % for each 1 °C** rise in temperature; protein breakdown increases; fluid losses (sweating, rapid breathing, diarrhoea) increase; appetite falls.
+- **Principles**:
+  - **High fluids** – water, ORS, coconut water, soups, dal water, buttermilk, juices (2.5–3 litres or more unless restricted) – to prevent **dehydration**.
+  - **High energy and high protein** – small frequent meals (every 2–3 hours): milk, curd, eggs, dal, khichdi, porridge, paneer, soft fruits, sooji kheer.
+  - **Easily digestible, soft foods** during acute illness; gradually return to a normal diet.
+  - Adequate **vitamins and minerals** (vitamin C, A, zinc) through fruits and vegetables.
+  - **Old belief "starve a fever"** is incorrect – **feeding during illness** is recommended, especially for children ("feed more during and after illness").
+- **Specific conditions**:
+  - **Typhoid**: high-calorie, high-protein, soft, low-fibre diet; plenty of fluids; safe water and food.
+  - **Tuberculosis**: high energy and protein needs; many TB patients are undernourished. **India – Ni-kshay Poshan Yojana** gives monthly nutrition support to TB patients (₹1,000 per month from November 2024, raised from ₹500), and **Ni-kshay Mitra** community food baskets under **Pradhan Mantri TB Mukt Bharat Abhiyaan**. The **RATIONS trial** (Lancet, 2023, Jharkhand) showed that food support to household contacts **reduced TB incidence by about 40–50 %**.
+  - **Diarrhoea**: **ORS** and **zinc** for children (zinc for 14 days – 20 mg/day, 10 mg/day under 6 months); **continue breastfeeding** and feeding; avoid sugary drinks and very fatty foods; give extra meals after recovery.
+  - **Dengue**: adequate oral fluids (ORS, coconut water, soups, juices), soft diet; avoid NSAIDs.
+  - **HIV**: increased energy needs (about 10 % more when asymptomatic, 20–30 % with symptoms – WHO), food safety, management of symptoms.
+  - **COVID-19 and respiratory infections**: fluids, protein, small frequent meals; nutrition support in recovery.
+
+## 7. Food–drug interactions (basics)
+| Medicine | Interaction / advice |
+|---|---|
+| **Iron tablets** | Better absorbed on an empty stomach or with vitamin C; avoid tea, coffee, milk and calcium within 1–2 hours |
+| **Levothyroxine** | Take on an empty stomach, 30–60 minutes before breakfast; separate from calcium, iron, soy |
+| **Warfarin** | Keep vitamin K intake (green leafy vegetables) consistent; avoid excess cranberry juice, alcohol |
+| **Metformin** | Take with meals to reduce GI upset; long-term use can lower B12 |
+| **Some antibiotics (e.g. tetracyclines, ciprofloxacin)** | Avoid taking with milk, antacids, iron or calcium (reduced absorption) |
+| **MAO inhibitors** (some antidepressants) | Avoid tyramine-rich foods (aged cheese, fermented products) |
+| **Statins (some)** | Avoid large amounts of grapefruit juice |
+| **Diuretics** | Some lower potassium (eat potassium-rich foods if advised); potassium-sparing diuretics raise potassium |
+| **Alcohol** | Interacts with many medicines (metronidazole, sedatives, paracetamol in excess, insulin) |
+- Always follow the **pharmacist's and doctor's instructions**; record and report problems.
+
+## Summary
+- Screen patients for malnutrition within 24 hours (MUST, NRS-2002, MNA); refer at-risk patients to the dietitian; nurses help patients eat, record intake and ensure fluids are within reach.
+- Hospital diets progress from NBM through clear liquid, full liquid and soft diets to normal and therapeutic diets; dysphagia diets follow the IDDSI levels 0–7; enteral feeding is preferred when the gut works; check NG tube position (pH ≤5.5) before feeds; prevent refeeding syndrome.
+- Diabetes: regular meals, whole grains, millets and pulses, the plate method, no sugar or sugary drinks, whole fruits, fibre, healthy fats, weight loss and activity; treat hypoglycaemia with the rule of 15.
+- Hypertension: salt <5 g, DASH diet, weight loss, limit alcohol; heart disease: reduce saturated and trans fats, more fibre and omega-3; heart failure – salt and fluid restriction, daily weights.
+- Kidney disease: individualised protein (0.6–0.8 g/kg before dialysis, 1.0–1.2 on dialysis), salt, potassium (leaching), phosphorus and fluid control; avoid star fruit and NSAIDs.
+- Fever and infection: plenty of fluids, high-energy high-protein small frequent meals; specific support for TB (Ni-kshay Poshan), diarrhoea (ORS, zinc, continued feeding) and dengue.
+- Know common food–drug interactions (iron, levothyroxine, warfarin, antibiotics with milk, MAOIs, grapefruit).
+
+## Check your understanding
+1. What is nutrition screening, when should it be done and which tools are used?
+2. List the roles of nurses and care staff in hospital nutrition.
+3. Compare clear liquid, full liquid and soft diets with examples.
+4. What is the IDDSI framework?
+5. How do you confirm NG tube position before feeding, and what position should the patient be in?
+6. What is refeeding syndrome?
+7. Describe the plate method for diabetes and list five dietary principles.
+8. How is hypoglycaemia treated using the rule of 15?
+9. What is the DASH diet and how much salt is recommended?
+10. List the dietary modifications in CKD before and on dialysis.
+11. Why do fever and infection increase nutritional needs, and what diet is recommended?
+12. Give four food–drug interactions.
+
+## Answers
+1. A quick process to identify patients at risk of malnutrition, ideally within 24 hours of admission, using tools such as MUST, NRS-2002, MNA (older people) and STRONGkids/PYMS (children).
+2. Check the correct diet reaches the correct patient, help patients to eat and position them upright, ensure water is within reach, record food and fluid intake, weigh patients and report poor intake.
+3. Clear liquid – water, clear soups, strained juices, ORS (short term only); full liquid – adds milk, lassi, thin porridge, custard; soft – khichdi, dalia, idli, curd rice, soft vegetables, bananas.
+4. An international standard describing texture-modified foods and thickened drinks from level 0 (thin) to level 7 (regular), used for people with dysphagia.
+5. Check the aspirate pH (≤5.5) or confirm by X-ray if unsure, never using the whoosh test; keep the head of the bed raised 30–45° during and after feeds.
+6. Dangerous falls in phosphate, potassium and magnesium with fluid shifts when feeding is restarted too quickly in a severely malnourished person; prevented by starting slowly with monitoring.
+7. Half the plate non-starchy vegetables, a quarter protein, a quarter whole grains. Principles: regular meals, whole grains/millets/pulses and low-GI foods, avoid sugar and sugary drinks, whole fruit not juice, high fibre, healthy fats, less salt, weight loss and activity.
+8. Give 15 g of fast-acting carbohydrate, recheck after 15 minutes, repeat if still below 70 mg/dL, then give a snack or meal; nothing by mouth if unconscious – call for help.
+9. A diet rich in fruits, vegetables, whole grains, low-fat dairy, pulses and nuts and low in saturated fat and sweets; salt below 5 g/day.
+10. Before dialysis – protein 0.6–0.8 g/kg/day with adequate energy, salt restriction, potassium and phosphorus restriction if high; on dialysis – protein 1.0–1.2 g/kg/day, salt, potassium and phosphorus restriction, and fluid restriction (urine output plus about 500 ml).
+11. Metabolic rate rises about 13 % per °C, protein breakdown and fluid losses increase and appetite falls; give plenty of fluids and high-energy, high-protein, soft, small frequent meals, and continue feeding during illness.
+12. Any four: iron with tea/milk (reduced absorption), levothyroxine with food/calcium, warfarin with inconsistent vitamin K, tetracyclines/ciprofloxacin with milk or antacids, MAOIs with tyramine foods, statins with grapefruit, alcohol with metronidazole or sedatives.
+
+=== Unit 5 – Food Safety and Health Promotion: Study Notes
+## What you will learn in this unit
+- Food hygiene and the WHO Five Keys to Safer Food
+- Food safety law in India – FSSAI
+- Food-borne illnesses
+- Health promotion – concepts and the Ottawa Charter
+- Health education methods
+- Behaviour change communication (BCC)
+- Healthy lifestyle and physical activity
+
+> Why this matters to you: WHO estimates that about 600 million people – almost 1 in 10 – fall ill from contaminated food every year and 420,000 die. At the same time, unhealthy diets and physical inactivity drive the global NCD epidemic. Health workers who teach safe food handling and healthy habits prevent disease on a large scale.
+
+## 1. Food hygiene – WHO Five Keys to Safer Food
+| Key | Practices |
+|---|---|
+| **1. Keep clean** | **Wash hands** with soap before handling food and often during preparation, and after using the toilet; wash and sanitise surfaces and equipment; protect kitchen and food from **insects, pests and animals** |
+| **2. Separate raw and cooked** | Separate **raw meat, poultry and seafood** from other foods; use **separate knives and chopping boards** for raw foods; store food in covered containers to avoid contact between raw and prepared foods |
+| **3. Cook thoroughly** | Cook food thoroughly, especially meat, poultry, eggs and seafood – the **core temperature should reach 70 °C**; bring soups and stews to boiling; **reheat cooked food thoroughly** |
+| **4. Keep food at safe temperatures** | Do not leave cooked food at room temperature for **more than 2 hours**; refrigerate promptly (**below 5 °C**); keep cooked food **piping hot (above 60 °C)** before serving; do not store food too long even in the refrigerator; do not thaw frozen food at room temperature. The **"danger zone"** for bacterial growth is **5–60 °C** |
+| **5. Use safe water and raw materials** | Use **safe water** (or treat it); select fresh and wholesome foods; wash fruits and vegetables, especially if eaten raw; choose processed foods such as **pasteurised milk**; **do not use food beyond its expiry date** |
+- **Personal hygiene of food handlers**: clean clothes/apron, **hair covering**, short clean nails, no jewellery, **no handling food when ill** (diarrhoea, vomiting, fever, jaundice, skin infections) – report illness; cover cuts with waterproof dressings; no smoking, spitting, chewing tobacco in food areas; **medical fitness** and **typhoid/hepatitis A** vaccination as per policy.
+- **Kitchen hygiene**: clean water supply, drainage, waste bins with lids, pest control, ventilation, cleaning schedules, separate areas for raw and cooked food, **FIFO/FEFO** (first-in-first-out, first-expiry-first-out) stock rotation.
+- **HACCP (Hazard Analysis and Critical Control Points)** – a systematic preventive approach used in food industries and hospital kitchens to identify **hazards** (biological, chemical, physical) and control them at **critical control points** (e.g. cooking temperature, cooling, storage) with monitoring and records.
+
+## 2. Food safety law in India – FSSAI
+- The **Food Safety and Standards Act, 2006** established the **Food Safety and Standards Authority of India (FSSAI)** (operational from **2011**) under the **Ministry of Health and Family Welfare**, replacing older laws such as the **Prevention of Food Adulteration Act, 1954**.
+- **Functions of FSSAI**: setting **science-based standards** for food; regulating manufacture, storage, distribution, sale and import; **licensing and registration** of food businesses; **labelling** rules; surveillance and testing (food laboratories, **Food Safety on Wheels** mobile labs); consumer awareness.
+- **Licensing**: small food businesses (e.g. turnover up to **₹12 lakh a year**, petty vendors) need **FSSAI registration**; larger businesses need a **state** or **central licence**; the **14-digit FSSAI licence/registration number** must be displayed on food packages and premises.
+- **Food Safety Officers** inspect premises, take samples and act against **unsafe, sub-standard or misbranded** food; penalties include fines and imprisonment.
+- **Labelling requirements** – name of food, **list of ingredients**, **nutritional information** (energy, protein, carbohydrate, sugar, fat, etc.), **veg (green dot) or non-veg (brown dot) logo**, **FSSAI number**, net quantity, date of manufacture/**best before/use-by date**, allergen declarations, manufacturer details; **+F logo** for fortified foods.
+- **FSSAI initiatives**: **Eat Right India** (safe, healthy, sustainable food), **FoSTaC** (Food Safety Training and Certification for food handlers), **Eat Right Campus/School/Station**, **Clean Street Food Hub**, **"Aaj Se Thoda Kam"** (reduce salt, sugar and fat), **trans fat limit (≤ 2 %)**, food fortification, **Food Safety Mitra**, **Food Safety Connect app** for complaints.
+- **Common adulterants and simple tests** (awareness – FSSAI's **DART book** – Detect Adulteration with Rapid Test): water in milk, starch in milk (iodine test turns blue), **metanil yellow** in turmeric/dal, chalk in sugar, brick powder in chilli powder, argemone oil in mustard oil, artificial colours on vegetables, papaya seeds in black pepper.
+- **International**: **Codex Alimentarius Commission** (FAO/WHO, 1963) sets international food standards; **World Food Safety Day – 7 June**.
+
+## 3. Food-borne illnesses
+- **Food-borne disease** – illness caused by eating food contaminated by **microorganisms (bacteria, viruses, parasites), their toxins, or chemicals**.
+| Agent | Typical foods | Incubation | Main features |
+|---|---|---|---|
+| ***Staphylococcus aureus*** (pre-formed toxin) | Foods handled by people and left at room temperature – sweets, custards, milk products, salads, cooked meats | **1–6 hours** | Sudden **vomiting**, abdominal cramps, diarrhoea; no fever; recovery in 1–2 days |
+| ***Bacillus cereus*** | **Cooked rice kept warm** (fried rice), starchy foods | Vomiting type 1–6 hours; diarrhoeal type 8–16 hours | Vomiting or diarrhoea |
+| ***Clostridium perfringens*** | Large batches of meat or gravy cooled slowly | 8–16 hours | Watery diarrhoea, cramps |
+| ***Salmonella*** (non-typhoidal) | Poultry, eggs, meat, unpasteurised milk | 6–72 hours | **Fever**, diarrhoea, vomiting, abdominal pain |
+| ***Salmonella* Typhi (typhoid)** | Food or water contaminated by faeces of carriers | 1–3 weeks | Prolonged fever, abdominal symptoms |
+| ***Vibrio cholerae*** | Contaminated water, seafood, street food | Hours–5 days | Profuse **"rice-water" diarrhoea**, dehydration |
+| **Diarrhoeagenic *E. coli*** (including STEC) | Undercooked meat, contaminated vegetables, water | 1–8 days | Diarrhoea (bloody in STEC); haemolytic uraemic syndrome in children |
+| ***Shigella*** | Food/water contaminated by faeces | 1–3 days | **Dysentery** – blood and mucus in stools, fever |
+| ***Clostridium botulinum*** | Improperly canned/preserved foods | 12–72 hours | **Descending paralysis**, double vision, difficulty swallowing – medical emergency |
+| ***Listeria monocytogenes*** | Soft cheeses, unpasteurised milk, ready-to-eat cold meats | Days–weeks | Dangerous in **pregnancy** (miscarriage), newborns, older people |
+| **Norovirus** | Contaminated food, shellfish, infected handlers | 12–48 hours | Vomiting, diarrhoea; outbreaks |
+| **Hepatitis A and E** | Contaminated water and food | 2–6 weeks (A); 2–10 weeks (E) | **Jaundice**; hepatitis E is dangerous in pregnancy |
+| **Parasites** – *Entamoeba*, *Giardia*, tapeworms (*Taenia*), roundworm | Contaminated water, raw vegetables, undercooked pork/beef | Variable | Diarrhoea, dysentery, cysticercosis (seizures) |
+| **Chemical** – pesticides, heavy metals, adulterants, natural toxins (e.g. some mushrooms) | Varies | Minutes–hours | Varies |
+- **Prevention**: Five Keys, safe water, sanitation, food handler hygiene and training, pasteurisation, vaccination (typhoid, hepatitis A), inspection and licensing.
+- **Outbreak response**: suspect an outbreak when **two or more people** become ill after eating the **same food**; report to the **IDSP** (Integrated Disease Surveillance Programme) – the **Rapid Response Team** investigates; **collect samples** of food, vomit and stool; list cases (time, place, person); treat dehydration (ORS, IV fluids); identify and remove the source.
+
+## 4. Health promotion – concepts
+- **Health (WHO, 1948)** – a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.
+- **Health promotion (Ottawa Charter, 1986)** – "**the process of enabling people to increase control over, and to improve, their health**". It goes beyond health education to address the **social, economic and environmental determinants** of health.
+- **Ottawa Charter – five action areas**:
+  1. **Build healthy public policy** (e.g. tobacco taxes, trans-fat limits, salt reduction policies, food labelling).
+  2. **Create supportive environments** (safe walking paths, healthy school canteens, clean water).
+  3. **Strengthen community action** (community participation, self-help groups, VHSNCs).
+  4. **Develop personal skills** (health education, life skills, cooking skills).
+  5. **Reorient health services** towards prevention and health promotion (e.g. wellness at Ayushman Arogya Mandirs).
+- **Three basic strategies**: **advocate**, **enable**, **mediate**.
+- **Levels of prevention**: **primordial** (preventing risk factors from emerging – e.g. healthy diets in childhood), **primary** (preventing disease – e.g. immunisation, healthy diet, iodised salt), **secondary** (early detection and treatment – screening for diabetes and anaemia), **tertiary** (limiting disability and rehabilitation).
+- **Later global charters**: Jakarta (1997), Bangkok (2005), Helsinki – "Health in All Policies" (2013), **Shanghai Declaration (2016)** – health literacy, healthy cities and good governance; **Geneva Charter for Well-being (2021)**.
+
+## 5. Health education methods
+- **Health education** – any combination of learning experiences designed to help individuals and communities improve their health by **increasing knowledge** or **influencing attitudes** and behaviour.
+- **Principles**: start with people's **needs and interests**; **participation**; **simple, clear** messages in the local language; **credibility**; **reinforcement** (repeat through several channels); **motivation**; **learning by doing**; respect for **culture**; feedback.
+| Approach | Methods | Advantages | Limitations |
+|---|---|---|---|
+| **Individual** | **Counselling** (e.g. diet counselling at a clinic), home visits, personal letters/messages | Personalised, two-way, addresses specific concerns | Time-consuming, reaches few people |
+| **Group** | **Lectures/talks**, **demonstrations** (e.g. ORS preparation, cooking a nutritious recipe), **group discussions**, **role-play**, **workshops**, panel discussions, **focus group discussions**, symposiums | Interaction, peer learning, skill practice | Needs a skilled facilitator; some people dominate |
+| **Mass** | **Television, radio, newspapers**, posters, banners, hoardings, **social media**, SMS/WhatsApp, films, exhibitions, **health melas**, campaigns, **street plays (nukkad natak)**, folk media (puppetry, songs), wall paintings | Reaches large numbers quickly, raises awareness | One-way, less behaviour change alone, hard to tailor |
+- **Audio-visual aids**: flash cards, flip charts, posters, flannel graphs, models, charts, videos, PowerPoint – choose aids that are **simple, relevant, attractive and culturally appropriate**.
+- **Demonstration method** – especially effective for **skills**: show the steps, explain, let participants **practise**, give feedback (e.g. handwashing, ORS, breastfeeding positioning, low-cost recipes).
+- **Planning a health education session**:
+  1. **Assess needs** of the audience.
+  2. Set **objectives** (specific, measurable – e.g. "By the end, mothers will be able to prepare ORS correctly").
+  3. Choose **content** (key messages – 3 to 5).
+  4. Choose **methods and aids**.
+  5. Plan **time, place** and logistics.
+  6. **Deliver** the session – introduction, interaction, demonstration, questions.
+  7. **Evaluate** – questions, return demonstration, follow-up behaviour.
+- **Designing a poster**: one clear message, a strong picture, few words in the local language, large readable text, contrasting colours, a call to action, and the source/contact details; **pre-test** with a few people.
+
+## 6. Behaviour change communication (BCC)
+- **BCC** – an **interactive process** with individuals and communities to develop **communication strategies** that promote **positive behaviours** appropriate to their settings, and to create a **supportive environment** that enables people to start and sustain them. **SBCC (Social and Behaviour Change Communication)** also addresses **social norms** and structural factors.
+- **Theories and models**:
+| Model | Key idea | Nutrition example |
+|---|---|---|
+| **Health Belief Model** (1950s) | Behaviour depends on **perceived susceptibility**, **perceived severity**, **perceived benefits**, **perceived barriers**, **cues to action** and **self-efficacy** | A mother gives IFA tablets to her daughter when she believes anaemia is likely and harmful, sees benefits, overcomes barriers (taste, side effects) and receives reminders |
+| **Transtheoretical (Stages of Change) Model** (Prochaska and DiClemente) | People move through **pre-contemplation → contemplation → preparation → action → maintenance** (and possible relapse) | Tailor advice on reducing salt to each stage |
+| **Social Cognitive Theory** (Bandura) | Learning by **observation**, **self-efficacy**, **reinforcement**, environment | Cooking demonstrations by peers |
+| **Theory of Planned Behaviour** | **Attitudes, subjective norms and perceived control** shape intentions | Family approval of early breastfeeding |
+| **Socio-ecological model** | Behaviour is influenced at **individual, interpersonal, community, organisational and policy** levels | School canteen policies plus parent education |
+| **COM-B model** | Behaviour requires **Capability, Opportunity and Motivation** | Skills, access to food and desire to change |
+- **Steps in a BCC strategy**: analyse the problem and audience → identify the **desired behaviour** (specific and doable – e.g. "add a spoonful of oil to the child's food") → identify **barriers and motivators** → choose **channels** and **messages** → develop and **pre-test** materials → implement → **monitor and evaluate** (changes in knowledge, attitudes, practices – KAP).
+- **Counselling skills for nutrition (GATHER/listening and learning skills)**: **G**reet, **A**sk, **T**ell, **H**elp, **E**xplain, **R**eturn (follow up); use **open questions**, active listening, **praise** what the person is doing well, give **relevant, practical** suggestions, and agree on **small doable actions**.
+- **Examples in India**: **Poshan Abhiyaan Jan Andolan** (community-based events, **Poshan Maah**), **Swachh Bharat** BCC, **MAA** campaign, **Anaemia Mukt Bharat** "Test, Treat, Talk", **Eat Right India** messages.
+
+## 7. Healthy lifestyle and physical activity
+- **WHO physical activity guidelines (2020)**:
+| Group | Recommendation |
+|---|---|
+| **Children under 5** | Infants – floor-based play several times a day (including 30 minutes of tummy time); ages 1–4 – at least **180 minutes** of physical activity a day (more vigorous at 3–4 years); limited sedentary screen time (none under 2 years; ≤1 hour at 2–4 years) |
+| **Children and adolescents (5–17 years)** | At least **60 minutes a day** of moderate-to-vigorous activity on average, mostly aerobic; **vigorous and muscle/bone-strengthening** activities at least **3 days a week**; limit recreational screen time |
+| **Adults (18–64 years)** | **150–300 minutes moderate** or **75–150 minutes vigorous** aerobic activity a week (or a combination); **muscle-strengthening** on **2 or more days**; reduce sedentary time |
+| **Older adults (65+)** | As for adults, plus **balance and strength** (multicomponent) activities on **3 or more days** a week to prevent falls |
+| **Pregnant and postpartum women** | At least 150 minutes of moderate aerobic activity a week, if no contraindications |
+| **People with chronic conditions or disabilities** | As for adults, as able |
+- **"Every move counts"** – any activity is better than none; walking, cycling, yoga, household work, gardening and sports all count.
+- **Benefits**: lower risk of **heart disease, stroke, type 2 diabetes, hypertension, some cancers (colon, breast), depression and dementia**; better weight control, bone health, sleep, mood and mental health.
+- **Physical inactivity** is a leading risk factor for death worldwide; WHO estimates about **31 % of adults** were insufficiently active in 2022; in India, around **half of adults** were insufficiently active (Lancet Global Health, 2024).
+- **Other healthy lifestyle components**:
+  - **Healthy diet** (Units 1–2).
+  - **No tobacco** in any form – offer brief advice (5 A's – Ask, Advise, Assess, Assist, Arrange) and the **National Tobacco Quitline 1800-112-356**.
+  - **Avoid or limit alcohol**.
+  - **Adequate sleep** – 7–9 hours for adults.
+  - **Stress management** – yoga, meditation, social connection, hobbies.
+  - **Healthy weight** and **regular health check-ups/screening**.
+  - **Hygiene and sanitation**, safe water.
+- **National initiatives in India**: **Fit India Movement (2019)**, **Khelo India**, **International Day of Yoga (21 June)**, **Eat Right India**, NP-NCD screening, wellness at Ayushman Arogya Mandirs, **school health and wellness programme** under Ayushman Bharat (health and wellness ambassadors).
+
+## Summary
+- The WHO Five Keys – keep clean, separate raw and cooked, cook thoroughly (70 °C), keep food at safe temperatures (below 5 °C or above 60 °C; no more than 2 hours at room temperature), use safe water and raw materials – plus food-handler hygiene and HACCP prevent food-borne illness.
+- FSSAI (FSS Act 2006) sets standards, licenses food businesses (registration up to ₹12 lakh turnover), regulates labelling (+F, veg/non-veg logos), limits trans fats to 2 %, and runs Eat Right India, FoSTaC and DART awareness.
+- Food-borne illnesses are caused by bacteria (Staph aureus 1–6 h, B. cereus rice, Salmonella, cholera, botulism, Listeria), viruses (norovirus, hepatitis A/E), parasites and chemicals; suspect outbreaks, report to IDSP and collect samples.
+- Health promotion (Ottawa Charter) enables people to increase control over their health through five action areas – healthy public policy, supportive environments, community action, personal skills and reoriented health services.
+- Health education uses individual, group and mass methods; demonstrations teach skills; sessions are planned with objectives, key messages, methods and evaluation.
+- BCC uses models such as the Health Belief Model, Stages of Change, Social Cognitive Theory and the socio-ecological model, with specific doable behaviours, pre-tested materials and evaluation; GATHER counselling skills help.
+- WHO 2020: adults 150–300 minutes moderate activity plus strength 2 days a week; children 60 minutes a day; older adults add balance 3 days a week; with healthy diet, no tobacco, limited alcohol, sleep and stress management.
+
+## Check your understanding
+1. List the WHO Five Keys to Safer Food with two practices each.
+2. What is the "danger zone" for food temperatures?
+3. What is HACCP?
+4. List five functions of FSSAI and five items required on a food label.
+5. Name four common adulterants and simple tests to detect them.
+6. Compare food poisoning by Staphylococcus aureus and Salmonella.
+7. What steps would you take in a suspected food-borne outbreak?
+8. Define health promotion and list the five action areas of the Ottawa Charter.
+9. Compare individual, group and mass health education methods.
+10. List the steps in planning a health education session.
+11. Describe the Health Belief Model and the Stages of Change model.
+12. What are the WHO physical activity recommendations for children, adults and older adults?
+
+## Answers
+1. Keep clean (wash hands, clean surfaces, pest control); separate raw and cooked (separate boards and knives, covered storage); cook thoroughly (core 70 °C, reheat thoroughly); keep food at safe temperatures (refrigerate below 5 °C, keep hot above 60 °C, not more than 2 hours at room temperature); use safe water and raw materials (safe water, wash produce, pasteurised milk, check expiry).
+2. 5–60 °C, where bacteria multiply rapidly.
+3. Hazard Analysis and Critical Control Points – a preventive system that identifies biological, chemical and physical hazards and controls them at critical points with monitoring and records.
+4. Functions: setting standards, licensing and registration, labelling rules, surveillance and testing, consumer awareness and training. Label: name, ingredients, nutritional information, veg/non-veg logo, FSSAI number, net quantity, dates, allergens, manufacturer details (+F if fortified).
+5. Any four: water in milk, starch in milk (iodine turns blue), metanil yellow in turmeric/dal, chalk in sugar, brick powder in chilli powder, argemone oil in mustard oil, papaya seeds in black pepper.
+6. Staph aureus – pre-formed toxin in handled foods, 1–6 hours, sudden vomiting without fever, quick recovery; Salmonella – infection from poultry, eggs, meat, 6–72 hours, fever with diarrhoea and abdominal pain.
+7. Recognise two or more linked cases, report to IDSP, collect food, vomit and stool samples, list cases by time, place and person, treat dehydration, and identify and remove the source.
+8. The process of enabling people to increase control over, and to improve, their health; build healthy public policy, create supportive environments, strengthen community action, develop personal skills, reorient health services.
+9. Individual – personalised and two-way but reaches few; group – interactive with skill practice but needs a skilled facilitator; mass – reaches many quickly but is one-way and less effective alone for behaviour change.
+10. Assess needs, set objectives, choose content and key messages, choose methods and aids, plan time and place, deliver, and evaluate.
+11. Health Belief Model – behaviour depends on perceived susceptibility, severity, benefits, barriers, cues to action and self-efficacy; Stages of Change – pre-contemplation, contemplation, preparation, action, maintenance (and relapse).
+12. Children 5–17 – at least 60 minutes a day of moderate-to-vigorous activity with vigorous and strengthening activity 3 days a week; adults – 150–300 minutes moderate or 75–150 minutes vigorous per week plus strengthening on 2 or more days; older adults – the same plus balance and strength activities on 3 or more days.
+
+=== Practical Guide – Nutrition & Health Promotion
+## How to use this guide
+Complete these activities in the skills lab, community, Anganwadi centres, schools and hospital wards under supervision. Obtain consent before measuring anyone and keep personal data confidential. Your supervisor signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Plotting BMI and waist-hip ratio
+- ★ Measures weight (calibrated scale, light clothing) and height (stadiometer, no footwear) correctly, calculates BMI and classifies it using WHO and Asian Indian cut-offs.
+- ★ Measures waist circumference (midway between the lowest rib and the iliac crest, at the end of normal expiration) and hip circumference (widest part of the buttocks), calculates waist–hip ratio and interprets the risk.
+- Measures a child's weight, length/height and MUAC, plots them on WHO growth charts and identifies SAM, MAM, stunting or wasting.
+- Records a 24-hour dietary recall and identifies dietary gaps.
+
+## 2. Planning balanced diet charts for different ages
+- ★ Plans a one-day balanced diet chart using local foods for: a pregnant woman, a lactating mother, a 9-month-old infant, a school child, an adolescent girl, a sedentary adult and an older person.
+- Plans a sample day's menu for a person with diabetes (plate method) and a person with hypertension (low salt).
+- Calculates the approximate energy and protein in a simple meal using food composition tables (e.g. IFCT 2017).
+- Explains how to modify diet charts for low-income families using affordable foods (millets, pulses, seasonal vegetables, eggs).
+
+## 3. Demonstration of ORS and low-cost nutritious recipes
+- ★ Prepares WHO low-osmolarity ORS from a packet correctly (one packet in 1 litre of clean water) and explains how much to give and when to seek help; explains home-made sugar-salt solution (6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre of clean water) for use when ORS packets are not available.
+- ★ Demonstrates a low-cost nutritious recipe for young children (e.g. dal-rice-vegetable khichdi with a little oil, ragi porridge, sattu-based food, or a sprouted moong preparation) with attention to hygiene, texture and portion size.
+- Explains zinc supplementation for diarrhoea in children and continued feeding.
+
+## 4. Preparing a health-education poster
+- ★ Designs a poster on one nutrition or health topic (e.g. anaemia prevention, exclusive breastfeeding, salt reduction, handwashing) with one clear message, a picture, few words in the local language and a call to action; pre-tests it with at least three people.
+- Plans and conducts a 15-minute health talk or demonstration for a community group, school or Anganwadi, with objectives and evaluation.
+- Counsels a mother or patient using GATHER and listening-and-learning skills.
+
+## 5. Food hygiene checklist
+- ★ Inspects a kitchen (hospital, hostel, canteen or Anganwadi) using a food hygiene checklist based on the Five Keys: personal hygiene, cleanliness, raw-cooked separation, cooking and holding temperatures, storage, water, pest control, waste disposal and FSSAI registration display.
+- Reports findings and suggests corrective actions.
+- Performs simple adulteration tests (e.g. starch in milk, metanil yellow in turmeric) using the FSSAI DART method.
+
+## Self-check: am I ready?
+- I can explain nutrients, food groups, a balanced diet, energy needs and RDAs.
+- I can give correct nutrition advice for pregnancy, lactation, infants, children, adolescents, adults and older people.
+- I can identify malnutrition, anaemia and micronutrient deficiencies and know the national programmes.
+- I understand basic hospital and therapeutic diets for common diseases.
+- I can promote food safety, plan health education and BCC, and advise on a healthy lifestyle and physical activity.

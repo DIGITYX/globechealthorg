@@ -1,0 +1,692 @@
+SUBJECT: End-of-Life Care
+
+=== Unit 1 – Recognising Dying: Study Notes
+## What you will learn in this unit
+- What end-of-life care means and how it fits into palliative care
+- Signs that a person is in the last days and hours of life
+- Communicating with the dying person and the family
+- Reviewing medicines and interventions in the last days
+- Advance care planning, advance directives and DNACPR decisions
+- Living with uncertainty and talking about prognosis
+
+> Why this matters to you: every health worker will care for dying people. WHO estimates that over 56 million people need palliative care every year, yet only about one in seven receives it. We get only one chance to make a death peaceful and dignified – and families remember those last days for the rest of their lives.
+
+## 1. End-of-life care and palliative care
+- **Palliative care (WHO)** is an approach that **improves the quality of life of patients and their families** facing problems associated with life-threatening illness, through the **prevention and relief of suffering** by early identification, assessment and treatment of **pain and other problems – physical, psychosocial and spiritual**. It:
+  - Affirms life and regards dying as a **normal process**.
+  - Intends **neither to hasten nor postpone death**.
+  - Offers a **support system to the family** during the illness and in **bereavement**.
+  - Uses a **team approach**.
+  - Can be given **early** in the illness, alongside treatments meant to prolong life.
+- **End-of-life care** is the part of palliative care given in the **last months, weeks, days and hours** of life. **Care of the dying person** (terminal care) focuses on the **last days and hours**.
+- **Who needs end-of-life care?** People with advanced **cancer**, **organ failure** (heart, lung, kidney, liver), **neurological disease** (dementia, motor neurone disease, Parkinson's, stroke), **frailty** in old age, advanced **HIV**, and children with life-limiting conditions.
+- **Illness trajectories** (Lynn and Adamson, 2003):
+| Trajectory | Pattern | Typical conditions |
+|---|---|---|
+| **Short period of evident decline** | Reasonably good function for a long time, then a rapid decline over weeks or months | Cancer |
+| **Long-term limitations with intermittent serious episodes** | Gradual decline with sudden exacerbations; death may come during an episode, often unexpectedly | Heart failure, COPD, kidney failure |
+| **Prolonged dwindling** | Low function from the start, slow steady decline | Frailty, dementia |
+- **International standards**: **NICE guideline NG31 – Care of Dying Adults in the Last Days of Life (2015)**; the UK **"Five Priorities for Care of the Dying Person"** (2014), which replaced the **Liverpool Care Pathway** after the 2013 *More Care, Less Pathway* review found it was often used as a tick-box exercise; the **European Association for Palliative Care (EAPC)** standards; and the **WHA resolution 67.19 (2014)** calling on all countries to integrate palliative care into health systems.
+
+> In India: the **National Programme for Palliative Care (2012)** is now part of the national NCD programme; the **Kerala** community palliative care model (including the Neighbourhood Network in Palliative Care, and the first state palliative care policy in 2008) is internationally recognised; the **NDPS Amendment Act 2014** eased access to essential opioids such as morphine through Recognised Medical Institutions. Palliative care is one of the **12 CPHC service packages** at Ayushman Arogya Mandirs.
+
+## 2. Five Priorities for Care of the Dying Person (UK, 2014)
+1. **Recognise** – the possibility that a person may die within the next few days or hours is recognised and communicated clearly, decisions are made and actions taken according to the person's needs and wishes, and these are **reviewed regularly**.
+2. **Communicate** – sensitive communication takes place between staff and the dying person and those important to them.
+3. **Involve** – the dying person, and those identified as important to them, are involved in decisions **as much as they want**.
+4. **Support** – the needs of families and others are actively explored, respected and met as far as possible.
+5. **Plan and do** – an **individual plan of care**, including food and drink, symptom control and psychological, social and spiritual support, is agreed, coordinated and delivered with compassion.
+
+## 3. Signs of the last days and hours of life
+- **Identifying people who may be in their last year of life**: the **"surprise question"** – *"Would you be surprised if this person died in the next 12 months?"* – and tools such as **SPICT (Supportive and Palliative Care Indicators Tool)** and the **Gold Standards Framework Prognostic Indicator Guidance** help teams start planning early.
+- **Signs that death may be approaching within days (NICE NG31 lists signs to look for)**:
+| Area | Signs |
+|---|---|
+| **Function** | Profound weakness; **bed-bound**; needs help with all care; **sleeping most of the time** |
+| **Intake** | **Reduced or no intake** of food and fluids; difficulty swallowing tablets |
+| **Consciousness** | Increasing drowsiness, reduced awareness; periods of **confusion or agitation (terminal restlessness)**; eventually unresponsive |
+| **Breathing** | Changes in breathing pattern – **Cheyne–Stokes breathing** (cycles of deep and shallow breaths with pauses – apnoea); noisy breathing from secretions ("**death rattle**") |
+| **Circulation** | **Cool, mottled (purplish, blotchy) skin**, especially knees, feet and hands; **pale or bluish** lips and nails; weak, fast or irregular pulse; low blood pressure |
+| **Urine** | **Reduced urine output**, dark urine; incontinence |
+| **Other** | Social withdrawal, less interest in surroundings; jaw dropping, eyes half-open |
+- **Signs in the last hours**: long pauses in breathing, **mandibular (jaw) breathing**, no response to voice or touch, mottling spreading upwards, very weak or absent radial pulse.
+- **Important**: these signs can also be caused by **reversible problems** (infection, dehydration, high calcium, low sugar, opioid toxicity, low sodium). The team must consider **whether a reversible cause is present** and whether treating it would be **in the person's interest and in line with their wishes**.
+- **Recognising dying is a team decision** – the senior doctor in charge, with nurses and others who know the patient, documents it, explains it to the patient (where possible) and the family, and **reviews it at least daily** (some people improve).
+
+## 4. Communication with the dying person and the family
+- **Principles of good communication at the end of life**:
+  - Find out **who the person wants involved** and who is the main contact.
+  - Use a **quiet, private place**; sit down; turn off distractions.
+  - Find out **what they already know and want to know** ("Tell me how you think things are going?").
+  - Give information **clearly and honestly**, in **simple words**, in small amounts; **use the words "dying" and "death"** gently but clearly – euphemisms such as "not doing well" can be misunderstood.
+  - **Allow silence** and **acknowledge emotions** ("I can see this is very hard to hear").
+  - Check understanding; invite questions; offer to talk again; give written information.
+  - Respect **cultural preferences** about how and to whom news is given – in many Indian families, relatives prefer to receive news first or ask that the patient not be told; explore the reasons gently and respect the **patient's own right** to know if they wish.
+  - **Document** what was discussed, who was present and the next plan.
+- **SPIKES protocol** (Baile and Buckman, 2000) for breaking bad news:
+| Step | What to do |
+|---|---|
+| **S – Setting** | Private place, sit down, involve important people, manage time and interruptions |
+| **P – Perception** | Ask what the person understands so far |
+| **I – Invitation** | Ask how much they want to know |
+| **K – Knowledge** | Give information clearly, warning first ("I'm afraid I have some difficult news"), avoid jargon |
+| **E – Emotions/Empathy** | Respond to feelings with empathy; allow time |
+| **S – Strategy and Summary** | Summarise, agree on a plan and next steps |
+- **Common questions from families** and how to respond: *"How long?"* – be honest about uncertainty ("We think it may be hours to days; it is very hard to be exact"); *"Is she in pain?"* – explain the signs you are watching and the treatment available; *"Should we give food/water through a drip?"* – see hydration decisions (Unit 2); *"Should we call the family?"* – if people want to be present, suggest calling them **now**.
+- **Non-doctor staff** (nurses, GDAs, care assistants): listen, comfort, provide accurate information within your role, and **pass questions on** to the senior nurse or doctor; never give false reassurance.
+
+## 5. Reviewing medicines and interventions
+- In the last days, the focus shifts from **prolonging life** to **comfort**. The team (with the patient/family) reviews every treatment: *"Is this helping the person feel better now?"*
+- **Stop or reduce** (individual decision): routine blood tests, routine observations (frequent vital signs), blood sugar monitoring (reduce to a minimum; keep checks if hypoglycaemia symptoms), statins, vitamins, antihypertensives, oral medicines that the person cannot swallow, unnecessary IV lines; **deactivate implantable defibrillators (ICDs)** after discussion to avoid distressing shocks.
+- **Continue or change route**: medicines for **symptom control** (pain, seizures, breathlessness, nausea) – switch from oral to **subcutaneous** route when swallowing is difficult; a **syringe driver** (continuous subcutaneous infusion over 24 hours) is often used.
+- **Anticipatory prescribing ("just-in-case medicines")** – NICE NG31 recommends prescribing **as-needed medicines in advance** for the **common symptoms** in the last days, so there is no delay at night or at home:
+| Symptom | Common medicine groups (prescribed by a doctor; doses individualised) |
+|---|---|
+| **Pain** | Opioids (e.g. **morphine** subcutaneously) |
+| **Breathlessness** | Opioids; benzodiazepines (e.g. midazolam) for associated anxiety |
+| **Nausea and vomiting** | Antiemetics (e.g. haloperidol, levomepromazine, cyclizine, metoclopramide depending on cause) |
+| **Anxiety, delirium, agitation** | Benzodiazepines (e.g. **midazolam**); antipsychotics (haloperidol) for delirium |
+| **Noisy respiratory secretions** | Antimuscarinics (e.g. **hyoscine butylbromide**, glycopyrronium) – plus repositioning |
+- **Health workers' role**: give medicines **only as prescribed**, observe and record their effect, report uncontrolled symptoms promptly, check the syringe driver site and rate, and keep controlled drugs safely documented.
+- **Interventions that may continue for comfort**: mouth care, positioning, pressure-area care, catheter for urinary retention or comfort, oxygen **only if it relieves distress** (a fan and open window often help breathlessness).
+
+## 6. Advance care planning (ACP)
+- **Advance care planning** is a **voluntary process of discussion** between a person, their family and health professionals about **future care**, while the person still has **capacity**, so that care at the end of life reflects their **values, wishes and preferences**.
+- **What may be discussed and recorded**:
+  - **Preferred place of care and of death** (home, hospital, hospice).
+  - What matters most (being pain-free, being with family, spiritual needs, not being alone).
+  - **Treatments they would not want** (e.g. ventilation, CPR, feeding tubes, ICU admission, dialysis).
+  - **Who should make decisions** if they lose capacity (a nominated representative).
+  - Spiritual and cultural wishes; organ or body donation; funeral wishes.
+- **Documents**:
+  - **Advance statement** – wishes and preferences (not legally binding but must be considered).
+  - **Advance directive / living will / advance decision to refuse treatment (ADRT)** – a **legally recognised** refusal of specified treatments in specified situations.
+  - **DNACPR** (Do Not Attempt Cardiopulmonary Resuscitation) order – a medical decision, ideally made **with** the patient/family, that CPR will not be attempted when the heart stops because it would not succeed or would not be in the person's interest; recorded on a standard form; all other care continues (**"DNACPR does not mean do not treat"**). In the UK, the **ReSPECT** process records recommendations about emergency care more broadly.
+
+> In India: the Supreme Court in ***Common Cause v. Union of India* (2018)** recognised the **right to die with dignity** as part of Article 21, held **passive euthanasia** (withholding or withdrawing life-sustaining treatment) lawful with safeguards, and recognised **advance medical directives (living wills)**. In **January 2023** the Court **simplified the procedure** – a directive is signed by the person before **two witnesses** and attested by a **notary or gazetted officer**; when the time comes, a **primary medical board** at the hospital and a **secondary medical board** review the decision within set time limits. **Active euthanasia remains illegal**. The **Mental Healthcare Act, 2017** separately allows **advance directives for mental health treatment**. Professional bodies (e.g. ICMR 2018 definitions, ISCCM and the Indian Association of Palliative Care) provide guidance on limitation of life-sustaining treatment.
+
+## 7. Uncertainty and prognosis
+- **Prognosis** – the likely course and duration of illness – is **uncertain**, especially in organ failure and frailty. Even experienced clinicians tend to **over-estimate** survival.
+- **Tools** that support judgement: **Palliative Performance Scale (PPS)**, **Australia-modified Karnofsky Performance Scale (AKPS)**, **Palliative Prognostic Index (PPI)**; trends matter more than one value.
+- **Talking about uncertainty**:
+  - Use ranges ("hours to days", "days to weeks", "weeks to months").
+  - Use the "**hope for the best, prepare for the worst**" approach.
+  - Explain that the situation may change and that you will **review it regularly**.
+  - Encourage families to do what matters **now** (say goodbyes, call relatives, religious rituals).
+- **Sudden improvement** occasionally occurs ("rally") – it should be explained gently and plans reviewed.
+
+## Summary
+- Palliative care relieves physical, psychological, social and spiritual suffering and supports families; end-of-life care covers the last months to hours; standards include NICE NG31, the Five Priorities and EAPC; India has a national programme, the Kerala model and easier opioid access since 2014.
+- Signs of dying include profound weakness, bed-bound state, reduced intake, drowsiness, Cheyne–Stokes breathing, secretions, mottled cool skin and reduced urine; consider reversible causes; recognising dying is a team decision reviewed daily.
+- Communicate honestly and compassionately (e.g. SPIKES), use clear words, respect culture, document discussions.
+- Review medicines and interventions for comfort; prescribe anticipatory medicines for pain, breathlessness, nausea, agitation and secretions.
+- Advance care planning records wishes, preferred place of death, refusals and representatives; DNACPR does not mean do not treat; in India, living wills and passive euthanasia are lawful under Common Cause (2018) with a simplified 2023 procedure.
+- Prognosis is uncertain: use ranges, review regularly, and help families prepare.
+
+## Check your understanding
+1. Define palliative care (WHO) and end-of-life care.
+2. Describe the three illness trajectories.
+3. List the Five Priorities for Care of the Dying Person.
+4. List ten signs that a person may be in the last days of life.
+5. Why must reversible causes be considered before recognising dying?
+6. Describe the SPIKES protocol.
+7. Which treatments are commonly stopped in the last days, and which symptoms need anticipatory medicines?
+8. What is advance care planning, and what is the difference between an advance statement and an advance directive?
+9. What did the Supreme Court decide in Common Cause v. Union of India, and what changed in 2023?
+10. How should prognostic uncertainty be explained to a family?
+
+## Answers
+1. Palliative care is an approach that improves the quality of life of patients and families facing life-threatening illness by preventing and relieving physical, psychosocial and spiritual suffering; end-of-life care is palliative care in the last months, weeks, days and hours of life.
+2. Short period of evident decline (cancer), long-term limitations with intermittent serious episodes (organ failure), and prolonged dwindling (frailty and dementia).
+3. Recognise, Communicate, Involve, Support, Plan and do.
+4. Any ten: profound weakness, bed-bound, sleeping most of the time, reduced intake, difficulty swallowing, drowsiness, agitation, Cheyne–Stokes breathing, noisy secretions, cool mottled skin, bluish lips, weak pulse, reduced urine, withdrawal.
+5. Infection, dehydration, hypercalcaemia, hypoglycaemia, hyponatraemia or drug toxicity can mimic dying and may be treatable if treatment fits the person's wishes.
+6. Setting, Perception, Invitation, Knowledge, Emotions/Empathy, Strategy and Summary.
+7. Routine tests and observations, statins, vitamins, antihypertensives, unnecessary oral medicines and IV lines (and ICD shocks after discussion); anticipatory medicines are needed for pain, breathlessness, nausea and vomiting, anxiety/delirium/agitation, and respiratory secretions.
+8. A voluntary process of discussing and recording future care wishes while the person has capacity; an advance statement records wishes and preferences (not binding), while an advance directive is a legally recognised refusal of specified treatments in specified situations.
+9. The right to die with dignity is part of Article 21; passive euthanasia is lawful with safeguards and living wills are valid. In 2023 the procedure was simplified – two witnesses and attestation by a notary or gazetted officer, with primary and secondary medical boards reviewing decisions within time limits.
+10. Honestly, using time ranges, explaining that it is hard to be exact, hoping for the best while preparing for the worst, reviewing regularly and encouraging the family to do what matters now.
+
+=== Unit 2 – Comfort Care: Study Notes
+## What you will learn in this unit
+- Principles of comfort-focused care in the last days
+- Mouth care
+- Positioning and pressure-area care
+- Skin care, continence and hygiene
+- Managing respiratory secretions
+- Managing pain and agitation
+- Decisions about hydration and nutrition
+
+> Why this matters to you: in the last days, the most important treatments are often the simplest – a moist mouth, a comfortable position, a clean bed, a calm voice and good control of pain. These are skills every nurse, care assistant and family carer can learn, and they make an enormous difference.
+
+## 1. Principles of comfort care
+- **Comfort care** aims to **relieve suffering** and **maintain dignity**, rather than to cure or prolong life.
+- **Holistic assessment** at least **every 4 hours** (more often if distressed) – pain, breathlessness, nausea, agitation, secretions, mouth, skin, bladder and bowels, emotional and spiritual needs, and the family's needs.
+- **Observe for non-verbal signs of distress** when the person cannot speak: grimacing, frowning, moaning, restlessness, guarding, rapid breathing, sweating. Tools such as the **Abbey Pain Scale** or **PAINAD** (Pain Assessment in Advanced Dementia) help.
+- **Individualised care plan**, agreed with the person/family, recorded and **reviewed daily**.
+- **Environment**: a calm, quiet, clean space; **single room** where possible; dim lighting; familiar objects, photographs, music or prayers; flexible visiting so that family can stay.
+
+## 2. Mouth care
+- As people stop drinking and breathe through the mouth, the mouth becomes **dry, sticky and painful**; oral **candida (thrush)** and **crusting** are common. **A dry mouth is one of the commonest causes of discomfort** in dying people and is often mistaken for thirst.
+- **Assessment**: lips (cracked, dry), tongue (coated, dry, white patches), gums, mucosa (ulcers), saliva, dentures, pain.
+- **Care (every 1–2 hours, or as needed)**:
+  1. Explain to the person even if they seem unresponsive; position the head turned to the side to prevent aspiration.
+  2. Wear gloves; use a **soft small toothbrush** or **moistened oral swab/sponge** (sponges must be firmly attached; some hospitals avoid foam swabs because heads can detach).
+  3. **Moisten the mouth** with small amounts of water (or the person's preferred drink), **ice chips** if the person can manage them, or **saliva substitutes/water-based gel**.
+  4. Gently clean the teeth, gums, tongue and inside of the cheeks; remove crusts gently.
+  5. Apply a **water-based lip moisturiser** (avoid petroleum jelly with oxygen therapy because of the fire risk and its drying effect).
+  6. **Dentures**: clean and keep them in if comfortable (they maintain the shape of the face) or remove and store them safely labelled.
+  7. Report **white patches** (thrush), ulcers, bleeding or pain to the nurse/doctor.
+- **Involve the family** – many relatives find comfort in giving mouth care themselves; teach them how.
+
+## 3. Positioning and pressure-area care
+- **Aims**: comfort, easier breathing, prevention of pressure injuries, drainage of secretions, dignity.
+- **Positioning**:
+  - Change position **regularly (e.g. every 2–4 hours)**, **balancing comfort against the benefit** – in the last hours, frequent turning may cause distress; the plan is individual.
+  - **Side-lying (lateral) or semi-prone** positions help **drain secretions** and ease noisy breathing.
+  - **Semi-upright (head raised)** helps breathlessness.
+  - Use **pillows** to support limbs, back and between the knees; keep the head and neck aligned; keep the person's **face visible** for the family.
+  - Use **slide sheets** and safe handling techniques (see Patient Lifting, Moving & Transport).
+- **Pressure-area care**:
+  - Dying people are at **very high risk** of pressure injuries (immobility, poor nutrition, poor circulation, incontinence). **Skin changes at life's end** (SCALE) may occur even with good care, including the **Kennedy terminal ulcer** – a pear- or butterfly-shaped dark area on the sacrum that appears suddenly in the last days.
+  - Use a **pressure-redistributing mattress** (e.g. alternating-pressure air mattress) where possible.
+  - Check the sacrum, heels, hips, shoulders, elbows and ears; keep skin clean and dry; **offload heels**; avoid friction and shear.
+  - Document skin condition and explain to the family that some skin changes are part of the dying process.
+
+## 4. Skin care, hygiene and continence
+- **Gentle washing** with warm water and mild soap, patting dry; **moisturise dry skin**; avoid unnecessary full washes if they cause distress – a partial wash (face, hands, perineum) may be enough.
+- **Hair care**, shaving and nail care as the person would wish – dignity matters.
+- **Eye care**: clean with moist gauze from inner to outer corner; use lubricating drops if the eyes are partly open and dry.
+- **Continence**:
+  - Use absorbent pads, change promptly, protect skin with barrier creams.
+  - A **urinary catheter** may be used for comfort if frequent changes are distressing or there is retention (a full bladder can cause **restlessness** – check for it).
+  - **Constipation** can also cause agitation – review bowels, although treatment in the last days is often limited to comfort measures.
+- **Temperature**: fever can be eased with light bedclothes, a fan, tepid sponging and paracetamol (by suppository or injection if prescribed); cool peripheries are normal – a light blanket for comfort.
+
+## 5. Managing respiratory secretions ("death rattle")
+- **Noisy breathing** occurs in about **40 %** of dying people, when they can no longer swallow or cough secretions; air moving over the secretions in the throat produces a rattling or gurgling sound.
+- It is **usually not distressing to the unconscious person**, but is **very distressing for families**.
+- **Management**:
+  1. **Explain** to the family what the sound is and that the person is usually not aware of it or suffering.
+  2. **Reposition** – side-lying or semi-prone with the head slightly lowered or turned so secretions drain; this is often the most effective measure.
+  3. **Gentle oral suction** of the mouth only if secretions are visible and easy to reach – **deep suction is usually avoided** because it is distressing and stimulates more secretions.
+  4. **Antimuscarinic medicines** (e.g. **hyoscine butylbromide**, glycopyrronium) as prescribed – they reduce the production of new secretions; side effects include dry mouth, urinary retention and (for hyoscine hydrobromide) confusion – so mouth care becomes even more important.
+  5. **Review IV fluids** – excessive fluids may increase secretions.
+- Distinguish from **breathlessness with distress** (e.g. pulmonary oedema, infection) which may need other treatment.
+
+## 6. Managing pain and agitation
+### 6.1 Pain
+- **Assessment**: ask the person (0–10 scale) if they can respond; otherwise use **behavioural tools** (PAINAD, Abbey); ask the family about the person's usual signs of pain; look for causes (a full bladder, constipation, pressure areas, a tight dressing, uncomfortable position).
+- **Treatment**:
+  - **Non-drug measures**: comfortable positioning, gentle massage, warmth, calm presence, music, prayer.
+  - **Medicines** as prescribed: continue regular analgesia via a suitable route (oral if possible; otherwise **subcutaneous injections** or a **syringe driver**; **transdermal patches** – fentanyl or buprenorphine – can be continued); **breakthrough doses** for pain between regular doses.
+  - **WHO analgesic principles** – by the clock, by the appropriate route, individualised, with attention to detail.
+- **Myths about morphine**: when used correctly, morphine **does not hasten death**, does not cause addiction in dying patients and does not need to be withheld "for later". Families may fear the last injection "caused death" – explain that the illness causes death and the medicine relieves suffering (the doctrine of **double effect** applies when intention is relief, not death).
+- **Opioid side effects to watch for**: drowsiness, constipation, nausea, confusion, **myoclonus (twitching)** – a sign of toxicity in kidney failure; report so the doctor can review.
+
+### 6.2 Agitation and terminal restlessness
+- **Terminal restlessness/delirium** – agitation, picking at the sheets, trying to get out of bed, calling out, hallucinations – is common in the last days.
+- **First look for reversible causes**: **pain, full bladder, constipation, hypoxia, uncomfortable position, fever, withdrawal (nicotine, alcohol), medication side effects**, fear or spiritual distress.
+- **Non-drug measures**: calm, familiar voices; family presence; a well-lit (not dark) room at night to reduce misinterpretation; reorientation; **avoid restraints**; safe low bed; prayer or music.
+- **Medicines** as prescribed: benzodiazepines (e.g. **midazolam**) for anxiety/agitation; antipsychotics (e.g. **haloperidol**, levomepromazine) for delirium with hallucinations.
+- **Palliative sedation** – the monitored use of medicines to lower consciousness to relieve **refractory** suffering in the last days (EAPC framework, 2009) – a specialist decision, with family discussion and documentation; its intention is comfort, not hastening death.
+
+### 6.3 Other symptoms (brief)
+- **Breathlessness**: upright position, **fan to the face**, open window, calm presence, opioids/benzodiazepines as prescribed; oxygen only if hypoxic and it helps.
+- **Nausea/vomiting**: antiemetics as prescribed, mouth care after vomiting, small sips, side-lying position.
+- **Seizures**: safe positioning, midazolam as prescribed, inform the doctor.
+- **Haemorrhage** (e.g. from a tumour): dark towels, stay with the person, crisis medicines (sedative) as prescribed.
+
+## 7. Hydration and nutrition decisions
+- **Reduced appetite and thirst are normal** as the body shuts down; the person is **not "starving to death"** – the illness is causing the reduced need. Families often find this hard to accept.
+- **NICE NG31 recommendations (simplified)**:
+  - **Support the dying person to drink if they wish and are able**; offer **frequent sips**, and check for swallowing difficulties to prevent aspiration.
+  - Provide **frequent mouth care** – it relieves the sensation of thirst more effectively than fluids in most cases.
+  - **Assess hydration status daily** and review whether **clinically assisted hydration** (IV or subcutaneous fluids) may help – e.g. if the person has distressing thirst or delirium due to dehydration – considering the person's **wishes**, the **risks** (fluid overload, increased secretions, oedema, discomfort of cannulas) and **benefits**.
+  - **Discuss** the risks and benefits with the person and family; if fluids are started, **review at least every 12 hours** and stop if harm or no benefit.
+  - Clinically assisted hydration **neither clearly prolongs life nor hastens death** in this phase.
+- **Nutrition**: offer favourite foods in small amounts if wanted ("**comfort feeding**"); do not force feeding; **feeding tubes** (nasogastric/PEG) are generally **not recommended** in the last days and in advanced dementia (no proven benefit, risk of aspiration and discomfort).
+- **Cultural and religious views** on food and fluids (e.g. offering Ganga jal or holy water, Zamzam water, tulsi leaves) should be respected – small amounts placed on the lips are usually safe.
+- **Document** decisions and discussions clearly.
+
+## Summary
+- Comfort care relieves suffering and maintains dignity through regular holistic assessment, behavioural pain tools, an individual care plan and a calm environment.
+- Mouth care every 1–2 hours with moisture, gentle cleaning and lip care relieves the commonest discomfort; involve families.
+- Reposition regularly while balancing comfort, use pressure-redistributing mattresses, and recognise skin changes at life's end such as the Kennedy terminal ulcer.
+- Gentle hygiene, eye care, continence care and checking for a full bladder and constipation prevent distress.
+- Noisy secretions are managed by explanation, repositioning, gentle oral suction only, antimuscarinics and review of fluids.
+- Pain is assessed with words or behaviour and treated regularly with appropriate routes and breakthrough doses; morphine used correctly does not hasten death; agitation needs a search for reversible causes, calm care and prescribed medicines; palliative sedation is a specialist decision for refractory suffering.
+- Reduced intake is natural; support sips and mouth care; consider clinically assisted hydration individually and review every 12 hours; avoid tube feeding in the last days.
+
+## Check your understanding
+1. How often should a dying person be assessed, and what should be assessed?
+2. Describe how to give mouth care to an unconscious dying person.
+3. Why should petroleum jelly not be used on the lips of a person receiving oxygen?
+4. How do you balance repositioning and comfort in the last hours?
+5. What is the Kennedy terminal ulcer?
+6. How is the "death rattle" managed?
+7. List six reversible causes of terminal restlessness.
+8. What are the myths about morphine at the end of life, and what is the truth?
+9. What does NICE recommend about hydration in the last days of life?
+10. Why are feeding tubes generally not used in the last days?
+
+## Answers
+1. At least every 4 hours (more often if distressed): pain, breathlessness, nausea, agitation, secretions, mouth, skin, bladder and bowels, emotional and spiritual needs, and family needs.
+2. Explain, turn the head to the side, wear gloves, moisten the mouth with small amounts of water or gel using a soft toothbrush or swab, clean teeth, gums, tongue and cheeks, remove crusts gently, apply water-based lip moisturiser, care for dentures, and report thrush or ulcers – every 1–2 hours.
+3. Petroleum jelly is a fire risk with oxygen and can dry the lips further.
+4. Change position regularly for pressure relief and secretion drainage, but individualise the frequency so that turning does not cause distress; use slide sheets, pillows and a pressure-redistributing mattress.
+5. A sudden pear- or butterfly-shaped dark pressure area on the sacrum appearing in the last days of life, part of skin changes at life's end.
+6. Explain to the family, reposition side-lying or semi-prone, gentle oral suction only if visible, antimuscarinic medicines as prescribed, review IV fluids and keep giving mouth care.
+7. Pain, full bladder, constipation, hypoxia, fever, uncomfortable position, nicotine/alcohol withdrawal, medication side effects, fear or spiritual distress.
+8. Myths: it hastens death, causes addiction, or should be saved for later. Truth: used correctly it relieves pain and breathlessness without shortening life; the illness causes death.
+9. Support drinking if wanted and safe, give frequent mouth care, assess hydration daily, consider clinically assisted hydration where it may relieve distress after discussing risks and benefits, and review it at least every 12 hours.
+10. They have no proven benefit in this phase or in advanced dementia, and they carry risks of aspiration, discomfort and complications.
+
+=== Unit 3 – Family Support: Study Notes
+## What you will learn in this unit
+- Preparing the family for what to expect as death approaches
+- Supporting presence at the bedside
+- Children and death – how children understand and how to support them
+- Meeting cultural and religious needs
+- Anticipatory grief and bereavement
+- Recognising families who need extra support
+
+> Why this matters to you: families carry memories of a death for a lifetime. When they understand what is happening, feel welcome at the bedside and are treated with kindness, their grief is often gentler. When they are confused, excluded or rushed, grief can become complicated. Supporting the family is part of caring for the patient.
+
+## 1. Preparing the family
+- **Explain what to expect** – gently, honestly, in simple words, and more than once (people under stress remember little):
+  - Increased **sleepiness** and less response; the person may still **hear** – encourage them to talk, hold hands, play music or prayers.
+  - **Less eating and drinking** – a natural part of dying (Unit 2).
+  - **Changes in breathing** – pauses, irregular breathing, noisy secretions.
+  - **Changes in skin colour and temperature** – mottling, cool hands and feet.
+  - **Restlessness or confusion** – and what the team will do.
+  - **What death will look like** – breathing stops; there may be a few last breaths after a long pause; the face relaxes; the eyes may remain partly open.
+- **Practical preparation**:
+  - Ask whether they would like to be **called at any time of night** if things change, and who should be called.
+  - Discuss **preferred place of death** (some families wish to take the person home – arrange transport, equipment and community palliative support quickly).
+  - Ask about **religious or cultural rituals** wanted before, at and after death, and **who should perform them**.
+  - Mention **practical matters** when appropriate: whom to inform, death certificate, mortuary, funeral arrangements, organ/eye donation wishes, financial and legal matters.
+  - Provide **written information** (leaflets such as "What to expect when someone is dying") in their language.
+- **Family meetings**: a planned meeting with the doctor, nurse and (if available) social worker or counsellor to discuss the situation and plan of care, documented in the record.
+
+## 2. Presence at the bedside
+- Many families wish to be **present at the moment of death**; others cannot be. Both are normal.
+- **Supporting presence**:
+  - **Flexible or open visiting**; allow family members to **stay overnight**; provide chairs, a recliner, blankets, tea/water, access to toilets and a quiet room.
+  - Offer to **involve them in care** – mouth care, moistening lips, holding hands, combing hair, reading, singing or praying – if they wish.
+  - Encourage them to **say what they want to say** ("thank you", "I love you", "I forgive you", "goodbye").
+  - Allow **breaks** and assure them that staff will stay or check frequently; some people die when the family steps out – reassure families that this is common and not their fault.
+  - **Infection-control** situations (e.g. during pandemics) – use alternatives: video calls, one designated visitor with PPE, recorded messages.
+  - Respect the **wishes of the dying person** about who is present.
+- **When the family cannot be present**: a staff member should, where possible, **sit with the person** so that **nobody dies alone**; some hospitals have volunteer companion programmes.
+- **At the time of death**: be present, calm and unhurried; allow the family **time with the body** – there is usually no need to rush to remove the person.
+
+## 3. Children and death
+- Children are often **excluded "to protect them"**, but they usually **sense that something is wrong**, and exclusion can make them feel confused, frightened or guilty. Honest, age-appropriate inclusion is recommended.
+- **How children understand death (approximate, varies with the child)**:
+| Age | Understanding | Support |
+|---|---|---|
+| **Under 2–3 years** | No concept of death; sense **separation and changes in routine**; react to the distress of carers | Keep routines, comfort and cuddles, familiar carers |
+| **3–6 years** | May think death is **temporary or reversible**; magical thinking – may believe **they caused it**; ask the same questions repeatedly | Simple, concrete words ("Grandpa's body stopped working; he can't breathe or eat; he won't come back"); reassure that it is not their fault; answer questions patiently |
+| **6–9 years** | Begin to understand that death is **permanent**; may personify death (a "ghost" or "monster"); curious about details | Honest answers, opportunities to ask questions, drawings and stories |
+| **9–12 years** | Understand death is **permanent, universal and has biological causes**; may worry about their own death or that of others | Include in discussions, allow choices about visiting and the funeral |
+| **Adolescents** | Adult-like understanding; may be intensely emotional or withdraw; peer support important | Respect privacy; offer adult conversations; involve them in decisions; watch for risk behaviour |
+- **Practical guidance**:
+  - Use the **real words "died" and "dead"**; avoid euphemisms such as "**gone to sleep**" (may cause fear of sleeping), "**lost**" or "**gone on a long journey**".
+  - Prepare children before they visit (what they will see – tubes, how the person looks); let them **choose** whether to visit, and offer something to do (draw a picture, hold a hand).
+  - Let children take part in **rituals and the funeral** if they wish, with a trusted adult beside them.
+  - Expect **"puddle-jumping"** – children move quickly between sadness and play; this is normal.
+  - Inform the **school**; watch for signs that the child needs extra help (prolonged withdrawal, regression, school refusal, self-blame).
+  - Memory-making – memory boxes, photographs, handprints.
+- **When a child is dying**: paediatric palliative care teams support parents and siblings; siblings' needs are often overlooked.
+
+## 4. Cultural and religious needs
+- **Ask, do not assume** – people within any religion or culture differ. Ask: *"Are there any customs, prayers or practices that are important to you or your family now, or after death?"*
+- **Examples of common practices (always confirm with the family)**:
+| Tradition | Practices that families may request |
+|---|---|
+| **Hindu** | Family present; chanting or mantras (e.g. Gayatri mantra), reading the Bhagavad Gita; placing **Ganga jal** (holy water from the Ganges) and a **tulsi leaf** in the mouth; some wish the person to lie on the floor or die at home; the body is often washed and dressed by family; **cremation**, usually quickly; family may prefer that non-Hindus touch the body minimally |
+| **Muslim** | Reciting the **Shahada** (declaration of faith) near the dying person; turning the person to face **Qibla (towards Mecca)**; after death – eyes and mouth closed, limbs straightened, body covered; **ritual washing (ghusl)** by family members of the **same sex**; **burial as soon as possible** (ideally within 24 hours); post-mortem may be strongly opposed unless legally required |
+| **Sikh** | Reciting prayers (e.g. **Sukhmani Sahib**, Japji Sahib); the **five Ks** (kesh – uncut hair, kara – steel bangle, kanga – comb, kachera – undergarment, kirpan – small sword) should **not be removed**; hair must not be cut; family washes and dresses the body; cremation |
+| **Christian** | Prayers, Bible reading; a priest may give the **sacrament of the sick (anointing)**, Holy Communion or last rites (Catholic); burial or cremation |
+| **Buddhist** | A **calm, peaceful** environment, chanting by monks or family; some prefer minimal sedation to remain mindful; the body may be left undisturbed for a period after death; cremation is common |
+| **Jain** | Prayers (Navkar mantra); some elderly Jains may choose **Sallekhana/Santhara** (gradual giving up of food) as a religious practice – sensitive; seek guidance from the family and senior staff |
+| **Parsi (Zoroastrian)** | Prayers; the body is handled by specific persons; traditional disposal in the Tower of Silence (Dakhma) or, increasingly, cremation or burial |
+| **Jewish** | The body should not be left alone; burial quickly; post-mortem is often opposed; family or a burial society (Chevra Kadisha) prepares the body |
+| **Tribal and folk traditions** | Diverse; respect local customs, community leaders' guidance |
+| **Non-religious** | Respect humanist or personal wishes – music, readings, people present |
+- **Spiritual care** goes beyond religion – questions about **meaning, forgiveness, hope, legacy and fear**. Listen; offer a **chaplain or faith leader**; allow time and privacy for rituals; provide a prayer space.
+- **Balance with safety and law**: rituals should be enabled as far as possible; explain any restrictions (e.g. **MLC cases** where the body cannot be washed or tubes removed until the police/post-mortem process is complete; infection precautions).
+
+## 5. Anticipatory grief and bereavement
+- **Grief** is the natural response to loss – emotional, physical, cognitive, behavioural and spiritual. **Bereavement** is the state of having lost someone; **mourning** is the outward expression of grief shaped by culture.
+- **Anticipatory grief** – grief experienced **before** the death, as the family sees the person decline: sadness, anxiety, anger, guilt, exhaustion, and sometimes feeling relief or "already grieving". It is **normal** and may help preparation, but it does not "use up" grief after death.
+- **Models of grief**:
+| Model | Key idea |
+|---|---|
+| **Kübler-Ross (1969)** | Five "stages" – denial, anger, bargaining, depression, acceptance; originally described in dying patients; not a fixed sequence |
+| **Worden's four tasks of mourning** | Accept the reality of the loss; process the pain of grief; adjust to a world without the deceased; find an enduring connection while moving on with life |
+| **Dual Process Model (Stroebe and Schut, 1999)** | Healthy grieving **oscillates** between **loss-oriented** activities (crying, remembering) and **restoration-oriented** activities (new roles, daily tasks) |
+| **Continuing bonds** | People maintain an ongoing connection with the deceased (memories, rituals, conversations) – healthy and common in many cultures, including Indian rituals such as shraddha |
+- **Common grief reactions**: sadness, crying, yearning, numbness, disbelief, anger, guilt, anxiety, poor sleep and appetite, fatigue, hearing or sensing the dead person, difficulty concentrating.
+- **Supporting grieving families**: listen; acknowledge the loss; use the dead person's **name**; avoid clichés ("I know how you feel", "everything happens for a reason"); give practical information; offer **bereavement follow-up** (a phone call or letter a few weeks later, bereavement support groups, counselling).
+- **Prolonged grief disorder** (ICD-11 – persistent, intense yearning or preoccupation with the deceased with intense emotional pain lasting **at least 6 months** after the loss and causing significant impairment; DSM-5-TR uses 12 months) – refer for specialist help.
+- **Risk factors for complicated grief**: sudden or traumatic death, death of a child, a very dependent relationship, previous mental illness, poor social support, multiple losses, difficult relationship with the deceased, the person dying alone or with poorly controlled symptoms.
+
+## 6. Families needing extra support
+- **Caregiver burden** – exhausted carers, financial strain (out-of-pocket costs), loss of work; link to **social workers**, **palliative care volunteers**, government schemes (e.g. PM-JAY, state pensions, NGOs).
+- **Family conflict** – disagreements about treatment or truth-telling; hold a facilitated family meeting; focus on the patient's wishes.
+- **Vulnerable members** – children, elderly spouses, people with disabilities or mental illness.
+- **Signs of risk** – suicidal thoughts, severe depression, alcohol misuse – refer urgently.
+- **Staff role**: recognise, listen, provide information, involve the team, and refer.
+
+## Summary
+- Prepare families for changes in sleep, intake, breathing, skin and consciousness, explain what death looks like, ask about contact, place of death and rituals, and hold family meetings.
+- Support presence with open visiting, involvement in care, chances to say goodbye, alternatives when visiting is restricted, and ensure no one dies alone.
+- Children understand death differently with age; use honest words ("died"), prepare them, let them choose to visit and join rituals, reassure that it is not their fault, and involve schools.
+- Ask about cultural and religious practices (Hindu, Muslim, Sikh, Christian, Buddhist, Jain, Parsi, Jewish and others) rather than assuming; enable rituals within legal and safety limits; offer spiritual care.
+- Anticipatory grief is normal; grief models include Kübler-Ross, Worden's tasks, the dual process model and continuing bonds; offer bereavement follow-up and refer prolonged grief disorder (6 months or more in ICD-11).
+- Identify families at risk – exhausted carers, conflict, vulnerable members – and refer.
+
+## Check your understanding
+1. List six changes you would prepare a family to expect as death approaches.
+2. What practical matters should be discussed with the family?
+3. How can staff support family presence at the bedside?
+4. Why should children not be excluded, and why avoid saying "gone to sleep"?
+5. How does a 4-year-old understand death compared with a 10-year-old?
+6. Give examples of practices families of three different religions may request.
+7. Define anticipatory grief.
+8. Describe Worden's four tasks of mourning and the dual process model.
+9. What is prolonged grief disorder and which factors increase the risk of complicated grief?
+10. List five things to say or do, and two things to avoid, when supporting a bereaved family.
+
+## Answers
+1. Any six: more sleep and less response, reduced eating and drinking, breathing changes and pauses, noisy secretions, mottled cool skin, restlessness or confusion, and what the moment of death looks like.
+2. Who to call and when (including at night), preferred place of death, rituals and who performs them, organ/eye donation wishes, death certificate, mortuary and funeral arrangements, legal and financial matters.
+3. Open visiting and overnight stays, comfort facilities, involvement in care, encouraging goodbyes, allowing breaks with reassurance, alternatives such as video calls, and a staff companion when no family is present.
+4. Children sense that something is wrong and exclusion may cause confusion, fear or self-blame; "gone to sleep" can make them afraid of sleeping and suggests the person may wake up.
+5. A 4-year-old may think death is temporary and may believe they caused it; a 10-year-old understands it is permanent, universal and has biological causes.
+6. Examples: Hindu – Ganga jal and tulsi, chanting, cremation; Muslim – Shahada, facing Qibla, same-sex washing, early burial; Sikh – do not remove the five Ks or cut hair, prayers; Christian – anointing of the sick by a priest.
+7. Grief experienced before a death, as the family witnesses decline and prepares for the loss.
+8. Worden: accept the reality of the loss, process the pain, adjust to a world without the deceased, find an enduring connection while moving on. Dual process: healthy grief oscillates between loss-oriented and restoration-oriented activities.
+9. Persistent, intense yearning or preoccupation with the deceased with emotional pain lasting at least 6 months (ICD-11) and impairing function. Risks: sudden/traumatic death, death of a child, dependent or difficult relationship, prior mental illness, poor support, multiple losses, a distressing death.
+10. Listen, acknowledge the loss, use the person's name, give practical information, offer follow-up and support services; avoid clichés such as "I know how you feel" and "everything happens for a reason".
+
+=== Unit 4 – Care After Death: Study Notes
+## What you will learn in this unit
+- Verification and certification of death
+- Last offices (care of the body after death)
+- Respecting cultural and religious practices after death
+- Documentation and handling of property
+- Medico-legal deaths and the mortuary
+- Organ, tissue, eye and body donation – awareness
+
+> Why this matters to you: care does not end when the heart stops. The way staff treat the person's body, belongings and family in the first hours after death shows respect for the person who has died and deeply affects the family's grief. Getting the legal steps right also protects everyone involved.
+
+## 1. Verification and certification of death
+- **Verification of death** (also called **confirmation** or **pronouncement**) – confirming that death has occurred, by a trained person, using clinical examination.
+- **Certification of death** – completing the **legal certificate of the cause of death** (MCCD); this is done by a **registered medical practitioner** who attended the person or knows the cause.
+
+> In India: death is declared and certified by a **registered medical practitioner**. For institutional deaths the doctor completes **Form 4 (MCCD)**, and for non-institutional deaths **Form 4A**; the death is reported to the Registrar within **21 days** under the **Registration of Births and Deaths Act, 1969 (amended 2023)**. If the cause is unnatural or unknown, the case becomes a **medico-legal case** and the police are informed. In some countries (e.g. the UK), **registered nurses** may verify an expected death following local policy, but the cause is certified by a doctor (and, since 2024 in England and Wales, scrutinised by a **medical examiner**).
+
+- **Clinical criteria for verifying death after cardiorespiratory arrest** (Academy of Medical Royal Colleges, UK, 2008, widely used):
+  1. Observe the person for **a minimum of 5 minutes** to establish that **irreversible cardiorespiratory arrest** has occurred: **no central pulse** on palpation (carotid or femoral), **no heart sounds** on auscultation, **no breath sounds** and no respiratory effort. (ECG asystole or absent pulsatile flow on an arterial line can support this in hospital.)
+  2. After 5 minutes, confirm the **absence of**: **pupillary responses to light** (pupils fixed and usually dilated), **corneal reflexes**, and any **motor response to supra-orbital pressure**.
+  3. Record the **time of death** as the time these criteria are fulfilled.
+  4. Any return of cardiac or respiratory activity during the observation restarts the 5-minute period.
+- **Brain-stem death** (death by neurological criteria) – in ventilated ICU patients; **India: Transplantation of Human Organs and Tissues Act (THOTA), 1994** – certified by a **board of four medical experts** (including the registered medical practitioner in charge of the hospital, an independent specialist, a neurologist/neurosurgeon, and the doctor treating the patient), with **two sets of tests at least 6 hours apart**; brain-stem death is legally recognised as death.
+- **Expected vs unexpected death**:
+  - **Expected death** – anticipated as part of a known terminal illness, with a plan (often DNACPR) in place.
+  - **Unexpected or sudden death** – needs resuscitation decisions, urgent medical review and possibly an **MLC**.
+- **Informing the family**: if not present, telephone the main contact (as agreed earlier) – ideally a doctor or senior nurse; say clearly that the person has **died**; invite them to come in; offer support. If present, give them time and privacy.
+
+## 2. Last offices (care of the body after death)
+- **Last offices** – the **care given to the body after death**, which shows **respect**, maintains **dignity**, meets **religious and cultural** needs, protects **health and safety**, and prepares the body for viewing, the mortuary and the funeral.
+- **Before you start, check**:
+  - Has death been **verified** by the appropriate person and the time recorded?
+  - Is it an **MLC/police case** or likely to need a **post-mortem**? If yes – **do not remove tubes, lines, drains or catheters**; do not wash the body; leave everything in place, cap or spigot lines, and follow MLC policy.
+  - Is there a **known infection** requiring special precautions (e.g. a body bag, labelling "danger of infection")?
+  - **Family wishes and religious requirements** – some families wish to wash or prepare the body themselves; some religions require that only family or same-sex people touch the body.
+  - Are **organ/tissue/eye donation** wishes known? (Eye donation must be done within about **6 hours** – keep the eyes closed and cover them with moist gauze; raise the head slightly.)
+- **Equipment**: gloves, apron (PPE as required), bowl of warm water, soap, towels, wash cloths, clean sheets, gown/shroud or the family's chosen clothes, identification labels (**two**), absorbent pads, dressings and tape, comb, nail care items, property book/bags, documentation, body bag if required, mortuary card/form.
+- **Procedure (adapt to policy, culture and MLC status)**:
+  1. **Hand hygiene and PPE**; work in **pairs** where possible (dignity and safe handling); ensure **privacy** (screens, closed door).
+  2. **Allow the family time** with the person before and after, as they wish; explain what will be done; involve them if they want.
+  3. Lay the body **flat on its back** with **one pillow** under the head (to prevent pooling of blood in the face and to keep the mouth closed); straighten the limbs, arms by the sides (or as culture requires).
+  4. **Close the eyes** by gently pressing the eyelids for about 30 seconds; if they do not stay closed, place **moist gauze or cotton** on the lids.
+  5. **Close the mouth** – support the jaw with a **rolled towel or pillow** under the chin; avoid tight bandages that leave marks; replace dentures if possible (it is easier soon after death).
+  6. **Remove tubes and lines** (only if not an MLC/post-mortem case and per policy): remove IV cannulas, drains and catheters; apply pressure and **occlusive dressings** to leaking sites; leave tracheostomy/stoma bags clean and sealed or as policy states.
+  7. **Wash the body** (unless the family/religion requests otherwise); dry well; comb hair; shave a man only with family consent (and not if it is against custom); clean nails; clean the mouth.
+  8. **Pad** the perineum to absorb leakage; **do not pack** body orifices routinely (only if leakage requires, by trained staff).
+  9. **Jewellery and property**: remove jewellery **only with family agreement**, in the presence of a **witness**; record each item in the **property book/inventory** with a description (e.g. "yellow metal ring with white stone" – do not write "gold" or "diamond"); tape a wedding ring if the family wishes it to stay; hand over property to the next of kin against signature.
+  10. **Dress** the body in a gown, shroud or the family's chosen clothes.
+  11. **Identification**: attach **two identification labels** (e.g. **wrist and ankle**) showing the full name, UHID/MRN, date of birth, date and time of death, ward and (if required) infection risk; attach a third label to the outer sheet/body bag.
+  12. **Wrap** the body in a clean sheet (or body bag if required) and secure loosely.
+  13. **Transfer** the body to the **mortuary** with dignity, ideally **within about 1–4 hours** (cooling slows changes after death), using a covered trolley and a discreet route; complete the mortuary register.
+  14. **Clean the room/bed**; dispose of waste as biomedical waste; remove PPE; hand hygiene.
+  15. **Look after the family and colleagues** – offer a quiet space, refreshments, information leaflets and contact numbers.
+- **Changes after death to be aware of**:
+  - **Pallor** and loss of skin elasticity.
+  - **Cooling (algor mortis)** – the body cools gradually.
+  - **Hypostasis/livor mortis** – purple discolouration in dependent areas as blood settles (starts within about 30 minutes to 2 hours) – placing the body flat on its back helps.
+  - **Rigor mortis** – stiffening of muscles, usually starting **2–6 hours** after death, lasting about 24–48 hours – hence position the body soon after death.
+  - Leakage of fluids, sounds from air leaving the lungs when moving the body – warn colleagues and families.
+
+## 3. Cultural practices after death
+- Follow the family's wishes (Unit 3 examples), within legal and safety limits:
+  - **Hindu**: the family may wish to wash and dress the body, place the body with the head towards the north or east, apply sacred ash or sandalwood, and arrange cremation quickly; avoid removing sacred threads or religious items without permission.
+  - **Muslim**: close eyes and mouth, straighten the body, turn the face towards Qibla if possible, cover the body; **minimal handling by staff** (gloves, same-sex where possible); ritual washing by family; quick release for **burial**; explain the legal reasons if a post-mortem is required.
+  - **Sikh**: do not remove the five Ks; do not cut hair or beard; family will wash and dress the body.
+  - **Christian**: prayers by a priest; usually no special restrictions on staff handling.
+  - **Buddhist**: the body may be left undisturbed for some time for prayers.
+  - **Jewish**: minimal handling, the body not left alone, quick burial.
+- **Requests for rapid release** (common in several faiths): work with the doctor, mortuary and registrar to complete the **MCCD and paperwork quickly**; where a post-mortem is legally required, explain sensitively and help minimise delay.
+- **Viewing**: prepare the body and room (clean, tidy, dim light, chairs, tissues); a staff member stays nearby; allow time.
+
+## 4. Documentation after death
+- **In the medical record**: date and **exact time of death**; who **verified** death and the findings; who was present; whether the family was informed (by whom, when); whether a **DNACPR** order was in place; cause of death as certified; whether an **MLC** or post-mortem is required; organ/eye donation discussion; **last offices performed** (by whom); property handed over; time of transfer to the mortuary.
+- **Death summary** and **MCCD (Form 4/4A)**.
+- **Hospital registers**: **death register** (ward and hospital), **mortuary register** (body in and out, receiving person, identity), **property register**.
+- **Notifications**: the consultant, the family doctor/primary care team (where relevant), the **Registrar of Births and Deaths** (through the hospital's registration unit, within 21 days), the police (MLC), and the infection-control team (notifiable infections).
+- **Handover of the body**: release to the next of kin or authorised funeral service after verifying **identity and authorisation**; record the name, relationship and ID of the receiving person, date and time, and their signature; give the family the **death certificate/MCCD copy** as per process.
+- **Bereavement information**: leaflets on what to do after a death, registration, funeral services, support groups.
+
+## 5. Medico-legal deaths and the mortuary
+- **When a death is a medico-legal case** (examples): death due to **accident, injury, burns, poisoning, suicide, homicide, assault, custodial death**, death **within 24 hours of admission** in some hospital policies where the cause is unclear, death under **anaesthesia or during surgery** (if unexpected), **dowry deaths** (within 7 years of marriage under suspicious circumstances), **brought-dead** cases with unclear cause, and deaths where there is a **complaint of negligence**.
+- **Steps**: inform the **police** in writing; do **not** remove tubes, lines or dressings; do not wash the body; preserve clothing and belongings; the body goes to the mortuary for **inquest** (by the police or magistrate, under **BNSS 2023**, which replaced the CrPC) and **post-mortem examination**; the MCCD is not issued by the treating doctor in such cases – the cause is recorded after the post-mortem.
+- **Mortuary care**: refrigerated storage (about **2–4 °C** for short-term), identification checks at every transfer, infection control, security, dignity of the body, records of entry and release.
+
+## 6. Organ, tissue, eye and body donation – awareness
+- **Organ donation** can save or transform many lives: one deceased donor may donate **heart, lungs, liver, kidneys, pancreas and intestines**, and **tissues** such as **corneas (eyes), skin, heart valves, bone and tendons**.
+- **Types of deceased donation**:
+  - **Donation after brain-stem death (DBD)** – the most common in India; organs are kept functioning by a ventilator until retrieval.
+  - **Donation after circulatory death (DCD)** – after the heart stops (developed in several countries; limited in India).
+- **Tissue donation** – possible after **circulatory death** for many patients; **eye (cornea) donation** within **about 6 hours** of death, regardless of age, spectacles or cataract surgery (with some exclusions, e.g. certain infections).
+- **Body donation** – donation of the whole body to a **medical college** for teaching and research, under the state **Anatomy Acts**; usually not possible if a post-mortem has been done or organs donated (check college rules).
+
+> In India: the **Transplantation of Human Organs and Tissues Act (THOTA), 1994** (amended **2011**; Rules **2014**) regulates donation; the **National Organ and Tissue Transplant Organisation (NOTTO)** coordinates donation nationally with regional (ROTTO) and state (SOTTO) organisations. Hospitals with ICUs are expected to **identify potential brain-stem-dead donors** and to **request donation** from families (**"required request"** under the 2014 Rules), through trained **transplant coordinators**. People can **pledge** to donate online through NOTTO; the **family's consent** is still sought at the time of death. Eye donation is promoted through eye banks under the **National Programme for Control of Blindness and Visual Impairment**.
+
+- **Health worker's role**:
+  - Know the hospital's **donation policy** and how to contact the **transplant/eye bank coordinator**.
+  - Do **not** make promises or pressure families; the **specially trained coordinator or doctor** makes the request.
+  - Support families with accurate information; dispel myths (e.g. "the body will be disfigured" – retrieval is done surgically with respect, and the body is returned for the funeral; most major religions support donation).
+  - For eye donation: close the eyes, place moist gauze over them, switch off fans over the head, raise the head slightly, inform the eye bank quickly.
+
+## Summary
+- Verification confirms death (5 minutes of observation for absent pulse, heart sounds and breathing, then absent pupillary, corneal and motor responses); certification of cause is by a doctor (Forms 4/4A in India, registered within 21 days); brain-stem death under THOTA requires a four-member board and two tests 6 hours apart.
+- Last offices: check MLC/post-mortem status, infection and family wishes; lay the body flat, close eyes and mouth, remove lines only if permitted, wash, pad, record property with a witness, dress, attach two ID labels, wrap and transfer to the mortuary within about 1–4 hours.
+- Respect cultural practices and support rapid release where needed; prepare for viewing.
+- Document time of death, verifier, notification, last offices, property and transfer; complete the death summary, MCCD and registers; hand over the body only to verified persons.
+- MLC deaths require police intimation, no removal of lines or washing, inquest and post-mortem.
+- Organs, tissues and eyes (within about 6 hours) can be donated; body donation goes to medical colleges; NOTTO and THOTA govern donation in India; coordinators make requests.
+
+## Check your understanding
+1. Distinguish verification and certification of death.
+2. Describe the clinical criteria for verifying death after cardiorespiratory arrest.
+3. How is brain-stem death certified in India?
+4. What must you check before starting last offices?
+5. List the main steps of last offices.
+6. Why should property be described as "yellow metal" rather than "gold"?
+7. When does rigor mortis begin, and why does it matter?
+8. What must be documented after a death?
+9. Give six examples of medico-legal deaths and the steps to follow.
+10. What is the health worker's role in organ and eye donation?
+
+## Answers
+1. Verification confirms that death has occurred by clinical examination; certification is the legal statement of the cause of death completed by a registered medical practitioner.
+2. Observe for at least 5 minutes for absent central pulse, heart sounds, breath sounds and respiratory effort; then confirm absent pupillary light response, corneal reflexes and motor response to supra-orbital pressure; record the time.
+3. By a board of four medical experts under THOTA 1994, with two sets of tests at least 6 hours apart.
+4. That death has been verified, whether it is an MLC or post-mortem case, infection risk, family and religious wishes, and donation wishes.
+5. Hand hygiene and PPE, privacy, time for family, lay flat with one pillow, close eyes and mouth, remove lines if permitted, wash and groom, pad, record and hand over property with a witness, dress, attach two ID labels, wrap, transfer to mortuary, clean, and support the family.
+6. Staff cannot verify the material; describing what is seen avoids disputes and accusations.
+7. Usually 2–6 hours after death; the body should be positioned and prepared before stiffening occurs.
+8. Time of death, verifier and findings, who was present, family notification, DNACPR status, cause of death, MLC/post-mortem status, donation discussion, last offices, property handover and mortuary transfer, plus death summary, MCCD and registers.
+9. Any six: accidents, injuries, burns, poisoning, suicide, homicide/assault, custodial deaths, unexpected deaths during surgery, dowry deaths, brought-dead with unclear cause, alleged negligence. Steps: inform police in writing, do not remove lines or wash the body, preserve clothing, send to the mortuary for inquest and post-mortem.
+10. Know the policy and coordinator contacts, never pressure families, let trained coordinators make the request, give accurate information and dispel myths, and for eye donation keep the eyes closed under moist gauze, switch off fans, raise the head and inform the eye bank quickly.
+
+=== Unit 5 – Self-Care for Staff: Study Notes
+## What you will learn in this unit
+- The emotional impact of caring for dying people
+- Compassion fatigue, moral distress and burnout
+- Debriefing after deaths and difficult events
+- Reflection and reflective practice
+- Peer support, supervision and organisational support
+- Personal strategies to stay well
+
+> Why this matters to you: caring for dying people and their families is meaningful work, but it can also be exhausting. Staff who are supported are kinder, safer and stay longer in their jobs. Looking after yourself is not selfish – it is part of being a good health professional.
+
+## 1. Emotional impact
+- **Common feelings** after caring for a dying person: **sadness**, **grief** (especially for patients known for a long time, children, or people of similar age), **helplessness**, **guilt** ("could I have done more?"), **anger** (at the illness, the system, or the family), **relief** that suffering has ended, and sometimes **satisfaction** at having given good care.
+- **Situations that are particularly hard**: deaths of **children and young people**, **sudden or traumatic deaths**, deaths with **poorly controlled symptoms**, **conflict with families**, deaths during **pandemics or disasters**, **many deaths in a short time**, situations that remind staff of their **own losses**, and the death of a **colleague**.
+- **Cumulative grief** – repeated losses without time to process them build up over time.
+- **Recognising your own reactions** is normal and healthy; health workers are human.
+
+## 2. Compassion fatigue, moral distress and burnout
+| Concept | Meaning | Signs |
+|---|---|---|
+| **Compassion fatigue** (secondary traumatic stress) | Emotional and physical exhaustion from repeatedly caring for people who are suffering, reducing the capacity for empathy | Numbness, irritability, intrusive thoughts about patients, avoidance, sleep problems |
+| **Moral distress** | Knowing the right thing to do but being **prevented** from doing it (e.g. by policies, lack of resources, hierarchy, families' demands) | Frustration, anger, guilt, feeling powerless; may lead staff to leave |
+| **Burnout** (WHO ICD-11 – an **occupational phenomenon**, code QD85) | Results from **chronic workplace stress** that has not been successfully managed; three dimensions (**Maslach**): **emotional exhaustion**, **depersonalisation/cynicism** (feeling distant from or negative about patients and work), and **reduced sense of accomplishment** | Exhaustion, cynicism, mistakes, absenteeism, low morale, physical symptoms |
+| **Compassion satisfaction** | The pleasure and meaning from doing caring work well | Pride, sense of purpose – protects against burnout |
+- **Risk factors**: heavy workload, long shifts, staff shortages, lack of control, poor team relationships, lack of recognition, lack of training in palliative care, personal stressors, perfectionism.
+- **Consequences**: poorer quality of care, **more errors**, less empathy, staff illness, depression, substance misuse, **leaving the profession**.
+- **Warning signs to act on**: persistent low mood, hopelessness, thoughts of self-harm, drinking more alcohol, inability to switch off, dread of going to work – **seek help early** (supervisor, occupational health, counsellor, doctor; in India, **Tele-MANAS 14416** offers free, confidential mental health support).
+
+## 3. Debriefing
+- **Debriefing** – a structured, supportive conversation after a death or a difficult event, to **share experiences, learn and support each other**.
+- **Types**:
+  - **Hot debrief** – immediately or soon after the event (e.g. 5–15 minutes after a resuscitation or traumatic death) – brief, focused on immediate feelings, safety and urgent learning; facilitated by a senior team member.
+  - **Cold debrief** – hours to days later – a longer, reflective discussion of what happened, what went well, what could be improved, and how staff are coping.
+- **Principles**:
+  - **Voluntary**, **confidential** and **non-judgemental** – the aim is **learning and support, not blame**.
+  - Led by a **trained facilitator**; everyone involved can attend, including students and support staff.
+  - **Structure (example)**: what happened (facts), what we felt, what went well, what was difficult, what we learned, what support is needed, actions.
+  - Respect people who do not wish to talk.
+  - **Note**: single-session compulsory "psychological debriefing" after trauma is **not recommended** to prevent PTSD (WHO, NICE); supportive team debriefs and **psychological first aid** with access to further help are preferred.
+- **Example tools**: the **TALK** framework (Target, Analysis, Learning points, Key actions) and **STOP5** (Summarise, Things that went well, Opportunities to improve, Points to action, and a 5-minute format) used in many hospitals.
+
+## 4. Reflection and reflective practice
+- **Reflection** is **thinking carefully about an experience** to understand it better and learn from it. **Reflective practice** is a **habit** of reflection, used to improve care and personal growth; it is required for professional revalidation in many countries (e.g. the UK NMC).
+- **Gibbs' Reflective Cycle (1988)** – six stages:
+| Stage | Question |
+|---|---|
+| **1. Description** | What happened? |
+| **2. Feelings** | What was I thinking and feeling? |
+| **3. Evaluation** | What was good and bad about the experience? |
+| **4. Analysis** | What sense can I make of the situation? What helped or hindered? (link to knowledge/guidelines) |
+| **5. Conclusion** | What else could I have done? What have I learned? |
+| **6. Action plan** | If it happened again, what would I do? What will I learn or change? |
+- **Other models**: **Driscoll's "What? So what? Now what?"**, **Johns' model of structured reflection**, **Schön's** reflection-in-action and reflection-on-action.
+- **Ways to reflect**: a **reflective diary/journal**, discussion with a mentor, group reflection, **Schwartz Rounds** (structured multidisciplinary forums – started in the USA by the Schwartz Center, now widely used in the UK – where staff share the **emotional and social** experience of their work, not clinical problem-solving), **death and dying review meetings**, and writing a reflective account for a portfolio.
+- **Benefits**: learning, improved care, emotional processing, resilience, and recognising good work.
+- **Confidentiality**: do not include identifiable patient details in reflective writing.
+
+## 5. Peer support and organisational support
+- **Peer support** – colleagues supporting each other informally (a kind word, a cup of tea, asking "**how are you, really?**") and formally (trained **peer supporters**, buddy systems, support groups).
+- **Clinical supervision** – regular protected time with an experienced practitioner to discuss work, emotions and professional development.
+- **Organisational responsibilities**:
+  - Safe **staffing levels** and reasonable **shift patterns**; breaks and rest areas.
+  - **Training** in palliative and end-of-life care, communication and self-care.
+  - Access to **employee assistance programmes (EAP)**, occupational health and **confidential counselling**.
+  - A **just and learning culture** (no blame for honest mistakes).
+  - Opportunities to attend **memorial services** or remembrance events; time to attend a patient's funeral if appropriate.
+  - **Recognition** of staff – thank-you cards from families shared, celebration of good care.
+  - Monitoring staff well-being (surveys) and acting on results.
+- **Professional boundaries** – caring deeply while maintaining boundaries (e.g. not sharing personal phone numbers, not taking gifts against policy, not becoming over-involved) protects staff and families.
+
+## 6. Personal strategies to stay well and avoid burnout
+- **Physical**: adequate **sleep**, regular **meals**, **hydration**, **physical activity** (walking, yoga), limit caffeine and avoid alcohol or drugs to cope.
+- **Psychological**: recognise stress signs early; **mindfulness**, breathing exercises, meditation; set **realistic expectations** (you cannot fix everything); celebrate small successes; take **leave** and use it to rest.
+- **Social**: time with family and friends; hobbies; talk about feelings with trusted people (without breaching confidentiality).
+- **Meaning and spirituality**: reflect on the value of your work; prayer, faith or personal rituals (e.g. a moment of silence after a death, lighting a lamp).
+- **Work habits**: take breaks; ask for help; prioritise; learn to say no when overloaded; "**leave work at work**" rituals (changing clothes, a short walk before going home).
+- **Self-compassion** – treat yourself with the same kindness you give to patients; mistakes are opportunities to learn.
+- **A simple self-care plan**: write down your warning signs, what helps you, who you can talk to, and when you will seek professional help.
+
+## Summary
+- Caring for dying people brings sadness, grief, guilt, helplessness and satisfaction; child, sudden, traumatic and repeated deaths are especially hard; cumulative grief builds over time.
+- Compassion fatigue, moral distress and burnout (ICD-11 occupational phenomenon: exhaustion, depersonalisation, reduced accomplishment) harm staff and care quality; compassion satisfaction protects; seek help early (Tele-MANAS 14416 in India).
+- Hot and cold debriefs are voluntary, confidential, non-judgemental and focused on learning and support; compulsory single-session psychological debriefing is not recommended.
+- Reflection (Gibbs' cycle: description, feelings, evaluation, analysis, conclusion, action plan; Driscoll; Schön) and Schwartz Rounds help staff learn and process emotions.
+- Peer support, clinical supervision and organisational measures – staffing, training, EAPs, just culture, remembrance and recognition – support staff, along with professional boundaries.
+- Personal strategies: sleep, food, exercise, mindfulness, social support, meaning, breaks, self-compassion and a written self-care plan.
+
+## Check your understanding
+1. List six feelings staff may have after a patient dies and four situations that are especially hard.
+2. Distinguish compassion fatigue, moral distress and burnout.
+3. What are the three dimensions of burnout?
+4. What are the consequences of burnout for patients and staff?
+5. Compare hot and cold debriefs and list four principles of debriefing.
+6. Describe the six stages of Gibbs' Reflective Cycle.
+7. What are Schwartz Rounds?
+8. List five things an organisation should do to support staff.
+9. Give eight personal self-care strategies.
+10. What should a personal self-care plan include?
+
+## Answers
+1. Feelings: sadness, grief, helplessness, guilt, anger, relief, satisfaction. Hard situations: deaths of children, sudden or traumatic deaths, poorly controlled symptoms, family conflict, many deaths in a short time, deaths reminding staff of their own losses.
+2. Compassion fatigue – exhaustion from repeated exposure to suffering, reducing empathy; moral distress – knowing the right action but being prevented from taking it; burnout – a result of chronic unmanaged workplace stress.
+3. Emotional exhaustion, depersonalisation/cynicism, and reduced sense of personal accomplishment.
+4. Poorer care, more errors, less empathy, staff illness, depression, substance misuse, absenteeism and staff leaving.
+5. Hot debriefs are brief, immediately after the event, focused on feelings, safety and urgent learning; cold debriefs are later, longer and reflective. Principles: voluntary, confidential, non-judgemental, facilitated, inclusive, focused on learning and support.
+6. Description, Feelings, Evaluation, Analysis, Conclusion, Action plan.
+7. Structured multidisciplinary forums where staff share the emotional and social experience of caring work, rather than solving clinical problems.
+8. Any five: safe staffing and shifts, breaks and rest areas, training, EAP and counselling, a just culture, remembrance events, recognition, monitoring well-being.
+9. Any eight: sleep, regular meals and water, exercise or yoga, avoiding alcohol to cope, mindfulness and breathing, realistic expectations, leave, social time and hobbies, talking to trusted people, faith or rituals, breaks, asking for help, self-compassion.
+10. Your warning signs, what helps you, who you can talk to, and when and where to seek professional help.
+
+=== Practical Guide – End-of-Life Care
+## How to use this guide
+Complete these activities in skills labs, hospital wards, hospices or home-care visits under supervision. Use manikins and role-play where real situations are not appropriate. Always respect the dignity, culture and privacy of patients and families. Your supervisor signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Last offices demonstration
+- ★ Checks verification of death, MLC/post-mortem status, infection risk, family wishes and donation wishes before starting.
+- ★ Performs last offices on a manikin with a partner: privacy, positioning, closing eyes and mouth, managing lines per policy, washing, padding, dressing, two ID labels, wrapping and dignified transfer.
+- ★ Records property with a witness using neutral descriptions and completes the property book.
+- Explains adaptations for at least three religious or cultural traditions and for an MLC death.
+
+## 2. Comfort-care plan
+- ★ Assesses a dying patient (or case scenario) for pain (including PAINAD/Abbey), breathlessness, secretions, agitation, mouth, skin, bladder and bowels, and family needs.
+- ★ Writes an individual comfort-care plan covering mouth care, positioning, pressure areas, hygiene, symptom observation, hydration and nutrition decisions, and family support.
+- Demonstrates mouth care on a manikin and teaches a family member to give it.
+- Explains anticipatory medicines and the observations to report.
+
+## 3. Family communication role-play
+- ★ Explains to a "family" (role-play) that their relative is likely to die in the next few days, using the SPIKES approach, clear words and empathy.
+- Prepares a family for what to expect, including changes in breathing and the moment of death.
+- Talks with a "child" about a dying grandparent using honest, age-appropriate language.
+- Responds to common questions ("How long?", "Should he have a drip?", "Is she in pain?").
+
+## 4. Death documentation exercise
+- ★ Completes, for a case scenario, the death note, notification record, last offices record, property record and mortuary transfer details.
+- Identifies the parts of an MCCD (Form 4) and explains who completes it and the 21-day reporting rule.
+- Identifies which scenarios are medico-legal and lists the steps.
+- Writes a short reflective account (using Gibbs' cycle) on caring for a dying person, without identifying details.
+
+## Self-check: am I ready?
+- I can recognise the signs that a person may be dying and explain them to families.
+- I can provide comfort care – mouth care, positioning, skin care, secretions, pain and agitation – and know when to report.
+- I can support families, including children, and respect cultural and religious needs.
+- I can perform last offices correctly and complete documentation, including in MLC situations.
+- I understand organ and eye donation basics and my role.
+- I know how to look after my own well-being and where to get support.

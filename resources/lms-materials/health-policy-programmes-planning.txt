@@ -1,0 +1,744 @@
+SUBJECT: Health Policy, Programmes & Planning
+
+=== Unit 1 – Health Policy: Study Notes
+## What you will learn in this unit
+- What a health policy is and how policies are made
+- The National Health Policy 2017 (and earlier policies)
+- Population policy
+- Nutrition policy
+- Mental health policy
+- Global health policy – WHO and international frameworks
+
+> Why this matters to you: policies decide which services exist, who pays for them and who can use them. The free medicines at a health centre, the ASHA in a village and the insurance card in a patient's pocket all exist because of policy decisions. Health workers who understand policy can explain entitlements, contribute to planning and advocate for better care.
+
+## 1. What is health policy?
+- **Health policy (WHO)** – "decisions, plans and actions that are undertaken to achieve specific health care goals within a society". A policy defines a **vision** for the future, sets **priorities and the roles** of different groups, and builds consensus.
+- **Policy, programme and plan**:
+| Term | Meaning | Example |
+|---|---|---|
+| **Policy** | A statement of goals, principles and broad directions | National Health Policy 2017 |
+| **Programme** | An organised set of activities to achieve policy goals for a specific problem | National TB Elimination Programme |
+| **Plan** | A detailed, time-bound arrangement of activities, resources and responsibilities | District Health Action Plan 2026–27 |
+| **Scheme** | A specific government intervention with defined benefits and eligibility | Janani Suraksha Yojana |
+| **Law/Act** | Legally binding rules | Mental Healthcare Act 2017 |
+- **The policy cycle** (simplified): **agenda setting** (a problem gains attention) → **policy formulation** (options analysed, consultation) → **decision/adoption** → **implementation** (programmes, budgets, guidelines) → **monitoring and evaluation** → revision.
+- **The health policy triangle (Walt and Gilson, 1994)** – to understand a policy, look at its **content** (what it says), **context** (political, economic, social factors), **process** (how it was made and implemented) and **actors** (government, professionals, industry, civil society, international agencies, the public).
+- **In India**, health is a **State subject** (Seventh Schedule, List II – public health, hospitals and dispensaries), while subjects such as **population control and family planning**, **medical education**, **prevention of infectious diseases spreading between states** and **drugs** are in the **Concurrent List**. The **Union Ministry of Health and Family Welfare (MoHFW)** sets national policies and funds programmes; **States** implement them.
+
+## 2. History of national health policies in India
+- **Bhore Committee (Health Survey and Development Committee, 1946)** – laid the foundation of India's public health system: **integration of preventive and curative services**, primary health centres for every 40,000 population (short-term), the **"three-month course"** for doctors in social and preventive medicine; **no one should be denied care because of inability to pay**.
+- Later committees: **Mudaliar (1962)**, **Chadah (1963)**, **Mukherji (1965, 1966)**, **Jungalwalla (1967 – integration)**, **Kartar Singh (1973 – multipurpose workers)**, **Shrivastav (1975 – community health volunteers)**.
+- **National Health Policy 1983** – the first NHP, inspired by **Alma-Ata (1978)** – "**Health for All by 2000**" through **primary health care**, community participation, a network of sub-centres and PHCs, and private/voluntary sector involvement.
+- **National Health Policy 2002** – increased public spending targets, decentralisation, strengthening of disease programmes, use of the private sector, focus on equity.
+- **National Health Policy 2017** – the current policy (below).
+
+## 3. National Health Policy 2017
+- **Goal**: "the attainment of the **highest possible level of health and well-being for all at all ages**, through a **preventive and promotive health care orientation** in all developmental policies, and **universal access to good quality health care services** without anyone having to face **financial hardship** as a consequence."
+- **Key principles**: professionalism, integrity and ethics; equity; affordability; universality; patient-centred and quality care; accountability; inclusive partnerships; pluralism (including AYUSH); decentralisation; dynamism and adaptiveness.
+- **Key policy thrusts**:
+  - **Comprehensive primary health care** through **Health and Wellness Centres** (now **Ayushman Arogya Mandirs**) – allocating **up to two-thirds or more of resources to primary care**.
+  - **Assured free drugs, diagnostics and emergency care** in public facilities.
+  - **Strategic purchasing** of secondary and tertiary care from public and private providers (leading to **PM-JAY**).
+  - **Raise public health expenditure to 2.5 % of GDP** by **2025**; **States to spend more than 8 %** of their budgets on health by 2020.
+  - Reduce **out-of-pocket expenditure** and catastrophic spending (by 25 % by 2025).
+  - Focus on **NCDs**, mental health, **health of the elderly**, **AYUSH** integration, **digital health**, **human resources** (nurses, mid-level providers), **public health cadre**, **medical education**, quality (accreditation), regulation, and **inter-sectoral action** on social determinants (**Swasthya Nagrik Abhiyan** – a social movement for health).
+- **Selected targets of NHP 2017**:
+| Area | Target |
+|---|---|
+| **Life expectancy** | Increase from 67.5 to **70 years by 2025** |
+| **Total fertility rate** | **2.1** at national and sub-national levels **by 2025** |
+| **Under-five mortality** | **23 per 1,000 live births by 2025** |
+| **Maternal mortality ratio** | **100 per 100,000 live births by 2020** |
+| **Infant mortality rate** | **28 by 2019** |
+| **Neonatal mortality** | **16 by 2025**; stillbirth rate single digit by 2025 |
+| **Disease elimination** | Leprosy elimination by 2018, **kala-azar and lymphatic filariasis** by 2017 (in endemic pockets); **TB** – cure rate above 85 % and elimination as a public health problem by 2025; HIV 90:90:90 |
+| **NCDs** | Reduce **premature mortality** from cardiovascular disease, cancer, diabetes or chronic respiratory disease by **25 % by 2025**; reduce tobacco use by 15 % by 2020 and 30 % by 2025 |
+| **Health finance** | Public health expenditure **2.5 % of GDP by 2025** |
+| **Health systems** | Availability of paramedics and doctors as per IPHS norms in high-priority districts by 2020; functional Health and Wellness Centres; district-level electronic databases by 2020 |
+- **Progress (examples)**: MMR fell to about **97 per 100,000 live births (SRS 2018–20)** and about **93 (SRS 2019–21)**; U5MR about **32** and IMR about **28** (SRS 2020); TFR **2.0** (NFHS-5, 2019–21) – below replacement; government health expenditure rose but remained below the 2.5 % target (about **1.84 % of GDP** in 2021–22, National Health Accounts).
+
+## 4. Population policy
+- India was the **first country in the world** to launch an official **National Family Planning Programme (1952)**.
+- **Phases**: clinic-based approach (1950s) → extension approach (1960s) → target-based and **coercive sterilisation during the Emergency (1975–77)**, which caused a backlash → renamed **Family Welfare Programme (1977)** → **target-free approach (1996)** → **Reproductive and Child Health (RCH) Programme (1997)** after the **International Conference on Population and Development (ICPD), Cairo, 1994**, which shifted focus from demographic targets to **reproductive rights, choice and women's empowerment**.
+- **National Population Policy (NPP) 2000**:
+  - **Immediate objective** – address the **unmet need for contraception**, health care infrastructure and health personnel, and provide integrated service delivery for basic reproductive and child health care.
+  - **Medium-term objective** – bring the **TFR to replacement level (2.1) by 2010**.
+  - **Long-term objective** – achieve a **stable population by 2045**, consistent with economic growth, social development and environmental protection.
+  - **14 national socio-demographic goals** – e.g. make school education free and compulsory up to age 14; reduce IMR below 30 and MMR below 100; universal immunisation; delay marriage of girls (not before 18, preferably after 20); 80 % institutional deliveries; universal access to information and contraception; 100 % registration of births, deaths, marriages and pregnancies; contain communicable diseases; integrate ISM (AYUSH); promote small family norm; converge services.
+  - Created the **National Commission on Population (2000)**, chaired by the Prime Minister, and **Jansankhya Sthirata Kosh** (National Population Stabilisation Fund).
+- **Current approach**: voluntary, rights-based family planning with an **expanded basket of choices** – condoms, oral pills (including **Chhaya – centchroman**, a weekly non-hormonal pill), **injectable MPA (Antara)**, IUCDs (including **post-partum IUCD**), sterilisation (female and **non-scalpel vasectomy**), emergency contraception; **Mission Parivar Vikas (2016)** in high-fertility districts; **FP-LMIS** for supplies; compensation for sterilisation acceptors; **FP 2030** commitments.
+- **Outcome**: India's TFR fell from about **5.9 (1950s)** to **2.0 (NFHS-5)**; 31 states/UTs have reached replacement-level fertility, though some states (e.g. Bihar, Uttar Pradesh, Jharkhand, Meghalaya, Manipur) remain above it. India became the **world's most populous country in 2023** (UN estimates).
+- **Demographic transition** – India is moving through the later stages (falling birth and death rates); the "**demographic dividend**" (a large working-age population) is a window of opportunity that requires investment in health, education and jobs; **population ageing** is the next challenge.
+
+## 5. Nutrition policy
+- **National Nutrition Policy (1993)** – adopted by the Department of Women and Child Development; recognised **malnutrition as a multi-sectoral problem** and proposed **direct interventions** (nutrition for vulnerable groups – ICDS, fortification, micronutrient programmes, nutrition education) and **indirect, long-term institutional and structural changes** (food security, land reform, public distribution, health and family welfare, women's status, literacy, prevention of food adulteration, nutrition surveillance).
+- **National Plan of Action on Nutrition (1995)** – put the policy into action across ministries.
+- **National Food Security Act (2013)** – a **legal right** to subsidised food grains for about **two-thirds of the population** (75 % rural, 50 % urban) through the **Targeted Public Distribution System** (**5 kg per person per month**; **35 kg per Antyodaya household**), maternity benefit of at least **₹6,000**, and meals for children (ICDS and mid-day meals); since 2023, food grains are **free** under **PM Garib Kalyan Anna Yojana**.
+- **National Nutrition Strategy (NITI Aayog, 2017)** – a framework for "**Kuposhan Mukt Bharat**" (malnutrition-free India) by 2022, linked to the **POSHAN Abhiyaan (2018)**.
+- **Mission Saksham Anganwadi and Poshan 2.0 (2021)** – merged nutrition programmes; emphasis on diet diversity, **millets** (International Year of Millets **2023**), fortification and real-time monitoring (Poshan Tracker).
+- **Global**: **WHA Global Nutrition Targets 2025** (extended to 2030), **UN Decade of Action on Nutrition (2016–2025)**, **SDG 2 (Zero Hunger)**.
+
+## 6. Mental health policy
+- **National Mental Health Programme (NMHP, 1982)** – aimed to ensure availability of minimum mental health care for all, integrate mental health into general health care, and promote community participation; **District Mental Health Programme (DMHP, 1996)** – a district team (psychiatrist, psychologist, psychiatric social worker, nurse) providing outpatient and inpatient care, outreach, training of general health staff and awareness.
+- **National Mental Health Policy (2014)** – India's **first** mental health policy, "**New Pathways, New Hope**":
+  - **Vision**: promote mental health, prevent mental illness, enable recovery, **destigmatise** and ensure socio-economic inclusion of persons affected, by providing **accessible, affordable and quality** health and social care to all through their lifespan, within a **rights-based framework**.
+  - **Values and principles**: equity, justice, integrated and evidence-based care, quality, a participatory approach, a rights-based approach.
+  - Focus on **suicide prevention**, vulnerable groups (homeless, children, older people, disaster-affected), human resources, community-based services, research.
+- **Mental Healthcare Act, 2017** (in force **May 2018**) – replaced the Mental Health Act 1987; aligned with the **UN Convention on the Rights of Persons with Disabilities (UNCRPD)**:
+  - **Right to access mental health care** (Section 18) – affordable, good-quality services from government-run or funded facilities.
+  - **Advance directives** and **nominated representatives**.
+  - **Decriminalisation of attempted suicide** – a person who attempts suicide is presumed to be under severe stress and shall not be punished (Section 115); the government must provide care and rehabilitation.
+  - **Ban on electroconvulsive therapy without anaesthesia** and on ECT for minors (except with special approval); restrictions on chaining and seclusion.
+  - **Mental health review boards** and **State/Central Mental Health Authorities**; insurers must cover mental illness on the same basis as physical illness (Section 21(4)).
+- **National Suicide Prevention Strategy (2022)** – the first national strategy; aims to **reduce suicide mortality by 10 % by 2030**.
+- **Tele-MANAS (2022)** – national tele-mental health service (**14416** or 1-800-891-4416).
+- **Global**: **WHO Comprehensive Mental Health Action Plan 2013–2030**; the **WHO Special Initiative for Mental Health (2019–2023)**; mental health in SDG target 3.4.
+
+## 7. Other important health-related policies and laws in India (overview)
+| Policy / Act | Year | Key point |
+|---|---|---|
+| **National Policy for Older Persons** | 1999 (National Policy for Senior Citizens drafts later) | Financial security, health care, shelter, welfare of older people; **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** |
+| **Rights of Persons with Disabilities Act** | 2016 | 21 categories of disability; rights to health, education, employment, accessibility |
+| **National Blood Policy** | 2002 | Safe, voluntary, non-remunerated blood donation |
+| **National Policy on AYUSH / National AYUSH Mission** | 2002 / 2014 | Integration of traditional systems |
+| **Cigarettes and Other Tobacco Products Act (COTPA)** | 2003 | Ban on smoking in public places, advertising, sales to minors and near schools; health warnings |
+| **Clinical Establishments Act** | 2010 | Registration and minimum standards of clinical establishments (adopted by many states) |
+| **National Medical Commission Act** | 2019 | Replaced the MCI with the NMC for regulation of medical education and practice |
+| **National Commission for Allied and Healthcare Professions Act** | 2021 | Regulation and standards for allied and healthcare professionals (including medical laboratory, radiology, physiotherapy and other professions) |
+| **Epidemic Diseases Act (amended)** | 1897 (2020 amendment) | Powers in epidemics; protection of health workers from violence |
+| **Digital Personal Data Protection Act** | 2023 | Protection of digital personal data, including health data |
+
+## 8. Global health policy – WHO and international frameworks
+- **World Health Organization (WHO)** – the **UN specialised agency for health**, established on **7 April 1948** (celebrated as **World Health Day**); headquarters in **Geneva**; **194 Member States**.
+  - **Constitution** – defines health as "a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity", and declares that "the enjoyment of the highest attainable standard of health is one of the fundamental rights of every human being".
+  - **Structure**: the **World Health Assembly (WHA)** – the supreme decision-making body of all Member States, meeting every May; the **Executive Board** (34 technically qualified members); the **Secretariat** headed by the **Director-General**; **six regional offices** – Africa (Brazzaville), Americas (Washington DC – PAHO), **South-East Asia (New Delhi – SEARO, which includes India)**, Europe (Copenhagen), Eastern Mediterranean (Cairo), Western Pacific (Manila).
+  - **Functions**: setting **norms and standards** (e.g. essential medicines list, ICD, guidelines), **technical support** to countries, monitoring health trends, **coordinating emergency response**, research agenda, and **convening international agreements**.
+- **Key global health policy milestones**:
+| Year | Milestone |
+|---|---|
+| 1948 | WHO Constitution in force; WHO founded |
+| 1978 | **Declaration of Alma-Ata** – primary health care as the key to **Health for All** |
+| 1986 | **Ottawa Charter** for Health Promotion |
+| 2000 | **Millennium Development Goals (MDGs)** – 8 goals to 2015 (three directly on health: child mortality, maternal health, HIV/malaria/other diseases) |
+| 2003 | **WHO Framework Convention on Tobacco Control (FCTC)** – the first international health treaty (in force 2005; India ratified in 2004) |
+| 2005 | Revised **International Health Regulations (IHR)** adopted (in force 2007) |
+| 2015 | **Sustainable Development Goals (SDGs)** adopted – 17 goals to 2030 |
+| 2018 | **Declaration of Astana** – renewed commitment to primary health care |
+| 2019 | WHO 13th General Programme of Work – "**triple billion**" targets (1 billion more people benefiting from **UHC**, 1 billion better **protected from health emergencies**, 1 billion enjoying **better health and well-being**) |
+| 2024 | IHR amendments adopted (including a new "**pandemic emergency**" alert level) |
+| 2025 | **WHO Pandemic Agreement** adopted by the World Health Assembly (May 2025); WHO **14th General Programme of Work (2025–2028)** begins |
+- **Health in All Policies (Helsinki, 2013)** – an approach that systematically considers the **health implications of decisions in all sectors** (transport, agriculture, housing, education, environment).
+- **Universal Health Coverage (UHC)** – all people have access to the full range of quality health services they need, **when and where they need them, without financial hardship**; UN **High-Level Political Declarations on UHC** (2019, 2023); **UHC Day – 12 December**.
+
+## Summary
+- Health policy sets goals, priorities and roles; programmes, plans, schemes and laws put it into action; the policy cycle runs from agenda setting to evaluation; the policy triangle examines content, context, process and actors; in India health is largely a State subject with national leadership by MoHFW.
+- Indian health policy grew from the Bhore Committee (1946) through NHP 1983 ("Health for All by 2000"), NHP 2002 and NHP 2017.
+- NHP 2017 aims at the highest possible health for all with UHC and no financial hardship: comprehensive primary care (two-thirds of resources), free drugs and diagnostics, strategic purchasing, public spending of 2.5 % of GDP by 2025, and targets such as life expectancy 70, TFR 2.1, U5MR 23, MMR 100, NMR 16 and 25 % fewer premature NCD deaths.
+- Population policy moved from targets to rights and choice (ICPD 1994); NPP 2000 aimed at replacement fertility by 2010 and a stable population by 2045; India's TFR is now 2.0.
+- Nutrition policy: NNP 1993, NFSA 2013, National Nutrition Strategy 2017, POSHAN Abhiyaan and Poshan 2.0.
+- Mental health: NMHP 1982, DMHP 1996, National Mental Health Policy 2014, Mental Healthcare Act 2017 (right to care, advance directives, decriminalised suicide attempts), National Suicide Prevention Strategy 2022, Tele-MANAS.
+- WHO (1948, Geneva, 194 Member States, six regions – SEARO in New Delhi) sets norms and coordinates global health; milestones include Alma-Ata, Ottawa, FCTC, IHR, SDGs, Astana, triple billion targets, the 2024 IHR amendments and the 2025 Pandemic Agreement.
+
+## Check your understanding
+1. Define health policy and distinguish policy, programme, plan and scheme.
+2. Describe the health policy triangle.
+3. Why is health called a "State subject" in India?
+4. What were the main recommendations of the Bhore Committee?
+5. State the goal and five key policy thrusts of NHP 2017.
+6. List six targets of NHP 2017.
+7. What were the objectives of the National Population Policy 2000?
+8. How did ICPD 1994 change India's family planning programme?
+9. What are the key provisions of the Mental Healthcare Act 2017?
+10. Describe the structure of WHO.
+11. What are WHO's "triple billion" targets?
+12. List six milestones in global health policy.
+
+## Answers
+1. Decisions, plans and actions undertaken to achieve specific health care goals; a policy sets goals and directions, a programme is an organised set of activities for a problem, a plan is a detailed time-bound arrangement of activities and resources, and a scheme is a specific intervention with defined benefits and eligibility.
+2. A framework for analysing policy by its content, context, process and actors.
+3. Under the Seventh Schedule of the Constitution, public health and hospitals are in the State List, so states are responsible for delivering health services, while some subjects (family planning, medical education, drugs) are concurrent.
+4. Integration of preventive and curative services, PHCs as the basis of rural health care, training in social and preventive medicine, and that no one should be denied care because of inability to pay.
+5. Goal: the highest possible level of health and well-being for all at all ages through preventive and promotive orientation and universal access to quality care without financial hardship. Thrusts: comprehensive primary care through Health and Wellness Centres, free drugs/diagnostics/emergency care, strategic purchasing, public spending of 2.5 % of GDP, reduced out-of-pocket spending, plus focus on NCDs, AYUSH, digital health and human resources.
+6. Any six: life expectancy 70 by 2025, TFR 2.1 by 2025, U5MR 23 by 2025, MMR 100 by 2020, IMR 28 by 2019, NMR 16 by 2025, 25 % reduction in premature NCD mortality by 2025, public health spending 2.5 % of GDP by 2025, tobacco use down 30 % by 2025.
+7. Immediate – meet the unmet need for contraception and strengthen RCH services; medium-term – TFR at replacement level by 2010; long-term – stable population by 2045.
+8. It shifted the focus from demographic targets and sterilisation numbers to reproductive health, rights, informed choice and women's empowerment, leading to the target-free approach and the RCH programme.
+9. Right to access mental health care, advance directives and nominated representatives, decriminalisation of attempted suicide, restrictions on ECT without anaesthesia and on chaining/seclusion, mental health review boards and authorities, and insurance parity.
+10. The World Health Assembly (all Member States), the Executive Board (34 members), the Secretariat headed by the Director-General, and six regional offices (including SEARO in New Delhi).
+11. One billion more people benefiting from universal health coverage, one billion more better protected from health emergencies, and one billion more enjoying better health and well-being.
+12. Any six: WHO founded (1948), Alma-Ata (1978), Ottawa Charter (1986), MDGs (2000), FCTC (2003), revised IHR (2005), SDGs (2015), Astana (2018), triple billion targets (2019), IHR amendments (2024), Pandemic Agreement (2025).
+
+=== Unit 2 – National Health Programmes: Study Notes
+## What you will learn in this unit
+- The National Health Mission (NRHM and NUHM)
+- RMNCH+A – the life-cycle approach to reproductive, maternal, newborn, child and adolescent health
+- Ayushman Bharat – Ayushman Arogya Mandirs, PM-JAY, PM-ABHIM and ABDM
+- Major disease control programmes
+- Urban health
+
+> Why this matters to you: almost every service you deliver in the public health system – from an ASHA's home visit to free dialysis – is funded and guided by a national programme. Knowing these programmes helps you deliver them correctly, explain entitlements to people and record data properly.
+
+## 1. National Health Mission (NHM)
+- **National Rural Health Mission (NRHM)** – launched on **12 April 2005** to provide **accessible, affordable and quality health care** to the rural population, especially vulnerable groups, with a focus on **18 high-focus states**.
+- **National Urban Health Mission (NUHM)** – approved in **2013** for cities and towns.
+- **National Health Mission (NHM)** – created in **2013** as the umbrella for **NRHM and NUHM**; extended by the Cabinet in later years.
+- **Goals**: reduce **MMR, IMR and TFR**; prevent and control communicable and non-communicable diseases; universal access to public health services; population stabilisation; revitalise local health traditions and mainstream AYUSH; promote healthy lifestyles.
+- **Key strategies and components**:
+| Component | Examples |
+|---|---|
+| **Community processes** | **ASHA** (one per 1,000 population), **VHSNC** with untied funds, **Mahila Arogya Samiti** (urban), community-based monitoring |
+| **Health systems strengthening** | Infrastructure (sub-centres, PHCs, CHCs, district hospitals as per **IPHS**), contractual human resources, **Rogi Kalyan Samitis**, untied funds and annual maintenance grants, mobile medical units, emergency transport (**108/102**), **Free Drugs and Free Diagnostics Service Initiatives**, **Pradhan Mantri National Dialysis Programme (2016)**, **biomedical equipment maintenance programme**, **Kayakalp** (cleanliness awards, 2015), **National Quality Assurance Standards (NQAS)** and **LaQshya** |
+| **RMNCH+A** | See section 2 |
+| **Communicable disease control** | NTEP, NCVBDC, NLEP, IDSP, NVHCP |
+| **Non-communicable disease control** | NP-NCD, NPCB&VI, NMHP, NPHCE, NPPC, NOHP, NTCP, National Programme for Prevention and Control of Deafness |
+| **Decentralised planning** | Village, block and district health action plans → State **Programme Implementation Plan (PIP)** |
+| **Convergence** | With water, sanitation, nutrition (ICDS), education, Panchayati Raj Institutions |
+- **Financing**: a **Centrally Sponsored Scheme** – Centre–State funding ratio generally **60:40**, **90:10** for North-Eastern and Himalayan states, and **100 % central** for UTs without legislatures.
+- **Achievements (examples)**: large increases in **institutional deliveries** (from about 39 % in NFHS-3, 2005–06, to about **89 %** in NFHS-5), declines in MMR and IMR, polio-free certification (India declared polio-free in **2014** as part of the WHO South-East Asia Region), maternal and neonatal tetanus elimination (2015), expansion of free services.
+
+## 2. RMNCH+A
+- **Reproductive, Maternal, Newborn, Child and Adolescent Health (RMNCH+A)** – launched in **2013**; a **continuum of care** across the **life cycle** (adolescence → pregnancy → childbirth → newborn → childhood → reproductive age) and across **levels of care** (community → facility), with the **"+" representing adolescents** as a distinct group.
+- **High Priority Districts (HPDs)** – about **184 districts** with poorer indicators received additional support.
+- **Key interventions and schemes by life stage**:
+| Life stage | Programmes and schemes |
+|---|---|
+| **Reproductive health / family planning** | Expanded contraceptive choices (Antara injectable, Chhaya pill, PPIUCD), **Mission Parivar Vikas (2016)**, compensation for sterilisation, **Pradhan Mantri Matru Vandana Yojana** (maternity benefit), RTI/STI services |
+| **Maternal health** | **Janani Suraksha Yojana (JSY, 2005)** – cash assistance for institutional delivery; **Janani Shishu Suraksha Karyakram (JSSK, 2011)** – free delivery, caesarean section, drugs, diagnostics, diet, blood and transport for pregnant women and sick infants; **Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA, 2016)** – free, quality antenatal check-up by a doctor on the **9th of every month** (extended PMSMA for high-risk pregnancies); **LaQshya (2017)** – quality improvement in labour rooms and maternity OTs; **SUMAN (Surakshit Matritva Aashwasan, 2019)** – zero tolerance for denial of services and assured dignified care; **Midwifery initiative (2018)** – Nurse Practitioners in Midwifery; maternal death surveillance and response (MDSR) |
+| **Newborn health** | **India Newborn Action Plan (INAP, 2014)**; essential newborn care; **Special Newborn Care Units (SNCUs)**, Newborn Stabilisation Units, Newborn Care Corners; **Home-Based Newborn Care (HBNC)**; Kangaroo Mother Care; **Mothers' Absolute Affection (MAA, 2016)** for breastfeeding |
+| **Child health** | **Universal Immunisation Programme (UIP, 1985)**, **Mission Indradhanush (2014)** and **Intensified Mission Indradhanush** (to reach unvaccinated and partially vaccinated children); **U-WIN** digital registry; **Rashtriya Bal Swasthya Karyakram (RBSK, 2013)** – screening of children from birth to 18 years for the **4 Ds** – **Defects at birth, Diseases, Deficiencies and Developmental delays including disabilities** – by mobile health teams, with **District Early Intervention Centres (DEICs)**; **Home-Based Care for Young Children (HBYC, 2018)**; **SAANS (2019)** – Social Awareness and Action to Neutralise Pneumonia Successfully; **Stop Diarrhoea Campaign/IDCF**; **National Deworming Day** (10 February and 10 August); NRCs for SAM; **MusQan (2021)** – quality child-friendly services in public facilities |
+| **Adolescent health** | **Rashtriya Kishor Swasthya Karyakram (RKSK, 2014)** – six themes: **nutrition, sexual and reproductive health, non-communicable diseases, substance misuse, injuries and violence (including gender-based violence), mental health**; **Adolescent Friendly Health Clinics (AFHCs)**, peer educators (**Saathiya**), **WIFS**, **Menstrual Hygiene Scheme**; **School Health and Wellness Programme** under Ayushman Bharat (2020) |
+| **Across the life cycle** | **Anaemia Mukt Bharat (2018)** – 6×6×6 strategy |
+
+## 3. Ayushman Bharat
+- **Ayushman Bharat** – launched in **2018** – an umbrella programme to move towards **UHC**, with two original pillars and later additions:
+  1. **Ayushman Arogya Mandirs (AAM)** – formerly **Health and Wellness Centres (HWCs)**, launched on **14 April 2018** (Jangla, Chhattisgarh): upgrading sub-centres and PHCs (rural and urban) to deliver **Comprehensive Primary Health Care** – **12 service packages**, free essential medicines and diagnostics, teleconsultation, wellness activities, led by a **Community Health Officer (CHO)** at sub-centre level. The target of **1.5 lakh** centres by December 2022 was achieved; more than **1.75 lakh** were functional by 2024–25.
+  2. **Pradhan Mantri Jan Arogya Yojana (PM-JAY)** – launched on **23 September 2018** (Ranchi) – the **world's largest government-funded health assurance scheme**:
+     - **Cover of ₹5 lakh per family per year** for **secondary and tertiary hospitalisation** – **cashless and paperless** at **empanelled public and private hospitals**.
+     - **No cap on family size or age**; **pre-existing conditions covered** from day one; pre-hospitalisation (3 days) and post-hospitalisation (15 days) expenses covered.
+     - **Eligibility**: deprived rural families and identified occupational categories of urban workers based on the **Socio-Economic Caste Census (SECC) 2011** (originally about **10.74 crore families**, expanded to about **12 crore families**, the bottom 40 % of the population), plus state expansions; in **2024** the scheme was extended to **all senior citizens aged 70 years and above**, regardless of income, with the **Ayushman Vay Vandana card** (an additional ₹5 lakh top-up for those already covered).
+     - **Health Benefit Packages (HBP)** – about **1,900+ procedures** across specialities with fixed package rates.
+     - **Portability** across the country; implemented by the **National Health Authority (NHA)** and **State Health Agencies (SHAs)**; **Ayushman cards**; **Pradhan Mantri Arogya Mitras** at hospitals help beneficiaries.
+     - **Funding**: Centre–State sharing (60:40; 90:10 for NE and Himalayan states; 100 % for UTs without legislature).
+  3. **Pradhan Mantri Ayushman Bharat Health Infrastructure Mission (PM-ABHIM, 2021)** – about **₹64,180 crore** to strengthen health infrastructure: building rural and urban health centres, **integrated public health laboratories** in all districts, **critical care blocks** in district hospitals, the **National Institute for One Health**, metropolitan surveillance units and health units at **points of entry**.
+  4. **Ayushman Bharat Digital Mission (ABDM, 2021)** – **ABHA** health IDs, health facility and professional registries, consent-based health information exchange.
+
+## 4. Disease control programmes (overview)
+| Programme | Year (origin) | Key features |
+|---|---|---|
+| **National TB Elimination Programme (NTEP)** | NTP 1962 → RNTCP 1997 (DOTS) → renamed NTEP **2020** | Goal of ending TB (SDG target by 2030; national target 2025); **National Strategic Plan 2017–25** – Detect, Treat, Prevent, Build; free diagnosis (**NAAT – CBNAAT/TrueNat**), free drugs, daily regimens, **Ni-kshay** portal, **Ni-kshay Poshan Yojana** (nutrition support), private sector engagement, TB preventive therapy, **Pradhan Mantri TB Mukt Bharat Abhiyaan (2022)** with **Ni-kshay Mitras**; 100-day intensified campaign (Dec 2024) |
+| **National Centre for Vector Borne Diseases Control (NCVBDC)** – formerly NVBDCP | 2003 (merging older programmes) | **Malaria** (National Framework for Malaria Elimination 2016–2030 – elimination by 2030), **dengue, chikungunya, Japanese encephalitis, kala-azar** (elimination target), **lymphatic filariasis** (mass drug administration; elimination target 2027) |
+| **National Leprosy Eradication Programme (NLEP)** | 1955/1983 | Multidrug therapy (MDT), active case detection, **Leprosy Case Detection Campaigns**, single-dose rifampicin post-exposure prophylaxis, **Sparsh Leprosy Awareness Campaign** (30 January); elimination as a public health problem (< 1 per 10,000) achieved nationally in **2005** |
+| **National AIDS and STD Control Programme (NACP)** | 1992; **Phase V (2021–26)** | Prevention (targeted interventions, condoms, blood safety, PPTCT), **ICTCs**, free ART, **95-95-95 targets**, **HIV/AIDS Act 2017**; managed by NACO |
+| **National Viral Hepatitis Control Programme (NVHCP)** | 2018 | Prevention, testing and free treatment of hepatitis B and C; elimination of hepatitis C by 2030 |
+| **Integrated Disease Surveillance Programme (IDSP)** | 2004 | Surveillance of epidemic-prone diseases with **S (syndromic), P (presumptive) and L (laboratory)** forms; now on the **Integrated Health Information Platform (IHIP)**; Rapid Response Teams |
+| **National Programme for Prevention and Control of NCDs (NP-NCD)** | NPCDCS 2010 → renamed **NP-NCD 2023** | Population-based screening (30+) for **hypertension, diabetes and common cancers (oral, breast, cervical)**, NCD clinics, the "**75/25**" initiative (75 million people with hypertension or diabetes on standard care by 2025) |
+| **National Programme for Control of Blindness and Visual Impairment (NPCB&VI)** | 1976 | Cataract surgery, school eye screening, eye banks, diabetic retinopathy and glaucoma services |
+| **National Tobacco Control Programme (NTCP)** | 2007 | COTPA enforcement, tobacco cessation centres, Quitline, awareness |
+| **National Mental Health Programme / DMHP / Tele-MANAS** | 1982 / 1996 / 2022 | Community-based mental health services |
+| **National Programme for Health Care of the Elderly (NPHCE)** | 2010 | Geriatric services from sub-centres to regional geriatric centres |
+| **National Programme for Palliative Care (NPPC)** | 2012 | Palliative care services and access to opioids |
+| **National Oral Health Programme**; **National Programme for Prevention and Control of Deafness** | 2014; 2006 | Oral health services; hearing screening |
+| **National Programme on Climate Change and Human Health (NPCCHH)** | 2019 | Heat-related illness, air pollution, climate-sensitive diseases |
+| **National Rabies Control Programme**; **National Sickle Cell Anaemia Elimination Mission** | 2021 (NAPRE 2030); 2023 | Rabies elimination by 2030; sickle cell screening of 7 crore people in tribal areas and elimination by 2047 |
+| **Pulse Polio / UIP** | 1985 / 1995 | Polio-free since 2014; UIP vaccines against 12 diseases (nationally or sub-nationally) |
+
+## 5. Urban health
+- **Why urban health needs special attention**: over **one-third of India's population** is urban and growing; the **urban poor** in slums face poor sanitation, overcrowding, informal jobs, migration, lack of identity documents and weak access to public primary care; urban health indicators of the poor are often **as bad as or worse than rural** areas; NCDs, injuries, air pollution and mental health problems are high.
+- **National Urban Health Mission (NUHM, 2013)**:
+  - **Focus**: the **urban poor**, slum dwellers, homeless people, rag-pickers, street children, rickshaw pullers, construction and sex workers and other vulnerable groups.
+  - **Urban Primary Health Centre (U-PHC)** – about **one per 50,000 population** (located within or near slums, functioning in the afternoon/evening for working people), now upgraded as **Ayushman Arogya Mandirs**.
+  - **Urban Community Health Centre (U-CHC)** – a 30–50-bed facility for every **2.5 lakh population** in large cities (above 5 lakh population).
+  - **Urban ASHA** – one per **1,000–2,500** slum population; **Mahila Arogya Samiti (MAS)** – women's groups for 50–100 households with untied grants.
+  - **Outreach** – Urban Health and Nutrition Days, special outreach camps in slums.
+  - Partnership with **Urban Local Bodies (municipal corporations)**, NGOs and the private sector.
+  - **Urban AAM-sub-centres** ("Urban Health and Wellness Centres") under the **15th Finance Commission health grants**; examples include Delhi's **Aam Aadmi Mohalla Clinics** and Telangana's **Basti Dawakhanas** (state initiatives).
+- **Other urban initiatives**: **Swachh Bharat Mission (Urban)**, **Smart Cities Mission**, **AMRUT** (water and sewerage), **PM Awas Yojana (Urban)** (housing), **National Clean Air Programme (2019)**, **Heat Action Plans** (Ahmedabad 2013 was the first in South Asia).
+- **International**: **WHO Healthy Cities** programme; **UN-Habitat New Urban Agenda (2016)**; **SDG 11** (sustainable cities).
+
+## Summary
+- NHM (NRHM 2005 + NUHM 2013) strengthens public health through ASHAs, VHSNCs, infrastructure, free drugs and diagnostics, dialysis, 108/102 transport, quality programmes (Kayakalp, NQAS, LaQshya), RMNCH+A and disease programmes, with decentralised PIPs and 60:40 Centre–State funding.
+- RMNCH+A (2013) is a life-cycle continuum of care: JSY, JSSK, PMSMA (9th of every month), LaQshya, SUMAN, INAP, SNCUs, HBNC, MAA, UIP/Mission Indradhanush/U-WIN, RBSK (4 Ds), HBYC, SAANS, RKSK (six themes), WIFS and Anaemia Mukt Bharat.
+- Ayushman Bharat (2018): Ayushman Arogya Mandirs for comprehensive primary care; PM-JAY with ₹5 lakh per family per year for hospitalisation for about 12 crore families plus all people aged 70+ (2024); PM-ABHIM for infrastructure; ABDM for digital health.
+- Disease programmes include NTEP, NCVBDC, NLEP, NACP, NVHCP, IDSP/IHIP, NP-NCD, NPCB&VI, NTCP, NMHP, NPHCE, NPPC, NPCCHH, rabies and sickle cell missions and UIP.
+- Urban health under NUHM targets the urban poor with U-PHCs (one per 50,000), U-CHCs, urban ASHAs and Mahila Arogya Samitis, linked with urban development missions.
+
+## Check your understanding
+1. When were NRHM, NUHM and NHM launched, and what are NHM's main goals?
+2. List six components of NHM.
+3. What is the Centre–State funding ratio under NHM?
+4. Explain the continuum of care in RMNCH+A.
+5. Compare JSY, JSSK and PMSMA.
+6. What are the 4 Ds screened under RBSK?
+7. List the six themes of RKSK.
+8. What are the pillars of Ayushman Bharat?
+9. List six features of PM-JAY.
+10. Name five disease control programmes and one key feature of each.
+11. Why does urban health need special attention, and what are the main features of NUHM?
+
+## Answers
+1. NRHM in 2005, NUHM in 2013 and NHM in 2013 as the umbrella; goals – reduce MMR, IMR and TFR, control communicable and non-communicable diseases, universal access to public health services, population stabilisation, AYUSH mainstreaming and healthy lifestyles.
+2. Any six: ASHAs and community processes, VHSNCs, infrastructure and HR strengthening, Rogi Kalyan Samitis and untied funds, emergency transport (108/102), free drugs and diagnostics, dialysis programme, quality programmes, RMNCH+A, communicable and NCD programmes, decentralised planning.
+3. Generally 60:40; 90:10 for North-Eastern and Himalayan states; 100 % central for UTs without legislatures.
+4. Services linked across life stages (adolescence, pregnancy, childbirth, newborn, childhood, reproductive age) and across levels of care from community to facility, so that no stage is missed.
+5. JSY gives cash assistance for institutional delivery; JSSK entitles pregnant women and sick infants to free delivery, caesarean section, drugs, diagnostics, diet, blood and transport; PMSMA provides a free antenatal check-up by a doctor on the 9th of every month.
+6. Defects at birth, Diseases, Deficiencies, and Developmental delays including disabilities.
+7. Nutrition, sexual and reproductive health, non-communicable diseases, substance misuse, injuries and violence (including gender-based violence), and mental health.
+8. Ayushman Arogya Mandirs (comprehensive primary care) and PM-JAY (hospitalisation cover), with PM-ABHIM (infrastructure) and ABDM (digital health) added in 2021.
+9. Any six: ₹5 lakh per family per year, cashless and paperless, secondary and tertiary hospitalisation, no cap on family size or age, pre-existing conditions covered, pre- and post-hospitalisation cover, portability, SECC-based eligibility for about 12 crore families plus all aged 70+, fixed health benefit packages, implemented by NHA/SHAs.
+10. Any five: NTEP – free NAAT testing, drugs and Ni-kshay Poshan; NCVBDC – malaria elimination by 2030; NLEP – MDT and case detection; NACP – free ART and 95-95-95; NVHCP – free hepatitis treatment; IDSP – S, P, L surveillance; NP-NCD – screening at 30+; NPCB&VI – cataract surgery; NTCP – COTPA and cessation.
+11. Growing urban population with poor slum conditions, informal work, migration and weak access to primary care; NUHM provides U-PHCs (one per 50,000), U-CHCs in large cities, urban ASHAs, Mahila Arogya Samitis, outreach and partnerships with urban local bodies.
+
+=== Unit 3 – Health Financing: Study Notes
+## What you will learn in this unit
+- What health financing is and its three functions
+- Public and private health spending in India and the world
+- Out-of-pocket expenditure, catastrophic spending and impoverishment
+- PM-JAY and state health insurance schemes
+- CGHS, ESIS and other employment-linked schemes
+- Strategic purchasing and provider payment methods (basics)
+
+> Why this matters to you: illness can push a family into poverty. In India, families still pay a large share of health costs from their own pockets. Health insurance and free public services protect them – but only if people know about them and the system works well. Health workers are often the first to guide patients to the right scheme.
+
+## 1. What is health financing?
+- **Health financing (WHO)** – the function of a health system concerned with the **mobilisation, accumulation and allocation of money** to cover the health needs of people, individually and collectively.
+- **Three functions of health financing**:
+  1. **Revenue collection** – raising money: **general taxes**, **social health insurance contributions** (from employers and employees), **private insurance premiums**, **out-of-pocket payments**, **external aid/donors**.
+  2. **Pooling** – combining prepaid funds so that **risk is shared** between the healthy and the sick, the rich and the poor (e.g. a national health insurance fund, a government budget).
+  3. **Purchasing** – paying providers to deliver services (what to buy, from whom, how to pay).
+- **Goals of health financing for UHC**: **financial protection**, **equity** in use of services relative to need, **efficiency**, **quality**, **transparency and accountability**.
+- **Main financing models**:
+| Model | Description | Examples |
+|---|---|---|
+| **Tax-financed (Beveridge model)** | Health care funded through general taxes; services largely provided by public facilities; free at the point of use | **UK NHS (1948)**, Sri Lanka, Nordic countries; India's public health system |
+| **Social health insurance (Bismarck model)** | Compulsory contributions by employers and employees to sickness funds | **Germany (1883)**, France, Japan; India's **ESIS** |
+| **National health insurance** | A single public insurer funded by taxes/premiums, buying care from public and private providers | Canada, Taiwan, South Korea; India's **PM-JAY** (tax-funded insurance) |
+| **Private (voluntary) insurance and out-of-pocket** | Individuals buy insurance or pay directly | Large role in the USA (with public Medicare/Medicaid); many low-income countries rely heavily on out-of-pocket payments |
+
+## 2. Public and private spending
+- **Key indicators**:
+  - **Total Health Expenditure (THE)** – all health spending (public, private, external) – as a **% of GDP** and **per capita**.
+  - **Government Health Expenditure (GHE)** – spending by Union and State governments, local bodies and government insurance schemes.
+  - **Out-of-Pocket Expenditure (OOPE)** – payments made **directly by households at the time of using services** (fees, medicines, diagnostics, transport not usually included), not reimbursed by insurance.
+
+> In India: according to the **National Health Accounts (NHA) Estimates 2021–22** (released 2024), **THE was about 3.7 % of GDP**, **GHE about 1.84 % of GDP** and **48 % of THE**, and **OOPE about 39 % of THE** – down sharply from about **64 % in 2013–14**, while GHE's share rose from about 29 %. **Social security spending on health** (government insurance, CGHS, ESIS, medical reimbursement) has increased. NHP 2017's target of **public spending of 2.5 % of GDP by 2025** has not yet been reached. **Medicines** are the largest component of OOPE, followed by hospital services and diagnostics.
+
+- **Global comparisons**: high-income countries typically spend **8–17 % of GDP** on health (the USA about **17 %**); WHO suggests that **OOPE above about 15–20 % of THE** makes financial catastrophe common; many countries with strong UHC (e.g. Thailand) keep OOPE low through tax-funded coverage.
+- **Private sector** in India provides a **large share of outpatient care (about 70 %)** and **more than half of inpatient care**; it is diverse – from individual practitioners and small nursing homes to corporate hospitals – and includes **informal providers** in rural areas.
+
+## 3. Out-of-pocket expenditure and financial hardship
+- **Catastrophic health expenditure** – when household OOPE exceeds a threshold share of household income or consumption – **SDG indicator 3.8.2** uses **more than 10 % or 25 %** of total household consumption/income.
+- **Impoverishing health expenditure** – when health spending pushes a household **below the poverty line** (or deeper into poverty).
+- **Globally** (WHO/World Bank UHC Global Monitoring Report 2023): about **2 billion people** face financial hardship from health spending; around **1 billion** experience catastrophic spending; **344 million** were pushed into extreme poverty by health costs (2019).
+- **In India**, studies have estimated that **tens of millions** of people are pushed into poverty each year by health expenses (estimates of about **50–60 million** were commonly cited in the 2010s, before PM-JAY scale-up); **borrowing and selling assets** to pay for hospitalisation are common.
+- **Causes of high OOPE**: limited public spending, gaps in public facilities (staff shortages, stock-outs), heavy use of the private sector, **outpatient care and medicines** not covered by most insurance, informal payments, lack of awareness of entitlements.
+- **Ways to reduce OOPE**: **increase public spending**, **free medicines and diagnostics** in public facilities, strengthen primary care (Ayushman Arogya Mandirs), **expand insurance to outpatient care**, **price regulation** (NPPA, Janaushadhi generic medicines), regulation of private providers, awareness of schemes.
+
+## 4. PM-JAY and state health insurance schemes
+- **Earlier national scheme**: **Rashtriya Swasthya Bima Yojana (RSBY, 2008)** – Ministry of Labour (later MoHFW) – **₹30,000** cover per family of five per year for BPL and unorganised sector families, with a smart card – subsumed into **PM-JAY** in 2018.
+- **PM-JAY** (see Unit 2 for features):
+  - **Implementation models** – States choose **insurance mode** (an insurance company is paid a premium), **trust mode** (the State Health Agency pays hospitals directly from a trust) or **mixed mode**.
+  - **Beneficiary identification** – through the **Beneficiary Identification System (BIS)** using Aadhaar e-KYC; **Ayushman card** generation (by ASHAs, Common Service Centres, hospitals, the Ayushman app).
+  - **Empanelment** of hospitals by SHAs according to criteria (beds, staff, services), with **incentives for NABH-accredited** hospitals and those in aspirational districts.
+  - **Transaction Management System (TMS)** – pre-authorisation, claims and payments online; **National Anti-Fraud Unit** and State anti-fraud units monitor misuse.
+  - **Grievance redressal** – helpline **14555**.
+- **State health insurance/assurance schemes** (many now **converged with PM-JAY**, often with higher cover or wider eligibility):
+| State | Scheme (examples) |
+|---|---|
+| Andhra Pradesh | **Dr YSR Aarogyasri** (originally **Rajiv Aarogyasri, 2007** – a pioneer tertiary care scheme) |
+| Telangana | Aarogyasri |
+| Tamil Nadu | **Chief Minister's Comprehensive Health Insurance Scheme (2012)** |
+| Maharashtra | **Mahatma Jyotiba Phule Jan Arogya Yojana** |
+| Karnataka | **Arogya Karnataka / AB-ArK** |
+| Kerala | **Karunya Arogya Suraksha Padhathi (KASP)** |
+| Rajasthan | **Chiranjeevi / Mukhyamantri Ayushman Arogya Yojana** |
+| West Bengal | **Swasthya Sathi (2016)** – smart card in the name of the woman head of family |
+| Odisha | **Biju Swasthya Kalyan Yojana** (later converged with PM-JAY as Gopabandhu Jan Arogya Yojana) |
+| Gujarat | Mukhyamantri Amrutum (MA) Yojana |
+- **Private health insurance** – regulated by the **Insurance Regulatory and Development Authority of India (IRDAI)**; covers a growing share of the middle class; tax benefits under **Section 80D**; standard products such as **Arogya Sanjeevani**; mental illness must be covered (MHCA 2017).
+
+## 5. CGHS, ESIS and other employment-linked schemes
+| Feature | CGHS | ESIS |
+|---|---|---|
+| **Full name** | **Central Government Health Scheme** | **Employees' State Insurance Scheme** |
+| **Started** | **1954** in Delhi | **ESI Act 1948**; first implemented in **1952** (Kanpur and Delhi) |
+| **Administered by** | MoHFW | **Employees' State Insurance Corporation (ESIC)** under the **Ministry of Labour and Employment** |
+| **Who is covered** | **Central government employees and pensioners** and their dependants, Members of Parliament, former Governors, freedom fighters, some autonomous bodies, in **CGHS cities** (80+ cities) | **Employees** in factories and establishments with **10 or more workers** (in notified areas) earning up to **₹21,000 per month** (₹25,000 for persons with disabilities), and their dependants |
+| **Financing** | Government budget, with **subscription** from employees according to pay level | **Contributions** – **employer 3.25 %** and **employee 0.75 %** of wages (since July 2019); employees earning a very low daily wage are exempt from their share; state governments share medical costs (1/8th) |
+| **Benefits** | OPD care at **CGHS wellness centres**, medicines, specialist consultation, investigations, hospitalisation at government and **empanelled private hospitals** at CGHS rates, reimbursement | **Medical benefit** (OPD, hospitalisation in ESI dispensaries and hospitals, and tie-up hospitals), plus **cash benefits** – **sickness benefit**, **maternity benefit** (26 weeks), **disablement benefit**, **dependants' benefit**, **funeral expenses**, **unemployment allowance** (Atal Bimit Vyakti Kalyan Yojana) |
+- **Other schemes**: **Ex-Servicemen Contributory Health Scheme (ECHS, 2003)** for ex-servicemen; **Railway health services**; **defence medical services**; state government employee health schemes; **Rashtriya Arogya Nidhi** and **Health Minister's Discretionary Grant** (financial aid for poor patients with life-threatening diseases); **Chief Ministers' relief funds**; **Pradhan Mantri National Relief Fund**; **Umbrella Scheme for Rare Diseases** (National Policy for Rare Diseases 2021 – up to ₹50 lakh).
+
+## 6. Strategic purchasing – basics
+- **Passive purchasing** – paying providers according to a fixed budget or simply paying bills, with little attention to quality, efficiency or need.
+- **Strategic purchasing (WHO)** – an **active, evidence-based process** of deciding:
+  - **What to buy** – which services and medicines (the **benefit package**) based on population needs, evidence and cost-effectiveness (**health technology assessment** – in India, **HTAIn**, set up in 2017 under the Department of Health Research).
+  - **From whom to buy** – selecting and **contracting providers** (public and private) based on **quality and location** (empanelment, accreditation).
+  - **How to pay** – choosing **provider payment methods** that encourage good quality and efficiency.
+  - **For whom** – the population covered, focusing on the poor and vulnerable.
+- **Provider payment methods**:
+| Method | How it works | Incentives / risks |
+|---|---|---|
+| **Line-item budget** | Fixed amounts for salaries, drugs, etc. (traditional public facilities) | Predictable; little incentive for productivity or quality |
+| **Global budget** | One fixed amount for a facility for a period | Cost control; may reduce services |
+| **Fee-for-service** | Payment for each service delivered | Encourages more services – risk of **over-treatment** and high costs |
+| **Capitation** | Fixed payment **per person enrolled** for a period, regardless of services used | Encourages prevention and efficiency; risk of **under-provision** and selecting healthy patients |
+| **Per diem** | Fixed payment per day of hospital stay | Risk of longer stays |
+| **Case-based payment** (DRGs, **package rates**) | Fixed payment per case/admission according to diagnosis or procedure | Encourages efficiency and shorter stays; risk of **upcoding** and early discharge; **PM-JAY uses package rates** |
+| **Pay-for-performance (P4P)** | Extra payments for achieving targets (quality, coverage) | Rewards results; risk of neglecting unmeasured areas; examples – team-based incentives at AAMs, ASHA incentives |
+- **Mixed payment systems** are common, combining methods to balance incentives.
+- **Good purchasing practices**: clear contracts with standards, transparent package rates reviewed regularly, **pre-authorisation and audit**, **fraud control**, **quality incentives** (e.g. higher rates for NABH-accredited hospitals), **timely payments** to providers, **monitoring of utilisation and outcomes**, and **beneficiary feedback**.
+
+## Summary
+- Health financing mobilises, pools and allocates money for health through revenue collection, pooling and purchasing; models include tax-financed (Beveridge), social health insurance (Bismarck), national health insurance and private/out-of-pocket systems.
+- India's THE is about 3.7 % of GDP, GHE about 1.84 % of GDP (48 % of THE), and OOPE about 39 % of THE (down from 64 % in 2013–14); medicines dominate OOPE; the 2.5 % of GDP target is not yet met.
+- Catastrophic spending (SDG 3.8.2: >10 % or >25 % of household budget) and impoverishment affect millions; reduce OOPE through public spending, free drugs and diagnostics, primary care, insurance, price regulation and awareness.
+- PM-JAY (₹5 lakh per family per year; insurance, trust or mixed mode; BIS, Ayushman cards, empanelment, TMS, anti-fraud, 14555) replaced RSBY and converges with state schemes such as Aarogyasri, CMCHIS, MJPJAY, Swasthya Sathi and others; IRDAI regulates private insurance.
+- CGHS (1954) covers central government employees and pensioners; ESIS (ESI Act 1948) covers workers earning up to ₹21,000/month with 3.25 % employer and 0.75 % employee contributions and provides medical and cash benefits; other schemes include ECHS and financial aid funds.
+- Strategic purchasing decides what to buy, from whom and how to pay; payment methods (line-item, global budget, fee-for-service, capitation, per diem, case-based/package, pay-for-performance) create different incentives.
+
+## Check your understanding
+1. Define health financing and list its three functions.
+2. Compare the Beveridge and Bismarck models with examples.
+3. What do THE, GHE and OOPE mean? Give India's latest approximate values.
+4. Define catastrophic and impoverishing health expenditure.
+5. List five ways to reduce out-of-pocket expenditure.
+6. What are the three implementation modes of PM-JAY?
+7. Name four state health insurance schemes.
+8. Compare CGHS and ESIS (who is covered, financing, benefits).
+9. What is strategic purchasing, and how does it differ from passive purchasing?
+10. Compare fee-for-service, capitation and case-based payment, with their incentives.
+
+## Answers
+1. The mobilisation, accumulation and allocation of money to cover people's health needs; revenue collection, pooling and purchasing.
+2. Beveridge – tax-financed, mainly public provision, free at the point of use (UK NHS, Sri Lanka); Bismarck – compulsory employer–employee contributions to sickness funds (Germany, Japan; ESIS in India).
+3. THE – total health expenditure (about 3.7 % of GDP); GHE – government health expenditure (about 1.84 % of GDP, 48 % of THE); OOPE – direct household payments at the point of service (about 39 % of THE in 2021–22).
+4. Catastrophic – OOPE above a threshold share (10 % or 25 %) of household consumption/income; impoverishing – health spending that pushes a household below the poverty line.
+5. Any five: increase public spending, free medicines and diagnostics, stronger primary care, insurance including outpatient care, price regulation and generic medicines, regulation of private providers, awareness of entitlements.
+6. Insurance mode, trust mode and mixed mode.
+7. Any four: Aarogyasri (Andhra Pradesh/Telangana), CMCHIS (Tamil Nadu), MJPJAY (Maharashtra), Swasthya Sathi (West Bengal), KASP (Kerala), Chiranjeevi (Rajasthan), Biju Swasthya Kalyan Yojana (Odisha), MA Yojana (Gujarat).
+8. CGHS – central government employees, pensioners and dependants in CGHS cities; funded by the government budget with employee subscriptions; OPD, medicines, investigations and hospitalisation. ESIS – workers in covered establishments earning up to ₹21,000/month; funded by employer (3.25 %) and employee (0.75 %) contributions; medical care plus cash benefits (sickness, maternity, disablement, dependants', funeral, unemployment).
+9. An active, evidence-based process of deciding what services to buy, from which providers and how to pay them for the covered population, unlike passive purchasing which simply pays budgets or bills without regard to quality or need.
+10. Fee-for-service pays per service – encourages more services (risk of over-treatment); capitation pays per enrolled person – encourages prevention and efficiency (risk of under-provision); case-based pays per case/package – encourages efficiency (risk of upcoding and early discharge).
+
+=== Unit 4 – Health Planning: Study Notes
+## What you will learn in this unit
+- What health planning is and why it matters
+- The planning cycle
+- History of health planning in India
+- Microplanning (e.g. for immunisation)
+- The District Health Action Plan and decentralised planning
+- Programme Implementation Plans (PIP) under NHM
+- Monitoring and evaluation – indicators and frameworks
+
+> Why this matters to you: resources for health are always limited – staff, money, vaccines, time. Good planning decides how to use them to reach the most people with the most important services. A well-made microplan can mean the difference between a village where every child is vaccinated and one where outbreaks keep returning.
+
+## 1. What is health planning?
+- **Planning** – a process of **deciding in advance what to do, how to do it, when, by whom and with what resources**, to achieve defined objectives.
+- **Health planning** – the **orderly process of defining community health problems, identifying unmet needs and the resources available**, establishing **priority goals**, and setting out the **administrative actions** needed to reach them.
+- **Why plan?** To use **scarce resources** efficiently, set **priorities**, ensure **equity** (reach the underserved), **coordinate** different agencies and sectors, **anticipate** future needs, and provide a basis for **monitoring and accountability**.
+- **Types of planning**:
+| Type | Description | Example |
+|---|---|---|
+| **Strategic (long-term)** | Broad direction for 5–20 years | National Health Policy; National Strategic Plan for TB |
+| **Tactical / operational (short-term)** | Specific activities for a year or less | Annual PIP; district immunisation plan |
+| **Top-down** | Plans made at the centre and passed down | Earlier vertical programmes |
+| **Bottom-up (decentralised)** | Plans start at the community/facility level and are compiled upwards | Village health plans → District Health Action Plan under NHM |
+| **Normative** | Based on norms/standards | IPHS norms for staffing and infrastructure |
+| **Problem-based** | Based on analysis of priority problems | Plan to reduce anaemia in adolescent girls |
+
+## 2. The planning cycle
+- **Steps of the planning cycle** (classic model, as described in Park's textbook and WHO materials):
+  1. **Analysis of the health situation** – collect data on population, health status (mortality, morbidity, nutrition), determinants (water, sanitation, education, income), **existing services** and their use; identify **problems and needs** (community diagnosis).
+  2. **Establishment of objectives and goals** – what is to be achieved: a **goal** is the broad long-term aim (e.g. "reduce child deaths"); **objectives** are specific, measurable steps (e.g. "increase full immunisation coverage from 70 % to 90 % in 2 years").
+  3. **Assessment of resources** – **manpower, money, materials, time, infrastructure, technology** – available and needed; identify gaps.
+  4. **Fixing priorities** – rank problems by **magnitude** (how many affected), **severity** (deaths, disability), **feasibility** (effective, affordable interventions), **community concern** and **cost-effectiveness** (e.g. using a **priority-setting matrix** or the **Hanlon method**).
+  5. **Write-up of the formulated plan** – the plan document: objectives, strategies, activities, responsibilities, timelines, budget, indicators.
+  6. **Programming and implementation** – organising activities, assigning staff, procuring supplies, training, coordinating with other sectors; **communication** with all stakeholders.
+  7. **Monitoring** – ongoing checking of progress (inputs, activities, outputs) during implementation to make adjustments.
+  8. **Evaluation** – measuring **achievement of objectives**, effectiveness, efficiency and impact; the results feed back into the next planning cycle.
+- **SMART objectives** – **S**pecific, **M**easurable, **A**chievable, **R**elevant (realistic), **T**ime-bound.
+- **Planning tools**: **SWOT analysis** (Strengths, Weaknesses, Opportunities, Threats), **problem tree and objective tree** analysis, **Gantt charts** (timelines), **PERT/CPM** (network analysis for complex projects), **logical framework (logframe)**, **fishbone (cause-and-effect) diagrams**.
+
+## 3. History of health planning in India
+- **Bhore Committee (1946)** – the first comprehensive health plan for India (see Unit 1).
+- **Five-Year Plans (1951–2017)** – planning by the **Planning Commission** (1950), with health in each plan:
+  - **First Plan (1951–56)** – control of communicable diseases (malaria), PHCs, family planning programme (1952).
+  - Later plans expanded **PHC networks**, **disease eradication** (malaria, smallpox – India smallpox-free in **1977**), **Minimum Needs Programme (1974–75, Fifth Plan)**, family welfare, **Health for All** (Sixth Plan, 1980–85), the **RCH Programme** (Ninth Plan), **NRHM** (Eleventh Plan, 2007–12), and UHC goals (Twelfth Plan, 2012–17).
+- **NITI Aayog (National Institution for Transforming India)** – replaced the Planning Commission on **1 January 2015**; works through **cooperative federalism**, publishes the **Health Index** of States (with MoHFW and the World Bank), **SDG India Index**, **Aspirational Districts Programme (2018)** (112 districts with health and nutrition as major indicators) and **Aspirational Blocks Programme (2023)**, and strategy documents.
+- **Health planning now** happens through **national programme strategic plans** (e.g. NSP for TB, National Framework for Malaria Elimination), **NHM PIPs**, **15th Finance Commission health grants** to local bodies, and State health plans.
+
+## 4. Microplanning
+- **Microplanning** – **detailed, bottom-up planning at the lowest level** (sub-centre, PHC, ward or village), prepared by the people who will deliver the services, specifying **who, what, where, when and how** for every activity. It is used widely for **routine immunisation**, **mass drug administration**, **polio campaigns**, **VHSNDs**, **ANC**, **NCD screening** and **disaster preparedness**.
+- **Routine immunisation microplan – key components** (MoHFW/WHO/UNICEF guidelines):
+  1. **Area map** – sub-centre or ward map showing **all villages/hamlets/urban slums**, households, **session sites**, landmarks, roads, distances, hard-to-reach and **high-risk areas** (migrant settlements, brick kilns, construction sites, urban slums, nomadic groups).
+  2. **Population and beneficiary estimation** – total population; **beneficiaries**: pregnant women (approximate estimate – about 2.5–3 % of population, or by actual headcount), **infants (0–1 year)** and children up to 2 years and older age groups for boosters; use **head counts/surveys** by ASHAs and AWWs and **due lists**.
+  3. **Session plan** – list of session sites (fixed and outreach), **days and times** of sessions (e.g. Wednesdays/Saturdays), **frequency** based on the number of beneficiaries, and the **name of the vaccinator** for each session.
+  4. **Vaccine and logistics estimation** – vaccines, diluents, syringes (AD syringes), **hub cutters**, cold boxes, vaccine carriers, ice packs, registers, MCP cards, AEFI kits – using the formula: **beneficiaries × number of doses × wastage multiplication factor** (e.g. vaccine-specific wastage factors), plus buffer stock.
+  5. **Alternate vaccine delivery (AVD)** plan – how vaccines reach session sites from the cold chain point and return the same day.
+  6. **Human resources** – vaccinators (ANMs), mobilisers (ASHAs, AWWs), supervisors; **duty roster**.
+  7. **Social mobilisation plan** – how and when beneficiaries will be informed (due lists given to ASHAs, announcements, home visits, religious and community leaders).
+  8. **Supervision plan** – supervisory visits and checklists.
+  9. **Plans for hard-to-reach areas**, **left-outs and drop-outs**, migrants – special sessions, **Mission Indradhanush** rounds.
+  10. **Budget** – mobility support, AVD costs, mobilisation incentives.
+- **Steps to prepare a microplan**: form a team → collect data (population, beneficiaries, previous coverage, maps) → draw the map → estimate beneficiaries → plan sessions → estimate logistics → plan mobilisation and supervision → validate with the community and supervisors → compile at PHC and block levels → implement → review monthly using coverage data and update.
+- **Monitoring the microplan**: **monthly coverage**, **drop-out rates** (e.g. Penta-1 to Penta-3 – drop-out above 10 % suggests a problem), **left-out** children (never vaccinated – "**zero-dose children**"), sessions planned versus held, vaccine stock-outs, **AEFI** reports.
+
+## 5. District Health Action Plan (DHAP) and decentralised planning
+- Under **NRHM (2005)**, India adopted **decentralised, bottom-up planning** – the **District** became the key planning unit.
+- **Levels of planning**:
+  1. **Village Health Plan** – prepared by the **VHSNC** with the ASHA and community, based on local needs (e.g. sanitation, VHSNDs, referral transport).
+  2. **Sub-centre and PHC plans** – service delivery targets, needs for staff, drugs and equipment.
+  3. **Block Health Action Plan** – compiled by the **Block Programme Management Unit** with the Medical Officer.
+  4. **District Health Action Plan (DHAP)** – prepared by the **District Health Society/District Programme Management Unit (DPMU)** under the **District Health Mission** (chaired by the head of the Zila Parishad or District Collector/Magistrate), integrating **all programmes**, **inter-sectoral** inputs (water, sanitation, nutrition, education, roads) and **Panchayati Raj Institutions** and Urban Local Bodies.
+  5. **State Programme Implementation Plan (PIP)** – compiled from district plans by the **State Health Society**.
+- **Contents of a DHAP (typical)**:
+  - **Situation analysis** – district profile (geography, demography, socio-economic data), health status indicators (MMR, IMR, immunisation, institutional deliveries, disease burden), facilities and HR gaps compared with **IPHS**.
+  - **Priority problems and objectives**.
+  - **Strategies and activities** for each programme (RMNCH+A, disease control, NCDs, health systems), with targets.
+  - **Resource requirements and budget** (by programme, facility, month).
+  - **Convergence plan** with other departments.
+  - **Monitoring and evaluation framework** – indicators, responsibilities, timelines.
+  - **Annexes** – facility-wise plans, maps, HR lists.
+- **Challenges**: limited planning capacity at district level, delays in fund flow, top-down guidelines leaving little flexibility, weak data quality, poor community participation; improved through training, **district health societies**, digital data (HMIS) and **Aspirational Districts** focus.
+
+## 6. Programme Implementation Plans (PIP) under NHM
+- The **PIP** is the **annual (now often biennial) plan** that each **State/UT** prepares under NHM, proposing **activities, targets and budgets** across all NHM components.
+- **Process**:
+  1. **MoHFW issues guidelines** and resource envelopes (approximate funds available).
+  2. **Districts prepare DHAPs**; the **State compiles** the **State PIP**, adding state-level activities.
+  3. The State PIP is submitted to MoHFW and appraised by the **National Programme Coordination Committee (NPCC)** with programme divisions.
+  4. MoHFW approves the PIP and issues the **Record of Proceedings (RoP)** – the official list of **approved activities and budgets**, with conditions and **key deliverables**.
+  5. States implement, release funds to districts and report **physical and financial progress** (via the NHM financial management system and HMIS).
+  6. **Supplementary PIPs** can be submitted during the year for new needs.
+- **Components of a PIP (budget heads – illustrative)**: RCH (maternal, child, family planning, adolescent health), Immunisation, NUHM, communicable disease programmes, non-communicable disease programmes, health systems strengthening (infrastructure, HR, procurement, quality, IT), community processes (ASHAs, VHSNCs), programme management, and **conditionalities** (incentives/penalties linked to performance – e.g. on HR policy, AAM functionality, quality).
+- **Review mechanisms**: **Common Review Mission (CRM)** – an annual independent review of NHM in selected states by experts from government, academia, civil society and development partners; **Joint Review Missions** for specific programmes (e.g. TB); **Health Index** rankings.
+
+## 7. Monitoring and evaluation (M&E)
+- **Monitoring** – the **continuous, routine tracking** of programme activities and progress (inputs, processes, outputs) to check whether the plan is being implemented as intended and to correct problems quickly.
+- **Evaluation** – a **periodic, systematic assessment** of a programme's **relevance, effectiveness, efficiency, impact and sustainability** (the **OECD-DAC criteria** – relevance, coherence, effectiveness, efficiency, impact, sustainability) – often at mid-term and end of a programme.
+| Feature | Monitoring | Evaluation |
+|---|---|---|
+| **Frequency** | Continuous, routine | Periodic |
+| **Focus** | Inputs, activities, outputs | Outcomes, impact, effectiveness |
+| **Done by** | Programme staff | Often external evaluators with staff |
+| **Question** | "Are we doing things right/as planned?" | "Are we doing the right things, and did it make a difference?" |
+| **Use** | Day-to-day management, quick corrections | Policy decisions, redesign, accountability |
+- **The logical framework / results chain**:
+| Level | Meaning | Example (immunisation) | Example indicators |
+|---|---|---|---|
+| **Inputs** | Resources | Vaccines, ANMs, cold chain, funds | Number of ANMs in post; vaccine stock |
+| **Processes / activities** | What is done | Holding sessions, mobilising, supervising | % of planned sessions held |
+| **Outputs** | Immediate products/services | Children vaccinated | Number of children receiving Penta-3 |
+| **Outcomes** | Short- to medium-term effects | High coverage | **Full immunisation coverage %** |
+| **Impact** | Long-term change in health | Fewer deaths and outbreaks | Measles incidence; under-five mortality |
+- **Characteristics of a good indicator**: **valid** (measures what it should), **reliable** (consistent), **specific**, **sensitive** to change, **measurable**, **feasible** to collect, **relevant** and **timely**.
+- **Common health indicators**: mortality (IMR, U5MR, NMR, MMR, crude death rate), fertility (TFR, crude birth rate), morbidity (incidence, prevalence), nutrition (stunting, wasting, anaemia), service coverage (ANC, institutional delivery, immunisation, contraceptive prevalence), health systems (bed occupancy, staff vacancy, drug availability), financial protection (OOPE, catastrophic spending), **UHC Service Coverage Index (SDG 3.8.1)**.
+- **Data sources in India**:
+| Source | What it provides |
+|---|---|
+| **Census** (every 10 years; last 2011; next planned) | Population, demographic and socio-economic data |
+| **Sample Registration System (SRS)** | Annual estimates of birth rate, death rate, IMR, MMR (special bulletins), TFR |
+| **Civil Registration System (CRS)** and **MCCD** | Registered births and deaths, causes of death |
+| **National Family Health Survey (NFHS)** – NFHS-1 (1992–93) to **NFHS-5 (2019–21)**; NFHS-6 under way | Fertility, family planning, maternal and child health, nutrition, NCD risk factors at national, state and district levels |
+| **HMIS** | Monthly facility-based service delivery data |
+| **RCH portal, Ni-kshay, IHIP, U-WIN, NCD portal** | Name-based programme data |
+| **National Sample Survey (NSS)** (e.g. health rounds) | Health care use and expenditure |
+| **National Health Accounts** | Health expenditure |
+| **Longitudinal Ageing Study in India (LASI)**, **Comprehensive National Nutrition Survey (CNNS)**, **GATS** (tobacco) | Special surveys |
+| **Rural Health Statistics / Health Dynamics of India** | Health infrastructure and human resources |
+- **Using M&E data**: **review meetings** at block and district levels, **dashboards** (e.g. HMIS dashboards, the **Aspirational Districts "Champions of Change"** dashboard), **supportive supervision**, **data quality audits**, **concurrent evaluation**, and community feedback (CBM, social audits).
+
+## Summary
+- Health planning defines problems, needs and resources, sets priority goals and actions; it can be strategic or operational, top-down or bottom-up, normative or problem-based.
+- The planning cycle: situation analysis → objectives and goals (SMART) → resource assessment → priorities → plan write-up → implementation → monitoring → evaluation; tools include SWOT, problem trees, Gantt charts, PERT and logframes.
+- India's planning evolved from the Bhore Committee and Five-Year Plans (Planning Commission, 1950) to NITI Aayog (2015) with Health Index, SDG India Index and Aspirational Districts.
+- Microplanning (e.g. routine immunisation) includes area maps, beneficiary estimation, session plans, vaccine/logistics estimates, AVD, human resources, mobilisation, supervision, hard-to-reach plans and budget, monitored by coverage, drop-outs and zero-dose children.
+- Decentralised planning under NHM builds village → block → District Health Action Plan → State PIP; MoHFW's NPCC approves PIPs and issues the Record of Proceedings; CRMs review NHM.
+- Monitoring is continuous tracking of inputs, activities and outputs; evaluation periodically judges outcomes and impact; logframes link inputs to impact; good indicators are valid, reliable, sensitive and feasible; data sources include Census, SRS, CRS, NFHS, HMIS and programme portals.
+
+## Check your understanding
+1. Define health planning and give four reasons why it is needed.
+2. List the steps of the planning cycle.
+3. What are SMART objectives? Give an example.
+4. Name four planning tools.
+5. Which body replaced the Planning Commission, and what are three of its health-related initiatives?
+6. What is microplanning? List eight components of a routine immunisation microplan.
+7. How are vaccine requirements estimated?
+8. Describe the levels of decentralised planning under NHM.
+9. What is a PIP, and what is the Record of Proceedings?
+10. Compare monitoring and evaluation.
+11. Explain the results chain with an example.
+12. List five sources of health data in India and what each provides.
+
+## Answers
+1. The orderly process of defining community health problems, unmet needs and resources, setting priority goals and planning actions; needed to use scarce resources efficiently, set priorities, ensure equity, coordinate sectors, anticipate needs and enable accountability.
+2. Situation analysis, setting objectives and goals, assessing resources, fixing priorities, writing the plan, programming and implementation, monitoring, evaluation.
+3. Specific, Measurable, Achievable, Relevant, Time-bound – e.g. "Increase full immunisation coverage in Block X from 70 % to 90 % by March 2028."
+4. Any four: SWOT analysis, problem and objective trees, Gantt charts, PERT/CPM, logical framework, fishbone diagrams.
+5. NITI Aayog (2015); Health Index of States, SDG India Index, Aspirational Districts (and Blocks) Programme.
+6. Detailed bottom-up planning at the lowest level specifying who, what, where, when and how. Components: area map, beneficiary estimation, session plan, vaccine and logistics estimation, alternate vaccine delivery, human resources and duty roster, social mobilisation, supervision, hard-to-reach/left-out plans, budget.
+7. Number of beneficiaries × number of doses × wastage multiplication factor, plus buffer stock.
+8. Village Health Plan (VHSNC) → sub-centre/PHC plans → Block Health Action Plan → District Health Action Plan (District Health Society) → State Programme Implementation Plan.
+9. The PIP is the State's annual/biennial NHM plan of activities, targets and budgets; the Record of Proceedings is MoHFW's official approval listing the approved activities, budgets and conditions.
+10. Monitoring – continuous, by programme staff, focused on inputs, activities and outputs for day-to-day correction; evaluation – periodic, often external, assessing outcomes, impact, effectiveness and efficiency for policy decisions.
+11. Inputs (vaccines, staff) → activities (sessions held) → outputs (children vaccinated) → outcomes (full immunisation coverage) → impact (fewer measles cases and child deaths).
+12. Any five: Census (population), SRS (birth/death rates, IMR, MMR), CRS/MCCD (registered births, deaths, causes), NFHS (maternal and child health, nutrition, family planning), HMIS (facility service data), RCH portal/Ni-kshay/IHIP (name-based programme data), NSS (health use and expenditure), National Health Accounts (spending).
+
+=== Unit 5 – Global Health: Study Notes
+## What you will learn in this unit
+- The Sustainable Development Goals (SDGs) and SDG 3
+- WHO, UNICEF and other international organisations
+- The International Health Regulations (IHR 2005)
+- Global health security, One Health and pandemic preparedness
+- Global health partnerships – Gavi, the Global Fund and others
+
+> Why this matters to you: diseases do not respect borders – COVID-19 spread to every country within months. Global agreements, organisations and partnerships shape the vaccines you give, the TB drugs you dispense and the way outbreaks are reported. India is both a beneficiary and a major contributor – as the "pharmacy of the world" and a vaccine producer.
+
+## 1. The Sustainable Development Goals (SDGs)
+- Adopted by all **193 UN Member States** in **September 2015** as the **2030 Agenda for Sustainable Development** – **17 goals** and **169 targets**, successors to the **8 Millennium Development Goals (2000–2015)**. Principle: "**Leave no one behind**".
+- **SDG 3 – "Ensure healthy lives and promote well-being for all at all ages"** – targets:
+| Target | Content (by 2030) |
+|---|---|
+| **3.1** | Reduce the global **maternal mortality ratio to less than 70 per 100,000 live births** |
+| **3.2** | End preventable deaths of newborns and children under 5 – **neonatal mortality ≤ 12** and **under-5 mortality ≤ 25 per 1,000 live births** |
+| **3.3** | End the epidemics of **AIDS, tuberculosis, malaria and neglected tropical diseases**, and combat **hepatitis, water-borne and other communicable diseases** |
+| **3.4** | Reduce by **one-third premature mortality from NCDs** through prevention and treatment, and promote **mental health** and well-being |
+| **3.5** | Strengthen prevention and treatment of **substance abuse** (narcotic drugs and harmful use of alcohol) |
+| **3.6** | **Halve global deaths and injuries from road traffic accidents** (originally by 2020; renewed for 2030 under the Second Decade of Action for Road Safety 2021–2030) |
+| **3.7** | Universal access to **sexual and reproductive health** services, including family planning |
+| **3.8** | Achieve **universal health coverage**, including **financial risk protection**, access to quality essential services and safe, effective, affordable essential medicines and vaccines |
+| **3.9** | Substantially reduce deaths and illnesses from **hazardous chemicals and air, water and soil pollution** |
+| **3.a** | Strengthen implementation of the **WHO Framework Convention on Tobacco Control** |
+| **3.b** | Support **research and development of vaccines and medicines**; access to affordable essential medicines (TRIPS flexibilities) |
+| **3.c** | Increase **health financing** and the **health workforce** in developing countries |
+| **3.d** | Strengthen capacity for **early warning, risk reduction and management of health risks** (IHR) |
+- **Health-related targets in other goals**: **SDG 2** (end hunger and malnutrition), **SDG 5** (gender equality – ending violence and child marriage), **SDG 6** (clean water and sanitation), **SDG 7** (clean energy – indoor air pollution), **SDG 11** (sustainable cities), **SDG 13** (climate action), **SDG 1** (poverty), **SDG 4** (education).
+- **India and the SDGs**: **NITI Aayog** coordinates SDGs and publishes the **SDG India Index** (since 2018); MoSPI publishes the **National Indicator Framework**; India's progress includes major falls in MMR and child mortality, but challenges remain in nutrition, NCDs, road safety and financial protection.
+
+## 2. WHO, UNICEF and other international organisations
+- **World Health Organization (WHO)** – see Unit 1 (established 1948; Geneva; WHA, Executive Board, Secretariat, six regions; India in SEARO, New Delhi).
+  - **Key roles in global health**: norms and standards (**ICD-11**, **Essential Medicines List**, guidelines), **prequalification** of vaccines and medicines (allowing UN agencies to buy them), **emergency response** (Health Emergencies Programme), **disease eradication and elimination** (smallpox eradicated in **1980**; polio eradication initiative), **health data** (World Health Statistics), **international agreements** (FCTC, IHR, Pandemic Agreement), **technical assistance**.
+  - **World Health Days**: World Health Day (7 April), World TB Day (24 March), World Malaria Day (25 April), World No Tobacco Day (31 May), World Blood Donor Day (14 June), World Hepatitis Day (28 July), World Mental Health Day (10 October), World Diabetes Day (14 November), World AIDS Day (1 December), UHC Day (12 December).
+- **UNICEF (United Nations Children's Fund)** – established in **1946** (originally the United Nations International Children's Emergency Fund); headquarters in **New York**; works for **children's rights, survival, development and protection**: immunisation (the world's largest vaccine buyer, supplying vaccines to about half the world's children), nutrition (including RUTF supply), WASH, education, child protection, emergencies. UNICEF supports India's immunisation, nutrition and newborn programmes; its **GOBI-FFF** strategy (Growth monitoring, Oral rehydration, Breastfeeding, Immunisation, Female education, Family spacing, Food supplementation) shaped child survival programmes in the 1980s.
+- **Other international organisations in health**:
+| Organisation | Role in health |
+|---|---|
+| **UNFPA** (UN Population Fund, 1969) | Sexual and reproductive health, family planning, maternal health, population data |
+| **UNAIDS** (1996) | Coordinates the global HIV response; **95-95-95 targets** |
+| **World Bank** | Loans and grants for health systems, UHC, pandemic financing; health financing analysis |
+| **FAO** (Food and Agriculture Organization) | Food security, nutrition, food safety (with WHO – **Codex Alimentarius**), animal health (One Health) |
+| **WOAH** (World Organisation for Animal Health, formerly OIE) | Animal disease control (zoonoses) |
+| **UNEP** (UN Environment Programme) | Environmental health; One Health partner |
+| **ILO** (International Labour Organization, 1919) | Occupational safety and health, social protection |
+| **UNHCR**, **WFP** | Refugee health; food assistance in emergencies |
+| **International Red Cross and Red Crescent Movement** (ICRC, IFRC, national societies such as the **Indian Red Cross Society**) | Humanitarian aid, disaster relief, blood services, first aid |
+| **Médecins Sans Frontières (MSF)** and other NGOs | Emergency medical humanitarian care |
+| **Bilateral agencies** (e.g. USAID, UK FCDO, GIZ, JICA) and **foundations** (e.g. Bill & Melinda Gates Foundation, Wellcome Trust) | Funding, technical support, research |
+
+## 3. The International Health Regulations (IHR 2005)
+- The **IHR** are a **legally binding international instrument** for all WHO Member States (and some others – **196 States Parties**) whose purpose is "**to prevent, protect against, control and provide a public health response to the international spread of disease** in ways that are commensurate with and restricted to public health risks, and which **avoid unnecessary interference with international traffic and trade**".
+- **History**: International Sanitary Conventions (from 1851, mainly for cholera, plague and yellow fever) → **International Health Regulations 1969** (limited to cholera, plague and yellow fever) → **revised IHR adopted in 2005**, **in force from 15 June 2007** after SARS (2003) showed the need for a broader approach → **amendments adopted in 2024** (in force from **September 2025**), including a new "**pandemic emergency**" alert level, stronger equity and coordination provisions, and **National IHR Authorities**.
+- **Key provisions**:
+  - **All hazards approach** – covers any event that may constitute a public health emergency of international concern, whether **infectious, chemical, radiological or food-related**, not just a fixed list of diseases.
+  - **National IHR Focal Point (NFP)** – each country designates a focal point available **24/7** to communicate with WHO. (In India, the **NFP is located at the National Centre for Disease Control (NCDC)** under the Directorate General of Health Services.)
+  - **Notification** – countries must **assess events** using the **decision instrument (Annex 2)** and **notify WHO within 24 hours** of assessing an event that may constitute a PHEIC. Certain diseases are **always notifiable** – a single case of **smallpox, wild-type poliomyelitis, new subtype human influenza, or SARS**.
+  - **Core capacities** – countries must develop capacities for **surveillance, response, laboratories, risk communication, and at points of entry** (airports, ports, ground crossings); assessed through the **States Parties Self-Assessment Annual Reporting (SPAR)** and voluntary **Joint External Evaluations (JEE)**.
+  - **Public Health Emergency of International Concern (PHEIC)** – an extraordinary event that constitutes a public health risk to other States through the international spread of disease and potentially requires a coordinated international response; declared by the **WHO Director-General** on the advice of an **Emergency Committee**, who issues **temporary recommendations**.
+  - **Health measures at points of entry** – e.g. **yellow fever vaccination certificates** (International Certificate of Vaccination; India requires it from travellers arriving from yellow-fever-endemic countries), ship sanitation certificates, screening.
+  - Measures must respect **human rights, dignity and fundamental freedoms**.
+- **PHEICs declared so far**: **H1N1 influenza (2009)**, **polio (2014 – ongoing)**, **Ebola in West Africa (2014)**, **Zika (2016)**, **Ebola in DR Congo (2019)**, **COVID-19 (2020–2023)**, **mpox (2022–2023)** and **mpox again (2024–2025)**.
+
+## 4. Global health security, One Health and pandemic preparedness
+- **Global health security** – the activities required to **minimise the danger and impact of acute public health events** that endanger people's health across geographical regions and international boundaries (WHO).
+- **Threats**: emerging and re-emerging infectious diseases (COVID-19, Ebola, Nipah, avian influenza H5N1, mpox, MERS), **antimicrobial resistance (AMR)**, bioterrorism, chemical and radiological accidents, **climate change** (heatwaves, floods, vector spread), humanitarian crises.
+- **Global Health Security Agenda (GHSA, 2014)** – a partnership of countries and organisations to strengthen capacities to **prevent, detect and respond** to infectious disease threats.
+- **One Health** – an integrated approach recognising that the health of **people, animals, plants and the environment** is closely linked; about **60 % of emerging infectious diseases are zoonotic** (from animals). The **Quadripartite** (FAO, UNEP, WHO and WOAH) leads the **One Health Joint Plan of Action (2022–2026)**.
+
+> In India: the **National One Health Mission** (approved 2024) and the **National Institute for One Health** (Nagpur) coordinate human, animal and environmental health; the **National Action Plan on AMR (2017)** and the **Kerala** state AMR plan address antimicrobial resistance; **IDSP/IHIP** handles surveillance; **PM-ABHIM** funds public health laboratories, metropolitan surveillance units and points-of-entry health units; the **National Centre for Disease Control (NCDC)** and **ICMR's Virus Research and Diagnostic Laboratories (VRDL)** network support outbreak response; the **Epidemic Diseases Act, 1897** (amended 2020) and the **Disaster Management Act, 2005** provide legal powers.
+
+- **Lessons from COVID-19**: the need for **strong primary care and public health systems**, **surveillance and data sharing**, **laboratory capacity**, **supply chains** for PPE, oxygen and medicines, **equitable access to vaccines** (India's **Vaccine Maitri** initiative supplied vaccines to many countries; **COVAX** aimed to share vaccines globally), **risk communication** and combating **misinformation ("infodemic")**, protection of **health workers**, and attention to **mental health** and **continuity of essential services**.
+- **WHO Pandemic Agreement (adopted May 2025)** – aims to strengthen **pandemic prevention, preparedness and response** through **One Health** approaches, **technology transfer**, **local production**, a **Pathogen Access and Benefit-Sharing (PABS)** system, equitable access to vaccines and medicines, and strong health systems; it will enter into force after ratification by the required number of countries (the PABS annex was still being negotiated after adoption).
+- **The Pandemic Fund** (hosted by the World Bank, 2022) – finances preparedness in low- and middle-income countries.
+
+## 5. Global health partnerships
+| Partnership | Founded | Purpose and key facts |
+|---|---|---|
+| **Gavi, the Vaccine Alliance** | **2000** (Geneva) | A public–private partnership (WHO, UNICEF, World Bank, Gates Foundation, governments, vaccine industry) that **funds vaccines for lower-income countries**; has helped vaccinate more than **1 billion children**; co-led **COVAX** for COVID-19 vaccines; supported India's introduction of **pentavalent, rotavirus, PCV, measles-rubella** and other vaccines (India has now **transitioned** from Gavi support and finances its own vaccines, while Indian manufacturers such as the **Serum Institute of India** supply a large share of Gavi vaccines) |
+| **The Global Fund to Fight AIDS, Tuberculosis and Malaria** | **2002** (Geneva) | A financing partnership that invests about **US$ 5 billion a year** in programmes against **HIV, TB and malaria** in over 100 countries; supports India's TB, HIV and malaria programmes (e.g. TB diagnostics, drugs, community activities) |
+| **Stop TB Partnership** | 2001 | Coordinates the global TB response; **Global Drug Facility** supplies quality TB medicines |
+| **RBM Partnership to End Malaria** (Roll Back Malaria) | 1998 | Coordinates malaria action |
+| **Global Polio Eradication Initiative (GPEI)** | 1988 | WHO, UNICEF, Rotary, CDC, Gates Foundation, Gavi – wild polio remains only in Pakistan and Afghanistan; India polio-free since 2014 |
+| **CEPI** (Coalition for Epidemic Preparedness Innovations) | 2017 | Funds development of vaccines against epidemic threats (the "**100 days mission**" – vaccines within 100 days of a new threat) |
+| **UNITAID** | 2006 | Invests in innovations to make medicines and diagnostics for HIV, TB, malaria and other diseases more affordable |
+| **Partnership for Maternal, Newborn & Child Health (PMNCH)** | 2005 | Alliance for women's, children's and adolescents' health (hosted by WHO) |
+| **Scaling Up Nutrition (SUN) Movement** | 2010 | Country-led movement to end malnutrition |
+| **International Agency for Research on Cancer (IARC)** | 1965 | WHO specialised cancer research agency |
+- **India in global health**: a major producer of **generic medicines** (supplying a large share of global generics and HIV antiretrovirals – "**pharmacy of the world**") and **vaccines** (a large share of global vaccine supply); **South–South cooperation** (e.g. Vaccine Maitri, the **Pan-African e-Network** for telemedicine); hosting of **WHO SEARO** and the **WHO Global Centre for Traditional Medicine** (Jamnagar, Gujarat, established 2022); G20 Presidency (2023) priorities on health emergencies, pharmaceuticals and digital health.
+- **Challenges in global health governance**: funding gaps and dependence on voluntary contributions, coordination among many actors, **equity** between rich and poor countries, political tensions and the withdrawal or reduced funding of some major donors, misinformation, and climate change.
+
+## Summary
+- The SDGs (2015, 17 goals, 169 targets) succeed the MDGs; SDG 3 targets include MMR <70, NMR ≤12, U5MR ≤25, ending AIDS, TB, malaria and NTDs, one-third fewer premature NCD deaths, halving road deaths, universal SRH and UHC, reducing pollution deaths, FCTC, R&D, workforce and IHR capacities; NITI Aayog tracks India's progress.
+- WHO (1948) sets norms, prequalifies products, responds to emergencies and coordinates agreements; UNICEF (1946) supports children's survival, immunisation and nutrition; other bodies include UNFPA, UNAIDS, the World Bank, FAO, WOAH, UNEP, ILO, Red Cross and NGOs.
+- The IHR (2005, in force 2007; amended 2024) are legally binding: all-hazards approach, 24/7 National Focal Points (NCDC in India), notification to WHO within 24 hours, always-notifiable diseases (smallpox, wild polio, new influenza subtype, SARS), core capacities, PHEIC declarations and point-of-entry measures.
+- Global health security addresses outbreaks, AMR and other threats through GHSA, One Health (Quadripartite; India's National One Health Mission), lessons from COVID-19, the 2025 WHO Pandemic Agreement and the Pandemic Fund.
+- Partnerships – Gavi (2000), the Global Fund (2002), Stop TB, RBM, GPEI, CEPI, UNITAID, PMNCH, SUN – fund and coordinate action; India is a major supplier of generic medicines and vaccines and hosts WHO SEARO and the WHO Global Centre for Traditional Medicine.
+
+## Check your understanding
+1. When were the SDGs adopted, and how many goals and targets are there?
+2. List eight targets of SDG 3 with their key numbers.
+3. Name four other SDGs that are closely related to health.
+4. List five key functions of WHO in global health.
+5. What does UNICEF do, and what was the GOBI-FFF strategy?
+6. Name five other international organisations and their health roles.
+7. What is the purpose of the International Health Regulations?
+8. List six key provisions of IHR 2005.
+9. Which diseases are always notifiable under the IHR?
+10. What is a PHEIC? List five PHEICs declared so far.
+11. Define global health security and One Health.
+12. Describe Gavi and the Global Fund.
+
+## Answers
+1. September 2015; 17 goals and 169 targets.
+2. Any eight: 3.1 MMR <70; 3.2 NMR ≤12 and U5MR ≤25; 3.3 end AIDS, TB, malaria and NTDs; 3.4 reduce premature NCD mortality by one-third; 3.5 substance abuse; 3.6 halve road traffic deaths; 3.7 universal SRH; 3.8 UHC; 3.9 pollution deaths; 3.a FCTC; 3.b R&D and access to medicines; 3.c health financing and workforce; 3.d IHR capacities.
+3. Any four: SDG 1 (poverty), SDG 2 (hunger and malnutrition), SDG 4 (education), SDG 5 (gender equality), SDG 6 (water and sanitation), SDG 7 (clean energy), SDG 11 (cities), SDG 13 (climate).
+4. Setting norms and standards, prequalifying vaccines and medicines, coordinating emergency response, leading disease eradication, producing health data, convening international agreements and providing technical assistance.
+5. UNICEF works for children's survival, development and protection – immunisation, nutrition, WASH, education, child protection and emergencies; GOBI-FFF stands for Growth monitoring, Oral rehydration, Breastfeeding, Immunisation, Female education, Family spacing and Food supplementation.
+6. Any five: UNFPA (reproductive health), UNAIDS (HIV coordination), World Bank (financing), FAO (food security and safety), WOAH (animal health), UNEP (environment), ILO (occupational health), WFP (food aid), Red Cross (humanitarian aid), MSF (emergency medical care).
+7. To prevent, protect against, control and respond to the international spread of disease in ways proportionate to the risk and avoiding unnecessary interference with traffic and trade.
+8. All-hazards approach, National IHR Focal Points available 24/7, notification of possible PHEICs within 24 hours, core capacities for surveillance and response, PHEIC declaration with temporary recommendations, point-of-entry health measures (e.g. yellow fever certificates), respect for human rights, and monitoring through SPAR/JEE.
+9. Smallpox, poliomyelitis due to wild-type poliovirus, human influenza caused by a new subtype, and SARS.
+10. An extraordinary event that poses a public health risk to other countries through international spread and may need a coordinated international response; examples – H1N1 (2009), polio (2014), Ebola (2014 and 2019), Zika (2016), COVID-19 (2020), mpox (2022 and 2024).
+11. Global health security – activities to minimise the danger and impact of acute public health events that cross borders; One Health – an integrated approach recognising the interconnected health of people, animals, plants and the environment.
+12. Gavi (2000) is a public–private vaccine alliance funding vaccines for lower-income countries (over 1 billion children vaccinated, co-led COVAX); the Global Fund (2002) finances programmes against HIV, TB and malaria in over 100 countries, including India.
+
+=== Practical Guide – Health Policy, Programmes & Planning
+## How to use this guide
+Complete these activities in the classroom, at a PHC/CHC, district health office, hospital PM-JAY desk or community setting under supervision. Use official, current documents (MoHFW, NHM, NHA, WHO websites) and anonymised data. Your supervisor signs each item when you complete it competently. Critical items are marked ★.
+
+## 1. Analysing a programme's guidelines
+- ★ Selects one national programme (e.g. NTEP, RBSK, RKSK, PMSMA, NP-NCD), reads its official operational guidelines, and summarises its objectives, target groups, services, delivery levels, human resources, financing, reporting formats and key indicators.
+- Identifies strengths, gaps and challenges using a SWOT analysis.
+- Compares the programme with a similar international programme or WHO guideline.
+- Visits a facility to observe how the programme is implemented and records the findings.
+
+## 2. Preparing a microplan
+- ★ Prepares a routine immunisation microplan for a sample sub-centre: area map with session sites and high-risk areas, beneficiary estimation, session plan, vaccine and logistics estimation (with wastage factors), alternate vaccine delivery, human resources, mobilisation and supervision plans, and budget.
+- Calculates drop-out rates and identifies left-outs from sample coverage data, and plans corrective action.
+- Writes SMART objectives and a simple results chain (inputs → impact) for a chosen health problem.
+- Reviews a sample District Health Action Plan or PIP extract and explains its structure.
+
+## 3. Insurance claim process walk-through
+- ★ Explains PM-JAY eligibility and how to check it, how an Ayushman card is generated, and the steps of a claim: beneficiary verification at the hospital (Arogya Mitra desk), pre-authorisation, treatment, discharge, claim submission with documents, adjudication and payment.
+- Completes a mock pre-authorisation and claim form (practice version) with the required documents.
+- Compares PM-JAY with CGHS, ESIS and a state scheme in a table.
+- Explains common causes of claim rejection and how fraud is prevented.
+
+## 4. Policy presentation
+- ★ Prepares and delivers a 10-minute presentation on one policy (e.g. NHP 2017, NPP 2000, National Mental Health Policy 2014, IHR 2005 or SDG 3) covering background, key provisions, targets, progress and challenges, using the health policy triangle.
+- Answers questions from peers and the supervisor.
+- Writes a one-page policy brief with a recommendation for a local health problem.
+
+## Self-check: am I ready?
+- I can explain major health policies of India (NHP 2017, population, nutrition, mental health) and global health policy.
+- I know the main national health programmes – NHM, RMNCH+A, Ayushman Bharat, disease control and urban health – and their services.
+- I understand health financing, out-of-pocket expenditure, PM-JAY, CGHS, ESIS and strategic purchasing.
+- I can explain the planning cycle, prepare a microplan, and understand DHAPs, PIPs and M&E.
+- I understand the SDGs, WHO, UNICEF, the IHR, global health security and global health partnerships.

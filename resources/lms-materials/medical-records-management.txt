@@ -1,0 +1,748 @@
+SUBJECT: Medical Records Management
+
+=== Unit 1 – Introduction to Medical Records: Study Notes
+## What you will learn in this unit
+- The definition and purposes of a medical record
+- A short history of medical records and health information management
+- The organisation and staffing of a Medical Records Department (MRD)
+- The users of medical records
+- The qualities of a good medical record
+- The role of medical records in quality of care, coding and research
+
+> Why this matters to you: every diagnosis, medicine, operation and discharge depends on information written down by someone. A complete, accurate and safely stored record protects the patient, supports the next clinician, defends the hospital in court and feeds national statistics. Health information professionals are the guardians of that record.
+
+## 1. Definition and purpose
+- A **medical record** (also called a **health record**, **patient record** or **case sheet/case file**) is a **systematic, chronological documentation of a patient's health history, examinations, investigations, diagnoses, treatment and outcomes**, created by the health professionals who care for the patient, in a particular facility.
+- **Health information management (HIM)** is the practice of acquiring, analysing, protecting and using health information – paper and digital – to deliver quality care (AHIMA definition, simplified).
+- **Purposes of a medical record**:
+| Purpose | Examples |
+|---|---|
+| **Patient care and continuity** | The next doctor or nurse knows what has been done; avoids repeated tests and medication errors |
+| **Communication** | Between doctors, nurses, therapists, pharmacists and other facilities (referral letters, discharge summaries) |
+| **Legal evidence** | Proof of the care given; defence in medico-legal cases and consumer complaints; evidence in MLC/police cases |
+| **Billing and insurance** | Supports claims (PM-JAY, private insurance, CGHS, ESIS); justifies charges |
+| **Quality and patient safety** | Clinical audits, infection surveillance, incident analysis, accreditation (NABH, JCI) |
+| **Education and training** | Case studies for students and residents |
+| **Research** | Clinical studies, outcome research, registries (with ethics approval) |
+| **Public health and statistics** | Morbidity and mortality data, notifiable disease reporting, HMIS, cause-of-death statistics |
+| **Administration and planning** | Bed occupancy, length of stay, workload, budgets, staffing |
+
+## 2. History of medical records
+- **Ancient times**: Egyptian papyri (e.g. the **Edwin Smith Papyrus**, about 1600 BCE) described cases of injuries and their treatment; **Hippocrates** (about 400 BCE) encouraged recording the course of disease and its outcome.
+- **Ancient India**: the **Charaka Samhita** and **Sushruta Samhita** describe systematic history-taking and examination of patients.
+- **Medieval hospitals**: **St Bartholomew's Hospital, London (founded 1123)** kept registers of admissions; hospital registers were mainly administrative.
+- **19th century**: hospitals such as the **Massachusetts General Hospital (1821)** began keeping case records for every patient; **Florence Nightingale** (1850s–1860s) promoted uniform hospital statistics and a standard classification of diseases.
+- **Early 20th century**: the **American College of Surgeons** launched the **Hospital Standardization Program (1918)**, which required accurate and complete records for every patient – the start of modern standards. The **Association of Record Librarians of North America** was founded in **1928** – today's **American Health Information Management Association (AHIMA)**.
+- **1968**: **Dr Lawrence Weed** introduced the **Problem-Oriented Medical Record (POMR)** and **SOAP** notes (Subjective, Objective, Assessment, Plan).
+- **Late 20th–21st century**: computerisation, **hospital information systems**, **electronic health records (EHRs)**, international coding (**ICD**, first adopted by WHO in its sixth revision in 1948; **ICD-10** from 1990; **ICD-11** in effect from **1 January 2022**), and **interoperability standards** (HL7, FHIR).
+- **WHO** published the **Medical Records Manual: A Guide for Developing Countries** (2002, revised 2006) to help countries organise record services.
+
+> In India: medical record departments developed in large teaching hospitals from the mid-20th century. Today, **NABH accreditation standards** (Information Management System chapter), the **Clinical Establishments Act, 2010** rules, the **MCI/NMC regulations** on record retention, the **EHR Standards for India (MoHFW 2013, revised 2016)** and the **Ayushman Bharat Digital Mission (2021)** shape how records are kept. Courses in Medical Records Technology/Health Information Management are offered at diploma and degree levels.
+
+## 3. The Medical Records Department (MRD) – organisation and staff
+- The **MRD** (also called the **Health Information Management Department**) is responsible for **creating, collecting, organising, storing, retrieving, protecting, analysing and releasing** patient records and health statistics.
+- **Location**: ideally close to the **OPD and admission office** for quick retrieval, on a floor that can bear the weight of files (records are heavy), protected from water, fire, pests and unauthorised entry.
+- **Functions**:
+  1. **Registration** – assigning a unique patient number (MRN/UHID) in the OPD, emergency and admission office; maintaining the **Master Patient Index (MPI)**.
+  2. **Admission and discharge records** – preparing the inpatient file and collecting it after discharge.
+  3. **Assembly and analysis** – arranging the forms in a standard order and checking for completeness (**quantitative analysis**) and quality (**qualitative analysis**).
+  4. **Incomplete record control** – tracing missing signatures, discharge summaries and reports; deficiency slips to doctors.
+  5. **Coding and indexing** – assigning **ICD-10/ICD-11** codes to diagnoses and **ICD-9-CM/ICD-10-PCS/ICHI** (or local) codes to procedures; maintaining disease and operation indexes.
+  6. **Filing, storage and retrieval** – numbering and filing systems, tracking files, archiving.
+  7. **Release of information** – to patients, insurers, courts and police, following law and policy.
+  8. **Statistics** – daily census, bed occupancy, average length of stay, mortality, morbidity reports, HMIS and MCCD reporting.
+  9. **Medico-legal work** – MLC records, court summons, death certificates.
+  10. **Committee support** – medical records committee, forms committee, quality and mortality reviews.
+  11. **EHR and scanning** – maintaining digital records and scanning paper records.
+- **Staff (typical, large hospital)**:
+| Post | Main duties |
+|---|---|
+| **Medical Records Officer / HIM Manager** | Heads the MRD; policies, budgets, legal releases, statistics, committee member |
+| **Assistant Medical Records Officer** | Supervises sections; handles court and insurance requests |
+| **Medical Records Technician / Technologist** | Assembly, analysis, coding, indexing, statistics |
+| **Clinical Coder** | Assigns ICD codes; coding audits; supports billing (DRG/package systems) |
+| **Receptionist / Registration Clerk** | Registers patients, issues numbers and OPD cards, updates the MPI |
+| **Filing Clerk / Records Assistant** | Files and retrieves records, maintains tracer cards and archive |
+| **Data Entry Operator / Statistical Assistant** | Enters data in HIS/HMIS; prepares reports |
+| **Medical Transcriptionist** (in some hospitals) | Types dictated reports |
+| **Attendants** | Carry files between departments |
+- **The Medical Records Committee** (doctors, nursing, administration, MRD) sets **documentation policies**, approves **forms**, reviews **completeness and quality**, decides **retention and destruction**, and handles problems with doctors who do not complete records.
+
+## 4. Users of medical records
+- **Primary users** (directly involved in patient care): **patients and their families**, **doctors**, **nurses**, **allied health professionals** (physiotherapists, dietitians, technicians), **pharmacists**.
+- **Secondary users** (do not give direct care): **hospital administrators and managers**, **quality and infection-control teams**, **insurance companies and third-party administrators (TPAs)**, **government health departments** (HMIS, disease surveillance, vital statistics), **courts, police and lawyers**, **researchers**, **educators and students**, **accreditation bodies** (NABH, JCI), **employers** (fitness certificates, only with consent), and **public health agencies**.
+- Each user must have a **legitimate purpose** and appropriate **authorisation**; access is on a **"need-to-know"** basis.
+
+## 5. Qualities of a good medical record
+- A widely used rule: **if it was not documented, it was not done.**
+| Quality | Meaning |
+|---|---|
+| **Accurate** | Correct facts, figures, doses, times; no guesses |
+| **Complete** | All required forms and entries present – history, examination, orders, notes, results, consent, discharge summary |
+| **Legible** | Easily read; preferably typed or in clear capital letters; avoids prescription errors |
+| **Timely / contemporaneous** | Written at the time of care or as soon as possible; date and time on every entry |
+| **Authenticated** | Each entry signed (or electronically signed) with name, designation and registration number |
+| **Chronological** | Entries in time order |
+| **Objective** | Facts and observations, not personal opinions or judgemental remarks |
+| **Uniform** | Standard forms, order and abbreviations (approved abbreviation list; "do not use" list, e.g. "U" for units) |
+| **Unaltered** | Errors corrected by a **single line** through the wrong entry, writing the correct entry, with date, time and signature – **never erased, overwritten or covered with correction fluid**; electronic records keep an **audit trail** |
+| **Confidential and secure** | Protected from unauthorised access, loss or damage |
+| **Identifiable** | Patient name and UHID on **every page** |
+- **Common deficiencies**: missing signatures, undated entries, illegible handwriting, missing consent, incomplete discharge summaries, unapproved abbreviations, missing investigation reports, late entries without explanation.
+
+## 6. Role of medical records in quality and research
+- **Clinical audit** – comparing actual care against standards (e.g. whether antibiotics were given before surgery, whether falls risk was assessed) using record review.
+- **Quality indicators** – NABH and JCI require monitoring of indicators such as **average length of stay**, **readmission rates**, **surgical site infections**, **mortality rates**, **medication errors** and **record completeness**; data come from records.
+- **Mortality and morbidity reviews** and **death audits** (e.g. maternal and child death reviews in India) depend on complete records.
+- **Clinical coding** – translating diagnoses and procedures into **ICD codes** allows hospitals to produce **morbidity and mortality statistics**, compare performance, reimburse under **case-based payment** systems (e.g. DRGs internationally; **PM-JAY health benefit packages** in India) and report to WHO.
+- **Research** – retrospective studies, registries (cancer, stroke, trauma), drug safety studies; require **ethics committee approval**, **de-identification** and data protection.
+- **Medical record review** is also used in **peer review**, **utilisation review** (appropriateness of admissions and stay) and **risk management**.
+
+## Summary
+- A medical record is a systematic, chronological documentation of a patient's care; it supports patient care, communication, legal protection, billing, quality, education, research, statistics and planning.
+- Records have evolved from ancient case descriptions to hospital standards (1918), POMR/SOAP (1968), ICD coding and EHRs; AHIMA and WHO set international standards, and in India NABH, NMC and MoHFW EHR standards apply.
+- The MRD registers patients, assembles and analyses records, codes diagnoses, files and retrieves records, releases information, produces statistics and handles medico-legal work, led by a Medical Records Officer with technicians, coders and clerks.
+- Primary users give care; secondary users include administrators, insurers, courts, government, researchers and accreditors – all on a need-to-know basis.
+- A good record is accurate, complete, legible, timely, authenticated, chronological, objective, uniform, unaltered, confidential and identifiable.
+- Records drive clinical audits, quality indicators, death reviews, coding, reimbursement and research.
+
+## Check your understanding
+1. Define a medical record and list six purposes.
+2. Who introduced the problem-oriented medical record, and what does SOAP stand for?
+3. List eight functions of the MRD.
+4. What does a clinical coder do?
+5. Distinguish primary and secondary users of medical records, with examples.
+6. List eight qualities of a good medical record.
+7. How should an error in a paper record be corrected?
+8. Give four ways in which medical records support quality of care.
+
+## Answers
+1. A systematic, chronological documentation of a patient's history, examinations, investigations, diagnoses, treatment and outcomes. Purposes: patient care and continuity, communication, legal evidence, billing and insurance, quality and safety, education, research, statistics and planning.
+2. Dr Lawrence Weed (1968); Subjective, Objective, Assessment, Plan.
+3. Any eight: registration and MPI, admission/discharge records, assembly and analysis, incomplete record control, coding and indexing, filing and retrieval, release of information, statistics, medico-legal work, committee support, EHR and scanning.
+4. Assigns standard codes (ICD-10/ICD-11 and procedure codes) to diagnoses and procedures, audits coding and supports statistics and billing.
+5. Primary users give direct care – patients, doctors, nurses, therapists, pharmacists; secondary users use records for other purposes – administrators, insurers, courts, police, government, researchers, educators, accreditors.
+6. Any eight: accurate, complete, legible, timely, authenticated, chronological, objective, uniform, unaltered, confidential, identifiable.
+7. Draw a single line through the wrong entry so it stays readable, write the correct entry, and add the date, time and signature; never erase, overwrite or use correction fluid.
+8. Clinical audits, quality indicators, mortality and morbidity reviews, coding-based statistics, peer and utilisation review, risk management.
+
+=== Unit 2 – Content and Forms: Study Notes
+## What you will learn in this unit
+- The content of outpatient (OPD) and inpatient (IPD) records
+- Emergency department records
+- Consent forms
+- The discharge summary
+- Death records and medico-legal case (MLC) records
+- Forms design and control
+
+> Why this matters to you: a hospital record is made of many forms, each with a job. If a form is badly designed, staff skip it; if a consent form is missing, a lawful operation can become an assault in law; if a discharge summary is vague, the family doctor cannot continue care. Knowing what each form must contain lets you check records and design better ones.
+
+## 1. Patient identification and registration
+- Every patient receives a **unique identifier** – the **Medical Record Number (MRN)** or **Unique Health Identification number (UHID)** – used on all records for life in that hospital.
+- **Registration data (demographic data)**: full name, age/date of birth, sex/gender, father's/spouse's name, address, phone, identity document (optional), next of kin, emergency contact, occupation, religion (only if needed for care), payer category (self, PM-JAY, CGHS, ESIS, insurer), **ABHA number** (if the patient has one and consents).
+- **Master Patient Index (MPI)** – the permanent index of all patients registered, linking name and demographic details to the MRN; **duplicate records** (one patient with two numbers) and **overlays** (two patients under one number) are dangerous and must be prevented and corrected.
+- **Two-identifier rule** (WHO patient safety solution and NABH/JCI): identify patients using **at least two identifiers** (e.g. full name and date of birth/UHID) – **never the bed number**.
+
+## 2. Outpatient (OPD) records
+- **OPD card/booklet** or **OPD file** – may be kept by the patient (patient-held record) or by the hospital (unit record).
+- **Contents**: registration details, date and department; **chief complaints**, history, examination findings, vital signs; **provisional diagnosis**; investigations ordered and results; **prescription** (generic names, dose, frequency, duration); advice and **follow-up date**; doctor's name, signature and registration number.
+- **OPD registers** record daily attendance (new and follow-up cases), used for statistics.
+- In many Indian public hospitals the **OPD slip/card is carried by the patient**, while the hospital keeps an electronic entry; in hospitals with HIS/EHR the consultation is recorded electronically.
+
+## 3. Inpatient (IPD) records – the case file
+- The **inpatient record** is created at **admission** and completed at **discharge**. A standard **order of forms** (agreed by the Medical Records Committee) helps users find information.
+- **Typical contents (in a common order during stay; MRD may rearrange after discharge)**:
+| Section | Contents |
+|---|---|
+| **Face sheet / admission–discharge record** | Identification, admission and discharge dates, consultant, final diagnosis and ICD codes, procedures, condition at discharge, signature |
+| **Admission notes** | Reason for admission, admitting doctor, provisional diagnosis |
+| **History and physical examination** | Chief complaints, history, past and family history, drug allergies, systemic examination, initial assessment (within 24 hours – NABH) |
+| **Nursing initial assessment** | Vital signs, pain, falls risk, pressure ulcer risk (e.g. Braden), nutrition screening |
+| **Doctor's orders / medication chart** | Drug orders with date, time, dose, route, signature; administration record by nurses |
+| **Progress notes** | Daily notes by doctors (often SOAP), with date and time |
+| **Nursing notes and charts** | Observations, care given, TPR/BP charts, intake–output, care plans |
+| **Investigation reports** | Laboratory, radiology, ECG, pathology reports |
+| **Consent forms** | General consent, procedure/anaesthesia/blood consent |
+| **Operation and anaesthesia records** | Pre-anaesthesia check, surgical safety checklist, operation notes, anaesthesia chart, post-operative orders |
+| **Consultation notes** | Opinions from other specialists |
+| **Blood transfusion records** | Requisition, cross-match, transfusion monitoring |
+| **Discharge summary** | See below |
+| **Other** | Referral letters, insurance pre-authorisation, MLC papers, death certificate copy, LAMA/DAMA forms |
+- **LAMA/DAMA** (Leave Against Medical Advice/Discharge Against Medical Advice): the patient or guardian signs a form stating that they have been told the risks of leaving; the doctor documents the explanation.
+
+## 4. Emergency records
+- **Emergency department record**: date and **time of arrival**, mode of arrival (ambulance, police, self), **triage category** (e.g. red/yellow/green or ESI/Manchester levels), vital signs, brief history, examination, treatment given with **times**, investigations, **disposition** (admitted, discharged, referred, died, LAMA) and time, and the doctor's signature.
+- **Emergency register** – all patients seen, used for statistics and MLC tracking.
+- **Brought-dead register** – patients declared dead on arrival; these are usually **MLCs** and the police are informed.
+- Because emergencies are hectic, records may be completed **soon after the event**; late entries must be marked as such with the actual time of writing.
+
+## 5. Consent forms
+- **Consent** is the patient's **voluntary agreement**, given with **capacity** and based on **adequate information**, to an examination, treatment or procedure.
+- **Types**:
+  - **Implied consent** – shown by behaviour (e.g. holding out an arm for a blood pressure check).
+  - **Expressed consent** – **verbal** (for minor procedures) or **written** (for surgery, anaesthesia, blood transfusion, invasive procedures, HIV testing, research, photography, high-risk treatment).
+  - **Informed consent** – the patient has been told the **diagnosis, nature and purpose** of the procedure, **benefits, risks and complications**, **alternatives** (including no treatment), and the name of the person doing it, in a language they understand, and has had the chance to ask questions.
+- **Who can consent**: an adult with capacity (18 years and above in India); for **minors** and adults **lacking capacity**, the parent/guardian or legally authorised representative; in **emergencies** where the patient cannot consent and no relative is available, life-saving treatment may be given in the patient's best interest and documented (in India, recognised by courts; the Supreme Court in *Pt. Parmanand Katara v. Union of India*, 1989, held that every doctor must give emergency care to preserve life).
+- **Contents of a written consent form**: patient identification, procedure name and side (if applicable), explanation given (risks, benefits, alternatives), anaesthesia type, statement of voluntary consent, signatures of the **patient (or guardian)**, the **doctor** who explained, and a **witness**, with **date and time**; interpreter details if used.
+- **Special consents**: high-risk consent, blood/blood products, anaesthesia, sterilisation (spousal consent is not legally required in India for the person undergoing it, but national family planning forms record consent), **MTP** (consent of the woman; a guardian for minors or mentally ill women – MTP Act 1971, amended 2021), **organ donation** (THOTA 1994), **research** (ICMR guidelines 2017; New Drugs and Clinical Trials Rules 2019 – audio-visual recording in certain trials), **HIV testing** (HIV/AIDS Act 2017).
+- **Landmark judgements**: *Samira Kohli v. Dr Prabha Manchanda* (Supreme Court of India, 2008) – consent for one procedure cannot be taken as consent for another, unless it is needed to save life; internationally, *Montgomery v. Lanarkshire Health Board* (UK, 2015) – doctors must disclose **material risks** that a reasonable patient would want to know.
+- **Consent is a process**, not just a signature; the form is evidence of the discussion.
+
+## 6. The discharge summary
+- A **discharge summary** is a **concise record of the hospital stay** given to the patient and sent to the next care provider. NABH requires a discharge summary for every discharged patient (including LAMA, with an appropriate note, and a death summary for those who die).
+- **Contents (NABH/international good practice)**:
+  1. Patient identification, UHID, admission and discharge dates, consultant and department.
+  2. **Reason for admission** and presenting complaints.
+  3. **Significant findings** – examination and investigation results.
+  4. **Final diagnosis** (with ICD codes where required) and comorbidities.
+  5. **Procedures/operations performed** with dates.
+  6. **Course in hospital** and treatment given; complications.
+  7. **Condition at discharge**.
+  8. **Discharge medications** – generic names, dose, route, frequency, duration; changes to pre-admission medicines.
+  9. **Advice** – diet, activity, wound care, warning signs to return, **follow-up date** and contact numbers (including emergency contact).
+  10. Pending investigation results and who will follow them up.
+  11. Doctor's name, signature and registration number.
+- **Language**: clear, in a language the patient understands; avoid unexplained abbreviations.
+- A **death summary** records the course of illness, cause of death and time of death.
+- **Completeness audits** of discharge summaries are a common quality indicator.
+
+## 7. Death records and medico-legal case (MLC) records
+- **Death in hospital – records**:
+  - **Death note** in the case file: date and exact **time of death**, the signs used to confirm death, the doctor's name and signature.
+  - **Death summary**.
+  - **Medical Certificate of Cause of Death (MCCD)** – following the **WHO international format**: Part I – the chain of events leading to death, from the **immediate cause** (line a) back to the **underlying cause** (last line used), with approximate intervals; Part II – other significant conditions contributing to death.
+
+> In India: deaths must be registered under the **Registration of Births and Deaths Act, 1969** (amended **2023** – digital registration and a national database). **Form 4** is the MCCD for **institutional deaths** and **Form 4A** for **non-institutional deaths** attended by a medical practitioner; the hospital reports the death to the Registrar within **21 days**. The underlying cause is coded using **ICD-10** for national mortality statistics. Hospitals keep a **death register**.
+
+- **Medico-legal cases (MLC)** are cases where, in addition to treatment, **legal investigation is needed** – e.g. **road traffic accidents, assaults, burns, poisoning, suspected homicide or suicide, sexual assault, firearm injuries, unnatural deaths, brought-dead cases, dog bites in some states, unknown/unconscious patients**, industrial accidents.
+- **MLC records**:
+  - **MLC register** – serial number, date and time, name and address, brought by, police station, nature of case, injuries, and the doctor's signature.
+  - **Intimation to the police** (written, with time and receipt), documented in the file.
+  - **Injury report / wound certificate** – description of each injury (type, size, site, shape, colour, age of injury, weapon likely used, simple/grievous).
+  - **Specimens** (blood alcohol, viscera, clothes, swabs) – **sealed, labelled and handed over** to police with a **chain-of-custody** record.
+  - **Sexual assault examination** – MoHFW guidelines (2014) and consent; free treatment is mandatory under law.
+  - **Dying declaration** – recorded preferably by a magistrate; a doctor may record it if needed and must certify that the person was fit to make it.
+  - **Post-mortem report** (by the autopsy surgeon) for MLC deaths.
+- **Storage**: MLC files are stamped "**MLC**", kept **separately and securely** (often locked) and retained for long periods (until the case is closed and as per policy), because they may be required in court years later.
+- Treatment must **never be delayed** because of MLC formalities.
+
+## 8. Forms design and control
+- **Forms** are the building blocks of records; good forms make documentation **complete, quick and consistent**.
+- **Principles of forms design**:
+  1. **Purpose** – each form has a clear purpose; avoid duplication of information already captured elsewhere.
+  2. **Standard size** (usually **A4**), paper quality suitable for filing and long storage; margins for binding/punching.
+  3. **Identification block** in the same place on every form (patient name, UHID, age, sex, ward) – space for a **label/sticker**.
+  4. **Title** and **form number with revision date/version** (e.g. MRD/IPD/05, Rev 2, 2026) at a fixed position.
+  5. **Logical sequence** following the flow of work; **check boxes** and structured fields to reduce writing; adequate space for free text.
+  6. **Clear instructions**, readable font (at least 10–12 point), no unnecessary colour.
+  7. **Signature, date and time** fields.
+  8. **Language** – bilingual (English and the local language) for patient-facing forms such as consent and discharge advice.
+  9. **Compatibility with scanning** (for hybrid records) and with **EHR** templates.
+- **Forms control**:
+  - A **Forms Committee** (or the Medical Records Committee) **approves all new or revised forms** – no department may print its own forms without approval.
+  - Maintain a **master forms file/register** listing every form, its number, version, date of approval, owner department and the date it was withdrawn.
+  - **Periodic review** (e.g. every 2–3 years) to remove obsolete forms.
+  - **Pilot testing** of new forms before printing in bulk.
+  - In EHR systems, the equivalent is **template governance** – controlled changes to electronic forms.
+
+## Summary
+- Every patient has a unique UHID linked to the Master Patient Index; identify patients with two identifiers.
+- OPD records hold complaints, findings, diagnosis, prescription and follow-up; inpatient files follow a standard order from the face sheet to the discharge summary.
+- Emergency records record arrival time, triage, treatment with times and disposition.
+- Consent must be voluntary, informed and given with capacity; written consent is needed for surgery, anaesthesia, transfusion and other high-risk procedures, signed by the patient, doctor and witness.
+- The discharge summary communicates diagnosis, procedures, course, medicines, advice and follow-up.
+- Deaths are recorded with a death note, death summary and MCCD (Forms 4/4A in India, reported within 21 days); MLC records include the register, police intimation, injury reports and chain of custody, and are stored securely.
+- Good forms are purposeful, standardised, numbered and versioned, and controlled by a forms committee.
+
+## Check your understanding
+1. Why must patients be identified with two identifiers, and what is a duplicate medical record?
+2. List the main contents of an OPD record.
+3. List ten sections of an inpatient case file.
+4. What must an emergency record contain?
+5. Define informed consent and list its elements.
+6. Who may give consent for a minor, and what happens in an emergency?
+7. List ten items in a discharge summary.
+8. What is the structure of the MCCD?
+9. Give eight examples of medico-legal cases and list the records kept for an MLC.
+10. List six principles of forms design and explain forms control.
+
+## Answers
+1. To prevent wrong-patient errors (bed numbers change); a duplicate record is when one patient has more than one record number, splitting their information.
+2. Registration details, date and department, complaints, history and examination, vital signs, provisional diagnosis, investigations and results, prescription, advice, follow-up date, doctor's name, signature and registration number.
+3. Any ten: face sheet, admission notes, history and examination, nursing assessment, doctor's orders/medication chart, progress notes, nursing notes and charts, investigation reports, consent forms, operation and anaesthesia records, consultation notes, transfusion records, discharge summary, referral/insurance/MLC papers.
+4. Arrival date and time, mode of arrival, triage category, vital signs, history, examination, treatment with times, investigations, disposition and time, doctor's signature.
+5. Voluntary agreement by a patient with capacity after being told the diagnosis, nature and purpose of the procedure, benefits, risks and complications, alternatives (including none), and who will do it, in an understandable language with the chance to ask questions.
+6. A parent or legal guardian; in an emergency, when no one can consent, life-saving treatment may be given in the patient's best interest and documented.
+7. Identification and dates, reason for admission, significant findings, final diagnosis, procedures, course in hospital, condition at discharge, discharge medicines, advice and warning signs, follow-up, pending results, doctor's signature.
+8. Part I – the sequence from the immediate cause (line a) to the underlying cause, with intervals; Part II – other significant contributing conditions.
+9. Any eight: road traffic accidents, assaults, burns, poisoning, suspected homicide/suicide, sexual assault, firearm injuries, unnatural deaths, brought dead, unknown unconscious patients, industrial accidents. Records: MLC register, police intimation, injury report, specimens with chain of custody, dying declaration where applicable, post-mortem report; stored securely.
+10. Any six: clear purpose, standard size, identification block, title and form number with version, logical sequence and check boxes, clear instructions and fonts, signature/date/time fields, bilingual where needed, scan/EHR compatibility. Forms control means a committee approves all forms, keeps a master register with versions, reviews them periodically and pilots new forms.
+
+=== Unit 3 – Numbering and Filing: Study Notes
+## What you will learn in this unit
+- Numbering systems: serial, unit and serial-unit numbering
+- Filing systems: alphabetical, straight numerical, terminal-digit and middle-digit filing
+- Colour coding of files
+- Tracer cards (out-guides) and requisition slips
+- Retrieval and tracking of records
+- Storage, space planning and protection of records
+
+> Why this matters to you: a record that cannot be found is as useless as no record at all. In a busy hospital, thousands of files are pulled and returned every day. The right numbering and filing system decides whether a file reaches the doctor in five minutes or is lost for ever.
+
+## 1. Numbering systems
+- **Numbering** gives each patient (or each visit) an identification number used to **file and retrieve** records. The number is issued from a **central register/HIS**, never by individual departments.
+| System | How it works | Advantages | Disadvantages |
+|---|---|---|---|
+| **Serial numbering** | A **new number at each visit/admission**; each visit's record is filed separately under its own number | Simple to issue | A patient's records are **scattered** under many numbers; must search the index to collect them; poor continuity |
+| **Unit numbering** | The patient receives **one number at the first visit**, used for **all future visits and admissions**; all records are filed together in **one folder (unit record)** | **Complete history in one place**; best for continuity; recommended by WHO and AHIMA | Requires an accurate MPI to find the existing number; folders become thick |
+| **Serial-unit numbering** | A new number at each visit, but the **old records are brought forward** and filed under the newest number; a cross-reference (outguide) left at the old place | All records end up together | Time-consuming moving of files; many cross-references; errors |
+- **Family numbering** – used in some primary care settings: a number for the household with a suffix for each member (e.g. 1234-01, 1234-02).
+- **Unique Health Identification (UHID)** in modern HIS is a form of **unit numbering**, usually allotted by the computer system, sometimes with a facility code and year (e.g. HOSP/2026/0012345). Nationally, the **ABHA number** (14 digits) links records **across facilities** with patient consent, but hospitals still keep their own UHID.
+- **Number control**: issue numbers in **strict sequence**; never reuse a number; record every number issued in the register/MPI; investigate and **merge duplicates** carefully, documenting the merger.
+
+## 2. Filing systems
+### 2.1 Alphabetical filing
+- Records filed in **alphabetical order of surname** (then first name, then middle name/initial).
+- **Suitable for**: small clinics with few records, private practitioners, and **indexes** (the MPI card index is alphabetical or phonetic).
+- **Problems**: common surnames (e.g. Kumar, Singh, Das, Sharma, Patel), spelling variations, name changes after marriage, transliteration issues; misfiles are hard to detect.
+- **Phonetic indexing** systems such as **Soundex** group names that sound alike to reduce search failures; modern HIS use fuzzy matching.
+
+### 2.2 Straight numerical (consecutive) filing
+- Files arranged in **exact numerical order** (1, 2, 3 ...).
+- **Advantages**: simple to learn, easy to pull a range of numbers for archiving.
+- **Disadvantages**: **all new files accumulate at the end** – the busiest area becomes crowded; clerks crowd one section; **transposition errors** (e.g. 4562 filed as 4652) are common; difficult to divide work equally.
+
+### 2.3 Terminal-digit filing (TDF)
+- The most widely recommended system for **large unit-numbered collections** (WHO Medical Records Manual; Huffman).
+- The record number (usually **6 digits**, padded with zeros) is divided into **three pairs**, read **from right to left**:
+| Example number | 52-68-07 |
+|---|---|
+| **Tertiary digits** (first pair) | 52 |
+| **Secondary digits** (middle pair) | 68 |
+| **Primary digits** (last pair) | 07 |
+- **Filing rule**: the shelves are divided into **100 primary sections (00 to 99)**. Find the **primary section 07** first; within it, find the **secondary group 68**; within that group, file the folder in order of the **tertiary digits 52**.
+- So the records 52-68-07, 53-68-07 and 54-68-07 sit **next to each other**, while consecutive new numbers (52-68-07, 52-68-08, 52-68-09) go to **different sections**.
+- **Advantages**:
+  - New records are **spread evenly** across all 100 sections – no congestion.
+  - Work can be **divided among clerks** (e.g. one clerk responsible for sections 00–19).
+  - Clerks look at **only two digits at a time** – fewer misfiles; with practice, **faster** retrieval.
+  - **Inactive records** (oldest tertiary numbers) can be removed evenly from each section.
+- **Disadvantages**: requires **training**; a range of consecutive numbers is not together (harder to pull a batch for a study by number); initial conversion takes effort.
+
+### 2.4 Middle-digit filing
+- The **middle pair** is the primary indicator, then the first pair, then the last pair (e.g. 52-**68**-07 is filed in section 68, then by 52, then 07).
+- Blocks of 100 consecutive numbers stay together (useful for pulling batches), while distribution is still fairly even. Less common than TDF.
+
+### 2.5 Centralised and decentralised filing
+- **Centralised filing**: all records (OPD and IPD) kept in **one place** under one control – the **recommended** approach (complete unit record, better control, less duplication).
+- **Decentralised filing**: departments keep their own records – faster for the department but leads to **scattered, incomplete records** and duplication.
+- **Satellite files** (e.g. a dialysis or oncology unit) may be allowed with strict tracking and a policy on returning records.
+
+## 3. Colour coding
+- **Colour coding** uses **coloured folders, labels or bands** to represent digits, making **misfiles visible at a glance** (a colour that breaks the pattern on the shelf stands out).
+- **Common method with TDF**: the **primary digits** are shown by colour labels on the folder edge – e.g. one of 10 colours for the first primary digit and another colour band for the second, so all folders in a section show the same colour pattern.
+- **Other uses of colour**:
+  - **Year bands** (a coloured sticker for the year of last visit) – helps identify **inactive records** for archiving.
+  - **MLC** folders in a distinct colour (e.g. red) or stamped clearly.
+  - Specific programme or speciality folders (e.g. paediatric, maternity) in a distinct colour.
+  - **Allergy alert** stickers on the cover (with care for confidentiality).
+- Colours must be **consistent**, written in policy, and not rely only on colour for people with colour-vision deficiency (add numbers/letters).
+
+## 4. Tracer cards (out-guides) and requisition slips
+- **Requisition slip** – a written or electronic **request for a record**, showing the patient name, UHID, the requesting department/doctor, date, purpose and expected return date. Used to **pull** the record.
+- **Tracer card / out-guide** – a **stiff card (often coloured)** inserted in the **place of a record removed from the shelf**, showing **where the record has gone** (department, person), **date** and **expected return**. It may have a **pocket** for the requisition slip and for loose reports that arrive while the record is out ("loose filing").
+- When the record returns, the tracer card is removed and the record refiled in its place; the movement is recorded.
+- **Electronic chart tracking**: modern HIS uses **barcodes or RFID** on folders; each movement is scanned ("checked out" to a location, "checked in" on return), producing a **real-time location** and an **audit trail**.
+
+## 5. Retrieval and tracking
+- **Steps in retrieving a record**:
+  1. Receive a valid **request** (appointment list, admission notice, emergency call, requisition from a doctor, approved research request).
+  2. Check the **MPI/HIS** for the correct UHID (two identifiers).
+  3. Locate the record on the shelf (TDF sections), remove it and **insert a tracer card**.
+  4. Record the **movement** (register or electronic check-out).
+  5. **Deliver** the record to the requesting area (with a delivery book signature in paper systems).
+  6. **Follow up overdue records**; inpatient records are returned to the MRD after discharge within a defined time (e.g. **24–72 hours**, as per hospital policy).
+  7. On return, **check-in**, file loose sheets, and **refile** correctly.
+- **OPD appointment pulling**: lists generated the day before; records pulled and sorted by clinic.
+- **Emergency retrieval**: 24-hour MRD service or emergency access to records (or EHR access).
+- **Retrieval performance indicators**: **retrieval time** (e.g. target – emergency records within 10–15 minutes, OPD records before the appointment), **percentage of records not found ("missing records")**, **misfile rate** (checked by periodic **shelf audits**), percentage of inpatient records returned on time.
+- **Preventing misfiles**: TDF and colour coding, **refiling by trained staff only**, "**never file in a hurry**", regular shelf checks, not allowing staff from other departments to refile, and searching **adjacent sections and transposed numbers** first when a record is missing.
+
+## 6. Storage, space and protection of records
+- **Active records** – patients seen recently (e.g. within the last 3–5 years) – kept in the **main filing area**.
+- **Inactive records** – moved to **archives/secondary storage** (on-site or off-site) or **scanned**, according to the **retention schedule** (Unit 4).
+- **Shelving**: open shelves, **compactor (mobile) shelving** to save space, lateral filing; files stored **vertically** in folders; shelf guides labelled by TDF sections; space planning allows **growth** (e.g. 5 years' expected volume).
+- **Protection**:
+  - **Fire** – smoke detectors, fire extinguishers suitable for paper (and electrical), no smoking, fire-resistant rooms; **no water sprinklers directly above** paper files where alternatives are possible, or use pre-action systems.
+  - **Water and humidity** – no pipes over shelves; raised shelving; dehumidifiers; humidity around **40–60 %**.
+  - **Pests** – termites, silverfish, rodents; regular pest control.
+  - **Security** – locked room, access cards, visitor log, **CCTV**, no unauthorised entry; MLC files locked separately.
+  - **Disaster plan** – backup of electronic records, recovery plan for flood/fire.
+- **Loose filing**: reports arriving after the record has been filed (late lab results) must be filed promptly in the correct record – a common source of lost information.
+
+## Summary
+- Numbering systems: serial (a new number each visit – scattered records), unit (one number for life – preferred), serial-unit (records moved forward), plus family numbering; modern UHIDs are unit numbers and ABHA links records nationally.
+- Filing systems: alphabetical (small collections, indexes), straight numerical (crowding and transposition errors), terminal-digit (100 primary sections read from the right – even distribution, fewer misfiles, preferred for large collections) and middle-digit; centralised filing is recommended.
+- Colour coding makes misfiles visible and marks years, MLCs and special categories.
+- Requisition slips request records; tracer cards (out-guides) mark where removed records have gone; barcode/RFID tracking provides real-time location.
+- Retrieval follows request → identify → pull with tracer → record movement → deliver → follow up → refile, monitored by retrieval time, missing records and misfile rates.
+- Records must be protected from fire, water, pests and unauthorised access, with active and inactive storage planned.
+
+## Check your understanding
+1. Compare serial, unit and serial-unit numbering.
+2. Why is unit numbering recommended?
+3. What are the problems of alphabetical and straight numerical filing?
+4. Explain terminal-digit filing using the number 34-72-15.
+5. Give four advantages of terminal-digit filing.
+6. What is middle-digit filing?
+7. How does colour coding help in a filing system?
+8. What is a tracer card and what information does it carry?
+9. List the steps in retrieving a record.
+10. Name three performance indicators for record retrieval.
+11. How should records be protected from fire, water and pests?
+
+## Answers
+1. Serial – a new number and separate record at each visit; unit – one number and one folder for all visits; serial-unit – a new number at each visit, with old records moved and filed under the latest number.
+2. All of a patient's information is in one place under one number, giving complete history, continuity and easier retrieval.
+3. Alphabetical – common surnames, spelling variations, name changes and hard-to-detect misfiles; straight numerical – new files crowd at the end, staff crowd one area, transposition errors and uneven workload.
+4. Primary digits 15 (find section 15), secondary digits 72 (find group 72 within it), tertiary digits 34 (file in order within the group).
+5. Even distribution of new files, work can be divided by sections, fewer misfiles because only two digits are read at a time, faster retrieval, even removal of inactive records.
+6. A system in which the middle pair of digits is the primary filing indicator, followed by the first pair and then the last pair; it keeps blocks of 100 numbers together.
+7. Coloured labels show a consistent pattern on the shelf, so a misfiled folder stands out; colours also mark years (for archiving), MLCs and special categories.
+8. A card placed where a removed record was, showing where the record went, the person/department, date out and expected return, with a pocket for slips and loose reports.
+9. Receive a valid request, confirm the UHID, locate and pull the record and insert a tracer, record the movement, deliver it, follow up overdue records, check in and refile.
+10. Retrieval time, percentage of records not found, misfile rate (and percentage of inpatient records returned on time).
+11. Fire – detectors, extinguishers, no smoking, fire-resistant rooms; water – no pipes overhead, raised shelving, dehumidifiers; pests – regular pest control and clean storage.
+
+=== Unit 4 – Legal and Ethical Aspects: Study Notes
+## What you will learn in this unit
+- Who owns a medical record
+- Confidentiality and privacy of health information
+- Release of information – to patients, third parties, police and insurers
+- Responding to court summons
+- Retention schedules (MCI/NMC guidance and international examples)
+- Safe destruction of records
+
+> Why this matters to you: health records contain some of the most private facts about a person – HIV status, mental illness, pregnancy, injuries from violence. A careless release can destroy a life; a refusal to release when the law requires it can delay justice. The MRD must know exactly when to share, with whom and how.
+
+## 1. Ownership of records
+- **The general principle (accepted internationally and in India)**:
+  - The **physical record** (paper file, film, server and database) is the **property of the hospital or practitioner** who created it.
+  - The **information** in it belongs, in an important sense, to the **patient**, who has a **right of access** and a right to have it kept **confidential**.
+- So a patient cannot take away the original file, but is entitled to **copies** or a **summary** of their records.
+
+> In India: the **Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002** (Regulation 1.3) require doctors to **maintain indoor patient records for 3 years** from the start of treatment, and to provide **copies of medical records within 72 hours** when the patient, an authorised attendant or legal authority requests them. The **Charter of Patients' Rights** (NHRC, adopted by MoHFW in 2019) includes the **right to records and reports**. Public hospitals may also receive requests under the **Right to Information Act, 2005**, but personal information about a patient is protected from disclosure to third parties unless a larger public interest justifies it (Section 8(1)(j)). The **Digital Personal Data Protection Act, 2023** gives individuals rights over their digital personal data, including the right to information about how it is processed and to correction.
+
+- **Electronic records**: the hospital is the **data fiduciary/controller**, responsible for protecting the data; under ABDM, records are shared across facilities **only with the patient's consent**.
+
+## 2. Confidentiality
+- **Confidentiality** is the **duty of health workers and institutions not to disclose** information obtained in the course of care **without the patient's consent**, except where the law allows or requires it. **Privacy** is the patient's right to control information about themselves and to be protected from intrusion.
+- **Ethical basis**: the **Hippocratic Oath**, the **WMA Declaration of Geneva** ("I will respect the secrets that are confided in me, even after the patient has died") and the **WMA International Code of Medical Ethics**; trust is essential for patients to share information honestly.
+- **Legal basis (examples)**:
+  - **International**: **HIPAA Privacy and Security Rules** (USA, 1996), the **EU General Data Protection Regulation (GDPR, 2018)** – health data are a "special category", and the **UK Data Protection Act 2018** with the **Caldicott Principles**.
+  - **India**: the **right to privacy** is a fundamental right (*Justice K.S. Puttaswamy v. Union of India*, Supreme Court, 2017); **MCI Regulations 2002** (confidentiality – Regulation 2.2); **Digital Personal Data Protection Act, 2023**; **Information Technology Act, 2000** and the **SPDI Rules 2011** (health information as sensitive personal data); **HIV and AIDS (Prevention and Control) Act, 2017** (HIV status cannot be disclosed without informed consent except in specified situations); **Mental Healthcare Act, 2017** (Section 23 – confidentiality of mental health information); **PCPNDT Act, 1994** and **MTP Act** (confidentiality of the woman's identity).
+- **Exceptions – when disclosure without consent may be justified or required**:
+| Situation | Example |
+|---|---|
+| **Required by law** | Notification of certain diseases (e.g. TB notification in India, notifiable diseases under the Epidemic Diseases Act and IDSP); birth and death registration; **POCSO Act 2012** – mandatory reporting of sexual offences against children; MLC intimation to police |
+| **Court order** | A court summons or order to produce records |
+| **Protection of others from serious harm** | A real risk of serious harm to an identifiable person (e.g. the Supreme Court in *Mr X v. Hospital Z*, 1998, held that disclosing a man's HIV status to his fiancée to protect her did not violate his rights; internationally, *Tarasoff*, USA, 1976) |
+| **Public health emergencies** | Outbreak investigation and contact tracing |
+| **Within the care team** | Sharing with those directly involved in care on a need-to-know basis |
+- Even when disclosure is justified, share **only the minimum necessary** information, with the right person, and **document** the reason.
+- **Everyday confidentiality practices**:
+  - Do not discuss patients in lifts, canteens or on social media; do not leave files open at counters; position screens away from the public; use **screen locks** and never share passwords.
+  - Handle **celebrity/VIP** and **staff-as-patient** records with special care (restricted access).
+  - Envelope sealed reports; check identity before giving reports; do not give results over the phone without verification.
+  - **All staff (including students and contractors) sign a confidentiality undertaking**; breaches are disciplinary matters.
+
+## 3. Release of information (ROI)
+- **Release of information** is the process of **providing copies or summaries** of records to people who are **authorised** to receive them.
+- **Key rules**:
+  1. Every request must be **in writing** (form or letter), stating **who** is asking, **what** information, **why** and **for what period**.
+  2. **Verify identity and authority** of the requester.
+  3. Obtain the patient's **written authorisation (consent)** unless an exception applies.
+  4. Release **only what is requested and necessary** ("minimum necessary").
+  5. Provide **copies**, never the original (except when a court specifically orders the original).
+  6. **Certify copies** ("certified true copy") with the MRO's signature and seal where required.
+  7. Record the release in a **release-of-information register/log** (date, requester, records released, authorisation, released by).
+  8. Follow time limits (e.g. **72 hours** in India under MCI regulations) and charge only the approved **copying fee**.
+- **Who may request, and what is needed**:
+| Requester | Requirement |
+|---|---|
+| **Patient (adult with capacity)** | Identity proof; written request |
+| **Parent/guardian of a minor** | Proof of relationship; consider older adolescents' confidentiality where law allows |
+| **Legal representative / attorney** | Patient's signed authorisation |
+| **Relatives of a deceased patient** | Proof of death and relationship (legal heir); hospital policy |
+| **Insurance company / TPA** | Patient's signed consent (usually in the claim form); only claim-related information |
+| **Employer** | Patient's specific written consent only |
+| **Another hospital/doctor (continuing care)** | Patient's consent (often implied for referral); send a summary |
+| **Police** | Written requisition from the investigating officer for MLC/criminal investigation; follow hospital policy and law – MLC records are shared with police; for non-MLC records, consent or a court order is usually needed |
+| **Court** | Summons/order (see below) |
+| **Researchers** | Ethics committee approval; de-identified data where possible; consent or waiver |
+| **Government/public health** | Statutory reports (HMIS, notifiable diseases, MCCD) |
+- **Sensitive records** (HIV, mental health, sexual assault, substance use, genetic tests, adoption, MTP) need **extra care** and often **specific consent**.
+- **Release to patients – good practice**: a doctor may need to explain complex results; but withholding a record from a patient is permitted only in narrow situations (e.g. when release is likely to cause serious harm) as allowed by law and policy.
+
+## 4. Court summons
+- A **summons** is a legal order requiring a person to **appear in court** (summons to witness) and/or to **produce documents** (summons to produce – in common-law terms a *subpoena duces tecum*).
+
+> In India: courts summon records under the **Code of Civil Procedure, 1908** (Order XVI) in civil cases and under the **Bharatiya Nagarik Suraksha Sanhita, 2023** (Section 94, which replaced Section 91 of the CrPC from 1 July 2024) in criminal cases. Electronic records are proved with a **certificate under Section 63 of the Bharatiya Sakshya Adhiniyam, 2023** (formerly Section 65B of the Indian Evidence Act). Consumer commissions under the **Consumer Protection Act, 2019** also call for records in medical negligence complaints.
+
+- **Procedure for the MRD**:
+  1. **Receive** the summons; record it in the **court summons register** (date received, court, case number, patient, date of appearance).
+  2. **Verify** that it is genuine and addressed correctly; inform the **MRO, hospital administration and legal adviser**; inform the treating doctor if they are summoned.
+  3. **Retrieve the record**, check its **completeness**, and number the pages; do **not alter or add anything** to the record after receiving the summons.
+  4. Make a **complete photocopy/scan** to keep in the hospital.
+  5. Produce what the court asks for – often a **certified copy**; if the **original** is demanded, it is carried by an **authorised MRD officer** (custodian of records), who should ask the court to return it after copying where possible.
+  6. Attend court on the date; produce the record; answer questions only about the **custody and authenticity** of the record (the MRD officer is not an expert on the clinical content).
+  7. Obtain a **receipt** if the original is retained by the court; mark the shelf with a tracer showing "**in court**".
+  8. Track the return of the record and **close** the entry in the register.
+- **Litigation hold**: once a hospital knows of a legal claim, the related records must be **preserved** and must not be destroyed even if their retention period has ended.
+
+## 5. Retention schedule
+- A **retention schedule** is a written policy stating **how long each type of record is kept** before it is archived, converted (scanned) or destroyed. It balances **legal requirements**, **clinical need**, **research and historical value**, and **storage costs**.
+- **Factors**: laws and regulations, **limitation periods** for legal claims (e.g. complaints under the Consumer Protection Act, 2019 should normally be filed within **2 years** of the cause of action, but minors and delayed discovery extend the risk), the patient's age (records of **children** are kept longer), type of record (MLC, mental health, maternity, oncology), accreditation requirements, and research needs.
+
+> In India: the **MCI Regulations 2002** set a **minimum of 3 years** for indoor records for practitioners (the NMC's 2023 professional conduct regulations were put in abeyance soon after notification, so check the current NMC position). Hospitals and state governments set longer schedules. An **example schedule used by many Indian hospitals** (verify your own hospital/state policy):
+> - OPD records – about **5 years** from the last visit.
+> - Inpatient records – about **10 years** from discharge.
+> - **MLC records** – **permanently**, or at least until the legal case is fully closed, plus a safety period.
+> - Records of **minors** – until the child reaches adulthood plus the limitation period.
+> - **Birth and death registers, MLC registers, master patient index, operation registers** – **permanently**.
+> - **Mental health** records – longer (often permanently, because of long-term care and legal processes).
+> - **Records in litigation** – until the case and any appeals end.
+
+- **International examples**:
+| Country / source | Example rules |
+|---|---|
+| **UK – NHS Records Management Code of Practice 2021** | Adult records **8 years** after the end of treatment; children's records until the **25th birthday** (26th if 17 at the end of treatment) or 8 years after death; **maternity records 25 years**; mental health records **20 years** (or 8 years after death); records of deceased patients 8 years after death |
+| **USA** | Set by **state law** (commonly 7–10 years for adults; for minors until the age of majority plus several years); HIPAA requires certain HIPAA documentation to be kept for **6 years**; hospitals participating in Medicare keep records for at least **5 years** |
+| **WHO Medical Records Manual** | Recommends each country define retention by law and policy, keeping key indexes permanently and selected records for research and history |
+- **Archiving and conversion**: inactive records may be **microfilmed** (older practice) or **scanned** and kept as electronic copies, with the paper destroyed after **quality checks**, if the law and policy allow.
+
+## 6. Destruction of records
+- Records beyond their retention period may be destroyed, but **only**:
+  - According to the **approved retention schedule**.
+  - With approval of the **Medical Records Committee/hospital authority** (and state rules where applicable).
+  - After checking that the record is **not under litigation hold**, not needed for **research or ongoing care**, and that **indexes** (MPI) remain permanently.
+- **Procedure**:
+  1. Prepare a **list** of records due for destruction (UHID, name, dates of service, type).
+  2. Obtain **written approval**.
+  3. Some hospitals give **public notice** so that patients can collect copies before destruction.
+  4. Destroy by a **secure method** that makes the information unreadable: **shredding** (cross-cut), **pulping**, or **incineration** under supervision; a contracted destruction agency must sign a **confidentiality agreement** and provide a **certificate of destruction**.
+  5. Record in a **destruction register**: list of records, date, method, place, persons who witnessed, approval reference – kept **permanently**.
+- **Never** sell, dump or reuse paper records (e.g. as packaging paper) – a serious breach of confidentiality.
+- **Electronic records**: secure deletion following recognised standards (e.g. **NIST SP 800-88** media sanitisation – clear, purge, destroy), destruction of old hard drives and backup tapes, and documentation of the deletion.
+
+## Summary
+- The hospital owns the physical record; the patient has a right to the information, to copies (within 72 hours under MCI regulations in India) and to confidentiality.
+- Confidentiality rests on ethics (Hippocratic Oath, Declaration of Geneva) and law (HIPAA, GDPR, Puttaswamy, MCI regulations, DPDP Act 2023, HIV Act 2017, MHCA 2017); exceptions include legal requirements, court orders, serious risk to others and public health emergencies – share the minimum necessary and document.
+- Release of information requires a written request, verified identity and authority, the patient's authorisation (unless exempt), copies not originals, certification and a release log.
+- Court summons are logged, verified, prepared without alteration, copied, produced by an authorised custodian, receipted and tracked; litigation hold stops destruction.
+- Retention schedules depend on law, limitation periods, patient age and record type; India's MCI minimum is 3 years for indoor records, with hospitals keeping OPD, IPD and MLC records much longer; the UK and USA have detailed schedules.
+- Destruction requires approval, a secure method, a certificate and a permanent destruction register.
+
+## Check your understanding
+1. Who owns a medical record, and what rights does the patient have?
+2. What do the MCI 2002 regulations say about keeping and providing records?
+3. Define confidentiality and list four legal sources protecting it in India.
+4. List four exceptions to confidentiality, with examples.
+5. Describe eight rules for releasing information.
+6. What is needed to release records to an insurer, an employer and the police?
+7. Outline the MRD procedure on receiving a court summons.
+8. What is a litigation hold?
+9. What factors determine a retention schedule? Give an example schedule.
+10. How should paper and electronic records be destroyed?
+
+## Answers
+1. The hospital or practitioner owns the physical record; the patient has the right to access, copies or a summary, and confidentiality.
+2. Indoor patient records must be maintained for 3 years from the start of treatment, and copies must be provided within 72 hours of a request by the patient, an authorised attendant or legal authority.
+3. The duty not to disclose information obtained during care without consent unless the law permits or requires it. Sources: the Puttaswamy judgement (right to privacy), MCI Regulations 2002, DPDP Act 2023, IT Act/SPDI Rules, HIV/AIDS Act 2017, Mental Healthcare Act 2017, PCPNDT/MTP Acts.
+4. Required by law (notifiable diseases, POCSO reporting, MLC intimation), court orders, protection of others from serious harm (Mr X v. Hospital Z), public health emergencies (contact tracing), and sharing within the care team.
+5. Written request; verify identity and authority; patient's written authorisation unless exempt; release only what is necessary; copies not originals; certify copies; log the release; follow time limits and approved fees.
+6. Insurer – the patient's signed consent and only claim-related information; employer – the patient's specific written consent; police – a written requisition for MLC/criminal investigation, or consent/court order for other records, following policy.
+7. Log the summons, verify it, inform the MRO, administration, legal adviser and doctor, retrieve and check the record without altering it, make a copy, produce a certified copy or the original by an authorised custodian, attend court, obtain a receipt, mark the shelf and track the return.
+8. An instruction to preserve records related to an actual or expected legal claim, overriding the normal destruction schedule.
+9. Law and regulations, limitation periods, patient age, type of record, accreditation and research needs. Example: OPD 5 years, IPD 10 years, MLC permanently or until the case closes, minors until adulthood plus the limitation period, registers and the MPI permanently.
+10. Only under the approved schedule and with authorisation, after checking for litigation hold; paper – cross-cut shredding, pulping or supervised incineration with a certificate; electronic – secure deletion/media sanitisation and destruction of old drives; all recorded in a permanent destruction register.
+
+=== Unit 5 – Electronic Health Records: Study Notes
+## What you will learn in this unit
+- Electronic health records (EHR) compared with paper records
+- Hybrid records, scanning and indexing
+- EHR standards for India (MoHFW 2016) and international standards
+- Access control
+- Audit trails
+- Ayushman Bharat Digital Mission and safe use of EHRs
+
+> Why this matters to you: hospitals across the world are moving from paper to electronic records. Done well, EHRs make information available at the bedside instantly, prevent medication errors and allow records to follow the patient. Done badly, they create new risks – data breaches, copy-paste errors and system downtime. Health information professionals lead this change.
+
+## 1. Key terms
+| Term | Meaning |
+|---|---|
+| **EMR (Electronic Medical Record)** | A digital version of the record **within one facility or practice** |
+| **EHR (Electronic Health Record)** | A **longitudinal** digital record of a person's health information that can be **shared across facilities** and providers (interoperable) |
+| **PHR (Personal Health Record)** | A record **managed by the patient** (e.g. an ABHA-linked app such as a PHR app) |
+| **HIS / HMIS (Hospital Information System)** | The software for the whole hospital – registration, billing, pharmacy, lab, wards, MRD, inventory |
+| **LIS, RIS, PACS** | Laboratory Information System; Radiology Information System; Picture Archiving and Communication System (for images) |
+| **CPOE** | Computerised Provider Order Entry – doctors enter orders electronically |
+| **CDSS** | Clinical Decision Support System – alerts and reminders (e.g. drug–allergy, drug–drug interaction) |
+
+## 2. EHR versus paper records
+| Feature | Paper record | Electronic record |
+|---|---|---|
+| **Access** | One place, one user at a time; must be retrieved physically | **Many authorised users at once**, from anywhere in the network; immediate |
+| **Legibility** | Often illegible | Always legible |
+| **Completeness** | Missing sheets, loose reports | Mandatory fields and prompts improve completeness |
+| **Safety** | No alerts | **Decision support** – allergy, interaction and dose alerts; reduces medication errors |
+| **Storage** | Needs large space; risk of fire, water, pests | Server/cloud storage; needs **backup** and cybersecurity |
+| **Retrieval and analysis** | Slow; manual data abstraction | Fast search, reports, dashboards, registries, research |
+| **Security** | Physical locks; hard to know who read it | **Role-based access** and **audit trails** showing who viewed or changed what |
+| **Continuity across facilities** | Patient must carry papers | **Interoperable** sharing (with consent) |
+| **Cost** | Low initial cost, high storage and staff costs | High initial cost (hardware, software, training), maintenance |
+| **Risks** | Loss, misfiling | **System downtime**, hacking/ransomware, data breaches, **copy-paste errors**, alert fatigue, over-reliance on templates |
+- **Downtime procedures**: every EHR hospital must have **paper downtime forms**, a read-only backup system, and a plan to **enter paper data back** into the EHR when the system returns.
+
+## 3. Hybrid records, scanning and indexing
+- **Hybrid record**: part paper, part electronic – common during transition. The hospital must define the **"legal health record"** – which parts (paper or electronic) form the official record – and ensure users can find **all** parts.
+- **Document imaging (scanning) workflow**:
+  1. **Preparation** – remove staples, repair torn pages, flatten, sort in the standard order, insert **barcoded separator/cover sheets** for each document type.
+  2. **Scanning** – using production scanners at an adequate resolution (commonly **200–300 dpi**; higher for fine print/images), in colour or greyscale where colour carries meaning (e.g. coloured charts).
+  3. **Quality control (QC)** – check **every page** is captured, readable, correctly oriented, complete (page counts match); rescan if needed.
+  4. **Indexing** – attaching **metadata** so the image can be found: **UHID, patient name, episode/visit number, date of service, document type** (e.g. discharge summary, consent, lab report), department. Indexing errors make documents "lost" in the system; **index QC** (e.g. checking a sample or double-keying) is essential.
+  5. **Release to the EHR** – linking the images to the patient's electronic record.
+  6. **Storage format** – long-term formats such as **PDF/A** or TIFF; backups.
+  7. **Retention of paper** – the paper may be kept for a set period (e.g. 30–90 days) after QC, then destroyed or archived **as per the retention policy and legal advice**.
+- **Day-forward scanning** (scanning new records from a start date) vs **backfile conversion** (scanning old records) – chosen by cost and need.
+
+## 4. EHR standards
+### 4.1 EHR Standards for India (MoHFW, 2013; revised 2016)
+- Published by the **Ministry of Health and Family Welfare** to make Indian EHRs **interoperable, secure and of consistent quality**. Key recommendations (simplified):
+| Area | Standards recommended |
+|---|---|
+| **Clinical terminology** | **SNOMED CT** (India has a national release centre; SNOMED CT is free for use in India) |
+| **Laboratory observations** | **LOINC** |
+| **Disease classification and reporting** | **ICD-10** (WHO); later moving to ICD-11 |
+| **Medicines** | National drug coding (later; currently SNOMED CT drug extension work) |
+| **Data exchange / messaging** | **HL7 v2.x**, **HL7 CDA** (Clinical Document Architecture); the National Digital Health Blueprint and ABDM later adopted **HL7 FHIR** |
+| **EHR architecture / archetypes** | **ISO 13606** and **openEHR** |
+| **Imaging** | **DICOM** (images) and DICOM structured reporting |
+| **Security and privacy** | **ISO/TS 14441** (privacy and security of EHR systems), **ISO 27799** (information security in health), **ISO 22600** (privilege management and access control), **ISO 27789** (audit trails for EHRs), digital signatures; consent management |
+| **Identification** | Unique patient identification, minimum demographic data set |
+| **Data ownership and access** | Data owned by the patient; the provider is the custodian; access by the patient on request |
+- The 2016 standards also define **minimum data sets** (e.g. for discharge summaries, prescriptions, lab reports) and **functional requirements** of EHR systems.
+
+### 4.2 International standards and bodies
+- **HL7 International** (HL7 v2, CDA, **FHIR** – Fast Healthcare Interoperability Resources, a modern web-based standard).
+- **ISO/TC 215** (health informatics standards).
+- **IHE** (Integrating the Healthcare Enterprise) – profiles for using standards together.
+- **WHO Family of International Classifications** – ICD-11, ICF, ICHI.
+- **USA**: the **HITECH Act (2009)** promoted "meaningful use" of EHRs; **ONC certification** of EHR systems; HIPAA Security Rule.
+- **AHIMA** – documentation integrity, HIM practice standards; certifications such as RHIA and RHIT.
+
+## 5. Access control
+- **Access control** ensures that **only authorised people** can see or change health information, **only to the extent needed** for their job.
+- **Principles**:
+  - **Unique user IDs** – no shared logins.
+  - **Strong authentication** – strong passwords, **multi-factor authentication (MFA)** for remote access and privileged users, biometric or smart-card login in some systems.
+  - **Role-based access control (RBAC)** – rights based on role (e.g. a billing clerk sees bills but not psychotherapy notes; a ward nurse sees patients on the ward).
+  - **Least privilege** and **need-to-know**.
+  - **"Break-the-glass" emergency access** – a user without normal rights can open a record in an emergency after stating a reason; the access is **flagged and reviewed**.
+  - **Automatic logoff** after inactivity; screen locks.
+  - **Special protection** for sensitive records (HIV, mental health, VIPs, staff).
+  - **Prompt removal of access** when staff leave or change roles; periodic **access reviews**.
+  - **Patient consent controls** for sharing across facilities (ABDM consent manager).
+- **Other security safeguards**: **encryption** of data at rest and in transit, **firewalls**, antivirus, **patching**, **regular backups** (including offline backups against ransomware), disaster recovery, staff training against **phishing**, and **incident reporting** of breaches (in India, cyber incidents must be reported to **CERT-In within 6 hours** under its 2022 directions; personal data breaches must be reported to the Data Protection Board under the DPDP framework).
+
+## 6. Audit trails
+- An **audit trail** is a **secure, time-stamped, computer-generated log** of **who accessed** a record, **what** they did (view, create, modify, delete, print, export), **when**, from **where** (workstation/IP address), and **why** (for break-the-glass).
+- **Requirements**:
+  - **Automatic** – cannot be switched off by ordinary users.
+  - **Tamper-proof** – cannot be altered or deleted; protected and retained as long as the record (or as per policy).
+  - **Changes keep the original** – amendments create a new version; the earlier entry remains visible to authorised reviewers (the electronic equivalent of a single-line strike-through).
+- **Uses**: detecting **snooping** (e.g. staff viewing a celebrity's or neighbour's record), investigating complaints and breaches, proving record integrity in court, monitoring documentation timeliness.
+- **Regular review**: random audits, reports of unusual activity (e.g. many records opened by one user, access outside the user's department), and follow-up with disciplinary action where needed.
+
+## 7. Ayushman Bharat Digital Mission and safe EHR use
+- **ABDM (launched nationally in September 2021)** builds the digital backbone for India's health system:
+  - **ABHA** (Ayushman Bharat Health Account) – a **14-digit health ID** (and ABHA address) for each person, voluntary.
+  - **Health Facility Registry (HFR)** and **Healthcare Professionals Registry (HPR)**.
+  - **Health Information Exchange and Consent Manager** – records stay with the facility that created them and are **shared only with the patient's consent**, using **FHIR**-based standards.
+  - **PHR apps** for patients.
+  - **Scan and Share** (QR-code OPD registration) to reduce queues.
+- **Safe and good-quality EHR documentation**:
+  - Avoid **copy-paste ("copy forward")** of old notes without updating – it carries forward wrong information.
+  - Check the **correct patient** is open before entering data.
+  - Do not ignore alerts without reason; report **alert fatigue** to improve the system.
+  - Sign/authenticate entries promptly; correct errors through the amendment function.
+  - Log out; never share passwords; protect screens.
+  - Follow downtime procedures.
+- **Implementation of an EHR** (key steps): needs assessment, choosing a certified/standards-compliant system, workflow redesign, data migration and scanning plan, **training of all users**, pilot, go-live support, post-implementation review and continuous improvement.
+
+## Summary
+- EMRs serve one facility; EHRs are longitudinal and shareable; PHRs are patient-managed; HIS covers the whole hospital, with LIS, RIS/PACS, CPOE and CDSS.
+- EHRs improve access, legibility, completeness, safety, analysis and security tracking, but bring costs, downtime, cyber and copy-paste risks.
+- Hybrid records need a defined legal health record; scanning follows preparation, scanning, QC, indexing, release, storage and policy-based paper retention.
+- India's EHR Standards (2016) recommend SNOMED CT, LOINC, ICD-10, HL7/CDA, ISO 13606/openEHR, DICOM and ISO security and audit standards; ABDM uses FHIR, ABHA IDs and consent-based sharing.
+- Access control uses unique IDs, MFA, role-based least privilege, break-the-glass with review, automatic logoff and prompt removal of access; encryption, backups and breach reporting protect data.
+- Audit trails automatically and securely record who did what, when and where, and are reviewed to detect misuse.
+
+## Check your understanding
+1. Distinguish EMR, EHR and PHR.
+2. List six advantages and four risks of EHRs compared with paper.
+3. What is a hybrid record and why must the legal health record be defined?
+4. Describe the steps of document scanning and indexing.
+5. List the main standards recommended in the EHR Standards for India 2016.
+6. What is role-based access control and "break-the-glass" access?
+7. List six other security safeguards for EHRs.
+8. What is an audit trail and what does it record?
+9. What are the main components of ABDM?
+10. Give five good practices for safe EHR documentation.
+
+## Answers
+1. EMR – digital record within one facility; EHR – longitudinal, interoperable record shared across providers; PHR – record managed by the patient.
+2. Advantages: simultaneous access, legibility, completeness prompts, decision-support alerts, fast retrieval and analysis, audit trails, interoperability. Risks: downtime, cyber attacks and breaches, copy-paste errors, alert fatigue, high cost.
+3. A record kept partly on paper and partly electronically; defining the legal health record makes clear which parts form the official record so that all parts can be found and produced.
+4. Prepare documents with separator sheets, scan at adequate resolution, quality-check every page, index with UHID, name, episode, date and document type, release to the EHR, store in long-term formats with backup, and retain or destroy paper as per policy.
+5. SNOMED CT, LOINC, ICD-10, HL7 v2.x and CDA, ISO 13606/openEHR, DICOM, and security/privacy standards such as ISO/TS 14441, ISO 27799, ISO 22600 and ISO 27789, with digital signatures and consent.
+6. RBAC gives access rights according to a person's job role (least privilege); break-the-glass allows emergency access beyond normal rights after giving a reason, with the access flagged and reviewed.
+7. Any six: unique IDs, strong passwords and MFA, automatic logoff, encryption, firewalls and antivirus, patching, regular and offline backups, disaster recovery, phishing training, removal of leavers' access, breach reporting.
+8. A secure, automatic, time-stamped log of who accessed a record, what they did, when, from where and why; it cannot be altered.
+9. ABHA health IDs, Health Facility Registry, Healthcare Professionals Registry, health information exchange with a consent manager, PHR apps and Scan and Share.
+10. Avoid unchecked copy-paste, verify the correct patient, respond to alerts thoughtfully, authenticate entries promptly and correct errors through amendments, log out and protect passwords, follow downtime procedures.
+
+=== Practical Guide – Medical Records Management
+## How to use this guide
+Complete these activities in the Medical Records Department under supervision. Use **dummy or de-identified records** for practice wherever possible, and follow confidentiality rules at all times. Your supervisor signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Numbering and filing exercise
+- ★ Issues unit numbers correctly from the register/HIS, checks the MPI for an existing number first, and identifies a duplicate record.
+- ★ Files a set of at least 50 folders correctly using terminal-digit order (primary, secondary, tertiary) and explains the order to the supervisor.
+- Files the same set in straight numerical and alphabetical order and compares the speed and errors.
+- Applies colour-coded labels and year bands, and spots misfiled folders on a shelf.
+
+## 2. Record retrieval
+- ★ Retrieves records from a requisition list using two identifiers, inserts tracer cards (out-guides), records the movement and delivers them.
+- Measures retrieval time for routine and urgent requests and records missing files.
+- Returns and refiles records, removes tracer cards and files loose reports.
+- Uses barcode/electronic tracking where available.
+
+## 3. Discharge-summary completeness audit
+- ★ Audits at least 20 discharge summaries (de-identified) using a checklist: identification, dates, diagnosis, procedures, course, condition at discharge, medicines, advice, follow-up, signature.
+- Calculates the completeness rate (%) for each item and overall, and lists the most common deficiencies.
+- Writes a short report with suggestions (e.g. a template, training, deficiency slips).
+- Performs a quantitative analysis of an inpatient file in the standard order and completes a deficiency slip.
+
+## 4. Release-of-information request processing
+- ★ Processes mock requests – from a patient, an insurer, a police officer (MLC) and a lawyer – checking identity, authority and authorisation, and decides what can be released.
+- ★ Prepares certified true copies and records each release in the ROI register.
+- Handles a mock court summons: logs it, prepares the record and a copy, and explains the custodian's role.
+- Explains the retention schedule of the hospital and the steps for destroying records.
+
+## Self-check: am I ready?
+- I can explain the purposes, users, qualities and contents of medical records and the structure of an MRD.
+- I can issue numbers, file records using terminal-digit filing, use colour codes and tracer cards, and retrieve records quickly.
+- I know the rules of consent, confidentiality, release of information, court summons, retention and destruction.
+- I can audit records for completeness and suggest improvements.
+- I understand EHR concepts, scanning, standards, access control and audit trails.

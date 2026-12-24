@@ -1,0 +1,734 @@
+SUBJECT: Pathology
+
+=== Unit 1 – Introduction to Pathology: Study Notes
+## What you will learn in this unit
+- What pathology is and why radiographers study it
+- Basic pathological terms
+- Cell injury, cell death and adaptation
+- Inflammation and healing
+- Neoplasia: benign and malignant tumours, spread and staging
+- Circulatory disorders: thrombosis, embolism, infarction, oedema
+- How disease changes radiographic appearance and exposure technique
+
+> Why this matters to you: a radiographer who understands disease can choose the right projections, adjust exposure factors for conditions that make tissues more or less dense, recognise when an image shows something urgent, and handle fragile or ill patients safely.
+
+## 1. What is pathology?
+- **Pathology** is the study of **disease** – its causes, mechanisms, and the structural and functional changes it produces in cells, tissues and organs.
+- **Branches**: general pathology (basic processes such as inflammation and neoplasia), systemic pathology (diseases of each organ system), histopathology (tissues under the microscope), cytology, haematology, microbiology, clinical chemistry, and forensic pathology.
+- **Radiology shows pathology at the "gross" level**: changes in size, shape, density, position and function of organs.
+
+## 2. Key terms
+| Term | Meaning |
+|---|---|
+| **Aetiology** | The cause of a disease |
+| **Pathogenesis** | How the disease develops |
+| **Lesion** | Any abnormal area of tissue |
+| **Signs** | Objective findings (fever, swelling, a mass on X-ray) |
+| **Symptoms** | What the patient feels (pain, breathlessness) |
+| **Diagnosis** | Identification of the disease |
+| **Prognosis** | Likely outcome |
+| **Acute** | Sudden onset, short course |
+| **Chronic** | Slow onset, long-lasting |
+| **Congenital** | Present at birth |
+| **Acquired** | Develops after birth |
+| **Idiopathic** | Cause unknown |
+| **Iatrogenic** | Caused by medical treatment |
+| **Nosocomial** | Acquired in hospital |
+| **Benign** | Not cancerous; does not spread |
+| **Malignant** | Cancerous; invades and spreads |
+| **Metastasis** | Spread of cancer to distant sites |
+| **Atrophy** | Shrinkage of a tissue or organ |
+| **Hypertrophy** | Increase in size of cells (and organ) |
+| **Hyperplasia** | Increase in number of cells |
+| **Necrosis** | Death of cells or tissue in a living body |
+| **Ischaemia** | Reduced blood supply |
+| **Infarction** | Tissue death due to loss of blood supply |
+| **Stenosis** | Narrowing |
+| **Occlusion** | Blockage |
+| **Ectasia / aneurysm** | Abnormal widening / localised dilatation of a vessel |
+| **Fistula** | Abnormal connection between two epithelial surfaces |
+| **Sinus** | Blind-ending tract opening onto a surface |
+
+## 3. Cell injury, adaptation and death
+- **Causes of cell injury**: lack of oxygen (hypoxia, ischaemia), physical agents (trauma, heat, **radiation**), chemicals and drugs, infections, immune reactions, genetic defects, nutritional imbalance, ageing.
+- **Adaptations**: atrophy (for example disuse atrophy of muscle and bone after immobilisation – bones appear less dense), hypertrophy (left ventricular hypertrophy in hypertension), hyperplasia, **metaplasia** (one cell type replaced by another, for example in smokers' airways).
+- **Cell death**:
+  - **Necrosis** – uncontrolled death with inflammation (coagulative in infarcts, liquefactive in brain and abscesses, caseous in tuberculosis, fat necrosis in pancreatitis and breast).
+  - **Apoptosis** – programmed, controlled cell death without inflammation.
+- **Calcification**: dystrophic (in damaged tissue – old TB, atheroma, dead tumour) or metastatic (in normal tissue when blood calcium is high). Calcification is **radiopaque** and an important radiographic sign.
+
+## 4. Inflammation and healing
+### 4.1 Acute inflammation
+- The body's immediate response to injury or infection.
+- **Cardinal signs**: redness (rubor), heat (calor), swelling (tumor), pain (dolor), loss of function (functio laesa).
+- Vessels dilate and become leaky; fluid (**exudate**) and white cells (neutrophils) enter tissues.
+- **Outcomes**: resolution, **abscess** formation (a collection of pus), healing by scarring (fibrosis), or progression to chronic inflammation.
+- **Radiographic signs**: soft tissue swelling, loss of fat planes, fluid (for example pleural effusion, joint effusion), consolidation in pneumonia.
+### 4.2 Chronic inflammation
+- Long-lasting; lymphocytes, macrophages, fibrosis.
+- **Granulomatous inflammation**: collections of macrophages forming granulomas – **tuberculosis**, sarcoidosis, leprosy, fungal infections.
+### 4.3 Healing and repair
+- **Regeneration** (replacement by the same tissue) or **repair by fibrosis** (scar).
+- **Fracture healing**:
+  1. **Haematoma** formation (hours to days).
+  2. **Inflammation and granulation tissue** (days).
+  3. **Soft callus** (cartilage and fibrous tissue) – 2–3 weeks.
+  4. **Hard callus** – woven bone visible on X-ray (often from about 2–3 weeks in children, later in adults).
+  5. **Remodelling** to normal lamellar bone (months to years).
+- **Complications**: delayed union, **non-union**, malunion, infection, avascular necrosis.
+
+## 5. Neoplasia
+- A **neoplasm (tumour)** is an abnormal mass of tissue whose growth is uncontrolled and continues after the stimulus has stopped.
+### 5.1 Benign versus malignant
+| Feature | **Benign** | **Malignant** |
+|---|---|---|
+| Growth rate | Usually slow | Often rapid |
+| Margins | Well defined, often encapsulated | Poorly defined, irregular, infiltrating |
+| Invasion | Does not invade | Invades surrounding tissues |
+| Metastasis | Never | May spread to distant sites |
+| Cell appearance | Like normal tissue (well differentiated) | Abnormal, varied (poorly differentiated) |
+| Effect | Local pressure | Local destruction, spread, systemic effects, often fatal if untreated |
+| Radiographic features (bone) | Narrow zone of transition, sclerotic rim, no periosteal reaction or a solid one | Wide zone of transition, destruction, aggressive periosteal reaction, soft tissue mass |
+### 5.2 Naming
+- Benign: suffix **-oma** (lipoma, fibroma, adenoma, osteoma, chondroma).
+- Malignant from epithelium: **carcinoma** (adenocarcinoma, squamous cell carcinoma).
+- Malignant from connective tissue: **sarcoma** (osteosarcoma, chondrosarcoma).
+- Exceptions: lymphoma, melanoma, leukaemia, myeloma are malignant.
+### 5.3 Spread of malignant tumours
+| Route | Examples |
+|---|---|
+| **Local invasion** | Into surrounding tissues |
+| **Lymphatic** | To lymph nodes (common for carcinomas – breast to axillary nodes) |
+| **Blood (haematogenous)** | Common for sarcomas; to lungs, liver, bone, brain ("cannonball" lung metastases) |
+| **Transcoelomic** | Across body cavities (ovarian cancer across the peritoneum) |
+| **Implantation** | Along needle tracks or surgical wounds (rare) |
+- **Common sites of bone metastases**: from **breast, prostate, lung, kidney and thyroid** cancers. Prostate metastases are usually **sclerotic (dense)**; kidney and thyroid usually **lytic**; breast can be lytic, sclerotic or mixed.
+### 5.4 Staging and grading
+- **Grade**: how abnormal the cells look (differentiation).
+- **Stage**: how far the cancer has spread – the **TNM system**: **T** (size/extent of primary tumour), **N** (lymph node involvement), **M** (distant metastases). Imaging (CT, MRI, PET-CT, ultrasound, bone scans) is central to staging.
+
+## 6. Circulatory disorders
+| Disorder | Description | Imaging relevance |
+|---|---|---|
+| **Oedema** | Excess fluid in tissues or body cavities (heart failure, kidney disease, low albumin, inflammation) | Pulmonary oedema on chest X-ray; ascites; pleural effusions |
+| **Thrombosis** | Formation of a blood clot within a vessel (Virchow's triad: stasis, vessel wall injury, hypercoagulability) | Deep vein thrombosis – Doppler ultrasound |
+| **Embolism** | A mass carried in the blood that lodges elsewhere (thrombus, fat, air, amniotic fluid) | Pulmonary embolism – CT pulmonary angiography |
+| **Ischaemia and infarction** | Reduced blood supply leading to tissue death | Stroke (CT/MRI brain), myocardial infarction, bowel ischaemia |
+| **Atherosclerosis** | Fatty plaques in artery walls, often calcified | Vascular calcification on X-ray; angiography; CT angiography |
+| **Aneurysm** | Localised dilatation of an artery | Abdominal aortic aneurysm – ultrasound, CT |
+| **Haemorrhage** | Bleeding | Intracranial haemorrhage on CT (bright/hyperdense acutely) |
+| **Shock** | Inadequate tissue perfusion | Clinical emergency – minimal imaging delay |
+
+## 7. How disease changes the radiograph and exposure technique
+### 7.1 Additive and destructive conditions
+- **Additive (hard to penetrate) conditions** increase tissue density or thickness → **more radiation is absorbed** → with manual technique, **increase exposure** (usually kVp).
+- **Destructive (easy to penetrate) conditions** decrease density → **less radiation is absorbed** → with manual technique, **decrease exposure**.
+| **Additive (increase exposure)** | **Destructive (decrease exposure)** |
+|---|---|
+| Pleural effusion, pneumonia (consolidation), pulmonary oedema, atelectasis (collapse) | Emphysema, pneumothorax |
+| Ascites, large tumours, oedema of soft tissues | Bowel obstruction with gas (in the abdomen) |
+| Paget's disease of bone, osteoblastic (sclerotic) metastases, osteopetrosis | Osteoporosis, osteomalacia, lytic metastases, multiple myeloma, active osteomyelitis (destruction) |
+| Acromegaly, hydrocephalus (enlarged skull) | Hyperparathyroidism, disuse atrophy, aseptic necrosis (in some phases) |
+| Cardiomegaly, aortic aneurysm | Rheumatoid arthritis (periarticular osteopenia) |
+| Plaster casts (not disease, but additive) | Degenerative arthritis is usually not destructive overall |
+- **Digital systems** with **automatic exposure control (AEC)** and image processing compensate partly, but you must still choose correct kVp, check exposure indices, and recognise when an image is under- or over-exposed. Never increase exposure without justification – the aim is a diagnostic image at the lowest reasonable dose.
+### 7.2 Radiographic density terms
+| Appearance on X-ray | Meaning | Examples |
+|---|---|---|
+| **Radiolucent** (dark/black) | Low attenuation | Air, gas, fat |
+| **Radiopaque** (white) | High attenuation | Bone, calcium, metal, contrast media |
+| **Soft tissue/fluid density** (grey) | Intermediate | Muscle, organs, blood, effusions |
+- The **five basic radiographic densities**: air (black), fat (dark grey), soft tissue/fluid (grey), bone/calcium (white), metal (bright white).
+- **Silhouette sign**: loss of a normal border when two structures of the same density lie next to each other (for example right middle lobe consolidation obscuring the right heart border).
+### 7.3 Practical implications for radiographers
+- Read the **clinical history** on the request – it tells you what pathology to expect and which projections and exposure adjustments are needed.
+- Patients with osteoporosis, metastases or myeloma have **fragile bones** – handle gently.
+- Patients with infections need **infection control** measures.
+- Ill patients (pulmonary oedema, effusions) may not lie flat – use erect or semi-erect techniques.
+- Recognise **critical findings** (pneumothorax, free air, misplaced tubes) and escalate according to protocol.
+
+## Summary
+- Pathology studies the causes, mechanisms and effects of disease; imaging shows its gross effects.
+- Cells adapt (atrophy, hypertrophy, hyperplasia, metaplasia), are injured, or die (necrosis, apoptosis); dystrophic calcification is radiopaque.
+- Acute inflammation produces exudate and abscess; chronic granulomatous inflammation occurs in TB; fractures heal through haematoma, callus and remodelling.
+- Benign tumours are well defined and do not spread; malignant tumours invade and metastasise via lymph, blood, body cavities; staging uses TNM.
+- Circulatory disorders: oedema, thrombosis, embolism, infarction, atherosclerosis, aneurysm, haemorrhage.
+- Additive conditions need more exposure; destructive conditions need less; understand radiolucent and radiopaque densities and the silhouette sign.
+
+## Check your understanding
+1. Define aetiology, iatrogenic, hyperplasia and infarction.
+2. List the five cardinal signs of inflammation.
+3. Describe the stages of fracture healing.
+4. Give five differences between benign and malignant tumours.
+5. Which cancers commonly spread to bone? Which usually cause sclerotic metastases?
+6. Explain the TNM system.
+7. Classify as additive or destructive: pleural effusion, emphysema, Paget's disease, osteoporosis, ascites, pneumothorax.
+8. What is the silhouette sign?
+
+## Answers
+1. Aetiology: the cause of a disease. Iatrogenic: caused by medical treatment. Hyperplasia: increase in the number of cells. Infarction: tissue death from loss of blood supply.
+2. Redness, heat, swelling, pain and loss of function.
+3. Haematoma, inflammation and granulation tissue, soft callus, hard callus, remodelling.
+4. Benign: slow growth, well-defined/encapsulated, no invasion, no metastasis, well differentiated. Malignant: rapid growth, irregular margins, invasion, metastasis, poorly differentiated.
+5. Breast, prostate, lung, kidney and thyroid; prostate usually causes sclerotic metastases.
+6. T = size/extent of primary tumour, N = lymph node involvement, M = distant metastases.
+7. Additive: pleural effusion, Paget's disease, ascites. Destructive: emphysema, osteoporosis, pneumothorax.
+8. The loss of a normal border between two structures of the same density lying in contact, for example right middle lobe consolidation obscuring the right heart border.
+
+=== Unit 2 – Infections and Inflammations: Study Notes
+## What you will learn in this unit
+- How infections reach and affect tissues
+- Respiratory infections: pneumonia, lung abscess, tuberculosis, COVID-19
+- Bone and joint infections: osteomyelitis and septic arthritis
+- Inflammatory joint diseases: rheumatoid arthritis, gout, ankylosing spondylitis
+- Infections and inflammation of the abdomen: appendicitis, cholecystitis, pancreatitis, inflammatory bowel disease, abscesses
+- Head and neck infections: sinusitis, mastoiditis, dental abscess
+- Infection control implications for imaging
+
+> Why this matters to you: infections and inflammatory conditions are among the most common reasons for imaging. Knowing their appearance and course helps you choose the correct technique, understand urgent findings, and protect yourself and other patients from infection.
+
+## 1. Infection basics
+- **Pathogens**: bacteria, viruses, fungi, parasites.
+- **Routes into tissues**: inhalation (lungs), ingestion, direct inoculation (wounds, surgery, injections), **haematogenous** spread (via blood, for example to bone in children), spread from adjacent structures (sinus to orbit or brain).
+- The host response is **inflammation** – producing swelling, fluid, pus and, later, healing or fibrosis.
+- Imaging shows: **soft tissue swelling**, **fluid** collections and **abscesses**, **consolidation** in lungs, **bone destruction** and **periosteal reaction**, gas in tissues (gas-forming organisms).
+
+## 2. Respiratory infections
+### 2.1 Pneumonia
+- Infection of the lung parenchyma; alveoli fill with inflammatory exudate (**consolidation**).
+- **Types**:
+  - **Lobar pneumonia** – involves a whole lobe (classically *Streptococcus pneumoniae*).
+  - **Bronchopneumonia** – patchy, often both lungs, centred on airways (common in older and debilitated patients).
+  - **Interstitial (atypical/viral) pneumonia** – affects the interstitium; fine reticular or ground-glass changes.
+  - **Aspiration pneumonia** – inhaled gastric contents or oral bacteria; commonly in the dependent segments (right lower lobe).
+- **Chest X-ray signs**: area of increased opacity (white), **air bronchograms** (dark branching airways seen through white consolidated lung), silhouette sign, possible **pleural effusion** (parapneumonic).
+- **Complications**: effusion, **empyema** (pus in the pleural space), lung abscess, sepsis.
+- **Imaging technique**: erect PA chest if the patient can stand; AP sitting or supine for ill patients; consider additive pathology when setting manual exposures.
+### 2.2 Lung abscess
+- A localised cavity of necrotic lung containing pus; on X-ray a **cavity with an air-fluid level** (horizontal line visible only on erect or decubitus projections with a horizontal beam).
+### 2.3 Tuberculosis (TB)
+- Caused by *Mycobacterium tuberculosis*; spread by **airborne droplet nuclei**; causes **granulomatous inflammation** with **caseous necrosis**.
+- **Primary TB** (often children): **Ghon focus** (small peripheral lung lesion) plus enlarged hilar/mediastinal lymph nodes (**Ghon complex**); may be associated with pleural effusion.
+- **Post-primary (reactivation) TB** (adults): typically the **upper lobes** (apical and posterior segments) and apical segments of lower lobes; patchy consolidation, **cavitation**, fibrosis, volume loss, calcification in healed lesions.
+- **Miliary TB**: haematogenous spread – innumerable tiny (1–2 mm, "millet seed") nodules throughout both lungs.
+- **Extrapulmonary TB**: lymph nodes, pleura, spine (**Pott's disease** – destruction of adjacent vertebral bodies and disc with paravertebral abscess and kyphosis/gibbus), joints, kidneys, abdomen, brain (TB meningitis, tuberculoma).
+- **Infection control**: suspected infectious pulmonary TB requires **airborne precautions** – N95 respirator for staff, surgical mask for patient, short waiting, good ventilation.
+
+> In India: chest X-ray is used under the **National TB Elimination Programme (NTEP)** as a screening tool for presumptive TB alongside rapid molecular tests (such as **CBNAAT/Truenat**); AI-supported chest X-ray reading is being used in some screening programmes. India carries the largest share of the world's TB cases.
+
+### 2.4 COVID-19 and viral pneumonias
+- Chest X-ray may be normal early; typical appearances include **bilateral, peripheral, lower-zone opacities**; CT shows **ground-glass opacities** with or without consolidation.
+- Infection control: droplet/airborne precautions according to current guidance; portable imaging and cleaning protocols.
+### 2.5 Pleural effusion and empyema
+- Fluid in the pleural space: **blunting of the costophrenic angle** on an erect PA (about 200–300 mL needed; as little as about 50 mL may be seen on a lateral or decubitus projection); a **meniscus** sign; large effusions cause mediastinal shift **away**.
+- Supine patients: effusion layers posteriorly, producing a generalised haziness of the hemithorax.
+- **Lateral decubitus** projection (affected side down for fluid; up for air) can show small effusions.
+- Ultrasound is excellent for detecting and guiding drainage of effusions.
+
+## 3. Bone and joint infections
+### 3.1 Osteomyelitis
+- Infection of bone, most commonly by *Staphylococcus aureus*.
+- **Routes**: haematogenous (children – metaphyses of long bones), contiguous (from a wound or ulcer – diabetic foot), direct (open fractures, surgery).
+- **X-ray changes appear late**: the X-ray may be **normal for 10–14 days**; then soft tissue swelling, **lytic bone destruction**, **periosteal reaction** (new bone laid down by elevated periosteum).
+- **Chronic osteomyelitis**: **sequestrum** (piece of dead bone), **involucrum** (shell of new bone around it), **cloaca** (opening through which pus drains), sclerosis.
+- **MRI** is the most sensitive early test; bone scans and white cell scans are also used.
+- **Diabetic foot**: neuropathy and poor circulation lead to ulcers and osteomyelitis; X-rays of the foot (DP and oblique) monitor bone involvement; **Charcot (neuropathic) joint** – destruction and disorganisation of joints.
+### 3.2 Septic arthritis
+- Infection in a joint – a **medical emergency** because the cartilage can be destroyed within days.
+- X-ray: joint effusion and soft tissue swelling early; later joint space narrowing and bone erosion. Ultrasound detects effusions and guides aspiration (the definitive test).
+- In children, consider the hip; differentiate from transient synovitis.
+
+## 4. Inflammatory joint diseases
+| Condition | Pathology | Typical radiographic features |
+|---|---|---|
+| **Rheumatoid arthritis (RA)** | Autoimmune inflammation of synovium (pannus) | Symmetrical involvement of small joints of hands and feet (MCP, PIP, MTP); **periarticular osteopenia**; **marginal erosions**; uniform joint space narrowing; soft tissue swelling; later deformities (ulnar deviation, subluxation); atlanto-axial instability (care with neck positioning) |
+| **Osteoarthritis (OA)** (degenerative – not primarily inflammatory, included for comparison) | Wear and repair of cartilage | **Asymmetrical** joint space narrowing (weight-bearing part), **osteophytes**, **subchondral sclerosis**, **subchondral cysts**; DIP joints (Heberden's nodes), knees, hips – **weight-bearing** projections show true joint space |
+| **Gout** | Deposition of **monosodium urate** crystals | Often first MTP joint; "punched-out" erosions with **overhanging edges**; soft tissue tophi; joint space preserved until late |
+| **Ankylosing spondylitis** | Seronegative spondyloarthropathy, young men commonly | **Sacroiliitis** (bilateral, symmetrical), squaring of vertebrae, syndesmophytes, eventually **"bamboo spine"**; spine is brittle – risk of fractures even with minor trauma; careful handling |
+| **Psoriatic arthritis** | Associated with psoriasis | DIP joints, "pencil-in-cup" deformity, asymmetrical |
+
+## 5. Abdominal infections and inflammation
+| Condition | Key features | Imaging |
+|---|---|---|
+| **Appendicitis** | Inflamed appendix; right iliac fossa pain; may perforate | **Ultrasound** first in children and young/pregnant women; **CT** in adults; plain X-ray rarely helpful (may show an appendicolith) |
+| **Acute cholecystitis** | Inflamed gallbladder, usually due to a stone blocking the cystic duct | **Ultrasound**: gallstones, thickened wall, pericholecystic fluid, sonographic Murphy's sign |
+| **Acute pancreatitis** | Inflammation of the pancreas (gallstones, alcohol) | CT for severity and complications (necrosis, collections), usually after 72 hours; ultrasound for gallstones |
+| **Diverticulitis** | Inflamed colonic diverticula (often sigmoid) | CT |
+| **Inflammatory bowel disease** | **Crohn's disease** (any part of the gut, skip lesions, transmural, fistulas, strictures – terminal ileum common) and **ulcerative colitis** (continuous from rectum, mucosal) | MR enterography, CT, barium studies (historically), colonoscopy; plain X-ray for **toxic megacolon** (dilated colon – emergency) |
+| **Abscess** (liver, subphrenic, pelvic) | Collection of pus | Ultrasound, CT; image-guided drainage |
+| **Peritonitis** | Inflammation of the peritoneum, often from perforation | Erect chest X-ray for **free gas under the diaphragm**; CT |
+| **Pyelonephritis** | Kidney infection | Ultrasound or CT if complicated (abscess, obstruction) |
+- **Amoebic liver abscess** (*Entamoeba histolytica*) is common in tropical regions; **hydatid cysts** (*Echinococcus*) in sheep-raising areas.
+
+## 6. Head and neck infections
+- **Sinusitis**: mucosal thickening, **air-fluid levels** (on erect projections), opacification of sinuses. Plain X-rays (occipitomental) are less used today; CT for chronic or complicated cases. **Erect** positioning with a horizontal beam is essential to show fluid levels.
+- **Mastoiditis**: complication of middle ear infection; CT.
+- **Dental abscess and osteomyelitis of the jaw**: orthopantomogram (OPG), intraoral films, CT.
+- **Retropharyngeal abscess** (children): lateral soft-tissue neck X-ray shows widened prevertebral soft tissue; airway risk – patient must be accompanied and kept in a position of comfort.
+- **Epiglottitis**: airway emergency – **do not** lay the child flat or send them unaccompanied to the X-ray department; any imaging only with airway-trained staff present.
+
+## 7. Infection control in imaging (summary)
+- **Standard precautions** for all patients: hand hygiene, cleaning of equipment between patients, PPE according to risk.
+- **Airborne** (TB, measles, chickenpox): N95/FFP2 respirators, patient masked, minimal waiting, ventilated room, portable imaging where appropriate.
+- **Droplet** (influenza, pertussis): surgical masks.
+- **Contact** (MRSA, MDR organisms, infected wounds): gloves, aprons, dedicated or thoroughly cleaned equipment, plastic covers for detectors.
+- **Immunocompromised patients** (chemotherapy, transplant) need **protective** measures – keep them away from infected patients; clean equipment before use.
+
+## Summary
+- Infections cause inflammation, fluid, pus, consolidation and bone destruction.
+- Pneumonia shows consolidation with air bronchograms; abscesses show cavities with air-fluid levels; TB shows upper-lobe disease, cavitation, Ghon complex, miliary nodules, Pott's spine.
+- Effusions blunt costophrenic angles; decubitus views and ultrasound detect small effusions.
+- Osteomyelitis: X-ray normal for 10–14 days, then destruction and periosteal reaction; chronic disease shows sequestrum and involucrum; MRI is most sensitive.
+- RA: symmetrical, erosions, osteopenia; OA: osteophytes, sclerosis, asymmetrical narrowing; gout: punched-out erosions; ankylosing spondylitis: bamboo spine (fragile).
+- Abdominal inflammation is mostly imaged with ultrasound and CT; erect chest X-ray shows free gas.
+- Use erect/horizontal beam techniques for fluid levels; apply the correct infection control precautions.
+
+## Check your understanding
+1. What is an air bronchogram and what does it indicate?
+2. Why is a horizontal beam needed to show an air-fluid level?
+3. Describe the typical chest X-ray findings in post-primary TB and in miliary TB.
+4. Why may an X-ray be normal in early osteomyelitis? What test is more sensitive?
+5. Define sequestrum and involucrum.
+6. Compare the radiographic features of rheumatoid arthritis and osteoarthritis.
+7. Why must patients with ankylosing spondylitis be handled carefully?
+8. Which imaging is first-line for suspected appendicitis in a child and for acute cholecystitis?
+
+## Answers
+1. Dark branching airways visible within white consolidated lung – it indicates alveolar filling (consolidation) with patent airways, for example pneumonia.
+2. Fluid settles horizontally under gravity; only a horizontal X-ray beam parallel to the fluid surface shows the level as a sharp line.
+3. Post-primary: upper-lobe consolidation, cavitation, fibrosis, volume loss, calcification. Miliary: numerous tiny 1–2 mm nodules throughout both lungs.
+4. Bone destruction must reach about 30–50 % loss of mineral before it is visible, taking 10–14 days; MRI is more sensitive.
+5. Sequestrum: a piece of dead bone; involucrum: a shell of new bone formed around it.
+6. RA: symmetrical small joints, periarticular osteopenia, marginal erosions, uniform narrowing. OA: asymmetrical narrowing in weight-bearing areas, osteophytes, subchondral sclerosis and cysts.
+7. The fused spine is brittle and can fracture with minor trauma; positioning must be gentle and neck movements avoided.
+8. Ultrasound for both.
+
+=== Unit 3 – Diseases of the Chest and Cardiovascular System: Study Notes
+## What you will learn in this unit
+- Airway and lung diseases: asthma, COPD, bronchiectasis, interstitial lung disease, lung cancer
+- Collapse (atelectasis), pneumothorax and pulmonary embolism
+- Heart disease: heart failure, cardiomegaly, pericardial effusion
+- Vascular disease: aortic aneurysm and dissection
+- Occupational lung diseases
+- Lines and tubes on chest X-ray
+- Paediatric chest conditions
+
+> Why this matters to you: the chest X-ray is the most commonly performed radiograph in the world. Recognising important chest pathology – especially a pneumothorax or a misplaced tube – can save a life.
+
+## 1. Airway and lung diseases
+| Disease | Pathology | Radiographic features |
+|---|---|---|
+| **Asthma** | Reversible airway narrowing, inflammation | Often normal; hyperinflation in acute attacks; look for complications (pneumothorax, pneumomediastinum) |
+| **Chronic obstructive pulmonary disease (COPD)** – emphysema and chronic bronchitis | Destruction of alveolar walls (emphysema) and chronic airway inflammation; usually smoking or biomass smoke | **Hyperinflation**: more than 6–7 anterior ribs visible above the diaphragm, **flattened diaphragms**, long narrow heart, increased retrosternal air space on lateral, **bullae**; a destructive condition (darker lungs) |
+| **Bronchiectasis** | Permanent dilatation of bronchi after infections, cystic fibrosis | Thickened bronchial walls ("tram lines", "ring shadows"); CT is diagnostic |
+| **Interstitial lung disease / pulmonary fibrosis** | Scarring of the lung interstitium (idiopathic, autoimmune, drugs, occupational) | Reticular (net-like) opacities, often basal and peripheral; small lungs; **honeycombing** on CT |
+| **Lung cancer** | Mostly carcinoma (adenocarcinoma, squamous, small cell); strongly linked to smoking | Solitary nodule or mass (irregular/spiculated edges), hilar enlargement, collapse of a lobe behind an obstructing tumour, effusion, rib destruction; **Pancoast tumour** at the apex |
+| **Pulmonary metastases** | Spread from other cancers | Multiple round nodules of varying size ("cannonball") |
+| **Sarcoidosis** | Non-caseating granulomas | Bilateral hilar lymphadenopathy; lung changes |
+
+## 2. Collapse, pneumothorax and pulmonary embolism
+### 2.1 Collapse (atelectasis)
+- Loss of air in part of a lung, causing **volume loss**.
+- Causes: obstruction (mucus plug, tumour, foreign body, misplaced endotracheal tube), compression (effusion), post-operative (poor breathing).
+- Signs: increased density, **shift of fissures, hila, trachea or mediastinum towards** the collapsed side, raised hemidiaphragm, crowding of ribs.
+- Example: **left lower lobe collapse** gives a triangular density behind the heart ("sail sign") – ensure adequate exposure to see through the heart.
+### 2.2 Pneumothorax
+- **Air in the pleural space**; the lung collapses away from the chest wall.
+- Causes: spontaneous (tall young men; COPD), trauma, iatrogenic (central line insertion, lung biopsy, ventilation).
+- **Signs**: a thin, sharp white **visceral pleural line** with **no lung markings beyond it**; in supine patients air collects anteriorly – the **deep sulcus sign**.
+- **Tension pneumothorax**: air accumulates under pressure; the mediastinum shifts **away**; collapse of circulation – a **clinical emergency** that should be treated immediately (needle decompression/chest drain), **not** delayed for X-ray.
+- **Technique**: erect PA in **full inspiration** is standard; **expiration** images are **not** routinely recommended (current guidelines); the lateral decubitus (affected side up) can help when the patient cannot be erect. Adjust exposure – a pneumothorax is a destructive condition (the hemithorax appears darker).
+- **Critical finding**: report immediately to the radiologist/clinician.
+### 2.3 Pulmonary embolism (PE)
+- A thrombus (usually from deep leg veins) blocks pulmonary arteries.
+- Chest X-ray is often normal or non-specific (used to exclude other causes); **CT pulmonary angiography (CTPA)** is the main diagnostic test; ventilation/perfusion (V/Q) scanning is an alternative (useful in pregnancy and contrast allergy).
+
+## 3. Heart disease
+### 3.1 Cardiomegaly and the cardiothoracic ratio (CTR)
+- **CTR** = maximum horizontal width of the heart ÷ maximum internal width of the thorax on a **PA** chest X-ray.
+- **Normal**: less than **0.5 (50 %)** in adults.
+- **AP projections magnify the heart** – CTR cannot be reliably assessed on AP images; this is one reason the **erect PA** projection at about **180 cm SID** is preferred.
+- Poor inspiration also makes the heart look larger.
+### 3.2 Heart failure and pulmonary oedema
+- The heart fails to pump effectively; pressure rises in the pulmonary veins and fluid leaks into the lungs.
+- **Chest X-ray signs** (progressing with severity):
+  1. Cardiomegaly.
+  2. **Upper lobe venous diversion** (upper-zone vessels become larger than lower-zone vessels on an erect film).
+  3. **Interstitial oedema**: **Kerley B lines** (short horizontal lines at the lung bases laterally), peribronchial cuffing, fluid in fissures.
+  4. **Alveolar oedema**: bilateral perihilar ("bat's wing") opacities.
+  5. **Pleural effusions**.
+- Patients are often **breathless when lying flat (orthopnoea)** – image them sitting up or erect.
+### 3.3 Pericardial effusion
+- Fluid around the heart; large effusions produce an enlarged, globular ("water-bottle") heart. **Echocardiography** is diagnostic. Cardiac tamponade is an emergency.
+### 3.4 Valve disease and congenital heart disease
+- Changes in specific chambers (for example mitral stenosis enlarges the left atrium); valve calcification; echocardiography, cardiac CT and MRI are used.
+
+## 4. Vascular disease
+- **Atherosclerosis**: calcification of the aortic knuckle and arteries visible on X-ray.
+- **Abdominal aortic aneurysm (AAA)**: dilatation of the abdominal aorta to **3 cm or more**; risk of rupture increases with size; **ultrasound** for screening (many countries screen older men), **CT angiography** for planning; rupture is a surgical emergency.
+- **Aortic dissection**: tear in the inner lining with blood tracking within the wall; sudden severe tearing chest pain; chest X-ray may show a **widened mediastinum**; **CT angiography** is diagnostic; minimise delay and movement.
+- **Traumatic aortic injury**: widened mediastinum after major trauma – urgent CT.
+
+## 5. Occupational lung diseases (pneumoconioses)
+| Disease | Exposure | Features |
+|---|---|---|
+| **Silicosis** | Silica dust (mining, stone cutting, quarrying, sandblasting) | Upper-zone nodules, hilar nodes with "eggshell" calcification, progressive massive fibrosis; increased TB risk |
+| **Asbestosis and asbestos-related disease** | Asbestos (construction, shipbuilding, insulation) | Basal fibrosis; **pleural plaques** (often calcified); mesothelioma (malignant tumour of pleura) |
+| **Coal workers' pneumoconiosis** | Coal dust | Small nodules, upper zones |
+- The **ILO International Classification of Radiographs of Pneumoconioses** provides a standard method of reading chest X-rays for occupational disease screening – requires good-quality PA images.
+
+> In India: silicosis is a notified occupational disease under the **Factories Act, 1948** and related state rules, and some states run compensation and rehabilitation schemes for workers with silicosis.
+
+## 6. Lines and tubes on the chest X-ray
+Radiographers frequently perform chest X-rays to check the position of devices. Know the expected positions and report concerns:
+| Device | Correct position (approximate) | Concern |
+|---|---|---|
+| **Endotracheal tube** | Tip about **5–7 cm above the carina** in adults (mid-trachea, below the clavicles) | Too low – right main bronchus intubation (left lung collapse); too high – risk of extubation |
+| **Nasogastric tube** | Down the midline, through the diaphragm, tip **in the stomach** (left upper quadrant, about 10 cm beyond the gastro-oesophageal junction) | **In a bronchus** – feeding into the lung can be fatal; never presume a "probably fine" position – report and follow the NG tube protocol |
+| **Central venous catheter** | Tip in the **lower superior vena cava / cavo-atrial junction** | In the wrong vein, too deep in the heart; **check for pneumothorax** after insertion |
+| **Chest drain** | Within the pleural space; side holes inside the chest | Kinked, outside the chest, in a fissure |
+| **Pacemaker/ICD** | Leads in right atrium and/or right ventricle | Lead fracture or displacement |
+- **Image to include**: from the lung apices (and the whole ETT) to below the diaphragm (NG tube tip). Use adequate exposure to see tubes through the heart and diaphragm.
+
+## 7. Paediatric chest conditions
+- **Respiratory distress syndrome** in premature babies (surfactant deficiency) – fine granular ("ground-glass") lungs with air bronchograms.
+- **Transient tachypnoea of the newborn**, **meconium aspiration**.
+- **Inhaled foreign body** – air trapping on the affected side (hyperlucent lung on expiration); expiratory or decubitus images may be requested per protocol.
+- **Bronchiolitis**, pneumonia, **cystic fibrosis**.
+- **Congenital heart disease**.
+- Strict **paediatric dose optimisation** and immobilisation; check device positions in neonatal intensive care (umbilical lines, ETT).
+
+## Summary
+- COPD shows hyperinflation and flat diaphragms; fibrosis shows reticular basal opacities; lung cancer shows masses, hilar enlargement, collapse; metastases show multiple nodules.
+- Collapse causes volume loss and shift towards; effusion and tension pneumothorax cause shift away.
+- Pneumothorax: visceral pleural line with absent markings beyond; deep sulcus sign supine; tension pneumothorax is treated before imaging.
+- CTR above 0.5 on PA suggests cardiomegaly; AP magnifies the heart.
+- Heart failure: cardiomegaly, upper lobe diversion, Kerley B lines, bat's-wing oedema, effusions.
+- Aortic aneurysm ≥ 3 cm (ultrasound/CT); dissection – widened mediastinum, CT angiography.
+- Pneumoconioses: silicosis, asbestosis, coal workers'.
+- Know correct positions of ETT, NG tube, central lines and drains; misplaced NG tubes are critical findings.
+
+## Check your understanding
+1. List four chest X-ray signs of hyperinflation in COPD.
+2. How does collapse differ from a pleural effusion in terms of mediastinal shift?
+3. Describe the X-ray appearance of a pneumothorax and the deep sulcus sign.
+4. Why should a tension pneumothorax not wait for an X-ray?
+5. How is the cardiothoracic ratio measured, and why must it be measured on a PA image?
+6. List the chest X-ray signs of heart failure in order of severity.
+7. Where should the tip of an endotracheal tube and of a central venous catheter lie?
+8. Which occupational lung disease is associated with pleural plaques?
+
+## Answers
+1. More than 6–7 anterior ribs above the diaphragm, flattened diaphragms, long narrow heart, increased retrosternal space, bullae.
+2. Collapse pulls structures towards the affected side; a large effusion pushes them away.
+3. A thin white visceral pleural line with no lung markings beyond it; in a supine patient, air in the anterior costophrenic recess produces an abnormally deep, lucent costophrenic angle.
+4. It is immediately life-threatening; it is a clinical diagnosis that requires urgent decompression.
+5. Maximum heart width divided by maximum internal thoracic width; AP projections magnify the heart and overestimate the ratio.
+6. Cardiomegaly, upper lobe venous diversion, interstitial oedema (Kerley B lines, peribronchial cuffing), alveolar (bat's-wing) oedema, pleural effusions.
+7. ETT: about 5–7 cm above the carina; CVC: lower superior vena cava / cavo-atrial junction.
+8. Asbestos-related disease.
+
+=== Unit 4 – Diseases of Bones and Joints: Study Notes
+## What you will learn in this unit
+- Fractures: types, description and common examples
+- Dislocations and soft tissue injuries
+- Metabolic bone diseases: osteoporosis, osteomalacia and rickets, Paget's disease, hyperparathyroidism
+- Bone tumours: benign, malignant, metastases and myeloma
+- Congenital and developmental conditions
+- Avascular necrosis and other conditions
+- Radiographic technique implications
+
+> Why this matters to you: musculoskeletal radiography forms a large part of everyday work. Understanding fractures and bone diseases helps you choose the right projections, handle patients safely and recognise when additional views are needed.
+
+## 1. Fractures
+### 1.1 Definition and classification
+- A **fracture** is a break in the continuity of bone.
+| Classification | Types |
+|---|---|
+| **Skin** | **Closed (simple)** – skin intact; **Open (compound)** – bone communicates with the outside (infection risk) |
+| **Pattern** | **Transverse**, **oblique**, **spiral** (twisting), **comminuted** (more than two fragments), **segmental**, **avulsion** (fragment pulled off by tendon/ligament), **compression/crush** (vertebrae), **impacted** (fragments driven together), **depressed** (skull) |
+| **Completeness** | **Complete** or **incomplete** |
+| **Children's fractures** | **Greenstick** (one cortex breaks, the other bends), **buckle/torus** (cortex bulges), **plastic bowing**, **growth plate (physeal) fractures** – Salter–Harris types I–V |
+| **Cause** | **Traumatic**, **stress/fatigue** (repeated loading – march fracture of metatarsals), **pathological** (through bone weakened by disease – tumour, osteoporosis) |
+### 1.2 Describing a fracture
+- Which bone, which part (proximal/mid/distal shaft, metaphysis, epiphysis), pattern, involvement of the joint (**intra-articular**), and **displacement**:
+  - **Translation** (shift), **angulation**, **rotation**, **shortening** (overlap) or distraction.
+- **Rule of two** for fracture imaging: **two projections at right angles** (one view is no view), **two joints** (include the joints above and below for long bones), sometimes **two sides** (comparison in children), **two occasions** (repeat imaging after 10–14 days if a scaphoid fracture is suspected but not seen).
+### 1.3 Common fractures
+| Fracture | Mechanism/features | Imaging notes |
+|---|---|---|
+| **Colles' fracture** | Fall on outstretched hand (FOOSH); distal radius fracture with **dorsal** angulation ("dinner-fork" deformity); older women | PA and lateral wrist |
+| **Smith's fracture** | Distal radius with **volar** angulation | PA and lateral wrist |
+| **Scaphoid fracture** | FOOSH in young adults; tenderness in the anatomical snuffbox; risk of **avascular necrosis** of the proximal pole and non-union | Dedicated **scaphoid series** (PA with ulnar deviation, obliques, lateral); MRI or CT if initial images are normal but suspicion remains |
+| **Supracondylar fracture of the humerus** | Children; risk to brachial artery and nerves | AP and lateral elbow; look for **elevated fat pads** (sail sign) – joint effusion indicating occult fracture |
+| **Fractured neck of femur** | Older people with osteoporosis after a fall; leg shortened and externally rotated | AP pelvis and **lateral hip** (horizontal beam lateral – do not move the injured leg into a frog lateral) |
+| **Ankle fractures** | Inversion/eversion injuries; malleoli | AP/mortise and lateral; Ottawa ankle rules guide the need for imaging |
+| **Vertebral compression fracture** | Osteoporosis or trauma | Lateral spine – wedge-shaped vertebra |
+| **Rib fractures** | Trauma; check for pneumothorax | Chest X-ray primarily for complications |
+| **Skull fractures** | Linear, depressed, basal | CT head is the investigation of choice for head injury |
+### 1.4 Non-accidental injury (NAI) in children
+- Suspicious features: fractures in **non-mobile infants**, multiple fractures of **different ages**, **posterior rib fractures**, **metaphyseal corner fractures**, fractures inconsistent with the history.
+- A **skeletal survey** follows a strict protocol; radiographers must follow safeguarding procedures and document accurately.
+
+## 2. Dislocations and soft tissue injury
+- **Dislocation**: complete loss of contact between joint surfaces; **subluxation**: partial loss.
+- **Shoulder dislocation**: most commonly **anterior** (humeral head lies below the coracoid on AP); **posterior** dislocation (seizures, electric shock) is easily missed – the "light bulb" sign; always obtain a **second projection** (axial, Y-view or modified).
+- **Elbow** (posterior) dislocation, **hip** dislocation (posterior, dashboard injuries; may be associated with acetabular fractures), **patellar** dislocation (lateral).
+- **Soft tissue**: joint effusions, fat pads, foreign bodies (glass is usually visible; wood often is not – ultrasound helps), gas in soft tissues (gas gangrene, penetrating injury).
+
+## 3. Metabolic bone diseases
+| Disease | Pathology | Radiographic features | Technique note |
+|---|---|---|---|
+| **Osteoporosis** | Reduced bone mass with normal mineralisation; postmenopausal women, older age, steroids, immobility | Generalised **osteopenia** (reduced density), thin cortices, **fragility fractures** (vertebrae, hip, wrist) | Destructive – reduce exposure; handle gently; **DXA** (dual-energy X-ray absorptiometry) measures bone mineral density (T-score ≤ −2.5 = osteoporosis per WHO) |
+| **Osteomalacia (adults) / Rickets (children)** | Defective **mineralisation** due to vitamin D deficiency (or calcium/phosphate problems) | Rickets: **widened, cupped, frayed metaphyses**, widened growth plates, bowing of legs; osteomalacia: osteopenia, **Looser's zones** (pseudo-fractures) | Destructive |
+| **Paget's disease of bone** | Disordered bone remodelling – excessive breakdown and formation; older adults | Enlarged, thickened, dense bones with coarse trabeculae; skull "cotton wool" appearance; bowing; risk of fractures and (rarely) sarcoma | Additive – increase exposure |
+| **Hyperparathyroidism** | Excess parathyroid hormone – bone resorption | **Subperiosteal bone resorption** (radial side of middle phalanges), "salt and pepper" skull, brown tumours, kidney stones | Destructive |
+| **Renal osteodystrophy** | Bone disease in chronic kidney disease | Mixed features; "rugger-jersey spine" | |
+| **Osteopetrosis** | Rare genetic condition – very dense, brittle bones | Uniformly dense bones | Additive |
+
+> In India: vitamin D deficiency is very common despite abundant sunlight, and nutritional rickets is still seen in children; fluorosis (excess fluoride in groundwater in some regions) can cause dense bones and ligament calcification.
+
+## 4. Bone tumours
+### 4.1 Assessing a bone lesion on X-ray
+- **Location**: which bone; epiphysis, metaphysis or diaphysis.
+- **Zone of transition** between lesion and normal bone: **narrow** (well defined) suggests benign; **wide** (ill defined, "permeative" or "moth-eaten") suggests aggressive.
+- **Matrix**: bone-forming (osteoid) or cartilage-forming (rings and arcs calcification).
+- **Periosteal reaction**: solid (benign/slow) versus **lamellated ("onion skin")**, **spiculated ("sunburst")** or **Codman's triangle** (aggressive).
+- **Soft tissue mass** and cortical destruction suggest malignancy.
+- **Patient age** is very important (most primary malignant bone tumours occur in the young; metastases and myeloma in older adults).
+### 4.2 Common bone tumours
+| Tumour | Behaviour | Typical features |
+|---|---|---|
+| **Osteochondroma** (exostosis) | Benign; most common benign bone tumour | Bony outgrowth with a cartilage cap pointing away from the joint, near the knee |
+| **Enchondroma** | Benign cartilage tumour | Small bones of the hands; lucent lesion with calcification; may cause pathological fracture |
+| **Simple (unicameral) bone cyst** | Benign | Children; proximal humerus or femur; "fallen fragment" sign after fracture |
+| **Giant cell tumour** | Usually benign but locally aggressive | Young adults (after growth plate closure); lytic, eccentric, reaching the joint surface (knee, distal radius) |
+| **Osteoid osteoma** | Benign | Young people; night pain relieved by aspirin/NSAIDs; small lucent nidus with dense surrounding sclerosis |
+| **Osteosarcoma** | Malignant | Adolescents; metaphysis around the knee; bone destruction and new bone formation, **sunburst** periosteal reaction, Codman's triangle; lung metastases |
+| **Ewing's sarcoma** | Malignant | Children and adolescents; diaphysis of long bones and pelvis; permeative destruction, **onion-skin** periosteal reaction, soft tissue mass |
+| **Chondrosarcoma** | Malignant | Older adults; pelvis, proximal femur; cartilage calcification |
+| **Metastases** | Malignant – **most common malignant tumours of bone in adults** | Spine, pelvis, ribs, skull, proximal long bones (red marrow sites); lytic, sclerotic or mixed |
+| **Multiple myeloma** | Malignant plasma cell disorder; older adults | Multiple "**punched-out**" lytic lesions (skull "pepper-pot"), generalised osteopenia, vertebral collapse; often not seen on bone scans; **whole-body low-dose CT or MRI** preferred to skeletal survey in current practice |
+- **Pathological fractures** through tumours or metastases may occur with minimal trauma – handle such patients very gently.
+
+## 5. Congenital and developmental conditions
+| Condition | Features | Imaging |
+|---|---|---|
+| **Developmental dysplasia of the hip (DDH)** | Shallow acetabulum, unstable hip in infants | **Ultrasound** in young infants (under about 4–6 months); AP pelvis X-ray in older infants |
+| **Clubfoot (talipes equinovarus)** | Foot turned inwards and downwards | Clinical; X-rays sometimes |
+| **Scoliosis** | Lateral curvature of the spine | Erect **whole-spine PA** images (PA reduces breast and thyroid dose); Cobb angle measurement; low-dose techniques; stitching or dedicated long-length systems |
+| **Achondroplasia** | Most common form of short-limbed dwarfism | Short long bones |
+| **Osteogenesis imperfecta** | "Brittle bone disease" – multiple fractures, blue sclerae | **Extremely gentle handling** – fractures can occur during positioning |
+| **Spina bifida** | Incomplete closure of the vertebral arches | Antenatal ultrasound; X-ray; MRI |
+| **Perthes' disease** (Legg–Calvé–Perthes) | Avascular necrosis of the femoral head in children (4–10 years) | AP and frog lateral hips: flattened, dense, fragmented femoral head |
+| **Slipped capital femoral epiphysis (SCFE)** | Adolescents (often overweight); femoral head slips | AP pelvis plus **frog lateral** (or true lateral) – slips may be visible only on the lateral |
+
+## 6. Other conditions
+- **Avascular necrosis (osteonecrosis)**: bone death due to loss of blood supply – femoral head (after neck of femur fracture, steroids, alcohol, sickle cell disease), scaphoid proximal pole, lunate (Kienböck's disease); X-ray shows increased density, collapse, "crescent sign"; MRI detects early disease.
+- **Sickle cell disease**: bone infarcts, avascular necrosis, "H-shaped" vertebrae, osteomyelitis (including *Salmonella*).
+- **Haemophilic arthropathy**: joint damage from repeated bleeding.
+- **Neuropathic (Charcot) joint**: destruction and disorganisation in diabetes, leprosy, syringomyelia.
+
+## 7. Radiographic technique implications (summary)
+- Two projections at right angles; include joints; use horizontal beam laterals when the patient cannot be moved (hip, knee for lipohaemarthrosis – a fat-fluid level indicating an intra-articular fracture).
+- **Weight-bearing** projections for arthritis (knee, foot) show true joint space.
+- **Adjust exposure** for additive (Paget's, sclerotic metastases) and destructive (osteoporosis, myeloma, lytic metastases) conditions, checking exposure indices.
+- **Plaster casts** increase attenuation – adjust exposure (more for wet plaster than dry; fibreglass needs little change).
+- **Handle gently**: osteoporosis, metastases, myeloma, osteogenesis imperfecta, ankylosing spondylitis.
+- Follow-up imaging assesses healing and alignment after reduction and fixation.
+
+## Summary
+- Fractures are classified by skin (open/closed), pattern, completeness, cause; children have greenstick, buckle and growth plate fractures.
+- Describe bone, site, pattern, joint involvement and displacement; follow the rule of two.
+- Know common fractures (Colles', scaphoid, supracondylar, neck of femur) and signs such as elevated fat pads; recognise NAI patterns.
+- Metabolic bone disease: osteoporosis (DXA), rickets/osteomalacia, Paget's (dense), hyperparathyroidism.
+- Bone tumours: assess location, zone of transition, matrix, periosteal reaction, soft tissue and age; metastases and myeloma are the most common malignant bone lesions in adults.
+- Developmental conditions: DDH, scoliosis, Perthes', SCFE, osteogenesis imperfecta.
+- Adapt technique: horizontal beam laterals, weight-bearing views, exposure adjustments, gentle handling.
+
+## Check your understanding
+1. Define a pathological fracture and give two causes.
+2. What is the "rule of two" in fracture imaging?
+3. Why is a scaphoid fracture important, and what should be done if initial images are normal but suspicion remains?
+4. What do elevated elbow fat pads indicate?
+5. Which projections are required for a suspected fractured neck of femur, and why should the leg not be moved into a frog position?
+6. List four radiographic features of rickets.
+7. Describe features suggesting an aggressive bone lesion.
+8. Why must children with osteogenesis imperfecta be handled extremely gently?
+
+## Answers
+1. A fracture through bone weakened by disease, occurring with little trauma – for example osteoporosis, metastases, myeloma, bone cysts.
+2. Two projections at right angles, two joints, sometimes two sides (comparison) and two occasions (repeat imaging later).
+3. Risk of avascular necrosis and non-union; immobilise and repeat imaging after 10–14 days or perform MRI/CT according to protocol.
+4. A joint effusion, often from an occult intra-articular fracture (for example supracondylar or radial head).
+5. AP pelvis and horizontal beam (cross-table) lateral hip; moving the injured leg can displace the fracture and cause severe pain.
+6. Widened, cupped, frayed metaphyses; widened growth plates; bowing of legs; osteopenia.
+7. Wide zone of transition (permeative/moth-eaten), cortical destruction, aggressive periosteal reaction (sunburst, onion-skin, Codman's triangle), soft tissue mass.
+8. Their bones are extremely fragile, and fractures can occur during handling and positioning.
+
+=== Unit 5 – Diseases of the Abdomen, Urinary and Nervous Systems: Study Notes
+## What you will learn in this unit
+- The acute abdomen: obstruction, perforation and ileus
+- Diseases of the gastrointestinal tract, liver, gallbladder and pancreas
+- Diseases of the urinary tract: stones, obstruction, tumours
+- Diseases of the brain and spine: stroke, haemorrhage, head injury, tumours, hydrocephalus
+- Female reproductive and breast pathology (overview)
+- Choosing the right imaging modality
+
+> Why this matters to you: abdominal and neurological emergencies are often imaged urgently. Knowing what each condition looks like – and which examination is appropriate – helps you work efficiently, position patients correctly and flag critical findings.
+
+## 1. The acute abdomen
+### 1.1 Bowel obstruction
+- **Small bowel obstruction (SBO)**: causes – adhesions (after surgery), hernias, tumours, Crohn's disease. X-ray: **dilated small bowel loops** (more than about 3 cm), centrally placed, with **valvulae conniventes** (folds crossing the whole width – "stack of coins"); multiple air-fluid levels on erect/decubitus images.
+- **Large bowel obstruction (LBO)**: causes – colorectal cancer, **volvulus** (sigmoid – "coffee bean" sign; caecal), diverticular strictures. X-ray: dilated colon (more than about 6 cm; caecum more than about 9 cm risks perforation), peripheral, with **haustra** (folds not crossing the whole width).
+- **Paralytic ileus**: bowel stops moving without mechanical obstruction (after surgery, electrolyte disturbance) – gas throughout small and large bowel.
+- **CT** is now the main investigation for suspected obstruction (cause, level and complications); a supine abdominal X-ray is still commonly performed initially.
+### 1.2 Perforation
+- A hole in the gut (perforated peptic ulcer, diverticulitis, trauma) releases **free gas** into the peritoneal cavity.
+- **Erect chest X-ray**: free gas under the diaphragm (**pneumoperitoneum**) – the patient should be **erect (or sitting) for about 10 minutes** before exposure to allow gas to rise; as little as 1–2 mL may be visible on a well-performed erect chest film.
+- **Left lateral decubitus abdomen** (right side up, horizontal beam) for patients who cannot sit up.
+- **Rigler's sign** (both sides of the bowel wall visible) on supine films.
+- **CT** is more sensitive.
+- **Critical finding** – report urgently.
+### 1.3 Other acute conditions
+- **Appendicitis**, **cholecystitis**, **pancreatitis**, **diverticulitis** (Unit 2).
+- **Mesenteric ischaemia**: CT angiography.
+- **Ruptured abdominal aortic aneurysm**: emergency CT (if stable) or direct to surgery.
+- **Renal colic** (see section 3).
+- **Ectopic pregnancy**: pregnancy test and **ultrasound** – emergency if ruptured.
+
+## 2. Gastrointestinal tract, liver, gallbladder and pancreas
+| Condition | Key pathology | Imaging |
+|---|---|---|
+| **Gastro-oesophageal reflux, hiatus hernia** | Stomach herniates through the diaphragm | Barium swallow/meal; chest X-ray may show a retrocardiac air-fluid level |
+| **Achalasia** | Failure of the lower oesophageal sphincter to relax | Barium swallow: dilated oesophagus with smooth "bird's beak" narrowing |
+| **Oesophageal cancer** | Squamous cell carcinoma or adenocarcinoma | Barium swallow: irregular stricture ("apple-core"); endoscopy; CT staging |
+| **Peptic ulcer** | Ulceration of stomach or duodenum (*H. pylori*, NSAIDs) | Endoscopy; perforation – erect chest X-ray/CT |
+| **Gastric cancer** | Adenocarcinoma | Endoscopy, CT staging |
+| **Colorectal cancer** | Adenocarcinoma, often from polyps | Colonoscopy, **CT colonography**; "apple-core" stricture on barium enema (historical) |
+| **Intussusception** | Bowel telescopes into itself (infants 6 months – 2 years) | **Ultrasound** ("target sign"); fluoroscopic or ultrasound-guided air/hydrostatic reduction |
+| **Hypertrophic pyloric stenosis** | Thickened pylorus in infants (2–8 weeks), projectile vomiting | **Ultrasound** |
+| **Hirschsprung's disease** | Absent nerve cells in the distal colon | Contrast enema; biopsy |
+| **Gallstones (cholelithiasis)** | Cholesterol or pigment stones | **Ultrasound**: echogenic foci with **acoustic shadowing**; only about 10–15 % are radiopaque on X-ray |
+| **Obstructive jaundice** | Stones or tumour (pancreatic head) blocking the bile duct | Ultrasound (dilated ducts), **MRCP**, CT, ERCP |
+| **Cirrhosis** | Fibrosis of the liver (alcohol, hepatitis B/C, fatty liver disease) | Ultrasound: small, nodular, coarse liver; ascites; portal hypertension; varices |
+| **Fatty liver** | Fat accumulation in the liver | Ultrasound – bright liver |
+| **Liver tumours** | Haemangioma (benign), hepatocellular carcinoma, metastases | Ultrasound, multiphase CT, MRI |
+| **Pancreatic cancer** | Adenocarcinoma | CT (pancreatic protocol), MRI, endoscopic ultrasound |
+
+## 3. Urinary tract
+| Condition | Key features | Imaging |
+|---|---|---|
+| **Urolithiasis (kidney/ureteric stones)** | Severe colicky loin-to-groin pain, haematuria; most stones (about 80–90 %) are radiopaque on X-ray (calcium); uric acid stones are radiolucent | **Non-contrast CT KUB (low-dose)** is the reference test in adults; **ultrasound** first in pregnancy and children; KUB X-ray for follow-up of radiopaque stones |
+| **Hydronephrosis** | Dilatation of the renal collecting system due to obstruction (stone, tumour, prostate enlargement, pregnancy) | Ultrasound |
+| **Renal cell carcinoma** | Kidney cancer; haematuria, mass | Ultrasound, **CT with contrast** |
+| **Transitional cell (urothelial) carcinoma** | Bladder, ureter, renal pelvis; painless haematuria | **CT urography**, cystoscopy |
+| **Polycystic kidney disease** | Inherited; multiple cysts, enlarged kidneys, kidney failure | Ultrasound |
+| **Benign prostatic hyperplasia** | Enlarged prostate, urinary obstruction | Ultrasound (post-void residual volume) |
+| **Prostate cancer** | Adenocarcinoma; sclerotic bone metastases | MRI prostate, bone scan, PSMA PET |
+| **Vesicoureteric reflux** | Urine flows back from bladder to ureter (children with UTIs) | Micturating cystourethrogram (MCU) |
+| **Chronic kidney disease** | Small kidneys with thin cortex on ultrasound | Contrast precautions (eGFR) |
+
+## 4. Brain and spine
+### 4.1 Stroke
+- Sudden neurological deficit due to **ischaemia (about 80–85 %)** or **haemorrhage (about 15–20 %)**.
+- **Non-contrast CT head** is performed **urgently** to exclude haemorrhage before **thrombolysis** (clot-dissolving treatment, within about 4.5 hours of onset in eligible patients) or **thrombectomy** (clot retrieval, up to 24 hours in selected patients with CT angiography/perfusion). "**Time is brain**" – about 1.9 million neurons are lost every minute in an untreated large-vessel stroke.
+- CT appearance: haemorrhage is **hyperdense (bright)** acutely; early ischaemic changes are subtle; established infarcts are **hypodense (dark)**. MRI (diffusion-weighted imaging) detects ischaemia very early.
+- Recognise stroke symptoms in any patient in the department – **FAST**: Face drooping, Arm weakness, Speech difficulty, Time to call for help.
+### 4.2 Intracranial haemorrhage and head injury
+| Type | Cause | CT appearance |
+|---|---|---|
+| **Extradural (epidural) haematoma** | Usually skull fracture tearing the middle meningeal artery; "lucid interval" | **Biconvex (lens-shaped)** hyperdensity; does not cross sutures |
+| **Subdural haematoma** | Tearing of bridging veins; older people, alcohol, anticoagulants; acute or chronic | **Crescent-shaped**, crosses sutures; chronic becomes hypodense |
+| **Subarachnoid haemorrhage** | Ruptured aneurysm ("thunderclap" headache) or trauma | Blood in sulci and basal cisterns; CT angiography for aneurysm |
+| **Intracerebral haemorrhage** | Hypertension, trauma, amyloid, tumours | Hyperdensity within the brain |
+| **Diffuse axonal injury, contusions** | Acceleration–deceleration injury | CT or MRI |
+- **CT head** is the investigation of choice for head injury (skull X-rays are rarely indicated); follow clinical decision rules (for example NICE or Canadian CT head rules).
+- Signs of **raised intracranial pressure**: midline shift, effaced sulci, compressed ventricles, herniation.
+### 4.3 Brain tumours
+- Primary (gliomas, meningiomas, pituitary adenomas) or metastases (lung, breast, melanoma, kidney). MRI with contrast is the main investigation.
+### 4.4 Hydrocephalus
+- Excess cerebrospinal fluid with enlarged ventricles; obstructive or communicating; in infants, enlarged head and bulging fontanelle (cranial ultrasound through the fontanelle); shunt series X-rays check ventriculoperitoneal shunt continuity.
+### 4.5 Spine
+- **Disc herniation** (prolapse): nerve root compression causing sciatica – **MRI** is the investigation of choice; plain X-rays do not show discs.
+- **Cauda equina syndrome**: saddle anaesthesia, bladder/bowel dysfunction, bilateral leg symptoms – **emergency MRI**.
+- **Spinal cord compression** from metastases – emergency MRI.
+- **Spondylolisthesis**: forward slip of one vertebra on another; lateral X-ray; **spondylolysis** – defect in the pars interarticularis ("Scottie dog collar" on oblique projections).
+- **Spinal trauma**: CT is the main investigation in significant trauma; MRI for cord and ligament injury.
+- **Degenerative disease**: disc space narrowing, osteophytes, facet joint arthritis.
+
+## 5. Female reproductive and breast pathology (overview)
+- **Ovarian cysts and tumours**, **fibroids (leiomyomas)**, **endometrial cancer**, **cervical cancer**: pelvic ultrasound (transabdominal and transvaginal), MRI for staging.
+- **Breast disease**: fibroadenoma (benign, young women), cysts, **breast cancer** (most common cancer in women worldwide). Mammography signs of malignancy: **spiculated mass**, **clustered pleomorphic microcalcifications**, architectural distortion, skin thickening; ultrasound for younger women and to characterise lumps; MRI for selected cases. Findings are reported with the **BI-RADS** categories.
+
+## 6. Choosing the right modality – summary
+| Clinical question | Usual first-line imaging |
+|---|---|
+| Suspected fracture | Plain X-ray (two projections) |
+| Head injury, suspected stroke | Non-contrast CT head |
+| Suspected perforation | Erect chest X-ray / CT |
+| Suspected bowel obstruction | Abdominal X-ray and/or CT |
+| Right upper quadrant pain (gallbladder) | Ultrasound |
+| Suspected renal colic | Low-dose non-contrast CT KUB (ultrasound in pregnancy and children) |
+| Suspected appendicitis (child/young woman) | Ultrasound |
+| Suspected pulmonary embolism | CT pulmonary angiography (V/Q in selected patients) |
+| Sciatica, cauda equina, cord compression | MRI |
+| Breast lump (woman over about 35–40) | Mammography plus ultrasound |
+| Suspected DVT | Doppler ultrasound |
+- Use referral guidelines (for example ACR Appropriateness Criteria, iRefer) and always consider **justification** and alternatives without ionising radiation.
+
+## Summary
+- SBO shows central dilated loops with valvulae conniventes; LBO shows peripheral dilated colon with haustra; ileus shows generalised gas.
+- Perforation: erect chest X-ray after the patient is upright for about 10 minutes, or left lateral decubitus; CT is more sensitive; it is a critical finding.
+- Ultrasound for gallstones, intussusception, pyloric stenosis, hydronephrosis; CT for many acute abdominal conditions; low-dose CT KUB for renal colic.
+- Stroke: urgent non-contrast CT to exclude haemorrhage before thrombolysis or thrombectomy; time is brain.
+- Extradural haematoma is biconvex; subdural is crescentic; subarachnoid blood fills sulci and cisterns.
+- MRI for disc disease, cauda equina and cord compression.
+- Choose modalities using referral guidelines and justification.
+
+## Check your understanding
+1. How can small bowel be distinguished from large bowel on an abdominal X-ray?
+2. Why should a patient sit upright for about 10 minutes before an erect chest X-ray for suspected perforation?
+3. What projection would you use for suspected perforation in a patient who cannot sit up?
+4. What is the first-line imaging for suspected gallstones and why is a plain X-ray not adequate?
+5. Why is CT head performed urgently in suspected stroke?
+6. Compare the CT appearance of extradural and subdural haematomas.
+7. Which imaging is needed urgently for suspected cauda equina syndrome?
+8. What mammographic features suggest breast cancer?
+
+## Answers
+1. Small bowel: central, valvulae conniventes crossing the full width, usually smaller diameter. Large bowel: peripheral, haustra not crossing the full width, larger diameter.
+2. To allow free gas to rise under the diaphragm, where it can be seen.
+3. A left lateral decubitus abdomen (right side up) with a horizontal beam.
+4. Ultrasound – most gallstones are not radiopaque and are not seen on plain X-ray.
+5. To exclude haemorrhage before thrombolysis or thrombectomy, which must be given as early as possible ("time is brain").
+6. Extradural: biconvex (lens-shaped), does not cross sutures. Subdural: crescent-shaped, crosses sutures.
+7. Emergency MRI of the lumbar spine.
+8. Spiculated mass, clustered pleomorphic microcalcifications, architectural distortion and skin thickening.
+
+=== Practical Guide – Pathology
+## How to use this guide
+Complete these exercises in class, in the reporting room and in the imaging department under the supervision of your trainer, a radiologist or a senior radiographer, using anonymised images. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Identifying pathological images
+- ★ Uses correct terminology (radiolucent, radiopaque, consolidation, effusion, lytic, sclerotic, periosteal reaction) to describe abnormalities on anonymised images.
+- ★ Recognises on chest images: consolidation, pleural effusion, pneumothorax, collapse, cardiomegaly, pulmonary oedema, cavitation and lung masses.
+- ★ Recognises on musculoskeletal images: fractures (describing site, pattern and displacement), dislocations, joint effusions (fat pads), osteoporosis, arthritis types and aggressive versus non-aggressive bone lesions.
+- Recognises on abdominal images: dilated small and large bowel, free gas, calcified stones.
+- Recognises on CT head images: acute haemorrhage (extradural, subdural, subarachnoid) and established infarction.
+- ★ Checks the position of an endotracheal tube, nasogastric tube and central line on chest images and knows what to report.
+
+## 2. Technique and pathology
+- ★ Selects exposure adjustments for additive and destructive conditions and explains them.
+- ★ Selects appropriate additional projections for pathology (horizontal beam for fluid levels and free gas, decubitus views, scaphoid series, weight-bearing views).
+- Explains the handling precautions for fragile bones and the infection control precautions for infectious diseases.
+
+## 3. Case studies
+- ★ Presents at least three case studies (for example pneumonia, fractured neck of femur, bowel obstruction) covering clinical history, pathology, imaging performed, findings, technique adaptations and patient care.
+- Follows the local escalation protocol for a simulated critical finding (pneumothorax, free gas, misplaced NG tube).
+
+## Self-check: am I ready?
+- I understand the basic disease processes and the terms used to describe them.
+- I can recognise common pathological appearances on images and adapt my technique accordingly.
+- I know which findings are urgent and how to escalate them.
+- I choose projections and modalities that answer the clinical question with the lowest reasonable dose.

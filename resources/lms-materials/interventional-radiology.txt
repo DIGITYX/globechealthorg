@@ -1,0 +1,719 @@
+SUBJECT: Interventional Radiology
+
+=== Unit 1 – Basics of Interventional Procedures: Study Notes
+## What you will learn in this unit
+- What interventional radiology (IR) is and its advantages
+- The IR suite and its equipment
+- Needles, guidewires, sheaths and catheters – types and sizes
+- The Seldinger technique and vascular access
+- Imaging guidance: fluoroscopy, DSA, ultrasound, CT and cone-beam CT
+- Embolic agents, stents and balloons – an introduction
+- The IR team and the radiographer's role
+
+> Why this matters to you: interventional radiology treats many conditions through a pinhole instead of open surgery – stopping bleeding, opening blocked arteries, draining abscesses and taking biopsies. Radiographers are core members of the IR team: they operate complex imaging equipment, manage radiation dose, prepare equipment and support patient safety.
+
+## 1. What is interventional radiology?
+- **Interventional radiology (IR)** is a medical specialty in which **image-guided, minimally invasive procedures** are used to diagnose and treat diseases, usually through a needle puncture of the skin or a natural body opening.
+- **Two broad groups**:
+  - **Vascular IR**: inside blood vessels – angiography, angioplasty, stenting, embolisation, thrombolysis, venous access, filters.
+  - **Non-vascular IR**: outside vessels – biopsies, drainages, nephrostomies, biliary interventions, tumour ablation, vertebroplasty, gastrostomy.
+- **Interventional neuroradiology** (brain and spine vessels) and **interventional oncology** (tumour treatments) are sub-specialties; **cardiology** uses similar techniques in the cardiac catheterisation laboratory.
+### 1.1 Advantages over open surgery
+- Smaller incisions (often 2–3 mm), less pain, lower infection risk.
+- Often **local anaesthetic and sedation** instead of general anaesthesia.
+- Shorter hospital stay (many day-case procedures), faster recovery.
+- Can treat patients too unwell for surgery.
+- Can be life-saving in emergencies (bleeding trauma, postpartum haemorrhage, GI bleeding).
+### 1.2 Limitations and risks
+- Radiation exposure to patients and staff.
+- Contrast media risks (reactions, kidney injury).
+- Bleeding, infection, vessel damage, non-target embolisation, device failure.
+- Need for highly specialised equipment and staff.
+
+## 2. The IR suite
+- **Angiography unit**: a **C-arm** (single-plane or **biplane** for neuro) with a large **flat-panel detector**, mounted on the floor or ceiling; motorised table (floating tabletop, tilt); high-heat-capacity X-ray tube.
+- **Monitors**: large display showing live fluoroscopy, reference images, roadmaps, haemodynamic monitoring, ultrasound and CT images.
+- **Image acquisition modes**: fluoroscopy (pulsed), fluoro store, digital subtraction angiography (DSA), roadmapping, **rotational angiography** and **cone-beam CT** (3D imaging on the angiography C-arm).
+- **Radiation protection**: ceiling-suspended lead screen, table-mounted lead skirts, mobile shields, lead aprons, thyroid collars, lead glasses, dosimeters.
+- **Pressure injector** for contrast (programmed flow rate, volume, pressure limit).
+- **Patient monitoring**: ECG, non-invasive BP, invasive pressure monitoring, pulse oximetry, capnography for sedation.
+- **Anaesthetic and resuscitation equipment**, oxygen, suction, defibrillator, emergency drugs.
+- **Ultrasound machine** with sterile probe covers.
+- **Sterile environment**: theatre-standard cleaning, controlled traffic, sterile trolley set-up.
+- **Storage**: wide inventory of needles, wires, catheters, sheaths, balloons, stents, embolic agents – organised and stock-controlled, with expiry dates checked.
+- **Hybrid operating theatres** combine a fixed angiography system with a surgical theatre (for example for endovascular aortic repair).
+
+## 3. Equipment: sizes and types
+### 3.1 Units of size
+- **French (Fr) size**: the **outer diameter** of catheters and the **inner diameter** of sheaths – **1 Fr = 1/3 mm** (for example a 6 Fr catheter has an outer diameter of 2 mm).
+- **Gauge (G)**: needle size – **higher gauge = thinner needle** (18 G is larger than 21 G).
+- **Guidewire diameter** in **inches** (for example 0.035 inch standard; 0.018 and 0.014 inch for small vessels).
+- Lengths in centimetres.
+### 3.2 Needles
+- **Access needles**: for example 18 G or 19 G (single wall or double wall) for arterial access; **micropuncture sets** (21 G needle with a 0.018 inch wire) for safer access.
+- **Biopsy needles**: fine needles (20–25 G) for **fine-needle aspiration (FNA)**; core biopsy needles (14–20 G) with spring-loaded or automated cutting mechanisms; coaxial systems.
+### 3.3 Guidewires
+- Thin flexible wires over which catheters and devices are passed.
+- **Characteristics**: diameter, length (standard about 145–180 cm; "exchange length" about 260–300 cm), **tip shape** (straight, J-tip – safer, angled), **stiffness** (standard, stiff, super-stiff), **coating** (hydrophilic – slippery for crossing difficult lesions; must be kept wet).
+- **Handling**: wipe with saline-soaked gauze; never let the wire fall off the sterile field; never advance against resistance; keep control of the wire end (risk of losing a wire inside the patient).
+### 3.4 Sheaths
+- Short tubes placed in the vessel at the access site, with a **haemostatic valve** and **side arm** for flushing.
+- Allow repeated exchange of catheters and devices with minimal trauma and bleeding.
+### 3.5 Catheters
+- **Diagnostic catheters**: shaped tips to select vessels (for example pigtail – many side holes for flush aortograms; Cobra, Simmons/sidewinder, vertebral, renal double curve, headhunter shapes).
+- **Guiding catheters** for delivering devices.
+- **Microcatheters** (about 2–3 Fr) for selective embolisation of small arteries.
+- **Drainage catheters**: pigtail locking drainage catheters (for abscesses, nephrostomies, biliary drainage), with side holes.
+### 3.6 Balloons and stents
+- **Angioplasty balloons**: inflated across a narrowing to stretch it (diameter and length matched to the vessel); **drug-coated balloons**.
+- **Stents**: metal mesh tubes keeping vessels or ducts open – **balloon-expandable** (precise placement) or **self-expanding** (flexible); **covered stents (stent-grafts)** seal leaks and aneurysms; also biliary, ureteric, oesophageal and colonic stents.
+### 3.7 Embolic agents
+| Agent | Use |
+|---|---|
+| **Coils** (platinum, detachable or pushable) | Occluding vessels and aneurysms |
+| **Particles** (PVA, microspheres) | Tumours, fibroids, prostate artery embolisation |
+| **Gelfoam** | Temporary occlusion (trauma, postpartum bleeding) |
+| **Liquid embolics** (glue/cyanoacrylate, ethylene vinyl alcohol copolymer) | Arteriovenous malformations, bleeding |
+| **Plugs** (vascular plugs) | Larger vessels |
+| **Drug-eluting beads / chemo-embolisation** | Liver tumours (TACE) |
+| **Radioactive microspheres (Y-90)** | Selective internal radiation therapy (SIRT) for liver tumours |
+### 3.8 Closure devices
+- Devices that seal the arterial puncture after the procedure (plugs, sutures, clips) – alternatives to manual compression.
+
+## 4. The Seldinger technique
+Described by **Sven-Ivar Seldinger (1953)** – the foundation of almost all vascular and many non-vascular interventions:
+1. **Puncture** the vessel with a needle (under ultrasound guidance – recommended to reduce complications).
+2. Confirm position (pulsatile bright red blood from an artery; dark non-pulsatile from a vein).
+3. Pass a **guidewire** through the needle into the vessel.
+4. **Remove the needle**, keeping the wire in place, and apply pressure.
+5. Pass a **sheath or catheter** over the wire into the vessel (with a dilator first if needed).
+6. Remove the wire; flush the catheter; proceed.
+- **Modified Seldinger**: single-wall puncture of the front wall of the vessel only (common today).
+### 4.1 Common access sites
+| Site | Notes |
+|---|---|
+| **Common femoral artery** | Most common; puncture over the **femoral head** (below the inguinal ligament, above the bifurcation) – allows compression against bone; too high → retroperitoneal bleeding; too low → pseudoaneurysm or AV fistula |
+| **Radial artery** | Increasingly used (cardiology and IR); fewer bleeding complications; patient can mobilise early; check collateral circulation |
+| **Brachial artery** | Alternative; risk of nerve damage |
+| **Common femoral vein, internal jugular vein** | Venous access – central lines, IVC filters, TIPS, venography |
+| **Percutaneous (non-vascular)** | Direct puncture of kidney, bile ducts, abscesses, organs under ultrasound or CT guidance |
+
+## 5. Imaging guidance
+| Modality | Use in IR |
+|---|---|
+| **Fluoroscopy** | Real-time catheter and wire guidance |
+| **Digital subtraction angiography (DSA)** | A "mask" image is taken before contrast and subtracted from contrast images, leaving only the vessels; the patient must keep very still (breath-holding; bowel motion can cause artefacts); high dose per frame |
+| **Roadmapping** | Subtracted vessel map overlaid on live fluoroscopy to guide catheter navigation, saving contrast and dose |
+| **Rotational angiography / cone-beam CT** | 3D vascular and soft tissue imaging on the angio table (aneurysms, tumour feeding vessels, needle guidance) |
+| **Ultrasound** | Vascular access, biopsies, drainage of collections, real-time, no radiation |
+| **CT** | Biopsies and drainages of deep structures (lung, retroperitoneum, bone), ablation; CT fluoroscopy |
+| **MRI** | Some specialist procedures (breast biopsy, prostate biopsy fusion); MR-guided ablation |
+| **Fusion imaging** | Overlaying previous CT/MRI onto live fluoroscopy or ultrasound |
+- **Carbon dioxide (CO₂)** can be used as an alternative contrast agent below the diaphragm in patients with poor kidney function or contrast allergy (never in cerebral arteries or above the diaphragm in arterial work, because of the risk of gas embolism to the brain).
+
+## 6. The IR team and the radiographer's role
+| Team member | Role |
+|---|---|
+| **Interventional radiologist** | Performs the procedure; responsible for consent, technique and clinical decisions |
+| **Radiographer** | Operates the imaging equipment, optimises image quality and dose, positions the C-arm and table, sets up acquisition protocols and injectors, manages images (PACS), records dose, radiation protection of the team, prepares and passes equipment as trained |
+| **IR nurse** | Patient preparation, monitoring, sedation and medicines, scrub or circulating role, aftercare |
+| **Anaesthetist** | General anaesthesia or deep sedation when required |
+| **Healthcare assistants and porters** | Patient transfer, room turnover |
+| **Medical physicist** | Equipment QA, dose audits, staff and patient dose advice |
+- In many centres radiographers also **scrub**, prepare trolleys, manage stock and contribute to multidisciplinary meetings.
+
+## Summary
+- IR uses image-guided, minimally invasive procedures – vascular and non-vascular – with smaller incisions, less pain and faster recovery, but with radiation and contrast risks.
+- The IR suite has a C-arm with flat-panel detector, DSA, roadmapping, cone-beam CT, injectors, monitoring, shielding and a sterile environment.
+- Sizes: French (1 Fr = 1/3 mm), gauge (higher = thinner), guidewires in inches; know needles, wires, sheaths, catheters, balloons, stents, embolics and closure devices.
+- Seldinger technique: needle → wire → remove needle → sheath/catheter over the wire; femoral puncture over the femoral head; radial access increasingly used.
+- Guidance: fluoroscopy, DSA, roadmap, cone-beam CT, ultrasound, CT, MRI; CO₂ as an alternative contrast below the diaphragm.
+- Radiographers operate equipment, optimise dose, manage images and protect the team.
+
+## Check your understanding
+1. Define interventional radiology and give two vascular and two non-vascular examples.
+2. List four advantages of IR over open surgery.
+3. What is 1 French in millimetres? What is the outer diameter of a 9 Fr catheter?
+4. Which needle is larger, 18 G or 22 G?
+5. List the steps of the Seldinger technique.
+6. Why is the common femoral artery punctured over the femoral head?
+7. What is DSA, and why must the patient keep still?
+8. Why must CO₂ never be used in cerebral arteries?
+
+## Answers
+1. Image-guided minimally invasive diagnosis and treatment. Vascular: angioplasty, embolisation (also stenting, thrombolysis). Non-vascular: biopsy, abscess drainage (also nephrostomy, ablation).
+2. Any four: smaller incisions, less pain, lower infection risk, local anaesthetic/sedation, shorter stay, faster recovery, suitable for patients unfit for surgery.
+3. 1/3 mm; 3 mm.
+4. 18 G.
+5. Puncture the vessel with a needle, confirm position, pass a guidewire, remove the needle keeping the wire, pass a sheath/catheter over the wire, remove the wire and flush.
+6. So the artery can be compressed against bone afterwards; punctures too high risk retroperitoneal bleeding, too low risk pseudoaneurysm or AV fistula.
+7. Digital subtraction angiography – a pre-contrast mask is subtracted from contrast images to show only vessels; movement causes misregistration artefacts.
+8. Because gas bubbles can cause cerebral gas embolism and stroke.
+
+=== Unit 2 – Patient Care in Interventional Radiology: Study Notes
+## What you will learn in this unit
+- Pre-procedure assessment and preparation
+- Consent for IR procedures
+- Blood tests, anticoagulants and bleeding risk
+- Sedation, analgesia and monitoring
+- Aseptic technique and infection prevention in IR
+- The WHO checklist and "time out"
+- Post-procedure care and complications at the access site
+- Day-case care and discharge
+
+> Why this matters to you: IR patients range from day cases having a simple biopsy to critically ill patients bleeding to death. Careful preparation, safety checks, aseptic technique and post-procedure observation prevent most complications.
+
+## 1. Pre-procedure assessment
+- Usually in an **IR clinic** or ward review, or by the IR team for inpatients and emergencies.
+- **Clinical review**: indication, previous imaging (to plan the approach), medical history, current condition.
+- **Allergies**: iodinated contrast, latex, local anaesthetics, antibiotics, chlorhexidine.
+- **Kidney function** (eGFR) before iodinated contrast; hydration plans for patients at risk of contrast-associated acute kidney injury.
+- **Diabetes**: fasting plan; metformin and insulin adjustments per local guidelines.
+- **Pregnancy status** for persons of reproductive age.
+- **Anticoagulants and antiplatelets** (section 3).
+- **Fasting** if sedation or general anaesthesia is planned (commonly about 6 hours for food and 2 hours for clear fluids – follow local policy).
+- **Access**: IV cannula; mark peripheral pulses before arterial procedures (baseline for comparison afterwards).
+- **Mobility and positioning**: can the patient lie flat (or prone) for the procedure duration? Back pain, breathlessness, confusion, obesity may require anaesthetic support.
+- **Patient information**: written leaflets and explanation; what to expect; aftercare; transport home for day cases.
+
+## 2. Consent
+- IR procedures require **written informed consent** (except true emergencies where the patient lacks capacity).
+- Consent is taken by the **operator** or a trained, delegated person who understands the procedure.
+- **Information** must include: what the procedure involves, the expected **benefits**, **common and serious risks** (for example bleeding, infection, damage to surrounding organs, contrast reaction, radiation, failure, need for further procedures or surgery), **alternatives** (including no treatment), sedation/anaesthesia, and aftercare.
+- Radiation risks should be explained in proportion – for prolonged procedures, possible **skin injury** should be mentioned.
+- Confirm consent again before starting.
+
+## 3. Blood tests and bleeding risk
+- **Tests**: full blood count (haemoglobin, **platelets**), **coagulation** (INR, APTT) as indicated by procedure risk and patient factors, kidney function, group and save/cross-match for high-risk procedures.
+- **Procedural bleeding risk**: international guidelines (for example from the **Society of Interventional Radiology (SIR)** and the **Cardiovascular and Interventional Radiological Society of Europe (CIRSE)**) classify procedures as **low risk** (for example superficial biopsies, PICC lines, drain exchanges) or **high risk** (for example renal or liver biopsy, nephrostomy, TIPS, deep biopsies), with thresholds for INR and platelets and guidance on withholding medicines.
+- **Anticoagulants and antiplatelets** (warfarin, heparins, direct oral anticoagulants such as apixaban and rivaroxaban, clopidogrel, aspirin): decisions to stop, bridge or continue are made by the medical team according to procedure risk and the patient's thrombotic risk; document clearly.
+- **Correcting coagulopathy**: vitamin K, plasma, platelets as prescribed.
+
+## 4. Sedation, analgesia and monitoring
+- **Local anaesthetic** (for example lidocaine) at the puncture site for almost all procedures.
+- **Conscious (moderate) sedation**: the patient is drowsy but responds to voice; commonly an opioid (fentanyl) and a benzodiazepine (midazolam) given by trained staff.
+- **Deep sedation and general anaesthesia**: by anaesthetists – for long, painful procedures, children, uncooperative patients, neuro-interventions.
+- **Monitoring during sedation**: continuous **pulse oximetry**, **ECG**, **blood pressure** (every 5 minutes or more often), **respiratory rate**, level of consciousness, and **capnography** (end-tidal CO₂) where recommended; oxygen; reversal agents available (**naloxone** for opioids, **flumazenil** for benzodiazepines); resuscitation equipment.
+- **Sedation-trained** staff must be dedicated to monitoring – not the operator.
+- **Pain management** after procedures (some, such as embolisation, can be very painful – post-embolisation syndrome).
+
+## 5. Aseptic technique and infection prevention
+- **Theatre discipline**: hats, masks for those near the sterile field, limited movement in and out of the room.
+- **Surgical hand antisepsis** (scrubbing) and **sterile gowns and gloves** for the operator and scrub staff.
+- **Skin preparation**: hair removal with clippers if needed (not razors); antiseptic such as **2 % chlorhexidine in 70 % alcohol** (allow to dry fully – alcohol is flammable); povidone-iodine if chlorhexidine is contraindicated.
+- **Sterile drapes** covering the patient with a window at the access site; **sterile covers** for the C-arm detector, control panels near the field, ultrasound probes and the lead screen.
+- **Sterile trolley set-up**: instruments, bowls of heparinised saline (for flushing wires and catheters, per protocol), contrast, local anaesthetic, syringes **clearly labelled** – unlabelled syringes on the sterile field are a recognised cause of serious errors.
+- **Antibiotic prophylaxis** for selected procedures (for example biliary, urinary, some embolisations, implanted ports) per local policy.
+- **Sharps safety**: count and dispose of needles, scalpels and guidewires; never re-sheath by hand.
+- The radiographer's responsibilities: **maintain sterility** when moving the C-arm or table, avoid touching sterile areas, and tell the team immediately if sterility may have been breached.
+
+## 6. The WHO Surgical Safety Checklist and "time out"
+- Adapted for IR (for example by professional bodies such as the Royal College of Radiologists and CIRSE):
+  1. **Sign in** (before the patient enters or before sedation): identity, procedure, site (and side), consent, allergies, anticoagulation and blood results, IV access, fasting, pregnancy status, equipment and imaging available, anaesthetic/sedation plan.
+  2. **Time out** (immediately before puncture): the whole team pauses – team introductions; confirm patient, procedure, site and side; anticipated critical events; antibiotics if required; essential imaging displayed; equipment and devices available.
+  3. **Sign out** (before the patient leaves): procedure performed, devices placed, specimens labelled, equipment problems, **radiation dose recorded**, post-procedure instructions and monitoring plan.
+
+## 7. Post-procedure care
+### 7.1 Observation
+- **Vital signs**: commonly every 15 minutes for the first hour, every 30 minutes for the next 2 hours, then hourly (per local protocol and procedure).
+- **Access site**: bleeding, swelling (haematoma), pain.
+- **Distal circulation** after arterial procedures: pulses (compare with pre-procedure markings), colour, temperature, sensation and movement of the limb.
+- **Bed rest**: after femoral artery access without a closure device, the patient typically lies flat or with the head slightly elevated for a set period (for example 2–4 hours or per protocol), keeping the leg straight; radial access allows early mobilisation with a compression band.
+- **Fluids and diet**, pain control, urine output (contrast hydration).
+- **Drain care**: secure fixation, output measurement, flushing per protocol, monitoring for dislodgement.
+### 7.2 Access site complications
+| Complication | Signs | Action |
+|---|---|---|
+| **Bleeding / haematoma** | Swelling, oozing, pain at the puncture site | **Firm manual pressure** above the puncture site (the arterial puncture is a little higher than the skin nick) for at least 10–15 minutes; call for help; monitor vital signs |
+| **Retroperitoneal haemorrhage** | Back, flank or abdominal pain, falling BP, rising heart rate, falling haemoglobin – often **no visible groin swelling** | Emergency – call the team; resuscitation; CT; possible intervention |
+| **Pseudoaneurysm (false aneurysm)** | Pulsatile mass, bruit at the groin | Ultrasound; ultrasound-guided compression or **thrombin injection**; surgery rarely |
+| **Arteriovenous fistula** | Bruit, swelling | Ultrasound; may need treatment |
+| **Arterial occlusion / embolism / dissection** | Cold, pale, pulseless, painful limb | Emergency – call the operator |
+| **Infection** | Redness, warmth, discharge, fever | Swab, antibiotics |
+| **Nerve injury** | Numbness, weakness | Report; assess |
+### 7.3 Other complications
+- **Contrast reactions** (see Patient Care & Medical Ethics) and **contrast-associated acute kidney injury**.
+- **Sedation complications**: respiratory depression, hypotension.
+- **Post-embolisation syndrome**: fever, pain, nausea, raised inflammatory markers after embolisation of solid organs or tumours – usually self-limiting but must be distinguished from infection.
+- **Pneumothorax** after lung biopsy or upper abdominal procedures – post-procedure chest X-ray per protocol.
+- **Radiation skin injury** after long procedures (Unit 5).
+
+## 8. Day-case care and discharge
+- **Criteria for discharge**: stable vital signs, no bleeding, mobilising, eating and passing urine, pain controlled, recovered from sedation, responsible adult escort and someone at home overnight (after sedation).
+- **Written discharge advice**: care of the puncture site (avoid heavy lifting and straining for a few days), signs of complications (bleeding, swelling, pain, fever, cold limb) and **who to call** (24-hour contact), restarting medicines (anticoagulants per plan), follow-up appointments and results.
+- After sedation: **no driving, operating machinery or signing legal documents for 24 hours**.
+
+## Summary
+- Pre-assessment covers indication, imaging, allergies, kidney function, diabetes, pregnancy, anticoagulants, fasting, mobility and information.
+- Written informed consent with benefits, risks (including radiation), alternatives; reconfirm before starting.
+- Bleeding risk depends on procedure and patient; follow SIR/CIRSE-based guidance for INR, platelets and anticoagulants.
+- Sedation needs dedicated trained monitoring staff, oxygen, monitoring and reversal agents.
+- Strict asepsis: scrubbing, chlorhexidine-alcohol skin prep (let it dry), drapes, sterile covers, labelled syringes, sharps safety.
+- Use sign in, time out and sign out.
+- Post-procedure: observations, access site and distal circulation checks, bed rest per protocol; recognise haematoma, retroperitoneal bleed, pseudoaneurysm, limb ischaemia; discharge with clear written advice.
+
+## Check your understanding
+1. List eight items of a pre-procedure assessment for IR.
+2. What information must be given for consent to an IR procedure?
+3. Give two examples each of low- and high-bleeding-risk procedures.
+4. Who should monitor a sedated patient and what should be monitored?
+5. Why must alcohol-based skin preparation be allowed to dry fully?
+6. What happens during the "time out"?
+7. How do you manage bleeding from the femoral puncture site?
+8. What are the signs of a retroperitoneal haemorrhage, and why is it dangerous?
+
+## Answers
+1. Any eight: indication, previous imaging, medical history, allergies, kidney function, diabetes plan, pregnancy status, anticoagulants/antiplatelets, blood tests, fasting, IV access, pulse baseline, ability to lie flat, patient information.
+2. What the procedure involves, benefits, common and serious risks (including radiation), alternatives, sedation/anaesthesia, aftercare.
+3. Low: superficial biopsy, PICC line, drain exchange. High: renal or liver biopsy, nephrostomy, TIPS, deep biopsies.
+4. A dedicated sedation-trained staff member (not the operator); oxygen saturation, ECG, blood pressure, respiratory rate, consciousness and capnography where recommended.
+5. Alcohol is flammable – wet preparation can ignite with diathermy or other heat sources; also it must dry to be effective.
+6. The whole team pauses immediately before puncture to introduce themselves and confirm patient, procedure, site and side, critical events, antibiotics, imaging and equipment.
+7. Firm manual pressure just above the skin puncture (over the arterial puncture) for at least 10–15 minutes, call for help, monitor vital signs.
+8. Back, flank or abdominal pain, falling blood pressure, rising heart rate and falling haemoglobin, often without visible groin swelling; it can cause large hidden blood loss and shock.
+
+=== Unit 3 – Angiography and Vascular Interventions: Study Notes
+## What you will learn in this unit
+- Diagnostic angiography and venography
+- Angioplasty and stenting for arterial disease
+- Embolisation for bleeding, tumours, fibroids and malformations
+- Thrombolysis and thrombectomy
+- Aortic aneurysm repair (EVAR)
+- Venous interventions: central venous access, IVC filters, TIPS
+- Neurointerventions and other specialised procedures
+- The radiographer's technical role in vascular procedures
+
+> Why this matters to you: vascular interventions treat heart attacks, strokes, leg ischaemia, life-threatening bleeding and aneurysms. These procedures depend on high-quality angiographic imaging with the lowest reasonable dose – the radiographer's core expertise.
+
+## 1. Diagnostic angiography
+- **Angiography** is imaging of blood vessels after injection of contrast medium directly into them via a catheter.
+- Today, **non-invasive imaging** (Doppler ultrasound, **CT angiography**, **MR angiography**) is used for most diagnosis; **catheter angiography** is mainly performed **as part of treatment** or when non-invasive imaging is inconclusive.
+### 1.1 Procedure outline
+1. Access (usually common femoral or radial artery) with the Seldinger technique; sheath placed.
+2. Catheter advanced over a wire under fluoroscopy to the target vessel (selective or super-selective catheterisation).
+3. **Contrast injection** by hand or **pressure injector** (rate, volume and pressure set according to vessel size).
+4. **DSA runs** in appropriate projections (for example oblique views to open the origin of a vessel).
+5. Catheter removed; haemostasis by manual compression or closure device.
+### 1.2 Pressure injector settings (examples; follow local protocols)
+| Injection | Approximate flow rate / volume |
+|---|---|
+| Aortic arch / abdominal aorta flush (pigtail) | 15–25 mL/s, total 20–40 mL |
+| Selective renal or carotid artery | 4–8 mL/s, total 6–10 mL |
+| Selective visceral (coeliac, SMA) | 4–7 mL/s, total 20–40 mL |
+| Peripheral run-off | Variable, often bolus-chase or stepping-table techniques |
+- **Safety checks before injection**: correct contrast, **no air in the syringe and tubing** (purge carefully – air embolism risk), catheter position confirmed, pressure limit set to the catheter's rating, connections secure.
+### 1.3 Radiographer's tasks
+- Select the correct **acquisition programme** (frame rate, dose level) for each region – lower frame rates (for example 1–3 frames/s) for peripheral vessels; higher for cardiac and neuro.
+- Position the C-arm and table; collimate; use wedge filters to prevent flare.
+- **Breath-hold instructions** and patient immobilisation for DSA.
+- **Roadmap** set-up; storing reference images; **pixel shift** correction for minor motion.
+- Record contrast volume, fluoroscopy time and dose.
+
+## 2. Angioplasty and stenting
+### 2.1 Peripheral arterial disease (PAD)
+- Atherosclerosis narrowing or blocking leg arteries; symptoms range from **intermittent claudication** (pain on walking) to **critical limb-threatening ischaemia** (rest pain, ulcers, gangrene).
+- **Percutaneous transluminal angioplasty (PTA)**: a balloon is inflated across the narrowing to widen it; may be followed by a **stent** (bare-metal, covered or drug-eluting) or a **drug-coated balloon**.
+- **Antegrade** (puncture pointing down the leg) or retrograde/crossover approaches.
+- Heparin is given during the procedure (per operator); measure and record.
+### 2.2 Other angioplasty and stenting
+| Site | Indication |
+|---|---|
+| **Renal artery** | Selected cases of renovascular hypertension (for example fibromuscular dysplasia) |
+| **Carotid artery** | Stenosis causing stroke risk (carotid stenting as an alternative to endarterectomy in selected patients) |
+| **Coronary arteries (cardiology)** | Percutaneous coronary intervention (PCI) for angina and heart attacks – **primary PCI** for ST-elevation myocardial infarction ("time is muscle") |
+| **Dialysis access (fistulas and grafts)** | Fistuloplasty to maintain haemodialysis access |
+| **Venous stenoses** | Central venous stenosis, May–Thurner syndrome |
+
+## 3. Embolisation
+- **Deliberate blocking of blood vessels** using embolic agents delivered through a catheter or microcatheter.
+| Indication | Examples |
+|---|---|
+| **Haemorrhage** | Trauma (pelvic fractures, spleen, liver, kidney), **postpartum haemorrhage** (uterine arteries), **GI bleeding** (when endoscopy fails), haemoptysis (bronchial arteries), epistaxis |
+| **Tumours** | **Transarterial chemo-embolisation (TACE)** for hepatocellular carcinoma, **SIRT/radioembolisation** (Y-90), pre-operative embolisation of vascular tumours |
+| **Uterine fibroids** | **Uterine artery embolisation (UAE)** – an alternative to hysterectomy |
+| **Prostate** | **Prostate artery embolisation (PAE)** for benign prostatic hyperplasia |
+| **Varicocele** | Gonadal vein embolisation |
+| **Vascular malformations and aneurysms** | Arteriovenous malformations, visceral artery aneurysms, intracranial aneurysms (coiling) |
+| **Other** | Portal vein embolisation before liver surgery; genicular artery embolisation for knee osteoarthritis pain (emerging) |
+- **Risks**: **non-target embolisation** (embolic material reaching the wrong tissue), ischaemia, post-embolisation syndrome, infection/abscess.
+- **Radiographer's role**: high-quality selective images, cone-beam CT to confirm territory, roadmaps; precise documentation.
+
+## 4. Thrombolysis and thrombectomy
+- **Catheter-directed thrombolysis**: a clot-dissolving drug (for example alteplase) is infused directly into a clot through a catheter (acute limb ischaemia, deep vein thrombosis with severe symptoms, massive pulmonary embolism in selected patients); requires intensive monitoring for bleeding; follow-up angiography ("check-lysis").
+- **Mechanical thrombectomy**: devices that remove clot by aspiration or stent retrievers:
+  - **Acute ischaemic stroke** with large vessel occlusion – one of the most effective treatments in medicine; can be performed up to **24 hours** in selected patients.
+  - Peripheral arterial and venous thrombus, pulmonary embolism.
+
+## 5. Aortic aneurysm repair
+- **Endovascular aneurysm repair (EVAR)**: a **stent-graft** is inserted through the femoral arteries and deployed inside the aneurysm, excluding it from the circulation; **TEVAR** for the thoracic aorta.
+- Performed in IR suites or **hybrid theatres**, often with general or regional anaesthesia.
+- **Planning**: CT angiography measurements (neck length, angles, diameters, access vessels).
+- **Imaging**: precise positioning to avoid covering renal arteries; angiographic runs before and after deployment; **endoleak** assessment.
+- **Follow-up**: lifelong surveillance with CT angiography or ultrasound for endoleaks and sac growth.
+- Large-bore access (up to 18–24 Fr sheaths) – percutaneous closure or surgical cut-down.
+
+## 6. Venous interventions
+| Procedure | Description |
+|---|---|
+| **Central venous access** | **PICC lines** (peripherally inserted central catheters), **tunnelled central lines** (for chemotherapy, long-term antibiotics, haemodialysis catheters), **implantable ports** – ultrasound-guided venous puncture and fluoroscopic tip positioning at the **cavo-atrial junction** |
+| **IVC filters** | Metal filters placed in the inferior vena cava (usually below the renal veins) to catch emboli in patients with DVT/PE who cannot have anticoagulation; **retrievable filters should be removed** when no longer needed |
+| **Venography and venous stenting** | Iliac vein compression, central venous stenosis |
+| **TIPS (transjugular intrahepatic portosystemic shunt)** | A stent channel between the hepatic vein and portal vein to reduce portal hypertension (variceal bleeding, refractory ascites) via the jugular vein |
+| **Varicose vein treatments** | Endovenous laser or radiofrequency ablation under ultrasound guidance |
+| **Venous sampling** | Adrenal, parathyroid hormone sampling |
+
+## 7. Neurointerventions (overview)
+- **Intracranial aneurysm coiling** or flow-diverting stents (subarachnoid haemorrhage or prevention).
+- **Stroke thrombectomy** (see above).
+- **Arteriovenous malformation and fistula embolisation**.
+- **Carotid and vertebral stenting**.
+- **Biplane** angiography systems; high frame rates; 3D rotational angiography; meticulous air and clot prevention (continuous heparinised saline flushes); general anaesthesia often.
+
+## 8. Cardiac catheterisation laboratory (overview)
+- Diagnostic **coronary angiography**, **PCI**, pacemaker and defibrillator implantation, electrophysiology studies and ablation, structural heart interventions (**TAVI** – transcatheter aortic valve implantation).
+- Radiographers in many countries work in cath labs operating imaging equipment and managing dose (in some systems, cardiac technologists or physiologists share these roles).
+
+## Summary
+- Catheter angiography is now mainly therapeutic; CTA, MRA and Doppler are used for diagnosis.
+- Pressure injector safety: correct contrast, no air, pressure limits, confirmed catheter position.
+- Radiographers select acquisition programmes and frame rates, position equipment, set up roadmaps and record dose.
+- PTA and stenting treat PAD, renal, carotid and dialysis access stenoses; PCI treats coronary disease.
+- Embolisation treats bleeding, tumours (TACE, SIRT), fibroids, prostate, varicocele and malformations; risk of non-target embolisation.
+- Thrombolysis and thrombectomy (stroke up to 24 hours in selected patients).
+- EVAR uses stent-grafts with lifelong surveillance for endoleaks.
+- Venous interventions: PICCs, tunnelled lines, ports, IVC filters (retrieve when possible), TIPS.
+
+## Check your understanding
+1. Why is catheter angiography now used mainly for treatment rather than diagnosis?
+2. List four safety checks before a pressure injection.
+3. Why are lower frame rates used for peripheral angiography?
+4. What is the difference between angioplasty and stenting?
+5. Give four indications for embolisation.
+6. What is EVAR and what is an endoleak?
+7. When is an IVC filter used, and what should happen to retrievable filters?
+8. Where should the tip of a central venous catheter or PICC lie?
+
+## Answers
+1. Non-invasive CTA, MRA and Doppler ultrasound provide most diagnostic information without arterial puncture risks.
+2. Correct contrast, no air in syringe and tubing, catheter position confirmed, pressure limit appropriate for the catheter, secure connections, correct rate and volume.
+3. Blood flow and movement are slower, so fewer frames are needed – reducing dose.
+4. Angioplasty widens a narrowing with a balloon; stenting places a metal mesh tube to keep the vessel open.
+5. Any four: trauma bleeding, postpartum haemorrhage, GI bleeding, haemoptysis, liver tumours (TACE/SIRT), uterine fibroids, prostate enlargement, varicocele, vascular malformations, aneurysms.
+6. Endovascular aneurysm repair – a stent-graft placed inside an aortic aneurysm via the femoral arteries; an endoleak is persistent blood flow into the aneurysm sac outside the graft.
+7. In patients with DVT/PE who cannot receive anticoagulation; retrievable filters should be removed when no longer needed.
+8. At the cavo-atrial junction (lower superior vena cava).
+
+=== Unit 4 – Biopsy Techniques and Non-vascular Interventions: Study Notes
+## What you will learn in this unit
+- Image-guided biopsy: indications, types and guidance methods
+- Biopsy of specific organs: lung, liver, kidney, breast, thyroid, lymph nodes, bone
+- Specimen handling
+- Drainage of collections
+- Urinary and biliary interventions
+- Tumour ablation
+- Musculoskeletal and spinal interventions
+- Gastrointestinal interventions
+
+> Why this matters to you: most cancers today are diagnosed by image-guided needle biopsy rather than surgery. Non-vascular IR procedures – drainages, nephrostomies, biliary drains, ablations – are among the most common IR procedures, and radiographers are essential in CT- and fluoroscopy-guided cases.
+
+## 1. Image-guided biopsy
+### 1.1 Purpose
+- Obtain tissue to **diagnose** (benign vs malignant, type of tumour, infection), **stage** cancer, guide **treatment** (molecular/genetic markers for targeted therapies) and assess **diffuse disease** (liver fibrosis, kidney disease).
+### 1.2 Types
+| Type | Needle | Sample | Uses |
+|---|---|---|---|
+| **Fine-needle aspiration (FNA)** | Thin (20–25 G) | **Cells** for cytology | Thyroid nodules, lymph nodes, cysts, some lung lesions |
+| **Core needle biopsy** | 14–20 G (cutting needle, often spring-loaded) | **Tissue cores** for histology (architecture, immunohistochemistry, genetics) | Breast, liver, kidney, lymph nodes, soft tissue, most solid tumours |
+| **Vacuum-assisted biopsy** | Large (7–11 G) | Larger samples | Breast calcifications (stereotactic/tomosynthesis guided) |
+| **Bone biopsy** | Trephine needles with drills | Bone cores | Bone lesions, infection |
+- **Coaxial technique**: an outer guide needle is placed once at the lesion edge, and multiple samples are taken through it – fewer punctures of the organ surface.
+### 1.3 Choosing the guidance method
+| Guidance | Advantages | Typical uses |
+|---|---|---|
+| **Ultrasound** | Real-time, no radiation, portable, Doppler to avoid vessels, cheaper | Liver, kidney, thyroid, lymph nodes, breast, superficial masses, many abdominal lesions |
+| **CT** | Shows deep structures, bone and lung; precise | Lung, deep abdominal and retroperitoneal lesions, bone, adrenal, lesions not seen on ultrasound |
+| **Fluoroscopy** | Real-time for bone and some lung lesions | Vertebral and bone biopsies (with or without cone-beam CT) |
+| **Stereotactic / tomosynthesis (mammography)** | Calcifications seen only on mammography | Breast calcifications |
+| **MRI** | Lesions seen only on MRI | Breast, prostate (fusion) |
+### 1.4 CT-guided biopsy – the radiographer's role
+1. Position the patient comfortably (supine, prone or decubitus) to give the safest needle path – the patient must keep this position, so use supports.
+2. **Planning scan** with a radiopaque grid or marker on the skin; low-dose protocol; limited scan range.
+3. The radiologist chooses the entry point and angle; the radiographer marks the skin with the laser light at the selected table position.
+4. **Check scans** (limited slices) as the needle advances; **CT fluoroscopy** may be used (keep operator hands out of the beam – use needle holders, low mA, intermittent "quick-check" mode).
+5. Consistent **breath-hold** instructions (same phase of respiration each time) for lung and upper abdominal lesions.
+6. **Post-procedure scan** to check for complications (pneumothorax, bleeding).
+7. Record dose (DLP), number of check scans.
+
+## 2. Biopsy of specific organs
+| Organ | Key points | Main complications |
+|---|---|---|
+| **Lung** | CT-guided; patient positioned so the needle path avoids fissures, bullae and vessels; breath-hold; post-procedure chest X-ray after about 1–4 hours (per protocol) | **Pneumothorax** (common – about 15–25 %; a few need a chest drain), haemoptysis, air embolism (rare) |
+| **Liver** | Targeted (lesion) or random (diffuse disease) under ultrasound; **transjugular liver biopsy** via the hepatic vein if coagulopathy or ascites | Bleeding, pain (shoulder tip), bile leak |
+| **Kidney** | Native kidney (lower pole) or transplant kidney biopsy under ultrasound; patient prone (native) or supine (transplant) | Bleeding, haematuria, AV fistula |
+| **Breast** | Ultrasound-guided core biopsy; stereotactic vacuum-assisted biopsy for calcifications; **marker clip** placed | Bleeding, haematoma |
+| **Thyroid** | Ultrasound-guided FNA (or core) | Minor bleeding |
+| **Lymph nodes** | Ultrasound or CT-guided core biopsy (lymphoma needs cores) | Bleeding |
+| **Bone** | CT or fluoroscopy; trephine; sample for histology and **microbiology** if infection suspected | Bleeding, fracture, nerve injury |
+| **Prostate** | Transrectal or **transperineal** (lower infection risk) under ultrasound, often MRI-fusion | Infection, bleeding |
+
+## 3. Specimen handling
+- **Correct labelling** of every container at the bedside with patient identifiers, specimen site and time – mislabelled specimens can lead to wrong diagnoses.
+- **Correct medium**:
+  - **Formalin** for histology (core biopsies) – handle with gloves and ventilation (formaldehyde is toxic and carcinogenic).
+  - **Saline or sterile containers** for **microbiology** (culture) – never formalin.
+  - Special media for **flow cytometry** (lymphoma), **cytology** (slides fixed or air-dried, or liquid-based medium), cytogenetics.
+- Some services have an on-site **cytopathologist** for rapid assessment of sample adequacy (ROSE).
+- **Request forms** completed with clinical details; specimens sent promptly; record in the specimen log; **chain of custody** for forensic cases.
+
+## 4. Drainage of collections
+- **Indications**: abscesses (liver, intra-abdominal, pelvic, psoas, renal, lung), infected fluid, empyema, pleural effusions, ascites, pancreatic collections, post-operative collections, urinomas, bilomas, lymphoceles.
+- **Techniques**:
+  - **Trocar technique**: the drain is mounted on a sharp stylet and inserted directly into large superficial collections.
+  - **Seldinger technique**: needle → wire → dilators → drain over the wire – for deeper or smaller collections.
+- **Guidance**: ultrasound (most), CT for deep collections, fluoroscopy for drain position.
+- **Drains**: locking **pigtail catheters** (8–14 Fr typically) secured to the skin.
+- **Samples**: send fluid for Gram stain, culture and sensitivity (in sterile containers), cytology where relevant.
+- **Aftercare**: secure fixation, drainage bag below the collection, record output, flush per protocol, monitor for dislodgement, repeat imaging (sinogram/CT) before removal.
+- **Paracentesis** (ascitic drainage) and **thoracentesis/pleural drainage** are often ultrasound-guided.
+
+## 5. Urinary interventions
+| Procedure | Description |
+|---|---|
+| **Percutaneous nephrostomy (PCN)** | A drain into the renal collecting system through the back (patient prone) under ultrasound and fluoroscopy – relieves **obstruction**, especially an **infected obstructed kidney** (an emergency – risk of urosepsis) |
+| **Antegrade ureteric stent** | Stent placed through a nephrostomy track down into the bladder to bypass a ureteric obstruction |
+| **Nephrostogram** | Contrast through the nephrostomy to check position and ureteric patency |
+| **Suprapubic catheter** | Bladder catheter through the lower abdominal wall (ultrasound-guided) |
+| **Percutaneous nephrolithotomy (PCNL) access** | Track to the kidney for stone removal by urologists |
+
+## 6. Biliary interventions
+- **Percutaneous transhepatic cholangiography (PTC)**: needle through the liver into a bile duct with contrast injection, usually followed by drainage.
+- **Percutaneous biliary drainage (PTBD)**: external or internal–external drains to relieve **obstructive jaundice** (often from pancreatic or bile duct cancer) when ERCP is not possible or fails; risk of **cholangitis** – antibiotic cover.
+- **Biliary stenting** (metal stents for malignant obstruction).
+- **Percutaneous cholecystostomy**: gallbladder drainage in patients too unwell for surgery with acute cholecystitis.
+
+## 7. Tumour ablation
+- Destroys tumours with **heat or cold** through needles (probes) placed under imaging guidance – an alternative to surgery for small tumours or patients unfit for surgery.
+| Method | Principle | Uses |
+|---|---|---|
+| **Radiofrequency ablation (RFA)** | Alternating current heats tissue (about 60–100 °C) | Liver, kidney, lung, bone (osteoid osteoma), thyroid nodules |
+| **Microwave ablation (MWA)** | Microwaves heat tissue quickly; larger zones | Liver, lung, kidney |
+| **Cryoablation** | Freezing (argon gas) forms an ice ball visible on CT | Kidney, bone, soft tissue, breast |
+| **Irreversible electroporation (IRE)** | Electrical pulses damage cell membranes | Tumours near vessels (pancreas) |
+| **High-intensity focused ultrasound (HIFU)** | Focused ultrasound energy (non-invasive) | Fibroids, prostate |
+- **Grounding pads** for RFA must be placed correctly to avoid **skin burns**; monitor temperatures; post-procedure imaging to assess the ablation zone.
+
+## 8. Musculoskeletal and spinal interventions
+- **Vertebroplasty and kyphoplasty**: injection of **bone cement (PMMA)** into painful osteoporotic or malignant vertebral compression fractures under fluoroscopy (biplane or CT) – real-time imaging to detect **cement leakage**.
+- **Joint injections and aspirations**: steroids, contrast (arthrography), fluid analysis.
+- **Nerve blocks, facet and epidural injections**: pain management.
+- **Bone biopsy** and **osteoid osteoma ablation**.
+- **Tendon procedures**: ultrasound-guided barbotage for calcific tendinopathy.
+
+## 9. Gastrointestinal interventions
+- **Radiologically inserted gastrostomy (RIG)**: feeding tube placed directly into the stomach through the abdominal wall under fluoroscopy (stomach inflated with air via an NG tube; gastropexy T-fasteners) – for patients who cannot swallow (stroke, head and neck cancer, motor neurone disease).
+- **Oesophageal, gastroduodenal and colonic stents**: relieve malignant obstruction.
+- **Balloon dilatation** of strictures.
+- **Nasojejunal tube placement** under fluoroscopy.
+
+## Summary
+- FNA gives cells; core biopsy gives tissue; coaxial technique reduces punctures; ultrasound, CT, fluoroscopy, stereotactic and MRI guidance each have uses.
+- In CT-guided biopsy, the radiographer positions, plans, marks with the laser, performs limited check scans, coaches consistent breath-holds and checks for complications.
+- Lung biopsy: pneumothorax is common; liver/kidney: bleeding.
+- Label specimens at the bedside; formalin for histology, sterile containers for microbiology.
+- Drain collections with trocar or Seldinger techniques; secure and monitor drains.
+- Nephrostomy relieves obstructed (especially infected) kidneys; PTBD relieves obstructive jaundice.
+- Ablation by RFA, microwave, cryo, IRE or HIFU; vertebroplasty, joint and pain injections; RIG and GI stents.
+
+## Check your understanding
+1. Compare FNA and core biopsy.
+2. What is the coaxial technique and its advantage?
+3. List four tasks of the radiographer in a CT-guided lung biopsy.
+4. What is the most common complication of lung biopsy?
+5. Which specimen medium should be used for histology and which for microbiology?
+6. Describe the two main techniques for drain insertion.
+7. Why is an infected obstructed kidney an emergency, and which procedure treats it?
+8. Name three methods of tumour ablation.
+
+## Answers
+1. FNA uses a thin needle to obtain cells for cytology; core biopsy uses a larger cutting needle to obtain tissue cores for histology, architecture and molecular tests.
+2. An outer guide needle is placed once at the lesion, and multiple samples are taken through it, reducing punctures through the organ surface and complications.
+3. Any four: positioning with supports, planning scan with skin grid, laser marking, limited check scans, consistent breath-hold coaching, post-procedure scan, dose recording, keeping hands out of the beam during CT fluoroscopy.
+4. Pneumothorax.
+5. Formalin for histology; sterile containers (or saline) for microbiology.
+6. Trocar technique – drain mounted on a stylet inserted directly; Seldinger technique – needle, wire, dilators and drain over the wire.
+7. Because it can rapidly cause urosepsis and septic shock; percutaneous nephrostomy (or ureteric stent).
+8. Any three: radiofrequency ablation, microwave ablation, cryoablation, irreversible electroporation, HIFU.
+
+=== Unit 5 – Radiation Protection and Safety in Interventional Radiology: Study Notes
+## What you will learn in this unit
+- Why IR has the highest radiation doses in diagnostic imaging
+- Stochastic and deterministic (tissue) effects – skin injury and cataract
+- Patient dose monitoring and reduction techniques
+- Staff dose and protection, including the eye lens
+- Dose recording, follow-up of high-dose patients and audit
+- Other safety issues: contrast, air embolism, retained guidewires, equipment and fire safety
+
+> Why this matters to you: complex IR procedures can last hours and deliver radiation doses high enough to burn skin. Interventional staff also receive the highest occupational doses in medicine. The radiographer leads on dose optimisation, monitoring and protection in the IR suite.
+
+## 1. Why IR doses are high
+- **Long fluoroscopy times** (sometimes more than 60 minutes).
+- Many **DSA acquisitions** (each with many high-dose frames).
+- **Thick body parts** (abdomen, pelvis) and **obese patients** – the ABC increases dose rate.
+- **Steep angulations** increase the path length through the body.
+- **Magnification** and repeated imaging of the **same skin area**.
+- **Staff stand close to the patient** – the main source of staff dose is **scatter from the patient**.
+
+## 2. Biological effects relevant to IR
+### 2.1 Stochastic effects
+- **Probability** (not severity) increases with dose; no threshold assumed (**linear no-threshold model**); mainly **cancer** and heritable effects.
+- Relevant to patients (especially younger patients and repeated procedures) and to staff (over a career).
+### 2.2 Deterministic (tissue) effects
+- Occur only **above a threshold dose**; **severity increases** with dose.
+| Effect | Approximate threshold (acute skin dose) | Onset |
+|---|---|---|
+| Transient erythema | about 2 Gy | Hours to days |
+| Epilation (temporary hair loss) | about 3 Gy | About 3 weeks |
+| Main erythema | about 6 Gy | About 10 days to weeks |
+| Permanent epilation, dry desquamation | about 7 Gy | Weeks |
+| Moist desquamation | about 10–15 Gy | Weeks |
+| Dermal necrosis, ulceration | about 15–18 Gy | Weeks to months (may need skin grafts) |
+- Skin injury often appears **weeks later**, usually on the **back** (beam entrance for under-couch tubes) – patients and their doctors may not link it to the procedure unless warned.
+- **Eye lens**: radiation can cause **cataracts**; the ICRP (Publication 118, 2011) lowered the estimated threshold to about **0.5 Gy** and recommended an occupational eye lens dose limit of **20 mSv per year** (averaged over 5 years, with no single year above 50 mSv) – adopted by many regulators.
+
+## 3. Patient dose monitoring
+| Quantity | Meaning |
+|---|---|
+| **Fluoroscopy time** | Easy to record but a poor indicator of dose on its own |
+| **Dose–area product (DAP / KAP, Gy·cm²)** | Total radiation leaving the tube times the area – relates to stochastic risk |
+| **Cumulative air kerma at the interventional reference point (Ka,r, mGy)** | Estimates the skin dose at a point about 15 cm from the isocentre towards the tube – relates to deterministic skin risk |
+| **Peak skin dose (PSD)** | The highest dose to any area of skin – estimated by software or skin dose mapping |
+| **Number of acquisitions/frames** | Contributes to dose |
+- **Substantial radiation dose levels (SRDL)** – trigger levels suggested by NCRP Report 168 and the SIR: for example **Ka,r 5 Gy**, **PSD 3 Gy**, **KAP about 500 Gy·cm²**, or **fluoroscopy time 60 minutes** – when exceeded, the operator should be notified during the procedure, and the patient followed up for skin effects.
+- Many modern systems display **real-time skin dose maps**.
+
+## 4. Reducing patient dose
+1. **Justification** – is the procedure needed; can a non-ionising method guide it (ultrasound)?
+2. **Planning** – review prior imaging (CT angiography) to reduce exploratory imaging.
+3. **Minimise fluoroscopy time** – foot off the pedal when not looking; **last image hold**.
+4. **Pulsed fluoroscopy** at the lowest adequate rate; **low-dose modes**.
+5. **Fluoro store/save** instead of DSA when diagnostic quality allows; **minimise the number and length of DSA runs** and frame rates.
+6. **Collimate** tightly; use **wedge filters**.
+7. **Avoid magnification** where possible; use digital zoom on stored images.
+8. **Geometry**: **table as high as practical** for the operator (patient away from the tube), **detector as close to the patient as possible**.
+9. **Avoid steep angulations** where possible.
+10. **Change the beam angle** during long procedures to **spread the skin dose** over different areas.
+11. **Remove the grid** for small children.
+12. Keep **body parts out of the beam** (patient's arms out of the field in lateral projections).
+13. **Monitor dose** in real time and announce thresholds (for example every 1 Gy of Ka,r after 3 Gy) per local protocol.
+14. **Use roadmaps and cone-beam CT wisely** – cone-beam CT adds dose but may save multiple runs.
+
+## 5. Staff dose and protection
+### 5.1 Time, distance, shielding
+- **Time**: minimise fluoroscopy; step out of the room during DSA runs if not needed at the table (use injector and remote controls).
+- **Distance**: scatter falls rapidly with distance (inverse square law) – step back even 1 metre during exposures; use extension tubing for injections.
+- **Shielding**:
+  - **Lead aprons** (wrap-around, 0.25–0.5 mm Pb equivalent; lighter lead-free composite materials), **thyroid collars**.
+  - **Ceiling-suspended lead glass screen** – positioned close to the patient between the scatter source and the operator's head and eyes (one of the most effective measures).
+  - **Table-mounted lead curtains** (below the table) – protect the legs.
+  - **Lead glasses** with side shields – eye lens protection.
+  - **Mobile shields** and radiation-protective drapes on the patient (disposable).
+### 5.2 Geometry for staff protection
+- Keep the **X-ray tube under the table** – scatter is directed mostly downwards.
+- In **lateral projections**, stand on the **detector side** (scatter is greatest on the tube side).
+- **Never put hands in the primary beam**; use instruments and needle holders.
+### 5.3 Monitoring
+- **Personal dosimeters** worn per local rules (commonly one under the apron at chest/waist level, and one over the apron at collar level to estimate thyroid and eye dose; **eye-lens dosimeters** for high-workload staff; **ring dosimeters** for extremity dose).
+- **Dose reports** reviewed regularly; **investigation levels** trigger review of practice.
+- **Occupational dose limits** (ICRP and most national regulators): effective dose **20 mSv/year averaged over 5 years** (no more than 50 mSv in a single year), **eye lens 20 mSv/year** (as above), **skin and extremities 500 mSv/year**.
+### 5.4 Pregnant staff
+- Declare pregnancy to the employer; risk assessment; fetal dose limit (for example **1 mSv** for the remainder of pregnancy); well-fitted aprons; abdominal dosimeter; many pregnant staff can continue working in IR with appropriate measures.
+### 5.5 Apron care
+- Hang aprons (do not fold or throw), inspect annually (visual and X-ray/fluoroscopic screening for cracks), record and replace damaged aprons.
+
+## 6. Dose recording, follow-up and audit
+- Record in the patient's record and RIS: **fluoroscopy time, DAP, Ka,r, number of acquisitions, contrast volume**.
+- **High-dose patients** (above SRDL): inform the operator, **document**, inform the patient (and the referring doctor) of possible skin effects, and arrange **follow-up** (for example at 2–4 weeks); advise the patient to report skin changes.
+- **Diagnostic reference levels (DRLs)** for common IR procedures – compare local doses; investigate consistently high doses.
+- **Dose audits** and peer review; **dose management software**.
+- **Training**: radiation protection training for all IR staff (many countries require it before working in IR); IAEA and ICRP provide resources (for example ICRP Publication 120 for cardiology and Publication 117 for procedures outside the radiology department).
+
+> In India: occupational dose limits follow AERB directives (20 mSv/year averaged over 5 years, maximum 30 mSv in any year; follow the current AERB directive for the eye-lens limit, and apply the ICRP-recommended 20 mSv/year as good practice); cath lab and IR equipment requires AERB licensing via e-LORA, and staff are monitored with personnel dosimeters supplied by accredited laboratories.
+
+## 7. Other safety issues in IR
+| Hazard | Prevention |
+|---|---|
+| **Contrast reactions and kidney injury** | Screening, hydration, minimal contrast volume (CO₂ or diluted contrast where appropriate), emergency drugs ready |
+| **Air embolism** | Purge syringes, injector lines and catheters of air; flush carefully; never inject air in arterial or cerebral circulation; position patients appropriately during central line work (head-down for jugular/subclavian access, Valsalva or breath-hold when lumens are open) |
+| **Retained guidewire or device fragment** | Always keep hold of the wire end; count devices; check imaging at the end; report incidents |
+| **Wrong site, wrong side** | WHO checklist and time out |
+| **Medication errors on the sterile field** | Label every syringe and bowl (heparin, contrast, local anaesthetic, saline); read back verbal orders |
+| **Infection** | Asepsis, antibiotic prophylaxis when indicated |
+| **Fire** | Alcohol-based skin preparation must dry fully before drapes and diathermy; oxygen near ignition sources |
+| **Equipment collision and falls** | Collision sensors, careful C-arm and table movement, patient straps, team communication |
+| **Musculoskeletal injury to staff** | Lighter aprons, two-piece aprons, apron racks, ergonomic monitor positions, rest breaks |
+| **Sharps injuries** | Safe disposal, no re-sheathing, sharps counts |
+| **MRI-guided procedures** | MRI safety zones and conditional devices |
+
+## Summary
+- IR doses are high because of long fluoroscopy, DSA runs, thick body parts, angulation and magnification; staff dose comes from patient scatter.
+- Stochastic effects (cancer) have no threshold; deterministic effects (skin erythema from about 2 Gy, necrosis at about 15+ Gy; cataract at about 0.5 Gy) have thresholds and appear weeks later.
+- Monitor fluoroscopy time, DAP/KAP, reference point air kerma and peak skin dose; follow SRDL triggers (Ka,r 5 Gy, PSD 3 Gy, KAP 500 Gy·cm², 60 min).
+- Reduce patient dose: justification, short pulsed low-dose fluoroscopy, LIH, fewer DSA runs, collimation, no unnecessary magnification, table high/detector close, vary beam angle.
+- Protect staff: time, distance, shielding (aprons, thyroid collars, ceiling screens, table curtains, lead glasses), tube under the table, stand on the detector side, dosimeters; limits 20 mSv/year effective and eye lens; 500 mSv skin.
+- Record doses, follow up high-dose patients, audit against DRLs, train staff.
+- Prevent air embolism, retained wires, medication errors, fire, collisions and injuries.
+
+## Check your understanding
+1. Give five reasons why IR procedures can produce high radiation doses.
+2. Distinguish stochastic and deterministic effects with examples.
+3. At about what skin dose does transient erythema occur, and when might necrosis occur?
+4. What is the occupational eye-lens dose limit recommended by ICRP?
+5. Name four dose quantities recorded in IR.
+6. List eight ways to reduce patient dose in IR.
+7. Where should staff stand during lateral projections, and why?
+8. What should happen when a patient's dose exceeds substantial radiation dose levels?
+
+## Answers
+1. Any five: long fluoroscopy times, many DSA acquisitions, thick body parts/obesity, steep angulations, magnification, repeated exposure of the same skin area.
+2. Stochastic: probability increases with dose, no threshold (cancer). Deterministic: above a threshold, severity increases with dose (skin burns, cataract).
+3. About 2 Gy for transient erythema; necrosis at about 15–18 Gy or more.
+4. 20 mSv per year averaged over 5 years, no single year above 50 mSv.
+5. Fluoroscopy time, DAP/KAP, cumulative air kerma at the reference point, peak skin dose (and number of acquisitions).
+6. Any eight: justification, planning, minimal fluoroscopy, last image hold, pulsed low-dose modes, fluoro store, fewer DSA runs and lower frame rates, collimation, wedge filters, avoid magnification, table high and detector close, avoid steep angles, vary beam angle, remove grid in children, real-time dose monitoring.
+7. On the detector side, because scatter is greatest on the tube (beam entrance) side.
+8. Inform the operator during the procedure, document, inform the patient and referrer about possible skin effects, and arrange follow-up for skin changes.
+
+=== Practical Guide – Interventional Radiology
+## How to use this guide
+Practise each skill in simulation and then in the IR suite under the supervision of your trainer, senior radiographer or interventional radiologist. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Equipment and preparation
+- ★ Prepares the IR suite: equipment checks, acquisition protocols, injector, monitors, shielding, emergency equipment.
+- Identifies common needles, guidewires, sheaths, catheters, balloons, stents and embolic agents and explains French and gauge sizes.
+- ★ Sets up a sterile trolley with correctly labelled syringes and bowls using aseptic technique (simulation).
+- Drapes the C-arm detector and controls with sterile covers.
+
+## 2. Patient care
+- ★ Participates in the WHO checklist: sign in, time out and sign out.
+- Checks pre-procedure requirements (consent, allergies, kidney function, coagulation, anticoagulants, fasting, pregnancy status).
+- ★ Assists with positioning the patient safely and comfortably for the procedure.
+- Recognises signs of access-site bleeding, retroperitoneal haemorrhage and limb ischaemia, and applies manual pressure correctly (simulation).
+- Explains post-procedure care and discharge advice.
+
+## 3. Assisting in interventional procedures
+- ★ Operates the angiography system: C-arm and table positioning, pulsed fluoroscopy, collimation, roadmap and DSA acquisitions with correct frame rates.
+- ★ Programmes the pressure injector safely (rate, volume, pressure limit, air purge) under supervision.
+- Assists in angiography procedures (for example peripheral angiography, angioplasty, embolisation, central line or PICC placement).
+- Assists in CT- or ultrasound-guided biopsy or drainage: positioning, planning scan, laser marking, breath-hold coaching, check scans.
+- ★ Handles and labels specimens correctly with the correct media.
+
+## 4. Radiation protection
+- ★ Applies dose-reduction techniques for patients and records fluoroscopy time, DAP, Ka,r and number of acquisitions.
+- ★ Uses and positions personal and room shielding correctly (apron, thyroid collar, lead glasses, ceiling screen, table curtains) and wears dosimeters correctly.
+- Recognises when substantial radiation dose levels are reached and follows the notification and follow-up protocol.
+
+## Self-check: am I ready?
+- I understand IR equipment, techniques and the roles of the IR team.
+- I contribute to patient safety through preparation, checklists, asepsis and post-procedure observation.
+- I operate angiographic and guidance equipment to produce high-quality images at the lowest reasonable dose.
+- I protect patients, colleagues and myself from radiation and other IR hazards.

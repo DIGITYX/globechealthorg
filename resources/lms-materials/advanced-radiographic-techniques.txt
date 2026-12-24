@@ -1,0 +1,674 @@
+SUBJECT: Advanced Radiographic Techniques
+
+=== Unit 1 – Advanced Positioning Techniques: Study Notes
+## What you will learn in this unit
+- Adapting standard projections for trauma, immobile and difficult patients
+- Specialised projections for the skeleton (axial, tangential and stress views)
+- Weight-bearing and long-length imaging (full spine, full leg)
+- Dental and maxillofacial radiography (OPG, cephalometry)
+- Tomosynthesis and dual-energy radiography
+- Image critique at an advanced level
+
+> Why this matters to you: standard positioning works for cooperative patients who can move. In emergency departments, wards, theatres and with injured, older or very young patients, the radiographer must adapt angles and receptor positions to obtain diagnostic images safely – without moving the patient into harmful positions.
+
+## 1. Principles of adaptation
+- **The relationship between the anatomy, central ray and image receptor matters – not the patient's position in the room.** If the patient cannot move, move the tube and receptor instead.
+- **Keep the same three relationships** as the standard projection:
+  1. The **central ray** to the anatomy (direction and angle).
+  2. The **image receptor** to the anatomy (ideally perpendicular to the central ray).
+  3. The **centring point**.
+- **Horizontal beam** projections are essential when the patient cannot be turned (cross-table laterals) and to demonstrate fluid levels and free gas.
+- **Minimise movement** of injured parts; support with pads; ask for help; never force a limb into position.
+- **Compensate for magnification and distortion** – keep the receptor close, increase SID where possible, avoid excessive tube angulation relative to the receptor.
+- Record any **modifications** (for example "AP supine – patient unable to stand", "horizontal beam lateral") on the image and the request, so the reporter can interpret correctly.
+
+## 2. Trauma and modified projections
+| Situation | Modified technique |
+|---|---|
+| **Suspected cervical spine injury** | Patient remains supine in a collar or immobilised; **horizontal beam lateral** with arms pulled down gently by trained staff (or swimmer's lateral) to show C7/T1; AP with cranial tube angle; in significant trauma **CT** is usually the first-line test per clinical rules (for example NEXUS, Canadian C-spine rules) |
+| **Suspected fractured neck of femur** | AP pelvis plus **horizontal beam lateral hip** (receptor vertical against the lateral hip, beam directed from the medial side with the unaffected leg raised and supported) – never a frog lateral on the injured side |
+| **Knee trauma** | AP and **horizontal beam lateral** – may show a **lipohaemarthrosis** (fat–fluid level) indicating an intra-articular fracture |
+| **Shoulder trauma** | AP plus a second projection the patient can tolerate: **scapular Y-view**, **modified axial (Wallace, Stripp)** or apical oblique – to confirm or exclude dislocation |
+| **Elbow that cannot extend** | AP projections of the distal humerus and proximal forearm separately (receptor parallel to each), plus lateral |
+| **Immobile patient – chest** | AP supine or semi-erect; increase SID if possible; note projection; consider lateral decubitus for fluid/air |
+| **Multiple trauma** | Follow the trauma team's priorities; trauma series (chest, pelvis) in the resuscitation room; **whole-body CT** for major trauma in many centres |
+| **Plaster casts** | Adjust exposure; include the joints; two projections |
+| **Bariatric patients** | Higher kVp, larger receptors or multiple images, appropriate grid use, bariatric-rated tables and handling equipment, respect and dignity |
+
+## 3. Specialised skeletal projections
+| Projection | Purpose | Key points |
+|---|---|---|
+| **Scaphoid series** | Scaphoid fractures | PA with **ulnar deviation**, PA with tube angled (e.g. 30° cranial, Ziter/Stecher methods), anterior and posterior obliques, lateral |
+| **Carpal tunnel (Gaynor–Hart)** | Hook of hamate, pisiform, carpal tunnel | Wrist hyperextended; tangential beam |
+| **Radial head (Coyle) projections** | Radial head and coronoid fractures | Lateral elbow with tube angled 45° towards the shoulder (radial head) or away (coronoid) |
+| **Axial calcaneus** | Calcaneal fractures | Dorsiflexed foot; beam about 40° cranial (plantodorsal) |
+| **Skyline (tangential) patella** | Patellofemoral joint, patellar fractures | Knee flexed; beam tangential to the patella (Merchant, Settegast, Laurin methods) – avoid in suspected transverse patellar fracture |
+| **Intercondylar notch (tunnel) view** | Loose bodies, osteochondral defects | Knee flexed about 40–50°; beam perpendicular to the tibia |
+| **Stress views** | Ligament instability (ankle, thumb ulnar collateral ligament, acromioclavicular joints) | Performed under medical supervision; stress applied by device or doctor, not radiographer's hands in the beam |
+| **Odontoid (open-mouth) projection** | C1–C2 | Line between lower edge of upper incisors and base of skull perpendicular to the receptor |
+| **Flexion/extension lateral spine** | Instability | Only under medical direction; not in acute trauma |
+| **Oblique lumbar spine** | Pars interarticularis defects ("Scottie dog") | 45° rotation; used less often now (CT/MRI preferred) |
+| **Sternum** | Sternal fractures | RAO about 15–20° with breathing technique or lateral |
+| **Mandible and TMJ** | Fractures, joint dysfunction | OPG preferred; PA mandible; TMJ open/closed mouth views (or CT/MRI) |
+| **Orbits for foreign body** | Before MRI in patients who have worked with metal | Two OM projections with eyes looking up and down (to show movement of a foreign body) |
+| **Shunt series** | VP shunt continuity | Skull AP/lateral, neck, chest, abdomen covering the whole tubing |
+
+## 4. Weight-bearing and long-length imaging
+### 4.1 Weight-bearing projections
+- Show the true joint space and alignment under load – essential in **arthritis** and **foot deformities**.
+- **Knees**: standing AP (or PA with knees flexed about 20–30° – Rosenberg/"Schuss" view) to show posterior joint space narrowing; laterals as required.
+- **Feet**: standing DP and lateral for flat feet, hallux valgus, alignment.
+- **Ankles**: standing AP mortise.
+- Patient safety: stable platform, hand supports, assistance, falls prevention.
+### 4.2 Long-length imaging
+- **Full-length leg (hip to ankle, "mechanical axis")**: standing; patellae facing forward; used to measure leg length discrepancy and alignment before knee replacement or osteotomy.
+- **Whole spine (scoliosis)**: standing **PA** (reduces dose to breasts and thyroid), lateral when needed; include from the external auditory meatus to the iliac crests/femoral heads; **Cobb angle** measured between the most tilted vertebrae; dose reduction measures as children have repeated examinations (low-dose protocols, collimation, filtration, PA projection, slot-scanning systems such as EOS where available).
+- **Image stitching**: multiple overlapping DR exposures joined by software, or a single long CR cassette/long DR detector; a **radiopaque ruler** in the field helps accurate stitching and measurement; the patient must keep perfectly still between exposures.
+- **Leg-length (orthoroentgenogram / scanogram)**: may use CT scanogram (low dose).
+
+## 5. Dental and maxillofacial radiography
+| Technique | Use | Key points |
+|---|---|---|
+| **Intraoral – periapical** | Whole tooth and surrounding bone | Paralleling technique (receptor parallel to the tooth with a holder) or bisecting angle technique |
+| **Intraoral – bitewing** | Caries between teeth, crestal bone | Upper and lower crowns on one image |
+| **Intraoral – occlusal** | Larger areas of the jaw, salivary stones, children | Receptor held between the teeth |
+| **Orthopantomogram (OPG / panoramic)** | Whole mandible, maxilla and teeth in one image (trauma, dental assessment, pathology) | Rotational tomographic technique; patient positioned with Frankfort plane horizontal, mid-sagittal plane vertical, teeth biting on the block in the focal trough; tongue against the palate; remove jewellery, glasses, dentures; keep still for about 15–20 seconds; positioning errors cause characteristic distortions (smile or frown of the occlusal plane, wide or narrow teeth) |
+| **Lateral cephalometry** | Orthodontic assessment | Head fixed with ear rods in a cephalostat; Frankfort plane horizontal; long SID to reduce magnification |
+| **Cone-beam CT (CBCT)** | 3D imaging of teeth, jaws, implants | Higher dose than OPG – justification required |
+- Protect the **thyroid** with collars where they do not obscure required anatomy (per current guidance); use rectangular collimation for intraoral imaging.
+
+## 6. Tomosynthesis and dual-energy radiography
+- **Digital tomosynthesis**: the tube moves through a limited arc acquiring multiple low-dose images, reconstructed into **slices**; reduces overlap of structures. Used in **breast imaging (DBT)** (Unit 5), chest nodules, orthopaedics (scaphoid, implants).
+- **Conventional (linear) tomography** – historical method blurring structures outside a chosen plane; largely replaced by CT.
+- **Dual-energy subtraction radiography**: two images at different energies separate **soft tissue** and **bone** images – useful for chest nodules hidden behind ribs and calcification assessment.
+- **Bone densitometry (DXA)**: dual-energy X-ray absorptiometry measures bone mineral density at the lumbar spine and hip; precise positioning (legs on a positioning block for the spine; leg internally rotated about 15–25° for the hip) and the same machine for follow-up; results as **T-scores** (compared to young adults) and **Z-scores** (compared to age-matched people).
+
+## 7. Advanced image critique
+For every image, assess:
+1. **Correct patient, side, examination, marker and annotations**.
+2. **Anatomy included** – all required structures; joints included for long bones; collimation visible but not cutting anatomy.
+3. **Positioning** – rotation (check symmetry: medial ends of clavicles for chest, obturator foramina for pelvis), angulation, joint spaces open.
+4. **Exposure** – exposure index within range; adequate penetration; noise acceptable; no saturation.
+5. **Sharpness** – no movement blur; correct focal spot.
+6. **Artefacts** – clothing, jewellery, gown snaps, detector artefacts, grid lines.
+7. **Need for additional projections** – is the clinical question answered? (for example scaphoid views, horizontal beam lateral).
+- **Reject analysis**: track repeated images and reasons (positioning is the most common cause); use the results for training.
+
+## Summary
+- Adapt by keeping the anatomy–central ray–receptor relationships; move the equipment, not an injured patient; record modifications.
+- Use horizontal beam laterals for hips, knees and spine in trauma; second projections for shoulder dislocations.
+- Know specialised projections (scaphoid, carpal tunnel, radial head, axial calcaneus, skyline patella, intercondylar notch, stress, odontoid, orbits for foreign body, shunt series).
+- Weight-bearing projections show true joint space; long-length imaging (legs, scoliosis) uses standing PA, stitching, rulers and low-dose methods.
+- Dental imaging: periapical, bitewing, occlusal, OPG (focal trough positioning), cephalometry, CBCT.
+- Tomosynthesis, dual-energy and DXA extend radiography.
+- Advanced critique checks identity, anatomy, positioning, exposure, sharpness, artefacts and the need for extra views.
+
+## Check your understanding
+1. What are the three relationships to preserve when adapting a projection?
+2. Describe the second projection for a suspected fractured neck of femur.
+3. What does a fat–fluid level on a horizontal beam lateral knee indicate?
+4. List the projections in a scaphoid series.
+5. Why are weight-bearing knee projections requested in arthritis?
+6. Why is a whole-spine scoliosis image taken PA?
+7. Give three positioning points for an OPG and two errors that cause distortion.
+8. What is the difference between a T-score and a Z-score in DXA?
+
+## Answers
+1. Central ray to anatomy, receptor to anatomy (perpendicular to the central ray) and the centring point.
+2. A horizontal beam (cross-table) lateral: receptor vertical against the lateral hip, beam directed from the medial side with the unaffected leg raised and supported.
+3. A lipohaemarthrosis – fat from the bone marrow has entered the joint, indicating an intra-articular fracture.
+4. PA with ulnar deviation, angled PA (for example 30° cranial), anterior and posterior obliques, lateral.
+5. They show the true joint space and alignment under load.
+6. It reduces radiation dose to radiosensitive breast and thyroid tissue.
+7. Frankfort plane horizontal, mid-sagittal plane vertical, teeth in the bite block in the focal trough, tongue against the palate. Errors: head tilted up or down (frown or smile of the occlusal plane), patient too far forward or back (narrow or wide teeth).
+8. T-score compares bone density with healthy young adults; Z-score compares with people of the same age and sex.
+
+=== Unit 2 – Fluoroscopy: Equipment and Principles: Study Notes
+## What you will learn in this unit
+- What fluoroscopy is and where it is used
+- Fluoroscopy equipment: image intensifier and flat-panel systems
+- Automatic brightness/dose rate control and image recording
+- Dose-saving features: pulsed fluoroscopy, last image hold, collimation, magnification
+- Mobile C-arm (theatre) fluoroscopy
+- Radiation protection in fluoroscopy for patients and staff
+- Quality assurance of fluoroscopic equipment
+
+> Why this matters to you: fluoroscopy produces real-time moving images and is used in the department, theatre and interventional suites. It can deliver high doses quickly – both to patients and to staff standing nearby. Understanding the equipment is the key to safe practice.
+
+## 1. What is fluoroscopy?
+- **Fluoroscopy** is real-time X-ray imaging: a continuous or pulsed X-ray beam produces live moving images on a monitor.
+- **Uses**:
+  - Gastrointestinal contrast studies (swallows, meals, enemas).
+  - Genitourinary studies (MCU, HSG, nephrostograms).
+  - Orthopaedic and trauma surgery in theatre (fracture fixation).
+  - Interventional and vascular procedures (angiography, line insertion, drainage).
+  - Cardiology (cardiac catheterisation).
+  - Pain procedures, myelography, arthrography.
+  - Swallowing assessment with speech therapists (videofluoroscopy).
+
+## 2. Fluoroscopy equipment
+### 2.1 Types of units
+| Type | Description | Use |
+|---|---|---|
+| **Remote-controlled (over-couch tube) unit** | Tube above the table, receptor below; operated from a shielded control room | GI and GU studies – staff dose low if they stay in the control room |
+| **Under-couch tube unit** | Tube under the table, receptor above, operator at the tableside | Conventional fluoroscopy; scatter directed mostly downward |
+| **Fixed C-arm / angiography unit** | Tube and receptor mounted on a C-shaped arm; rotates around the patient; single or biplane | Interventional radiology, cardiology |
+| **Mobile C-arm (image intensifier)** | Portable C-arm used in theatre, ICU, pain clinics | Orthopaedics, urology, vascular surgery |
+| **Mini C-arm** | Small low-power C-arm | Hand and foot surgery |
+### 2.2 The image intensifier (II) – traditional system
+- Converts X-rays into a bright visible image:
+  1. **Input phosphor** (caesium iodide) converts X-rays to light.
+  2. **Photocathode** converts light to electrons.
+  3. **Electrostatic focusing lenses** accelerate and focus electrons.
+  4. **Output phosphor** converts electrons back into a smaller, much brighter light image.
+  5. A **camera** (CCD) captures the image for display.
+- **Brightness gain** = minification gain × flux gain (often thousands of times).
+- **Limitations**: geometric distortion at the edges ("pincushion"), **vignetting** (darker edges), **S-distortion** from magnetic fields, bulky, degrades with age.
+### 2.3 Flat-panel detectors (FPD)
+- Modern systems use **digital flat-panel detectors** (caesium iodide scintillator with amorphous silicon photodiodes/TFTs).
+- **Advantages**: no distortion, uniform brightness, wider dynamic range, smaller and lighter, better image quality at lower dose, rectangular field, cone-beam CT capability.
+### 2.4 Other components
+- **X-ray tube and generator**: high-heat-capacity tubes; low mA (typically about 0.5–5 mA in continuous fluoroscopy) but long exposure times; higher mA for pulsed and acquisition modes.
+- **Collimators** and **wedge/semi-transparent filters**.
+- **Additional filtration** (copper) to reduce skin dose.
+- **Grid** (removable – remove for small children to reduce dose).
+- **Monitors**: live and reference monitors.
+- **Foot switch** or hand switch – **dead-man type** (exposure stops when released).
+- **Fluoroscopy timer**: audible alarm after **5 minutes** of cumulative fluoroscopy time (a widespread regulatory requirement).
+- **Dose display**: **dose-area product (DAP / KAP)** in Gy·cm² and, for interventional systems, **cumulative air kerma at the reference point** (mGy) – to monitor patient dose.
+
+## 3. Automatic brightness control and image recording
+- **Automatic brightness control (ABC)** / **automatic dose rate control (ADRC)**: automatically adjusts kVp and mA to keep image brightness constant as the patient's thickness changes. Thicker parts or magnification modes **increase dose rate**.
+- **Imaging modes**:
+| Mode | Description | Dose |
+|---|---|---|
+| **Continuous fluoroscopy** | Constant X-ray beam | Higher |
+| **Pulsed fluoroscopy** | Short pulses (for example 30, 15, 7.5, 3 pulses per second) | **Lower** – choose the lowest pulse rate that gives adequate temporal resolution |
+| **Low-dose / normal / high-dose fluoroscopy** | Different dose rate settings | High-dose mode only when essential |
+| **Last image hold (LIH)** | The last fluoroscopic frame stays on screen after the pedal is released | Allows review without further exposure |
+| **Fluoro store / grab** | Saves the last fluoroscopy image (or loop) | Use instead of acquisition where diagnostic quality allows – much lower dose |
+| **Spot images / acquisition (exposure)** | Higher-dose, high-quality single images or series | Significantly higher dose per frame |
+| **Digital subtraction angiography (DSA)** | Mask image subtracted from contrast images to show only vessels | High dose per frame |
+| **Road mapping** | Stored vessel map overlaid on live fluoroscopy to guide catheters | Reduces contrast and repeat runs |
+| **Cine / video recording** | Dynamic studies (videofluoroscopy, cardiac) | High |
+
+## 4. Dose-saving features and techniques
+### 4.1 For the patient
+1. **Justify** the procedure; plan to use the least fluoroscopy needed.
+2. **Minimise fluoroscopy time** – use the pedal in short bursts; look at the monitor only while exposing; use **last image hold**.
+3. Use **pulsed fluoroscopy** at the lowest acceptable pulse rate and **low-dose mode**.
+4. **Collimate** tightly to the area of interest (also improves image quality).
+5. **Avoid unnecessary magnification** – smaller field-of-view modes on II systems increase dose (roughly in proportion to the ratio of the areas of the fields).
+6. **Tube as far from the patient as possible, receptor as close as possible** (reduces skin dose and magnification).
+7. **Use fluoro store instead of acquisitions** where diagnostic quality allows.
+8. **Remove the grid** for small children and thin patients.
+9. **Vary the beam entry site** in long procedures to spread skin dose (Unit 4 of Interventional Radiology).
+10. **Record dose** (fluoroscopy time, DAP, air kerma, number of acquisitions) in the patient record.
+### 4.2 For staff
+- **Time, distance, shielding**:
+  - **Time**: minimise time near the patient during exposure.
+  - **Distance**: step back during exposure – dose decreases with the **inverse square law** (doubling distance reduces dose to one quarter).
+  - **Shielding**: **lead aprons** (0.25–0.5 mm lead equivalent; wrap-around or two-piece), **thyroid collars**, **lead glasses** (eye lens protection), ceiling-suspended screens, table-mounted lead curtains, mobile shields.
+- **Stand on the receptor side** of a C-arm, not the tube side – **scatter is highest on the tube (beam entrance) side**.
+- **Under-couch tube** position for C-arms (tube below the table) – reduces scatter to the operator's upper body and eyes; avoid over-couch tube positions with C-arms.
+- **Keep hands out of the primary beam**.
+- **Wear personal dosimeters** correctly (according to local rules – often one under the apron at chest/waist level, and sometimes one over the collar to estimate eye/thyroid dose).
+- **Store aprons properly** (hung, not folded) and check them annually for cracks (visual and fluoroscopic/CT inspection).
+- **Pregnant staff**: inform the employer; risk assessment; dose to the fetus is controlled (for example a limit of 1 mSv to the fetus for the rest of the pregnancy, per ICRP and many regulators); fitted aprons and maternity dosimeters.
+
+## 5. Mobile C-arm in theatre
+- **Before the case**: check the C-arm, monitors, foot switch, lead aprons, dosimeters; confirm patient details with the theatre team (WHO surgical safety checklist); enter patient demographics correctly.
+- **Positioning**: plan the approach with the surgeon; the C-arm must be able to swing between AP and lateral without hitting the table; use radiolucent tables; **under-couch tube** where possible.
+- **Sterility**: drape the C-arm with sterile covers; avoid contaminating the sterile field; move carefully around scrubbed staff.
+- **Communication**: clear verbal warnings ("X-ray on"); everyone not needed steps away or wears lead; closed-loop communication with the surgeon.
+- **Image orientation**: set correct orientation (left/right, up/down) on the monitor; annotate images.
+- **Dose**: use pulsed and low-dose modes, last image hold, short bursts; record screening time and dose; save key images to PACS.
+- **Common procedures**: dynamic hip screw, intramedullary nailing, K-wire fixation, spinal surgery, ureteric stents, ERCP, line insertion.
+
+## 6. Quality assurance in fluoroscopy
+- **Acceptance testing** when equipment is installed, and **regular QA** by medical physicists and service engineers.
+- **Tests include**: entrance dose rate (maximum limits apply – for example many regulators limit normal-mode entrance air kerma rate to about 88 mGy/min, 50 mGy/min in some jurisdictions; follow national rules), image quality (resolution, contrast detail – test objects such as Leeds test objects), ABC function, collimation accuracy, timer function, DAP meter calibration, safety interlocks.
+- **Radiographer daily checks**: equipment start-up, foot switch function, collision sensors, display quality, emergency stop, cleaning, apron condition.
+
+> In India: fluoroscopy and interventional X-ray equipment must be type-approved and licensed by **AERB** through **e-LORA**; installations require layout approval, QA tests at specified intervals, personnel monitoring with TLD badges, and a designated Radiological Safety Officer.
+
+## Summary
+- Fluoroscopy produces real-time images for GI/GU studies, theatre, interventional and cardiac procedures.
+- Equipment: remote-controlled, under-couch, fixed C-arm and mobile C-arm units; image intensifiers (with distortion and vignetting) are being replaced by flat-panel detectors.
+- ABC/ADRC adjusts kVp and mA; magnification and thick patients increase dose rate.
+- Pulsed fluoroscopy, last image hold, fluoro store, collimation, minimal magnification, short screening and correct geometry reduce patient dose.
+- Staff protection: time, distance, shielding, standing on the receptor side, under-couch tube, dosimeters, apron care, pregnancy policies.
+- In theatre: checks, sterility, clear communication, correct orientation and dose recording.
+- QA includes dose rate, image quality, ABC, collimation and timer tests.
+
+## Check your understanding
+1. List four uses of fluoroscopy.
+2. Describe the stages by which an image intensifier converts X-rays into an image.
+3. Give three advantages of flat-panel detectors over image intensifiers.
+4. What is automatic brightness control and how does magnification affect dose?
+5. List six ways to reduce patient dose in fluoroscopy.
+6. On which side of a C-arm is scatter highest, and where should staff stand?
+7. Why is the under-couch tube position preferred with a C-arm?
+8. What does the 5-minute fluoroscopy timer do?
+
+## Answers
+1. Any four: GI contrast studies, GU studies, theatre orthopaedics, interventional/vascular procedures, cardiac catheterisation, myelography, arthrography, videofluoroscopy.
+2. Input phosphor converts X-rays to light; photocathode converts light to electrons; electron lenses accelerate and focus them; output phosphor converts electrons into a bright light image; a camera records it.
+3. Any three: no distortion, uniform brightness, wider dynamic range, smaller/lighter, better image quality at lower dose, cone-beam CT capability.
+4. It adjusts kVp and mA automatically to maintain image brightness; magnification modes increase dose rate.
+5. Any six: minimise time, last image hold, pulsed fluoroscopy, low-dose mode, collimation, avoid magnification, tube far and receptor close, fluoro store instead of acquisitions, remove grid in children, record dose.
+6. On the tube (beam entrance) side; staff should stand on the receptor side.
+7. Scatter is directed mainly downwards, reducing dose to the operator's upper body, thyroid and eyes.
+8. It sounds an alarm after 5 minutes of cumulative fluoroscopy, reminding the operator of the time and dose used.
+
+=== Unit 3 – Fluoroscopy Procedures: Study Notes
+## What you will learn in this unit
+- The radiographer's role in fluoroscopic procedures
+- Upper and lower gastrointestinal contrast studies in detail
+- Videofluoroscopic swallow studies
+- Biliary and post-operative studies (T-tube, ERCP, loopograms)
+- Genitourinary studies
+- Musculoskeletal and spinal procedures (arthrography, myelography)
+- Sialography and other special studies
+- Post-procedure care
+
+> Why this matters to you: in fluoroscopy the radiographer prepares the patient and room, operates the equipment, positions the patient during the study, protects everyone from radiation, and supports the radiologist. Smooth teamwork shortens screening time and improves patient comfort.
+
+(Basic preparation, barium and iodinated contrast agents, contraindications and contrast reactions are covered in the subject "Contrast Studies & Other Imaging Modalities". This unit adds procedural detail.)
+
+## 1. The radiographer's role
+1. **Check the request**: identity, clinical question, justification; previous imaging; contraindications (perforation for barium, allergies, pregnancy, kidney function where iodinated contrast enters the circulation).
+2. **Patient preparation**: fasting, bowel preparation, medicines, consent; explanation of the procedure.
+3. **Room preparation**: contrast media (correct type, concentration and volume, warmed if appropriate), tubes, catheters, syringes, lubricant, gloves, PPE, linen, emergency trolley; equipment checks; protocol settings.
+4. **During the study**: operate the unit (pulsed/low-dose modes, collimation), position and support the patient (tilting the table, turning), acquire images, monitor the patient, keep a record of screening time and dose.
+5. **After the study**: aftercare instructions, cleaning, documentation, images to PACS.
+
+## 2. Upper GI studies
+### 2.1 Barium swallow (oesophagus)
+- **Indications**: dysphagia, suspected stricture, achalasia, pouch (Zenker's diverticulum), reflux, motility disorders, post-surgical leaks (with water-soluble contrast).
+- **Preparation**: usually nil by mouth for about 4–6 hours if the stomach is also examined.
+- **Technique**: patient erect (and/or prone/RAO), swallows barium while images are taken in AP, oblique and lateral projections; rapid sequence or video for the pharynx; a **gas-producing agent** may be used for double contrast.
+- **Water-soluble iodinated contrast** (low-osmolar) is used instead of barium if **perforation or anastomotic leak** is suspected; **avoid high-osmolar agents** (for example meglumine diatrizoate) where there is a risk of **aspiration**, as they can cause pulmonary oedema.
+### 2.2 Barium meal (stomach and duodenum)
+- Largely replaced by endoscopy but still used for some conditions (post-surgical anatomy, hiatus hernia, volvulus, when endoscopy is not possible).
+- **Preparation**: nil by mouth for about 6 hours; no smoking.
+- **Technique**: effervescent granules (gas) and high-density barium for **double contrast**; sometimes an IV smooth-muscle relaxant (hyoscine butylbromide or glucagon – check contraindications such as glaucoma, cardiac disease, phaeochromocytoma); patient rotates to coat the mucosa; multiple projections (supine, prone, obliques, erect).
+### 2.3 Small bowel follow-through and enteroclysis
+- Barium drunk and followed through the small bowel with timed images until it reaches the colon; enteroclysis infuses contrast via a tube. Now largely replaced by **MR enterography** and **CT enterography**.
+### 2.4 Water-soluble contrast follow-through
+- For **adhesional small bowel obstruction**: water-soluble contrast given orally/nasogastrically; abdominal X-ray after a set time (for example 24 hours or per local protocol) – contrast reaching the colon predicts resolution without surgery.
+
+## 3. Videofluoroscopic swallow study (VFSS)
+- A **dynamic assessment of swallowing** performed jointly with a **speech and language therapist**.
+- **Indications**: dysphagia after stroke, head and neck cancer, neurological disease; to identify **aspiration** and safe food consistencies.
+- **Technique**: patient seated upright (lateral position first, then AP); swallows barium mixed with different consistencies (thin liquid, thickened liquid, puree, solid); continuous recording at an adequate frame rate; image from lips to the upper oesophagus.
+- **Safety**: suction available; stop if significant aspiration; keep the study short.
+
+## 4. Lower GI studies
+### 4.1 Barium enema (historical and limited current use)
+- Largely replaced by **CT colonography** and colonoscopy, but the principles remain important.
+- **Preparation**: low-residue diet and **bowel preparation** (laxatives) for 1–2 days; check for contraindications (recent biopsy, toxic megacolon, perforation).
+- **Technique**: rectal tube insertion (patient in left lateral position, consent, dignity), barium followed by air (double contrast), IV relaxant, patient turned through positions; multiple projections.
+### 4.2 Water-soluble contrast enema
+- For suspected **anastomotic leak** after colorectal surgery, **distal obstruction**, **colonic stricture**, before reversal of a stoma, and in neonates (meconium ileus, Hirschsprung's disease).
+### 4.3 Defaecating proctography
+- Evaluates evacuation disorders (rectocele, prolapse, intussusception) – thick barium paste in the rectum, images during evacuation on a commode; strict dignity and privacy measures. MR proctography is an alternative.
+### 4.4 Loopogram / stomagram
+- Contrast injected into a stoma or bowel loop (for example an ileal conduit) to check for leaks or strictures.
+
+## 5. Biliary and pancreatic studies
+| Procedure | Description |
+|---|---|
+| **T-tube cholangiogram** | After bile duct surgery, contrast injected through the T-tube to check for retained stones and leaks before removal |
+| **Endoscopic retrograde cholangiopancreatography (ERCP)** | A gastroenterologist passes an endoscope to the duodenum, cannulates the bile/pancreatic duct and injects contrast under fluoroscopy; therapeutic procedures (stone removal, sphincterotomy, stent placement); radiographer operates the C-arm or fluoroscopy unit; patient usually prone or semi-prone, sedated; radiation protection important for the team |
+| **Percutaneous transhepatic cholangiography (PTC)** | Needle through the liver into the bile ducts under imaging – usually as part of drainage (interventional radiology) |
+| **Operative cholangiography** | During laparoscopic cholecystectomy, contrast injected into the cystic duct with a mobile C-arm |
+- **MRCP** (magnetic resonance cholangiopancreatography) is the non-invasive diagnostic test of choice for most biliary questions.
+
+## 6. Genitourinary studies
+| Procedure | Key points |
+|---|---|
+| **Micturating cystourethrogram (MCU/VCUG)** | Bladder filled with contrast via a catheter; images during voiding; detects **vesicoureteric reflux**, posterior urethral valves (boys); **lowest possible dose** (pulsed fluoroscopy, last image hold, grid removed) because patients are often children; antibiotic prophylaxis per protocol |
+| **Ascending (retrograde) urethrogram** | Contrast injected into the urethral meatus (male) to show strictures or trauma |
+| **Cystogram** | Bladder injury or leak after surgery; CT cystography for trauma |
+| **Hysterosalpingography (HSG)** | Contrast through the cervix to show the uterine cavity and fallopian tube patency (infertility); performed in the **first half of the cycle after menstruation ends (about days 7–10 or per protocol – "10-day rule"/before ovulation)** to avoid irradiating an early pregnancy; check infection history; chaperone; patient lithotomy position |
+| **Nephrostogram** | Contrast through a nephrostomy tube to check drainage and position |
+| **Retrograde pyelography** | In theatre, contrast injected via ureteric catheters during cystoscopy |
+
+## 7. Musculoskeletal and spinal procedures
+- **Arthrography**: injection of contrast (iodinated for X-ray/CT arthrography or dilute gadolinium for **MR arthrography**) into a joint under fluoroscopic or ultrasound guidance – shoulder (labral tears), hip, wrist; **strict aseptic technique**; a mixture of contrast, saline and sometimes local anaesthetic; the patient is then transferred promptly for CT or MRI.
+- **Myelography**: contrast injected into the subarachnoid space (lumbar puncture) to show the spinal canal and nerve roots; now mainly **CT myelography** in patients who cannot have MRI. **Only non-ionic iodinated contrast agents specifically approved for intrathecal use** may be used – **inadvertent intrathecal injection of the wrong contrast (ionic agents or gadolinium in high dose) can be fatal**; double-check the contrast with the radiologist. After the procedure: rest with the head raised as per protocol, fluids, observe for headache and seizures.
+- **Facet joint injections, nerve root blocks, epidural injections**: pain procedures under fluoroscopy or CT; aseptic technique; C-arm positioning.
+- **Vertebroplasty/kyphoplasty**: cement injected into collapsed vertebrae (see Interventional Radiology).
+
+## 8. Sialography, dacryocystography and fistulography
+- **Sialography**: contrast injected into the duct of the parotid or submandibular gland to show stones, strictures, sialectasis; a sialogogue (lemon juice) used to stimulate emptying; ultrasound and MR sialography are alternatives.
+- **Dacryocystography**: contrast into the tear duct system for epiphora (watering eye).
+- **Fistulogram/sinogram**: contrast into a fistula or sinus to show its course (see Contrast Studies subject).
+
+## 9. Post-procedure care
+- **Barium studies**: drink plenty of fluids; stools will be white for a day or two; use laxatives if advised; constipation and rarely **barium impaction** can occur; seek help for abdominal pain, no bowel movement for 2 days, or bleeding.
+- **IV relaxant (hyoscine)**: blurred vision – do not drive until it clears (usually within about 30–60 minutes); seek urgent help for painful red eye (acute glaucoma).
+- **Iodinated contrast**: observe for reactions (about 30 minutes as per policy); hydration.
+- **Invasive procedures** (arthrography, myelography, HSG): observe; infection warning signs; written aftercare.
+- **Sedated patients**: recovery monitoring and discharge with an escort.
+- **Documentation**: contrast type, volume and batch; screening time; DAP; images saved; any complications.
+
+## Summary
+- The radiographer checks requests, prepares patients and rooms, operates equipment, positions patients, minimises dose and gives aftercare.
+- Barium swallow and meal (double contrast, IV relaxant with contraindications); use water-soluble contrast for suspected perforation/leak and avoid high-osmolar agents if aspiration risk.
+- VFSS assesses swallowing with a speech therapist.
+- Lower GI studies: barium enema (largely replaced), water-soluble enema for leaks and obstruction, proctography, loopogram.
+- Biliary studies: T-tube cholangiogram, ERCP, operative cholangiography; MRCP for diagnosis.
+- GU studies: MCU (low dose in children), urethrography, HSG timed to the early cycle.
+- Arthrography (aseptic, then CT/MRI); myelography only with approved intrathecal contrast.
+- Give clear aftercare after barium, relaxants, contrast and invasive procedures.
+
+## Check your understanding
+1. When should water-soluble contrast be used instead of barium, and which agents should be avoided if aspiration is likely?
+2. List three contraindications to hyoscine butylbromide.
+3. Who performs a videofluoroscopic swallow study together with the radiographer, and what is its purpose?
+4. Name three indications for a water-soluble contrast enema.
+5. What is the radiographer's role during ERCP?
+6. When in the menstrual cycle should HSG be performed, and why?
+7. What is the most important safety check before myelography?
+8. What aftercare should be given after a barium study and after hyoscine?
+
+## Answers
+1. When perforation or anastomotic leak is suspected; avoid high-osmolar agents (such as meglumine diatrizoate) where aspiration is possible because they can cause pulmonary oedema.
+2. Any three: glaucoma (angle-closure), significant cardiac disease/tachyarrhythmia, myasthenia gravis, phaeochromocytoma (for glucagon), prostatic enlargement with urinary retention, known allergy.
+3. A speech and language therapist; to assess swallowing dynamically, detect aspiration and identify safe food consistencies.
+4. Any three: suspected anastomotic leak, distal bowel obstruction, colonic stricture, before stoma reversal, neonatal conditions (meconium ileus, Hirschsprung's).
+5. Operating the C-arm/fluoroscopy unit, positioning, minimising dose, saving images, radiation protection for the team and supporting the endoscopist.
+6. In the first part of the cycle after menstruation ends and before ovulation (about days 7–10, per protocol), to avoid irradiating an early pregnancy.
+7. Confirming that the contrast is a non-ionic agent approved for intrathecal use – the wrong agent can be fatal.
+8. Barium: drink plenty of fluids, expect white stools, use laxatives if advised, seek help for pain or no bowel movement. Hyoscine: do not drive until vision is clear; seek urgent help for a painful red eye.
+
+=== Unit 4 – Mammography: Physics and Equipment: Study Notes
+## What you will learn in this unit
+- Breast anatomy relevant to mammography
+- Why mammography needs special equipment
+- Target and filter materials, kVp and focal spot
+- Compression and its benefits
+- Automatic exposure control, grids and magnification
+- Digital mammography, tomosynthesis and contrast-enhanced mammography
+- Dose in mammography
+
+> Why this matters to you: breast cancer is the most commonly diagnosed cancer in women worldwide. Mammography can find it early – often before a lump is felt – but only if images show very subtle differences in soft tissue and tiny calcifications at a low dose. This needs dedicated equipment and skilled radiographers.
+
+## 1. Breast anatomy
+- The breast lies on the **pectoralis major** muscle, extending from about the 2nd to 6th rib and from the sternum to the mid-axillary line, with the **axillary tail (tail of Spence)** extending towards the axilla.
+- **Tissues**: glandular tissue (lobes, lobules, ducts – about 15–20 lobes), fibrous tissue (Cooper's ligaments) and **fat**.
+- **Breast density**: varies with age, hormones and genetics – dense (glandular) breasts are more common in younger women and make cancers harder to see; fatty breasts (more common after menopause) are easier to image.
+- **Quadrants**: upper outer (UOQ – most breast tissue and most cancers), upper inner, lower outer, lower inner; plus the retroareolar region and axillary tail.
+- **Lymphatic drainage**: mainly to the **axillary lymph nodes** (about 75 %), also internal mammary nodes.
+- **Nipple–areola complex** and the **inframammary fold (IMF)**.
+
+## 2. Why special equipment?
+- Breast tissues (glandular, fibrous, fat, tumour) have **very similar attenuation**; cancers differ only slightly from normal glandular tissue.
+- **Microcalcifications** (sometimes less than 0.1–0.2 mm) need **very high spatial resolution**.
+- Radiation dose must be **low** because many healthy women are screened repeatedly.
+- **Solution**: **low kVp** (more photoelectric absorption, more contrast), special target and filter materials, small focal spots, compression, dedicated detectors.
+
+## 3. X-ray tube, target and filters
+| Feature | Mammography | General radiography |
+|---|---|---|
+| **kVp** | About **25–35 kVp** | 50–120 kVp |
+| **Target (anode) material** | **Molybdenum (Mo)**, **rhodium (Rh)** or **tungsten (W)** | Tungsten |
+| **Filter** | Mo, Rh, silver (Ag) or aluminium (Al) | Aluminium |
+| **Tube window** | **Beryllium** (low attenuation of low-energy photons) | Glass/metal |
+| **Focal spot** | **0.3 mm (contact) and 0.1 mm (magnification)** | 0.6–1.2 mm |
+| **SID** | About 65–70 cm | 100–180 cm |
+- **Target–filter combinations**: Mo/Mo, Mo/Rh, Rh/Rh, W/Rh, W/Ag – chosen (often automatically) according to breast thickness and density; the filter removes low-energy photons that add dose without contributing to the image, and high-energy photons above the K-edge, producing a beam rich in **characteristic radiation** ideal for breast contrast. Modern digital systems commonly use **tungsten targets** with Rh or Ag filters, which reduce dose.
+- **Heel effect** is used deliberately: the **cathode side is placed towards the chest wall** (thicker part of the breast receives more intense radiation).
+- The tube is angled so that the central ray is at the **chest wall edge** – so tissue at the chest wall is not missed.
+
+## 4. Compression
+- A **compression paddle** flattens the breast (typically about 10–20 daN / 100–200 N force, adjusted to the woman's tolerance and breast composition – follow local protocol).
+- **Benefits**:
+  1. **Reduces breast thickness** → less radiation dose and less scatter.
+  2. **Spreads overlapping tissues** → lesions are easier to see.
+  3. **Immobilises** the breast → less motion blur.
+  4. **Makes thickness more uniform** → more even exposure.
+  5. Brings tissue **closer to the detector** → less geometric unsharpness and magnification.
+- **Communication**: explain why compression is needed, apply it gradually, keep it as brief as possible, release automatically after exposure, and respect the woman's control (she can ask to stop).
+
+## 5. Automatic exposure control (AEC), grid and magnification
+- **AEC** in mammography sets exposure (and often target/filter and kVp) according to breast density and thickness – detectors are under the breast at the densest area (some systems detect automatically).
+- **Grids**: moving grids (or cellular grids) with low ratio (about 4:1–5:1) for contact views to reduce scatter; **no grid** for magnification views (air gap reduces scatter).
+- **Magnification views**: the breast is raised on a magnification platform (about 1.5–2× magnification) with the **0.1 mm focal spot**; used to assess **microcalcifications** and margins; higher dose.
+- **Spot (localised) compression**: small paddle to spread tissue in a specific area – helps distinguish true lesions from overlapping tissue.
+
+## 6. Digital mammography and advanced techniques
+- **Full-field digital mammography (FFDM)**: flat-panel detectors (amorphous selenium direct conversion is common) – high resolution, wide dynamic range, image processing, CAD/AI support, PACS storage. Has replaced film–screen mammography.
+- **Digital breast tomosynthesis (DBT, "3D mammography")**: the tube moves through a small arc (about 15–50° depending on manufacturer), taking multiple low-dose projections reconstructed into thin slices – reduces **tissue overlap**, improves cancer detection and reduces recalls, especially in dense breasts; a **synthetic 2D** image can be generated to avoid an extra 2D exposure.
+- **Contrast-enhanced mammography (CEM)**: iodinated contrast injected intravenously; low- and high-energy images subtracted to show areas of increased blood supply (similar information to breast MRI) – requires contrast safety screening.
+- **Breast ultrasound**: for palpable lumps, dense breasts, younger women, and to guide biopsy.
+- **Breast MRI**: high-risk screening (for example BRCA carriers), assessing extent of cancer, implants.
+- **Image-guided biopsy**: ultrasound-guided core biopsy; **stereotactic** or tomosynthesis-guided vacuum-assisted biopsy for calcifications; wire or marker localisation before surgery.
+- **Artificial intelligence (AI)** tools are increasingly used to assist reading in screening programmes.
+
+## 7. Dose in mammography
+- The dose quantity used is the **mean glandular dose (MGD)** – the average dose to the glandular tissue, the most radiosensitive part.
+- Typical MGD for a standard two-view examination of an average breast is about **1–2 mGy per view** (national limits and reference levels apply, for example about 2.5–3 mGy per view for a standard breast in many QA protocols).
+- **Benefit–risk**: for women in the recommended screening age groups, the benefit of early detection greatly outweighs the very small radiation risk; risk is higher at younger ages, which is one reason screening starts at around 40–50 years.
+- **Dose reduction**: adequate compression, correct target/filter selection, AEC, avoiding repeats through good positioning, regular QA.
+
+## Summary
+- Breast tissues have similar attenuation; microcalcifications are tiny; dose must be low – so mammography uses low kVp (25–35), Mo/Rh/W targets with matched filters, beryllium windows, small focal spots and dedicated detectors.
+- Heel effect: cathode towards the chest wall.
+- Compression reduces dose and scatter, separates tissues, immobilises, evens thickness and improves sharpness.
+- AEC, low-ratio grids for contact views; magnification without a grid with a 0.1 mm focal spot; spot compression.
+- FFDM, DBT, CEM, ultrasound, MRI and image-guided biopsy are used in breast imaging.
+- Dose is measured as mean glandular dose, about 1–2 mGy per view.
+
+## Check your understanding
+1. Why does mammography use a low kVp?
+2. Name three target materials and why a beryllium window is used.
+3. Why is the cathode positioned towards the chest wall?
+4. List five benefits of compression.
+5. When is a magnification view used, and what focal spot is used?
+6. What is digital breast tomosynthesis and what are its advantages?
+7. What dose quantity is used in mammography and what is a typical value?
+
+## Answers
+1. To increase photoelectric absorption and therefore contrast between breast tissues of similar density.
+2. Molybdenum, rhodium and tungsten; beryllium absorbs very few low-energy photons, allowing the soft X-rays needed for breast imaging to pass.
+3. To use the heel effect – the more intense radiation on the cathode side penetrates the thicker tissue at the chest wall.
+4. Reduces dose and scatter, spreads overlapping tissue, immobilises the breast, makes thickness uniform, brings tissue closer to the detector for sharpness.
+5. To assess microcalcifications and lesion margins in detail; the 0.1 mm focal spot (without a grid).
+6. A technique in which multiple low-dose images over a small arc are reconstructed into slices; it reduces tissue overlap, improves cancer detection and reduces recalls, especially in dense breasts.
+7. Mean glandular dose; about 1–2 mGy per view for an average breast.
+
+=== Unit 5 – Mammography: Positioning, Screening and Quality: Study Notes
+## What you will learn in this unit
+- Preparing and communicating with the woman
+- Standard projections: craniocaudal (CC) and mediolateral oblique (MLO)
+- Supplementary projections
+- Image evaluation criteria
+- Imaging women with implants, men and patients with special needs
+- Breast screening programmes and BI-RADS reporting
+- Quality assurance in mammography
+
+> Why this matters to you: in mammography, positioning is everything. A small cancer at the back of the breast may be missed if the pectoral muscle and posterior tissue are not included. The radiographer's skill and sensitivity directly affect whether cancers are found early.
+
+## 1. Preparation and communication
+- **Before the examination**:
+  - Confirm identity; check the request (screening or symptomatic), previous mammograms (for comparison), breast surgery, implants, HRT, family history, symptoms (lump, pain, nipple discharge, skin changes) and their location.
+  - Ask about pregnancy and breastfeeding.
+  - Ask the woman to avoid **deodorant, talcum powder and creams** on the breasts and axillae on the day – they can mimic **calcifications**.
+  - Undress to the waist in privacy; gown opening to the front.
+- **Communication**: female radiographers are commonly preferred in many settings; explain each step and why compression is needed; reassure that compression lasts only a few seconds; allow the woman to say if it is too painful; respect cultural sensitivities; maintain dignity.
+- **Visual inspection**: note scars, moles, skin lesions (may appear on images); use **skin markers** (for example linear markers for scars, small metal markers for palpable lumps and nipples, as per protocol).
+- **Timing**: for premenopausal women with tender breasts, the week after menstruation is usually more comfortable.
+
+## 2. Standard projections
+### 2.1 Craniocaudal (CC)
+- **Beam direction**: from above downwards (cranial to caudal), receptor below the breast.
+- **Positioning**:
+  1. Woman stands facing the unit, head turned away from the side being examined.
+  2. **Elevate the inframammary fold** to its natural mobility limit; set the receptor height at the elevated IMF.
+  3. Pull the breast forward onto the receptor, **nipple in profile** and centred, breast in the midline of the receptor.
+  4. Bring in medial tissue; lift the opposite breast onto the corner of the receptor if needed.
+  5. Ask the woman to relax the shoulder down; smooth the skin from the lateral side.
+  6. Apply compression gradually while holding the breast forward, sliding the hand out.
+- **Shows**: medial tissue well, central and lateral tissue; ideally a small portion of the pectoral muscle at the posterior edge.
+### 2.2 Mediolateral oblique (MLO)
+- **The most important single projection** – shows the most breast tissue, including the upper outer quadrant and axillary tail.
+- **Beam direction**: from superomedial to inferolateral; the C-arm is angled about **30–60°** (commonly about 45°) **parallel to the pectoralis major muscle** – steeper for tall, thin women; less steep for shorter, larger women.
+- **Positioning**:
+  1. Angle the unit to match the slope of the pectoral muscle.
+  2. Woman faces the unit; arm of the side being imaged rests on the receptor's top edge with the elbow flexed, the **corner of the receptor in the axilla** behind the pectoral muscle.
+  3. Lift the breast up and out, bringing posterior and lateral tissue onto the receptor; **open the inframammary fold**.
+  4. Nipple in profile if possible.
+  5. Apply compression gradually; the paddle's upper corner sits just below the clavicle.
+- **Shows**: pectoral muscle down to the level of the nipple (posterior nipple line), the axillary tail, the inframammary fold, all breast tissue.
+
+## 3. Supplementary projections
+| Projection | Use |
+|---|---|
+| **True lateral (ML or LM, 90°)** | Localise a lesion seen on one view; show air-fluid or milk of calcium levels; for wire localisation; triangulation |
+| **Spot (focal) compression** | Distinguish a real lesion from overlapping tissue; better visualisation of margins |
+| **Magnification** | Microcalcifications, margins |
+| **Exaggerated craniocaudal (XCCL)** | Lateral (or medial) tissue not included on the CC – rotate the woman to bring outer tissue onto the receptor |
+| **Cleavage view (valley view)** | Deep medial tissue near the sternum |
+| **Rolled views** | Separate superimposed tissue, confirm a lesion |
+| **Tangential view** | Skin lesions or palpable lumps profiled |
+| **Axillary tail (Cleopatra) view** | Axillary tail tissue |
+| **Implant displaced views (Eklund technique)** | See below |
+
+## 4. Image evaluation criteria
+### 4.1 MLO image
+- Pectoral muscle visible to the level of the **posterior nipple line** (PNL) or below, with a convex anterior border and appropriate width.
+- Inframammary fold open and visible.
+- Nipple in profile.
+- All breast tissue included; no skin folds.
+- Correct exposure, no movement blur, correct markers and labels.
+- Images of both breasts **symmetrical** (mirror images when displayed back-to-back).
+### 4.2 CC image
+- Nipple in profile and centred (or slightly medial/lateral).
+- Medial tissue included; as much lateral tissue as possible.
+- **PNL measurement**: the length of the posterior nipple line on the CC should be within about **1 cm** of its length on the MLO – confirms adequate posterior tissue.
+- Pectoral muscle seen at the posterior edge in some women.
+### 4.3 Image quality grading
+- Many programmes use systems such as **PGMI** (Perfect, Good, Moderate, Inadequate) to audit image quality; **inadequate** images should be repeated.
+### 4.4 Common positioning faults
+- **Pectoral muscle too narrow or concave** (MLO) – arm or shoulder tense, wrong angle.
+- **Sagging breast ("camel nose")** – breast not lifted up and out.
+- **Skin folds** – smooth tissue before compression.
+- **Nipple not in profile**.
+- **Missing posterior tissue** on CC – receptor too high or tissue not pulled forward.
+- **Movement blur** – inadequate compression, long exposure, the woman moving.
+- **Artefacts** – deodorant, hair, chin, opposite breast, shoulder.
+
+## 5. Special situations
+### 5.1 Breast implants
+- Implants (silicone or saline) are radiopaque and hide tissue.
+- **Standard views** (CC and MLO) with the implant included, using **manual exposure** (AEC may be fooled) and reduced compression.
+- **Implant displaced (Eklund) views**: the implant is pushed back towards the chest wall while breast tissue is pulled forward and compressed – showing more tissue. Typically **four views per breast** (two with implant, two displaced).
+- Ask about implant type and any concerns about rupture; **MRI** assesses implant integrity.
+### 5.2 Men
+- Gynaecomastia and male breast cancer (about 1 % of breast cancers) – mammography may be performed with adapted positioning; ultrasound often first.
+### 5.3 Women with disabilities or limited mobility
+- Seated mammography (wheelchair-accessible units), adaptations of angle and position, extra time, help from carers; never force positions; document limitations.
+### 5.4 Post-surgical and post-radiotherapy breasts
+- Scars, skin thickening, reduced compressibility; markers on scars; gentle technique.
+### 5.5 Pregnancy and breastfeeding
+- Ultrasound is first-line for lumps in pregnancy; mammography can be performed with justification. Breastfeeding women should feed or express before the examination (breasts are denser).
+
+## 6. Breast screening programmes and reporting
+### 6.1 Screening
+- **Purpose**: detect breast cancer early in women without symptoms, when treatment is more effective and less extensive.
+- **WHO position**: organised, population-based mammography screening every 2 years is recommended for women aged **50–69** in well-resourced settings; in limited-resource settings, early diagnosis programmes (awareness and **clinical breast examination**) are emphasised.
+- Many countries screen from age 40, 45 or 50 to 69–74 at 1–3-year intervals (for example the UK NHS Breast Screening Programme screens women aged 50–71 every 3 years; US guidance (USPSTF 2024) recommends biennial screening for women aged 40–74).
+- **Benefits**: reduced breast cancer mortality. **Harms**: false positives and recalls, anxiety, overdiagnosis (finding cancers that would never have caused harm), small radiation risk, discomfort. Women should receive balanced information.
+- **Double reading** (two readers), arbitration and recall assessment clinics; quality targets for recall rates and cancer detection rates.
+### 6.2 BI-RADS
+- The **American College of Radiology Breast Imaging Reporting and Data System (BI-RADS)** standardises reporting:
+| Category | Meaning | Action |
+|---|---|---|
+| **0** | Incomplete – needs additional imaging or prior images | Further imaging |
+| **1** | Negative | Routine screening |
+| **2** | Benign finding | Routine screening |
+| **3** | Probably benign (≤ 2 % malignancy) | Short-interval follow-up (for example 6 months) |
+| **4** (A, B, C) | Suspicious (> 2 % to < 95 %) | Biopsy |
+| **5** | Highly suggestive of malignancy (≥ 95 %) | Biopsy and treatment planning |
+| **6** | Known biopsy-proven malignancy | Treatment |
+- **Breast density** is also reported in four categories (a – almost entirely fatty, b – scattered fibroglandular, c – heterogeneously dense, d – extremely dense).
+
+> In India: there is no nationwide population-based mammography screening programme; under the National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD), women aged 30 years and above are screened for breast cancer through **clinical breast examination** at Ayushman Arogya Mandirs (health and wellness centres), with referral for mammography and ultrasound when abnormal. Mammography units are regulated by AERB.
+
+## 7. Quality assurance in mammography
+- Mammography has some of the most detailed QA programmes in radiology (for example European guidelines, US MQSA, national programmes).
+| Frequency | Test (examples) | Who |
+|---|---|---|
+| **Daily** | Detector/flat-field check, phantom image or system test, monitor check, visual inspection, cleaning | Radiographer |
+| **Weekly** | Phantom image quality (artefacts, signal-to-noise, contrast-to-noise), AEC consistency | Radiographer |
+| **Monthly / quarterly** | Compression force and thickness indicator accuracy, repeat/reject analysis, visual checklist | Radiographer |
+| **Annually / at installation** | kVp accuracy, half-value layer, AEC performance across thicknesses, MGD, spatial resolution, collimation and chest wall alignment, monitor calibration | Medical physicist |
+- **Reject and repeat analysis**, peer review of positioning (PGMI), and continuing education of radiographers maintain standards.
+- **Monitors**: high-resolution (5-megapixel) grey-scale reporting monitors calibrated to the DICOM grey-scale standard display function.
+
+## Summary
+- Prepare carefully: history, previous images, no deodorant, privacy, clear explanation, markers.
+- CC: elevate the IMF, pull breast forward, nipple in profile, include medial tissue.
+- MLO: angle parallel to the pectoral muscle (about 45°), corner in the axilla, lift breast up and out, pectoral muscle to PNL, IMF open.
+- Supplementary views: true lateral, spot compression, magnification, XCCL, cleavage, rolled, tangential, implant displaced (Eklund).
+- Evaluate images: pectoral muscle, PNL within 1 cm, nipple in profile, no folds, symmetry; grade with PGMI.
+- Adapt for implants, men, disability and post-surgical breasts.
+- Screening: WHO recommends biennial screening 50–69 in well-resourced settings; benefits and harms; BI-RADS categories 0–6 and density a–d.
+- QA: daily, weekly, monthly radiographer tests and annual physicist tests.
+
+## Check your understanding
+1. Why should women avoid deodorant before mammography?
+2. Describe the key steps in positioning a CC projection.
+3. Why is the MLO considered the most important single view, and at what angle is it taken?
+4. List four criteria for a well-positioned MLO.
+5. What is the PNL rule?
+6. Describe the Eklund technique.
+7. What are the WHO recommendations for mammography screening?
+8. What do BI-RADS categories 0, 3 and 5 mean?
+
+## Answers
+1. Deodorants and powders often contain metallic particles (aluminium) that can mimic calcifications.
+2. Elevate the inframammary fold and set the receptor at that height, pull the breast forward, nipple in profile and centred, include medial tissue, relax the shoulder, smooth the skin, compress gradually.
+3. It shows the most breast tissue, including the upper outer quadrant and axillary tail; angled about 30–60° (commonly 45°) parallel to the pectoral muscle.
+4. Pectoral muscle visible to the level of the posterior nipple line with a convex border, IMF open, nipple in profile, no skin folds, all tissue included, symmetrical.
+5. The posterior nipple line length on the CC should be within about 1 cm of its length on the MLO, confirming adequate posterior tissue on the CC.
+6. The implant is displaced backwards against the chest wall while the breast tissue is pulled forward and compressed, showing more tissue; usually in addition to standard views.
+7. Organised population-based screening every 2 years for women aged 50–69 in well-resourced settings; in limited-resource settings, early diagnosis through awareness and clinical breast examination.
+8. 0 – incomplete, needs further imaging; 3 – probably benign, short-interval follow-up; 5 – highly suggestive of malignancy, biopsy.
+
+=== Practical Guide – Advanced Radiographic Techniques
+## How to use this guide
+Practise each skill on phantoms and in simulation, then in the imaging department, theatre and breast unit under the supervision of your trainer or senior radiographer. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Advanced positioning
+- ★ Performs a horizontal beam lateral hip and knee correctly without moving the injured limb.
+- ★ Performs a full scaphoid series and a second shoulder projection for suspected dislocation.
+- Performs at least four specialised projections (for example axial calcaneus, skyline patella, intercondylar notch, radial head, odontoid).
+- Performs weight-bearing knee and foot projections safely.
+- Performs a long-length (spine or leg) examination with stitching and a ruler.
+- Positions a patient correctly for an OPG and identifies positioning errors.
+- ★ Critiques images systematically and decides when additional projections are needed.
+
+## 2. Fluoroscopy procedures
+- ★ Prepares the fluoroscopy room, equipment, contrast and emergency equipment for a GI or GU study.
+- ★ Operates the fluoroscopy unit using pulsed fluoroscopy, last image hold, collimation and minimal magnification, and records screening time and DAP.
+- Assists in at least three different fluoroscopic procedures (for example barium swallow, water-soluble contrast study, MCU, HSG, arthrogram).
+- ★ Operates a mobile C-arm in theatre: positioning, sterile draping, image orientation, communication and radiation protection of staff.
+- Gives correct aftercare instructions after barium, hyoscine and contrast studies.
+
+## 3. Mammography positioning
+- ★ Prepares and communicates with the woman sensitively, including explanation of compression.
+- ★ Positions the CC and MLO projections correctly on a phantom/model and, under supervision, on clients.
+- Performs at least two supplementary projections (for example spot compression, true lateral, XCCL).
+- ★ Evaluates mammograms using the PNL rule and PGMI criteria and identifies positioning faults.
+- Describes the Eklund implant-displaced technique.
+- Performs daily and weekly mammography QA tests and records results.
+
+## Self-check: am I ready?
+- I can adapt projections safely for trauma and immobile patients and use specialised projections when needed.
+- I operate fluoroscopic equipment with the lowest reasonable dose and protect staff and patients.
+- I support fluoroscopic procedures and give correct aftercare.
+- I position for mammography accurately and sensitively, evaluate image quality and perform routine QA.

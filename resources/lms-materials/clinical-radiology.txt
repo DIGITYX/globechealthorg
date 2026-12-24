@@ -1,0 +1,721 @@
+SUBJECT: Clinical Radiology
+
+=== Unit 1 – Principles of Image Interpretation: Study Notes
+## What you will learn in this unit
+- The radiographer's role in image interpretation and preliminary comments
+- How each modality creates contrast: X-ray, CT, MRI, ultrasound, nuclear medicine
+- Orientation and display conventions for radiographs and cross-sectional images
+- CT numbers (Hounsfield units) and windowing
+- MRI sequences (T1, T2, FLAIR, DWI) – how to recognise them
+- Ultrasound terminology
+- A systematic approach to every image and how to present a case
+
+> Why this matters to you: radiographers are often the first professionals to see an image. Being able to recognise normal anatomy and common abnormalities helps you judge image adequacy, take extra views when needed, flag urgent findings and, where your service allows, contribute preliminary clinical evaluations.
+
+## 1. The radiographer's role in interpretation
+- **Image adequacy**: does the image answer the clinical question? Is anatomy included? Are further projections needed?
+- **Recognising abnormalities**: to tailor the examination (for example adding a horizontal beam lateral when a fat–fluid level is suspected) and to **escalate urgent findings**.
+- **Preliminary clinical evaluation / "red dot" or comment systems**: in many countries trained radiographers add a short written comment on emergency images to support the emergency team; some advanced-practice radiographers formally **report** plain films or perform specific examinations after postgraduate training.
+- **Scope of practice**: the formal diagnostic report is produced by the radiologist (or an authorised reporting practitioner). Never give a diagnosis to a patient outside your scope; always follow local protocols.
+
+## 2. How each modality creates contrast
+| Modality | What creates contrast | Bright | Dark |
+|---|---|---|---|
+| **Plain X-ray** | Differences in **attenuation** (density and atomic number) | Metal, bone, calcium, contrast | Air, fat |
+| **CT** | Attenuation, measured as **Hounsfield units (HU)** | High HU (bone, contrast, acute blood) | Low HU (air, fat, fluid) |
+| **MRI** | Proton density and tissue **relaxation times (T1, T2)**, flow, diffusion | Depends on sequence (e.g. fat bright on T1; fluid bright on T2) | Depends on sequence; cortical bone, air and calcium are dark on most sequences |
+| **Ultrasound** | **Reflection** of sound at interfaces of different acoustic impedance | **Hyperechoic** (bright) – bone surface, calcification, fat, gas | **Anechoic** (black) – simple fluid |
+| **Nuclear medicine** | **Uptake** of a radiopharmaceutical (function) | "Hot spots" – increased uptake | "Cold spots" – reduced uptake |
+
+## 3. Orientation and display conventions
+- **Radiographs**: displayed as if the patient is facing you in the **anatomical position** – the patient's **right is on the viewer's left**. Lateral images are displayed as if viewed from the side of the marker per local convention.
+- **Axial CT and MRI**: viewed **from the feet** ("looking up from the patient's feet") – the patient's right is on the viewer's left; anterior at the top.
+- **Coronal**: as if facing the patient; **sagittal**: anterior usually on the left of the screen.
+- **Markers and annotations**: always check side markers, projection labels and orientation – incorrect orientation can lead to wrong-side surgery.
+- **Ultrasound**: on longitudinal images the patient's head is usually on the left of the screen; on transverse images the patient's right is on the left.
+
+## 4. CT numbers and windowing
+### 4.1 Hounsfield units (HU)
+| Tissue | Approximate HU |
+|---|---|
+| Air | −1000 |
+| Lung | about −700 to −900 |
+| Fat | about −50 to −100 |
+| Water | **0** |
+| Simple fluid (cyst, CSF) | 0 to +20 |
+| Soft tissue, muscle | +30 to +60 |
+| Acute blood (clot) | +50 to +80 (brighter than brain) |
+| Contrast-enhanced vessels | +150 to +400 or more |
+| Bone (cortical) | +700 to +3000 |
+| Metal | > +3000 (with streak artefacts) |
+### 4.2 Windowing
+- The screen shows a limited range of grey shades, so a **window** is chosen:
+  - **Window level (WL / centre)**: the HU value at the middle of the grey scale.
+  - **Window width (WW)**: the range of HU displayed; values above appear white, below appear black.
+- **Narrow window** = high contrast between similar tissues (brain); **wide window** = see a large range (lung, bone).
+| Window | Typical WL / WW | Use |
+|---|---|---|
+| **Brain** | 40 / 80 | Brain parenchyma, haemorrhage |
+| **Subdural** | 50–100 / 200–300 | Thin subdural collections next to bone |
+| **Soft tissue (abdomen/mediastinum)** | 40–50 / 350–400 | Organs, vessels, lymph nodes |
+| **Liver** | 60–80 / 150 | Subtle liver lesions |
+| **Lung** | −600 / 1500 | Lung parenchyma, nodules, pneumothorax |
+| **Bone** | 400–600 / 1500–2000 | Fractures, bone lesions |
+- **Phases of contrast-enhanced CT**: non-contrast, **arterial** (about 15–35 seconds), **portal venous** (about 60–70 seconds – standard abdominal phase), **delayed/excretory** (minutes – urinary tract). CT angiography is timed to the arterial peak (bolus tracking).
+
+## 5. MRI sequences – recognising them
+| Sequence | Fluid (CSF, urine, oedema) | Fat | Uses |
+|---|---|---|---|
+| **T1-weighted** | **Dark** | **Bright** | Anatomy; fat; subacute blood; with gadolinium – enhancement (bright) |
+| **T2-weighted** | **Bright** | Bright (intermediate on some sequences) | Pathology (oedema, fluid, inflammation) |
+| **FLAIR** (fluid-attenuated inversion recovery) | Free fluid **dark**, but oedema and lesions bright | — | Brain – periventricular lesions (MS), oedema |
+| **STIR / fat-saturated T2** | Bright | **Suppressed (dark)** | Bone marrow oedema, inflammation, MSK |
+| **DWI (diffusion-weighted)** with ADC map | — | — | **Acute stroke** (bright on DWI, dark on ADC), abscess, cellular tumours |
+| **Gradient echo / SWI** | — | — | Blood products and calcium (dark "blooming") – microbleeds |
+- **Tip**: look at the CSF or bladder – if it is **white, it is likely T2**; if **dark, T1** (or FLAIR in the brain).
+
+## 6. Ultrasound terminology
+| Term | Meaning | Examples |
+|---|---|---|
+| **Anechoic** | No echoes – black | Simple cyst, bladder, gallbladder, vessels |
+| **Hypoechoic** | Fewer echoes than surrounding tissue – darker | Many tumours, lymph nodes, muscle |
+| **Isoechoic** | Same as surrounding tissue | Some lesions |
+| **Hyperechoic / echogenic** | More echoes – brighter | Fat, fibrous tissue, calcification, gas |
+| **Posterior acoustic shadowing** | Dark band behind a strongly reflecting/attenuating structure | **Gallstones, kidney stones**, bone, gas |
+| **Posterior acoustic enhancement** | Brighter area behind a fluid-filled structure | **Cysts**, bladder |
+| **Doppler** | Shows blood flow (colour and spectral) | Vessels, DVT, vascularity of lesions |
+
+## 7. A systematic approach to every image
+1. **Patient and examination details**: name, age, date, examination, projection, side markers; compare with **previous imaging**.
+2. **Technical adequacy**: anatomy included, positioning, exposure/windowing, artefacts, phase of contrast.
+3. **Systematic review** of all structures (use a checklist for each body area – later units).
+4. **Review areas** ("hidden areas" where abnormalities are often missed).
+5. **Describe abnormalities**: location, size, shape, margins, density/signal/echogenicity, number, effect on surrounding structures, change from previous images.
+6. **Satisfaction of search** error: after finding one abnormality, **keep looking** – there may be more (for example a second fracture).
+7. **Clinical correlation**: relate findings to the clinical question.
+8. **Act**: urgent findings → escalate immediately according to protocol.
+### 7.1 Describing a lesion – vocabulary
+- **Size**: in mm or cm, in two or three dimensions.
+- **Shape**: round, oval, lobulated, irregular, spiculated.
+- **Margins**: well defined, ill defined.
+- **Density / attenuation / signal / echogenicity**.
+- **Internal features**: calcification, fat, fluid, gas, cavitation.
+- **Enhancement** after contrast.
+- **Effect**: mass effect, displacement, invasion, obstruction.
+
+## 8. Presenting a case (case discussion format)
+1. **Clinical history**: age, sex, presenting complaint, relevant history (the question being asked).
+2. **Examination**: modality, projections or sequences, contrast phase.
+3. **Technical quality**.
+4. **Findings**: positive findings and important negative findings.
+5. **Summary / impression**: the most likely explanation (with differential diagnosis where appropriate).
+6. **Recommendations**: further imaging or action.
+7. **Learning points**: anatomy, technique and patient care lessons.
+- **Example**: "A 72-year-old woman fell onto her outstretched right hand. PA and lateral right wrist were obtained; both adequate. There is a transverse fracture of the distal radial metaphysis with dorsal angulation and impaction, consistent with a Colles' fracture. The ulnar styloid is also fractured. No dislocation. Learning point: in older patients with FOOSH injuries, check the scaphoid, radial head and ulnar styloid too."
+
+## Summary
+- Radiographers judge adequacy, recognise abnormalities, escalate urgent findings and may give preliminary comments within protocols.
+- Contrast: attenuation (X-ray, CT in HU), relaxation (MRI), reflection (ultrasound), uptake (nuclear medicine).
+- Radiographs and axial images: the patient's right on the viewer's left.
+- Know HU values (air −1000, fat negative, water 0, blood 50–80, bone high) and window settings (brain, soft tissue, lung, bone).
+- MRI: fluid dark on T1, bright on T2; FLAIR suppresses free fluid; STIR suppresses fat; DWI shows acute stroke.
+- Ultrasound: anechoic fluid with posterior enhancement; stones cause shadowing.
+- Use a systematic approach, beware satisfaction of search, and present cases in a structured way.
+
+## Check your understanding
+1. Give three ways the radiographer contributes to image interpretation.
+2. How are axial CT images orientated?
+3. State the approximate HU values of air, fat, water, acute blood and bone.
+4. What window would you use to look for a pneumothorax on CT, and why?
+5. How can you tell if an MRI brain image is T1- or T2-weighted?
+6. What does posterior acoustic shadowing indicate?
+7. What is satisfaction of search?
+8. List the parts of a structured case presentation.
+
+## Answers
+1. Any three: checking adequacy and adding projections, recognising abnormalities, escalating urgent findings, preliminary clinical evaluation comments.
+2. As if viewed from the patient's feet – the patient's right on the viewer's left, anterior at the top.
+3. Air −1000, fat about −50 to −100, water 0, acute blood about +50 to +80, bone +700 or more.
+4. A lung window (about WL −600, WW 1500), because it displays a wide range of low densities, separating air from lung tissue.
+5. Look at the CSF: dark on T1, bright on T2 (and dark on FLAIR).
+6. A strongly reflecting or attenuating structure such as a stone, calcification, bone or gas.
+7. Stopping the search after finding one abnormality and missing others.
+8. Clinical history, examination details, technical quality, findings, summary/impression, recommendations, learning points.
+
+=== Unit 2 – Radiology of the Chest and Cardiovascular System: Study Notes
+## What you will learn in this unit
+- Normal radiological anatomy of the chest on PA and lateral radiographs
+- A systematic approach to the chest X-ray
+- Review (hidden) areas
+- Normal chest anatomy on CT
+- Cardiac and vascular imaging overview
+- Case discussions of common chest presentations
+
+> Why this matters to you: you will take thousands of chest radiographs. Knowing normal anatomy thoroughly is the only way to recognise when something is abnormal – and to know when the image is technically inadequate.
+
+## 1. Normal radiological anatomy – PA chest
+| Structure | Normal appearance |
+|---|---|
+| **Trachea** | Midline air column; slight deviation to the right at the aortic knuckle is normal |
+| **Carina** | Bifurcation at about T4–T5; angle about 60–75° |
+| **Main bronchi** | Right is shorter, wider and more vertical than left (hence aspiration and ETT misplacement to the right) |
+| **Hila** | Pulmonary arteries and veins (mainly); **left hilum usually slightly higher** than the right; similar size and density |
+| **Heart borders** | Right border: **right atrium**; left border: **aortic knuckle (arch), pulmonary trunk, left atrial appendage, left ventricle** |
+| **Mediastinum** | Width less than about 8 cm on a PA film at the level of the aortic knuckle (varies with projection) |
+| **Diaphragm** | Right hemidiaphragm usually about 1–2 cm higher than the left (liver below); domes smooth; sharp costophrenic angles |
+| **Lungs** | Vessel markings extend to near the periphery and are larger in the lower zones on an erect film; **horizontal fissure** sometimes visible on the right |
+| **Lung zones** | Upper, middle and lower zones (divided by lines through the anterior ends of the 2nd and 4th ribs) – used for description, not lobes |
+| **Bones** | Clavicles, scapulae (should be rotated out of the lung fields), ribs (posterior ribs horizontal, anterior ribs slope downward), spine |
+| **Soft tissues** | Breast shadows, nipples (may mimic nodules), axillae, neck |
+| **Below the diaphragm** | Gastric air bubble (left), liver (right) |
+### 1.1 Lobes and fissures
+- **Right lung**: upper, middle and lower lobes, separated by the **horizontal (minor)** and **oblique (major)** fissures.
+- **Left lung**: upper (including the **lingula**) and lower lobes, separated by the oblique fissure.
+- On a PA film, lower lobes extend far up posteriorly – a lower-zone opacity may be in the lower **or** middle/lingula lobe. The **lateral** view helps.
+- **Silhouette sign** localisation:
+| Border lost | Likely lobe |
+|---|---|
+| Right heart border | Right middle lobe |
+| Left heart border | Lingula |
+| Right hemidiaphragm | Right lower lobe |
+| Left hemidiaphragm | Left lower lobe |
+| Aortic knuckle | Left upper lobe (apicoposterior) |
+| Right paratracheal stripe / upper mediastinum | Right upper lobe |
+
+## 2. Normal lateral chest
+- **Retrosternal air space**: clear lucent area behind the sternum (filled in by anterior mediastinal masses; enlarged in emphysema).
+- **Retrocardiac space**: lucent; vertebral bodies should become **darker (more lucent) towards the diaphragm** ("spine sign") – loss of this suggests lower lobe pathology.
+- Both hemidiaphragms visible: the left is obscured anteriorly by the heart (where it meets the heart) and has the gastric bubble below.
+- Fissures (oblique and horizontal) may be seen.
+- The trachea, aortic arch, pulmonary arteries and heart chambers (right ventricle anteriorly, left atrium posteriorly superiorly, left ventricle posteriorly inferiorly).
+
+## 3. Systematic approach to a chest X-ray
+### 3.1 Technical adequacy – "RIPE"
+- **R – Rotation**: medial ends of the clavicles equidistant from the spinous processes.
+- **I – Inspiration**: about **6 anterior ribs** or **10 posterior ribs** visible above the diaphragm at the mid-clavicular line (fewer = poor inspiration, which crowds lung markings and enlarges the heart; more than 7 anterior ribs suggests hyperinflation).
+- **P – Projection**: PA or AP (AP magnifies the heart; scapulae over the lungs; note "AP" label).
+- **E – Exposure**: thoracic vertebrae just visible through the heart; lung markings visible to the periphery (digital – check exposure index).
+- Also: whole chest included (apices, costophrenic angles, lateral chest walls).
+### 3.2 ABCDE review
+| Letter | Look at |
+|---|---|
+| **A – Airway** | Trachea central, carina, main bronchi; tubes |
+| **B – Breathing (lungs and pleura)** | Compare zones left and right; abnormal opacities or lucencies; lung markings to the periphery (pneumothorax); pleural thickening or fluid; costophrenic angles |
+| **C – Circulation (heart and mediastinum)** | Heart size (CTR < 0.5 on PA), borders, shape; mediastinal width and contour; hila (position, size, density) |
+| **D – Diaphragm** | Position, shape, clarity; free gas under the diaphragm |
+| **E – Everything else** | Bones (ribs, clavicles, spine, shoulders), soft tissues (breast shadows, surgical emphysema), lines, tubes and devices |
+### 3.3 Review (hidden) areas
+- **Apices** (Pancoast tumour, pneumothorax, TB).
+- **Behind the heart** (left lower lobe collapse, hiatus hernia, masses).
+- **Hila** (masses, lymph nodes).
+- **Below the diaphragm** (free gas, abdominal pathology).
+- **Costophrenic angles** (small effusions).
+- **Bones** (fractures, metastases).
+- **Lateral chest walls and peripheries** (small pneumothorax).
+
+## 4. Chest CT anatomy (overview)
+- **Mediastinal (soft tissue) window**: great vessels – **aortic arch**, **brachiocephalic trunk, left common carotid and left subclavian arteries**, **superior vena cava**, **pulmonary trunk** dividing into right and left pulmonary arteries, **left atrium**, **ventricles**, **oesophagus** (behind the trachea and left atrium), **azygos vein**, **lymph node stations**, **thymus** (anterior mediastinum, prominent in children).
+- **Lung window**: airways, fissures, vessels branching to the periphery, secondary pulmonary lobules.
+- **Bone window**: ribs, vertebrae, sternum.
+- **CT pulmonary angiography (CTPA)**: contrast timed to the pulmonary arteries – emboli appear as **filling defects** (dark within white contrast).
+- **High-resolution CT (HRCT)**: thin slices for interstitial lung disease.
+- **Low-dose CT**: lung cancer screening in high-risk smokers in some countries.
+
+## 5. Cardiac and vascular imaging overview
+| Modality | Uses |
+|---|---|
+| **Chest X-ray** | Heart size and shape, pulmonary oedema, valve calcification, devices |
+| **Echocardiography** | Heart chambers, valves, wall motion, ejection fraction, pericardial effusion – first-line cardiac imaging |
+| **CT coronary angiography and calcium scoring** | Coronary artery disease |
+| **Cardiac MRI** | Myocardial function, viability, cardiomyopathies, congenital heart disease |
+| **Coronary angiography (cath lab)** | Diagnosis and treatment (angioplasty, stenting) |
+| **Nuclear cardiology (myocardial perfusion)** | Ischaemia assessment |
+| **CT angiography** | Aorta (aneurysm, dissection), peripheral, carotid, pulmonary arteries |
+| **Doppler ultrasound** | Carotids, peripheral arteries, deep vein thrombosis |
+
+## 6. Case discussions
+### Case 1 – Breathless older man
+- **History**: 78-year-old man, increasing breathlessness, orthopnoea, ankle swelling.
+- **Examination**: AP sitting chest X-ray (patient unable to stand).
+- **Findings**: enlarged cardiac silhouette (note AP projection limits CTR assessment), upper lobe venous diversion, Kerley B lines, bilateral small effusions.
+- **Impression**: congestive cardiac failure with pulmonary oedema.
+- **Learning points**: image breathless patients sitting up; label AP; compare with previous films; erect films are needed to assess venous diversion.
+### Case 2 – Young man with sudden chest pain
+- **History**: 22-year-old tall man, sudden right-sided pleuritic chest pain and breathlessness.
+- **Examination**: erect PA chest in inspiration.
+- **Findings**: thin visceral pleural line in the right upper zone with no lung markings beyond; no mediastinal shift.
+- **Impression**: right primary spontaneous pneumothorax.
+- **Learning points**: check apices and lateral peripheries; use a lung window or adjust contrast on digital images; escalate immediately; signs of tension (shift, hypotension) are a clinical emergency.
+### Case 3 – Fever and cough
+- **History**: 45-year-old woman, fever, productive cough for 4 days.
+- **Findings on PA and lateral**: opacity in the right lower zone with loss of the **right heart border** and air bronchograms; on the lateral, a wedge-shaped opacity anterior to the oblique fissure.
+- **Impression**: right middle lobe pneumonia.
+- **Learning points**: silhouette sign localises the lobe; lateral view confirms; follow-up chest X-ray after about 6 weeks in smokers/older patients to ensure resolution (to exclude an underlying tumour).
+### Case 4 – ICU line check
+- **History**: post-insertion right internal jugular central line.
+- **Findings**: line tip projected over the lower SVC; no pneumothorax.
+- **Learning points**: include apices; adequate exposure; report pneumothorax or malposition immediately.
+
+## Summary
+- Know normal PA and lateral anatomy: trachea, carina, hila (left higher), heart borders, diaphragm (right higher), fissures, lobes and zones.
+- Use the silhouette sign to localise lobes; on the lateral, check retrosternal and retrocardiac spaces and the spine sign.
+- Check RIPE (rotation, inspiration, projection, exposure), then ABCDE, then review areas.
+- CT chest anatomy: great vessels, mediastinal structures, lung and bone windows; CTPA shows emboli as filling defects.
+- Echocardiography is first-line for the heart; CT angiography for the aorta and pulmonary arteries.
+
+## Check your understanding
+1. Which structures form the right and left heart borders on a PA chest X-ray?
+2. Which hilum is normally higher?
+3. Which lobe is affected if the right heart border is obscured? The left hemidiaphragm?
+4. How do you assess rotation and inspiration on a chest X-ray?
+5. What is the "spine sign" on a lateral chest X-ray?
+6. List five review areas on a chest X-ray.
+7. How does a pulmonary embolus appear on CTPA?
+
+## Answers
+1. Right border: right atrium. Left border: aortic knuckle, pulmonary trunk, left atrial appendage and left ventricle.
+2. The left hilum.
+3. Right middle lobe; left lower lobe.
+4. Rotation: medial ends of the clavicles equidistant from the spinous processes. Inspiration: about 6 anterior or 10 posterior ribs visible above the diaphragm.
+5. On a normal lateral chest, the vertebral bodies become darker towards the diaphragm; loss of this suggests lower lobe pathology.
+6. Any five: apices, behind the heart, hila, below the diaphragm, costophrenic angles, bones, lateral peripheries.
+7. As a dark filling defect within the white contrast-filled pulmonary artery.
+
+=== Unit 3 – Radiology of the Musculoskeletal System: Study Notes
+## What you will learn in this unit
+- Normal radiological anatomy of bones and joints, including growth plates
+- Normal variants and accessory ossicles
+- A systematic approach to musculoskeletal radiographs (ABCS)
+- Key lines and signs for common injuries
+- The roles of CT, MRI, ultrasound and nuclear medicine in MSK imaging
+- Case discussions
+
+> Why this matters to you: musculoskeletal radiography is the largest part of emergency department imaging. Knowing normal anatomy, normal variants and simple alignment lines helps you spot subtle injuries and avoid mistaking normal structures for fractures.
+
+## 1. Normal bone anatomy on radiographs
+- **Cortex**: dense white outer layer, thickest in the diaphysis.
+- **Medulla**: inner cancellous (trabecular) bone and marrow – a fine trabecular pattern.
+- **Parts of a long bone**: **epiphysis** (end), **physis** (growth plate, in children), **metaphysis** (flared region next to the growth plate), **diaphysis** (shaft).
+- **Joint**: articular surfaces covered by cartilage (not visible on X-ray – appears as the **joint space**), joint capsule, ligaments.
+- **Soft tissues**: muscles, fat planes (fat pads), tendons – look for swelling and displaced fat pads.
+### 1.1 The growing skeleton
+- **Growth plates** appear as **lucent lines** near the ends of long bones – normal, not fractures; they are often **bilateral and symmetrical**, with smooth sclerotic margins.
+- **Ossification centres** appear in a predictable order – for example at the elbow, **CRITOE** (approximate ages):
+| Centre | Approximate age of appearance |
+|---|---|
+| **C**apitellum | 1 year |
+| **R**adial head | 3–5 years |
+| **I**nternal (medial) epicondyle | 5–7 years |
+| **T**rochlea | 7–9 years |
+| **O**lecranon | 9–11 years |
+| **E**xternal (lateral) epicondyle | 11–13 years |
+- If the trochlea is visible, the medial epicondyle should also be visible – if not, it may have been **avulsed and displaced into the joint**.
+- **Bone age** assessment (left hand and wrist X-ray compared with standard atlases such as Greulich and Pyle) estimates skeletal maturity.
+### 1.2 Normal variants
+- **Accessory ossicles** (for example os trigonum, os naviculare, os peroneum), **sesamoid bones** (for example in the thumb and big toe; bipartite sesamoids), **bipartite patella** (usually upper outer corner) – smooth, rounded, corticated margins and often bilateral, unlike fractures (sharp, irregular, non-corticated edges).
+- **Nutrient foramina** (oblique lucent lines in the cortex), **vascular channels** in the skull.
+- When in doubt, compare with standard anatomy references or the other side (only if justified).
+
+## 2. Systematic approach – ABCS
+| Letter | Look at |
+|---|---|
+| **A – Adequacy and Alignment** | Correct anatomy, two projections at right angles, joints included; alignment of bones and joints (lines below) |
+| **B – Bones** | Trace every cortex in full; look for breaks, steps, buckles, lucent or sclerotic lines, abnormal density, periosteal reaction, lesions |
+| **C – Cartilage and joints** | Joint spaces equal and normal width; congruent articular surfaces; widened or narrowed spaces |
+| **S – Soft tissues** | Swelling, effusions, fat pads, foreign bodies, gas |
+- **Trace the cortex** around each bone; look in "**hot spots**" where fractures are commonly missed.
+
+## 3. Key lines and signs by region
+### 3.1 Elbow
+- **Anterior humeral line**: on a true lateral, a line along the anterior cortex of the humerus should pass through the **middle third of the capitellum** – if it passes anterior to it, suspect a **supracondylar fracture** with posterior displacement.
+- **Radiocapitellar line**: a line through the centre of the radial neck should pass through the **capitellum** on every projection – if not, suspect **radial head dislocation** (for example Monteggia injury with an ulnar fracture).
+- **Fat pads**: a thin anterior fat pad is normal; an **elevated anterior fat pad ("sail sign")** or **any visible posterior fat pad** indicates a joint effusion – likely an **occult fracture** (radial head in adults, supracondylar in children).
+### 3.2 Wrist
+- On the lateral: the **radius, lunate and capitate** should be aligned like "a cup holding an apple".
+- **Perilunate / lunate dislocation**: on the lateral, the lunate tips forward ("spilled teacup"); on the PA, the normal smooth **carpal arcs (Gilula's arcs)** are broken.
+- **Scaphoid fat stripe** obliteration suggests scaphoid fracture.
+- **Scapholunate gap** > about 3 mm suggests ligament injury ("Terry Thomas" sign).
+- **Distal radius**: normal radial inclination about 22° (PA) and **volar tilt about 11°** (lateral) – loss indicates displacement.
+### 3.3 Shoulder
+- AP: humeral head should overlap the glenoid as an "ellipse"; in **posterior dislocation**, the head is fixed in internal rotation ("light bulb") and the overlap is abnormal.
+- **Y-view**: the humeral head should sit at the centre of the "Y" (glenoid) – anterior dislocation places it in front, posterior behind.
+- **Acromioclavicular joint**: inferior borders of the acromion and clavicle aligned.
+### 3.4 Pelvis and hip
+- **Shenton's line**: a smooth arc along the inferior border of the superior pubic ramus and the medial border of the femoral neck – disruption suggests a **neck of femur fracture** or hip dislocation.
+- Pelvic ring: often breaks in **two places**; check the sacroiliac joints, pubic symphysis (width < about 5 mm) and all rami.
+- **Trabecular pattern** of the femoral neck: interruption, sclerotic band (impacted fracture), angulation.
+- **Klein's line** (children): a line along the superior border of the femoral neck on the AP should intersect part of the femoral head; if not, consider **slipped capital femoral epiphysis**.
+### 3.5 Knee
+- **Lipohaemarthrosis** on horizontal beam lateral – intra-articular fracture (often tibial plateau).
+- **Segond fracture** (small avulsion of the lateral tibial plateau) – associated with anterior cruciate ligament tear.
+- **Tibial plateau** fractures can be subtle – look for depression and density lines.
+### 3.6 Ankle and foot
+- **Ankle mortise**: joint space equal all around (about 3–4 mm); widening of the medial clear space suggests ligament injury.
+- **Base of 5th metatarsal**: avulsion fracture is **transverse** to the long axis; the normal **apophysis** in children runs **parallel** to the shaft.
+- **Lisfranc injury**: on the DP view, the **medial border of the 2nd metatarsal** should align with the **medial border of the middle cuneiform** – loss suggests a tarsometatarsal (Lisfranc) injury.
+- **Calcaneus**: **Böhler's angle** normally about 20–40°; reduced in calcaneal compression fractures.
+### 3.7 Cervical spine (lateral)
+- Check **adequacy**: from the base of skull to the **C7/T1 junction**.
+- **Four lines** should be smooth curves: **anterior vertebral line**, **posterior vertebral line**, **spinolaminar line**, **posterior spinous line**.
+- **Prevertebral soft tissue**: less than about 7 mm at C2 and about 21 mm (or about one vertebral body width) at C6 in adults; widening suggests haematoma.
+- **Atlanto-dens interval**: less than 3 mm in adults (5 mm in children).
+- **Odontoid view**: lateral masses of C1 aligned with C2.
+
+## 4. Other modalities in MSK imaging
+| Modality | Uses |
+|---|---|
+| **CT** | Complex fractures (pelvis, acetabulum, spine, calcaneus, tibial plateau), surgical planning, 3D reconstructions, occult fractures |
+| **MRI** | Ligaments, tendons, cartilage, menisci, bone marrow (occult fractures, bone bruises, osteomyelitis, tumours), spinal cord and discs |
+| **Ultrasound** | Tendons (rotator cuff, Achilles), muscles, soft tissue masses, joint effusions, foreign bodies, guided injections, infant hips |
+| **Nuclear medicine bone scan** | Metastases, stress fractures, osteomyelitis, multiple sites |
+| **DXA** | Bone mineral density |
+
+## 5. Case discussions
+### Case 1 – Child with elbow injury
+- **History**: 6-year-old fell from a climbing frame onto an outstretched hand; elbow swollen.
+- **Findings**: AP and lateral elbow – elevated anterior and visible posterior fat pads; the anterior humeral line passes anterior to the capitellum; no obvious fracture line.
+- **Impression**: supracondylar fracture (extension type) with posterior displacement of the distal fragment.
+- **Learning points**: in children, fat pads and the anterior humeral line are key; check neurovascular status (the radiographer should note if the hand is pale or cold and inform the clinician immediately).
+### Case 2 – Older woman unable to bear weight
+- **History**: 84-year-old woman fell at home; right leg shortened and externally rotated.
+- **Findings**: AP pelvis – disruption of Shenton's line on the right; displaced subcapital fracture of the right femoral neck. Horizontal beam lateral confirms.
+- **Learning points**: never perform a frog lateral on a suspected neck of femur fracture; handle gently; check the pubic rami and the other hip; pain relief and pressure care.
+### Case 3 – Ankle sprain
+- **History**: 25-year-old twisted the ankle playing football; tender over the base of the 5th metatarsal.
+- **Findings**: transverse lucent line at the base of the 5th metatarsal.
+- **Impression**: avulsion fracture of the base of the 5th metatarsal.
+- **Learning points**: clinical rules (Ottawa) guide imaging of the foot and ankle; the lateral ankle view may show the base of the 5th metatarsal – include it; distinguish from an apophysis in adolescents.
+### Case 4 – Neck pain after road traffic collision
+- **History**: 40-year-old car driver; neck pain; immobilised.
+- **Examination**: CT cervical spine (per clinical decision rules), sagittal and coronal reconstructions.
+- **Learning points**: maintain immobilisation; move the patient with a log-roll team; the four lines and the C7/T1 junction must be assessed; MRI for cord or ligament injury.
+
+## Summary
+- Know cortex, medulla, epiphysis, physis, metaphysis, diaphysis; growth plates and ossification centres (CRITOE) are normal lucencies.
+- Distinguish normal variants (smooth, corticated, bilateral) from fractures (sharp, irregular).
+- ABCS: adequacy/alignment, bones (trace every cortex), cartilage/joints, soft tissues.
+- Key lines: anterior humeral, radiocapitellar, carpal arcs, Shenton's, Klein's, Lisfranc alignment, Böhler's angle, cervical spine lines; signs: fat pads, lipohaemarthrosis, Segond.
+- CT for complex fractures; MRI for soft tissues and marrow; ultrasound for tendons and effusions; bone scans for multiple sites.
+
+## Check your understanding
+1. List the CRITOE ossification centres in order.
+2. How can you distinguish an accessory ossicle from a fracture fragment?
+3. What do the letters ABCS stand for in MSK image review?
+4. Describe the anterior humeral line and its significance.
+5. What does an elevated anterior fat pad indicate in the elbow?
+6. What is Shenton's line and what does disruption suggest?
+7. How does an avulsion fracture of the 5th metatarsal base differ from the normal apophysis?
+8. List the four lines assessed on a lateral cervical spine radiograph.
+
+## Answers
+1. Capitellum, radial head, internal (medial) epicondyle, trochlea, olecranon, external (lateral) epicondyle.
+2. Ossicles have smooth, rounded, corticated margins and are often bilateral; fracture fragments have sharp, irregular, non-corticated edges.
+3. Adequacy and alignment, bones, cartilage and joints, soft tissues.
+4. A line along the anterior humeral cortex on a lateral elbow should pass through the middle third of the capitellum; if anterior to it, a supracondylar fracture is suspected.
+5. A joint effusion, often due to an occult fracture.
+6. A smooth arc along the inferior border of the superior pubic ramus and medial femoral neck; disruption suggests a neck of femur fracture or hip dislocation.
+7. The avulsion fracture line is transverse to the long axis; the apophysis runs parallel to the shaft.
+8. Anterior vertebral, posterior vertebral, spinolaminar and posterior spinous lines.
+
+=== Unit 4 – Radiology of the Abdomen, Pelvis and Urinary Tract: Study Notes
+## What you will learn in this unit
+- Normal anatomy on the abdominal radiograph
+- A systematic approach to the abdominal X-ray
+- Normal cross-sectional anatomy of the abdomen and pelvis on CT and ultrasound
+- Imaging of the urinary tract and reproductive organs
+- Imaging of the acute abdomen – pathways
+- Case discussions
+
+> Why this matters to you: abdominal imaging uses many modalities – plain films, ultrasound, CT, MRI and fluoroscopy. Knowing normal anatomy and which test answers which question helps you perform the right examination, prepare patients properly and identify urgent findings.
+
+## 1. Normal abdominal radiograph (supine AP)
+- **Coverage**: from the diaphragm to the **symphysis pubis** (two images may be needed for large patients); include the hernial orifices for obstruction.
+- **Gas pattern**:
+  - **Stomach**: gas in the fundus (erect) or body/antrum (supine) in the left upper quadrant.
+  - **Small bowel**: small amounts of gas normally; diameter < **3 cm**; **valvulae conniventes** cross the full width.
+  - **Large bowel**: peripheral; **haustra** do not cross the full width; diameter < **6 cm** (caecum < **9 cm**) – the "**3-6-9 rule**".
+  - **Rectum**: gas and faeces normal.
+- **Solid organs** (soft tissue outlines often visible due to surrounding fat): **liver** (right upper quadrant), **spleen** (left upper quadrant), **kidneys** (about 3–4 vertebral bodies long; left usually slightly higher), **psoas outlines**, bladder (when full).
+- **Bones**: lower ribs, lumbar spine, pelvis, sacroiliac joints, hips.
+- **Calcifications**: may be normal or abnormal – **phleboliths** (round calcified pelvic veins with lucent centres, normal), costal cartilage, vascular calcification, **calcified lymph nodes**, gallstones (10–15 % visible), **renal and ureteric stones**, pancreatic calcification (chronic pancreatitis), appendicolith, fibroid calcification.
+### 1.1 Systematic approach
+1. Patient details, projection, adequacy (whole abdomen included).
+2. **Bowel gas pattern**: distribution and calibre; dilated loops; small vs large bowel.
+3. **Extraluminal gas**: free gas (Rigler's sign, triangular gas), gas in the bowel wall (pneumatosis), biliary tree (pneumobilia), portal venous gas.
+4. **Soft tissues and organs**: outlines, masses, psoas shadows.
+5. **Calcifications**: in the line of the urinary tract (kidneys, ureters along the transverse processes, vesicoureteric junction), gallbladder, vessels.
+6. **Bones**: lumbar spine, pelvis, hips (fractures, metastases).
+7. **Lines, tubes, devices**: NG tubes, stents, drains, clips, IUDs.
+- **Indications for an abdominal X-ray are limited** today: suspected obstruction, toxic megacolon, foreign bodies, renal stone follow-up, certain tube positions. Non-specific abdominal pain is usually better assessed with ultrasound or CT.
+
+## 2. Cross-sectional anatomy of the abdomen and pelvis
+### 2.1 CT (axial, portal venous phase) – structures to recognise
+- **Upper abdomen**: liver (segments; hepatic veins, portal vein), gallbladder, spleen, stomach, pancreas (head in the duodenal "C", body crossing the aorta, tail towards the spleen), adrenal glands (thin "Y" or "V" shapes above the kidneys), kidneys, **aorta** (left of midline, in front of the spine), **inferior vena cava** (right of the aorta), coeliac trunk and superior mesenteric artery and vein, crura of the diaphragm.
+- **Mid abdomen**: small bowel loops, colon (ascending, transverse, descending), mesentery, kidneys, ureters, psoas muscles, retroperitoneum, lymph nodes.
+- **Pelvis**: bladder, rectum, sigmoid colon, uterus and ovaries (females), prostate and seminal vesicles (males), iliac vessels, pelvic bones, hips.
+- **Retroperitoneal vs intraperitoneal**: retroperitoneal organs include kidneys, adrenals, pancreas (most), duodenum (most), ascending and descending colon, aorta and IVC.
+### 2.2 Ultrasound – normal appearances
+| Organ | Normal appearance |
+|---|---|
+| **Liver** | Homogeneous, slightly more echogenic than the kidney cortex (or similar); smooth outline |
+| **Gallbladder** | Anechoic, thin wall (< about 3 mm when fasting) |
+| **Common bile duct** | < about 6 mm (slightly larger in older people and after cholecystectomy) |
+| **Pancreas** | Similar to or brighter than the liver |
+| **Spleen** | Homogeneous; length usually < about 12–13 cm in adults |
+| **Kidneys** | About 10–12 cm long; cortex less echogenic than liver; echogenic central sinus fat; no dilated collecting system |
+| **Bladder** | Anechoic when full; smooth wall |
+| **Uterus and ovaries** | Transabdominal (full bladder) and transvaginal; endometrial thickness varies with the cycle |
+| **Aorta** | < 3 cm diameter (≥ 3 cm = aneurysm) |
+- **Preparation**: fasting (about 6 hours) for gallbladder and upper abdomen; full bladder for pelvic and renal/bladder studies.
+
+## 3. Urinary tract imaging
+| Examination | Uses |
+|---|---|
+| **Ultrasound KUB** | First-line for kidney size, hydronephrosis, cysts, masses, bladder, post-void residual; no radiation |
+| **KUB radiograph** | Follow-up of known radiopaque stones; covers from the upper poles of the kidneys to the bladder base (symphysis) |
+| **Non-contrast CT KUB (low dose)** | Suspected renal colic in adults |
+| **CT urography** | Haematuria (urothelial tumours) – includes a delayed excretory phase |
+| **MCU** | Vesicoureteric reflux (children) |
+| **Renal nuclear medicine (DMSA, MAG3)** | Scarring and split function; drainage/obstruction |
+| **MRI / MR urography** | Prostate cancer, renal masses, children/pregnancy |
+- **Course of the ureter on plain film**: from the renal pelvis along the **tips of the lumbar transverse processes**, over the sacroiliac joints, then curving laterally in the pelvis to the **vesicoureteric junction** near the ischial spines – stones lodge at the **pelviureteric junction**, **pelvic brim** and **vesicoureteric junction** (narrowest points).
+
+## 4. Female and male pelvis
+- **Female**: ultrasound (transabdominal and transvaginal) for uterus, ovaries, pregnancy, ectopic pregnancy, fibroids, ovarian cysts and masses; MRI for staging gynaecological cancers and complex anatomy; HSG for tubal patency.
+- **Male**: ultrasound for the scrotum (testicular torsion is an emergency – Doppler; testicular tumours; varicocele), prostate (transrectal ultrasound for biopsy guidance), **multiparametric MRI** for prostate cancer.
+- **Obstetric ultrasound**: dating, anomaly scans, growth, placenta; strict **sex determination prohibition** where the law requires it (see Ethics).
+
+## 5. Imaging pathways for the acute abdomen (typical)
+| Presentation | Usual imaging |
+|---|---|
+| Right upper quadrant pain, fever (cholecystitis) | Ultrasound |
+| Suspected perforation | Erect chest X-ray; CT |
+| Suspected bowel obstruction | Abdominal X-ray; CT |
+| Suspected appendicitis | Ultrasound (children, young women, pregnancy); CT (adults) |
+| Renal colic | Low-dose CT KUB (adults); ultrasound (pregnancy, children) |
+| Suspected AAA rupture (unstable) | Bedside ultrasound or direct to theatre |
+| Suspected ectopic pregnancy | Pregnancy test + transvaginal ultrasound |
+| Abdominal trauma (stable) | Contrast-enhanced CT; FAST ultrasound in the resuscitation room |
+| Suspected intussusception (child) | Ultrasound |
+| Acute pancreatitis (severity) | CT after about 72 hours if needed; ultrasound for gallstones |
+| Upper GI bleeding | Endoscopy; CT angiography if active bleeding and endoscopy fails |
+- **FAST** (Focused Assessment with Sonography in Trauma): rapid ultrasound for free fluid around the liver, spleen, pelvis and pericardium.
+
+## 6. Case discussions
+### Case 1 – Vomiting and distension
+- **History**: 65-year-old man with previous abdominal surgery; colicky pain, vomiting, absolute constipation.
+- **Findings**: supine abdominal X-ray – multiple dilated, centrally located loops (4 cm) with valvulae conniventes; little gas in the colon.
+- **Impression**: small bowel obstruction, likely adhesional.
+- **Learning points**: CT to confirm cause and complications; water-soluble contrast follow-through may be used; check hernial orifices.
+### Case 2 – Sudden severe epigastric pain
+- **History**: 55-year-old with a history of NSAID use, sudden severe pain, rigid abdomen.
+- **Examination**: erect chest X-ray after the patient sat up for 10 minutes.
+- **Findings**: crescent of free gas under both hemidiaphragms.
+- **Impression**: pneumoperitoneum – likely perforated peptic ulcer.
+- **Learning points**: critical finding – escalate immediately; do not confuse with the gastric bubble (which has rugal folds and a fluid level) or Chilaiditi's sign (bowel between liver and diaphragm).
+### Case 3 – Loin pain
+- **History**: 35-year-old man, severe right loin-to-groin pain, haematuria.
+- **Examination**: low-dose CT KUB.
+- **Findings**: 5 mm calcific density at the right vesicoureteric junction with mild hydronephrosis.
+- **Learning points**: stones lodge at narrow points; a KUB radiograph can track radiopaque stones; ultrasound for pregnant patients.
+### Case 4 – Right upper quadrant pain
+- **History**: 42-year-old woman, fever and RUQ pain after a fatty meal.
+- **Examination**: ultrasound after fasting.
+- **Findings**: multiple echogenic gallstones with posterior acoustic shadowing; thickened gallbladder wall (5 mm); pericholecystic fluid; positive sonographic Murphy's sign.
+- **Impression**: acute calculous cholecystitis.
+
+## Summary
+- Abdominal X-ray: 3-6-9 rule for bowel calibre; valvulae conniventes vs haustra; normal and abnormal calcifications; systematic review including free gas and bones; limited indications.
+- Know CT and ultrasound normal anatomy, including retroperitoneal organs, vessels and organ sizes.
+- Urinary tract: ultrasound first-line; KUB for radiopaque stone follow-up; low-dose CT KUB for colic; CT urography for haematuria; stones lodge at the PUJ, pelvic brim and VUJ.
+- Pelvis: ultrasound first for gynaecology and scrotum; MRI for staging and prostate.
+- Follow acute abdomen pathways; FAST in trauma.
+
+## Check your understanding
+1. State the 3-6-9 rule.
+2. How do you distinguish small bowel from large bowel on an abdominal X-ray?
+3. List five calcifications that may be seen on an abdominal radiograph.
+4. Name four retroperitoneal structures.
+5. What is the normal maximum diameter of the abdominal aorta and the normal length of an adult kidney?
+6. Where do ureteric stones usually lodge?
+7. What is FAST and what does it look for?
+8. How can free gas be distinguished from the gastric bubble on an erect chest X-ray?
+
+## Answers
+1. Normal maximum diameters: small bowel 3 cm, colon 6 cm, caecum 9 cm.
+2. Small bowel is central with valvulae conniventes crossing the full width; large bowel is peripheral with haustra not crossing the full width.
+3. Any five: phleboliths, vascular calcification, calcified lymph nodes, gallstones, renal/ureteric stones, pancreatic calcification, appendicolith, fibroids, costal cartilage.
+4. Any four: kidneys, adrenal glands, pancreas, most of the duodenum, ascending and descending colon, aorta, IVC, ureters.
+5. Aorta less than 3 cm; kidney about 10–12 cm.
+6. At the pelviureteric junction, the pelvic brim (where the ureter crosses the iliac vessels) and the vesicoureteric junction.
+7. Focused Assessment with Sonography in Trauma – a rapid ultrasound looking for free fluid around the liver, spleen, pelvis and pericardium.
+8. The gastric bubble lies under the left hemidiaphragm with rugal folds and a fluid level and the thick stomach wall; free gas forms a thin crescent under the diaphragm, often bilateral.
+
+=== Unit 5 – Radiology of the Head, Neck and Spine: Study Notes
+## What you will learn in this unit
+- Normal anatomy of the brain on CT and MRI
+- A systematic approach to CT head
+- Imaging pathways for stroke, head injury and headache
+- Head and neck imaging: sinuses, orbits, neck, thyroid, salivary glands
+- Spine imaging: normal anatomy on X-ray, CT and MRI
+- Case discussions
+
+> Why this matters to you: CT head is one of the most common emergency scans. Radiographers who know brain anatomy and recognise acute haemorrhage can scan efficiently, ensure correct coverage, and alert the team to life-threatening findings without delay.
+
+## 1. Normal brain anatomy on CT
+| Structure | Appearance on CT |
+|---|---|
+| **Skull** | Bright white (bone window shows fractures) |
+| **Grey matter** (cortex, basal ganglia, thalami) | Slightly **brighter** than white matter |
+| **White matter** | Slightly darker than grey matter |
+| **CSF** (ventricles, sulci, cisterns) | Dark (near water, 0–15 HU) |
+| **Lateral ventricles** | Paired, symmetrical C-shaped spaces |
+| **Third ventricle** | Thin midline slit between the thalami |
+| **Fourth ventricle** | Behind the pons, in front of the cerebellum |
+| **Basal cisterns** (suprasellar, ambient, quadrigeminal) | Dark spaces around the brainstem – should be open; effacement indicates raised pressure/herniation |
+| **Falx cerebri, tentorium** | Thin bright lines (may calcify) |
+| **Physiological calcification** | Pineal gland, choroid plexus, basal ganglia (older people), falx – normal |
+| **Sinuses and mastoids** | Air-filled (black on brain window) |
+- **Grey–white differentiation**: loss of the normal distinction is an early sign of **ischaemic stroke** ("insular ribbon sign", obscured lentiform nucleus).
+- **Age-related changes**: enlarged sulci and ventricles (atrophy), white matter low density (small vessel disease) are common in older people.
+
+## 2. Systematic approach to CT head ("Blood Can Be Very Bad")
+| Word | Look at |
+|---|---|
+| **Blood** | Acute haemorrhage (hyperdense): extradural (biconvex), subdural (crescent), subarachnoid (sulci, cisterns), intraparenchymal, intraventricular |
+| **Can** | **Cisterns** – open or effaced (herniation) |
+| **Be** | **Brain** – grey–white differentiation, symmetry, masses, oedema, midline shift, infarcts |
+| **Very** | **Ventricles** – size (hydrocephalus), symmetry, compression, blood |
+| **Bad** | **Bone** – fractures (bone window), sinuses and mastoids (fluid in trauma may indicate a base-of-skull fracture), soft tissue swelling |
+- **Midline shift** (displacement of the septum pellucidum/falx) > about 5 mm is significant.
+- Always view **brain, subdural and bone windows**.
+- **Scan technique**: patient supine, head immobilised; axial scans usually angled or reconstructed parallel to the orbitomeatal or supraorbitomeatal line to reduce dose to the lens of the eye; coverage from the foramen magnum (skull base) to the vertex; reconstructions (coronal, sagittal, 3D bone) for trauma.
+
+## 3. Brain MRI – overview
+- **Sequences**: T1 (anatomy), T2 (pathology), **FLAIR** (oedema, demyelination), **DWI/ADC** (acute stroke, abscess), **SWI/gradient echo** (blood, calcium), post-gadolinium T1 (tumours, infection, inflammation), **MR angiography** (vessels) and **MR venography** (venous sinus thrombosis).
+- Better than CT for posterior fossa, small lesions, demyelination (multiple sclerosis), tumours, early ischaemia, epilepsy and infection.
+- Strict **MRI safety** screening (implants, pacemakers, metal foreign bodies).
+
+## 4. Imaging pathways
+### 4.1 Suspected stroke
+1. **Urgent non-contrast CT head** – exclude haemorrhage; look for early ischaemia; ASPECTS score (Alberta Stroke Program Early CT Score) may be used.
+2. **CT angiography** (aortic arch to vertex) – large vessel occlusion for **thrombectomy**.
+3. **CT perfusion** or MRI in selected patients (wake-up strokes, late presentations).
+- The radiographer's role: **priority scanning** ("time is brain"), fast and safe transfer, IV access checks for contrast, coordination with the stroke team.
+### 4.2 Head injury
+- **CT head** according to clinical decision rules (for example GCS < 13 on initial assessment, GCS < 15 at 2 hours, suspected open or depressed skull fracture, signs of base-of-skull fracture, post-traumatic seizure, focal neurological deficit, more than one episode of vomiting, anticoagulant use – per NICE and similar guidelines).
+- Include **CT cervical spine** where indicated.
+- Skull radiographs are generally **not** indicated for head injury (they do not show brain injury); exceptions include skeletal surveys for suspected non-accidental injury in young children.
+### 4.3 Sudden severe headache
+- **"Thunderclap" headache** – suspect **subarachnoid haemorrhage**: urgent CT head (most sensitive within 6 hours), then lumbar puncture or CT angiography as directed.
+### 4.4 Other
+- **Seizures**: MRI for first seizure work-up (CT in emergencies).
+- **Suspected raised intracranial pressure / tumour**: CT then MRI with contrast.
+- **Suspected venous sinus thrombosis**: CT or MR venography.
+
+## 5. Head and neck imaging
+| Area | Modalities and key anatomy |
+|---|---|
+| **Paranasal sinuses** | Frontal, ethmoid, maxillary, sphenoid; CT (low-dose) for chronic sinusitis and surgical planning; plain films (OM view) rarely used now |
+| **Orbits** | CT for trauma (blow-out fractures – orbital floor), foreign bodies; MRI for optic nerve and tumours; X-ray orbits to screen for metallic foreign bodies before MRI |
+| **Facial bones** | OM and OM 30° projections; CT for complex facial fractures (Le Fort, zygomatic complex) |
+| **Temporal bone** | High-resolution CT (middle and inner ear), MRI for the internal auditory canal (acoustic neuroma) |
+| **Neck soft tissues** | Ultrasound (lymph nodes, thyroid, salivary glands), CT/MRI for tumours and abscesses; lateral soft-tissue neck X-ray for foreign bodies (fish bones may be invisible) and retropharyngeal swelling |
+| **Thyroid** | **Ultrasound** first-line (nodules graded with systems such as TI-RADS); nuclear medicine thyroid scans (technetium or iodine) for function; ultrasound-guided FNA |
+| **Salivary glands** | Ultrasound, sialography, MRI |
+| **Carotid arteries** | Doppler ultrasound (stenosis), CT/MR angiography |
+
+## 6. Spine imaging
+### 6.1 Normal anatomy
+- **Cervical (7)**, **thoracic (12)**, **lumbar (5)**, **sacrum (5 fused)**, **coccyx**; normal curves: cervical and lumbar **lordosis**, thoracic and sacral **kyphosis**.
+- **Vertebra**: body, pedicles, laminae, transverse processes, spinous process, facet joints, intervertebral foramina; **intervertebral discs** (not visible on X-ray except as disc space height).
+- **AP lumbar spine**: pedicles appear as "eyes" of an owl – a missing pedicle ("winking owl") suggests metastasis; spinous processes in the midline; interpedicular distance widening suggests a burst fracture.
+- **Lateral lumbar spine**: aligned vertebral bodies, disc spaces gradually increasing in height (L5/S1 may be narrower), pars interarticularis.
+### 6.2 Modalities
+| Modality | Uses |
+|---|---|
+| **X-ray** | Alignment, scoliosis, spondylolisthesis, fractures (low-risk trauma), degenerative changes; not for discs |
+| **CT** | Trauma (most significant spinal trauma), bony anatomy, surgical planning; CT myelography if MRI is impossible |
+| **MRI** | Discs, spinal cord, nerve roots, ligaments, bone marrow, infection (discitis), tumours, **cauda equina syndrome**, **cord compression** – the investigation of choice for most spinal pathology |
+| **Bone scan / PET-CT** | Metastases |
+- **Red flags** in back pain warranting urgent imaging: suspected cauda equina, cord compression, infection (fever, IV drug use, immunosuppression), malignancy history, significant trauma, progressive neurological deficit. Most non-specific acute back pain does **not** need imaging.
+
+## 7. Case discussions
+### Case 1 – Sudden weakness
+- **History**: 68-year-old woman, sudden left arm and leg weakness and facial droop, onset 1 hour ago.
+- **Examination**: non-contrast CT head followed by CT angiography.
+- **Findings**: no haemorrhage; subtle loss of grey–white differentiation in the right insula; hyperdense right middle cerebral artery ("dense MCA sign"); CTA shows right M1 occlusion.
+- **Impression**: acute right MCA territory ischaemic stroke with large vessel occlusion – candidate for thrombolysis and thrombectomy.
+- **Learning points**: speed is critical; prepare CTA immediately; coordinate with the stroke team.
+### Case 2 – Head injury on anticoagulants
+- **History**: 82-year-old man on anticoagulants, fell and hit his head; now drowsy.
+- **Findings**: crescentic hyperdense collection over the left convexity with 8 mm midline shift to the right; effaced left lateral ventricle.
+- **Impression**: acute left subdural haematoma with mass effect.
+- **Learning points**: anticoagulated patients need early CT; view subdural windows; urgent escalation to neurosurgery.
+### Case 3 – Back pain with urinary retention
+- **History**: 45-year-old with severe low back pain, bilateral sciatica, saddle numbness and urinary retention.
+- **Examination**: emergency MRI lumbar spine.
+- **Findings**: large central L4/5 disc extrusion compressing the cauda equina.
+- **Learning points**: cauda equina syndrome is a surgical emergency; MRI safety screening must be quick but complete.
+### Case 4 – Neck lump
+- **History**: 35-year-old woman with a painless lump in the front of the neck.
+- **Examination**: thyroid ultrasound.
+- **Findings**: solid hypoechoic nodule with microcalcifications in the right lobe.
+- **Impression**: suspicious thyroid nodule – ultrasound-guided FNA recommended.
+
+## Summary
+- CT head: grey matter brighter than white; CSF dark; physiological calcifications are normal; loss of grey–white differentiation suggests early ischaemia.
+- Systematic CT head review: Blood, Cisterns, Brain, Ventricles, Bone – with brain, subdural and bone windows.
+- MRI sequences give detailed brain imaging; strict safety screening.
+- Stroke: urgent non-contrast CT then CTA; head injury: CT per decision rules; thunderclap headache: urgent CT for SAH.
+- Head and neck: CT for sinuses and facial trauma; ultrasound first for thyroid, salivary glands and neck nodes.
+- Spine: X-ray for alignment and simple trauma; CT for significant trauma; MRI for discs, cord, cauda equina, infection, tumours; image back pain only with red flags.
+
+## Check your understanding
+1. How do grey matter, white matter and CSF appear on CT?
+2. What does "Blood Can Be Very Bad" stand for?
+3. Name three normal intracranial calcifications.
+4. What is the imaging sequence for a suspected acute stroke?
+5. Why are skull X-rays not generally used for head injury?
+6. What is the first-line imaging for a thyroid nodule?
+7. What is the "winking owl" sign?
+8. List four red flags in back pain that require urgent imaging.
+
+## Answers
+1. Grey matter slightly brighter than white matter; CSF dark.
+2. Blood, Cisterns, Brain, Ventricles, Bone.
+3. Any three: pineal gland, choroid plexus, basal ganglia (in older people), falx.
+4. Urgent non-contrast CT head, then CT angiography (and perfusion or MRI in selected patients).
+5. They do not show the brain or bleeding; CT shows both brain injury and fractures.
+6. Ultrasound.
+7. Absence of a pedicle on an AP spine image, suggesting destruction by metastasis.
+8. Any four: suspected cauda equina syndrome, cord compression, infection, history of malignancy, significant trauma, progressive neurological deficit.
+
+=== Practical Guide – Clinical Radiology
+## How to use this guide
+Complete these exercises using anonymised images in the classroom, the reporting room and the imaging department under the supervision of your trainer, a radiologist or a senior radiographer. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Image fundamentals
+- ★ Identifies the modality, projection or sequence, orientation and side on a range of images.
+- Adjusts CT window settings appropriately (brain, subdural, soft tissue, lung, bone).
+- Identifies T1, T2, FLAIR and DWI MRI sequences.
+
+## 2. Analysing clinical images
+- ★ Labels normal anatomy on PA and lateral chest radiographs and on axial CT chest.
+- ★ Reviews a chest radiograph using RIPE, ABCDE and review areas.
+- ★ Reviews musculoskeletal radiographs using ABCS and applies key lines (anterior humeral, radiocapitellar, Shenton's, cervical spine lines).
+- Reviews an abdominal radiograph systematically, including the 3-6-9 rule and calcifications.
+- ★ Reviews a CT head using "Blood Can Be Very Bad" and recognises acute haemorrhage.
+- Identifies normal anatomy on abdominal ultrasound and CT images.
+- Identifies normal spine anatomy on X-ray, CT and MRI.
+
+## 3. Case discussions
+- ★ Presents at least four cases (one each from the chest, MSK, abdomen and neuro areas) using the structured format: history, examination, quality, findings, impression, recommendations, learning points.
+- ★ Writes a preliminary comment on an emergency radiograph (where your service uses such a system) and follows the escalation protocol for an urgent finding.
+- Selects the appropriate imaging pathway for given clinical scenarios using referral guidelines.
+
+## Self-check: am I ready?
+- I know normal radiological anatomy across modalities and body systems.
+- I review images systematically and do not stop after the first finding.
+- I recognise common and urgent abnormalities and escalate them correctly.
+- I can present a case clearly and link the clinical question, technique and findings.

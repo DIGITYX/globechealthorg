@@ -2955,7 +2955,7 @@ class AdminController extends Controller
         $getData = $request->validate(
             [
                 "applicant-first-name" => "required|min:2",
-                "applicant-last-name" => "required|min:2",
+                "applicant-last-name" => "required|min:1|max:100",   // one letter is allowed: many students (e.g. South India) use an initial such as "G"
                 "applicant-father-name" => "required|min:2",
                 "applicant-mother-name" => "required|min:2",
                 "applicant-mobile-no" => "required|numeric|digits:10",
@@ -3006,9 +3006,9 @@ class AdminController extends Controller
                 "applicant-first-name.min" =>
                     "First name should be at least 2 characters.",
                 "applicant-last-name.required" =>
-                    "Please enter students last name.",
+                    "Please enter the student's last name (an initial such as G is fine).",
                 "applicant-last-name.min" =>
-                    "Last name should be at least 2 characters.",
+                    "Please enter the student's last name (an initial such as G is fine).",
                 "applicant-father-name.required" =>
                     "Please enter students father name.",
                 "applicant-father-name.min" =>

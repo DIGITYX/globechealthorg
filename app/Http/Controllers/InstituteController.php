@@ -1915,7 +1915,7 @@ class InstituteController extends Controller
         // leave an application weaker than a fresh submission.
         $validated = $request->validate([
             'edit-first-name' => 'required|min:2',
-            'edit-last-name' => 'required|min:2',
+            'edit-last-name' => 'required|min:1|max:100',   // one letter allowed (initials, e.g. South Indian names)
             'edit-father-name' => 'required|min:2',
             'edit-mother-name' => 'required|min:2',
             'edit-mobile' => 'required|numeric|digits:10',
@@ -1947,8 +1947,8 @@ class InstituteController extends Controller
         ], [
             'edit-first-name.required' => 'Please enter students first name.',
             'edit-first-name.min' => 'First name should be at least 2 characters.',
-            'edit-last-name.required' => 'Please enter students last name.',
-            'edit-last-name.min' => 'Last name should be at least 2 characters.',
+            'edit-last-name.required' => 'Please enter the student\'s last name (an initial such as G is fine).',
+            'edit-last-name.min' => 'Please enter the student\'s last name (an initial such as G is fine).',
             'edit-father-name.required' => 'Please enter students father name.',
             'edit-father-name.min' => 'Father name should be at least 2 characters.',
             'edit-mother-name.required' => 'Please enter student mother name.',
@@ -2214,7 +2214,7 @@ class InstituteController extends Controller
         $getData = $request->validate(
             [
                 'applicant-first-name' => 'required|min:2',
-                'applicant-last-name' => 'required|min:2',
+                'applicant-last-name' => 'required|min:1|max:100',   // one letter allowed (initials, e.g. South Indian names)
                 'applicant-father-name' => 'required|min:2',
                 'applicant-mother-name' => 'required|min:2',
                 'applicant-mobile-no' => 'required|numeric|digits:10',
@@ -2251,8 +2251,8 @@ class InstituteController extends Controller
             [
                 'applicant-first-name.required' => 'Please enter students first name.',
                 'applicant-first-name.min' => 'First name should be at least 2 characters.',
-                'applicant-last-name.required' => 'Please enter students last name.',
-                'applicant-last-name.min' => 'Last name should be at least 2 characters.',
+                'applicant-last-name.required' => 'Please enter the student\'s last name (an initial such as G is fine).',
+                'applicant-last-name.min' => 'Please enter the student\'s last name (an initial such as G is fine).',
                 'applicant-father-name.required' => 'Please enter students father name.',
                 'applicant-father-name.min' => 'Father name should be at least 2 characters.',
                 'applicant-mother-name.required' => 'Please enter student mother name.',

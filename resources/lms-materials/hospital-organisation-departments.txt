@@ -1,0 +1,624 @@
+SUBJECT: Hospital Organisation & Departments
+
+=== Unit 1 – The Hospital as a System: Study Notes
+## What you will learn in this unit
+- What a hospital is and its functions
+- Types of hospitals
+- Levels of care: primary, secondary, tertiary and quaternary
+- Standards for public health facilities (including IPHS in India)
+- The hospital as a system: inputs, processes and outputs
+- Organisational structure, hierarchy and committees
+
+> Why this matters to you: whatever your role – technician, assistant, coordinator or administrator – you work inside a large, complex organisation. Knowing how it is organised, who does what and how the parts connect helps you work efficiently, direct patients correctly and escalate problems to the right person.
+
+## 1. What is a hospital?
+- WHO describes hospitals as health care institutions with an organised medical and other professional staff and inpatient facilities, delivering medical, nursing and related services **24 hours a day, 7 days a week**.
+- **Functions of a hospital**:
+| Function | Examples |
+|---|---|
+| **Curative (patient care)** | Diagnosis, treatment, surgery, emergency care, nursing |
+| **Preventive and promotive** | Immunisation, screening, health education, antenatal care |
+| **Rehabilitative** | Physiotherapy, occupational therapy, prosthetics |
+| **Education and training** | Medical, nursing and allied health students; continuing education |
+| **Research** | Clinical research, audits, quality improvement |
+| **Community link** | Referral hub for primary care; outreach camps; disaster response |
+
+## 2. Types of hospitals
+| Basis | Types |
+|---|---|
+| **Ownership** | **Public/government** (central, state, local body, defence, railways, social insurance hospitals); **private for-profit** (corporate chains, nursing homes); **private not-for-profit** (trusts, charitable, mission hospitals) ; **public–private partnership (PPP)** |
+| **Range of services** | **General** (many specialties); **specialty/super-specialty** (cardiac, cancer, eye, maternity, children's, psychiatric, orthopaedic) |
+| **Teaching status** | **Teaching hospitals** (attached to medical/nursing colleges) vs **non-teaching** |
+| **Length of stay** | **Short-stay (acute)** vs **long-stay** (rehabilitation, long-term care, hospice, psychiatric) |
+| **Size (beds)** | Small (<100 beds), medium (100–300), large (300+) – definitions vary by country |
+| **System of medicine** | Modern medicine (allopathy); in India also AYUSH hospitals (Ayurveda, Yoga & Naturopathy, Unani, Siddha, Sowa-Rigpa, Homoeopathy) |
+
+## 3. Levels of care
+| Level | Description | Examples |
+|---|---|---|
+| **Primary care** | First contact; common illnesses, prevention, maternal-child health, chronic disease follow-up | Health and wellness centres, primary health centres, general practitioners, family physicians |
+| **Secondary care** | Specialist services in general specialties; inpatient care; common surgeries | Community health centres, sub-district and district hospitals |
+| **Tertiary care** | Highly specialised care with advanced technology | Medical college hospitals, super-specialty hospitals |
+| **Quaternary care** | Extension of tertiary care – highly specialised, rare or experimental procedures | Transplant centres, advanced cancer centres |
+- **Referral system**: patients move up (referral) and back down (back-referral/follow-up) between levels – this keeps specialist services for those who need them and maintains continuity of care.
+
+> In India: the public system has a three-tier structure – **Sub-centres / Ayushman Arogya Mandirs (health and wellness centres)** and **Primary Health Centres (PHCs)** (primary), **Community Health Centres (CHCs)** and **Sub-district/District Hospitals** (secondary), and **Medical College Hospitals** and national institutes such as **AIIMS** (tertiary). The **Indian Public Health Standards (IPHS)**, revised in **2022**, set norms for each level of public facility – services, infrastructure, human resources, drugs, diagnostics, equipment and quality. For example, IPHS describes district hospitals across a range of bed sizes and specifies the services each should offer. Private hospitals and laboratories may be accredited by **NABH** (National Accreditation Board for Hospitals & Healthcare Providers) and **NABL** (for laboratories), and public facilities assessed under the **National Quality Assurance Standards (NQAS)**.
+
+### 3.1 International standards and accreditation
+- **Joint Commission International (JCI)** – international hospital accreditation.
+- **ISQua** (International Society for Quality in Health Care) accredits accreditation bodies and standards (NABH standards are ISQua-accredited).
+- National bodies in other countries (for example the Care Quality Commission in England; Australian Commission on Safety and Quality in Health Care).
+- Accreditation focuses on **patient safety, quality, patient rights, infection control, facility management and continuous improvement**.
+
+## 4. The hospital as a system
+- A **system** is a set of interconnected parts working together towards a goal. A hospital uses **inputs**, transforms them through **processes**, and produces **outputs** and **outcomes**.
+| Element | Examples |
+|---|---|
+| **Inputs** | Patients, staff, buildings, equipment, medicines and supplies, money, information, technology |
+| **Processes** | Registration, diagnosis, treatment, nursing care, surgery, billing, cleaning, sterilisation, record keeping |
+| **Outputs** | Patients treated, procedures performed, tests reported, discharges |
+| **Outcomes** | Recovery, reduced mortality and complications, patient satisfaction, improved community health |
+| **Feedback** | Audits, complaints, patient feedback, quality indicators – used to improve processes |
+| **Environment** | Government policies, regulations, insurance, community needs, competition, technology changes |
+- **Subsystems**: clinical, diagnostic, support, administrative – each depends on the others. A delay in the laboratory delays discharge; a broken lift affects every ward; a stock-out in stores stops surgery.
+- **Donabedian model** of quality: **Structure** (resources) → **Process** (what is done) → **Outcome** (results).
+
+## 5. Organisational structure
+### 5.1 Typical hierarchy (varies by hospital)
+- **Governing body / Board of trustees / Board of directors** – overall policy, finance and accountability (in government hospitals, the health department or a hospital management society, for example the **Rogi Kalyan Samiti** in India).
+- **Chief Executive Officer (CEO) / Medical Director / Medical Superintendent** – overall management.
+- **Deputy/Assistant Medical Superintendents**, **Hospital Administrator**.
+- **Heads of clinical departments** (Medicine, Surgery, Obstetrics & Gynaecology, Paediatrics, Orthopaedics, Anaesthesia, etc.) with consultants, residents and junior doctors.
+- **Nursing administration**: Chief Nursing Officer / Nursing Superintendent → Deputy/Assistant Nursing Superintendents → Ward Sisters / Nurse Managers → Staff Nurses.
+- **Heads of diagnostic and support services**: laboratory, radiology, pharmacy, blood centre, CSSD, dietary, physiotherapy.
+- **Administrative and finance heads**: finance/accounts, human resources, purchase and stores, medical records, IT, engineering and maintenance, security, housekeeping, marketing/patient relations, quality.
+### 5.2 Line, staff and functional relationships
+- **Line authority**: direct chain of command (supervisor → subordinate).
+- **Staff authority**: advisory roles (for example a quality manager or legal adviser).
+- **Functional authority**: specialists directing a specific function across departments (for example the infection control nurse).
+- **Organisation chart (organogram)**: diagram showing positions and reporting lines – know your own reporting line.
+### 5.3 Hospital committees
+| Committee | Role |
+|---|---|
+| **Hospital Infection Control Committee (HICC)** | Infection prevention policies, surveillance, antimicrobial stewardship |
+| **Pharmacy and Therapeutics (Drug) Committee** | Hospital formulary, medication safety, adverse drug reactions |
+| **Quality and Patient Safety Committee** | Quality indicators, incident review, accreditation |
+| **Medical Records Committee** | Documentation standards, record audits |
+| **Blood Transfusion Committee** | Safe use of blood |
+| **Ethics Committee (Institutional Ethics Committee)** | Research ethics, clinical ethics |
+| **Biomedical Waste Management Committee** | Waste policies and compliance |
+| **Safety / Fire / Disaster Management Committee** | Fire safety, emergency preparedness |
+| **Purchase Committee** | Procurement decisions |
+| **Internal Complaints Committee** | Prevention of sexual harassment at the workplace (in India under the POSH Act, 2013) |
+| **Grievance Redressal Committee** | Patient and staff complaints |
+
+## Summary
+- Hospitals provide curative, preventive, rehabilitative, teaching, research and community functions 24/7.
+- Types vary by ownership, services, teaching status, length of stay, size and system of medicine.
+- Levels of care: primary, secondary, tertiary, quaternary, linked by referral and back-referral; India uses IPHS (revised 2022), with NABH, NABL and NQAS for quality.
+- A hospital is a system of inputs, processes, outputs and outcomes, with feedback and interdependent subsystems; quality follows structure–process–outcome.
+- Know the organisational hierarchy, line/staff/functional relationships, your reporting line and the main hospital committees.
+
+## Check your understanding
+1. List five functions of a hospital.
+2. Classify hospitals by ownership.
+3. Describe primary, secondary and tertiary care with examples.
+4. What are the Indian Public Health Standards?
+5. Explain the hospital as a system using inputs, processes and outputs.
+6. Give an example of how one department's problem affects another.
+7. Distinguish line authority from staff authority.
+8. Name five hospital committees and their roles.
+
+## Answers
+1. Any five: curative care, preventive and promotive care, rehabilitation, education and training, research, community link/referral.
+2. Public/government, private for-profit, private not-for-profit (trust/charitable/mission), public–private partnership.
+3. Primary: first contact care at PHCs/health centres; secondary: specialist and inpatient care at district/CHC hospitals; tertiary: highly specialised care at medical college or super-specialty hospitals.
+4. National norms (revised 2022) for services, infrastructure, staff, drugs, diagnostics, equipment and quality at each level of public health facility in India.
+5. Inputs (patients, staff, equipment, supplies, money, information) are transformed by processes (registration, diagnosis, treatment, nursing, billing) into outputs (patients treated, tests reported) and outcomes (recovery, satisfaction), with feedback for improvement.
+6. For example, a laboratory delay delays diagnosis and discharge, increasing bed occupancy and emergency waiting times.
+7. Line authority is the direct chain of command; staff authority is advisory without direct command.
+8. Any five: infection control, pharmacy and therapeutics, quality and patient safety, medical records, blood transfusion, ethics, biomedical waste, fire/disaster, purchase, internal complaints, grievance redressal – with roles as in the table.
+
+=== Unit 2 – Clinical Departments: Study Notes
+## What you will learn in this unit
+- Outpatient department (OPD)
+- Emergency department (accident and emergency)
+- Inpatient wards and intensive care units
+- Operation theatre complex
+- Labour room and maternity services
+- Specialty departments
+
+> Why this matters to you: clinical departments are where patients receive care. Knowing what each department does, how it is laid out and how it works lets you guide patients, deliver samples, reports and equipment correctly, and work safely in each area.
+
+## 1. Outpatient department (OPD)
+- **Purpose**: diagnosis and treatment of patients who do **not** need admission; follow-up; preventive services. Often the **"shop window"** of the hospital – the first impression for most patients.
+- **Components**: registration counter, enquiry/help desk, waiting areas, consultation rooms by specialty, examination rooms, sample collection, dressing and injection rooms, minor procedure room, pharmacy, billing, toilets, drinking water, signage.
+- **Workflow**: registration → triage/vitals → waiting (token) → consultation → investigations → review → prescription → pharmacy/billing → follow-up appointment or admission/referral.
+- **Common problems**: long waiting times, overcrowding, poor signage, repeated visits for reports.
+- **Improvements**: appointment systems, token displays, staggered timings, online reports, adequate seating, clear signage in local languages, priority for elderly and disabled patients, day-care services.
+
+## 2. Emergency department (ED / accident and emergency / casualty)
+- **Purpose**: immediate assessment and treatment of acute illness and injury **24/7**.
+- **Location**: ground floor, separate entrance with ambulance access, near radiology, laboratory, OT and ICU.
+- **Areas**: triage, resuscitation bay, trauma bay, observation beds, minor procedures, isolation, paediatric area, decontamination area, police/medico-legal desk.
+- **Triage**: sorting patients by urgency, not arrival order. Common systems: **Manchester Triage System**, **Emergency Severity Index (ESI)**, **Canadian Triage and Acuity Scale (CTAS)**, colour-coded triage (red–immediate, yellow–urgent, green–non-urgent, black–deceased/expectant), **START** triage in mass casualties.
+- **Medico-legal cases (MLC)**: road traffic accidents, assaults, burns, poisoning, suspected abuse – documented carefully and reported to police as required.
+- **Key principles**: rapid response, protocols (chest pain, stroke, trauma, sepsis), "golden hour" in trauma, disaster preparedness, crowd and security management.
+
+> In India: Supreme Court judgments (for example *Parmanand Katara v Union of India*, 1989) establish that injured persons must receive immediate medical aid without waiting for police formalities, and Good Samaritan protections exist for people who help road accident victims.
+
+## 3. Inpatient wards
+- **Purpose**: care of admitted patients.
+- **Types**: general wards (male/female), private and semi-private rooms, specialty wards (medicine, surgery, paediatrics, maternity, orthopaedics), isolation rooms (negative pressure for airborne infections where available), step-down/high-dependency units (HDU).
+- **Nursing unit** components: patient beds with call bells, nursing station (central visibility), treatment room, clean and dirty utility rooms, medication storage, linen store, pantry, toilets and bathrooms, doctors' duty room, visitors' area.
+- **Ward routines**: handover, rounds, vital signs, medication rounds, meals, investigations, documentation, discharge planning.
+- **Bed management**: real-time bed status, timely discharges (ideally before noon), cleaning turnaround, transfers.
+
+## 4. Intensive care units (ICUs)
+- **Purpose**: care of critically ill patients needing organ support and continuous monitoring.
+- **Types**: medical ICU (MICU), surgical ICU (SICU), cardiac care unit (CCU/ICCU), neonatal ICU (NICU), paediatric ICU (PICU), neuro ICU, burns unit.
+- **Features**: high nurse-to-patient ratio (often 1:1 or 1:2 for the sickest patients), ventilators, monitors, infusion pumps, central oxygen, suction and medical gas outlets, defibrillators, bedside diagnostics, strict infection control, restricted access, adequate space around beds, isolation cubicles.
+- **Admission and discharge criteria** ensure ICU beds are used for those who benefit most.
+
+## 5. Operation theatre (OT) complex
+- **Purpose**: surgical procedures in a controlled, aseptic environment.
+- **Zoning** (to control infection):
+| Zone | Areas | Dress code |
+|---|---|---|
+| **Protective (outer)** | Reception, changing rooms, waiting area | Outside clothes up to the change room |
+| **Clean** | Pre-operative holding, recovery, stores, corridors | Theatre clothes, caps, footwear |
+| **Sterile (aseptic)** | Operating rooms, scrub areas | Full theatre attire, masks; scrubbed team in sterile gowns and gloves |
+| **Disposal (dirty)** | Dirty utility, waste disposal corridor | As per zone |
+- **Features**: positive-pressure ventilation with filtered air (HEPA filters, many air changes per hour), controlled temperature and humidity, anaesthesia workstation, operating table, surgical lights, scrub sinks, emergency power.
+- **Processes**: OT scheduling (elective and emergency lists), pre-operative checklist, **WHO Surgical Safety Checklist** (Sign In, Time Out, Sign Out), instrument and swab counts, recovery (post-anaesthesia care unit – PACU), specimen handling, OT cleaning between cases and terminal cleaning.
+
+## 6. Labour room and maternity services
+- **Purpose**: safe childbirth and immediate newborn care.
+- **Components**: antenatal ward, labour room with labour tables/beds, newborn care corner (radiant warmer, resuscitation equipment), obstetric OT for caesarean sections, postnatal ward, special newborn care unit (SNCU/NICU), breastfeeding support.
+- **Practices**: partograph/labour monitoring, respectful maternity care, birth companion, infection prevention, management of emergencies (postpartum haemorrhage, eclampsia), immediate breastfeeding, newborn identification (tags), birth registration.
+
+> In India: the **LaQshya** programme improves quality in labour rooms and maternity OTs, and facilities follow the **Janani Shishu Suraksha Karyakram (JSSK)** entitlements for free delivery care in public facilities.
+
+## 7. Specialty departments
+| Department | Services |
+|---|---|
+| General Medicine | Adult medical illnesses, chronic diseases |
+| General Surgery | Abdominal, breast, hernia, trauma surgery |
+| Obstetrics & Gynaecology | Pregnancy, childbirth, women's health |
+| Paediatrics | Children's health and illness, immunisation |
+| Orthopaedics | Bones, joints, fractures |
+| Ophthalmology | Eye conditions, cataract surgery |
+| ENT (Otorhinolaryngology) | Ear, nose and throat |
+| Dermatology | Skin conditions |
+| Psychiatry | Mental health |
+| Anaesthesiology | Anaesthesia, pain management, critical care |
+| Cardiology / Cardiothoracic surgery | Heart conditions, interventions, surgery |
+| Neurology / Neurosurgery | Brain and nervous system |
+| Nephrology / Urology | Kidneys (including dialysis unit) / urinary tract |
+| Gastroenterology | Digestive system, endoscopy |
+| Oncology | Cancer – medical, surgical, radiation |
+| Pulmonology | Lungs, respiratory diseases |
+| Dentistry | Oral health |
+| Physical Medicine & Rehabilitation | Physiotherapy, occupational therapy, rehabilitation |
+| **Day-care unit** | Procedures without overnight stay (chemotherapy, minor surgery, dialysis) |
+
+## Summary
+- OPD: non-admitted care; the hospital's shop window; improve with appointments, tokens, signage and priority services.
+- Emergency: 24/7, ground floor with ambulance access, triage by urgency, medico-legal documentation, protocols.
+- Wards: nursing units with beds, nursing station, utility rooms; routines and bed management.
+- ICUs: critical care with high staffing, advanced monitoring and strict infection control.
+- OT: zoned (protective, clean, sterile, disposal), filtered positive-pressure air, WHO Surgical Safety Checklist.
+- Labour room: safe, respectful childbirth and newborn care; emergency readiness.
+- Specialty departments and day care cover the full range of clinical needs.
+
+## Check your understanding
+1. List six components of an OPD and three ways to reduce waiting time.
+2. Why is the emergency department usually on the ground floor?
+3. What is triage? Name two triage systems.
+4. What is a medico-legal case? Give three examples.
+5. List the main components of a ward nursing unit.
+6. Name four types of ICU.
+7. Describe the four zones of an OT complex.
+8. What are the three phases of the WHO Surgical Safety Checklist?
+
+## Answers
+1. Components: registration, waiting area, consultation rooms, sample collection, pharmacy, billing, dressing/injection room. Ways: appointments, token displays, staggered timings, online reports.
+2. For easy ambulance and patient access and quick links to radiology, laboratory, OT and ICU.
+3. Sorting patients by urgency of need; for example Manchester Triage, Emergency Severity Index, CTAS, START.
+4. A case with legal implications requiring documentation and police information – for example road accidents, assaults, burns, poisoning, suspected abuse.
+5. Beds with call bells, nursing station, treatment room, clean and dirty utility rooms, medication store, linen store, pantry, toilets, duty room.
+6. Any four: MICU, SICU, CCU, NICU, PICU, neuro ICU, burns unit.
+7. Protective (reception, changing), clean (pre-op, recovery, stores), sterile (operating rooms, scrub areas), disposal (dirty utility and waste).
+8. Sign In (before anaesthesia), Time Out (before skin incision), Sign Out (before the patient leaves the theatre).
+
+=== Unit 3 – Diagnostic and Support Departments: Study Notes
+## What you will learn in this unit
+- Clinical laboratory services
+- Radiology and imaging
+- Pharmacy
+- Blood centre (blood bank)
+- Central sterile services department (CSSD)
+- Dietary (food and nutrition) services
+- Other support services: laundry, housekeeping, biomedical waste, biomedical engineering, medical gases
+
+> Why this matters to you: about 70 % of clinical decisions are commonly said to involve laboratory results, and no surgery can happen without sterile instruments. Diagnostic and support departments are the hospital's "engine room" – and many allied health professionals work in them.
+
+## 1. Clinical laboratory
+- **Sections**: clinical biochemistry, haematology, clinical pathology (urine, stool, body fluids), microbiology (culture and sensitivity, serology), histopathology and cytopathology, immunology, molecular diagnostics; sample collection centres; point-of-care testing in wards and ICU.
+- **Total testing process**:
+  - **Pre-analytical**: test request, patient preparation, identification, sample collection, labelling, transport, receipt (most errors occur here).
+  - **Analytical**: testing with quality control.
+  - **Post-analytical**: validation, reporting, critical value communication, record keeping.
+- **Quality**: internal quality control, external quality assessment, accreditation (**ISO 15189** internationally; NABL in India), turnaround time monitoring, biosafety.
+
+## 2. Radiology and imaging
+- **Modalities**: X-ray (radiography, portable X-ray), fluoroscopy, ultrasound, CT, MRI, mammography, DEXA, interventional radiology, nuclear medicine (PET-CT, SPECT).
+- **Location**: close to emergency, OPD and wards; heavy equipment usually on the ground floor.
+- **Workflow**: request → appointment → patient preparation and consent → imaging → reporting → image storage (PACS) and report delivery.
+- **Radiation safety**: **ALARA** (as low as reasonably achievable) – justification, optimisation, dose limits; time, distance, shielding; lead aprons; dosimeters for staff; warning signs; pregnancy screening; MRI safety zones (no ferromagnetic objects).
+
+> In India: radiation facilities and equipment are regulated by the **Atomic Energy Regulatory Board (AERB)**; ultrasound use for prenatal sex determination is prohibited under the **PC-PNDT Act, 1994**, which requires registration and record keeping for ultrasound machines.
+
+## 3. Pharmacy
+- **Types**: outpatient pharmacy, inpatient (central) pharmacy, satellite pharmacies (OT, ICU, emergency), clinical pharmacy services.
+- **Functions**: procurement (according to the **hospital formulary**), storage (temperature control, cold chain, controlled drugs in locked storage), dispensing, drug information, medication reconciliation, monitoring adverse drug reactions (pharmacovigilance), antimicrobial stewardship support, compounding where needed.
+- **Systems**: unit-dose or floor-stock distribution, automated dispensing cabinets, **FEFO/FIFO** stock rotation (first expiry first out), expiry checks, **high-alert medicine** precautions (insulin, potassium chloride, anticoagulants, opioids), **look-alike sound-alike (LASA)** separation.
+
+> In India: pharmacies follow the Drugs and Cosmetics Act, 1940 and Rules, and the NDPS Act, 1985 for narcotic drugs; a registered pharmacist must dispense; adverse reactions are reported through the Pharmacovigilance Programme of India (PvPI).
+
+## 4. Blood centre (blood bank) and transfusion services
+- **Functions**: donor recruitment (voluntary non-remunerated donation – WHO's aim), donor screening, blood collection, testing (blood grouping, antibody screening, and **mandatory screening for HIV, hepatitis B, hepatitis C, syphilis and malaria**), component separation (red cells, platelets, plasma, cryoprecipitate), storage, cross-matching, issue, transfusion monitoring and **haemovigilance**.
+- **Storage examples**: red cells 2–6 °C; platelets 20–24 °C with continuous agitation (short shelf life, typically about 5 days); fresh frozen plasma frozen at about −30 °C or colder (exact temperatures and shelf lives follow national standards).
+- **Safety**: positive patient identification at sample collection and at the bedside, two-person checks, monitoring for reactions.
+
+> In India: blood centres are licensed under the Drugs and Cosmetics Rules and are guided by the National Blood Transfusion Council (NBTC) and NACO.
+
+## 5. Central sterile services department (CSSD)
+- **Purpose**: central **decontamination, sterilisation and supply** of reusable instruments and items for the whole hospital – ensuring standard quality and saving resources.
+- **One-way workflow** (dirty to clean, no backflow):
+  1. **Receiving and decontamination** (dirty area): collection, sorting, cleaning (manual, ultrasonic, washer-disinfector).
+  2. **Inspection, assembly and packing** (clean area): check function and cleanliness, assemble sets, wrap/pack, label.
+  3. **Sterilisation**: steam autoclave (commonly 121 °C for about 15–30 minutes or 134 °C for about 3–10 minutes, depending on cycle and load); low-temperature methods for heat-sensitive items (ethylene oxide, hydrogen peroxide plasma).
+  4. **Sterile storage**: clean, dry, controlled area; FIFO; event-related shelf life.
+  5. **Distribution**: to OTs, wards and departments; collection of used items.
+- **Quality monitoring**: **physical** (time, temperature, pressure records), **chemical indicators** (indicator tape, Bowie-Dick test for steam penetration in pre-vacuum sterilisers), **biological indicators** (spores of *Geobacillus stearothermophilus* for steam), **traceability** (linking sets to patients), recall procedures.
+
+## 6. Dietary (food and nutrition) services
+- **Functions**: nutritional screening and assessment by dietitians, therapeutic diets (diabetic, renal, low-salt, liquid, soft, high-protein), enteral feeds, patient meals, staff canteen.
+- **Food safety**: hygiene of kitchen and staff, temperature control (keep hot food hot, cold food cold), separate raw and cooked foods, pest control, safe water, food handler medical checks.
+- **Distribution**: covered, heated trolleys; correct diet to correct patient (diet labels/HIS orders).
+
+> In India: hospital kitchens follow the Food Safety and Standards Act, 2006 (FSSAI licensing/registration).
+
+## 7. Other support services
+| Service | Key points |
+|---|---|
+| **Laundry and linen** | Collection of used linen in colour-coded bags (infected linen separately), washing with thermal or chemical disinfection, clean linen storage, par levels for each ward |
+| **Housekeeping (environmental services)** | Cleaning schedules, colour-coded mops and cloths, spill management, terminal cleaning of isolation rooms and OTs, pest control |
+| **Biomedical waste management** | Segregation at source in colour-coded containers, collection, storage, transport and treatment (in India under the Bio-Medical Waste Management Rules, 2016, as amended) |
+| **Biomedical engineering** | Equipment inventory, installation, preventive maintenance, calibration, repairs, user training, condemnation |
+| **Engineering and maintenance** | Electrical power (with generators and UPS backup), water supply, air conditioning (HVAC), lifts, plumbing, fire safety systems |
+| **Medical gases** | Central oxygen supply (liquid oxygen tanks, cylinder manifolds, PSA oxygen plants), medical air, vacuum, nitrous oxide; alarms and backup cylinders |
+| **Security** | Access control, CCTV, crowd management, protection of staff and patients, infant security |
+| **Mortuary** | Storage of bodies, post-mortem (in medico-legal cases), release to relatives with documentation |
+| **Ambulance services** | Patient transport, inter-facility transfer, equipped vehicles |
+
+## Summary
+- Laboratory: many sections; the total testing process (pre-analytical, analytical, post-analytical); quality control and accreditation (ISO 15189, NABL).
+- Radiology: multiple modalities, PACS, ALARA radiation safety, MRI safety; AERB and PC-PNDT Act in India.
+- Pharmacy: formulary, storage, dispensing, high-alert and LASA precautions, FEFO, pharmacovigilance.
+- Blood centre: voluntary donation, mandatory infection screening, components, correct storage, positive identification, haemovigilance.
+- CSSD: one-way workflow from decontamination to distribution; steam and low-temperature sterilisation; physical, chemical and biological monitoring; traceability.
+- Dietary: therapeutic diets and food safety.
+- Laundry, housekeeping, biomedical waste, biomedical engineering, maintenance, medical gases, security, mortuary and ambulances keep the hospital running safely.
+
+## Check your understanding
+1. Name the three phases of the total testing process and where most errors occur.
+2. What does ALARA mean? Give three ways to reduce radiation exposure.
+3. What are high-alert medicines? Give three examples.
+4. List the infections for which donated blood is mandatorily screened.
+5. Describe the one-way workflow in CSSD.
+6. Name the three types of sterilisation monitoring.
+7. List three food safety rules for hospital kitchens.
+8. What does the biomedical engineering department do?
+
+## Answers
+1. Pre-analytical, analytical, post-analytical; most errors occur in the pre-analytical phase.
+2. As low as reasonably achievable; reduce time, increase distance, use shielding (and justify and optimise exposures).
+3. Medicines with high risk of serious harm if used wrongly – for example insulin, concentrated potassium chloride, anticoagulants, opioids.
+4. HIV, hepatitis B, hepatitis C, syphilis and malaria.
+5. Receiving and decontamination → inspection, assembly and packing → sterilisation → sterile storage → distribution, with no backflow from clean to dirty.
+6. Physical (time, temperature, pressure), chemical indicators, biological indicators.
+7. Any three: staff and kitchen hygiene, temperature control, separate raw and cooked food, pest control, safe water, food handler health checks.
+8. Maintains the equipment inventory, installs, maintains and calibrates equipment, repairs faults, trains users and condemns old equipment.
+
+=== Unit 4 – Administrative Departments: Study Notes
+## What you will learn in this unit
+- Front office: admission and discharge
+- Medical records department
+- Billing, finance and insurance
+- Human resources
+- Stores and purchase (materials management)
+- Maintenance and other administrative services
+
+> Why this matters to you: patients judge a hospital by how smoothly admission, billing and discharge go, as much as by clinical care. Administrative departments keep the hospital legal, financially sound and well supplied – and many allied health and hospital administration graduates work in them.
+
+## 1. Front office: admission and discharge
+### 1.1 Admission
+- **Types**: **emergency** admission, **planned (elective)** admission, **day-care** admission, **transfer** from another facility.
+- **Steps**:
+  1. Doctor's admission advice (diagnosis, ward/bed category).
+  2. **Registration** in the HIS (search existing records first), identification documents, contact details, next of kin.
+  3. **Financial clearance**: bed category and tariff explained, cost estimate, deposit, or **insurance/government scheme** verification and pre-authorisation.
+  4. **Consent** for admission and treatment (general consent), explanation of hospital rules, **patient rights and responsibilities**.
+  5. Bed allocation, **identification wristband**, escort to the ward with the file.
+  6. Ward receives the patient: orientation to the ward, belongings list, nursing admission assessment.
+- **Good practice**: courtesy, clear explanations, privacy, speed (emergency admissions must never be delayed for paperwork or payment).
+### 1.2 Discharge
+- **Types**: routine discharge, **discharge against medical advice (DAMA/LAMA)**, transfer/referral, absconding, death.
+- **Steps**:
+  1. Discharge decision and **discharge planning** (ideally starting at admission).
+  2. **Discharge summary**: diagnosis, treatment given, procedures, investigation results, condition at discharge, medicines with doses, follow-up advice and date, warning signs, contact numbers.
+  3. Return of unused medicines and equipment; pharmacy clearance.
+  4. **Final bill** and settlement (or insurance claim processing).
+  5. Patient/family education (medicines, diet, wound care, activity).
+  6. Belongings returned; gate pass; transport.
+  7. HIS discharge entry so the bed can be cleaned and allocated.
+- **DAMA**: explain risks, document carefully, obtain signature of the patient/relative on a DAMA form, and provide a summary.
+- **Death**: certification by a doctor (cause of death, ideally ICD-coded), death summary, body handling, MLC procedures if relevant, death registration, compassionate support for the family.
+- **Aim**: timely discharges (discharge lounges, early-morning planning) improve bed availability.
+
+## 2. Medical records department (MRD)
+- **Functions**: creating and maintaining patient records, **coding** diagnoses and procedures (ICD-10/ICD-11, procedure classifications), record **retrieval and tracking**, **storage** (physical and electronic), statistics, release of information with consent or legal authority, supporting medico-legal cases, research and audits.
+- **Record content**: identification, consent, history, examination, investigations, treatment, nursing notes, operation notes, anaesthesia records, discharge summary.
+- **Principles**: complete, accurate, timely, legible, signed, dated and timed; confidentiality; access control; never alter records improperly.
+- **Retention**: as per law and policy.
+
+> In India: Medical Council regulations require doctors to maintain indoor patient records for **3 years** and provide copies on request within **72 hours**; medico-legal records are usually kept longer (often until the case is finally closed), and many hospitals keep records longer according to NABH guidance and state rules. Births and deaths are registered under the **Registration of Births and Deaths Act, 1969** (amended 2023 to enable digital registration).
+
+## 3. Billing, finance and insurance
+- **Billing**: registration fees, consultation, bed charges, procedures, investigations, medicines and consumables, packages; interim bills for long stays; final bills; refunds.
+- **Transparency**: displayed tariff lists, cost estimates before treatment, itemised bills, clear explanations.
+- **Payment modes**: cash, cards, UPI and digital payments, insurance (cashless or reimbursement), corporate credit, government schemes.
+- **Insurance workflow (cashless)**: verify policy/scheme → **pre-authorisation** request with clinical details → approval → treatment → final bill and discharge documents submitted → claim settlement; deal with queries and denials. Third-party administrators (TPAs) often manage claims.
+- **Finance and accounts**: budgeting, revenue and cost tracking, payroll, payments to suppliers, audits, tax compliance.
+
+> In India: **Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)** provides cashless secondary and tertiary hospital cover (₹5 lakh per family per year) at empanelled hospitals, with claims processed through the National Health Authority's transaction management system; **Arogya Mitras** help beneficiaries at hospital help desks. The Clinical Establishments Act (where adopted) requires display of rates.
+
+## 4. Human resources (HR)
+- **Functions**:
+  - **Manpower planning** (staffing norms by department and shift).
+  - **Recruitment and selection** (job descriptions, verification of qualifications and registrations).
+  - **Induction and orientation**, **training** and continuing education.
+  - **Duty rosters** and attendance (biometric), leave management.
+  - **Performance appraisal**, promotions, credentialing and privileging of clinicians.
+  - **Pay and benefits**, statutory compliance (provident fund, insurance).
+  - **Staff health**: pre-employment and periodic check-ups, immunisation (hepatitis B), needlestick injury management, occupational safety.
+  - **Grievance handling**, discipline, prevention of workplace harassment and violence.
+  - **Exit** procedures and record keeping.
+- **Staff welfare** reduces burnout and turnover.
+
+## 5. Stores and purchase (materials management)
+- **Purpose**: the **right item**, in the **right quantity**, of the **right quality**, at the **right time**, at the **right place** and the **right price**.
+- **Purchase process**: requirement/indent → specifications → quotations/tenders (government purchase may use e-procurement portals such as **GeM** in India) → comparison → purchase committee approval → purchase order → supply → inspection and **goods receipt** → payment.
+- **Stores management**: receipt, inspection, storage (proper conditions, cold chain, flammables separately), issue against indents, stock registers/HIS inventory, physical stock verification.
+- **Inventory control techniques**:
+| Technique | Meaning |
+|---|---|
+| **ABC analysis** | By annual consumption value: **A** – few items, high value (tight control); **B** – moderate; **C** – many items, low value |
+| **VED analysis** | By criticality: **V**ital, **E**ssential, **D**esirable |
+| **ABC–VED matrix** | Combines value and criticality to set control levels |
+| **FSN analysis** | By movement: **F**ast-, **S**low-, **N**on-moving items |
+| **Reorder level** | Stock level at which a new order is placed = (average daily consumption × lead time) + safety (buffer) stock |
+| **EOQ (economic order quantity)** | Order quantity that minimises total ordering and holding costs |
+| **FIFO / FEFO** | First in first out / first expiry first out |
+- **Stock-outs** endanger patients; **overstocking** wastes money and causes expiry.
+
+## 6. Maintenance and other administrative services
+- **Engineering and maintenance**: civil works, electrical, plumbing, HVAC, lifts, preventive maintenance schedules, complaint registers with response times, utilities monitoring.
+- **Fire and safety**: fire detection and alarms, extinguishers, hydrants and sprinklers, evacuation plans and drills, fire NOC compliance; **RACE** (Rescue, Alarm, Confine, Extinguish/Evacuate) and **PASS** (Pull, Aim, Squeeze, Sweep) for extinguishers.
+- **Information technology**: HIS, networks, cybersecurity, backups, helpdesk.
+- **Public relations / patient relations**: help desks, feedback, complaints, patient education material.
+- **Legal and compliance**: licences and registrations, medico-legal support, statutory returns.
+- **Quality department**: indicators, audits, accreditation, incident reporting.
+
+## Summary
+- Admission: registration, financial clearance, consent, wristband, escort; emergencies never delayed for paperwork.
+- Discharge: planning, discharge summary, clearances, final bill, education, HIS entry; special procedures for DAMA and death.
+- Medical records: coding, retrieval, storage, confidentiality, retention rules.
+- Billing and insurance: transparent tariffs and estimates, multiple payment modes, cashless pre-authorisation workflows (India: AB PM-JAY).
+- HR: planning, recruitment, induction, rosters, appraisal, credentialing, staff health and welfare.
+- Materials management: the six "rights", purchase process, stores management, ABC/VED/FSN analysis, reorder level, EOQ, FEFO.
+- Maintenance, fire safety (RACE, PASS), IT, patient relations, legal and quality departments support the hospital.
+
+## Check your understanding
+1. List the steps of a planned admission.
+2. What should a discharge summary contain?
+3. What is DAMA and how should it be documented?
+4. List five functions of the medical records department.
+5. Describe the cashless insurance workflow.
+6. What is ABC analysis and how does it differ from VED analysis?
+7. Calculate the reorder level if average daily use is 20 units, lead time is 7 days and safety stock is 60 units.
+8. What do RACE and PASS stand for?
+
+## Answers
+1. Admission advice → registration (search existing records) → financial clearance/insurance verification → consent and explanation of rights → bed allocation and wristband → escort to ward → ward admission assessment.
+2. Diagnosis, treatment and procedures, key results, condition at discharge, medicines and doses, follow-up advice and date, warning signs, contact numbers.
+3. Discharge against medical advice; explain the risks, document the discussion, obtain the patient's/relative's signature on a DAMA form and give a summary.
+4. Any five: creating and maintaining records, coding, retrieval and tracking, storage, statistics, release of information, medico-legal support, research and audit support.
+5. Verify policy → pre-authorisation request → approval → treatment → submit final bill and documents → claim settlement (handle queries).
+6. ABC classifies items by consumption value; VED classifies them by clinical criticality.
+7. (20 × 7) + 60 = 200 units.
+8. RACE: Rescue, Alarm, Confine, Extinguish/Evacuate. PASS: Pull, Aim, Squeeze, Sweep.
+
+=== Unit 5 – Patient Flow, Policies and Communication: Study Notes
+## What you will learn in this unit
+- Patient flow from arrival to discharge
+- Referral and transfer of patients
+- Policies, procedures and SOPs
+- Patient rights and responsibilities charter
+- Interdepartmental communication and teamwork
+- Handling complaints
+
+> Why this matters to you: patients experience the hospital as one journey, not as separate departments. Smooth flow, clear policies and good communication between departments make care safer, faster and kinder – and every staff member contributes.
+
+## 1. Patient flow
+### 1.1 The patient journey
+1. **Arrival**: entrance, enquiry, signage, wheelchairs/stretchers.
+2. **Registration**: OPD or emergency registration (UHID).
+3. **Assessment**: triage/vitals, consultation.
+4. **Investigations**: sample collection, imaging, reports.
+5. **Treatment**: OPD treatment and prescription, or **admission**.
+6. **Inpatient stay**: ward/ICU/OT, daily care, investigations, procedures.
+7. **Discharge**: summary, billing, education, follow-up.
+8. **Follow-up**: OPD review, back-referral to primary care, home care.
+### 1.2 Bottlenecks and solutions
+| Bottleneck | Solutions |
+|---|---|
+| Long OPD queues | Appointments, tokens, more counters at peak times, online registration ("Scan and Share") |
+| Delayed reports | Barcoding, interfacing, online reports, turnaround time monitoring |
+| Emergency overcrowding ("boarding") | Faster admission decisions, bed management, observation units |
+| Bed shortages | Early discharges, discharge lounges, real-time bed status, faster cleaning |
+| OT delays | Accurate scheduling, pre-operative checks completed in advance, first-case on-time starts |
+| Billing delays at discharge | Interim billing, early insurance processing |
+- **Patient flow mapping**: draw each step, measure waiting times, identify delays and unnecessary steps, redesign (lean methods – reduce waste, standardise work).
+- **Key indicators**: OPD waiting time, emergency length of stay, average length of stay (ALOS), bed occupancy rate, bed turnover rate, discharge time, report turnaround time.
+
+## 2. Referral and transfer
+- **Referral**: sending a patient to another doctor, department or facility for expertise or services not available.
+  - **Internal referral** (between departments) – via HIS or referral slips.
+  - **External referral** (to another facility) – higher level (up-referral) or back to primary care (back-referral).
+- **Safe inter-facility transfer**:
+  1. Decision by the treating doctor; confirm the receiving facility can accept (call ahead).
+  2. **Stabilise** the patient before transfer as far as possible.
+  3. Explain to the patient/family and obtain consent.
+  4. Choose appropriate transport and an escort with suitable skills and equipment (oxygen, monitor, medicines).
+  5. Send a **referral/transfer letter** with history, findings, treatment, investigations and the reason for transfer; send copies of reports and images.
+  6. **Handover** to the receiving team (for example using **SBAR**).
+  7. Document everything.
+- **Problems to avoid**: unsafe transfer of unstable patients, transfers for financial reasons alone, missing documents.
+
+## 3. Policies, procedures and SOPs
+| Term | Meaning | Example |
+|---|---|---|
+| **Policy** | A statement of principles and rules – what must be done and why | Hand hygiene policy |
+| **Procedure** | Steps to implement a policy | How to perform hand hygiene |
+| **SOP (standard operating procedure)** | Detailed, step-by-step written instructions for a routine task, to ensure consistency | SOP for blood sample collection; SOP for OT cleaning |
+| **Protocol / guideline** | Clinical recommendations for managing conditions | Sepsis protocol |
+| **Work instruction / checklist** | Short task aids at the point of use | Crash-cart checklist |
+- **Components of an SOP**: title, document number and version, purpose, scope, responsibilities, definitions, materials, step-by-step procedure, precautions, records/forms, references, prepared/reviewed/approved by with dates, review date.
+- **Document control**: approved versions only; dated and numbered; reviewed regularly (for example every 2–3 years or when practice changes); obsolete versions withdrawn; staff trained on new SOPs.
+- **Common hospital policies**: admission and discharge, patient identification, consent, infection control, biomedical waste, medication management, blood transfusion, restraint, fire safety, disaster management, visiting hours, confidentiality and data protection, incident reporting, complaints, staff safety.
+
+## 4. Patient rights and responsibilities
+- International frameworks include the **WMA Declaration of Lisbon on the Rights of the Patient**, the **European Charter of Patients' Rights** and national charters.
+- **Common patient rights**:
+  - Right to **information** (about illness, treatment, costs) in a language they understand.
+  - Right to **informed consent** and to refuse treatment.
+  - Right to **privacy and confidentiality**.
+  - Right to **dignity, respect** and **non-discrimination** (on grounds of illness such as HIV, religion, caste, gender, disability, age).
+  - Right to **emergency care**.
+  - Right to **access their records** (copies of records and reports).
+  - Right to a **second opinion**.
+  - Right to **transparency in rates** and an itemised bill.
+  - Right to **choose** a pharmacy or diagnostic centre.
+  - Right to **safety and quality care**.
+  - Right to **complain** and have grievances addressed.
+  - Rights in clinical trials and research (ethics approval, consent, protection).
+  - Right to be discharged (and to have the body of a deceased patient released) without being detained for disputes over bills.
+- **Patient responsibilities**: provide accurate information, follow advice, respect staff and other patients, follow hospital rules, pay bills, inform staff about changes, give feedback constructively.
+
+> In India: the **Charter of Patients' Rights and Responsibilities** prepared by the **National Human Rights Commission (NHRC)** and shared by the Ministry of Health with the states (2019) lists rights such as information, records, emergency care, informed consent, confidentiality and dignity, second opinion, transparency in rates, non-discrimination, safety and quality, choice of alternative treatment options, choice of source for medicines and tests, proper referral and transfer, protection in clinical trials and research, release of patients or bodies without detention on billing disputes, patient education, and grievance redressal. Hospitals are encouraged to display it.
+
+## 5. Interdepartmental communication and teamwork
+- **Why it matters**: miscommunication is a leading contributor to patient safety incidents (wrong patient, delayed results, missed handovers).
+- **Channels**: HIS orders and messages, telephone (with read-back), intercom, paging, email, official notes/circulars, meetings, huddles, whiteboards.
+- **Structured communication tools**:
+  - **SBAR**: Situation, Background, Assessment, Recommendation.
+  - **Read-back / repeat-back** for telephone orders and critical results.
+  - **Handover tools** (for example **I-PASS**: Illness severity, Patient summary, Action list, Situation awareness and contingency planning, Synthesis by receiver).
+  - **Closed-loop communication**: message sent → received and repeated → confirmed.
+- **Critical value reporting**: the lab or radiology calls the responsible clinician/nurse immediately, the receiver reads back, and the call is documented (who, when, value).
+- **Good practice**: be polite and clear; identify yourself and your department; use correct patient identifiers; follow up until resolved; escalate when needed; avoid blame – solve problems together.
+- **Teamwork**: shared goals, clear roles, mutual respect, regular huddles, debriefs after incidents; programmes such as **TeamSTEPPS** teach these skills.
+
+## 6. Handling complaints
+1. **Listen** attentively and calmly; let the person explain fully.
+2. **Acknowledge** feelings and apologise for their experience.
+3. **Clarify** the facts; do not argue or blame colleagues.
+4. **Act** within your authority, or **escalate** to the supervisor/patient relations officer.
+5. **Inform** the person what will happen and by when.
+6. **Document** the complaint and actions.
+7. **Follow up** and learn – analyse complaints for system improvements.
+- **Tool – LEARN**: Listen, Empathise, Apologise, Respond/Resolve, Notify/follow up (a common customer-service model).
+
+## Summary
+- The patient journey runs from arrival to follow-up; map flow, identify bottlenecks and use indicators (waiting times, ALOS, bed occupancy, turnaround time).
+- Referrals may be internal or external; safe transfers need stabilisation, consent, suitable transport and escort, documents and structured handover.
+- Policies state rules, procedures and SOPs give steps; SOPs need standard components and document control.
+- Patients have rights (information, consent, privacy, dignity, emergency care, records, second opinion, transparency, grievance redressal) and responsibilities; India's NHRC charter lists them.
+- Communicate with SBAR, read-back, I-PASS and closed-loop methods; report critical values immediately; work as a team.
+- Handle complaints by listening, acknowledging, acting/escalating, informing, documenting and learning.
+
+## Check your understanding
+1. List the main stages of a patient's journey through a hospital.
+2. Give three bottlenecks in patient flow and a solution for each.
+3. List the steps for safe inter-facility transfer.
+4. Distinguish a policy, a procedure and an SOP.
+5. List eight components of an SOP.
+6. Name eight patient rights.
+7. What does SBAR stand for?
+8. How should a critical laboratory value be communicated?
+9. List the steps for handling a complaint.
+
+## Answers
+1. Arrival, registration, assessment, investigations, treatment or admission, inpatient stay, discharge, follow-up.
+2. Any three, for example: long OPD queues – appointments and tokens; delayed reports – barcoding and online reports; bed shortage – early discharges and real-time bed status; billing delays – interim billing.
+3. Decision and confirmation with the receiving facility, stabilisation, explanation and consent, appropriate transport and escort, transfer letter and reports, structured handover, documentation.
+4. A policy states the rules and principles; a procedure gives the steps to carry out a policy; an SOP gives detailed standard step-by-step instructions for a routine task.
+5. Any eight: title, document number/version, purpose, scope, responsibilities, definitions, materials, procedure steps, precautions, records/forms, references, approvals and dates, review date.
+6. Any eight: information, informed consent, privacy and confidentiality, dignity and non-discrimination, emergency care, access to records, second opinion, rate transparency, choice of pharmacy/diagnostic centre, safety and quality, grievance redressal, protection in research, release without detention for billing disputes.
+7. Situation, Background, Assessment, Recommendation.
+8. Immediately by phone to the responsible clinician or nurse, with read-back by the receiver and documentation of who was informed, when and the value.
+9. Listen, acknowledge and apologise, clarify, act or escalate, inform the person, document, follow up and learn.
+
+=== Practical Guide – Hospital Organisation & Departments
+## How to use this guide
+Complete these activities during hospital visits and in class. Do not record patient names or identifiable details in any report. Your trainer signs each item when completed satisfactorily. Critical items are marked ★.
+
+## 1. Understanding the organisation
+- Draws the organisational chart of the training hospital and identifies their own reporting line.
+- Identifies the hospital's level of care, type and accreditation status.
+- Names the hospital's main committees and their roles.
+
+## 2. Department visit report
+- ★ Visits at least the OPD, emergency, a ward, ICU, OT complex (outer zones as permitted), laboratory, radiology, pharmacy, CSSD, medical records and stores.
+- For each department records: purpose, location and layout, staff categories, key equipment, workflow, records used, links with other departments, safety measures and problems observed.
+- Follows the dress code, zoning and infection control rules in each area.
+
+## 3. Patient-flow mapping
+- ★ Maps the journey of an OPD patient (or a simulated patient) from arrival to exit, measuring waiting time at each step.
+- Identifies at least three bottlenecks and proposes practical solutions.
+- Calculates one indicator (for example average OPD waiting time or bed occupancy rate) from given data.
+
+## 4. Admission and discharge exercise
+- ★ Performs a simulated admission: search existing records, registration, financial counselling, consent, wristband, escort and handover.
+- ★ Prepares a model discharge checklist and discharge summary format (with dummy data).
+- Explains the DAMA and death-in-hospital procedures.
+- Explains a cashless insurance/government scheme workflow.
+
+## 5. SOPs and policies
+- ★ Reads and summarises one hospital SOP, listing all of its components.
+- Writes a simple SOP for a routine task (for example sample transport or wheelchair handling) using the standard format.
+- Locates the patient rights charter displayed in the hospital and explains five rights.
+
+## 6. Communication
+- ★ Communicates a simulated critical result using SBAR with read-back.
+- Role-plays handling a patient complaint using the listen–acknowledge–act–inform–document steps.
+
+## Self-check: am I ready?
+- I understand how my hospital is organised and whom to report to.
+- I can describe what every major department does and how departments depend on each other.
+- I can guide patients correctly through admission, investigations, billing and discharge.
+- I follow policies and SOPs and respect patient rights.
+- I communicate clearly with other departments and handle complaints professionally.

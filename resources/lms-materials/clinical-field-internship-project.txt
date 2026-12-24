@@ -1,0 +1,736 @@
+SUBJECT: Clinical / Field Internship & Project
+
+=== Unit 1 – Preparing for Your Internship and Professional Behaviour: Study Notes
+## What you will learn in this unit
+- What a supervised internship is and why it matters
+- How work-based learning is organised and assessed
+- Preparing yourself before the first day
+- Professional behaviour, dress, punctuality and attitude
+- Working within your scope of practice and under supervision
+- Communicating with patients, clients and the team
+- Learning from feedback and reflection
+
+> Why this matters to you: classroom learning shows you what to do; the internship is where you learn to do it – safely, with real patients, clients or samples, as part of a real team. Employers in India and abroad look first at what you can actually do and how you behave at work. Your internship is your first professional reference.
+
+## 1. What is a supervised internship?
+- A **supervised internship** (also called clinical posting, field posting, practicum, on-the-job training or work placement) is a period of **work-based learning** in a hospital, clinic, laboratory, pharmacy, community programme, care home, imaging department or other workplace relevant to your course.
+- You work **under the supervision** of a qualified professional who teaches you, observes you, gives feedback and signs your records.
+- **Aims**:
+  1. Apply theory to real situations.
+  2. Practise skills until you are **competent** (can perform them safely and correctly without help).
+  3. Learn workplace routines, teamwork and professional behaviour.
+  4. Build confidence and a professional identity.
+  5. Produce evidence of competence – the **log book**, **competency checklist**, **case study or project**, **skill demonstration** and **viva**.
+- **International context**: work-based learning with competency records is the standard model in vocational qualifications worldwide – for example the UK Regulated Qualifications Framework (RQF), the Australian Qualifications Framework (AQF) and competency-based training under the National Skills Qualifications Framework (NSQF) in India.
+
+## 2. How your internship is organised
+| Element | What it means for you |
+|---|---|
+| **Placement site** | The hospital, lab, clinic, community or organisation where you are posted |
+| **Supervisor / preceptor / mentor** | The qualified professional responsible for you each day |
+| **Course coordinator or training centre** | Arranges placements, monitors progress and handles problems |
+| **Orientation** | Introduction to the site, policies, safety, people and your schedule |
+| **Rotation schedule** | The departments or areas you will work in and for how long |
+| **Learning objectives / competencies** | The specific skills you must achieve (from your course syllabus) |
+| **Log book** | Your daily record of what you observed, assisted and performed |
+| **Competency checklist** | Skills signed off by the supervisor when you are competent |
+| **Mid-placement review** | A meeting to check progress and plan the remaining time |
+| **Final assessment** | Skill demonstration before an examiner, case study/project, viva voce |
+### 2.1 Levels of participation
+Most skills progress through three levels:
+1. **Observe** – watch an experienced professional perform the task; ask questions afterwards.
+2. **Assist** – help with parts of the task under direct supervision.
+3. **Perform** – carry out the whole task yourself under supervision, until signed off as competent; then perform with less direct supervision as allowed by policy.
+- Some models add **"teach"** – being able to explain the skill to someone else shows deep understanding.
+
+## 3. Before your first day
+- **Read your syllabus** and list the competencies you must achieve.
+- **Revise** key theory and procedures for the area (for example infection control, vital signs, sample collection, first aid).
+- **Documents**: identity card, enrolment letter, placement letter, log book, competency checklist, vaccination records (hepatitis B is commonly required for clinical areas; others per site policy), any police verification or health certificate the site requires.
+- **Dress**: the uniform required by your institute and the site; closed, clean, comfortable shoes; hair tied back; nails short and clean (no artificial nails or nail polish in clinical areas); minimal jewellery ("bare below the elbows" in clinical areas – no wristwatches, bracelets or long sleeves during patient care, according to policy).
+- **Equipment**: pen, small notebook, watch with seconds (pinned to the uniform, not on the wrist), name badge; course-specific items (for example stethoscope).
+- **Plan your travel** so you arrive early; save the supervisor's and coordinator's phone numbers.
+- **Health**: get enough rest; tell your coordinator about any health condition or disability for which you may need reasonable adjustments.
+
+## 4. Professional behaviour
+### 4.1 Core professional values
+| Value | What it looks like at work |
+|---|---|
+| **Respect** | Polite to all patients, families and staff, whatever their background; use names and titles; knock before entering |
+| **Dignity and privacy** | Close curtains and doors; cover patients; offer chaperones; discuss information privately |
+| **Honesty and integrity** | Record only what you actually did; admit mistakes immediately; never forge signatures |
+| **Responsibility** | Arrive on time; complete tasks; report problems; follow through |
+| **Confidentiality** | Never share patient information outside the care team; no photos on personal phones; no social media posts about patients |
+| **Compassion and empathy** | Notice distress; listen; reassure; small kindnesses matter |
+| **Teamwork** | Help others; share information; accept instructions politely |
+| **Safety first** | Follow policies; ask when unsure; stop and report unsafe situations |
+| **Continuous learning** | Ask questions, read, seek feedback, reflect |
+### 4.2 Punctuality and attendance
+- Arrive **10–15 minutes before** your shift; sign the attendance register.
+- If you are ill or delayed, **inform your supervisor and coordinator before the shift** – never simply stay away.
+- Complete the **minimum attendance** your course requires; missed days usually must be made up.
+### 4.3 Use of mobile phones and social media
+- Keep phones on silent and out of sight in work areas; use only in breaks and in permitted areas.
+- **Never photograph patients, records, samples or screens** – even "without faces".
+- Do not post about patients, colleagues or the workplace in ways that could identify them or damage trust.
+### 4.4 Professional boundaries
+- Relationships with patients and clients must remain professional – no gifts of significant value, no personal relationships, no sharing of personal contact details or social media friendships with patients.
+- Do not give personal medical advice outside your role.
+
+## 5. Scope of practice and supervision
+- **Scope of practice**: the activities you are trained, competent and permitted to perform. As a student intern, your scope is **limited**: you perform tasks **only** when trained, assessed as safe and supervised as required by policy.
+- **Never**:
+  - Perform a procedure you have not been taught or are not allowed to do.
+  - Give medicines, injections or blood unless your course allows it and you are directly supervised.
+  - Sign documents in a qualified person's place.
+  - Give diagnoses, test results or prognosis to patients (refer to the responsible professional).
+- **Always**: ask "Am I allowed to do this, and do I know how?" If the answer to either is "no" – **stop and ask**.
+- **Escalate** immediately if a patient deteriorates, a safety risk appears, or you are asked to do something unsafe.
+
+## 6. Communication at work
+### 6.1 With patients and clients
+- Introduce yourself with your name and role: "Hello, I'm Riya, a student medical laboratory technician working with Mr Das today."
+- Explain what you are going to do and get **consent** (patients have the right to refuse care from a student).
+- Use simple language; check understanding; listen.
+- Respect culture, religion, language and gender preferences.
+### 6.2 With the team
+- Learn the names and roles of staff; greet colleagues.
+- Use **closed-loop communication**: repeat back instructions ("You want me to check the blood pressure of bed 4 at 2 o'clock – correct?").
+- Use structured handover tools such as **SBAR** (Situation, Background, Assessment, Recommendation) to report concerns.
+- Report completed tasks and anything unusual promptly.
+### 6.3 Dealing with conflict or difficulties
+- Stay calm and polite; do not argue in front of patients.
+- Discuss problems privately with your supervisor; if unresolved, inform your course coordinator.
+- If you experience or witness harassment, discrimination or bullying, report it through the institute's and site's procedures – you have the right to a safe learning environment.
+
+## 7. Feedback and reflection
+### 7.1 Using feedback
+- Ask for feedback regularly: "Could you tell me one thing I did well and one thing I can improve?"
+- Listen without becoming defensive; thank the person; write it down; act on it.
+### 7.2 Reflective practice
+- **Reflection** means thinking carefully about an experience to learn from it.
+- **Gibbs' reflective cycle** (1988) – a widely used framework:
+  1. **Description** – what happened?
+  2. **Feelings** – what were you thinking and feeling?
+  3. **Evaluation** – what was good and bad about the experience?
+  4. **Analysis** – what sense can you make of it? (link to theory)
+  5. **Conclusion** – what else could you have done?
+  6. **Action plan** – what will you do next time?
+- Simpler model: **What? So what? Now what?** (Rolfe and colleagues).
+- Write short reflections in your log book for significant events – successes, mistakes, near misses, difficult conversations.
+
+## Summary
+- An internship is supervised work-based learning to apply theory, gain competence and professional behaviour, and produce evidence (log book, checklist, project, skills test, viva).
+- Skills progress from observe → assist → perform under supervision.
+- Prepare: syllabus competencies, theory revision, documents, uniform, equipment, travel and health.
+- Professional behaviour: respect, dignity, honesty, responsibility, confidentiality, compassion, teamwork, safety and learning; punctuality; no patient photos or social media posts; professional boundaries.
+- Stay within your scope; ask before acting; escalate concerns.
+- Communicate clearly (introductions, consent, closed-loop, SBAR) and handle conflicts professionally.
+- Seek feedback and reflect using Gibbs' cycle or "What? So what? Now what?".
+
+## Check your understanding
+1. List four aims of a supervised internship.
+2. Describe the three levels of participation in learning a skill.
+3. List six items you should check before your first day.
+4. Give five examples of professional behaviour at work.
+5. What should you do if you are asked to perform a procedure you have not been trained in?
+6. Why must you never photograph patients, even without their faces?
+7. What are the six stages of Gibbs' reflective cycle?
+
+## Answers
+1. Any four: apply theory, achieve competence, learn routines and teamwork, build confidence and identity, produce evidence of competence.
+2. Observe (watch and ask), assist (help with parts under direct supervision), perform (do the whole task under supervision until competent).
+3. Any six: syllabus competencies, theory revision, ID and placement documents, log book and checklist, vaccination records, uniform and shoes, equipment, travel plan, contact numbers, health needs.
+4. Any five: respect, protecting dignity and privacy, honesty in records, punctuality, confidentiality, compassion, teamwork, following safety rules, asking when unsure.
+5. Politely explain that you have not been trained or authorised, ask to observe or be taught, and inform your supervisor.
+6. Because images can still identify patients (body features, tattoos, surroundings, records) and breach confidentiality and law; it is unprofessional.
+7. Description, feelings, evaluation, analysis, conclusion, action plan.
+
+=== Unit 2 – Working Safely in the Workplace: Study Notes
+## What you will learn in this unit
+- Orientation to the workplace and its policies
+- Patient and client safety: identification, falls, errors
+- Infection prevention and control in the workplace
+- Personal safety: needle-stick injuries, body fluid exposure, manual handling, chemicals and radiation
+- Biomedical waste management
+- Fire and emergency procedures
+- Confidentiality and record handling
+- Incident reporting
+
+> Why this matters to you: new students are at higher risk of accidents and errors because everything is unfamiliar. Knowing the main safety rules before you start protects patients, your colleagues and you.
+
+## 1. Orientation
+- On the first day, find out:
+  - The layout: departments, toilets, changing rooms, emergency exits, fire extinguishers and alarms, resuscitation trolley, hand-wash stations, spill kits, sharps bins, eyewash stations.
+  - Key people: supervisor, department in-charge, infection control nurse, safety officer.
+  - **Policies and SOPs** relevant to your role (standard operating procedures).
+  - How to call for **emergency help** (internal emergency code or number).
+  - Shift timings, breaks, reporting lines.
+- Sign the orientation checklist if one is provided.
+
+## 2. Patient and client safety
+### 2.1 The WHO patient safety approach
+- Around the world, many patients are harmed by unsafe care – much of it preventable. WHO's **Global Patient Safety Action Plan 2021–2030** aims to eliminate avoidable harm.
+- Common safety goals (based on international patient safety goals used by accreditation bodies such as Joint Commission International and NABH in India):
+  1. **Identify patients correctly** – at least **two identifiers** (for example full name and date of birth or hospital number), never room or bed number.
+  2. **Improve communication** – read back verbal and telephone instructions and critical results.
+  3. **Improve the safety of high-alert medicines**.
+  4. **Ensure correct-site, correct-procedure, correct-patient surgery and procedures**.
+  5. **Reduce the risk of healthcare-associated infections** – hand hygiene.
+  6. **Reduce the risk of patient harm from falls**.
+### 2.2 Falls prevention
+- Keep floors dry and clear; beds low with brakes on; call bells within reach; adequate lighting; correct footwear; help with walking for at-risk patients; side rails per policy; never leave confused or sedated patients alone on high couches or tables.
+### 2.3 Preventing errors
+- Concentrate; avoid interruptions during critical tasks; follow checklists; double-check calculations and labels; ask when unsure.
+- **Label samples at the bedside** in front of the patient.
+
+## 3. Infection prevention and control (IPC)
+### 3.1 Standard precautions (for every patient, every time)
+| Precaution | Key points |
+|---|---|
+| **Hand hygiene** | WHO **5 moments**: before touching a patient, before a clean/aseptic procedure, after body fluid exposure risk, after touching a patient, after touching patient surroundings. Alcohol rub (20–30 seconds) or soap and water (40–60 seconds) when hands are visibly soiled |
+| **Personal protective equipment (PPE)** | Gloves, aprons/gowns, masks, eye protection – chosen by risk; remove carefully and perform hand hygiene |
+| **Respiratory hygiene and cough etiquette** | Cover coughs; masks for coughing patients |
+| **Safe injection practices** | One needle, one syringe, one time; no re-capping |
+| **Cleaning and disinfection** | Of equipment and surfaces between patients |
+| **Linen and waste handling** | Safe handling of soiled linen; correct waste segregation |
+| **Sharps safety** | Dispose immediately into puncture-proof sharps containers at the point of use; never over-fill (close at about three-quarters full) |
+### 3.2 Transmission-based precautions
+- **Contact** (MRSA, *C. difficile*, wound infections), **droplet** (influenza), **airborne** (TB, measles, chickenpox – N95 respirators) – follow signs on doors and the IPC team's instructions.
+### 3.3 Your own health
+- Stay away from work when you have an infectious illness (fever, diarrhoea and vomiting, conjunctivitis, chickenpox) and inform your supervisor.
+- Keep vaccinations up to date (hepatitis B; others as advised – influenza, MMR, varicella, COVID-19 per policy).
+- Cover cuts on your hands with waterproof dressings.
+
+## 4. Personal safety
+### 4.1 Needle-stick and sharps injury, body fluid exposure – what to do
+1. **Encourage gentle bleeding** of the wound; **do not suck** or squeeze hard.
+2. **Wash** with soap and running water (do not scrub). For splashes to the eyes or mouth, **rinse with plenty of water or saline**.
+3. **Report immediately** to your supervisor and follow the site's exposure protocol.
+4. Attend the designated doctor or emergency department **as soon as possible** – **post-exposure prophylaxis (PEP)** for HIV is most effective when started within hours (ideally within 2 hours, and not later than **72 hours**); hepatitis B vaccination status and immunoglobulin are assessed; baseline blood tests and follow-up.
+5. Complete an **incident report**.
+### 4.2 Manual handling
+- Do not lift patients manually; use slide sheets, hoists and trained teams.
+- Lift objects with bent knees, straight back, load close to the body; ask for help with heavy items.
+### 4.3 Chemical safety
+- Read **labels** and **safety data sheets** (SDS) for chemicals (disinfectants, laboratory reagents, formalin).
+- Use PPE; work in ventilated areas or fume hoods; never mix chemicals (for example bleach and acids release toxic gas); know spill procedures.
+### 4.4 Radiation and other hazards
+- In imaging areas, stay outside controlled areas during exposures unless trained and protected; observe warning lights and signs.
+- In MRI areas, never take metal objects into the scanner room.
+- Electrical safety: report damaged plugs and cables; dry hands.
+### 4.5 Violence and aggression
+- Stay calm; keep a safe distance and an exit route; call for help; report incidents. De-escalation techniques: calm voice, listen, acknowledge feelings, avoid arguing.
+
+## 5. Biomedical waste management
+- Segregate waste **at the point of generation** into the correct colour-coded containers; never mix categories.
+
+> In India: the **Bio-Medical Waste Management Rules, 2016** (amended 2018 and later) require segregation into four colour categories – **yellow** (anatomical waste, soiled dressings, expired medicines, chemical waste, microbiology waste – for incineration/deep burial), **red** (contaminated recyclable plastics such as tubing, catheters, IV sets, syringes without needles, gloves – for autoclaving/microwaving and shredding), **white (translucent)** puncture-proof containers (**sharps** including needles, blades, scalpels), and **blue** (glassware and metallic implants in cardboard boxes with blue markings). Pre-treatment of laboratory and highly infectious waste is required, bags must be labelled with the biohazard symbol, and records kept. Follow your site's colour-coding chart.
+
+- Other countries use similar systems (for example WHO's *Safe management of wastes from health-care activities*); always follow the local colour codes.
+
+## 6. Fire and emergency procedures
+- Know the **fire alarm** sound, nearest **exits**, **assembly point** and location of **extinguishers**.
+- **RACE**: **R**escue people in immediate danger, **A**larm (raise the alarm), **C**ontain (close doors), **E**xtinguish (if small and trained) or **E**vacuate.
+- **PASS** for extinguishers: **P**ull the pin, **A**im at the base of the fire, **S**queeze the handle, **S**weep side to side.
+- Never use lifts during a fire.
+- Know the hospital's **emergency codes** (for example Code Blue for cardiac arrest, Code Red for fire – codes vary between hospitals).
+- Medical emergencies: call for help, start basic life support if trained.
+
+## 7. Confidentiality and record handling
+- Patient information belongs in records, not in conversations in corridors, lifts, canteens or on social media.
+- Access only records you need for your work; never share passwords; log out of computers.
+- Personal notes for your log book, case study or project must be **anonymised** – use initials or codes, not names, hospital numbers or addresses.
+- Obtain **consent** (and the site's permission) before using any patient's information for a case study.
+
+> In India: the **Digital Personal Data Protection Act, 2023** applies to digital personal data, including health data; hospitals' own policies and accreditation standards (NABH) also govern confidentiality.
+
+## 8. Incident reporting
+- An **incident** is any unplanned event that caused or could have caused harm – for example a fall, a medicine error, a wrong label, a needle-stick injury, an equipment failure, a near miss.
+- **Report every incident and near miss** to your supervisor and through the site's incident reporting system.
+- Reporting is about **learning, not blame** ("just culture"). Hiding mistakes is unprofessional and dangerous.
+
+## Summary
+- Complete orientation: layout, emergency equipment, key people, policies and emergency numbers.
+- Patient safety goals: two identifiers, clear communication, high-alert medicines, correct site and procedure, hand hygiene, falls prevention; label samples at the bedside.
+- IPC: hand hygiene (5 moments), PPE, cough etiquette, safe injections, cleaning, sharps safety; transmission-based precautions; stay off work when infectious; vaccinations.
+- Needle-stick: bleed, wash, report, attend for PEP within hours (not later than 72 hours), document.
+- Manual handling aids, chemical safety (SDS), radiation and MRI safety, de-escalation.
+- Segregate biomedical waste correctly (India: yellow, red, white, blue).
+- Fire: RACE and PASS; know codes and exits.
+- Keep information confidential; anonymise project notes; report all incidents and near misses.
+
+## Check your understanding
+1. List five things to find out during orientation.
+2. Why must patients be identified using two identifiers, and what should never be used as an identifier?
+3. List the WHO five moments of hand hygiene.
+4. Describe the immediate actions after a needle-stick injury.
+5. What goes into the yellow, red, white and blue categories under India's biomedical waste rules?
+6. What do RACE and PASS stand for?
+7. How should you protect confidentiality in your case study?
+8. Why should near misses be reported?
+
+## Answers
+1. Any five: layout and exits, fire equipment, resuscitation trolley, hand-wash stations and spill kits, key people, policies/SOPs, emergency numbers, shift timings.
+2. To prevent errors such as wrong-patient procedures or samples; never use room or bed numbers.
+3. Before touching a patient, before a clean/aseptic procedure, after body fluid exposure risk, after touching a patient, after touching patient surroundings.
+4. Encourage gentle bleeding, wash with soap and water (rinse eyes/mouth with water or saline), report immediately, attend for assessment and PEP as soon as possible (within 72 hours, ideally within 2), complete an incident report.
+5. Yellow: anatomical waste, soiled dressings, expired medicines, chemical and microbiology waste. Red: contaminated recyclable plastics (tubing, catheters, gloves, syringes without needles). White: sharps. Blue: glassware and metallic implants.
+6. RACE: Rescue, Alarm, Contain, Extinguish/Evacuate. PASS: Pull, Aim, Squeeze, Sweep.
+7. Use initials or codes, remove identifiers, obtain consent and site permission, store notes securely.
+8. Because they reveal weaknesses in systems before harm occurs, allowing prevention.
+
+=== Unit 3 – The Log Book and Competency Assessment: Study Notes
+## What you will learn in this unit
+- The purpose and structure of a log book
+- How to write accurate, useful log book entries
+- Competency-based assessment and competency checklists
+- Workplace-based assessment methods
+- Supervisor sign-off and what makes evidence valid
+- Professional portfolios
+
+> Why this matters to you: your log book and signed competency checklist are the official proof that you have achieved the skills of your course. Examiners, employers and regulators may ask to see them. A careful, honest log book also helps you see your own progress.
+
+## 1. Purpose of the log book
+- **Record** of what you observed, assisted and performed, day by day.
+- **Evidence** that you met the course's required numbers and range of experiences.
+- **Learning tool** – helps you identify gaps and plan what to practise next.
+- **Basis for discussion** with supervisors and examiners (case discussions, viva).
+- **Professional habit** – accurate documentation is a core professional skill.
+
+## 2. Structure of a typical log book
+| Section | Contents |
+|---|---|
+| **Personal details** | Name, enrolment number, course, batch, photo |
+| **Placement details** | Site, department, dates, supervisor's name and signature |
+| **Attendance record** | Dates, times in and out, signatures |
+| **Daily activity log** | Date, area, activities/procedures, your level (observed/assisted/performed), supervisor's initials |
+| **Procedure summary** | Running totals for each required procedure against the minimum number |
+| **Competency checklist** | Skills with criteria and the supervisor's sign-off when competent |
+| **Reflections** | Short reflective entries on significant events |
+| **Feedback and reviews** | Mid- and end-of-placement reviews |
+| **Case study / project record** | Topic, approval, progress |
+| **Declaration** | Your signature declaring that the record is genuine; supervisor and coordinator signatures |
+
+## 3. Writing good log book entries
+### 3.1 Principles
+- **Accurate and honest** – record only what you actually did, at the level you actually did it.
+- **Timely** – write entries the **same day**, while memory is fresh.
+- **Specific** – name the procedure and context, not just "ward work".
+- **Anonymous** – no patient names, hospital numbers, phone numbers or addresses; use age, sex and condition only ("68-year-old man with diabetes").
+- **Legible and neat**; use blue/black ink (or the required digital system); no correction fluid – strike through errors with a single line, initial and date.
+- **Signed** by the supervisor regularly (daily or weekly as required).
+### 3.2 Examples
+| Weak entry | Good entry |
+|---|---|
+| "Ward duty." | "Medical ward, 8 a.m.–2 p.m. Recorded vital signs for 6 patients (performed, supervised). Assisted with bed bath for a 75-year-old woman with stroke (assisted). Observed insertion of a urinary catheter." |
+| "Lab work done." | "Clinical biochemistry. Performed blood glucose estimation on 12 samples using the analyser after daily QC (performed). Observed calibration of the electrolyte analyser." |
+| "Field visit." | "Village X. Conducted household survey of 10 families on immunisation status of under-5 children (performed with ASHA). Gave health education on ORS to 3 mothers (performed)." |
+### 3.3 Reflective entry example (What? So what? Now what?)
+- **What?** A patient's blood sample was rejected by the lab because the tube was unlabelled.
+- **So what?** I had labelled tubes at the nursing station instead of at the bedside, and one label was missed. This caused a repeat needle prick for the patient and a delay in results. It showed me why bedside labelling is a safety rule.
+- **Now what?** I will always label samples at the bedside in front of the patient, check two identifiers and count tubes before leaving the bedside.
+
+## 4. Competency-based assessment
+### 4.1 What is competence?
+- **Competence** is the ability to perform a task to the **required standard** consistently and safely in the workplace – combining **knowledge**, **skills** and **attitudes/behaviours**.
+- **Miller's pyramid** (1990) describes levels of clinical competence:
+  1. **Knows** (knowledge) – written tests.
+  2. **Knows how** (applied knowledge) – case-based questions.
+  3. **Shows how** (performance in simulation) – skills lab, OSCE.
+  4. **Does** (performance in real practice) – **workplace-based assessment** during internship.
+- The internship focuses on the top level – **"does"**.
+### 4.2 Competency checklists
+- Each skill is broken into **steps or criteria**, usually including:
+  - Preparation (identity, explanation, consent, hand hygiene, equipment).
+  - Performance of each critical step.
+  - Safety and infection control.
+  - Communication and patient comfort.
+  - Documentation and reporting.
+  - Waste disposal and cleaning.
+- **Critical steps** must be done correctly every time – failure in a critical step means "not yet competent", even if other steps were good.
+- Rating scales may be **competent / not yet competent**, or graded (for example 1–4: needs full help → independent).
+- **Multiple observations** are usually required before final sign-off.
+### 4.3 Example: competency checklist for measuring blood pressure (manual)
+| Step | Done correctly? |
+|---|---|
+| Identifies patient with two identifiers; introduces self; explains and obtains consent | |
+| Performs hand hygiene | |
+| Patient seated and rested for at least 5 minutes, back supported, feet flat, arm supported at heart level; no talking | |
+| ★ Selects the correct cuff size (bladder encircles about 80 % of the arm) | |
+| Places the cuff about 2–3 cm above the antecubital fossa, bladder centred over the brachial artery | |
+| Estimates systolic pressure by palpation first | |
+| ★ Inflates about 20–30 mmHg above the palpated systolic, deflates at about 2 mmHg per second | |
+| Records systolic (first Korotkoff sound) and diastolic (disappearance of sounds) to the nearest 2 mmHg | |
+| Informs the patient; reports abnormal values to the supervisor | |
+| ★ Documents accurately with date, time, arm and position | |
+| Cleans equipment; performs hand hygiene | |
+
+## 5. Workplace-based assessment methods
+| Method | Description |
+|---|---|
+| **Direct observation** | Supervisor watches you perform a task and rates it against a checklist |
+| **DOPS (Directly Observed Procedural Skills)** | Structured observation of a procedure with feedback |
+| **Mini-CEX (Mini Clinical Evaluation Exercise)** | Short observed encounter (history, examination, communication) rated on a form, with feedback |
+| **Case-based discussion (CbD)** | Discussion of a case you were involved in, exploring decisions and knowledge |
+| **Multi-source feedback (360°)** | Feedback from various colleagues on professional behaviour and teamwork |
+| **Product evaluation** | Assessment of something you produced (lab report, record, health education material, X-ray image) |
+| **Questioning** | Oral questions during or after tasks to test understanding |
+| **Simulation** | For skills that cannot be practised safely on real patients (for example CPR) |
+
+## 6. Supervisor sign-off and valid evidence
+- Evidence is valid when it is **authentic** (your own work), **current**, **sufficient** (enough observations) and **relevant** (matches the competency).
+- **Ask for sign-off at the right time** – after the supervisor has actually observed you, not at the end of the placement in a rush.
+- **Never** sign for your supervisor, back-date entries, or record procedures you did not do – this is **falsification**, a serious disciplinary offence that can end your course and career.
+- If a supervisor is unavailable, inform your coordinator; another qualified staff member may sign according to the institute's rules.
+
+## 7. Professional portfolio
+- A **portfolio** collects your evidence of learning: log book, competency records, certificates (BLS, first aid, workshops), case studies, project report, reflections, feedback, attendance.
+- Useful for job applications, further study and – in many countries – **registration and continuing professional development (CPD)**.
+- Keep a digital copy (scans) of important documents; follow confidentiality rules.
+
+## Summary
+- The log book records activities and levels of participation, provides evidence of required experience and supports learning.
+- Entries must be accurate, timely, specific, anonymous, legible and regularly signed; include reflections.
+- Competence combines knowledge, skills and attitudes; Miller's pyramid – knows, knows how, shows how, does.
+- Competency checklists break skills into steps with critical steps that must always be correct.
+- Workplace-based assessment includes direct observation, DOPS, Mini-CEX, case-based discussion, multi-source feedback, product evaluation and simulation.
+- Valid evidence is authentic, current, sufficient and relevant; falsification is serious misconduct.
+- A professional portfolio supports employment, further study and CPD.
+
+## Check your understanding
+1. List four purposes of a log book.
+2. Rewrite this weak entry as a good one: "Lab duty – did tests."
+3. What are the four levels of Miller's pyramid?
+4. What is a critical step in a competency checklist?
+5. Describe DOPS and Mini-CEX.
+6. What makes evidence valid?
+7. Why is back-dating or self-signing a log book a serious offence?
+
+## Answers
+1. Any four: record of activities, evidence of required experience, learning tool to identify gaps, basis for discussion and assessment, documentation habit.
+2. Example: "Haematology, 9 a.m.–3 p.m. Performed complete blood counts on 15 samples on the automated analyser after running daily controls (performed, supervised). Prepared and stained 4 peripheral smears (performed). Observed reticulocyte count."
+3. Knows, knows how, shows how, does.
+4. A step essential for safety or correctness that must be performed correctly every time; failing it means not yet competent.
+5. DOPS: structured observation of a procedure with a rating form and feedback. Mini-CEX: short observed clinical encounter (history, examination, communication) rated with feedback.
+6. It is authentic, current, sufficient and relevant.
+7. It is falsification of records – dishonest, it misrepresents competence and endangers patients; it can lead to expulsion and loss of career.
+
+=== Unit 4 – The Case Study and Project Report: Study Notes
+## What you will learn in this unit
+- Choosing a case or project topic
+- Ethics, consent and permissions
+- Writing a case study step by step
+- Types of internship projects: audits, surveys, quality improvement, health education
+- Collecting and presenting data simply
+- Structure of the project report
+- Preparing a presentation or poster
+
+> Why this matters to you: a case study or project shows that you can connect theory with practice, think critically, work with real data and communicate clearly – skills that every employer values. It is also a key part of your final assessment.
+
+## 1. Choosing a topic
+- **Case study**: a detailed account of **one patient, client, sample investigation or situation** you were involved in.
+- **Project**: a small piece of work answering a practical question – often involving **several patients, records or observations**, or developing something useful (a leaflet, checklist, training session).
+- **Good topics are**:
+  - **Relevant** to your course and placement.
+  - **Feasible** in the time available, with the data you can access.
+  - **Interesting** to you and useful to the department.
+  - **Ethical** – no risk or burden to patients.
+  - **Approved** by your supervisor and course coordinator.
+### 1.1 Example topics by course area
+| Area | Case study examples | Project examples |
+|---|---|---|
+| Nursing / patient care | Care of an older patient after hip fracture | Audit of pressure ulcer risk assessments on admission |
+| Medical laboratory | Investigation of a patient with anaemia | Audit of sample rejection rates and reasons over one month |
+| Radiography / imaging | Imaging of a trauma patient with adapted techniques | Audit of repeat/reject rates in chest radiography |
+| Dialysis | Care of a patient starting haemodialysis | Survey of patients' knowledge of fluid restriction |
+| Pharmacy | Medication review of a patient with multiple medicines | Audit of prescription completeness |
+| Community health | A family affected by tuberculosis | Survey of immunisation coverage in 30 households |
+| Hospital administration | Patient journey from admission to discharge | Study of OPD waiting times |
+| Emergency care / first aid | Management of a road traffic injury | Audit of emergency trolley checks |
+| Healthcare IT / records | Correcting a duplicated patient record | Audit of completeness of discharge summaries |
+
+## 2. Ethics, consent and permissions
+- Obtain **permission from your supervisor and the department head**; for projects involving many patients or publication, the site's **ethics committee** approval may be needed – ask your coordinator.
+- **Informed consent** from the patient (or guardian) for a case study, explaining that information will be used anonymously for your learning; the patient can refuse without affecting their care.
+- **Confidentiality**: remove names, hospital numbers, addresses, photographs of faces; store data securely; destroy raw data when no longer needed per policy.
+- **Do no harm**: projects must not delay or change care, add procedures, or burden patients.
+- **Honesty**: report exactly what you found; acknowledge sources.
+
+## 3. Writing a case study
+### 3.1 Suggested structure
+1. **Title** – for example "Care of a 72-year-old woman with type 2 diabetes and a foot ulcer: a case study".
+2. **Introduction** – why you chose this case; brief background on the condition (from textbooks/guidelines, referenced).
+3. **Patient/client profile** (anonymised) – age, sex, occupation, social situation, relevant history.
+4. **Presenting problem and assessment** – symptoms, observations, examination findings, investigations and results (relevant to your role).
+5. **Plan and interventions** – what was done by the team and **your role** in particular (procedures, care, tests, health education).
+6. **Outcome** – response, progress, discharge or referral.
+7. **Discussion** – link practice with theory and guidelines; what went well; what could be improved; ethical, communication or safety issues.
+8. **Reflection** – what you learned and how it will change your practice (Gibbs' cycle).
+9. **Conclusion**.
+10. **References** – textbooks, guidelines, articles in a consistent style.
+11. **Appendices** – consent form (without identifying details), care plans, charts (anonymised).
+### 3.2 Tips
+- Write in clear, simple English; use past tense for what happened.
+- Focus on **your involvement** and learning, not just copying the patient's file.
+- Use tables for observations and results.
+- Typical length: as specified by your course (often about 1,500–3,000 words).
+
+## 4. Types of internship projects
+| Type | What it involves | Example |
+|---|---|---|
+| **Clinical audit** | Compare actual practice with a standard; recommend improvements; re-audit | "Are 100 % of blood samples labelled at the bedside with two identifiers?" |
+| **Survey** | Questionnaire or interview of patients, clients or staff | "What do dialysis patients know about their diet?" |
+| **Quality improvement (QI)** | Test a small change using PDSA cycles | "Does a checklist reduce missing information on lab request forms?" |
+| **Health education project** | Plan, deliver and evaluate a health education session or material | "Teaching mothers about ORS – pre- and post-session knowledge" |
+| **Process study** | Map a process and measure time or steps | "Patient flow and waiting time in the X-ray department" |
+| **Record review** | Review a sample of records for completeness or patterns | "Causes of sample rejection in the past month" |
+| **Resource development** | Create a useful tool | A bilingual patient leaflet, a training video, an SOP draft |
+### 4.1 The clinical audit cycle
+1. **Choose a topic** (important, practical).
+2. **Set the standard** (from guidelines or policy – for example "100 % of patients should have a falls risk assessment within 24 hours of admission").
+3. **Collect data** on current practice (for example 30 consecutive admissions).
+4. **Compare** results with the standard.
+5. **Implement change** (training, reminder, checklist).
+6. **Re-audit** to see if practice improved.
+### 4.2 The PDSA cycle (Plan–Do–Study–Act)
+- **Plan** a small change and predict what will happen; **Do** it on a small scale; **Study** the results; **Act** – adopt, adapt or abandon the change, then repeat.
+
+## 5. Collecting and presenting data simply
+- Use a simple **data collection sheet** or spreadsheet (one row per patient/observation, one column per item); pilot it on 2–3 cases first.
+- **Count** and calculate **percentages**: for example 24 of 30 forms complete = 80 %.
+- Calculate **averages** (mean, median) for measurements such as waiting time.
+- Present results in **tables** and simple **charts** (bar charts for categories, line charts for trends over time, pie charts for parts of a whole) with titles and labels.
+- **Free tools**: LibreOffice Calc, Google Sheets, Microsoft Excel, or free statistical tools.
+### Example results table
+| Item checked (30 lab request forms) | Complete | % |
+|---|---|---|
+| Patient name and ID | 30 | 100 % |
+| Age and sex | 27 | 90 % |
+| Clinical details | 15 | 50 % |
+| Test requested | 30 | 100 % |
+| Doctor's name and signature | 24 | 80 % |
+| Date and time of collection | 18 | 60 % |
+- **Interpretation**: clinical details and collection times were most often missing; recommendation – add mandatory fields and a short training session; re-audit after one month.
+
+## 6. Structure of the project report
+1. **Title page** – title, your name, enrolment number, course, placement site, supervisor, date.
+2. **Certificate/declaration** – signed by you and your supervisor.
+3. **Acknowledgements**.
+4. **Abstract/summary** (150–250 words).
+5. **Contents**.
+6. **Introduction** – background, why the topic matters, aim and objectives.
+7. **Literature/background** – what guidelines or textbooks say (short, referenced).
+8. **Methods** – setting, period, sample (how many and how chosen), data collection tool, procedure, ethics and permissions, analysis.
+9. **Results** – tables and charts, described in words.
+10. **Discussion** – meaning of results, comparison with standards, strengths and limitations.
+11. **Conclusion and recommendations** – practical actions.
+12. **References** – consistent style (for example Vancouver numbered style).
+13. **Appendices** – data collection sheet, questionnaire, consent form, permission letters.
+- **Plagiarism**: write in your own words; cite every source; copying from the internet or from other students is academic misconduct.
+
+## 7. Presenting your work
+### 7.1 Oral presentation (often 5–10 minutes)
+- Slides: title, background and aim, methods, key results (one chart per slide), conclusions and recommendations, learning points, thank you.
+- Large fonts, few words per slide, clear charts; practise to keep within time; speak to the audience, not the screen.
+- Prepare for likely questions: "Why did you choose this topic?", "What were the limitations?", "What would you do differently?", "How will this change practice?"
+### 7.2 Poster
+- Title and author at the top; sections in columns; large visuals; minimal text readable from about 1–2 metres.
+
+## Summary
+- Case study = detailed account of one case and your role; project = small practical study or useful product.
+- Choose relevant, feasible, interesting, ethical and approved topics.
+- Obtain permissions and consent; maintain confidentiality; do no harm.
+- Case study structure: introduction, profile, assessment, interventions, outcome, discussion, reflection, conclusion, references.
+- Projects include audits (standard → data → compare → change → re-audit), surveys, QI (PDSA), health education, process studies, record reviews and resource development.
+- Present data with counts, percentages, averages, tables and labelled charts.
+- Report structure follows title, abstract, introduction, methods, results, discussion, recommendations, references, appendices; avoid plagiarism.
+- Present clearly and prepare for questions.
+
+## Check your understanding
+1. Distinguish a case study from a project.
+2. List five qualities of a good project topic.
+3. What permissions and consent are required for a case study?
+4. Describe the six steps of the clinical audit cycle.
+5. What does PDSA stand for?
+6. In an audit, 21 of 35 patients had a falls risk assessment within 24 hours. What percentage is this, and how would you present it?
+7. List the main sections of a project report.
+8. Name four questions you might be asked after presenting your project.
+
+## Answers
+1. A case study is a detailed account of one patient or situation and your role; a project answers a practical question using several cases or observations or produces a useful resource.
+2. Relevant, feasible, interesting/useful, ethical and approved.
+3. Supervisor and department permission (ethics committee where needed), and informed consent from the patient or guardian, with confidentiality assured.
+4. Choose topic, set standard, collect data, compare with standard, implement change, re-audit.
+5. Plan, Do, Study, Act.
+6. 21 ÷ 35 × 100 = 60 %; present in a table or bar chart against the 100 % standard, with recommendations.
+7. Title page, declaration, acknowledgements, abstract, contents, introduction, background, methods, results, discussion, conclusion and recommendations, references, appendices.
+8. Any four: why this topic, how the sample was chosen, what the limitations were, what you would do differently, how results compare with the standard, how practice will change.
+
+=== Unit 5 – Skill Demonstration, Viva Voce and Moving into Employment: Study Notes
+## What you will learn in this unit
+- How practical skill demonstrations are assessed
+- Preparing for the skills examination
+- How the viva voce works and how to answer well
+- Common viva questions and model approaches
+- Completing your internship: final records and certificates
+- Preparing for employment: CV, interviews and workplace expectations
+- Continuing professional development
+
+> Why this matters to you: the final skill demonstration and viva are where examiners confirm that you are ready to work. Good preparation reduces anxiety and lets you show what you have learned. The same skills help you succeed in job interviews.
+
+## 1. The skill demonstration
+### 1.1 Format
+- You perform one or more **skills from your course** before an examiner – on a patient (with consent), a simulated patient, a manikin, a sample or equipment.
+- Often organised as an **OSCE** (Objective Structured Clinical Examination) or **OSPE** (Objective Structured Practical Examination): several timed **stations**, each testing a specific task with a **standard checklist**.
+### 1.2 What examiners look for
+| Area | Examples |
+|---|---|
+| **Preparation** | Correct identification, introduction, explanation and consent, hand hygiene, PPE, correct equipment ready |
+| **Technical skill** | Correct steps in the correct order, critical steps never missed, accurate results |
+| **Safety** | Infection control, patient comfort and dignity, safe handling, sharps disposal, recognising when to stop and call for help |
+| **Communication** | Clear explanation, checking understanding, reassurance, professional manner |
+| **Documentation and reporting** | Accurate recording, reporting abnormal findings |
+| **Completion** | Cleaning, waste segregation, returning equipment, hand hygiene |
+| **Professional behaviour** | Appearance, confidence, honesty ("I would check with my supervisor"), respect |
+### 1.3 How to prepare
+1. List all skills in your competency checklist; practise each until smooth.
+2. Practise **aloud** – explain each step as you do it (many examiners like this).
+3. Practise with a friend acting as the patient and another as the examiner using the checklist.
+4. Learn **normal values** and when to report (for example vital signs, common lab ranges).
+5. Practise **time management** – stations are often 5–10 minutes.
+6. Revise **safety steps** – they are often critical items.
+### 1.4 On the day
+- Arrive early in correct uniform with your ID, log book and portfolio.
+- Read station instructions carefully; ask if unclear.
+- Introduce yourself to the "patient"; follow your routine.
+- If you make a mistake, **say so and correct it** safely – examiners value honesty and safety.
+- Stay calm; move on to the next station without worrying about the last.
+
+## 2. The viva voce
+### 2.1 What is a viva?
+- An **oral examination** in which one or more examiners ask questions about your course, internship, log book, case study and project.
+- **Purpose**: to check depth of understanding, clinical reasoning, safety awareness, communication and professional attitude – and that your work is genuinely your own.
+### 2.2 Common types of questions
+| Type | Example |
+|---|---|
+| **Factual** | "What is the normal adult pulse rate?" |
+| **Explain** | "Why do we label samples at the bedside?" |
+| **Procedural** | "Tell me the steps of hand washing." |
+| **Scenario / "what would you do if"** | "During a procedure the patient becomes pale and sweaty. What would you do?" |
+| **About your work** | "Why did you choose this project? What did you find? What were the limitations?" |
+| **Ethics and professionalism** | "A relative asks you for a patient's test result. What do you say?" |
+| **Reflection** | "Tell me about a mistake you made and what you learned." |
+### 2.3 How to answer well
+- **Listen** to the whole question; pause and think before answering.
+- **Structure** your answer: main point first, then explanation, then an example.
+- For scenarios, use a **safety-first framework**:
+  1. Ensure safety (stop the procedure, call for help).
+  2. Assess the person (ABCDE where relevant).
+  3. Act within your scope.
+  4. Inform the supervisor/doctor.
+  5. Document and report.
+- If you do not know: **say so honestly**, then explain how you would find out ("I am not sure; I would check the SOP or ask my supervisor").
+- Do not guess dangerous answers; never claim to have done things you did not do.
+- Know your **log book, case study and project thoroughly** – the examiner may open any page.
+- Be polite, confident and professional; maintain eye contact; speak clearly.
+### 2.4 Model answers to common questions
+- **"What would you do if you had a needle-stick injury?"** – "I would encourage gentle bleeding, wash the area with soap and water, report immediately to my supervisor, go to the designated doctor for assessment and post-exposure prophylaxis as soon as possible, ideally within 2 hours, and complete an incident report."
+- **"A patient refuses the procedure. What do you do?"** – "I would respect the patient's right to refuse, try to understand their concerns and explain again in simple language, not force them, inform my supervisor or the doctor, and document the refusal."
+- **"What is confidentiality?"** – "It means keeping patient information private and sharing it only with people directly involved in care, or as required by law. I do not discuss patients in public places, I do not post anything on social media, and I anonymise information in my project."
+- **"What did you learn from your internship?"** – give two or three specific examples: a skill you mastered, a safety lesson and a personal quality you developed.
+
+## 3. Completing your internship
+- **Final review** with your supervisor: discuss progress, outstanding competencies and feedback.
+- Ensure your **log book and competency checklist are complete and signed**; procedure totals meet the minimum.
+- Submit the **case study/project report** by the deadline with signed declarations.
+- Return any borrowed items, ID cards or keys; thank the staff (a written thank-you note is a professional courtesy).
+- Collect your **internship completion certificate** or ensure the site sends attendance and assessment records to your institute.
+- Ask your supervisor whether they are willing to act as a **referee** for future employment.
+
+## 4. Preparing for employment
+### 4.1 Curriculum vitae (CV)
+- **Contact details** (professional email), short **profile statement**, **qualification** (course, institute, year, grades), **internship experience** (site, departments, key skills and procedures), **certificates** (BLS, first aid, IT skills), **languages**, **references**.
+- One to two pages; clear headings; no spelling mistakes; honest.
+### 4.2 Interviews
+- Research the employer; dress professionally; arrive early; bring copies of certificates and your portfolio.
+- Prepare answers to common questions: "Tell us about yourself", "Why do you want this job?", "Describe a difficult situation at work and how you handled it" (use **STAR**: Situation, Task, Action, Result), "What are your strengths and weaknesses?", technical questions.
+- Ask your own questions about training, shifts and supervision.
+### 4.3 Workplace expectations in your first job
+- Punctuality, reliability, following SOPs, safety, teamwork, willingness to learn, professional appearance, respect for patients and colleagues.
+- **Probation period**: you will be assessed during the first months – ask for feedback early.
+### 4.4 Working abroad (awareness)
+- Many countries require **credential verification**, **language tests** (for example IELTS or OET), registration with a professional regulator and sometimes local examinations. Keep certified copies of your marks, internship records and certificates, and research the specific requirements of the country and profession.
+
+## 5. Continuing professional development (CPD)
+- Healthcare knowledge changes constantly. **CPD** means continuing to learn throughout your career: short courses, workshops, conferences, online modules, reading journals and guidelines, in-service training, reflective practice.
+- Keep a **CPD record** in your portfolio – many regulators require evidence of CPD for registration renewal.
+- Seek higher qualifications and specialisation as your career develops.
+
+> In India: allied and healthcare professions are being brought under a national regulatory framework by the **National Commission for Allied and Healthcare Professions (NCAHP) Act, 2021**, with professional councils and registers being established; keep track of registration requirements for your profession and state.
+
+## Summary
+- Skill demonstrations (OSCE/OSPE) assess preparation, technical skill, safety, communication, documentation, completion and professionalism against checklists; practise aloud and with peers.
+- The viva tests understanding, reasoning, safety, communication and authenticity of your work; listen, structure answers, use a safety-first framework, be honest when unsure, and know your log book and project.
+- Complete the internship: final review, signed records, submitted report, thanks, certificates and referees.
+- Prepare a clear honest CV; use STAR in interviews; meet workplace expectations; be aware of requirements for working abroad.
+- Continue lifelong learning through CPD and keep a record.
+
+## Check your understanding
+1. What is an OSCE?
+2. List six areas examiners look for in a skill demonstration.
+3. What should you do if you make a mistake during a skills exam?
+4. Describe a safety-first framework for answering scenario questions.
+5. How should you answer a viva question when you do not know the answer?
+6. Give a model answer to "A relative asks you for a patient's test result."
+7. What does STAR stand for in interviews?
+8. Why is CPD important?
+
+## Answers
+1. An Objective Structured Clinical Examination – timed stations, each testing a specific task with a standard checklist.
+2. Preparation, technical skill, safety, communication, documentation and reporting, completion, professional behaviour.
+3. Acknowledge it, correct it safely, and continue – honesty and safety are valued.
+4. Ensure safety and call for help, assess the person, act within scope, inform the supervisor/doctor, document and report.
+5. Say honestly that you are not sure and explain how you would find out (SOP, supervisor), without guessing dangerously.
+6. "I'm sorry, I'm not able to share results. I'll let the doctor/nurse in charge know you would like an update, and they can speak with you if the patient has given permission."
+7. Situation, Task, Action, Result.
+8. Healthcare knowledge and practice change continuously; CPD maintains competence and safety, and is often required for registration renewal and career progress.
+
+=== Practical Guide – Clinical / Field Internship & Project
+## How to use this guide
+This guide summarises the practical requirements of your internship. Follow the specific competency list for your own course, which your institute and placement site will give you. Your supervisor signs each item when you achieve it. Critical items are marked ★.
+
+## 1. Orientation and professional behaviour
+- ★ Completes orientation to the placement site, including emergency procedures, fire exits and safety equipment.
+- ★ Demonstrates punctuality, correct uniform, professional communication and respect for patients and staff throughout the posting.
+- ★ Maintains confidentiality and follows the site's policies on phones, photographs and social media.
+
+## 2. Supervised practice
+- ★ Performs the skills listed in the course competency checklist under supervision, progressing from observe → assist → perform.
+- ★ Applies hand hygiene, PPE, sharps safety and correct biomedical waste segregation in every task.
+- ★ Identifies patients or samples using two identifiers and labels samples at the point of collection.
+- Recognises and reports abnormal findings, patient deterioration and safety concerns using SBAR.
+- Reports any incident or near miss according to the site's procedure.
+
+## 3. Log book and competency checklist
+- ★ Maintains a daily log book of procedures observed, assisted and performed, with accurate, anonymised entries signed by the supervisor.
+- ★ Obtains supervisor sign-off for each required competency after direct observation.
+- Writes at least three reflective entries on significant learning events.
+- Completes mid- and end-of-placement reviews.
+
+## 4. Case study / project
+- ★ Selects and obtains approval for a case study or project, with patient consent and site permission where needed.
+- ★ Collects data ethically and accurately, maintaining confidentiality.
+- ★ Writes and submits a case study or project report using the required structure, with references and without plagiarism.
+- Presents the case study or project (oral presentation or poster) and answers questions.
+
+## 5. Final assessment
+- ★ Demonstrates required skills before an examiner (OSCE/OSPE or direct observation).
+- ★ Answers viva voce questions on the course, internship, log book and project with understanding and honesty.
+
+## Self-check: am I ready?
+- I can perform the core skills of my course safely and correctly in a real workplace.
+- I behave professionally, communicate clearly and work well in a team.
+- My log book and competency records are complete, honest and signed.
+- I can present my case study or project and discuss what I learned.
+- I am ready to apply for work and to keep learning throughout my career.

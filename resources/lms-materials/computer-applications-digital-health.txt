@@ -1,0 +1,700 @@
+SUBJECT: Computer Applications & Digital Health
+
+=== Unit 1 – Computer Fundamentals: Study Notes
+## What you will learn in this unit
+- Hardware and software
+- Operating systems and file management
+- Keyboard skills and shortcuts
+- The internet, web browsers and email
+- Cloud storage and backup
+
+> Why this matters to you: almost every healthcare job now involves a computer – registering patients, entering results, printing reports, ordering stock, sending emails. Confident basic computer skills make you faster, more accurate and more employable, in India and abroad.
+
+## 1. What is a computer?
+- A **computer** is an electronic device that **accepts input**, **processes** it according to instructions (programs), **stores** data and produces **output**.
+- **IPO cycle**: Input → Processing → Output, with Storage.
+- **Types**: desktop computers, laptops, tablets, smartphones, servers (central computers running hospital systems), embedded computers inside medical equipment (analysers, monitors, X-ray machines).
+
+## 2. Hardware
+| Category | Examples | Healthcare examples |
+|---|---|---|
+| **Input devices** | Keyboard, mouse, touchscreen, scanner, webcam, microphone | Barcode scanner for wristbands and samples, card reader, signature pad, biometric (fingerprint) reader |
+| **Processing** | **CPU** (central processing unit – the "brain"), **RAM** (temporary working memory) | Speed affects how fast software runs |
+| **Storage** | Hard disk drive (HDD), solid-state drive (SSD), USB flash drive, memory card, network storage | Patient records stored on servers |
+| **Output devices** | Monitor, printer, speakers, projector | Label printers, wristband printers, report printers |
+| **Communication** | Network card, Wi-Fi, router, modem | Hospital network (LAN), internet connection |
+- **Units of storage**: bit (0 or 1) → byte (8 bits) → kilobyte (KB, about 1,000 bytes) → megabyte (MB) → gigabyte (GB) → terabyte (TB). (Strictly, 1 KB = 1,024 bytes in binary units.) A text report is a few KB; a photo a few MB; a CT scan can be hundreds of MB.
+
+## 3. Software
+| Type | Purpose | Examples |
+|---|---|---|
+| **System software** | Runs the computer | Operating systems (Windows, macOS, Linux, Android, iOS), device drivers |
+| **Application software** | Performs user tasks | Word processors, spreadsheets, browsers, email, hospital information systems, PACS viewers |
+| **Utility software** | Maintenance and protection | Antivirus, backup, compression (ZIP) |
+- **Licensed (proprietary)** software (for example Microsoft Office) vs **free and open-source** software (for example LibreOffice, Firefox, Linux) – use only legal, licensed software at work; pirated software is illegal and a security risk.
+- **Updates**: install security updates promptly; they fix vulnerabilities.
+
+## 4. Operating systems and file management
+### 4.1 Operating system (OS) functions
+- Manages hardware, memory and files; runs applications; provides the user interface (desktop, windows, icons, menus); controls user accounts and security.
+### 4.2 Files and folders
+- A **file** stores data (a document, image, spreadsheet); a **folder (directory)** organises files.
+- **File names and extensions** show the type:
+| Extension | Type |
+|---|---|
+| .docx / .odt | Word processing document |
+| .xlsx / .ods / .csv | Spreadsheet / comma-separated values |
+| .pptx / .odp | Presentation |
+| .pdf | Portable Document Format |
+| .jpg / .png | Images |
+| .dcm | DICOM medical image |
+| .zip | Compressed archive |
+| .mp4 | Video |
+- **Good file management**:
+  - Logical folder structure (for example "Department → Year → Month").
+  - Meaningful names with dates in **YYYY-MM-DD** format so they sort correctly ("2026-03-15_OPD_attendance.xlsx").
+  - Avoid saving patient data on the desktop or personal USB drives; use approved network folders.
+  - Delete or archive old files according to policy.
+- **Common operations**: create, open, save, **save as**, rename, copy, cut, paste, move, delete, restore from recycle bin, search, compress/extract, view properties.
+### 4.3 User accounts
+- Each user has their own account and password; never use someone else's login; **lock** the screen when leaving (Windows key + L on Windows; Control + Command + Q on macOS).
+
+## 5. Keyboard skills
+- **Touch typing** (typing without looking, using all fingers on the **home row** – ASDF JKL;) improves speed and accuracy; practise with free online typing tutors. A target of about 30–40 words per minute with high accuracy is useful for data entry roles.
+- **Ergonomics**: sit upright, feet flat, screen at eye level about an arm's length away, wrists straight, take short breaks (for example the **20-20-20 rule**: every 20 minutes look at something 20 feet away for 20 seconds).
+### 5.1 Common shortcuts (Windows; use Command instead of Ctrl on macOS)
+| Shortcut | Action |
+|---|---|
+| Ctrl + C / Ctrl + X / Ctrl + V | Copy / cut / paste |
+| Ctrl + Z / Ctrl + Y | Undo / redo |
+| Ctrl + S | Save |
+| Ctrl + P | Print |
+| Ctrl + F | Find |
+| Ctrl + A | Select all |
+| Ctrl + B / I / U | Bold / italic / underline |
+| Alt + Tab | Switch between open windows |
+| Windows key + L | Lock the computer |
+| Windows key + E | Open File Explorer |
+| Ctrl + Shift + Esc | Task Manager |
+| Ctrl + Home / End | Go to start / end of a document |
+| Shift + arrow keys | Select text |
+| F2 | Rename a selected file |
+
+## 6. Internet and email
+### 6.1 Internet basics
+- The **internet** is a global network of computers; the **World Wide Web** is the collection of websites accessed through **browsers** (Chrome, Firefox, Edge, Safari).
+- **URL** (web address), for example https://www.who.int – **https** with a **padlock** indicates an encrypted connection (it does not by itself prove a site is trustworthy).
+- **Search engines**: use specific keywords, quotation marks for phrases, and **site:** to search within a site (for example *hand hygiene site:who.int*).
+- **Evaluating health information**: prefer official sources (WHO, ministries of health, national institutes, professional bodies, peer-reviewed journals); check author, date, evidence and purpose (commercial sites may be biased).
+- **Intranet**: a private network inside an organisation (hospital policies, forms, internal systems).
+### 6.2 Email
+- **Parts**: To, Cc (copy), Bcc (blind copy – hides recipients), Subject, Body, Attachments, Signature.
+- **Professional email etiquette**:
+  - Clear, specific subject line ("Request: Repair of ECG machine, Ward 3").
+  - Polite greeting and closing; short paragraphs; correct spelling.
+  - Use **official email** for work; avoid personal email for patient matters.
+  - **Check recipients carefully** before sending – wrongly addressed emails are a common data breach.
+  - **Patient-identifiable information** only through approved secure systems; encrypt or password-protect attachments as policy requires; minimum necessary information.
+  - Do not "reply all" unnecessarily; avoid writing in capital letters (it reads as shouting).
+  - Reply within a reasonable time; use an out-of-office message when away.
+- **Spam and phishing**: see Unit 5.
+
+## 7. Cloud storage and backup
+- **Cloud storage** keeps files on remote servers accessed through the internet (for example Google Drive, Microsoft OneDrive, Dropbox, institutional clouds).
+- **Advantages**: access from anywhere, sharing and collaboration, automatic backup.
+- **Risks**: data protection – store patient data only in **approved** systems that meet legal and organisational requirements; manage sharing permissions carefully ("anyone with the link" can be dangerous).
+- **Backup**: keep copies of important data to protect against device failure, ransomware or accidental deletion. A common rule is **3-2-1**: **3** copies of data, on **2** different types of media, with **1** copy off-site (or in the cloud).
+- **Test** that backups can be restored.
+
+## Summary
+- Computers follow input → processing → output with storage; know the main hardware (input, CPU, RAM, storage, output) and healthcare devices (barcode scanners, label printers).
+- Software is system, application or utility; use licensed software and install updates.
+- The OS manages files and users; organise files logically with clear names (YYYY-MM-DD); lock screens.
+- Practise touch typing, good ergonomics and common shortcuts.
+- Use the internet carefully, evaluate health information, follow professional email etiquette and protect patient data.
+- Use approved cloud storage and follow the 3-2-1 backup rule.
+
+## Check your understanding
+1. Give two input and two output devices used in hospitals.
+2. What is the difference between RAM and storage?
+3. Distinguish system software from application software.
+4. Why should file names begin with dates in YYYY-MM-DD format?
+5. What do Ctrl + Z, Ctrl + S and Windows key + L do?
+6. List five rules of professional email etiquette.
+7. What does "https" indicate, and does it guarantee a site is trustworthy?
+8. Explain the 3-2-1 backup rule.
+
+## Answers
+1. Input: barcode scanner, keyboard, card reader, fingerprint reader. Output: label printer, wristband printer, monitor, report printer.
+2. RAM is temporary working memory used while the computer runs; storage (HDD/SSD) keeps data permanently.
+3. System software runs the computer (operating system, drivers); application software performs user tasks (word processing, HIS).
+4. So files sort in chronological order automatically.
+5. Undo, save, lock the computer.
+6. Any five: clear subject, polite greeting and closing, short correct text, official email for work, check recipients, secure systems for patient data, avoid unnecessary reply-all, avoid capitals, timely replies.
+7. That the connection is encrypted; no – a phishing site can also use https.
+8. Keep three copies of data on two different types of media with one copy off-site or in the cloud.
+
+=== Unit 2 – Office Applications: Study Notes
+## What you will learn in this unit
+- Word processing: letters, reports and templates
+- Spreadsheets: registers, formulas, functions and charts
+- Data validation, sorting and filtering
+- Presentations
+- PDFs and scanning
+- Mail merge
+
+> Why this matters to you: healthcare offices run on documents, registers and reports – discharge letters, duty rosters, stock registers, monthly statistics, training presentations. Doing them accurately and quickly with office software is a core workplace skill.
+
+## 1. Word processing
+- Software: Microsoft Word, **LibreOffice Writer** (free), Google Docs (online).
+### 1.1 Key skills
+| Skill | Details |
+|---|---|
+| **Formatting text** | Font, size, bold/italic/underline, colour, highlight |
+| **Paragraph formatting** | Alignment (left, centre, right, justified), line spacing, indentation, bullets and numbering |
+| **Page layout** | Margins, orientation (portrait/landscape), page size (A4), page breaks, columns |
+| **Headers and footers** | Logo, hospital name, page numbers ("Page 1 of 3"), confidentiality notice |
+| **Styles** | Heading 1, Heading 2, Normal – consistent formatting and automatic **table of contents** |
+| **Tables** | Insert, add rows/columns, merge cells, borders, shading |
+| **Images** | Insert logos, diagrams; text wrapping |
+| **Proofing** | Spell check and grammar check (set to the correct language, for example English – India or UK) |
+| **Track changes and comments** | Reviewing documents with colleagues |
+| **Templates** | Standard formats for letters, discharge summaries, reports |
+| **Find and replace** | Correct repeated errors quickly |
+| **Save and export** | .docx, .odt, **PDF** for sharing a final version |
+### 1.2 Writing professional letters and reports
+- **Formal letter layout**: letterhead, reference number, date, recipient's name and address, subject line, salutation, body (introduction, details, request/action), closing, signature, name and designation, enclosures.
+- **Report layout**: title, author, date, purpose, background, findings (with tables/charts), conclusions, recommendations.
+- **Patient documents** (for example a discharge summary or lab report): use approved templates; check patient identifiers carefully; never copy-paste another patient's document as a starting point (risk of wrong details).
+
+## 2. Spreadsheets
+- Software: Microsoft Excel, **LibreOffice Calc** (free), Google Sheets.
+### 2.1 Basics
+- A spreadsheet is a grid of **cells** in **rows** (numbered) and **columns** (lettered); each cell has an **address** (for example B4).
+- A file is a **workbook** containing one or more **worksheets** (tabs).
+- **Data types**: text, numbers, dates, times, currency, percentages – format cells correctly.
+### 2.2 Designing a register (for example an OPD register)
+| A: Date | B: Reg. No | C: Patient ID | D: Age | E: Sex | F: Department | G: Fee (₹) |
+|---|---|---|---|---|---|---|
+- **Good practice**: one row per record; one column per item; header row with clear names; **freeze panes** to keep headers visible; no blank rows or merged cells inside data; consistent formats; keep a separate sheet for summaries.
+### 2.3 Formulas and functions
+- A **formula** begins with **=** (for example =G2+G3).
+- **Operators**: + − * / ^ (power).
+- **Cell references**:
+  - **Relative** (A1) – changes when copied.
+  - **Absolute** ($A$1) – stays fixed when copied (for example a fixed rate in one cell).
+- **Common functions**:
+| Function | Purpose | Example |
+|---|---|---|
+| SUM | Total | =SUM(G2:G101) |
+| AVERAGE | Mean | =AVERAGE(D2:D101) |
+| MEDIAN | Middle value | =MEDIAN(D2:D101) |
+| MIN / MAX | Smallest / largest | =MAX(D2:D101) |
+| COUNT | Count numbers | =COUNT(D2:D101) |
+| COUNTA | Count non-empty cells | =COUNTA(C2:C101) |
+| COUNTIF | Count meeting a condition | =COUNTIF(E2:E101,"F") |
+| SUMIF | Sum meeting a condition | =SUMIF(F2:F101,"Medicine",G2:G101) |
+| AVERAGEIF | Average meeting a condition | =AVERAGEIF(E2:E101,"M",D2:D101) |
+| IF | Logical test | =IF(D2>=60,"Senior","Adult") |
+| ROUND | Round numbers | =ROUND(H2,1) |
+| TODAY / NOW | Current date / date and time | =TODAY() |
+| VLOOKUP / XLOOKUP | Look up a value in a table | =VLOOKUP(C2,Prices!A:B,2,FALSE) |
+| CONCATENATE / TEXTJOIN / & | Join text | =A2&" "&B2 |
+| PERCENTAGE | Part ÷ whole, formatted as % | =B2/B10 |
+- **Example – bed occupancy rate**: =Inpatient_days/(Beds*Days)*100 (for example =B2/(B3*B4)*100).
+- **Common errors**: #DIV/0! (division by zero), #VALUE! (wrong data type), #REF! (deleted reference), #NAME? (misspelt function), #N/A (lookup value not found).
+### 2.4 Data validation, sorting and filtering
+- **Data validation** restricts entries to reduce errors: drop-down lists (for example Sex: M/F/Other), number ranges (age 0–120), dates within a range, text length; with input messages and error alerts.
+- **Sorting**: by one or several columns (for example by department, then by date) – select the whole data range to keep rows together.
+- **Filtering**: show only rows meeting criteria (for example female patients over 60 in Medicine OPD).
+- **Conditional formatting**: highlight cells automatically (for example expiry dates within 30 days in red; values above a threshold).
+- **Remove duplicates** and **find and replace** for cleaning data.
+### 2.5 Summaries and charts
+- **Pivot tables** summarise large registers quickly (for example number of patients by department and month).
+- **Charts**:
+| Chart | Use |
+|---|---|
+| Column/bar | Compare categories (patients per department) |
+| Line | Trends over time (monthly admissions) |
+| Pie | Parts of a whole (few categories only) |
+| Scatter | Relationship between two numeric variables |
+- Every chart needs a **title**, **axis labels** with units and a **legend** where needed.
+### 2.6 Protecting spreadsheets
+- Protect sheets or cells containing formulas; password-protect files with patient data as required; keep version control (save dated versions).
+
+## 3. Presentations
+- Software: Microsoft PowerPoint, **LibreOffice Impress** (free), Google Slides.
+- **Good slide design**:
+  - One main idea per slide; few words (about 6 bullet points maximum, short phrases).
+  - Large readable fonts (titles about 32–40 pt, text at least 24 pt), high contrast colours.
+  - Use images, diagrams and charts instead of long text; cite sources.
+  - Consistent template (slide master); slide numbers.
+  - Minimal animation and transitions.
+  - **No patient-identifiable images or data** without consent and approval.
+- **Presenting**: rehearse; know the content; face the audience; use **presenter view** for notes; keep to time; invite questions.
+- Export to **PDF** for sharing.
+
+## 4. PDF and scanning
+- **PDF (Portable Document Format)** keeps layout identical on all devices; suitable for final reports, forms and sharing.
+- **Creating PDFs**: "Save as PDF" or "Export as PDF" in office software; "Print to PDF".
+- **Working with PDFs**: free readers to view, annotate, fill forms, sign (digitally where permitted); merge, split, compress with approved tools (avoid uploading confidential documents to unknown online PDF websites).
+- **Scanning**:
+  - Choose the right **resolution** (about 200–300 dpi for documents), **colour mode** (black-and-white or greyscale for text; colour for coloured documents), and file type (PDF for documents; JPG/PNG for photos).
+  - **OCR (optical character recognition)** converts scanned images into searchable, editable text.
+  - Name and file scanned documents correctly (for example against the patient record in the HIS); check that every page is scanned and readable; follow policy on whether paper originals are retained or destroyed.
+
+## 5. Mail merge
+- **Mail merge** combines a **template document** with a **data source** (spreadsheet) to create personalised letters, labels, envelopes, certificates or emails in bulk.
+- **Steps**:
+  1. Prepare a clean spreadsheet with headers (Name, Address, Appointment_Date, Clinic).
+  2. Create the letter template and insert **merge fields** («Name», «Appointment_Date»).
+  3. Connect the data source; preview results; filter recipients if needed.
+  4. Complete the merge (print, PDF or email).
+- **Uses**: appointment reminders, camp invitations, training certificates, staff letters.
+- **Check carefully** before sending – a merge error can send the wrong information to many people.
+
+## Summary
+- Word processing: formatting, styles, tables, headers/footers, templates, proofing, track changes; professional letter and report layouts; never reuse another patient's document.
+- Spreadsheets: well-designed registers (one row per record), formulas (relative vs absolute references), functions (SUM, AVERAGE, COUNTIF, SUMIF, IF, VLOOKUP/XLOOKUP), error messages, data validation, sorting, filtering, conditional formatting, pivot tables, labelled charts and protection.
+- Presentations: one idea per slide, large fonts, visuals, no identifiable patient data, rehearse.
+- PDFs for final documents; scan at suitable resolution with OCR; avoid unknown online tools for confidential files.
+- Mail merge creates personalised documents from a template and data source – preview and check.
+
+## Check your understanding
+1. List six parts of a formal letter.
+2. What is the difference between a relative and an absolute cell reference?
+3. Write a formula to count the number of female patients ("F") in cells E2 to E200.
+4. Write a formula to calculate the average age of male patients, with sex in E2:E200 and age in D2:D200.
+5. What does the error #DIV/0! mean?
+6. How does data validation reduce errors? Give two examples.
+7. List five principles of good slide design.
+8. What are the steps of a mail merge?
+
+## Answers
+1. Any six: letterhead, reference number, date, recipient's address, subject line, salutation, body, closing, signature, name and designation, enclosures.
+2. A relative reference (A1) changes when a formula is copied; an absolute reference ($A$1) stays fixed.
+3. =COUNTIF(E2:E200,"F")
+4. =AVERAGEIF(E2:E200,"M",D2:D200)
+5. The formula is dividing by zero or an empty cell.
+6. It restricts entries to allowed values – for example a drop-down list for sex, or an age range of 0–120.
+7. Any five: one idea per slide, few words, large readable fonts, high contrast, visuals, consistent template, minimal animation, no identifiable patient data.
+8. Prepare the data source, create the template with merge fields, connect and preview, filter if needed, complete the merge, check outputs.
+
+=== Unit 3 – Hospital Information Systems: Study Notes
+## What you will learn in this unit
+- What a hospital information system (HIS) is
+- HIS modules: registration, billing, pharmacy, laboratory, radiology and others
+- Electronic medical and health records (EMR/EHR)
+- Barcodes and patient identification
+- Report generation
+- Appointment and queue management
+- User roles, access control and audit trails
+- Downtime procedures
+
+> Why this matters to you: in modern hospitals, every patient journey – from registration to discharge – is recorded in the HIS. A single wrong click can register a patient twice, bill the wrong person or attach a result to the wrong record. Careful, correct use of the HIS protects patients and the organisation.
+
+## 1. What is a hospital information system?
+- A **hospital information system (HIS)** (also called a hospital management system, HMIS or health information system) is an integrated computer system that manages the **clinical, administrative and financial** information of a hospital.
+- **Benefits**: faster registration and billing, legible records, instant access to results, fewer errors, better coordination between departments, accurate statistics, reduced paper, support for accreditation and audits.
+- **Challenges**: cost, training, system downtime, data entry errors, resistance to change, cybersecurity risks.
+
+## 2. HIS modules
+| Module | Functions |
+|---|---|
+| **Patient registration (MPI – master patient index)** | Creates a **unique hospital ID (UHID/MRN)**; demographics, contact, ID documents, insurance/scheme details; OPD/IPD/emergency registration |
+| **Appointment and scheduling** | Doctor schedules, slot booking, reminders (SMS/WhatsApp), online booking |
+| **Queue management** | Token numbers, display screens, waiting time monitoring |
+| **OPD (outpatient) module** | Consultation notes, e-prescriptions, investigation orders, follow-up |
+| **IPD (inpatient) / ADT** | **Admission, discharge, transfer**; bed management; nursing notes; medication administration records |
+| **Billing and accounts** | Charges, packages, deposits, insurance and government scheme claims, receipts, refunds |
+| **Pharmacy** | Prescriptions, dispensing, stock, batch and expiry tracking, drug interaction alerts |
+| **Laboratory (LIS)** | Test orders, sample collection with barcodes, analyser interfacing, result entry and validation, critical value alerts, reports |
+| **Radiology (RIS) and PACS** | Scheduling, worklists to modalities (DICOM worklist), image storage and viewing (PACS), reporting |
+| **Operation theatre** | Scheduling, checklists, anaesthesia records, consumables |
+| **Blood bank** | Donor records, inventory, cross-matching, issue |
+| **Stores and inventory** | Purchase orders, goods receipt, stock levels, reorder alerts |
+| **Medical records** | Record tracking, coding (ICD-10/ICD-11), retrieval, medico-legal records |
+| **Human resources and payroll** | Staff records, rosters, attendance, salaries |
+| **Dietary, housekeeping, maintenance** | Diet orders, cleaning schedules, equipment maintenance |
+| **MIS (management information system) / dashboards** | Statistics, KPIs, reports for management and government |
+- **Integration**: modules share one patient record; interfaces with external systems use standards (Unit 4).
+
+## 3. Electronic medical and health records
+| Term | Meaning |
+|---|---|
+| **EMR (electronic medical record)** | Digital record of a patient's care **within one organisation** |
+| **EHR (electronic health record)** | Comprehensive record that can be **shared across organisations** and over the patient's lifetime |
+| **PHR (personal health record)** | Record managed by the **patient** (for example in a health app) |
+- **Contents**: demographics, problems and diagnoses, allergies, medicines, vital signs, history and examination, investigations and results, images, procedures, discharge summaries, immunisations, consent forms, progress notes.
+- **Clinical decision support**: alerts for allergies, drug interactions, abnormal results, due vaccinations.
+- **Good practice**: enter data **at the time of care**; complete all mandatory fields; avoid copy-paste of old notes ("note bloat" and errors); correct errors through proper amendment functions (never delete clinical data); log out after use.
+
+## 4. Barcodes and patient identification
+- **Barcodes** (1D linear) and **QR codes** (2D) encode identifiers that scanners read accurately.
+- **Uses**: patient wristbands (UHID and name), sample tubes, medicines (bedside barcode medication administration), blood bags, equipment, files, stock.
+- **RFID** tags (radio-frequency identification) track equipment, assets and sometimes patients or infants.
+- **Benefits**: fewer identification and transcription errors; faster workflows; traceability.
+- **Rules**:
+  - Print labels only for the patient in front of you; label at the **point of collection**.
+  - Scan the patient's wristband and the item every time; never scan a barcode from a sheet of spare labels or a file instead of the patient.
+  - If a scan fails, verify identity manually with **two identifiers** and report the problem.
+- **Duplicate records**: always **search the MPI first** (by name, date of birth, phone, ID number) before creating a new registration; report suspected duplicates to medical records for merging.
+
+## 5. Report generation
+- HIS can produce:
+  - **Patient reports**: lab reports, radiology reports, discharge summaries, bills, prescriptions.
+  - **Operational reports**: daily census, bed occupancy, OPD attendance by department, admissions and discharges, theatre utilisation, pharmacy sales, stock expiry, revenue.
+  - **Statutory and programme reports**: notifiable diseases, births and deaths, government scheme claims, HMIS returns.
+- **Skills**: select report type, date range and filters; export to spreadsheet or PDF; check totals against registers; protect confidentiality when sharing.
+- **Dashboards** show key performance indicators (KPIs) graphically for managers.
+
+## 6. Appointment and queue management
+- **Online and phone booking** with confirmation and reminders reduce no-shows.
+- **Token systems** with display boards and announcements improve order and fairness.
+- **Priority rules**: emergencies, older people, persons with disabilities, pregnant women, as per policy.
+- **Monitoring waiting times** helps improve patient flow.
+- **Communicate delays** to patients politely.
+
+## 7. User roles, access control and audit trails
+- **Role-based access control (RBAC)**: users see and do only what their job needs (a billing clerk cannot edit clinical notes; a lab technician can enter but not validate results unless authorised).
+- **Principle of least privilege**: minimum access necessary.
+- **Unique login** for every user; strong passwords; **two-factor authentication** where available; automatic logout after inactivity.
+- **Audit trail**: the system records **who** viewed or changed **what** and **when** – used to investigate errors and inappropriate access. Accessing records without a work reason (for example a neighbour's or celebrity's record) can lead to disciplinary action.
+- **Never share your login** – actions under your account are your legal responsibility.
+
+## 8. Downtime procedures
+- Systems can fail (power, network, software, cyberattack).
+- **Downtime plan**: paper forms (registration, orders, results, medication charts), manual token systems, pre-printed labels for emergencies, contact lists for IT support.
+- **After recovery**: enter downtime data into the system ("back-entry") accurately and in order; reconcile records; report problems.
+- Practise downtime drills.
+
+## Summary
+- HIS integrates clinical, administrative and financial information, improving speed and safety but requiring training and security.
+- Modules: registration (MPI/UHID), appointments, queues, OPD, IPD/ADT, billing, pharmacy, LIS, RIS/PACS, OT, blood bank, stores, medical records, HR, MIS.
+- EMR (within one organisation), EHR (shareable lifelong), PHR (patient-managed); enter data at the time of care; avoid copy-paste errors; amend correctly.
+- Barcodes and QR codes improve identification – scan the patient and item every time; search the MPI before registering to avoid duplicates.
+- Generate patient, operational and statutory reports carefully; dashboards show KPIs.
+- Role-based access, least privilege, unique logins, audit trails; never share passwords.
+- Have and practise downtime procedures.
+
+## Check your understanding
+1. List eight modules of a hospital information system.
+2. Distinguish EMR, EHR and PHR.
+3. Why should you search the master patient index before registering a patient?
+4. List three uses of barcodes in hospitals and two rules for using them safely.
+5. What is role-based access control?
+6. What is an audit trail and why is it important?
+7. What should happen during and after HIS downtime?
+
+## Answers
+1. Any eight: registration, appointments, queue, OPD, IPD/ADT, billing, pharmacy, laboratory (LIS), radiology (RIS/PACS), OT, blood bank, stores, medical records, HR/payroll, MIS.
+2. EMR: digital record within one organisation; EHR: shareable record across organisations over a lifetime; PHR: record managed by the patient.
+3. To avoid creating duplicate records, which split a patient's history and can cause errors.
+4. Uses: wristbands, sample tubes, medicines, blood bags, equipment, stock. Rules: scan the patient's wristband and item every time; label at the point of collection; never scan spare labels instead of the patient.
+5. Giving users access only to the functions and data needed for their job role.
+6. A system log of who viewed or changed what and when; it supports accountability, investigation of errors and detection of inappropriate access.
+7. During: use paper downtime forms and manual processes, contact IT. After: back-enter data accurately, reconcile records, report problems.
+
+=== Unit 4 – Digital Health: Study Notes
+## What you will learn in this unit
+- What digital health is and the WHO global strategy
+- National digital health systems: Ayushman Bharat Digital Mission (ABHA, registries, consent)
+- Telemedicine and teleconsultation (including eSanjeevani)
+- mHealth apps and wearables
+- Artificial intelligence in healthcare – an introduction
+- Health data standards: HL7, FHIR, DICOM, ICD, SNOMED CT, LOINC
+- Teleconsultation etiquette
+
+> Why this matters to you: healthcare is becoming digital – patients book appointments online, carry digital health IDs, consult doctors by video, and receive AI-supported screening. Allied health professionals need to use these tools confidently and safely, and to help patients use them too.
+
+## 1. What is digital health?
+- **Digital health** is the use of digital technologies for health – including electronic records, telemedicine, mobile health (mHealth), wearables, health information systems, big data and artificial intelligence.
+- WHO's **Global Strategy on Digital Health 2020–2025** (extended to 2027) encourages countries to build national digital health strategies that are **people-centred, secure, interoperable and equitable**.
+- **Benefits**: access for remote populations, continuity of care, fewer errors, faster information, better public health surveillance, patient empowerment.
+- **Risks**: digital divide (people without phones, internet or skills), privacy breaches, cyberattacks, misinformation, over-reliance on technology.
+
+## 2. National digital health systems
+- Many countries have national digital health programmes – for example national EHR systems in Estonia and Denmark, the NHS App and NHS number in the UK, and My Health Record in Australia.
+
+> In India: the **Ayushman Bharat Digital Mission (ABDM)**, launched nationally in **September 2021** and implemented by the **National Health Authority (NHA)**, is building a digital health ecosystem:
+> - **ABHA (Ayushman Bharat Health Account) number** – a 14-digit unique health ID for every citizen, created free using Aadhaar, driving licence or other methods; an **ABHA address** (like name@abdm) is used to share records. Citizens can link and view health records in **PHR apps** (for example the ABHA app).
+> - **Healthcare Professionals Registry (HPR)** – verified registry of doctors, nurses and other professionals.
+> - **Health Facility Registry (HFR)** – registry of hospitals, clinics, labs, pharmacies and other facilities.
+> - **Unified Health Interface (UHI)** – an open network for discovering and booking health services.
+> - **Health Information Exchange and Consent Manager (HIE-CM)** – records are shared only with the patient's **digital consent**, which can be time-limited and revoked.
+> - **"Scan and Share"** – patients scan a QR code at registration counters to share their ABHA details and reduce queue time.
+> - Incentives under the **Digital Health Incentive Scheme (DHIS)** encourage facilities to digitise and link records.
+
+### 2.1 Creating an ABHA number (demo steps – practise only on official training/sandbox environments or with the person's own consent)
+1. Visit the official ABHA website or app.
+2. Choose a method (Aadhaar with OTP, or alternatives such as driving licence).
+3. Verify the mobile number with OTP.
+4. Confirm details and create an ABHA address.
+5. Download the ABHA card; link records from registered facilities.
+- **Never** create IDs or enter Aadhaar details for others without their informed consent; never keep copies of OTPs or ID numbers outside authorised systems.
+
+## 3. Telemedicine and teleconsultation
+- **Telemedicine**: delivery of health care at a distance using information and communication technology.
+- **Modes**:
+  - **Synchronous** (real-time): video, audio (telephone) consultations.
+  - **Asynchronous** (store-and-forward): sending images, reports or messages for later review (for example teleradiology, teledermatology).
+  - **Remote patient monitoring**: devices send readings (BP, glucose, ECG) to clinicians.
+- **Types of interaction**: patient-to-provider; **provider-to-provider** (for example a health worker at a rural centre consulting a specialist at a district hospital).
+- **Applications**: follow-up of chronic diseases, mental health, rural care, teleradiology, telepathology, tele-ICU, tele-rehabilitation, health worker training (for example the **ECHO** model).
+
+> In India: the **Telemedicine Practice Guidelines (2020)** set rules for registered medical practitioners on modes, patient identification, consent, documentation and categories of medicines that may be prescribed by teleconsultation. The national **eSanjeevani** platform supports provider-to-provider teleconsultation through Ayushman Arogya Mandirs (health and wellness centres) and patient-to-provider OPD teleconsultation – it has handled well over 100 million consultations. **Tele-MANAS** (14416) is the national tele-mental health helpline.
+
+## 4. mHealth apps and wearables
+- **mHealth**: health services and information via mobile devices – appointment apps, medication reminders, maternal and child health apps, SMS reminders, community health worker apps for data collection, disease surveillance apps, health education.
+- **Wearables**: smartwatches and fitness bands measuring steps, heart rate, sleep, SpO₂, ECG (single-lead), fall detection; **continuous glucose monitors**; home BP monitors with Bluetooth.
+- **Good practice**:
+  - Recommend apps from trusted sources (government, hospitals, regulated medical devices).
+  - Check privacy policies and permissions; patients should know where their data goes.
+  - Consumer wearables are **not diagnostic devices** unless approved for that purpose – abnormal readings should be confirmed clinically.
+  - Consider the **digital divide** – older and poorer patients may need help or alternatives.
+
+## 5. Artificial intelligence (AI) in healthcare – introduction
+- **AI** refers to computer systems performing tasks that usually need human intelligence – learning from data, recognising patterns, understanding language, making predictions.
+- **Machine learning** (learning from examples), **deep learning** (neural networks – especially good with images), **natural language processing** (understanding text and speech), **generative AI** (creating text, images – for example large language model chatbots).
+- **Applications**:
+  - **Imaging**: detecting TB on chest X-rays, diabetic retinopathy screening, mammography support, fracture detection, stroke CT triage.
+  - **Pathology and laboratory**: digital slide analysis, blood cell classification.
+  - **Clinical decision support**: early warning of sepsis or deterioration, drug interaction checking.
+  - **Administration**: scheduling, coding, transcription, chatbots for appointments, documentation assistance.
+  - **Public health**: outbreak prediction, resource planning.
+- **Risks and principles**:
+  - **Bias** (AI trained on unrepresentative data may perform poorly for some groups), errors and "hallucinations" in generative AI, lack of transparency, privacy, over-reliance ("automation bias"), accountability.
+  - WHO's guidance *Ethics and governance of artificial intelligence for health* (2021, with further guidance on large multimodal models in 2024) sets principles: protect **autonomy**, promote **wellbeing and safety**, ensure **transparency and explainability**, foster **responsibility and accountability**, ensure **inclusiveness and equity**, and promote AI that is **responsive and sustainable**.
+  - **Never enter identifiable patient data into public AI tools**; use only approved, secure systems; a qualified professional remains responsible for decisions.
+
+> In India: ICMR has published *Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare* (2023), and AI-supported chest X-ray screening has been used in TB programmes.
+
+## 6. Health data standards
+**Interoperability** – the ability of different systems to exchange and use information – depends on standards:
+| Standard | Purpose |
+|---|---|
+| **HL7 v2** (Health Level Seven) | Widely used messaging standard for exchanging data between hospital systems (for example lab orders and results, admissions) |
+| **HL7 FHIR** (Fast Healthcare Interoperability Resources) | Modern web-based standard using "resources" (Patient, Observation, Medication…) and APIs – used by ABDM and many national systems |
+| **DICOM** | Standard for medical images and related data (X-ray, CT, MRI, ultrasound) and their communication (PACS) |
+| **ICD-10 / ICD-11** (WHO International Classification of Diseases) | Coding diagnoses and causes of death for statistics, billing and research; ICD-11 came into effect in 2022 |
+| **SNOMED CT** | Comprehensive clinical terminology for recording clinical details in EHRs (India is a member country; a National Release Centre operates) |
+| **LOINC** | Codes for laboratory tests and clinical observations |
+| **ICF** | WHO classification of functioning and disability |
+| **ICHI** | WHO classification of health interventions |
+- **Why it matters to you**: correct coding and structured data entry allow information to be shared accurately between hospitals, labs and government systems.
+
+## 7. Teleconsultation etiquette
+### 7.1 Before the call
+- Check equipment (camera, microphone, internet, charged devices) and software; have the patient's records ready.
+- **Private, quiet, well-lit** room; neutral background; professional dress.
+- Confirm appointment time; send instructions to the patient (how to join, what to keep ready – reports, medicines list, BP readings).
+### 7.2 During the call
+1. **Introduce yourself** (name, role, organisation); confirm the patient's **identity** (name, age, ID) and **location**.
+2. Confirm who else is present on both sides; obtain **consent** for teleconsultation (and for any recording – recording only with explicit consent and per policy).
+3. Look at the camera when speaking; speak clearly; avoid interruptions; check audio and video quality.
+4. Use simple language; check understanding (teach-back); allow time for questions.
+5. Recognise limits – if physical examination or urgent care is needed, **arrange in-person care** or direct to emergency services.
+6. Summarise the plan; explain how prescriptions or reports will be shared; schedule follow-up.
+### 7.3 After the call
+- **Document** the teleconsultation (mode, identity verification, consent, findings, advice, plan) as for in-person care.
+- Send prescriptions/reports securely.
+- Protect privacy: never use personal social media or unsecured apps for clinical information unless approved by the organisation.
+
+## Summary
+- Digital health includes EHRs, telemedicine, mHealth, wearables, information systems and AI; WHO promotes people-centred, secure, interoperable, equitable digital health.
+- ABDM (India): ABHA number and address, HPR, HFR, UHI, consent-based health information exchange, Scan and Share.
+- Telemedicine can be synchronous, asynchronous or remote monitoring; follow national guidelines (India: Telemedicine Practice Guidelines 2020, eSanjeevani, Tele-MANAS).
+- mHealth apps and wearables support care but consumer devices are not diagnostic; consider privacy and the digital divide.
+- AI supports imaging, labs, decision support and administration; manage bias, errors and privacy; follow WHO ethical principles; never put patient data into public AI tools.
+- Standards (HL7, FHIR, DICOM, ICD, SNOMED CT, LOINC) enable interoperability.
+- Teleconsultation etiquette: preparation, identity and consent, clear communication, recognising limits, documentation and secure sharing.
+
+## Check your understanding
+1. Define digital health and give four examples.
+2. What is an ABHA number and how is health information shared under ABDM?
+3. Distinguish synchronous and asynchronous telemedicine with examples.
+4. Why should abnormal readings from consumer wearables be confirmed clinically?
+5. Give four applications of AI in healthcare and three risks.
+6. What are HL7 FHIR, DICOM and ICD used for?
+7. List six steps of good teleconsultation etiquette.
+
+## Answers
+1. The use of digital technologies for health – for example EHRs, telemedicine, mHealth apps, wearables, AI tools, health information systems.
+2. A 14-digit unique health ID; records are shared through the Health Information Exchange only with the patient's digital consent, which can be limited and revoked.
+3. Synchronous: real-time video or phone consultation. Asynchronous: store-and-forward of images or reports for later review, for example teleradiology.
+4. They are not approved diagnostic devices and can give inaccurate readings.
+5. Applications: TB detection on chest X-rays, diabetic retinopathy screening, sepsis early warning, transcription/scheduling. Risks: bias, errors/hallucinations, privacy breaches, automation bias, lack of transparency.
+6. FHIR: modern web-based exchange of health data; DICOM: medical images and their communication; ICD: coding diagnoses and causes of death.
+7. Any six: check equipment and setting, introduce yourself, confirm identity and location, confirm who is present and obtain consent, communicate clearly and check understanding, recognise limits and arrange in-person care, summarise and plan follow-up, document and share securely.
+
+=== Unit 5 – Data Protection and Cyber Safety: Study Notes
+## What you will learn in this unit
+- Why health data needs special protection
+- Confidentiality principles
+- Passwords, authentication and access control
+- Phishing, malware and ransomware
+- Safe use of devices, networks and messaging apps
+- India's Digital Personal Data Protection Act, 2023 – basics
+- International awareness: HIPAA (USA) and GDPR (EU)
+- Responding to a data breach
+
+> Why this matters to you: health data is among the most sensitive personal information – and among the most targeted by criminals. Hospitals around the world have been shut down by ransomware attacks. Most breaches begin with a human mistake: a weak password, a clicked link, a lost phone. Your daily habits are the first line of defence.
+
+## 1. Why health data needs special protection
+- Health information can reveal intimate details (HIV status, mental illness, pregnancy, genetics) – disclosure can cause **discrimination, stigma, embarrassment and financial harm**.
+- Health records are valuable to criminals (identity theft, insurance fraud, extortion).
+- **Trust**: patients share information only if they trust it will be protected.
+- **Legal duty**: data protection laws, professional codes and contracts require confidentiality.
+
+## 2. Confidentiality principles
+- **Need to know**: access only information required for your job.
+- **Minimum necessary**: share only what is needed for the purpose.
+- **Consent**: share with others (including family) only with the patient's consent, unless law or safety requires otherwise.
+- **Secure handling**: lock screens, file paper records, use privacy screens at reception, speak quietly, never leave records unattended.
+- **De-identification** for teaching, research or presentations (remove names, IDs, dates of birth, addresses, faces).
+- **Social media**: never post patient information, images, or comments about patients – even without names.
+
+## 3. Passwords, authentication and access control
+### 3.1 Strong passwords
+- **Long** (at least 12 characters is widely recommended), unique for each account, hard to guess.
+- **Passphrases** (several random words, for example "Mango!River7Lamp-Cloud") are easier to remember and strong.
+- **Avoid**: names, birthdays, "123456", "password", hospital name, reuse across sites.
+- Do **not** write passwords on sticky notes or share them; use a **password manager** if permitted.
+- Change passwords if you suspect compromise.
+### 3.2 Multi-factor authentication (MFA)
+- Combines two or more factors: something you **know** (password), something you **have** (phone OTP, token), something you **are** (fingerprint) – greatly reduces account takeover.
+- **Never share OTPs** – no genuine bank, IT department or official will ask for them.
+### 3.3 Access control
+- Role-based access, least privilege, automatic logout, prompt removal of access for staff who leave.
+
+## 4. Phishing, malware and ransomware
+### 4.1 Phishing
+- **Phishing**: fraudulent messages (email, SMS – "smishing", calls – "vishing", WhatsApp) pretending to be from trusted sources to steal passwords or money or install malware.
+- **Warning signs**:
+  - Urgency or threats ("Your account will be blocked today").
+  - Unexpected attachments or links; mismatched or misspelt sender addresses and web links (hover to check the real address).
+  - Requests for passwords, OTPs, bank details or payments.
+  - Offers too good to be true (prizes, refunds).
+  - Poor grammar or unusual tone; generic greetings.
+  - Messages appearing to come from senior managers asking for urgent transfers or gift cards ("CEO fraud").
+- **What to do**: do not click or reply; verify through a known contact method; **report** to IT/security; delete.
+### 4.2 Malware
+- Malicious software: **viruses**, **worms**, **trojans**, **spyware**, **keyloggers**, **ransomware**.
+- **Spread through**: email attachments, infected USB drives, malicious websites, pirated software, outdated systems.
+- **Prevention**: antivirus/endpoint protection, **regular updates**, no pirated software, no unknown USB drives, download only from trusted sources, restricted admin rights.
+### 4.3 Ransomware
+- Encrypts files and demands payment; can stop hospital systems (registration, labs, imaging) – endangering patients.
+- **Protection**: backups (3-2-1, offline copy), updates, phishing awareness, network segmentation, downtime procedures.
+- **If you suspect infection** (strange messages, files renamed, system slowing): **disconnect from the network** (unplug the cable or turn off Wi-Fi), do not turn off without IT advice if instructed otherwise, **report immediately** to IT.
+
+## 5. Safe use of devices, networks and messaging
+- **Devices**: screen locks with PINs/biometrics; encryption on laptops and phones; never leave devices unattended; report lost or stolen devices immediately.
+- **USB drives**: use only encrypted, organisation-approved drives; avoid if possible.
+- **Networks**: avoid public Wi-Fi for work systems; use the organisation's VPN; do not connect personal devices to clinical networks unless permitted.
+- **Messaging apps**: do not share patient information through personal messaging apps or groups unless your organisation has approved the platform and safeguards; if clinical images must be sent, use approved secure apps, obtain consent, and delete from personal devices.
+- **Printing and disposal**: collect printouts immediately; shred confidential paper; securely wipe or destroy old computers and drives.
+- **Physical security**: lock offices and cabinets; challenge strangers in restricted areas politely.
+- **Clean desk policy**: no confidential papers left on desks.
+
+## 6. India's Digital Personal Data Protection Act, 2023 – basics
+
+> In India: the **Digital Personal Data Protection (DPDP) Act, 2023**, with the **DPDP Rules notified in 2025** (phased implementation), governs the processing of **digital personal data**.
+> - **Key terms**: **Data Principal** (the person whose data it is – for example the patient), **Data Fiduciary** (the organisation deciding why and how data is processed – for example the hospital), **Data Processor** (processes data on the fiduciary's behalf – for example an IT vendor), **Consent Manager**, **Data Protection Board of India** (adjudicates breaches).
+> - **Grounds for processing**: **consent** that is free, specific, informed, unconditional and unambiguous, given through a clear affirmative action, with a notice in clear language (available in English or Indian languages listed in the Constitution); or certain **legitimate uses** (for example medical emergencies, epidemics, disasters, and specified government functions).
+> - **Duties of Data Fiduciaries**: purpose limitation, accuracy, **reasonable security safeguards**, **breach notification** to the Board and affected persons, deletion when the purpose is served (unless retention is required by law), grievance redressal, special care for **children's data** (verifiable parental consent).
+> - **Rights of Data Principals**: access information, correction and erasure, grievance redressal, nominate another person.
+> - **Duties of Data Principals**: not to file false complaints or impersonate others.
+> - **Penalties**: up to **₹250 crore** for failure to take reasonable security safeguards to prevent a breach, and other penalties for other violations.
+> - Health organisations must also follow sector rules (for example clinical establishment rules, ABDM data policies, professional regulations).
+
+## 7. International awareness
+| Law | Region | Key points |
+|---|---|---|
+| **HIPAA** (Health Insurance Portability and Accountability Act, 1996) | USA | **Privacy Rule** – protects **protected health information (PHI)**, allows use for treatment, payment and operations, gives patients rights of access; **Security Rule** – administrative, physical and technical safeguards for electronic PHI; **Breach Notification Rule**; applies to "covered entities" (providers, insurers, clearinghouses) and their "business associates"; civil and criminal penalties |
+| **GDPR** (General Data Protection Regulation, 2018) | European Union (and organisations handling EU residents' data) | Health data is a **special category** requiring a specific legal basis; principles of lawfulness, fairness, transparency, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality, accountability; rights to access, rectification, erasure, portability, objection; **breach notification within 72 hours** to the authority; Data Protection Officers; fines up to €20 million or 4 % of global annual turnover |
+| **UK GDPR and Data Protection Act 2018** | United Kingdom | Similar to EU GDPR; plus the NHS **Caldicott Principles** for patient information |
+- **Why it matters**: if you work abroad or for organisations serving foreign patients (for example medical transcription, coding, teleradiology, medical tourism), these laws may apply to your work.
+
+## 8. Responding to a data breach
+- A **data breach** is any unauthorised access, disclosure, loss or destruction of personal data – for example an email sent to the wrong person, a lost laptop, a hacked account, records left on a printer, a ransomware attack.
+- **What to do**:
+  1. **Contain**: stop further exposure (recall the email if possible, disconnect infected devices, retrieve documents).
+  2. **Report immediately** to your supervisor and the IT/data protection officer – do not hide it.
+  3. **Assess** what data, how many people, and the risk.
+  4. **Notify** as required by law and policy (regulators and affected individuals).
+  5. **Learn**: review causes and improve systems and training.
+
+## Summary
+- Health data is highly sensitive; protecting it maintains trust and meets legal duties.
+- Follow need-to-know, minimum necessary, consent, secure handling, de-identification and no social media sharing.
+- Use long unique passwords or passphrases, MFA, never share OTPs or passwords; role-based access and least privilege.
+- Recognise phishing (urgency, suspicious links, requests for credentials), prevent malware (updates, antivirus, no pirated software or unknown USBs), and respond to ransomware by disconnecting and reporting.
+- Secure devices, networks and messaging; shred and wipe; clean desk.
+- DPDP Act 2023 (India): data principals, fiduciaries, consent and legitimate uses, safeguards, breach notification, rights, penalties up to ₹250 crore.
+- HIPAA (USA) and GDPR (EU) protect health data abroad.
+- Data breaches must be contained, reported immediately, assessed, notified and learned from.
+
+## Check your understanding
+1. Give three reasons why health data needs special protection.
+2. What makes a strong password? Give an example of a passphrase.
+3. What is multi-factor authentication?
+4. List six warning signs of a phishing email.
+5. What should you do if you suspect ransomware on your computer?
+6. Why should patient information not be shared on personal messaging apps?
+7. Under the DPDP Act, who are the Data Principal and the Data Fiduciary in a hospital?
+8. Within how many hours must a GDPR breach be notified to the authority?
+9. List the steps to take after a data breach.
+
+## Answers
+1. Any three: risk of discrimination and stigma, value to criminals, maintaining patient trust, legal and professional duties.
+2. Long (12+ characters), unique, hard to guess, not personal information – for example "Mango!River7Lamp-Cloud".
+3. Logging in with two or more different factors – something you know, have or are (for example password plus phone OTP).
+4. Any six: urgency or threats, unexpected attachments or links, mismatched sender address, requests for passwords/OTPs/payments, offers too good to be true, poor grammar, generic greetings, unusual requests from "managers".
+5. Disconnect from the network immediately and report to IT; follow their instructions.
+6. They may not be secure or approved; data can be stored on personal devices, forwarded, backed up to unknown clouds or exposed if the phone is lost.
+7. Data Principal: the patient; Data Fiduciary: the hospital.
+8. 72 hours.
+9. Contain, report immediately, assess the risk, notify as required, learn and improve.
+
+=== Practical Guide – Computer Applications & Digital Health
+## How to use this guide
+Complete each exercise in the computer lab or on demonstration (training) software. Use only dummy data – never real patient information. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Computer fundamentals
+- Creates a logical folder structure and saves, renames, copies and moves files using clear dated names.
+- ★ Locks the computer when leaving and logs out of systems.
+- Achieves a touch-typing speed agreed with the trainer with high accuracy.
+- Writes and sends a professional email with a clear subject line and attachment.
+
+## 2. Office applications
+- ★ Types and formats a patient report or formal letter using a template, styles, a table and header/footer, and exports it to PDF.
+- ★ Creates a spreadsheet register with data validation, formulas (SUM, AVERAGE, COUNTIF, SUMIF, IF), sorting, filtering and conditional formatting.
+- ★ Creates a correctly labelled chart and a pivot table summary from the register.
+- Prepares and presents a short presentation following good slide design.
+- Scans a document at suitable resolution, applies OCR and files it correctly.
+- Performs a mail merge for appointment letters or certificates and checks the output.
+
+## 3. Hospital information system (demo software)
+- ★ Searches the master patient index before registering a new patient and completes registration accurately.
+- ★ Generates a bill and receipt correctly.
+- Books an appointment and issues a queue token.
+- Generates a daily OPD attendance report and exports it.
+- Describes downtime procedures and back-entry.
+
+## 4. Digital health
+- Demonstrates the steps of creating an ABHA number in a demonstration/sandbox environment (or with the person's own informed consent) and explains consent-based record sharing.
+- Conducts a simulated teleconsultation following etiquette: identity, consent, communication, limits and documentation.
+- Identifies the purposes of HL7/FHIR, DICOM, ICD and SNOMED CT.
+
+## 5. Cyber safety
+- ★ Creates a strong passphrase and enables multi-factor authentication on a training account.
+- ★ Identifies phishing emails in a cyber-safety exercise and reports them correctly.
+- Describes the immediate actions for a suspected ransomware infection and a data breach.
+- Explains the key duties and rights under the DPDP Act, 2023 and the main points of HIPAA and GDPR.
+
+## Self-check: am I ready?
+- I can use a computer, office software and email efficiently and professionally.
+- I can maintain accurate registers and produce reports and charts.
+- I can use hospital information systems safely, avoiding duplicate and wrong-patient records.
+- I can support patients with digital health services and teleconsultations.
+- I protect patient data in everything I do and can recognise and report cyber threats.

@@ -1,0 +1,658 @@
+SUBJECT: Supervised Clinical Training, Logbook & Project
+
+=== Unit 1 – Clinical Postings: Study Notes
+## What you will learn in this unit
+- The purpose and structure of supervised specialty training in a fellowship
+- Competency-based training frameworks used internationally
+- Working effectively in outpatient clinics
+- Inpatient ward rounds and case management
+- Emergency and on-call exposure
+- Inter-departmental rotations and tele-consultation clinics
+- Supervision, entrustment and patient safety
+
+> Why this matters to you: a fellowship turns specialty knowledge into dependable clinical practice. Structured postings, with graded responsibility and regular assessment, are how international training programmes ensure that a clinician can be trusted to manage patients in the specialty independently.
+
+## 1. Purpose of supervised specialty training
+- **Consolidate and extend** specialty knowledge by managing real patients.
+- **Develop clinical judgement** – prioritising, decision-making under uncertainty, recognising when to escalate.
+- **Acquire procedural skills** to a defined standard.
+- **Demonstrate professionalism**, communication and teamwork.
+- **Generate evidence** of competence: logbook, workplace-based assessments (WBAs), supervisor reports, project.
+### 1.1 International competency frameworks (awareness)
+| Framework | Domains |
+|---|---|
+| **ACGME core competencies** (USA) | Patient care, medical knowledge, practice-based learning and improvement, interpersonal and communication skills, professionalism, systems-based practice |
+| **CanMEDS** (Royal College of Physicians and Surgeons of Canada) | Medical expert (central role), communicator, collaborator, leader, health advocate, scholar, professional |
+| **UK GMC Generic Professional Capabilities** | Professional values and behaviours, skills and knowledge, health promotion, safeguarding, leadership, patient safety, quality improvement, education, research |
+| **Competency-Based Medical Education (CBME)** in India (NMC) | Competency-based curricula with logbooks and WBAs at undergraduate and postgraduate levels |
+- **Entrustable Professional Activities (EPAs)**: units of professional work (for example "manage a patient with diabetic ketoacidosis") that a trainee is **entrusted** to perform unsupervised once competent. Entrustment levels:
+  1. Observe only.
+  2. Perform with direct, proactive supervision (supervisor in the room).
+  3. Perform with indirect, reactive supervision (supervisor quickly available).
+  4. Perform unsupervised (with distant oversight).
+  5. Supervise and teach others.
+
+## 2. Outpatient clinics
+- **Before the clinic**: review the list and records; prepare investigations; know the clinic protocols.
+- **Consultation skills** (for example the **Calgary–Cambridge** model):
+  1. Initiate the session – greet, introduce, establish rapport, identify reasons for attendance.
+  2. Gather information – open questions, active listening, the patient's ideas, concerns and expectations (**ICE**).
+  3. Physical examination.
+  4. Explanation and planning – shared decision-making, chunk and check, teach-back.
+  5. Close the session – summarise, safety-net ("If X happens, contact us / go to emergency"), follow-up plan.
+- **Documentation**: history, examination, investigations, assessment/diagnosis, plan, information given, follow-up – clear, dated, timed, signed.
+- **Letters** to referring clinicians and patients in plain language.
+- **Time management**: prioritise urgent problems; avoid running late by planning; ask for help with complex cases.
+- **Discuss** each new or complex patient with the consultant/supervisor according to the agreed supervision level.
+
+## 3. Inpatient ward rounds and case management
+- **Structured ward rounds**: review observations and charts (early warning score), fluid balance, medicines, investigations; examine the patient; agree a plan with the team, patient and family; document; set an **expected date of discharge**.
+- **Problem lists** and daily progress notes (SOAP: Subjective, Objective, Assessment, Plan).
+- **Medication safety**: daily review of indications, doses (renal and hepatic adjustment), interactions, high-alert medicines (anticoagulants, insulin, opioids, potassium), allergies, antimicrobial stewardship (indication, duration, review at 48–72 hours).
+- **VTE risk assessment**, falls and pressure ulcer risk, nutrition screening, delirium screening in older patients.
+- **Discharge planning**: medicines reconciliation, patient education, follow-up, community services, discharge summary sent promptly.
+- **Communication with families**: regular updates, consent for sharing information, documentation of discussions.
+- **Handover**: structured tools (**SBAR**, **I-PASS**: Illness severity, Patient summary, Action list, Situation awareness and contingency planning, Synthesis by receiver) at shift changes.
+
+## 4. Emergency and on-call exposure
+- Recognise and manage **specialty emergencies** (for example in cardiology – acute coronary syndromes, arrhythmias, acute heart failure; in diabetology – DKA, hyperosmolar state, severe hypoglycaemia; in critical care – sepsis, shock, respiratory failure).
+- **ABCDE approach** for the acutely unwell patient; early senior involvement; **sepsis bundles** (for example the Surviving Sepsis Campaign "hour-1 bundle": measure lactate, blood cultures before antibiotics, broad-spectrum antibiotics, fluids for hypotension or high lactate, vasopressors if needed).
+- **Escalation**: know when and how to call the consultant, critical care outreach, rapid response or code teams.
+- **Fatigue management**: take breaks; recognise fatigue; safe handover; avoid driving when exhausted.
+- **Documentation** in emergencies: times of events, decisions, people informed, treatments.
+
+## 5. Inter-departmental rotations
+- Short rotations in related specialties (for example radiology, laboratory medicine, critical care, rehabilitation, surgery) build understanding of the patient pathway and multidisciplinary care.
+- **Objectives** for each rotation should be agreed in advance (for example "interpret echocardiography reports", "understand indications for interventional procedures").
+- Attend **multidisciplinary team (MDT) meetings** – tumour boards, complex case conferences.
+
+## 6. Tele-consultation and follow-up clinics
+- **Telemedicine** expands access for follow-up, remote monitoring and rural patients.
+- **Good practice**:
+  - Confirm the patient's identity and location; obtain **consent** for teleconsultation.
+  - Ensure privacy (both ends), a reliable connection and secure platforms.
+  - Decide if teleconsultation is appropriate – arrange an in-person review when examination or tests are needed, or if the patient is unwell.
+  - Document as for an in-person consultation, noting the mode (video, audio, text).
+  - Prescribe only as permitted by regulations for teleconsultation.
+  - Safety-net and arrange follow-up.
+
+> In India: the **Telemedicine Practice Guidelines (2020)**, issued by the Board of Governors in supersession of the Medical Council of India and adopted by the NMC, define modes of teleconsultation, identification and consent requirements, documentation and categories of medicines that can be prescribed remotely; the national **eSanjeevani** platform provides provider-to-provider and patient-to-provider teleconsultation.
+
+## 7. Supervision and patient safety
+- Your **educational supervisor** oversees overall progress; **clinical supervisors** supervise day-to-day work.
+- **Agree supervision levels** for each activity at the start of each posting; never exceed your entrusted level.
+- **Speak up** about safety concerns; report incidents; participate in **morbidity and mortality** reviews (Unit 4).
+- **Duty of candour**: be open and honest with patients when things go wrong.
+- **Look after yourself**: burnout is common in training; use mentoring and support services.
+
+## Summary
+- Supervised specialty training builds clinical judgement, procedural skill and professionalism with documented evidence of competence.
+- International frameworks (ACGME, CanMEDS, GMC, CBME) define competency domains; EPAs and entrustment levels guide graded responsibility.
+- Outpatients: structured consultations (Calgary–Cambridge, ICE), shared decision-making, safety-netting, clear documentation and letters.
+- Inpatients: structured ward rounds, SOAP notes, medication safety, risk assessments, discharge planning, structured handover (SBAR, I-PASS).
+- Emergencies: ABCDE, sepsis bundles, early escalation, fatigue management.
+- Rotations and MDTs broaden understanding; telemedicine follows consent, identity, privacy and regulatory rules.
+- Work within agreed supervision, speak up, practise candour and care for your own wellbeing.
+
+## Check your understanding
+1. List four purposes of supervised specialty training.
+2. Name the six ACGME core competencies or the seven CanMEDS roles.
+3. What is an EPA and what are the entrustment levels?
+4. Describe the five stages of the Calgary–Cambridge consultation model.
+5. What does ICE stand for?
+6. What does I-PASS stand for?
+7. List the elements of the sepsis hour-1 bundle.
+8. List four good-practice points for teleconsultation.
+
+## Answers
+1. Any four: consolidate knowledge, develop clinical judgement, acquire procedural skills, demonstrate professionalism and teamwork, generate evidence of competence.
+2. ACGME: patient care, medical knowledge, practice-based learning and improvement, interpersonal and communication skills, professionalism, systems-based practice. (CanMEDS: medical expert, communicator, collaborator, leader, health advocate, scholar, professional.)
+3. A unit of professional work a trainee can be entrusted to perform once competent; levels: observe, direct supervision, indirect supervision, unsupervised, supervise others.
+4. Initiate the session, gather information, physical examination, explanation and planning, close the session.
+5. Ideas, Concerns, Expectations.
+6. Illness severity, Patient summary, Action list, Situation awareness and contingency planning, Synthesis by receiver.
+7. Measure lactate, take blood cultures before antibiotics, give broad-spectrum antibiotics, give fluids for hypotension or raised lactate, start vasopressors if hypotension persists.
+8. Any four: confirm identity and location, obtain consent, ensure privacy and secure platform, decide suitability and arrange in-person review when needed, document fully, prescribe within regulations, safety-net and follow up.
+
+=== Unit 2 – Procedures and Skills: Study Notes
+## What you will learn in this unit
+- How procedural skills are learned and assessed
+- Graded responsibility: observe, assist, perform
+- Directly Observed Procedural Skills (DOPS)
+- Preparing for and performing a procedure safely
+- Infection control and patient safety during procedures
+- Consent and documentation of procedures
+- Simulation and deliberate practice
+
+> Why this matters to you: procedural complications are a major source of preventable harm. A structured approach – from preparation to documentation – combined with supervised practice and objective assessment, makes procedures safer for patients and builds your confidence.
+
+## 1. How procedural skills are learned
+- **Peyton's four-step approach** to teaching skills:
+  1. **Demonstration** – the trainer performs the skill at normal speed without commentary.
+  2. **Deconstruction** – the trainer performs it again, explaining each step.
+  3. **Comprehension** – the trainee talks the trainer through the steps while the trainer performs them.
+  4. **Performance** – the trainee performs the skill while describing the steps.
+- **Deliberate practice**: focused, repeated practice with feedback on specific weaknesses, ideally in simulation before real patients.
+- **Learning curves**: competence develops with repetition; logbook numbers are a guide, but **assessed competence**, not numbers alone, determines readiness.
+- **Skill decay**: infrequently used skills deteriorate – refresh with simulation.
+
+## 2. Graded responsibility
+| Level | Description | Supervision |
+|---|---|---|
+| **Observe** | Watch the procedure; understand indications, steps, complications | Trainer performs |
+| **Assist** | Help the operator with parts of the procedure | Direct |
+| **Perform under direct supervision** | Perform the whole procedure with the supervisor scrubbed in or present | Direct |
+| **Perform under indirect supervision** | Supervisor immediately available | Indirect |
+| **Perform independently** | After formal sign-off | Distant |
+| **Teach and supervise** | Train juniors and allied staff | — |
+- Record your level for every procedure in the logbook.
+
+## 3. Directly Observed Procedural Skills (DOPS)
+- A **workplace-based assessment** in which an assessor observes you performing a real procedure and rates performance using a structured form, followed by **immediate feedback**.
+- **Typical DOPS domains** (rated, for example, below expectations / meets expectations / above expectations, or on a numerical scale):
+  1. Understanding of indications, relevant anatomy and technique.
+  2. Obtaining **informed consent**.
+  3. Appropriate **pre-procedure preparation** (equipment, environment, patient positioning).
+  4. Appropriate **analgesia or sedation**.
+  5. **Technical ability**.
+  6. **Aseptic technique**.
+  7. Seeking help where appropriate.
+  8. **Post-procedure management** (monitoring, instructions).
+  9. **Communication** with the patient and team.
+  10. **Professionalism** and consideration for the patient.
+  11. **Overall** ability to perform the procedure.
+- **Good practice**: choose a range of procedures and assessors; do DOPS **throughout** training, not all at the end; reflect on feedback and record action points.
+
+## 4. Performing a procedure safely – a universal framework
+### 4.1 Before
+1. **Indication and alternatives** – is the procedure needed?
+2. **Contraindications** – for example coagulopathy, infection at the site, anatomical problems, allergies.
+3. **Consent** (section 6).
+4. **Pre-procedure checks** – identity (two identifiers), site/side marking, relevant tests (coagulation, platelets, imaging), anticoagulant management, fasting if sedation, allergies.
+5. **Team brief** and **time-out** (WHO Surgical Safety Checklist or adapted local version, including **LocSSIPs** – Local Safety Standards for Invasive Procedures – in some systems).
+6. **Equipment** – check, prepare and arrange; use **ultrasound guidance** where recommended (for example central venous access, pleural procedures, paracentesis).
+7. **Positioning** and comfort; monitoring if required.
+### 4.2 During
+8. **Asepsis** (section 5).
+9. **Local anaesthesia** – correct agent and **maximum safe dose** (for example **lidocaine about 3 mg/kg without adrenaline; about 7 mg/kg with adrenaline**, not exceeding stated maximum total doses) – calculate before drawing up; aspirate before injecting.
+10. **Technique** – follow the standard steps; communicate with the patient; stop if the patient deteriorates or you are uncertain; call for help early.
+11. **Sharps** – dispose immediately at the point of use; count guidewires and instruments.
+### 4.3 After
+12. **Post-procedure checks** – for example chest X-ray after central line insertion when required by protocol; observations.
+13. **Specimens** – labelled at the bedside and sent with correct forms.
+14. **Instructions** for nursing staff and the patient – observations, warning signs, activity restrictions.
+15. **Documentation** (section 7).
+16. **Debrief and reflection**; record in the logbook.
+### 4.4 Local anaesthetic systemic toxicity (LAST)
+- **Signs**: perioral tingling, metallic taste, tinnitus, light-headedness, agitation, seizures, arrhythmias, cardiovascular collapse.
+- **Action**: stop injecting, call for help, airway and oxygen, manage seizures, CPR if needed, give **lipid emulsion (20 % intralipid)** per guidelines (for example the Association of Anaesthetists LAST guideline), monitor.
+
+## 5. Infection control and patient safety during procedures
+- **Hand hygiene**; **surgical scrub** for sterile procedures.
+- **Maximal sterile barrier precautions** for central venous catheters (cap, mask, sterile gown, sterile gloves, large sterile drape) – part of **central line bundles** shown to reduce bloodstream infections.
+- **Skin antisepsis**: **2 % chlorhexidine in 70 % alcohol** (allow to dry), or alternatives if allergic.
+- **Aseptic non-touch technique (ANTT)**: protect key parts and key sites from contamination.
+- **Safe injection practices**: single-use needles and syringes; single-dose vials where possible.
+- **Antibiotic prophylaxis** when indicated by guidelines.
+- **Patient safety**: correct patient and site; check allergies (including chlorhexidine and latex); labelled syringes; avoid retained guidewires (always hold the wire, confirm removal, count); avoid air embolism (position, closed systems).
+
+## 6. Consent for procedures
+- **Valid consent** requires **capacity**, adequate **information** and **voluntariness**.
+- **Information** should include: nature and purpose of the procedure, **material risks** (risks a reasonable person in the patient's position would consider significant – the principle established in *Montgomery v Lanarkshire Health Board*, UK Supreme Court, 2015, and influential internationally), benefits, alternatives (including doing nothing), who will perform it (including trainees), and aftercare.
+- **Shared decision-making**: explore the patient's values and preferences; use decision aids.
+- **Written consent** for invasive procedures, sedation/anaesthesia and research; record the discussion, risks mentioned and questions answered.
+- **Trainees** should take consent only for procedures they understand well and are authorised to consent for.
+- **Capacity**: if lacking, follow the applicable law (best interests, legal representatives); emergencies may proceed in the patient's best interests when consent cannot be obtained.
+
+> In India: the Supreme Court in *Samira Kohli v. Dr Prabha Manchanda* (2008) held that consent for one procedure does not extend to an additional procedure that is not an emergency; consent must be specific and informed. The **Mental Healthcare Act, 2017** includes provisions on capacity and nominated representatives for persons with mental illness. The ICMR guidelines cover research consent.
+
+## 7. Documentation of procedures
+A procedure note should include:
+- Date, time, location.
+- Operator(s), supervisor and their level of supervision; assistant.
+- Indication.
+- **Consent** (type, by whom).
+- Pre-procedure checks (identity, site, coagulation, allergies, time-out completed).
+- Position, **asepsis**, local anaesthetic (agent, concentration, volume), sedation.
+- Technique and imaging guidance used; device type and size; number of attempts.
+- Findings; specimens sent.
+- **Complications** (or "none immediate").
+- Estimated blood loss where relevant.
+- Post-procedure plan and instructions; follow-up.
+- Signature, name, designation, registration number.
+
+## 8. Simulation and skills labs
+- **Part-task trainers** (cannulation arms, airway manikins, ultrasound phantoms), **high-fidelity simulators**, **virtual reality** and **in-situ simulation** in real clinical areas.
+- **Debriefing** after simulation (for example the "advocacy-inquiry" approach) is where much of the learning happens.
+- Simulation is especially valuable for **rare, high-risk events** (anaphylaxis, airway emergencies, LAST, cardiac arrest).
+
+## Summary
+- Skills develop through structured teaching (Peyton's four steps), deliberate practice and assessed competence.
+- Graded responsibility: observe → assist → perform with direct then indirect supervision → independent → teach.
+- DOPS assesses indications, consent, preparation, analgesia, technical ability, asepsis, help-seeking, post-procedure care, communication and professionalism with immediate feedback.
+- Universal framework: indication, contraindications, consent, checks, time-out, equipment and ultrasound, asepsis, safe local anaesthetic doses, technique, sharps, post-procedure checks, specimens, instructions, documentation, reflection; know LAST management.
+- Infection control: hand hygiene, maximal barriers for central lines, chlorhexidine-alcohol, ANTT, safe injections.
+- Consent: capacity, information (material risks), voluntariness; shared decision-making; specific consent.
+- Document procedures fully; use simulation for practice and rare emergencies.
+
+## Check your understanding
+1. Describe Peyton's four-step approach.
+2. Why are logbook numbers alone not enough to prove competence?
+3. List eight domains assessed in a DOPS.
+4. What is the maximum dose of lidocaine with and without adrenaline?
+5. List four signs of local anaesthetic systemic toxicity and the specific treatment.
+6. What are maximal sterile barrier precautions?
+7. What did the Montgomery judgment establish about consent?
+8. List ten items in a procedure note.
+
+## Answers
+1. Demonstration, deconstruction (with explanation), comprehension (trainee talks the trainer through), performance (trainee performs while describing).
+2. Competence depends on the quality of performance, which must be assessed; people learn at different rates.
+3. Any eight: indications/anatomy/technique, consent, preparation, analgesia/sedation, technical ability, asepsis, seeking help, post-procedure management, communication, professionalism, overall ability.
+4. About 3 mg/kg without adrenaline and about 7 mg/kg with adrenaline (within stated maximum totals).
+5. Any four: perioral tingling, metallic taste, tinnitus, agitation, seizures, arrhythmias, collapse; specific treatment: 20 % lipid emulsion with supportive care.
+6. Cap, mask, sterile gown, sterile gloves and a large sterile drape covering the patient.
+7. That clinicians must disclose material risks – those a reasonable person in the patient's position would consider significant, or that the clinician knows this patient would consider significant – and discuss reasonable alternatives.
+8. Any ten: date/time/location, operator and supervision, indication, consent, pre-procedure checks, position and asepsis, local anaesthetic, technique and guidance, device and attempts, findings, specimens, complications, plan, signature and registration.
+
+=== Unit 3 – Logbook and Workplace-Based Assessment: Study Notes
+## What you will learn in this unit
+- Maintaining an electronic or paper logbook
+- Mini-CEX (Mini Clinical Evaluation Exercise)
+- Case-based discussion (CbD)
+- Multi-source feedback (MSF)
+- Periodic supervisor reviews and the annual review of progress
+- Final competency sign-off
+- Using feedback effectively
+
+> Why this matters to you: workplace-based assessments are designed to be **formative** – opportunities to learn through feedback – while together building the summative evidence that you are ready for independent practice. Trainees who use them actively learn far more than those who treat them as forms to collect.
+
+## 1. The logbook
+### 1.1 Purpose
+- Documents **range and volume** of clinical experience (cases, procedures, clinics, on-call).
+- Shows **progression** of responsibility.
+- Provides material for **discussion, assessment and reflection**.
+- Forms part of the evidence for **completion of training**.
+### 1.2 What to record
+| Section | Examples |
+|---|---|
+| **Cases** | Date, anonymised patient identifier (code), age/sex, diagnosis/problem, setting (OPD, ward, emergency), your role, key learning |
+| **Procedures** | Date, procedure, indication, your level (observed/assisted/performed under direct or indirect supervision/independent), supervisor, complications, outcome |
+| **Clinics and sessions** | Number of clinics attended; teleconsultations |
+| **Emergencies/on-call** | Shifts, key cases |
+| **Academic activities** | Presentations, journal clubs, teaching sessions, CME attended |
+| **Assessments** | WBAs completed, with outcomes |
+| **Reflections** | Significant events and learning |
+### 1.3 Electronic logbooks
+- Many programmes use **e-portfolios** or e-logbooks with supervisor verification, dashboards of progress against targets and secure storage.
+- Advantages: legibility, real-time supervisor validation, analytics, backup.
+- Follow **data protection**: no patient-identifiable information; secure login; institutional platforms only.
+### 1.4 Integrity
+- Entries must be **truthful and verified**; inflating numbers or misrepresenting your role is **professional misconduct**.
+
+## 2. Mini-CEX
+- A **Mini Clinical Evaluation Exercise** is a short (about 15–20 minutes) **observed clinical encounter** – for example history-taking, examination, explaining a diagnosis or management plan – followed by about 5–10 minutes of feedback.
+- **Domains** commonly rated:
+  1. Medical interviewing (history-taking).
+  2. Physical examination.
+  3. Professionalism/humanistic qualities.
+  4. Clinical judgement.
+  5. Counselling and communication skills.
+  6. Organisation and efficiency.
+  7. Overall clinical care.
+- Developed by the American Board of Internal Medicine (Norcini and colleagues, 1990s) and widely used internationally.
+- **Tips**: choose varied settings (OPD, ward, emergency) and different assessors; ask for specific, actionable feedback; record learning points.
+
+## 3. Case-based discussion (CbD)
+- A structured **discussion of a case you managed**, using your clinical notes, to explore your **clinical reasoning, decision-making and application of knowledge**.
+- **Process**: choose a case (often with complexity or uncertainty) → share notes with the assessor → discuss for about 15–20 minutes → feedback.
+- **Typical focus areas**: record keeping, clinical assessment, investigations and referrals, treatment, follow-up and future planning, professionalism, overall clinical judgement.
+- **Sample questions**: "Why did you choose this investigation?", "What were the alternatives?", "How did you weigh the risks?", "What did the guideline say, and why did you deviate?", "What would you do differently?"
+- CbD is particularly useful for assessing **judgement in uncertain situations** that cannot be observed directly.
+
+## 4. Multi-source feedback (MSF / 360-degree feedback)
+- Structured, usually anonymous, feedback from a range of colleagues – consultants, peers, nurses, allied health professionals, administrative staff – and sometimes **patients**.
+- Assesses **professional behaviour**: communication, teamwork, respect, reliability, accessibility, leadership, probity.
+- The supervisor collates and discusses results with you; agree **development goals**.
+- MSF often reveals strengths and blind spots not seen by supervisors alone.
+
+## 5. Other WBA tools
+| Tool | Focus |
+|---|---|
+| **DOPS** | Procedural skills (Unit 2) |
+| **Acute Care Assessment Tool (ACAT)** | Performance across an acute take or on-call period |
+| **Assessment of teaching** | Quality of teaching sessions delivered |
+| **Audit/QI assessment** | Quality of an audit or quality improvement project |
+| **Patient survey** | Patients' views of communication and care |
+| **Leadership assessment** | Leading a team, ward round or project |
+
+## 6. Supervisor reviews and the annual review of progress
+- **Initial meeting** with the educational supervisor at the start: learning agreement, objectives, assessment plan.
+- **Mid-point review**: progress against objectives; WBA numbers and quality; logbook; concerns; revised plan.
+- **End-of-posting review**: clinical supervisor's report.
+- **Annual/final review of progress** (for example the UK's Annual Review of Competence Progression, ARCP): a panel reviews the portfolio and decides whether the trainee may progress, needs targeted training, or has completed training.
+- **Trainee in difficulty**: early identification (knowledge, skills, behaviour, health or personal issues), supportive plan, extra supervision, referral to occupational health or wellbeing services as needed.
+
+## 7. Final competency sign-off
+- Requires evidence that all curriculum **competencies/EPAs** are achieved:
+  - Logbook targets met with appropriate levels of independence.
+  - Satisfactory WBAs (DOPS, Mini-CEX, CbD) across the curriculum.
+  - Satisfactory MSF.
+  - Supervisor reports.
+  - Academic requirements (presentations, journal clubs, teaching).
+  - **Project/dissertation** completed (Unit 5).
+  - Mandatory training (for example BLS/ACLS, infection control, safeguarding).
+  - Final examination where required (theory, clinical/OSCE, viva).
+- Sign-off is by the programme director/faculty against the **curriculum standard**.
+
+## 8. Using feedback effectively
+### 8.1 Giving and receiving feedback – models
+- **Pendleton's rules**: the learner says what went well → the assessor adds what went well → the learner says what could be improved → the assessor adds suggestions → agree an action plan.
+- **Feedback sandwich** (positive – improvement – positive): simple but can dilute the key message.
+- **"Ask–tell–ask"**: ask the learner's self-assessment, tell your observations, ask what they will do next.
+- Good feedback is **timely, specific, based on observed behaviour, balanced and actionable**.
+### 8.2 As a trainee
+- **Ask** for feedback at the start of the encounter ("Could you watch how I explain the diagnosis?").
+- **Listen**, clarify, avoid defensiveness.
+- **Record** feedback and action points in your portfolio.
+- **Follow up**: repeat the assessment to show improvement.
+
+## Summary
+- The logbook documents range, volume and progression of experience, verified by supervisors, with anonymised entries and strict integrity.
+- Mini-CEX assesses observed clinical encounters across interviewing, examination, professionalism, judgement, counselling, organisation and overall care.
+- CbD explores clinical reasoning using your notes; MSF gathers feedback on professional behaviour from many colleagues and patients.
+- Other tools include DOPS, ACAT, teaching assessments and audit/QI assessments.
+- Supervisor reviews (initial, mid-point, end) and annual reviews track progress; trainees in difficulty receive early support.
+- Final sign-off requires evidence across logbook, WBAs, MSF, reports, academic work, project and mandatory training.
+- Use structured feedback (Pendleton, ask–tell–ask) and act on it.
+
+## Check your understanding
+1. List five items to record for each procedure in the logbook.
+2. What are the seven domains of the Mini-CEX?
+3. How does a case-based discussion differ from a Mini-CEX?
+4. Who contributes to multi-source feedback and what does it assess?
+5. What happens at a mid-point supervisor review?
+6. List six types of evidence required for final sign-off.
+7. Describe Pendleton's rules.
+8. What makes feedback effective?
+
+## Answers
+1. Any five: date, procedure, indication, level of involvement, supervisor, complications, outcome.
+2. Medical interviewing, physical examination, professionalism, clinical judgement, counselling/communication, organisation/efficiency, overall clinical care.
+3. Mini-CEX observes a live clinical encounter; CbD discusses a case you have already managed using your notes, focusing on reasoning and decisions.
+4. Consultants, peers, nurses, allied health and administrative staff, sometimes patients; it assesses professional behaviour such as communication, teamwork, respect and reliability.
+5. Review progress against objectives, WBA numbers and quality, logbook, concerns, and revise the learning plan.
+6. Any six: logbook targets, WBAs, MSF, supervisor reports, academic activities, project, mandatory training, final examination.
+7. Learner states what went well; assessor adds; learner states what could improve; assessor suggests; agree an action plan.
+8. It is timely, specific, based on observed behaviour, balanced and actionable.
+
+=== Unit 4 – Academic Activities: Study Notes
+## What you will learn in this unit
+- Preparing and delivering case presentations
+- Running and participating in journal clubs
+- Seminars and continuing medical education (CME)
+- Morbidity and mortality (M&M) meetings
+- Teaching juniors, students and allied staff
+- Reflective practice and the professional portfolio
+
+> Why this matters to you: academic activities keep clinical practice up to date, develop your reasoning and communication, and build a culture of learning and safety. As a fellow, you will increasingly be expected to teach as well as learn.
+
+## 1. Case presentations
+### 1.1 Purpose
+- Develop **clinical reasoning**, synthesis and communication; share learning; discuss management.
+### 1.2 Structure (formal presentation)
+1. **Introduction**: why this case (learning value).
+2. **History**: presenting complaint, history of present illness, past medical and surgical history, medicines and allergies, family and social history, systems review – **relevant positives and negatives**.
+3. **Examination**: general and focused findings.
+4. **Summary statement**: one or two sentences capturing the key features ("A 58-year-old man with long-standing diabetes presents with 3 days of fever and a painful swollen left foot with an ulcer").
+5. **Differential diagnosis** with reasoning.
+6. **Investigations** and results.
+7. **Diagnosis**.
+8. **Management** and progress.
+9. **Discussion**: the condition, current evidence/guidelines, what was learned, any issues (ethical, system).
+10. **Take-home messages** (two or three).
+### 1.3 Tips
+- **Anonymise** completely (no names, faces, dates of birth, hospital numbers); obtain consent for images.
+- Keep slides simple; show key images and results; rehearse timing.
+- Prepare for questions on pathophysiology, evidence and alternative management.
+
+## 2. Journal clubs
+### 2.1 Purpose
+- Develop **critical appraisal** skills, keep up with evidence, and decide whether to change practice.
+### 2.2 Running a journal club
+1. **Choose a paper**: recent, relevant to practice, good design (or an instructive flawed one); circulate in advance.
+2. **Present the clinical question** (PICO).
+3. **Summarise the study**: design, population, intervention/exposure, comparison, outcomes, follow-up.
+4. **Appraise validity**: randomisation and allocation concealment, blinding, comparability of groups, follow-up and intention-to-treat analysis (for RCTs); selection, measurement and confounding (for observational studies); use **CASP** checklists or reporting guidelines (**CONSORT**, **STROBE**, **PRISMA**).
+5. **Results**: main outcomes with effect sizes and confidence intervals; NNT/NNH (see Research Methodology, EBM & Professionalism).
+6. **Applicability**: are the patients similar to ours? Are outcomes important to patients? Costs and feasibility?
+7. **Bottom line**: should this change our practice?
+8. **Discussion** and summary for the department.
+### 2.3 Being a good participant
+- Read the paper beforehand; contribute questions; respect different views; focus on the evidence.
+
+## 3. Seminars and CME
+- **Seminars**: structured topic sessions (for example "Management of resistant hypertension") prepared by trainees using guidelines and reviews; interactive formats (cases, quizzes) improve learning.
+- **Continuing Medical Education (CME)** / **Continuing Professional Development (CPD)**: conferences, workshops, online courses, hospital grand rounds, specialty society meetings.
+- **Record** CME/CPD hours and certificates in your portfolio – many regulators require CPD for registration renewal.
+
+> In India: State Medical Councils award CME credit hours for accredited programmes, and several councils require a minimum number of credit hours for renewal of registration; requirements vary between states.
+
+## 4. Morbidity and mortality (M&M) meetings
+- A regular, confidential, **multidisciplinary review** of cases with complications, unexpected outcomes or deaths.
+### 4.1 Purpose
+- **Learn from adverse events** and near misses.
+- Identify **system** and individual factors.
+- Improve care and prevent recurrence.
+- Promote openness and a **just culture** (not blame).
+### 4.2 Structured approach
+1. Case summary (anonymised).
+2. Timeline of events.
+3. What went well; what went wrong.
+4. **Analysis** of contributing factors – patient, task, individual, team, environment, organisational (for example using a fishbone/Ishikawa diagram or the **London Protocol** framework).
+5. Was the outcome preventable?
+6. **Learning points and actions** – with responsible persons and timelines (for example a new checklist, training, equipment change).
+7. Follow-up of actions at later meetings.
+### 4.3 Professional conduct in M&M
+- Focus on systems and learning; avoid blaming individuals; maintain confidentiality; acknowledge the emotional impact on staff ("second victims") and offer support.
+
+## 5. Teaching juniors and allied staff
+### 5.1 Why teach?
+- Teaching improves patient care, team performance and your own understanding ("to teach is to learn twice").
+### 5.2 Principles of adult learning (Knowles)
+- Adults learn best when learning is **relevant**, **problem-centred**, builds on **experience**, is **self-directed** and has immediate application.
+### 5.3 Planning a teaching session
+- Identify **learners' needs** and level.
+- Write **learning objectives** using action verbs (for example "By the end of the session, participants will be able to **demonstrate** correct inhaler technique").
+- Choose methods: short presentation, demonstration, case discussion, simulation, bedside teaching, quiz.
+- Plan **timing** and materials; check understanding; summarise; evaluate (feedback forms, quick tests).
+### 5.4 Bedside teaching and the "One-Minute Preceptor" (microskills model)
+1. **Get a commitment** – "What do you think is going on?"
+2. **Probe for supporting evidence** – "What led you to that conclusion?"
+3. **Teach general rules** – "In patients like this, always consider…"
+4. **Reinforce what was done right** – specific praise.
+5. **Correct mistakes** – specific, constructive.
+- Respect patients during bedside teaching: consent, dignity, avoid discussing sensitive matters in front of others.
+### 5.5 Teaching skills
+- Use **Peyton's four steps** for procedures (Unit 2).
+- Use **SET-GO** for feedback in observed sessions (what I **S**aw, what **E**lse did you see, what do you **T**hink, what **G**oal, any **O**ffers of how to get there) – an "agenda-led, outcome-based" approach.
+
+## 6. Reflective practice and portfolio
+- Reflection turns experience into learning: what happened, what it means, what to do next (Gibbs' cycle; Kolb's experiential learning cycle – concrete experience, reflective observation, abstract conceptualisation, active experimentation).
+- **Significant event analysis** for important events, positive or negative.
+- **Reflective writing** in the portfolio should be honest but **anonymised**, and focused on learning rather than detailed admissions; follow your institution's guidance on reflective records.
+
+## Summary
+- Case presentations follow history, examination, summary, differentials, investigations, diagnosis, management, discussion and take-home messages – fully anonymised.
+- Journal clubs: PICO, study summary, validity appraisal (CASP, CONSORT, STROBE, PRISMA), results with effect sizes and CIs, applicability and bottom line.
+- Seminars and CME/CPD keep knowledge current; record credits for registration.
+- M&M meetings review adverse events with a just, systems-based approach and follow up actions.
+- Teaching uses adult learning principles, objectives, varied methods, bedside microskills (One-Minute Preceptor) and structured feedback.
+- Reflection (Gibbs, Kolb) and significant event analysis support learning; portfolios must be anonymised.
+
+## Check your understanding
+1. List the components of a formal case presentation.
+2. What is a summary statement? Give an example.
+3. List the steps in appraising a paper for a journal club.
+4. What are the purposes of an M&M meeting?
+5. Name four categories of contributing factors analysed in M&M reviews.
+6. List Knowles' principles of adult learning.
+7. Describe the five microskills of the One-Minute Preceptor.
+8. What are the stages of Kolb's experiential learning cycle?
+
+## Answers
+1. Introduction, history, examination, summary statement, differential diagnosis, investigations, diagnosis, management and progress, discussion, take-home messages.
+2. One or two sentences capturing the key features of the case – for example "A 58-year-old man with long-standing diabetes presents with 3 days of fever and a painful swollen left foot with an ulcer."
+3. Clinical question (PICO), study summary, validity appraisal, results (effect sizes, CIs, NNT), applicability, bottom line, discussion.
+4. Learn from adverse events and near misses, identify system and individual factors, improve care, promote openness and a just culture.
+5. Any four: patient, task, individual, team, environment, organisational factors.
+6. Learning that is relevant, problem-centred, experience-based, self-directed and immediately applicable.
+7. Get a commitment, probe for supporting evidence, teach general rules, reinforce what was done right, correct mistakes.
+8. Concrete experience, reflective observation, abstract conceptualisation, active experimentation.
+
+=== Unit 5 – Clinical Project and Dissertation: Study Notes
+## What you will learn in this unit
+- Choosing between a clinical audit, quality improvement project and research study
+- Planning the project: question, protocol, ethics and timeline
+- Data collection and analysis
+- Writing the report or dissertation
+- Presenting findings
+- Publishing and submitting to conferences
+
+> Why this matters to you: a fellowship project shows that you can improve care using data and evidence – a core capability of specialists. A well-chosen, well-executed project can change practice in your department and form the basis of a publication or conference presentation.
+
+(Detailed research methods, biostatistics and ethics are covered in "Research Methodology, Evidence-Based Medicine & Professionalism". This unit focuses on completing the project within your fellowship.)
+
+## 1. Choosing the type of project
+| Type | Question it answers | Ethics review | Example |
+|---|---|---|---|
+| **Clinical audit** | "Are we doing what we should be doing?" – compares practice against an agreed standard | Usually institutional approval (audit/quality committee); formal ethics review often not required, but check local rules | "Do 90 % of patients with heart failure receive guideline-recommended medicines at discharge?" |
+| **Quality improvement (QI)** | "How can we make care better?" – tests changes using PDSA cycles and run charts | Usually institutional approval | "Reducing door-to-ECG time in the emergency department" |
+| **Service evaluation** | "What standard does this service achieve?" – describes current care without a standard | Institutional approval | "Outcomes of the new diabetic foot clinic in its first year" |
+| **Research** | "What should we be doing?" – generates new, generalisable knowledge | **Ethics committee approval** required | "Prevalence of diabetic peripheral neuropathy in patients attending our clinic and associated factors" |
+- **Choose a project that is**: important to patients, aligned with your specialty, **feasible** within the fellowship period, supported by a supervisor, and with accessible data.
+
+## 2. Planning
+### 2.1 The question and objectives
+- Use **PICO** (Population, Intervention/exposure, Comparison, Outcome) or **SMART** objectives (Specific, Measurable, Achievable, Relevant, Time-bound).
+### 2.2 The protocol / proposal
+- Title; background and rationale (brief literature review); aim and objectives; design; setting and population; inclusion and exclusion criteria; sample size and sampling; variables and definitions; data collection tool (case record form); data management and confidentiality; analysis plan; ethical considerations; timeline (**Gantt chart**); budget; references.
+### 2.3 Approvals
+- **Supervisor** and department approval.
+- **Institutional Ethics Committee (IEC)** for research (and for audits/QI where local policy requires); trial registration for interventional research (for example in CTRI in India or another WHO-recognised registry).
+- **Informed consent** for prospective research with participants; waiver of consent only if granted by the ethics committee (for example for some retrospective record reviews).
+### 2.4 Timeline example (12-month fellowship)
+| Months | Task |
+|---|---|
+| 1–2 | Choose topic, literature review, draft protocol |
+| 2–3 | Approvals (department, ethics), pilot the data tool |
+| 3–8 | Data collection |
+| 8–9 | Data cleaning and analysis |
+| 9–11 | Writing, supervisor review, revisions |
+| 11–12 | Submission, presentation, conference/journal submission |
+
+## 3. Data collection and analysis
+### 3.1 Collection
+- **Case record form (CRF)** – paper or electronic (for example free tools such as REDCap where institutionally available, KoboToolbox, Epi Info, or a validated spreadsheet).
+- **Pilot** on a few cases; refine definitions.
+- **Unique study IDs**; keep the key linking IDs to identities separately and securely.
+- **Data quality**: completeness checks, range checks, double entry or verification of a sample.
+### 3.2 Analysis
+- **Audit/QI**: percentages meeting the standard; **run charts** (data over time with a median line – look for shifts and trends) or **statistical process control (SPC) charts**.
+- **Research**: descriptive statistics (means/SD or medians/IQR, proportions); comparisons (chi-square, t-test, Mann–Whitney); associations (relative risk, odds ratio, regression) with 95 % confidence intervals and p-values; use statistical software (free options include R, JASP, PSPP, Epi Info) and seek statistical advice early.
+- **Interpret** results in the context of limitations (sample size, bias, confounding).
+
+## 4. Writing the report or dissertation
+### 4.1 Structure
+- **Audit/QI reports** (for example following **SQUIRE 2.0** guidelines for QI): title, abstract, introduction (problem, rationale, aim), methods (context, intervention, measures, analysis), results, discussion (interpretation, limitations), conclusions, references.
+- **Research dissertations** (IMRaD): title, abstract, introduction, review of literature, methodology, results, discussion, conclusion and recommendations, limitations, references, appendices (consent forms, CRF, ethics approval).
+- Follow the appropriate **reporting guideline** (CONSORT, STROBE, STARD for diagnostic accuracy, PRISMA, SQUIRE, COREQ) – available through the **EQUATOR Network**.
+### 4.2 Writing well
+- Clear, concise, past tense for methods and results.
+- Present results objectively; discuss them honestly.
+- **Reference** accurately (Vancouver style common in medicine).
+- Check for **plagiarism**; declare any use of writing tools according to institutional and journal policies.
+- Ask your supervisor to review drafts early.
+
+## 5. Presenting findings
+- **Departmental presentation**: share results and agree actions (especially for audits/QI – "closing the loop" with a re-audit).
+- **Oral presentation** (often 8–10 minutes plus questions): background, aim, methods, key results (visuals), conclusions, implications.
+- **Poster**: clear title, concise sections, strong visuals, readable from 1–2 metres; be ready to explain in 2 minutes.
+- **Abstract** (often 250–300 words, structured: background, methods, results, conclusions) for conference submission.
+
+## 6. Publication and conference submission
+- **Choose an appropriate journal**: scope, audience, indexing (for example PubMed/MEDLINE, Scopus), open access options and fees.
+- **Avoid predatory journals** – warning signs: aggressive email invitations, promises of very rapid publication, unclear peer review, fake impact metrics, hidden fees. Check the journal's indexing and membership of reputable bodies (for example COPE – Committee on Publication Ethics; DOAJ for open access journals).
+- **Authorship** according to **ICMJE criteria**: substantial contribution, drafting or critical revision, final approval, accountability – honorary or gift authorship is unethical.
+- **Prepare the manuscript** to the journal's instructions; cover letter; declarations (ethics approval, consent, conflicts of interest, funding, data availability).
+- **Peer review**: respond to every reviewer comment politely and point by point; revise and resubmit; rejection is common – improve and submit elsewhere.
+- **Conference submissions**: follow abstract guidelines and deadlines; presenting at national or international specialty meetings builds your profile.
+
+## Summary
+- Choose the right type: audit (are we meeting the standard?), QI (how to improve?), service evaluation (what are we achieving?), research (what should we do? – needs ethics approval).
+- Plan with PICO/SMART objectives, a complete protocol, approvals, consent and a realistic timeline.
+- Collect data with piloted CRFs, unique IDs and quality checks; analyse with percentages, run charts or appropriate statistics, seeking advice early.
+- Write using IMRaD or SQUIRE and the relevant reporting guideline; reference accurately; avoid plagiarism.
+- Present to the department, at conferences (oral, poster, abstract) and close the loop.
+- Publish in appropriate indexed journals, avoid predatory journals, follow ICMJE authorship criteria and respond constructively to peer review.
+
+## Check your understanding
+1. Distinguish clinical audit, QI, service evaluation and research.
+2. Which type of project requires formal ethics committee approval?
+3. List ten components of a research protocol.
+4. What is a run chart and what does it show?
+5. Which reporting guideline is used for QI reports, and for observational studies?
+6. List four warning signs of a predatory journal.
+7. What are the ICMJE authorship criteria?
+8. How should you respond to peer reviewers' comments?
+
+## Answers
+1. Audit compares practice with a standard; QI tests changes to improve care; service evaluation describes what a service achieves; research generates new generalisable knowledge.
+2. Research (and others where local policy requires).
+3. Any ten: title, background, aims and objectives, design, setting and population, inclusion/exclusion criteria, sample size and sampling, variables and definitions, data collection tool, data management, analysis plan, ethics, timeline, budget, references.
+4. A graph of data over time with a median line, used to detect shifts and trends showing whether changes lead to improvement.
+5. SQUIRE 2.0 for QI; STROBE for observational studies.
+6. Any four: aggressive email invitations, promise of very rapid publication, unclear or absent peer review, fake metrics, hidden fees, not indexed in reputable databases.
+7. Substantial contribution to the work; drafting or critically revising it; final approval of the version to be published; agreement to be accountable for the work.
+8. Politely and point by point, making revisions or explaining reasons where you disagree, with evidence.
+
+=== Practical Guide – Supervised Clinical Training, Logbook & Project
+## How to use this guide
+This guide summarises the practical requirements of supervised specialty training. Follow your fellowship's specific curriculum, procedure targets and assessment schedule. Your supervisors sign each item when achieved. Critical items are marked ★.
+
+## 1. Clinical postings
+- ★ Completes the required outpatient, inpatient, emergency/on-call and rotation postings with satisfactory supervisor reports.
+- ★ Conducts structured consultations, ward rounds and handovers, with clear documentation and safety-netting.
+- Conducts teleconsultations in line with applicable telemedicine guidelines.
+- Attends multidisciplinary team meetings.
+
+## 2. Procedures
+- ★ Performs specialty procedures with graded responsibility, recording each in the logbook with level of supervision and outcomes.
+- ★ Completes the required number of satisfactory DOPS across the curriculum's procedures.
+- ★ Obtains and documents valid informed consent, performs time-out checks and maintains asepsis for every procedure.
+- Practises rare or high-risk procedures and emergencies in simulation.
+
+## 3. Logbook and assessment
+- ★ Maintains a complete, verified and anonymised logbook (paper or electronic).
+- ★ Completes the required Mini-CEX and case-based discussions with varied assessors and settings.
+- Completes multi-source feedback and agrees development goals.
+- Attends initial, mid-point and final supervisor reviews and acts on feedback.
+
+## 4. Academic activities
+- ★ Presents at least the required number of case presentations and journal clubs.
+- Delivers seminars and teaching sessions for juniors and allied staff, with feedback.
+- Participates in morbidity and mortality meetings, including presenting a case with system analysis.
+- Records CME/CPD activities in the portfolio.
+
+## 5. Project / dissertation
+- ★ Completes a clinical audit, QI project or research study with the necessary approvals.
+- ★ Submits a written report or dissertation following the appropriate reporting guideline.
+- ★ Presents the findings in the department and closes the loop (re-audit or action plan).
+- Submits an abstract to a conference or a manuscript to an appropriate journal (desirable).
+
+## Self-check: am I ready?
+- I can manage patients in my specialty safely, recognising when to seek help.
+- I perform specialty procedures competently with informed consent, asepsis and complete documentation.
+- My logbook and workplace-based assessments demonstrate competence across the curriculum.
+- I contribute to academic activities, learn from adverse events and teach others.
+- I have completed a project that used data and evidence to improve care.

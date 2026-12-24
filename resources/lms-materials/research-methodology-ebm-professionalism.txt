@@ -1,0 +1,689 @@
+SUBJECT: Research Methodology, Evidence-Based Medicine & Professionalism
+
+=== Unit 1 – Research Methodology for Clinicians: Study Notes
+## What you will learn in this unit
+- Formulating a focused research question with PICO and FINER criteria
+- Choosing a study design: cross-sectional, case-control, cohort, RCT and systematic review
+- Sampling and sample-size principles
+- Bias, confounding and validity
+- Writing a protocol and synopsis
+- Designing data collection tools and case record forms
+
+> Why this matters to you: specialists are expected not only to use evidence but also to generate it – through audits, observational studies and trials in their own patients. Good methods are what make clinical research trustworthy and publishable.
+
+## 1. The research question
+### 1.1 PICO(T)
+| Element | Meaning | Example |
+|---|---|---|
+| **P – Population/patient** | Who? | Adults with type 2 diabetes and chronic kidney disease |
+| **I – Intervention/exposure** | What is being done or what are they exposed to? | SGLT2 inhibitor added to standard care |
+| **C – Comparison** | Compared with what? | Standard care alone |
+| **O – Outcome** | What matters? (patient-important outcomes preferred) | Progression to kidney failure or death |
+| **T – Time** (optional) | Over what period? | Over 3 years |
+- **Question types**: therapy (intervention), diagnosis (test accuracy), prognosis, harm/aetiology, prevalence, qualitative experience – each suits different designs.
+### 1.2 FINER criteria for a good question
+- **F**easible (sample, time, funding, expertise), **I**nteresting, **N**ovel, **E**thical, **R**elevant.
+### 1.3 Hypotheses and outcomes
+- **Null hypothesis (H₀)**: no difference/association; **alternative (H₁)**: a difference exists.
+- **Primary outcome**: one main, pre-specified outcome on which sample size is based.
+- **Secondary outcomes**: additional, exploratory.
+- **Composite outcomes** combine several events (for example cardiovascular death, MI, stroke) – interpret components separately.
+- **Surrogate outcomes** (for example HbA1c, blood pressure, LDL) are easier to measure but may not reflect patient-important outcomes; prefer **hard outcomes** where possible.
+
+## 2. Study designs
+| Design | Direction | Best for | Measure | Key weaknesses |
+|---|---|---|---|---|
+| **Case report/series** | Descriptive | New diseases, rare adverse effects | — | No comparison |
+| **Cross-sectional** | Snapshot | Prevalence, associations, diagnostic accuracy | Prevalence, prevalence ratio/odds ratio | Temporality unclear |
+| **Case-control** | Backwards from outcome | Rare outcomes, multiple exposures, outbreaks | Odds ratio | Recall and selection bias |
+| **Cohort (prospective or retrospective)** | Forward from exposure | Incidence, prognosis, multiple outcomes, rare exposures | Relative risk, hazard ratio | Loss to follow-up, confounding, time and cost |
+| **Randomised controlled trial (RCT)** | Experimental | Efficacy and safety of interventions | RR, ARR, NNT, hazard ratio | Cost, generalisability, ethics, short follow-up |
+| **Diagnostic accuracy study** | Cross-sectional comparison with a reference standard | Sensitivity, specificity, likelihood ratios | — | Spectrum and verification bias |
+| **Systematic review and meta-analysis** | Synthesis | Summarising all evidence | Pooled estimate | Quality depends on included studies; heterogeneity; publication bias |
+### 2.1 RCT features
+- **Randomisation** (simple, block, stratified) balances known and unknown confounders.
+- **Allocation concealment** (for example central randomisation, sealed opaque envelopes) prevents selection bias at enrolment.
+- **Blinding** of participants, clinicians and outcome assessors reduces performance and detection bias.
+- **Intention-to-treat (ITT) analysis** analyses participants in their randomised groups regardless of adherence – preserves randomisation; **per-protocol** analysis may overestimate benefit.
+- **Trial types**: superiority, non-inferiority, equivalence; parallel, crossover, cluster, factorial, pragmatic vs explanatory.
+- **Phases of drug trials**: I (safety, dose in small groups), II (efficacy and side effects), III (large comparative trials), IV (post-marketing surveillance).
+### 2.2 Systematic reviews
+- **Steps**: question (PICO) → protocol (registered, for example in **PROSPERO**) → comprehensive search of multiple databases → screening by two reviewers → data extraction → risk-of-bias assessment (for example **Cochrane RoB 2** for RCTs; **ROBINS-I** for non-randomised studies) → synthesis (meta-analysis if appropriate) → assessment of certainty (GRADE) → reporting (**PRISMA 2020**).
+- **Forest plot**: each study's effect and CI; the pooled estimate (diamond); the line of no effect.
+- **Heterogeneity**: I² statistic (around 25 % low, 50 % moderate, 75 % high); explore causes.
+- **Funnel plot**: asymmetry may suggest publication bias.
+
+## 3. Sampling and sample size
+- **Target population → accessible population → sampling frame → sample**.
+- **Probability sampling**: simple random, systematic, stratified, cluster, multistage – supports generalisability.
+- **Non-probability**: consecutive (common and acceptable in clinical studies – all eligible patients over a period), convenience, purposive.
+- **Sample size principles**:
+  - For **estimating a proportion**: n = Z² × p(1 − p) ÷ d² (Z = 1.96 for 95 % confidence; p = expected proportion; d = precision).
+  - For **comparing groups**: depends on **α** (type I error, usually 0.05), **power** (1 − β, usually 80–90 %), the **minimum clinically important difference** (effect size), variability (SD) or baseline event rate, and allocation ratio.
+  - Inflate for expected **dropouts**; for cluster designs, multiply by the **design effect**.
+  - Use software (for example OpenEpi, G*Power, Epi Info) and consult a statistician.
+- **Underpowered studies** risk false-negative results and waste participants' time.
+
+## 4. Bias, confounding and validity
+### 4.1 Types of bias
+| Bias | Description | Example / prevention |
+|---|---|---|
+| **Selection bias** | Participants are not representative or groups differ systematically | Hospital-based controls; prevent by appropriate sampling, randomisation |
+| **Information (measurement) bias** | Errors in measuring exposure or outcome | Uncalibrated equipment; standardised methods, blinding |
+| **Recall bias** | Cases recall exposures differently from controls | Use records, structured questionnaires |
+| **Observer/detection bias** | Assessors influenced by knowledge of exposure | Blind outcome assessors |
+| **Attrition bias** | Differential loss to follow-up | Minimise dropouts; ITT; sensitivity analyses |
+| **Lead-time bias** | Screening appears to prolong survival because diagnosis is earlier | Compare mortality, not survival from diagnosis |
+| **Length-time bias** | Screening detects slow-growing disease more often | Randomised screening trials |
+| **Publication bias** | Positive studies more likely to be published | Trial registration, searching grey literature |
+| **Spectrum bias** | Diagnostic test studied in an unrepresentative range of patients | Recruit a realistic spectrum |
+| **Verification (work-up) bias** | Only test-positive patients get the reference standard | Apply reference standard to all or a random sample |
+### 4.2 Confounding
+- A **confounder** is associated with both the exposure and the outcome and is not on the causal pathway (for example age confounding the association between grey hair and heart disease).
+- **Control**: in design – randomisation, restriction, matching; in analysis – stratification, multivariable regression, propensity scores.
+- **Effect modification (interaction)**: the effect differs across subgroups (for example a drug works in men but not women) – report separately rather than adjust away.
+### 4.3 Validity
+- **Internal validity**: results are true for the study participants (free of bias, confounding and chance).
+- **External validity (generalisability)**: results apply to other populations and settings.
+- **Chance** is addressed by adequate sample size, confidence intervals and appropriate statistics.
+### 4.4 Causation
+- Use the **Bradford Hill** considerations: strength, consistency, specificity, **temporality** (essential), biological gradient, plausibility, coherence, experiment, analogy.
+
+## 5. Writing a protocol and synopsis
+- **Synopsis**: a short (often 2–5 pages) summary submitted for approval of a thesis/dissertation topic – title, introduction and rationale, aims and objectives, brief methodology, references.
+- **Full protocol** (following **SPIRIT 2013** guidance for trial protocols):
+  1. Title, investigators, sites, version and date.
+  2. Background and rationale with literature review.
+  3. Objectives and hypotheses.
+  4. Study design.
+  5. Setting and duration.
+  6. Participants – inclusion and exclusion criteria, recruitment.
+  7. Interventions (for trials) – details enabling replication.
+  8. Outcomes – primary and secondary with definitions and timing.
+  9. Sample size with justification.
+  10. Randomisation, allocation concealment and blinding (for trials).
+  11. Data collection methods and tools; quality control.
+  12. Data management and confidentiality.
+  13. Statistical analysis plan.
+  14. Ethical considerations – consent process, risks and benefits, compensation, data protection; ethics committee approval; trial registration.
+  15. Safety monitoring and adverse event reporting (for trials).
+  16. Timeline (Gantt chart) and budget.
+  17. Dissemination plan.
+  18. References and appendices (consent forms, CRFs).
+
+## 6. Data collection tools and case record forms (CRFs)
+- A **CRF** records all protocol-required data for each participant.
+- **Design principles**:
+  - Include only variables needed to answer the objectives (avoid "nice to know" items).
+  - Clear **operational definitions** and units (for example "Hypertension = BP ≥ 140/90 mmHg on two readings or on treatment").
+  - **Coded responses** (tick boxes, numbers) rather than free text where possible.
+  - Logical order following the patient journey (screening, baseline, follow-up visits, outcomes).
+  - Unique participant ID; no identifiable data on the CRF.
+  - Space for investigator signature and date.
+  - **Pilot** and revise.
+- **Electronic data capture** (EDC) with validation rules, audit trails and access control improves data quality.
+- **Validated instruments** (for example quality-of-life scales) should be used with permission and validated translations.
+
+## Summary
+- Frame questions with PICO(T) and FINER; choose patient-important primary outcomes; be cautious with surrogates and composites.
+- Match design to question: cross-sectional (prevalence), case-control (rare outcomes), cohort (incidence, prognosis), RCT (interventions), diagnostic accuracy studies, systematic reviews (synthesis with PRISMA, forest plots, heterogeneity, publication bias).
+- RCTs need randomisation, allocation concealment, blinding and ITT analysis.
+- Sample size depends on α, power, clinically important difference, variability and dropouts.
+- Recognise selection, information, recall, attrition, lead-time, length-time, publication, spectrum and verification biases; control confounding; distinguish effect modification.
+- Protocols follow SPIRIT; CRFs collect only required, well-defined, coded data and are piloted.
+
+## Check your understanding
+1. Write a PICO question for a therapy you use in your specialty.
+2. Why are patient-important outcomes preferred to surrogate outcomes?
+3. Which design would you use for: (a) prevalence of a condition, (b) risk factors for a rare cancer, (c) long-term prognosis after a diagnosis, (d) effect of a new drug?
+4. What is the difference between randomisation and allocation concealment?
+5. Why is intention-to-treat analysis preferred?
+6. What does an I² of 80 % indicate?
+7. Explain lead-time bias.
+8. List eight sections of a research protocol.
+
+## Answers
+1. Example: In adults with heart failure with reduced ejection fraction (P), does adding an SGLT2 inhibitor (I) compared with standard therapy alone (C) reduce hospitalisation for heart failure or cardiovascular death (O) over 2 years (T)?
+2. Changes in surrogate markers do not always translate into benefits patients care about (survival, symptoms, function), and some treatments improving surrogates have caused harm.
+3. (a) Cross-sectional study; (b) case-control study; (c) cohort study; (d) randomised controlled trial.
+4. Randomisation generates an unpredictable allocation sequence; allocation concealment hides the next assignment from those enrolling participants so they cannot influence who gets which treatment.
+5. It preserves the balance created by randomisation and reflects real-world effectiveness, avoiding bias from excluding non-adherent participants.
+6. High heterogeneity – study results differ more than expected by chance; causes should be explored and pooling interpreted cautiously.
+7. Earlier diagnosis by screening makes survival from diagnosis appear longer even if death occurs at the same time.
+8. Any eight: title and investigators, background, objectives, design, setting, participants and eligibility, interventions, outcomes, sample size, randomisation/blinding, data collection, data management, analysis plan, ethics, safety monitoring, timeline and budget, dissemination, references.
+
+=== Unit 2 – Biostatistics for Clinicians: Study Notes
+## What you will learn in this unit
+- Types of data and descriptive statistics
+- The normal distribution, confidence intervals and p-values
+- Common statistical tests and when to use them (concepts)
+- Diagnostic test statistics: sensitivity, specificity, predictive values and likelihood ratios
+- Measures of effect: relative risk, odds ratio, absolute risk reduction, NNT
+- Survival analysis and regression – concepts
+- Using statistical software
+
+> Why this matters to you: you cannot appraise a paper, counsel a patient about risk or analyse your own project without understanding the numbers. This unit focuses on interpretation – what the statistics mean for patients.
+
+## 1. Types of data and descriptive statistics
+| Data type | Examples | Summary | Graph |
+|---|---|---|---|
+| **Nominal (categorical)** | Sex, blood group, diabetes yes/no | Counts and percentages | Bar chart |
+| **Ordinal** | NYHA class, pain scores, stage | Median, IQR, percentages | Bar chart |
+| **Continuous – normally distributed** | Height, haemoglobin (often) | Mean ± SD | Histogram |
+| **Continuous – skewed** | Length of stay, CRP, income | Median (IQR) | Box plot |
+| **Time-to-event** | Time to death or relapse | Median survival, Kaplan–Meier curves | Survival curve |
+- **Mean** is affected by outliers; **median** is robust. **SD** describes spread of data; **SE (= SD ÷ √n)** describes precision of the mean estimate.
+
+## 2. Normal distribution, confidence intervals and p-values
+- **Normal distribution**: symmetrical; about 68 %, 95 % and 99.7 % of values lie within ±1, ±2 (1.96) and ±3 SD of the mean; reference ranges often use the central 95 %.
+- **95 % confidence interval (CI)**: a range of values compatible with the data; if the study were repeated many times, about 95 % of such intervals would contain the true value.
+  - Narrow CI = precise estimate (large sample).
+  - For differences (means, risk differences): CI including **0** → not statistically significant.
+  - For ratios (RR, OR, HR): CI including **1** → not statistically significant.
+- **p-value**: probability of observing results at least as extreme as those seen if the null hypothesis were true. p < 0.05 is conventionally "statistically significant".
+  - A p-value is **not** the probability that the null hypothesis is true, and does not measure the size or importance of an effect.
+  - **Multiple comparisons** increase false positives – adjust (for example Bonferroni) or pre-specify outcomes.
+- **Statistical vs clinical significance**: always ask whether the effect size (and its CI) is **clinically important** – the **minimal clinically important difference (MCID)**.
+- **Errors**: **Type I (α)** – false positive; **Type II (β)** – false negative; **power** = 1 − β.
+
+## 3. Common statistical tests (concepts)
+| Question | Data | Test |
+|---|---|---|
+| Compare proportions between groups | Categorical | **Chi-square** (or **Fisher's exact** for small numbers) |
+| Compare means of 2 independent groups | Continuous, normal | **Unpaired (independent) t-test** |
+| Compare means before and after in the same subjects | Continuous, normal | **Paired t-test** |
+| Compare 3 or more group means | Continuous, normal | **ANOVA** |
+| Compare 2 groups – skewed/ordinal | Non-normal | **Mann–Whitney U** (unpaired), **Wilcoxon signed-rank** (paired) |
+| Compare 3+ groups – skewed | Non-normal | **Kruskal–Wallis** |
+| Association between 2 continuous variables | Continuous | **Pearson correlation (r)** (normal) / **Spearman's rho** (non-normal or ordinal) |
+| Predict a continuous outcome | Multiple predictors | **Linear regression** |
+| Predict a binary outcome | Multiple predictors | **Logistic regression** (gives adjusted odds ratios) |
+| Time-to-event outcome | Survival data | **Kaplan–Meier** curves with **log-rank test**; **Cox proportional hazards regression** (hazard ratios) |
+| Agreement between raters | Categorical | **Cohen's kappa** |
+| Agreement between two measurement methods | Continuous | **Bland–Altman plot** (not correlation) |
+- **Correlation ≠ causation**; r² indicates the proportion of variance explained.
+- **Regression** adjusts for confounders; check assumptions; avoid too many variables for the number of events (a common rule of thumb is about 10 events per variable in logistic regression).
+
+## 4. Diagnostic test statistics
+|  | Disease present | Disease absent |
+|---|---|---|
+| **Test positive** | a (true positive) | b (false positive) |
+| **Test negative** | c (false negative) | d (true negative) |
+| Measure | Formula | Interpretation |
+|---|---|---|
+| **Sensitivity** | a ÷ (a + c) | Proportion of diseased correctly identified – **SnNout**: a highly **s**e**n**sitive test, when **n**egative, rules **out** disease |
+| **Specificity** | d ÷ (b + d) | Proportion of non-diseased correctly identified – **SpPin**: a highly **sp**ecific test, when **p**ositive, rules **in** disease |
+| **Positive predictive value (PPV)** | a ÷ (a + b) | Probability of disease if the test is positive – **depends on prevalence** |
+| **Negative predictive value (NPV)** | d ÷ (c + d) | Probability of no disease if the test is negative |
+| **Positive likelihood ratio (LR+)** | Sensitivity ÷ (1 − specificity) | How much a positive result increases the odds of disease |
+| **Negative likelihood ratio (LR−)** | (1 − sensitivity) ÷ specificity | How much a negative result decreases the odds of disease |
+- **Interpreting likelihood ratios**: LR+ > 10 or LR− < 0.1 produce large, often conclusive changes in probability; LR 5–10 / 0.1–0.2 moderate; LR 2–5 / 0.2–0.5 small; LR close to 1 – little change.
+- **Using LRs (Bayes)**: pre-test probability → pre-test odds (p ÷ (1 − p)) × LR = post-test odds → post-test probability (odds ÷ (1 + odds)). The **Fagan nomogram** does this graphically.
+- **Worked example**: a test has sensitivity 90 % and specificity 80 %. LR+ = 0.9 ÷ 0.2 = **4.5**; LR− = 0.1 ÷ 0.8 = **0.125**. If the pre-test probability is 20 % (odds 0.25), a positive result gives post-test odds 0.25 × 4.5 = 1.125 → probability ≈ **53 %**; a negative result gives odds 0.25 × 0.125 = 0.031 → probability ≈ **3 %**.
+- **ROC curve**: plots sensitivity against 1 − specificity across thresholds; **area under the curve (AUC)** summarises discrimination (0.5 = no better than chance; 1.0 = perfect).
+
+## 5. Measures of effect
+### 5.1 From a trial or cohort
+|  | Event | No event | Total |
+|---|---|---|---|
+| **Treatment / exposed** | a | b | a + b |
+| **Control / unexposed** | c | d | c + d |
+| Measure | Formula | Meaning |
+|---|---|---|
+| **Experimental event rate (EER)** | a ÷ (a + b) | Risk in treated group |
+| **Control event rate (CER)** | c ÷ (c + d) | Risk in control group |
+| **Relative risk (RR)** | EER ÷ CER | Ratio of risks; RR < 1 means reduced risk |
+| **Relative risk reduction (RRR)** | (CER − EER) ÷ CER = 1 − RR | Proportional reduction in risk |
+| **Absolute risk reduction (ARR)** | CER − EER | Actual difference in risk |
+| **Number needed to treat (NNT)** | 1 ÷ ARR | Number of patients to treat for one to benefit |
+| **Number needed to harm (NNH)** | 1 ÷ absolute risk increase (of a harm) | Number treated for one to be harmed |
+| **Odds ratio (OR)** | (a × d) ÷ (b × c) | Ratio of odds; approximates RR when events are rare |
+| **Hazard ratio (HR)** | From survival analysis | Ratio of event rates over time |
+### 5.2 Worked example
+- In a trial, 10 % of control patients and 7.5 % of treated patients had a stroke over 3 years.
+  - RR = 7.5 ÷ 10 = **0.75**; RRR = **25 %**.
+  - ARR = 10 % − 7.5 % = **2.5 %** (0.025).
+  - **NNT = 1 ÷ 0.025 = 40** – 40 patients must be treated for 3 years to prevent one stroke.
+- **Why it matters**: "25 % reduction" sounds impressive; "NNT 40 over 3 years" gives a clearer picture for shared decision-making. Always report **absolute** as well as relative effects, and state the time frame. Present risks to patients as **natural frequencies** ("out of 100 people like you…") and use visual aids (icon arrays).
+
+## 6. Statistical software – overview
+| Software | Notes |
+|---|---|
+| **R** (with RStudio) | Free, open source, very powerful; steep learning curve |
+| **JASP / jamovi** | Free, menu-driven, built on R; good for clinicians |
+| **PSPP** | Free alternative to SPSS |
+| **Epi Info / OpenEpi** | Free (CDC / open source) – epidemiology, sample size, 2 × 2 tables |
+| **SPSS, Stata, SAS** | Commercial, widely used in research |
+| **Spreadsheets** (Excel, LibreOffice Calc) | Data entry and simple statistics; limited for advanced analysis |
+- **Good practice**: keep raw data unchanged; record all analysis steps (scripts or syntax) for **reproducibility**; consult a statistician at the design stage, not only at the end.
+
+## Summary
+- Choose summaries and graphs by data type: percentages (categorical), mean ± SD (normal), median (IQR) (skewed), Kaplan–Meier (time-to-event).
+- 95 % CIs show precision; CIs including 0 (differences) or 1 (ratios) indicate non-significance; p-values do not measure importance; consider MCID.
+- Know which test fits which question (chi-square, t-tests, ANOVA, non-parametric tests, correlation, regression, survival analysis, kappa, Bland–Altman).
+- Diagnostic tests: sensitivity (SnNout), specificity (SpPin), PPV/NPV (prevalence-dependent), likelihood ratios (pre- to post-test odds), ROC/AUC.
+- Effect measures: RR, RRR, ARR, NNT, NNH, OR, HR – always present absolute effects with time frames.
+- Use free software (R, JASP, jamovi, PSPP, Epi Info) reproducibly and seek statistical help early.
+
+## Check your understanding
+1. How should length of hospital stay be summarised and why?
+2. A study reports RR 0.85 (95 % CI 0.70–1.05). Is it statistically significant?
+3. Which test compares mean blood pressure before and after treatment in the same patients?
+4. Why is correlation not appropriate for comparing two measurement methods?
+5. What do SnNout and SpPin mean?
+6. A test has sensitivity 80 % and specificity 95 %. Calculate LR+ and LR−.
+7. In a trial, events occur in 20 % of controls and 15 % of treated patients over 5 years. Calculate RR, RRR, ARR and NNT.
+8. Why should absolute risk reductions be presented to patients?
+
+## Answers
+1. Median (IQR), because it is usually skewed by a few very long stays.
+2. No – the CI includes 1.
+3. Paired t-test (or Wilcoxon signed-rank if not normally distributed).
+4. Correlation measures association, not agreement; two methods can be highly correlated yet systematically different – use a Bland–Altman plot.
+5. SnNout: a highly sensitive test, when negative, rules out disease. SpPin: a highly specific test, when positive, rules in disease.
+6. LR+ = 0.8 ÷ 0.05 = 16; LR− = 0.2 ÷ 0.95 ≈ 0.21.
+7. RR = 0.15 ÷ 0.20 = 0.75; RRR = 25 %; ARR = 5 % (0.05); NNT = 20 over 5 years.
+8. Relative reductions can exaggerate the benefit; absolute reductions and NNT show the real size of benefit and support informed shared decisions.
+
+=== Unit 3 – Evidence-Based Medicine: Study Notes
+## What you will learn in this unit
+- What evidence-based medicine (EBM) is
+- The five steps: ask, acquire, appraise, apply, assess
+- Searching PubMed, the Cochrane Library and guideline sources effectively
+- Critical appraisal checklists and reporting guidelines
+- Levels of evidence and the GRADE approach
+- How to use clinical practice guidelines
+- Journal club methodology
+
+> Why this matters to you: medical knowledge doubles rapidly and much published research is flawed or irrelevant. EBM gives you a practical method to find and judge the best evidence and combine it with clinical expertise and patient values.
+
+## 1. What is EBM?
+- **Definition** (Sackett and colleagues, 1996): "the conscientious, explicit and judicious use of current best evidence in making decisions about the care of individual patients."
+- EBM integrates **three components**:
+  1. **Best research evidence**.
+  2. **Clinical expertise**.
+  3. **Patient values, preferences and circumstances**.
+- EBM is **not** "cookbook medicine" – evidence informs but does not replace clinical judgement and shared decision-making.
+
+## 2. The five steps (5 A's)
+1. **Ask** an answerable question (PICO).
+2. **Acquire** the best evidence efficiently.
+3. **Appraise** the evidence for validity, importance (results) and applicability.
+4. **Apply** it to the patient, integrating expertise and preferences.
+5. **Assess** performance and outcomes (audit).
+### 2.1 Background vs foreground questions
+- **Background**: general knowledge ("What causes heart failure?") – textbooks, reviews.
+- **Foreground**: specific decisions for patients ("In my 70-year-old patient with heart failure, does drug X reduce hospital admissions?") – PICO, research evidence.
+
+## 3. Acquiring evidence
+### 3.1 The "6S" pyramid of pre-appraised evidence (Haynes)
+From most to least processed: **Systems** (computerised decision support) → **Summaries** (evidence-based clinical guidelines and point-of-care resources) → **Synopses of syntheses** → **Syntheses** (systematic reviews) → **Synopses of studies** → **Studies** (original research). Start as high as possible.
+### 3.2 Key sources
+| Source | Content |
+|---|---|
+| **Guideline bodies** | WHO, NICE (UK), specialty societies (for example ESC, ADA, KDIGO, IDSA, GINA), national guidelines (for example ICMR Standard Treatment Workflows in India) |
+| **Cochrane Library** | Systematic reviews of interventions and diagnostic tests |
+| **PubMed / MEDLINE** | Over 35 million citations; free |
+| **Point-of-care resources** | Regularly updated evidence summaries (some subscription-based) |
+| **Trial registries** | ClinicalTrials.gov, WHO ICTRP, CTRI – find unpublished and ongoing trials |
+### 3.3 Searching PubMed effectively
+- Combine concepts with **AND**, synonyms with **OR**; exclude with **NOT**.
+- Use **MeSH** terms plus free-text keywords; truncation (diabet*); phrases in quotes.
+- **Clinical Queries** filters (therapy, diagnosis, prognosis, aetiology – broad or narrow).
+- Filters: article type (RCT, systematic review), date, humans, language.
+- Use the **"Similar articles"** and **"Cited by"** features; save searches and set alerts.
+
+## 4. Critical appraisal
+### 4.1 Three key questions for any study
+1. **Are the results valid?** (Was the design appropriate and free of important bias?)
+2. **What are the results?** (Effect size, precision – CI.)
+3. **Are the results applicable to my patient?** (Similar patients, important outcomes, benefits outweigh harms and costs, patient values.)
+### 4.2 Appraisal checklists and reporting guidelines
+| Tool | Use |
+|---|---|
+| **CASP checklists** (Critical Appraisal Skills Programme) | Structured appraisal of RCTs, cohort, case-control, diagnostic, qualitative studies, systematic reviews, economic evaluations |
+| **CONSORT** | Reporting standard for RCTs (25-item checklist and flow diagram) – also helps appraisal |
+| **STROBE** | Observational studies (cohort, case-control, cross-sectional) |
+| **PRISMA 2020** | Systematic reviews and meta-analyses |
+| **STARD** | Diagnostic accuracy studies |
+| **SPIRIT** | Trial protocols |
+| **Cochrane RoB 2 / ROBINS-I / QUADAS-2 / AMSTAR 2** | Formal risk-of-bias and quality tools for RCTs, non-randomised studies, diagnostic studies and systematic reviews |
+### 4.3 Appraising an RCT – key points
+- Clear question; randomisation and **allocation concealment**; similar baseline characteristics; **blinding**; complete follow-up (more than about 80 % commonly cited); **ITT** analysis; groups treated equally apart from the intervention; outcomes patient-important; effect size and CI; NNT; harms; funding and conflicts of interest; generalisability.
+### 4.4 Common warning signs in papers
+- Surrogate outcomes only; composite outcomes driven by soft components; **subgroup** claims without pre-specification; early stopping for benefit (overestimates effects); per-protocol analysis only; relative effects without absolute effects; industry funding without independent analysis; selective outcome reporting (compare with the registered protocol).
+
+## 5. Levels of evidence and GRADE
+### 5.1 Traditional hierarchy (for intervention questions)
+1. Systematic reviews/meta-analyses of RCTs.
+2. Individual RCTs.
+3. Cohort studies.
+4. Case-control studies.
+5. Case series.
+6. Expert opinion.
+- The **Oxford Centre for Evidence-Based Medicine (OCEBM) Levels of Evidence** provide question-specific hierarchies (therapy, diagnosis, prognosis, harm).
+### 5.2 GRADE (Grading of Recommendations, Assessment, Development and Evaluation)
+- Used by WHO, Cochrane, NICE and over 100 organisations.
+- **Certainty of evidence** is rated for each outcome as **High, Moderate, Low or Very low**.
+  - RCTs start as **high**; observational studies start as **low**.
+  - **Downgrade** for: **risk of bias**, **inconsistency**, **indirectness**, **imprecision**, **publication bias**.
+  - **Upgrade** (mainly observational) for: **large effect**, **dose–response gradient**, plausible confounding that would reduce the effect.
+- **Strength of recommendation**: **strong** ("we recommend" – most informed patients would choose this) or **conditional/weak** ("we suggest" – choices vary with values and circumstances; shared decision-making especially important).
+- Recommendations consider the **balance of benefits and harms**, certainty, values and preferences, resources, equity, acceptability and feasibility (**Evidence-to-Decision framework**).
+
+## 6. Using clinical practice guidelines
+- **Trustworthy guidelines** (for example meeting criteria of the Institute of Medicine / National Academy of Medicine or appraised with **AGREE II**) are: based on systematic reviews; developed by multidisciplinary panels including patients; transparent about conflicts of interest; explicit about certainty and strength (GRADE); regularly updated.
+- **Applying guidelines**:
+  - Check the date, the population and the setting (resource-appropriate?).
+  - Recognise that most patients have **multimorbidity**; guidelines for single diseases may conflict – prioritise with the patient.
+  - Document reasons when you deviate from a guideline.
+  - Adapt international guidelines to local availability and costs (for example essential medicines lists).
+
+## 7. Journal club methodology
+- **Format**: a presenter summarises a paper (often 15–20 minutes), followed by structured discussion and a "bottom line" for practice.
+- **Steps**: clinical scenario → PICO → why this paper → study summary → validity appraisal (checklist) → results (absolute and relative effects, CIs, NNT) → applicability → conclusion: change practice, not yet, or no.
+- **Variations**: "evidence-based journal club" starting from a real clinical question; comparing two papers; involving pharmacists and nurses; rotating roles (presenter, statistician, devil's advocate).
+- Keep a **journal club log** with summaries for future reference and departmental guidance.
+
+## Summary
+- EBM integrates best evidence, clinical expertise and patient values; it is not cookbook medicine.
+- Five steps: ask (PICO), acquire (6S pyramid, guidelines, Cochrane, PubMed with MeSH and Clinical Queries), appraise (validity, results, applicability), apply, assess.
+- Use CASP checklists, reporting guidelines (CONSORT, STROBE, PRISMA, STARD, SPIRIT) and risk-of-bias tools; watch for surrogates, subgroups, early stopping and relative-only effects.
+- GRADE rates certainty (high to very low; downgrade for bias, inconsistency, indirectness, imprecision, publication bias) and strength of recommendations (strong or conditional).
+- Use trustworthy guidelines thoughtfully in multimorbidity and local contexts; document deviations.
+- Run journal clubs with a clinical question, structured appraisal and a practice-oriented bottom line.
+
+## Check your understanding
+1. What are the three components of EBM?
+2. List the five A's of EBM.
+3. What is the 6S pyramid and where should you start your search?
+4. What are the three key questions in critical appraisal?
+5. Which reporting guideline applies to an RCT, an observational study, a systematic review and a diagnostic accuracy study?
+6. List the five reasons for downgrading evidence in GRADE.
+7. What is the difference between a strong and a conditional recommendation?
+8. List four warning signs when reading a trial.
+
+## Answers
+1. Best research evidence, clinical expertise, patient values and preferences.
+2. Ask, acquire, appraise, apply, assess.
+3. A hierarchy of pre-appraised evidence from systems and summaries down to individual studies; start as high up as possible (guidelines, summaries, systematic reviews).
+4. Are the results valid? What are the results? Are they applicable to my patient?
+5. CONSORT, STROBE, PRISMA and STARD respectively.
+6. Risk of bias, inconsistency, indirectness, imprecision, publication bias.
+7. A strong recommendation means most informed patients would choose the action; a conditional recommendation means choices vary with values and circumstances, requiring shared decision-making.
+8. Any four: surrogate outcomes only, composite outcomes driven by minor components, unplanned subgroup claims, early stopping for benefit, per-protocol only, relative effects without absolute ones, selective outcome reporting, undisclosed conflicts of interest.
+
+=== Unit 4 – Ethics, Law and Professionalism: Study Notes
+## What you will learn in this unit
+- Principles of medical ethics and ethical decision-making
+- Informed consent and shared decision-making
+- Research ethics: ICMR National Ethical Guidelines (2017) and international standards
+- Professional conduct regulations and the Clinical Establishments Act
+- Medical negligence and the Consumer Protection Act – case lessons
+- Documentation, confidentiality and the Digital Personal Data Protection Act, 2023
+
+> Why this matters to you: specialists carry high responsibility and face complex decisions, high expectations and legal scrutiny. Understanding ethics and law protects patients, guides difficult choices and reduces medico-legal risk.
+
+## 1. Principles of medical ethics
+### 1.1 The four principles (Beauchamp and Childress)
+| Principle | Meaning | Clinical example |
+|---|---|---|
+| **Respect for autonomy** | Respect informed decisions of capable patients | Accepting a capable patient's refusal of dialysis after full discussion |
+| **Beneficence** | Act in the patient's best interests | Recommending evidence-based treatment |
+| **Non-maleficence** | Avoid harm; balance risks | Avoiding unnecessary investigations, polypharmacy and over-treatment |
+| **Justice** | Fairness in care and resource allocation | Triage by clinical need; non-discrimination |
+- Additional concepts: **dignity**, **truth-telling**, **confidentiality**, **fidelity**, **professional integrity**, **duty of care**, **double effect** (for example opioids in palliative care), **proportionality**.
+### 1.2 Approaches to ethical decision-making
+- **Four-box (Jonsen, Siegler and Winslade) method**: (1) **medical indications**, (2) **patient preferences**, (3) **quality of life**, (4) **contextual features** (family, legal, financial, institutional, religious).
+- Seek advice from senior colleagues, **clinical ethics committees** and legal teams; document reasoning.
+### 1.3 End-of-life ethics (awareness)
+- Withholding/withdrawing non-beneficial life-sustaining treatment, **advance directives**, palliative care, do-not-attempt-resuscitation decisions – discussed with patients and families, documented, and in line with law.
+
+> In India: in *Common Cause v. Union of India* (2018), the Supreme Court recognised the right to die with dignity, permitted **passive euthanasia** with safeguards and recognised **advance medical directives** ("living wills"); in **2023** the Court simplified the procedure for advance directives and medical board decisions.
+
+## 2. Informed consent and shared decision-making
+### 2.1 Valid consent
+- **Capacity**: understand, retain, weigh information and communicate a decision; capacity is decision-specific and assumed in adults unless shown otherwise.
+- **Information**: diagnosis, nature and purpose of the proposed intervention, **material risks** (what a reasonable patient would want to know and what this patient would consider significant – *Montgomery*, UK 2015), benefits, alternatives including no treatment, uncertainty, and who will perform it.
+- **Voluntariness**: free from coercion or undue influence.
+- **Documentation**: written consent for significant procedures; record the discussion, not only a signature.
+- **Specificity**: consent for one procedure does not authorise another non-emergency procedure.
+### 2.2 Shared decision-making (SDM)
+- A collaborative process where clinicians and patients make decisions together using the best evidence and the patient's values.
+- **Three-talk model** (Elwyn and colleagues): **team talk** (we will decide together; options exist), **option talk** (compare options, benefits and harms, using absolute risks and decision aids), **decision talk** (explore preferences, reach a decision).
+- **Tools**: patient decision aids, natural frequencies, icon arrays; **teach-back** to check understanding.
+### 2.3 Special situations
+- **Minors**: consent from parents/guardians; assent of the child; legal ages vary by jurisdiction.
+- **Emergencies**: treatment necessary to save life or prevent serious harm can proceed in the patient's best interests when consent cannot be obtained.
+- **Refusal** by a capable adult must be respected even if it seems unwise – ensure understanding, explore reasons, offer alternatives, document.
+
+> In India: key judgments include *Samira Kohli v. Dr Prabha Manchanda* (2008) – consent must be real, informed and specific to the procedure; and the **Mental Healthcare Act, 2017**, which provides for advance directives and nominated representatives and presumes capacity of persons with mental illness unless shown otherwise.
+
+## 3. Research ethics
+### 3.1 International foundations
+- **Nuremberg Code (1947)** – voluntary consent essential.
+- **Declaration of Helsinki** (World Medical Association; latest revision 2024) – principles for medical research involving human participants, including ethics review, consent, protection of vulnerable groups, placebo use, post-trial access and trial registration.
+- **Belmont Report (1979)** – respect for persons, beneficence, justice.
+- **CIOMS International Ethical Guidelines (2016)** – health-related research, especially in low-resource settings.
+- **ICH-GCP E6** – Good Clinical Practice for clinical trials (with revision R3 adopted in 2025).
+### 3.2 ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants (2017)
+- **General principles** include: essentiality/necessity, voluntariness, non-exploitation, social responsibility, ensuring privacy and confidentiality, risk minimisation, professional competence, maximisation of benefit, institutional arrangements, transparency and accountability, totality of responsibility, and environmental protection.
+- Requirements for **informed consent** (including audio-visual recording in certain regulatory clinical trials as required by the regulator), **ethics committee** composition and functioning, protection of **vulnerable groups**, compensation for research-related injury, and specific chapters on clinical trials, public health research, social and behavioural research, biobanking, genetic research and research during humanitarian emergencies.
+- **Ethics committees** reviewing clinical trials must be registered with the **Central Licensing Authority (CDSCO)** under the **New Drugs and Clinical Trials Rules, 2019**; other biomedical and health research ethics committees register with the **Department of Health Research (NECRBHR)**.
+- Clinical trials must be registered in **CTRI** before enrolling the first participant.
+### 3.3 Research misconduct
+- **Fabrication, falsification, plagiarism (FFP)**; also undisclosed conflicts of interest, honorary authorship, duplicate publication, and failure to obtain ethics approval or consent.
+
+## 4. Professional conduct and regulation
+### 4.1 Professional conduct regulations
+- Professional regulators set standards on duties to patients, confidentiality, consent, prescribing, advertising, relationships with industry, CPD and disciplinary procedures (for example the UK GMC's *Good Medical Practice*, updated 2024).
+
+> In India: the **National Medical Commission (NMC)**, established under the **NMC Act, 2019**, regulates medical education and practice. The **Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002** set out professional obligations including duties to patients, maintenance of records (commonly for 3 years from the start of treatment, with records to be supplied on request within 72 hours), prescribing with generic names, restrictions on advertising, rules on relationships with the pharmaceutical industry, and grounds for misconduct. The NMC notified new **Registered Medical Practitioner (Professional Conduct) Regulations in August 2023** but placed them in abeyance shortly afterwards; practitioners should check the NMC website for the regulations currently in force.
+
+### 4.2 Clinical Establishments Act
+> In India: the **Clinical Establishments (Registration and Regulation) Act, 2010** requires registration of clinical establishments (hospitals, clinics, diagnostic centres) in adopting states and Union Territories, compliance with **minimum standards** of facilities and services, maintenance of records, display of charges, and provision of emergency stabilisation. Several states have their own clinical establishment laws. Accreditation (for example **NABH** for hospitals and **NABL** for laboratories) is voluntary but increasingly expected.
+
+## 5. Medical negligence and consumer protection
+### 5.1 Elements of negligence
+1. A **duty of care** existed.
+2. The duty was **breached** (failure to meet the standard of a reasonably competent practitioner in that field).
+3. **Harm** occurred.
+4. The breach **caused** the harm.
+- **Standard of care** tests: the **Bolam test** (UK, 1957) – a doctor is not negligent if acting in accordance with a practice accepted as proper by a responsible body of medical opinion – refined by **Bolitho** (UK, 1997), requiring that the opinion be logically defensible. Consent is judged by the *Montgomery* standard.
+### 5.2 Common causes of claims
+- Diagnostic errors and delays; failure to refer; inadequate consent; surgical/procedural complications without proper indication or care; medication errors; poor communication; inadequate documentation; failure to follow up abnormal results.
+### 5.3 Risk reduction
+- Good communication and SDM; meticulous documentation; following guidelines (or documenting reasons for deviation); safety-netting; timely referral and escalation; acknowledging and reporting errors; **duty of candour**; indemnity insurance.
+
+> In India: in *Indian Medical Association v. V.P. Shantha* (1995), the Supreme Court held that medical services for consideration fall within the **Consumer Protection Act** (now the **Consumer Protection Act, 2019**, with district, state and national consumer commissions handling claims according to their pecuniary jurisdiction). In *Jacob Mathew v. State of Punjab* (2005), the Supreme Court held that **criminal** liability for negligence requires **gross** negligence or recklessness, and laid down safeguards against frivolous prosecution of doctors (including a credible medical opinion before prosecution). In *Kusum Sharma v. Batra Hospital* (2010), the Court summarised principles of medical negligence. Section 106 of the **Bharatiya Nyaya Sanhita, 2023** (which replaced Section 304A IPC) deals with causing death by negligence and provides for a lower punishment for registered medical practitioners during medical procedures.
+
+## 6. Documentation, confidentiality and data protection
+### 6.1 Documentation
+- Records must be **contemporaneous, accurate, legible, dated, timed, signed** (with name and designation), and include history, examination, investigations, diagnosis, plan, consent discussions, information given, and communications.
+- **Corrections**: single line through the error, initialled, dated, with the correct entry – never obliterate or alter records later.
+- **Electronic records**: secure logins, audit trails, no sharing of passwords.
+- "If it is not documented, it was not done" – documentation is the clinician's best defence.
+### 6.2 Confidentiality
+- A core duty; disclose information only with consent, when required by law (court orders, notifiable diseases, certain medico-legal cases), or to protect others from serious harm – disclose the minimum necessary and document reasons.
+- Avoid discussing patients in public spaces, on social media or messaging groups; de-identify cases for teaching.
+### 6.3 Data protection
+> In India: the **Digital Personal Data Protection Act, 2023** (with Rules notified in 2025) requires lawful processing of digital personal data with consent (or legitimate uses), purpose limitation, data minimisation, reasonable security safeguards, breach notification and rights for data principals (access, correction, erasure, grievance redressal); significant penalties apply for breaches. The **Ayushman Bharat Digital Mission (ABDM)** uses consent-based sharing of health records linked to the ABHA number.
+- **International awareness**: the EU **GDPR** treats health data as a special category requiring explicit legal basis; the US **HIPAA** Privacy and Security Rules protect health information.
+
+## Summary
+- Apply the four principles and structured methods (four-box) to ethical dilemmas; seek ethics advice and document reasoning.
+- Valid consent requires capacity, information on material risks and alternatives, and voluntariness; it is specific; SDM uses the three-talk model and decision aids.
+- Research ethics: Nuremberg, Helsinki (2024), Belmont, CIOMS, ICH-GCP; ICMR 2017 guidelines; registered ethics committees; CTRI registration; avoid FFP.
+- Follow professional conduct regulations and clinical establishment laws; check which NMC regulations are currently in force.
+- Negligence requires duty, breach, harm and causation; standards judged by Bolam/Bolitho; consumer law and criminal negligence principles (Jacob Mathew) apply in India.
+- Keep contemporaneous, accurate records; protect confidentiality; comply with data protection law (DPDP Act 2023; GDPR/HIPAA awareness).
+
+## Check your understanding
+1. Describe the four-box method of ethical decision-making.
+2. What is meant by "material risk" in consent?
+3. Describe the three-talk model of shared decision-making.
+4. List six general principles of the ICMR 2017 ethical guidelines.
+5. With whom must ethics committees reviewing clinical trials be registered in India, and where must trials be registered?
+6. What are the four elements of negligence?
+7. What did the Supreme Court hold in Jacob Mathew v. State of Punjab?
+8. Under what circumstances may confidentiality be breached?
+
+## Answers
+1. Consider (1) medical indications, (2) patient preferences, (3) quality of life and (4) contextual features such as family, legal, financial and institutional factors.
+2. A risk that a reasonable person in the patient's position would consider significant, or that the clinician knows or should know this patient would consider significant.
+3. Team talk (introduce that a choice exists and will be made together), option talk (compare options with benefits and harms), decision talk (explore preferences and decide).
+4. Any six: essentiality, voluntariness, non-exploitation, social responsibility, privacy and confidentiality, risk minimisation, professional competence, maximisation of benefit, institutional arrangements, transparency and accountability, totality of responsibility, environmental protection.
+5. With the Central Licensing Authority (CDSCO) under the New Drugs and Clinical Trials Rules, 2019; trials must be registered in CTRI.
+6. Duty of care, breach, harm and causation.
+7. That criminal liability for medical negligence requires gross negligence or recklessness, with safeguards such as a credible medical opinion before prosecution.
+8. With the patient's consent, when required by law, or to protect the patient or others from serious harm – disclosing only the minimum necessary and documenting the reasons.
+
+=== Unit 5 – Quality, Safety and Communication: Study Notes
+## What you will learn in this unit
+- The clinical audit cycle and quality improvement methods
+- Patient safety: WHO goals, human factors and learning from incidents
+- Breaking bad news and managing difficult conversations
+- Teamwork and leadership
+- Teaching skills for clinicians
+- Continuing professional development and reflective practice
+
+> Why this matters to you: excellent individual knowledge is not enough – outcomes depend on safe systems, effective teams and good communication. Specialists lead these improvements in their departments.
+
+## 1. Clinical audit and quality improvement
+### 1.1 Dimensions of quality
+- The US Institute of Medicine's six aims: care should be **safe, effective, patient-centred, timely, efficient and equitable**.
+- **Donabedian model**: **structure** (resources, staff, equipment) → **process** (what is done) → **outcome** (results for patients).
+### 1.2 The audit cycle
+1. Select a topic (high-risk, high-volume, high-cost or of concern).
+2. Agree **standards/criteria** from guidelines with **targets** (for example "≥ 90 % of patients with acute coronary syndrome receive aspirin within 1 hour").
+3. Collect data on current practice.
+4. Compare with standards.
+5. **Implement change**.
+6. **Re-audit** to close the loop.
+### 1.3 Quality improvement (QI) methods
+- **Model for Improvement** (Institute for Healthcare Improvement): three questions – *What are we trying to accomplish? How will we know a change is an improvement? What changes can we make that will result in improvement?* – plus **PDSA cycles**.
+- **Measures**: outcome, process and **balancing measures** (unintended consequences).
+- **Run charts and SPC charts** to show change over time.
+- **Tools**: process mapping, fishbone (Ishikawa) diagrams, Pareto charts, 5 whys, driver diagrams.
+- **Lean** (remove waste) and **Six Sigma** (reduce variation) approaches.
+
+## 2. Patient safety
+### 2.1 Global context
+- WHO estimates that about **1 in 10 patients** is harmed in health care, and that a large share of this harm is preventable; unsafe care is a leading cause of death and disability globally. The **Global Patient Safety Action Plan 2021–2030** aims to eliminate avoidable harm. **World Patient Safety Day** is 17 September.
+- WHO's Global Patient Safety Challenges: **Clean Care is Safer Care** (hand hygiene), **Safe Surgery Saves Lives** (Surgical Safety Checklist), **Medication Without Harm**.
+### 2.2 International patient safety goals (as used in accreditation, for example JCI; NABH in India uses similar standards)
+1. Identify patients correctly.
+2. Improve effective communication (read-back of verbal orders and critical results).
+3. Improve the safety of high-alert medications.
+4. Ensure safe surgery (correct site, procedure, patient).
+5. Reduce the risk of healthcare-associated infections.
+6. Reduce the risk of patient harm resulting from falls.
+### 2.3 Human factors and systems thinking
+- **Swiss cheese model** (Reason): accidents occur when holes in multiple layers of defence line up – focus on system defences rather than blaming individuals.
+- **Human factors**: fatigue, workload, interruptions, poor equipment design, communication failures, hierarchy.
+- **Strategies**: checklists, standardisation, forcing functions, double checks for high-risk medicines, structured communication (SBAR, closed-loop), simulation training, speaking-up culture (for example "**CUS**" – I am **C**oncerned, I am **U**ncomfortable, this is a **S**afety issue), **just culture**.
+- **Learning from incidents**: reporting systems, root cause analysis, M&M meetings, duty of candour.
+### 2.4 Diagnostic safety
+- Cognitive biases (anchoring, premature closure, availability, confirmation) contribute to diagnostic error; use **differential diagnosis**, diagnostic time-outs, checklists, second opinions and robust follow-up of results.
+
+## 3. Breaking bad news and difficult conversations
+### 3.1 The SPIKES protocol (Baile and Buckman, 2000)
+| Step | Actions |
+|---|---|
+| **S – Setting** | Private room, sit down, allow family if the patient wishes, switch off phones, allow enough time, tissues available |
+| **P – Perception** | Ask what the patient already knows or suspects ("What have you been told so far?") |
+| **I – Invitation** | Ask how much the patient wants to know ("Would you like me to explain the results in detail?") |
+| **K – Knowledge** | Give a warning shot ("I'm afraid I have some bad news"); give information in small chunks, plain language, no jargon; check understanding |
+| **E – Emotions/Empathy** | Notice and respond to emotions with empathic statements ("I can see this is a shock"); allow silence |
+| **S – Strategy and Summary** | Summarise, discuss next steps and options, check understanding, arrange follow-up, provide written information and contacts |
+### 3.2 Other difficult conversations
+- **Discussing prognosis** and goals of care; **advance care planning**; **DNACPR** decisions; disclosure of **errors** (open disclosure: acknowledge, apologise, explain, describe actions to prevent recurrence); managing **anger and complaints** (listen, acknowledge, apologise for the experience, avoid defensiveness, escalate appropriately); **collusion** requests from families ("Don't tell her") – explore concerns while respecting the patient's right to information.
+- **Cultural sensitivity**: preferences for family involvement and disclosure vary – ask the patient how they wish information to be shared.
+- Look after yourself after difficult conversations – debrief with colleagues.
+
+## 4. Teamwork and leadership
+### 4.1 Effective teams
+- Clear goals and roles; mutual respect; open communication; shared mental models; psychological safety; regular briefing and debriefing.
+- **Crew/crisis resource management (CRM)** principles from aviation: know the environment, anticipate and plan, call for help early, take a leadership role, distribute workload, communicate effectively (closed loop), use all available information and resources, re-evaluate repeatedly.
+### 4.2 Leadership
+- **Leadership styles**: transformational (inspiring, developing others), transactional (clear rewards and structures), situational (adapting to the team's readiness), servant leadership; clinicians often need to adapt styles to situations.
+- **Clinical leadership** frameworks (for example the UK Healthcare Leadership Model; CanMEDS "Leader" role) emphasise working with others, improving services, managing resources and setting direction.
+- **Managing change**: Kotter's eight steps (create urgency, build a coalition, form a vision, communicate, remove obstacles, create short-term wins, build on change, anchor in culture).
+- **Conflict resolution**: focus on interests, not positions; listen; seek common ground; escalate appropriately.
+
+## 5. Teaching skills for clinicians
+- **Adult learning principles** (relevance, experience, self-direction, problem-centred).
+- **Plan**: needs assessment → objectives (SMART, action verbs) → methods (lecture, small group, bedside, simulation, case-based learning) → assessment and feedback → evaluation.
+- **Bedside teaching**: One-Minute Preceptor microskills (get a commitment, probe for evidence, teach a general rule, reinforce what was right, correct mistakes); **SNAPPS** (learner-centred case presentation model: Summarise, Narrow the differential, Analyse, Probe the preceptor, Plan, Select an issue for self-study).
+- **Skills teaching**: Peyton's four steps.
+- **Feedback**: timely, specific, behaviour-based, actionable (Pendleton, ask–tell–ask).
+- **Evaluation**: **Kirkpatrick's four levels** – reaction, learning, behaviour, results.
+
+## 6. CPD and reflective practice
+- **Continuing professional development** keeps knowledge and skills current; many regulators require CPD/CME credits for revalidation or registration renewal.
+- **Personal development plan (PDP)**: identify learning needs (from appraisals, audits, feedback, new guidelines), set goals, choose activities, record and reflect.
+- **Reflective practice**: Gibbs' cycle (description, feelings, evaluation, analysis, conclusion, action plan); Schön's reflection-**in**-action and reflection-**on**-action; Kolb's experiential learning cycle.
+- **Wellbeing**: burnout (emotional exhaustion, depersonalisation, reduced accomplishment) is common among clinicians – protect sleep, take leave, peer support, mentoring, seek help early; organisations share responsibility.
+
+## Summary
+- Quality: safe, effective, patient-centred, timely, efficient, equitable; Donabedian structure–process–outcome; audit cycle and QI (Model for Improvement, PDSA, run/SPC charts, Lean, Six Sigma).
+- Patient safety: WHO action plan, safety challenges and international safety goals; Swiss cheese model; human factors; checklists, structured communication, CUS, just culture, learning from incidents; diagnostic safety.
+- Break bad news with SPIKES; manage prognosis, errors (open disclosure), anger and collusion with empathy and honesty.
+- Teamwork and CRM principles; adaptive leadership; managing change (Kotter); conflict resolution.
+- Teach with adult learning principles, One-Minute Preceptor, SNAPPS, Peyton, structured feedback and Kirkpatrick evaluation.
+- Maintain CPD with a PDP and reflective practice; protect your wellbeing.
+
+## Check your understanding
+1. List the six dimensions of healthcare quality.
+2. What are the three questions of the Model for Improvement?
+3. What is a balancing measure? Give an example.
+4. Explain the Swiss cheese model.
+5. Describe the six steps of SPIKES.
+6. List five CRM principles.
+7. What does SNAPPS stand for?
+8. What are Kirkpatrick's four levels of evaluation?
+
+## Answers
+1. Safe, effective, patient-centred, timely, efficient and equitable.
+2. What are we trying to accomplish? How will we know that a change is an improvement? What changes can we make that will result in improvement?
+3. A measure that checks for unintended consequences of a change – for example, when reducing length of stay, monitoring readmission rates.
+4. Each layer of defence in a system has weaknesses (holes); harm occurs when the holes in several layers line up, so safety depends on strengthening multiple system defences rather than blaming individuals.
+5. Setting, Perception, Invitation, Knowledge, Emotions/Empathy, Strategy and Summary.
+6. Any five: know the environment, anticipate and plan, call for help early, take leadership, distribute workload, communicate in closed loop, use all information and resources, re-evaluate repeatedly.
+7. Summarise, Narrow the differential, Analyse, Probe the preceptor, Plan, Select an issue for self-study.
+8. Reaction, learning, behaviour, results.
+
+=== Practical Guide – Research Methodology, Evidence-Based Medicine & Professionalism
+## How to use this guide
+Complete these exercises during your fellowship under the guidance of your supervisor and faculty. Your supervisor signs each item when completed satisfactorily. Critical items are marked ★.
+
+## 1. Research protocol and audit proposal
+- ★ Writes a research protocol or audit proposal with a PICO question, objectives, design, sample size, CRF, analysis plan, ethics section and timeline.
+- Designs and pilots a case record form with clear operational definitions.
+
+## 2. Literature search and critical appraisal
+- ★ Performs a structured PubMed search using MeSH terms, Boolean operators and Clinical Queries, and documents the strategy.
+- ★ Critically appraises two papers (for example an RCT and an observational study or systematic review) using CASP or an equivalent checklist, including calculation of ARR, NNT and interpretation of confidence intervals.
+- Applies GRADE concepts to judge the certainty of evidence for one clinical question.
+
+## 3. Journal club
+- ★ Presents a journal club using a clinical scenario, PICO, structured appraisal, absolute and relative effects, applicability and a bottom line for practice.
+
+## 4. Data analysis
+- ★ Completes a data analysis exercise: descriptive statistics, an appropriate comparison test and a 2 × 2 table (RR, OR or diagnostic accuracy with likelihood ratios), using free software.
+- Presents results in correctly labelled tables and graphs.
+
+## 5. Ethics, consent and communication
+- ★ Conducts an informed-consent role-play for a procedure, covering material risks, alternatives and shared decision-making, and documents it.
+- ★ Conducts a breaking-bad-news role-play using SPIKES and receives structured feedback.
+- Analyses an ethical or medico-legal case using the four-box method, citing relevant law and guidelines.
+
+## 6. Quality and safety
+- Completes or contributes to a clinical audit or QI project with a re-audit or PDSA cycle.
+- Presents a patient safety incident analysis using systems thinking.
+
+## Self-check: am I ready?
+- I can design and conduct an ethical audit or small research project.
+- I can find, appraise and apply evidence, and explain risks to patients in absolute terms.
+- I understand the ethical and legal framework of my practice and document carefully.
+- I communicate difficult information with empathy and lead improvement in my team.

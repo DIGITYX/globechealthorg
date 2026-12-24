@@ -1,0 +1,738 @@
+SUBJECT: Advanced Nursing Skills
+
+=== Unit 1 – Intravenous Therapy, Fluid Balance and Blood Transfusion: Study Notes
+## What you will learn in this unit
+- The care worker's role and limits in intravenous (IV) therapy
+- Types of IV fluids and why they are given
+- Observing an IV site and using the Visual Infusion Phlebitis (VIP) score
+- Monitoring gravity drips and infusion pumps
+- Accurate fluid balance (intake–output) charting
+- Assisting safely during blood transfusion and recognising reactions
+
+> Why this matters to you: most hospital patients have an IV line at some point. IV lines save lives but cause infections, phlebitis, fluid overload and transfusion reactions. The person at the bedside most often – frequently a care assistant – is the one who notices the first sign of trouble.
+
+## 1. Your role and its limits
+International standards (for example the Infusion Nurses Society Standards of Practice and the UK's RCN Standards for Infusion Therapy) say that only **trained, competent and authorised** staff insert cannulas, prepare and give IV medicines, and change infusion bags. In most countries these are nursing or medical tasks.
+
+The care worker's usual role is to:
+- Prepare the patient and equipment and assist the nurse.
+- **Observe** the IV site, the drip and the patient regularly, and **report** problems at once.
+- Protect the line during care (bathing, changing clothes, moving, mobilising).
+- Measure and record intake and output accurately.
+- Help keep the patient comfortable and informed.
+
+> Never adjust the rate, open a clamp, add anything to a line, or remove a cannula unless you have been specifically trained and authorised to do so.
+
+## 2. IV fluids – what and why
+IV fluids are medicines: each is prescribed with a type, volume and rate.
+| Fluid | Main uses | Points to observe |
+|---|---|---|
+| **Normal saline (0.9 % sodium chloride)** | Dehydration, blood loss before blood is available, with blood transfusion, to keep lines open | Too much can cause fluid overload and swelling |
+| **Ringer's lactate (Hartmann's solution)** | Dehydration, surgery, burns, trauma – a "balanced" fluid close to blood plasma | Same as above |
+| **Dextrose 5 %** | Water replacement; carrier for some medicines | Does not give enough calories for nutrition; can lower sodium if overused |
+| **Dextrose–saline** | Maintenance fluid | Check blood glucose in people with diabetes |
+| **Dextrose 10 %, 25 %, 50 %** | Treat low blood sugar; nutrition in newborns | Strong solutions damage veins – watch the site closely |
+| **Potassium-containing fluids** | Replace low potassium | High-alert: always pre-mixed and given by pump; never "speeded up" |
+| **Colloids and blood products** | Blood loss, shock, low albumin | Watch for allergic reactions |
+
+**Maintenance fluid** for adults is roughly 25–30 ml/kg/day of water (NICE guideline), but the doctor decides each patient's prescription.
+
+## 3. Observing the IV site
+Look at, and gently feel around, the IV site at least **every shift** and **every time** you give care or the patient complains. Check:
+- The dressing is clean, dry, intact and dated.
+- The cannula is secure; there is no blood or fluid leaking.
+- The skin around the site – colour, swelling, warmth, pain.
+- The drip is running and the patient has no new symptoms.
+
+### 3.1 The Visual Infusion Phlebitis (VIP) score
+**Phlebitis** is inflammation of the vein. The VIP score (Jackson, 1998), used in many countries, helps staff decide what to do.
+| Score | What you see | Action (by the nurse) |
+|---|---|---|
+| 0 | IV site appears healthy | No signs of phlebitis – continue to observe |
+| 1 | One of: slight pain near the site or slight redness | Possible first sign – observe closely |
+| 2 | Two of: pain, redness, swelling at the site | Early phlebitis – re-site the cannula |
+| 3 | All of: pain along the cannula path, redness, swelling | Medium phlebitis – re-site; consider treatment |
+| 4 | All of: pain along the path, redness, swelling, a hard cord-like vein | Advanced phlebitis – re-site; treat |
+| 5 | All of the above, plus fever | Advanced phlebitis or early thrombophlebitis – re-site; treat |
+
+> Report any score of 1 or more to the nurse. Your observation decides whether the cannula is moved before it causes a serious infection.
+
+### 3.2 Other IV complications
+| Complication | Signs | Action for the care worker |
+|---|---|---|
+| **Infiltration / extravasation** (fluid leaks into tissues) | Swelling, coolness, tight shiny skin, pain, drip slowing | Stop the infusion only if trained; otherwise call the nurse **immediately** – some medicines destroy tissue |
+| **Infection** (local or bloodstream) | Pus, redness, fever, chills, fast pulse | Report at once – catheter-related bloodstream infection can be fatal |
+| **Air in the line** | Visible air in the tubing | Call the nurse; small bubbles are usually harmless, but lines must never run dry |
+| **Fluid overload** | Breathlessness, cough, crackles, swelling of legs and face, rising BP, sudden weight gain | Sit the patient up, call the nurse urgently, record observations |
+| **Accidental removal** | Cannula out, bleeding | Press firmly on the site with a sterile gauze for several minutes; call the nurse; keep the cannula for inspection |
+
+### 3.3 Protecting the line
+- Plan care so the line is not pulled – thread gowns over the IV arm first when dressing and last when undressing, or use gowns with side openings.
+- Keep the bag **above** the level of the heart and the tubing free of kinks.
+- Do not let the patient lie on the line.
+- Keep the site dry during washing; cover it if needed.
+- Confused patients may pull lines – report and follow the care plan (for example a protective sleeve).
+
+## 4. Monitoring drips and pumps
+### 4.1 Gravity drips
+The drip rate is set by the nurse using the formula (see the Pharmacology subject):
+**Drops per minute = (Volume in ml × Drop factor) ÷ Time in minutes**
+Your job is to notice if the drip has **stopped, slowed, run too fast** or if the bag is nearly empty, and report. A drip may slow when the patient bends the arm or the bag is lowered.
+
+### 4.2 Infusion pumps and syringe drivers
+- Pumps give fluids at a set rate in ml/hour and **alarm** when there is a blockage (occlusion), air, an empty bag or a low battery.
+- **Never silence an alarm and walk away** – call the nurse.
+- Keep pumps plugged into the mains where possible; report damaged equipment.
+
+## 5. Fluid balance
+### 5.1 Intake and output (I/O) chart
+| Intake (in) | Output (out) |
+|---|---|
+| Oral fluids (drinks, soups, ice cream, jelly) | Urine (measured) |
+| IV fluids and IV medicines | Vomit |
+| Tube feeds and flushes | Drainage from tubes and drains |
+| Blood transfusion | Diarrhoea / stoma output |
+| | Estimated losses: heavy sweating, wound exudate, breathing (insensible losses, about 500–800 ml/day in adults) |
+
+Rules:
+- Record **at the time**, in **ml**, with the time.
+- Know your hospital's container volumes (cups, glasses, bowls).
+- Measure urine in a graduated jug at **eye level**.
+- Total the chart at the end of the shift and at 24 hours; report a **positive balance** (more in than out) with swelling or breathlessness, or a **negative balance** with signs of dehydration.
+- Report **urine output below 0.5 ml/kg/hour** for two hours in an adult (about 30–35 ml/hour for a 60–70 kg adult) – an early warning of kidney problems or shock.
+
+### 5.2 Daily weight
+The most accurate measure of fluid change: same time (usually morning, after emptying the bladder), same scale, same clothing. A gain of 1 kg in a day is about 1 litre of fluid.
+
+## 6. Assisting with blood transfusion
+Blood is a precious, life-saving and potentially dangerous treatment. The WHO and national blood-transfusion services set strict rules.
+
+### 6.1 Safety rules
+- Blood is given only on a **written prescription**, with **written consent** in most countries.
+- **Patient identification is the most important safety step.** Wrong-blood transfusions (ABO-incompatible) can kill. Two qualified staff check the patient's identity band, the blood bag label and the compatibility form at the **bedside**, out loud, against the prescription.
+- Blood must start within **30 minutes** of leaving the blood fridge and finish within **4 hours** (national rules vary slightly – follow yours).
+- Only normal saline may be used in the same line; no medicines are added to blood.
+
+### 6.2 Observations
+The nurse records temperature, pulse, BP, respiration and oxygen saturation **before** the start, **15 minutes** after the start of each unit, and at the end – and more often if the patient is unwell. Most severe reactions happen in the **first 15 minutes**, so stay close and watch the patient.
+
+### 6.3 Transfusion reactions – what to look for
+| Signs | Possible reaction |
+|---|---|
+| Fever, chills, shivering | Febrile reaction or, if severe, bacterial contamination or haemolysis |
+| Itching, rash, hives | Allergic reaction |
+| Breathlessness, wheeze, swelling of lips or face, low BP | Anaphylaxis – emergency |
+| Pain in the back, loin or chest, pain at the cannula site, dark urine, feeling of "impending doom" | Acute haemolytic reaction (often a wrong-blood error) – emergency |
+| Breathlessness, cough, rising BP, crackles | Fluid overload (TACO) |
+| Sudden breathlessness and low oxygen within 6 hours | Lung injury (TRALI) – emergency |
+
+> If you notice **any** change during a transfusion: call the nurse immediately. The nurse will stop the transfusion, keep the line open with saline, check the patient and the bag, and call the doctor. Keep the bag and tubing – they are needed for investigation.
+
+> In India: blood transfusion is regulated under the Drugs and Cosmetics Rules and the National Blood Transfusion Council guidelines; adverse reactions are reported to the Haemovigilance Programme of India (part of the Pharmacovigilance Programme of India).
+
+## Summary
+- Care workers observe, protect, record and report; only trained, authorised staff manage IV lines and medicines.
+- Know the common IV fluids and their risks; potassium fluids are high-alert.
+- Check IV sites every shift and every time you give care; use the VIP score and report any score of 1 or more.
+- Watch for infiltration, infection, fluid overload and accidental removal.
+- Never silence a pump alarm and walk away.
+- Record intake and output at the time, in ml; report low urine output and unusual balances; daily weight is the best guide to fluid change.
+- Blood transfusion: identity checks at the bedside, stay close in the first 15 minutes, and report any change at once.
+
+## Check your understanding
+1. List five things you should check when observing an IV site.
+2. What does a VIP score of 2 mean, and what should you do?
+3. Describe the signs of infiltration and of fluid overload.
+4. A pump alarms while you are helping another patient. What do you do?
+5. What is the minimum urine output that should be reported in an adult?
+6. Why are the first 15 minutes of a blood transfusion so important?
+7. List six signs of a transfusion reaction.
+
+## Answers
+1. Any five: dressing clean, dry, intact and dated; cannula secure; no leaking; skin colour, swelling, warmth or pain; drip running; patient's general condition.
+2. Two of pain, redness or swelling – early phlebitis; report to the nurse so the cannula can be re-sited.
+3. Infiltration: swelling, coolness, tight shiny skin, pain, slowing drip. Fluid overload: breathlessness, cough, crackles, swelling, rising BP, weight gain.
+4. Go back (or ask a colleague) and call the nurse straight away; never silence it and leave it.
+5. Less than 0.5 ml/kg/hour for two hours (about 30–35 ml/hour for a 60–70 kg adult).
+6. Most severe reactions, including wrong-blood (ABO) reactions and anaphylaxis, start in the first 15 minutes.
+7. Any six: fever, chills, rash or itching, breathlessness or wheeze, swelling of the face, low BP, back or loin pain, chest pain, pain at the cannula site, dark urine, anxiety or a feeling of doom.
+
+=== Unit 2 – Wound Care, Dressings and Pressure Injuries: Study Notes
+## What you will learn in this unit
+- How wounds heal and what slows healing
+- Types of wounds and how they are described
+- Principles of aseptic (non-touch) technique
+- Assisting with a simple wound dressing
+- Drains, sutures and staples
+- Preventing, staging and reporting pressure injuries (NPIAP/EPUAP)
+
+> Why this matters to you: wounds that heal slowly cause pain, infection, long hospital stays and cost. Pressure injuries are largely **preventable**, and the care worker – who turns, washes and observes patients many times a day – is the key to preventing them.
+
+## 1. How wounds heal
+### 1.1 Phases of healing
+| Phase | Timing | What happens |
+|---|---|---|
+| **Haemostasis** | Minutes | Blood vessels narrow; platelets form a clot to stop bleeding |
+| **Inflammation** | Days 1–5 | White cells clean the wound; redness, warmth, swelling and some pain are normal |
+| **Proliferation** | Day 3 to about 3 weeks | New tissue (granulation – red, bumpy, healthy) fills the wound; edges contract; new skin (epithelium) covers it |
+| **Maturation (remodelling)** | 3 weeks to 2 years | Scar tissue strengthens and fades |
+
+### 1.2 Types of healing
+- **Primary intention** – clean wound edges brought together (stitches, staples, glue); heals quickly with a thin scar (for example a surgical incision).
+- **Secondary intention** – wound left open to heal from the bottom up (for example pressure injuries, infected wounds); slow, larger scar.
+- **Tertiary (delayed primary)** – wound left open for some days (often because of contamination) and then closed.
+
+### 1.3 Factors that delay healing
+| Factor | Why |
+|---|---|
+| Older age | Slower cell repair, thinner skin |
+| Poor nutrition (protein, vitamin C, zinc), dehydration | Building blocks for repair are missing |
+| Diabetes | High sugar damages vessels and nerves and weakens immunity |
+| Poor blood supply (smoking, vascular disease) | Less oxygen and nutrients reach the wound |
+| Infection | Prolongs inflammation and destroys tissue |
+| Pressure, friction, moisture | Damage new tissue |
+| Medicines (steroids, chemotherapy) | Reduce inflammation and cell growth |
+| Obesity, stress, poor sleep | Reduce blood flow and immunity |
+
+## 2. Describing a wound
+Nurses and doctors assess wounds using a structured method such as **TIME** (Tissue, Infection/Inflammation, Moisture, Edge). You help by reporting what you see accurately:
+- **Site and size** (length × width × depth in cm – measured by the nurse).
+- **Wound bed**: red (granulation – healthy), pink (new skin), yellow (slough – dead tissue), black (necrotic – dead tissue).
+- **Exudate (fluid)**: amount (none, small, moderate, large), colour (clear – serous; blood-stained – sanguineous; yellow/green – purulent, a sign of infection), smell.
+- **Surrounding skin**: redness, swelling, heat, maceration (white, soggy), dryness.
+- **Pain**.
+
+> Signs of wound infection: increasing pain, spreading redness, swelling, heat, pus or a bad smell, fever, wound breaking open, and in people with diabetes or older people sometimes only confusion or high blood sugar. Report them at once.
+
+## 3. Aseptic technique
+**Asepsis** means preventing micro-organisms from getting into a wound or sterile site. International guidance (for example the **Aseptic Non-Touch Technique – ANTT®**, used in many countries) is built on simple principles:
+- **Hand hygiene** before and after, and **gloves** (sterile or clean, depending on the procedure).
+- Identify the **key parts** (the parts that must stay sterile, such as the inside of a dressing or the tip of an instrument) and **key sites** (the wound) – and **never touch them**.
+- Use a **clean, dry surface** (a dressing trolley cleaned before use) and an **aseptic field**.
+- Open sterile packs without touching the inside; check packs are dry, intact and in date.
+- Clean from the **cleanest to the dirtiest** area – usually from the centre of a clean surgical wound outwards; use each swab once.
+- Dispose of waste as per the biomedical waste rules; clean the trolley after use.
+
+## 4. Assisting with a simple dressing
+Dressings are done by nurses or by trained and authorised staff. The care worker often prepares and assists.
+1. Check the care plan and dressing instructions; identify the patient; explain and gain consent; ensure privacy and good light; offer pain relief beforehand if prescribed (via the nurse).
+2. Hand hygiene; clean the trolley; collect the dressing pack, cleaning solution (usually normal saline or tap water as per policy), prescribed dressing, tape, gloves, apron, waste bag.
+3. Position the patient comfortably with the wound exposed; protect the bed.
+4. Hand hygiene; apron and clean gloves; remove the old dressing (gently, soaking if stuck); look at it and note exudate; discard it and the gloves.
+5. Hand hygiene; open the sterile pack and arrange the field without touching key parts; put on sterile gloves (or use forceps) as per policy.
+6. Observe the wound; clean if instructed, using each swab once, from clean to dirty.
+7. Apply the prescribed dressing, ensuring it covers the wound with a margin; secure it.
+8. Make the patient comfortable; dispose of waste; clean the trolley; hand hygiene.
+9. **Record**: date, wound appearance, exudate, dressing used, patient's pain, next dressing date; report concerns.
+
+### 4.1 Common dressing types
+| Dressing | Used for |
+|---|---|
+| Simple absorbent pad and film | Clean surgical wounds |
+| Transparent film | Superficial wounds, cannula sites – allows viewing |
+| Foam | Moderate exudate; protects pressure areas |
+| Hydrocolloid | Light exudate; shallow wounds |
+| Hydrogel | Dry wounds and slough – adds moisture |
+| Alginate / hydrofibre | Heavy exudate; some help stop minor bleeding |
+| Antimicrobial (silver, iodine, honey) | Infected or high-risk wounds, as prescribed |
+| Negative-pressure wound therapy (NPWT) | Large or complex wounds – a pump applies suction; report alarms and leaks |
+
+## 5. Drains, sutures and staples
+- **Surgical drains** remove blood and fluid from a wound. Keep the drain secure and below the wound, avoid kinks, observe and measure the drainage (amount, colour), and report sudden increases, fresh bright blood, or a drain that stops draining together with swelling or pain. Some drains have a vacuum bottle – report if the vacuum is lost.
+- **Sutures and staples** are usually removed after 5–14 days depending on the site (face earlier, back and legs later). Removal is done by trained staff; you may assist by preparing the patient and equipment and observing the wound afterwards for gaping.
+
+## 6. Pressure injuries (pressure ulcers)
+### 6.1 What they are
+A **pressure injury** is localised damage to the skin and underlying tissue, usually over a bony prominence, caused by **pressure** or pressure combined with **shear** (international NPIAP/EPUAP/PPPIA guideline, 2019). Common sites: sacrum, heels, hips, buttocks, elbows, shoulder blades, back of head, ears – and under medical devices (oxygen tubing, masks, catheters, splints).
+
+### 6.2 Risk factors
+Immobility, reduced sensation (stroke, spinal injury, diabetes), poor nutrition and hydration, moisture (incontinence, sweat), older age, low BP, serious illness, previous pressure injury. Risk is assessed on admission and regularly with a tool such as the **Braden scale** (score of 18 or less suggests risk; the lower the score, the higher the risk).
+
+### 6.3 Stages (NPIAP)
+| Stage | Description |
+|---|---|
+| **Stage 1** | Intact skin with a **red area that does not blanch** (stay red) when pressed; may look purple or darker in darker skin – feel for heat, firmness or pain |
+| **Stage 2** | Partial-thickness skin loss – a shallow open wound with a pink-red bed, or an intact or broken blister |
+| **Stage 3** | Full-thickness skin loss – fat may be visible; no bone, tendon or muscle visible |
+| **Stage 4** | Full-thickness loss with exposed or palpable bone, tendon, muscle or cartilage |
+| **Unstageable** | Full-thickness loss where the base is covered by slough or dead tissue so the depth cannot be seen |
+| **Deep tissue injury** | Intact or broken skin with a persistent deep red, maroon or purple area, or a blood-filled blister – damage deep under the skin |
+
+> In darker skin tones, redness may not show. Check for changes in colour compared with surrounding skin, warmth, coolness, hardness, swelling and pain. Ask the patient.
+
+### 6.4 Prevention – the "SSKIN" bundle
+| Letter | Action |
+|---|---|
+| **S – Surface** | Correct mattress and cushion (pressure-redistributing mattress for high-risk patients); smooth, dry sheets |
+| **S – Skin inspection** | Check pressure areas at every position change and at least daily; report any redness that does not fade |
+| **K – Keep moving** | Reposition at least every **2–4 hours** (as per care plan, more often for high risk); 30° tilt; **heels floated** off the bed with a pillow under the calves; avoid sitting more than about 2 hours at a time without relief; encourage movement |
+| **I – Incontinence / moisture** | Clean promptly with a pH-balanced cleanser, pat dry, use a barrier cream; avoid many layers of pads |
+| **N – Nutrition and hydration** | Encourage food and drinks; report poor intake; dietitian referral |
+
+Also: use **lifting sheets** and slide sheets to avoid shear (never drag); do not massage red areas; keep the head of the bed at 30° or lower unless otherwise needed; protect skin under devices.
+
+## Summary
+- Wounds heal through haemostasis, inflammation, proliferation and maturation; many factors slow healing.
+- Report wound appearance, exudate, smell, pain and signs of infection accurately.
+- Aseptic technique: hand hygiene, never touch key parts or key sites, clean from clean to dirty.
+- Assist with dressings as instructed; record everything.
+- Observe drains and report sudden changes.
+- Pressure injuries are staged 1–4, unstageable and deep tissue injury; prevent them with the SSKIN bundle.
+
+## Check your understanding
+1. Name the four phases of wound healing.
+2. List six factors that delay wound healing.
+3. What are the signs of wound infection?
+4. What is meant by "key parts" in aseptic technique?
+5. Describe a Stage 1 and a Stage 3 pressure injury.
+6. What does SSKIN stand for? Give one action for each letter.
+7. How can you check for early pressure damage in a patient with dark skin?
+
+## Answers
+1. Haemostasis, inflammation, proliferation, maturation (remodelling).
+2. Any six: older age, poor nutrition, dehydration, diabetes, poor blood supply or smoking, infection, pressure or moisture, steroids or chemotherapy, obesity, stress.
+3. Increasing pain, spreading redness, swelling, heat, pus or bad smell, fever, wound breakdown; in some patients confusion or high blood sugar.
+4. The parts of equipment that must remain sterile (for example the inside of a dressing, the tip of an instrument) and must never be touched.
+5. Stage 1: intact skin with non-blanching redness (or colour change in darker skin). Stage 3: full-thickness skin loss with fat visible but no bone, tendon or muscle.
+6. Surface (right mattress); Skin inspection (check at every turn); Keep moving (reposition every 2–4 hours, float heels); Incontinence/moisture (clean, dry, barrier cream); Nutrition (encourage food and fluids).
+7. Compare with the surrounding skin for colour change, feel for warmth, coolness, firmness or swelling, and ask about pain.
+
+=== Unit 3 – Respiratory Care and Oxygen Therapy: Study Notes
+## What you will learn in this unit
+- Signs of breathing difficulty
+- Safe oxygen therapy: target saturations, delivery devices and fire safety
+- Pulse oximetry and its pitfalls
+- Assisting with nebulisers, incentive spirometry and chest positioning
+- Assisting with oral and airway suction (within role)
+- Assisting with tracheostomy care
+
+> Why this matters to you: breathing problems are the commonest reason patients deteriorate. Spotting them early, positioning patients well and helping with oxygen safely can prevent cardiac arrest.
+
+## 1. Recognising breathing difficulty
+| Look for | Meaning |
+|---|---|
+| Fast breathing (adult above 20 per minute; more than 24 is a warning sign) | Body trying to get more oxygen or remove carbon dioxide |
+| Use of neck and shoulder muscles, nasal flaring, pursed lips, tripod position | Increased work of breathing |
+| Unable to speak full sentences | Severe breathlessness |
+| Noisy breathing: wheeze, stridor (high-pitched sound on breathing in), gurgling | Narrowed airways, airway obstruction or secretions |
+| Blue lips or tongue (cyanosis) | Low oxygen – late sign |
+| Confusion, drowsiness, agitation | Low oxygen or high carbon dioxide |
+| Low oxygen saturation | See below |
+
+> Report a rising breathing rate early – it is often the first sign that a patient is becoming seriously ill (see NEWS2 in the Vital Signs subject).
+
+## 2. Oxygen therapy
+Oxygen is a **medicine**: it is prescribed with a target saturation range (except in emergencies, where it is started at once and prescribed afterwards).
+
+### 2.1 Target saturations
+International guidance (for example the British Thoracic Society guideline, also reflected in WHO guidance):
+- Most acutely ill adults: **SpO₂ 94–98 %**.
+- People at risk of carbon dioxide retention (for example severe COPD, severe obesity, some neuromuscular diseases): **SpO₂ 88–92 %** – too much oxygen can make them drowsy and stop them breathing effectively.
+- Too much oxygen is not "extra safe": keep within the prescribed range and report readings above or below it.
+
+### 2.2 Delivery devices
+| Device | Usual flow | Approximate oxygen delivered | Notes |
+|---|---|---|---|
+| **Nasal cannula** | 1–4 L/min | 24–40 % | Comfortable; patient can eat and talk; check ears and nose for pressure |
+| **Simple face mask** | 5–10 L/min | 35–60 % | Never below 5 L/min (carbon dioxide build-up) |
+| **Venturi mask** (colour-coded valves) | Set by valve (e.g. 24 %, 28 %, 35 %) | Fixed, accurate | Used when precise oxygen is needed, e.g. COPD |
+| **Non-rebreather mask with reservoir bag** | 15 L/min | 60–90 % | Emergencies; the bag must stay inflated |
+| **High-flow nasal oxygen** | Up to 60 L/min | Up to 100 %, heated and humidified | Specialist areas |
+
+### 2.3 Care of the patient on oxygen
+- Check the **device, flow rate and tubing** match the prescription; tubing not kinked or disconnected.
+- Check **SpO₂, breathing rate and comfort** as per the care plan; report changes.
+- Give **mouth care** and drinks – oxygen dries the mouth; use humidification if prescribed for high flows.
+- Protect skin behind the ears and on the nose and face (pressure injury risk).
+- Help the patient sit **upright** if breathless.
+
+### 2.4 Oxygen fire safety
+Oxygen does not burn, but it makes other things burn fiercely.
+- **No smoking**, no naked flames, no candles or lamps near oxygen; display "No smoking – oxygen in use".
+- No oil- or petroleum-based creams on the face (use water-based products).
+- Keep cylinders upright and secured in a stand; never drop them; keep away from heat; turn off when not in use.
+- Know where the oxygen shut-off valves are.
+
+## 3. Pulse oximetry
+A pulse oximeter clips on a finger (or ear) and shows **SpO₂** and the pulse rate.
+- Use a warm finger; remove nail polish or false nails; keep the hand still; wait for a steady reading and a good waveform.
+- **Pitfalls**: cold hands, poor circulation, shivering and movement give low or no readings; carbon monoxide poisoning gives falsely **normal** readings; and pulse oximeters can **overestimate** oxygen levels in people with darker skin (US FDA and other regulators, 2021–2024) – so look at the whole patient, not only the number.
+
+## 4. Helping patients breathe
+### 4.1 Positioning
+- **Upright sitting** (high Fowler's), leaning forward on a table with pillows, or sitting on the edge of the bed – helps the lungs expand.
+- Change position regularly to prevent secretions collecting; sit out of bed and walk as soon as allowed.
+
+### 4.2 Deep breathing, coughing and incentive spirometry
+After surgery and in bed-bound patients, encourage **deep breathing and coughing** every hour while awake. Support a chest or abdominal wound with a pillow when coughing. An **incentive spirometer** encourages slow deep breaths: the patient seals the lips round the mouthpiece, breathes in slowly to raise the ball or piston, holds for 3–5 seconds, then breathes out – usually 10 times an hour while awake.
+
+### 4.3 Nebulisers and inhalers
+See the Pharmacology subject for technique. After a nebuliser, clean and dry the parts; observe for improvement and for side effects (tremor, fast pulse).
+
+## 5. Suctioning (within role)
+Suction removes secretions from the mouth or airway when a patient cannot cough them out.
+- **Oral (mouth) suction** with a Yankauer sucker may be done by trained care workers in many settings: explain, position, put on PPE, suction only what you can see, gently, for no more than about **10–15 seconds** at a time, and watch the patient's colour and oxygen.
+- **Deeper airway suction** (nasopharyngeal, tracheal) is done by trained nurses or physiotherapists; you may assist.
+- Have suction equipment checked and working at every bedside where it may be needed, with spare catheters.
+
+## 6. Tracheostomy care (assisting)
+A **tracheostomy** is an opening in the front of the neck into the windpipe with a tube in place. International guidance (for example the National Tracheostomy Safety Project) highlights:
+- Bedside equipment at all times: suction, oxygen, a spare tube of the same size and one size smaller, tracheal dilators, and an emergency algorithm.
+- Keep the tube **secure** with ties (one finger's space underneath); keep the stoma clean and dry.
+- Humidify the air (the nose and throat no longer warm and moisten it).
+- The patient cannot speak normally – provide a call bell, pen and paper or a picture board **always within reach**.
+- **Emergency**: if the patient cannot breathe, the tube is blocked or has come out – call for help immediately (emergency team), give oxygen to the face **and** the tracheostomy, and follow the emergency algorithm.
+
+## Summary
+- Rising breathing rate, increased effort, noisy breathing, confusion and low SpO₂ are warning signs – report early.
+- Oxygen is a medicine with a target range: 94–98 % for most, 88–92 % for those at risk of CO₂ retention.
+- Know the devices and their flows; never run a simple face mask below 5 L/min.
+- Oxygen fire safety: no smoking, flames or oil-based creams.
+- Pulse oximetry has pitfalls, including overestimation in darker skin – look at the whole patient.
+- Position upright; encourage deep breathing, coughing and incentive spirometry.
+- Suction and tracheostomy care only within your training; tracheostomy emergencies need immediate help.
+
+## Check your understanding
+1. List six signs of breathing difficulty.
+2. What are the usual target saturations for most adults and for a patient with severe COPD?
+3. Why should a simple face mask not run below 5 L/min?
+4. Give four oxygen fire-safety rules.
+5. List four reasons a pulse oximeter may give a misleading reading.
+6. How is an incentive spirometer used?
+7. What equipment must always be at the bedside of a patient with a tracheostomy?
+
+## Answers
+1. Any six: fast breathing, use of neck muscles, nasal flaring, pursed lips, cannot speak in sentences, wheeze or stridor, cyanosis, confusion or drowsiness, low SpO₂.
+2. 94–98 % for most; 88–92 % for those at risk of CO₂ retention.
+3. The patient re-breathes their own carbon dioxide trapped in the mask.
+4. Any four: no smoking, no flames, no oil-based creams, cylinders upright and secured, away from heat, turn off when not in use, signs displayed.
+5. Any four: cold hands or poor circulation, movement or shivering, nail polish, carbon monoxide poisoning, darker skin pigmentation, poor waveform.
+6. Seal the lips, breathe in slowly and deeply to raise the indicator, hold 3–5 seconds, breathe out; repeat about 10 times an hour while awake.
+7. Suction, oxygen, a spare tube of the same size and one size smaller, tracheal dilators and the emergency algorithm (plus a communication aid).
+
+=== Unit 4 – Catheters, Tubes, Stomas and Specimen Collection: Study Notes
+## What you will learn in this unit
+- Care of a urinary catheter and preventing catheter-associated urinary tract infection (CAUTI)
+- Care of a stoma (colostomy, ileostomy, urostomy)
+- Nasogastric (NG) and gastrostomy (PEG) tube care and feeding safety
+- Assisting with enemas and suppositories
+- Collecting urine, stool, sputum and swab specimens correctly
+
+> Why this matters to you: tubes and catheters are some of the commonest causes of infection in hospital, and a wrongly placed feeding tube can kill. Good routine care by care workers prevents most of these harms.
+
+## 1. Urinary catheter care
+### 1.1 Preventing CAUTI
+International bundles (CDC/HICPAC, WHO, EPIC) recommend:
+- A catheter only when **really needed**, and **removed as soon as possible** – ask daily "does this patient still need the catheter?"
+- Hand hygiene and clean gloves before and after any contact with the catheter or bag.
+- Keep a **closed system** – do not disconnect the catheter from the bag.
+- Keep the bag **below the bladder** and **off the floor**; no kinks or loops in the tubing.
+- Empty the bag when about two-thirds full, using a **separate clean container** for each patient; do not let the tap touch the container.
+- **Daily meatal hygiene** with soap and water (front to back for women); no antiseptics needed.
+- Encourage fluids unless restricted.
+
+### 1.2 Report
+Cloudy, smelly or bloody urine; fever, chills or confusion; pain; leaking around the catheter; no urine draining for an hour or more (check for kinks first); signs of blockage such as lower abdominal pain or swelling.
+
+## 2. Stoma care
+A **stoma** is an opening of the bowel or urinary tract onto the abdomen.
+| Type | What comes out | Notes |
+|---|---|---|
+| **Colostomy** | Formed or soft stool | Often on the left side |
+| **Ileostomy** | Liquid to porridge-like stool, frequent; can irritate skin | Risk of dehydration – encourage fluids |
+| **Urostomy** | Urine, continuously | Bag with a tap; night drainage bag |
+
+Care:
+- A healthy stoma is **moist and red/pink**, like the inside of the mouth. Report a dark red, purple, black or very pale stoma, bleeding, swelling or retraction.
+- Empty the bag when one-third to half full; change it as per the care plan and product (for example every 1–3 days for one-piece closed bags).
+- Clean the skin with warm water only, dry well; measure the stoma and cut the flange to fit (the stoma nurse advises); check the skin for soreness.
+- Respect privacy and dignity – patients may feel embarrassed or distressed about body image; encourage them to learn self-care. Specialist stoma nurses and patient associations offer support in most countries.
+
+## 3. Feeding tubes
+### 3.1 Nasogastric (NG) tubes
+Placement is done by trained staff. A **misplaced NG tube** (in the lungs) can cause death if feed is given.
+International patient-safety guidance (for example the UK NHS "never event" list and NPSA alerts) requires:
+- Position confirmed **before the first use and before every feed, flush or medicine**, by testing an aspirate with **pH paper**: pH **1–5.5** is considered safe for use; if the pH is above 5.5 or no aspirate is obtained, do not use the tube – inform the nurse (an X-ray may be needed).
+- **Never** use the "whoosh" (air) test, litmus paper or checking for bubbles in water – these are unreliable.
+- Check the external length marking each time; report if the tube has moved.
+
+### 3.2 Tube feeding safety (assisting)
+- Feeds are prescribed by the dietitian/doctor.
+- The patient sits **at least 30–45° upright** during feeding and for at least 30–60 minutes after.
+- Use enteral-only syringes and connectors (purple or ENFit) – never IV syringes – to prevent wrong-route errors.
+- Flush as prescribed; observe for vomiting, coughing, breathlessness, abdominal swelling, diarrhoea; stop and report if the patient coughs or becomes breathless.
+- Mouth care is essential even when nothing is taken by mouth.
+- **PEG / gastrostomy** tubes: keep the site clean and dry, rotate and move the tube as instructed after the first weeks, and report redness, leaking or a displaced tube urgently (the opening can close within hours).
+
+## 4. Enemas and suppositories
+Given by trained staff as prescribed. Assist by: explaining, ensuring privacy, positioning the patient on the **left side** with knees bent (follows the shape of the bowel), protecting the bed, having a commode or bedpan ready, and observing the result (amount, colour, consistency). Stop and report if the patient has pain, bleeding, or feels faint.
+
+## 5. Specimen collection
+General rules everywhere:
+- Correct request form, **two identifiers** on the label, labelled **at the bedside** in front of the patient.
+- Correct container; do not contaminate the inside of the lid.
+- Send promptly (or refrigerate if instructed); record that it was sent.
+- Use standard precautions; put the specimen in a sealed biohazard bag.
+
+| Specimen | Method |
+|---|---|
+| **Midstream urine (MSU)** | Clean the genital area front to back; start passing urine into the toilet, then collect the middle part in a sterile container, finish in the toilet |
+| **Catheter specimen (CSU)** | From the **sampling port** with a sterile syringe after cleaning the port – never from the bag |
+| **24-hour urine** | Discard the first urine at the start time; collect all urine for 24 hours, including the urine passed at the end time; keep cool if instructed |
+| **Stool** | Collect a small amount with the spoon in the lid into the container; avoid mixing with urine; note consistency (Bristol Stool Chart) |
+| **Sputum** | Early morning, after rinsing the mouth with water (no toothpaste); deep cough to bring up sputum, not saliva; for TB, collect as per the programme (often two samples) |
+| **Wound swab** | Taken by a nurse before cleaning or after cleaning as per policy, rotating the swab over the wound |
+| **Nose / throat swab** | As per instructions (for example for respiratory viruses); wear appropriate PPE |
+
+> In India: TB sputum testing and treatment are free under the National TB Elimination Programme, and rapid molecular tests (such as Truenat and CBNAAT) are widely available.
+
+## Summary
+- CAUTI prevention: catheter only if needed, remove early, closed system, bag below bladder and off the floor, separate container, daily meatal hygiene.
+- A healthy stoma is moist and red; report colour changes; protect the skin and the patient's dignity.
+- Confirm NG tube position with pH 1–5.5 before every use; never use the whoosh test; feed sitting upright.
+- Enemas with the patient on the left side; report pain or bleeding.
+- Label specimens at the bedside with two identifiers; collect each type correctly.
+
+## Check your understanding
+1. List six measures to prevent catheter-associated urinary tract infection.
+2. Describe a healthy stoma and three signs that must be reported.
+3. How is NG tube position confirmed before a feed, and what pH is acceptable?
+4. Why must enteral syringes be used for tube feeds?
+5. How do you collect a midstream urine sample?
+6. Why should a catheter urine specimen never be taken from the bag?
+
+## Answers
+1. Any six: only when needed; remove early; hand hygiene and gloves; closed system; bag below the bladder and off the floor; no kinks; separate container to empty; daily meatal hygiene; encourage fluids.
+2. Moist and red/pink. Report: dark red, purple, black or pale colour; bleeding; swelling; retraction; sore skin.
+3. Aspirate tested on pH paper; pH 1–5.5 is acceptable. If higher or no aspirate, do not use – inform the nurse.
+4. They do not fit IV lines, preventing feed or oral medicines being given into a vein by mistake.
+5. Clean front to back; start urinating into the toilet; collect the middle part into a sterile container; finish in the toilet; label and send.
+6. Urine in the bag has been standing and may be contaminated; the sample would not reflect the bladder urine.
+
+=== Unit 5 – Perioperative Care: Before and After Surgery: Study Notes
+## What you will learn in this unit
+- Preparing a patient for surgery
+- The WHO Surgical Safety Checklist
+- Immediate post-operative observation and care
+- Preventing complications: pain, nausea, bleeding, infection, chest infection, deep vein thrombosis, pressure injuries
+- Early mobilisation and Enhanced Recovery After Surgery (ERAS)
+
+> Why this matters to you: millions of operations are done every day. Most complications – wrong-site surgery, infection, blood clots, chest infections – can be prevented by careful checks and good basic care before and after the operation.
+
+## 1. Before surgery
+### 1.1 Physical preparation (as per the care plan and checklist)
+- **Identity band** and allergy band correct; consent signed (by the surgeon with the patient).
+- **Fasting**: international anaesthesia guidance (for example ASA and ESAIC) usually allows clear fluids up to **2 hours** and a light meal up to **6 hours** before anaesthesia – follow your hospital's instructions exactly; long unnecessary fasting causes dehydration and discomfort.
+- **Hygiene**: shower or bath; clean gown; remove make-up, nail polish, jewellery, hairpins, contact lenses, dentures and hearing aids as per policy (some may stay until the anaesthetic room).
+- **Hair removal** only if necessary, with **clippers, not razors** (WHO guideline – razors increase infection).
+- Baseline **vital signs**, weight, blood glucose if diabetic; empty bladder.
+- Medicines as instructed by the doctor (some are stopped, such as some blood thinners).
+- **Anti-embolism stockings** if prescribed (measured and fitted correctly).
+- Complete the pre-operative checklist with the nurse.
+
+### 1.2 Emotional preparation
+Explain what will happen, listen to fears, involve the family, respect religious wishes, and reassure about pain control and support after surgery.
+
+## 2. The WHO Surgical Safety Checklist
+Introduced by the WHO in 2008, it reduces deaths and complications and is used in most countries. It has three parts:
+| Phase | When | Key checks |
+|---|---|---|
+| **Sign in** | Before anaesthesia | Patient identity, site, procedure and consent confirmed; **site marked**; anaesthesia safety check; pulse oximeter on; known **allergy**; **difficult airway** or aspiration risk; risk of blood loss above 500 ml (7 ml/kg in children) |
+| **Time out** | Before skin incision | Team members introduce themselves; surgeon, anaesthetist and nurse confirm patient, site and procedure; anticipated critical events; **antibiotic prophylaxis** given within the last 60 minutes; essential imaging displayed |
+| **Sign out** | Before the patient leaves the theatre | Name of procedure recorded; **instrument, sponge and needle counts correct**; specimens labelled; equipment problems; key concerns for recovery |
+
+> In India: the WHO checklist is adopted in national quality standards (NQAS) and NABH accreditation standards.
+
+## 3. After surgery
+### 3.1 Receiving the patient from theatre / recovery
+- Prepare the bed space: clean bed, oxygen and suction checked, observation equipment, drip stand, vomit bowl, tissues.
+- On arrival: help transfer safely (slide sheet, enough staff), position as instructed, and help the nurse with observations.
+- **Observations** (by the nurse, with your help): airway, breathing, SpO₂, pulse, BP, temperature, level of consciousness, pain score, nausea, wound and drains, IV fluids, urine output – usually every **15 minutes** at first, then less often as the patient stabilises (as per policy, for example every 15 minutes for 1 hour, every 30 minutes for 2 hours, then hourly).
+
+### 3.2 Watch for and report
+| Problem | Signs |
+|---|---|
+| **Airway obstruction / breathing problems** | Snoring, gurgling, low SpO₂, slow or fast breathing, drowsiness |
+| **Bleeding / shock** | Fast pulse, falling BP, pale, cold, clammy skin, restlessness, soaked dressing, rapid drain output, low urine output |
+| **Pain** | Pain score, restlessness, guarding, not moving or deep breathing |
+| **Nausea and vomiting** | Report; keep a vomit bowl and tissues; sit up if allowed |
+| **Urinary retention** | No urine for several hours, lower abdominal discomfort or swelling |
+| **Wound infection** (usually after 3–7 days) | Redness, swelling, pus, fever |
+| **Chest infection** | Fever, cough, breathlessness, low SpO₂ – prevented by deep breathing, coughing and early mobility |
+| **Deep vein thrombosis (DVT)** | Pain, swelling, warmth or redness in one calf or leg |
+| **Pulmonary embolism** | Sudden breathlessness, chest pain, coughing blood, collapse – emergency |
+| **Confusion (delirium)** | New confusion, especially in older people – report |
+
+### 3.3 Preventing blood clots (VTE)
+Most hospitalised surgical patients are assessed for VTE risk. Prevention includes **early mobilisation**, leg exercises (ankle pumps, knee bends), hydration, anti-embolism stockings or intermittent pneumatic compression devices, and blood-thinning injections if prescribed.
+
+### 3.4 Early mobilisation and ERAS
+**Enhanced Recovery After Surgery (ERAS)** programmes, used worldwide, help patients recover faster with: good pre-operative information, shorter fasting, carbohydrate drinks before surgery where allowed, good pain control with fewer opioids, early eating and drinking, early removal of drains and catheters, and **getting out of bed on the day of surgery or the next day**. The care worker helps the patient to sit out, walk (with drips and drains managed safely), eat and drink, and stay positive.
+
+## Summary
+- Before surgery: identity and allergy bands, consent, fasting as instructed (often clear fluids up to 2 hours, food up to 6 hours), hygiene, clippers not razors, baseline observations, stockings, checklist.
+- The WHO Surgical Safety Checklist has three phases: sign in, time out, sign out.
+- After surgery: frequent observations; watch for airway problems, bleeding, pain, nausea, urinary retention, infection, DVT, pulmonary embolism and delirium.
+- Prevent complications with early mobilisation, deep breathing, leg exercises, hydration and ERAS principles.
+
+## Check your understanding
+1. List eight items on a pre-operative checklist.
+2. Why are clippers used instead of razors for hair removal?
+3. Name the three phases of the WHO Surgical Safety Checklist and two checks in each.
+4. What are the signs of post-operative bleeding and shock?
+5. How can deep vein thrombosis be prevented after surgery?
+6. What is ERAS? Give four of its elements.
+
+## Answers
+1. Any eight: identity band, allergy band, consent, fasting, hygiene, jewellery and make-up removed, dentures/aids, contact lenses, hair removal with clippers if needed, baseline observations, weight, blood glucose, bladder emptied, stockings, medicines as instructed.
+2. Razors cause tiny cuts that increase surgical-site infection.
+3. Sign in (identity, site marking, consent, allergy, airway risk); Time out (team introduction, confirm patient/site/procedure, antibiotic within 60 minutes); Sign out (procedure recorded, counts correct, specimens labelled).
+4. Fast pulse, falling BP, pale cold clammy skin, restlessness, soaked dressing, high drain output, low urine output.
+5. Early mobilisation, leg exercises, hydration, anti-embolism stockings or compression devices, prescribed blood thinners.
+6. Enhanced Recovery After Surgery – any four: good information, short fasting, carbohydrate drinks, good pain control with fewer opioids, early eating, early removal of tubes, early mobilisation.
+
+=== Unit 6 – Care of the Critically Ill, Unconscious and Dying Patient: Study Notes
+## What you will learn in this unit
+- Working safely in high-dependency and intensive care areas
+- Assessing consciousness (AVPU and Glasgow Coma Scale)
+- Care of the unconscious patient
+- Safe use of restraints and preventing delirium
+- Palliative and end-of-life care in hospital
+
+> Why this matters to you: critically ill and unconscious patients depend completely on others for every need – breathing, safety, hygiene, dignity. Care workers in ICUs, wards and homes provide much of this care, often for long periods.
+
+## 1. Working in critical care
+- ICU patients are attached to monitors, ventilators, infusion pumps and drains. **Never switch off, silence or move equipment** without the nurse.
+- Know the patient's **alarm limits** are set by the nurse; report every alarm.
+- Infection prevention is stricter: hand hygiene at every moment, PPE, careful line and tube handling.
+- Turn and reposition with enough staff, protecting tubes and lines (one person controls the head and airway).
+- Speak to patients even if they seem unconscious – hearing may remain; explain before touching.
+- Families are frightened: be kind, explain simply, and direct medical questions to the nurse or doctor.
+
+## 2. Assessing consciousness
+### 2.1 AVPU
+| Letter | Meaning |
+|---|---|
+| **A – Alert** | Awake, eyes open, responds normally |
+| **V – Voice** | Responds only when spoken to |
+| **P – Pain** | Responds only to a painful stimulus |
+| **U – Unresponsive** | No response |
+New confusion is also important (some scores use **ACVPU**, adding C for new confusion). Anything other than A (or new confusion) must be reported urgently.
+
+### 2.2 Glasgow Coma Scale (GCS)
+Used worldwide by nurses and doctors; score 3 (deep coma) to 15 (fully alert).
+| Component | Responses and scores |
+|---|---|
+| Eye opening (E) | 4 spontaneous; 3 to sound; 2 to pressure; 1 none |
+| Verbal response (V) | 5 orientated; 4 confused; 3 words; 2 sounds; 1 none |
+| Motor response (M) | 6 obeys commands; 5 localises; 4 normal flexion; 3 abnormal flexion; 2 extension; 1 none |
+A fall of **2 or more points**, a new dilated pupil or new weakness is an emergency.
+
+## 3. Care of the unconscious patient
+| Need | Care |
+|---|---|
+| **Airway and breathing** | Position on the side (lateral or recovery position) unless contraindicated; suction available; observe breathing and SpO₂ |
+| **Observations** | As prescribed: vital signs, GCS, pupils, blood glucose |
+| **Eyes** | Eyes may not close fully – clean with sterile saline, keep moist (prescribed lubricant), tape or cover as instructed to prevent corneal damage |
+| **Mouth** | Mouth care every 2–4 hours with a soft brush and suction as needed; lips moisturised |
+| **Skin** | Reposition every 2–4 hours; pressure-relieving mattress; check pressure areas; keep clean and dry |
+| **Nutrition and fluids** | Tube feeding or IV fluids as prescribed; I/O chart |
+| **Elimination** | Catheter care or pads; bowel chart; prevent constipation |
+| **Joints and muscles** | Passive range-of-motion exercises (physiotherapy plan); correct positioning to prevent contractures and foot drop |
+| **Safety** | Bed rails as per assessment; bed low; call bell for family; protect from injury |
+| **Dignity and communication** | Talk to the patient; tell them what you are doing; privacy; involve the family |
+
+## 4. Restraints and delirium
+- **Physical restraint** (tying limbs, mitts, bed rails used to confine) is used only as a **last resort**, on a doctor's order, for the shortest time, with regular checks of circulation, skin and comfort (for example every 15–30 minutes), and documented. Many countries and the WHO's QualityRights guidance strongly discourage restraint; alternatives come first.
+- **Delirium** (acute confusion) is common in older and critically ill patients. Prevention: orientation (clock, calendar, explanations), glasses and hearing aids, family presence, sleep at night (light and noise control), early mobilisation, hydration, nutrition, bowel and bladder care, pain control, and avoiding unnecessary sedatives. Report new confusion – it often signals infection or another illness.
+
+## 5. Palliative and end-of-life care in hospital
+The WHO defines **palliative care** as an approach that improves the quality of life of patients and families facing life-threatening illness, through prevention and relief of suffering – physical, psychosocial and spiritual. It is a human right under the right to health and should be available in hospitals, homes and communities.
+
+### 5.1 Recognising the last days of life
+Increasing weakness and sleep, little interest in food and drink, difficulty swallowing, changes in breathing (pauses, noisy "rattle"), cool and mottled hands and feet, confusion or restlessness, reduced urine.
+
+### 5.2 Care
+- **Comfort first**: mouth care, lip balm, repositioning for comfort, clean and dry skin, a calm environment.
+- **Symptoms**: report pain, breathlessness, nausea, restlessness and noisy breathing promptly – medicines are available to relieve them.
+- **Food and drink**: offer as the patient wishes; explain gently to families that reduced appetite is a natural part of dying.
+- **Respect wishes**: advance care plans, "do not attempt CPR" decisions (made by the doctor with the patient/family) and the preferred place of death.
+- **Spiritual and cultural needs**: prayers, religious leaders, rituals.
+- **Family**: allow them to stay, explain changes, offer comfort, refreshments and privacy.
+- **After death**: see the Fundamentals of Patient Care subject (last offices).
+- **Look after yourself**: caring for dying patients is emotionally demanding – debrief and seek support.
+
+> In India: the National Programme for Palliative Care supports palliative services in district hospitals and the community; oral morphine is available for pain under the NDPS (Amendment) Act, 2014, through recognised medical institutions.
+
+## Summary
+- In ICU: never silence or change equipment; report every alarm; strict infection prevention; talk to every patient.
+- AVPU and GCS measure consciousness; a fall of 2 GCS points is an emergency.
+- Unconscious patients need airway, eye, mouth, skin, nutrition, elimination, joint and dignity care.
+- Restraint is a last resort with strict checks; prevent and report delirium.
+- Palliative care relieves suffering for patient and family; recognise the last days of life and give comfort-focused, respectful care.
+
+## Check your understanding
+1. What does AVPU stand for?
+2. Name the three parts of the Glasgow Coma Scale and the maximum score for each.
+3. List eight care needs of an unconscious patient.
+4. When may physical restraints be used, and what checks are needed?
+5. List six measures to prevent delirium.
+6. Give five signs that a person is in the last days of life.
+
+## Answers
+1. Alert, Voice, Pain, Unresponsive.
+2. Eye opening (4), verbal response (5), motor response (6) – total 15.
+3. Any eight: airway, breathing, observations, eye care, mouth care, skin and repositioning, nutrition and fluids, elimination, joint exercises and positioning, safety, communication and dignity.
+4. Only as a last resort on a doctor's order for the shortest time; check circulation, skin and comfort every 15–30 minutes and document.
+5. Any six: orientation aids, glasses and hearing aids, family presence, good sleep, early mobilisation, hydration, nutrition, bowel and bladder care, pain control, avoiding unnecessary sedatives.
+6. Any five: increasing weakness and sleep, reduced food and drink, difficulty swallowing, breathing changes, cool mottled hands and feet, confusion or restlessness, reduced urine.
+
+=== Practical Guide – Advanced Nursing Skills Checklists
+## How to use this guide
+Practise each skill in the skills lab on manikins, then under supervision in the ward. Perform only the skills your role and workplace allow. Your trainer signs each skill when you perform it safely and correctly. Critical steps are marked ★.
+
+## 1. IV therapy and fluids
+- ★ Inspects an IV site and scores it correctly with the VIP score; reports a score of 1 or more.
+- Protects an IV line while changing a gown and repositioning.
+- Recognises and reports infiltration and fluid overload in scenarios.
+- ★ Responds correctly to a pump alarm (calls the nurse; does not silence and leave).
+- Completes and totals a 24-hour intake–output chart; identifies low urine output.
+- ★ Lists the bedside identity checks for blood transfusion and the signs of a transfusion reaction.
+
+## 2. Wound and pressure care
+- Prepares a dressing trolley and assists with an aseptic dressing without touching key parts.
+- Describes a wound accurately (bed colour, exudate, surrounding skin, pain).
+- Observes and measures drain output.
+- ★ Stages pressure injuries correctly from photographs (including darker skin).
+- ★ Carries out the SSKIN bundle for a high-risk patient, including 30° tilt and heel offloading.
+
+## 3. Respiratory care
+- ★ Checks oxygen device and flow against the prescription; states target ranges 94–98 % and 88–92 %.
+- Takes a pulse oximetry reading correctly and lists its pitfalls.
+- Teaches deep breathing, supported coughing and incentive spirometry.
+- Performs oral suction on a manikin (where within role).
+- ★ Identifies the emergency equipment at a tracheostomy bedside.
+
+## 4. Tubes and specimens
+- ★ Provides catheter care and empties a urine bag correctly (separate container, no tap contact).
+- Changes a stoma bag on a manikin and describes a healthy stoma.
+- ★ States the NG tube pH check (1–5.5) and positions a patient for tube feeding.
+- Collects and labels a midstream urine, catheter specimen, sputum and stool sample correctly.
+
+## 5. Perioperative care
+- Completes a pre-operative checklist with a "patient".
+- Explains the three phases of the WHO Surgical Safety Checklist.
+- ★ Assists with post-operative observations and recognises bleeding, airway problems and DVT signs.
+- Helps a post-operative patient mobilise safely with a drip and drain.
+
+## 6. Critical, unconscious and end-of-life care
+- ★ Assesses AVPU; explains the GCS components.
+- Gives eye and mouth care to an unconscious "patient".
+- Demonstrates delirium prevention measures.
+- Role-plays comfort care and family support in the last days of life.
+
+## Self-check: am I ready?
+- I observe IV sites, drips, wounds, tubes and breathing carefully and report early.
+- I protect patients from infection, pressure injury and wrong-route errors.
+- I know which advanced tasks are within my role and which belong to nurses and doctors.
+- I support patients before and after surgery and in critical and end-of-life care with skill and compassion.
